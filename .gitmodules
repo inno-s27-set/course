@@ -1,0 +1,3 @@
+[submodule "meetings"]
+	path = meetings
+	url = ./meetings
