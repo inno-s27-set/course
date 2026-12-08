@@ -1,3 +1,6 @@
 [submodule "meetings"]
 	path = meetings
 	url = https://github.com/inno-s27-set/meetings.git
+[submodule "lab-vms"]
+	path = lab-vms
+	url = https://github.com/inno-s27-set/lab-vms.git
