@@ -1,0 +1,32 @@
+{
+  "files.exclude": {
+    "**/.scratch": true,
+    "**/node_modules": true
+  },
+  "editor.codeActionsOnSaveTimeout": 5000,
+  "eslint.validate": ["markdown"],
+  "[markdown]": {
+    "editor.defaultFormatter": "VanCoding.vscode-treefmt-nix",
+    "editor.formatOnSave": true
+  },
+  "[nix]": {
+    "editor.defaultFormatter": "VanCoding.vscode-treefmt-nix",
+    "editor.formatOnSave": true
+  },
+  "[json]": {
+    "editor.defaultFormatter": "VanCoding.vscode-treefmt-nix",
+    "editor.formatOnSave": true
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "VanCoding.vscode-treefmt-nix",
+    "editor.formatOnSave": true
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "VanCoding.vscode-treefmt-nix",
+    "editor.formatOnSave": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "VanCoding.vscode-treefmt-nix",
+    "editor.formatOnSave": true
+  }
+}

@@ -1,0 +1,4 @@
+.direnv/
+.scratch/
+result
+node_modules/

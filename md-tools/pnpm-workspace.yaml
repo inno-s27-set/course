@@ -1,0 +1,8 @@
+# Workspace layout assembled by the Nix derivation in ../md-tools.nix:
+# the two sentences-per-line packages are copied in from the pinned
+# inno-s27-set/sentences-per-line flake input. Only those packages are
+# members; upstream prettier is the root devDependency above, and the
+# ESLint plugin (not a Prettier plugin) owns sentence-per-line fixes.
+packages:
+  - "sentences-per-line/packages/sentences-per-line"
+  - "sentences-per-line/packages/eslint-plugin-sentences-per-line"

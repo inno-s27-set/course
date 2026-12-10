@@ -1,0 +1,230 @@
+# Reusable treefmt/ESLint/Prettier Markdown module for inno-s27-set repos.
+#
+# This file is a flake-parts module *factory*: course's flake.nix calls
+# it with course's flake inputs (`import ./md-format-module.nix inputs`)
+# and re-exports the result as `flakeModules.default`. The closure over
+# course's inputs is what lets consumers pin everything (nixpkgs tools,
+# the sentences-per-line fork, treefmt-nix itself) from course's
+# flake.lock alone — a consumer adds one input:
+#
+#   inputs.md-format.url = "github:inno-s27-set/course";
+#   imports = [ inputs.md-format.flakeModules.default ];
+#   mdFormat = {
+#     enable = true;
+#     excludes = [ "backlog/**" "fixtures/**" ];
+#   };
+#
+# The same derivation (../md-tools/default.nix) backs course's own packages and
+# every consumer, so `nix fmt`, `nix flake check`, the devShell and
+# VS Code (via its node_modules symlink) always run identical versions.
+courseInputs:
+{ config, lib, ... }:
+let
+  # Declared `flake = false` in course's flake.nix, so the input is a
+  # plain source path; tolerate a flake output shape as well.
+  sentencesSrc =
+    if builtins.isPath courseInputs.sentences-per-line then
+      courseInputs.sentences-per-line
+    else
+      courseInputs.sentences-per-line.outPath;
+
+  # Scope shared by treefmt's global excludes and the generated ESLint
+  # config's ignores. Per-repo additions go in mdFormat.excludes.
+  defaultExcludes = [
+    ".git/**"
+    ".scratch/**"
+    "result"
+    "**/node_modules/**"
+    "**/pnpm-lock.yaml"
+    "**/package-lock.json"
+    "**/uv.lock"
+  ];
+
+  # Same extension list as treefmt-nix's prettier module, minus Markdown
+  # (handled by the ESLint pipeline formatter below).
+  prettierCodeIncludes = [
+    "*.cjs"
+    "*.css"
+    "*.html"
+    "*.js"
+    "*.json"
+    "*.json5"
+    "*.jsx"
+    "*.mjs"
+    "*.scss"
+    "*.ts"
+    "*.tsx"
+    "*.vue"
+    "*.yaml"
+    "*.yml"
+  ];
+in
+{
+  imports = [ courseInputs.treefmt-nix.flakeModule ];
+
+  options.mdFormat = {
+    enable = lib.mkEnableOption "shared Markdown formatting (ESLint sentences-per-line + Prettier via treefmt)";
+
+    excludes = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      example = [
+        "backlog/**"
+        "TODO.md"
+        "fixtures/**"
+      ];
+      description = ''
+        Extra paths excluded from formatting and linting, on top of the
+        shared defaults (.git/, .scratch/, node_modules/, lockfiles).
+        Use for CLI-managed files (e.g. Backlog.md tasks), fixtures and
+        shipped code that keeps its own style.
+      '';
+    };
+
+    extraEslintRules = lib.mkOption {
+      type = lib.types.lines;
+      default = "";
+      description = ''
+        JavaScript lines merged into a final
+        { files = ["**/*.md"]; rules = { ... } } object in the
+        generated ESLint config. Written as JavaScript lines, e.g.:
+          "markdown/no-missing-atx-heading-space": "off",
+      '';
+    };
+
+    prettierCode = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Also format non-Markdown Prettier types (JSON/YAML/JS/TS/CSS…)
+        with the same pinned Prettier, as a second treefmt formatter.
+        VS Code format-on-save goes through treefmt either way, so
+        disabling this makes the editor leave those types alone too.
+      '';
+    };
+  };
+
+  config = lib.mkIf config.mdFormat.enable {
+    perSystem =
+      { pkgs, ... }:
+      let
+        cfg = config.mdFormat;
+        allExcludes = defaultExcludes ++ cfg.excludes;
+
+        mdTools = import ../md-tools/default.nix {
+          inherit pkgs;
+          sentencesSrc = sentencesSrc;
+        };
+
+        # Per-consumer ESLint config, generated in the store. It must
+        # live outside the consumer tree (hence --config): ESLint
+        # matches its ignores against the working directory, verified
+        # against the pinned tools. The shared config it re-exports
+        # resolves its bare imports from mdTools' own node_modules.
+        genEslintConfig = pkgs.writeText "inno-md-eslint.config.mjs" ''
+          import base from "${mdTools}/config/eslint.config.mjs";
+
+          export default [
+            {
+              ignores: ${lib.toJSON allExcludes},
+            },
+            ...base,
+          ${lib.optionalString (cfg.extraEslintRules != "") ''
+              {
+                files: ["**/*.md"],
+                rules: {
+            ${cfg.extraEslintRules}
+                },
+              },
+          ''}
+          ];
+        '';
+
+        prettierConfig = "${mdTools}/config/prettier.config.mjs";
+
+        # One formatter, two modes (selected by $1), mirroring lab-vms'
+        # original pipeline exactly:
+        #   markdown: ESLint --fix, then Prettier, then ESLint check.
+        #             The first pass may exit non-zero for problems only
+        #             Prettier's rewrapping can settle, hence `|| true`
+        #             before the gated final pass. Keeping all three
+        #             steps in one formatter makes the order independent
+        #             of treefmt's formatter ordering.
+        #   prettier: pinned Prettier --write for non-Markdown types.
+        # treefmt runs commands from the project root, which is where
+        # the optional consumer .prettierignore is picked up.
+        formatter = pkgs.writeShellScriptBin "inno-md-format-treefmt" ''
+          mode=$1
+          shift
+          [ "$#" -eq 0 ] && exit 0
+
+          eslint=${mdTools}/bin/eslint
+          prettier=${mdTools}/bin/prettier
+
+          prettierIgnoreArgs=()
+          if [ -f .prettierignore ]; then
+            prettierIgnoreArgs=(--ignore-path .prettierignore)
+          fi
+
+          case "$mode" in
+            markdown)
+              "$eslint" --config ${genEslintConfig} --fix --no-error-on-unmatched-pattern "$@" || true
+              "$prettier" --write --config ${prettierConfig} "''${prettierIgnoreArgs[@]}" "$@"
+              "$eslint" --config ${genEslintConfig} --max-warnings 0 --no-error-on-unmatched-pattern "$@"
+              ;;
+            prettier)
+              "$prettier" --write --config ${prettierConfig} "''${prettierIgnoreArgs[@]}" "$@"
+              ;;
+            *)
+              echo "inno-md-format: unknown mode '$mode'" >&2
+              exit 2
+              ;;
+          esac
+        '';
+
+        # Lint-only entry point for devShells and CI jobs that gate on
+        # Markdown without rewriting it. No arguments lints "**/*.md"
+        # (ESLint's own glob, respecting the config ignores above).
+        mdLint = pkgs.writeShellScriptBin "inno-md-lint" ''
+          if [ "$#" -eq 0 ]; then
+            set -- "**/*.md"
+          fi
+          exec ${mdTools}/bin/eslint --config ${genEslintConfig} --max-warnings 0 "$@"
+        '';
+      in
+      {
+        packages = {
+          md-format = formatter;
+          md-lint = mdLint;
+        };
+
+        treefmt = {
+          projectRootFile = "flake.nix";
+
+          # No flakeCheck=false needed: the tools and generated config
+          # are store paths, so treefmt's sandbox check can run the
+          # pipeline on a copied tree. A failed check means unformatted
+          # or unlintable Markdown in the working tree copy.
+
+          settings = {
+            global.excludes = allExcludes;
+
+            formatter = {
+              markdown = {
+                command = "${formatter}/bin/inno-md-format-treefmt";
+                options = [ "markdown" ];
+                includes = [ "*.md" ];
+              };
+            }
+            // lib.optionalAttrs cfg.prettierCode {
+              prettier-code = {
+                command = "${formatter}/bin/inno-md-format-treefmt";
+                options = [ "prettier" ];
+                includes = prettierCodeIncludes;
+              };
+            };
+          };
+        };
+      };
+  };
+}

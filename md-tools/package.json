@@ -1,0 +1,15 @@
+{
+  "name": "inno-md-format-tools",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.9.0",
+  "description": "Pinned ESLint + Prettier + sentences-per-line fork for organisation Markdown formatting. Built hermetically by the course root flake (see ../flake.nix); consumers do not install this with pnpm.",
+  "devDependencies": {
+    "@eslint/markdown": "^9.0.0",
+    "@types/node": "26.6.5",
+    "eslint": "10.16.0",
+    "eslint-plugin-sentences-per-line": "workspace:*",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3"
+  }
+}

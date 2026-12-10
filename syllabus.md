@@ -1,1 +1,1 @@
-# [S27] SET syllabus
+# \[S27\] SET syllabus
