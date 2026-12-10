@@ -16,7 +16,11 @@
 #
 # The same derivation (../md-tools/default.nix) backs course's own packages and
 # every consumer, so `nix fmt`, `nix flake check`, the devShell and
-# VS Code (via its node_modules symlink) always run identical versions.
+# VS Code always run identical versions. For editor diagnostics the
+# generated config is also exposed as the `md-eslint-config` package;
+# course dogfoods it via a local package (.vscode/eslint) whose
+# symlinks the devShell creates, pointed to by eslint.nodePath /
+# eslint.options.overrideConfigFile. Consumers may do the same.
 courseInputs:
 { config, lib, ... }:
 let
@@ -196,6 +200,16 @@ in
         packages = {
           md-format = formatter;
           md-lint = mdLint;
+
+          # Generated config as a package so a devShell shellHook
+          # can symlink it into a local editor package (a stable
+          # path for VS Code's eslint.options.overrideConfigFile)
+          # instead of symlinking a whole node_modules at the
+          # consumer's repo root.
+          md-eslint-config = pkgs.runCommand "inno-md-eslint-config" { } ''
+            mkdir -p $out
+            cp ${genEslintConfig} $out/eslint.config.mjs
+          '';
         };
 
         treefmt = {

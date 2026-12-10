@@ -62,6 +62,10 @@
           "TODO.md"
           "labs/**"
           "inno-se-toolkit/**"
+          # Symlinks into the Nix store created by the devShell
+          # shellHook below; formatters must not write through them.
+          ".vscode/eslint/eslint.config.mjs"
+          ".vscode/eslint/prettier.config.mjs"
         ];
       };
 
@@ -84,10 +88,16 @@
           # treefmt wrapper (for `nix fmt` parity and the
           # vscode-treefmt-nix editor extension, which expects a
           # `treefmt` binary on PATH), the pinned tools themselves
-          # (for linting without rewriting), and a node_modules symlink
-          # so the VS Code ESLint extension finds the same pinned
-          # ESLint/plugin for diagnostics. The symlink is gitignored
-          # and only ever replaced when it is already a symlink.
+          # (for linting without rewriting), and a local editor
+          # package in .vscode/eslint whose config/node_modules
+          # symlinks the shellHook maintains, so the VS Code ESLint
+          # extension (eslint.nodePath + overrideConfigFile, see
+          # .vscode/settings.json) finds the same pinned
+          # ESLint/plugin for diagnostics. Keeping the symlinks in
+          # .vscode/eslint instead of a root node_modules leaves the
+          # root free for a real pnpm-managed node_modules. The
+          # symlinks are gitignored and only ever replaced when they
+          # are already symlinks.
           devShells.default = pkgs.mkShellNoCC {
             packages = [
               config.treefmt.build.wrapper
@@ -96,17 +106,23 @@
               pkgs.nodejs_26
             ];
             shellHook = ''
-              if [ -L node_modules ]; then
-                if [ "$(readlink node_modules)" != "${mdTools}/node_modules" ]; then
-                  rm node_modules
-                  ln -s ${mdTools}/node_modules node_modules
+              link_editor_package_entry() {
+                if [ -L "$2" ]; then
+                  if [ "$(readlink "$2")" != "$1" ]; then
+                    rm "$2"
+                    ln -s "$1" "$2"
+                  fi
+                elif [ ! -e "$2" ]; then
+                  ln -s "$1" "$2"
+                else
+                  echo "inno-md-format devShell: $2 exists and is not a symlink;" >&2
+                  echo "  leaving it alone (remove it to use the pinned Nix tools)." >&2
                 fi
-              elif [ ! -e node_modules ]; then
-                ln -s ${mdTools}/node_modules node_modules
-              else
-                echo "inno-md-format devShell: node_modules exists and is not a symlink;" >&2
-                echo "  leaving it alone (remove it to use the pinned Nix tools)." >&2
-              fi
+              }
+              mkdir -p .vscode/eslint
+              link_editor_package_entry ${config.packages.md-eslint-config}/eslint.config.mjs .vscode/eslint/eslint.config.mjs
+              link_editor_package_entry ${mdTools}/config/prettier.config.mjs .vscode/eslint/prettier.config.mjs
+              link_editor_package_entry ${mdTools}/node_modules .vscode/eslint/node_modules
             '';
           };
         };
