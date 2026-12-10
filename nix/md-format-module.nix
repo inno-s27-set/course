@@ -16,11 +16,25 @@
 #
 # The same derivation (../md-tools/default.nix) backs course's own packages and
 # every consumer, so `nix fmt`, `nix flake check`, the devShell and
-# VS Code always run identical versions. For editor diagnostics the
-# generated config is also exposed as the `md-eslint-config` package;
-# course dogfoods it via a local package (.vscode/eslint) whose
-# symlinks the devShell creates, pointed to by eslint.nodePath /
-# eslint.options.overrideConfigFile. Consumers may do the same.
+# VS Code always run identical versions.
+#
+# Editor diagnostics (the VS Code ESLint extension) need the generated
+# config and the pinned node_modules at stable paths inside the consumer
+# checkout. That wiring is identical in every consumer repo, so it lives
+# here once, as the `md-shell-hook` package (see mdShellHook below). A
+# consumer devShell only runs it from its shellHook and keeps the
+# checked-in companions (.vscode/eslint/package.json and .gitignore, the
+# eslint.nodePath / overrideConfigFile settings in .vscode/settings.json,
+# and the root eslint/prettier config shims that re-export through the
+# symlinks):
+#
+#   devShells.default = pkgs.mkShellNoCC {
+#     packages = [ config.packages.md-shell-hook ... ];
+#     shellHook = "${config.packages.md-shell-hook}/bin/inno-md-format-shell-hook";
+#   };
+#
+# The generated config also remains exposed as the `md-eslint-config`
+# package, for consumers that hand-roll their own symlink script instead.
 courseInputs:
 { config, lib, ... }:
 let
@@ -42,6 +56,10 @@ let
     "**/pnpm-lock.yaml"
     "**/package-lock.json"
     "**/uv.lock"
+    # Editor-package symlinks created by md-shell-hook (see below);
+    # formatters must not write through them into the Nix store.
+    ".vscode/eslint/eslint.config.mjs"
+    ".vscode/eslint/prettier.config.mjs"
   ];
 
   # Same extension list as treefmt-nix's prettier module, minus Markdown
@@ -195,17 +213,58 @@ in
           fi
           exec ${mdTools}/bin/eslint --config ${genEslintConfig} --max-warnings 0 "$@"
         '';
+
+        # Shared devShell hook: maintain the .vscode/eslint editor
+        # package symlinks (generated ESLint config, shared Prettier
+        # config, pinned node_modules) so the VS Code ESLint extension
+        # (eslint.nodePath + overrideConfigFile, see the consumer's
+        # .vscode/settings.json) finds the same pinned tools as
+        # `nix fmt`. Defined once here so every consumer devShell runs
+        # the identical script (previously copy-pasted per repo, with
+        # only the warning prefix differing); consumers only reference
+        # it from their shellHook, and usually also put the package on
+        # the devShell PATH to re-run it by hand. An existing symlink
+        # is repointed when stale; anything else at a target path is
+        # left alone with a warning, so a real file a consumer cares
+        # about is never clobbered. Optional $1 overrides the
+        # editor-package directory (default .vscode/eslint, relative
+        # to the working directory, i.e. the repo root in a devShell).
+        mdShellHook = pkgs.writeShellScriptBin "inno-md-format-shell-hook" ''
+          editor_dir=''${1:-.vscode/eslint}
+
+          link_editor_package_entry() {
+            if [ -L "$2" ]; then
+              if [ "$(readlink "$2")" != "$1" ]; then
+                rm "$2"
+                ln -s "$1" "$2"
+              fi
+            elif [ ! -e "$2" ]; then
+              ln -s "$1" "$2"
+            else
+              echo "inno-md-format devShell: $2 exists and is not a symlink;" >&2
+              echo "  leaving it alone (remove it to use the pinned Nix tools)." >&2
+            fi
+          }
+
+          mkdir -p "$editor_dir"
+          link_editor_package_entry ${genEslintConfig} "$editor_dir/eslint.config.mjs"
+          link_editor_package_entry ${mdTools}/config/prettier.config.mjs "$editor_dir/prettier.config.mjs"
+          link_editor_package_entry ${mdTools}/node_modules "$editor_dir/node_modules"
+        '';
       in
       {
         packages = {
           md-format = formatter;
           md-lint = mdLint;
+          md-shell-hook = mdShellHook;
 
-          # Generated config as a package so a devShell shellHook
-          # can symlink it into a local editor package (a stable
-          # path for VS Code's eslint.options.overrideConfigFile)
-          # instead of symlinking a whole node_modules at the
-          # consumer's repo root.
+          # Generated config as a package: a stable path for a
+          # hand-rolled devShell shellHook to symlink into a local
+          # editor package (see VS Code's
+          # eslint.options.overrideConfigFile), instead of symlinking
+          # a whole node_modules at the consumer's repo root. The
+          # standard wiring is md-shell-hook above, which symlinks
+          # this same generated config.
           md-eslint-config = pkgs.runCommand "inno-md-eslint-config" { } ''
             mkdir -p $out
             cp ${genEslintConfig} $out/eslint.config.mjs

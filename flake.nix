@@ -9,6 +9,8 @@
   #   inputs.md-format.url = "github:inno-s27-set/course";
   #   imports = [ inputs.md-format.flakeModules.default ];
   #   mdFormat.enable = true;
+  #   devShells.default.shellHook =
+  #     "${config.packages.md-shell-hook}/bin/inno-md-format-shell-hook";
   #
   # The course repo dogfoods the module below for its own docs.
   inputs = {
@@ -53,7 +55,9 @@
       # Dogfood: format course's own Markdown with the shared pipeline.
       # lab-vms/ and meetings/ are submodules with their own formatting.
       # TODO.md, labs/ and inno-se-toolkit/ are untracked local trees
-      # that are not part of this repo yet.
+      # that are not part of this repo yet. The .vscode/eslint symlinks
+      # the shared shellHook maintains are excluded by the module's
+      # defaults, not here.
       mdFormat = {
         enable = true;
         excludes = [
@@ -62,10 +66,6 @@
           "TODO.md"
           "labs/**"
           "inno-se-toolkit/**"
-          # Symlinks into the Nix store created by the devShell
-          # shellHook below; formatters must not write through them.
-          ".vscode/eslint/eslint.config.mjs"
-          ".vscode/eslint/prettier.config.mjs"
         ];
       };
 
@@ -90,40 +90,26 @@
           # `treefmt` binary on PATH), the pinned tools themselves
           # (for linting without rewriting), and a local editor
           # package in .vscode/eslint whose config/node_modules
-          # symlinks the shellHook maintains, so the VS Code ESLint
-          # extension (eslint.nodePath + overrideConfigFile, see
-          # .vscode/settings.json) finds the same pinned
-          # ESLint/plugin for diagnostics. Keeping the symlinks in
-          # .vscode/eslint instead of a root node_modules leaves the
-          # root free for a real pnpm-managed node_modules. The
-          # symlinks are gitignored and only ever replaced when they
-          # are already symlinks.
+          # symlinks the shared md-shell-hook maintains (defined once
+          # in nix/md-format-module.nix, identical in every consumer
+          # repo), so the VS Code ESLint extension (eslint.nodePath +
+          # overrideConfigFile, see .vscode/settings.json) finds the
+          # same pinned ESLint/plugin for diagnostics. Keeping the
+          # symlinks in .vscode/eslint instead of a root node_modules
+          # leaves the root free for a real pnpm-managed node_modules.
+          # The symlinks are gitignored and only ever replaced when
+          # they are already symlinks.
           devShells.default = pkgs.mkShellNoCC {
             packages = [
               config.treefmt.build.wrapper
               mdTools
               config.packages.md-lint
+              config.packages.md-shell-hook
               pkgs.nodejs_26
             ];
-            shellHook = ''
-              link_editor_package_entry() {
-                if [ -L "$2" ]; then
-                  if [ "$(readlink "$2")" != "$1" ]; then
-                    rm "$2"
-                    ln -s "$1" "$2"
-                  fi
-                elif [ ! -e "$2" ]; then
-                  ln -s "$1" "$2"
-                else
-                  echo "inno-md-format devShell: $2 exists and is not a symlink;" >&2
-                  echo "  leaving it alone (remove it to use the pinned Nix tools)." >&2
-                fi
-              }
-              mkdir -p .vscode/eslint
-              link_editor_package_entry ${config.packages.md-eslint-config}/eslint.config.mjs .vscode/eslint/eslint.config.mjs
-              link_editor_package_entry ${mdTools}/config/prettier.config.mjs .vscode/eslint/prettier.config.mjs
-              link_editor_package_entry ${mdTools}/node_modules .vscode/eslint/node_modules
-            '';
+            # Identical in every consumer repo; the script itself is
+            # the md-shell-hook package from the shared module.
+            shellHook = "${config.packages.md-shell-hook}/bin/inno-md-format-shell-hook";
           };
         };
     };

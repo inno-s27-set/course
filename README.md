@@ -13,4 +13,6 @@ Consumer repos import its treefmt module (`flakeModules.default`) and pin it in 
 The pipeline is ESLint sentences-per-line, then Prettier, then ESLint again.
 Run `nix fmt` in a consumer repo to format.
 Run `nix develop` first if you want VS Code diagnostics and format-on-save.
+The devShell `shellHook` is the same one-liner in every consumer repo because the script itself lives here as the shared `md-shell-hook` package (`inno-md-format-shell-hook`), referenced as `shellHook = "${config.packages.md-shell-hook}/bin/inno-md-format-shell-hook";`.
+Each consumer only checks in the small companions the hook symlinks into: `.vscode/eslint/package.json` and `.gitignore`, the `eslint.nodePath` and `eslint.options.overrideConfigFile` settings, and the root `eslint.config.mjs` and `prettier.config.mjs` shims.
 See `nix/md-format-module.nix` for the options.
