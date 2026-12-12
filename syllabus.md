@@ -1,4 +1,4 @@
-# \[S27\] SET syllabus
+# Syllabus
 
 ## Software engineering is making tradeoffs
 
