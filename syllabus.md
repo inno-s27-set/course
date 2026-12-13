@@ -14,7 +14,7 @@
 - Even the decision to decompose a problem in a particular way can bring own tradeffs (e.g., create new requirements and constraints).
 - Software engineers should be able to identify and evaluate tradeoffs of potential solutions, compare solutions based on these tradeoffs, and choose solutions that fit the project requirements and constraints.
 
-## Software engineering and quality
+## Software engineering and software system quality
 
 - Stakeholders of the project expect that the software system has a particular quality.
 - A software system can have multiple quality characteristics described by a quality model (e.g. [ISO/IEC 25010](https://iso25000.com/en/iso-25000-standards/iso-25010)).
