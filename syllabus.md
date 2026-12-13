@@ -9,7 +9,7 @@
 - They check that requirements and constraints are formulated correctly (verification) and represent what stakeholders want (validation).
 - Based on prioritized requirements and constraints, they formulate problems, decompose problems into sub-problems, and solve them.
 - Every solution requires making decisions and following them later.
-- All decisions (and hence solutions) in software engineering have tradeoffs.
-- Even the decision to decompose a problem in a particular way can bring own tradeffs (e.g., new requirements and constraints).
-- Software engineers should be able to identify and evaluate tradeoffs of available solutions, compare solutions based on these tradeoffs, and choose solutions that fit the project requirements and constraints.
+- Most of the decisions (and hence solutions) in software engineering have tradeoffs.
+- Even the decision to decompose a problem in a particular way can bring own tradeffs (e.g., create new requirements and constraints).
+- Software engineers should be able to identify and evaluate tradeoffs of potential solutions, compare solutions based on these tradeoffs, and choose solutions that fit the project requirements and constraints.
 
