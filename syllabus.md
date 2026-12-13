@@ -13,3 +13,14 @@
 - Even the decision to decompose a problem in a particular way can bring own tradeffs (e.g., create new requirements and constraints).
 - Software engineers should be able to identify and evaluate tradeoffs of potential solutions, compare solutions based on these tradeoffs, and choose solutions that fit the project requirements and constraints.
 
+## Software engineering and quality
+
+- Stakeholders of the project expect that the software system has a particular quality.
+- A software system can have multiple quality characteristics described by a quality model (e.g. [ISO/IEC 25010](https://iso25000.com/en/iso-25000-standards/iso-25010)).
+- Stakeholders' expectations should be mapped onto an existing quality model and be recorded as quality requirements.
+- Software engineers should agree with stakeholders that they will target these requirements when designing the system so that stakeholders don't expect something extra by the end of the project.
+- Quality requirements should be written in the form of unambiguous testable (pass/fail) scenarios that specify how the system responds to an interaction.
+- Example of a scenario about the system's time behavior: 100000 users try to log in each second over a window of 1 hour when the system is operating normally, and at least 99% of login attempts of registered users succeed in under 0.5 seconds and other attempts are handled in under 1 second.
+- Software engineers can demonstrate quality of the system to stakeholders by running tests that implement these scenarios.
+
+
