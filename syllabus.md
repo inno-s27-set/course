@@ -101,3 +101,16 @@ Therefore:
   - Align other assets with sources of truth
   - Communicate the truth to colleagues (humans and agents)
 
+## The Software Engineering Toolkit (SET) course
+
+- Developing a software system requires making decisions.
+- Understanding the requirements, constraints, design, and implementation enables you to see tradeoffs of decisions.
+- In the SET course, we'll use an existing software system to help you understand:
+  - How this system works
+  - Which decisions had to be made when building such a system, with their tradeoffs
+  - How to operate and use this system
+  - How to make it available to others
+  - How to modify this system with a colleague
+  - How to measure the quality of the system
+  - How the configuration is managed for this system
+
