@@ -44,3 +44,37 @@ On the one hand:
 On the other hand:
 
 - The more engineers outsource system understanding to agents, the worse they can independently of agents control how the system evolves, what final quality it has, and how the code aligns with the desired design.
+
+## Configuration management
+
+_Configuration management_ ensures that project assets (software system, docs, etc.) always remain in the desired state even when they change (see [What is configuration management](https://www.ibm.com/think/topics/configuration-management)).
+
+- The better software engineers understand what should be controlled in the project, the more suitable project configuration they can design.
+- For example, if functional correctness is important, engineers will think of how to document all functional requirements, which identifiers they should have, how to store these documents, how to make them accessible to others, who can access them, how to mark outdated requirements, etc.
+- The better engineers understand what the desired state of assets is according to the configuration, the more effectively and efficiently they can bring assets to that state.
+
+## Sources of knowledge and configuration management
+
+- Software engineers have several sources of knowledge about the system and the project:
+  - Stored in humans:
+    - Own knowledge
+    - Colleagues' knowledge
+  - Stored in files and databases:
+    - Code, specifications, docs
+  - Stored in the agent:
+    - Knowledge of the model used in the agent
+  - Obtained from the system:
+    - Inspection results
+    - Demonstration results
+    - Static analysis results
+    - Test results
+    - Logs, metrics, traces
+- Ideal configuration management would ensure that:
+  - All project assets are aligned with project goals and don't contradict each other
+  - All project decisions are documented
+  - Specifications are up to date
+  - The code conforms to specifications
+  - The docs explain what the actual code does
+  - It's possible to understand why each line of code exists by tracing to other project assets.
+- Ideal configuration management would ensure that humans and agents can trust any project asset they see.
+
