@@ -26,7 +26,7 @@
 
 ## Software quality, responsibility, and processes
 
-- Software engineers are responsible for the quality of the software system they build and deliver.
+- Software engineers are responsible for the quality of the software system they build and deliver to users.
 - If they want to meet stakeholders' expectations, they should design the software system to satisfy the quality requirements.
 - They should ensure that the actual software system satisfies the quality requirements, not only that the design allows to satisfy these requirements.
 - Engineers should make the process of building the system enable them to reach the desired quality.
