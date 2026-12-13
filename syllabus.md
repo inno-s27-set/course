@@ -53,7 +53,11 @@ _Configuration management_ ensures that project assets (software system, docs, e
 - For example, if functional correctness is important, engineers will think of how to document all functional requirements, which identifiers they should have, how to store these documents, how to make them accessible to others, who can access them, how to mark outdated requirements, etc.
 - The better engineers understand what the desired state of assets is according to the configuration, the more effectively and efficiently they can bring assets to that state.
 
-## Sources of knowledge and configuration management
+## Decisions, knowledge, and configuration management
+
+To make right decisions, software engineers need true knowledge (up-to-date understanding) of the system.
+
+On the one hand:
 
 - Software engineers have several sources of knowledge about the system and the project:
   - Stored in humans:
@@ -63,18 +67,37 @@ _Configuration management_ ensures that project assets (software system, docs, e
     - Code, specifications, docs
   - Stored in the agent:
     - Knowledge of the model used in the agent
-  - Obtained from the system:
+  - Obtained from the interaction with the system:
     - Inspection results
     - Demonstration results
     - Static analysis results
     - Test results
     - Logs, metrics, traces
+- A source of truth is a reliable source of knowledge that everyone on the project can trust.
 - Ideal configuration management would ensure that:
-  - All project assets are aligned with project goals and don't contradict each other
+  - All project assets are collectively a source of truth
+  - All assets are aligned with project goals and don't contradict each other
   - All project decisions are documented
   - Specifications are up to date
   - The code conforms to specifications
   - The docs explain what the actual code does
-  - It's possible to understand why each line of code exists by tracing to other project assets.
+  - It's possible to understand why each line of code exists by tracing it to other project assets.
 - Ideal configuration management would ensure that humans and agents can trust any project asset they see.
+
+On the other hand:
+
+- In real projects, usually:
+  - Assets aren't a complete source of truth.
+  - The code is buggy and deviates from the specification.
+  - Docs are incomplete and partially outdated.
+  - Human colleagues forget details and hallucinate things, especially when they outsource their work to agents.
+  - Agents mix assumptions and knowledge from the training data with the current project context and make wrong decisions.
+
+Therefore:
+
+- To keep making right decisions, software engineers should manage the project configuration:
+  - Identify and maintain sources of truth
+  - Keep own understanding of truth up-to-date
+  - Align other assets with sources of truth
+  - Communicate the truth to colleagues (humans and agents)
 
