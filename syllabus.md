@@ -33,4 +33,14 @@
 - When there is pressure from the management to use a process that may jeopardize reaching the desired quality (e.g. agentic coding), engineers should evaluate the tradeoffs of the process, communicate them to the management, and negotiate risks.
 - The proposed process can be applied whenever the risk of not achieving the desired quality is acceptable.
 
+## Quality, system understanding, and agentic development
 
+On the one hand:
+
+- The better software engineers understand the system they build and the better they communicate with colleagues (humans and agents), the better they can steer the system development towards desired quality.
+- The better engineers understand the system code and the desired system design, the better they can assess whether the code aligns with the desired design.
+- The better engineers understand the process of building the software system, the better process improvements they can suggest.
+
+On the other hand:
+
+- The more engineers outsource system understanding to agents, the worse they can independently of agents control how the system evolves, what final quality it has, and how the code aligns with the desired design.
