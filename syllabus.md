@@ -8,6 +8,7 @@
 - Software engineers first learn about project goals, requirements (what can be negotiated), and constraints (what can't be negotiated).
 - They check that requirements and constraints are formulated correctly (verification) and represent what stakeholders want (validation).
 - Based on prioritized requirements and constraints, they formulate problems, decompose problems into sub-problems, and solve them.
+- Not all problems are solvable under given requirements and constraints.
 - Every solution requires making decisions and following them later.
 - Most of the decisions (and hence solutions) in software engineering have tradeoffs.
 - Even the decision to decompose a problem in a particular way can bring own tradeffs (e.g., create new requirements and constraints).
