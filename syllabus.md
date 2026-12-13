@@ -24,4 +24,13 @@
 - Example of a scenario about the system's time behavior: 100000 users (90% registered, 10% not registered) try to log in every second over a window of 1 hour when the system is operating normally, and at least 99% of login attempts of registered users succeed in under 0.5 seconds and other attempts are handled in under 1 second and 100% of attempts of not registered users fail.
 - Software engineers can demonstrate quality of the system to stakeholders by running tests that implement these scenarios.
 
+## Software quality, responsibility, and processes
+
+- Software engineers are responsible for the quality of the software system they build and deliver.
+- If they want to meet stakeholders' expectations, they should design the software system to satisfy the quality requirements.
+- They should ensure that the actual software system satisfies the quality requirements, not only that the design allows to satisfy these requirements.
+- Engineers should make the process of building the system enable them to reach the desired quality.
+- When there is pressure from the management to use a process that may jeopardize reaching the desired quality (e.g. agentic coding), engineers should evaluate the tradeoffs of the process, communicate them to the management, and negotiate risks.
+- The proposed process can be applied whenever the risk of not achieving the desired quality is acceptable.
+
 
