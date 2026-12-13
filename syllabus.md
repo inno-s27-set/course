@@ -31,7 +31,7 @@
 - They should ensure that the actual software system satisfies the quality requirements, not only that the design allows to satisfy these requirements.
 - Engineers should make the process of building the system enable them to reach the desired quality.
 - When there is pressure from the management to use a process that may jeopardize reaching the desired quality (e.g. agentic coding), engineers should evaluate the tradeoffs of the process, communicate them to the management, and negotiate risks.
-- The proposed process can be applied whenever the risk of not achieving the desired quality is acceptable.
+- Software engineers can apply the proposed process whenever the risk of not achieving the desired quality is acceptable.
 
 ## Quality, system understanding, and agentic development
 
