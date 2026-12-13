@@ -21,7 +21,7 @@
 - Stakeholders' expectations should be mapped onto an existing quality model and be recorded as quality requirements.
 - Software engineers should agree with stakeholders that they will target these requirements when designing the system so that stakeholders don't expect something extra by the end of the project.
 - Quality requirements should be written in the form of unambiguous testable (pass/fail) scenarios that specify how the system responds to an interaction.
-- Example of a scenario about the system's time behavior: 100000 users try to log in each second over a window of 1 hour when the system is operating normally, and at least 99% of login attempts of registered users succeed in under 0.5 seconds and other attempts are handled in under 1 second.
+- Example of a scenario about the system's time behavior: 100000 users (90% registered, 10% not registered) try to log in every second over a window of 1 hour when the system is operating normally, and at least 99% of login attempts of registered users succeed in under 0.5 seconds and other attempts are handled in under 1 second and 100% of attempts of not registered users fail.
 - Software engineers can demonstrate quality of the system to stakeholders by running tests that implement these scenarios.
 
 
