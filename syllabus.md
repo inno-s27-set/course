@@ -201,6 +201,7 @@ Assumptions:
 - Students use Ubuntu when they need to use Linux on their laptops
 - Students use macOS if they have it
 - Students use bash or zsh
+- Codebase follows the clean architecture
 
 Skills:
 
@@ -270,6 +271,7 @@ Skills:
 - Package managers
   - Can install Python dependencies using uv
   - Can install NodeJS dependencies using pnpm
+  - Can install/remove/upgrade packages using Nix
 - GitHub Actions
   - Can enable GH Actions in the repository
   - Can manually dispatch and set inputs
@@ -315,3 +317,10 @@ Skills:
   - Understands the purpose of load tests
   - Can discover tests of a given type in the project
   - Can trace a test to a requirement
+- Codebase
+  - Can find the code having the given responsibilities: 
+    - repository
+    - handlers
+    - services
+    - domain logic
+
