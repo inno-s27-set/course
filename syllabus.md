@@ -114,3 +114,82 @@ Therefore:
   - How to measure the quality of the system
   - How the configuration is managed for this system
 
+## Decisions
+
+- P - Problem, formulated as a question
+- S - Solution
+  - CS - Chosen solution
+  - AS - Alternative solution
+- W - win
+- L - lose
+
+Tradeoff is when you win on something and lose on something else
+
+### App delivery
+
+- P: How to let university students and instructors use the system?
+  - CS: Deploy the app on a VM in the university network
+    - W1: Anyone on the university network can access it
+    - L1: Students and instructors outside of the university won't be able to access it without a university VPN
+  - AS1: Deploy the app on a public VM with a public IP address
+    - W1: Anyone on the Internet can access it, including students and staff outside the university
+    - W2: You can have continuous deployment or delivery from a CI like GitHub Actions
+    - L1: Anyone on the Internet can attack the system and try to cause DOS
+  - AS2: Deploy the app on your laptop and use the university VM only to expose the app to users
+    - W1: App performance may increase if your computer is more powerful than the VM (4GB, 2CPU)
+    - L1: The availability may decrease because you turn off your computer sometimes
+    - L2: Someone with access to your computer can steal sensitive data from the app
+    - L3: We may not be able to check the setup on your laptop during the labs
+
+Why CS:
+
+- During the labs, we target only students and instructors inside the university
+- We want to avoid AS1-L1.
+- AS2-L3 won't let us check your work
+
+### Development
+
+P: Where to develop the system (change code, test changes, run and inspect the development version)?
+  - CS: On your laptop
+    - W1: Can run the development version without affecting the production version
+    - W2: Can use a more powerful machine (laptop) for testing
+    - L1: Need to set up development environment on the laptop (Linux, development tooling)
+  - AS1: On the VM
+    - W1: Can use the modified code to immediately deploy a new app version or restore a previous version
+    - W2: Don't need to set up development environment on the laptop
+    - L1: May not be able to run a development version in parallel with the production version without degrading the performance of the production version because the VM has limited RAM and CPU
+    - L2: Can't retrieve the latest changes from the VM if it gets inaccessible
+
+Why CS: 
+
+- AS1-L1 doesn't let us choose AS1 because we want the production version be highly available and performant.
+
+## OS for the app development
+
+- P: Which OS should the course recommend for the app development?
+  - CS: Linux (in dual boot) or MacOS
+    - W1: Course materials use shell commands and tools that work in these OS
+    - W2: The production environment will mostly be reproducible locally
+    - W3: Problems in the production environment will mostly be reproducible locally
+    - L1: Most students use Windows so they'll have to install Linux
+  - AS1: Windows
+    - W1: Most students already use Windows so they won't need to install anything
+    - L1: The course materials will have to be adapted for Windows, Powershell, etc.
+  - AS2: Linux in WSL
+    - W1: Windows users can continue using Windows and switch to Linux just for this course
+    - L1: Linux in WSL is slower than native Linux
+    - L2: Students get confused when they need to work with two file systems simultaneously, e.g. when creating and accessing SSH keys
+
+Why CS:
+  - AS1-L1 is too tedious and makes materials less maintainable
+  - AS2-L2 consumes too much of student's time
+
+## The app
+
+- P: Which system to use in the course?
+  - CS: Debugging Gym
+    - W1: The app idea is well-meaning - help students improve their debugging skills
+    - W2: The system has a design that motivates using tools that we want to teach
+    - L1: The system requirements and design are quite complicated
+  - AS1: ??
+
