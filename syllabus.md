@@ -218,18 +218,25 @@ Skills:
   - Understands what parent directory is
   - Understands where the file name is
   - Can use basic commands (ls, cd, mkdir, cat) to navigate and modify the filesystem
+- Search
+  - Can search files using rg
+  - Can use regex to search files by name
+  - Can search text in VS Code using regex
 - Terminal
   - Understands what a terminal is
   - Can open a terminal
   - Can run shell commands in a terminal
-- IDE
-  - Can install VS Code
-  - Can edit files in VS Code
-  - Can change VS Code settings
-  - Can install VS Code extensions
+- VS Code
+  - Can install
+  - Can edit files
+  - Can change settings
+  - Understands what extensions are
+  - Can install/uninstall/update extensions
+  - Understands the purpose of each extension
 - Debugging in VS Code
   - Can set breakpoints
   - Can run the Python debugger
+  - Can inspect the state at breakpoints
 - Git
   - Can clone repositories to the local machine
   - Can make a new branch
@@ -262,9 +269,36 @@ Skills:
 - GitHub Actions
   - Can enable GH Actions in the repository
   - Can manually dispatch and set inputs
+- Networking
+  - Understands the difference between the local laptop and the VM
+  - Can split a URL into main parts - the protocol name, the domain name or IP address, the path
+  - Can ping localhost on the VM and on the laptop
+  - Can run given curl commands
 - Docker
   - Understands conceptually what a container is
-  - Can list running containers
+  - Understands what a volume is
   - Can run and stop containers
+  - Can list running containers
   - Can remove all containers, images, and volumes
+  - Can find files used by Docker
+  - Understands how URLs in a Docker network are composed
+  - Can name services used in the project
+- Database
+  - Can log in to pgAdmin
+  - Can run predefined SQL queries
+  - Can visualize the schema
+- Environments
+  - Understands the difference between the development, test, production environments
+  - Understands how environments map to their laptop, CI, VM
+- Browser dev tools
+  - Can inspect an http request
+  - Can search for an html element
+  - Can search inside CSS files
+  - Can run JS scripts in the console
+- Observability
+  - Can log in to OpenObserve
+  - Can create a dashboard using a provided config
+  - Can trigger events in the system that display in the dashboard
+  - Can view logs from a particular service
+  - Can run queries on logs
 
