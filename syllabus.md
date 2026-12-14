@@ -164,7 +164,7 @@ Why CS:
 
 - AS1-L1 doesn't let us choose AS1 because we want the production version be highly available and performant.
 
-## OS for the app development
+### OS for the app development
 
 - P: Which OS should the course recommend for the app development?
   - CS: Linux (in dual boot) or MacOS
@@ -184,7 +184,7 @@ Why CS:
   - AS1-L1 is too tedious and makes materials less maintainable
   - AS2-L2 consumes too much of student's time
 
-## The app
+### The app
 
 - P: Which system to use in the course?
   - CS: Debugging Gym
