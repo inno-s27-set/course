@@ -10,7 +10,7 @@
 - Based on prioritized requirements and constraints, they formulate problems, decompose problems into sub-problems, and solve them.
 - Not all problems are solvable under given requirements and constraints.
 - Every solution requires making decisions and following them later.
-- Most of the decisions (and hence solutions) in software engineering have tradeoffs.
+- Most of the decisions (and hence solutions) in software engineering have tradeoffs (when you win on something and lose on something else).
 - Even the decision to decompose a problem in a particular way can bring own tradeffs (e.g., create new requirements and constraints).
 - Software engineers should be able to identify and evaluate tradeoffs of potential solutions, compare solutions based on these tradeoffs, and choose solutions that fit the project requirements and constraints.
 
