@@ -161,7 +161,7 @@ P: Where to develop the system (change code, test changes, run and inspect the d
     - L1: May not be able to run a development version in parallel with the production version without degrading the performance of the production version because the VM has limited RAM and CPU
     - L2: Can't retrieve the latest changes from the VM if it gets inaccessible
 
-Why CS: 
+Why CS:
 
 - AS1-L1 doesn't let us choose AS1 because we want the production version be highly available and performant.
 
@@ -182,8 +182,9 @@ Why CS:
     - L2: Students get confused when they need to work with two file systems simultaneously, e.g. when creating and accessing SSH keys
 
 Why CS:
-  - AS1-L1 is too tedious and makes materials less maintainable
-  - AS2-L2 consumes too much of student's time
+
+- AS1-L1 is too tedious and makes materials less maintainable
+- AS2-L2 consumes too much of student's time
 
 ### The app
 
