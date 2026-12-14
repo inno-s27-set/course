@@ -112,7 +112,7 @@ Therefore:
   - How to make it available to others
   - How to modify this system with a colleague
   - How to measure the quality of the system
-  - How the configuration is managed for this system
+  - How to manage the configuration of this system
 
 ## Decisions
 
