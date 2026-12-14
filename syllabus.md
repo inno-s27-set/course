@@ -248,7 +248,11 @@ Skills:
 - GitHub
   - Can fork repositories
   - Can add collaborators
+  - Can configure issue templates
+  - Can create issues from templates
+  - Can configure PR template
   - Can make PRs
+  - Can approve PRs
 - VM
   - Can connect by SSH
   - Can run a command by SSH
@@ -284,6 +288,7 @@ Skills:
   - Understands how URLs in a Docker network are composed
   - Can name services used in the project
 - Database
+  - Understands that Postgres has a client-server architecture
   - Can log in to pgAdmin
   - Can run predefined SQL queries
   - Can visualize the schema
@@ -301,4 +306,12 @@ Skills:
   - Can trigger events in the system that display in the dashboard
   - Can view logs from a particular service
   - Can run queries on logs
-
+- Testing
+  - Understands the purpose of testing
+  - Understands the limitations of testing
+  - Understands alternatives to testing
+  - Understands the purpose of unit tests
+  - Understands the purpose of API tests
+  - Understands the purpose of load tests
+  - Can discover tests of a given type in the project
+  - Can trace a test to a requirement
