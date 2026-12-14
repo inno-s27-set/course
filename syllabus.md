@@ -193,3 +193,77 @@ Why CS:
     - L1: The system requirements and design are quite complicated
   - AS1: ??
 
+## Skills
+
+Assumptions:
+
+- Students use Ubuntu when they need to use Linux on their laptops
+- Students use macOS if they have it
+- Students use bash or zsh
+
+Skills:
+
+- Interfaces
+  - Understands the difference between GUI (Graphical UI) and TUI (Text-based UI)
+  - Can tell whether a program is GUI or TUI for each program mentioned in the course
+- Shell
+  - Understands what a command is
+  - Understands what are command arguments
+  - Understands what environment variables are
+  - Understands how they affect commands
+  - Understands how to check the current shell
+- Filesystem
+  - Understands the structure of filesystem paths
+  - Understands what parent directory is
+  - Understands where the file name is
+  - Can use basic commands (ls, cd, mkdir, cat) to navigate and modify the filesystem
+- Terminal
+  - Understands what a terminal is
+  - Can open a terminal
+  - Can run shell commands in a terminal
+- IDE
+  - Can install VS Code
+  - Can edit files in VS Code
+  - Can change VS Code settings
+  - Can install VS Code extensions
+- Debugging in VS Code
+  - Can set breakpoints
+  - Can run the Python debugger
+- Git
+  - Can clone repositories to the local machine
+  - Can make a new branch
+  - Can rename a branch
+  - Can commit changes locally
+  - Can push changes
+  - Can rebase
+  - Can merge
+- GitHub
+  - Can fork repositories
+  - Can add collaborators
+  - Can make PRs
+- VM
+  - Can connect by SSH
+  - Can run a command by SSH
+  - Can discover the VM's IP address
+- OS installation
+  - Can install Linux using WSL
+  - Can install Linux in dual boot
+- Linux administration basics
+  - Can create a user
+  - Can disable login by password
+  - Can set up login by SSH
+  - Can update the system
+  - Can install packages
+  - Can remove packages
+- Package managers
+  - Can install Python dependencies using uv
+  - Can install NodeJS dependencies using pnpm
+- GitHub Actions
+  - Can enable GH Actions in the repository
+  - Can manually dispatch and set inputs
+- Docker
+  - Understands conceptually what a container is
+  - Can list running containers
+  - Can run and stop containers
+  - Can remove all containers, images, and volumes
+
