@@ -113,6 +113,7 @@ Therefore:
   - How to modify this system with a colleague
   - How to measure the quality of the system
   - How to manage the configuration of this system
+  - Which tools can help with all of the above
 
 ## Decisions
 
