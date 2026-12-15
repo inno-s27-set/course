@@ -1,0 +1,73 @@
+# Testing and analysis
+
+## Practical outcomes
+
+Students explain the purpose and limits of each check (Understand), locate and run provided checks (Apply), and interpret failures and gaps in evidence (Analyze).
+Course staff supply the tests and tool configurations.
+Distribute the checks across relevant labs.
+
+| Check | Proposed practice in Debugging Gym | Limit to identify |
+| --- | --- | --- |
+| Unit | Run a counting rule on supplied in-memory records. | The database query may return different records. |
+| Integration | Run the repository against a seeded database. | The service may request the wrong exercise. |
+| API | Request the count for one exercise and compare the response with the fixture. | The page may render another field. |
+| End-to-end | Submit twice and inspect the teacher's count through the browser. | Other workflows remain untested. |
+| Regression | Run a supplied duplicate-submission case before and after the patch. | A different counting defect can still pass. |
+| Load | Run the [status check](quality.md) under the specified workload. | Higher loads remain untested. |
+| Smoke | Check that the deployed version starts and serves a known page. | The submission workflow may still fail. |
+
+Teach these as overlapping descriptions.
+One API test can exercise real component integration and guard against a regression.
+Illustrate stress and cross-browser testing in lecture only.
+
+## Static and dynamic analysis
+
+Static analysis examines an artifact without executing the program under examination.
+Dynamic analysis observes executions, for example by tracing a request or measuring test coverage.
+Use the same small change to practice the following checks.
+
+- Run a formatter in check mode and inspect its proposed layout changes.
+  Formatting enforces presentation conventions.
+- Run a linter and explain an unused variable warning.
+  A warning may suggest a missing operation or harmless leftover code.
+- Run a static type checker and trace a possible missing value to a function expecting an integer.
+  A well-typed integer can still be the wrong count.
+- Run the supplied regression test and inspect the actual value at a breakpoint.
+
+For a practical check, ask students to locate and run a named check from the repository and show the result.
+For the written quiz, supply a changed diagnostic and ask which claim it supports and which behavior remains unchecked.
+A green CI run alone cannot establish individual tool use.
+
+## Coverage demonstration
+
+Assume only the creator may view a private exercise.
+The following illustrative implementation has a defect.
+
+```python
+def can_view(is_public, is_owner):
+    allowed = False
+    if is_public:
+        allowed = True
+    return allowed
+```
+
+A passing test for a public exercise executes every executable line in the function.
+The false branch remains unvisited.
+A supplied test for a private exercise viewed by a non-owner takes that branch and passes.
+Both outcomes of the conditional have now been exercised.
+A third supplied test for the owner of a private exercise exposes the defect.
+
+Show the three runs in sequence.
+Ask which requirement remains unchecked after the second run and why the coverage report cannot answer it.
+Distinguish the fraction of executable lines visited from the fraction of possible branch outcomes taken.
+Some tools display a combined percentage, so show the individual counts.
+See the [coverage.py branch measurement guide](https://coverage.readthedocs.io/en/latest/branch.html).
+
+## Formal verification in lecture
+
+Compare observing specific executions with proving a stated property under explicit assumptions.
+For example, a proof that non-owners cannot view private exercises still permits an implementation that denies access to everyone.
+The owner access rule needs a separate property.
+A proof is only as useful as the properties and assumptions chosen.
+Use the [Dafny guide](https://dafny.org/dafny/OnlineTutorial/guide) as instructor background.
+No proof writing or verifier setup is proposed.

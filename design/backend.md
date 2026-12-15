@@ -1,0 +1,33 @@
+# Debugging the FastAPI backend
+
+Distinguish debugging an exercise program inside Debugging Gym from debugging the application that serves requests.
+The latter lets students connect a browser observation to Python code and database state.
+
+## Proposed local workflow
+
+Provide a VS Code launch configuration that starts the development FastAPI service through Uvicorn on the laptop with one worker and automatic reload disabled.
+Keep dependencies such as PostgreSQL running through Compose.
+Ensure the normal backend container is stopped, the local process can reach the development database and the browser targets the debug instance.
+Pilot this arrangement once the application layout is known.
+
+1. Reproduce an incorrect count and identify the exercise ID in the browser request.
+2. Set a breakpoint in the corresponding handler and repeat the request.
+   Observe the pending request while execution is paused.
+3. Inspect the ID, step into the counting service and compare the returned rows with the computed result.
+   Ask which observation explains the excess count.
+4. Resume execution and compare the response with the value inspected in the debugger.
+5. Locate the corresponding log entry and repeat the investigation on staging using logs in OpenObserve.
+   Provide a request identifier in the application logs and response for this exercise if feasible.
+
+A breakpoint can delay other requests and cause timeouts.
+Use a private development instance for stepping.
+Keep attaching to an existing process and container debugging outside the proposed minimum.
+
+## Candidate checks
+
+- Apply — In a live lab check, pause a second request and show the relevant parameter and caller.
+- Analyze — Given a stack trace and a matching log record, identify the failing operation and choose the next observation that would distinguish two explanations.
+- Optional demonstration — In a loop processing submissions, pause only when the current record has the target ID.
+  Use an ordinary breakpoint when replaying a single request is sufficient.
+
+Instructor references include [FastAPI debugging](https://fastapi.tiangolo.com/tutorial/debugging/) and [VS Code Python debugging](https://code.visualstudio.com/docs/python/debugging).
