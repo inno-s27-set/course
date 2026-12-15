@@ -287,7 +287,7 @@ Skills:
   - Can run and stop containers
   - Can list running containers
   - Can remove all containers, images, and volumes
-  - Can find files used by Docker
+  - Can find files used by Docker (docker-compose.yml)
   - Understands how URLs in a Docker network are composed
   - Can name services used in the project
 - Database
@@ -302,6 +302,7 @@ Skills:
   - Can inspect an http request
   - Can search for an html element
   - Can search inside CSS files
+  - Can inspect cookies
   - Can run JS scripts in the console
 - Observability
   - Can log in to OpenObserve
@@ -309,7 +310,8 @@ Skills:
   - Can trigger events in the system that display in the dashboard
   - Can view logs from a particular service
   - Can run queries on logs
-- Testing
+  - Set up alerts
+- Testing 
   - Understands the purpose of testing
   - Understands the limitations of testing
   - Understands alternatives to testing
@@ -318,10 +320,12 @@ Skills:
   - Understands the purpose of load tests
   - Can discover tests of a given type in the project
   - Can trace a test to a requirement
+  - Can use unkernel to log in to a site using different browsers
 - Codebase
   - Can find the code having the given responsibilities: 
     - repository
     - handlers
     - services
     - domain logic
-
+- Data flow
+  - Can trace a request from frontend through the system
