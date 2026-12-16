@@ -331,13 +331,13 @@ Accept other checks if the student explains which observation would distinguish 
 
 ## Project workshop and defense schedule
 
-Lab 9 closes at the start of session 10, before students begin the workshop.
+For Friday and Saturday groups, [lab 9 is due](assessment.md#submission-schedule) at 23:59 on the Thursday before session 10, subject to outage extensions.
 This follows the sequence in the [Toolkit hackathon](../external/inno-se-toolkit/se-toolkit-hackathon/README.md) and its [two-session plan](../external/inno-se-toolkit/meetings/week-8/meeting-3/report.md#L523).
 Keep the existing nine graded labs and nine quizzes.
 
 | When | Student activity |
 | --- | --- |
-| Start of session 10 | Submit lab 9 and take the last conceptual quiz (15 minutes). |
+| Start of session 10 | Take the last conceptual quiz (15 minutes). |
 | Next 15 minutes | Sketch a symptom, the boundary involved and one comparison case. |
 | Next 130 minutes | Implement and test the defect while the TA circulates for individual feedback. |
 | Last 20 minutes | Rehearse the demonstration and check whether the evidence distinguishes two plausible causes. |
@@ -346,6 +346,11 @@ Keep the existing nine graded labs and nine quizzes.
 
 At three minutes per student, initial consultations take 75 of the 130 minutes.
 Each student must consult the TA about their idea, normally during the workshop.
+Check the roster before the workshop and include any [outstanding practical checks](assessment.md#missed-practical-checks) in the same visit.
+Students use their running final project for these demonstrations and can leave previous labs closed.
+Allow extra time beyond the three minutes for each student who needs a demonstration.
+The remaining 55 TA minutes cover these checks, moving between students and further help.
+Pilot the time per demonstration and the number of outstanding checks per group.
 Students can start implementing immediately and continue while waiting for their turn.
 The TA flags risks and gives advice.
 Students decide how to respond and remain responsible for meeting the assessment criteria.
@@ -368,6 +373,7 @@ Send a short proposal as soon as you know you will miss the workshop, or promptl
 Continue implementing while the TA reviews your proposal.
 The TA replies with feedback on feasibility and the planned evidence.
 The exchange completes the consultation without a separate approval step.
+Any outstanding lab demonstrations still require [practical reassessment](assessment.md#missed-practical-checks) if missed in week 10.
 Allow time for that exchange before the recording deadline, 48 hours before your group's defense session.
 
 ## Feasibility and open decisions

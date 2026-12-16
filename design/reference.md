@@ -67,7 +67,8 @@ The examples require the local external checkout.
 ### Check your understanding
 
 After a checkpoint, include the exact [formative spot-check questions](assessment.md#placement-in-lab-tasks) for that milestone.
-Use the same checkpoint heading in the instructor guide for expected responses and TA hints.
+Label each checkpoint [Practice or Eligible for a practical check](assessment.md#eligible-practical-checkpoints).
+Use the same checkpoint heading and label in the instructor guide for expected responses and TA hints.
 Keep investigation hints available to students separately.
 
 ### Example from week 7

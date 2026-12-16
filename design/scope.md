@@ -19,6 +19,7 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
   In week 4, time the first [OpenObserve lookup](observability.md#introducing-openobserve) alongside the network checks.
+  See the [week 7 pilot](week7.md) for the timed steps and assessment coverage.
   Week 7 keeps the history join as [optional practice](weeks.md#optional-history-join).
   Required work no longer demonstrates that a student can repair a join.
   In week 9, the load report is the first candidate to defer if telemetry setup runs long.
@@ -27,7 +28,10 @@ They establish neither the 2027 requirements nor how often students struggled wi
   A successful workflow verifies the runner’s environment.
   A checker can verify deployed behavior and configuration, while a quiz can probe reasoning about a changed case.
   Neither establishes who operated a debugger.
-  Students scroll to a completed checkpoint in this or an earlier lab and the TA chooses one of the [questions printed there](assessment.md#placement-in-lab-tasks).
+  At course start, the SET site publishes each student’s two [randomly assigned labs](assessment.md#frequency), balanced within each group and period.
+  Students [request a TA check](assessment.md#requesting-a-practical-check) at an eligible checkpoint.
+  Within each period, TAs serve scheduled and overdue requests before early requests.
+  Students continue working while queued and the TA chooses a published question during the visit.
   Plan one [formative check](assessment.md#frequency) per student in weeks 2–5 and another in weeks 6–9.
   TAs track both checks and any follow-up in the [web interface roster](assessment.md#spot-check-roster), separate from grades.
 
@@ -66,19 +70,22 @@ Students can consult the wiki and discuss lab work in pairs.
 In later labs, give fewer diagnostic hints for familiar operations while keeping routine setup explicit.
 Students can use [step-specific troubleshooting, optional hints and the complete repair sequence](reference.md#help-at-the-point-of-failure) during the lab without penalty.
 For individual checks, vary the case so students choose the operation and target and may look up syntax.
-Labs 1–9 each close one week later at the start of the next session.
+For Friday and Saturday groups, [labs 1–9 are due](assessment.md#submission-schedule) the following Thursday at 23:59.
 Each student completes a [required report](assessment.md#required-lab-reports) in their fork for each of these labs.
 The final quiz opens the [project workshop](final.md#project-workshop-and-defense-schedule) in session 10.
 The course ends with the individual defense in session 11.
 Include reporting in the existing activity estimates and pilot five minutes per lab.
 [Lab 1 contributes 2% of the course grade and labs 2–9 contribute 3.5% each](assessment.md#lab-weights).
-Passing the lab component requires 80% of the weighted total (24/30).
+Passing the lab component requires at least 24/30 (80%) and [both individual practical checks](assessment.md#frequency).
+Guided demonstrations count and performance carries no points.
 There is no minimum score for any individual lab.
 Each graded lab awards 90% for technical results and 10% for report completeness.
 Weight investigations by importance and award [partial credit](assessment.md#technical-partial-credit) for individual observable requirements.
 Publish [all graded checks](assessment.md#checker-transparency), their source, test cases, expected results and point values.
 Students request official checks and review results through the [submission web interface](assessment.md#lab-submission-web-interface).
 Requests [received before the deadline](assessment.md#deadline-for-official-checks) count even when checks finish later.
+For a [qualifying submission or checker outage](assessment.md#submission-outages), give all affected students at least 24 hours after recovery.
+Keep the original deadline if it is later.
 Staging checks [allow differences only in designated report files](assessment.md#matching-a-deployment-to-a-submission) between the deployed and submitted revisions.
 The highest total from a single completed attempt counts, including both technical and report points.
 An incomplete report leaves that attempt’s technical points intact.
@@ -88,7 +95,8 @@ Assess individual reasoning through quizzes and the final.
 Students take closed-book quizzes on paper without electronic devices.
 After class, TAs [enter the five responses](assessment.md#marking-paper-quizzes) in the web interface, which scores them using the matching variant key.
 Publish [answers and explanations](assessment.md#releasing-quiz-feedback) after all groups finish the quiz.
-Staff [export all nine lab scores and nine quiz scores to Moodle](assessment.md#moodle-grade-export).
+The [weekly Moodle export](assessment.md#moodle-grade-export) includes both practical check statuses alongside available scores for the nine labs and nine quizzes.
+Students see a separate zero-weight completion item for each practical check period.
 The [lab archive](assessment.md#evidence-to-retain-after-shutdown) keeps all attempt results and the submitted files for the best eligible complete attempt per lab.
 Review by learning outcome is a later enhancement.
 Use one [equivalent variant](assessment.md#equivalent-quiz-variants) per quiz time slot, shared by groups starting together.
@@ -276,7 +284,7 @@ Explain which benefit is lost and which cost remains.
 
 - 15 min — Take the final quiz with four questions on week 9 and one on weeks 1–8.
 - 15 min — Sketch the symptom, boundary and comparison case.
-- 130 min — Begin implementation immediately and complete the required individual TA consultation while testing the defect.
+- 130 min — Implement and test the defect, consult the TA individually and use the running final project for any outstanding practical checks during the visit.
 - 20 min — Rehearse the demo and check that the evidence distinguishes two plausible causes.
 
 **Create** — Submit separate Git commits for the defect and repair.

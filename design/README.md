@@ -4,7 +4,11 @@ Start with the [eleven-session scope review](scope.md) for problems, depth limit
 The [teaching plan](weeks.md) gives the proposed sequence and pilot procedures.
 
 Edit [weekly data](scope.toml) and the [review introduction](scope-intro.md), then run `python3 design/render_scope.py` from the repository root with Python 3.11 or later.
-Commit the generated review alongside its inputs.
+The same command generates the [week 7 inventory, instructor guide and assessment coverage](week7.md) from the [pilot data](week7.toml) and weekly schedule.
+Give each outcome, activity and check a unique ID.
+List prerequisite outcomes first and reference outcome IDs from the activities and checks.
+Enter minutes once per activity, even when several outcomes share it.
+Commit both generated documents alongside their inputs.
 Use `python3 design/render_scope.py --check` to detect stale output.
 
 The agreed structure follows the system across weeks, uses problems to drive labs and teaches tool fundamentals and tradeoffs in lectures.
@@ -280,7 +284,7 @@ See [observability](observability.md) for the proposed OpenObserve investigation
 
 See [security cases](security.md) for the proposed deployment and untrusted execution examples.
 
-See [assessment and passing criteria](assessment.md) for the agreed 30/40/30 weights, 80% lab minimum, 50% quiz minimum and final requirements.
+See [assessment and passing criteria](assessment.md) for the agreed 30/40/30 weights, 80% lab minimum, two required practical checks, 50% quiz minimum and final requirements.
 The overall pass mark is provisionally 60%.
 Confirm whether SET is pass/fail or awards a grade.
 

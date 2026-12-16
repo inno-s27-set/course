@@ -37,38 +37,18 @@ Use the [student instructions](weeks.md#week-7-example-to-pilot) and start with 
 The ordinary setup period covers starting the lab and connecting to staging.
 Record delays there as well as during the investigations.
 
-| Minutes | Student action and expected observation | Likely difficulty and proposed support |
-| ---: | --- | --- |
-| 10 | Open X as the teacher, see four and inspect the submissions in pgAdmin. | Identify the staging database and show how to open the table. |
-| 8 | Filter to X and run the supplied join. Three submissions belong to two students. | Keep the submission and student IDs visible alongside names. |
-| 10 | Match the request to its event. Find the row for Y and locate the missing filter in the repository. | Reuse the week 5 search and provide the log message as a source navigation hint. |
-| 12 | Apply the filter patch, test, deploy and repeat the request. The repository returns three matching rows and the dashboard shows three. | Time the build and ingestion delay. Check the deployed revision before interpreting an old result. |
-| 5 | Record both counts and predict what the service does. | Accept a testable hypothesis before debugger confirmation. |
-| 8 | Compare SQL results of three attempts and two students for X. | Reuse the filter and change only the aggregation. |
-| 12 | Switch to the local debugger and observe the service counting three rows. | Verify the same seed data and first patch locally. Check which host the browser targets. |
-| 15 | Apply the service patch, run both tests and deploy. Check X shows two and Y shows one. | Before running the two-exercise case, predict what the single-exercise test leaves untested. |
-| 12 | Submit again as an existing student and verify four rows for X with counts still at two and one. Reset the fixture. | Keep the teacher and student sessions separate. Check the extra row before resetting. |
-| 8 | Explain the test claim using the saved results and submit the lab for checking. | Time the checker response and any retry. Reuse the earlier test results. |
-
-The first five rows consume 45 minutes and the rest consume 55.
-There is no spare time inside either estimate.
-Measure the two deployments, the debugger switch and the checker wait separately.
+Follow the [instructor guide](week7.md#instructor-guide) for the ten timed steps and suggested support.
+The two investigations use the full 45 and 55 minutes available.
+Measure both deployments, the debugger switch and the checker wait separately.
 If the guided path overruns, first remove repeated setup or lookup steps and preserve both repair checks.
 
 ### Provisional outcomes after the walkthrough
 
-Use the supplied schema, queries, patches and tests with the [usual lab help](reference.md#help-at-the-point-of-failure).
-The outcomes share the activities above and add no scheduled minutes.
-The evidence column describes what an instructor can observe during practice.
-Only the [API checks and report completeness](assessment.md#week-7-counting-checks) earn lab points.
-
-| ID | Level | Observable action and satisfactory evidence |
-| --- | --- | --- |
-| W7-01 | Apply | Filter the supplied query to X, run the join and identify which three submission IDs belong to which two student IDs. |
-| W7-02 | Analyze | Match the request to its log and point to the repository query that admits Y. Verify the repaired result contains exactly the three submissions for X. |
-| W7-03 | Analyze | Contrast both SQL counts and show in the debugger which calculation produced the displayed value. |
-| W7-04 | Apply | Verify both exercise counts, show the new stored attempt and check that neither student count changed. |
-| W7-05 | Evaluate | Explain why a single-exercise test cannot establish isolation and identify the comparison that tests it. |
+Use the [five provisional outcomes](week7.md#curriculum-inventory) to plan the pilot.
+The broader topic list above includes ideas outside the required pilot.
+Review [assessment coverage](week7.md#assessment-coverage) before drawing conclusions from a passing API case.
+Record any guidance during the pilot and measure TA observation time separately.
+Revisit the criteria and timing after observing a first-year student.
 
 ### Week 7 live pilot prerequisites
 

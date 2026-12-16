@@ -1,23 +1,31 @@
 # SET design handoff · 16 December 2026
 
-## Resume at question 151
+## Resume at question 179
 
-The instructor answered through question 150 and stopped for a new session.
-Question 151 has not been asked.
+The instructor answered through question 178.
+Question 179 was asked and remains unanswered.
+Resume with the same example before moving to another topic.
+
+> A continuous checker outage runs from Thursday 22:50 to 23:10.
+> Should the lowest threshold reached during the outage apply to its entire duration?
+
+The proposed rule would grant an extension because 20 minutes exceeds the 15-minute threshold reached at 23:00.
+Using the 30-minute threshold at the start or counting each time band separately would give no extension.
+The instructor has not chosen a rule yet.
+Once decided, update [submission outages](assessment.md#submission-outages) and the decision log below.
+
+Under the Friday and Saturday timetable, [labs 1–9 are due](assessment.md#submission-schedule) the following Thursday at 23:59 for all groups.
+The agreed submission safeguard starts at 23:55 and includes the deadline.
+Keep these explicit times, which are four minutes apart.
+The checker alone remains subject to the duration thresholds.
+
 The instructor will clarify the appeal procedure separately.
 Leave that question open until the instructor reports back.
 Continue the interview one material decision at a time.
 Explain tradeoffs, recommend an option, wait for the instructor’s choice and record it in the relevant design files.
 The goal is a first-year spring course another instructor can teach with minimal consultation.
 
-### Suggested next topic for question 151
-
-Decide whether to record general lab attendance separately from [early departure permission](assessment.md#recording-early-departure).
-TA approval establishes permission to leave early.
-A missing approval does not distinguish an absent student from one who stayed until the end.
-Quiz records cover sessions 2–10 and establish only quiz participation.
-Discuss the purpose and TA workload before adding a register or consequences for absences.
-After attendance, consider formalizing the [week 7 outcome inventory](#possible-follow-up-after-scope-review).
+See the [week 7 pilot inventory](week7.md) before considering expansion.
 
 ### Week 7 pilot
 
@@ -30,8 +38,16 @@ The local Django reference in `external/team-OK-itpd/app/v2/debug_gym/` differs 
 
 ### Latest decisions
 
-- Questions 144–150 set [attendance and early departure](assessment.md#attendance-and-early-departure) for labs 1–9.
-  Students stay until the end or ask the TA to check the site and record permission.
+- Questions 174–178 set [outage extensions](assessment.md#submission-outages) for all affected students.
+  Preserve server receipts and allow at least 24 hours after recovery.
+- Questions 161–173 set [checkpoint eligibility and the request queue](assessment.md#eligible-practical-checkpoints), TA discretion and an offline fallback.
+  The [workload simulation](week7-workload.md) uses hypothetical requests for one TA and 25 students.
+- Questions 154–160 produced the [week 7 inventory](week7.md) and revised the lab pass requirements.
+  Students need 24/30 and both [individual practical checks](assessment.md#formative-practical-checks).
+  Guided demonstrations count and performance is ungraded.
+  Export both completion statuses to Moodle weekly alongside available marks.
+- Questions 144–153 set [attendance and early departure](assessment.md#attendance-and-early-departure) for labs 1–9.
+  Students scan at the end or obtain TA permission to leave early and receive manual attendance in the university system.
   See [the decision log](#interview-decisions) for the review rules and infrastructure exception.
 - Questions 141–143 produced the week 7 paper walkthrough, provisional outcomes and product discussion brief.
   No live trial has taken place.
@@ -58,16 +74,17 @@ The checker, web interface and deployment workflows are design decisions and pro
 
 - Run `git status --short` before editing.
   Preserve the existing index and unrelated local changes in `syllabus.md`, `meetings`, `lab-vms`, `TODO.md`, `external/` and `labs/`.
-  At this handoff some design files have both staged and unstaged edits.
-  Read the working tree, including the new untracked `design/gym-requirements.md`.
   Local external references may be absent in another checkout.
 - Edit [scope.toml](scope.toml) for weekly records and [scope-intro.md](scope-intro.md) for the review introduction.
   Update the relevant handwritten notes alongside them.
   Regenerate [scope.md](scope.md) from the repository root with `python3 design/render_scope.py` using Python 3.11 or later.
-  Keep the generated file with its inputs.
+  The same command generates [week7.md](week7.md) from [week7.toml](week7.toml) and the weekly schedule.
+  Keep both generated files with their inputs.
 - Run `python3 design/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
   Use `.vscode/eslint/node_modules/.bin/eslint` on changed Markdown files when available.
   Check staged and unstaged changes separately.
+- Run `python3 design/simulate_week7.py` to reproduce the workload scenarios.
+  If the model changes, reconcile the results with [week7-workload.md](week7-workload.md).
 
 ## Reading order
 
@@ -122,7 +139,8 @@ The checker, web interface and deployment workflows are design decisions and pro
   Execution isolation and workload assumptions remain open.
 - Labs 30%, quizzes 40%, final 30%.
   Passing requires overall and component minimums.
-  The lab floor is 80% across weighted labs with no individual lab minimum.
+  Passing labs requires 80% across weighted labs and two completed practical checks.
+  No individual lab has a score minimum.
   The quiz floor is 50% across the best eight quizzes.
   Unlimited checker retries before the deadline.
   Prioritize deployed state and configuration.
@@ -137,24 +155,15 @@ The checker, web interface and deployment workflows are design decisions and pro
   Students see a requirements lifecycle example.
   They do not maintain requirements or architecture documentation.
 
-## Possible follow-up after scope review
+## Follow-up after the week 7 paper pilot
 
-1. Model outcomes, activities, checks and weeks with stable IDs.
-   Capture the SWP problem, observable action, Bloom level, allowed help, depth limit, prerequisites, lecture decision, lab evidence, assessment and pass criterion.
-   Mark proposed content explicitly.
-2. Pilot [week 7](weeks.md#week-7-example-to-pilot) using the count discrepancy, [database practice](database.md) and [quality claim](quality.md#proposed-patch-review-exercise).
-   A single investigation can support several outcomes.
-   Store time on the shared activity and count it once.
-   Separate student time from TA time and distinguish evidence of execution from evidence of judgment.
-3. Generate a problem and outcome inventory, weekly instructor view and assessment coverage view.
-   Keep source and deterministic Markdown in version control.
-   Check duplicate IDs, missing references, uncovered outcomes, prerequisites, time totals and stale generated output.
-   Follow repository Markdown conventions.
-   Keep handwritten rationale separate from generated files.
-4. Expand only after reviewing the pilot.
-   Reconcile broad topic lists with the finite schedule.
+1. Review the [inventory](week7.md#curriculum-inventory), [instructor guide](week7.md#instructor-guide) and [assessment coverage](week7.md#assessment-coverage) before expanding to other weeks.
+   The generator already checks IDs, references, prerequisites, coverage, eligible checkpoints, shared activity minutes and output freshness.
+2. When Debugging Gym is ready, pilot both investigations with a first-year student.
+   Measure TA time separately and compare actual queues with the [paper scenarios](week7-workload.md).
+   Ask a second instructor to teach or grade from the material.
+3. Reconcile broad topic lists with the finite schedule.
    Identify any practical claim assessed solely by a conceptual quiz.
-   Pilot timings with a first-year student and ask a second instructor to teach or grade from the material.
 
 ## Open decisions with consequences
 
@@ -190,7 +199,7 @@ TA spot checks are formative.
 Question 54 confirmed both student deployments in week 2 on a basic VM.
 Students clone their own fork and run the commands.
 Question 55 confirmed public lab forks and [HTTPS checkout on staging](integration.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
-Students have one week for each graded lab, until the next session.
+The shared Thursday deadline clarified during question 177 supersedes the original next-session deadline.
 Question 56 requires [short reports](assessment.md#required-lab-reports) with automatic completeness checks and occasional TA feedback.
 Question 57 allocates 90% of each graded lab to technical results and 10% to report completeness.
 Question 58 requires both passing local readiness results and GitHub workflow checks for full week 1 technical credit.
@@ -370,7 +379,7 @@ Verify the working revision before introducing the teaching faults in the week 7
 Question 143 collects [course-driven requirements](gym-requirements.md) for the separate product session.
 Distinguish working product behavior from the lab faults, course infrastructure and assessment procedures.
 
-### Lab attendance · Questions 144–150
+### Lab attendance · Questions 144–153
 
 Question 144 requires students to stay until the session ends or [ask the TA to verify completion on the assessment site](assessment.md#attendance-and-early-departure) before leaving early.
 Include peer review and any scheduled formative check.
@@ -385,6 +394,96 @@ Question 148 requires fresh approval when the latest PR head differs from the ap
 Use the same file comparison as for deployment verification.
 Question 149 keeps approval given complete for the reviewer when the author later changes the PR.
 Only the author needs to obtain fresh approval for changes outside designated report paths.
-Question 150 requires the TA to select [Allow early departure](assessment.md#recording-early-departure) on the assessment site.
-Record the approving TA and timestamp for that student and session.
-Meeting the requirements alone does not grant permission.
+Question 150 originally required a timestamped TA approval on the SET site, superseded by question 152.
+Question 151 adopts [end-of-lab QR attendance](assessment.md#recording-lab-attendance) for labs 1–9.
+Students on a break must return for the scan.
+The TA manually marks students present in the university system when granting early departure.
+Question 152 retains only **In progress** and **Ready to leave** on the SET roster.
+Remove the approval button, timestamp and permission record.
+Only the TA can grant permission.
+Question 153 keeps attendance for university purposes only.
+Absence adds no SET penalty, attendance threshold or make-up demonstration.
+Existing deadlines, quiz scoring and formative follow-up still apply.
+
+### Week 7 outcome inventory · Question 154
+
+Question 154 formalizes [five provisional outcomes](database.md#provisional-outcomes-after-the-walkthrough) before the live pilot.
+Each specifies prerequisites, practice, depth limits, satisfactory evidence and assessment coverage under shared rules for assistance.
+Keep the two investigation estimates provisional and count each activity once.
+
+### Required participation · Questions 155–159
+
+Question 155 requires [both practical checks](assessment.md#frequency) in addition to 24/30 for a lab pass.
+Independent and guided demonstrations count equally.
+Incorrect answers cost no points.
+Offer [make-up opportunities](assessment.md#missed-practical-checks) for missed checks.
+Attendance itself still carries no SET penalty.
+
+Question 156 schedules [make-up checks](assessment.md#missed-practical-checks) during subsequent labs and then alongside the week 10 project consultation.
+Any checks still outstanding go to formal reassessment, subject to university rules.
+The written alternative to a missed consultation covers the project discussion only.
+Question 157 uses the running final project for week 10 make-up checks without reopening earlier labs.
+Question 158 adds [two student-visible, zero-weight items in Moodle](assessment.md#moodle-grade-export), one for each practical check period.
+Keep detailed TA observations private and update the original period after a make-up.
+Question 159 includes both practical check statuses in the weekly Moodle export alongside available lab and quiz scores.
+
+### Structured inventory · Question 160
+
+Question 160 pilots a [curriculum inventory](week7.md#curriculum-inventory), [instructor guide](week7.md#instructor-guide) and [assessment coverage](week7.md#assessment-coverage) for week 7 only.
+Review the structure before expanding to other weeks.
+Timings remain unverified.
+
+### Practical check eligibility and requests · Questions 161–168
+
+Question 161 distinguishes practice from [eligible practical checkpoints](assessment.md#eligible-practical-checkpoints).
+Instructors designate at least one eligible checkpoint per investigation in labs 2–9.
+Both week 7 repair demonstrations qualify.
+The TA chooses the question and guided demonstrations count.
+
+Question 162 adopts a [request queue on the SET site](assessment.md#requesting-a-practical-check).
+Show students their scheduled lab, eligible checkpoints, published questions and personal request and completion status.
+Show TAs the queue and scheduled students who have yet to request a check.
+Students keep working while queued.
+Question 163 lets students switch to another completed eligible checkpoint without losing their queue position.
+The TA can choose another completed eligible checkpoint or ask the student to reproduce a relevant operation after finishing the lab.
+Question 164 lets students cancel before a break and requires the TA to remove a request if the student is away when called.
+In either case the student rejoins at the back on return.
+The check stays pending without a point deduction.
+Question 165 permits early requests within the same four-week period.
+Serve scheduled and overdue requests first.
+Early completion satisfies that period and an unserved early request leaves the original schedule intact.
+Question 166 automatically [assigns one lab per student per period](assessment.md#frequency) using independent random draws balanced within each group.
+Publish both assignments at course start and track actual completion separately.
+Question 167 allows an overdue first-period check and a scheduled second-period check [during one visit](assessment.md#missed-practical-checks) in weeks 6–9.
+Require two distinct demonstrations and record each completion separately.
+Question 168 requires all practical checks due today or overdue for [early departure](assessment.md#attendance-and-early-departure).
+Optional early requests do not block departure and pending checks can carry over at the scheduled end.
+
+### TA workload · Question 169
+
+Question 169 authorized a [week 7 paper simulation](week7-workload.md) for one TA and 25 students.
+Run `python3 design/simulate_week7.py` to reproduce the three scenarios and sensitivity checks.
+Moving six visits earlier cleared the required queue in the late rush scenario.
+The arrival times, service durations and service order across different kinds of requests are assumptions for the pilot.
+
+Question 170 allows [TA-initiated checks](assessment.md#ta-initiated-checks) when a TA notices an eligible checkpoint during ordinary lab work.
+The TA may record completion directly without requiring the student to join the queue first.
+Question 171 keeps all student requests for practical checks on the SET site.
+Students may raise a hand for technical help.
+TAs may initiate an unqueued check when both queue sections are empty.
+Question 172 gives TAs [discretion to balance help and practical checks](assessment.md#balancing-help-and-practical-checks).
+Prioritize blocked students and revisit the queue regularly.
+Question 173 keeps [practical checks running offline](assessment.md#offline-practical-checks) during a SET site outage.
+TAs download the roster before class, record demonstrations manually and reconcile completions after recovery.
+
+### Submission outages · Questions 174–178
+
+Question 174 extends the [lab deadline for all affected students](assessment.md#submission-outages) when an assessment site outage prevents submission near the deadline.
+The server receipt rule still applies.
+Question 175 sets the revised deadline to the later of the original deadline and 24 hours after official submissions resume.
+Question 176 originally covered any submission outage in the final 24 hours.
+Question 177 supersedes that rule with [monitored continuous outage thresholds](assessment.md#submission-outages) for submissions and checker availability.
+Question 178 revises the thresholds to 60 minutes before 22:00, 30 minutes from 22:00 and 15 minutes from 23:00.
+Any confirmed submission outage from 23:55 through the 23:59 deadline qualifies regardless of duration.
+This safeguard applies only to submissions.
+Allow at least 24 hours after recovery.

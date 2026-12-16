@@ -4,14 +4,15 @@
 
 Compute each component as a percentage, then calculate the course score as 0.30 × labs + 0.40 × quizzes + 0.30 × final project and defense.
 Passing requires the overall course pass mark, the lab and quiz minimums and all three [final requirements](final.md#passing-the-final).
-Lab spot checks remain formative.
+Passing labs requires participation in both [individual practical checks](#formative-practical-checks).
+Performance during the checks is ungraded.
 Confirm whether the university records SET as pass/fail or awards a grade.
 Verify the overall pass mark and university reassessment rules before publication.
 
 ## Assessment systems
 
 The custom web interface handles automated lab checks, attempt history, diagnostics, paper quiz entry, scoring and feedback.
-Course staff export each lab and quiz score to Moodle so the gradebook remains usable after the assessment service closes.
+Course staff export lab scores, quiz scores and both practical check statuses to Moodle so the gradebook remains usable after the assessment service closes.
 Moodle holds the official gradebook, final project submissions, overall course grades, announcements and deadlines.
 TAs release [confirmed final assessment results](final.md#releasing-results) in Moodle after each group’s defense session.
 GitHub hosts course materials, the wiki, lab repositories and final project documentation.
@@ -22,8 +23,20 @@ Preserve the link between each quiz item and its learning outcome for later anal
 
 ### Moodle grade export
 
+Each week, include both practical check statuses in the Moodle export alongside the available lab and quiz scores.
 Keep all 18 regular lab and quiz marks in Moodle.
-Exclude formative spot-check records and follow-up notes from the grade export.
+Add two zero-weight items visible to each student in their own gradebook.
+
+| Moodle item | Value from the TA roster |
+| --- | --- |
+| Practical check · Weeks 2–5 | Pending or Complete for the first period |
+| Practical check · Weeks 6–9 | Pending or Complete for the second period |
+
+Export **Complete** for both guided and independent demonstrations.
+Keep the level of help, observations and follow-up notes private.
+After a make-up or reassessment, update the item for the original period.
+Verify both items are complete before confirming a lab pass, even when the weighted score is 30/30.
+Neither item changes the numerical grade.
 
 - **Labs 1–9** — Import each best complete attempt out of 100, including technical and report points.
   Apply the [lab weights](#lab-weights) to obtain the contribution out of 30.
@@ -58,6 +71,7 @@ Use readable files such as CSV and JSON with a guide to the fields and scoring r
   Include the source, configuration, report and referenced attachments at the submitted commit.
   Capture the files when an attempt becomes the best so later changes to the fork cannot erase the evidence.
   Exclude credentials and unrelated logs.
+- **Practical checks** — Preserve each student’s completion status for each period so staff can reconstruct the lab pass decision.
 - **Quizzes** — Preserve the marked papers or approved scans, variant questions and keys, entered responses, absence records and any corrections.
   Record which scores were dropped before and after any reassessment.
 - **Final** — Keep the student’s prerecorded demonstration, a copy of the referenced project materials, the five rubric scores, defense notes and the pass decision.
@@ -66,7 +80,7 @@ Use readable files such as CSV and JSON with a guide to the fields and scoring r
   The instructor will clarify the appeal procedure and recording retention period.
 - **Corrections** — Record the previous and revised marks, reason, date and responsible staff member.
 
-Before shutdown, reconcile every imported grade and component total against the final export.
+Before shutdown, reconcile both practical check statuses, every imported grade and each component total against the final export.
 Verify that each lab grade points to a complete set of files for the selected attempt.
 Have a second instructor use only Moodle and the archive to reconstruct the best score from the attempt history, explain a disputed check and recalculate a quiz score.
 Confirm the archive owner, staff access and institutional retention period before deleting service data.
@@ -100,7 +114,7 @@ The table gives the maximum contribution in percentage points of the course grad
 Multiply each lab’s best complete score out of 100 by its course weight and divide by 100.
 Add the nine contributions to get the lab contribution out of 30.
 For the lab component percentage, divide that total by 30 and multiply by 100.
-The 80% lab minimum requires at least 24 of the 30 course points.
+Students need at least 24 of the 30 course points and [both practical checks](#frequency) to pass labs.
 There is no minimum score for any individual lab.
 
 ## Quiz weights
@@ -232,8 +246,10 @@ Option 3 counts Ada once but includes Chen, who submitted only to Y.
 
 ## Submission schedule
 
-Students have one week to complete each graded lab, until the start of their group's next lab session.
-Lab 9 closes at the start of session 10, which opens with the last quiz and continues with the [project workshop](final.md#project-workshop-and-defense-schedule).
+Under the Friday and Saturday timetable, both groups of students share the same deadline for each of labs 1–9.
+Submit the lab, including its report, by 23:59 on the Thursday following the lab.
+Lab 9 is due on the Thursday before session 10, subject to [outage extensions](#submission-outages).
+Session 10 opens with the last quiz and continues with the [project workshop](final.md#project-workshop-and-defense-schedule).
 Students who miss the workshop must complete a [written TA consultation](final.md#if-you-miss-the-workshop-consultation) before submitting the project.
 Session 11 is reserved for individual defenses.
 The TA assesses each student individually.
@@ -246,13 +262,13 @@ No regular coursework is due after the final session.
 
 | Component | Minimum | Status |
 | --- | --- | --- |
-| Labs | 80% of the weighted lab component (24/30) | Agreed. |
+| Labs | 80% of the weighted lab component (24/30) and both [practical checks](#frequency) completed | Agreed. |
 | Quizzes | 50% across the best eight quizzes (20/40) | Agreed. |
 | Final project and defense | 5/10 overall, 2/3 for investigation and 1/2 for defense | Agreed. All three must be met. |
 | Overall course score | 60/100 in addition to all component minimums | Provisional pending university confirmation. |
 
 At 80% for labs, 50% for quizzes and 5/10 for the final, the weighted score is 24 + 20 + 15 = 59%.
-Under the provisional rule, a student with these scores needs one more course point from any component.
+Under the provisional rule, a student with these scores and both checks completed needs one more course point from any component.
 Check unrounded scores against the floors.
 Avoid separate pass hurdles for each quiz.
 Inspect quiz difficulty and the effect of guessing during the quiz pilot.
@@ -320,9 +336,14 @@ Recalculate the weighted total and apply the same 24/30 minimum.
 
 Keep the submission interface, checker and [staging VMs](lab-lifecycle.md) available during the window.
 
+A student with 24/30 or more and a missing practical check only needs to complete the outstanding check or checks.
+Keep the earned score and any completed check.
+Students below 24/30 who also missed a check must satisfy both requirements.
+
 ## Lab submission web interface
 
 Students use a course web interface to request official checks and view their results for labs 1–9.
+The same interface handles [requests for individual practical checks](#requesting-a-practical-check).
 The final project submission stays in Moodle.
 
 ### Proposed student workflow
@@ -377,9 +398,36 @@ Show the server timestamp and submitted commit ID on the receipt.
 Queued and running attempts remain eligible even when they start or finish after the deadline.
 Score repository files, including the report, at the recorded commit even if the branch advances.
 
-For example, a request received at 09:58 for a 10:00 deadline counts even if checks run from 10:03 to 10:08.
+For example, a request received on Thursday at 23:58 counts even if checks run on Friday from 00:03 to 00:08.
 The commit identifies the submitted files.
-It cannot establish which services were running on the VM at 09:58.
+It cannot establish which services were running on the VM at 23:58.
+
+### Submission outages
+
+Use course infrastructure monitoring to confirm when official submissions or the checker were unavailable.
+Ordinary queue delays do not count as outages.
+Extend the deadline for all affected students when a continuous outage of either service meets the applicable threshold.
+Do not add separate interruptions together.
+
+| Thursday | Minimum continuous outage |
+| --- | ---: |
+| 00:00–21:59 | 60 minutes |
+| 22:00–22:59 | 30 minutes |
+| 23:00–23:59 | 15 minutes |
+
+If monitoring confirms that official submissions were unavailable at any point from Thursday 23:55 through the 23:59 deadline, grant an extension regardless of duration.
+A checker-only outage in this interval still requires 15 continuous minutes.
+How to apply the thresholds to an outage spanning two time bands remains open.
+
+Use the later of the original deadline and 24 hours after the affected service recovers.
+For example, a checker outage from Thursday 23:10 to 23:25 meets the 15-minute threshold and moves the deadline to Friday at 23:25.
+Course staff announce the revised deadline in Moodle and apply it on the SET site.
+Students do not need to request individual extensions.
+
+Use the same server receipt rule for the revised deadline.
+Previously eligible attempts remain eligible, including queued and running attempts.
+Students without a receipt must submit through the SET site after recovery and before the revised deadline.
+A GitHub commit alone does not establish submission.
 
 ### Matching a deployment to a submission
 
@@ -585,9 +633,12 @@ Ask the TA to check your status on the assessment site before leaving early.
 All required technical checks must pass and the report must be complete in the same official attempt.
 Obtain approval on your PR and review another student’s PR for this lab.
 If your partner is absent or still working, [arrange a replacement review](collaboration.md#when-a-partner-is-absent-or-still-working) yourself.
-If you are scheduled for an individual check, complete it before leaving early.
+Before leaving early, complete every practical check due today or overdue from an earlier lab.
+For example, if you missed your week 3 check, complete it before leaving week 4 early even if no new check is scheduled.
+A request for a future check is optional and does not prevent early departure.
 A guided demonstration counts.
-At the scheduled end you may leave even if work or a check remains outstanding.
+At the end of the lab, scan the university attendance QR code before leaving, even if work or a check remains outstanding.
+If you take a break, return in time to scan.
 The usual submission deadline still applies.
 
 At the start of labs 2–9, tell students who is scheduled for a check.
@@ -595,44 +646,128 @@ Prioritize students who missed a check at the next opportunity.
 A missed check remains pending for follow-up.
 The quality of a demonstration does not affect grades or permission to leave.
 
-For early departure, use the [staff roster](#spot-check-roster) to review the current lab and confirm that required work, peer review and any scheduled check are complete.
-Show technical results, report completeness and whether a check is scheduled, pending or complete today.
+For early departure, use the [staff roster](#spot-check-roster) to review the current lab and confirm that required work, peer review and all practical checks due today or overdue are complete.
+Show technical results, report completeness and the assigned lab and completion status for each practical check.
+Keep readiness at **In progress** while any check due today or overdue remains pending, including while the student is queued.
 Show [approval received and approval given](#automatic-peer-review-verification) separately, allowing different peers for each role.
 Distinguish pending results, failed checks and infrastructure errors.
 A pending run alone does not establish completion.
 If an infrastructure failure or checker outage prevents verification, the TA may allow early departure after reviewing the available evidence.
 This exception changes neither the recorded results nor the grading rules.
 
-### Recording early departure
+### Recording lab attendance
 
-Show the current session’s departure status on the TA roster.
+Display the university attendance QR code at the end of the session.
+When granting early departure, mark the student present manually in the university system before they leave.
+This also applies when granting an infrastructure exception.
+Students who leave without permission and miss the scan remain unmarked.
+
+Record attendance for university purposes only.
+SET has no attendance minimum, grade deduction or make-up demonstration for an absence.
+The usual lab deadlines, [quiz scoring](#quiz-weights) and follow-up for missed formative checks still apply.
+
+The SET roster shows readiness for the current session.
 
 | Status | Meaning |
 | --- | --- |
 | In progress | At least one requirement is incomplete or awaiting verification. |
-| Ready to leave | The site shows all requirements complete and the student still needs TA permission. |
-| Departure approved | The TA has given permission for this student to leave this session early. |
+| Ready to leave | All requirements are complete. The student still needs TA permission. |
 
-After checking the student’s row, the TA selects **Allow early departure** once.
-Record the student, session, approving TA and approval timestamp and show **Departure approved**.
-Only the TA can grant permission, including when using the infrastructure exception above.
-The timestamp records permission and does not establish when the student physically left.
-Keep this record separate from grades.
+Keep attendance in the university system only.
+The SET site has no departure approval button and stores no permission record or approval timestamp.
 
 The workshop and individual defense follow their [own schedule](final.md#project-workshop-and-defense-schedule).
 
 ## Formative practical checks
 
 Conduct brief individual demonstrations during ordinary lab work.
-Use these spot checks for feedback only.
-Keep follow-up for missed checks separate from lab credit.
+Participation in both checks is required to pass labs.
+An incorrect answer carries no penalty.
+Guide the student through the demonstration and count it as complete.
+The checks carry no points, and a suggestion for further practice does not reopen a completed check.
+
+### Eligible practical checkpoints
+
+For each required investigation in labs 2–9, the instructor designates at least one checkpoint where a student can demonstrate the [skill for that period](#frequency).
+Label each checkpoint **Practice** or **Eligible for a practical check** in the student tasks and instructor guide.
+
+- **Practice** — Students can try the prompt and ask for help at any time.
+  Completing this step alone does not satisfy the required check.
+- **Eligible for a practical check** — Students can [request a TA check on the SET site](#requesting-a-practical-check) here.
+  The TA chooses a published question and may ask a follow-up.
+  Guide students who are struggling through the eligible demonstration and record it as guided.
+
+In week 7, opening pgAdmin and running the supplied query alone are practice.
+Students can demonstrate [the first repair](#verify-the-first-repair) or [the repeat submission](#verify-the-second-repair).
+One demonstration completes the check for the period.
+
+### Requesting a practical check
+
+Use the SET site for all student requests for a practical check, even when the TA is nearby.
+During an [assessment site outage](#offline-practical-checks), the TA works from the group roster.
+Raise your hand for questions or technical help.
+A raised hand does not reserve a place in the check queue.
+
+On the SET site, show each student their own scheduled lab and completion status for each period.
+List the current lab’s eligible checkpoints with their published questions.
+You can request a check before your scheduled lab within the same period (weeks 2–5 or weeks 6–9).
+For example, if you are scheduled for week 5 and complete the check in week 3, you do not need another check in week 5.
+Your weeks 6–9 check remains separate.
+If the TA cannot fit in your early request, keep your original scheduled lab.
+
+1. When you reach an eligible checkpoint, select it and choose **Request TA check**.
+2. Check that the site shows **Queued** alongside your selected checkpoint.
+   Continue working while you wait.
+3. If you reach another eligible checkpoint, you can select it and choose **Update checkpoint**.
+   You keep your place in the queue.
+4. When the TA visits, demonstrate the step and respond to the question they choose.
+   The site shows **Complete** once the TA records the demonstration.
+
+If you need a break, you can select **Cancel request** before leaving.
+If you are away when the TA visits, the TA removes your request and moves to the next student.
+In either case, select **Request TA check** when you return to join the back of your queue section.
+Your check remains pending and you lose no points.
+
+Show the group’s request queue on the [TA roster](#spot-check-roster) with each student's name and selected checkpoint.
+Use two sections, each ordered by request time.
+
+1. **Scheduled and overdue** — Serve students due today and those making up a missed check first.
+2. **Early requests** — Serve these students when time permits and no priority requests are waiting.
+
+Alongside the queue, list scheduled students who have yet to request a check so the TA can visit them and offer guidance.
+Update the checkpoint on the existing request and show the change on the TA roster.
+Keep the original request time and position within the section.
+When the TA records completion, record the checkpoint actually demonstrated and remove the request from the queue.
+If the student has moved on, the TA may choose another completed eligible checkpoint.
+If the lab is finished, the TA can ask the student to reproduce a relevant operation.
+Follow the [missed check procedure](#missed-practical-checks) for scheduled or overdue checks that remain incomplete.
+
+A queued request leaves the check pending for the [weekly Moodle export](#moodle-grade-export).
+An optional early request does not make a future check due today for [early departure](#attendance-and-early-departure).
+Only the TA can record completion.
+
+### Balancing help and practical checks
+
+Use your judgment when deciding whether to answer a question or take the next queued check.
+Give priority to students who cannot continue.
+For example, help a student who cannot connect to staging before visiting someone who can continue the investigation while waiting.
+Review the queue regularly so required checks do not accumulate near the end of the lab.
+When resuming checks, keep the existing queue order.
+
+### TA-initiated checks
+
+While circulating, a TA who notices that a student with a scheduled or overdue check has reached an eligible checkpoint may offer to conduct the check on the spot.
+Start an unqueued check only when both sections of the queue are empty.
+For example, ask a student who has just verified the first repair to show the evidence.
+Record the demonstration directly on the roster without requiring a website request.
+TAs need not monitor every student's progress.
 
 ### Choosing a question
 
 Course staff organize the same questions by checkpoint in the student task text and the instructor guide.
 Start by asking “What have you done so far?”
-Choose a question about a step the student has already completed.
-If no question fits yet, use a completed milestone from an earlier lab or return later.
+For a required check, choose a question at a completed eligible checkpoint.
+If none is ready, offer guidance, use an eligible checkpoint from an earlier lab for the same period or return later.
 
 Include all four fields below for each question in the instructor guide.
 These examples show how the prompt changes as a student progresses through deployment.
@@ -644,6 +779,8 @@ These examples show how the prompt changes as a student progresses through deplo
 | Application started | What evidence would tell you whether the backend is responding to requests? | The student sends a request to the backend and shows the response. | What can you observe from the client? |
 
 #### Verify the first repair
+
+**Eligible for a practical check**
 
 Use the [week 7 checkpoint](weeks.md#verify-the-first-repair) before the student investigates the service calculation.
 
@@ -657,22 +794,26 @@ Students confirm the service calculation in the next investigation.
 
 #### Verify the second repair
 
+**Eligible for a practical check**
+
 Use the [repeat-submission checkpoint](weeks.md#verify-the-second-repair) while the extra attempt is visible.
 
 | Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
 | --- | --- | --- | --- |
 | Verified a repeat submission | Show me how you verified that another submission was stored without increasing the student count. | The student shows the fourth submission for X in pgAdmin, matches its student ID to an earlier attempt and shows that the refreshed dashboard still reports two students for X. | If the submission had never been saved, what would the dashboard show? Where could you tell the difference? |
 
-If the student has reset the fixture, use another completed checkpoint or repeat the submission if time permits.
+If the student has reset the fixture, use another completed eligible checkpoint or repeat the submission if time permits.
 
 ### Placement in lab tasks
 
 Publish the exact spot-check questions under “Check your understanding” immediately after the relevant checkpoint.
-The student scrolls to their last completed checkpoint and the TA chooses one of the questions there.
+Show the eligibility label next to the prompt so students know when they can request a check.
 Keep the expected observations and suggested hints in the instructor guide under the same checkpoint heading.
 Students can use the questions for practice without writing answers or waiting for a TA.
 
 > **Checkpoint — Application started**
+>
+> **Eligible for a practical check**
 >
 > **Check your understanding**
 >
@@ -686,25 +827,75 @@ Students can use the questions for practice without writing answers or waiting f
 ### Frequency
 
 Plan two individual checks per student, one in each of the following periods.
-For a group of 25, schedule six or seven students per lab and rotate through the whole group in each period.
+The SET site automatically assigns each student one lab per period within their group.
+Shuffle the group roster independently for each period and distribute students evenly across its four labs.
+Weekly assignments must differ in size by at most one student.
+For a group of 25, one lab has seven students and the other three have six.
+
+At the start of the course, publish both assignments to each student and the group schedule to the TA.
+Keep the published assignments stable and record the actual check separately.
+Exclude students who completed the period early from the list of checks due on their assigned day.
 
 - Weeks 2–5 — Ask the student to find their running service or identify the checked-out revision and show how they verified it.
 - Weeks 6–9 — Ask the student to repeat a request and locate its corresponding parameter, database record or log entry.
 
+### Missed practical checks
+
+If a queued student is away, [remove the request](#requesting-a-practical-check) and wait for the student to rejoin the queue.
+If a scheduled student has yet to request a check and is away, offer guidance when they return.
+If no time remains, keep the check pending and prioritize it at the next opportunity.
+Scanning the attendance QR code does not complete a check.
+Use subsequent labs first, even after the original period ends.
+
+In weeks 6–9, a TA may handle an overdue first-period check and a scheduled second-period check in one visit.
+Ask for a separate demonstration for each period.
+For example, in week 7 the student can show how they verified the running service’s revision, then trace a fresh dashboard request to its OpenObserve event.
+Record each demonstration against its own period on the [TA roster](#spot-check-roster).
+If the student completes only one, keep that completion and leave the other check pending.
+
+During the [week 10 workshop](final.md#project-workshop-and-defense-schedule), add any outstanding demonstrations to the student's individual TA visit.
+Use the student's running final project locally or on staging.
+There is no need to reopen an earlier lab.
+Choose a [prompt for each missed period](#frequency) and record each completion separately.
+
+- Weeks 2–5 — “Show me how you verified which revision you have checked out.”
+- Weeks 6–9 — “Repeat a request and show me how you matched it to a log entry or database record.”
+
+A student who missed both checks demonstrates both skills.
+The project discussion alone does not complete a check.
+Offer remaining checks during formal reassessment, subject to university rules.
+
 ### Spot-check roster
 
 Give TAs a group roster in the assessment web interface with one row per student and separate columns for weeks 2–5 and weeks 6–9.
-For each period, show the check status, the lab and checkpoint observed, and an optional follow-up note.
+For each period, show the assigned lab, the check status, the actual lab and checkpoint observed, and an optional follow-up note.
 Count both independent and guided demonstrations as completed checks for that period.
 For a guided demonstration, mark the check as guided and set a separate follow-up flag.
 Let the TA find students still waiting for a check and those who need another visit, including students whose check is complete.
 A substitute TA covering the group can use the same roster.
-Show [early departure information](#attendance-and-early-departure) alongside the current session’s scheduled checks.
+Show [early departure information](#attendance-and-early-departure) alongside checks due today and overdue checks from both periods.
 
 Let TAs select the checkpoint and status and complete the check without typing.
 Keep the roster, follow-up flags and internal notes visible only to staff.
 Record an infrastructure problem separately so the next TA knows why the demonstration was interrupted.
-Keep these observations separate from scores and pass decisions.
+Use only completion for each period when deciding whether the student passes labs.
+Keep the level of help and follow-up notes out of that decision.
+
+### Offline practical checks
+
+Before each lab, download a staff-only copy of the group roster.
+Include student names and IDs, assigned labs and completion status for both periods.
+Highlight checks due today and overdue checks.
+
+If the SET site goes down, use the roster to visit students at eligible checkpoints.
+Give scheduled and overdue checks priority.
+Record the period, actual lab, checkpoint and whether the demonstration was independent or guided.
+Mark an interrupted demonstration as pending if the student could not complete it.
+Use the offline record when reviewing [early departure](#attendance-and-early-departure).
+
+After recovery, compare the offline entries with the live roster and enter any missing completions before the next [Moodle export](#moodle-grade-export).
+Preserve checks already recorded online and clear queued requests for completed checks.
+Students who completed a demonstration offline do not need to repeat it.
 
 ### Giving feedback
 

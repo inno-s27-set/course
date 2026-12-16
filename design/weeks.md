@@ -64,8 +64,9 @@ Exclude troubleshooting details only some students encountered.
 Each link gives the instructor more detail about the intended depth.
 The last column describes evidence to seek from one student.
 During ordinary labs, use these observations for feedback only.
-For labs 1–9, students stay until the end unless a TA [checks their status and records permission on the assessment site](assessment.md#recording-early-departure).
-In weeks 1–9 each student completes a [required report](assessment.md#required-lab-reports) by the start of the next lab.
+In labs 1–9, students stay until the end and scan the university attendance QR code.
+For [early departure](assessment.md#recording-lab-attendance), the TA checks readiness on the SET site and manually marks attendance in the university system when granting permission.
+In weeks 1–9 each student completes a [required report](assessment.md#required-lab-reports) by the [shared Thursday deadline](assessment.md#submission-schedule) at 23:59 for Friday and Saturday groups.
 Include reporting time in the investigation budget.
 The course ends with [individual defenses](assessment.md#submission-schedule) in session 11.
 Each [graded lab](assessment.md#evidence-for-each-component) allocates 90% to technical results and 10% to report completeness.
@@ -188,7 +189,9 @@ Compare how the query uses the exercise ID with the filter you ran in pgAdmin.
 
 > **Check your understanding**
 >
-> A TA may ask you to demonstrate this during the lab.
+> **Eligible for a practical check**
+>
+> If your check is due or you want to complete it early, select [Request TA check](assessment.md#requesting-a-practical-check) on the SET site.
 > Continue without waiting for a TA or writing another answer.
 >
 > Show me the evidence that the first repair worked.
@@ -219,9 +222,12 @@ Compare how the query uses the exercise ID with the filter you ran in pgAdmin.
 
 > **Check your understanding**
 >
+> **Eligible for a practical check**
+>
 > Show me how you verified that another submission was stored without increasing the student count.
 >
-> A TA may ask for this demonstration before you reset the fixture.
+> If you want a check here and have no pending request, select [Request TA check](assessment.md#requesting-a-practical-check) before resetting the fixture.
+> If you are still queued for the first repair, you can select **Update checkpoint** to switch to this demonstration without losing your place.
 > No additional written answer is required.
 
 Continue without waiting for a TA.
@@ -231,6 +237,7 @@ Use the supplied fixture reset and confirm that X is back to three submissions b
 
 Provide a repeatable reset limited to this investigation’s seeded data.
 Include submission, refresh and reset time in the pilot.
+If the TA arrives after reset, ask the student to repeat the submission and show the new row and unchanged counts, or choose another completed eligible checkpoint.
 An unchanged dashboard alone could also mean that the new attempt was never stored.
 
 Check that students can distinguish a matching SQL result from evidence of how the service computes its answer.
@@ -280,10 +287,12 @@ The required counting investigations provide no evidence of join repair.
   Count Lab 0 and any follow-up together against the two hours of week 1 independent lab work.
   Measure actual installation time before making this estimate a prerequisite.
 - Weeks 2–9 labs — 15 minutes for the [quiz](assessment.md#quiz-weights), 20 for fork and setup, 65 for investigation, 35 for repair and verification, 25 for peer review and 20 for recovery and debrief.
-  Plan [two formative checks per student](assessment.md#frequency) across these eight labs, one in each four-week period.
+  Schedule [two required practical checks per student](assessment.md#frequency) across these eight labs, one in each four-week period.
+  Prioritize [missed checks](assessment.md#missed-practical-checks) at the next opportunity.
   At two minutes per check, six or seven students per session take 12–14 TA minutes before transitions and follow-up.
-  Measure the additional TA time for early departure requests, especially when several students finish together.
-- Session 10 — 15 minutes for the last quiz, 15 for planning, 130 for implementation with TA feedback and 20 for rehearsal.
+  Use the [week 7 TA workload simulation](week7-workload.md) to plan measurements of help requests, practical checks and clustered early departures.
+- Session 10 — 15 minutes for the last quiz, 15 for planning, 130 for implementation and TA feedback, then 20 for rehearsal.
+  During the TA visit, use the running final project for any [outstanding practical checks](assessment.md#missed-practical-checks).
 - Session 11 — 25 six-minute individual defense slots including transitions and 30 minutes for overruns.
   Subject to university approval, [record the TA’s screen and audio](final.md#evidence-from-the-live-defense) continuously for the group session.
   For the [three-minute recording pilot](final.md#recording-and-defense-pilot), budget 125 minutes per group for advance review, or 250 minutes for two groups.
