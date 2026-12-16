@@ -25,7 +25,9 @@ They establish neither the 2027 requirements nor how often students struggled wi
   A successful workflow verifies the runner’s environment.
   A checker can verify deployed behavior and configuration, while a quiz can probe reasoning about a changed case.
   Neither establishes who operated a debugger.
-  The [proposed spot checks](assessment.md) sample two actions per student across eight labs.
+  Students scroll to a completed checkpoint in this or an earlier lab and the TA chooses one of the [questions printed there](assessment.md#placement-in-lab-tasks).
+  Plan one [formative check](assessment.md#frequency) per student in weeks 2–5 and another in weeks 6–9.
+  TAs track both checks and any follow-up in the [web interface roster](assessment.md#spot-check-roster), separate from grades.
 
 ## Student and staff time
 
@@ -44,7 +46,10 @@ By week 6, publish the [dedicated final project repository](final.md#starting-re
 Students who miss the workshop must complete a [written TA consultation](final.md#if-you-miss-the-workshop-consultation) before submitting their project.
 Submit the recording and GitHub repository link in Moodle 48 hours before the group's defense session.
 Keep technical documentation in GitHub.
-For 25 students per TA, [final assessment](final.md) adds about 175 minutes of recording review before session 11.
+Pilot a [three-minute demonstration](final.md#recording-and-defense-pilot) with a timestamped summary verified by the TA and selective replay during the defense.
+A TA may cover up to two groups of 25 students.
+At three minutes of video and an estimated two minutes of marking and preparation per student, advance review takes 125 minutes per group or 250 minutes for two groups.
+A TA covering two groups also needs two separate three-hour defense sessions.
 Each student attends one six-minute slot including the transition.
 Confirm that the extra three-hour session fits the timetable and staffing allocation.
 Anyone who asked a partner to try the exercise mentions that request in the submission.
@@ -64,6 +69,7 @@ The course ends with the individual defense in session 11.
 Include reporting in the existing activity estimates and pilot five minutes per lab.
 [Lab 1 contributes 2% of the course grade and labs 2–9 contribute 3.5% each](assessment.md#lab-weights).
 Passing the lab component requires 80% of the weighted total (24/30).
+There is no minimum score for any individual lab.
 Each graded lab awards 90% for technical results and 10% for report completeness.
 Weight investigations by importance and award [partial credit](assessment.md#technical-partial-credit) for individual observable requirements.
 Publish [all graded checks](assessment.md#checker-transparency), their source, test cases, expected results and point values.
@@ -87,5 +93,8 @@ Each subsequent quiz covers the previous week with four questions and revisits a
 [Quiz preparation](assessment.md#quiz-preparation) includes learning outcomes, wiki links and representative questions with explanations.
 Each 15-minute quiz has five one-point questions with four options and exactly one correct answer each.
 The [best eight of nine quizzes](assessment.md#quiz-weights) each contribute up to 5% of the course grade.
+Passing the quiz component requires 50% across those eight quizzes (20/40).
 The [grading model](assessment.md) assigns 30% to labs, 40% to quizzes and 30% to the individual final.
+The provisional [passing criteria](assessment.md#passing-criteria) require 60/100 overall and all component minimums.
+Confirm whether SET is pass/fail or awards a grade and whether the university permits this threshold.
 [Passing the final](final.md#passing-the-final) requires 5/10 overall, 2/3 for investigation and 1/2 for defense.

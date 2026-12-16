@@ -64,10 +64,24 @@ The examples require the local external checkout.
   For independent practice, put the sequence in a separate expandable section so students can try first.
   Include intermediate results for chained faults and a way to replay the original failure.
 
+### Check your understanding
+
+After a checkpoint, include the exact [formative spot-check questions](assessment.md#placement-in-lab-tasks) for that milestone.
+Use the same checkpoint heading in the instructor guide for expected responses and TA hints.
+Keep investigation hints available to students separately.
+
 ### Example from week 7
 
 **Checkpoint** — With the supplied fixture, exercise X opens and shows four students.
 That incorrect count is the starting condition.
+
+**Check your understanding**
+
+- Show which exercise you opened and where you see the count.
+- How would you reproduce this observation for a teammate?
+
+A TA may ask you to demonstrate one of these.
+No written answers are required.
 
 **Troubleshooting**
 

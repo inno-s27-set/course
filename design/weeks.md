@@ -130,11 +130,12 @@ Pilot the independent case both before and after the counting repairs.
   Count Lab 0 and any follow-up together against the two hours of week 1 independent lab work.
   Measure actual installation time before making this estimate a prerequisite.
 - Weeks 2–9 labs — 15 minutes for the [quiz](assessment.md#quiz-weights), 20 for fork and setup, 65 for investigation, 35 for repair and verification, 25 for peer review and 20 for recovery and debrief.
-  A single two-minute individual check per student takes 50 TA minutes during parallel work.
-  Pilot selected checks and leave time for support.
+  Plan [two formative checks per student](assessment.md#frequency) across these eight labs, one in each four-week period.
+  At two minutes per check, six or seven students per session take 12–14 TA minutes before transitions and follow-up.
 - Session 10 — 15 minutes for the last quiz, 15 for planning, 130 for implementation with TA feedback and 20 for rehearsal.
 - Session 11 — 25 six-minute individual defense slots including transitions and 30 minutes for overruns.
-  Each TA also needs about 175 minutes before the lab to view and mark 25 recordings.
+  Subject to university approval, [record the TA’s screen and audio](final.md#evidence-from-the-live-defense) continuously for the group session.
+  For the [three-minute recording pilot](final.md#recording-and-defense-pilot), budget 125 minutes per group for advance review, or 250 minutes for two groups.
 
 ## Dependencies to pilot
 

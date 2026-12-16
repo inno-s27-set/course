@@ -58,10 +58,12 @@ Use a link pinned to the submitted revision so the TA can find the same document
 2. Push two Git commits starting from the shared baseline.
    Introduce the defect in the first commit and repair it in the second.
    A revert commit is a valid repair.
-   In a separate section of the GitHub documentation, include links to both commits, the triggering input, a comparison case and a short explanation of the evidence.
+   Link both commits in a separate [investigation summary](#investigation-summary) in the same GitHub documentation.
    Keep both commits accessible through assessment.
    No separate patch files are required.
-3. Record a demonstration of up to five minutes.
+3. For the pilot, record a demonstration of up to three minutes.
+   You may cut or speed up waiting time, such as a build or service restart.
+   Keep all relevant actions, evidence and state changes visible and readable.
    Show the failure and use observations available in the broken system to distinguish the cause from a plausible alternative.
    Explain what each observation establishes before revealing the change.
    You may reverse your change or implement another repair.
@@ -81,6 +83,75 @@ Judge creativity by the diagnostic problem the student designed.
 A one-line change can earn full credit.
 Renaming a lab example without changing the reasoning required gives little evidence of original design.
 Avoid rewarding obscure syntax, video production or time spent searching.
+
+### Investigation summary
+
+Keep the diagnosis out of the opening bug report.
+For the pilot, timestamp each key observation in the submitted video.
+Give the input or identifier and the result visible on screen, then explain what it means.
+For example, “01:10 — For exercise X, the service receives student IDs A, A, B and returns 3.
+This matches the number of submissions, while the number of distinct students is 2.”
+
+Use these headings in the existing technical documentation so the TA can refresh their memory during the defense.
+
+| Heading | What to include |
+| --- | --- |
+| Trigger and symptom | The input, expected behavior and observed failure. |
+| Comparison | The changed input and why the failure disappears or persists. |
+| Boundary evidence | The observation on each side for the same case and which alternative the evidence rules out. |
+| Cause and repair | How the defect produces the symptom, why the repair works and links to both commits. |
+
+### Preparing the defense question
+
+While grading the recording in advance, prepare one question for the student and keep it with the TA’s private grading notes.
+Check the timestamps and observations against the recording and note any discrepancies with the question.
+During the defense, use the verified summary to recall the case and replay only the relevant excerpt if needed.
+Anchor the question in a specific observation from the recording, change one fact and ask the student to reconsider the diagnosis and propose a next check.
+
+For example, “Your API returned three and the page displayed three.
+Suppose the same request now returns two but the page still displays three.
+Which part of your diagnosis would you reconsider, and what would you check next?”
+
+A strong answer recognizes that the API result no longer explains the displayed count and proposes a check such as tracing the value from the response into the rendered page.
+
+#### Reusable question templates
+
+Choose a template that fits the evidence and replace the text in braces before asking it.
+
+- **Boundary.** “You saw {value} on both sides of {boundary}.
+  Suppose {first side} now shows {different value} while {second side} stays the same.
+  How does that affect your diagnosis?
+  What would you check next?”
+- **Comparison case.** “You showed that {comparison input} worked.
+  Suppose it now produces {same symptom as the trigger}.
+  Which part of your explanation still holds?
+  What would you inspect to test it?”
+- **Repair.** “After your repair, {trigger} works as expected.
+  Suppose {previously unaffected case} now fails with {specific symptom}.
+  What might explain that result?
+  How would you test your explanation?”
+
+#### Optional AI drafting prompt
+
+TAs can use the templates directly or use the prompt below if university rules permit the tool and the data being shared.
+Supply only the technical observations needed to draft the question.
+Omit names, repository links, credentials, grades and the recording itself.
+
+> Draft three short candidate questions for an individual first-year debugging defense.
+> Use the case notes below as evidence only.
+> For each candidate, identify one recorded observation and change exactly one fact in a plausible hypothetical scenario.
+> Ask how the change affects the diagnosis and what the student would check next.
+> Keep the question neutral and answerable from the case and familiar course tools.
+> In separate TA notes, give the expected reasoning, a useful next check, what its possible results would mean and one likely misconception.
+> If the evidence is insufficient, identify what is missing.
+> Do not invent details about the original system or assign a grade.
+>
+> Case notes — {trigger, comparison case, observed values on each side of the boundary, diagnosis and repair}
+
+Check the original observation against the recording and verify that the changed scenario is technically possible.
+Select or rewrite one question that tests the [individual defense criterion](#final-grading-rubric) within the available time.
+Keep the reasoning notes private and accept other well-supported answers.
+The TA decides the score.
 
 ### Reproducing the submitted states
 
@@ -110,11 +181,22 @@ The maximum is 10 points, worth 30% of the course grade.
 | Investigation | No relevant diagnostic evidence. | Relevant observations leave the fault unresolved or cover only one side of the boundary. | Matched evidence from both sides of a relevant boundary narrows the diagnosis. | The paired evidence distinguishes competing explanations and identifies the fault. |
 | Root cause explanation | The explanation is missing or incorrect. | The student identifies the fault but only partly explains its consequences. | The student traces the fault to the symptom and explains why the comparison case behaves differently. | — |
 | Repair and verification | The repair, explanation or verification of either case is incomplete. | The student explains why the repair works and verifies the expected results for both cases. | — | — |
-| Individual defense | The student cannot reason about the changed observation. | The student gives a partly correct answer or needs substantial prompting. | The student independently revises or defends the diagnosis and proposes a useful next check. | — |
+| Individual defense | The student cannot reason about the changed observation. | The student gives a partly correct answer or demonstrates sound reasoning after a [diagnostic hint](#prompting-during-the-defense). | The student independently revises or defends the diagnosis and proposes a useful next check. | — |
 
 For example, scores of 2, 2, 2, 1 and 1 total 8/10 and contribute 24 percentage points to the course grade.
 A student who correctly explains the fault after reading the diff can earn explanation points even if their investigation lacked evidence from both sides.
 In that case the investigation earns at most one point.
+
+### Prompting during the defense
+
+Start with a neutral reminder if the student omits part of the question.
+Full credit remains available when the TA repeats the question or asks “What would you check next?” without suggesting an answer.
+
+A diagnostic hint supplies part of the reasoning by suggesting a cause, evidence source or specific check.
+For example, “Could you inspect the API response?” directs the student toward a particular source of evidence.
+After a diagnostic hint, award at most 1/2 for the defense.
+The student must still explain something relevant about the changed observation.
+Simply repeating the suggestion earns 0/2.
 
 ## Passing the final
 
@@ -125,15 +207,56 @@ Students must meet all three minimums in the same assessment.
 - Earn at least 1/2 for the individual defense.
 
 Record the five scores and the pass decision separately.
-If a minimum is missed, identify it in the feedback.
 For example, a student who earns all eight recording points and zero for the defense scores 8/10 and fails the final.
 A student with scores of 1, 2, 1, 0 and 1 earns 5/10 and passes the final.
 The [other course requirements](assessment.md#passing-criteria) still apply.
+
+### TA judgment and feedback
+
+Use the [written rubric](#final-grading-rubric) and [worked example](#calibration-example) to judge the evidence.
+Accept technically sound reasoning even when it differs from the prepared answer.
+If a case is uncertain, the grading TA may consult another TA before deciding.
+The grading TA remains responsible for the decision.
+Calibration sessions and second reviews are optional.
+
+For a failing final, give the student a brief written explanation that names each missed minimum and cites the relevant evidence or gap.
+Use the existing assessment notes for this explanation.
+A passing final needs no separate written justification.
+
+> Your total was 8/10, but the defense earned 0/2 and requires at least 1/2.
+> When the API returned the correct count and the page still showed three, you repeated the original diagnosis without explaining how it could account for the changed response.
+
+### Releasing results
+
+After each group’s defense session, the TA confirms the final assessment scores and pass decisions and releases them to the individual students in Moodle.
+Include the written explanation for each failing decision.
+The TA may give brief verbal feedback during the defense but leaves scores and pass decisions for Moodle.
+
+### Evidence from the live defense
+
+The submitted demonstration documents the investigation.
+Only the live exchange shows how the student responded to the changed scenario and what help the TA provided.
+Subject to university approval, the standard procedure is one continuous recording of the TA’s screen and microphone for each group’s entire three-hour defense session.
+No camera is required.
+Confirm notice, consent, storage and access requirements before recording.
+
+Start the recording on the TA’s computer and verify both tracks before the first defense.
+Keep it running through transitions and stop it after the last defense.
+Mark each student’s start time in the existing private defense notes so a reviewer can locate the exchange.
+Use a quiet room and a dedicated desktop to limit incidental capture.
+If grade entry is captured, keep other students’ marks out of view of the next student.
+Store the file privately and restrict access to authorized staff.
+
+**Open question for the instructor.**
+What university appeal procedure and deadlines apply, and how long must the recording be retained before deletion?
+The instructor will clarify these points separately.
 
 ## Targeted reassessment
 
 Subject to university reassessment rules, students may keep the original defect unless it prevents them from meeting the rubric.
 Use the same rubric and all three passing minimums on reassessment.
+
+### When a student misses a final minimum
 
 | Missed minimum | What to repeat |
 | --- | --- |
@@ -143,6 +266,19 @@ Use the same rubric and all three passing minimums on reassessment.
 
 When several minimums are missed, address them together in one reassessment.
 For example, a student who misses both investigation and defense submits one revised recording and completes one defense with a new scenario.
+
+### Improving a passing final
+
+Students who choose the final for an [overall course shortfall](assessment.md#reassessment-for-an-overall-shortfall) have two options.
+
+- **Repeat only the defense.**
+  Keep the recording and its scores.
+  Give the student a new scenario and add the new defense score to the retained recording scores.
+- **Revise the recording and defend again.**
+  Assess the revised recording and the new defense together.
+
+Keep the higher passing total out of 10.
+A student who already earned 2/2 for defense can improve the total only by revising the recording and defending again.
 
 ## Mandatory boundary requirement
 
@@ -236,7 +372,30 @@ Allow time for that exchange before the recording deadline, 48 hours before your
 
 ## Feasibility and open decisions
 
-At 25 students per TA, five minutes of video and two minutes of marking each require 175 minutes outside the lab.
+The pilot uses a three-minute recording limit.
+A TA may cover two groups of 25 students, with a separate three-hour defense session for each group.
+Assuming two additional minutes per recording for marking and question preparation, the workload for full-length recordings is as follows.
+
+| Recording limit | Advance review for 25 | Advance review for 50 | Review and two defense sessions for 50 |
+| --- | ---: | ---: | ---: |
+| Five minutes (previous plan) | 2 h 55 min | 5 h 50 min | 11 h 50 min |
+| Three minutes (pilot) | 2 h 5 min | 4 h 10 min | 10 h 10 min |
+
+The estimates assume that any live replay fits within the scheduled sessions.
+Time the TA’s review, including repository checks, summary verification, rubric scoring and preparing the defense question.
 Schedule six minutes per student including transitions, leaving 30 minutes for delays in a three-hour session.
 Each student attends one slot and has no further submission.
 Confirm the timetable and staffing for the additional session.
+
+### Recording and defense pilot
+
+1. Ask first-year students to record several similar investigations and prepare timestamped summaries.
+   Check whether the evidence on both sides of the boundary, the alternative explanation and both verification cases remain readable within three minutes.
+2. Have a TA grade each submission in advance and prepare a question.
+   Record viewing time and additional review time separately to test the two-minute marking estimate.
+   Include time spent verifying or rewriting any AI suggestions.
+3. After two days, shuffle the cases and run six-minute mock defenses using the verified summaries and selective replay.
+   Record any mistaken case details, time spent recovering context, replay time and whether the student had time to explain a next check before scoring and handover.
+4. For comparison, try full replay on comparable cases.
+   If the TA confuses cases or the slot overruns, identify where time was lost before settling the format.
+   If students omit essential evidence to fit the recording limit, revisit the limit.

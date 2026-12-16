@@ -5,23 +5,25 @@
 Compute each component as a percentage, then calculate the course score as 0.30 × labs + 0.40 × quizzes + 0.30 × final project and defense.
 Passing requires the overall course pass mark, the lab and quiz minimums and all three [final requirements](final.md#passing-the-final).
 Lab spot checks remain formative.
-The quiz threshold remains a proposal.
-Confirm the institutional pass mark and university rules for [targeted final reassessment](final.md#targeted-reassessment) before publication.
+Confirm whether the university records SET as pass/fail or awards a grade.
+Verify the overall pass mark and university reassessment rules before publication.
 
 ## Assessment systems
 
 The custom web interface handles automated lab checks, attempt history, diagnostics, paper quiz entry, scoring and feedback.
 Course staff export each lab and quiz score to Moodle so the gradebook remains usable after the assessment service closes.
 Moodle holds the official gradebook, final project submissions, overall course grades, announcements and deadlines.
+TAs release [confirmed final assessment results](final.md#releasing-results) in Moodle after each group’s defense session.
 GitHub hosts course materials, the wiki, lab repositories and final project documentation.
 
-Keep the first release focused on lab and quiz results.
+Include a [group roster for formative checks](#spot-check-roster) in the lab section of the web interface.
 Leave the overall course dashboard to Moodle.
 Preserve the link between each quiz item and its learning outcome for later analysis.
 
 ### Moodle grade export
 
-Keep 18 individual grade items per student in Moodle.
+Keep all 18 regular lab and quiz marks in Moodle.
+Exclude formative spot-check records and follow-up notes from the grade export.
 
 - **Labs 1–9** — Import each best complete attempt out of 100, including technical and report points.
   Apply the [lab weights](#lab-weights) to obtain the contribution out of 30.
@@ -29,6 +31,10 @@ Keep 18 individual grade items per student in Moodle.
   Use the [best eight](#quiz-weights) for the contribution out of 40.
   Preserve the distinction between absence, a graded zero and results awaiting entry.
 
+For [quiz reassessment after an overall shortfall](#extra-quiz-for-an-overall-shortfall), record the extra score separately and retain all nine original marks.
+For [reassessment below the quiz minimum](#reassessment-below-the-quiz-minimum), record the cumulative test score out of 20 separately and retain all nine original marks.
+Use the higher of the original best-eight total and the scaled cumulative test score, both out of 40.
+If an extra quiz follows a passing cumulative test, apply the one-point rule to the quiz contribution once and keep both raw scores unchanged.
 Use component totals for reconciliation and avoid counting them again as graded items.
 For example, 24 lab points, 32 quiz points and 8/10 on the final give 24 + 32 + 24 = 80/100.
 Apply the [passing criteria](#passing-criteria) separately, including the investigation and defense minimums.
@@ -53,8 +59,11 @@ Use readable files such as CSV and JSON with a guide to the fields and scoring r
   Capture the files when an attempt becomes the best so later changes to the fork cannot erase the evidence.
   Exclude credentials and unrelated logs.
 - **Quizzes** — Preserve the marked papers or approved scans, variant questions and keys, entered responses, absence records and any corrections.
-  Record which score was dropped.
-- **Final** — Keep the submitted recording, a copy of the referenced project materials, the five rubric scores, defense notes and the pass decision.
+  Record which scores were dropped before and after any reassessment.
+- **Final** — Keep the student’s prerecorded demonstration, a copy of the referenced project materials, the five rubric scores, defense notes and the pass decision.
+  For a failing final, retain the [brief written explanation](final.md#ta-judgment-and-feedback) with the decision.
+- **Live defenses** — Subject to university approval, keep one [private screen and audio recording per group](final.md#evidence-from-the-live-defense).
+  The instructor will clarify the appeal procedure and recording retention period.
 - **Corrections** — Record the previous and revised marks, reason, date and responsible staff member.
 
 Before shutdown, reconcile every imported grade and component total against the final export.
@@ -92,6 +101,7 @@ Multiply each lab’s best complete score out of 100 by its course weight and di
 Add the nine contributions to get the lab contribution out of 30.
 For the lab component percentage, divide that total by 30 and multiply by 100.
 The 80% lab minimum requires at least 24 of the 30 course points.
+There is no minimum score for any individual lab.
 
 ## Quiz weights
 
@@ -112,7 +122,7 @@ Identify the source week and outcome of each question in the instructor key.
 Drop the lowest quiz score and add the remaining eight scores out of five.
 Each retained point contributes one percentage point to the course grade.
 Divide the total by 40 and multiply by 100 to get the quiz component percentage.
-The proposed 50% quiz minimum corresponds to 20 of the 40 retained points.
+The 50% quiz minimum corresponds to 20 of the 40 retained points.
 
 Enter a missed quiz as zero for this calculation.
 One absence can therefore be absorbed by the dropped score.
@@ -237,15 +247,78 @@ No regular coursework is due after the final session.
 | Component | Minimum | Status |
 | --- | --- | --- |
 | Labs | 80% of the weighted lab component (24/30) | Agreed. |
-| Quizzes | 50% average across the best eight quizzes | Proposed. |
+| Quizzes | 50% across the best eight quizzes (20/40) | Agreed. |
 | Final project and defense | 5/10 overall, 2/3 for investigation and 1/2 for defense | Agreed. All three must be met. |
+| Overall course score | 60/100 in addition to all component minimums | Provisional pending university confirmation. |
 
-Apply the course pass mark separately.
 At 80% for labs, 50% for quizzes and 5/10 for the final, the weighted score is 24 + 20 + 15 = 59%.
-For an illustrative overall pass mark of 60%, these minimums alone would be insufficient.
+Under the provisional rule, a student with these scores needs one more course point from any component.
 Check unrounded scores against the floors.
 Avoid separate pass hurdles for each quiz.
-Inspect quiz difficulty and the effect of guessing before settling the quiz minimum.
+Inspect quiz difficulty and the effect of guessing during the quiz pilot.
+
+## Reassessment for an overall shortfall
+
+Subject to university rules, students who meet every component minimum but fall short of the overall pass mark may choose one component for reassessment.
+This includes students who first meet all component minimums after reassessment.
+Recalculate the course total using the updated marks and allow time for the overall shortfall procedure in the same reassessment round.
+
+Students may choose labs, quizzes or the final project and defense.
+Keep the current passing component score unless the reassessment earns a higher score and meets every minimum for that component.
+For example, a final reassessment worth 8/10 with zero defense points cannot replace a passing 5/10.
+Keep the other two component scores and apply the same weights and passing criteria.
+For example, a student with 24/30 for labs, 20/40 for quizzes and 15/30 for a passing final could reach 60/100 by raising the quiz score to 21/40.
+
+Students who miss a [final minimum](final.md#passing-the-final) must address it through [targeted final reassessment](final.md#targeted-reassessment).
+Students who choose to [improve a passing final](final.md#improving-a-passing-final) may repeat only the defense with a new scenario or revise the recording and defend again.
+
+### Lab resubmissions for an overall shortfall
+
+Students who choose labs under this rule may resubmit up to two labs of their choice.
+Use the original checks and [lab weights](#lab-weights).
+For each selected lab, retain the highest score from a single eligible complete attempt across the original submissions and reassessment.
+Keep all other lab marks unchanged and recalculate the weighted total out of 30.
+For example, raising two regular labs from 80% to 100% adds 0.7 course points each, bringing a course score of 59 to 60.4.
+
+The two-lab limit does not apply to [students below the lab minimum](#reassessment-below-the-lab-minimum).
+
+### Extra quiz for an overall shortfall
+
+Students who choose quizzes under this rule take one additional 15-minute, closed-book paper quiz covering the whole course.
+Use five one-point questions with four options and one correct answer each.
+For students who passed through the regular quizzes, add the best eight of the ten scores to obtain the revised contribution out of 40.
+For example, if the lowest of the eight retained scores was 2/5, a new score of 3/5 adds one course point.
+A score of 2/5 or lower leaves the total unchanged.
+
+Students below 20/40 take the [cumulative test](#reassessment-below-the-quiz-minimum) first.
+If they pass that test, meet all other component minimums and still fall short overall, use the following rule when they choose the extra quiz.
+A score of 3/5 or higher adds exactly one course point to the scaled cumulative test result.
+A score below 3/5 leaves it unchanged.
+Exclude this extra quiz from the best-eight calculation.
+For example, with 24/30 for labs, 20/40 from the cumulative test and 15/30 for a passing final, a 3/5 raises the quiz contribution to 21/40 and the course total to 60/100.
+
+## Reassessment below the quiz minimum
+
+Subject to university rules, students who earned less than 20/40 across their best eight quizzes take one 60-minute, closed-book paper test covering the whole course.
+Use 20 one-point questions in the [regular quiz format](#quiz-weights), each with four options and one correct answer.
+Multiply the number of correct answers by two to obtain the reassessment score out of 40.
+The 50% minimum requires 10 correct answers out of 20.
+The cumulative test is scored separately from the best-eight calculation.
+A passing test replaces the original quiz contribution with the full scaled score, up to 40/40.
+For example, a student who originally earned 16/40 and answers 16 of 20 questions correctly earns 32/40 toward the course total.
+If the student also fails the cumulative test, keep the higher of the two scores.
+For example, an original 16/40 and a reassessment of 6/20 (12/40) leave the quiz contribution at 16/40.
+The student still falls short of the 20/40 quiz minimum.
+
+## Reassessment below the lab minimum
+
+Subject to university rules, reopen all nine labs during a designated reassessment window for students who earned less than 24/30.
+Students choose which labs to submit and may work on as many as they need.
+Use the original checker, scoring rules and [lab weights](#lab-weights).
+Keep the highest score from a single eligible complete attempt for each lab across both periods.
+Recalculate the weighted total and apply the same 24/30 minimum.
+
+Keep the submission interface, checker and [staging VMs](lab-lifecycle.md) available during the window.
 
 ## Lab submission web interface
 
@@ -437,23 +510,84 @@ Use a cropped screenshot only when the visual state matters.
 Before publishing to a public fork, check for account details, tokens, cookies, private URLs and unrelated windows.
 Never request raw terminal logs or environment dumps.
 
-## Proposed practical checks
+## Formative practical checks
 
-Pilot two brief demonstrations per student during ordinary lab work.
+Conduct brief individual demonstrations during ordinary lab work.
 Use these spot checks for feedback only.
 Neither a missed observation nor a guided attempt affects lab credit.
+
+### Choosing a question
+
+Course staff organize the same questions by checkpoint in the student task text and the instructor guide.
+Start by asking “What have you done so far?”
+Choose a question about a step the student has already completed.
+If no question fits yet, use a completed milestone from an earlier lab or return later.
+
+Include all four fields below for each question in the instructor guide.
+These examples show how the prompt changes as a student progresses through deployment.
+
+| Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
+| --- | --- | --- | --- |
+| Connected to the VM | Show how you know which machine this shell is running on. | The student checks the host identity and compares it with the assigned VM. | Where can you find the expected host name? |
+| Application started | Which container is running the backend? Show how you know. | The student identifies the backend in the container list and interprets its current state. | Which column tells you the container’s state? |
+| Application started | What evidence would tell you whether the backend is responding to requests? | The student sends a request to the backend and shows the response. | What can you observe from the client? |
+
+### Placement in lab tasks
+
+Publish the exact spot-check questions under “Check your understanding” immediately after the relevant checkpoint.
+The student scrolls to their last completed checkpoint and the TA chooses one of the questions there.
+Keep the expected observations and suggested hints in the instructor guide under the same checkpoint heading.
+Students can use the questions for practice without writing answers or waiting for a TA.
+
+> **Checkpoint — Application started**
+>
+> **Check your understanding**
+>
+> A TA may ask you to demonstrate one of these during the lab.
+> No written answers are required.
+>
+> - Which container is running the backend?
+>   Show how you know.
+> - What evidence would tell you whether the backend is responding to requests?
+
+### Frequency
+
+Plan two individual checks per student, one in each of the following periods.
+For a group of 25, schedule six or seven students per lab and rotate through the whole group in each period.
 
 - Weeks 2–5 — Ask the student to find their running service or identify the checked-out revision and show how they verified it.
 - Weeks 6–9 — Ask the student to repeat a request and locate its corresponding parameter, database record or log entry.
 
+### Spot-check roster
+
+Give TAs a group roster in the assessment web interface with one row per student and separate columns for weeks 2–5 and weeks 6–9.
+For each period, show the check status, the lab and checkpoint observed, and an optional follow-up note.
+Count both independent and guided demonstrations as completed checks for that period.
+For a guided demonstration, mark the check as guided and set a separate follow-up flag.
+Let the TA find students still waiting for a check and those who need another visit, including students whose check is complete.
+A substitute TA covering the group can use the same roster.
+
+Let TAs select the checkpoint and status and complete the check without typing.
+Keep the roster, follow-up flags and internal notes visible only to staff.
+Record an infrastructure problem separately so the next TA knows why the demonstration was interrupted.
+Keep these observations separate from scores and pass decisions.
+
+### Giving feedback
+
+Give verbal feedback during the check.
+A TA may also add a short practice suggestion in a separate field visible to that student in the web interface.
+For example, “Try finding the database container using the same steps you used for the backend.”
+The student can act on the verbal feedback even if the TA leaves the field blank.
+
 Allow the wiki and supplied instructions.
 When assessing independent command-line work, give a changed case that leaves the operation and target for the student to select.
 Looking up syntax is allowed.
-If the TA supplies the operation, record the attempt as guided and revisit the choice on another case.
+If the TA supplies the operation, record the demonstration as guided.
 Each student operates the tools and answers individually.
 The TA asks for one changed input, observes the action and records whether the student connected the observation to the question.
-If help was needed, give feedback and revisit the task later.
+If help was needed, revisit the skill with a different case when possible.
 Record infrastructure failures separately.
-At two minutes per check, 25 students × 2 checks take 100 TA minutes across eight labs, about 12–13 minutes per lab before retries and transitions.
+At two minutes per check, 25 students × 2 checks take 100 TA minutes per group across eight labs, about 12–13 minutes per lab before follow-up visits and transitions.
+A TA covering two groups spends 200 minutes on these checks across both groups.
 These samples support narrow claims about the observed actions.
 They cannot certify every practical outcome.

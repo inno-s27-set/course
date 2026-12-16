@@ -83,7 +83,8 @@ Use two criteria, resource contention during a demo and ability to continue edit
 
 ## Delivery constraints
 
-Ten groups of 25 students each have one TA per group.
+Each of the ten groups of 25 students has one TA.
+A TA may cover up to two groups (50 students) in separate sessions.
 Students develop on Linux or macOS laptops and use GitHub Actions for integration builds and tests.
 Each student receives a NixOS staging VM with 4 GB RAM and two CPUs.
 SET has no production environment.
@@ -278,6 +279,8 @@ See [observability](observability.md) for the proposed OpenObserve investigation
 
 See [security cases](security.md) for the proposed deployment and untrusted execution examples.
 
-See [assessment and passing criteria](assessment.md) for the agreed 30/40/30 weights, 80% lab minimum, final requirements and proposed quiz minimum.
+See [assessment and passing criteria](assessment.md) for the agreed 30/40/30 weights, 80% lab minimum, 50% quiz minimum and final requirements.
+The overall pass mark is provisionally 60%.
+Confirm whether SET is pass/fail or awards a grade.
 
 [Decision records](decisions/README.md) distinguish product architecture from course delivery choices.

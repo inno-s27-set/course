@@ -82,7 +82,9 @@ They need no experience authoring Nix expressions.
    Preserve the provided system, access configuration and unrelated resources.
    Students do not need to clean the VM before class.
 
+Provide working staging VMs during the [lab reassessment window](assessment.md#reassessment-below-the-lab-minimum).
 There is no routine requirement to preserve deployments for reassessment.
+For [lab resubmissions](assessment.md#lab-resubmissions-for-an-overall-shortfall), students can redeploy from their forks if the original deployments have been removed.
 In an exceptional case, instructors may ask a student to repeat the lab.
 Explain why disposable seeded data makes this cleanup appropriate and what would change for a customer database.
 

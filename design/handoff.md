@@ -1,36 +1,32 @@
 # SET design handoff · 16 December 2026
 
-## Resume at question 96
+## Resume at question 125
 
-The instructor answered through question 95 and paused after seeing question 96.
-**Question 96 is unanswered.**
+The instructor answered through question 124.
+Question 125 has not been asked.
+The instructor will clarify the appeal procedure separately.
+Leave that question open until the instructor reports back.
 Continue the interview one material decision at a time.
 Explain tradeoffs, recommend an option, wait for the instructor’s choice and record it in the relevant design files.
 The goal is a first-year spring course another instructor can teach with minimal consultation.
 
-### Should every lab have an individual minimum?
+### Suggested next topic for question 125
 
-Question 95 set the [weighted lab minimum](assessment.md#lab-weights) at 80% (24/30 course points).
-Keep that minimum in all three options.
+Decide how to pilot the [week 7 count discrepancy](weeks.md#week-7-example-to-pilot).
+Consider walking through one investigation from the student’s first observation to the checker result and TA feedback before expanding the [outcome inventory](#possible-follow-up-after-scope-review).
+This would test whether the proposed checks distinguish a working repair from a sound diagnosis.
+The pilot has not been run.
 
-- **A.**
-  Use only the weighted aggregate.
-- **B.**
-  Also require at least 50% on every lab.
-- **C.**
-  Also require at least 50% on eight of the nine labs.
+### Latest decisions
 
-The previous recommendation was A, to allow flexibility for absences and avoid additional reassessment work.
-The tradeoff is that full marks on seven regular labs earn 24.5/30, enough to skip setup and one regular lab.
-Missing two regular labs leaves at most 23/30 even with full setup credit.
-These are examples under A, not an agreed absence policy.
-
-After question 96, consider the quiz minimum and overall pass rules.
-The proposed quiz floor is 50% (20/40 across the best eight quizzes).
-The agreed lab and final floors plus that proposed quiz floor yield 24 + 20 + 15 = 59/100.
-The 60% overall example is illustrative.
-Check institutional rules before treating it as binding.
-See [passing criteria](assessment.md#passing-criteria) and [final minimums](final.md#passing-the-final).
+- Questions 96–109 set [passing and reassessment rules](assessment.md#passing-criteria).
+  All component minimums together yield 59/100, one point below the provisional course pass mark.
+  Distinguish reassessment of a failed component from recovery of an overall shortfall.
+- Questions 110–115 set [two formative checks](assessment.md#formative-practical-checks) per student.
+  Publish the prompts inline and let TAs record completion without typing.
+- Questions 116–124 define the [recording and defense pilot](final.md#recording-and-defense-pilot).
+  For up to 50 students per TA, test a three-minute student video, a verified timestamped summary, a question prepared in advance and selective replay.
+  The separate [continuous recording of each group’s live defenses](final.md#evidence-from-the-live-defense) requires university approval.
 
 ## Current state and editing workflow
 
@@ -42,7 +38,6 @@ Timings, marking procedures and the availability of the extra session still need
 The checker, web interface and deployment workflows are design decisions and proposals, not implementations delivered in this session.
 
 - Run `git status --short` before editing.
-  At handoff the design changes were staged except this untracked handoff.
   Preserve the existing index and unrelated local changes in `syllabus.md`, `meetings`, `lab-vms`, `TODO.md`, `external/` and `labs/`.
   Local external references may be absent in another checkout.
 - Edit [scope.toml](scope.toml) for weekly records and [scope-intro.md](scope-intro.md) for the review introduction.
@@ -86,6 +81,7 @@ The checker, web interface and deployment workflows are design decisions and pro
   Keep descriptions optional.
   No agent access is assumed.
 - Ten lectures and eleven three-hour sessions, 250 students in ten groups, one TA per group.
+  Each TA may cover up to two groups (50 students).
   Nine closed-book conceptual quizzes start labs 2–10.
   Typical prepared students should finish in class.
   Lab 0 is advance setup and lab 1 remains mainly setup.
@@ -105,7 +101,8 @@ The checker, web interface and deployment workflows are design decisions and pro
   Execution isolation and workload assumptions remain open.
 - Labs 30%, quizzes 40%, final 30%.
   Passing requires overall and component minimums.
-  The lab floor is 80% and the quiz floor remains provisional.
+  The lab floor is 80% across weighted labs with no individual lab minimum.
+  The quiz floor is 50% across the best eight quizzes.
   Unlimited checker retries before the deadline.
   Prioritize deployed state and configuration.
   Peer review history and CI activity are secondary.
@@ -140,11 +137,12 @@ The checker, web interface and deployment workflows are design decisions and pro
 
 ## Open decisions with consequences
 
+- The instructor will clarify the university appeal procedure, deadlines and [live recording retention and deletion](final.md#evidence-from-the-live-defense).
 - Confirm institutional pass and reassessment rules.
-  The proposed 50% quiz floor remains open, with 60% overall used as an example.
+  Confirm whether SET is pass/fail or awards a grade and whether the provisional 60% overall minimum applies.
 - How much time can TAs spend observing practical work?
-  Short spot checks are proposed as formative.
-  The proposed defense schedule and recording length need a pilot.
+  Pilot the time needed for two formative checks per student.
+  Pilot the defense schedule, the three-minute demonstration and the estimated two minutes of marking per submission.
 - Confirm weekly ordering.
   Lab activation scripts, submodules, advanced Git recovery and the exact wiki delivery method are conditional ideas.
 
@@ -219,7 +217,7 @@ Question 88 replaced question 87’s peer marking proposal with TA grading after
 Question 89 releases answers and explanations for each used variant after all groups finish the quiz.
 Question 90 assigns response entry to TAs and automatic scoring by variant to the web interface.
 Question 91 adds individual scores, aggregate, released answers and explanations, and revision suggestions by learning outcome.
-### Grade records and thresholds · Questions 92–95
+### Grade records and thresholds · Questions 92–109
 
 Question 92 limits the custom interface to lab and quiz assessment with grade export to Moodle.
 Moodle holds the official gradebook and final submissions.
@@ -229,3 +227,49 @@ Keep all 18 lab and quiz marks in Moodle.
 Question 94 retains [all lab attempt results](assessment.md#evidence-to-retain-after-shutdown) and submitted materials for the highest-scoring eligible complete attempt only.
 Confirm archive ownership, access and institutional retention rules.
 Question 95 sets the weighted lab minimum at 80% (24/30).
+Question 96 makes the [weighted lab minimum](assessment.md#lab-weights) the only lab score requirement.
+Question 97 sets the [quiz minimum](assessment.md#quiz-weights) at 50% across the best eight of nine quizzes (20/40).
+Question 98 provisionally sets the overall pass mark at 60% in addition to all component minimums.
+The official grading format remains open.
+Question 99 lets students who meet every component minimum but fall short overall [choose one component for reassessment](assessment.md#reassessment-for-an-overall-shortfall), subject to university rules.
+Question 100 keeps the higher passing component score when reassessing an overall shortfall.
+Question 101 gives students choosing [quiz reassessment for an overall shortfall](assessment.md#extra-quiz-for-an-overall-shortfall) one additional cumulative five-question quiz and counts the best eight of ten.
+Question 102 allows [resubmission of up to two labs](assessment.md#lab-resubmissions-for-an-overall-shortfall) of the student’s choice for an overall shortfall, retaining the best complete attempt per lab.
+Question 103 lets students [improving a passing final](final.md#improving-a-passing-final) repeat only the defense with a new scenario or revise the recording and defend again.
+Question 104 reopens all nine labs for [students below 24/30](assessment.md#reassessment-below-the-lab-minimum) during a designated window.
+Students choose which labs to improve under the original checks and scoring rules.
+Question 105 adopts a [60-minute cumulative closed-book paper test](assessment.md#reassessment-below-the-quiz-minimum) for students below 20/40 on quizzes.
+Scale 20 questions to 40 points and require at least 10 correct answers.
+Question 106 awards full credit for a passing cumulative test.
+The scaled score replaces the original quiz contribution without a cap at 20/40.
+Question 107 keeps the higher of the original quiz contribution and the scaled cumulative test score if both fall below 20/40.
+The quiz component remains failed.
+Question 108 allows the [overall shortfall procedure](assessment.md#reassessment-for-an-overall-shortfall) in the same round once reassessment brings every component up to its minimum, subject to university rules.
+Question 109 awards exactly one additional course point for at least 3/5 on the [extra quiz](assessment.md#extra-quiz-for-an-overall-shortfall) after a passing cumulative test.
+A lower score leaves the contribution unchanged.
+
+### Practical checks · Questions 110–115
+
+Question 110 adopts a [staff question bank organized by milestone](assessment.md#choosing-a-question).
+Ask about a completed step, falling back to a previous lab or returning later if needed.
+Question 111 sets [two formative checks](assessment.md#frequency) per student, one in weeks 2–5 and one in weeks 6–9.
+Question 112 publishes [exact spot-check questions](assessment.md#placement-in-lab-tasks) at the relevant checkpoints and keeps expected responses and TA hints in the instructor guide.
+Question 113 puts the [group roster](assessment.md#spot-check-roster) in the assessment web interface with check status, observed milestone and optional follow-up notes, separate from grades.
+Question 114 counts guided demonstrations as completed checks and flags them separately for follow-up when possible.
+Question 115 makes [verbal feedback](assessment.md#giving-feedback) standard and allows an optional written practice suggestion visible to the student.
+TAs can record a check without typing.
+
+### Final recording and defense · Questions 116–124
+
+Question 116 originally set a five-minute maximum, revised for the pilot in question 119.
+Question 117 permits cutting or speeding up waiting time while keeping relevant actions, evidence and state changes visible and readable.
+Question 118 uses a [structured summary](final.md#investigation-summary) in the existing GitHub documentation and a TA question prepared while grading in advance.
+Question 119 adopts a [three-minute recording pilot](final.md#recording-and-defense-pilot) with a TA-verified timestamped summary and selective replay.
+Test recall after two days and compare with full replay.
+Question 120 provides [reusable templates](final.md#reusable-question-templates) and an [optional AI drafting prompt](final.md#optional-ai-drafting-prompt), subject to university data rules.
+The TA verifies and selects the question and grades the response.
+Question 121 allows full credit after a neutral reminder and caps the defense at 1/2 after a [diagnostic hint](final.md#prompting-during-the-defense).
+Question 122 leaves [grading judgment](final.md#ta-judgment-and-feedback) with the TA using the rubric and examples.
+Require a brief written justification for a failing final and allow optional consultation with another TA.
+Question 123 releases [confirmed final assessment results](final.md#releasing-results) in Moodle after each group’s defense session.
+Question 124 adopts [one continuous private screen and audio recording](final.md#evidence-from-the-live-defense) per group’s defense session as standard, subject to university approval.

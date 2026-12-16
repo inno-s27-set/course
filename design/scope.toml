@@ -107,7 +107,7 @@ requires = ["handler","count","quality"]
 decision = "Revisit one incident and compare two earlier choices under changed constraints. Explain which benefit is lost and which cost remains."
 tasks = [[15,"Take the final quiz with four questions on week 9 and one on weeks 1–8"],[15,"Sketch the symptom, boundary and comparison case"],[130,"Begin implementation immediately and complete the required individual TA consultation while testing the defect"],[20,"Rehearse the demo and check that the evidence distinguishes two plausible causes"]]
 level = "Create"
-check = "Submit separate Git commits for the defect and repair. Record evidence on both sides of a boundary. Explain why the repair works and verify both the trigger and comparison case. Reversing the defect is acceptable. Submit the recording 48 hours before session 11."
+check = "Submit separate Git commits for the defect and repair. Record evidence on both sides of a boundary. Explain why the repair works and verify both the trigger and comparison case. Reversing the defect is acceptable. For the pilot, submit a recording of up to three minutes and a link to the timestamped summary 48 hours before session 11."
 limit = "Demonstrate locally or on staging using the shared final project revision and practiced techniques. Students can implement the defect with or without an agent."
 
 [defense]
@@ -115,7 +115,7 @@ title = "A maintainer challenges the explanation for a defect"
 notes = "final"
 swp = "Technical handover"
 requires = ["workshop"]
-decision = "The TA reviews the recording in advance and changes one observation during the individual defense."
+decision = "The TA verifies the summary against the recording and prepares a changed scenario in advance. Use the summary during the defense and replay excerpts as needed."
 tasks = [[150,"Schedule 25 individual slots of six minutes each, including transitions"],[30,"Allow for delays and overruns"]]
 level = "Analyze"
 check = "Explain how the changed observation affects the diagnosis and select a check whose possible results distinguish the remaining explanations."
