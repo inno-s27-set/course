@@ -1,4 +1,4 @@
-# Ten-week teaching plan
+# Eleven-session teaching plan
 
 The course follows Debugging Gym from first launch to evidence about its behavior on staging.
 Each lab opens with a user-visible problem.
@@ -47,7 +47,8 @@ Use a separate prepared state for the demonstration so setup success in lab 1 is
 | 165–180 | Repeat the smoke check in a fresh terminal and record unresolved blockers for follow-up. |
 
 The proposed minimum readiness check is a local checkout with a working development shell and a passing local smoke check.
-Keep the guided PR as practice for every pair and allow completion in the remaining homework time.
+Require passing local readiness results and GitHub workflow checks for full technical credit.
+Allow students to complete the guided PR by the start of session 2.
 If a machine remains blocked, let the student follow the demonstration with a partner and record which individual check remains outstanding.
 The partner's machine cannot establish individual readiness.
 Skip a staging deployment in week 1.
@@ -60,22 +61,28 @@ Exclude troubleshooting details only some students encountered.
 ## Weekly plan
 
 Each link gives the instructor more detail about the intended depth.
-The last column describes the evidence to seek from one student.
+The last column describes evidence to seek from one student.
+During ordinary labs, use these observations for feedback only.
+In weeks 1–9 each student completes a [required report](assessment.md#required-lab-reports) by the start of the next lab.
+Include reporting time in the investigation budget.
+The course ends with [individual defenses](assessment.md#submission-schedule) in session 11.
+Each [graded lab](assessment.md#evidence-for-each-component) allocates 90% to technical results and 10% to report completeness.
 Use the following week's quiz for conceptual variants and observe practical work during the lab.
 A passing automated check only establishes the behavior it tests.
 
 | Week | Lecture question and decision | Lab starting problem and investigation | Individual evidence |
 | --- | --- | --- | --- |
 | 1 | Who uses the Gym and what does a successful submission look like? Demonstrate the teacher and student journeys. Compare project-local tooling with host installations. | [Setup](lab-lifecycle.md) — Complete machine setup. Use a tool missing in a new terminal to demonstrate PATH and the project shell. Launch the complete application, check one user journey and practice the guided PR. | Apply — From a fresh terminal show where the tool comes from and run the local smoke check. |
-| 2 | How does a change become a reviewed revision? Compare direct pushes and protected branches. Explain what a CI run can establish. | [Collaboration](collaboration.md) — A fix exists on a partner's branch but is missing from the expected revision. Inspect history, branch tips and diffs. Open a linked PR in each fork and inspect the first automated check. | Apply — Identify the commit containing the fix and demonstrate the partner approval and resulting merge. |
-| 3 | What survives replacing a container? Compare native processes, containers and VMs. | [Containers](containers.md) — A submission survives restart but disappears on replacement. Inspect mounts, patch the configuration and repeat with fresh data. | Analyze — Predict which records will persist under a different mount configuration and verify the prediction. |
+| 2 | How does a change become a reviewed revision? Compare direct pushes and protected branches. Explain what a CI run can establish. | [Collaboration](collaboration.md) — A teacher still sees the wrong instructions after a merge. Inspect the diff, PR and CI run, then deploy the merged revision and verify both links. | Apply — Identify the commit containing the fix and demonstrate the partner approval and resulting merge. |
+| 3 | What survives replacing a container? Compare native processes, containers and VMs. | [Containers](containers.md) — A submission survives restart but disappears on replacement. Inspect mounts, patch the configuration and repeat with fresh data on staging. | Analyze — Predict which records will persist under a different mount configuration and verify the prediction. |
 | 4 | How does a revision reach staging? Compare source deployment with distributing an image. Draw the network path through Caddy. | [Deployment](networking.md) — The VM responds on loopback but the laptop cannot reach it. Deploy over SSH, inspect the published address and verify the correction from both hosts. | Analyze — Match the checkout to the intended revision and explain which connection the failed check tested. |
 | 5 | What can the browser establish about an access failure? Compare session state with signed tokens. | [Web investigation](browser.md) — A teacher cannot open their own exercise. Inspect the page, request, session and response. Repeat via the documented API with the same identity. Run the supplied authorization tests. | Analyze — Distinguish missing authentication from denied access using a changed request and the API contract. |
 | 6 | What happens after a request reaches FastAPI? Compare a single handler with separated responsibilities. | [Backend](backend.md) — A valid submission receives the wrong status. Trace a request through the handler and service, inspect a branch and run the supplied unit and regression tests. | Apply — Pause a second request and show its input and caller. Explain which value led to the observed result. |
 | 7 | How do stored records become a displayed count? Explain schema, query and aggregation using a tiny dataset. Show [how the counting requirement changed](quality.md#instructor-example--a-requirement-changes). | [Database](database.md) — Trace the incorrect student count from screen to API to stored rows. Run the integration test. Use the [patch review](quality.md#proposed-patch-review-exercise) to distinguish evidence from an overstated claim. | Analyze — Predict the result for another exercise, query it and identify what the first test left unverified. |
 | 8 | What justifies a quality claim? Contrast static and dynamic evidence, coverage and requirements. | [Quality](testing.md) — CI passes despite a failed user journey. Inspect the workflow and test report, replay the supplied browser test and check a corrected workflow. | Evaluate — Choose the strongest justified claim for an unfamiliar green run and identify a missing case. |
 | 9 | How can we investigate a running system without pausing it? Compare logs, aggregate measurements and traces. | [Observability](observability.md) — A submission remains in Checking. Match request IDs in OpenObserve and inspect dashboard filters. Interpret the supplied load test against its requirement. | Evaluate — Distinguish failed requests from duplicate log entries and judge whether the load report supports the stated claim. |
-| 10 | Which engineering decisions would still make sense under changed constraints? Revisit one incident from the user's report to release evidence. | [Synthesis](final.md) — While individual defenses run, pairs investigate a short variant of a familiar failure using the standard fork and patch workflow. | Create and Analyze — Submit the original defect and recorded investigation in advance. Answer a changed scenario during the defense. |
+| 10 | Which engineering decisions would still make sense under changed constraints? Revisit one incident from the user's report to release evidence. | [Project workshop](final.md#project-workshop-and-defense-schedule) — Take the final quiz, begin implementation and consult the TA during work. Feedback is advisory. Students who miss the consultation [complete it in writing](final.md#if-you-miss-the-workshop-consultation). | Create — Design a reproducible defect and submit the recorded investigation 48 hours before session 11. |
+| 11 | No lecture. | [Individual defense](final.md) — The TA reviews the recording in advance and changes one observation. | Analyze — Reconsider the diagnosis and select a check that distinguishes competing explanations. |
 
 ## Investigation structure
 
@@ -83,7 +90,7 @@ Choose the number of investigations by estimated student time.
 Three or four is a starting estimate for a typical lab.
 Mix independent cases with short chains where a repair reveals the next symptom.
 The weekly table names the central problem.
-Use lighter schedules for setup in week 1 and defenses in week 10.
+Use separate schedules for setup, the workshop and defenses.
 For each case, document the starting condition, symptom, evidence to collect, supplied repair, verification and any dependency on an earlier case.
 
 A typical prepared student should finish all required lab work during the 180-minute session, including verification, automated submission where applicable and partner approval.
@@ -122,10 +129,11 @@ Pilot the independent case both before and after the counting repairs.
 - Week 1 lab — use the setup schedule above.
   Count Lab 0 and any follow-up together against the two hours of week 1 independent lab work.
   Measure actual installation time before making this estimate a prerequisite.
-- Weeks 2–9 labs — 15 minutes for the prior week's quiz, 20 for fork and setup, 65 for investigation, 35 for repair and verification, 25 for peer review and 20 for recovery and debrief.
+- Weeks 2–9 labs — 15 minutes for the [quiz](assessment.md#quiz-weights), 20 for fork and setup, 65 for investigation, 35 for repair and verification, 25 for peer review and 20 for recovery and debrief.
   A single two-minute individual check per student takes 50 TA minutes during parallel work.
   Pilot selected checks and leave time for support.
-- Week 10 lab — 15 minutes for the quiz, 15 for setup, 100 for concurrent defenses and paired work, 30 for verification and review, 20 for overruns and debrief.
+- Session 10 — 15 minutes for the last quiz, 15 for planning, 130 for implementation with TA feedback and 20 for rehearsal.
+- Session 11 — 25 six-minute individual defense slots including transitions and 30 minutes for overruns.
   Each TA also needs about 175 minutes before the lab to view and mark 25 recordings.
 
 ## Dependencies to pilot
@@ -134,11 +142,14 @@ Pilot the independent case both before and after the counting repairs.
   For the first smoke check, sign in with a seeded teacher account and open a known exercise.
   This checks one user journey and leaves submission execution to the release tests.
   Measure first-time installation separately, including downloads and platform-specific failures.
-- Revisit CI in stages. Read a run in week 2, compare the deployed revision in week 4 and analyze a misleading result in week 8.
+- Revisit CI in stages.
+  Read a run and compare the deployed revision in week 2, trace the manual deployment in week 4 and analyze a misleading result in week 8.
   Run formatting, lint and type checks in the guided workflow before interpreting their limits in week 8.
-- Introduce the final brief in week 4, practice designing a small cross-boundary defect in week 6 and allocate two independent hours per week in weeks 6–9.
-  Give all students a stable project starting revision by week 6.
+- Introduce the final brief in week 4, practice designing a small cross-boundary defect in week 6 and allow five independent hours across the project.
+  Publish the [dedicated final project repository](final.md#starting-repository) with a shared tagged revision by week 6.
   Require only techniques already practiced by the submission deadline.
 - For each lab decide whether evidence comes from the local instance, GitHub or staging.
   A VM-only checker cannot observe the local debugger, laptop setup or peer conversation.
-  No automated staging deployment is assumed.
+  Use the [supplied deployment command](decisions/C001-staging.md) in weeks 2–3 and 5–9.
+  Deploy manually in week 4.
+  Include startup in setup and redeployment in verification, even when the main investigation runs locally.

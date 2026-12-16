@@ -1,13 +1,15 @@
 # Pair collaboration in individual forks
 
-Students sit together and work in pairs in every lab.
+Students sit together and work in pairs in labs 1–9.
 Each student owns a fork and takes both roles, author and reviewer.
 The main purpose is to help partners explain what they observe and resolve confusion together.
 Use the PR to practice collaboration without requiring a written account of the investigation.
 
 ## Set up a fresh fork for each lab
 
-Each student forks the assigned lab repository and gives their partner write access.
+Each student creates a public GitHub fork of the assigned lab repository and gives their partner write access.
+Tell students before the first fork that commits, issues and reviews are public.
+Use synthetic data and keep credentials, private logs and personal information out of all three.
 Protect `main`, require one approving review and apply the rule to administrators.
 Demonstrate once that merging is blocked before approval.
 
@@ -25,7 +27,8 @@ Demonstrate once that merging is blocked before approval.
 
 For example, when the API already returns the wrong count, ask the partner what this rules out and what they would inspect next.
 Use the question to start a conversation.
-No transcript, written review comment or separate report is required.
+The [required lab report](assessment.md#required-lab-reports) covers the investigation.
+Students need no transcript or written review comment.
 
 ## Outcomes and evidence
 
@@ -43,7 +46,7 @@ Approval history establishes participation and provides no measure of the qualit
 
 Pilot with two student accounts on the intended plan.
 See GitHub's [protected branch rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and [fork permissions](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks).
-For public forks, use synthetic data and exclude credentials, private logs and personal information.
+Check the starter repository, example configuration and CI logs for information that should stay private.
 The VM checker alone cannot establish who reviewed the change.
 Decide whether to inspect PRs manually or automate collection of workflow evidence.
 

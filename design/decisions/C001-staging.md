@@ -12,7 +12,15 @@ Students need a way to connect a tested revision to the behavior they observe on
 
 Use GitHub Actions for builds and tests.
 Students connect over SSH, update the staging checkout from their fork and use Docker Compose to build and start the services.
-See the [integration investigation](../integration.md).
+Provide only the basic VM environment.
+Students clone their own public lab fork over HTTPS on the VM and run the commands themselves.
+The staging checkout needs no GitHub credentials.
+In week 2 they deploy both the starting and repaired revisions.
+Use the supplied deployment command again in week 3.
+Teach and perform the underlying steps manually in week 4, then resume the command in weeks 5–9.
+Students remain responsible for verifying the result and troubleshooting failures.
+See the [early staging exercises](../integration.md#early-staging-exercises-proposal).
+See the [integration investigation](../integration.md) and [proposed retry behavior](../lab-lifecycle.md#repeatable-staging-deployment-proposal).
 
 ## Alternatives and consequences
 

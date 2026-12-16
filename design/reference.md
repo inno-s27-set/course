@@ -4,6 +4,98 @@ Introduce users and permissions in the lecture for the first lab that needs them
 Make troubleshooting available before the first setup task.
 Looking up a topic early carries no expectation of mastering it before instruction.
 
+## Counting students and submissions
+
+Each submission row represents one attempt.
+A student who retries an exercise adds another row with the same student ID.
+To count the students who submitted to one exercise, first restrict the rows to that exercise with `WHERE`.
+Then use `COUNT(DISTINCT student_id)` to count each student once.
+Use `COUNT(*)` on the same rows when the question asks how many attempts were made.
+
+## Commands in lab guides
+
+For guided practice, put the runnable command beside the step that uses it.
+Specify the host, working directory, any values to substitute and the observation that matters.
+Link to the wiki for an explanation of the operation and its options.
+Keep routine setup commands available even in later labs.
+
+For independent practice, give the symptom, constraints and success criteria.
+Leave the choice of operation and target to the student.
+Allow wiki lookup throughout and ask what the result means for the next step.
+
+### Reducing guidance within and across labs
+
+Guide the first use of each new operation, even late in the course.
+Within the same lab, change the input or symptom and let students choose the next step.
+If an intermediate prompt is useful, name the observation to collect and leave the method open.
+Across labs, give fewer diagnostic hints and expect students to choose previously practiced operations independently.
+Keep routine setup instructions and wiki access available throughout.
+
+For each investigation, identify the new operation, the earlier practice students can draw on and the decision they must make unaided.
+See the [week 9 example](observability.md#guidance-in-week-9).
+
+### Example from container recovery
+
+**Guided step** — On your laptop, open a terminal in the lab checkout containing the Compose file.
+Run `docker compose ps` and match the application and database service names to the diagram.
+Which services are running?
+What evidence would you still need to know whether the application handles requests?
+
+**Independent variant** — A request times out after a deployment.
+The database must stay available.
+Show which service needs attention, recover it and verify the request and the existing record.
+
+## Help at the point of failure
+
+Follow the pattern in Toolkit lab 8, especially the [setup port conflict](../external/inno-se-toolkit/se-toolkit-lab-8/lab/setup/setup-simple.md#L229) and [task 2 service checks](../external/inno-se-toolkit/se-toolkit-lab-8/lab/tasks/required/task-2.md#L119).
+See also the earlier [task writing conventions](../external/inno-se-toolkit/se-toolkit-lab-8/contributing/conventions/writing/tasks.md#419-recovery-guidance).
+The examples require the local external checkout.
+
+- **Unexpected blocker.**
+  Immediately after the expected result, add a short troubleshooting section for the two or three most likely failures.
+  Lead with the visible symptom, give a safe check and recovery step, then repeat the checkpoint.
+  Link to the wiki for reusable procedures.
+- **Intended investigation.**
+  State the expected broken behavior so students know they have reached the exercise.
+  Offer optional, collapsible hints that progressively identify the relevant layer, observation and command.
+  Students can consult the wiki, discuss with a partner or ask the TA at any point without losing lab credit.
+- **Complete repair.**
+  Make the ordered commands, patch applications and verification steps available during the lab.
+  For independent practice, put the sequence in a separate expandable section so students can try first.
+  Include intermediate results for chained faults and a way to replay the original failure.
+
+### Example from week 7
+
+**Checkpoint** — With the supplied fixture, exercise X opens and shows four students.
+That incorrect count is the starting condition.
+
+**Troubleshooting**
+
+- **The page is unreachable.**
+  Check the lab service status and address, restart any stopped required service and reopen X.
+- **The count is already two.**
+  Check the running revision and fixture against the starting instructions.
+  Use the supplied replay procedure if the repair is already active.
+
+<details>
+<summary>Hint 1 — Where could the extra records enter?</summary>
+
+Compare the exercise in the request with the exercise IDs returned by the repository.
+
+</details>
+
+<details>
+<summary>Hint 2 — What should the first repair change?</summary>
+
+X has three submissions from two students.
+Which of the four rows belongs to a different exercise?
+
+</details>
+
+In the released lab, follow these hints with the tested query and the full repair sequence.
+The [counting investigation](weeks.md#week-7-example-to-pilot) specifies the intermediate checks.
+After the filter patch, a count of three means the first repair worked and the second fault is now visible.
+
 ## Proposed reference structure
 
 Use two routes into the same material.

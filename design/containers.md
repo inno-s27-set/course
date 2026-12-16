@@ -26,11 +26,31 @@ Check tool operation during labs using a live demonstration or an observable res
 | Distinguish a bind mount, named volume and container writable layer | Analyze | Predict which seeded files survive container replacement, then check. | Given another mount configuration, identify what survives replacement and what is lost when a volume is removed. |
 | Inspect health, logs and process state | Apply | Run the supplied health check, find a matching log entry and execute a diagnostic inside a container that includes a shell. | Show the selected service and the observation that explains its status. |
 | Inspect CPU, memory and disk use | Apply | Inspect the staging workload and disk usage on the VM. | Locate the largest consumer of a specified resource in the running example. |
-| Clean up disposable lab resources | Apply | Identify the lab's containers, images and volumes and follow the [cleanup procedure](lab-lifecycle.md#vm-lifecycle) after assessment. | Predict the effect of the cleanup and verify the intended resources are gone. |
+| Recover one service | Apply | Locate the unresponsive application service and recover it while leaving PostgreSQL running. | Show a successful request and verify that the database container stayed up and the record survived. |
+| Explain automated cleanup | Understand | Inspect the [deployment script’s cleanup report](lab-lifecycle.md#vm-lifecycle). | Predict which resources remain when a previous grade cannot be confirmed. |
+
+## Targeted recovery in week 3
+
+Use the restart step of the persistence investigation for a proposed 15-minute exercise.
+Give students a disposable application instance with a transient hang that clears on restart.
+The database is healthy.
+Use the wiki for syntax and ask each student to operate their own instance.
+
+1. Reproduce the timeout, identify the project and service with `docker compose ps` and inspect recent service logs before restarting.
+2. Try a normal stop and start of the affected service.
+   Demonstrate [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) as a fallback when an immediate stop is necessary.
+   Explain that the default signal prevents the application from finishing work or cleaning up.
+   Use a single application container for this exercise.
+3. Repeat the request and check the saved record and database uptime.
+   Compare this result with replacing the container in the next step.
+
+Ask what changes if the same failure returns after every restart.
+A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) does not apply a corrected Compose configuration.
+Have students explain when to redeploy a corrected revision and why deleting database volumes would obscure the diagnosis.
 
 ## Example investigation
 
-A submission survives a container restart but disappears after the application container is replaced.
+A submission survives a container restart but disappears after the database container is replaced.
 The lab uses synthetic data.
 Students inspect the configured storage path and mount destination, then predict the effect of the supplied patch that aligns them.
 After applying the patch, write a fresh submission and replace the container again.

@@ -18,6 +18,7 @@ A shared repository with branches would require students to select the correct s
 ## Proposed instructor procedure
 
 - Give each lab its own starting revision, patches, checks, configuration examples, seed data and setup instructions.
+  Publish the [complete checks and scoring rules](assessment.md#checker-transparency) and verify that the official run uses the same version.
   Pin images and dependencies for each lab.
   A shared mutable image tag could otherwise change several labs at once.
 - Check the complete baseline against the supplied regression suite.
@@ -75,11 +76,65 @@ They need no experience authoring Nix expressions.
    Run the automated assessment and confirm that the result has been recorded outside the VM before cleanup.
 3. Treat all lab artifacts on the VM as disposable.
    Students can keep non-sensitive work they want to retain in their fork.
-   Remove lab containers, networks and volumes using the supplied cleanup procedure while preserving the provided system and access configuration.
+   The deployment script stops the previous course project when switching labs.
+   It removes obsolete lab containers, networks and volumes only after confirming the previous result outside the VM.
+   If confirmation is unavailable, retain the stopped project and its data and continue if resources permit.
+   Preserve the provided system, access configuration and unrelated resources.
+   Students do not need to clean the VM before class.
 
 There is no routine requirement to preserve deployments for reassessment.
 In an exceptional case, instructors may ask a student to repeat the lab.
 Explain why disposable seeded data makes this cleanup appropriate and what would change for a customer database.
+
+## Repeatable staging deployment (proposal)
+
+One student operates one active lab on the VM.
+Identify the target by assigned VM, lab, fork and exact commit.
+Give each lab its own Compose project, checkout and data volumes.
+Use course-managed resource names and ownership metadata to distinguish them from unrelated resources.
+A forgotten cleanup must never make last week's database the starting point for this week.
+
+Provide three operations in every staging lab.
+
+- **Status** inspects the VM without changing it.
+  Show the requested and observed lab, checkout, running build if identifiable, required services, data version and VM-local readiness.
+  Check the external route through Caddy separately from the laptop.
+  Report which observations were unavailable.
+- **Deploy** checks access, disk space, port ownership and local edits on the VM before making changes.
+  Serialize deployments per VM.
+  Verify the [student checkout](integration.md#getting-the-script-onto-a-basic-vm) and build the requested commit, initialize missing data once, start or update all required services and wait a bounded time for readiness.
+  Report the staging URL for the laptop check and identify the first failed step, evidence and recovery action.
+  Repeating the same command must preserve current lab data and converge on the same running services.
+- **Reset** explicitly recreates only the named lab's disposable data after showing what will be lost.
+  Keep reset separate from retry and from cleanup of assessed labs.
+  Never discard edits or run a global Docker cleanup.
+
+### Release tests on the student VM
+
+Run each case on the two-CPU, 4 GB VM using the same command students receive.
+Check both the resulting state and what the student sees.
+
+| Starting state | Expected result |
+| --- | --- |
+| Basic VM with no checkout | Follow the student clone instructions, start the requested lab, seed once and pass its readiness check. |
+| Stale or modified checkout | Explain the mismatch before affecting running services. Preserve local changes. |
+| Previous lab still running | Stop the identified course project automatically. Switch labs without reusing its data. |
+| Previous assessment pending or unreachable | Retain the old project and data. If disk space is insufficient, report the blocker without deleting them. |
+| Previous assessment confirmed | Remove only obsolete resources owned by the assessed lab. Verify the active lab and unrelated resources remain intact. |
+| Wrong project owns the port or disk space is insufficient | Identify the blocker and stop before changing unrelated resources. |
+| Checkout updated but containers absent, stopped or stale | Start or replace the affected services and check the running version. |
+| Connection lost during deployment | Inspect status on reconnect. Retry after the active deployment finishes or exits. |
+| Seed interrupted halfway | Roll back or resume a verified seed step. If state is ambiguous, stop and explain the explicit reset option. |
+| Correct lab already running | Repeat deployment twice and verify unchanged records, one service set and the same response. |
+| Deploy A, then submit B with only designated report changes | Accept the deployment and grade the report at B. |
+| Submit a report and a Compose change together | Block dependent checks until redeployed, even if the old build responds successfully. |
+| Submit A, then deploy a different application revision B before the checker starts | Show expected A and observed B. Block dependent staging checks and inspect the report at A. |
+| Deliberately broken exercise | Verify the documented starting symptom separately from general service readiness. Leave the repair to the student. |
+
+For week 4 a successful VM-local check and failed laptop request are the intended initial observations.
+Show both results and distinguish a reproduced exercise from a completed repair.
+The [assessment checker](assessment.md) independently tests the required end state.
+If build identity is unavailable, follow the [limits on revision claims](integration.md).
 
 ## Scenario scripts (proposal)
 

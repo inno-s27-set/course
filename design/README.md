@@ -1,6 +1,12 @@
 # SET course design
 
-Start with the [proposed ten-week teaching plan](weeks.md).
+Start with the [eleven-session scope review](scope.md) for problems, depth limits, evidence and time estimates.
+The [teaching plan](weeks.md) gives the proposed sequence and pilot procedures.
+
+Edit [weekly data](scope.toml) and the [review introduction](scope-intro.md), then run `python3 design/render_scope.py` from the repository root with Python 3.11 or later.
+Commit the generated review alongside its inputs.
+Use `python3 design/render_scope.py --check` to detect stale output.
+
 The agreed structure follows the system across weeks, uses problems to drive labs and teaches tool fundamentals and tradeoffs in lectures.
 The [syllabus](../syllabus.md) lists candidate skills and project choices.
 Inclusion there does not yet imply a graded outcome.
@@ -23,12 +29,15 @@ The instructor should know what help is allowed and which details students can l
 Every student should be able to perform routine operations and investigate common problems in a familiar system, whatever their eventual SWP role.
 Complex work may be divided among specialists.
 For each outcome, specify which decisions the student must make, what references they may use and when they may ask for help.
-The minimum degree of independence is still open.
+For command-line tasks, students independently choose the operation and target and may consult the wiki for syntax.
+[Guided steps](reference.md#commands-in-lab-guides) include the commands inline.
+Syntax recall is outside the assessed scope.
 
 Use OpenObserve for observability in SET.
 Exclude OpenPanel from SET.
 SWP may introduce both tools in 2027, but that change is unconfirmed.
-Course staff implement instrumentation. Students use logs and dashboards and encounter alerting conceptually.
+Course staff implement instrumentation.
+Students use logs and dashboards and encounter alerting conceptually.
 
 ## Engineering decisions and tradeoffs
 
@@ -58,14 +67,17 @@ Use two criteria, resource contention during a demo and ability to continue edit
   Ask them to mark shared resources and predict what remains usable if the laptop loses its connection to the VM.
 - Written quiz — Both installations already have all dependencies and a separate development database.
   The laptop loses its route to the VM while the demo remains reachable by customers.
-  Which statements follow from the diagrams?
-  1. A fully local test run can continue.
-  2. A running test on the VM must stop when the laptop loses connectivity.
-  3. A development test on the VM can compete with the demo for CPU even with separate databases.
-  4. The demo must stop when the developer loses access.
-- Marking — Select 1 and 3.
-  Losing access does not establish that remote processes stopped.
-  Separate databases do not reserve CPU for the demo.
+  A test is already running on the VM alongside the demo.
+  Which conclusion follows from the diagrams?
+  1. The test must stop when the laptop loses its connection.
+  2. The test can still compete with the demo for CPU time.
+  3. Separate databases guarantee separate CPU capacity.
+  4. The fully local test suite must wait for the VM connection to recover.
+- Marking — Select 2.
+  Both processes use the same VM CPU.
+  Option 1 confuses losing access with stopping a remote process.
+  Option 3 confuses data isolation with resource isolation.
+  Option 4 assumes a remote dependency for a fully local test.
   This item checks recognition of consequences under supplied criteria.
   Use the lab explanation to practice articulating the causal connection.
 
@@ -78,7 +90,9 @@ SET has no production environment.
 See [environment responsibilities and VM cleanup](lab-lifecycle.md#environment-responsibilities).
 Pilot the actual service mix and checker together on that VM size.
 
-Each of ten weeks includes a 90-minute lecture and a 180-minute lab.
+Each of the first ten weeks includes a 90-minute lecture and a 180-minute lab.
+Session 10 includes the project workshop.
+Session 11 reserves three hours per group for individual defenses, subject to timetable and staffing confirmation.
 Weeks 2–10 begin the lab with a quiz.
 [Lab 0](weeks.md#lab-0-and-the-first-meeting) gives students a head start on setup.
 Most of the first scheduled lab is reserved for completing setup and resolving problems.
@@ -92,17 +106,17 @@ All quizzes and the proposed final defense fit inside the scheduled labs by desi
 | Student activity | Allocation | Total clock hours |
 | --- | --- | ---: |
 | Lectures | 10 × 90 min | 15 |
-| Labs including quizzes and defense | 10 × 180 min | 30 |
+| Labs including quizzes and defense | 11 × 180 min | 33 |
 | Lab 0, catch-up and extra practice | Up to 2 hours per week | 20 |
 | Review for quizzes | 9 × 30 min | 4.5 |
-| Design, test and record the final exercise | 8 hours | 8 |
+| Design, test and record the final exercise | 5 hours | 5 |
 | Unallocated time | | 3.5 |
 | Total | | 81 |
 
 Design each lab for a typical prepared student to finish in class.
 The two clock hours per week are an allowance for preparation, delays or additional practice.
 Use the reserve for overruns or tutorials.
-Spread project work across several weeks and pilot the estimate with a first-year student.
+Use the workshop for implementation and pilot the remaining independent work with a first-year student.
 
 ## Roles of teaching materials
 
@@ -119,20 +133,29 @@ Spread project work across several weeks and pilot the estimate with a first-yea
   Every activity and assessment must work without one.
   Use a [supplied patch and claim](quality.md#proposed-patch-review-exercise) to practice verification.
   Operating a coding agent is outside the assessed scope.
-- A student-triggered VM checker could follow the previous Telegram workflow and report results and diagnostics for each task.
+- [Lab grades](assessment.md#evidence-for-each-component) allocate 90% to technical results and 10% to report completeness.
+  Each student submits a [required mini-report](assessment.md#required-lab-reports) checked automatically for completeness.
+  TAs sample reports and provide feedback without scoring the answers.
+  Assess individual reasoning through quizzes and the final.
+- The [assessment interface](assessment.md#assessment-systems) handles labs and quizzes and exports grades to Moodle.
+  Moodle holds the official gradebook and final project submissions.
+- Students request official lab checks and view results through the [submission web interface](assessment.md#lab-submission-web-interface).
   Define each check as an observable behavior under stated conditions.
   A pass establishes that behavior on the VM, leaving the student's diagnostic reasoning to be checked separately.
-- Use closed-book conceptual quizzes at the start of labs 2–10, with written multiple-choice questions as the default.
+- Give closed-book conceptual quizzes on paper at the start of labs 2–10, without electronic devices.
+  Provide four options and exactly one correct answer per question.
+  Allow 15 minutes for five questions worth one point each.
   Supply any commands, configuration excerpts or interface details needed to reason about the question.
   Avoid testing recall of syntax, menu positions or incidental wiki details.
   For each item, provide the instructor with the correct answer, reasoning and the misconception behind each distractor.
-  Include open responses only if a reliable LLM marking process becomes available.
-  Proposed scope is the previous lecture and lab.
-  Make completing and understanding the lab sufficient preparation by practicing each assessed lecture decision in the lab.
+  The first quiz covers week 1 exclusively.
+  Each later [quiz](assessment.md#quiz-weights) has four questions about the previous week and one revisiting an earlier week.
+  Provide [quiz preparation materials](assessment.md#quiz-preparation) with outcomes, wiki links and explained practice questions.
+  Practice each assessed lecture decision in its corresponding lab.
   Use changed inputs, logs or diagrams in quiz questions.
   Week 10 has no subsequent quiz, so reserve it for integration or check new outcomes separately.
 - For the final, each student introduces a defect into Debugging Gym itself, records a diagnostic demonstration and answers an individual defense question.
-  No peer solution is required.
+  Students may invite a partner to try the exercise and must mention any such request in the submission.
   See the [draft assessment brief](final.md).
 
 ## Sandbox and sources of truth
@@ -154,6 +177,7 @@ See [quality outcomes A–H and proposed assessment](quality.md).
 ## Lab conditions and prior knowledge
 
 Students clone a lab repository containing all repair patches from the start.
+The [task guide](reference.md#help-at-the-point-of-failure) makes the full sequence of commands, patches and checks available during the lab.
 Earlier groups can share solutions with later groups.
 Plan for students to know the intended fix before they begin.
 A working system demonstrates the result of a repair.
@@ -227,7 +251,7 @@ A single successful verification cannot rule out intermittent failures.
 
 See [SWP evidence and candidate checks](swp-evidence.md) for the link between these decisions and the 2026 assignments.
 
-Students sit together in [pairs](collaboration.md) in every lab, explain observations to each other and practice opening and approving PRs in their own forks.
+Students sit together in [pairs](collaboration.md) in labs 1–9, explain observations to each other and practice opening and approving PRs in their own forks.
 Keep written PR descriptions optional and ungraded.
 
 Use [one repository per lab](lab-lifecycle.md) with a fresh fork and reproducible VM state.
@@ -254,6 +278,6 @@ See [observability](observability.md) for the proposed OpenObserve investigation
 
 See [security cases](security.md) for the proposed deployment and untrusted execution examples.
 
-See [assessment and passing criteria](assessment.md) for the agreed 30/40/30 weights and proposed component minimums.
+See [assessment and passing criteria](assessment.md) for the agreed 30/40/30 weights, 80% lab minimum, final requirements and proposed quiz minimum.
 
 [Decision records](decisions/README.md) distinguish product architecture from course delivery choices.

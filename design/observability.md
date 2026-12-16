@@ -38,5 +38,17 @@ Verify that the staging clock, query time window and ingestion delay permit a re
 | Explain an observed failure using recorded evidence | Analyze | Compare a successful and failed attempt within the same interval. | Given interleaved events, select the earliest supported discrepancy and a useful next check. |
 | Interpret a dashboard | Analyze | Compare the displayed failure count with underlying records for the same filters and period. | Given two error records for one request, explain why counting error records may overstate failed requests. |
 
+### Guidance in week 9
+
+In the first request comparison, guide students through selecting the staging stream, setting the time range and filtering by the successful request’s ID.
+Include the query in the guide and show how to match the result to the response.
+
+For the second request, give only the symptom and the question.
+The submission stays in Checking.
+Which observation first distinguishes this attempt from the successful one, and what would you check next?
+
+If the evidence suggests a stale deployment or stopped service, expect students to choose and perform the relevant Git or Docker checks using earlier practice.
+Offer the following observations as optional hints in the task guide.
+
 A missing record alone cannot establish that an operation never occurred.
 Ask students to check the environment, filters, time range and whether the application emits the event.
