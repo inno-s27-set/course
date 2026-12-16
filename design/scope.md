@@ -18,7 +18,9 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Students use a [supplied command](decisions/C001-staging.md) in weeks 2–3, deploy manually in week 4 and resume the command in weeks 5–9.
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
-  In week 7, moving the independent history join to optional practice frees 25 minutes while preserving both counting faults.
+  In week 4, time the first [OpenObserve lookup](observability.md#introducing-openobserve) alongside the network checks.
+  Week 7 keeps the history join as [optional practice](weeks.md#optional-history-join).
+  Required work no longer demonstrates that a student can repair a join.
   In week 9, the load report is the first candidate to defer if telemetry setup runs long.
 - **How much can we verify individually?**
   Week 1 combines student-reported local readiness with GitHub workflow checks.
@@ -34,7 +36,9 @@ They establish neither the 2027 requirements nor how often students struggled wi
 Weeks 1–10 each have a 90-minute lecture and a 180-minute lab.
 Session 11 reserves three hours per group for defenses only.
 Weeks 2–9 share 80 lab minutes (15 for the quiz, 20 for fork and setup, 25 for peer review, 20 for recovery and debrief).
-Their lists allocate the remaining 100 minutes, including verification.
+Each bullet for weeks 2–9 represents one required investigation, including its evidence, report work and verification.
+Plan two substantial investigations in 100 minutes or three when shorter cases fit.
+Week 9 pilots three because the load report is a self-contained comparison using supplied results.
 Weeks 1, 10 and 11 show the full session.
 These are planning estimates awaiting a first-year pilot.
 
@@ -125,9 +129,10 @@ Defer Nix authoring and independent Git recovery.
 **Lecture** — Protected branches make review visible but add a dependency on a partner.
 Compare a direct push using the same change.
 
-- 20 min — Follow the wrong link on staging and inspect the branch history.
-- 50 min — Protect main, patch and test both links locally, open a PR and inspect the diff and CI run.
-- 30 min — After review and merge, recheck the stale page, deploy main and verify both destinations.
+- 70 min — Which revision contains the correct instructions?
+Trace the wrong link through branch history, protect main, patch and test both links locally and check the PR diff and CI run.
+- 30 min — Why is staging still stale after review and merge?
+Compare the deployed revision with main, deploy main and verify both destinations.
 
 **Apply** — Show the merged change and verify both exercise links on staging.
 Explain why the page was still wrong after the merge.
@@ -142,11 +147,10 @@ Defer advanced history repair and grading written reviews.
 **Lecture** — A volume preserves PostgreSQL data across replacement but complicates clean resets.
 Compare the container’s writable layer.
 
-- 15 min — Save a record, diagnose a timeout and recover only the application service.
-- 10 min — Compare the surviving record after restart with the result after replacement.
-- 35 min — Trace the data directory to its Compose mount and apply the patch.
-- 15 min — Predict and test persistence locally.
-- 25 min — Deploy the fix and verify a fresh submission survives database container replacement on staging.
+- 15 min — Why did saving time out?
+Inspect Compose logs, recover only the application service and verify a successful save.
+- 85 min — Why does a record survive restart but disappear after replacement?
+Compare both operations, trace the data directory to its mount, patch it and test persistence locally and on staging with a fresh submission.
 
 **Analyze** — Given a changed mount, predict which record survives replacement and use the observed storage path to explain the result.
 
@@ -162,9 +166,11 @@ Defer full manual teardown, orchestration and backup administration.
 Compare pulling a pinned image.
 Introduce the final brief.
 
-- 35 min — Connect over SSH, check the revision and build on the VM.
-- 35 min — Compare laptop and VM requests with the listening address and Caddy route.
-- 30 min — Patch the binding, redeploy and retest from both hosts.
+- 35 min — Which revision is running on the VM?
+Connect over SSH, check the checkout, build and verify the running revision.
+- 65 min — Why can only the VM reach the service?
+Compare requests with OpenObserve events through an SSH tunnel and inspect the binding and Caddy route (35 min).
+Patch, redeploy and repeat both hosts’ checks (30 min).
 
 **Analyze** — Identify the failed hop and show that the declared route and external HTTP response meet the requirement.
 Report checkout and build identity separately if needed.
@@ -179,9 +185,10 @@ Defer DNS administration, TLS provisioning and production operations.
 **Lecture** — Server sessions allow central revocation but require a lookup.
 Compare a self-contained signed token before expiry.
 
-- 30 min — Inspect the page, request, session cookie and status in browser tools.
-- 35 min — Repeat the API request with controlled changes to identity and ownership.
-- 35 min — Apply the supplied fix and rerun allowed and denied cases.
+- 30 min — Is the teacher signed in?
+Inspect the page, request, session cookie and status and match the response ID to an OpenObserve event to check the session.
+- 70 min — Why is the owner denied access?
+Vary identity and ownership in API requests, apply the supplied fix and rerun allowed and denied cases.
 
 **Analyze** — Use the API contract and a changed request to distinguish a missing session from an authenticated user lacking permission.
 
@@ -195,9 +202,10 @@ Defer frontend development and implementing authentication.
 **Lecture** — Separating the FastAPI handler and service makes a rule easier to test in isolation but adds a call to trace.
 Compare an inline rule.
 
-- 35 min — Repeat the request locally and inspect the input and caller at a breakpoint.
-- 30 min — Follow the service branch, patch it and run unit and regression checks.
-- 35 min — Introduce and reverse a small defect spanning two components.
+- 65 min — Why does a valid submission receive the wrong status?
+Inspect the input and caller at a local breakpoint, compare the service branch with its staging log, patch it and run unit and regression checks.
+- 35 min — Can a small change reproduce a failure across two components?
+Introduce the defect, trace its effect, reverse it and verify recovery.
 
 **Apply** — Pause a second request, show its input and caller and identify the value that selected the branch.
 A passing test leaves debugger use unobserved.
@@ -213,14 +221,16 @@ Defer designing a new architecture and writing ADRs.
 Counting distinct students needs an identity and an exercise filter.
 Compare both against the changed requirement.
 
-- 25 min — Trace four rows from two exercises and verify the filter patch leaves three.
-- 30 min — Compare rows with distinct students and verify both exercise counts after repair.
-- 25 min — Correct a supplied history join and check two owners.
-- 20 min — Challenge the single-exercise claim with a two-exercise integration check.
+- 45 min — Which submissions reach the service?
+Run a supplied join to match submissions to student names.
+Compare pgAdmin and SQL results with OpenObserve and repository code, verify the filter patch with an integration test and fresh staging log and record a hypothesis.
+- 55 min — What does the service count?
+Compare SQL aggregates with the local debugger, test and deploy the repair, verify both counts before and after a repeat submission, reset the fixture and evaluate the simulated claim using the same test evidence.
 
 **Analyze** — Predict and query the second exercise, verify counts of two and one and explain how a missing filter could escape a single-exercise test.
 
-**Depth limit** — Adapt supplied SQL on seeded data.
+**Depth limit** — Adapt supplied filters and interpret a supplied join on seeded data.
+Join authoring and repair are optional.
 Defer schema design, migration authoring and a separate transaction lab.
 
 ## Week 8 — CI passes while a customer journey fails
@@ -231,9 +241,10 @@ Defer schema design, migration authoring and a separate transaction lab.
 A slower browser check also exercises integration and rendering.
 Compare which failures each could reveal.
 
-- 30 min — Match the requirement to workflow steps and static check reports.
-- 40 min — Replay the missing browser case against the same revision.
-- 30 min — Verify the patched workflow and inspect the new report.
+- 30 min — What did the green run check?
+Match the requirement to workflow steps and static check reports and verify which case is missing.
+- 70 min — Would the workflow catch the failure?
+Replay the missing browser case on the same revision, compare staging logs and verify the patched workflow against the new report.
 
 **Evaluate** — For an unfamiliar green run, select the strongest claim supported by the executed checks and name a concrete untested case.
 

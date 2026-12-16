@@ -18,7 +18,9 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Students use a [supplied command](decisions/C001-staging.md) in weeks 2–3, deploy manually in week 4 and resume the command in weeks 5–9.
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
-  In week 7, moving the independent history join to optional practice frees 25 minutes while preserving both counting faults.
+  In week 4, time the first [OpenObserve lookup](observability.md#introducing-openobserve) alongside the network checks.
+  Week 7 keeps the history join as [optional practice](weeks.md#optional-history-join).
+  Required work no longer demonstrates that a student can repair a join.
   In week 9, the load report is the first candidate to defer if telemetry setup runs long.
 - **How much can we verify individually?**
   Week 1 combines student-reported local readiness with GitHub workflow checks.
@@ -34,7 +36,9 @@ They establish neither the 2027 requirements nor how often students struggled wi
 Weeks 1–10 each have a 90-minute lecture and a 180-minute lab.
 Session 11 reserves three hours per group for defenses only.
 Weeks 2–9 share 80 lab minutes ({routine}).
-Their lists allocate the remaining 100 minutes, including verification.
+Each bullet for weeks 2–9 represents one required investigation, including its evidence, report work and verification.
+Plan two substantial investigations in 100 minutes or three when shorter cases fit.
+Week 9 pilots three because the load report is a self-contained comparison using supplied results.
 Weeks 1, 10 and 11 show the full session.
 These are planning estimates awaiting a first-year pilot.
 

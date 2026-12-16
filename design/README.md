@@ -16,6 +16,7 @@ Inclusion there does not yet imply a graded outcome.
 Prepare first-year students to work on a customer product in a summer Software Project team without routine technical guidance.
 Students should be able to take responsibility for changes, including agent-generated changes, and explain what evidence supports their quality claims.
 
+See [what SET needs from Debugging Gym](gym-requirements.md) for the product discussion.
 SET uses individual Debugging Gym instances.
 Running another student's exercise submission is optional.
 The product design should also support a shared course of fewer than 300 students.

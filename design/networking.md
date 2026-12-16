@@ -28,14 +28,27 @@ Leave subnet arithmetic, routing protocols, packet layouts, TCP internals and TL
 
 ## Example investigation
 
-Supply a working staging service whose container port 8000 is published only on the VM's loopback address at port 8080.
+For the week 4 pilot, publish Caddy’s HTTP port only on VM loopback at port 8080.
+Choose an API path that Caddy forwards to the application and that produces a recognizable application log entry.
 Give students the intended access rule and their assigned VM address.
 The laptop cannot reach the service at that address on port 8080.
 
-1. Check the endpoint from the VM over SSH using its loopback address.
-2. Check the same path on the VM's assigned IP from the VM and from the laptop.
-3. Inspect the published port mapping and explain why success on loopback leaves external access unverified.
-4. Apply the supplied correction for the intended interface and repeat the checks.
+Supply the commands inline with the host for each step and a prepared OpenObserve view filtered to the API path.
+Keep the [SSH tunnel](#staging-access-paths) for the viewer separate from the direct laptop request to the VM.
+
+1. Open the viewer through the tunnel.
+   From the VM, request the path over loopback.
+   Check the response and locate the new event by time, path and status.
+2. Request the same path on the assigned VM IP from the VM and then the laptop.
+   Run one check at a time and compare each connection result with the events visible after refreshing the view.
+3. If the successful loopback request is missing, check the stream, filters, time window and ingestion delay.
+   Repeat the successful control before interpreting a missing event.
+4. Inspect the published address and Caddy route.
+   Explain why the loopback request succeeded while the direct laptop connection failed.
+   A missing event alone cannot establish where a request stopped.
+5. Apply the supplied binding correction and redeploy.
+   Repeat all three requests and check for fresh application events after each success.
+   Keep the viewer on loopback throughout.
 
 For a quiz variant, the VM can reach its assigned IP and the laptop still cannot.
 The previous loopback-only explanation no longer fits.

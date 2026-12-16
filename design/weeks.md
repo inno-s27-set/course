@@ -27,6 +27,7 @@ The same checklist continues in class so students who finish early can proceed w
 Use a prepared instructor instance of the complete application.
 A teacher asks how many students submitted an exercise.
 Show two students making three submissions and ask the audience to predict the answer before revealing the incorrect count.
+Show a recorded submission event in OpenObserve on the instructor instance.
 Follow the same exercise ID from the screen to the HTTP response and a backend breakpoint.
 Show the three database rows and ask whether any row is wrong.
 Apply the patch and repeat the original check and a comparison case.
@@ -63,6 +64,7 @@ Exclude troubleshooting details only some students encountered.
 Each link gives the instructor more detail about the intended depth.
 The last column describes evidence to seek from one student.
 During ordinary labs, use these observations for feedback only.
+For labs 1–9, students stay until the end unless a TA [checks their status and records permission on the assessment site](assessment.md#recording-early-departure).
 In weeks 1–9 each student completes a [required report](assessment.md#required-lab-reports) by the start of the next lab.
 Include reporting time in the investigation budget.
 The course ends with [individual defenses](assessment.md#submission-schedule) in session 11.
@@ -74,12 +76,12 @@ A passing automated check only establishes the behavior it tests.
 | --- | --- | --- | --- |
 | 1 | Who uses the Gym and what does a successful submission look like? Demonstrate the teacher and student journeys. Compare project-local tooling with host installations. | [Setup](lab-lifecycle.md) — Complete machine setup. Use a tool missing in a new terminal to demonstrate PATH and the project shell. Launch the complete application, check one user journey and practice the guided PR. | Apply — From a fresh terminal show where the tool comes from and run the local smoke check. |
 | 2 | How does a change become a reviewed revision? Compare direct pushes and protected branches. Explain what a CI run can establish. | [Collaboration](collaboration.md) — A teacher still sees the wrong instructions after a merge. Inspect the diff, PR and CI run, then deploy the merged revision and verify both links. | Apply — Identify the commit containing the fix and demonstrate the partner approval and resulting merge. |
-| 3 | What survives replacing a container? Compare native processes, containers and VMs. | [Containers](containers.md) — A submission survives restart but disappears on replacement. Inspect mounts, patch the configuration and repeat with fresh data on staging. | Analyze — Predict which records will persist under a different mount configuration and verify the prediction. |
-| 4 | How does a revision reach staging? Compare source deployment with distributing an image. Draw the network path through Caddy. | [Deployment](networking.md) — The VM responds on loopback but the laptop cannot reach it. Deploy over SSH, inspect the published address and verify the correction from both hosts. | Analyze — Match the checkout to the intended revision and explain which connection the failed check tested. |
-| 5 | What can the browser establish about an access failure? Compare session state with signed tokens. | [Web investigation](browser.md) — A teacher cannot open their own exercise. Inspect the page, request, session and response. Repeat via the documented API with the same identity. Run the supplied authorization tests. | Analyze — Distinguish missing authentication from denied access using a changed request and the API contract. |
-| 6 | What happens after a request reaches FastAPI? Compare a single handler with separated responsibilities. | [Backend](backend.md) — A valid submission receives the wrong status. Trace a request through the handler and service, inspect a branch and run the supplied unit and regression tests. | Apply — Pause a second request and show its input and caller. Explain which value led to the observed result. |
-| 7 | How do stored records become a displayed count? Explain schema, query and aggregation using a tiny dataset. Show [how the counting requirement changed](quality.md#instructor-example--a-requirement-changes). | [Database](database.md) — Trace the incorrect student count from screen to API to stored rows. Run the integration test. Use the [patch review](quality.md#proposed-patch-review-exercise) to distinguish evidence from an overstated claim. | Analyze — Predict the result for another exercise, query it and identify what the first test left unverified. |
-| 8 | What justifies a quality claim? Contrast static and dynamic evidence, coverage and requirements. | [Quality](testing.md) — CI passes despite a failed user journey. Inspect the workflow and test report, replay the supplied browser test and check a corrected workflow. | Evaluate — Choose the strongest justified claim for an unfamiliar green run and identify a missing case. |
+| 3 | What survives replacing a container? Compare native processes, containers and VMs. | [Containers](containers.md) — A submission survives restart but disappears on replacement. Read Docker Compose logs, inspect mounts, patch the configuration and repeat with fresh data on staging. | Analyze — Predict which records will persist under a different mount configuration and verify the prediction. |
+| 4 | How does a revision reach staging? Compare source deployment with distributing an image. Draw the network path through Caddy. | [Deployment](networking.md) — The VM responds on loopback but the laptop cannot reach it. Deploy over SSH, inspect the published address and verify the correction from both hosts. Use an SSH tunnel to compare OpenObserve events with each request before and after repair. | Analyze — Match the checkout to the intended revision and explain which connection the failed check tested. |
+| 5 | What can the browser establish about an access failure? Compare session state with signed tokens. | [Web investigation](browser.md) — A teacher cannot open their own exercise. Inspect the page, request, session and response. Match the response ID to an OpenObserve event. Repeat via the documented API with the same identity. Run the supplied authorization tests. | Analyze — Distinguish missing authentication from denied access using a changed request and the API contract. |
+| 6 | What happens after a request reaches FastAPI? Compare a single handler with separated responsibilities. | [Backend](backend.md) — A valid submission receives the wrong status. Trace a request through the handler and service, compare a branch with its staging log and run the supplied unit and regression tests. | Apply — Pause a second request and show its input and caller. Explain which value led to the observed result. |
+| 7 | How do stored records become a displayed count? Explain schema, query and aggregation using a tiny dataset. Show [how the counting requirement changed](quality.md#instructor-example--a-requirement-changes). | [Database](database.md) — Trace the incorrect student count from screen to API, OpenObserve and stored rows. Run the integration test. Use the [patch review](quality.md#proposed-patch-review-exercise) to distinguish evidence from an overstated claim. | Analyze — Predict the result for another exercise, query it and identify what the first test left unverified. |
+| 8 | What justifies a quality claim? Contrast static and dynamic evidence, coverage and requirements. | [Quality](testing.md) — CI passes despite a failed user journey. Inspect the workflow and test report, compare the browser test failure with staging logs and check a corrected workflow. | Evaluate — Choose the strongest justified claim for an unfamiliar green run and identify a missing case. |
 | 9 | How can we investigate a running system without pausing it? Compare logs, aggregate measurements and traces. | [Observability](observability.md) — A submission remains in Checking. Match request IDs in OpenObserve and inspect dashboard filters. Interpret the supplied load test against its requirement. | Evaluate — Distinguish failed requests from duplicate log entries and judge whether the load report supports the stated claim. |
 | 10 | Which engineering decisions would still make sense under changed constraints? Revisit one incident from the user's report to release evidence. | [Project workshop](final.md#project-workshop-and-defense-schedule) — Take the final quiz, begin implementation and consult the TA during work. Feedback is advisory. Students who miss the consultation [complete it in writing](final.md#if-you-miss-the-workshop-consultation). | Create — Design a reproducible defect and submit the recorded investigation 48 hours before session 11. |
 | 11 | No lecture. | [Individual defense](final.md) — The TA reviews the recording in advance and changes one observation. | Analyze — Reconsider the diagnosis and select a check that distinguishes competing explanations. |
@@ -87,7 +89,11 @@ A passing automated check only establishes the behavior it tests.
 ## Investigation structure
 
 Choose the number of investigations by estimated student time.
-Three or four is a starting estimate for a typical lab.
+For labs 2–9, plan two substantial investigations by default or three when shorter cases fit.
+Count chained faults separately when each needs its own diagnosis and verification.
+Fold tool operations, evidence comparisons and conceptual questions into the investigation they support.
+Keep extra cases optional and outside the graded checks.
+See the [weekly allocations](scope.md#student-and-staff-time).
 Mix independent cases with short chains where a repair reveals the next symptom.
 The weekly table names the central problem.
 Use separate schedules for setup, the workshop and defenses.
@@ -108,20 +114,164 @@ When a common delay is avoidable, fix the workflow before cutting a learning act
 
 ### Week 7 example to pilot
 
+Once the [fully working Debugging Gym is available](database.md#week-7-live-pilot-prerequisites), pilot the two counting investigations together (45 + 55 minutes).
+See the [paper walkthrough and provisional outcomes](database.md#week-7-paper-walkthrough).
+Walk through what the student sees, which evidence and hints they can use, what they record and how the checker and TA respond after each repair.
+At the transition, test whether the student can explain why the first repair worked even though the displayed count is still wrong.
+Include the simulated agent claim in the second investigation and leave the history join optional.
+
+#### Student opening prompt
+
+> A teacher reports that the dashboard shows four students for exercise X and suspects the count is too high.
+> The dashboard should count each student who submitted to that exercise once, regardless of how many attempts they made.
+> Inspect the stored submissions.
+> What count should the dashboard show for X, and which records support your answer?
+
+#### Inspect the submissions
+
+1. Browse the submissions table in pgAdmin.
+   Identify the rows for exercise X and count the students by hand.
+2. Run the supplied `SELECT` query for all submissions.
+   Compare the exercise and student IDs with the table view.
+3. Adapt the supplied `WHERE` example to select exercise X.
+   Check that the result contains the same submissions you identified by hand.
+   Explain how you counted students from those rows.
+4. Run the supplied `JOIN` for X to show the student’s name beside each submission.
+   Which columns link the two tables?
+   Compare submission IDs before and after the join.
+   Why should you still count distinct student IDs if two students share a name?
+
+#### Trace the first discrepancy
+
+Reproduce the count for X and inspect the HTTP request and the matching application log.
+Compare the submissions reaching the service with the rows you selected in pgAdmin.
+Find the code responsible for the difference and explain how it produces the observed result before applying a patch.
+
+<details>
+<summary>Hint 1 — Which exercise did the browser request?</summary>
+
+Open the browser’s Network panel and reload the dashboard for X.
+Find the request that returned the displayed count.
+Compare the exercise ID in the request with the one you used in SQL.
+
+</details>
+
+<details>
+<summary>Hint 2 — Which submissions reached the service?</summary>
+
+Copy the request ID from the response and use it in the supplied OpenObserve search.
+Find the event where the service receives the repository result.
+Compare the exercise IDs in those rows with the requested ID.
+Which row would your SQL filter exclude?
+
+</details>
+
+<details>
+<summary>Hint 3 — Where is the query built?</summary>
+
+Search the backend for the log message.
+Follow the repository call that supplies those rows.
+Compare how the query uses the exercise ID with the filter you ran in pgAdmin.
+
+</details>
+
+#### Verify the first repair
+
+1. Apply the exercise-filter patch and run the supplied repository integration test against the seeded database.
+   Compare the returned submission IDs with the ones you selected for X in pgAdmin.
+2. Deploy the same revision to staging and reload the dashboard for X.
+   Use the new response’s request ID to find the repository result in OpenObserve.
+   Which submissions reached the service on this request?
+3. Compare the displayed count with your original prediction.
+   Complete the [week 7 report entry](assessment.md#week-7-report-after-the-first-repair) before investigating further.
+   Include your hypothesis and the observation you predict.
+
+> **Check your understanding**
+>
+> A TA may ask you to demonstrate this during the lab.
+> Continue without waiting for a TA or writing another answer.
+>
+> Show me the evidence that the first repair worked.
+> Why is the displayed count still wrong?
+
+#### Test the hypothesis about the remaining discrepancy
+
+1. Keep the exercise filter from your pgAdmin query for X.
+   Predict the results of `COUNT(*)` and `COUNT(DISTINCT student_id)`, then run both on those rows.
+   Which result answers the teacher’s question?
+2. Start the [local debugger](backend.md#proposed-local-workflow) with the first patch applied and the same seeded submissions.
+   Set a breakpoint in the service just before it computes the count and request X locally.
+3. Compare the student IDs reaching the service with the rows you inspected in pgAdmin.
+   Step through the calculation and compare its result with both SQL counts.
+   Which operation explains the displayed value?
+   Revisit your prediction before applying the service patch.
+
+#### Verify the second repair
+
+1. Apply the service patch and run the supplied regression and integration tests.
+   Before running the two-exercise case, predict which claim the single-exercise test leaves untested.
+   Reuse the two-exercise result for the [patch review](quality.md#proposed-patch-review-exercise).
+2. Deploy the tested revision and verify that the dashboard shows two students for X and one for Y.
+3. Keep the teacher dashboard open and use a separate browser profile for a student who already submitted to X.
+   Submit one more attempt to X.
+   Confirm in pgAdmin that X now has four submissions.
+   Reload the dashboard and verify that X still shows two students and Y still shows one.
+
+> **Check your understanding**
+>
+> Show me how you verified that another submission was stored without increasing the student count.
+>
+> A TA may ask for this demonstration before you reset the fixture.
+> No additional written answer is required.
+
+Continue without waiting for a TA.
+Use the supplied fixture reset and confirm that X is back to three submissions before repeating the investigation.
+
+#### Instructor notes
+
+Provide a repeatable reset limited to this investigation’s seeded data.
+Include submission, refresh and reset time in the pilot.
+An unchanged dashboard alone could also mean that the new attempt was never stored.
+
+Check that students can distinguish a matching SQL result from evidence of how the service computes its answer.
+On X the SQL counts are three attempts and two students.
+The debugger should show the service counting all three rows, including the repeated student ID.
+Time the switch to local debugging within the 55 minutes for investigation, repair, verification and claim review.
+
+Supply a way to match the request to the log and show the submission and exercise IDs of each returned row on the seeded dataset.
+Give the exact log lookup and source navigation steps in the relevant expandable hints once the lab implementation is available.
+Reuse the [request lookup from week 5](observability.md#introducing-openobserve) as an optional hint.
+Keep the [complete repair sequence](reference.md#help-at-the-point-of-failure) separately expandable.
+
+Include the table inspection, SQL practice and a five-minute report allowance in the first 45 minutes.
+Measure how much time remains for tracing and verifying the first repair.
+
+Let students establish the expected result before applying a patch.
+Keep the expected count, number of faults and affected layers out of the opening prompt.
+
 Seed exercise X with three submissions from two students and exercise Y with one submission from a third student.
+Give each submission exactly one matching student record so the join preserves all three submissions for X.
 The requirement is to count distinct students per exercise.
 Keep the two counting faults in separate code paths so their patches can be applied in sequence.
 
 | Minutes including verification | Symptom | Investigation and completion check |
 | --- | --- | --- |
-| 25 | X shows four students. | Compare the request filter with the stored exercise IDs. The first patch scopes the repository query to X. Verify three rows reach the service and explain why the screen is still wrong. |
-| 30 | X now shows three students. | Compare row count and distinct student count. Apply the service patch and verify X shows two and Y shows one. |
-| 25 | A separate seeded account cannot see its own submission history. | Inspect the history endpoint and supplied join using a separate fixture. Identify a join on the wrong key, apply its patch and check both the owner and a second user. This case can run first. |
-| 20 | A simulated agent claims a single-exercise test proves isolation between exercises. | Use the supplied reports and choose the missing comparison. Run the two-exercise check on the repaired build. No additional patch is needed. |
+| 45 | X shows four students. | Compare the request filter with the stored exercise IDs. The first patch scopes the repository query to X. Verify three rows reach the service and explain why the screen is still wrong. |
+| 55 | X now shows three students. | Compare both SQL counts and step through the service calculation locally. Test and deploy the service patch. Verify X shows two and Y shows one before and after a repeat submission to X. Assess the simulated claim using the two-exercise result. |
 
-For the first transition, provide a check that confirms the three correct records even while the headline count remains wrong.
-If time is short, fold the final claim into the second investigation.
-Pilot the independent case both before and after the counting repairs.
+The integration test must check that the repository returns exactly the three submissions for X, including both attempts by the same student.
+Compare IDs including multiplicity, independent of row order.
+The fresh log confirms what reached the service on staging.
+Neither check verifies how the service counts those rows.
+Expect the test to pass while the dashboard still shows three.
+Use the [deployed API cases](assessment.md#week-7-counting-checks) for official partial credit.
+
+### Optional history join
+
+A separate seeded account cannot see its own submission history.
+Use a separate fixture to inspect the history endpoint, identify a join on the wrong key, apply the supplied patch and check both the owner and a second user.
+Allow an estimated 25 minutes outside required work.
+The required counting investigations provide no evidence of join repair.
 
 ## Timing assumptions
 
@@ -132,6 +282,7 @@ Pilot the independent case both before and after the counting repairs.
 - Weeks 2–9 labs — 15 minutes for the [quiz](assessment.md#quiz-weights), 20 for fork and setup, 65 for investigation, 35 for repair and verification, 25 for peer review and 20 for recovery and debrief.
   Plan [two formative checks per student](assessment.md#frequency) across these eight labs, one in each four-week period.
   At two minutes per check, six or seven students per session take 12–14 TA minutes before transitions and follow-up.
+  Measure the additional TA time for early departure requests, especially when several students finish together.
 - Session 10 — 15 minutes for the last quiz, 15 for planning, 130 for implementation with TA feedback and 20 for rehearsal.
 - Session 11 — 25 six-minute individual defense slots including transitions and 30 minutes for overruns.
   Subject to university approval, [record the TA’s screen and audio](final.md#evidence-from-the-live-defense) continuously for the group session.

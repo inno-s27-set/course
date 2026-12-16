@@ -11,6 +11,25 @@ Students use OpenObserve to investigate staging behavior.
 Importing a dashboard is an optional setup exercise.
 Introduce the purpose of alerts in lecture only.
 
+## Introducing OpenObserve
+
+- **Week 1** — The instructor shows a submission and its recorded event during the opening demonstration.
+  Students do not need to set up the viewer.
+- **Week 3** — Use `docker compose logs` for the application service during timeout recovery.
+  Identify the process that wrote the message.
+- **Week 4** — Students first use OpenObserve through the [staging SSH tunnel](networking.md#staging-access-paths).
+  Use a prepared view to [compare VM and laptop requests](networking.md#example-investigation) before and after the binding repair.
+  Explain how the service’s messages reach the viewer.
+  Pilot the tunnel and comparison within the 35-minute investigation and repeat the checks within the 30-minute repair period.
+- **Week 5** — Copy a request ID from the browser response and insert it into a supplied search.
+  Match the access failure to the corresponding backend event.
+- **Weeks 6–8** — Compare a staging event with its logging statement and local debugger observations, trace the records behind a count and investigate a failed browser journey.
+  Use the same revision and reproduce the action on staging before drawing conclusions from staging logs.
+- **Week 9** — Compare attempts, evaluate dashboard counts and interpret a trace and a load report.
+
+Staff should verify log ingestion on the staging VM before week 4 and provide response and log request IDs from week 5.
+If a fresh event is missing, check the selected stream, time window and ingestion delay before concluding the request never arrived.
+
 ## Proposed lecture boundary
 
 Use one slow submission to contrast three questions.

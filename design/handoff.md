@@ -1,24 +1,43 @@
 # SET design handoff · 16 December 2026
 
-## Resume at question 125
+## Resume at question 151
 
-The instructor answered through question 124.
-Question 125 has not been asked.
+The instructor answered through question 150 and stopped for a new session.
+Question 151 has not been asked.
 The instructor will clarify the appeal procedure separately.
 Leave that question open until the instructor reports back.
 Continue the interview one material decision at a time.
 Explain tradeoffs, recommend an option, wait for the instructor’s choice and record it in the relevant design files.
 The goal is a first-year spring course another instructor can teach with minimal consultation.
 
-### Suggested next topic for question 125
+### Suggested next topic for question 151
 
-Decide how to pilot the [week 7 count discrepancy](weeks.md#week-7-example-to-pilot).
-Consider walking through one investigation from the student’s first observation to the checker result and TA feedback before expanding the [outcome inventory](#possible-follow-up-after-scope-review).
-This would test whether the proposed checks distinguish a working repair from a sound diagnosis.
-The pilot has not been run.
+Decide whether to record general lab attendance separately from [early departure permission](assessment.md#recording-early-departure).
+TA approval establishes permission to leave early.
+A missing approval does not distinguish an absent student from one who stayed until the end.
+Quiz records cover sessions 2–10 and establish only quiz participation.
+Discuss the purpose and TA workload before adding a register or consequences for absences.
+After attendance, consider formalizing the [week 7 outcome inventory](#possible-follow-up-after-scope-review).
+
+### Week 7 pilot
+
+Review the [paper walkthrough and draft outcomes](database.md#week-7-paper-walkthrough) before expanding the inventory.
+Pilot the proposed 45 and 55 minutes, including the report and simulated claim review.
+The live pilot awaits a fully working Debugging Gym.
+For the separate product session, start with [what SET needs from Debugging Gym](gym-requirements.md).
+The instructor will discuss product requirements and build the full application separately.
+The local Django reference in `external/team-OK-itpd/app/v2/debug_gym/` differs from the planned FastAPI application.
 
 ### Latest decisions
 
+- Questions 144–150 set [attendance and early departure](assessment.md#attendance-and-early-departure) for labs 1–9.
+  Students stay until the end or ask the TA to check the site and record permission.
+  See [the decision log](#interview-decisions) for the review rules and infrastructure exception.
+- Questions 141–143 produced the week 7 paper walkthrough, provisional outcomes and product discussion brief.
+  No live trial has taken place.
+- Questions 125–140 developed the [paired counting investigations](weeks.md#week-7-example-to-pilot), [scoring](assessment.md#week-7-counting-checks) and formative prompts.
+  Labs 2–9 each have two or three investigations.
+  Introduce [OpenObserve](observability.md#introducing-openobserve) hands-on in week 4.
 - Questions 96–109 set [passing and reassessment rules](assessment.md#passing-criteria).
   All component minimums together yield 59/100, one point below the provisional course pass mark.
   Distinguish reassessment of a failed component from recovery of an overall shortfall.
@@ -39,6 +58,8 @@ The checker, web interface and deployment workflows are design decisions and pro
 
 - Run `git status --short` before editing.
   Preserve the existing index and unrelated local changes in `syllabus.md`, `meetings`, `lab-vms`, `TODO.md`, `external/` and `labs/`.
+  At this handoff some design files have both staged and unstaged edits.
+  Read the working tree, including the new untracked `design/gym-requirements.md`.
   Local external references may be absent in another checkout.
 - Edit [scope.toml](scope.toml) for weekly records and [scope-intro.md](scope-intro.md) for the review introduction.
   Update the relevant handwritten notes alongside them.
@@ -76,7 +97,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 - Each of the nine graded labs has its own repository with a complete runnable Debugging Gym, pinned dependencies and visible patches.
   Reduce diagnostic guidance over time.
   Mix independent and chained failures.
-  Estimate learner time first, with three or four investigations as a starting point.
+  Default to two substantial investigations in labs 2–9, or three when shorter cases fit.
   Students fork each repo, protect main, discuss in pairs, open and approve PRs.
   Keep descriptions optional.
   No agent access is assumed.
@@ -141,7 +162,8 @@ The checker, web interface and deployment workflows are design decisions and pro
 - Confirm institutional pass and reassessment rules.
   Confirm whether SET is pass/fail or awards a grade and whether the provisional 60% overall minimum applies.
 - How much time can TAs spend observing practical work?
-  Pilot the time needed for two formative checks per student.
+  Pilot the time needed for two formative checks per student and clustered early departure requests.
+  Test GitHub review discovery with replacements, a report-only update and a later source change.
   Pilot the defense schedule, the three-minute demonstration and the estimated two minutes of marking per submission.
 - Confirm weekly ordering.
   Lab activation scripts, submodules, advanced Git recovery and the exact wiki delivery method are conditional ideas.
@@ -273,3 +295,96 @@ Question 122 leaves [grading judgment](final.md#ta-judgment-and-feedback) with t
 Require a brief written justification for a failing final and allow optional consultation with another TA.
 Question 123 releases [confirmed final assessment results](final.md#releasing-results) in Moodle after each group’s defense session.
 Question 124 adopts [one continuous private screen and audio recording](final.md#evidence-from-the-live-defense) per group’s defense session as standard, subject to university approval.
+
+### Week 7 pilot · Questions 125–128
+
+Question 125 pairs the two counting investigations in a pilot originally estimated at 55 minutes and expanded in question 135.
+Follow the student from the initial count of four through the intermediate count of three to the correct count of two.
+Review checker results and TA feedback at both repairs.
+Question 126 gives students the reported count of four and the distinct-students-per-exercise requirement.
+Students derive the expected count from stored submissions before applying a repair.
+Question 127 starts with a visual count in pgAdmin, followed by a supplied SQL query that students adapt to filter by exercise.
+Time both steps within the first investigation.
+Question 128 uses the HTTP request and application log to narrow down the first fault, then source inspection to confirm its cause.
+Provide progressive hints for request inspection, log lookup and source navigation.
+
+### Earlier observability practice · Questions 129–130
+
+Question 129 introduces [hands-on OpenObserve use](observability.md#introducing-openobserve) in week 4 over an SSH tunnel after a week 1 demonstration and week 3 Compose logs.
+Introduce request correlation in week 5 and reuse it in week 7.
+Keep dashboard evaluation, traces and load evidence in week 9.
+Question 130 adopts a [guided comparison](networking.md#example-investigation) of VM and laptop requests with application logs before and after repair.
+Use a successful request to check log visibility and inspect the published address to explain the failure.
+
+### Week 7 verification · Questions 131–134
+
+Question 131 requires both a supplied repository integration test and a fresh OpenObserve event for the patched staging request.
+The repository returns the three expected submissions while the dashboard still shows three students.
+Question 132 requires a brief report before the second investigation.
+Record both counts, explain the passing test, propose a cause and predict what the next check would show.
+Question 133 compares row and distinct student counts in SQL, then uses the local debugger to confirm how the service computes the result before applying the second patch.
+Question 134 combines regression and integration tests with [dashboard verification before and after a repeat submission](weeks.md#verify-the-second-repair).
+Confirm the extra attempt was stored and provide a repeatable fixture reset.
+
+### Investigation workload · Question 135
+
+Question 135 sets [two or three required investigations](weeks.md#investigation-structure) for labs 2–9.
+The proposed schedule groups existing work into two per lab except week 9, which has three.
+Week 7 folds the claim review into the second repair and makes the history join optional.
+
+### Database scope · Question 136
+
+Question 136 includes a [supplied join](weeks.md#inspect-the-submissions) in the first investigation.
+Students match submissions to names and count by student ID.
+Independent join authoring and repair remain outside the required scope.
+
+### Week 7 grading · Questions 137–138
+
+Question 137 uses [published API cases](assessment.md#week-7-counting-checks) for filtering, distinct students and their interaction.
+Award independent credit for each isolated behavior.
+Keep implementation tests as investigation tools.
+Question 138 assigns 40 points to filtering, 40 to distinct counting and 10 to their interaction.
+A complete report adds 10 points to the same attempt.
+
+### Week 7 formative checks · Questions 139–140
+
+Question 139 combines a demonstration of the first repair with an explanation of the remaining discrepancy.
+The [TA guide](assessment.md#verify-the-first-repair) accepts a supported hypothesis before debugger confirmation.
+Question 140 asks students to [demonstrate that another attempt was stored](assessment.md#verify-the-second-repair) while the displayed student count stayed unchanged.
+Place the prompt before the fixture reset.
+
+### Walkthrough and outcomes · Question 141
+
+Question 141 takes the student walkthrough first, then revises the design and drafts the week 7 outcomes.
+The paper walkthrough is complete.
+Student timings remain unverified.
+
+### Debugging Gym readiness · Question 142
+
+Question 142 requires a fully working Debugging Gym before the [live pilot](database.md#week-7-live-pilot-prerequisites).
+The instructor will discuss requirements separately and then build the product.
+Verify the working revision before introducing the teaching faults in the week 7 lab copy.
+
+### Product discussion · Question 143
+
+Question 143 collects [course-driven requirements](gym-requirements.md) for the separate product session.
+Distinguish working product behavior from the lab faults, course infrastructure and assessment procedures.
+
+### Lab attendance · Questions 144–150
+
+Question 144 requires students to stay until the session ends or [ask the TA to verify completion on the assessment site](assessment.md#attendance-and-early-departure) before leaving early.
+Include peer review and any scheduled formative check.
+Guided checks count and missed checks receive priority at the next opportunity.
+Question 145 requires all technical checks to pass and the report to be complete in one official attempt for early departure.
+TAs may make an exception for infrastructure failures or checker outages without changing grades.
+Question 146 lets students [arrange replacement reviews](collaboration.md#when-a-partner-is-absent-or-still-working) themselves when a partner is absent or still working.
+Track approval received and approval given for the lab independently of the original pairing.
+Question 147 adopts [automatic discovery and verification of approvals](assessment.md#automatic-peer-review-verification) across registered forks for each lab.
+A student can supply a missed PR link for the same automated verification.
+Question 148 requires fresh approval when the latest PR head differs from the approved revision outside the lab’s designated report paths.
+Use the same file comparison as for deployment verification.
+Question 149 keeps approval given complete for the reviewer when the author later changes the PR.
+Only the author needs to obtain fresh approval for changes outside designated report paths.
+Question 150 requires the TA to select [Allow early departure](assessment.md#recording-early-departure) on the assessment site.
+Record the approving TA and timestamp for that student and session.
+Meeting the requirements alone does not grant permission.

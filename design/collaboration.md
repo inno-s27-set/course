@@ -25,10 +25,24 @@ Demonstrate once that merging is blocked before approval.
 4. Look at each other's changes together, discuss questions aloud, approve when ready and merge.
    Verify the result on `main`.
 
+If you push changes after approval, request another review before merging unless all differences from the approved revision are confined to the lab’s designated report files.
+For example, correcting a designated `REPORT.md` preserves approval.
+Editing a Compose file alongside the report requires a new approval.
+
 For example, when the API already returns the wrong count, ask the partner what this rules out and what they would inspect next.
 Use the question to start a conversation.
 The [required lab report](assessment.md#required-lab-reports) covers the investigation.
 Students need no transcript or written review comment.
+
+## When a partner is absent or still working
+
+Arrange a review with another available student working on the same lab.
+Give the replacement reviewer the access needed to approve your PR under the existing branch protection rule.
+Review another student’s PR yourself and approve it when ready.
+The student who reviews your PR and the student whose PR you review can be different people.
+
+Both roles count toward [early departure](assessment.md#attendance-and-early-departure) regardless of the original pairing.
+Once you approve a classmate’s PR, your review still counts if the author later changes the code.
 
 ## Outcomes and evidence
 
@@ -48,11 +62,16 @@ Pilot with two student accounts on the intended plan.
 See GitHub's [protected branch rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and [fork permissions](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks).
 Check the starter repository, example configuration and CI logs for information that should stay private.
 The VM checker alone cannot establish who reviewed the change.
-Decide whether to inspect PRs manually or automate collection of workflow evidence.
+Pilot [automatic peer review verification](assessment.md#automatic-peer-review-verification) on the assessment site.
+Check that one approval appears as received for the author and given for the reviewer.
+Verify that the branch protection settings and assessment site allow a report-only update after approval.
+Then change a source file and confirm that the site requires fresh approval even after another report edit.
+Confirm that the original reviewer’s approval given still counts, including when the first lookup happens after the source change.
+Test the PR link fallback and confirm that a review from another lab does not count.
 
 Proposed fallback for a group of 25 — form 11 pairs and one group of three.
 In the trio A reviews B, B reviews C and C reviews A.
-Reassign a missing reviewer before the merge deadline.
+Students can arrange a replacement reviewer before the merge deadline.
 
 ## Branch practice
 

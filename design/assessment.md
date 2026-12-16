@@ -343,6 +343,33 @@ Keep the interface and attempt history independent of each student's VM.
 If staging is unreachable, students should still be able to open the interface and see which check failed.
 Pilot by closing the browser during a run, reopening the attempt and confirming the result survives VM cleanup.
 
+### Automatic peer review verification
+
+For each lab, use the students’ linked GitHub accounts and registered forks to discover PRs and verify approval metadata through the GitHub API.
+Look across the lab’s registered forks so replacement reviewers and groups of three work without a pairing change.
+
+| Status | Evidence for this lab |
+| --- | --- |
+| Approval received | Another student approved the student’s own PR into `main` in their registered fork. |
+| Approval given | The student approved another student’s PR into `main` in that author’s registered fork. |
+
+For approval received, compare the revision the reviewer approved with the latest PR head before merge.
+Use the same [published report paths and file comparison](#matching-a-deployment-to-a-submission) as the deployment check.
+An approval still covers the PR if the revisions match or differ only in designated report files.
+If any other file differs, show the affected paths and require a fresh approval.
+A report edit after a code change cannot restore an earlier approval while the code difference remains.
+If the comparison is incomplete, show the approval as unverified.
+
+For approval given, count a qualifying approval even if the author later changes the PR.
+Apply this rule even when the site first discovers the approval after the change.
+The author can obtain fresh approval from any available student working on the same lab.
+
+Show both statuses and links to the matching PRs on the student’s lab page and the TA roster.
+If discovery misses a review, let the student paste the relevant PR link and run the same verification on that PR.
+A link alone does not establish approval.
+Distinguish an unavailable GitHub check from a completed search that found no qualifying review.
+Use the results for [early departure](#attendance-and-early-departure) and keep them separate from technical and report points.
+
 ### Deadline for official checks
 
 An attempt is eligible if the course service receives the request before the deadline.
@@ -453,6 +480,32 @@ If the first two checks pass and the external request fails, award 20/30 for thi
 Use the [revision match](#matching-a-deployment-to-a-submission) as a prerequisite for crediting observations to the submitted build.
 Keep the 10 report points separate from the technical allocation.
 
+### Week 7 counting checks
+
+Grade the deployed API on independent, published datasets for the same submitted revision.
+Each letter denotes a student ID and each occurrence denotes one submission.
+Check both exercises in the two-exercise cases so a constant response of two cannot pass them.
+
+| Requirement | Submissions to X | Submissions to Y | Checked count for X | Checked count for Y | Points |
+| --- | --- | --- | ---: | ---: | ---: |
+| Exercise filtering | A, B | C | 2 | 1 | 40 |
+| Distinct students | A, A, B | None | 2 | Unscored | 40 |
+| Both together | A, A, B | C | 2 | 1 | 10 |
+
+Run all three cases even when one fails.
+Award the filtering and distinct-student checks independently.
+For example, a repair that filters correctly but still counts rows returns three for X in the combined case and keeps filtering credit.
+A repair that counts distinct students across all exercises passes the X check on the single-exercise dataset but would fail the empty Y check.
+Score only X on that dataset to isolate duplicate counting.
+Use the combined case to verify both behaviors together.
+
+The [repository test and runtime inspection](weeks.md#verify-the-first-repair) guide the investigation.
+Official technical credit depends on the observed API results.
+Award each row’s points when all scored counts in that row match.
+Add 10 points for a [complete report](#required-lab-reports) from the same attempt.
+Passing only one isolated check with a complete report earns 50/100.
+Passing both isolated checks with a complete report earns 90/100 if the combined check fails.
+
 ## Required lab reports
 
 Supply a lab-specific `REPORT.md` template in each repository.
@@ -510,11 +563,69 @@ Use a cropped screenshot only when the visual state matters.
 Before publishing to a public fork, check for account details, tokens, cookies, private URLs and unrelated windows.
 Never request raw terminal logs or environment dumps.
 
+### Week 7 report after the first repair
+
+Complete this entry in `REPORT.md` after [verifying the first repair](weeks.md#verify-the-first-repair) and before investigating the remaining discrepancy.
+Keep each answer brief.
+
+1. How many students does the dashboard show for X?
+2. How many submissions did the repository return for X on this request?
+3. Why can the repository integration test pass while the dashboard count is wrong?
+4. Where do you suspect the remaining fault is, and how would it explain the count?
+5. What would you inspect next, and what would you expect to see if your hypothesis is correct?
+
+The checker verifies completeness only.
+When sampling entries, TAs can ask how a different observation would change the student’s hypothesis.
+A prediction that later proves wrong can still lead to a useful check.
+
+## Attendance and early departure
+
+In labs 1–9, stay until the session ends unless a TA confirms that you may leave early.
+Ask the TA to check your status on the assessment site before leaving early.
+All required technical checks must pass and the report must be complete in the same official attempt.
+Obtain approval on your PR and review another student’s PR for this lab.
+If your partner is absent or still working, [arrange a replacement review](collaboration.md#when-a-partner-is-absent-or-still-working) yourself.
+If you are scheduled for an individual check, complete it before leaving early.
+A guided demonstration counts.
+At the scheduled end you may leave even if work or a check remains outstanding.
+The usual submission deadline still applies.
+
+At the start of labs 2–9, tell students who is scheduled for a check.
+Prioritize students who missed a check at the next opportunity.
+A missed check remains pending for follow-up.
+The quality of a demonstration does not affect grades or permission to leave.
+
+For early departure, use the [staff roster](#spot-check-roster) to review the current lab and confirm that required work, peer review and any scheduled check are complete.
+Show technical results, report completeness and whether a check is scheduled, pending or complete today.
+Show [approval received and approval given](#automatic-peer-review-verification) separately, allowing different peers for each role.
+Distinguish pending results, failed checks and infrastructure errors.
+A pending run alone does not establish completion.
+If an infrastructure failure or checker outage prevents verification, the TA may allow early departure after reviewing the available evidence.
+This exception changes neither the recorded results nor the grading rules.
+
+### Recording early departure
+
+Show the current session’s departure status on the TA roster.
+
+| Status | Meaning |
+| --- | --- |
+| In progress | At least one requirement is incomplete or awaiting verification. |
+| Ready to leave | The site shows all requirements complete and the student still needs TA permission. |
+| Departure approved | The TA has given permission for this student to leave this session early. |
+
+After checking the student’s row, the TA selects **Allow early departure** once.
+Record the student, session, approving TA and approval timestamp and show **Departure approved**.
+Only the TA can grant permission, including when using the infrastructure exception above.
+The timestamp records permission and does not establish when the student physically left.
+Keep this record separate from grades.
+
+The workshop and individual defense follow their [own schedule](final.md#project-workshop-and-defense-schedule).
+
 ## Formative practical checks
 
 Conduct brief individual demonstrations during ordinary lab work.
 Use these spot checks for feedback only.
-Neither a missed observation nor a guided attempt affects lab credit.
+Keep follow-up for missed checks separate from lab credit.
 
 ### Choosing a question
 
@@ -531,6 +642,28 @@ These examples show how the prompt changes as a student progresses through deplo
 | Connected to the VM | Show how you know which machine this shell is running on. | The student checks the host identity and compares it with the assigned VM. | Where can you find the expected host name? |
 | Application started | Which container is running the backend? Show how you know. | The student identifies the backend in the container list and interprets its current state. | Which column tells you the container’s state? |
 | Application started | What evidence would tell you whether the backend is responding to requests? | The student sends a request to the backend and shows the response. | What can you observe from the client? |
+
+#### Verify the first repair
+
+Use the [week 7 checkpoint](weeks.md#verify-the-first-repair) before the student investigates the service calculation.
+
+| Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
+| --- | --- | --- | --- |
+| Verified the exercise filter | Show me the evidence that the first repair worked. Why is the displayed count still wrong? | The student matches the fresh request to its OpenObserve event and shows that all three submissions belong to X. They identify two distinct student IDs and explain that counting attempts would produce three. | Compare the submission IDs and student IDs for X. Which ID repeats? |
+
+Accept counting attempts as a hypothesis at this point.
+The repository test checks which submissions were returned.
+Students confirm the service calculation in the next investigation.
+
+#### Verify the second repair
+
+Use the [repeat-submission checkpoint](weeks.md#verify-the-second-repair) while the extra attempt is visible.
+
+| Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
+| --- | --- | --- | --- |
+| Verified a repeat submission | Show me how you verified that another submission was stored without increasing the student count. | The student shows the fourth submission for X in pgAdmin, matches its student ID to an earlier attempt and shows that the refreshed dashboard still reports two students for X. | If the submission had never been saved, what would the dashboard show? Where could you tell the difference? |
+
+If the student has reset the fixture, use another completed checkpoint or repeat the submission if time permits.
 
 ### Placement in lab tasks
 
@@ -566,6 +699,7 @@ Count both independent and guided demonstrations as completed checks for that pe
 For a guided demonstration, mark the check as guided and set a separate follow-up flag.
 Let the TA find students still waiting for a check and those who need another visit, including students whose check is complete.
 A substitute TA covering the group can use the same roster.
+Show [early departure information](#attendance-and-early-departure) alongside the current session’s scheduled checks.
 
 Let TAs select the checkpoint and status and complete the check without typing.
 Keep the roster, follow-up flags and internal notes visible only to staff.

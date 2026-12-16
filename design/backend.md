@@ -17,7 +17,7 @@ Pilot this arrangement once the application layout is known.
    Ask which observation explains the excess count.
 4. Resume execution and compare the response with the value inspected in the debugger.
 5. Locate the corresponding log entry and repeat the investigation on staging using logs in OpenObserve.
-   Provide a request identifier in the application logs and response for this exercise if feasible.
+   Reuse the [week 5 request ID lookup](observability.md#introducing-openobserve) for the fresh staging request.
 
 A breakpoint can delay other requests and cause timeouts.
 Use a private development instance for stepping.

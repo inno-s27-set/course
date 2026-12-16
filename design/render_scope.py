@@ -29,6 +29,8 @@ def render(weeks):
         tasks = week["tasks"]
         if any(type(m) is not int or m <= 0 or not name for m, name in tasks):
             raise ValueError(f"Invalid activity in {key}")
+        if 2 <= number <= 9 and len(tasks) not in (2, 3):
+            raise ValueError(f"{key} needs two or three required investigations")
         minutes = sum(m for m, _ in tasks)
         overhead = sum(m for m, _ in ROUTINE) if 2 <= number <= 9 else 0
         if minutes + overhead != 180:
@@ -51,7 +53,7 @@ def render(weeks):
     intro = (ROOT / "scope-intro.md").read_text().format(
         routine=routine, contact_hours=contact / 60, reserve=reserve
     )
-    return intro + "\n" + "\n".join(sections).replace(". ", ".\n")
+    return intro + "\n" + "\n".join(sections).replace(". ", ".\n").replace("? ", "?\n")
 
 
 if __name__ == "__main__":
