@@ -31,7 +31,7 @@ Editing a Compose file alongside the report requires a new approval.
 
 For example, when the API already returns the wrong count, ask the partner what this rules out and what they would inspect next.
 Use the question to start a conversation.
-The [required lab report](assessment.md#required-lab-reports) covers the investigation.
+The [required lab report](../assessment/assessment.md#required-lab-reports) covers the investigation.
 Students need no transcript or written review comment.
 
 ## When a partner is absent or still working
@@ -41,7 +41,7 @@ Give the replacement reviewer the access needed to approve your PR under the exi
 Review another student’s PR yourself and approve it when ready.
 The student who reviews your PR and the student whose PR you review can be different people.
 
-Both roles count toward [early departure](assessment.md#attendance-and-early-departure) regardless of the original pairing.
+Both roles count toward [early departure](../assessment/assessment.md#attendance-and-early-departure) regardless of the original pairing.
 Once you approve a classmate’s PR, your review still counts if the author later changes the code.
 
 ## Outcomes and evidence
@@ -62,7 +62,7 @@ Pilot with two student accounts on the intended plan.
 See GitHub's [protected branch rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and [fork permissions](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks).
 Check the starter repository, example configuration and CI logs for information that should stay private.
 The VM checker alone cannot establish who reviewed the change.
-Pilot [automatic peer review verification](assessment.md#automatic-peer-review-verification) on the assessment site.
+Pilot [automatic peer review verification](../assessment/assessment.md#automatic-peer-review-verification) on the assessment site.
 Check that one approval appears as received for the author and given for the reviewer.
 Verify that the branch protection settings and assessment site allow a report-only update after approval.
 Then change a source file and confirm that the site requires fresh approval even after another report edit.

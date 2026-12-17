@@ -19,8 +19,8 @@ In week 2 they deploy both the starting and repaired revisions.
 Use the supplied deployment command again in week 3.
 Teach and perform the underlying steps manually in week 4, then resume the command in weeks 5–9.
 Students remain responsible for verifying the result and troubleshooting failures.
-See the [early staging exercises](../integration.md#early-staging-exercises-proposal).
-See the [integration investigation](../integration.md) and [proposed retry behavior](../lab-lifecycle.md#repeatable-staging-deployment-proposal).
+See the [early staging exercises](../topics/integration.md#early-staging-exercises-proposal).
+See the [integration investigation](../topics/integration.md) and [proposed retry behavior](../delivery/lab-lifecycle.md#repeatable-staging-deployment-proposal).
 
 ## Alternatives and consequences
 

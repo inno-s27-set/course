@@ -65,27 +65,27 @@ Each link gives the instructor more detail about the intended depth.
 The last column describes evidence to seek from one student.
 During ordinary labs, use these observations for feedback only.
 In labs 1–9, students stay until the end and scan the university attendance QR code.
-For [early departure](assessment.md#recording-lab-attendance), the TA checks readiness on the SET site and manually marks attendance in the university system when granting permission.
-In weeks 1–9 each student completes a [required report](assessment.md#required-lab-reports) by the [shared Thursday deadline](assessment.md#submission-schedule) at 23:59 for Friday and Saturday groups.
+For [early departure](../assessment/assessment.md#recording-lab-attendance), the TA checks readiness on the SET site and manually marks attendance in the university system when granting permission.
+In weeks 1–9 each student completes a [required report](../assessment/assessment.md#required-lab-reports) by the [shared Thursday deadline](../assessment/assessment.md#submission-schedule) at 23:59 for Friday and Saturday groups.
 Include reporting time in the investigation budget.
-The course ends with [individual defenses](assessment.md#submission-schedule) in session 11.
-Each [graded lab](assessment.md#evidence-for-each-component) allocates 90% to technical results and 10% to report completeness.
+The course ends with [individual defenses](../assessment/assessment.md#submission-schedule) in session 11.
+Each [graded lab](../assessment/assessment.md#evidence-for-each-component) allocates 90% to technical results and 10% to report completeness.
 Use the following week's quiz for conceptual variants and observe practical work during the lab.
 A passing automated check only establishes the behavior it tests.
 
 | Week | Lecture question and decision | Lab starting problem and investigation | Individual evidence |
 | --- | --- | --- | --- |
-| 1 | Who uses the Gym and what does a successful submission look like? Demonstrate the teacher and student journeys. Compare project-local tooling with host installations. | [Setup](lab-lifecycle.md) — Complete machine setup. Use a tool missing in a new terminal to demonstrate PATH and the project shell. Launch the complete application, check one user journey and practice the guided PR. | Apply — From a fresh terminal show where the tool comes from and run the local smoke check. |
-| 2 | How does a change become a reviewed revision? Compare direct pushes and protected branches. Explain what a CI run can establish. | [Collaboration](collaboration.md) — A teacher still sees the wrong instructions after a merge. Inspect the diff, PR and CI run, then deploy the merged revision and verify both links. | Apply — Identify the commit containing the fix and demonstrate the partner approval and resulting merge. |
-| 3 | What survives replacing a container? Compare native processes, containers and VMs. | [Containers](containers.md) — A submission survives restart but disappears on replacement. Read Docker Compose logs, inspect mounts, patch the configuration and repeat with fresh data on staging. | Analyze — Predict which records will persist under a different mount configuration and verify the prediction. |
-| 4 | How does a revision reach staging? Compare source deployment with distributing an image. Draw the network path through Caddy. | [Deployment](networking.md) — The VM responds on loopback but the laptop cannot reach it. Deploy over SSH, inspect the published address and verify the correction from both hosts. Use an SSH tunnel to compare OpenObserve events with each request before and after repair. | Analyze — Match the checkout to the intended revision and explain which connection the failed check tested. |
-| 5 | What can the browser establish about an access failure? Compare session state with signed tokens. | [Web investigation](browser.md) — A teacher cannot open their own exercise. Inspect the page, request, session and response. Match the response ID to an OpenObserve event. Repeat via the documented API with the same identity. Run the supplied authorization tests. | Analyze — Distinguish missing authentication from denied access using a changed request and the API contract. |
-| 6 | What happens after a request reaches FastAPI? Compare a single handler with separated responsibilities. | [Backend](backend.md) — A valid submission receives the wrong status. Trace a request through the handler and service, compare a branch with its staging log and run the supplied unit and regression tests. | Apply — Pause a second request and show its input and caller. Explain which value led to the observed result. |
-| 7 | How do stored records become a displayed count? Explain schema, query and aggregation using a tiny dataset. Show [how the counting requirement changed](quality.md#instructor-example--a-requirement-changes). | [Database](database.md) — Trace the incorrect student count from screen to API, OpenObserve and stored rows. Run the integration test. Use the [patch review](quality.md#proposed-patch-review-exercise) to distinguish evidence from an overstated claim. | Analyze — Predict the result for another exercise, query it and identify what the first test left unverified. |
-| 8 | What justifies a quality claim? Contrast static and dynamic evidence, coverage and requirements. | [Quality](testing.md) — CI passes despite a failed user journey. Inspect the workflow and test report, compare the browser test failure with staging logs and check a corrected workflow. | Evaluate — Choose the strongest justified claim for an unfamiliar green run and identify a missing case. |
-| 9 | How can we investigate a running system without pausing it? Compare logs, aggregate measurements and traces. | [Observability](observability.md) — A submission remains in Checking. Match request IDs in OpenObserve and inspect dashboard filters. Interpret the supplied load test against its requirement. | Evaluate — Distinguish failed requests from duplicate log entries and judge whether the load report supports the stated claim. |
-| 10 | Which engineering decisions would still make sense under changed constraints? Revisit one incident from the user's report to release evidence. | [Project workshop](final.md#project-workshop-and-defense-schedule) — Take the final quiz, begin implementation and consult the TA during work. Feedback is advisory. Students who miss the consultation [complete it in writing](final.md#if-you-miss-the-workshop-consultation). | Create — Design a reproducible defect and submit the recorded investigation 48 hours before session 11. |
-| 11 | No lecture. | [Individual defense](final.md) — The TA reviews the recording in advance and changes one observation. | Analyze — Reconsider the diagnosis and select a check that distinguishes competing explanations. |
+| 1 | Who uses the Gym and what does a successful submission look like? Demonstrate the teacher and student journeys. Compare project-local tooling with host installations. | [Setup](../delivery/lab-lifecycle.md) — Complete machine setup. Use a tool missing in a new terminal to demonstrate PATH and the project shell. Launch the complete application, check one user journey and practice the guided PR. | Apply — From a fresh terminal show where the tool comes from and run the local smoke check. |
+| 2 | How does a change become a reviewed revision? Compare direct pushes and protected branches. Explain what a CI run can establish. | [Collaboration](../delivery/collaboration.md) — A teacher still sees the wrong instructions after a merge. Inspect the diff, PR and CI run, then deploy the merged revision and verify both links. | Apply — Identify the commit containing the fix and demonstrate the partner approval and resulting merge. |
+| 3 | What survives replacing a container? Compare native processes, containers and VMs. | [Containers](../topics/containers.md) — A submission survives restart but disappears on replacement. Read Docker Compose logs, inspect mounts, patch the configuration and repeat with fresh data on staging. | Analyze — Predict which records will persist under a different mount configuration and verify the prediction. |
+| 4 | How does a revision reach staging? Compare source deployment with distributing an image. Draw the network path through Caddy. | [Deployment](../topics/networking.md) — The VM responds on loopback but the laptop cannot reach it. Deploy over SSH, inspect the published address and verify the correction from both hosts. Use an SSH tunnel to compare OpenObserve events with each request before and after repair. | Analyze — Match the checkout to the intended revision and explain which connection the failed check tested. |
+| 5 | What can the browser establish about an access failure? Compare session state with signed tokens. | [Web investigation](../topics/browser.md) — A teacher cannot open their own exercise. Inspect the page, request, session and response. Match the response ID to an OpenObserve event. Repeat via the documented API with the same identity. Run the supplied authorization tests. | Analyze — Distinguish missing authentication from denied access using a changed request and the API contract. |
+| 6 | What happens after a request reaches FastAPI? Compare a single handler with separated responsibilities. | [Backend](../topics/backend.md) — A valid submission receives the wrong status. Trace a request through the handler and service, compare a branch with its staging log and run the supplied unit and regression tests. | Apply — Pause a second request and show its input and caller. Explain which value led to the observed result. |
+| 7 | How do stored records become a displayed count? Explain schema, query and aggregation using a tiny dataset. Show [how the counting requirement changed](../topics/quality.md#instructor-example--a-requirement-changes). | [Database](../topics/database.md) — Trace the incorrect student count from screen to API, OpenObserve and stored rows. Run the integration test. Use the [patch review](../topics/quality.md#proposed-patch-review-exercise) to distinguish evidence from an overstated claim. | Analyze — Predict the result for another exercise, query it and identify what the first test left unverified. |
+| 8 | What justifies a quality claim? Contrast static and dynamic evidence, coverage and requirements. | [Quality](../topics/testing.md) — CI passes despite a failed user journey. Inspect the workflow and test report, compare the browser test failure with staging logs and check a corrected workflow. | Evaluate — Choose the strongest justified claim for an unfamiliar green run and identify a missing case. |
+| 9 | How can we investigate a running system without pausing it? Compare logs, aggregate measurements and traces. | [Observability](../topics/observability.md) — A submission remains in Checking. Match request IDs in OpenObserve and inspect dashboard filters. Interpret the supplied load test against its requirement. | Evaluate — Distinguish failed requests from duplicate log entries and judge whether the load report supports the stated claim. |
+| 10 | Which engineering decisions would still make sense under changed constraints? Revisit one incident from the user's report to release evidence. | [Project workshop](../assessment/final.md#project-workshop-and-defense-schedule) — Take the final quiz, begin implementation and consult the TA during work. Feedback is advisory. Students who miss the consultation [complete it in writing](../assessment/final.md#if-you-miss-the-workshop-consultation). | Create — Design a reproducible defect and submit the recorded investigation 48 hours before session 11. |
+| 11 | No lecture. | [Individual defense](../assessment/final.md) — The TA reviews the recording in advance and changes one observation. | Analyze — Reconsider the diagnosis and select a check that distinguishes competing explanations. |
 
 ## Investigation structure
 
@@ -115,8 +115,8 @@ When a common delay is avoidable, fix the workflow before cutting a learning act
 
 ### Week 7 example to pilot
 
-Once the [fully working Debugging Gym is available](database.md#week-7-live-pilot-prerequisites), pilot the two counting investigations together (45 + 55 minutes).
-See the [paper walkthrough and provisional outcomes](database.md#week-7-paper-walkthrough).
+Once the [fully working Debugging Gym is available](../topics/database.md#week-7-live-pilot-prerequisites), pilot the two counting investigations together (45 + 55 minutes).
+See the [paper walkthrough and provisional outcomes](../topics/database.md#week-7-paper-walkthrough).
 Walk through what the student sees, which evidence and hints they can use, what they record and how the checker and TA respond after each repair.
 At the transition, test whether the student can explain why the first repair worked even though the displayed count is still wrong.
 Include the simulated agent claim in the second investigation and leave the history join optional.
@@ -184,14 +184,14 @@ Compare how the query uses the exercise ID with the filter you ran in pgAdmin.
    Use the new response’s request ID to find the repository result in OpenObserve.
    Which submissions reached the service on this request?
 3. Compare the displayed count with your original prediction.
-   Complete the [week 7 report entry](assessment.md#week-7-report-after-the-first-repair) before investigating further.
+   Complete the [week 7 report entry](../assessment/assessment.md#week-7-report-after-the-first-repair) before investigating further.
    Include your hypothesis and the observation you predict.
 
 > **Check your understanding**
 >
 > **Eligible for a practical check**
 >
-> If your check is due or you want to complete it early, select [Request TA check](assessment.md#requesting-a-practical-check) on the SET site.
+> If your check is due or you want to complete it early, select [Request TA check](../assessment/assessment.md#requesting-a-practical-check) on the SET site.
 > Continue without waiting for a TA or writing another answer.
 >
 > Show me the evidence that the first repair worked.
@@ -202,7 +202,7 @@ Compare how the query uses the exercise ID with the filter you ran in pgAdmin.
 1. Keep the exercise filter from your pgAdmin query for X.
    Predict the results of `COUNT(*)` and `COUNT(DISTINCT student_id)`, then run both on those rows.
    Which result answers the teacher’s question?
-2. Start the [local debugger](backend.md#proposed-local-workflow) with the first patch applied and the same seeded submissions.
+2. Start the [local debugger](../topics/backend.md#proposed-local-workflow) with the first patch applied and the same seeded submissions.
    Set a breakpoint in the service just before it computes the count and request X locally.
 3. Compare the student IDs reaching the service with the rows you inspected in pgAdmin.
    Step through the calculation and compare its result with both SQL counts.
@@ -213,7 +213,7 @@ Compare how the query uses the exercise ID with the filter you ran in pgAdmin.
 
 1. Apply the service patch and run the supplied regression and integration tests.
    Before running the two-exercise case, predict which claim the single-exercise test leaves untested.
-   Reuse the two-exercise result for the [patch review](quality.md#proposed-patch-review-exercise).
+   Reuse the two-exercise result for the [patch review](../topics/quality.md#proposed-patch-review-exercise).
 2. Deploy the tested revision and verify that the dashboard shows two students for X and one for Y.
 3. Keep the teacher dashboard open and use a separate browser profile for a student who already submitted to X.
    Submit one more attempt to X.
@@ -226,7 +226,7 @@ Compare how the query uses the exercise ID with the filter you ran in pgAdmin.
 >
 > Show me how you verified that another submission was stored without increasing the student count.
 >
-> If you want a check here and have no pending request, select [Request TA check](assessment.md#requesting-a-practical-check) before resetting the fixture.
+> If you want a check here and have no pending request, select [Request TA check](../assessment/assessment.md#requesting-a-practical-check) before resetting the fixture.
 > If you are still queued for the first repair, you can select **Update checkpoint** to switch to this demonstration without losing your place.
 > No additional written answer is required.
 
@@ -247,8 +247,8 @@ Time the switch to local debugging within the 55 minutes for investigation, repa
 
 Supply a way to match the request to the log and show the submission and exercise IDs of each returned row on the seeded dataset.
 Give the exact log lookup and source navigation steps in the relevant expandable hints once the lab implementation is available.
-Reuse the [request lookup from week 5](observability.md#introducing-openobserve) as an optional hint.
-Keep the [complete repair sequence](reference.md#help-at-the-point-of-failure) separately expandable.
+Reuse the [request lookup from week 5](../topics/observability.md#introducing-openobserve) as an optional hint.
+Keep the [complete repair sequence](../delivery/reference.md#help-at-the-point-of-failure) separately expandable.
 
 Include the table inspection, SQL practice and a five-minute report allowance in the first 45 minutes.
 Measure how much time remains for tracing and verifying the first repair.
@@ -271,7 +271,7 @@ Compare IDs including multiplicity, independent of row order.
 The fresh log confirms what reached the service on staging.
 Neither check verifies how the service counts those rows.
 Expect the test to pass while the dashboard still shows three.
-Use the [deployed API cases](assessment.md#week-7-counting-checks) for official partial credit.
+Use the [deployed API cases](../assessment/assessment.md#week-7-counting-checks) for official partial credit.
 
 ### Optional history join
 
@@ -286,16 +286,16 @@ The required counting investigations provide no evidence of join repair.
 - Week 1 lab — use the setup schedule above.
   Count Lab 0 and any follow-up together against the two hours of week 1 independent lab work.
   Measure actual installation time before making this estimate a prerequisite.
-- Weeks 2–9 labs — 15 minutes for the [quiz](assessment.md#quiz-weights), 20 for fork and setup, 65 for investigation, 35 for repair and verification, 25 for peer review and 20 for recovery and debrief.
-  Schedule [two required practical checks per student](assessment.md#frequency) across these eight labs, one in each four-week period.
-  Prioritize [missed checks](assessment.md#missed-practical-checks) at the next opportunity.
+- Weeks 2–9 labs — 15 minutes for the [quiz](../assessment/assessment.md#quiz-weights), 20 for fork and setup, 65 for investigation, 35 for repair and verification, 25 for peer review and 20 for recovery and debrief.
+  Schedule [two required practical checks per student](../assessment/assessment.md#frequency) across these eight labs, one in each four-week period.
+  Prioritize [missed checks](../assessment/assessment.md#missed-practical-checks) at the next opportunity.
   At two minutes per check, six or seven students per session take 12–14 TA minutes before transitions and follow-up.
-  Use the [week 7 TA workload simulation](week7-workload.md) to plan measurements of help requests, practical checks and clustered early departures.
+  Use the [week 7 TA workload simulation](../pilots/week7/week7-workload.md) to plan measurements of help requests, practical checks and clustered early departures.
 - Session 10 — 15 minutes for the last quiz, 15 for planning, 130 for implementation and TA feedback, then 20 for rehearsal.
-  During the TA visit, use the running final project for any [outstanding practical checks](assessment.md#missed-practical-checks).
+  During the TA visit, use the running final project for any [outstanding practical checks](../assessment/assessment.md#missed-practical-checks).
 - Session 11 — 25 six-minute individual defense slots including transitions and 30 minutes for overruns.
-  Subject to university approval, [record the TA’s screen and audio](final.md#evidence-from-the-live-defense) continuously for the group session.
-  For the [three-minute recording pilot](final.md#recording-and-defense-pilot), budget 125 minutes per group for advance review, or 250 minutes for two groups.
+  Subject to university approval, [record the TA’s screen and audio](../assessment/final.md#evidence-from-the-live-defense) continuously for the group session.
+  For the [three-minute recording pilot](../assessment/final.md#recording-and-defense-pilot), budget 125 minutes per group for advance review, or 250 minutes for two groups.
 
 ## Dependencies to pilot
 
@@ -307,10 +307,10 @@ The required counting investigations provide no evidence of join repair.
   Read a run and compare the deployed revision in week 2, trace the manual deployment in week 4 and analyze a misleading result in week 8.
   Run formatting, lint and type checks in the guided workflow before interpreting their limits in week 8.
 - Introduce the final brief in week 4, practice designing a small cross-boundary defect in week 6 and allow five independent hours across the project.
-  Publish the [dedicated final project repository](final.md#starting-repository) with a shared tagged revision by week 6.
+  Publish the [dedicated final project repository](../assessment/final.md#starting-repository) with a shared tagged revision by week 6.
   Require only techniques already practiced by the submission deadline.
 - For each lab decide whether evidence comes from the local instance, GitHub or staging.
   A VM-only checker cannot observe the local debugger, laptop setup or peer conversation.
-  Use the [supplied deployment command](decisions/C001-staging.md) in weeks 2–3 and 5–9.
+  Use the [supplied deployment command](../decisions/C001-staging.md) in weeks 2–3 and 5–9.
   Deploy manually in week 4.
   Include startup in setup and redeployment in verification, even when the main investigation runs locally.

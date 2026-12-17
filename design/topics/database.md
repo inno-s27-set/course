@@ -9,12 +9,12 @@ ORM-specific tracing depends on the implementation and remains open.
 
 Explain how the application and pgAdmin act as clients of PostgreSQL.
 Follow one stored submission from a row through a supplied query to an API response.
-In the [week 7 pilot](weeks.md#inspect-the-submissions), students first count students by hand in the pgAdmin table view.
+In the [week 7 pilot](../curriculum/weeks.md#inspect-the-submissions), students first count students by hand in the pgAdmin table view.
 They then run a supplied query and adapt its filter to reproduce their selection of submissions for one exercise.
 Show how a foreign key in a submission matches the primary key of a student.
 Students run a supplied `JOIN` with the same exercise filter and explain why a student’s name appears once per attempt.
 Use a quiz variant with two students who share a name to check which identifier determines the count.
-After the first repair, students [compare both SQL counts and inspect the service in the debugger](weeks.md#test-the-hypothesis-about-the-remaining-discrepancy).
+After the first repair, students [compare both SQL counts and inspect the service in the debugger](../curriculum/weeks.md#test-the-hypothesis-about-the-remaining-discrepancy).
 Keep the same exercise filter for both aggregates so only the counting rule changes.
 
 | Outcome | Bloom level | Practice and individual check |
@@ -26,27 +26,27 @@ Keep the same exercise filter for both aggregates so only the counting rule chan
 | Use migrations and seed data | Apply | Run the provided migration and seed procedure on a disposable instance. Verify the expected schema and sample records. |
 | Explain persistence | Understand | Predict which records survive container replacement with the configured volume and check the result. |
 
-The [history join repair](weeks.md#optional-history-join) is optional.
+The [history join repair](../curriculum/weeks.md#optional-history-join) is optional.
 Require students to run and interpret a supplied join.
 Writing a join independently and repairing an incorrect join are outside the required scope.
 
 ## Week 7 paper walkthrough
 
 These are planning estimates for a prepared first-year student, with no measured timings yet.
-Use the [student instructions](weeks.md#week-7-example-to-pilot) and start with the faulty build on staging.
+Use the [student instructions](../curriculum/weeks.md#week-7-example-to-pilot) and start with the faulty build on staging.
 The ordinary setup period covers starting the lab and connecting to staging.
 Record delays there as well as during the investigations.
 
-Follow the [instructor guide](week7.md#instructor-guide) for the ten timed steps and suggested support.
+Follow the [instructor guide](../pilots/week7/week7.md#instructor-guide) for the ten timed steps and suggested support.
 The two investigations use the full 45 and 55 minutes available.
 Measure both deployments, the debugger switch and the checker wait separately.
 If the guided path overruns, first remove repeated setup or lookup steps and preserve both repair checks.
 
 ### Provisional outcomes after the walkthrough
 
-Use the [five provisional outcomes](week7.md#curriculum-inventory) to plan the pilot.
+Use the [five provisional outcomes](../pilots/week7/week7.md#curriculum-inventory) to plan the pilot.
 The broader topic list above includes ideas outside the required pilot.
-Review [assessment coverage](week7.md#assessment-coverage) before drawing conclusions from a passing API case.
+Review [assessment coverage](../pilots/week7/week7.md#assessment-coverage) before drawing conclusions from a passing API case.
 Record any guidance during the pilot and measure TA observation time separately.
 Revisit the criteria and timing after observing a first-year student.
 

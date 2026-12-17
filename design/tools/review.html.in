@@ -23,7 +23,7 @@ output{display:block;margin-bottom:12px}aside{border-left:4px solid #be6b36;padd
 <p>Labs contribute 30% with an 80% minimum. Quizzes contribute 40% with a 50% minimum across the best eight. Scores can compensate for individual misses. The overall 60% mark is provisional.</p>
 <p>Every student participates in one practical check in weeks 2–5 and one in weeks 6–9. Guided work counts. A specific checkpoint samples only some students. @help@ These practice conditions differ from the exit targets.</p>
 <p>The final contributes 30%. In one attempt earn 5/10 overall, including 2/3 for investigation and 1/2 for defense. Scores of 1, 2, 1, 0 and 1 pass even without repair credit. A gap means the rules allow a pass without the full performance. It says nothing about actual attainment.</p>
-<p>Sources in design/ include swp-evidence.md, assessment.md and final.md. Agreed marks the documented rules and named checks. Proposed items are review candidates only.</p></details>
+<p>Sources in design/ include curriculum/swp-evidence.md, assessment/assessment.md and assessment/final.md. Agreed marks the documented rules and named checks. Proposed items are review candidates only.</p></details>
 <details><summary>Weekly schedule · select a session</summary>
 <p>Minutes cover scheduled tasks once, excluding lectures and the shared 80-minute routine in weeks 2–9. Defense time covers the group. Each student attends one six-minute slot.</p>
 <nav>@schedule@</nav></details></header>

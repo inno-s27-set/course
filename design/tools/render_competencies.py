@@ -5,11 +5,12 @@ import re
 import sqlite3
 import tomllib
 
-from render_scope import ROOT, render, render_pilot
+from render_scope import CURRICULUM, PILOT, TOOLS, render, render_pilot
 
 
 def load(name):
-    return tomllib.loads((ROOT / f"{name}.toml").read_text())
+    directory = PILOT if name == "week7" else CURRICULUM
+    return tomllib.loads((directory / f"{name}.toml").read_text())
 
 
 def model(weeks, pilot, data):
@@ -182,7 +183,7 @@ def html(db, pilot):
     nav = "".join(f'<button value="{r["week"]}">W{r["week"]} · {clean(r["title"])}'
                   f' · {r["minutes"]} min</button>' for r in schedule)
     options = "".join(f'<option>{x}</option>' for x in sorted({r["evidence"] for r in rows} - {""}))
-    return ((ROOT / "review.html.in").read_text().replace("@schedule@", nav)
+    return ((TOOLS / "review.html.in").read_text().replace("@schedule@", nav)
             .replace("@options@", options).replace("@help@", clean(pilot["help"]))
             .replace("@cards@", "\n".join(cards)))
 
@@ -194,12 +195,12 @@ if __name__ == "__main__":
     pilot = load("week7")
     db = model(load("scope"), pilot, load("competencies"))
     output = html(db, pilot)
-    path = ROOT / "competencies.html"
+    path = CURRICULUM / "competencies.html"
     coverage = list(db.execute("SELECT * FROM coverage ORDER BY week,id"))
     db.close()
     if args.check:
         if not path.exists() or path.read_text() != output:
-            raise SystemExit("Regenerate design/competencies.html")
+            raise SystemExit("Regenerate with python3 design/tools/render_competencies.py")
     else:
         path.write_text(output)
     for row in coverage:

@@ -332,7 +332,7 @@ Accept other checks if the student explains which observation would distinguish 
 ## Project workshop and defense schedule
 
 For Friday and Saturday groups, [lab 9 is due](assessment.md#submission-schedule) at 23:59 on the Thursday before session 10, subject to outage extensions.
-This follows the sequence in the [Toolkit hackathon](../external/inno-se-toolkit/se-toolkit-hackathon/README.md) and its [two-session plan](../external/inno-se-toolkit/meetings/week-8/meeting-3/report.md#L523).
+This follows the sequence in the [Toolkit hackathon](../../external/inno-se-toolkit/se-toolkit-hackathon/README.md) and its [two-session plan](../../external/inno-se-toolkit/meetings/week-8/meeting-3/report.md#L523).
 Keep the existing nine graded labs and nine quizzes.
 
 | When | Student activity |

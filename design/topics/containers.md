@@ -27,7 +27,7 @@ Check tool operation during labs using a live demonstration or an observable res
 | Inspect health, logs and process state | Apply | Run the supplied health check, find a matching log entry and execute a diagnostic inside a container that includes a shell. | Show the selected service and the observation that explains its status. |
 | Inspect CPU, memory and disk use | Apply | Inspect the staging workload and disk usage on the VM. | Locate the largest consumer of a specified resource in the running example. |
 | Recover one service | Apply | Locate the unresponsive application service and recover it while leaving PostgreSQL running. | Show a successful request and verify that the database container stayed up and the record survived. |
-| Explain automated cleanup | Understand | Inspect the [deployment script’s cleanup report](lab-lifecycle.md#vm-lifecycle). | Predict which resources remain when a previous grade cannot be confirmed. |
+| Explain automated cleanup | Understand | Inspect the [deployment script’s cleanup report](../delivery/lab-lifecycle.md#vm-lifecycle). | Predict which resources remain when a previous grade cannot be confirmed. |
 
 ## Targeted recovery in week 3
 

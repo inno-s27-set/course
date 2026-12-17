@@ -54,7 +54,7 @@ If the checkout differs, report both commits and stop before touching running se
 Build the verified local commit and report the URL and VM-local smoke result.
 Students open the URL from the laptop for the external check.
 A course checker verifies the expected fork and behavior independently.
-After deployment, students may commit changes confined to [designated report paths](assessment.md#matching-a-deployment-to-a-submission) and submit without another deployment.
+After deployment, students may commit changes confined to [designated report paths](../assessment/assessment.md#matching-a-deployment-to-a-submission) and submit without another deployment.
 
 ### Week 2 — The teacher still sees the old page
 
@@ -73,7 +73,7 @@ Provide two seeded exercises with distinct instructions and a small link correct
    Verify that each leads to its own instructions.
 
 The checker follows both links on staging and compares their targets with the fixture.
-Verify the [running revision](assessment.md#matching-a-deployment-to-a-submission) before crediting these results to the submitted commit.
+Verify the [running revision](../assessment/assessment.md#matching-a-deployment-to-a-submission) before crediting these results to the submitted commit.
 This exercise needs two builds within the lab budget.
 Measure SSH login, cloning and both builds on a basic VM.
 If setup overruns, reduce build time or simplify the exercise while retaining both student deployments.

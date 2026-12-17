@@ -18,7 +18,7 @@ A shared repository with branches would require students to select the correct s
 ## Proposed instructor procedure
 
 - Give each lab its own starting revision, patches, checks, configuration examples, seed data and setup instructions.
-  Publish the [complete checks and scoring rules](assessment.md#checker-transparency) and verify that the official run uses the same version.
+  Publish the [complete checks and scoring rules](../assessment/assessment.md#checker-transparency) and verify that the official run uses the same version.
   Pin images and dependencies for each lab.
   A shared mutable image tag could otherwise change several labs at once.
 - Check the complete baseline against the supplied regression suite.
@@ -82,9 +82,9 @@ They need no experience authoring Nix expressions.
    Preserve the provided system, access configuration and unrelated resources.
    Students do not need to clean the VM before class.
 
-Provide working staging VMs during the [lab reassessment window](assessment.md#reassessment-below-the-lab-minimum).
+Provide working staging VMs during the [lab reassessment window](../assessment/assessment.md#reassessment-below-the-lab-minimum).
 There is no routine requirement to preserve deployments for reassessment.
-For [lab resubmissions](assessment.md#lab-resubmissions-for-an-overall-shortfall), students can redeploy from their forks if the original deployments have been removed.
+For [lab resubmissions](../assessment/assessment.md#lab-resubmissions-for-an-overall-shortfall), students can redeploy from their forks if the original deployments have been removed.
 In an exceptional case, instructors may ask a student to repeat the lab.
 Explain why disposable seeded data makes this cleanup appropriate and what would change for a customer database.
 
@@ -104,7 +104,7 @@ Provide three operations in every staging lab.
   Report which observations were unavailable.
 - **Deploy** checks access, disk space, port ownership and local edits on the VM before making changes.
   Serialize deployments per VM.
-  Verify the [student checkout](integration.md#getting-the-script-onto-a-basic-vm) and build the requested commit, initialize missing data once, start or update all required services and wait a bounded time for readiness.
+  Verify the [student checkout](../topics/integration.md#getting-the-script-onto-a-basic-vm) and build the requested commit, initialize missing data once, start or update all required services and wait a bounded time for readiness.
   Report the staging URL for the laptop check and identify the first failed step, evidence and recovery action.
   Repeating the same command must preserve current lab data and converge on the same running services.
 - **Reset** explicitly recreates only the named lab's disposable data after showing what will be lost.
@@ -135,15 +135,15 @@ Check both the resulting state and what the student sees.
 
 For week 4 a successful VM-local check and failed laptop request are the intended initial observations.
 Show both results and distinguish a reproduced exercise from a completed repair.
-The [assessment checker](assessment.md) independently tests the required end state.
-If build identity is unavailable, follow the [limits on revision claims](integration.md).
+The [assessment checker](../assessment/assessment.md) independently tests the required end state.
+If build identity is unavailable, follow the [limits on revision claims](../topics/integration.md).
 
 ## Scenario scripts (proposal)
 
 Use the first recurring setup problem to teach why a script is useful.
 Show the manual checks once, then let students inspect which commands the script runs and what a failed exit status means.
 
-For the [mixed investigation structure](weeks.md#investigation-structure), first try shipping the intended defects together.
+For the [mixed investigation structure](../curriculum/weeks.md#investigation-structure), first try shipping the intended defects together.
 Use one cumulative branch where repairs are compatible and check each transition separately.
 Reserve scenario switching for cases that need conflicting starting states.
 For several independent investigations, identify the starting revision and seed data for each.

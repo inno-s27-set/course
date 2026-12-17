@@ -1,0 +1,61 @@
+# Generate and check design reviews
+
+## Scope review and week 7 guide
+
+Edit [weekly data](../curriculum/scope.toml) and the [review introduction](../curriculum/scope-intro.md), then run `python3 design/tools/render_scope.py` from the repository root with Python 3.11 or later.
+The same command generates the [week 7 inventory, instructor guide and assessment coverage](../pilots/week7/week7.md) from the [pilot data](../pilots/week7/week7.toml) and weekly schedule.
+Give each outcome, activity and check a unique ID.
+List prerequisite outcomes first and reference outcome IDs from the activities and checks.
+Enter minutes once per activity, even when several outcomes share it.
+Commit both generated documents alongside their inputs.
+Use `python3 design/tools/render_scope.py --check` to detect stale output.
+
+## Review exit competencies
+
+Open the generated [competency catalogue](../curriculum/competencies.html) locally in a browser.
+The file works offline with no server or database installation.
+Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `W7-03` and follow `debug-demo` to see what an observer could establish.
+Links open the destination week and clear filters.
+Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and the [final rubric](../assessment/final.md#final-grading-rubric).
+
+Run these commands from the repository root with Python 3.11 or later.
+
+```sh
+python3 -B design/tools/render_competencies.py
+python3 -B design/tools/render_competencies.py --check
+python3 -B design/tools/test_competencies.py
+```
+
+Commit the regenerated HTML with its inputs.
+The generator builds an in-memory SQLite database, prints coverage by outcome and checks the saved page for drift with `--check`.
+The [template](review.html.in) contains the offline controls and course-wide grading explanation.
+
+- Keep the stable problem keys in [scope.toml](../curriculum/scope.toml) and [competencies.toml](../curriculum/competencies.toml) aligned.
+  Each problem supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
+  Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
+  The routine profile sets the intended autonomy and permitted aids unless the problem has its own profile.
+  Practice can include more help.
+- Edit detailed actions, prerequisites, checkpoints and evidence limits in [week7.toml](../pilots/week7/week7.toml).
+  Classify each check in the competency file by agreement and evidence type.
+  The pilot inherits the counting problem’s prerequisites at entry.
+  Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.
+  These links do not impose prerequisites.
+- Put prerequisites before dependents in both schedules.
+  A cycle always contains a self-reference or forward edge, so the ordering check rejects cycles as well as unknown prerequisites.
+  Fix the reported ID or reorder the schedule and rerun.
+  The existing pilot validator also checks timing, coverage and checkpoint references.
+  SQLite enforces unique links and valid endpoints.
+- Read activity totals from the activity records, never by summing outcome rows.
+  Week 7 replaces both coarse investigations with ten steps totaling 100 minutes.
+  The shared prediction and deployment each appear once in the budget.
+  Outside the pilot, activities describe the whole session including setup or transitions.
+- Review the period prompts and final criteria against the assessment documents whenever rules change.
+  A sampled checkpoint can satisfy a participation requirement even with help.
+  Only agreed required minima count toward guaranteed proficiency in the coverage query.
+  Both current minima cover part of their target.
+  The gap explanations are instructor judgments, not automatic deductions from scores.
+  Revisit them, the template and regression expectations if a rule changes.
+
+## Week 7 workload
+
+Run `python3 design/pilots/week7/simulate_week7.py` from the repository root to reproduce the [workload scenarios](../pilots/week7/week7-workload.md).

@@ -9,7 +9,7 @@ It tests scheduling choices and does not establish that one TA is sufficient.
 
 ## Three scenarios
 
-Run `python3 design/simulate_week7.py` from the repository root.
+Run `python3 design/pilots/week7/simulate_week7.py` from the repository root.
 The [script](simulate_week7.py) lists every request time and prints the results.
 Counts show completed requests out of requests received.
 Waits measure minutes from request to start of service for students served.
@@ -33,7 +33,7 @@ A student can continue working while queued, so waiting time need not equal lost
 
 ## How to run the exercise
 
-Use the [week 7 walkthrough](week7.md#instructor-guide) and the [ordinary lab timetable](weeks.md#timing-assumptions).
+Use the [week 7 walkthrough](week7.md#instructor-guide) and the [ordinary lab timetable](../../curriculum/weeks.md#timing-assumptions).
 Students and the TA work in parallel.
 
 | Elapsed minutes | Students | TA |
@@ -60,8 +60,8 @@ Students progress at different speeds and may reach a checkpoint before or after
   Break simultaneous ties in favor of required checks.
   If a visit cannot finish before the closing block, try the next request that fits.
   This order across different kinds of work is a modeling choice.
-  In class, [TAs use judgment](assessment.md#balancing-help-and-practical-checks) and prioritize students who cannot continue.
-- Apply the [queue rules](assessment.md#requesting-a-practical-check) afterward.
+  In class, [TAs use judgment](../../assessment/assessment.md#balancing-help-and-practical-checks) and prioritize students who cannot continue.
+- Apply the [queue rules](../../assessment/assessment.md#requesting-a-practical-check) afterward.
   Carry overdue work forward, retain original assignments for unserved optional requests and use the normal end-of-lab scan for students still present.
 
 ## Change one assumption at a time

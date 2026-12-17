@@ -32,7 +32,7 @@ Across labs, give fewer diagnostic hints and expect students to choose previousl
 Keep routine setup instructions and wiki access available throughout.
 
 For each investigation, identify the new operation, the earlier practice students can draw on and the decision they must make unaided.
-See the [week 9 example](observability.md#guidance-in-week-9).
+See the [week 9 example](../topics/observability.md#guidance-in-week-9).
 
 ### Example from container recovery
 
@@ -47,8 +47,8 @@ Show which service needs attention, recover it and verify the request and the ex
 
 ## Help at the point of failure
 
-Follow the pattern in Toolkit lab 8, especially the [setup port conflict](../external/inno-se-toolkit/se-toolkit-lab-8/lab/setup/setup-simple.md#L229) and [task 2 service checks](../external/inno-se-toolkit/se-toolkit-lab-8/lab/tasks/required/task-2.md#L119).
-See also the earlier [task writing conventions](../external/inno-se-toolkit/se-toolkit-lab-8/contributing/conventions/writing/tasks.md#419-recovery-guidance).
+Follow the pattern in Toolkit lab 8, especially the [setup port conflict](../../external/inno-se-toolkit/se-toolkit-lab-8/lab/setup/setup-simple.md#L229) and [task 2 service checks](../../external/inno-se-toolkit/se-toolkit-lab-8/lab/tasks/required/task-2.md#L119).
+See also the earlier [task writing conventions](../../external/inno-se-toolkit/se-toolkit-lab-8/contributing/conventions/writing/tasks.md#419-recovery-guidance).
 The examples require the local external checkout.
 
 - **Unexpected blocker.**
@@ -66,8 +66,8 @@ The examples require the local external checkout.
 
 ### Check your understanding
 
-After a checkpoint, include the exact [formative spot-check questions](assessment.md#placement-in-lab-tasks) for that milestone.
-Label each checkpoint [Practice or Eligible for a practical check](assessment.md#eligible-practical-checkpoints).
+After a checkpoint, include the exact [formative spot-check questions](../assessment/assessment.md#placement-in-lab-tasks) for that milestone.
+Label each checkpoint [Practice or Eligible for a practical check](../assessment/assessment.md#eligible-practical-checkpoints).
 Use the same checkpoint heading and label in the instructor guide for expected responses and TA hints.
 Keep investigation hints available to students separately.
 
@@ -108,7 +108,7 @@ Which of the four rows belongs to a different exercise?
 </details>
 
 In the released lab, follow these hints with the tested query and the full repair sequence.
-The [counting investigation](weeks.md#week-7-example-to-pilot) specifies the intermediate checks.
+The [counting investigation](../curriculum/weeks.md#week-7-example-to-pilot) specifies the intermediate checks.
 After the filter patch, a count of three means the first repair worked and the second fault is now visible.
 
 ## Proposed reference structure
@@ -117,8 +117,8 @@ Use two routes into the same material.
 Link lab steps directly to relevant sections and give students a searchable symptom index for unexpected failures.
 A concept page should explain the idea, connect it to adjacent concepts, give an observable example and link back to relevant symptoms.
 
-The previous [devShell page](../external/inno-se-toolkit/se-toolkit-lab-8/wiki/nix-devshell.md) links tools, environment variables, shell sessions and development environments.
-The [SSH page](../external/inno-se-toolkit/se-toolkit-lab-4/wiki/ssh.md#permission-denied-publickey) indexes errors by their actual messages.
+The previous [devShell page](../../external/inno-se-toolkit/se-toolkit-lab-8/wiki/nix-devshell.md) links tools, environment variables, shell sessions and development environments.
+The [SSH page](../../external/inno-se-toolkit/se-toolkit-lab-4/wiki/ssh.md#permission-denied-publickey) indexes errors by their actual messages.
 Reuse these patterns.
 Check any copied commands against this year's supported environments.
 

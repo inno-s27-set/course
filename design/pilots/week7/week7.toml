@@ -1,13 +1,13 @@
 week = "count"
 problem = "The dashboard shows four students for X. Which submissions belong to X, and how many different students made them?"
-help = "Students may work in pairs, consult the wiki, ask a TA and use [progressive hints and the repair sequence](reference.md#help-at-the-point-of-failure)."
+help = "Students may work in pairs, consult the wiki, ask a TA and use [progressive hints and the repair sequence](../../delivery/reference.md#help-at-the-point-of-failure)."
 materials = "Supply the schema, seeded records, queries, patches and tests. Introduce SQL and keys here."
 
 [[outcomes]]
 id = "W7-01"
 level = "Apply"
 requires = []
-action = "After the introduction to keys, [inspect the rows](weeks.md#inspect-the-submissions), adapt the exercise filter and run the supplied join."
+action = "After the introduction to keys, [inspect the rows](../../curriculum/weeks.md#inspect-the-submissions), adapt the exercise filter and run the supplied join."
 criterion = "Match the three submission IDs for X to two distinct student IDs and explain the repeated name."
 limit = "Use IDs to establish identity. No join writing or repair is required."
 
@@ -15,7 +15,7 @@ limit = "Use IDs to establish identity. No join writing or repair is required."
 id = "W7-02"
 level = "Analyze"
 requires = ["W7-01"]
-action = "Use request correlation to [trace the unexpected row](weeks.md#trace-the-first-discrepancy) and test the filter patch."
+action = "Use request correlation to [trace the unexpected row](../../curriculum/weeks.md#trace-the-first-discrepancy) and test the filter patch."
 criterion = "Match the request to the event containing Y, locate the missing filter in source and show the passing repository test and a fresh event with exactly the three X submissions."
 limit = "A supported hypothesis about the remaining count of three is enough here. Confirm it in W7-03."
 
@@ -23,7 +23,7 @@ limit = "A supported hypothesis about the remaining count of three is enough her
 id = "W7-03"
 level = "Analyze"
 requires = ["W7-02"]
-action = "With the first repair in place, [compare the supplied aggregates](weeks.md#test-the-hypothesis-about-the-remaining-discrepancy) and inspect the same data in the local debugger."
+action = "With the first repair in place, [compare the supplied aggregates](../../curriculum/weeks.md#test-the-hypothesis-about-the-remaining-discrepancy) and inspect the same data in the local debugger."
 criterion = "Keep the X filter fixed, show three attempts and two students and point to the service calculation that counts all three rows."
 limit = "Trace the supplied service path. No ORM internals are required."
 
@@ -31,7 +31,7 @@ limit = "Trace the supplied service path. No ORM internals are required."
 id = "W7-04"
 level = "Apply"
 requires = ["W7-03"]
-action = "Test and deploy the service patch and [repeat a submission](weeks.md#verify-the-second-repair) before resetting the fixture."
+action = "Test and deploy the service patch and [repeat a submission](../../curriculum/weeks.md#verify-the-second-repair) before resetting the fixture."
 criterion = "Show X at two and Y at one before and after the repeat. Identify a fourth stored X row with an existing student ID."
 limit = "Use the supplied cases and reset procedure. No test authoring is required."
 
@@ -39,7 +39,7 @@ limit = "Use the supplied cases and reset procedure. No test authoring is requir
 id = "W7-05"
 level = "Evaluate"
 requires = ["W7-03"]
-action = "Use the per-exercise rule and the supplied tests to [review the simulated claim](quality.md#proposed-patch-review-exercise). Predict the gap before running the second case."
+action = "Use the per-exercise rule and the supplied tests to [review the simulated claim](../../topics/quality.md#proposed-patch-review-exercise). Predict the gap before running the second case."
 criterion = "Explain why the first test supports duplicate handling but cannot establish isolation. Show that adding a third student only to Y leaves X at two."
 limit = "Judge the supplied claim against these inputs. No general proof or live agent is required."
 
@@ -113,7 +113,7 @@ investigation = 2
 minutes = 12
 outcomes = ["W7-04"]
 task = "Submit again as an existing student and verify four rows for X with counts still at two and one. Show the evidence before resetting the fixture if the TA is present."
-support = "Keep the teacher and student sessions separate. Students can [update a queued request](assessment.md#requesting-a-practical-check) without losing their place. After reset, ask for a repeat or choose another eligible checkpoint."
+support = "Keep the teacher and student sessions separate. Students can [update a queued request](../../assessment/assessment.md#requesting-a-practical-check) without losing their place. After reset, ask for a repeat or choose another eligible checkpoint."
 
 [[activities]]
 id = "review"
@@ -128,7 +128,7 @@ id = "filter-demo"
 checkpoint = "predict"
 kind = "Sampled demonstration"
 outcomes = ["W7-01", "W7-02"]
-evidence = "At the [first checkpoint](assessment.md#verify-the-first-repair), ask for the matching IDs, fresh event and explanation of the remaining discrepancy."
+evidence = "At the [first checkpoint](../../assessment/assessment.md#verify-the-first-repair), ask for the matching IDs, fresh event and explanation of the remaining discrepancy."
 limit = "A hypothesis about the service still needs confirmation."
 
 [[checks]]
@@ -143,7 +143,7 @@ id = "repeat-demo"
 checkpoint = "repeat"
 kind = "Sampled demonstration"
 outcomes = ["W7-04"]
-evidence = "At the [second checkpoint](assessment.md#verify-the-second-repair), ask for the extra stored attempt and unchanged counts before reset."
+evidence = "At the [second checkpoint](../../assessment/assessment.md#verify-the-second-repair), ask for the extra stored attempt and unchanged counts before reset."
 limit = "The dashboard alone cannot show that the attempt was stored."
 
 [[checks]]
@@ -171,7 +171,7 @@ limit = "API cases cannot establish debugger use or manual verification of a new
 id = "report"
 kind = "Graded completeness"
 outcomes = ["W7-02", "W7-03"]
-evidence = "A complete [first repair report](assessment.md#week-7-report-after-the-first-repair) earns 10 points."
+evidence = "A complete [first repair report](../../assessment/assessment.md#week-7-report-after-the-first-repair) earns 10 points."
 limit = "The checker verifies required entries without grading the reasoning."
 
 [[checks]]

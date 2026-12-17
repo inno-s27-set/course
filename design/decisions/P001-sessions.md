@@ -25,5 +25,5 @@ A cookie could transport either representation.
 ## Revisit when
 
 Reconsider the choice if independently operated services need to validate credentials without contacting the session store.
-The [SET staging transport exception](../security.md#why-staging-uses-caddy-as-a-reverse-proxy) is specific to the teaching environment.
+The [SET staging transport exception](../topics/security.md#why-staging-uses-caddy-as-a-reverse-proxy) is specific to the teaching environment.
 Replace this relative link with a versioned course reference when transferring the record.

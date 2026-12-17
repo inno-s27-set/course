@@ -90,7 +90,7 @@ Confirm the archive owner, staff access and institutional retention period befor
 ## Evidence for each component
 
 - **Labs (30%)** — Allocate 90% of each graded lab to technical results and 10% to report completeness.
-  Students can use [troubleshooting advice, hints or the complete repair sequence](reference.md#help-at-the-point-of-failure) without penalty.
+  Students can use [troubleshooting advice, hints or the complete repair sequence](../delivery/reference.md#help-at-the-point-of-failure) without penalty.
   Every lab requires a [short report](#required-lab-reports) checked automatically for completeness.
   Report quality and oral explanations carry no separate points.
   A passing check establishes the result under the tested conditions.
@@ -215,7 +215,7 @@ Keep the preparation set within the planned 30 minutes, including review of earl
 ### Practice example for session 8
 
 **Outcome** — Predict how filtering and counting distinct students affect an exercise total.
-Review [counting students and submissions](reference.md#counting-students-and-submissions).
+Review [counting students and submissions](../delivery/reference.md#counting-students-and-submissions).
 
 The teacher wants the number of different students who submitted to exercise X.
 The database contains these four submissions.
@@ -334,7 +334,7 @@ Use the original checker, scoring rules and [lab weights](#lab-weights).
 Keep the highest score from a single eligible complete attempt for each lab across both periods.
 Recalculate the weighted total and apply the same 24/30 minimum.
 
-Keep the submission interface, checker and [staging VMs](lab-lifecycle.md) available during the window.
+Keep the submission interface, checker and [staging VMs](../delivery/lab-lifecycle.md) available during the window.
 
 A student with 24/30 or more and a missing practical check only needs to complete the outstanding check or checks.
 Keep the earned score and any completed check.
@@ -485,7 +485,7 @@ Avoid comparing secret values or requiring identical configuration text.
 If build identity is unavailable, report the checkout and observed behavior separately.
 
 Week 1 requires both passing [local readiness results](#local-readiness-in-week-1) and successful GitHub workflow checks for full technical credit.
-From week 2, use [staging checks](integration.md#early-staging-exercises-proposal) for observable results.
+From week 2, use [staging checks](../topics/integration.md#early-staging-exercises-proposal) for observable results.
 
 ### Checker transparency
 
@@ -547,7 +547,7 @@ A repair that counts distinct students across all exercises passes the X check o
 Score only X on that dataset to isolate duplicate counting.
 Use the combined case to verify both behaviors together.
 
-The [repository test and runtime inspection](weeks.md#verify-the-first-repair) guide the investigation.
+The [repository test and runtime inspection](../curriculum/weeks.md#verify-the-first-repair) guide the investigation.
 Official technical credit depends on the observed API results.
 Award each row’s points when all scored counts in that row match.
 Add 10 points for a [complete report](#required-lab-reports) from the same attempt.
@@ -596,7 +596,7 @@ No inbound connection to the laptop is needed.
   Students can edit or copy the file, so even a valid all-pass submission cannot certify the laptop's state.
   A CI rerun exercises the runner's environment.
 
-For later labs, pilot one short entry during an investigation using the [earlier Toolkit report](../external/inno-se-toolkit/se-toolkit-lab-8/REPORT.md) as a reference.
+For later labs, pilot one short entry during an investigation using the [earlier Toolkit report](../../external/inno-se-toolkit/se-toolkit-lab-8/REPORT.md) as a reference.
 Allow five minutes within the investigation budget and measure the actual time.
 Use the entry to give feedback on the student’s interpretation.
 Avoid duplicating output the checker already collects.
@@ -613,7 +613,7 @@ Never request raw terminal logs or environment dumps.
 
 ### Week 7 report after the first repair
 
-Complete this entry in `REPORT.md` after [verifying the first repair](weeks.md#verify-the-first-repair) and before investigating the remaining discrepancy.
+Complete this entry in `REPORT.md` after [verifying the first repair](../curriculum/weeks.md#verify-the-first-repair) and before investigating the remaining discrepancy.
 Keep each answer brief.
 
 1. How many students does the dashboard show for X?
@@ -632,7 +632,7 @@ In labs 1–9, stay until the session ends unless a TA confirms that you may lea
 Ask the TA to check your status on the assessment site before leaving early.
 All required technical checks must pass and the report must be complete in the same official attempt.
 Obtain approval on your PR and review another student’s PR for this lab.
-If your partner is absent or still working, [arrange a replacement review](collaboration.md#when-a-partner-is-absent-or-still-working) yourself.
+If your partner is absent or still working, [arrange a replacement review](../delivery/collaboration.md#when-a-partner-is-absent-or-still-working) yourself.
 Before leaving early, complete every practical check due today or overdue from an earlier lab.
 For example, if you missed your week 3 check, complete it before leaving week 4 early even if no new check is scheduled.
 A request for a future check is optional and does not prevent early departure.
@@ -782,7 +782,7 @@ These examples show how the prompt changes as a student progresses through deplo
 
 **Eligible for a practical check**
 
-Use the [week 7 checkpoint](weeks.md#verify-the-first-repair) before the student investigates the service calculation.
+Use the [week 7 checkpoint](../curriculum/weeks.md#verify-the-first-repair) before the student investigates the service calculation.
 
 | Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
 | --- | --- | --- | --- |
@@ -796,7 +796,7 @@ Students confirm the service calculation in the next investigation.
 
 **Eligible for a practical check**
 
-Use the [repeat-submission checkpoint](weeks.md#verify-the-second-repair) while the extra attempt is visible.
+Use the [repeat-submission checkpoint](../curriculum/weeks.md#verify-the-second-repair) while the extra attempt is visible.
 
 | Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
 | --- | --- | --- | --- |
