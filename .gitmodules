@@ -4,3 +4,6 @@
 [submodule "lab-vms"]
 	path = lab-vms
 	url = https://github.com/inno-s27-set/lab-vms.git
+[submodule "debugging-gym"]
+	path = debugging-gym
+	url = https://github.com/inno-s27-set/debugging-gym.git
