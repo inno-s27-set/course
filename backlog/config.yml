@@ -15,3 +15,4 @@ bypass_git_hooks: false
 check_active_branches: true
 active_branch_days: 30
 task_prefix: "task"
+definition_of_done: ["All acceptance criteria are verified and subtasks completed.", "Implementation notes briefly explain significant decisions, tradeoffs and rejected alternatives where relevant.", "Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.", "Final summary states what changed and any remaining limitations or follow-ups."]
