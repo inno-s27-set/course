@@ -183,7 +183,7 @@ def html(db, pilot):
     nav = "".join(f'<button value="{r["week"]}">W{r["week"]} · {clean(r["title"])}'
                   f' · {r["minutes"]} min</button>' for r in schedule)
     options = "".join(f'<option>{x}</option>' for x in sorted({r["evidence"] for r in rows} - {""}))
-    return ((TOOLS / "review.html.in").read_text().replace("@schedule@", nav)
+    return ((TOOLS / "review.template.html").read_text().replace("@schedule@", nav)
             .replace("@options@", options).replace("@help@", clean(pilot["help"]))
             .replace("@cards@", "\n".join(cards)))
 

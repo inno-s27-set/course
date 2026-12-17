@@ -16,8 +16,8 @@ Edit authored Markdown directly. The three reviews below are generated. Regenera
 
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
-| `render_scope.py` | `curriculum/scope.toml`, `curriculum/scope-intro.md`, `pilots/week7/week7.toml` | `curriculum/scope.md`, `pilots/week7/week7.md` |
-| `render_competencies.py` | `curriculum/scope.toml`, `pilots/week7/week7.toml`, `curriculum/competencies.toml`, `tools/review.html.in` | `curriculum/competencies.html` |
+| `render_scope.py` | `curriculum/scope.toml`, `curriculum/scope-intro.template.md`, `pilots/week7/week7.toml` | `curriculum/scope.md`, `pilots/week7/week7.md` |
+| `render_competencies.py` | `curriculum/scope.toml`, `pilots/week7/week7.toml`, `curriculum/competencies.toml`, `tools/review.template.html` | `curriculum/competencies.html` |
 
 Keep problem keys stable when weeks move. Each key in `scope.toml` needs a matching target in `competencies.toml`, such as `[count]` and `[targets.count]`.
 In both the weekly schedule and pilot outcome list, `requires` may reference only earlier entries. Schedule prerequisite activities first.

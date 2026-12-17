@@ -2,7 +2,7 @@
 
 ## Scope review and week 7 guide
 
-Edit [weekly data](../curriculum/scope.toml) and the [review introduction](../curriculum/scope-intro.md), then run `python3 design/tools/render_scope.py` from the repository root with Python 3.11 or later.
+Edit [weekly data](../curriculum/scope.toml) and the [review introduction template](../curriculum/scope-intro.template.md), then run `python3 design/tools/render_scope.py` from the repository root with Python 3.11 or later.
 The same command generates the [week 7 inventory, instructor guide and assessment coverage](../pilots/week7/week7.md) from the [pilot data](../pilots/week7/week7.toml) and weekly schedule.
 Give each outcome, activity and check a unique ID.
 List prerequisite outcomes first and reference outcome IDs from the activities and checks.
@@ -28,7 +28,7 @@ python3 -B design/tools/test_competencies.py
 
 Commit the regenerated HTML with its inputs.
 The generator builds an in-memory SQLite database, prints coverage by outcome and checks the saved page for drift with `--check`.
-The [template](review.html.in) contains the offline controls and course-wide grading explanation.
+The [template](review.template.html) contains the offline controls and course-wide grading explanation.
 
 - Keep the stable problem keys in [scope.toml](../curriculum/scope.toml) and [competencies.toml](../curriculum/competencies.toml) aligned.
   Each problem supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.

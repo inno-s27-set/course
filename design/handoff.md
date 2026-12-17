@@ -75,7 +75,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 - Run `git status --short` before editing.
   Preserve the existing index and unrelated local changes in `syllabus.md`, `meetings`, `lab-vms`, `TODO.md`, `external/` and `labs/`.
   Local external references may be absent in another checkout.
-- Edit [scope.toml](curriculum/scope.toml) for weekly records and [scope-intro.md](curriculum/scope-intro.md) for the review introduction.
+- Edit [scope.toml](curriculum/scope.toml) for weekly records and [scope-intro.template.md](curriculum/scope-intro.template.md) for the review introduction.
   Update the relevant handwritten notes alongside them.
   Regenerate [scope.md](curriculum/scope.md) from the repository root with `python3 design/tools/render_scope.py` using Python 3.11 or later.
   The same command generates [week7.md](pilots/week7/week7.md) from [week7.toml](pilots/week7/week7.toml) and the weekly schedule.
