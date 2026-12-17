@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SET · Exit competencies</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5ef;color:#183832;font:16px/1.5 system-ui;margin:auto;max-width:1120px;padding:3vw}
+h1{font:normal clamp(36px,6vw,68px)/1.08 Georgia;margin:12px 0}h2{font-size:1.22rem;line-height:1.35}
+p{max-width:80ch;margin:10px 0}small,summary{font-weight:650;color:#35695c}summary,button,select{cursor:pointer}
+nav,section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
+nav{margin:16px 0;gap:4px}nav button{text-align:left}
+button,select,input{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid #b9cec5;border-radius:6px;padding:9px;max-width:100%}
+button:hover,button[aria-pressed=true]{background:#164c43;color:white}
+form{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 10px}
+article{background:white;padding:22px;border:1px solid #d4ddd6;border-radius:10px;overflow-wrap:anywhere}
+article:target{outline:3px solid #308374}strong{display:block;color:#96451f;margin:14px 0}
+footer{border-top:1px solid #dae4df;padding-top:8px;margin-top:8px;font-size:14px}a{color:#146457;display:inline-block;padding:2px 4px}
+output{display:block;margin-bottom:12px}aside{border-left:4px solid #be6b36;padding-left:16px;margin:18px 0}
+</style>
+<header><small>SET / CURRICULUM REVIEW</small><h1>Exit competencies</h1>
+<p>Can each student investigate a familiar system and defend a change? These targets draw on the 2026 Software Project assignments. The 2027 requirements remain unconfirmed.</p>
+<aside><b>Week 7 · A passing API can hide a missing skill</b>
+<p>Apply both supplied patches without starting the debugger. Filtering can earn 40 points, distinct counting 40 and the combined case 10. Report completeness can add 10. Even 100/100 leaves the breakpoint and runtime comparison unobserved. <a href="#W7-03">Trace W7-03 →</a></p></aside>
+<details><summary>Passing rules and limits of the evidence</summary>
+<p>Labs contribute 30% with an 80% minimum. Quizzes contribute 40% with a 50% minimum across the best eight. Scores can compensate for individual misses. The overall 60% mark is provisional.</p>
+<p>Every student participates in one practical check in weeks 2–5 and one in weeks 6–9. Guided work counts. A specific checkpoint samples only some students. Students may work in pairs, consult the wiki, ask a TA and use progressive hints and the repair sequence. These practice conditions differ from the exit targets.</p>
+<p>The final contributes 30%. In one attempt earn 5/10 overall, including 2/3 for investigation and 1/2 for defense. Scores of 1, 2, 1, 0 and 1 pass even without repair credit. A gap means the rules allow a pass without the full performance. It says nothing about actual attainment.</p>
+<p>Sources in design/ include swp-evidence.md, assessment.md and final.md. Agreed marks the documented rules and named checks. Proposed items are review candidates only.</p></details>
+<details><summary>Weekly schedule · select a session</summary>
+<p>Minutes cover scheduled tasks once, excluding lectures and the shared 80-minute routine in weeks 2–9. Defense time covers the group. Each student attends one six-minute slot.</p>
+<nav><button value="1">W1 · Reproduce a working environment · 180 min</button><button value="2">W2 · Deliver a reviewed change · 100 min</button><button value="3">W3 · Protect application state · 100 min</button><button value="4">W4 · Verify a release across hosts · 100 min</button><button value="5">W5 · Diagnose access decisions · 100 min</button><button value="6">W6 · Trace a service decision · 100 min</button><button value="7">W7 · Reconcile stored data with a requirement · 100 min</button><button value="8">W8 · Evaluate release evidence · 100 min</button><button value="9">W9 · Interpret operational evidence · 100 min</button><button value="10">W10 · Build a reproducible defect investigation · 180 min</button><button value="11">W11 · Revise a diagnosis under questioning · 180 min</button></nav></details></header>
+<form>
+<button type="button" id="catalogue">Catalogue</button><button type="button" id="pilot">Week 7</button>
+<button type="button" id="gaps">Evidence gaps</button><button type="reset">All records</button>
+<select aria-label="Evidence" id="evidence"><option value="">All evidence</option><option>Completeness</option><option>Practice</option><option>Quiz</option><option>Required minimum</option><option>Result</option><option>Rubric</option><option>Sample</option></select>
+<select aria-label="Agreement" id="statusFilter"><option value="">All statuses</option><option>Agreed</option><option>Proposed</option></select>
+<input id="query" type="search" placeholder="Search records" aria-label="Search records">
+</form>
+<output aria-live="polite"></output><section><article id="setup" data-week="1" data-kind="Competency"
+            data-evidence="" data-status="">
+            <small>W1 · Competency · setup · Apply</small>
+            <h2>Reproduce a working environment</h2><p>Bring up a teammate’s foundation from a clean checkout.</p><p>A tool left over in one terminal can hide a missing setup step for the next developer.</p><p>SWP 2026 · Week 2, part 4</p><p>A teammate cannot start the application</p><p>Session focus · A Nix shell pins project tools but requires activation in each new terminal. Compare what a host installation makes available.</p><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Success · Locate a tool inside the shell and open the seeded exercise from a fresh checkout. Record any step completed only on a partner’s machine.</p><p>Use the platform guide. Defer Nix authoring and independent Git recovery.</p><p>Gap · A running instance can come from a partner’s setup.</p><strong>No individual minimum</strong><footer>Practice <a href="#setup-1">setup-1</a> <a href="#setup-2">setup-2</a> <a href="#setup-3">setup-3</a> <a href="#setup-4">setup-4</a> <a href="#setup-5">setup-5</a></footer><footer>Evidence <a href="#setup-criterion">setup-criterion</a></footer><footer>Prepares for <a href="#revision">revision</a> <a href="#persistence">persistence</a></footer></article>
+<article id="setup-1" data-week="1" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W1 · Activity · setup-1 · 15 min</small>
+            <h2>Group failures by the first failed prerequisite</h2><footer>Practises <a href="#setup">setup</a></footer></article>
+<article id="setup-2" data-week="1" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W1 · Activity · setup-2 · 95 min</small>
+            <h2>Resolve access, Nix and Docker blockers</h2><footer>Practises <a href="#setup">setup</a></footer></article>
+<article id="setup-3" data-week="1" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W1 · Activity · setup-3 · 25 min</small>
+            <h2>Fork, enter the shell and launch Compose</h2><footer>Practises <a href="#setup">setup</a></footer></article>
+<article id="setup-4" data-week="1" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W1 · Activity · setup-4 · 30 min</small>
+            <h2>Follow a guided patch and PR review</h2><footer>Practises <a href="#setup">setup</a></footer></article>
+<article id="setup-5" data-week="1" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W1 · Activity · setup-5 · 15 min</small>
+            <h2>Repeat the smoke check in a fresh terminal</h2><footer>Practises <a href="#setup">setup</a></footer></article>
+<article id="setup-criterion" data-week="1" data-kind="Check"
+            data-evidence="Practice" data-status="Proposed">
+            <small>W1 · Check · setup-criterion · Proposed · Practice</small>
+            <h2>Candidate individual check</h2><p>Locate a tool inside the shell and open the seeded exercise from a fresh checkout. Record any step completed only on a partner’s machine.</p><p>No separate pass threshold for this performance.</p><footer>Checks <a href="#setup">setup</a></footer></article>
+<article id="revision" data-week="2" data-kind="Competency"
+            data-evidence="" data-status="">
+            <small>W2 · Competency · revision · Apply</small>
+            <h2>Deliver a reviewed change</h2><p>Trace a contribution from a pull request to the customer’s version.</p><p>Approval and merge leave customers on the previous build until deployment.</p><p>SWP 2026 · Week 3, part 2 and week 4, parts 3–10</p><p>The teacher still sees the wrong instructions after a merge</p><p>Session focus · Protected branches make review visible but add a dependency on a partner. Compare a direct push using the same change.</p><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Success · Show the merged change and verify both exercise links on staging. Explain why the page was still wrong after the merge.</p><p>Read a supplied workflow. Defer advanced history repair and grading written reviews.</p><p>Gap · A working link cannot identify who traced the stale revision or reviewed the change.</p><strong>No individual minimum</strong><footer>Practice <a href="#revision-1">revision-1</a> <a href="#revision-2">revision-2</a></footer><footer>Evidence <a href="#revision-sample">revision-sample</a> <a href="#revision-criterion">revision-criterion</a></footer><footer>Requires <a href="#setup">setup</a></footer><footer>Prepares for <a href="#persistence">persistence</a> <a href="#staging">staging</a> <a href="#quality">quality</a></footer></article>
+<article id="revision-1" data-week="2" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W2 · Activity · revision-1 · 70 min</small>
+            <h2>Which revision contains the correct instructions? Trace the wrong link through branch history, protect main, patch and test both links locally and check the PR diff and CI run</h2><footer>Practises <a href="#revision">revision</a></footer></article>
+<article id="revision-2" data-week="2" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W2 · Activity · revision-2 · 30 min</small>
+            <h2>Why is staging still stale after review and merge? Compare the deployed revision with main, deploy main and verify both destinations</h2><footer>Practises <a href="#revision">revision</a></footer></article>
+<article id="revision-sample" data-week="2" data-kind="Check"
+            data-evidence="Sample" data-status="Agreed">
+            <small>W2 · Check · revision-sample · Agreed · Sample</small>
+            <h2>Practical participation · weeks 2–5</h2><p>Find the running service or identify the checkout and show how you verified it.</p><p>One demonstration in this period is mandatory. This week is one option. Guidance and incorrect answers count for participation.</p><footer>Checks <a href="#revision">revision</a></footer></article>
+<article id="revision-criterion" data-week="2" data-kind="Check"
+            data-evidence="Practice" data-status="Proposed">
+            <small>W2 · Check · revision-criterion · Proposed · Practice</small>
+            <h2>Candidate individual check</h2><p>Show the merged change and verify both exercise links on staging. Explain why the page was still wrong after the merge.</p><p>No separate pass threshold for this performance.</p><footer>Checks <a href="#revision">revision</a></footer></article>
+<article id="persistence" data-week="3" data-kind="Competency"
+            data-evidence="" data-status="">
+            <small>W3 · Competency · persistence · Analyze</small>
+            <h2>Protect application state</h2><p>Replace a service without losing customer records.</p><p>A restart can conceal a missing mount until the team replaces the container.</p><p>SWP 2026 · Week 5, parts 3–5 · assumed configuration incident</p><p>Submissions disappear when a container is replaced</p><p>Session focus · A volume preserves PostgreSQL data across replacement but complicates clean resets. Compare the container’s writable layer.</p><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Success · Given a changed mount, predict which record survives replacement and use the observed storage path to explain the result.</p><p>Inspect supplied images and mounts. Explain automatic cleanup. Defer full manual teardown, orchestration and backup administration.</p><p>Gap · Surviving data does not show that the student can predict the effect of a changed mount.</p><strong>No individual minimum</strong><footer>Practice <a href="#persistence-1">persistence-1</a> <a href="#persistence-2">persistence-2</a></footer><footer>Evidence <a href="#persistence-sample">persistence-sample</a> <a href="#persistence-criterion">persistence-criterion</a></footer><footer>Requires <a href="#setup">setup</a> <a href="#revision">revision</a></footer><footer>Prepares for <a href="#staging">staging</a> <a href="#count">count</a> <a href="#W7-01">W7-01</a></footer></article>
+<article id="persistence-1" data-week="3" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W3 · Activity · persistence-1 · 15 min</small>
+            <h2>Why did saving time out? Inspect Compose logs, recover only the application service and verify a successful save</h2><footer>Practises <a href="#persistence">persistence</a></footer></article>
+<article id="persistence-2" data-week="3" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W3 · Activity · persistence-2 · 85 min</small>
+            <h2>Why does a record survive restart but disappear after replacement? Compare both operations, trace the data directory to its mount, patch it and test persistence locally and on staging with a fresh submission</h2><footer>Practises <a href="#persistence">persistence</a></footer></article>
+<article id="persistence-sample" data-week="3" data-kind="Check"
+            data-evidence="Sample" data-status="Agreed">
+            <small>W3 · Check · persistence-sample · Agreed · Sample</small>
+            <h2>Practical participation · weeks 2–5</h2><p>Find the running service or identify the checkout and show how you verified it.</p><p>One demonstration in this period is mandatory. This week is one option. Guidance and incorrect answers count for participation.</p><footer>Checks <a href="#persistence">persistence</a></footer></article>
+<article id="persistence-criterion" data-week="3" data-kind="Check"
+            data-evidence="Practice" data-status="Proposed">
+            <small>W3 · Check · persistence-criterion · Proposed · Practice</small>
+            <h2>Candidate individual check</h2><p>Given a changed mount, predict which record survives replacement and use the observed storage path to explain the result.</p><p>No separate pass threshold for this performance.</p><footer>Checks <a href="#persistence">persistence</a></footer></article>
+<article id="staging" data-week="4" data-kind="Competency"
+            data-evidence="" data-status="">
+            <small>W4 · Competency · staging · Analyze</small>
+            <h2>Verify a release across hosts</h2><p>Diagnose a customer’s unreachable staging build.</p><p>A local smoke test bypasses parts of the customer’s network path.</p><p>SWP 2026 · Week 4, parts 3–10</p><p>The service responds on the VM but the laptop cannot reach it</p><p>Session focus · Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Introduce the final brief.</p><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Success · Identify the failed hop and show that the declared route and external HTTP response meet the requirement. Report checkout and build identity separately if needed.</p><p>Use the assigned IP and port. Defer DNS administration, TLS provisioning and production operations.</p><p>Gap · External success can follow a supplied patch without locating the failed hop.</p><strong>No individual minimum</strong><footer>Practice <a href="#staging-1">staging-1</a> <a href="#staging-2">staging-2</a></footer><footer>Evidence <a href="#staging-sample">staging-sample</a> <a href="#staging-criterion">staging-criterion</a></footer><footer>Requires <a href="#revision">revision</a> <a href="#persistence">persistence</a></footer><footer>Prepares for <a href="#access">access</a> <a href="#telemetry">telemetry</a></footer><footer>Pilot outcomes <a href="#W7-04">W7-04</a></footer></article>
+<article id="staging-1" data-week="4" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W4 · Activity · staging-1 · 35 min</small>
+            <h2>Which revision is running on the VM? Connect over SSH, check the checkout, build and verify the running revision</h2><footer>Practises <a href="#staging">staging</a></footer></article>
+<article id="staging-2" data-week="4" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W4 · Activity · staging-2 · 65 min</small>
+            <h2>Why can only the VM reach the service? Compare requests with OpenObserve events through an SSH tunnel and inspect the binding and Caddy route (35 min). Patch, redeploy and repeat both hosts’ checks (30 min)</h2><footer>Practises <a href="#staging">staging</a></footer></article>
+<article id="staging-sample" data-week="4" data-kind="Check"
+            data-evidence="Sample" data-status="Agreed">
+            <small>W4 · Check · staging-sample · Agreed · Sample</small>
+            <h2>Practical participation · weeks 2–5</h2><p>Find the running service or identify the checkout and show how you verified it.</p><p>One demonstration in this period is mandatory. This week is one option. Guidance and incorrect answers count for participation.</p><footer>Checks <a href="#staging">staging</a></footer></article>
+<article id="staging-criterion" data-week="4" data-kind="Check"
+            data-evidence="Practice" data-status="Proposed">
+            <small>W4 · Check · staging-criterion · Proposed · Practice</small>
+            <h2>Candidate individual check</h2><p>Identify the failed hop and show that the declared route and external HTTP response meet the requirement. Report checkout and build identity separately if needed.</p><p>No separate pass threshold for this performance.</p><footer>Checks <a href="#staging">staging</a></footer></article>
+<article id="access" data-week="5" data-kind="Competency"
+            data-evidence="" data-status="">
+            <small>W5 · Competency · access · Analyze</small>
+            <h2>Diagnose access decisions</h2><p>Investigate a denied customer action while preserving other users’ restrictions.</p><p>Confusing a missing session with denied ownership can lead to relaxing a valid restriction.</p><p>SWP 2026 · Weeks 6–7, parts 2–8 · assumed trial incident</p><p>A teacher cannot open their own exercise</p><p>Session focus · Server sessions allow central revocation but require a lookup. Compare a self-contained signed token before expiry.</p><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Success · Use the API contract and a changed request to distinguish a missing session from an authenticated user lacking permission.</p><p>Inspect the browser and API with disposable accounts. Defer frontend development and implementing authentication.</p><p>Gap · Passing allowed and denied cases does not establish interpretation of a new request.</p><strong>No individual minimum</strong><footer>Practice <a href="#access-1">access-1</a> <a href="#access-2">access-2</a></footer><footer>Evidence <a href="#access-sample">access-sample</a> <a href="#access-criterion">access-criterion</a></footer><footer>Requires <a href="#staging">staging</a></footer><footer>Prepares for <a href="#handler">handler</a></footer></article>
+<article id="access-1" data-week="5" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W5 · Activity · access-1 · 30 min</small>
+            <h2>Is the teacher signed in? Inspect the page, request, session cookie and status and match the response ID to an OpenObserve event to check the session</h2><footer>Practises <a href="#access">access</a></footer></article>
+<article id="access-2" data-week="5" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W5 · Activity · access-2 · 70 min</small>
+            <h2>Why is the owner denied access? Vary identity and ownership in API requests, apply the supplied fix and rerun allowed and denied cases</h2><footer>Practises <a href="#access">access</a></footer></article>
+<article id="access-sample" data-week="5" data-kind="Check"
+            data-evidence="Sample" data-status="Agreed">
+            <small>W5 · Check · access-sample · Agreed · Sample</small>
+            <h2>Practical participation · weeks 2–5</h2><p>Find the running service or identify the checkout and show how you verified it.</p><p>One demonstration in this period is mandatory. This week is one option. Guidance and incorrect answers count for participation.</p><footer>Checks <a href="#access">access</a></footer></article>
+<article id="access-criterion" data-week="5" data-kind="Check"
+            data-evidence="Practice" data-status="Proposed">
+            <small>W5 · Check · access-criterion · Proposed · Practice</small>
+            <h2>Candidate individual check</h2><p>Use the API contract and a changed request to distinguish a missing session from an authenticated user lacking permission.</p><p>No separate pass threshold for this performance.</p><footer>Checks <a href="#access">access</a></footer></article>
+<article id="handler" data-week="6" data-kind="Competency"
+            data-evidence="" data-status="">
+            <small>W6 · Competency · handler · Apply</small>
+            <h2>Trace a service decision</h2><p>Locate the branch that misclassifies a valid submission.</p><p>The caller and runtime input distinguish handler errors from a faulty service rule.</p><p>SWP 2026 · Week 5, parts 3–5 and weeks 6–7, parts 2–8</p><p>A valid submission gets the wrong status</p><p>Session focus · Separating the FastAPI handler and service makes a rule easier to test in isolation but adds a call to trace. Compare an inline rule.</p><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Success · Pause a second request, show its input and caller and identify the value that selected the branch. A passing test leaves debugger use unobserved.</p><p>Navigate supplied code and make a small change. Defer designing a new architecture and writing ADRs.</p><p>Gap · A passing regression test leaves breakpoint choice, caller inspection and interpretation unseen.</p><strong>No individual minimum</strong><footer>Practice <a href="#handler-1">handler-1</a> <a href="#handler-2">handler-2</a></footer><footer>Evidence <a href="#handler-sample">handler-sample</a> <a href="#handler-criterion">handler-criterion</a></footer><footer>Requires <a href="#access">access</a></footer><footer>Prepares for <a href="#count">count</a> <a href="#W7-01">W7-01</a> <a href="#telemetry">telemetry</a> <a href="#workshop">workshop</a></footer><footer>Pilot outcomes <a href="#W7-03">W7-03</a></footer></article>
+<article id="handler-1" data-week="6" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W6 · Activity · handler-1 · 65 min</small>
+            <h2>Why does a valid submission receive the wrong status? Inspect the input and caller at a local breakpoint, compare the service branch with its staging log, patch it and run unit and regression checks</h2><footer>Practises <a href="#handler">handler</a></footer></article>
+<article id="handler-2" data-week="6" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W6 · Activity · handler-2 · 35 min</small>
+            <h2>Can a small change reproduce a failure across two components? Introduce the defect, trace its effect, reverse it and verify recovery</h2><footer>Practises <a href="#handler">handler</a></footer></article>
+<article id="handler-sample" data-week="6" data-kind="Check"
+            data-evidence="Sample" data-status="Agreed">
+            <small>W6 · Check · handler-sample · Agreed · Sample</small>
+            <h2>Practical participation · weeks 6–9</h2><p>Repeat a request and match a parameter, record or log entry.</p><p>One demonstration in this period is mandatory. This week is one option. Guidance and incorrect answers count for participation.</p><footer>Checks <a href="#handler">handler</a></footer></article>
+<article id="handler-criterion" data-week="6" data-kind="Check"
+            data-evidence="Practice" data-status="Proposed">
+            <small>W6 · Check · handler-criterion · Proposed · Practice</small>
+            <h2>Candidate individual check</h2><p>Pause a second request, show its input and caller and identify the value that selected the branch. A passing test leaves debugger use unobserved.</p><p>No separate pass threshold for this performance.</p><footer>Checks <a href="#handler">handler</a></footer></article>
+<article id="count" data-week="7" data-kind="Competency"
+            data-evidence="" data-status="">
+            <small>W7 · Competency · count · Analyze</small>
+            <h2>Reconcile stored data with a requirement</h2><p>Correct a customer metric after the counting rule changes.</p><p>A plausible total can count attempts twice or include another exercise.</p><p>SWP 2026 · Week 4, parts 3–10 · assumed acceptance change</p><p>Three submissions from two students inflate the teacher’s count</p><p>Session focus · Counting rows answers how many attempts occurred. Counting distinct students needs an identity and an exercise filter. Compare both against the changed requirement.</p><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Success · Predict and query the second exercise, verify counts of two and one and explain how a missing filter could escape a single-exercise test.</p><p>Adapt supplied filters and interpret a supplied join on seeded data. Join authoring and repair are optional. Defer schema design, migration authoring and a separate transaction lab.</p><p>Gap · A correct API response can follow the visible repairs without inspecting a single row or pausing the service.</p><strong>No individual minimum</strong><footer>Practice <a href="#inspect">inspect</a> <a href="#join">join</a> <a href="#trace">trace</a> <a href="#filter">filter</a> <a href="#predict">predict</a> <a href="#compare">compare</a> <a href="#debug">debug</a> <a href="#deploy">deploy</a> <a href="#repeat">repeat</a> <a href="#review">review</a></footer><footer>Evidence <a href="#count-sample">count-sample</a> <a href="#count-criterion">count-criterion</a></footer><footer>Requires <a href="#persistence">persistence</a> <a href="#handler">handler</a></footer><footer>Prepares for <a href="#quality">quality</a> <a href="#workshop">workshop</a></footer><footer>Pilot outcomes <a href="#W7-01">W7-01</a> <a href="#W7-02">W7-02</a> <a href="#W7-03">W7-03</a> <a href="#W7-04">W7-04</a> <a href="#W7-05">W7-05</a></footer></article>
+<article id="count-sample" data-week="7" data-kind="Check"
+            data-evidence="Sample" data-status="Agreed">
+            <small>W7 · Check · count-sample · Agreed · Sample</small>
+            <h2>Practical participation · weeks 6–9</h2><p>Repeat a request and match a parameter, record or log entry.</p><p>One demonstration in this period is mandatory. This week is one option. Guidance and incorrect answers count for participation.</p><footer>Checks <a href="#count">count</a></footer></article>
+<article id="count-criterion" data-week="7" data-kind="Check"
+            data-evidence="Practice" data-status="Proposed">
+            <small>W7 · Check · count-criterion · Proposed · Practice</small>
+            <h2>Candidate individual check</h2><p>Predict and query the second exercise, verify counts of two and one and explain how a missing filter could escape a single-exercise test.</p><p>No separate pass threshold for this performance.</p><footer>Checks <a href="#count">count</a></footer></article>
+<article id="W7-01" data-week="7" data-kind="Outcome"
+            data-evidence="" data-status="">
+            <small>W7 · Outcome · W7-01 · Apply</small>
+            <h2>After the introduction to keys, inspect the rows, adapt the exercise filter and run the supplied join.</h2><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Supply the schema, seeded records, queries, patches and tests. Introduce SQL and keys here.</p><p>Success · Match the three submission IDs for X to two distinct student IDs and explain the repeated name.</p><p>Use IDs to establish identity. No join writing or repair is required.</p><strong>No individual minimum</strong><footer>Practice <a href="#inspect">inspect</a> <a href="#join">join</a></footer><footer>Evidence <a href="#filter-demo">filter-demo</a></footer><footer>Requires <a href="#persistence">persistence</a> <a href="#handler">handler</a></footer><footer>Prepares for <a href="#W7-02">W7-02</a></footer><footer>Contributes to <a href="#count">count</a></footer></article>
+<article id="W7-02" data-week="7" data-kind="Outcome"
+            data-evidence="" data-status="">
+            <small>W7 · Outcome · W7-02 · Analyze</small>
+            <h2>Use request correlation to trace the unexpected row and test the filter patch.</h2><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Supply the schema, seeded records, queries, patches and tests. Introduce SQL and keys here.</p><p>Success · Match the request to the event containing Y, locate the missing filter in source and show the passing repository test and a fresh event with exactly the three X submissions.</p><p>A supported hypothesis about the remaining count of three is enough here. Confirm it in W7-03.</p><strong>No individual minimum</strong><footer>Practice <a href="#trace">trace</a> <a href="#filter">filter</a> <a href="#predict">predict</a></footer><footer>Evidence <a href="#filter-demo">filter-demo</a> <a href="#api-filter">api-filter</a> <a href="#report">report</a></footer><footer>Requires <a href="#W7-01">W7-01</a></footer><footer>Prepares for <a href="#W7-03">W7-03</a></footer><footer>Contributes to <a href="#count">count</a> <a href="#telemetry">telemetry</a></footer></article>
+<article id="W7-03" data-week="7" data-kind="Outcome"
+            data-evidence="" data-status="">
+            <small>W7 · Outcome · W7-03 · Analyze</small>
+            <h2>With the first repair in place, compare the supplied aggregates and inspect the same data in the local debugger.</h2><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Supply the schema, seeded records, queries, patches and tests. Introduce SQL and keys here.</p><p>Success · Keep the X filter fixed, show three attempts and two students and point to the service calculation that counts all three rows.</p><p>Trace the supplied service path. No ORM internals are required.</p><strong>No individual minimum</strong><footer>Practice <a href="#predict">predict</a> <a href="#compare">compare</a> <a href="#debug">debug</a></footer><footer>Evidence <a href="#debug-demo">debug-demo</a> <a href="#api-count">api-count</a> <a href="#report">report</a></footer><footer>Requires <a href="#W7-02">W7-02</a></footer><footer>Prepares for <a href="#W7-04">W7-04</a> <a href="#W7-05">W7-05</a></footer><footer>Contributes to <a href="#handler">handler</a> <a href="#count">count</a></footer></article>
+<article id="W7-04" data-week="7" data-kind="Outcome"
+            data-evidence="" data-status="">
+            <small>W7 · Outcome · W7-04 · Apply</small>
+            <h2>Test and deploy the service patch and repeat a submission before resetting the fixture.</h2><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Supply the schema, seeded records, queries, patches and tests. Introduce SQL and keys here.</p><p>Success · Show X at two and Y at one before and after the repeat. Identify a fourth stored X row with an existing student ID.</p><p>Use the supplied cases and reset procedure. No test authoring is required.</p><strong>No individual minimum</strong><footer>Practice <a href="#deploy">deploy</a> <a href="#repeat">repeat</a></footer><footer>Evidence <a href="#repeat-demo">repeat-demo</a> <a href="#api-count">api-count</a></footer><footer>Requires <a href="#W7-03">W7-03</a></footer><footer>Contributes to <a href="#staging">staging</a> <a href="#count">count</a></footer></article>
+<article id="W7-05" data-week="7" data-kind="Outcome"
+            data-evidence="" data-status="">
+            <small>W7 · Outcome · W7-05 · Evaluate</small>
+            <h2>Use the per-exercise rule and the supplied tests to review the simulated claim. Predict the gap before running the second case.</h2><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Supply the schema, seeded records, queries, patches and tests. Introduce SQL and keys here.</p><p>Success · Explain why the first test supports duplicate handling but cannot establish isolation. Show that adding a third student only to Y leaves X at two.</p><p>Judge the supplied claim against these inputs. No general proof or live agent is required.</p><strong>No individual minimum</strong><footer>Practice <a href="#deploy">deploy</a> <a href="#review">review</a></footer><footer>Evidence <a href="#claim">claim</a> <a href="#quiz">quiz</a></footer><footer>Requires <a href="#W7-03">W7-03</a></footer><footer>Contributes to <a href="#count">count</a> <a href="#quality">quality</a></footer></article>
+<article id="inspect" data-week="7" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W7 · Activity · inspect · 10 min</small>
+            <h2>Open X as the teacher, see four and inspect the submissions in pgAdmin.</h2><p>Guidance · Identify the staging database and show how to open the table.</p><footer>Practises <a href="#count">count</a> <a href="#W7-01">W7-01</a></footer></article>
+<article id="join" data-week="7" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W7 · Activity · join · 8 min</small>
+            <h2>Filter to X and run the supplied join. Three submissions belong to two students.</h2><p>Guidance · Keep the submission and student IDs visible alongside names.</p><footer>Practises <a href="#count">count</a> <a href="#W7-01">W7-01</a></footer></article>
+<article id="trace" data-week="7" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W7 · Activity · trace · 10 min</small>
+            <h2>Match the request to its event. Find the row for Y and locate the missing filter in the repository.</h2><p>Guidance · Reuse the week 5 search and provide the log message as a source navigation hint.</p><footer>Practises <a href="#count">count</a> <a href="#W7-02">W7-02</a></footer></article>
+<article id="filter" data-week="7" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W7 · Activity · filter · 12 min</small>
+            <h2>Apply the filter patch, test, deploy and repeat the request. The repository returns three matching rows and the dashboard shows three.</h2><p>Guidance · Time the build and ingestion delay. Check the deployed revision before interpreting an old result.</p><footer>Practises <a href="#count">count</a> <a href="#W7-02">W7-02</a></footer></article>
+<article id="predict" data-week="7" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W7 · Activity · predict · 5 min</small>
+            <h2>Record both counts in the report, explain the passing test and predict what the next check will show.</h2><p>Guidance · Accept a testable hypothesis before debugger confirmation.</p><footer>Practises <a href="#count">count</a> <a href="#W7-02">W7-02</a> <a href="#W7-03">W7-03</a></footer><footer>Eligible check <a href="#filter-demo">filter-demo</a></footer></article>
+<article id="compare" data-week="7" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W7 · Activity · compare · 8 min</small>
+            <h2>Compare SQL results of three attempts and two students for X.</h2><p>Guidance · Reuse the filter and change only the aggregation.</p><footer>Practises <a href="#count">count</a> <a href="#W7-03">W7-03</a></footer></article>
+<article id="debug" data-week="7" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W7 · Activity · debug · 12 min</small>
+            <h2>Switch to the local debugger and observe the service counting three rows.</h2><p>Guidance · Verify the same seed data and first patch locally. Check which host the browser targets.</p><footer>Practises <a href="#count">count</a> <a href="#W7-03">W7-03</a></footer></article>
+<article id="deploy" data-week="7" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W7 · Activity · deploy · 15 min</small>
+            <h2>Apply the service patch, run both tests and deploy. Check X shows two and Y shows one.</h2><p>Guidance · Before running the two-exercise case, predict what the single-exercise test leaves untested.</p><footer>Practises <a href="#count">count</a> <a href="#W7-04">W7-04</a> <a href="#W7-05">W7-05</a></footer></article>
+<article id="repeat" data-week="7" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W7 · Activity · repeat · 12 min</small>
+            <h2>Submit again as an existing student and verify four rows for X with counts still at two and one. Show the evidence before resetting the fixture if the TA is present.</h2><p>Guidance · Keep the teacher and student sessions separate. Students can update a queued request without losing their place. After reset, ask for a repeat or choose another eligible checkpoint.</p><footer>Practises <a href="#count">count</a> <a href="#W7-04">W7-04</a></footer><footer>Eligible check <a href="#repeat-demo">repeat-demo</a></footer></article>
+<article id="review" data-week="7" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W7 · Activity · review · 8 min</small>
+            <h2>Explain the test claim using the saved results and submit the lab for checking.</h2><p>Guidance · Time the checker response and any retry. Reuse the earlier test results.</p><footer>Practises <a href="#count">count</a> <a href="#W7-05">W7-05</a></footer></article>
+<article id="filter-demo" data-week="7" data-kind="Check"
+            data-evidence="Sample" data-status="Agreed">
+            <small>W7 · Check · filter-demo · Agreed · Sample</small>
+            <h2>Sampled demonstration</h2><p>At the first checkpoint, ask for the matching IDs, fresh event and explanation of the remaining discrepancy.</p><p>A hypothesis about the service still needs confirmation.</p><footer>Checks <a href="#W7-01">W7-01</a> <a href="#W7-02">W7-02</a></footer><footer>At activity <a href="#predict">predict</a></footer></article>
+<article id="debug-demo" data-week="7" data-kind="Check"
+            data-evidence="Sample" data-status="Proposed">
+            <small>W7 · Check · debug-demo · Proposed · Sample</small>
+            <h2>Optional observation</h2><p>When possible, watch the student compare both SQL counts with the calculation in the debugger.</p><p>The earlier report alone cannot establish debugger use.</p><footer>Checks <a href="#W7-03">W7-03</a></footer></article>
+<article id="repeat-demo" data-week="7" data-kind="Check"
+            data-evidence="Sample" data-status="Agreed">
+            <small>W7 · Check · repeat-demo · Agreed · Sample</small>
+            <h2>Sampled demonstration</h2><p>At the second checkpoint, ask for the extra stored attempt and unchanged counts before reset.</p><p>The dashboard alone cannot show that the attempt was stored.</p><footer>Checks <a href="#W7-04">W7-04</a></footer><footer>At activity <a href="#repeat">repeat</a></footer></article>
+<article id="claim" data-week="7" data-kind="Check"
+            data-evidence="Practice" data-status="Proposed">
+            <small>W7 · Check · claim · Proposed · Practice</small>
+            <h2>Practice</h2><p>Review the explanation of the simulated claim against both test inputs.</p><p>Report completeness cannot establish sound judgment.</p><footer>Checks <a href="#W7-05">W7-05</a></footer></article>
+<article id="api-filter" data-week="7" data-kind="Check"
+            data-evidence="Result" data-status="Agreed">
+            <small>W7 · Check · api-filter · Agreed · Result</small>
+            <h2>Graded API result</h2><p>Exercise filtering earns 40 points.</p><p>The result cannot establish how the student found the fault.</p><footer>Checks <a href="#W7-02">W7-02</a></footer></article>
+<article id="api-count" data-week="7" data-kind="Check"
+            data-evidence="Result" data-status="Agreed">
+            <small>W7 · Check · api-count · Agreed · Result</small>
+            <h2>Graded API result</h2><p>Distinct counting earns 40 points and the combined case earns 10.</p><p>API cases cannot establish debugger use or manual verification of a new row.</p><footer>Checks <a href="#W7-03">W7-03</a> <a href="#W7-04">W7-04</a></footer></article>
+<article id="report" data-week="7" data-kind="Check"
+            data-evidence="Completeness" data-status="Agreed">
+            <small>W7 · Check · report · Agreed · Completeness</small>
+            <h2>Graded completeness</h2><p>A complete first repair report earns 10 points.</p><p>The checker verifies required entries without grading the reasoning.</p><footer>Checks <a href="#W7-02">W7-02</a> <a href="#W7-03">W7-03</a></footer></article>
+<article id="quiz" data-week="7" data-kind="Check"
+            data-evidence="Quiz" data-status="Proposed">
+            <small>W7 · Check · quiz · Proposed · Quiz</small>
+            <h2>Proposed quiz</h2><p>Ask students to judge a different claim using supplied test inputs.</p><p>This probes individual reasoning but cannot demonstrate that the student ran the tests.</p><footer>Checks <a href="#W7-05">W7-05</a></footer></article>
+<article id="quality" data-week="8" data-kind="Competency"
+            data-evidence="" data-status="">
+            <small>W8 · Competency · quality · Evaluate</small>
+            <h2>Evaluate release evidence</h2><p>Decide which acceptance claims a green build supports.</p><p>The workflow may omit a failing journey even when every executed test passes.</p><p>SWP 2026 · Week 4, parts 3–10</p><p>CI passes while a customer journey fails</p><p>Session focus · A unit check gives quick feedback on the rule. A slower browser check also exercises integration and rendering. Compare which failures each could reveal.</p><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Success · For an unfamiliar green run, select the strongest claim supported by the executed checks and name a concrete untested case.</p><p>Run and critique supplied tests. Defer building a test suite and designing CI from scratch.</p><p>Gap · An improved workflow does not show that the student independently found the missing case.</p><strong>No individual minimum</strong><footer>Practice <a href="#quality-1">quality-1</a> <a href="#quality-2">quality-2</a></footer><footer>Evidence <a href="#quality-sample">quality-sample</a> <a href="#quality-criterion">quality-criterion</a></footer><footer>Requires <a href="#revision">revision</a> <a href="#count">count</a></footer><footer>Prepares for <a href="#telemetry">telemetry</a> <a href="#workshop">workshop</a></footer><footer>Pilot outcomes <a href="#W7-05">W7-05</a></footer></article>
+<article id="quality-1" data-week="8" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W8 · Activity · quality-1 · 30 min</small>
+            <h2>What did the green run check? Match the requirement to workflow steps and static check reports and verify which case is missing</h2><footer>Practises <a href="#quality">quality</a></footer></article>
+<article id="quality-2" data-week="8" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W8 · Activity · quality-2 · 70 min</small>
+            <h2>Would the workflow catch the failure? Replay the missing browser case on the same revision, compare staging logs and verify the patched workflow against the new report</h2><footer>Practises <a href="#quality">quality</a></footer></article>
+<article id="quality-sample" data-week="8" data-kind="Check"
+            data-evidence="Sample" data-status="Agreed">
+            <small>W8 · Check · quality-sample · Agreed · Sample</small>
+            <h2>Practical participation · weeks 6–9</h2><p>Repeat a request and match a parameter, record or log entry.</p><p>One demonstration in this period is mandatory. This week is one option. Guidance and incorrect answers count for participation.</p><footer>Checks <a href="#quality">quality</a></footer></article>
+<article id="quality-criterion" data-week="8" data-kind="Check"
+            data-evidence="Practice" data-status="Proposed">
+            <small>W8 · Check · quality-criterion · Proposed · Practice</small>
+            <h2>Candidate individual check</h2><p>For an unfamiliar green run, select the strongest claim supported by the executed checks and name a concrete untested case.</p><p>No separate pass threshold for this performance.</p><footer>Checks <a href="#quality">quality</a></footer></article>
+<article id="telemetry" data-week="9" data-kind="Competency"
+            data-evidence="" data-status="">
+            <small>W9 · Competency · telemetry · Evaluate</small>
+            <h2>Interpret operational evidence</h2><p>Report the extent of a customer incident and the limits of a load trial.</p><p>Several log events can describe one failure and one workload can hide a bottleneck.</p><p>SWP 2026 · Weeks 6–7, parts 2–8 · assumed support task</p><p>A submission stays in Checking on staging</p><p>Session focus · A dashboard summarizes frequency but can obscure repeated events for one request. Compare the underlying logs and a trace of one attempt.</p><p>In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only.</p><p>Success · Show matching events for a fresh request, justify the failure count after deduplication and restrict the performance claim to the tested workload.</p><p>Use staff instrumentation and seeded activity. Defer alert configuration, tracing setup and load generation.</p><p>Gap · A selected log entry alone cannot establish deduplication or workload judgment.</p><strong>No individual minimum</strong><footer>Practice <a href="#telemetry-1">telemetry-1</a> <a href="#telemetry-2">telemetry-2</a> <a href="#telemetry-3">telemetry-3</a></footer><footer>Evidence <a href="#telemetry-sample">telemetry-sample</a> <a href="#telemetry-criterion">telemetry-criterion</a></footer><footer>Requires <a href="#staging">staging</a> <a href="#handler">handler</a> <a href="#quality">quality</a></footer><footer>Pilot outcomes <a href="#W7-02">W7-02</a></footer></article>
+<article id="telemetry-1" data-week="9" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W9 · Activity · telemetry-1 · 35 min</small>
+            <h2>Trigger two attempts and match response IDs to OpenObserve events</h2><footer>Practises <a href="#telemetry">telemetry</a></footer></article>
+<article id="telemetry-2" data-week="9" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W9 · Activity · telemetry-2 · 40 min</small>
+            <h2>Align dashboard filters and compare failed requests with error records</h2><footer>Practises <a href="#telemetry">telemetry</a></footer></article>
+<article id="telemetry-3" data-week="9" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W9 · Activity · telemetry-3 · 25 min</small>
+            <h2>Judge a supplied load report against the stated workload and threshold</h2><footer>Practises <a href="#telemetry">telemetry</a></footer></article>
+<article id="telemetry-sample" data-week="9" data-kind="Check"
+            data-evidence="Sample" data-status="Agreed">
+            <small>W9 · Check · telemetry-sample · Agreed · Sample</small>
+            <h2>Practical participation · weeks 6–9</h2><p>Repeat a request and match a parameter, record or log entry.</p><p>One demonstration in this period is mandatory. This week is one option. Guidance and incorrect answers count for participation.</p><footer>Checks <a href="#telemetry">telemetry</a></footer></article>
+<article id="telemetry-criterion" data-week="9" data-kind="Check"
+            data-evidence="Practice" data-status="Proposed">
+            <small>W9 · Check · telemetry-criterion · Proposed · Practice</small>
+            <h2>Candidate individual check</h2><p>Show matching events for a fresh request, justify the failure count after deduplication and restrict the performance claim to the tested workload.</p><p>No separate pass threshold for this performance.</p><footer>Checks <a href="#telemetry">telemetry</a></footer></article>
+<article id="workshop" data-week="10" data-kind="Competency"
+            data-evidence="" data-status="">
+            <small>W10 · Competency · workshop · Create</small>
+            <h2>Build a reproducible defect investigation</h2><p>Hand a maintainer a repeatable failure, diagnosis and verified repair.</p><p>A comparison case lets another developer check whether the explanation predicts both results.</p><p>SWP 2026 · Weeks 6–7, parts 2–8 · simulated maintenance handover</p><p>Design and test a debugging exercise</p><p>Session focus · Revisit one incident and compare two earlier choices under changed constraints. Explain which benefit is lost and which cost remains.</p><p>Own the case and select the evidence on the shared revision. Use project documentation, TA consultation and optional agent or peer trials. Explain the result personally.</p><p>Success · Submit separate Git commits for the defect and repair. Record evidence on both sides of a boundary. Explain why the repair works and verify both the trigger and comparison case. Reversing the defect is acceptable. For the pilot, submit a recording of up to three minutes and a link to the timestamped summary 48 hours before session 11.</p><p>Demonstrate locally or on staging using the shared final project revision and practiced techniques. Students can implement the defect with or without an agent.</p><p>Gap · Matched observations are required. A student can still pass with zero repair points and a weakly specified trigger.</p><strong>Partial minimum</strong><footer>Practice <a href="#workshop-1">workshop-1</a> <a href="#workshop-2">workshop-2</a> <a href="#workshop-3">workshop-3</a> <a href="#workshop-4">workshop-4</a></footer><footer>Evidence <a href="#investigation">investigation</a> <a href="#submission">submission</a></footer><footer>Requires <a href="#handler">handler</a> <a href="#count">count</a> <a href="#quality">quality</a></footer><footer>Prepares for <a href="#defense">defense</a></footer></article>
+<article id="workshop-1" data-week="10" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W10 · Activity · workshop-1 · 15 min</small>
+            <h2>Take the final quiz with four questions on week 9 and one on weeks 1–8</h2><footer>Practises <a href="#workshop">workshop</a></footer></article>
+<article id="workshop-2" data-week="10" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W10 · Activity · workshop-2 · 15 min</small>
+            <h2>Sketch the symptom, boundary and comparison case</h2><footer>Practises <a href="#workshop">workshop</a></footer></article>
+<article id="workshop-3" data-week="10" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W10 · Activity · workshop-3 · 130 min</small>
+            <h2>Implement and test the defect, consult the TA individually and use the running final project for any outstanding practical checks during the visit</h2><footer>Practises <a href="#workshop">workshop</a></footer></article>
+<article id="workshop-4" data-week="10" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W10 · Activity · workshop-4 · 20 min</small>
+            <h2>Rehearse the demo and check that the evidence distinguishes two plausible causes</h2><footer>Practises <a href="#workshop">workshop</a></footer></article>
+<article id="investigation" data-week="10" data-kind="Check"
+            data-evidence="Required minimum" data-status="Agreed">
+            <small>W10 · Check · investigation · Agreed · Required minimum</small>
+            <h2>Investigation · at least 2/3</h2><p>Match evidence across a relevant boundary to narrow the diagnosis. Identifying the fault earns the third point. Any relevant boundary can qualify, so no particular tool is required.</p><footer>Checks <a href="#workshop">workshop</a></footer></article>
+<article id="submission" data-week="10" data-kind="Check"
+            data-evidence="Rubric" data-status="Agreed">
+            <small>W10 · Check · submission · Agreed · Rubric</small>
+            <h2>Design, explanation and verification</h2><p>Up to two points for a reproducible, meaningful trigger and two for tracing the fault and comparison case. One for explaining the repair and verifying both cases. No separate minimum in these rows.</p><footer>Checks <a href="#workshop">workshop</a></footer></article>
+<article id="defense" data-week="11" data-kind="Competency"
+            data-evidence="" data-status="">
+            <small>W11 · Competency · defense · Analyze</small>
+            <h2>Revise a diagnosis under questioning</h2><p>Respond when a maintainer reports conflicting evidence.</p><p>A changed observation can invalidate the original explanation and redirect the investigation.</p><p>SWP 2026 · Weeks 6–7, parts 2–8 · assumed handover question</p><p>A maintainer challenges the explanation for a defect</p><p>Session focus · The TA verifies the summary against the recording and prepares a changed scenario in advance. Use the summary during the defense and replay excerpts as needed.</p><p>Respond individually about your own case with the summary and recording available. Neutral reminders are allowed. Choose the next check without diagnostic hints.</p><p>Success · Explain how the changed observation affects the diagnosis and select a check whose possible results distinguish the remaining explanations.</p><p>Each student attends one slot. A self-authored case gives limited evidence of diagnosing an unfamiliar defect.</p><p>Gap · A partly correct or prompted answer can pass without independently selecting a discriminating check.</p><strong>Partial minimum</strong><footer>Practice <a href="#defense-1">defense-1</a> <a href="#defense-2">defense-2</a></footer><footer>Evidence <a href="#response">response</a></footer><footer>Requires <a href="#workshop">workshop</a></footer></article>
+<article id="defense-1" data-week="11" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W11 · Activity · defense-1 · 150 min</small>
+            <h2>Schedule 25 individual slots of six minutes each, including transitions</h2><footer>Practises <a href="#defense">defense</a></footer></article>
+<article id="defense-2" data-week="11" data-kind="Activity"
+            data-evidence="" data-status="">
+            <small>W11 · Activity · defense-2 · 30 min</small>
+            <h2>Allow for delays and overruns</h2><footer>Practises <a href="#defense">defense</a></footer></article>
+<article id="response" data-week="11" data-kind="Check"
+            data-evidence="Required minimum" data-status="Agreed">
+            <small>W11 · Check · response · Agreed · Required minimum</small>
+            <h2>Individual defense · at least 1/2</h2><p>Give a partly correct response or reason with a diagnostic hint. Earn both points by independently revising or defending the diagnosis and proposing a useful check.</p><footer>Checks <a href="#defense">defense</a></footer></article></section>
+<script>
+const form=document.querySelector('form'), cards=[...document.querySelectorAll('article')]
+const field=id=>document.getElementById(id)
+let mode='catalogue'
+function show(){
+  const evidence=field('evidence').value,status=field('statusFilter').value
+  let count=0
+  for(const card of cards){
+    const d=card.dataset
+    const inView=mode==='all'||mode===d.week||(mode==='catalogue'&&d.kind==='Competency')||
+      (mode==='gaps'&&card.querySelector('strong'))
+    card.hidden=!(inView&&(!evidence||evidence===d.evidence)&&(!status||status===d.status)
+      &&card.textContent.toLowerCase().includes(field('query').value.toLowerCase().trim()))
+    if(!card.hidden)count++
+  }
+  for(const b of document.querySelectorAll('button'))
+    b.setAttribute('aria-pressed',String((b.value||({pilot:'7',catalogue:'catalogue',gaps:'gaps'}[b.id]||'all'))===mode))
+  document.querySelector('output').textContent=(/^\d+$/.test(mode)?'Week '+mode:mode)+' · '+count+' records'
+}
+function select(view){
+  mode=view
+  form.reset()
+  show()
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{select(b.value);form.scrollIntoView()}
+field('catalogue').onclick=()=>select('catalogue')
+field('pilot').onclick=()=>select('7')
+field('gaps').onclick=()=>select('gaps')
+form.querySelector('[type=reset]').onclick=e=>{e.preventDefault();select('all')}
+form.oninput=e=>{
+  if(e.target.tagName==='SELECT'&&['catalogue','gaps'].includes(mode))mode='all'
+  show()
+}
+form.onsubmit=e=>e.preventDefault()
+function jump(hash){
+  const target=field(hash.slice(1))
+  if(!target||target.tagName!=='ARTICLE')return
+  select(target.dataset.week)
+  target.scrollIntoView({block:'center'})
+}
+document.addEventListener('click',e=>{if(e.target.hash)jump(e.target.hash)})
+window.onhashchange=()=>jump(location.hash)
+show()
+jump(location.hash)
+</script></html>

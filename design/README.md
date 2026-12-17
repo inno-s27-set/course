@@ -15,6 +15,52 @@ The agreed structure follows the system across weeks, uses problems to drive lab
 The [syllabus](../syllabus.md) lists candidate skills and project choices.
 Inclusion there does not yet imply a graded outcome.
 
+## Review exit competencies
+
+Open the generated [competency catalogue](competencies.html) locally in a browser.
+The file works offline with no server or database installation.
+Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `W7-03` and follow `debug-demo` to see what an observer could establish.
+Links open the destination week and clear filters.
+Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](assessment.md#passing-criteria) and the [final rubric](final.md#final-grading-rubric).
+
+Run these commands from the repository root with Python 3.11 or later.
+
+```sh
+python3 -B design/render_competencies.py
+python3 -B design/render_competencies.py --check
+python3 -B design/test_competencies.py
+```
+
+Commit the regenerated HTML with its inputs.
+The generator builds an in-memory SQLite database, prints coverage by outcome and checks the saved page for drift with `--check`.
+The [template](review.html.in) contains the offline controls and course-wide grading explanation.
+
+- Keep the stable problem keys in [scope.toml](scope.toml) and [competencies.toml](competencies.toml) aligned.
+  Each problem supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
+  Add a professional task, reason, [2026 assignment reference](swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
+  The routine profile sets the intended autonomy and permitted aids unless the problem has its own profile.
+  Practice can include more help.
+- Edit detailed actions, prerequisites, checkpoints and evidence limits in [week7.toml](week7.toml).
+  Classify each check in the competency file by agreement and evidence type.
+  The pilot inherits the counting problem’s prerequisites at entry.
+  Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.
+  These links do not impose prerequisites.
+- Put prerequisites before dependents in both schedules.
+  A cycle always contains a self-reference or forward edge, so the ordering check rejects cycles as well as unknown prerequisites.
+  Fix the reported ID or reorder the schedule and rerun.
+  The existing pilot validator also checks timing, coverage and checkpoint references.
+  SQLite enforces unique links and valid endpoints.
+- Read activity totals from the activity records, never by summing outcome rows.
+  Week 7 replaces both coarse investigations with ten steps totaling 100 minutes.
+  The shared prediction and deployment each appear once in the budget.
+  Outside the pilot, activities describe the whole session including setup or transitions.
+- Review the period prompts and final criteria against the assessment documents whenever rules change.
+  A sampled checkpoint can satisfy a participation requirement even with help.
+  Only agreed required minima count toward guaranteed proficiency in the coverage query.
+  Both current minima cover part of their target.
+  The gap explanations are instructor judgments, not automatic deductions from scores.
+  Revisit them, the template and regression expectations if a rule changes.
+
 ## Purpose and handoff
 
 Prepare first-year students to work on a customer product in a summer Software Project team without routine technical guidance.

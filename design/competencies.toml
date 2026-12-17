@@ -1,0 +1,120 @@
+# The key selects a stable problem in scope.toml. Sources refer to swp-evidence.md.
+[targets.setup]
+name = "Reproduce a working environment"
+task = "Bring up a teammate’s foundation from a clean checkout."
+source = "Week 2, part 4"
+why = "A tool left over in one terminal can hide a missing setup step for the next developer."
+gap = "A running instance can come from a partner’s setup."
+
+[targets.revision]
+name = "Deliver a reviewed change"
+task = "Trace a contribution from a pull request to the customer’s version."
+source = "Week 3, part 2 and week 4, parts 3–10"
+why = "Approval and merge leave customers on the previous build until deployment."
+gap = "A working link cannot identify who traced the stale revision or reviewed the change."
+
+[targets.persistence]
+name = "Protect application state"
+task = "Replace a service without losing customer records."
+source = "Week 5, parts 3–5 · assumed configuration incident"
+why = "A restart can conceal a missing mount until the team replaces the container."
+gap = "Surviving data does not show that the student can predict the effect of a changed mount."
+
+[targets.staging]
+name = "Verify a release across hosts"
+task = "Diagnose a customer’s unreachable staging build."
+source = "Week 4, parts 3–10"
+why = "A local smoke test bypasses parts of the customer’s network path."
+gap = "External success can follow a supplied patch without locating the failed hop."
+
+[targets.access]
+name = "Diagnose access decisions"
+task = "Investigate a denied customer action while preserving other users’ restrictions."
+source = "Weeks 6–7, parts 2–8 · assumed trial incident"
+why = "Confusing a missing session with denied ownership can lead to relaxing a valid restriction."
+gap = "Passing allowed and denied cases does not establish interpretation of a new request."
+
+[targets.handler]
+name = "Trace a service decision"
+task = "Locate the branch that misclassifies a valid submission."
+source = "Week 5, parts 3–5 and weeks 6–7, parts 2–8"
+why = "The caller and runtime input distinguish handler errors from a faulty service rule."
+gap = "A passing regression test leaves breakpoint choice, caller inspection and interpretation unseen."
+
+[targets.count]
+name = "Reconcile stored data with a requirement"
+task = "Correct a customer metric after the counting rule changes."
+source = "Week 4, parts 3–10 · assumed acceptance change"
+why = "A plausible total can count attempts twice or include another exercise."
+gap = "A correct API response can follow the visible repairs without inspecting a single row or pausing the service."
+
+[targets.quality]
+name = "Evaluate release evidence"
+task = "Decide which acceptance claims a green build supports."
+source = "Week 4, parts 3–10"
+why = "The workflow may omit a failing journey even when every executed test passes."
+gap = "An improved workflow does not show that the student independently found the missing case."
+
+[targets.telemetry]
+name = "Interpret operational evidence"
+task = "Report the extent of a customer incident and the limits of a load trial."
+source = "Weeks 6–7, parts 2–8 · assumed support task"
+why = "Several log events can describe one failure and one workload can hide a bottleneck."
+gap = "A selected log entry alone cannot establish deduplication or workload judgment."
+
+[targets.workshop]
+name = "Build a reproducible defect investigation"
+task = "Hand a maintainer a repeatable failure, diagnosis and verified repair."
+source = "Weeks 6–7, parts 2–8 · simulated maintenance handover"
+why = "A comparison case lets another developer check whether the explanation predicts both results."
+gap = "Matched observations are required. A student can still pass with zero repair points and a weakly specified trigger."
+
+[targets.defense]
+name = "Revise a diagnosis under questioning"
+task = "Respond when a maintainer reports conflicting evidence."
+source = "Weeks 6–7, parts 2–8 · assumed handover question"
+why = "A changed observation can invalidate the original explanation and redirect the investigation."
+gap = "A partly correct or prompted answer can pass without independently selecting a discriminating check."
+
+[profiles]
+routine = "In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only."
+workshop = "Own the case and select the evidence on the shared revision. Use project documentation, TA consultation and optional agent or peer trials. Explain the result personally."
+defense = "Respond individually about your own case with the summary and recording available. Neutral reminders are allowed. Choose the next check without diagnostic hints."
+
+# Classifications apply to the specific pilot checks, separate from course rules.
+[pilot]
+filter-demo = ["Agreed", "Sample"]
+repeat-demo = ["Agreed", "Sample"]
+debug-demo = ["Proposed", "Sample"]
+claim = ["Proposed", "Practice"]
+api-filter = ["Agreed", "Result"]
+api-count = ["Agreed", "Result"]
+report = ["Agreed", "Completeness"]
+quiz = ["Proposed", "Quiz"]
+
+[extra_competencies]
+W7-02 = ["telemetry"]
+W7-03 = ["handler"]
+W7-04 = ["staging"]
+W7-05 = ["quality"]
+
+[[final]]
+id = "investigation"
+target = "workshop"
+title = "Investigation · at least 2/3"
+criterion = "Match evidence across a relevant boundary to narrow the diagnosis. Identifying the fault earns the third point. Any relevant boundary can qualify, so no particular tool is required."
+evidence = "Required minimum"
+
+[[final]]
+id = "submission"
+target = "workshop"
+title = "Design, explanation and verification"
+criterion = "Up to two points for a reproducible, meaningful trigger and two for tracing the fault and comparison case. One for explaining the repair and verifying both cases. No separate minimum in these rows."
+evidence = "Rubric"
+
+[[final]]
+id = "response"
+target = "defense"
+title = "Individual defense · at least 1/2"
+criterion = "Give a partly correct response or reason with a diagnostic hint. Earn both points by independently revising or defending the diagnosis and proposing a useful check."
+evidence = "Required minimum"

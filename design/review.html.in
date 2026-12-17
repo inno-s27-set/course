@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SET · Exit competencies</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5ef;color:#183832;font:16px/1.5 system-ui;margin:auto;max-width:1120px;padding:3vw}
+h1{font:normal clamp(36px,6vw,68px)/1.08 Georgia;margin:12px 0}h2{font-size:1.22rem;line-height:1.35}
+p{max-width:80ch;margin:10px 0}small,summary{font-weight:650;color:#35695c}summary,button,select{cursor:pointer}
+nav,section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
+nav{margin:16px 0;gap:4px}nav button{text-align:left}
+button,select,input{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid #b9cec5;border-radius:6px;padding:9px;max-width:100%}
+button:hover,button[aria-pressed=true]{background:#164c43;color:white}
+form{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 10px}
+article{background:white;padding:22px;border:1px solid #d4ddd6;border-radius:10px;overflow-wrap:anywhere}
+article:target{outline:3px solid #308374}strong{display:block;color:#96451f;margin:14px 0}
+footer{border-top:1px solid #dae4df;padding-top:8px;margin-top:8px;font-size:14px}a{color:#146457;display:inline-block;padding:2px 4px}
+output{display:block;margin-bottom:12px}aside{border-left:4px solid #be6b36;padding-left:16px;margin:18px 0}
+</style>
+<header><small>SET / CURRICULUM REVIEW</small><h1>Exit competencies</h1>
+<p>Can each student investigate a familiar system and defend a change? These targets draw on the 2026 Software Project assignments. The 2027 requirements remain unconfirmed.</p>
+<aside><b>Week 7 · A passing API can hide a missing skill</b>
+<p>Apply both supplied patches without starting the debugger. Filtering can earn 40 points, distinct counting 40 and the combined case 10. Report completeness can add 10. Even 100/100 leaves the breakpoint and runtime comparison unobserved. <a href="#W7-03">Trace W7-03 →</a></p></aside>
+<details><summary>Passing rules and limits of the evidence</summary>
+<p>Labs contribute 30% with an 80% minimum. Quizzes contribute 40% with a 50% minimum across the best eight. Scores can compensate for individual misses. The overall 60% mark is provisional.</p>
+<p>Every student participates in one practical check in weeks 2–5 and one in weeks 6–9. Guided work counts. A specific checkpoint samples only some students. @help@ These practice conditions differ from the exit targets.</p>
+<p>The final contributes 30%. In one attempt earn 5/10 overall, including 2/3 for investigation and 1/2 for defense. Scores of 1, 2, 1, 0 and 1 pass even without repair credit. A gap means the rules allow a pass without the full performance. It says nothing about actual attainment.</p>
+<p>Sources in design/ include swp-evidence.md, assessment.md and final.md. Agreed marks the documented rules and named checks. Proposed items are review candidates only.</p></details>
+<details><summary>Weekly schedule · select a session</summary>
+<p>Minutes cover scheduled tasks once, excluding lectures and the shared 80-minute routine in weeks 2–9. Defense time covers the group. Each student attends one six-minute slot.</p>
+<nav>@schedule@</nav></details></header>
+<form>
+<button type="button" id="catalogue">Catalogue</button><button type="button" id="pilot">Week 7</button>
+<button type="button" id="gaps">Evidence gaps</button><button type="reset">All records</button>
+<select aria-label="Evidence" id="evidence"><option value="">All evidence</option>@options@</select>
+<select aria-label="Agreement" id="statusFilter"><option value="">All statuses</option><option>Agreed</option><option>Proposed</option></select>
+<input id="query" type="search" placeholder="Search records" aria-label="Search records">
+</form>
+<output aria-live="polite"></output><section>@cards@</section>
+<script>
+const form=document.querySelector('form'), cards=[...document.querySelectorAll('article')]
+const field=id=>document.getElementById(id)
+let mode='catalogue'
+function show(){
+  const evidence=field('evidence').value,status=field('statusFilter').value
+  let count=0
+  for(const card of cards){
+    const d=card.dataset
+    const inView=mode==='all'||mode===d.week||(mode==='catalogue'&&d.kind==='Competency')||
+      (mode==='gaps'&&card.querySelector('strong'))
+    card.hidden=!(inView&&(!evidence||evidence===d.evidence)&&(!status||status===d.status)
+      &&card.textContent.toLowerCase().includes(field('query').value.toLowerCase().trim()))
+    if(!card.hidden)count++
+  }
+  for(const b of document.querySelectorAll('button'))
+    b.setAttribute('aria-pressed',String((b.value||({pilot:'7',catalogue:'catalogue',gaps:'gaps'}[b.id]||'all'))===mode))
+  document.querySelector('output').textContent=(/^\d+$/.test(mode)?'Week '+mode:mode)+' · '+count+' records'
+}
+function select(view){
+  mode=view
+  form.reset()
+  show()
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{select(b.value);form.scrollIntoView()}
+field('catalogue').onclick=()=>select('catalogue')
+field('pilot').onclick=()=>select('7')
+field('gaps').onclick=()=>select('gaps')
+form.querySelector('[type=reset]').onclick=e=>{e.preventDefault();select('all')}
+form.oninput=e=>{
+  if(e.target.tagName==='SELECT'&&['catalogue','gaps'].includes(mode))mode='all'
+  show()
+}
+form.onsubmit=e=>e.preventDefault()
+function jump(hash){
+  const target=field(hash.slice(1))
+  if(!target||target.tagName!=='ARTICLE')return
+  select(target.dataset.week)
+  target.scrollIntoView({block:'center'})
+}
+document.addEventListener('click',e=>{if(e.target.hash)jump(e.target.hash)})
+window.onhashchange=()=>jump(location.hash)
+show()
+jump(location.hash)
+</script></html>

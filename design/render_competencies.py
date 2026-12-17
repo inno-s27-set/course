@@ -1,0 +1,208 @@
+"""Build the offline SET review with Python 3.11+."""
+import argparse
+from html import escape
+import re
+import sqlite3
+import tomllib
+
+from render_scope import ROOT, render, render_pilot
+
+
+def load(name):
+    return tomllib.loads((ROOT / f"{name}.toml").read_text())
+
+
+def model(weeks, pilot, data):
+    render(weeks)
+    render_pilot(weeks, pilot)
+    targets = data["targets"]
+    if targets.keys() != weeks.keys():
+        raise ValueError("Each scheduled problem needs one exit target")
+    if data["pilot"].keys() != {c["id"] for c in pilot["checks"]}:
+        raise ValueError("Classify every pilot check exactly once")
+    db = sqlite3.connect(":memory:")
+    db.row_factory = sqlite3.Row
+    try:
+        populate(db, weeks, pilot, data, targets)
+    except Exception:
+        db.close()
+        raise
+    return db
+
+
+def populate(db, weeks, pilot, data, targets):
+    db.executescript("""
+        PRAGMA foreign_keys = ON;
+        CREATE TABLE item(
+            id TEXT PRIMARY KEY, week INTEGER, kind TEXT, title TEXT, body TEXT,
+            level TEXT, minutes INTEGER, status TEXT, evidence TEXT,
+            CHECK(status IN ('Agreed','Proposed','')),
+            CHECK(evidence IN ('Practice','Sample','Result','Completeness','Quiz',
+                               'Required minimum','Rubric','')));
+        CREATE TABLE link(
+            src TEXT REFERENCES item, relation TEXT, dst TEXT REFERENCES item,
+            PRIMARY KEY(src,relation,dst));
+        CREATE VIEW coverage AS
+          SELECT o.id, o.week, count(DISTINCT a.id) activities,
+                 count(DISTINCT c.id) checks,
+                 count(DISTINCT CASE WHEN c.status='Agreed' AND
+                   c.evidence='Required minimum' THEN c.id END) minima
+          FROM item o LEFT JOIN link l ON l.src=o.id
+          LEFT JOIN item a ON a.id=l.dst AND l.relation='practice'
+          LEFT JOIN item c ON c.id=l.dst AND l.relation='check'
+          WHERE o.kind IN ('Competency','Outcome') GROUP BY o.id;
+    """)
+    links = []
+
+    def add(key, kind, title, *paragraphs, level="", minutes=0, status="", evidence=""):
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", key) or not all(
+                s.strip() for s in (title, *paragraphs)):
+            raise ValueError(f"Invalid ID or blank content in {key}")
+        db.execute("INSERT INTO item VALUES(?,?,?,?,?,?,?,?,?)",
+                   (key, number, kind, title, "\n".join(paragraphs), level,
+                    minutes, status, evidence))
+
+    def connect(key, relation, refs):
+        links.extend((key, relation, ref) for ref in refs)
+
+    profiles = data["profiles"]
+    for number, (key, week) in enumerate(weeks.items(), 1):
+        t = targets[key]
+        add(key, "Competency", t["name"], t["task"], t["why"],
+            "SWP 2026 · " + t["source"], week["title"], "Session focus · " + week["decision"],
+            profiles.get(key, profiles["routine"]),
+            "Success · " + week["check"], week["limit"], "Gap · " + t["gap"],
+            level=week["level"])
+        connect(key, "requires", week["requires"])
+        if key != pilot["week"]:
+            for i, (minutes, task) in enumerate(week["tasks"], 1):
+                aid = f"{key}-{i}"
+                add(aid, "Activity", task, minutes=minutes)
+                connect(key, "practice", [aid])
+        if 2 <= number <= 9:
+            early = number <= 5
+            period = "2–5" if early else "6–9"
+            prompt = ("Find the running service or identify the checkout and show how you verified it."
+                      if early else "Repeat a request and match a parameter, record or log entry.")
+            add(f"{key}-sample", "Check", f"Practical participation · weeks {period}", prompt,
+                "One demonstration in this period is mandatory. This week is one option. "
+                "Guidance and incorrect answers count for participation.",
+                status="Agreed", evidence="Sample")
+            connect(key, "check", [f"{key}-sample"])
+        if number <= 9:
+            cid = f"{key}-criterion"
+            add(cid, "Check", "Candidate individual check", week["check"],
+                "No separate pass threshold for this performance.",
+                status="Proposed", evidence="Practice")
+            connect(key, "check", [cid])
+        if key == pilot["week"]:
+            for o in pilot["outcomes"]:
+                oid = o["id"]
+                add(oid, "Outcome", o["action"], profiles["routine"], pilot["materials"],
+                    "Success · " + o["criterion"], o["limit"], level=o["level"])
+                connect(oid, "requires", o["requires"] or week["requires"])
+                connect(oid, "develops", [key, *data["extra_competencies"].get(oid, [])])
+            for a in pilot["activities"]:
+                add(a["id"], "Activity", a["task"], "Guidance · " + a["support"],
+                    minutes=a["minutes"])
+                connect(key, "practice", [a["id"]])
+                for oid in a["outcomes"]:
+                    connect(oid, "practice", [a["id"]])
+            for c in pilot["checks"]:
+                status, evidence = data["pilot"][c["id"]]
+                if evidence not in {"Sample", "Result", "Completeness", "Practice", "Quiz"}:
+                    raise ValueError(f"Invalid pilot evidence for {c['id']}")
+                add(c["id"], "Check", c["kind"], c["evidence"], c["limit"],
+                    status=status, evidence=evidence)
+                for oid in c["outcomes"]:
+                    connect(oid, "check", [c["id"]])
+                if "checkpoint" in c:
+                    connect(c["id"], "checkpoint", [c["checkpoint"]])
+    if not data["extra_competencies"].keys() <= {o["id"] for o in pilot["outcomes"]}:
+        raise ValueError("Unknown pilot outcome")
+    for key, refs in data["extra_competencies"].items():
+        if not set(refs) <= targets.keys():
+            raise ValueError(f"Unknown competency for {key}")
+    for c in data["final"]:
+        if c["target"] not in ("workshop", "defense"):
+            raise ValueError("Final criteria must reference the workshop or defense")
+        number = list(weeks).index(c["target"]) + 1
+        add(c["id"], "Check", c["title"], c["criterion"],
+            status="Agreed", evidence=c["evidence"])
+        connect(c["target"], "check", [c["id"]])
+    db.executemany("INSERT INTO link VALUES(?,?,?)", links)
+
+
+RELATIONS = {
+    "practice": ("Practice", "Practises"),
+    "check": ("Evidence", "Checks"),
+    "requires": ("Requires", "Prepares for"),
+    "develops": ("Contributes to", "Pilot outcomes"),
+    "checkpoint": ("At activity", "Eligible check"),
+}
+
+
+def html(db, pilot):
+    def clean(s):
+        return escape(re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', s))
+
+    def anchor(r):
+        return f'<a href="#{r["id"]}">{r["id"]}</a>'
+
+    rows = list(db.execute("""
+        SELECT i.*, c.activities,c.checks,c.minima FROM item i
+        LEFT JOIN coverage c ON i.id=c.id ORDER BY i.week,i.rowid
+    """))
+    cards = []
+    for r in rows:
+        key = r["id"]
+        meta = [f'W{r["week"]}', r["kind"], key, r["level"], r["status"], r["evidence"]]
+        if r["minutes"]:
+            meta.append(f'{r["minutes"]} min')
+        body = "".join(f'<p>{clean(p)}</p>' for p in r["body"].splitlines())
+        if r["activities"] is not None:
+            warning = "Partial minimum" if r["minima"] else "No individual minimum"
+            if not r["activities"] or not r["checks"]:
+                warning += " · Missing practice or check"
+            body += f'<strong>{warning}</strong>'
+        for rel, labels in RELATIONS.items():
+            for (src, dst), label in zip([("src", "dst"), ("dst", "src")], labels):
+                refs = db.execute(f"""SELECT i.id FROM link l JOIN item i ON i.id=l.{dst}
+                    WHERE l.{src}=? AND relation=? ORDER BY i.rowid""", (key, rel))
+                links = " ".join(map(anchor, refs))
+                if links:
+                    body += f'<footer>{label} {links}</footer>'
+        cards.append(f'''<article id="{key}" data-week="{r['week']}" data-kind="{r['kind']}"
+            data-evidence="{r['evidence']}" data-status="{r['status']}">
+            <small>{" · ".join(filter(None,meta))}</small>
+            <h2>{clean(r["title"])}</h2>{body}</article>''')
+    schedule = db.execute("""SELECT week,id,title,
+        (SELECT sum(minutes) FROM item WHERE week=t.week) minutes
+        FROM item t WHERE kind='Competency' ORDER BY week""")
+    nav = "".join(f'<button value="{r["week"]}">W{r["week"]} · {clean(r["title"])}'
+                  f' · {r["minutes"]} min</button>' for r in schedule)
+    options = "".join(f'<option>{x}</option>' for x in sorted({r["evidence"] for r in rows} - {""}))
+    return ((ROOT / "review.html.in").read_text().replace("@schedule@", nav)
+            .replace("@options@", options).replace("@help@", clean(pilot["help"]))
+            .replace("@cards@", "\n".join(cards)))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    pilot = load("week7")
+    db = model(load("scope"), pilot, load("competencies"))
+    output = html(db, pilot)
+    path = ROOT / "competencies.html"
+    coverage = list(db.execute("SELECT * FROM coverage ORDER BY week,id"))
+    db.close()
+    if args.check:
+        if not path.exists() or path.read_text() != output:
+            raise SystemExit("Regenerate design/competencies.html")
+    else:
+        path.write_text(output)
+    for row in coverage:
+        print(f"W{row['week']} {row['id']} · {row['activities']} activities · "
+              f"{row['checks']} checks · gap: " +
+              ("partial minimum" if row["minima"] else "no individual minimum"))
