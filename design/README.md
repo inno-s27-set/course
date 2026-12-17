@@ -4,7 +4,8 @@ Start with the [scope review](curriculum/scope.md) to see what students investig
 Use the [teaching plan](curriculum/weeks.md) to prepare a session.
 Open the [competency catalogue](curriculum/competencies.html) locally in a browser to compare intended skills with the evidence collected.
 
-To continue the design interview, read the [handoff](handoff.md).
+Continue the [competency design interview](design-handoff.md) to prioritize skills and decide what students should do independently.
+The [earlier interview handoff](handoff.md) covers assessment rules and the week 7 pilot.
 
 ## Find materials by purpose
 
