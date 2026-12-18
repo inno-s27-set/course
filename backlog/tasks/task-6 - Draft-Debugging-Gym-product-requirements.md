@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-17T17:58:37Z'
-updated_date: '2026-12-18T07:14:48Z'
+updated_date: '2026-12-18T07:26:26Z'
 labels: []
 dependencies: []
 ordinal: 6000
@@ -257,4 +257,10 @@ Confirmed automatic updates through the final result, a VS Code completion notif
 Batch 15 confirmed automatic lookup after a lost submission response and an explicit student choice to submit again only after confirmed nonacceptance. FR-005 AC-07–09 distinguish unknown outcomes. ADR-004 proposes a request ID. Gym commit 219ee10 includes debugging-gym/handoff.md for the next session. Suggested batch 16 covers pairing cancellation and approval. No interview question is pending. Checked 483 local links including anchors, unique criterion IDs and staged whitespace. Runtime behavior remains untested.
 
 Reviewed 23 active constraints and 20 FRs. Kept 11 course and environment constraints, redirected ten behavior records to existing requirements and two design records to ADR-004/005. Preserved old IDs and updated the handoff and storage assumption. Verified 513 local links and anchors, all 25 constraint IDs, unchanged FR acceptance criteria, unique criterion IDs and git diff --check. Documentation only. No product decisions changed.
+
+Removed ten draft constraint redirects and links from the register and constraint records to individual FRs. Kept the remaining IDs stable, including both architecture redirects. The Gym docs and handoff contain no references to the deleted IDs. Checked local file targets and git diff --check. Requirements are unchanged.
+
+Removed the remaining draft redirects (CON-010 and CON-012) and superseded retention records (CON-022 and CON-023). The register now lists only the 11 active constraints, with stable IDs. Verified table and file agreement, local link targets, no stale constraint references in the Gym docs or handoff, and git diff --check.
+
+Restored an empty Inactive table consistent with the other registers and documented how to retire constraints. All 11 active rows remain. git diff --check passed.
 <!-- SECTION:NOTES:END -->
