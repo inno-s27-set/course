@@ -11,8 +11,16 @@ export default [
     // These docs render on GitHub (GFM), not CommonMark. Without this,
     // tables parse as paragraphs and `no-split-sentence` reports every
     // table row with no possible fix.
+    // `frontmatter: "yaml"` (opt-in, off by default in @eslint/markdown)
+    // parses a leading --- block as a yaml node instead of prose, so the
+    // sentences-per-line rules, which only visit paragraph nodes, leave
+    // frontmatter untouched instead of joining its lines. Files without
+    // frontmatter parse exactly as before.
     files: ["**/*.md"],
     language: "markdown/gfm",
+    languageOptions: {
+      frontmatter: "yaml",
+    },
   },
   {
     ...sentencesPerLine.configs.recommended,
