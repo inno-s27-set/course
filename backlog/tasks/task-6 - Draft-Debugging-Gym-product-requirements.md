@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-17T17:58:37Z'
-updated_date: '2026-12-18T06:20:16Z'
+updated_date: '2026-12-18T07:14:48Z'
 labels: []
 dependencies: []
 ordinal: 6000
@@ -79,6 +79,8 @@ Apply shared per-VM concurrency across server validation and submission checks. 
 Keep publication runs together until success or validation failure. Verify queue and validation criteria, links and IDs.
 
 Record arrival order across ordinary publication and submission requests. Check both orderings and keep retry precedence over publication open.
+
+Review active constraints against all 20 FRs and existing ADRs. Reclassify duplicate records with stable links, narrow mixed constraints, preserve agreed scope and verify references and criteria.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -253,4 +255,6 @@ Confirmed Queued, Checking, Retrying, Passed and Failed alongside the three exis
 Confirmed automatic updates through the final result, a VS Code completion notification linking to the correct attempt while editing another file and automatic status lookup after reconnecting with a known attempt ID. Updated FR-003 AC-40, FR-005 AC-05/06, ADR-004, index and handoff. Verified 474 local links including anchors, unique criterion IDs and git diff --check. Runtime behavior remains untested. Next batch covers lost responses before receipt of the attempt ID.
 
 Batch 15 confirmed automatic lookup after a lost submission response and an explicit student choice to submit again only after confirmed nonacceptance. FR-005 AC-07–09 distinguish unknown outcomes. ADR-004 proposes a request ID. Gym commit 219ee10 includes debugging-gym/handoff.md for the next session. Suggested batch 16 covers pairing cancellation and approval. No interview question is pending. Checked 483 local links including anchors, unique criterion IDs and staged whitespace. Runtime behavior remains untested.
+
+Reviewed 23 active constraints and 20 FRs. Kept 11 course and environment constraints, redirected ten behavior records to existing requirements and two design records to ADR-004/005. Preserved old IDs and updated the handoff and storage assumption. Verified 513 local links and anchors, all 25 constraint IDs, unchanged FR acceptance criteria, unique criterion IDs and git diff --check. Documentation only. No product decisions changed.
 <!-- SECTION:NOTES:END -->
