@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-17T17:58:37Z'
-updated_date: '2026-12-18T07:26:26Z'
+updated_date: '2026-12-19T15:12:44Z'
 labels: []
 dependencies: []
 ordinal: 6000
@@ -263,4 +263,14 @@ Removed ten draft constraint redirects and links from the register and constrain
 Removed the remaining draft redirects (CON-010 and CON-012) and superseded retention records (CON-022 and CON-023). The register now lists only the 11 active constraints, with stable IDs. Verified table and file agreement, local link targets, no stale constraint references in the Gym docs or handoff, and git diff --check.
 
 Restored an empty Inactive table consistent with the other registers and documented how to retire constraints. All 11 active rows remain. git diff --check passed.
+
+Batch 33 confirmed automatic spaced lookups for the same unresolved submission while the assignment is open with authenticated access. FR-030 AC-09 covers both outcomes without automatic uploads. Updated index and handoff. Criterion IDs and whitespace passed. Formatting and full link checks deferred to session end.
+
+Batch 34 confirmed that VS Code warns the student that an unresolved submission may count and allows a separate new submission. FR-030 AC-10 preserves server limits and independent recovery. Updated index and handoff. Criterion IDs, relevant FR anchors and whitespace passed. Formatting and full link checks deferred to session end.
+
+Batch 35 confirmed one combined warning and save prompt (FR-005 AC-03), separately timestamped unresolved submissions and no retry prompt for an older unaccepted submission after newer acceptance (FR-030 AC-11 and AC-12). Updated index and handoff. Criterion IDs, affected AC and behavior links and whitespace passed. Full formatting and offline link check deferred to session end.
+
+Added debugging-gym/docs/glossary.md and linked it from the main and functional requirements indexes and handoff. Explains the assignment, revision and working copy relationship, submission acceptance and retries. Window policy remains open. Glossary links, anchors and whitespace checked. Full formatting and offline link checks reserved for session end.
+
+Gym commit 05ab949 records batches 33–35 and the 17-term glossary. Nix formatting passed, offline Lychee reported 600 successful checks and 12 exclusions, and all 88 handoff links passed. Batch 36 on VS Code windows remains open.
 <!-- SECTION:NOTES:END -->
