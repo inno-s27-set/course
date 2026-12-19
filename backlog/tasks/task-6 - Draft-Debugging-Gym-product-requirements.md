@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-17T17:58:37Z'
-updated_date: '2026-12-19T15:12:44Z'
+updated_date: '2026-12-19T15:42:41Z'
 labels: []
 dependencies: []
 ordinal: 6000
@@ -273,4 +273,32 @@ Batch 35 confirmed one combined warning and save prompt (FR-005 AC-03), separate
 Added debugging-gym/docs/glossary.md and linked it from the main and functional requirements indexes and handoff. Explains the assignment, revision and working copy relationship, submission acceptance and retries. Window policy remains open. Glossary links, anchors and whitespace checked. Full formatting and offline link checks reserved for session end.
 
 Gym commit 05ab949 records batches 33–35 and the 17-term glossary. Nix formatting passed, offline Lychee reported 600 successful checks and 12 exclusions, and all 88 handoff links passed. Batch 36 on VS Code windows remains open.
+
+Batch 36 confirmed one assignment folder per VS Code window, opening a different assignment in a new window and focusing an existing working copy to avoid duplicate sessions. Updated FR-004 AC-17 and AC-18, index and local handoff. Criterion IDs, index and handoff links and whitespace passed. Formatting and full offline link checks deferred to session end.
+
+Batch 37 confirmed a single assignment for Gym commands, an immediate sidebar notice and opening a selected assignment separately while preserving the combined workspace. FR-004 AC-19 and AC-20 clarify that only a dedicated window qualifies for reuse. Updated index and handoff. Criterion IDs, affected links and whitespace passed. Full formatting and offline link checks deferred to session end.
+
+Batch 38 confirmed Save and open or Cancel before switching windows during recovery. Save only the selected assignment’s modified solution and visible test files. Explain save failures and stay in the combined workspace. Updated FR-004 AC-20 through AC-23, index and handoff. Criterion IDs, affected links and whitespace passed. Full formatting and offline link checks deferred to session end.
+
+Batch 39 confirmed pausing before any recovery saves when two windows have conflicting unsaved edits, identifying affected files, offering to focus the separate window and requiring explicit retry. Updated FR-004 AC-24 and AC-25, index and handoff. Criterion IDs, affected links and whitespace passed. Cross-window detection remains unverified. Full formatting and offline link checks deferred to session end.
+
+Batch 40 confirmed Retry setup in place after environment creation or interpreter selection fails (FR-011 AC-09 and AC-10). Gym requires successful setup for local tests (FR-004 AC-26). Submission remains independent (FR-005 AC-10, preserving the moved AC-05 through AC-09). Updated index and handoff. Criterion IDs, affected links and whitespace passed. Full formatting and offline link checks deferred to session end.
+
+Batch 41 confirmed per-file save errors and Retry saves and run tests for all currently modified solution and visible test files, including edits made during recovery. Updated FR-004 AC-27 and AC-28, index and handoff. Criterion IDs, affected links and whitespace passed. Full formatting and offline link checks deferred to session end.
+
+Batch 42 confirmed focusing an active local run, Stop tests and retained partial terminal output marked stopped. Updated FR-004 AC-29 and AC-30, index and handoff. VS Code documents TaskExecution.terminate and process end events. The task approach remains a proposal pending local Linux and Remote-SSH trials. Criterion IDs, affected local links and whitespace passed. Full formatting and offline link checks deferred to session end.
+
+Batch 43 confirmed dedicated terminal reuse per assignment, separators preserving completed and stopped output, and a fresh terminal after closure. Updated FR-004 AC-31 and AC-32, index and handoff. Compatibility with manual reruns in that terminal (AC-07) still needs a prototype. Criterion IDs, affected local links and whitespace passed. Full formatting and offline link checks deferred to session end.
+
+Batch 44 confirmed focusing a terminal busy with a manual command, limiting Stop tests to Gym runs and waiting for an explicit new request. Updated FR-004 AC-33 and AC-34, index and handoff. VS Code terminal command events require shell integration. Detection remains unverified. Criterion IDs, affected local links and whitespace passed. Full formatting and offline link checks deferred to session end.
+
+Batch 45 confirmed pausing on unknown terminal activity, offering a fresh terminal without disturbing the original and showing the command for manual execution if uncertainty persists. Updated FR-004 AC-35 and AC-36, index and handoff. Criterion IDs, affected local links and whitespace passed. Full formatting and offline link checks deferred to session end.
+
+Batch 46 Q1 confirmed C. FR-004 AC-37 requires a supplied .vscode/launch.json and instructions for native Run and Debug so students practice the standard workflow without writing configuration. Updated index and handoff. Test selection and saving before debugging remain open. Criterion IDs, affected local links and whitespace passed. Formatting and full offline link checks deferred to session end.
+
+Batch 46 Q2–3 confirmed debugging one visible test or the full suite using the same setup and automatic saves as Run visible tests (FR-004 AC-38 through AC-40). Added unverified ASM-003 for teacher-supplied code running with student permissions, including discovery, and linked FR-004, FR-006, indexes and handoff. Publication checks cannot establish safety. Server isolation remains required. Affected local links, criterion IDs and whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 47 Q2–3 confirmed publisher and execution host notice before first open and inspection in Restricted Mode (FR-004 AC-41 and AC-42). ASM-003 and context distinguish university instructors from local teacher accounts. Q1 on instructor and student configuration remains open. Affected local links, criterion IDs and whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 47 Q1 confirmed C. Gym supplies default settings and launch configurations, instructors can customize them per revision and students retain their local changes on reopen. Server verification ignores local configuration. See FR-004 AC-43, FR-006 AC-25 and FR-007. Gym commit ebd15c6 records batches 36–47. Nix formatting, offline Lychee (641 successful, 14 excluded), 106 local handoff links, criterion IDs, settings JSON and staged whitespace passed. No runtime implementation to exercise. Resume at batch 48 with no pending questions.
 <!-- SECTION:NOTES:END -->
