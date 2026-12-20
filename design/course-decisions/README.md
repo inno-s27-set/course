@@ -13,6 +13,7 @@ Use a course decision record (CDR) to explain which option we chose, what it cos
 | [CDR-005 — Use an unseen staff-prepared incident](cdr/CDR-005.md) | Current exam direction |
 | [CDR-006 — Release repairs at the start](cdr/CDR-006.md) | Current exam direction |
 | [CDR-007 — Check individual reasoning in a live defense](cdr/CDR-007.md) | Current exam direction, capacity unverified |
+| [CDR-008 — Conduct the investigation during a supervised lab](cdr/CDR-008.md) | Current exam direction, timing unverified |
 
 ## When to write or split a record
 
