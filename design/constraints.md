@@ -44,7 +44,7 @@ Keep the ID when moving or renaming a record and never reuse a retired ID.
 First-year students will work on a customer product in a summer Software Project (SWP) team.
 Their eventual roles differ.
 
-**Design consequence** — Use the [shared competency targets](decisions/C003-competencies.md) across roles.
+**Design consequence** — Use the [shared competency targets](decisions/CDR-003.md) across roles.
 Use [past SWP work](curriculum/swp-evidence.md) as examples without assuming next summer's assignments.
 
 ### CON-002
@@ -72,7 +72,7 @@ Review the earlier permission for agent use in ordinary labs separately.
 
 Students must be able to understand the system they investigate.
 
-**Design consequence** — Pilot [a small polling application](decisions/C002-investigation.md) and measure whether students can trace an action end to end.
+**Design consequence** — Pilot [a small polling application](decisions/CDR-002.md) and measure whether students can trace an action end to end.
 Keep the full Debugging Gym product separate from the minimum teaching scope.
 
 ### CON-005
@@ -135,7 +135,7 @@ SET has no production environment.
 GitHub-hosted runners cannot reliably reach staging VMs inside the university network.
 
 **Design consequence** — Keep builds and tests independent of VM access.
-Students [deploy from source over SSH](decisions/C001-staging.md) and verify which revision reached staging.
+Students [deploy from source over SSH](decisions/CDR-001.md) and verify which revision reached staging.
 
 ### CON-013
 

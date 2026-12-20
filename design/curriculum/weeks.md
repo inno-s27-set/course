@@ -314,6 +314,6 @@ The required counting investigations provide no evidence of join repair.
   Require only techniques already practiced by the submission deadline.
 - For each lab decide whether evidence comes from the local instance, GitHub or staging.
   A VM-only checker cannot observe the local debugger, laptop setup or peer conversation.
-  Use the [supplied deployment command](../decisions/C001-staging.md) in weeks 2–3 and 5–9.
+  Use the [supplied deployment command](../decisions/CDR-001.md) in weeks 2–3 and 5–9.
   Deploy manually in week 4.
   Include startup in setup and redeployment in verification, even when the main investigation runs locally.
