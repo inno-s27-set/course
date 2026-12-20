@@ -1,6 +1,6 @@
 # SET course design
 
-Start with the [assumptions to verify](assumptions.md), the [course constraints](constraints.md), the [target competencies](course-decisions/cdr/CDR-003.md), the [teaching project decision](course-decisions/cdr/CDR-002.md) and the [individual exam design](assessment/exam.md).
+Start with the [assumptions to verify](assumptions.md), the [course constraints](constraints.md), the [target competencies](curriculum/competencies.md), the [teaching project decision](course-decisions/cdr/CDR-002.md) and the [individual exam design](assessment/exam.md).
 The detailed schedule, generated reviews and grading model still describe the earlier Debugging Gym proposal.
 
 ## What belongs in the course repository
@@ -16,7 +16,7 @@ Authorized staff can run `git submodule update --init --checkout private` when n
 
 Use the [scope review](curriculum/scope.md) to see what students investigate in each of the eleven sessions and how much time each activity takes.
 Use the [teaching plan](curriculum/weeks.md) to prepare a session.
-Open the [competency catalogue](curriculum/competencies.html) locally in a browser to compare intended skills with the evidence collected.
+Open the [earlier competency catalogue](curriculum/competencies.html) locally in a browser to compare intended skills with the evidence collected.
 
 Use the [competency interview](design-handoff.md) to review open questions about independent coding in labs.
 The [earlier interview handoff](handoff.md) covers assessment rules and the week 7 pilot.
