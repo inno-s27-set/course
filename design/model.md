@@ -99,7 +99,7 @@ An [activity](glossary.md#activity) schedules part or all of that work.
 Splitting diagnosis and repair across two activities changes the timetable while preserving the exercise.
 A demonstration can stand alone.
 
-This view extends the diagram above. The [Week 3 pilot](exercises/README.md) records these links for one exercise.
+This view extends the diagram above. The [exercise catalogue](exercises/README.md) records these links for persistence and staging.
 
 ```mermaid
 erDiagram
@@ -178,14 +178,14 @@ Missing links in a partially mapped plan leave coverage unknown.
 
 ### One topic across weeks, several topics in one activity
 
-These interpretations illustrate the roles using draft plans. Only Week 3 records them explicitly.
+These interpretations illustrate the roles using draft plans. Weeks 3 and 4 record them explicitly.
 
 - In [Week 3](weeks/WEEK-03/plan.toml), introduce the writable layer and named volume.
   Students practise [inspecting mounts](operations/op/OP-015.md) and compare their prediction with what survives replacement.
   The summary check asks them to explain survival with a changed mount using [PRIN-002](principles/prin/PRIN-002.md).
   The Containers reading gives no evidence of practice with build caching.
 - In [Week 4](weeks/WEEK-04/plan.toml), students investigate a service reachable only from the VM.
-  They practise inspecting the binding and route, another part of Containers, alongside Networking.
+  They inspect the [published port](concepts/concept/CONCEPT-005.md), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
 - In [Week 7](weeks/WEEK-07/plan.toml), the ten-minute `trace` activity links Browser (OP-006), Observability (OP-004) and Backend (OP-007) to W7-02.

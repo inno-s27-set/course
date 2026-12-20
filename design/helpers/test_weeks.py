@@ -111,6 +111,29 @@ class WeekTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "CONCEPT reference"):
             views(weeks, self.root)
 
+    def test_staging_exercise_and_checks(self):
+        weeks = load_weeks(self.root)
+        plan = weeks["staging"]
+        self.assertEqual([
+            (step["id"], step["minutes"], step.get("exercise"), step["outcomes"])
+            for step in plan["activities"]
+        ], [
+            ("verify-build", 35, None, ["W4-01"]),
+            ("probe", 35, "EX-002", ["W4-02"]),
+            ("retest", 30, "EX-002", ["W4-02"]),
+        ])
+        self.assertEqual(load_competencies()["checks"]["staging"], {
+            "build-demo": ["Proposed", "Sample"], "route-demo": ["Proposed", "Sample"]})
+        self.assertEqual({
+            check["id"]: (check["checkpoint"], check["outcomes"], check["guidance"])
+            for check in plan["checks"]
+        }, {
+            "build-demo": ("verify-build", ["W4-01"], "guided"),
+            "route-demo": ("retest", ["W4-02"], "guided"),
+        })
+        page = views(weeks, self.root)[self.root / "WEEK-04/README.md"]
+        self.assertEqual(page.count("(../../exercises/ex/EX-002.md)"), 2)
+
     def test_networking_across_weeks(self):
         page = views(load_weeks(self.root), self.root)[CURRICULUM / "topic-coverage.md"]
         networking = page.split("## [Networking]", 1)[1].split("\n## ", 1)[0]
@@ -121,6 +144,11 @@ class WeekTests(unittest.TestCase):
         self.assertNotIn("[route-demo]", recovery)
         for label in ("[probe]", "[retest]", "[route-demo]", "[W4-02]"):
             self.assertIn(label, staging)
+        containers = page.split("## [Containers]", 1)[1].split("\n## ", 1)[0]
+        for section in (containers, networking):
+            binding = next(line for line in section.splitlines()
+                           if line.startswith("| [CONCEPT-005") and "WEEK-04/" in line)
+            self.assertIn("[route-demo]", binding)
         self.assertEqual(page.count("[Week 4](../weeks/WEEK-04/README.md) · 100 min"), 1)
 
     def test_shared_topics_and_repeated_teaching_after_move(self):

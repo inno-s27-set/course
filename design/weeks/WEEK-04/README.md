@@ -19,7 +19,7 @@ Allow 80 minutes for the [shared routine](../../curriculum/scope.md#student-and-
 - 35 min — Which revision is running on the VM? Connect over SSH, check the checkout, build and verify the running revision
 - 65 min — Why can only the VM reach the service? Compare requests with OpenObserve events through an SSH tunnel and inspect the binding and Caddy route (35 min). Patch, redeploy and repeat both hosts’ checks (30 min)
 
-**Analyze** — Identify the failed hop and show that the declared route and external HTTP response meet the requirement. Report checkout and build identity separately if needed.
+**Analyze** — Identify the failed hop and show that the declared route and external HTTP response meet the requirement. Report checkout and running build separately. Leave identity unresolved if the build identifier is missing.
 
 **Depth limit** — Use the assigned IP and port. Defer DNS administration, TLS provisioning and production operations.
 
@@ -31,7 +31,8 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
 Students have applied a patch and used staging in the persistence investigation.
 Provide the assigned VM IP, intended access rule, host diagram, release identifiers, a Caddy route to a recognizable API response and a patch that adds the assigned IP while preserving loopback.
 Label each supplied command with its host.
-Prepare an OpenObserve view filtered to the API path.
+Prepare an OpenObserve view scoped to this student’s application and a read-only poll path.
+Supply the expected poll ID.
 
 | Outcome | Bloom level | Requires | Student action | Satisfactory evidence | Depth limit |
 | --- | --- | --- | --- | --- | --- |
@@ -43,21 +44,22 @@ Prepare an OpenObserve view filtered to the API path.
 Start with Caddy published only on VM loopback at port 8080.
 Keep the [viewer tunnel](../../topics/networking.md#staging-access-paths) separate from direct application requests.
 Allow 100 minutes for the 2 investigations.
-Use the same method, path and port throughout.
+Send one direct HTTP request at a time.
+Bypass client proxies and use the same method, path and port throughout.
 Record whether each attempt connected before interpreting an HTTP status.
 
 ### Which revision is running on the VM? · 35 minutes
 
 | Minutes | Student action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 35 | **Eligible for a practical check** · verify-build — Connect to the assigned VM over SSH. Check the host and checkout, build and deploy, then compare the running revision with the requested one. | Supply the identity probe. Ask how an older build could still be serving the current checkout. | W4-01 |
+| 35 | **Eligible for a practical check** · verify-build — Connect to the assigned VM over SSH. Check the host and checkout, build and deploy, then compare the running revision with the requested one. | Run the identity probe on the VM so it works before the repair. Missing build metadata blocks verification. A checkout alone cannot identify the running build. | W4-01 |
 
 ### Why can only the VM reach the service? · 65 minutes
 
 | Minutes | Student action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 35 | **Practice** · [EX-002 · Diagnose an unreachable staging endpoint](../../exercises/ex/EX-002.md) · probe — Open OpenObserve through SSH. From the VM, use curl against loopback and match the successful response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Inspect the published address and Caddy route to explain the two failures. | If the control event is missing, check the stream, filters, time window and ingestion delay. Repeat the successful control before interpreting silence. | W4-02 |
-| 30 | **Eligible for a practical check** · [EX-002 · Diagnose an unreachable staging endpoint](../../exercises/ex/EX-002.md) · retest — Apply the patch and redeploy. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Match each expected response to a fresh application event and check the viewer still binds only to loopback. | If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules. The results alone cannot identify a particular firewall or VPN fault. | W4-02 |
+| 35 | **Practice** · [EX-002 · Diagnose an unreachable staging endpoint](../../exercises/ex/EX-002.md) · probe — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Inspect the published address and Caddy route to explain the two failures. | If several events match, pause other traffic and repeat the request in a fresh time window. If the control event is missing, check the stream, filters, time window and ingestion delay. Repeat the successful control before interpreting silence. | W4-02 |
+| 30 | **Eligible for a practical check** · [EX-002 · Diagnose an unreachable staging endpoint](../../exercises/ex/EX-002.md) · retest — Apply the patch and redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback. | If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules. The results alone cannot identify a particular firewall or VPN fault. | W4-02 |
 
 ## Teaching links
 
@@ -75,7 +77,7 @@ Unlisted items have unknown coverage.
 | W4-01 | Required for outcome | [OP-009 · Deploy a revision to staging](../../operations/op/OP-009.md) |
 | W4-02 | Required for outcome | [CONCEPT-004 · Loopback address](../../concepts/concept/CONCEPT-004.md)<br>[CONCEPT-005 · Published port](../../concepts/concept/CONCEPT-005.md)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../principles/prin/PRIN-003.md)<br>[OP-012 · Send an HTTP request](../../operations/op/OP-012.md)<br>[OP-004 · Find a request in the logs](../../operations/op/OP-004.md) |
 | build-demo | Demonstration (guided) | [OP-009 · Deploy a revision to staging](../../operations/op/OP-009.md) |
-| route-demo | Demonstration (guided) | [CONCEPT-005 · Published port](../../concepts/concept/CONCEPT-005.md)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../principles/prin/PRIN-003.md)<br>[OP-012 · Send an HTTP request](../../operations/op/OP-012.md)<br>[OP-004 · Find a request in the logs](../../operations/op/OP-004.md) |
+| route-demo | Demonstration (guided) | [CONCEPT-004 · Loopback address](../../concepts/concept/CONCEPT-004.md)<br>[CONCEPT-005 · Published port](../../concepts/concept/CONCEPT-005.md)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../principles/prin/PRIN-003.md)<br>[OP-012 · Send an HTTP request](../../operations/op/OP-012.md)<br>[OP-004 · Find a request in the logs](../../operations/op/OP-004.md) |
 
 ## Operations and tools
 
@@ -107,4 +109,4 @@ Neither adds points or a passing requirement.
 | Evidence type | Related outcomes | What to check | Limits of the evidence |
 | --- | --- | --- | --- |
 | Proposed demonstration · build-demo | W4-01 | Show the VM identity, checkout and running revision. Explain which observation establishes what is serving requests. | Supply the commands. A matching checkout alone is insufficient. |
-| Proposed demonstration · route-demo | W4-02 | Show the corrected binding, direct laptop response and matching event. If only the laptop failed while the VM still reached its assigned IP, explain why loopback alone would no longer fit and choose the next check. | Provide the host diagram and prepared view. A working tunnel cannot establish direct access. |
+| Proposed demonstration · route-demo | W4-02 | Identify whose loopback the SSH shell uses and explain all three initial results from the original binding. Show both bindings after repair, the poll ID from the direct laptop request and its matching event. If only the laptop failed while the VM still reached its assigned IP, explain why loopback alone would no longer fit and choose the next check. | Provide the host diagram and prepared view. A working tunnel cannot establish direct access. |

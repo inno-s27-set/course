@@ -9,6 +9,7 @@ Independent configuration authoring and unaided edits are outside the assessed s
 - [CONCEPT-001 · Container writable layer](../concepts/concept/CONCEPT-001.md)
 - [CONCEPT-002 · Named volume](../concepts/concept/CONCEPT-002.md)
 - [CONCEPT-003 · Bind mount](../concepts/concept/CONCEPT-003.md)
+- [CONCEPT-005 · Published port](../concepts/concept/CONCEPT-005.md)
 - [PRIN-001 · A container keeps its writable layer across restarts](../principles/prin/PRIN-001.md)
 - [PRIN-002 · A replacement can reuse mounted data](../principles/prin/PRIN-002.md)
 - [OP-015 · Inspect a running container](../operations/op/OP-015.md)

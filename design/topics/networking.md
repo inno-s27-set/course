@@ -29,6 +29,7 @@ Which part of the route did that test cover?
 
 The [loopback address](../concepts/concept/CONCEPT-004.md) belongs to the VM in that shell.
 Caddy forwards the request to the application, where a matching event appears.
+Use a direct HTTP connection with no client proxy. Configure Caddy to route both host addresses to the same upstream.
 Keep the method, API path and port fixed and [compare three requests](../operations/op/OP-012.md).
 
 | Client | Destination on port 8080 | Before the patch | After the patch |
@@ -43,7 +44,8 @@ Caddy’s only publication is `127.0.0.1:8080:80`, so [neither request to the as
 An empty log view alone would leave several explanations open, including a delayed event.
 
 The patch adds a publication on the assigned VM IP while retaining the loopback mapping.
-After redeployment, each request produces a fresh application event.
+After redeployment, each response includes the expected poll ID and each request produces a distinct application event.
+A generic HTTP 200 from Caddy would establish only that the proxy answered.
 The log viewer stays on loopback behind its own SSH tunnel.
 
 What if the VM already gets the expected response at its assigned IP before the patch, but the laptop still times out?

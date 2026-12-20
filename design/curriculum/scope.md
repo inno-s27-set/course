@@ -187,7 +187,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 35 min — Which revision is running on the VM? Connect over SSH, check the checkout, build and verify the running revision
 - 65 min — Why can only the VM reach the service? Compare requests with OpenObserve events through an SSH tunnel and inspect the binding and Caddy route (35 min). Patch, redeploy and repeat both hosts’ checks (30 min)
 
-**Analyze** — Identify the failed hop and show that the declared route and external HTTP response meet the requirement. Report checkout and build identity separately if needed.
+**Analyze** — Identify the failed hop and show that the declared route and external HTTP response meet the requirement. Report checkout and running build separately. Leave identity unresolved if the build identifier is missing.
 
 **Depth limit** — Use the assigned IP and port. Defer DNS administration, TLS provisioning and production operations.
 
