@@ -25,6 +25,8 @@ Run the supplied lookup before and after. Group the returned rows by choice, cou
 SELECT voter_id, choice FROM current_votes WHERE poll_id = 17 ORDER BY voter_id;
 ```
 
+Repeat the lookup with `poll_id = 18` before and after the switch. Verify that Ana still has A there. Keep this control row out of both poll 17 counts.
+
 Ben accounts for the remaining A. Ana contributes only B. Omitting the poll filter would add an unrelated A.
 What if the table retains every change? Use the documented latest accepted version per poll and voter before grouping.
 Without a reliable order, ask for a current-state view. Counting distinct voters within each historical choice would count Ana twice.

@@ -252,7 +252,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 45 min — Which submissions reach the service? Run a supplied join to match submissions to student names. Compare pgAdmin and SQL results with OpenObserve and repository code, verify the filter patch with an integration test and fresh staging log and record a hypothesis
 - 55 min — What does the service count? Compare SQL aggregates with the local debugger, test and deploy the repair, verify both counts before and after a repeat submission, reset the fixture and evaluate the simulated claim using the same test evidence
 
-**Analyze** — Predict and query the second exercise, verify counts of two and one and explain how a missing filter could escape a single-exercise test.
+**Analyze** — Predict how a missing filter could escape the single-exercise test. Verify that the dashboard shows two students for X and one for Y before and after a repeat submission to X.
 
 **Depth limit** — Adapt supplied filters and interpret a supplied join on seeded data. Join authoring and repair are optional. Defer schema design, migration authoring and a separate transaction lab.
 
