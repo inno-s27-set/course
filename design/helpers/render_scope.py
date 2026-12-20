@@ -274,6 +274,10 @@ def topic_coverage(weeks, members):
     return "\n".join(lines)
 
 
+def activity_operations(step):
+    return step.get("operations", [ref for ref in step.get("teaching", {}) if ref.startswith("OP-")])
+
+
 def pilot_mappings(outcomes, activities, tools):
     lines = [
         "## Operations and tools", "",
@@ -284,7 +288,7 @@ def pilot_mappings(outcomes, activities, tools):
     ]
     used = set()
     for step in activities:
-        refs = step.get("operations", [ref for ref in step.get("teaching", {}) if ref.startswith("OP-")])
+        refs = activity_operations(step)
         reason = step.get("no_operation", "").strip()
         if bool(refs) == bool(reason) or len(refs) != len(set(refs)):
             raise ValueError(f"Invalid operation mapping for {step['id']}")

@@ -5,7 +5,7 @@ import re
 
 from week_plans import load_weeks
 from render_competencies import load_competencies
-from render_scope import CURRICULUM, HELPERS, catalogue_title
+from render_scope import CURRICULUM, HELPERS, activity_operations, catalogue_title
 
 OUTPUT = CURRICULUM / "tools.md"
 CATEGORIES = ("Mentioned", "Demonstrated", "Practised", "Quiz", "Individual practical")
@@ -39,7 +39,7 @@ def coverage(pilot, profiles, tools):
     selected = pilot["operation_tools"]
     used = set()
     for activity in pilot["activities"]:
-        operations = activity.get("operations", [])
+        operations = activity_operations(activity)
         if bool(operations) == bool(activity.get("no_operation")):
             raise ValueError(f"Invalid operations for {activity['id']}")
         for op in operations:
@@ -51,6 +51,8 @@ def coverage(pilot, profiles, tools):
                     if selected[op] not in options:
                         raise ValueError(f"Invalid tool for {op}: {selected[op]}")
                 used.add(op)
+            if activity.get("teaching", {}).get(op) == "assume":
+                continue
             record("Practised", [selected[op]] if op in selected else None, activity["id"])
     if selected.keys() - used:
         raise ValueError(f"Unused operation mappings: {selected.keys() - used}")

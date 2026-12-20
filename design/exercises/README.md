@@ -7,6 +7,7 @@ These exercises await a runnable build and a rehearsal on the student setup.
 - [EX-002 · Diagnose an unreachable staging endpoint](ex/EX-002.md)
 - [EX-003 · Correlate a changed vote with a handler event](ex/EX-003.md)
 - [EX-004 · Compare a passing run with a running build](ex/EX-004.md)
+- [EX-005 · Locate a wrong choice in the voting rule](ex/EX-005.md)
 
 ## Adding records
 

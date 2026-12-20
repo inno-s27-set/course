@@ -78,6 +78,14 @@ class WeekTests(unittest.TestCase):
         weeks = load_weeks(self.root)
         weeks["setup"]["notes"] = "../topics/containers"
         pages = views(weeks, self.root)
+        self.assertIn("| debug | Guided practice |", pages[self.root / "WEEK-07/README.md"])
+        # Isolate the legacy format even as the live plan gains explicit roles.
+        for step in weeks["count"]["activities"]:
+            if "teaching" in step:
+                step["operations"] = list(step.pop("teaching"))
+        for entry in weeks["count"]["outcomes"] + weeks["count"]["checks"]:
+            entry.pop("items", None)
+        pages = views(weeks, self.root)
         for ident in ("WEEK-01", "WEEK-07"):
             self.assertNotIn("## Teaching links", pages[self.root / ident / "README.md"])
         self.assertIn("OP-006", pages[self.root / "WEEK-07/README.md"])

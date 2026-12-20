@@ -60,6 +60,7 @@ limit = "Use IDs to establish identity. No join writing or repair is required."
 
 [[outcomes]]
 id = "W7-02"
+items = ["OP-007", "OP-004", "OP-008"]
 targets = ["CMP-002", "CMP-015", "CMP-003"]
 rationale = "Tracing Y from the request to the repository explains the first discrepancy. A search hint can supply the route to the code, and a passing test alone cannot show how the student found the cause."
 level = "Analyze"
@@ -70,6 +71,7 @@ limit = "A supported hypothesis about the remaining count of three is enough her
 
 [[outcomes]]
 id = "W7-03"
+items = ["OP-003"]
 targets = ["CMP-019", "CMP-008", "CMP-003"]
 rationale = "Comparing both aggregates with the calculation explains why the service still returns three. The supplied path guides the investigation. The report alone cannot show that the student inspected the value."
 level = "Analyze"
@@ -80,6 +82,7 @@ limit = "Trace the supplied service path. No ORM internals are required."
 
 [[outcomes]]
 id = "W7-04"
+items = ["OP-009", "OP-006", "OP-005"]
 targets = ["CMP-009", "CMP-012", "CMP-019"]
 rationale = "Matching the deployment to the tested revision and finding a fourth row with unchanged counts would verify the repair. API results alone establish neither the running revision nor the new row."
 level = "Apply"
@@ -118,7 +121,7 @@ support = "Keep the submission and student IDs visible alongside names."
 
 [[activities]]
 id = "trace"
-operations = ["OP-006", "OP-004", "OP-007"]
+teaching = { OP-006 = "guided", OP-004 = "guided", OP-007 = "guided" }
 investigation = 1
 minutes = 10
 outcomes = ["W7-02"]
@@ -127,7 +130,7 @@ support = "Reuse the week 5 search and provide the log message as a source navig
 
 [[activities]]
 id = "filter"
-operations = ["OP-010", "OP-008", "OP-009", "OP-006", "OP-004"]
+teaching = { OP-010 = "assume", OP-008 = "guided", OP-009 = "assume", OP-006 = "guided", OP-004 = "guided" }
 investigation = 1
 minutes = 12
 outcomes = ["W7-02"]
@@ -154,7 +157,7 @@ support = "Reuse the filter and change only the aggregation."
 
 [[activities]]
 id = "debug"
-operations = ["OP-003"]
+teaching = { OP-003 = "guided" }
 investigation = 2
 minutes = 12
 outcomes = ["W7-03"]
@@ -163,7 +166,7 @@ support = "Verify the same seed data and first patch locally. Check which host t
 
 [[activities]]
 id = "deploy"
-operations = ["OP-010", "OP-008", "OP-009", "OP-006"]
+teaching = { OP-010 = "assume", OP-008 = "guided", OP-009 = "guided", OP-006 = "guided" }
 investigation = 2
 minutes = 15
 outcomes = ["W7-04", "W7-05"]
@@ -190,6 +193,8 @@ support = "Time the checker response and any retry. Reuse the earlier test resul
 
 [[checks]]
 id = "filter-demo"
+items = ["OP-004"]
+guidance = "guided"
 tested_tools = ["TOOL-004"]
 checkpoint = "predict"
 kind = "Sampled demonstration"
@@ -199,6 +204,8 @@ limit = "A hypothesis about the service still needs confirmation."
 
 [[checks]]
 id = "debug-demo"
+items = ["OP-003"]
+guidance = "guided"
 tested_tools = []
 kind = "Optional observation"
 outcomes = ["W7-03"]

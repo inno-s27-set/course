@@ -72,6 +72,26 @@ Serve scheduled and overdue requests before early requests.
 | 12 | **Eligible for a practical check** · repeat — Submit again as an existing student and verify four rows for X with counts still at two and one. Show the evidence before resetting the fixture if the TA is present. | Keep the teacher and student sessions separate. Students can [update a queued request](../../assessment/assessment.md#requesting-a-practical-check) without losing their place. After reset, ask for a repeat or choose another eligible checkpoint. | W7-04 |
 | 8 | **Practice** · review — Explain the test claim using the saved results and submit the lab for checking. | Time the checker response and any retry. Reuse the earlier test results. | W7-05 |
 
+## Teaching links
+
+Demonstrations show what a prompt asks for.
+Actual performance and help received can vary.
+Unlisted items have unknown coverage.
+
+| Source | Role | Item |
+| --- | --- | --- |
+| trace | Guided practice | [OP-006 · Check a page after a browser action](../../operations/op/OP-006.md)<br>[OP-004 · Find a request in the logs](../../operations/op/OP-004.md)<br>[OP-007 · Find a call in source code](../../operations/op/OP-007.md) |
+| filter | Assumed prerequisite | [OP-010 · Apply a supplied patch](../../operations/op/OP-010.md)<br>[OP-009 · Deploy a revision to staging](../../operations/op/OP-009.md) |
+| filter | Guided practice | [OP-008 · Run a supplied test](../../operations/op/OP-008.md)<br>[OP-006 · Check a page after a browser action](../../operations/op/OP-006.md)<br>[OP-004 · Find a request in the logs](../../operations/op/OP-004.md) |
+| debug | Guided practice | [OP-003 · Pause at a breakpoint and inspect a value](../../operations/op/OP-003.md) |
+| deploy | Assumed prerequisite | [OP-010 · Apply a supplied patch](../../operations/op/OP-010.md) |
+| deploy | Guided practice | [OP-008 · Run a supplied test](../../operations/op/OP-008.md)<br>[OP-009 · Deploy a revision to staging](../../operations/op/OP-009.md)<br>[OP-006 · Check a page after a browser action](../../operations/op/OP-006.md) |
+| W7-02 | Required for outcome | [OP-007 · Find a call in source code](../../operations/op/OP-007.md)<br>[OP-004 · Find a request in the logs](../../operations/op/OP-004.md)<br>[OP-008 · Run a supplied test](../../operations/op/OP-008.md) |
+| W7-03 | Required for outcome | [OP-003 · Pause at a breakpoint and inspect a value](../../operations/op/OP-003.md) |
+| W7-04 | Required for outcome | [OP-009 · Deploy a revision to staging](../../operations/op/OP-009.md)<br>[OP-006 · Check a page after a browser action](../../operations/op/OP-006.md)<br>[OP-005 · Browse stored rows](../../operations/op/OP-005.md) |
+| filter-demo | Demonstration (guided) | [OP-004 · Find a request in the logs](../../operations/op/OP-004.md) |
+| debug-demo | Demonstration (guided) | [OP-003 · Pause at a breakpoint and inspect a value](../../operations/op/OP-003.md) |
+
 ## Operations and tools
 
 Each row follows one activity in the instructor guide.
@@ -113,8 +133,8 @@ Only the [API cases and report completeness](../../assessment/assessment.md#week
 
 | Evidence type | Related outcomes | What to check | Limits of the evidence |
 | --- | --- | --- | --- |
-| Sampled demonstration | W7-01, W7-02 | At the [first checkpoint](../../assessment/assessment.md#verify-the-first-repair), ask for the matching IDs, fresh event and explanation of the remaining discrepancy. | A hypothesis about the service still needs confirmation. |
-| Optional observation | W7-03 | When possible, watch the student compare both SQL counts with the calculation in the debugger. | The earlier report alone cannot establish debugger use. |
+| Sampled demonstration · filter-demo | W7-01, W7-02 | At the [first checkpoint](../../assessment/assessment.md#verify-the-first-repair), ask for the matching IDs, fresh event and explanation of the remaining discrepancy. | A hypothesis about the service still needs confirmation. |
+| Optional observation · debug-demo | W7-03 | When possible, watch the student compare both SQL counts with the calculation in the debugger. | The earlier report alone cannot establish debugger use. |
 | Sampled demonstration | W7-04 | At the [second checkpoint](../../assessment/assessment.md#verify-the-second-repair), ask for the extra stored attempt and unchanged counts before reset. | The dashboard alone cannot show that the attempt was stored. |
 | Practice | W7-05 | Review the explanation of the simulated claim against both test inputs. | Report completeness cannot establish sound judgment. |
 | Graded API result | W7-02 | Exercise filtering earns 40 points. | The result cannot establish how the student found the fault. |

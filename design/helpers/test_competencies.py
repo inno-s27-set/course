@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from render_scope import HELPERS, render_pilot
+from render_scope import HELPERS, activity_operations, render_pilot
 from week_plans import load_weeks
 from render_competencies import html, load_competencies, model
 
@@ -20,9 +20,10 @@ class ReviewTests(unittest.TestCase):
 
     def test_pilot_mappings(self):
         guide = render_pilot(self.weeks, self.pilot)
+        guide = guide.split("## Operations and tools", 1)[1]
         for step in self.pilot["activities"]:
             row = next(line for line in guide.splitlines() if line.startswith(f"| {step['id']} |"))
-            for ref in step.get("operations", []):
+            for ref in activity_operations(step):
                 self.assertIn(f"operations/op/{ref}.md", row)
             if "no_operation" in step:
                 self.assertIn(step["no_operation"], row)

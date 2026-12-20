@@ -16,6 +16,7 @@ Give it a separate record if it can be checked independently or supplied by anot
 - [CAP-011 · Distinguish concurrent requests by identifier](cap/CAP-011.md)
 - [CAP-012 · Identify the running build independently of the checkout](cap/CAP-012.md)
 - [CAP-013 · Inspect revision-specific check results](cap/CAP-013.md)
+- [CAP-014 · Inspect a decision across a call boundary](cap/CAP-014.md)
 
 ## Adding a capability
 

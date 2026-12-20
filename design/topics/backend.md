@@ -1,5 +1,34 @@
 # Debugging the backend
 
+## Members
+
+- [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md)
+- [OP-007 · Find a call in source code](../operations/op/OP-007.md)
+- [OP-010 · Apply a supplied patch](../operations/op/OP-010.md)
+
+## Worked example
+
+For [EX-005](../exercises/ex/EX-005.md), start with Ana and Ben on A in open poll 17.
+Ana selects B. Before stepping into the voting rule, predict its inputs and return value.
+In this proposed implementation the rule takes the current choice and returns the replacement.
+
+| Stop | Expected observation |
+| --- | --- |
+| Handler after decoding | Poll 17, authenticated Ana, requested B |
+| Rule entry | Same poll and voter, current A, requested B, handler in the call stack |
+| Rule exit | Return B for Ana. Ben’s A is untouched. |
+
+Suppose the rule returns A. If all inputs match and the branch keeps the old choice whenever a vote exists, the branch violates the latest-choice rule.
+If the handler sees B but passes A, inspect the caller’s argument instead.
+What if the handler already sees A? Compare the captured request with the decoded value before changing the rule.
+A return value alone leaves the committed write unresolved.
+
+[Week 6](../weeks/WEEK-06/README.md) checks a second submission at a breakpoint.
+[Week 7](../weeks/WEEK-07/README.md#teaching-links) guides the source search and debugger comparison.
+Applying supplied patches is assumed there, as in the Week 3 repair and Week 4 retest. Neither a passing test nor an applied patch shows that a student inspected a runtime value.
+
+## Earlier teaching material
+
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), follow the request that changes Ana’s vote from A to B.
 Pause in the handler and check which poll, voter and choice reach the voting rule.
 
