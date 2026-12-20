@@ -11,9 +11,13 @@
 The [pilot requirement](https://github.com/inno-s27-set/lecture-polls/blob/f9eedfdcff5dd70ed924a7c375bc11b76ab4686d/docs/quality-requirements/QR-001.md) concerns analysability. The numbers below are illustrative and need rehearsal.
 
 Use a named build on an isolated course VM and a separate client on the university network.
-Seed a closed poll with five votes for each of A and B. Ten signed-in students each request its results once per second for 100 seconds after a ten-second warm-up.
+Seed a closed poll with five votes for each of A and B.
+Rotate through ten signed-in student sessions, dispatching one results request every 100 ms regardless of previous completions.
+Warm up for ten seconds at this rate, then measure for 100 seconds. Each session starts one request per second.
 Exclude warm-up traffic. Disable retries and caching. Use a one-second timeout and count every measured start, including attempts still pending when scheduling stops.
-Wait for final outcomes. If the client missed starts or lost records, the workload remains unverified.
+Wait for final outcomes. Compare actual dispatch times and session IDs with the schedule.
+Ten simultaneous starts each second give the same total but test a different workload.
+If the client missed starts or lost records, the workload remains unverified.
 
 Predict the minimum passing count. At least 99% of the 1,000 attempts must return HTTP 200 with the correct poll and tally within 500 ms inclusive.
 Measure from client dispatch through receipt of the complete body. This includes the network and excludes browser rendering.
