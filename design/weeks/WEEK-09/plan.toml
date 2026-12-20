@@ -5,7 +5,7 @@ notes = "../topics/observability"
 swp = "Customer trial support"
 requires = ["staging", "handler", "quality"]
 level = "Evaluate"
-check = "Show matching events for a fresh request, justify the failure count after deduplication and restrict the performance claim to the tested workload."
+check = "Show matching events for a fresh request, explain the deduplicated failure count and justify the performance verdict using the tested workload, timing boundary and all attempts, including failures."
 limit = "Use staff instrumentation and seeded activity. Defer alert configuration, tracing setup and load generation."
 
 [lecture]
@@ -18,5 +18,5 @@ routine = true
 tasks = [
   [35, "Trigger two attempts and match response IDs to OpenObserve events"],
   [40, "Align dashboard filters and compare failed requests with error records"],
-  [25, "Judge a supplied load report against the stated workload and threshold"],
+  [25, "Judge a supplied load report against the stated workload and threshold. Check the timing boundary and account for failed attempts"],
 ]

@@ -1,5 +1,40 @@
 # Checking quality claims
 
+## Members
+
+- [CONCEPT-008 · Measurement boundary](../concepts/concept/CONCEPT-008.md)
+- [OP-008 · Run a supplied test](../operations/op/OP-008.md)
+
+## Worked example
+
+[EX-011](../exercises/ex/EX-011.md) proposes a performance target for Lecture Polls.
+The [pilot requirement](https://github.com/inno-s27-set/lecture-polls/blob/f9eedfdcff5dd70ed924a7c375bc11b76ab4686d/docs/quality-requirements/QR-001.md) concerns analysability. The numbers below are illustrative and need rehearsal.
+
+Use a named build on an isolated course VM and a separate client on the university network.
+Seed a closed poll with five votes for each of A and B. Ten signed-in students each request its results once per second for 100 seconds after a ten-second warm-up.
+Exclude warm-up traffic. Disable retries and caching. Use a one-second timeout and count every measured start, including attempts still pending when scheduling stops.
+Wait for final outcomes. If the client missed starts or lost records, the workload remains unverified.
+
+Predict the minimum passing count. At least 99% of the 1,000 attempts must return HTTP 200 with the correct poll and tally within 500 ms inclusive.
+Measure from client dispatch through receipt of the complete body. This includes the network and excludes browser rendering.
+Count each attempt once. A timeout, error, wrong body or late completion earns no success.
+
+| Illustrative outcome | Attempts |
+| --- | ---: |
+| Correct and timely | 989 |
+| Correct but late | 6 |
+| HTTP errors | 2 |
+| Timely 200 with wrong counts | 1 |
+| Timeout | 2 |
+
+The run misses the required 990 by one. Dropping timeouts would give 989/998, a misleading pass.
+What if the same report timed only the handler? Even 1,000 fast handler calls would leave client latency unresolved.
+
+[Week 9](../weeks/WEEK-09/README.md) provides a report for interpretation. Running the poll test remains a proposal.
+The [Week 7 test runs](../weeks/WEEK-07/README.md#teaching-links) practise test execution on functional cases only.
+
+## Earlier teaching material
+
 Students interpret supplied requirements, run supplied tests and judge the evidence.
 Course staff provide the requirements, tests, data and expected test conditions.
 Writing quality requirements and implementing tests are outside the assessed scope of SET.

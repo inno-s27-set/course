@@ -22,6 +22,7 @@ Give it a separate record if it can be checked independently or supplied by anot
 - [CAP-017 · Compare owner and non-owner actions on an open resource](cap/CAP-017.md)
 - [CAP-018 · Replay the same actions with different assertions](cap/CAP-018.md)
 - [CAP-019 · Trace one result across component boundaries](cap/CAP-019.md)
+- [CAP-020 · Account for every scheduled request in a timed run](cap/CAP-020.md)
 
 ## Adding a capability
 

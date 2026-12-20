@@ -13,6 +13,7 @@ These exercises await a runnable build and a rehearsal on the student setup.
 - [EX-008 · Verify who can close a poll](ex/EX-008.md)
 - [EX-009 · Compare two checks for an ignored change](ex/EX-009.md)
 - [EX-010 · Locate the first wrong result on a request path](ex/EX-010.md)
+- [EX-011 · Judge a results latency claim](ex/EX-011.md)
 
 ## Adding records
 

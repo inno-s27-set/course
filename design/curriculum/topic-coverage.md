@@ -126,6 +126,17 @@ Weeks omitted below have unknown coverage for every item.
 | [OP-004 · Find a request in the logs](../operations/op/OP-004.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | [probe](../weeks/WEEK-04/README.md#instructor-guide) (guided)<br>[retest](../weeks/WEEK-04/README.md#instructor-guide) (guided) | [route-demo](../weeks/WEEK-04/README.md#assessment-coverage) (guided) | [W4-02](../weeks/WEEK-04/README.md#curriculum-inventory) | Unknown |
 | [OP-004 · Find a request in the logs](../operations/op/OP-004.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [trace](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[filter](../weeks/WEEK-07/README.md#instructor-guide) (guided) | [filter-demo](../weeks/WEEK-07/README.md#assessment-coverage) (guided) | [W7-02](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |
 
+## [Quality](../topics/quality.md#members)
+
+| Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
+| --- | --- | --- | --- | --- | --- | --- |
+| [CONCEPT-008 · Measurement boundary](../concepts/concept/CONCEPT-008.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-008 · Measurement boundary](../concepts/concept/CONCEPT-008.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-008 · Measurement boundary](../concepts/concept/CONCEPT-008.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [filter](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[deploy](../weeks/WEEK-07/README.md#instructor-guide) (guided) | Unknown | [W7-02](../weeks/WEEK-07/README.md#curriculum-inventory)<br>[W7-05](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |
+
 ## [Security](../topics/security.md#members)
 
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |

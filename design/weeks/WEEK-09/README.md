@@ -18,8 +18,8 @@ Allow 80 minutes for the [shared routine](../../curriculum/scope.md#student-and-
 
 - 35 min — Trigger two attempts and match response IDs to OpenObserve events
 - 40 min — Align dashboard filters and compare failed requests with error records
-- 25 min — Judge a supplied load report against the stated workload and threshold
+- 25 min — Judge a supplied load report against the stated workload and threshold. Check the timing boundary and account for failed attempts
 
-**Evaluate** — Show matching events for a fresh request, justify the failure count after deduplication and restrict the performance claim to the tested workload.
+**Evaluate** — Show matching events for a fresh request, explain the deduplicated failure count and justify the performance verdict using the tested workload, timing boundary and all attempts, including failures.
 
 **Depth limit** — Use staff instrumentation and seeded activity. Defer alert configuration, tracing setup and load generation.
