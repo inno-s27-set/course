@@ -11,6 +11,7 @@ We can give that student credit in feedback for tracing a write and assign more 
 Both abilities contribute to tracing system behavior.
 They also help diagnose faults.
 
+Apply the [proposed competency inclusion rules](../competencies/README.md#when-to-add-a-competency).
 Keep a narrower ability visible when a student can demonstrate it on a changed case and a different result would change the next practice assignment.
 Use these two questions to check the distinction.
 
@@ -56,7 +57,7 @@ Letters connect actions to the shared exercises below.
 | B · Prepare a change · [CMP-010](../competencies/cmp/CMP-010.md) | W3, check a contribution before review | Prepared branch, patch and Git reference | Which changes belong in the proposed fix? | Show the staged diff containing the tally fix and explain why a local settings edit was excluded. |
 | B · Verify a release · [CMP-009](../competencies/cmp/CMP-009.md) | W4 and W6–7, check the customer version | Deployment steps, CI run and running revision identifier | Does the reviewed change actually serve this URL? | Compare reviewed, tested and running revisions. Repeat the switch on staging and report any mismatch. |
 | C · Trace a request · [CMP-002](../competencies/cmp/CMP-002.md) | W5, use a diagram during maintenance | Component map, browser tools and example event filter | Which request and handler correspond to this action? | Match poll, choice and request ID across the browser and server event. Identify the handler and explain what remains unknown about storage. |
-| D · SQL skill · [CMP-012](../competencies/cmp/CMP-012.md) | W5, check a storage assumption | Schema and [working lookup](../delivery/independent-work.md#sql-query) | Which row would reveal a lost update? | Adapt the poll and voter filters. Show Ana’s choice before and after the switch and explain why Ben’s row alone cannot settle it. |
+| D · Inspect stored state · [CMP-012](../competencies/cmp/CMP-012.md) | W5, check a storage assumption | Schema and [working lookup](../delivery/independent-work.md#sql-query) | Which row would reveal a lost update? | Adapt the poll and voter filters. Show Ana’s choice before and after the switch and explain why Ben’s row alone cannot settle it. |
 | D · Diagnose a fault · [CMP-003](../competencies/cmp/CMP-003.md) | W6–7, locate a customer-reported error | Seeded poll, source and inspection tools | What observation distinguishes a lost write from a tally error? | Predict the stored choice under each cause. If B persisted, compare the tally input and output and identify the update that credits A. |
 | E · Localize an outage · [CMP-013](../competencies/cmp/CMP-013.md) | W6–7, investigate an unreachable demo | Host diagram, port mapping and probe examples | Which two locations should see the same service? | Compare a VM request with a laptop request to the published endpoint. Bound the failure to the path still unverified and name the next check. |
 | F · Check access · [CMP-014](../competencies/cmp/CMP-014.md) | W4, verify a release against an access rule | Owner and second teacher sessions, close request and reset | What control and state check distinguish a valid denial from a broken close action? | Show that voting remains open after the other teacher is denied and closes for the owner. |
@@ -77,7 +78,7 @@ Each row selects a practical boundary from the linked guide, including cuts from
 | [Backend](../topics/backend.md) | A and D, follow a value to the faulty update | Step from handler into service | Explain why pausing delays requests | Attach to a running container |
 | [Browser](../topics/browser.md) | C, match an action to HTTP traffic | Compare a refresh with the response and inspect a console error | Distinguish DOM content from styling | Trace framework state |
 | [Containers](../topics/containers.md) | E, select the published endpoint | Inspect Compose health and verify seeded votes after replacing the app service | Distinguish a volume from a writable layer | Write Dockerfiles or tune builds |
-| [Database](../topics/database.md) | D, select and interpret a row | Run a supplied join and match keys | Predict rollback in a worked example | Author joins or migrations |
+| [Database](../topics/database.md) | D, select and interpret a row | Run a supplied SQL script or join and match keys | Predict rollback in a worked example | Author joins or migrations |
 | [Integration](../topics/integration.md) | B, compare revisions and behavior | Find a failed CI step, pull and deploy on the VM | Explain workflow triggers and secret handling | Configure runners and branch protection |
 | [Networking](../topics/networking.md) | E, compare host and client probes | Connect over SSH and follow a port mapping | Explain localhost, VPN reachability and TLS limits | Provision DNS or certificates |
 | [Observability](../topics/observability.md) | C, retrieve the matching event | Filter OpenObserve and read a dashboard | Explain why a request log cannot establish persistence | Instrument the service or configure alerts |

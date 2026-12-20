@@ -3,7 +3,28 @@
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), compare the stored choices for the same poll before and after Ana switches from A to B.
 Explain which record determines Ana’s contribution and why Ben’s vote still counts for A.
 
-> The examples below come from the earlier submission-based labs.
+## What does running a SQL script demonstrate?
+
+Apply the [competency inclusion rules](../competencies/README.md#when-to-add-a-competency) to the decision left to the student.
+
+- **Follow instructions.**
+  Run a supplied script against the specified database and show its output.
+  Record execution as practice, even if the student needed no help.
+- **Inspect stored state ([CMP-012](../competencies/cmp/CMP-012.md)).**
+  Supply a read-only lookup for another voter.
+  Ask whether Ana’s switch persisted.
+  The student chooses the poll and voter, adapts the filters and shows A before the switch and B afterward.
+  A successful query for Ben leaves the question open.
+- **Diagnose a discrepancy ([CMP-003](../competencies/cmp/CMP-003.md)).**
+  If the display still credits Ana with A, the stored B weighs against a lost write.
+  Ask the student to distinguish a stale read from a tally error by following the value into and out of the tally function.
+  The row alone cannot identify the fault.
+
+The [exam pilot](../assessment/assessment.md#individual-evidence-in-the-exam-pilot) permits other evidence sources.
+To assess CMP-012 for everyone, each variant would need a storage question and a marker would need to check each student’s selection, observations and interpretation.
+The current pilot reserves no time for that additional requirement.
+
+## Earlier submission examples
 
 The in-depth database course comes in the spring of year two.
 Assume no prior SQL experience.

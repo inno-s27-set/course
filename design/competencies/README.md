@@ -12,6 +12,30 @@ Each student chooses what to inspect, predicts what they expect to observe and d
 The [individual exam](../assessment/exam.md) supplies the patches.
 In labs, students [adapt supplied checks](../delivery/independent-work.md#what-students-change) and explain why the evidence matters.
 
+## When to add a competency
+
+Use these proposed rules when reviewing a [topic outcome](../curriculum/topic-outcomes.md#boundaries-by-topic).
+Give an outcome its own CMP when all four answers are yes.
+
+1. **Use.**
+   Can we name a recurring task in Software Project where a first-year student needs the result?
+2. **Independence.**
+   Given the stated references and a changed case, must the student choose a target, operation or conclusion and explain why?
+3. **Distinct evidence.**
+   Can we describe a plausible mistake that another CMP would miss and give different practice in response?
+4. **Practice.**
+   Can we name a guided example and a changed case for repeated practice within the [course budget](../constraints.md#con-006)?
+   Flag untested timings and say what would give way if the exercise overruns.
+
+Keep prescribed steps in the exercise instructions.
+If only the tool changes, add an example to the existing record.
+Use the topic review for guided work, background knowledge and deferred outcomes.
+Decide separately whether every student will be assessed.
+
+For example, two checkouts can both pass the smoke test.
+Choosing the requested revision and spotting a mismatch warrants CMP-007 even when the student can already reproduce a failure.
+Running the supplied command in a directory chosen by the TA practises one step of that competency.
+
 ## Competency records
 
 Use the records below to review expected performance and the evidence that would demonstrate it.
@@ -19,22 +43,27 @@ The dependencies describe which skills an investigation draws on.
 [CDR-003](../course-decisions/cdr/CDR-003.md) explains the exam’s emphasis on diagnosis and repair evaluation.
 The [Software Project examples](../curriculum/swp-evidence.md) come from 2026 and illustrate where students might use these skills.
 
-| CMP                       | Title                                           | Status   |
-| ------------------------- | ----------------------------------------------- | -------- |
-| [CMP-001](cmp/CMP-001.md) | Reproduce a discrepancy                         | current  |
-| [CMP-002](cmp/CMP-002.md) | Trace system behavior                           | current  |
-| [CMP-003](cmp/CMP-003.md) | Diagnose the cause of a discrepancy             | current  |
-| [CMP-004](cmp/CMP-004.md) | Evaluate competing repairs                      | current  |
-| [CMP-005](cmp/CMP-005.md) | Judge compliance with supplied quality criteria | proposed |
-| [CMP-006](cmp/CMP-006.md) | Judge whether a check can detect a violation    | proposed |
-| [CMP-007](cmp/CMP-007.md) | Run a known revision                            | proposed |
-| [CMP-008](cmp/CMP-008.md) | Explain how code transforms an input            | proposed |
-| [CMP-009](cmp/CMP-009.md) | Verify a deployed revision                      | proposed |
-| [CMP-010](cmp/CMP-010.md) | Prepare a focused change for review             | proposed |
-| [CMP-011](cmp/CMP-011.md) | Communicate evidence for a decision             | proposed |
-| [CMP-012](cmp/CMP-012.md) | Inspect stored state for a specific case        | proposed |
-| [CMP-013](cmp/CMP-013.md) | Localize a service reachability failure         | proposed |
-| [CMP-014](cmp/CMP-014.md) | Verify an access rule                           | proposed |
+**Required** identifies evidence the exam pilot asks of every student on the assigned incident.
+**Partial** identifies a related requirement that leaves part of the target open.
+**Not required** means a student can complete the exam without demonstrating the listed action.
+Status describes adoption of the learning target.
+
+| CMP                       | Title                                           | Status   | Exam pilot                                                          |
+| ------------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------- |
+| [CMP-001](cmp/CMP-001.md) | Reproduce a discrepancy                         | current  | Required · Failure and working comparison                           |
+| [CMP-002](cmp/CMP-002.md) | Trace system behavior                           | current  | Required · Matched observations across one boundary                 |
+| [CMP-003](cmp/CMP-003.md) | Diagnose the cause of a discrepancy             | current  | Required · Competing predictions and causal explanation             |
+| [CMP-004](cmp/CMP-004.md) | Evaluate competing repairs                      | current  | Required · Verified repair and live predictions for both candidates |
+| [CMP-005](cmp/CMP-005.md) | Judge compliance with supplied quality criteria | proposed | Required · Verdicts against supplied criteria                       |
+| [CMP-006](cmp/CMP-006.md) | Judge whether a check can detect a violation    | proposed | Required · Missed violation and adapted check on both outcomes      |
+| [CMP-007](cmp/CMP-007.md) | Run a known revision                            | proposed | Not required · Choosing the right checkout                          |
+| [CMP-008](cmp/CMP-008.md) | Explain how code transforms an input            | proposed | Not required · Predicting a value through code                      |
+| [CMP-009](cmp/CMP-009.md) | Verify a deployed revision                      | proposed | Not required · Matching reviewed, tested and deployed revisions     |
+| [CMP-010](cmp/CMP-010.md) | Prepare a focused change for review             | proposed | Not required · Selecting edits for staging                          |
+| [CMP-011](cmp/CMP-011.md) | Communicate evidence for a decision             | proposed | Partial · Explanation required, teammate replay untested            |
+| [CMP-012](cmp/CMP-012.md) | Inspect stored state for a specific case        | proposed | Not required · Selecting and interpreting a stored row              |
+| [CMP-013](cmp/CMP-013.md) | Localize a service reachability failure         | proposed | Not required · Comparing probes from two locations                  |
+| [CMP-014](cmp/CMP-014.md) | Verify an access rule                           | proposed | Not required · Checking denial and legitimate access                |
 
 ## How the targets fit together
 
@@ -63,6 +92,11 @@ Use the [exam pilot](../assessment/grading.md#pilot-before-setting-policy) to ch
 
 ## What the exam can establish
 
+Count an action as assessed for everyone only if every variant requires it, each student supplies attributable evidence and a marker checks it against explicit criteria within the available time.
+Try to construct a passing route that skips the action.
+For example, a student can trace a request from browser to handler and diagnose a tally error without querying storage.
+Rotating SQL cases across the group cannot establish individual coverage.
+
 The [individual evidence map](../assessment/assessment.md#individual-evidence-in-the-exam-pilot) and [proposed minimums](../assessment/grading.md#proposed-minimums) govern the pilot.
 CMP-001 through CMP-003 contribute to investigation and CMP-004 through CMP-006 to evaluation.
 The third minimum, independence, requires live reasoning on a changed case.
@@ -76,6 +110,17 @@ Recording and transitions take the final minute.
 That leaves 30 minutes of reserve in 180 minutes even if nobody defends early.
 The TA cannot independently recheck every claim live.
 If students need more time, trial a faster fixture or add capacity before adopting the minimums.
+
+These are planned assessment opportunities.
+[Timing and marker agreement](../assessment/grading.md#pilot-before-setting-policy) still need validation.
+A pass under the proposed minimums would support a judgment about one incident and one changed case.
+It would leave other boundaries, tools and decisions such as rejecting every repair untested.
+
+The [two lab checks](../assessment/assessment.md#frequency) require participation.
+Students can show a service or a revision, then match a request to a parameter, row or log.
+Both checks can be completed with guidance.
+Automated checks establish behavior on tested inputs and quizzes assess reasoning about supplied evidence.
+None establishes that every student can independently perform a particular tool operation.
 
 ## Worked example — Should we change the tally?
 
