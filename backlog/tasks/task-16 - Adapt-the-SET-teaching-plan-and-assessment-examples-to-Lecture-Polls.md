@@ -4,14 +4,19 @@ title: Adapt the SET teaching plan and assessment examples to Lecture Polls
 status: To Do
 assignee: []
 created_date: '2026-12-20T08:16:27Z'
+updated_date: '2026-12-20T09:43:23Z'
 labels: []
-dependencies: []
+dependencies:
+  - TASK-22
+  - TASK-23
 references:
   - design/course-decisions/cdr/CDR-002.md
   - design/curriculum/weeks.md
   - design/assessment/exam.md
   - >-
     https://github.com/inno-s27-set/lecture-polls/blob/main/docs/quality-requirements/QR-001.md
+documentation:
+  - doc-1
 type: docs
 ordinal: 16000
 ---
@@ -27,6 +32,7 @@ CDR-002 selects Lecture Polls for the pilot, but instructors following the detai
 - [ ] #1 The teaching plan and generated scope progress from Python voting rules to tracing a changed vote through HTTP and SQL, then to an unfamiliar incident and live defense.
 - [ ] #2 Practice and assessment examples identify observable evidence for the latest-choice rule, including a wrong tally that preserves the total vote count.
 - [ ] #3 The plan identifies which timing and workload estimates need a new pilot and confines Debugging Gym to alternative or historical material.
+- [ ] #4 The proposed sequence budgets adaptation, investigation, resets and verification within 800 minutes across labs 2–9 and identifies what to defer if novice timings exceed the budget.
 <!-- AC:END -->
 
 ## Definition of Done

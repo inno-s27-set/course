@@ -4,9 +4,14 @@ title: Map the generated SET competency catalogue to CMP identifiers
 status: To Do
 assignee: []
 created_date: '2026-12-20T08:10:55Z'
+updated_date: '2026-12-20T09:43:23Z'
 labels: []
 dependencies:
   - TASK-14
+  - TASK-16
+  - TASK-24
+documentation:
+  - doc-1
 ordinal: 15000
 ---
 
@@ -21,6 +26,7 @@ The TOML and HTML catalogue describe earlier lab problems. Instructors need to s
 - [ ] #1 competencies.toml maps relevant problems and checks to valid CMP IDs while preserving problem keys and identifying gaps.
 - [ ] #2 Regenerated competencies.html links to the authoritative targets and distinguishes practice from individual evidence for each CMP.
 - [ ] #3 Renderer tests reject unknown IDs and both drift checks and the competency tests pass.
+- [ ] #4 The review distinguishes historical evidence from planned Lecture Polls checks and identifies competencies supported only by automatic results.
 <!-- AC:END -->
 
 ## Definition of Done
