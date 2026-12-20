@@ -6,7 +6,7 @@ The [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project) cases b
 
 ## When would a sub-competency help?
 
-Consider a student who can match a vote request to the right stored row but loses track of the value inside the tally function.
+Consider a student who can match a vote request to the right stored row but loses track of the value inside the function that counts votes.
 We can give that student credit in feedback for tracing a write and assign more practice reading code.
 Both abilities contribute to tracing system behavior.
 They also help diagnose faults.
@@ -18,7 +18,7 @@ Use these two questions to check the distinction.
 - Can the student choose the poll and voter that distinguish a lost write from a stale display?
   Give them a working query for another voter.
   If they choose correctly but need help with quoting, practise editing the filter.
-- Can the student predict which value the tally loop replaces on the second vote?
+- Can the student predict which value the loop that counts votes replaces on the second vote?
   If they can run the debugger but cannot predict the result, trace the loop by hand with another voter.
 
 [Reading code](../competencies/cmp/CMP-008.md) and [inspecting stored state](../competencies/cmp/CMP-012.md) have separate proposed records so instructors can give different feedback on the same investigation.
@@ -51,17 +51,17 @@ Letters connect actions to the shared exercises below.
 
 | Exercise and target | SWP use | Staff supply | Student decision | Observable Lecture Polls evidence |
 | --- | --- | --- | --- | --- |
-| A · Select the rule · [CMP-020](../competencies/cmp/CMP-020.md) | W4, check acceptance criteria | A release label, dated rules, their status and an example action | Which expected result is justified for this release? | Show how a switch distinguishes the old and current tally rules. Flag conflicting active clauses before judging the build. |
-| A · Run a known revision · [CMP-007](../competencies/cmp/CMP-007.md) | W2, start a teammate’s checkout | Command reference and run instructions | Which directory and operation will verify this checkout? | Show the working path, run its tally test and explain the exit result. |
+| A · Select the rule · [CMP-020](../competencies/cmp/CMP-020.md) | W4, check acceptance criteria | A release label, dated rules, their status and an example action | Which expected result is justified for this release? | Show how a switch distinguishes the old and current rules for counting votes. Flag conflicting active clauses before judging the build. |
+| A · Run a known revision · [CMP-007](../competencies/cmp/CMP-007.md) | W2, start a teammate’s checkout | Command reference and run instructions | Which directory and operation will verify this checkout? | Show the working path, run its vote-counting test and explain the exit result. |
 | A · Reproduce a report · [CMP-001](../competencies/cmp/CMP-001.md) | W6–7, hand off a customer failure | Build label, empty poll and latest-vote rule | Which input exposes the discrepancy and which nearby case should work? | Record revision, reset, votes, expected and actual counts. Replay with and without a switch. |
 | A · Read code · [CMP-008](../competencies/cmp/CMP-008.md) | W3, review a peer’s change | Short Python function and dictionary example | Which update determines Ana’s final contribution? | Predict the entry before and after her second vote, point to the executed line and reconcile the result. |
-| B · Read CI · [CMP-016](../competencies/cmp/CMP-016.md) | W3–4, review a PR before release | A workflow diagram, revision and two short run logs | Which checks actually ran? | Cite the setup failure, identify skipped API tests and explain why the tally remains untested by that job. |
-| B · Prepare a change · [CMP-010](../competencies/cmp/CMP-010.md) | W3, check a contribution before review | Prepared branch, patch and Git reference | Which changes belong in the proposed fix? | Show the staged diff containing the tally fix and explain why a local settings edit was excluded. |
+| B · Read CI · [CMP-016](../competencies/cmp/CMP-016.md) | W3–4, review a PR before release | A workflow diagram, revision and two short run logs | Which checks actually ran? | Cite the setup failure, identify skipped API tests and explain why that job never tests how votes are counted. |
+| B · Prepare a change · [CMP-010](../competencies/cmp/CMP-010.md) | W3, check a contribution before review | Prepared branch, patch and Git reference | Which changes belong in the proposed fix? | Show the staged diff containing the fix for the vote count and explain why a local settings edit was excluded. |
 | B · Verify a release · [CMP-009](../competencies/cmp/CMP-009.md) | W4 and W6–7, check the customer version | Deployment steps, CI run and running revision identifier | Does the reviewed change actually serve this URL? | Compare reviewed, tested and running revisions. Repeat the switch on staging and report any mismatch. |
 | C · Find a rule · [CMP-015](../competencies/cmp/CMP-015.md) | W5, navigate a teammate’s implementation | A component map, route list, searchable source and a worked route | Where does the application decide whether to accept a vote? | Follow the route to the open-poll check and distinguish it from the call that saves the vote. |
 | C · Trace a request · [CMP-002](../competencies/cmp/CMP-002.md) | W5, use a diagram during maintenance | Component map, browser tools and example event filter | Which request and handler correspond to this action? | Match poll, choice and request ID across the browser and server event. Identify the handler and explain what remains unknown about storage. |
 | D · Inspect stored state · [CMP-012](../competencies/cmp/CMP-012.md) | W5, check a storage assumption | Schema and [working lookup](../delivery/independent-work.md#sql-query) | Which row would reveal a lost update? | Adapt the poll and voter filters. Show Ana’s choice before and after the switch and explain why Ben’s row alone cannot settle it. |
-| D · Diagnose a fault · [CMP-003](../competencies/cmp/CMP-003.md) | W6–7, locate a customer-reported error | Seeded poll, source and inspection tools | What observation distinguishes a lost write from a tally error? | Predict the stored choice under each cause. If B persisted, compare the tally input and output and identify the update that credits A. |
+| D · Diagnose a fault · [CMP-003](../competencies/cmp/CMP-003.md) | W6–7, locate a customer-reported error | Seeded poll, source and inspection tools | What observation distinguishes a lost write from a counting error? | Predict the stored choice under each cause. If B persisted, compare the votes passed to the function and the counts it returns and identify the update that credits A. |
 | E · Recover a service · [CMP-017](../competencies/cmp/CMP-017.md) | W6–7, restore a customer demo | A disposable stack, service map, prepared probes, read-only lookup and restart instructions | Which service can be restarted in isolation? | Restart only the stalled service. Show a working request, uninterrupted database uptime and the original vote. |
 | E · Localize an outage · [CMP-013](../competencies/cmp/CMP-013.md) | W6–7, investigate an unreachable demo | Host diagram, port mapping and probe examples | Which two locations should see the same service? | Compare a VM request with a laptop request to the published endpoint. Bound the failure to the path still unverified and name the next check. |
 | F · Share evidence safely · [CMP-018](../competencies/cmp/CMP-018.md) | W6–7, share a customer incident | Synthetic credentials, an audience description and a reporting procedure | What can be shared and what needs invalidating? | Keep the request ID, remove the cookie and explain why an already shared session needs revocation. |
@@ -69,8 +69,8 @@ Letters connect actions to the shared exercises below.
 | G · Check a metric · [CMP-019](../competencies/cmp/CMP-019.md) | W4, verify a quality report | A dashboard snapshot, a small event list, field definitions and a time window | What does the failure count measure? | Group three error events by request ID to show two failed requests from one voter. |
 | G · Challenge a test · [CMP-006](../competencies/cmp/CMP-006.md) | W4, review green CI | [Python example](../delivery/independent-work.md#python-test) and total-only assertion | Which incorrect result passes and what assertion would reject it? | Ana votes A, Ben B, then Ana B. Show why 1/1 passes and adapt the check to require 0/2. |
 | G · Judge compliance · [CMP-005](../competencies/cmp/CMP-005.md) | W4, report acceptance evidence | [Workload runner and thresholds](../delivery/independent-work.md#workload-configuration) | Which condition must change and what verdict does each run support? | Hold 100 voters fixed, compare concurrency 10 and 20, report timely requests and counted votes separately. Flag missing measurements. |
-| H · Compare repairs · [CMP-004](../competencies/cmp/CMP-004.md) | W3–4, recommend a change for release | Two patches, reset, priorities and checks | Which case separates the candidates and which change, if any, is justified? | Replay the report and a working control on each reset build. Reject a fast wrong tally and a correct late one. Verify any selected fix on both cases. |
-| H · Communicate evidence · [CMP-011](../competencies/cmp/CMP-011.md) | W6–7, hand over a decision | Short report template and run results | Which facts let a teammate repeat the check and what remains uncertain? | Give the build, fixture, steps, prediction, observation and limited conclusion. Explain why a correct tally with no timing data leaves latency open. |
+| H · Compare repairs · [CMP-004](../competencies/cmp/CMP-004.md) | W3–4, recommend a change for release | Two patches, reset, priorities and checks | Which case separates the candidates and which change, if any, is justified? | Replay the report and a working control on each reset build. Reject incorrect counts even if they arrive quickly, and correct counts that arrive too late. Verify any selected fix on both cases. |
+| H · Communicate evidence · [CMP-011](../competencies/cmp/CMP-011.md) | W6–7, hand over a decision | Short report template and run results | Which facts let a teammate repeat the check and what remains uncertain? | Give the build, fixture, steps, prediction, observation and limited conclusion. Explain why correct vote counts alone tell us nothing about latency. |
 
 ## Boundaries by topic
 
@@ -107,9 +107,9 @@ The time estimates below are targets for a trial with these substitutions.
 
 | Exercise | Decision to observe | How to make room |
 | --- | --- | --- |
-| A · [Applicable rules](../topics/quality.md#instructor-example--a-requirement-changes) | A student may compute the right result for the wrong release. Change the rule status on the repeat and ask whether both clauses can hold for one switch. | Replace a second voter-order example with two short release cards. If needed, use a printed tally for the old release. |
+| A · [Applicable rules](../topics/quality.md#instructor-example--a-requirement-changes) | A student may compute the right result for the wrong release. Change the rule status on the repeat and ask whether both clauses can hold for one switch. | Replace a second voter-order example with two short release cards. If needed, use printed vote counts for the old release. |
 | B · [CI results](../topics/integration.md#proposed-practice-and-checks) | A matching commit says nothing about skipped jobs. Compare a failed build with a failed test setup before inspecting the successful rerun. | Use saved logs during the deployment wait. Drop the workflow trigger walkthrough if needed. |
-| C · [Code navigation](../topics/architecture.md#proposed-teaching-and-assessment-for-agreed-outcomes) | Matching a request ID can leave the code responsible for the decision unknown. Find the tally rule, then the voting rule. | Replace the diagram annotation with navigation. Narrow the search to the backend package if needed. |
+| C · [Code navigation](../topics/architecture.md#proposed-teaching-and-assessment-for-agreed-outcomes) | Matching a request ID can leave the code responsible for the decision unknown. Find where the code counts votes, then where it checks whether voting is still open. | Replace the diagram annotation with navigation. Narrow the search to the backend package if needed. |
 | E · [Recovery](../topics/containers.md#targeted-recovery-in-week-3) | A reachable page can conceal a reset database. Recover the API, then the web service, checking the original vote each time. | Use two prepared failures in place of the container replacement exercise. Reserve 15 minutes per attempt within E and time readiness waits. If necessary, supply the initial health report. |
 | F · [Credential exposure](../topics/security.md#deployment-and-secrets) | A valid access verdict can still leak a session. Compare an unsent draft with a screenshot already shared. | Use synthetic excerpts from the access exercise in place of another session replay. Shorten the excerpts if needed. |
 | G · [Metric interpretation](../topics/observability.md#proposed-lab-and-individual-evidence) | Correct threshold arithmetic can hide a wrong denominator or unit. Recount one request, then two, from the same type of event list. | Use saved rows from the workload during the runner wait. Preselect the interval if needed. |
@@ -134,10 +134,10 @@ Count each column once per row even when several topics use the same run.
 
 | Exercise | Prerequisites | Lecture | First attempt | Repeat | Changed case |
 | --- | --- | ---: | ---: | ---: | --- |
-| A · Replay a tally | Loops and maps from Java | 90 | 45 | 35 | Switch twice under a changed rule and check for conflicting clauses |
+| A · Trace how votes are counted | Loops and maps from Java | 90 | 45 | 35 | Switch twice under a changed rule and check for conflicting clauses |
 | B · Review and release | A, working VM and fork | 90 | 55 | 35 | Interpret a failed run, then compare a passing rerun with older staging |
 | C · Follow a vote | A, ordinary voting path | 75 | 50 | 35 | Locate a second route’s rule and distinguish two nearby requests |
-| D · Explain a wrong count | A and C, seeded database | 100 | 60 | 40 | Correct write with a faulty tally |
+| D · Explain a wrong count | A and C, seeded database | 100 | 60 | 40 | Vote stored correctly but counted incorrectly |
 | E · Reach staging | B, C and D, known working URL | 80 | 55 | 35 | Compare a VM-only response with a stalled web service on a separate snapshot |
 | F · Check owner access | C, open poll and seeded sessions | 55 | 40 | 30 | Swap owners and review an already shared screenshot |
 | G · Test a quality claim | A and C, working test and runner | 90 | 55 | 40 | Wrong distribution, then duplicate error events under load |

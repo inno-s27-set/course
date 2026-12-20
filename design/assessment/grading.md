@@ -77,8 +77,8 @@ Without the switch, those counts are correct.
 | Student evidence | TA judgment |
 | --- | --- |
 | “The patch takes the last vote, so the code must take the first.” | A hypothesis. Ask what observation would distinguish it from a lost update. |
-| For the same poll, a lost update would leave Ana's last stored choice at A. A tally using the first vote would leave B stored. The student matches Ana's accepted B request to her new B row after A. | The trace rules out a lost write. It leaves open how the results were computed. |
-| The student shows that the tally keeps the first row for each voter and skips later rows. Ana's B is skipped, while without a switch each voter's only row is also their latest. | Explains both outcomes. A breakpoint inside the tally alone would leave the boundary check missing. |
+| For the same poll, a lost update would leave Ana's last stored choice at A. If the code counted only the first vote, B would still be stored. The student matches Ana's accepted B request to her new B row after A. | The trace rules out a lost write. It leaves open how the results were computed. |
+| The student shows that the code keeps the first row for each voter and skips later rows. Ana's B is skipped, while without a switch each voter's only row is also their latest. | Explains both outcomes. A breakpoint in the counting function alone would leave the boundary check missing. |
 
 Two repairs pass the reported case.
 One keeps the alphabetically greatest choice per voter and one keeps the latest.
@@ -120,11 +120,11 @@ Keep measuring time separately because this assertion cannot detect a slow respo
   What would each repair show and why?”
   Greatest still gives (1, 1) and latest gives (2, 0).
   Ask for a check and its possible outcomes.
-  For example, a missing final A row suggests a write problem, while a stored final A with a B tally points back to how votes are read or counted.
+  For example, a missing final A row suggests a write problem, while a stored final A counted as B points back to how votes are read or counted.
 - “For the original switch, suppose the API returns (1, 1) but the page shows (2, 0).
   What changes in your explanation?”
-  Both repairs predict the correct tally here.
-  A tally error alone cannot explain the mismatch.
+  Both repairs predict the correct vote counts here.
+  A counting error alone cannot explain the mismatch.
   Accept a check that matches the poll and response to the rendered page and distinguishes stale data from a rendering error.
 
 ### Calibrate borderline judgments
@@ -135,7 +135,7 @@ Assume all unmentioned evidence meets the minimum.
 | Observation                                                                                                    | Investigation | Evaluation   | Independence | Reason                                                                   |
 | -------------------------------------------------------------------------------------------------------------- | ------------- | ------------ | ------------ | ------------------------------------------------------------------------ |
 | Student selects Latest by name and runs only the reported switch.                                              | Demonstrated  | Missing      | Demonstrated | Both repairs pass. The selection could be a guess.                       |
-| Student shows the accepted request and stored B but never explains how the tally skips B.                      | Missing       | Demonstrated | Demonstrated | Ruling out a lost write leaves the mechanism unexplained.                |
+| Student shows the accepted request and stored B but never explains how the code skips B.                      | Missing       | Demonstrated | Demonstrated | Ruling out a lost write leaves the mechanism unexplained.                |
 | Student omits the comparison replay from the report and supplies it live.                                      | Demonstrated  | Missing      | Demonstrated | Record the replay separately. The submitted verification is incomplete.  |
 | After “What would you check?”, the student predicts both results, chooses a replay and interprets the counts.  | Demonstrated  | Demonstrated | Demonstrated | The prompt supplied no choice.                                           |
 | TA suggests reading the API response. The student interprets it correctly but chooses no check independently.  | Demonstrated  | Demonstrated | Missing      | Credit interpretation only. Try a fresh condition without the hint.      |

@@ -19,7 +19,7 @@ Apply the [competency inclusion rules](../competencies/README.md#when-to-add-a-c
   A successful query for Ben leaves the question open.
 - **Diagnose a discrepancy ([CMP-003](../competencies/cmp/CMP-003.md)).**
   If the display still credits Ana with A, the stored B weighs against a lost write.
-  Ask the student to distinguish a stale read from a tally error by following the value into and out of the tally function.
+  Ask the student to distinguish a stale read from a counting error by following the value into and out of the function that counts votes.
   The row alone cannot identify the fault.
 
 The [exam pilot](../assessment/assessment.md#individual-evidence-in-the-exam-pilot) permits other evidence sources.

@@ -29,13 +29,13 @@ Give students the starting examples and keep the sample choices below for the in
 
 ### Python test
 
-Staff supply a tally function and a passing test for two voters.
+Staff supply a function that counts votes and a passing test for two voters.
 Votes arrive in order, and only the last choice per voter counts.
 Every choice count must match exactly, including zero.
 
 ```python
 votes = [("Ana", "A"), ("Ben", "B")]
-actual = tally(votes)
+actual = count_votes(votes)
 assert actual == {"A": 1, "B": 1}, actual
 ```
 
@@ -43,7 +43,7 @@ Show how to copy a parenthesized pair inside the list, separate entries with com
 Explain that `==` compares the complete result and a failed `assert` stops the test and displays the value after the comma.
 A student might append `("Ana", "B")` and predict `{"A": 0, "B": 2}`.
 Run the edited test and inspect the actual counts.
-A total of two alone would miss a tally that kept Ana’s first vote.
+Checking only that the votes add up to two would miss a bug that counts Ana’s first vote.
 
 ### SQL query
 
@@ -62,7 +62,7 @@ If the row says B while the display still counts Ana under A, inspect how the st
 
 ### Workload configuration
 
-Staff supply a runner that resets an empty poll, submits one vote per distinct voter and reports latency and the final tally.
+Staff supply a runner that resets an empty poll, submits one vote per distinct voter and reports latency and the final vote counts.
 For this exercise, at both 10 and 20 concurrent voters, every vote must count and at least 95 of 100 requests must finish within 500 ms.
 
 ```toml
@@ -73,7 +73,7 @@ concurrency = 10
 Explain that the first number sets the total and the second limits simultaneous requests.
 Show where to edit unquoted integers and how to reload the file.
 A student might change only `concurrency` to `20` and compare the two run summaries.
-Even 99 timely responses fail to establish acceptance if the tally shows only 98 votes.
+Even 99 timely responses fail to establish acceptance if the results show only 98 votes.
 
 ## Timed exercise
 

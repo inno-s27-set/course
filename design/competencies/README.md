@@ -77,7 +77,7 @@ Each [independent action in the topic review](../curriculum/topic-outcomes.md#in
 The same exercise can reveal different needs for practice.
 
 - A student can run the requested revision (CMP-007) yet fail to find a working comparison (CMP-001).
-- Reading the tally loop (CMP-008), tracing a request (CMP-002), inspecting storage (CMP-012) and locating a reachability failure (CMP-013) answer different questions during diagnosis (CMP-003).
+- Reading the loop that counts votes (CMP-008), tracing a request (CMP-002), inspecting storage (CMP-012) and locating a reachability failure (CMP-013) answer different questions during diagnosis (CMP-003).
 - Checking the deployed build (CMP-009) and checking an access rule (CMP-014) require different evidence even when both support a compliance verdict (CMP-005).
 - Choosing a repair (CMP-004), isolating its edits for review (CMP-010) and handing over reproducible evidence (CMP-011) can each succeed or fail independently.
 
@@ -87,10 +87,10 @@ The [topic review](../curriculum/topic-outcomes.md#what-the-topic-review-changes
 They add no mandatory visits or passing requirements.
 
 **Recommend adopting CMP-005 and CMP-006 as separate targets.**
-A student can correctly accept the observed tally yet trust a test that would also accept the wrong distribution.
+A student can correctly accept the observed vote counts yet trust a test that would also accept the wrong distribution.
 Conversely, showing that a test misses a violation does not establish whether the running system violates the rule.
 Both decisions matter even when there is no repair to compare.
-The [worked example](#worked-example--should-we-change-the-tally) illustrates the difference.
+The [worked example](#worked-example--should-we-change-how-votes-are-counted) illustrates the difference.
 
 Instructors still need to decide whether to adopt CMP-005 and CMP-006 and whether both judgments should be required for a pass.
 Keep those decisions separate.
@@ -100,7 +100,7 @@ Use the [exam pilot](../assessment/grading.md#pilot-before-setting-policy) to ch
 
 Count an action as assessed for everyone only if every variant requires it, each student supplies attributable evidence and a marker checks it against explicit criteria within the available time.
 Try to construct a passing route that skips the action.
-For example, a student can trace a request from browser to handler and diagnose a tally error without querying storage.
+For example, a student can trace a request from browser to handler and diagnose a counting error without querying storage.
 Rotating SQL cases across the group cannot establish individual coverage.
 
 The [individual evidence map](../assessment/assessment.md#individual-evidence-in-the-exam-pilot) and [proposed minimums](../assessment/grading.md#proposed-minimums) govern the pilot.
@@ -128,9 +128,9 @@ Both checks can be completed with guidance.
 Automated checks establish behavior on tested inputs and quizzes assess reasoning about supplied evidence.
 None establishes that every student can independently perform a particular tool operation.
 
-## Worked example — Should we change the tally?
+## Worked example — Should we change how votes are counted?
 
-Use the [supplied tally example](../delivery/independent-work.md#python-test).
+Use the [vote-counting example](../delivery/independent-work.md#python-test).
 Start with an empty poll.
 Ana votes A, Ben votes B, then Ana switches to B.
 Only the latest vote per person counts.
@@ -140,7 +140,7 @@ For this exercise, staff also require the result within 500 ms on the supplied f
 Suppose a reviewer replaces the example’s exact comparison with `assert sum(actual.values()) == 2`.
 Both A = 1, B = 1 and A = 0, B = 2 pass.
 The first result could come from keeping Ana’s first vote.
-Compare the complete tally with `{"A": 0, "B": 2}` instead.
+Compare the counts for both options with `{"A": 0, "B": 2}` instead.
 This rejects the first result and accepts the second, but still says nothing about response time.
 
 **Check the system ([CMP-005](cmp/CMP-005.md)).**
