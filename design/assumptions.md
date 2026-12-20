@@ -2,7 +2,7 @@
 
 Record uncertain claims here when a different answer would change the course design.
 Give each claim the next unused ASM number and keep its ID when updating the evidence.
-After a check, record the result and revisit the linked [constraints](constraints.md) and [decisions](decisions/README.md).
+After a check, record the result and revisit the linked [constraints](constraints.md) and [decisions](course-decisions/README.md).
 Keep a link to any confirmed limit that replaces an assumption.
 
 ## ASM-001
@@ -14,7 +14,7 @@ The cohort’s proficiency in each tool remains unverified.
 
 **Check** — Ask students to run a small program, inspect a change and interpret a failing test during setup.
 Check the remaining skills before their first use.
-Use the results to adjust [tool instruction](decisions/CDR-003.md#what-to-teach-first) within [CON-002](constraints.md#con-002).
+Use the results to adjust [tool instruction](course-decisions/cdr/CDR-003.md#what-to-teach-first) within [CON-002](constraints.md#con-002).
 
 ## ASM-002
 

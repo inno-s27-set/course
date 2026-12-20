@@ -13,7 +13,7 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Staff supply infrastructure, diagrams and decision records.
 - **What gives way if labs run long?**
   Measure both builds in [week 2](../topics/integration.md#early-staging-exercises-proposal), including SSH login and cloning the public fork over HTTPS on a basic VM.
-  Students use a [supplied command](../decisions/CDR-001.md) in weeks 2–3, deploy manually in week 4 and resume the command in weeks 5–9.
+  Students use a [supplied command](../course-decisions/cdr/CDR-001.md) in weeks 2–3, deploy manually in week 4 and resume the command in weeks 5–9.
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
   In week 4, time the first [OpenObserve lookup](../topics/observability.md#introducing-openobserve) alongside the network checks.

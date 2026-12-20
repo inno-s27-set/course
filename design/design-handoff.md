@@ -1,7 +1,7 @@
 # SET competency design handoff · 17 December 2026
 
 > This interview predates the decision to assess an unfamiliar failure.
-> See the [target competencies](decisions/CDR-003.md) and [individual investigation and live defense](assessment/exam.md) for the current direction.
+> See the [target competencies](course-decisions/cdr/CDR-003.md) and [individual investigation and live defense](assessment/exam.md) for the current direction.
 
 ## Where to resume
 

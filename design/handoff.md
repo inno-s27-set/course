@@ -154,7 +154,7 @@ The checker, web interface and deployment workflows are design decisions and pro
   The student must use evidence from both sides.
   Counting commands invites gaming.
 - Course staff maintain product ADRs with the application and course decisions here.
-  See [decision records](decisions/README.md).
+  See [decision records](course-decisions/README.md).
   Students see a requirements lifecycle example.
   They do not maintain requirements or architecture documentation.
 

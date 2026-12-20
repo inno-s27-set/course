@@ -7,7 +7,7 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 
 - Put teaching plans, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the final project brief in `assessment/`.
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and pilot data and workload studies in `pilots/weekN/`.
-- Follow the [decision guide](decisions/README.md) for course decisions and product ADR ownership.
+- Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Keep shared renderers, templates and tests in `tools/`. See the [tools guide](tools/README.md) for evidence classifications, catalogue review and workload simulation.
 
 ## Edit the sources

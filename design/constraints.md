@@ -2,7 +2,7 @@
 
 **Given** constraints come from confirmed conditions, resource limits or course requirements.
 **Derived** constraints follow from those limits, [assumptions](assumptions.md) or the current plan.
-When a premise changes, review the linked [course decisions](decisions/README.md).
+When a premise changes, review the linked [course decisions](course-decisions/README.md).
 
 ## Index
 
@@ -44,7 +44,7 @@ Keep the ID when moving or renaming a record and never reuse a retired ID.
 
 **Given** — First-year students will work in different roles on customer products in summer Software Project (SWP) teams.
 
-See [shared competency targets](decisions/CDR-003.md).
+See [shared competency targets](course-decisions/cdr/CDR-003.md).
 
 ### CON-002
 
@@ -52,25 +52,25 @@ See [shared competency targets](decisions/CDR-003.md).
 
 **Derived** — Given [expected entry skills](assumptions.md#asm-001), students must be able to learn the required tools within the [course workload](#con-006).
 
-See [what to teach first](decisions/CDR-003.md#what-to-teach-first).
+See [what to teach first](course-decisions/cdr/CDR-003.md#what-to-teach-first).
 
 ### CON-003
 
 **Given** — Students must be able to complete SET without coding agents and judge changes they may later delegate.
 
-See [independent work](decisions/CDR-003.md) and [exam rules](assessment/exam.md#lab-10).
+See [independent work](course-decisions/cdr/CDR-003.md) and [exam rules](assessment/exam.md#lab-10).
 
 ### CON-004
 
-**Derived** — To demonstrate [independent diagnosis](decisions/CDR-003.md) within the [practice budget](#con-007), students must understand the system well enough to recognize unexpected behavior.
+**Derived** — To demonstrate [independent diagnosis](course-decisions/cdr/CDR-003.md) within the [practice budget](#con-007), students must understand the system well enough to recognize unexpected behavior.
 
-See the [polling application pilot](decisions/CDR-002.md#teaching-project-to-pilot).
+See the [polling application pilot](course-decisions/cdr/CDR-002.md#teaching-project-to-pilot).
 
 ### CON-005
 
 **Given** — Different instructors must be able to teach the course and assess the same evidence consistently.
 
-See [lab preparation](decisions/CDR-003.md#what-to-teach-first).
+See [lab preparation](course-decisions/cdr/CDR-003.md#what-to-teach-first).
 
 ### CON-006
 
@@ -80,12 +80,12 @@ That leaves 33 hours for all independent work.
 
 ### CON-007
 
-**Derived** — Under the [current lab allocation](decisions/CDR-004.md#lab-time), labs 2–9 provide 100 minutes each for investigation, repair and verification.
+**Derived** — Under the [current lab allocation](course-decisions/cdr/CDR-004.md#lab-time), labs 2–9 provide 100 minutes each for investigation, repair and verification.
 Teaching another tool within those 800 minutes reduces practice time.
 
 ### CON-008
 
-**Derived** — Given the [session length](#con-006) and [quiz schedule](decisions/CDR-004.md#lab-time), lab 10 has 165 minutes left for instructions, startup, investigation and submission.
+**Derived** — Given the [session length](#con-006) and [quiz schedule](course-decisions/cdr/CDR-004.md#lab-time), lab 10 has 165 minutes left for instructions, startup, investigation and submission.
 The lab 11 defense session still needs timetable confirmation.
 
 ### CON-009
@@ -102,37 +102,37 @@ See the [defense calculation](assessment/exam.md#defense-capacity).
 University-controlled exam machines are unavailable.
 Many students start on Windows, while the existing lab plan targets Linux or macOS.
 
-See [environment checks](decisions/CDR-001.md#environment-checks).
+See [environment checks](course-decisions/cdr/CDR-001.md#environment-checks).
 
 ### CON-011
 
 **Given** — The [lab environment](delivery/lab-lifecycle.md#environment-responsibilities) provides one NixOS staging VM per student with two CPUs and 4 GB RAM.
 
-See [environment checks](decisions/CDR-001.md#environment-checks).
+See [environment checks](course-decisions/cdr/CDR-001.md#environment-checks).
 
 ### CON-012
 
 **Given** — SET has no production environment.
 GitHub-hosted runners cannot reliably reach staging VMs inside the university network.
 
-See [deployment from source](decisions/CDR-001.md).
+See [deployment from source](course-decisions/cdr/CDR-001.md).
 
 ### CON-013
 
 **Derived** — Under the [limits of supervision](#con-016), private repository access and passing checks alone cannot establish individual authorship.
 Assessment needs evidence of what the student can explain and verify independently.
 
-See the [live defense decision](decisions/CDR-002.md#assessment-consequence).
+See the [live defense decision](course-decisions/cdr/CDR-002.md#assessment-consequence).
 
 ### CON-014
 
 **Given** — Moodle is the [official gradebook](assessment/assessment.md#assessment-systems).
 
-See the [grading baseline](decisions/CDR-004.md#grading).
+See the [grading baseline](course-decisions/cdr/CDR-004.md#grading).
 
 ### CON-015
 
-**Retired** — Personal practice forks are a [deployment choice](decisions/CDR-001.md#practice-forks).
+**Retired** — Personal practice forks are a [deployment choice](course-decisions/cdr/CDR-001.md#practice-forks).
 This ID remains available for earlier references.
 
 ### CON-016

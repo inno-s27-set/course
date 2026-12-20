@@ -280,4 +280,4 @@ See [assessment and passing criteria](../assessment/assessment.md) for the agree
 The overall pass mark is provisionally 60%.
 Confirm whether SET is pass/fail or awards a grade.
 
-[Decision records](../decisions/README.md) distinguish product architecture from course delivery choices.
+[Decision records](../course-decisions/README.md) distinguish product architecture from course delivery choices.

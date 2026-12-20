@@ -1,6 +1,6 @@
 # SET course design
 
-Start with the [assumptions to verify](assumptions.md), the [course constraints](constraints.md), the [target competencies](decisions/CDR-003.md), the [teaching project decision](decisions/CDR-002.md) and the [individual exam design](assessment/exam.md).
+Start with the [assumptions to verify](assumptions.md), the [course constraints](constraints.md), the [target competencies](course-decisions/cdr/CDR-003.md), the [teaching project decision](course-decisions/cdr/CDR-002.md) and the [individual exam design](assessment/exam.md).
 The detailed schedule, generated reviews and grading model still describe the earlier Debugging Gym proposal.
 
 ## What belongs in the course repository
@@ -28,5 +28,5 @@ The [earlier interview handoff](handoff.md) covers assessment rules and the week
 - [Delivery](delivery/) covers collaboration, lab setup and reset, reference materials and Debugging Gym requirements.
 - [Topics](topics/) contains engineering notes, worked examples and proposed checks.
 - [Week 7 pilot](pilots/week7/) includes the [instructor guide](pilots/week7/week7.md), pilot data and workload simulation.
-- [Course decision records](decisions/README.md) explain course choices and their tradeoffs.
+- [Course decision records](course-decisions/README.md) explain course choices and their tradeoffs.
 - [Tools](tools/README.md) lists the inputs and commands for regenerating and checking the reviews.
