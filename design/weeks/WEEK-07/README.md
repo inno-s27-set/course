@@ -94,6 +94,7 @@ Unlisted items have unknown coverage.
 | W7-02 | Required for outcome | [OP-007 · Find a call in source code](../../operations/op/OP-007.md)<br>[OP-004 · Find a request in the logs](../../operations/op/OP-004.md)<br>[OP-008 · Run a supplied test](../../operations/op/OP-008.md) |
 | W7-03 | Required for outcome | [OP-003 · Pause at a breakpoint and inspect a value](../../operations/op/OP-003.md)<br>[OP-001 · Execute a read-only SQL query](../../operations/op/OP-001.md) |
 | W7-04 | Required for outcome | [OP-009 · Deploy a revision to staging](../../operations/op/OP-009.md)<br>[OP-006 · Check a page after a browser action](../../operations/op/OP-006.md)<br>[OP-005 · Browse stored rows](../../operations/op/OP-005.md) |
+| W7-05 | Required for outcome | [OP-008 · Run a supplied test](../../operations/op/OP-008.md) |
 | filter-demo | Demonstration (guided) | [OP-004 · Find a request in the logs](../../operations/op/OP-004.md) |
 | debug-demo | Demonstration (guided) | [OP-003 · Pause at a breakpoint and inspect a value](../../operations/op/OP-003.md)<br>[OP-001 · Execute a read-only SQL query](../../operations/op/OP-001.md) |
 | repeat-demo | Demonstration (guided) | [OP-005 · Browse stored rows](../../operations/op/OP-005.md)<br>[OP-006 · Check a page after a browser action](../../operations/op/OP-006.md) |

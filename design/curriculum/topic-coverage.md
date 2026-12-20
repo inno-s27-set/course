@@ -123,10 +123,13 @@ Weeks omitted below have unknown coverage for every item.
 | [OP-012 · Send an HTTP request](../operations/op/OP-012.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | [probe](../weeks/WEEK-04/README.md#instructor-guide) (guided)<br>[retest](../weeks/WEEK-04/README.md#instructor-guide) (guided) | [route-demo](../weeks/WEEK-04/README.md#assessment-coverage) (guided) | [W4-02](../weeks/WEEK-04/README.md#curriculum-inventory) | Unknown |
 | [OP-012 · Send an HTTP request](../operations/op/OP-012.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 
-## Topic membership unknown
+## [Testing](../topics/testing.md#members)
 
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
 | --- | --- | --- | --- | --- | --- | --- |
+| [CONCEPT-007 · Test oracle](../concepts/concept/CONCEPT-007.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-007 · Test oracle](../concepts/concept/CONCEPT-007.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-007 · Test oracle](../concepts/concept/CONCEPT-007.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [filter](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[deploy](../weeks/WEEK-07/README.md#instructor-guide) (guided) | Unknown | [W7-02](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |
+| [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [filter](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[deploy](../weeks/WEEK-07/README.md#instructor-guide) (guided) | Unknown | [W7-02](../weeks/WEEK-07/README.md#curriculum-inventory)<br>[W7-05](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |

@@ -94,6 +94,7 @@ limit = "Use the supplied cases and reset procedure. No test authoring is requir
 
 [[outcomes]]
 id = "W7-05"
+items = ["OP-008"]
 targets = ["CMP-006"]
 rationale = "Predicting how a missing filter could pass the first test exposes a gap in the claim. The second case is supplied, so success leaves independent choice of a discriminating case untested."
 level = "Evaluate"

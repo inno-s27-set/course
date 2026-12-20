@@ -9,6 +9,7 @@ The [Containers example](../topics/containers.md#worked-example) starts with sto
 - [CONCEPT-004 · Loopback address](concept/CONCEPT-004.md)
 - [CONCEPT-005 · Published port](concept/CONCEPT-005.md)
 - [CONCEPT-006 · Authorization](concept/CONCEPT-006.md)
+- [CONCEPT-007 · Test oracle](concept/CONCEPT-007.md)
 
 ## When to add a concept
 

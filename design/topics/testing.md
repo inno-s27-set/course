@@ -1,5 +1,34 @@
 # Testing and analysis
 
+## Members
+
+- [CONCEPT-007 · Test oracle](../concepts/concept/CONCEPT-007.md)
+- [OP-008 · Run a supplied test](../operations/op/OP-008.md)
+
+## Worked example
+
+In [EX-009](../exercises/ex/EX-009.md), start each run with only Ana and Ben on A.
+While voting is open Ana changes to B. Close voting and read the tally.
+Before running either supplied case, predict which faulty result can pass each [test oracle](../concepts/concept/CONCEPT-007.md).
+
+| Implementation | Final (A, B) | A + B equals 2 | (A, B) equals (1, 1) |
+| --- | --- | --- | --- |
+| Latest choice counts | (1, 1) | Pass | Pass |
+| Change ignored | (2, 0) | Pass | Fail |
+| New vote appended and both counted | (2, 1) | Fail | Fail |
+
+The total stays at two even when the change is ignored. The pair checks both the loss from A and the gain for B.
+Keep the actions and initial state identical. Record the revision, selected test, expected pair and actual result for each run.
+
+What if the implementation changes Ben’s vote instead of Ana’s? Both tests pass.
+Add a [lookup by poll and voter](database.md#worked-example) to verify that Ana has B and Ben has A.
+
+[Week 7](../weeks/WEEK-07/README.md#teaching-links) uses supplied tests in the existing filter and deploy steps.
+W7-05 asks whether a single-exercise test can expose a missing filter. Reviewing saved results adds no test run.
+[Week 8](../weeks/WEEK-08/README.md) asks what a green workflow establishes. The vote comparison remains proposed.
+
+## Earlier teaching material
+
 [Run a supplied test](../operations/op/OP-008.md).
 
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), check both choice counts after a voter switches from A to B.
