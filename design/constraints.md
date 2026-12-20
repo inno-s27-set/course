@@ -36,6 +36,7 @@ Keep the ID when moving or renaming a record and never reuse a retired ID.
 - [CON-013](#con-013) — Evidence of individual authorship
 - [CON-014](#con-014) — Grading weights and official gradebook
 - [CON-015](#con-015) — Personal forks for practice labs
+- [CON-016](#con-016) — Sharing and undisclosed agent use on personal laptops
 
 ## Records
 
@@ -139,10 +140,10 @@ Students [deploy from source over SSH](decisions/CDR-001.md) and verify which re
 
 ### CON-013
 
-Private repository access cannot prevent sharing or establish authorship on personal devices.
+Private repository access cannot establish authorship under [personal laptop conditions](#con-016).
 
 **Design consequence** — Use supervision and a live individual demonstration.
-A passing automated check establishes observed behavior, while the student must explain how they located the cause.
+A passing automated check establishes observed behavior, while a live check shows whether the student can explain the cause and evaluate a proposed repair.
 
 ### CON-014
 
@@ -159,3 +160,14 @@ Students fork [practice lab repositories](delivery/lab-lifecycle.md#repository-i
 **Design consequence** — The staging VM can [clone a public fork over HTTPS](topics/integration.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
 Keep unreleased incidents and solutions out of public forks.
 The [individual exam](assessment/exam.md#lab-10) uses an assigned repository.
+
+### CON-016
+
+Assume students can share anything they can access on their [personal laptops](#con-010), including tasks, patches, observations, reports and complete solutions.
+They can also use coding agents without staff noticing.
+Both are possible throughout laptop work, even during supervised sessions.
+
+**Design consequence** — State the rules for permitted help separately.
+Design assessments to work even if students already have a complete answer.
+For [individual assessment](#con-013), change an input or observation live and ask the student to predict the result, justify it and demonstrate a check.
+A submission timestamp establishes when work arrived, not what help the student used.

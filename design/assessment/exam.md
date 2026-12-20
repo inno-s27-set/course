@@ -13,17 +13,18 @@ Coding agents, help from other students and sharing examination work are prohibi
 The same independence rules apply during the defense.
 
 1. Read the customer report and requirements for a small unfamiliar change to the application.
-   The assigned repository starts with one commit containing the broken system.
-   Ordinary practice labs may include history and repairs from the outset.
+   The assigned repository starts with one commit containing the broken system and all candidate patches.
+   Several patches may pass the reported example.
 2. Reproduce the symptom and identify a comparison case.
    Give two plausible explanations and predict which observation would distinguish them.
    Match evidence across a relevant architectural boundary for the same input.
    Explain how it narrows the diagnosis and how the faulty behavior causes the symptom.
    Choose tools appropriate to the fault.
-3. Submit the initial diagnosis before receiving candidate repairs.
-   Explain the intended correction in your own words.
-   If later evidence changes your diagnosis, explain the revision in the second part.
-4. Select and apply a supplied repair, justify the selection and check the original failure and the comparison case.
+3. Explain what each patch changes and predict how it will behave.
+   Find an input that exposes a plausible but incorrect repair.
+   Test that repair and your preferred patch separately from the same starting state.
+   Use the observed results and requirements to justify your choice.
+4. Leave your chosen patch applied and verify the original failure and the comparison case.
    Record expected and observed results for both.
    Submit the report and repair before leaving, no later than the end of lab 10.
    There is no take-home work or recording.
@@ -31,8 +32,8 @@ The same independence rules apply during the defense.
 ### Proposed report in the assigned repository
 
 Use a short Markdown file so a TA can find technical evidence quickly and read identifiers accurately.
-Keep the original diagnosis and final submission separately retrievable.
-The pilot must verify how to capture both revisions and receipt times.
+Capture the report and repair together in one submission.
+The pilot must verify that staff can retrieve the submitted revision and its receipt time after later pushes.
 
 | Part | Prompt |
 | --- | --- |
@@ -40,7 +41,8 @@ The pilot must verify how to capture both revisions and receipt times.
 | Diagnosis | Which two causes fit? What would each predict? |
 | Diagnosis | Where did you inspect the same case on each side of the boundary? Which values changed your conclusion? |
 | Diagnosis | What caused the failure, why does the comparison behave differently and what should change? |
-| Repair | Which patch did you apply? How did you distinguish it from an alternative? Has your explanation changed? |
+| Repair | How does each patch meet or violate the requirements? Which did you choose and why? |
+| Repair | Which input exposed a faulty patch? What did you predict and observe for both patches? |
 | Repair | What happened before and after repair for each case? What remains unverified? |
 
 ## Individual defense
@@ -51,12 +53,14 @@ Everyone else has a scheduled individual defense in lab 11 under the same condit
 The submitted work stays frozen.
 
 - Reproduce the decisive part of the investigation live and explain what the observations establish.
-- Explain the repair and respond to one changed observation.
+- When the TA changes an input or observation, predict aloud how two candidate repairs would behave before using the laptop. Demonstrate a check.
   Choose a next check and explain what its possible results would mean.
 - Demonstrate debugger use briefly.
   If the live investigation already shows breakpoint choice, triggering execution, inspecting a value and identifying the caller, count that evidence once.
   Otherwise use a short separate task.
   An investigation can earn full diagnostic credit without using a debugger.
+Given the [limits of supervision on personal laptops](../constraints.md#con-016), assess the reasoning the student demonstrates live.
+A correct patch alone earns no credit for explaining the choice.
 
 ## Defense capacity
 
