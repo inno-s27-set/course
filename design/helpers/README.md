@@ -54,6 +54,30 @@ Membership and reading links never supply teaching roles.
   Classify checks in [competencies.toml](../curriculum/competencies.toml) under `[checks.<problem key>]`.
   The counting pilot retains `[pilot]` and remains the detailed example in the HTML and tool reviews.
 
+## Review topic coverage by week
+
+Open [topic coverage](../curriculum/topic-coverage.md) to follow an item across scheduled weeks.
+Each topic with a `## Members` list uses the [Containers format](../topics/containers.md#members).
+A shared item appears under each of its topics.
+Items with teaching links but no recorded membership appear separately.
+The time total counts each activity with explicit exposure or practice once, even when several items or outcomes share it.
+
+By default, missing roles are unknown.
+After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed_items = ["OP-015"]` before the first TOML table.
+The review then marks missing exposure, practice or assessment as **Gap** for that item in that week.
+A dash means no outcome or prerequisite link was found in the reviewed plan.
+Revisit the list when editing the plan.
+Neither topic readings nor legacy operation lists establish teaching roles.
+
+Regenerate after changing topic members, catalogue titles, teaching links or the schedule.
+Run from the repository root and commit the review with its inputs.
+
+```sh
+python3 -B design/helpers/render_scope.py
+python3 -B design/helpers/render_scope.py --check
+python3 -B design/helpers/test_weeks.py
+```
+
 ## Review planned tool exposure
 
 The [matrix and weekly summary](../curriculum/tools.md) cover the [count pilot](../weeks/WEEK-07/plan.toml).

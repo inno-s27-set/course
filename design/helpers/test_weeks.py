@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from render_competencies import html, load_competencies, model
-from render_scope import topic_memberships, views
+from render_scope import topic_coverage, topic_memberships, views
 from render_tools import render as render_tools
 from week_plans import CURRICULUM, WEEKS, load_weeks
 
@@ -68,6 +68,44 @@ class WeekTests(unittest.TestCase):
         page = views(weeks, self.root)[self.root / "WEEK-03/README.md"]
         self.assertIn("| recovery-demo | Demonstration (unknown) |", page)
         self.assertNotIn("| mount-demo | Demonstration", page)
+
+    def test_topic_evidence_and_gaps(self):
+        weeks = load_weeks(self.root)
+        weeks["setup"]["notes"] = "../topics/containers"
+        plan = weeks["persistence"]
+        plan["reviewed_items"] = ["CONCEPT-001"]
+        page = views(weeks, self.root)[CURRICULUM / "topic-coverage.md"]
+        self.assertNotIn("WEEK-01", page)
+        rows = {line[3:line.index(" · ")]: line for line in page.splitlines() if line.startswith("| [")}
+        self.assertIn("(guided) | Gap | [W3-02]", rows["CONCEPT-001"])
+        self.assertNotIn("mount-demo", rows["PRIN-001"])
+        self.assertIn("[mount-demo]", rows["PRIN-002"])
+        self.assertIn("Unknown | Unknown | Unknown | Unknown | Unknown", rows["CONCEPT-003"])
+        self.assertIn("Unknown | Unknown | Unknown | Unknown | [repair]", rows["OP-010"])
+        plan["reviewed_items"] = ["CONCEPT-999"]
+        with self.assertRaisesRegex(ValueError, "CONCEPT reference"):
+            views(weeks, self.root)
+
+    def test_shared_topics_and_repeated_teaching_after_move(self):
+        self.draft()
+        folder = self.root / "WEEK-99"
+        with (folder / "plan.toml").open("a") as source:
+            source.write('\n[lecture]\nintroduce = ["OP-015"]\n')
+        members = {"containers": ["OP-015", "CONCEPT-001"], "other": ["OP-015", "OP-012"]}
+        for position in (0, 3):
+            order = self.order.copy()
+            order.insert(position, "WEEK-99")
+            weeks = self.schedule(order)
+            page = topic_coverage(weeks, members)
+            persistence = order.index("WEEK-03") + 1
+            self.assertEqual(page.count(f"[Week {persistence}](../weeks/WEEK-03/README.md) · 100 min"), 1)
+            self.assertEqual(page.count("[recover]"), 3)
+            rows = [line for line in page.splitlines() if line.startswith("| [OP-015")]
+            self.assertEqual(len(rows), 4)
+            self.assertEqual(rows[:2], rows[2:])
+            lecture, lab = rows[:2] if position == 0 else rows[1::-1]
+            self.assertIn(f"[Week {position + 1}](../weeks/WEEK-99/README.md) | [Lecture]", lecture)
+            self.assertIn(f"[Week {persistence}](../weeks/WEEK-03/README.md)", lab)
 
     def test_missing_check_classification(self):
         weeks = load_weeks(self.root)

@@ -4,6 +4,7 @@
 See [what still needs checking](checks.md) before scheduling student sessions.
 Start with the [target competencies](competencies/README.md) and [individual exam](assessment/exam.md).
 Browse the [week plans](weeks/README.md) for lecture and lab activities in the earlier sequence.
+Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
 Review [planned tool exposure](curriculum/tools.md) in the Week 7 pilot.
 See how the [worked example in Containers](topics/containers.md#example-investigation) connects [concepts](concepts/README.md) and [principles](principles/README.md).
 Browse the [topics](topics/README.md), [tools](tools/README.md) and [operations](operations/README.md) used in practice.
