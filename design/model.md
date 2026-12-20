@@ -189,7 +189,7 @@ These interpretations illustrate the roles using draft plans. Weeks 3 and 4 reco
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
 - In [Week 7](weeks/WEEK-07/plan.toml), the ten-minute `trace` activity links Browser (OP-006), Observability (OP-004) and Backend (OP-007) to W7-02.
-  Assume the earlier log search and practise locating the missing filter with a supplied message.
+  Students practise all three operations with guidance, reusing the Week 5 search and a supplied log message to locate the missing filter.
   Count ten minutes once.
   A passing API check cannot establish that the student found the code independently.
 

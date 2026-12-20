@@ -16,12 +16,13 @@ In this proposed implementation the rule takes the current choice and returns th
 | --- | --- |
 | Handler after decoding | Poll 17, authenticated Ana, requested B |
 | Rule entry | Same poll and voter, current A, requested B, handler in the call stack |
-| Rule exit | Return B for Ana. Ben’s A is untouched. |
+| Rule exit | Return B for Ana. |
 
 Suppose the rule returns A. If all inputs match and the branch keeps the old choice whenever a vote exists, the branch violates the latest-choice rule.
 If the handler sees B but passes A, inspect the caller’s argument instead.
 What if the handler already sees A? Compare the captured request with the decoded value before changing the rule.
 A return value alone leaves the committed write unresolved.
+To verify the stored result separately, [look up both votes](../capabilities/cap/CAP-001.md) for poll 17 after the request completes. Expect B for Ana and A for Ben.
 
 [Week 6](../weeks/WEEK-06/README.md) checks a second submission at a breakpoint.
 [Week 7](../weeks/WEEK-07/README.md#teaching-links) guides the source search and debugger comparison.
