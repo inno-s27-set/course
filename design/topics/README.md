@@ -19,8 +19,8 @@ The [topic review](../curriculum/topic-outcomes.md#boundaries-by-topic) also cov
 
 ## What belongs in a topic guide
 
-Keep one guide per subject.
-Add a guide when a subject needs its own teaching scope and worked examples.
+Add a guide when a subject needs its own scope and a worked example that connects several ideas or actions.
+A new week, tool or term alone does not warrant a guide.
 Keep a new example of an existing subject in its guide.
 
 Explain the problem students face, what they should learn and what falls outside the course.
@@ -31,5 +31,12 @@ The [Containers example](containers.md#example-investigation) walks through the 
 Link [concepts](../concepts/README.md) where students distinguish things, [principles](../principles/README.md) where they explain a result and [operations](../operations/README.md) where they act.
 Keep reusable definitions and rules in those records.
 Give enough context to follow the case without opening every link.
+
+Under the [proposed membership model](../model.md#catalogue), give each guide one list of the concept, principle and operation IDs it develops.
+An item can belong to several guides.
+The links in the index above help readers browse.
+Keep timed instructions, teaching roles, guidance, outcomes and checks in the [problem plan](../model.md#plans-and-assessment).
+Label unscheduled suggestions as proposals.
+Keep grading rules in [assessment](../assessment/assessment.md).
 
 Use the [competency inclusion rules](../competencies/README.md#when-to-add-a-competency) when a topic introduces a distinct decision students should make independently.

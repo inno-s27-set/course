@@ -6,7 +6,9 @@ Add a term here whenever readers need a shared meaning, even if it has no place 
 
 ## Activity
 
-A task students spend time on to practise one or more [learning outcomes](#learning-outcome).
+A scheduled task that addresses one or more [learning outcomes](#learning-outcome).
+It can draw on several topics and use each item differently.
+See [teaching coverage](model.md#reading-teaching-coverage).
 See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).
 
 ## Check
@@ -63,10 +65,22 @@ See the [principle records](principles/README.md).
 An engineering situation that gives students a reason to investigate or change something.
 See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).
 
+## Problem plan
+
+The teaching record for a [problem](#problem), including time, tasks and expected performance.
+Its key stays fixed when its [scheduled position](weeks/schedule.toml) changes.
+
 ## SWP
 
 Software Project, the course in which students can apply their SET skills.
 See [examples from Software Project](curriculum/swp-evidence.md).
+
+## Teaching coverage
+
+What a plan explicitly introduces, asks students to practise or checks for a particular item.
+An assumption records prior knowledge.
+A reading link and topic membership alone establish no coverage.
+See [how to interpret the roles](model.md#reading-teaching-coverage).
 
 ## Tool
 
@@ -76,4 +90,6 @@ See [what students practise](model.md#what-students-practise).
 ## Topic
 
 A subject students study, such as databases or observability.
-See [what students practise](model.md#what-students-practise).
+Give it a [guide](topics/README.md#what-belongs-in-a-topic-guide) when it needs its own scope and worked example.
+Membership groups reusable concepts, principles and operations.
+The [problem plan](#problem-plan) records when and how students use them.

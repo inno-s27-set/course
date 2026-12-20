@@ -34,6 +34,9 @@ If only the tool changes, link another tool to the same operation.
 
 Copy an existing record and assign the next unused number above the highest issued ID.
 Keep IDs stable and never reuse retired numbers.
-Update this index, the tool record and the relevant topic links.
+Update this index and the tool record.
+Use **Topic** to point readers to relevant context, including delivery guidance when appropriate.
+Follow the [topic guide rules](../topics/README.md#what-belongs-in-a-topic-guide) for membership.
+Keep the activity and its guidance in the problem plan.
 Use the [topic review](../curriculum/topic-outcomes.md#reading-the-review) to distinguish guided practice from independent decisions in each exercise.
 A proposed operation adds no exam requirement.
