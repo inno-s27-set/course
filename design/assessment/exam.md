@@ -5,7 +5,7 @@ The [format decision](../course-decisions/cdr/CDR-008.md) explains why the inves
 Test submission and retrieval before the [exam pilot](../checks.md#exam-pilot-and-grading).
 Use the rehearsal to measure timing and compare TA judgments.
 Use the [TA grading guide](grading.md) to assess the report, applied repair and live defense during the exam pilot.
-See the [target competencies](../curriculum/competencies.md) and the decisions on [incident design](../course-decisions/cdr/CDR-005.md), [patch release](../course-decisions/cdr/CDR-006.md) and [live defense](../course-decisions/cdr/CDR-007.md).
+See the [target competencies](../competencies/README.md) and the decisions on [incident design](../course-decisions/cdr/CDR-005.md), [patch release](../course-decisions/cdr/CDR-006.md) and [live defense](../course-decisions/cdr/CDR-007.md).
 See also the [course constraints](../constraints.md).
 
 ## Lab 10

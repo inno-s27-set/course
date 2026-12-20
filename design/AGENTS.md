@@ -5,6 +5,7 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 
 ## Where to add material
 
+- Keep target competencies in `competencies/cmp/CMP-NNN.md` and update the [index](competencies/README.md) when adding a record or changing its title or status.
 - Put teaching plans, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and pilot data and workload studies in `pilots/weekN/`.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.

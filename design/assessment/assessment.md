@@ -111,18 +111,18 @@ The week 8 quiz can show a different dataset and ask which counting error a pass
 
 ### Individual evidence in the exam pilot
 
-Use the [target competencies](../curriculum/competencies.md) to prepare practice and quiz variants.
+Use the [target competencies](../competencies/README.md) to prepare practice and quiz variants.
 Each student supplies the evidence in the last column.
 Lab results and selected quiz answers cannot replace it.
 
-| Target                                           | Lab practice                         | Possible quiz item                      | Required individual evidence                                                                                    |
-| ------------------------------------------------ | ------------------------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [CMP-001](../curriculum/competencies.md#cmp-001) | Replay a changed vote                | Which nearby case works?                | Report the starting state, failure and working comparison against the rule.                                     |
-| [CMP-002](../curriculum/competencies.md#cmp-002) | Follow a vote into storage           | Which row matches the request?          | Match both sides of one relevant boundary in the report.                                                        |
-| [CMP-003](../curriculum/competencies.md#cmp-003) | Contrast lost writes and stale reads | Which observation separates them?       | Report competing predictions, evidence and the mechanism behind both cases.                                     |
-| [CMP-004](../curriculum/competencies.md#cmp-004) | Compare repairs after a reset        | Which patch violates a requirement?     | Test competing repairs, justify the choice and submit the verified repair. Predict both live on a changed case. |
-| [CMP-005](../curriculum/competencies.md#cmp-005) | Check counts and response time       | What remains unknown from timing alone? | Report expected and observed values, verdicts and limits for supplied criteria.                                 |
-| [CMP-006](../curriculum/competencies.md#cmp-006) | Strengthen a total-only test         | Which wrong result passes?              | Show a missed violation and run an adapted check on wrong and compliant results.                                |
+| Target                                    | Lab practice                         | Possible quiz item                      | Required individual evidence                                                                                    |
+| ----------------------------------------- | ------------------------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [CMP-001](../competencies/cmp/CMP-001.md) | Replay a changed vote                | Which nearby case works?                | Report the starting state, failure and working comparison against the rule.                                     |
+| [CMP-002](../competencies/cmp/CMP-002.md) | Follow a vote into storage           | Which row matches the request?          | Match both sides of one relevant boundary in the report.                                                        |
+| [CMP-003](../competencies/cmp/CMP-003.md) | Contrast lost writes and stale reads | Which observation separates them?       | Report competing predictions, evidence and the mechanism behind both cases.                                     |
+| [CMP-004](../competencies/cmp/CMP-004.md) | Compare repairs after a reset        | Which patch violates a requirement?     | Test competing repairs, justify the choice and submit the verified repair. Predict both live on a changed case. |
+| [CMP-005](../competencies/cmp/CMP-005.md) | Check counts and response time       | What remains unknown from timing alone? | Report expected and observed values, verdicts and limits for supplied criteria.                                 |
+| [CMP-006](../competencies/cmp/CMP-006.md) | Strengthen a total-only test         | Which wrong result passes?              | Show a missed violation and run an adapted check on wrong and compliant results.                                |
 
 In the [defense](exam.md#individual-defense), every student independently chooses and interprets a check.
 Sample one trace and one changed condition per student.
@@ -130,7 +130,7 @@ Rotate boundaries, quality scenarios and test gaps across variants.
 Practise rejecting all repairs, leaving compliant systems unchanged and weighing tradeoffs between acceptable repairs in labs and quizzes.
 The repair exam samples an incident with at least one qualifying patch.
 It cannot establish mastery of every scenario or tool.
-Keep [formative debugger participation](../curriculum/competencies.md#supporting-operations-in-the-exam) separate from exam proficiency and the current two-check roster.
+Keep [formative debugger participation](../competencies/README.md#supporting-operations-in-the-exam) separate from exam proficiency and the current two-check roster.
 
 ## Lab weights
 

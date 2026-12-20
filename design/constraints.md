@@ -44,7 +44,7 @@ Keep the ID when moving or renaming a record and never reuse a retired ID.
 
 **Given** — First-year students will work in different roles on customer products in summer Software Project (SWP) teams.
 
-See [shared competency targets](curriculum/competencies.md).
+See [shared competency targets](competencies/README.md).
 
 ### CON-002
 
@@ -62,11 +62,11 @@ See [what to teach first](course-decisions/cdr/CDR-003.md#what-to-teach-first).
 Students must be able to perform the steps themselves with supplied examples, syntax references and conventional tools, and judge changes they may later delegate.
 Check feasibility in a [timed exercise for beginners](delivery/independent-work.md#timed-exercise).
 
-See [independent work](curriculum/competencies.md#conditions-for-independent-work) and [exam rules](assessment/exam.md#lab-10).
+See [independent work](competencies/README.md#conditions-for-independent-work) and [exam rules](assessment/exam.md#lab-10).
 
 ### CON-004
 
-**Derived** — To demonstrate [independent diagnosis](curriculum/competencies.md#cmp-003) within the [practice budget](#con-007), students must understand the system well enough to recognize unexpected behavior.
+**Derived** — To demonstrate [independent diagnosis](competencies/cmp/CMP-003.md) within the [practice budget](#con-007), students must understand the system well enough to recognize unexpected behavior.
 
 See the [Lecture Polls project](course-decisions/cdr/CDR-002.md#teaching-project).
 
