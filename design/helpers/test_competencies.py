@@ -49,6 +49,8 @@ class ReviewTests(unittest.TestCase):
             with self.subTest(group=group, field=field):
                 pilot = load_weeks()["count"]
                 item = pilot[group] if group == "operation_tools" else pilot[group][0]
+                if field == "operations":
+                    item.pop("teaching", None)
                 item[field] = value
                 with self.assertRaisesRegex(ValueError, error):
                     render_pilot(self.weeks, pilot)

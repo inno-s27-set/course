@@ -13,7 +13,7 @@ Lecture budgets and activities with only assumed prerequisites are excluded.
 
 - [Week 3](../weeks/WEEK-03/README.md) · 100 min
 - [Week 4](../weeks/WEEK-04/README.md) · 100 min
-- [Week 7](../weeks/WEEK-07/README.md) · 49 min
+- [Week 7](../weeks/WEEK-07/README.md) · 87 min
 
 Weeks omitted below have unknown coverage for every item.
 
@@ -57,6 +57,17 @@ Weeks omitted below have unknown coverage for every item.
 | [OP-015 · Inspect a running container](../operations/op/OP-015.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-015 · Inspect a running container](../operations/op/OP-015.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 
+## [Database](../topics/database.md#members)
+
+| Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
+| --- | --- | --- | --- | --- | --- | --- |
+| [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [inspect](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[repeat](../weeks/WEEK-07/README.md#instructor-guide) (guided) | [repeat-demo](../weeks/WEEK-07/README.md#assessment-coverage) (guided) | [W7-01](../weeks/WEEK-07/README.md#curriculum-inventory)<br>[W7-04](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |
+| [OP-001 · Execute a read-only SQL query](../operations/op/OP-001.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-001 · Execute a read-only SQL query](../operations/op/OP-001.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-001 · Execute a read-only SQL query](../operations/op/OP-001.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [join](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[compare](../weeks/WEEK-07/README.md#instructor-guide) (guided) | [debug-demo](../weeks/WEEK-07/README.md#assessment-coverage) (guided) | [W7-01](../weeks/WEEK-07/README.md#curriculum-inventory)<br>[W7-03](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |
+
 ## [Integration](../topics/integration.md#members)
 
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
@@ -97,12 +108,9 @@ Weeks omitted below have unknown coverage for every item.
 
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
 | --- | --- | --- | --- | --- | --- | --- |
-| [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | Unknown | Unknown | [W7-04](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |
 | [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [trace](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[filter](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[deploy](../weeks/WEEK-07/README.md#instructor-guide) (guided) | Unknown | [W7-04](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |
+| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [inspect](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[trace](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[filter](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[deploy](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[repeat](../weeks/WEEK-07/README.md#instructor-guide) (guided) | [repeat-demo](../weeks/WEEK-07/README.md#assessment-coverage) (guided) | [W7-04](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [filter](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[deploy](../weeks/WEEK-07/README.md#instructor-guide) (guided) | Unknown | [W7-02](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |

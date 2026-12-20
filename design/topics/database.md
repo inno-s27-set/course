@@ -1,5 +1,39 @@
 # Database inspection
 
+## Members
+
+- [OP-005 · Browse stored rows](../operations/op/OP-005.md)
+- [OP-001 · Execute a read-only SQL query](../operations/op/OP-001.md)
+
+## Worked example
+
+Before [EX-006](../exercises/ex/EX-006.md), predict both counts for poll 17.
+Ana and Ben start on A. When Ana changes to B, A should fall from two to one and B should rise from zero to one.
+
+Use a proposed read-only view with one current choice per poll and voter.
+With other writes paused, refresh the rows in a separate session after the change commits.
+
+| Poll | Voter ID | Before | After |
+| --- | --- | --- | --- |
+| 17 | Ana | A | B |
+| 17 | Ben | A | A |
+| 18 | Ana | A | A |
+
+Run the supplied lookup before and after. Group the returned rows by choice, counting an absent choice as zero.
+
+```sql
+SELECT voter_id, choice FROM current_votes WHERE poll_id = 17 ORDER BY voter_id;
+```
+
+Ben accounts for the remaining A. Ana contributes only B. Omitting the poll filter would add an unrelated A.
+What if the table retains every change? Use the documented latest accepted version per poll and voter before grouping.
+Without a reliable order, ask for a current-state view. Counting distinct voters within each historical choice would count Ana twice.
+
+The [Week 7 walkthrough](../weeks/WEEK-07/README.md#teaching-links) keeps all submission attempts.
+A fourth attempt for X leaves its two distinct students unchanged. That exercise checks identity and scope, while the vote proposal also needs the current choice.
+
+## Earlier teaching material
+
 [Browse stored rows](../operations/op/OP-005.md).
 
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), compare the stored choices for the same poll before and after Ana switches from A to B.

@@ -80,17 +80,23 @@ Unlisted items have unknown coverage.
 
 | Source | Role | Item |
 | --- | --- | --- |
+| inspect | Guided practice | [OP-006 · Check a page after a browser action](../../operations/op/OP-006.md)<br>[OP-005 · Browse stored rows](../../operations/op/OP-005.md) |
+| join | Guided practice | [OP-001 · Execute a read-only SQL query](../../operations/op/OP-001.md) |
 | trace | Guided practice | [OP-006 · Check a page after a browser action](../../operations/op/OP-006.md)<br>[OP-004 · Find a request in the logs](../../operations/op/OP-004.md)<br>[OP-007 · Find a call in source code](../../operations/op/OP-007.md) |
 | filter | Assumed prerequisite | [OP-010 · Apply a supplied patch](../../operations/op/OP-010.md)<br>[OP-009 · Deploy a revision to staging](../../operations/op/OP-009.md) |
 | filter | Guided practice | [OP-008 · Run a supplied test](../../operations/op/OP-008.md)<br>[OP-006 · Check a page after a browser action](../../operations/op/OP-006.md)<br>[OP-004 · Find a request in the logs](../../operations/op/OP-004.md) |
+| compare | Guided practice | [OP-001 · Execute a read-only SQL query](../../operations/op/OP-001.md) |
 | debug | Guided practice | [OP-003 · Pause at a breakpoint and inspect a value](../../operations/op/OP-003.md) |
 | deploy | Assumed prerequisite | [OP-010 · Apply a supplied patch](../../operations/op/OP-010.md) |
 | deploy | Guided practice | [OP-008 · Run a supplied test](../../operations/op/OP-008.md)<br>[OP-009 · Deploy a revision to staging](../../operations/op/OP-009.md)<br>[OP-006 · Check a page after a browser action](../../operations/op/OP-006.md) |
+| repeat | Guided practice | [OP-005 · Browse stored rows](../../operations/op/OP-005.md)<br>[OP-006 · Check a page after a browser action](../../operations/op/OP-006.md) |
+| W7-01 | Required for outcome | [OP-005 · Browse stored rows](../../operations/op/OP-005.md)<br>[OP-001 · Execute a read-only SQL query](../../operations/op/OP-001.md) |
 | W7-02 | Required for outcome | [OP-007 · Find a call in source code](../../operations/op/OP-007.md)<br>[OP-004 · Find a request in the logs](../../operations/op/OP-004.md)<br>[OP-008 · Run a supplied test](../../operations/op/OP-008.md) |
-| W7-03 | Required for outcome | [OP-003 · Pause at a breakpoint and inspect a value](../../operations/op/OP-003.md) |
+| W7-03 | Required for outcome | [OP-003 · Pause at a breakpoint and inspect a value](../../operations/op/OP-003.md)<br>[OP-001 · Execute a read-only SQL query](../../operations/op/OP-001.md) |
 | W7-04 | Required for outcome | [OP-009 · Deploy a revision to staging](../../operations/op/OP-009.md)<br>[OP-006 · Check a page after a browser action](../../operations/op/OP-006.md)<br>[OP-005 · Browse stored rows](../../operations/op/OP-005.md) |
 | filter-demo | Demonstration (guided) | [OP-004 · Find a request in the logs](../../operations/op/OP-004.md) |
-| debug-demo | Demonstration (guided) | [OP-003 · Pause at a breakpoint and inspect a value](../../operations/op/OP-003.md) |
+| debug-demo | Demonstration (guided) | [OP-003 · Pause at a breakpoint and inspect a value](../../operations/op/OP-003.md)<br>[OP-001 · Execute a read-only SQL query](../../operations/op/OP-001.md) |
+| repeat-demo | Demonstration (guided) | [OP-005 · Browse stored rows](../../operations/op/OP-005.md)<br>[OP-006 · Check a page after a browser action](../../operations/op/OP-006.md) |
 
 ## Operations and tools
 
@@ -135,7 +141,7 @@ Only the [API cases and report completeness](../../assessment/assessment.md#week
 | --- | --- | --- | --- |
 | Sampled demonstration · filter-demo | W7-01, W7-02 | At the [first checkpoint](../../assessment/assessment.md#verify-the-first-repair), ask for the matching IDs, fresh event and explanation of the remaining discrepancy. | A hypothesis about the service still needs confirmation. |
 | Optional observation · debug-demo | W7-03 | When possible, watch the student compare both SQL counts with the calculation in the debugger. | The earlier report alone cannot establish debugger use. |
-| Sampled demonstration | W7-04 | At the [second checkpoint](../../assessment/assessment.md#verify-the-second-repair), ask for the extra stored attempt and unchanged counts before reset. | The dashboard alone cannot show that the attempt was stored. |
+| Sampled demonstration · repeat-demo | W7-04 | At the [second checkpoint](../../assessment/assessment.md#verify-the-second-repair), ask for the extra stored attempt and unchanged counts before reset. | The dashboard alone cannot show that the attempt was stored. |
 | Practice | W7-05 | Review the explanation of the simulated claim against both test inputs. | Report completeness cannot establish sound judgment. |
 | Graded API result | W7-02 | Exercise filtering earns 40 points. | The result cannot establish how the student found the fault. |
 | Graded API result | W7-03, W7-04 | Distinct counting earns 40 points and the combined case earns 10. | API cases cannot establish debugger use or manual verification of a new row. |

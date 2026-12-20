@@ -50,6 +50,7 @@ OP-006 = "TOOL-006"
 
 [[outcomes]]
 id = "W7-01"
+items = ["OP-005", "OP-001"]
 targets = ["CMP-012", "CMP-019"]
 rationale = "Matching submission IDs to student IDs explains why three attempts represent two students. The supplied join leaves selection of the relevant records in a new case untested."
 level = "Apply"
@@ -71,7 +72,7 @@ limit = "A supported hypothesis about the remaining count of three is enough her
 
 [[outcomes]]
 id = "W7-03"
-items = ["OP-003"]
+items = ["OP-003", "OP-001"]
 targets = ["CMP-019", "CMP-008", "CMP-003"]
 rationale = "Comparing both aggregates with the calculation explains why the service still returns three. The supplied path guides the investigation. The report alone cannot show that the student inspected the value."
 level = "Analyze"
@@ -103,7 +104,7 @@ limit = "Judge the supplied claim against these inputs. No general proof or live
 
 [[activities]]
 id = "inspect"
-operations = ["OP-006", "OP-005"]
+teaching = { OP-006 = "guided", OP-005 = "guided" }
 investigation = 1
 minutes = 10
 outcomes = ["W7-01"]
@@ -112,7 +113,7 @@ support = "Identify the staging database and show how to open the table."
 
 [[activities]]
 id = "join"
-operations = ["OP-001"]
+teaching = { OP-001 = "guided" }
 investigation = 1
 minutes = 8
 outcomes = ["W7-01"]
@@ -148,7 +149,7 @@ support = "Accept a testable hypothesis before debugger confirmation."
 
 [[activities]]
 id = "compare"
-operations = ["OP-001"]
+teaching = { OP-001 = "guided" }
 investigation = 2
 minutes = 8
 outcomes = ["W7-03"]
@@ -175,7 +176,7 @@ support = "Before running the two-exercise case, predict what the single-exercis
 
 [[activities]]
 id = "repeat"
-operations = ["OP-005", "OP-006"]
+teaching = { OP-005 = "guided", OP-006 = "guided" }
 investigation = 2
 minutes = 12
 outcomes = ["W7-04"]
@@ -204,7 +205,7 @@ limit = "A hypothesis about the service still needs confirmation."
 
 [[checks]]
 id = "debug-demo"
-items = ["OP-003"]
+items = ["OP-003", "OP-001"]
 guidance = "guided"
 tested_tools = []
 kind = "Optional observation"
@@ -214,6 +215,8 @@ limit = "The earlier report alone cannot establish debugger use."
 
 [[checks]]
 id = "repeat-demo"
+items = ["OP-005", "OP-006"]
+guidance = "guided"
 tested_tools = ["TOOL-005"]
 checkpoint = "repeat"
 kind = "Sampled demonstration"
