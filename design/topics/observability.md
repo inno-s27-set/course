@@ -3,6 +3,8 @@
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), match the browser request for a changed vote to a server event for the same request.
 Ask what additional evidence would show that the change persisted.
 
+[Find a request in the logs](../operations/op/OP-004.md).
+
 > The examples below come from the earlier submission-based labs.
 
 Debugging Gym has a modular FastAPI backend.

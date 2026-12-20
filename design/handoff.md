@@ -81,10 +81,10 @@ The checker, web interface and deployment workflows are design decisions and pro
   Local external references may be absent in another checkout.
 - Edit [scope.toml](curriculum/scope.toml) for weekly records and [scope-intro.template.md](curriculum/scope-intro.template.md) for the review introduction.
   Update the relevant handwritten notes alongside them.
-  Regenerate [scope.md](curriculum/scope.md) from the repository root with `python3 design/tools/render_scope.py` using Python 3.11 or later.
+  Regenerate [scope.md](curriculum/scope.md) from the repository root with `python3 design/helpers/render_scope.py` using Python 3.11 or later.
   The same command generates [week7.md](pilots/week7/week7.md) from [week7.toml](pilots/week7/week7.toml) and the weekly schedule.
   Keep both generated files with their inputs.
-- Run `python3 design/tools/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
+- Run `python3 design/helpers/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
   Use `.vscode/eslint/node_modules/.bin/eslint` on changed Markdown files when available.
   Check staged and unstaged changes separately.
 - Run `python3 design/pilots/week7/simulate_week7.py` to reproduce the workload scenarios.

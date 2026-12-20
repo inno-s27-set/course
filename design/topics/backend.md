@@ -3,6 +3,8 @@
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), follow the request that changes Ana’s vote from A to B.
 Pause in the handler and check which poll, voter and choice reach the voting rule.
 
+[Run a Python program](../operations/op/OP-002.md) or [inspect a value at a breakpoint](../operations/op/OP-003.md).
+
 > The examples below come from the earlier submission-based labs.
 
 ## Proposed local workflow

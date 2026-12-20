@@ -5,7 +5,7 @@ import re
 import sqlite3
 import tomllib
 
-from render_scope import CURRICULUM, PILOT, TOOLS, render, render_pilot
+from render_scope import CURRICULUM, PILOT, HELPERS, render, render_pilot
 
 
 def load(name):
@@ -183,7 +183,7 @@ def html(db, pilot):
     nav = "".join(f'<button value="{r["week"]}">W{r["week"]} · {clean(r["title"])}'
                   f' · {r["minutes"]} min</button>' for r in schedule)
     options = "".join(f'<option>{x}</option>' for x in sorted({r["evidence"] for r in rows} - {""}))
-    return ((TOOLS / "review.template.html").read_text().replace("@schedule@", nav)
+    return ((HELPERS / "review.template.html").read_text().replace("@schedule@", nav)
             .replace("@options@", options).replace("@help@", clean(pilot["help"]))
             .replace("@cards@", "\n".join(cards)))
 
@@ -200,7 +200,7 @@ if __name__ == "__main__":
     db.close()
     if args.check:
         if not path.exists() or path.read_text() != output:
-            raise SystemExit("Regenerate with python3 design/tools/render_competencies.py")
+            raise SystemExit("Regenerate with python3 design/helpers/render_competencies.py")
     else:
         path.write_text(output)
     for row in coverage:

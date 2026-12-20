@@ -1,0 +1,27 @@
+# Student operations
+
+An operation is an action a student can perform and show someone else.
+A [topic](../topics/README.md) describes what they study, a [tool](../tools/README.md) helps them act, and a [competency](../competencies/README.md) describes what they can decide and explain independently.
+
+For example, two students can run the same query and get the same row.
+If the instructions specify the voter, both have practised executing SQL.
+To see whether either can investigate a lost vote, change the case and ask which row would distinguish a lost write from a stale display.
+
+## Proposed records
+
+- [OP-001 · Execute a read-only SQL query](op/OP-001.md)
+- [OP-002 · Run a Python program](op/OP-002.md)
+- [OP-003 · Pause at a breakpoint and inspect a value](op/OP-003.md)
+- [OP-004 · Find a request in the logs](op/OP-004.md)
+
+## Adding a record
+
+Give a reusable action a verb and an observable result.
+Keep tool-specific instructions in the linked tool record and one-off steps in the exercise.
+If only the tool changes, link another tool to the same operation.
+
+Copy an existing record and assign the next unused number above the highest issued ID.
+Keep IDs stable and never reuse retired numbers.
+Update this index, the tool record and the relevant topic links.
+Use the [topic review](../curriculum/topic-outcomes.md#reading-the-review) to distinguish guided practice from independent decisions in each exercise.
+A proposed operation adds no exam requirement.

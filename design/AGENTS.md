@@ -9,7 +9,8 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 - Put teaching plans, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and pilot data and workload studies in `pilots/weekN/`.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
-- Keep shared renderers, templates and tests in `tools/`. See the [tools guide](tools/README.md) for evidence classifications, catalogue review and workload simulation.
+- Keep student tool records in `tools/tool/TOOL-NNN.md` and update the [tool index](tools/README.md).
+- Keep shared renderers, templates and tests in `helpers/`. See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
 
 ## Edit the sources
 
@@ -18,7 +19,7 @@ Edit authored Markdown directly. The three reviews below are generated. Regenera
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
 | `render_scope.py` | `curriculum/scope.toml`, `curriculum/scope-intro.template.md`, `pilots/week7/week7.toml` | `curriculum/scope.md`, `pilots/week7/week7.md` |
-| `render_competencies.py` | `curriculum/scope.toml`, `pilots/week7/week7.toml`, `curriculum/competencies.toml`, `tools/review.template.html` | `curriculum/competencies.html` |
+| `render_competencies.py` | `curriculum/scope.toml`, `pilots/week7/week7.toml`, `curriculum/competencies.toml`, `helpers/review.template.html` | `curriculum/competencies.html` |
 
 Keep problem keys stable when weeks move. Each key in `scope.toml` needs a matching target in `competencies.toml`, such as `[count]` and `[targets.count]`.
 In both the weekly schedule and pilot outcome list, `requires` may reference only earlier entries. Schedule prerequisite activities first.
@@ -34,11 +35,11 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 Use Python 3.11 or later. Run both renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
 
 ```sh
-python3 -B design/tools/render_scope.py
-python3 -B design/tools/render_competencies.py
-python3 -B design/tools/render_scope.py --check
-python3 -B design/tools/render_competencies.py --check
-python3 -B design/tools/test_competencies.py
+python3 -B design/helpers/render_scope.py
+python3 -B design/helpers/render_competencies.py
+python3 -B design/helpers/render_scope.py --check
+python3 -B design/helpers/render_competencies.py --check
+python3 -B design/helpers/test_competencies.py
 ```
 
 After a move, search the repository for the old path and filename. Check incoming links and resolve outgoing links and heading anchors from each document's new location, including generated Markdown and HTML.

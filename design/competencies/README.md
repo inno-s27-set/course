@@ -165,6 +165,8 @@ The faster response cannot compensate for incorrect counts, and the correct coun
 
 ## Supporting operations in the exam
 
+See the [operation records](../operations/README.md) for guided examples and the decisions students can make on a changed case.
+
 Students use Python assertions, HTTP requests, SQL queries and debugger observations to gather evidence.
 For example, inspecting a stored choice helps [trace a vote](cmp/CMP-002.md).
 Explaining why that observation rules out a cause contributes to [diagnosis](cmp/CMP-003.md).

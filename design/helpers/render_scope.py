@@ -3,9 +3,9 @@ import argparse
 from pathlib import Path
 import tomllib
 
-TOOLS = Path(__file__).resolve().parent
-CURRICULUM = TOOLS.parent / "curriculum"
-PILOT = TOOLS.parent / "pilots" / "week7"
+HELPERS = Path(__file__).resolve().parent
+CURRICULUM = HELPERS.parent / "curriculum"
+PILOT = HELPERS.parent / "pilots" / "week7"
 ROUTINE = [(15, "the quiz"), (20, "fork and setup"),
            (25, "peer review"), (20, "recovery and debrief")]
 FIELDS = {"title", "notes", "swp", "requires", "decision", "tasks", "level", "check", "limit"}
@@ -182,6 +182,6 @@ if __name__ == "__main__":
     for view, result in views.items():
         if args.check:
             if not view.exists() or view.read_text() != result:
-                parser.error(f"Stale {view.name}. Regenerate with python3 design/tools/render_scope.py")
+                parser.error(f"Stale {view.name}. Regenerate with python3 design/helpers/render_scope.py")
         else:
             view.write_text(result)
