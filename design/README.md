@@ -2,6 +2,7 @@
 
 [Lecture Polls](https://github.com/inno-s27-set/lecture-polls) is the teaching project for the SET pilot.
 Start with the [target competencies](curriculum/competencies.md) and [individual exam](assessment/exam.md).
+See the [TA grading guide](assessment/grading.md) for practice judgments and pilot checks.
 The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints.md) and [assumptions to verify](assumptions.md).
 
 ## First investigation · Trace a changed vote

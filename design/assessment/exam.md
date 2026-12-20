@@ -3,6 +3,7 @@
 This is the current design direction for labs 10 and 11.
 The [supervised investigation](../course-decisions/cdr/CDR-008.md) replaces the [recorded project proposal](final.md) in planning.
 The scoring rubric, exact duration and submission mechanics still need a pilot.
+Use the [TA grading guide](grading.md) to assess the report, applied repair and live defense during the pilot.
 See the [target competencies](../curriculum/competencies.md) and the decisions on [incident design](../course-decisions/cdr/CDR-005.md), [patch release](../course-decisions/cdr/CDR-006.md) and [live defense](../course-decisions/cdr/CDR-007.md).
 See also the [course constraints](../constraints.md).
 
@@ -54,7 +55,8 @@ Everyone else has a scheduled individual defense in lab 11 under the same condit
 The submitted work stays frozen.
 
 - Reproduce the decisive part of the investigation live and explain what the observations establish.
-- When the TA changes an input or observation, predict aloud how two candidate repairs would behave before using the laptop. Demonstrate a check.
+- When the TA changes an input or observation, predict aloud how two candidate repairs would behave before using the laptop.
+  Demonstrate a check.
   Choose a next check and explain what its possible results would mean.
 - Demonstrate debugger use briefly.
   If the live investigation already shows breakpoint choice, triggering execution, inspecting a value and identifying the caller, count that evidence once.
