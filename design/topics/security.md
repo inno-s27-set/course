@@ -1,5 +1,11 @@
 # Proposed security scope
 
+For the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), compare two signed-in teachers attempting to close the same poll.
+Only the owner should succeed.
+Check that a rejected request leaves voting open.
+
+> The examples below come from the earlier submission-based labs.
+
 Integrate two cases into deployment, architecture and observability.
 The university offers an optional security specialization later in the degree.
 SET has no security track and cannot assume that students will take the specialization.
@@ -73,7 +79,8 @@ Include a revoked role as the example of a claim that can become stale.
 Students need no token implementation exercise.
 
 Staging uses HTTP at the VM IP address and port.
-Use synthetic data and disposable credentials unique to the lab. Explain that anyone able to observe the traffic could capture session cookies.
+Use synthetic data and disposable credentials unique to the lab.
+Explain that anyone able to observe the traffic could capture session cookies.
 A browser will not send a Secure cookie over plain HTTP to a non-loopback VM address.
 
 ## Why staging uses Caddy as a reverse proxy

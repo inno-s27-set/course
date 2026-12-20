@@ -38,7 +38,7 @@ The existing schedule, assessment rules and project brief remain unchanged while
   With documentation and conventional tools, students should reproduce a problem, collect evidence, locate its cause and check a repair.
   The instructor is concerned that requiring substantial implementation could reward access to agents and leave other students struggling.
 - **Teach through focused exercises and unfamiliar investigations, then integrate the skills in a shared project.**
-  Debugging Gym is a candidate.
+  The [subsequent project decision](course-decisions/cdr/CDR-002.md) selects Lecture Polls for the pilot.
   Decide which competencies need a whole application before specifying its features.
 - **Use Python.**
   Budget time to teach the Python students need to read, run and inspect supplied programs.

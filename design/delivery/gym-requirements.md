@@ -1,9 +1,9 @@
 # What SET needs from Debugging Gym
 
-Use this brief in the product requirements discussion.
-It records agreed course constraints and capabilities implied by the proposed labs.
-The product session will settle the detailed workflows, interfaces and acceptance criteria.
-Run the [live pilot](../topics/database.md#week-7-live-pilot-prerequisites) once the full application works.
+This brief describes the alternative project.
+Use the [Lecture Polls decision](../course-decisions/cdr/CDR-002.md) for current planning.
+
+The following capabilities come from the earlier lab plan.
 
 ## Three journeys to demonstrate
 

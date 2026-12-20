@@ -7,7 +7,7 @@ When a premise changes, review the linked [course decisions](course-decisions/RE
 ## Index
 
 Cite a course constraint by its link, for example [SET CON-001](#con-001).
-Debugging Gym assigns IDs independently in its [own register](../debugging-gym/docs/constraints/README.md).
+Product repositories assign their own constraint IDs.
 
 IDs follow creation order, so numbers within a topic may have gaps.
 Assign the next ID after the highest issued number, append the record to [Records](#records) and link it under the relevant topic below.
@@ -64,7 +64,7 @@ See [independent work](curriculum/competencies.md#conditions-for-independent-wor
 
 **Derived** — To demonstrate [independent diagnosis](curriculum/competencies.md#cmp-003) within the [practice budget](#con-007), students must understand the system well enough to recognize unexpected behavior.
 
-See the [polling application pilot](course-decisions/cdr/CDR-002.md#teaching-project-to-pilot).
+See the [Lecture Polls pilot](course-decisions/cdr/CDR-002.md#teaching-project-to-pilot).
 
 ### CON-005
 

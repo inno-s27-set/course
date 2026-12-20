@@ -1,6 +1,7 @@
 # SET design handoff · 16 December 2026
 
 > This handoff preserves the earlier project discussion.
+> Its readiness checks do not apply to the [Lecture Polls pilot](course-decisions/cdr/CDR-002.md).
 > See the [individual investigation and live defense](assessment/exam.md) for the current direction.
 
 ## Resume at question 179

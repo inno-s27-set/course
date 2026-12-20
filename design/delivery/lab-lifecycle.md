@@ -4,8 +4,8 @@
 
 Publish each lab in a separate repository.
 Each student forks that lab's repository and works in their own fork.
-Every lab ships a complete, runnable version of Debugging Gym, including week 1.
-The investigation focuses on selected features.
+Each lab ships a runnable version of the code needed for that investigation.
+For [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), start with Python functions and add storage and HTTP as students learn to inspect them.
 Start from a tested baseline and allow fixes between lab releases.
 Record any deliberate fault and its expected symptom separately from baseline behavior.
 Previous forks retain student work and review history.

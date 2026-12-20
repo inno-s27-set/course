@@ -1,5 +1,10 @@
 # Database inspection
 
+For the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), compare the stored choices for the same poll before and after Ana switches from A to B.
+Explain which record determines Ana’s contribution and why Ben’s vote still counts for A.
+
+> The examples below come from the earlier submission-based labs.
+
 The in-depth database course comes in the spring of year two.
 Assume no prior SQL experience.
 Use the supplied schema, queries, migrations and seed data.
@@ -52,9 +57,7 @@ Revisit the criteria and timing after observing a first-year student.
 
 ### Week 7 live pilot prerequisites
 
-Wait for a fully working Debugging Gym before running the live pilot.
-The instructor will discuss product requirements in a separate session and then build the application.
-The following checks cover the week 7 scenario only.
+These prerequisites apply only to the earlier week 7 submission-counting study.
 
 Verify the teacher dashboard on a known working revision with two exercises, three seeded student identities and a repeat submission path.
 Store attempts in PostgreSQL and provide pgAdmin, a local debugger launch configuration and a staging deployment with request IDs and OpenObserve.

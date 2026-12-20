@@ -1,7 +1,9 @@
-# Debugging the FastAPI backend
+# Debugging the backend
 
-Distinguish debugging an exercise program inside Debugging Gym from debugging the application that serves requests.
-The latter lets students connect a browser observation to Python code and database state.
+For the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), follow the request that changes Ana’s vote from A to B.
+Pause in the handler and check which poll, voter and choice reach the voting rule.
+
+> The examples below come from the earlier submission-based labs.
 
 ## Proposed local workflow
 

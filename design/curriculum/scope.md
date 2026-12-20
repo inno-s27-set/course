@@ -2,6 +2,9 @@
 
 # SET scope review · Ten lectures and eleven sessions
 
+This review covers the earlier lab sequence.
+See the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md) for current planning.
+
 Students follow one system from a clean checkout through a customer incident.
 The target is individual investigation in a familiar system using supplied tools, diagrams and patches.
 The [2026 Software Project assignments](swp-evidence.md) motivate these problems.

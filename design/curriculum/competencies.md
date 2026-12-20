@@ -5,6 +5,7 @@ By the end of SET, each student should be able to **independently diagnose a fau
 ## Conditions for independent work
 
 Students know the application and its ordinary behavior from practice.
+In the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), they first explain why changing a vote moves one count between choices while the total stays the same.
 They investigate an unfamiliar problem with access to requirements, documentation, conventional development tools, tests and candidate patches.
 Each student chooses what to inspect, predicts what they expect to observe and defends their conclusions without help from a coding agent or another person.
 The [individual exam](../assessment/exam.md) supplies the patches.

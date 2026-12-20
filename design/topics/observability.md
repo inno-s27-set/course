@@ -1,5 +1,10 @@
 # Observability in a modular monolith
 
+For the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), match the browser request for a changed vote to a server event for the same request.
+Ask what additional evidence would show that the change persisted.
+
+> The examples below come from the earlier submission-based labs.
+
 Debugging Gym has a modular FastAPI backend.
 A call between modules can occur inside one process.
 Draw process boundaries explicitly so students can distinguish a module call from a network request.

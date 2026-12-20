@@ -1,6 +1,7 @@
 # Course design and teaching principles
 
-> The Gym project, agent permissions and workload below reflect the earlier plan.
+> The project, agent permissions and workload below reflect the earlier plan.
+> For new labs, start with the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md).
 > See the [individual investigation and live defense](../assessment/exam.md) for the current direction.
 
 The agreed structure follows the system across weeks, uses problems to drive labs and teaches tool fundamentals and tradeoffs in lectures.

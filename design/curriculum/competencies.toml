@@ -77,7 +77,7 @@ why = "A changed observation can invalidate the original explanation and redirec
 gap = "A partly correct or prompted answer can pass without independently selecting a discriminating check."
 
 [profiles]
-routine = "In a familiar Debugging Gym instance with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only."
+routine = "In a familiar application with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only."
 workshop = "Own the case and select the evidence on the shared revision. Use project documentation, TA consultation and optional agent or peer trials. Explain the result personally."
 defense = "Respond individually about your own case with the summary and recording available. Neutral reminders are allowed. Choose the next check without diagnostic hints."
 

@@ -1,6 +1,7 @@
 # Eleven-session teaching plan
 
-> The workshop and recording schedule below belongs to the earlier plan.
+> This schedule covers the alternative project.
+> Start with the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md) for new labs.
 > See the [individual investigation and live defense](../assessment/exam.md) for the current direction.
 
 The course follows Debugging Gym from first launch to evidence about its behavior on staging.

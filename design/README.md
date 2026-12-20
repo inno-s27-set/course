@@ -1,7 +1,19 @@
 # SET course design
 
-Start with the [assumptions to verify](assumptions.md), the [course constraints](constraints.md), the [target competencies](curriculum/competencies.md), the [teaching project decision](course-decisions/cdr/CDR-002.md) and the [individual exam design](assessment/exam.md).
-The detailed schedule, generated reviews and grading model still describe the earlier Debugging Gym proposal.
+[Lecture Polls](https://github.com/inno-s27-set/lecture-polls) is the teaching project for the SET pilot.
+Start with the [target competencies](curriculum/competencies.md) and [individual exam](assessment/exam.md).
+The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints.md) and [assumptions to verify](assumptions.md).
+
+## First investigation · Trace a changed vote
+
+Ana and Ben both vote for A.
+Ana switches to B.
+Ask students to predict the result before they run the code.
+Each student contributes only their latest choice, so A and B each receive one vote.
+
+Start with the tally in Python.
+Once students have practised HTTP and SQL, use the [changed-vote pilot](https://github.com/inno-s27-set/lecture-polls/blob/main/docs/quality-requirements/QR-001.md) to check whether they can follow Ana’s request to the stored choice and explain the result without hints.
+Check this ordinary behavior before introducing a fault.
 
 ## What belongs in the course repository
 
@@ -12,21 +24,18 @@ Check public tasks, commits, generated files and archives for accidental disclos
 The course works without the instructor checkout.
 Authorized staff can run `git submodule update --init --checkout private` when needed.
 
-## Review the existing curriculum
+## Earlier lab and assessment materials
 
-Use the [scope review](curriculum/scope.md) to see what students investigate in each of the eleven sessions and how much time each activity takes.
-Use the [teaching plan](curriculum/weeks.md) to prepare a session.
-Open the [earlier competency catalogue](curriculum/competencies.html) locally in a browser to compare intended skills with the evidence collected.
+[Debugging Gym](delivery/gym-requirements.md) remains an alternative.
+Its submission-counting labs illustrate how to teach inspection, debugging and testing.
+Their setup, timings and grading rules still need review before reuse with Lecture Polls.
 
-Use the [competency interview](design-handoff.md) to review open questions about independent coding in labs.
-The [earlier interview handoff](handoff.md) covers assessment rules and the week 7 pilot.
+- Compare the [teaching plan](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
+- Consult the [competency interview](design-handoff.md) for open questions about independent coding and the [earlier handoff](handoff.md) for assessment questions.
+- Review the [grading model](assessment/assessment.md) and [recorded project brief](assessment/final.md) when comparing assessment options.
+- See [delivery](delivery/) for lab operations, [topics](topics/) for worked examples and the [week 7 study](pilots/week7/) for workload estimates.
 
-## Find materials by purpose
+## Maintaining the design
 
-- [Curriculum](curriculum/) covers the [course design and teaching principles](curriculum/overview.md), schedule, outcomes and Software Project evidence.
-- [Assessment](assessment/) contains the [grading and passing rules](assessment/assessment.md) and [earlier project brief](assessment/final.md).
-- [Delivery](delivery/) covers collaboration, lab setup and reset, reference materials and Debugging Gym requirements.
-- [Topics](topics/) contains engineering notes, worked examples and proposed checks.
-- [Week 7 pilot](pilots/week7/) includes the [instructor guide](pilots/week7/week7.md), pilot data and workload simulation.
 - [Course decision records](course-decisions/README.md) explain course choices and their tradeoffs.
 - [Tools](tools/README.md) lists the inputs and commands for regenerating and checking the reviews.
