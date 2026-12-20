@@ -1,5 +1,7 @@
 # Database inspection
 
+[Browse stored rows](../operations/op/OP-005.md).
+
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), compare the stored choices for the same poll before and after Ana switches from A to B.
 Explain which record determines Ana’s contribution and why Ben’s vote still counts for A.
 

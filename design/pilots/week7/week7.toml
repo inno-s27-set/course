@@ -3,8 +3,17 @@ problem = "The dashboard shows four students for X. Which submissions belong to 
 help = "Students may work in pairs, consult the wiki, ask a TA and use [progressive hints and the repair sequence](../../delivery/reference.md#help-at-the-point-of-failure)."
 materials = "Supply the schema, seeded records, queries, patches and tests. Introduce SQL and keys here."
 
+[operation_tools]
+OP-001 = "TOOL-005"
+OP-003 = "TOOL-003"
+OP-004 = "TOOL-004"
+OP-005 = "TOOL-005"
+OP-006 = "TOOL-006"
+
 [[outcomes]]
 id = "W7-01"
+targets = ["CMP-012", "CMP-019"]
+rationale = "Matching submission IDs to student IDs explains why three attempts represent two students. The supplied join leaves selection of the relevant records in a new case untested."
 level = "Apply"
 requires = []
 action = "After the introduction to keys, [inspect the rows](../../curriculum/weeks.md#inspect-the-submissions), adapt the exercise filter and run the supplied join."
@@ -13,6 +22,8 @@ limit = "Use IDs to establish identity. No join writing or repair is required."
 
 [[outcomes]]
 id = "W7-02"
+targets = ["CMP-002", "CMP-015", "CMP-003"]
+rationale = "Tracing Y from the request to the repository explains the first discrepancy. A search hint can supply the route to the code, and a passing test alone cannot show how the student found the cause."
 level = "Analyze"
 requires = ["W7-01"]
 action = "Use request correlation to [trace the unexpected row](../../curriculum/weeks.md#trace-the-first-discrepancy) and test the filter patch."
@@ -21,6 +32,8 @@ limit = "A supported hypothesis about the remaining count of three is enough her
 
 [[outcomes]]
 id = "W7-03"
+targets = ["CMP-019", "CMP-008", "CMP-003"]
+rationale = "Comparing both aggregates with the calculation explains why the service still returns three. The supplied path guides the investigation. The report alone cannot show that the student inspected the value."
 level = "Analyze"
 requires = ["W7-02"]
 action = "With the first repair in place, [compare the supplied aggregates](../../curriculum/weeks.md#test-the-hypothesis-about-the-remaining-discrepancy) and inspect the same data in the local debugger."
@@ -29,6 +42,8 @@ limit = "Trace the supplied service path. No ORM internals are required."
 
 [[outcomes]]
 id = "W7-04"
+targets = ["CMP-009", "CMP-012", "CMP-019"]
+rationale = "Matching the deployment to the tested revision and finding a fourth row with unchanged counts would verify the repair. API results alone establish neither the running revision nor the new row."
 level = "Apply"
 requires = ["W7-03"]
 action = "Test and deploy the service patch and [repeat a submission](../../curriculum/weeks.md#verify-the-second-repair) before resetting the fixture."
@@ -37,6 +52,8 @@ limit = "Use the supplied cases and reset procedure. No test authoring is requir
 
 [[outcomes]]
 id = "W7-05"
+targets = ["CMP-006"]
+rationale = "Predicting how a missing filter could pass the first test exposes a gap in the claim. The second case is supplied, so success leaves independent choice of a discriminating case untested."
 level = "Evaluate"
 requires = ["W7-03"]
 action = "Use the per-exercise rule and the supplied tests to [review the simulated claim](../../topics/quality.md#proposed-patch-review-exercise). Predict the gap before running the second case."
@@ -45,6 +62,7 @@ limit = "Judge the supplied claim against these inputs. No general proof or live
 
 [[activities]]
 id = "inspect"
+operations = ["OP-006", "OP-005"]
 investigation = 1
 minutes = 10
 outcomes = ["W7-01"]
@@ -53,6 +71,7 @@ support = "Identify the staging database and show how to open the table."
 
 [[activities]]
 id = "join"
+operations = ["OP-001"]
 investigation = 1
 minutes = 8
 outcomes = ["W7-01"]
@@ -61,6 +80,7 @@ support = "Keep the submission and student IDs visible alongside names."
 
 [[activities]]
 id = "trace"
+operations = ["OP-006", "OP-004", "OP-007"]
 investigation = 1
 minutes = 10
 outcomes = ["W7-02"]
@@ -69,6 +89,7 @@ support = "Reuse the week 5 search and provide the log message as a source navig
 
 [[activities]]
 id = "filter"
+operations = ["OP-010", "OP-008", "OP-009", "OP-006", "OP-004"]
 investigation = 1
 minutes = 12
 outcomes = ["W7-02"]
@@ -77,6 +98,7 @@ support = "Time the build and ingestion delay. Check the deployed revision befor
 
 [[activities]]
 id = "predict"
+no_operation = "Students explain the existing results and predict the next observation before running another check."
 investigation = 1
 minutes = 5
 outcomes = ["W7-02", "W7-03"]
@@ -85,6 +107,7 @@ support = "Accept a testable hypothesis before debugger confirmation."
 
 [[activities]]
 id = "compare"
+operations = ["OP-001"]
 investigation = 2
 minutes = 8
 outcomes = ["W7-03"]
@@ -93,6 +116,7 @@ support = "Reuse the filter and change only the aggregation."
 
 [[activities]]
 id = "debug"
+operations = ["OP-003"]
 investigation = 2
 minutes = 12
 outcomes = ["W7-03"]
@@ -101,6 +125,7 @@ support = "Verify the same seed data and first patch locally. Check which host t
 
 [[activities]]
 id = "deploy"
+operations = ["OP-010", "OP-008", "OP-009", "OP-006"]
 investigation = 2
 minutes = 15
 outcomes = ["W7-04", "W7-05"]
@@ -109,6 +134,7 @@ support = "Before running the two-exercise case, predict what the single-exercis
 
 [[activities]]
 id = "repeat"
+operations = ["OP-005", "OP-006"]
 investigation = 2
 minutes = 12
 outcomes = ["W7-04"]
@@ -117,6 +143,7 @@ support = "Keep the teacher and student sessions separate. Students can [update 
 
 [[activities]]
 id = "review"
+no_operation = "Students judge the claim from saved results. Submitting the lab is an administrative step."
 investigation = 2
 minutes = 8
 outcomes = ["W7-05"]

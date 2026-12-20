@@ -2,6 +2,7 @@
 import re
 import unittest
 
+from render_scope import HELPERS, render_pilot
 from render_competencies import html, load, model
 
 
@@ -15,6 +16,40 @@ class ReviewTests(unittest.TestCase):
         db = model(self.weeks, self.pilot, self.data)
         self.addCleanup(db.close)
         return db
+
+    def test_pilot_mappings(self):
+        guide = render_pilot(self.weeks, self.pilot)
+        for step in self.pilot["activities"]:
+            row = next(line for line in guide.splitlines() if line.startswith(f"| {step['id']} |"))
+            for ref in step.get("operations", []):
+                self.assertIn(f"operations/op/{ref}.md", row)
+            if "no_operation" in step:
+                self.assertIn(step["no_operation"], row)
+        for outcome in self.pilot["outcomes"]:
+            row = next(line for line in guide.splitlines() if outcome["rationale"] in line)
+            self.assertTrue(row.startswith(f"| {outcome['id']} |"))
+            for ref in outcome["targets"]:
+                self.assertIn(f"competencies/cmp/{ref}.md", row)
+        for op, tool in self.pilot["operation_tools"].items():
+            self.assertIn(f"tools/tool/{tool}.md", guide)
+            self.assertIn(f"tools/tool/{tool}.md", (HELPERS.parent / f"operations/op/{op}.md").read_text())
+            self.assertIn(f"operations/op/{op}.md", (HELPERS.parent / f"tools/tool/{tool}.md").read_text())
+
+    def test_invalid_pilot_mappings(self):
+        for group, field, value, error in [
+            ("activities", "operations", [], "operation mapping"),
+            ("activities", "no_operation", "Conflicting explanation", "operation mapping"),
+            ("activities", "operations", ["OP-999"], "OP reference"),
+            ("outcomes", "targets", ["CMP-999"], "CMP reference"),
+            ("outcomes", "rationale", " ", "competency mapping"),
+            ("operation_tools", "OP-005", "TOOL-999", "TOOL reference"),
+        ]:
+            with self.subTest(group=group, field=field):
+                pilot = load("week7")
+                item = pilot[group] if group == "operation_tools" else pilot[group][0]
+                item[field] = value
+                with self.assertRaisesRegex(ValueError, error):
+                    render_pilot(self.weeks, pilot)
 
     def test_schedule_and_links(self):
         db = self.build()

@@ -9,6 +9,8 @@ The [design helpers](../helpers/README.md) maintain the course materials.
 - [TOOL-002 · uv](tool/TOOL-002.md)
 - [TOOL-003 · Python debugger](tool/TOOL-003.md)
 - [TOOL-004 · OpenObserve](tool/TOOL-004.md)
+- [TOOL-005 · pgAdmin](tool/TOOL-005.md)
+- [TOOL-006 · Browser](tool/TOOL-006.md)
 
 ## Adding a record
 

@@ -5,6 +5,8 @@ Pause in the handler and check which poll, voter and choice reach the voting rul
 
 [Run a Python program](../operations/op/OP-002.md) or [inspect a value at a breakpoint](../operations/op/OP-003.md).
 
+[Find a call in source code](../operations/op/OP-007.md) and [apply a supplied patch](../operations/op/OP-010.md).
+
 > The examples below come from the earlier submission-based labs.
 
 ## Proposed local workflow

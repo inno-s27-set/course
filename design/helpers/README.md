@@ -7,6 +7,10 @@ The same command generates the [week 7 inventory, instructor guide and assessmen
 Give each outcome, activity and check a unique ID.
 List prerequisite outcomes first and reference outcome IDs from the activities and checks.
 Enter minutes once per activity, even when several outcomes share it.
+List each activity’s OP IDs in `operations` or explain the absence of a separate operation in `no_operation`.
+Use `operation_tools` for the TOOL ID used in this pilot for each operation with a known tool.
+Give each outcome CMP IDs in `targets` and a `rationale` explaining what guided practice leaves untested.
+The pilot review reads the linked catalogue titles, so regenerate it after renaming a record.
 Commit both generated documents alongside their inputs.
 Use `python3 design/helpers/render_scope.py --check` to detect stale output.
 

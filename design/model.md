@@ -11,7 +11,7 @@ Use the [glossary](glossary.md) to look up a term.
 
 Solid arrows show relationships described in the catalogues, teaching plans or assessment guidance, including records still marked **proposed**.
 Dashed arrows show proposed links from individual teaching activities and outcomes to named OP and CMP records.
-The diagram describes how to read the design.
+The Week 7 pilot records these proposed links for [activities](pilots/week7/week7.md#operations-and-tools) and [outcomes](pilots/week7/week7.md#competencies-practised).
 It does not imply that every link is stored or checked automatically.
 
 ```mermaid

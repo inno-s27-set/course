@@ -13,6 +13,12 @@ To see whether either can investigate a lost vote, change the case and ask which
 - [OP-002 · Run a Python program](op/OP-002.md)
 - [OP-003 · Pause at a breakpoint and inspect a value](op/OP-003.md)
 - [OP-004 · Find a request in the logs](op/OP-004.md)
+- [OP-005 · Browse stored rows](op/OP-005.md)
+- [OP-006 · Check a page after a browser action](op/OP-006.md)
+- [OP-007 · Find a call in source code](op/OP-007.md)
+- [OP-008 · Run a supplied test](op/OP-008.md)
+- [OP-009 · Deploy a revision to staging](op/OP-009.md)
+- [OP-010 · Apply a supplied patch](op/OP-010.md)
 
 ## Adding a record
 
