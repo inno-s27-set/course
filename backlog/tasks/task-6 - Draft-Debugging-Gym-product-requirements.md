@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-17T17:58:37Z'
-updated_date: '2026-12-19T15:42:41Z'
+updated_date: '2026-12-20T06:50:19Z'
 labels: []
 dependencies: []
 ordinal: 6000
@@ -81,6 +81,8 @@ Keep publication runs together until success or validation failure. Verify queue
 Record arrival order across ordinary publication and submission requests. Check both orderings and keep retry precedence over publication open.
 
 Review active constraints against all 20 FRs and existing ADRs. Reclassify duplicate records with stable links, narrow mixed constraints, preserve agreed scope and verify references and criteria.
+
+Consolidate instructor inspection around observable Gym behavior. Delegate ordinary code viewer interactions to the library, evaluate Monaco in a proposed ADR and verify references and examples.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -264,6 +266,40 @@ Removed the remaining draft redirects (CON-010 and CON-012) and superseded reten
 
 Restored an empty Inactive table consistent with the other registers and documented how to retire constraints. All 11 active rows remain. git diff --check passed.
 
+Batch 16 confirmed immediate invalidation on cancellation or decline, one use by the initiating installation and periodic outbound approval checks for Remote-SSH. Updated FR-018 AC-02/08/09, indexes, ADR-006 and local Gym handoff. The credential format remains open. Nix formatting, offline Lychee (554 successful, 11 excluded), 65 handoff links, criterion ID uniqueness and git diff --check passed. No sign-in implementation to exercise. Batch 17 covers hidden-test label warnings.
+
+Batch 17 confirmed phrase highlights with reasons and automatic warning updates after edits. FR-026 AC-03/04 show two warnings clearing independently while confirmation stays mandatory. Updated the requirements index and local handoff. Formatting, offline Lychee (557 successful, 11 excluded), 66 handoff links, unique criterion IDs and whitespace checks passed. No running extension to test. Batch 18 covers example detection rules.
+
+Revised batch 18 supersedes batch 17 and earlier automated label warnings. Teachers judge possible disclosures using a reminder above the complete preview and must explicitly confirm review. Removed automated detection from FR-026, FR-006, ADR-005, the index and local handoff. Formatting, offline Lychee (554 successful, 11 excluded), handoff anchors, unique criterion IDs and whitespace checks passed. No implementation to test. Next decision covers retention of raw submission output.
+
+Batch 19 confirmed discarding raw submission output, runtime names and diagnostics even from operator logs. FR-022 AC-02 is accepted. ADR-005 retains the proposed transport separately. Updated indexes and local handoff. Nix formatting, offline Lychee (556 successful, 11 excluded), handoff links, unique criterion IDs and whitespace checks passed. Runtime retention remains untested. Batch 20 covers local visible tests.
+
+Batch 20 confirmed full local output by default and success only when every expected visible test runs and passes. Updated FR-001/002, both indexes and handoff. FR-002 AC-04/05 cover skipped and missing tests. Whitespace check passed. Instructor requested formatting at session end, so Nix formatting and full link checks are deferred. Next question covers unsaved solution edits before local checks.
+
+Revised batch 21 confirmed automatic saving of modified solution files for the current assignment before extension-initiated visible tests. FR-004 AC-08 covers multiple files. Manual commands and submission prompts are unchanged. Updated index and handoff. Whitespace check passed. Formatting and full link checks deferred to session end.
+
+Batch 22 extends automatic saving to edited visible tests in the current assignment. FR-004 AC-09 checks that a revised assertion runs immediately. Updated index and handoff. Server verification still uses published tests. Whitespace check passed. Formatting and full link checks remain deferred to session end.
+
+Batch 23 confirmed all discovered student tests count locally. FR-002 AC-06/07 cover a new counterexample and a missing supplied test masked by an extra passing test. Updated index and handoff. Workspace auto-save remains a suggestion. Whitespace check passed. Formatting and full link checks deferred to session end.
+
+Batch 24 chose Python-only afterDelay auto-save at 1000 ms in downloaded exercises. FR-004 AC-10, index and handoff updated. Save-before-run still applies during the delay and submission prompts for remaining edits. Checked the JSON example, criterion IDs and whitespace. Runtime untested. Full formatting and link checks deferred to session end.
+
+Batch 25 confirmed pausing setup and offering Retry when Git is unavailable or the starter commit fails. FR-004 AC-11 requires exactly one starter commit after recovery. Updated index and handoff. Criterion IDs and whitespace checked. Runtime untested. Formatting and full link checks deferred to session end.
+
+Batch 26 confirmed automatic sibling folder creation on conflicts, displaying its path and reusing that working copy. FR-004 AC-12 checks two occupied names and reopening after an edit. Updated index and handoff. Criterion IDs and whitespace checked. Formatting and full link checks deferred to session end.
+
+Batch 27 confirmed student choice between locating an existing working copy and downloading the assigned starter again. FR-004 AC-13/14 cover preserving the moved copy and waiting before downloading. Updated index and handoff. Criterion IDs and whitespace checked. Formatting and full link checks deferred to session end.
+
+Batch 28 confirmed rejecting a different assignment’s working folder even for matching revisions. FR-004 AC-15 covers the explanation, unchanged files and links, and another selection. Updated index and handoff. Criterion IDs and whitespace checked. Formatting and full link checks deferred to session end.
+
+Batch 29 confirmed rejecting a folder whose assignment cannot be identified, preserving it and offering another selection or a fresh download. Updated FR-004 AC-16, index and handoff. Criterion IDs and whitespace checked. Formatting and full link checks deferred to session end.
+
+Batch 30 confirmed no local queue or automatic upload for a known unsent request. FR-030 AC-06 requires the student to submit after reconnecting. Uncertain outcomes retain automatic lookup. Updated index and handoff. Criterion IDs and whitespace checked. Formatting and full link checks deferred to session end.
+
+Batch 31 confirmed automatic recovery of tracked attempts by known ID when the student reopens an assignment after restarting VS Code. FR-030 AC-07 covers completed and pending attempts together without resubmission. Updated index and handoff. Criterion IDs and whitespace checked. Formatting and full link checks deferred to session end.
+
+Gym commit 683c322 records batches 16–32. FR-030 AC-08 confirms automatic lookup after reopening before receipt of an attempt ID. ADR-004 keeps persistent request IDs proposed. Updated the Git-ignored local handoff with suggested batch 33 on inconclusive lookups. No question pending. End-of-session formatting, offline Lychee (563 successful, 12 excluded), 81 handoff links, criterion ID uniqueness, workspace JSON and staged whitespace passed. No runtime implementation available.
+
 Batch 33 confirmed automatic spaced lookups for the same unresolved submission while the assignment is open with authenticated access. FR-030 AC-09 covers both outcomes without automatic uploads. Updated index and handoff. Criterion IDs and whitespace passed. Formatting and full link checks deferred to session end.
 
 Batch 34 confirmed that VS Code warns the student that an unresolved submission may count and allows a separate new submission. FR-030 AC-10 preserves server limits and independent recovery. Updated index and handoff. Criterion IDs, relevant FR anchors and whitespace passed. Formatting and full link checks deferred to session end.
@@ -301,4 +337,144 @@ Batch 46 Q2–3 confirmed debugging one visible test or the full suite using the
 Batch 47 Q2–3 confirmed publisher and execution host notice before first open and inspection in Restricted Mode (FR-004 AC-41 and AC-42). ASM-003 and context distinguish university instructors from local teacher accounts. Q1 on instructor and student configuration remains open. Affected local links, criterion IDs and whitespace passed. Full formatting and offline checks deferred to session end.
 
 Batch 47 Q1 confirmed C. Gym supplies default settings and launch configurations, instructors can customize them per revision and students retain their local changes on reopen. Server verification ignores local configuration. See FR-004 AC-43, FR-006 AC-25 and FR-007. Gym commit ebd15c6 records batches 36–47. Nix formatting, offline Lychee (641 successful, 14 excluded), 106 local handoff links, criterion IDs, settings JSON and staged whitespace passed. No runtime implementation to exercise. Resume at batch 48 with no pending questions.
+
+Batch 48 Q1 confirmed A. FR-004 AC-44 lets learners restore either VS Code configuration file from the assigned revision through Gym. Updated handoff. Diff preview and backups remain open. Criterion IDs, new handoff target and Gym whitespace passed. Formatting and full offline checks deferred to session end.
+
+Batch 48 Q2 confirmed A. FR-004 AC-45 requires a native VS Code diff preview and explicit Restore. Cancel or close preserves the file. Q3 on backups remains open. Criterion sequence and whitespace passed. Full formatting and offline checks deferred to session end. Local and Remote-SSH trials remain pending.
+
+Batch 48 Q3 confirmed A. FR-004 AC-46 offers an optional backup before replacing the selected file. Nix formatting, offline Lychee (584 successful, 14 excluded), all 109 local handoff links after two anchor fixes, FR-004 criterion sequence and Gym whitespace passed. Backup location and failure handling remain open for batch 49. No runtime implementation to test.
+
+Batch 49 (AA) confirmed Save As with a suggested backup filename and Retry or Cancel after a failed backup. FR-004 AC-47 and AC-48 preserve the original on cancellation or failure. Updated handoff. Criterion sequence, handoff targets and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 50 (AA) confirmed unsaved edits in the preview and backup, with fresh confirmation if contents change before replacement, including during backup or retry. Updated FR-004 AC-49 and AC-50 and handoff. Criterion sequence, local handoff targets and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 51 (AA) confirmed full preview before recreating missing configuration and Retry or Cancel on retrieval failure without default substitution. FR-004 AC-51 and AC-52 preserve unsaved edits. Updated handoff. Criterion sequence, local handoff targets and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 52 (AA) confirmed preservation on write failure with Retry or Cancel and a success notification offering Open file without taking focus. FR-004 AC-53 and AC-54 cover replacement and recreation. Updated handoff. Criterion sequence, local handoff targets and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 53 (AB) confirmed one Restore exercise configuration command in the sidebar assignment menu and Command Palette, with a picker for workspace settings or debug configuration. Updated FR-004 AC-55 and handoff. Criterion sequence, local handoff targets and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 54 (AA) confirmed local recovery copies at download and server fallback for missing or corrupt copies using the assigned revision. FR-004 AC-56 and AC-57 preserve the preview and retrieval failure rules. Updated handoff. Criterion sequence, handoff links and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 55 (AA) confirmed reopening downloaded assignments in the sidebar during a Gym outage and running or debugging visible tests in prepared, trusted workspaces. FR-004 AC-58 and AC-59 assume the workspace host remains reachable. FR-030 AC-06 still applies. Updated handoff. Criterion sequence, affected links and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 56 (AA) confirmed a persistent sidebar outage notice and automatic dismissal and assignment refresh on reconnection. FR-004 AC-60 and AC-61 preserve local work and distinguish FR-030 status checks from uploads. Updated handoff. Criterion sequence, 124 handoff links, 17 FR-004 local links and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 57 (AA) confirmed sidebar Sign in to Gym for invalid sessions without automatic browser sign-in and automatic assignment refresh after the same account signs back in. Updated FR-004 AC-62 and AC-63 and handoff. Criterion sequence, local links and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 58 (AA) confirmed account-specific sidebar listings and keeping the previous workspace open with unsaved edits, an account mismatch notice and submission disabled. FR-004 AC-64 and AC-65 and FR-005 AC-11 cover shared assignment access. Updated handoff. Criterion IDs, local links and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 59 (AA) confirmed separate working copies per account and assignment plus Open my copy for a signed-in account with access. FR-004 AC-66 and AC-67 cover fresh download, separate windows, focus and preserving edits. Folder recovery also checks the account. Updated handoff. Criterion sequence, local links and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 60 (BB) confirmed blocking Gym commands to start tests, debug or restore configuration in another account’s working copy while leaving native VS Code controls available. Updated FR-004 AC-68 and AC-69 and handoff. Criterion sequence, local links and Gym whitespace passed. Full formatting and offline checks deferred to session end.
+
+Gym commit 58cbf42 records batches 48–60 in FR-004 and FR-005. Nix formatting, offline Lychee (596 successful, 14 excluded), all 133 local handoff links, criterion IDs and staged whitespace passed. Runtime trials remain pending. The local handoff resumes with batch 61.
+
+Refreshed the local Gym handoff after the workspace requirements split through 19e96b1. Batch 61 awaits instructor decisions on active local tests and configuration previews when switching accounts (FR-043). No product decision recorded. Nix formatting, criterion numbering, whitespace and 135 local handoff links passed. Offline Lychee reported 666 successful checks, 14 exclusions and zero errors.
+
+Batch 61 (AA) confirmed that active local tests continue in the original terminal and an account switch cancels an unconfirmed restore. FR-043 AC-07 and AC-08 require a fresh preview when the owner returns. Updated the handoff for batch 62. Formatting, criterion numbering, 136 handoff links and whitespace passed. Offline Lychee reported 668 successful checks and 14 exclusions. Runtime behavior remains untested.
+
+Batch 62 (AA) reserves Gym’s Stop tests for the working copy owner and cancels pending save retries on account change. Updated FR-043 AC-09 and AC-10, FR-035, FR-036 and the handoff. Formatting, whitespace, criterion numbering and 137 handoff links passed. Offline Lychee reported 671 successful checks and 14 exclusions. Runtime trials remain pending.
+
+Batch 63 (AA) cancels a pending Save and submit prompt without saving or uploading and cancels pending backup or configuration write retries on account change. Updated FR-043 AC-11 and AC-12, FR-005, FR-040 and the handoff. Criterion numbering, edited links, 138 handoff links and whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 64 (AA) pauses account-specific submission tracking and resumes checks automatically when the same account returns with access to the still-open assignment. FR-030 AC-13 and AC-14 cover late responses, original attempt IDs and unconfirmed submissions without re-upload. Updated FR-043 and handoff. Criterion numbering, affected links, 139 handoff links and whitespace passed. Full formatting and offline checks deferred to session end.
+
+Batch 65 (AA) retains paused submission tracking after explicit VS Code sign-out or server rejection of a revoked session. FR-030 AC-15 and AC-16 require automatic recovery for the original account with access to the still-open assignment. Updated FR-018 and the handoff. Criterion numbering, affected links, 140 handoff links and whitespace passed. Formatting and offline Lychee deferred to session end.
+
+Batch 66 (AA) retains paused tracking only for the group that removed the learner. FR-030 AC-17 and AC-18 distinguish permission to rejoin from confirmed restored access and resume original checks automatically for still-open assignments. Updated FR-031 and the handoff. Criterion numbering, 90 local links in edited requirements, 141 handoff links and whitespace passed. Full formatting and offline Lychee deferred to session end.
+
+Batch 67 (AA) preserves open workspaces, unsaved edits and debugging sessions after group removal. FR-031 AC-05 and AC-06 cover the sidebar notice, disabled submission and local checks in the owner’s trusted, prepared workspace. Updated the requirements index and handoff. Criterion numbering, affected links, 142 handoff links and whitespace passed. Formatting and offline Lychee deferred to session end.
+
+Batch 68 (AA) hides closed workspaces for removed groups even during later outages and permits configuration restoration only from intact local recovery copies while access is denied. FR-031 AC-07, FR-041 AC-04 and FR-042 cover sidebar behavior, preservation of files and no server fallback, including retry. Updated handoff. Criterion numbering, edited links, 144 handoff links and whitespace passed. Full formatting and offline Lychee deferred to session end.
+
+Batch 69 (AA) keeps local actions and the access-loss notice when the owner reopens a folder directly. Confirmed access restores submission in place without uploading files. FR-031 AC-08 and AC-09 cover both paths. Clarified AC-03 to distinguish the assignment list from local files. Updated handoff. Criterion numbering, FR-031 links, 145 handoff links and whitespace passed. Formatting and offline Lychee deferred to session end.
+
+Batch 70 (AA) adds Refresh assignments in the Gym sidebar and automatic refresh on VS Code window focus. FR-004 AC-06 and AC-07 cover restored access and newly assigned exercises while preserving work. Updated handoff. Criterion numbering, FR-004 links, 146 handoff links and whitespace passed. Full formatting and offline Lychee deferred to session end.
+
+Batch 71 (AA) records one shared follow-up for window focus and manual refreshes during an active assignment refresh. FR-004 AC-08 and AC-09 cover a delayed response after rejoining and repeated mixed triggers without concurrent requests. Updated handoff. Criterion numbering, 147 handoff links and whitespace passed. Full formatting and offline Lychee deferred to session end.
+
+Batch 72 (AA) keeps the current account’s list visible with continuous progress through a queued refresh. A temporary server error preserves the last confirmed list with a warning and Retry. FR-004 AC-10 and AC-11 cover both cases. Updated the handoff. Criterion numbering, 148 handoff links and whitespace passed. Formatting and offline Lychee deferred to session end.
+
+Batch 73 (AA) distinguishes a first-load failure with Retry from a confirmed empty list with No assignments yet and Refresh assignments. FR-004 AC-12 and AC-13 cover recovery, account separation and subsequent assignments. Updated handoff. Criterion numbering, 149 handoff links and whitespace passed. Formatting and offline Lychee deferred to session end.
+
+Batch 74 (AA) adds group sections and inline deadlines to the VS Code sidebar. FR-004 AC-14 and AC-15 distinguish two assignments of the same revision with different deadlines and working copies. Updated handoff. Criterion numbering, FR-004 links, 150 handoff links and whitespace passed. Full formatting and offline Lychee deferred to session end.
+
+Batch 75 (AA) sets sidebar deadlines in the learner’s desktop time zone with the applicable UTC offset visible. FR-004 AC-16 and AC-17 cover local and Remote-SSH windows and a calendar date change. Verified both examples with Python datetime. Criterion numbering, 151 handoff links and whitespace passed. Updated handoff. Formatting and offline Lychee deferred to session end.
+
+Batch 76 (AA) uses the viewer’s browser time zone and visible offset for deadlines. Instructor entry uses the browser zone with the applicable offset shown before saving. FR-014 AC-06 and FR-019 AC-06 use the same instant, verified with Python datetime. Updated handoff. Criterion numbering, affected links, 153 handoff links and whitespace passed. Formatting and offline Lychee deferred to session end.
+
+Batch 77 (AA) rejects skipped local deadline times and requires a choice between repeated occurrences. FR-019 AC-07 and AC-08 use 2027 Europe/Berlin examples. Python zoneinfo round trips verified zero valid instants in March and two distinct instants in October. Updated handoff. Criterion numbering, 154 handoff links and whitespace passed. Formatting and offline Lychee deferred to session end.
+
+Batch 78 (AA) shows acceptance times in the viewer’s browser or desktop time zone with seconds and the applicable offset. FR-014 AC-07 and AC-08 preserve server lateness and leave CSV rules unchanged. Verified the three displayed timestamps and the exact deadline boundary with Python datetime. Updated handoff. Criterion numbering, 155 handoff links and whitespace passed. Formatting and offline Lychee deferred to session end.
+
+Gym commit 7b9dfaa records batches 61–78. Nix formatting, criterion numbering, 155 local handoff links and staged whitespace passed. Offline Lychee reported 712 successful checks, 14 exclusions and zero errors. Python verified timestamp and clock-change examples. Runtime trials remain pending. The local handoff resumes with batch 79, awaiting decisions on CSV time zone and timestamp format.
+
+Gym commit 2ee628d records batches 79–98. FR-015 and FR-082–083 cover CSV snapshots, formatting and retry access. FR-084–086 cover instructor history, filtering, refresh and empty states. FR-029 specifies read-only inspection and comparison with the assigned starter. Nix formatting, staged whitespace, 86 records’ criterion numbering and 182 local handoff links passed. Offline Lychee reported 1,086 successes, 14 exclusions and zero errors. Runtime trials remain pending. Resume at batch 99 on added and removed files.
+
+Batch 99 (AA) adds FR-029 AC-11 through AC-13 for added and removed solution paths, full file diffs and an empty added file. Criterion numbering and whitespace passed. Resume at batch 100. Formatting and offline Lychee deferred to session end.
+
+Batch 100 (AA) clarifies FR-029 AC-09 and adds AC-14 and AC-15. Explain why submitted contents are unavailable for a removed file and keep diff mode across file selections. Criterion numbering, local links and whitespace passed. Resume at batch 101. Formatting and offline Lychee deferred to session end.
+
+Batch 101 (AA) adds FR-029 AC-16 and AC-17. Label shared paths Modified or Unchanged and show the full unchanged file with a No changes notice. Criterion numbering, local links and whitespace passed. Resume at batch 102. Formatting and offline Lychee deferred to session end.
+
+Batch 102 (AA) adds FR-029 AC-18 and AC-19. Sort changed paths together before unchanged paths and offer Changes only. Criterion numbering, local links and whitespace passed. Resume at batch 103. Formatting and offline Lychee deferred to session end.
+
+Batch 103 (AA) adds FR-029 AC-20 and AC-21. Select the first remaining change when filtering hides the selection. If none remain, show No changes and offer Show all files. Criterion numbering, local links and whitespace passed. Resume at batch 104. Formatting and offline Lychee deferred to session end.
+
+Batch 104 (AA) adds FR-029 AC-22 and AC-23. Keep the selected file whenever it remains visible as Changes only is toggled, including after automatic selection. Criterion numbering, local links and whitespace passed. Resume at batch 105. Formatting and offline Lychee deferred to session end.
+
+Batch 105 (AA) adds FR-029 AC-24 and AC-25. First open shows the assigned starter diff with Changes only off and changed files first. Criterion numbering, local links and whitespace passed. Resume at batch 106. Formatting and offline Lychee deferred to session end.
+
+Batch 106 (AA) adds FR-029 AC-26 and AC-27. Open the first listed path even when removed or when every file is unchanged. Criterion numbering, local links and whitespace passed. Resume at batch 107. Formatting and offline Lychee deferred to session end.
+
+Batch 107 (AA) adds FR-029 AC-28 and AC-29. Restore file, view and filter per attempt on same-tab history return. First opening another attempt uses its own defaults. Criterion numbering, local links and whitespace passed. Resume at batch 108. Formatting and offline Lychee deferred to session end.
+
+Batch 108 (AA) adds FR-029 AC-30 and AC-31. Restore review settings on reload after confirmed access. New tabs start with independent defaults. Criterion numbering, local links and whitespace passed. Resume at batch 109. Formatting and offline Lychee deferred to session end.
+
+Batch 109 (AA) adds FR-029 AC-32 and AC-33. Resume the original review after same-account sign-in and confirmed access. A different account lands on its own page without fetching the previous attempt. Criterion numbering, local links and whitespace passed. Resume at batch 110. Formatting and offline Lychee deferred to session end.
+
+Batch 110 (AA) adds FR-029 AC-34 and AC-35. Confirmed denial returns to the assignment list with an explanation. A temporary failure hides the attempt and preserves review settings for Check access again. Criterion numbering, local links and whitespace passed. Resume at batch 111. Formatting and offline Lychee deferred to session end.
+
+Batch 111 (AA) adds FR-029 AC-36 and AC-37. Wait for explicit retries after repeated temporary failures. Disable Check access again and show progress during each check without queuing another. Criterion numbering, local links and whitespace passed. Resume at batch 112. Formatting and offline Lychee deferred to session end.
+
+Batch 112 (AA) adds FR-029 AC-38 and AC-39. Number submitted lines and show separate starter and submission line numbers in the diff. Python verified the example with difflib. Criterion numbering, local links and whitespace passed. Resume at batch 113. Formatting and offline Lychee deferred to session end.
+
+Batch 113 (AA) updates FR-029 AC-39 and adds AC-40 and AC-41. Use a unified diff with explicit + and − markers alongside color highlighting. Python verified the unified diff example. Criterion numbering, local links and whitespace passed. Resume at batch 114. Formatting and offline Lychee deferred to session end.
+
+Batch 114 (AA) adds FR-029 AC-42 and AC-43. Modified files initially show three unchanged lines around changes and allow expansion. Python difflib verified separated, overlapping and adjacent ranges. Criterion numbering, local links and whitespace passed. Resume at batch 115. Formatting and offline Lychee deferred to session end.
+
+Batch 115 (AA) adds FR-029 AC-44 and AC-45. Show each hidden line count and expand the selected section in full with one action. Python verified the counts and expansion example. Criterion numbering, local links and whitespace passed. Resume at batch 116. Formatting and offline Lychee deferred to session end.
+
+Batch 116 (AA) adds FR-029 AC-46 and AC-47. Allow individual collapse and file-wide Expand all and Collapse all. Python verified the example ranges and preservation of both changes. Criterion numbering, local links and whitespace passed. Resume at batch 117. Formatting and offline Lychee deferred to session end.
+
+Batch 117 (AA) adds FR-029 AC-48 and AC-49. Restore expanded sections per file and attempt across file switches, same-tab reloads and reopening from history. Criterion numbering, local links and whitespace passed. Resume at batch 118. Formatting and offline Lychee deferred to session end.
+
+Batch 118 (AA) adds FR-029 AC-50 and AC-51. Restore per-file expansion on same-instructor sign-in with confirmed access and preserve it through temporary failures while hiding the attempt. Criterion numbering, local links and whitespace passed. Resume at batch 119. Formatting and offline Lychee deferred to session end.
+
+Batch 119 (AA) adds FR-029 AC-52 and AC-53. Find in file searches only the selected file in either view and includes collapsed diff lines. Criterion numbering, local links and whitespace passed. Resume at batch 120. Formatting and offline Lychee deferred to session end.
+
+Batch 120 (AA) adds FR-029 AC-54 and AC-55. Reveal only the current match’s section and restore automatically expanded sections on closing search while preserving manual expansions. Criterion numbering, local links and whitespace passed. Resume at batch 121. Formatting and offline Lychee deferred to session end.
+
+Batch 121 (AA) adds FR-029 AC-56 and AC-57. Collapse sections opened by search when navigating away, preserve manual expansions and wrap Next and Previous with a visible match counter. Criterion numbering, local links and whitespace passed. Resume at batch 122. Formatting and offline Lychee deferred to session end.
+
+Batch 122 (AA) adds FR-029 AC-58 and AC-59. Search literal text, ignoring case by default with an optional Match case control. Python verified both examples. Criterion numbering, local links and whitespace passed. Resume at batch 123. Formatting and offline Lychee deferred to session end.
+
+Batch 123 (AA) adds FR-029 AC-60 and AC-61. Update results as the instructor types and show No matches with navigation disabled for a nonempty query without matches. Python verified counts of 2, 1 and 0. Criterion numbering, local links and whitespace passed. Resume at batch 124. Formatting and offline Lychee deferred to session end.
+
+Batch 124 (AA) adds FR-029 AC-62 and AC-63. Empty queries hide the counter and No matches and disable navigation. Clearing the query immediately collapses only automatically opened sections. Criterion numbering, local links and whitespace passed. Resume at batch 125. Formatting and offline Lychee deferred to session end.
+
+Batch 125 (AA) adds FR-029 AC-64 and AC-65. Preserve open search text and Match case across views and files within an attempt and refresh results for the selected file and view. Python verified case-sensitive counts. Criterion numbering, local links and whitespace passed. Resume at batch 126. Formatting and offline Lychee deferred to session end.
+
+Batch 126 (AA) adds FR-029 AC-66 and AC-67. Search all diff line types and count each unchanged occurrence once. Python verified match counts and line positions against AC-39. Criterion numbering, local links and whitespace passed. Resume at batch 127. Formatting and offline Lychee deferred to session end.
+
+Batch 127 (AA) adds FR-029 AC-68 and AC-69 for visible matches and a distinct current-match outline. Criterion numbering, links and whitespace passed. Review scope of viewer defaults before further widget questions. Monaco remains unselected and untested. Formatting and offline Lychee deferred to session end.
+
+After batch 127 the instructor chose product-level requirements and library defaults. This supersedes earlier widget-specific acceptance criteria. FR-029 covers inspection, FR-087 covers navigation and FR-088 covers review recovery. ADR-007 proposes Monaco pending a browser trial. Updated indexes and handoff. Nix formatting passed, offline Lychee 1104 successful, 17 excluded, zero errors. Checked 88 records for consecutive criteria, 184 local handoff links, index titles and statuses, and whitespace. Earlier staged FR-029 left intact. No runtime trial yet.
+
+Scope audit follow-up approved by instructor. FR-029 AC-11 through AC-14 require finding removed and collapsed text, citing both line numbers and seeing Python indentation-only edits. ADR-007 includes trial checks. Verified line shifts and indentation with Python. Nix formatting, criterion numbering, 185 handoff links and whitespace passed. Offline Lychee reported 1106 successes, 17 excluded and zero errors. Browser trial pending.
+
+Batch 128 (AA) updates CON-009, FR-027 AC-07, FR-021 AC-09 and AC-10 and ADR-004. Each server validation run uses a fresh offline container. Pause dispatch until cleanup is confirmed if execution may still be active. Nix formatting, offline Lychee (1109 successful, 17 excluded, zero errors), numbering across 88 records, 188 local handoff links and whitespace passed. No runtime trial. Next clarify cleanup and operator visibility.
+
+Gym 5f800aa covers batches 128–141. Require cleanup before queue recovery, preserve accepted work during isolation outages and apply course-wide resource and host protections to every server run. Pin one report position per expected test. ADR-005 proposes suite-qualified unittest discovery and worker-only T and M bytes for timeout and confirmed memory termination. These details and transport remain open. Nix formatting and whitespace passed. Offline Lychee had 1191 successes, 17 exclusions and no errors. Checked 89 criterion sequences and 214 handoff links. A Python fixture confirmed reversed execution preserved report order. VM isolation and resource measurements remain outstanding.
 <!-- SECTION:NOTES:END -->
