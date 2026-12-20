@@ -13,6 +13,7 @@ Give it a separate record if it can be checked independently or supplied by anot
 - [CAP-008 · Compare direct requests from two hosts](cap/CAP-008.md)
 - [CAP-009 · Match a request to an application event](cap/CAP-009.md)
 - [CAP-010 · View private logs through a tunnel](cap/CAP-010.md)
+- [CAP-011 · Distinguish concurrent requests by identifier](cap/CAP-011.md)
 
 ## Adding a capability
 

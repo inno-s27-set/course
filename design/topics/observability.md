@@ -1,5 +1,31 @@
 # Observability in a modular monolith
 
+## Members
+
+- [OP-004 · Find a request in the logs](../operations/op/OP-004.md)
+
+## Worked example
+
+In [EX-003](../exercises/ex/EX-003.md), Ana and Ben both chose A in poll 17.
+Predict the result when Ana switches to B. Each choice should now have one vote.
+Suppose two successful vote requests reach the same path in the same second.
+Ana’s browser shows poll 17, choice B and response request ID `r8`.
+The application records handler entry for `r7` and `r8`. Which event belongs to her change?
+
+Match `r8` in the same deployment. The handler saw that request.
+It could still roll back. With other writes paused, compare committed reads from a separate database session before and after the request.
+For poll 17, Ana’s current choice should move from A to B while Ben’s stays A.
+This establishes the stored change at read time. Survival across replacement needs a [separate test](../exercises/ex/EX-001.md).
+
+What if neither response carries an ID? Time, path and status leave the two events ambiguous.
+Repeat in isolation or obtain a shared identifier before attributing either event.
+
+[Week 4](../weeks/WEEK-04/README.md#instructor-guide) practises only the isolated, read-only version in [EX-002](../exercises/ex/EX-002.md).
+The guided probe and retest share W4-02 and its route demonstration with Networking.
+They establish application reachability. The vote investigation remains a proposal.
+
+## Earlier teaching material
+
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), match the browser request for a changed vote to a server event for the same request.
 Ask what additional evidence would show that the change persisted.
 

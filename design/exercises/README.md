@@ -1,10 +1,11 @@
 # Exercises
 
 Check each exercise’s [capabilities](../capabilities/README.md) against [Lecture Polls](../software/sw/SW-001.md) and the [course lab environment](../software/sw/SW-002.md).
-Both exercises await a runnable build and a rehearsal on the student setup.
+These exercises await a runnable build and a rehearsal on the student setup.
 
 - [EX-001 · Diagnose a lost submission and verify the repair](ex/EX-001.md)
 - [EX-002 · Diagnose an unreachable staging endpoint](ex/EX-002.md)
+- [EX-003 · Correlate a changed vote with a handler event](ex/EX-003.md)
 
 ## Adding records
 
