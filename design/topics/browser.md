@@ -7,14 +7,15 @@
 ## Worked example
 
 In [EX-007](../exercises/ex/EX-007.md), predict what Ana should see after the owner closes poll 17.
-Ana and Ben chose A, then Ana switched to B while voting was open. Expect A = 1 and B = 1.
+Ana and Ben are the only voters. Both chose A, then Ana switched to B while voting was open.
+With no further changes, expect A = 1 and B = 1.
 
 Use the Network panel and separate teacher and student sessions. These example response fields are proposed.
 Keep the same build and poll throughout.
 
 1. In Ana’s session, capture the vote request for poll 17 with choice B and a response acknowledging B. A successful status alone leaves the choice unknown.
 2. Have the owner close voting. Refresh Ana’s results page and isolate the fresh results response for poll 17. Check that the browser fetched it and no later update replaced it.
-3. Suppose the response contains A = 1, B = 1 but the settled page shows A = 2, B = 0. The first observed disagreement is between received data and display. Record the response and screen together. Neither identifies a faulty expression or proves what was stored.
+3. Suppose the response contains A = 1, B = 1 but the settled page shows A = 2, B = 0. The first observed disagreement is between received data and display. Record the response and screen together. Receiving the response does not prove that the page used it. These observations leave the faulty expression and stored choices unknown.
 
 What if the fresh response itself says A = 2, B = 0 and the page agrees?
 The discrepancy is already present in the response. Check [stored choices](database.md#worked-example) and the counting path before blaming rendering.
