@@ -7,9 +7,16 @@ Add a term here whenever readers need a shared meaning, even if it has no place 
 ## Activity
 
 A scheduled task that addresses one or more [learning outcomes](#learning-outcome).
-It can draw on several topics and use each item differently.
+An activity can cover one step of an [exercise](#exercise) or stand alone, as when an instructor models a command.
+The plan assigns time and support to the activity.
 See [teaching coverage](model.md#reading-teaching-coverage).
 See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).
+
+## Capability
+
+Something the application or lab environment must let students do or observe, such as looking up the same submission after a restart.
+An [operation](#operation) describes the student's action.
+A capability describes what the [software](#software) makes possible.
 
 ## Check
 
@@ -26,6 +33,10 @@ See [what students practise](model.md#what-students-practise).
 Something students need to recognize or distinguish, such as a named volume.
 See the [concept records](concepts/README.md).
 
+## Constraint
+
+A [course requirement or limit](constraints.md) that affects how authors design an exercise or select software, such as the resources available on staging.
+
 ## Criterion
 
 A standard for judging an observation or result, such as counting only the latest vote from each voter.
@@ -35,6 +46,12 @@ See [how teaching and assessment connect](model.md#how-teaching-and-assessment-c
 
 An observation, result or explanation that helps someone judge a specific claim about the system or a student's performance.
 See the [worked example](model.md#worked-example).
+
+## Exercise
+
+A practical task defined by a starting situation, a goal and an observable result.
+Students may need several [activities](#activity) to complete it.
+For example, diagnosing a lost submission and verifying the repair form [one persistence exercise](model.md#week-3-persistence).
 
 ## Guided practice
 
@@ -55,6 +72,11 @@ See [how teaching and assessment connect](model.md#how-teaching-and-assessment-c
 A reusable action with a result the student can show, such as running a query and displaying the rows it returns.
 See [what students practise](model.md#what-students-practise).
 
+## Prerequisite
+
+Knowledge or a skill students need before starting an exercise.
+Distinguish items the exercise assumes from those students [develop through practice](model.md#reading-teaching-coverage).
+
 ## Principle
 
 A relationship students use to explain or predict what happens under stated conditions.
@@ -70,6 +92,11 @@ See [how teaching and assessment connect](model.md#how-teaching-and-assessment-c
 The teaching record for a [problem](#problem), including time, tasks and expected performance.
 Its key stays fixed when its [scheduled position](weeks/schedule.toml) changes.
 
+## Software
+
+The application students investigate or the lab environment that runs it and exposes controls and observations.
+Evaluate each as a provider of [capabilities](#capability) for an exercise.
+
 ## SWP
 
 Software Project, the course in which students can apply their SET skills.
@@ -84,7 +111,8 @@ See [how to interpret the roles](model.md#reading-teaching-coverage).
 
 ## Tool
 
-Software or an interface students use to perform an [operation](#operation).
+A program or interface students use to perform an [operation](#operation).
+For example, students use Docker Compose to inspect a database container in the lab environment.
 See [what students practise](model.md#what-students-practise).
 
 ## Topic

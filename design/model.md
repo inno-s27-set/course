@@ -92,6 +92,70 @@ In the [Week 7 pilot](weeks/WEEK-07/plan.toml), every detailed outcome has at le
 | Criterion evaluates evidence | Decide which part of the standard the observation meets. | Judgment against the outcome criterion and limit | Evidence considered for a criterion |
 | Evidence informs competency | Decide what the student demonstrated with the help received. | Judgment using the CMP's expectations and the observed work | Evidence supporting a competency judgment |
 
+## Exercises and software
+
+An [exercise](glossary.md#exercise) describes what students set out to accomplish.
+An [activity](glossary.md#activity) schedules part or all of that work.
+Splitting diagnosis and repair across two activities changes the timetable while preserving the exercise.
+A demonstration can stand alone.
+
+This view extends the diagram above. Only the activity-to-outcome link is recorded today.
+
+```mermaid
+erDiagram
+    ACTIVITY }o--o| EXERCISE : implements
+    ACTIVITY }|--|{ OUTCOME : addresses
+    EXERCISE }o--o{ CONCEPT : uses
+    EXERCISE }o--o{ PRINCIPLE : uses
+    EXERCISE }o--|{ OPERATION : requires
+    EXERCISE }o--o{ CAPABILITY : requires
+    SOFTWARE }o--o{ CAPABILITY : provides
+    EXERCISE }o--o{ CONSTRAINT : cites
+    SOFTWARE }o--o{ CONSTRAINT : cites
+```
+
+| Link | Meaning | Source | Derived inverse |
+| --- | --- | --- | --- |
+| Activity implements exercise | An activity names at most one exercise. An exercise can await scheduling or span several activities. | Proposed reference on the activity in the plan | Activities for an exercise |
+| Activity addresses outcome | Each activity and each detailed outcome have at least one such link. Follow the exercise's activities within a plan to find its outcomes. | Existing `activities[].outcomes` | Exercises contributing to an outcome via its activities |
+| Exercise uses concept or principle | Identify any distinctions or rules students assume or practise. | Proposed item links with roles on the exercise | Exercises using an item, by role |
+| Exercise requires operation | Identify at least one action students must perform, including any assumed skills. | Proposed OP links with roles on the exercise | Exercises requiring an operation, by role |
+| Exercise requires capability | Specify any behavior, control or observation needed to complete the task. | Proposed capability references on the exercise | Exercises affected by a gap |
+| Software provides capability | Several applications or environments may provide the same capability. A requirement can have no known provider. | Proposed capability references with supporting evidence on each software record | Candidate providers for a capability |
+| Exercise or software cites constraint | Cite any applicable limits and explain their effect. Each limit can apply to many exercises and software choices. | Proposed links from each exercise or software record to [course constraints](constraints.md) | Exercises and software to review when a limit changes |
+
+Use **assume** for prerequisite concepts, principles and operations and **practise** for those students develop in the exercise.
+Keep the minutes, support and planned teaching roles for each step in the plan.
+Derive scheduled coverage from those activities alone.
+An unscheduled exercise has no plan-specific outcome yet.
+
+A tool enables a student to perform an operation. Its presence alone cannot establish that the target system exposes the necessary state.
+For each required capability, look for evidence that the chosen application and lab environment together provide it under the cited constraints.
+Treat unverified support as an open question.
+If a capability is missing, follow the affected activities to their outcomes before changing the exercise or selecting different software.
+In reverse, collect the capabilities required by the planned exercises to define what a replacement application must supply after accounting for what the environment already provides.
+
+### Week 3 persistence
+
+The [draft plan](weeks/WEEK-03/plan.toml) groups `compare` (35 minutes) and `repair` (50 minutes) as investigation 2.
+Both address W3-02. Together they form one proposed exercise to explain a lost submission and verify the mount repair.
+The 15-minute `recover` activity addresses the earlier W3-01 and brings the total to the [100-minute budget](constraints.md#con-007).
+
+- In `compare`, students restart and then replace the database container. They use Docker Compose to [inspect the container](operations/op/OP-015.md) and explain why data written to `/data` outside the mount at `/backup` [survives only the restart](principles/prin/PRIN-001.md).
+- In `repair`, students already know how to [apply a supplied patch](operations/op/OP-010.md). They practise inspecting mounts again and test whether [reusing the named volume](principles/prin/PRIN-002.md) at `/data` preserves a fresh submission locally and on staging.
+
+Students practise distinguishing the writable layer (CONCEPT-001) from a named volume (CONCEPT-002) in `compare` and apply the volume concept again in `repair`.
+
+The application must let students save and retrieve an identifiable submission.
+The lab environment must let them restart and replace the database separately, inspect container IDs and mounts, and retain the volume across replacement within [staging VM limits](constraints.md#con-011).
+These are requirements to verify for Lecture Polls and its environment.
+
+Suppose the environment allows only restarts.
+Then `compare` cannot expose the loss and `repair` cannot show that a fresh submission survives replacement.
+Even a broken mount passes the restart test.
+To preserve W3-02, provide controlled replacement or move the exercise to an environment that supports it.
+Otherwise revise the outcome and check to reflect what students can demonstrate.
+
 ## Reading teaching coverage
 
 Record the role for each item separately.
@@ -158,7 +222,7 @@ A problem keeps its identity if it moves to another week.
 The [Week 7 pilot](weeks/WEEK-07/plan.toml) shows how to break a problem down into [learning outcomes](glossary.md#learning-outcome).
 Each outcome states an action, a [criterion](glossary.md#criterion) and a limit on what is expected.
 
-An [activity](glossary.md#activity) gives students practice.
+An [activity](glossary.md#activity) can give students practice.
 A [check](glossary.md#check) gives someone a chance to observe what they achieved.
 Both can address several outcomes.
 For example, the pilot's `api-count` check covers W7-03 and W7-04.
