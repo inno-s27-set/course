@@ -64,6 +64,6 @@ The [optional history exercise](../curriculum/weeks.md#optional-history-join) do
   SET requires no execution of peer submissions.
   Settle isolation and resource limits before supporting untrusted execution.
 - What peak traffic, data volume and response times should the [shared deployment](../topics/security.md#two-operating-scenarios) support for fewer than 300 students?
-  Measure that workload separately from the individual VM pilot.
+  Measure that workload separately from the individual VM test.
 - How will staff identify a running build, restore a fixture without disturbing unrelated work and diagnose missing telemetry?
   Agree on the observable results before choosing commands or API paths.

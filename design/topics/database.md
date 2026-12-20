@@ -1,6 +1,6 @@
 # Database inspection
 
-For the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), compare the stored choices for the same poll before and after Ana switches from A to B.
+For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), compare the stored choices for the same poll before and after Ana switches from A to B.
 Explain which record determines Ana’s contribution and why Ben’s vote still counts for A.
 
 > The examples below come from the earlier submission-based labs.

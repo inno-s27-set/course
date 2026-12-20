@@ -1,7 +1,7 @@
 # SET scope review · Ten lectures and eleven sessions
 
 This review covers the earlier lab sequence.
-See the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md) for current planning.
+See the [Lecture Polls project](../course-decisions/cdr/CDR-002.md) for current planning.
 
 Students follow one system from a clean checkout through a customer incident.
 The target is individual investigation in a familiar system using supplied tools, diagrams and patches.
@@ -43,15 +43,15 @@ Session 11 reserves three hours per group for defenses only.
 Weeks 2–9 share 80 lab minutes ({routine}).
 Each bullet for weeks 2–9 represents one required investigation, including its evidence, report work and verification.
 Plan two substantial investigations in 100 minutes or three when shorter cases fit.
-Week 9 pilots three because the load report is a self-contained comparison using supplied results.
+Week 9 proposes three because the load report is a self-contained comparison using supplied results.
 Weeks 1, 10 and 11 show the full session.
-These are planning estimates awaiting a first-year pilot.
+These are planning estimates awaiting timing data from first-year students.
 
 Of 81 clock hours, {contact_hours:g} are scheduled.
 Allow 20 for setup and catch-up including Lab 0 and 4.5 for nine quiz reviews.
 That leaves {reserve:g} hours in reserve because the investigation and submission take place in class.
 
-Pilot [defense capacity](../assessment/exam.md#defense-capacity) for 25 students per group without counting on volunteers.
+Check [defense capacity](../assessment/exam.md#defense-capacity) for 25 students per group without counting on volunteers.
 A TA covering two groups needs two separate three-hour sessions.
 Measure [marking and preparation time](../assessment/grading.md#pilot-before-setting-policy) separately.
 
@@ -67,7 +67,7 @@ For Friday and Saturday groups, [labs 1–9 are due](../assessment/assessment.md
 Each student completes a [required report](../assessment/assessment.md#required-lab-reports) in their fork for each of these labs.
 The final quiz leaves 165 minutes for the [supervised investigation](../assessment/exam.md#lab-10) in session 10.
 Students who pass an early voluntary defense are excused from session 11.
-Include reporting in the existing activity estimates and pilot five minutes per lab.
+Include reporting in the existing activity estimates and check whether five minutes per lab is enough.
 Under the working weights, [lab 1 contributes 2% of the course grade and labs 2–9 contribute 3.5% each](../assessment/assessment.md#lab-weights).
 Passing the lab component requires at least 24/30 (80%) and [both individual practical checks](../assessment/assessment.md#frequency).
 Guided demonstrations count and performance carries no points.
@@ -102,4 +102,4 @@ Passing the quiz component requires 50% across those eight quizzes (20/40).
 The [working weights](../assessment/assessment.md#working-grading-model) of 30% labs, 40% quizzes and 30% exam remain provisional.
 The provisional [passing criteria](../assessment/assessment.md#passing-criteria) require 60/100 overall and all component minimums.
 Confirm whether SET is pass/fail or awards a grade and whether the university permits this threshold.
-Set exam minimums after [piloting the grading guide](../assessment/grading.md#pilot-before-setting-policy).
+Keep exam minimums provisional pending [timing, TA agreement and institutional review](../assessment/grading.md#pilot-before-setting-policy).

@@ -1,6 +1,6 @@
 # TA grading guide for the individual exam
 
-Use this guide to pilot the [individual exam](exam.md).
+Use this guide to score the [individual exam](exam.md) during the [exam pilot](../checks.md#exam-pilot-and-grading).
 The [candidate patches are visible from the start](../course-decisions/cdr/CDR-006.md).
 A student may learn the cause by reading a diff.
 Judge how they support the diagnosis, without trying to infer when they discovered it.
@@ -9,7 +9,7 @@ Judge how they support the diagnosis, without trying to infer when they discover
 
 Trial three separate judgments for every student.
 Record **demonstrated** or **missing** for each, with a citation or a live observation.
-All three must be demonstrated for a pilot pass.
+All three must be demonstrated to pass under the proposed criteria.
 A strong result in one cannot compensate for another.
 Keep an interrupted observation pending and arrange an equivalent opportunity.
 These judgments do not set a numerical exam score.

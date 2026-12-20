@@ -1,10 +1,10 @@
 # Assessment and passing criteria
 
-> Use the [individual investigation and live defense](exam.md) and [TA grading guide](grading.md) for the pilot.
+> Use the [individual investigation and live defense](exam.md) and [TA grading guide](grading.md) for the exam pilot.
 
 ## Grading baseline for the individual exam
 
-Use the [earlier weights](#working-grading-model) of 30% labs, 40% quizzes and 30% exam as a reference during the pilot.
+Use the [earlier weights](#working-grading-model) of 30% labs, 40% quizzes and 30% exam as a reference during the exam pilot.
 The weights remain provisional for the new exam.
 [Moodle](../constraints.md#con-014) holds the official grades.
 Resolve submission recovery and reassessment procedures and confirm institutional grading, appeals, recording and retention rules before publishing requirements.
@@ -25,7 +25,7 @@ The custom web interface handles automated lab checks, attempt history, diagnost
 Course staff export lab scores, quiz scores and both practical check statuses to Moodle so the gradebook remains usable after the assessment service closes.
 Moodle holds the official gradebook, overall course grades, announcements and deadlines.
 GitHub hosts course materials, the wiki and lab repositories.
-Pilot [exam submission and retrieval](exam.md#proposed-report-in-the-assigned-repository) before confirming the workflow and results schedule.
+Test [exam submission and retrieval](exam.md#proposed-report-in-the-assigned-repository) before confirming the workflow and results schedule.
 
 Include a [group roster for formative checks](#spot-check-roster) in the lab section of the web interface.
 Leave the overall course dashboard to Moodle.
@@ -104,7 +104,7 @@ Confirm the archive owner, staff access and institutional retention period befor
   Report quality and oral explanations carry no separate points.
   A passing check establishes the result under the tested conditions.
 - **Quizzes (40%)** — Assess individual conceptual reasoning with changed inputs, observations or constraints.
-- **Exam (provisional 30%)** — Pilot [investigation, explanation, patch comparison and verification](grading.md#mark-the-submitted-work), then assess independent reasoning on a changed case using tools the student chooses.
+- **Exam (provisional 30%)** — Assess [investigation, explanation, patch comparison and verification](grading.md#mark-the-submitted-work), then assess independent reasoning on a changed case using tools the student chooses.
 
 For example, the week 7 lab can check that two students making three submissions count as two and that another exercise is unaffected.
 The week 8 quiz can show a different dataset and ask which counting error a passing test would miss.
@@ -130,7 +130,7 @@ Rotate boundaries, quality scenarios and test gaps across variants.
 Practise rejecting all repairs, leaving compliant systems unchanged and weighing tradeoffs between acceptable repairs in labs and quizzes.
 The repair exam samples an incident with at least one qualifying patch.
 It cannot establish mastery of every scenario or tool.
-Keep [formative debugger participation](../curriculum/competencies.md#supporting-operations-in-the-pilot) separate from exam proficiency and the current two-check roster.
+Keep [formative debugger participation](../curriculum/competencies.md#supporting-operations-in-the-exam) separate from exam proficiency and the current two-check roster.
 
 ## Lab weights
 
@@ -186,7 +186,7 @@ Keep each response in its original position, including blanks.
 Distinguish a missed quiz from a paper awaiting entry.
 Keep the paper available to resolve disputed entries.
 If an answer key is corrected, rescore all affected papers and recalculate each student's best eight.
-Pilot entry and verification with 25 papers to estimate staff time.
+Time entry and verification with 25 papers to estimate staff time.
 
 ### Releasing quiz feedback
 
@@ -293,14 +293,14 @@ No regular coursework is due after the final session.
 | -------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Labs                 | 80% of the weighted lab component (24/30) and both [practical checks](#frequency) completed | Agreed.                                                                               |
 | Quizzes              | 50% across the best eight quizzes (20/40)                                                   | Agreed.                                                                               |
-| Individual exam      | Investigation, evaluation and independence must each be demonstrated in the pilot           | [Pilot the criteria](grading.md#pilot-before-setting-policy) before setting minimums. |
+| Individual exam      | Investigation, evaluation and independence must each be demonstrated in the exam pilot      | [Compare TA judgments](grading.md#pilot-before-setting-policy) before setting minimums. |
 | Overall course score | 60/100 in addition to all component minimums                                                | Provisional pending university confirmation.                                          |
 
 Under the working weights, 24 lab points, 20 quiz points and 15 weighted exam points total 59/100.
 That falls one point short of the proposed overall mark, regardless of component requirements.
 Check unrounded scores against the floors.
 Avoid separate pass hurdles for each quiz.
-Inspect quiz difficulty and the effect of guessing during the quiz pilot.
+Inspect quiz difficulty and the effect of guessing using responses to a practice quiz.
 
 ## Reassessment for an overall shortfall
 
@@ -313,7 +313,7 @@ Keep the current passing component score unless the reassessment earns a higher 
 Keep the other two component scores and apply the same weights and passing criteria.
 For example, raising the quiz contribution from 20 to 21 would bring the 59-point example above to 60.
 
-Pilot [targeted reassessment](grading.md#pilot-before-setting-policy) before deciding which exam evidence can carry over or how students may improve a passing result.
+Rehearse [targeted reassessment](grading.md#pilot-before-setting-policy) before deciding which exam evidence can carry over or how students may improve a passing result.
 
 ### Lab resubmissions for an overall shortfall
 
@@ -389,7 +389,7 @@ The [exam submission](exam.md#lab-10) is separate from lab checking.
 
 Keep the interface and attempt history independent of each student's VM.
 If staging is unreachable, students should still be able to open the interface and see which check failed.
-Pilot by closing the browser during a run, reopening the attempt and confirming the result survives VM cleanup.
+Test recovery by closing the browser during a run, reopening the attempt and confirming the result survives VM cleanup.
 
 ### Automatic peer review verification
 
@@ -609,7 +609,7 @@ Across the course, technical results account for 27 percentage points and report
 Check the submitted readiness results and the GitHub workflow run for the submitted revision separately.
 Count readiness outcomes toward technical credit and check the report template for completeness.
 A reported failure can appear in a complete report.
-Pilot a local readiness script that writes a small `readiness.json` alongside a supplied `REPORT.md` in the student's fork.
+Test a local readiness script that writes a small `readiness.json` alongside a supplied `REPORT.md` in the student's fork.
 The student runs it from a fresh terminal after following the setup guide.
 No inbound connection to the laptop is needed.
 
@@ -623,7 +623,7 @@ No inbound connection to the laptop is needed.
   Students can edit or copy the file, so even a valid all-pass submission cannot certify the laptop's state.
   A CI rerun exercises the runner's environment.
 
-For later labs, pilot one short entry during an investigation using the [earlier Toolkit report](../../external/inno-se-toolkit/se-toolkit-lab-8/REPORT.md) as a reference.
+For later labs, time one short entry during an investigation using the [earlier Toolkit report](../../external/inno-se-toolkit/se-toolkit-lab-8/REPORT.md) as a reference.
 Allow five minutes within the investigation budget and measure the actual time.
 Use the entry to give feedback on the student’s interpretation.
 Avoid duplicating output the checker already collects.

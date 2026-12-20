@@ -1,13 +1,13 @@
 # Eleven-session teaching plan
 
 > This schedule covers the alternative project.
-> Start with the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md) for new labs.
+> Start with the [Lecture Polls project](../course-decisions/cdr/CDR-002.md) for new labs.
 > See the [individual investigation and live defense](../assessment/exam.md) for the current direction.
 
 The course follows Debugging Gym from first launch to evidence about its behavior on staging.
 Each lab opens with a user-visible problem.
 Lectures explain the relevant tool classes and why the project uses them.
-The sequence, time estimates and bugs below are proposals to pilot.
+The sequence, time estimates and bugs below need testing with first-year students.
 
 ## Lab 0 and the first meeting
 
@@ -112,8 +112,8 @@ The proposed weeks 2–9 schedule leaves 100 minutes for investigation, repair a
 Estimate each case from reading the symptom through checking the result.
 Include looking up concepts, discussing evidence, applying a patch, waiting for restarts or tests and preparing the next starting state.
 Count shared setup, review and quiz time once in the lab schedule.
-Pilot with a first-year student and revise estimates using observed times.
-If pilots regularly run over, shorten or defer a case while preserving time to verify each repair.
+Time the work with a first-year student and revise estimates using observed times.
+If students regularly run over, shorten or defer a case while preserving time to verify each repair.
 Check whether the delay comes from exercise difficulty, setup, waiting for a partner or the TA, or the automated checker.
 When a common delay is avoidable, fix the workflow before cutting a learning activity.
 
@@ -297,12 +297,12 @@ The required counting investigations provide no evidence of join repair.
   Use the [week 7 TA workload simulation](../pilots/week7/week7-workload.md) to plan measurements of help requests, practical checks and clustered early departures.
 - Session 10 — Allow 15 minutes for the last quiz and 165 for investigation, verification and submission.
   Test whether staff can supervise while handling early defenses and [outstanding practical checks](../assessment/assessment.md#missed-practical-checks).
-- Session 11 — Pilot 25 six-minute slots including transitions and 30 minutes for overruns.
+- Session 11 — Time 25 six-minute slots including transitions and 30 minutes for overruns.
   [Check capacity](../assessment/exam.md#defense-capacity) without assuming any students pass early.
 
-## Dependencies to pilot
+## Dependencies to check
 
-- Pilot a cold start of the complete application on the supported laptop platforms.
+- Test a cold start of the complete application on the supported laptop platforms.
   For the first smoke check, sign in with a seeded teacher account and open a known exercise.
   This checks one user journey and leaves submission execution to the release tests.
   Measure first-time installation separately, including downloads and platform-specific failures.

@@ -129,7 +129,7 @@ Check any copied commands against this year's supported environments.
 Students should be able to open the relevant explanation from a lab step and resume at that step without losing their place.
 Setup help must be available while the development environment is still broken.
 
-Proposed baseline for a pilot — maintain common concepts once in the course repository.
+Proposed approach — maintain common concepts once in the course repository.
 When preparing a lab release, export a pinned copy of the Markdown and its assets into the lab's tracked `wiki/` directory.
 Record the source revision and check relative links, headings and images in the released tree.
 Keep lab-specific paths, startup commands and expected results in the lab.

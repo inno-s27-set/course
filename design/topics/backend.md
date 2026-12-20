@@ -1,6 +1,6 @@
 # Debugging the backend
 
-For the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), follow the request that changes Ana’s vote from A to B.
+For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), follow the request that changes Ana’s vote from A to B.
 Pause in the handler and check which poll, voter and choice reach the voting rule.
 
 > The examples below come from the earlier submission-based labs.
@@ -10,7 +10,7 @@ Pause in the handler and check which poll, voter and choice reach the voting rul
 Provide a VS Code launch configuration that starts the development FastAPI service through Uvicorn on the laptop with one worker and automatic reload disabled.
 Keep dependencies such as PostgreSQL running through Compose.
 Ensure the normal backend container is stopped, the local process can reach the development database and the browser targets the debug instance.
-Pilot this arrangement once the application layout is known.
+Test this arrangement once the application layout is known.
 
 1. Reproduce an incorrect count and identify the exercise ID in the browser request.
 2. Set a breakpoint in the corresponding handler and repeat the request.

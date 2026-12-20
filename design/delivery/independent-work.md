@@ -75,7 +75,7 @@ Show where to edit unquoted integers and how to reload the file.
 A student might change only `concurrency` to `20` and compare the two run summaries.
 Even 99 timely responses fail to establish acceptance if the tally shows only 98 votes.
 
-## Timing pilot
+## Timed exercise
 
 Recruit first-year students with little independent Python practice.
 Check [entry skills](../assumptions.md#asm-001) by observing a first run and a small input edit.

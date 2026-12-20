@@ -1,7 +1,7 @@
 # Course design and teaching principles
 
 > The project and workload below reflect the earlier plan.
-> For new labs, start with the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md).
+> For new labs, start with the [Lecture Polls project](../course-decisions/cdr/CDR-002.md).
 > See the [individual investigation and live defense](../assessment/exam.md) for the current direction.
 
 The agreed structure follows the system across weeks, uses problems to drive labs and teaches tool fundamentals and tradeoffs in lectures.
@@ -87,7 +87,7 @@ Students develop on Linux or macOS laptops and use GitHub Actions for integratio
 Each student receives a NixOS staging VM with 4 GB RAM and two CPUs.
 SET has no production environment.
 See [environment responsibilities and VM cleanup](../delivery/lab-lifecycle.md#environment-responsibilities).
-Pilot the actual service mix and checker together on that VM size.
+Test the actual service mix and checker together on that VM size.
 
 Each of the first ten weeks includes a 90-minute lecture and a 180-minute lab.
 Session 10 includes the last quiz and the supervised investigation.
@@ -99,8 +99,8 @@ Lab 0 shares the week 1 independent work allocation.
 A tutorial after the lecture is optional in the design and has no time allocation yet.
 
 The approved three credits provide 108 academic hours, or 81 clock hours at 45 minutes each.
-The following allocation is a proposal to pilot.
-Pilot submission within the 165 minutes after the quiz and [check defense capacity](../assessment/exam.md#defense-capacity).
+The following schedule is provisional.
+Time the investigation and submission within the 165 minutes after the quiz and [check defense capacity](../assessment/exam.md#defense-capacity).
 
 | Student activity | Allocation | Total clock hours |
 | --- | --- | ---: |
@@ -184,7 +184,7 @@ Do not assume prior experience with Python, web frameworks or a multi-service de
 
 Provisional target for a short, readable code path in a familiar component — locate the responsible service, explain its purpose, trace execution, identify the faulty expression and explain the supplied correction.
 Independent implementation is outside this proposed minimum.
-Pilot a short Python reading and debugging exercise before setting the expected pace.
+Time a short Python reading and debugging exercise before setting the expected pace.
 
 ## Proposed progression with visible patches
 
@@ -242,7 +242,7 @@ A single successful verification cannot rule out intermittent failures.
 1. Define what a passing student must do independently and how far the task can differ from practice.
 2. Establish entry skills, available hours, assessment capacity and allowed assistance.
 3. Rank SWP problems and choose depth per outcome within that budget.
-4. Map outcomes to lectures, labs and individual checks, then pilot timing and grading with a student and a second instructor.
+4. Map outcomes to lectures, labs and individual checks, then check timing and grading with a student and a second instructor.
 
 See [SWP evidence and candidate checks](swp-evidence.md) for the link between these decisions and the 2026 assignments.
 

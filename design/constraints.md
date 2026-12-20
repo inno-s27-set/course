@@ -60,7 +60,7 @@ See [what to teach first](course-decisions/cdr/CDR-003.md#what-to-teach-first).
 
 **Given** — Every required activity must be feasible without AI.
 Students must be able to perform the steps themselves with supplied examples, syntax references and conventional tools, and judge changes they may later delegate.
-Check feasibility in a [timed novice pilot](delivery/independent-work.md#timing-pilot).
+Check feasibility in a [timed exercise for beginners](delivery/independent-work.md#timed-exercise).
 
 See [independent work](curriculum/competencies.md#conditions-for-independent-work) and [exam rules](assessment/exam.md#lab-10).
 
@@ -68,7 +68,7 @@ See [independent work](curriculum/competencies.md#conditions-for-independent-wor
 
 **Derived** — To demonstrate [independent diagnosis](curriculum/competencies.md#cmp-003) within the [practice budget](#con-007), students must understand the system well enough to recognize unexpected behavior.
 
-See the [Lecture Polls pilot](course-decisions/cdr/CDR-002.md#teaching-project-to-pilot).
+See the [Lecture Polls project](course-decisions/cdr/CDR-002.md#teaching-project).
 
 ### CON-005
 

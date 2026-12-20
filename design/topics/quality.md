@@ -16,10 +16,10 @@ Leave load generator implementation and statistical modeling outside the lesson.
 ## Proposed lab
 
 Illustrative requirement Q1 applies to the supplied lab VM, seeded dataset and specified build.
-With 20 simulated users polling for five minutes after warm-up, at least 99% of all status requests must return HTTP 200 within 500 ms.
+With 20 simulated users polling for five minutes after warm-up, at least 99% of all status requests must return HTTP 200 within 500 milliseconds.
 Timeouts count as failures.
 Use client-observed elapsed time.
-Pilot the load and thresholds on the course VM before adopting these numbers.
+Test the load and thresholds on the course VM before adopting these numbers.
 
 1. Inspect a passing single-user functional test and identify exactly what it checks.
    Explain why the result leaves Q1 unresolved.
@@ -39,7 +39,7 @@ Pilot the load and thresholds on the course VM before adopting these numbers.
 | C. Distinguish testable requirements from ambiguous ones | Analyze | Compare “fast” with Q1. | Identify which missing condition prevents a verdict. |
 | D. Recognize contradictory requirements | Analyze | Apply two access rules to the same teacher and exercise. | Use the [private exercise question](architecture.md#quiz-variant-on-conflicting-requirements) with changed roles. |
 | E. Trace a test to a requirement | Analyze | Map Q1 clauses to test configuration, measurements and assertions. | Select which clause a supplied test excerpt leaves unchecked. |
-| F. Run supplied tests and interpret results | Apply | Run the functional and load checks against the specified instance. | Proposed checker validates the target, configuration, completed run and submitted verdict. Pilot whether the runner exposes these records. |
+| F. Run supplied tests and interpret results | Apply | Run the functional and load checks against the specified instance. | Proposed checker validates the target, configuration, completed run and submitted verdict. Check whether the runner exposes these records. |
 | G. Identify limits of passing tests | Analyze | Explain why the functional check can pass despite slow responses. | Select the plausible failure that a green test would miss. |
 | H. Judge whether evidence supports a quality claim | Evaluate | Give a verdict for each run and cite the criterion that decides it. | Select a verdict and its justification for an unfamiliar report in a written quiz. |
 
@@ -68,7 +68,8 @@ Use the existing counting lab to practice evaluating an agent's claim without re
 Label the following statement as a simulated response under review.
 The course requirements, supplied patch and tests remain trustworthy.
 
-> I fixed the count for students who submit twice. The passing test also proves that submissions from other exercises cannot affect the count.
+> I fixed the count for students who submit twice.
+> The passing test also proves that submissions from other exercises cannot affect the count.
 
 Supply a patch that counts distinct students and a passing test with repeated submissions to a single exercise.
 The requirement calls for distinct students per exercise.
@@ -101,7 +102,8 @@ Creating, deprecating and maintaining requirements remains outside the assessed 
 
 1. Show where the course stores the versioned requirements alongside the project.
    Open the release 1 revision, where R12 was active.
-2. Explain the reason for C7. Teachers want to know how many students participated, and retries inflate the old count.
+2. Explain the reason for C7.
+   Teachers want to know how many students participated, and retries inflate the old count.
 3. Show the release 2 change adding R19, marking R12 as superseded and linking the old and new records.
    If a rule is deprecated before retirement, record when it still applies and when its replacement takes effect.
 4. Follow R19 to the acceptance example, implementation change and test result for the deployed revision.

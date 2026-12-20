@@ -5,7 +5,7 @@ By the end of SET, each student should be able to **independently evaluate a fam
 ## Conditions for independent work
 
 Students know the application and its ordinary behavior from practice.
-In the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), they first explain why changing a vote moves one count between choices while the total stays the same.
+In the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), they first explain why changing a vote moves one count between choices while the total stays the same.
 They investigate an unfamiliar problem with access to requirements, documentation, conventional development tools, tests and candidate patches.
 Each student chooses what to inspect, predicts what they expect to observe and defends their conclusions without AI assistance or another person supplying those decisions.
 The [individual exam](../assessment/exam.md) supplies the patches.
@@ -13,7 +13,7 @@ In labs, students [adapt supplied checks](../delivery/independent-work.md#what-s
 
 Use the records below to review expected performance and the evidence that would demonstrate it.
 The dependencies describe which skills an investigation draws on.
-CMP-005 and CMP-006 are proposals for the pilot.
+CMP-005 and CMP-006 are proposed learning outcomes.
 [CDR-003](../course-decisions/cdr/CDR-003.md) explains the choice of targets.
 The [Software Project examples](swp-evidence.md) come from 2026 and illustrate where students might use these skills.
 
@@ -154,7 +154,7 @@ These illustrative results show why fixing the reported total is insufficient.
 Neither patch qualifies.
 The faster response cannot compensate for incorrect counts, and the correct counts cannot waive the deadline.
 
-## Supporting operations in the pilot
+## Supporting operations in the exam
 
 Students use Python assertions, HTTP requests, SQL queries and debugger observations to gather evidence.
 For example, inspecting a stored choice helps [trace a vote](#cmp-002).
@@ -166,7 +166,7 @@ Follow the [rules for guided demonstrations](../delivery/independent-work.md#ref
 The check carries no points.
 Record a guided demonstration as participation only.
 Record which decisions the TA supplied so they cannot be mistaken for independent work.
-The pilot sets no separate debugger proficiency minimum.
+The proposed exam sets no separate debugger proficiency minimum.
 Students choose their tools for independent investigations.
 
 ## Referencing competencies

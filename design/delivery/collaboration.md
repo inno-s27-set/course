@@ -58,11 +58,11 @@ Approval history establishes participation and provides no measure of the qualit
 
 ## Instructor preparation
 
-Pilot with two student accounts on the intended plan.
+Test with two student accounts on the intended plan.
 See GitHub's [protected branch rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and [fork permissions](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks).
 Check the starter repository, example configuration and CI logs for information that should stay private.
 The VM checker alone cannot establish who reviewed the change.
-Pilot [automatic peer review verification](../assessment/assessment.md#automatic-peer-review-verification) on the assessment site.
+Test [automatic peer review verification](../assessment/assessment.md#automatic-peer-review-verification) on the assessment site.
 Check that one approval appears as received for the author and given for the reviewer.
 Verify that the branch protection settings and assessment site allow a report-only update after approval.
 Then change a source file and confirm that the site requires fresh approval even after another report edit.

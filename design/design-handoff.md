@@ -38,7 +38,7 @@ The existing schedule, assessment rules and project brief remain unchanged while
   With documentation and conventional tools, students should reproduce a problem, collect evidence, locate its cause and check a repair.
   The instructor is concerned that requiring substantial implementation could reward access to agents and leave other students struggling.
 - **Teach through focused exercises and unfamiliar investigations, then integrate the skills in a shared project.**
-  The [subsequent project decision](course-decisions/cdr/CDR-002.md) selects Lecture Polls for the pilot.
+  The [subsequent project decision](course-decisions/cdr/CDR-002.md) selects Lecture Polls for evaluation as the teaching application.
   Decide which competencies need a whole application before specifying its features.
 - **Use Python.**
   Budget time to teach the Python students need to read, run and inspect supplied programs.
@@ -95,5 +95,5 @@ Use the [existing catalogue](curriculum/competencies.html) to check for gaps onc
   The proposed six-minute defense includes transitions.
 
 The [current scope](curriculum/scope.md) budgets 100 investigation minutes in each of weeks 2–9, or 800 minutes in total.
-Treat that as a planning estimate until piloted.
+Treat that as a planning estimate until measured.
 No allocation between focused exercises and project work has been agreed.

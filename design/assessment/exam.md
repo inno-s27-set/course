@@ -2,8 +2,9 @@
 
 This is the current design direction for labs 10 and 11.
 The [format decision](../course-decisions/cdr/CDR-008.md) explains why the investigation is supervised.
-The scoring rubric, exact duration and submission mechanics still need a pilot.
-Use the [TA grading guide](grading.md) to assess the report, applied repair and live defense during the pilot.
+Test submission and retrieval before the [exam pilot](../checks.md#exam-pilot-and-grading).
+Use the rehearsal to measure timing and compare TA judgments.
+Use the [TA grading guide](grading.md) to assess the report, applied repair and live defense during the exam pilot.
 See the [target competencies](../curriculum/competencies.md) and the decisions on [incident design](../course-decisions/cdr/CDR-005.md), [patch release](../course-decisions/cdr/CDR-006.md) and [live defense](../course-decisions/cdr/CDR-007.md).
 See also the [course constraints](../constraints.md).
 
@@ -17,7 +18,7 @@ The same independence rules apply during the defense.
 1. Read the customer report and requirements for a small unfamiliar change to the application.
    The assigned repository starts with one commit containing the broken system and all candidate patches.
    Several patches may pass the reported example.
-   For this pilot, at least one meets the mandatory criteria.
+   For this exam pilot, at least one meets the mandatory criteria.
    Staff supply the starting state, reset instructions, measurable criteria and a working but incomplete check.
 2. Reproduce the symptom and identify a comparison case.
    Give two plausible explanations and predict which observation would distinguish them.
@@ -39,7 +40,7 @@ The same independence rules apply during the defense.
 
 Use a short Markdown file so a TA can find technical evidence quickly and read identifiers accurately.
 Capture the report and repair together in one submission.
-The pilot must verify that staff can retrieve the submitted revision and its receipt time after later pushes.
+Verify that staff can retrieve the submitted revision and its receipt time after later pushes.
 
 | Part      | Prompt                                                                                                  |
 | --------- | ------------------------------------------------------------------------------------------------------- |

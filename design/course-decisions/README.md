@@ -7,7 +7,7 @@ Use a course decision record (CDR) to explain which option we chose, what it cos
 | Course decision | Status |
 | --- | --- |
 | [CDR-001 — Deploy to staging from source over SSH](cdr/CDR-001.md) | Accepted for practice labs |
-| [CDR-002 — Pilot Lecture Polls](cdr/CDR-002.md) | Application suitability under evaluation |
+| [CDR-002 — Evaluate Lecture Polls](cdr/CDR-002.md)                            | Application suitability under evaluation    |
 | [CDR-003 — Evaluate supplied repairs](cdr/CDR-003.md) | Current exam direction |
 | [CDR-004 — Allocate lab time](cdr/CDR-004.md) | Provisional schedule |
 | [CDR-005 — Use an unseen staff-prepared incident](cdr/CDR-005.md) | Current exam direction |

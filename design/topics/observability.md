@@ -1,6 +1,6 @@
 # Observability in a modular monolith
 
-For the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), match the browser request for a changed vote to a server event for the same request.
+For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), match the browser request for a changed vote to a server event for the same request.
 Ask what additional evidence would show that the change persisted.
 
 > The examples below come from the earlier submission-based labs.
@@ -25,7 +25,7 @@ Introduce the purpose of alerts in lecture only.
 - **Week 4** — Students first use OpenObserve through the [staging SSH tunnel](networking.md#staging-access-paths).
   Use a prepared view to [compare VM and laptop requests](networking.md#example-investigation) before and after the binding repair.
   Explain how the service’s messages reach the viewer.
-  Pilot the tunnel and comparison within the 35-minute investigation and repeat the checks within the 30-minute repair period.
+  Time the tunnel and comparison within the 35-minute investigation and repeat the checks within the 30-minute repair period.
 - **Week 5** — Copy a request ID from the browser response and insert it into a supplied search.
   Match the access failure to the corresponding backend event.
 - **Weeks 6–8** — Compare a staging event with its logging statement and local debugger observations, trace the records behind a count and investigate a failed browser journey.

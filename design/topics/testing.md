@@ -1,6 +1,6 @@
 # Testing and analysis
 
-For the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), check both choice counts after a voter switches from A to B.
+For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), check both choice counts after a voter switches from A to B.
 A test that checks only the total also passes if the application ignores the change.
 
 > The examples below come from the earlier submission-based labs.

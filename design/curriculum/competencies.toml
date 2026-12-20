@@ -67,14 +67,14 @@ name = "Diagnose a supplied incident and justify a repair"
 task = "Hand a maintainer a repeatable failure, diagnosis and verified repair."
 source = "Weeks 6–7, parts 2–8 · simulated maintenance handover"
 why = "A comparison case lets another developer check whether the explanation predicts both results."
-gap = "A patch can pass both original cases without the student showing why a competing repair fails. The pilot must test how graders distinguish these performances."
+gap = "A patch can pass both original cases without the student showing why a competing repair fails. Compare how graders distinguish these performances."
 
 [targets.defense]
 name = "Revise a diagnosis under questioning"
 task = "Respond when a maintainer reports conflicting evidence."
 source = "Weeks 6–7, parts 2–8 · assumed handover question"
 why = "A changed observation can invalidate the original explanation and redirect the investigation."
-gap = "Interpreting a trace after a hint leaves independent check selection unobserved. The pilot tests whether students can choose a check independently within the slot."
+gap = "Interpreting a trace after a hint leaves independent check selection unobserved. The exam pilot tests whether students can choose a check independently within the slot."
 
 [profiles]
 routine = "In a familiar application with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only."

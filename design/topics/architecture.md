@@ -24,7 +24,7 @@ Leave framework wiring and dependency injection internals outside the lesson.
 | G. Explain the benefits and costs of separation | Understand | Compare changing the counting rule in two supplied implementations. | Select the supported explanation of what becomes easier to test and what takes more navigation. |
 
 D and E can share one spot check.
-Pilot the TA time before committing to this format.
+Measure TA time before committing to this format.
 A quiz about where to look gives limited evidence that a student can navigate a running system.
 
 ## H1 as a quiz variant of B and C

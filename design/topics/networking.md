@@ -28,7 +28,7 @@ Leave subnet arithmetic, routing protocols, packet layouts, TCP internals and TL
 
 ## Example investigation
 
-For the week 4 pilot, publish Caddy’s HTTP port only on VM loopback at port 8080.
+For the week 4 exercise, publish Caddy’s HTTP port only on VM loopback at port 8080.
 Choose an API path that Caddy forwards to the application and that produces a recognizable application log entry.
 Give students the intended access rule and their assigned VM address.
 The laptop cannot reach the service at that address on port 8080.

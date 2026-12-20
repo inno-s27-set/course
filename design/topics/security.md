@@ -1,6 +1,6 @@
 # Proposed security scope
 
-For the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), compare two signed-in teachers attempting to close the same poll.
+For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), compare two signed-in teachers attempting to close the same poll.
 Only the owner should succeed.
 Check that a rejected request leaves voting open.
 

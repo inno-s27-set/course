@@ -5,7 +5,7 @@
 Publish each lab in a separate repository.
 Each student forks that lab's repository and works in their own fork.
 Each lab ships a runnable version of the code needed for that investigation.
-For [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), start with Python functions and add storage and HTTP as students learn to inspect them.
+For [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project), start with Python functions and add storage and HTTP as students learn to inspect them.
 Start from a tested baseline and allow fixes between lab releases.
 Record any deliberate fault and its expected symptom separately from baseline behavior.
 Previous forks retain student work and review history.
@@ -162,4 +162,4 @@ Test the PR workflow before using independent branches that merge back into the 
   Preserve student edits and unrelated resources.
 - If one investigation intentionally depends on another, state the dependency in the lab and verify the prerequisite directly.
 
-Pilot by repeating activation, starting with a different scenario, interrupting setup between the code and seed steps, applying a manual fix and retrying with uncommitted work.
+Test recovery by repeating activation, starting with a different scenario, interrupting setup between the code and seed steps, applying a manual fix and retrying with uncommitted work.

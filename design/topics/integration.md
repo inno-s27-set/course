@@ -88,7 +88,7 @@ Restarting the existing container or finding a seeded row would leave persistenc
 
 The checker verifies the declared and active mount and the survival of its own unique record across replacement.
 Use a disposable fixture isolated from student work for that check.
-Pilot the replacement and readiness wait on the student VM.
+Time the replacement and readiness wait on the student VM.
 Routine deployment may leave an unchanged container running, so keep replacement a separate explicit operation.
 
 ## Lecture
@@ -126,4 +126,4 @@ Ask which evidence distinguishes a regression from a stale deployment.
 
 Each staging lab must expose the revision of the running build for assessment.
 For example, populate image metadata at build time and inspect the image used by the running application container.
-Pilot the workflow in a student fork, including required check names, triggers and manual dispatch.
+Test the workflow in a student fork, including required check names, triggers and manual dispatch.
