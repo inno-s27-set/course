@@ -1,6 +1,7 @@
-# SET scope review · Ten lectures and eleven sessions
+# SET scope review
 
 This review covers the earlier lab sequence.
+See the [week register](../weeks/README.md) for the teaching order and individual plans.
 See the [Lecture Polls project](../course-decisions/cdr/CDR-002.md) for current planning.
 
 Students follow one system from a clean checkout through a customer incident.
@@ -12,20 +13,20 @@ They establish neither the 2027 requirements nor how often students struggled wi
 
 - **How much administration and architecture can fit?**
   Keep both at the level needed to locate a failed request.
-  Students inspect a deployment in week 4 and trace module calls in week 6.
+  Students inspect a deployment in the staging lab and trace module calls in the handler lab.
   Staff supply infrastructure, diagrams and decision records.
 - **What gives way if labs run long?**
-  Measure both builds in [week 2](../topics/integration.md#early-staging-exercises-proposal), including SSH login and cloning the public fork over HTTPS on a basic VM.
-  Students use a [supplied command](../course-decisions/cdr/CDR-001.md) in weeks 2–3, deploy manually in week 4 and resume the command in weeks 5–9.
+  Measure both builds in [the revision lab](../topics/integration.md#early-staging-exercises-proposal), including SSH login and cloning the public fork over HTTPS on a basic VM.
+  Students use a [supplied command](../course-decisions/cdr/CDR-001.md) in the revision and persistence labs, deploy manually in the staging lab and resume the command in subsequent practice labs.
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
-  In week 4, time the first [OpenObserve lookup](../topics/observability.md#introducing-openobserve) alongside the network checks.
-  See the [week 7 pilot](../pilots/week7/week7.md) for the timed steps and assessment coverage.
-  Week 7 keeps the history join as [optional practice](weeks.md#optional-history-join).
+  In the staging lab, time the first [OpenObserve lookup](../topics/observability.md#introducing-openobserve) alongside the network checks.
+  See the [counting plan](../weeks/WEEK-07/README.md) for the timed steps and assessment coverage.
+  The counting plan keeps the history join as [optional practice](weeks.md#optional-history-join).
   Required work no longer demonstrates that a student can repair a join.
-  In week 9, the load report is the first candidate to defer if telemetry setup runs long.
+  In the telemetry lab, the load report is the first candidate to defer if telemetry setup runs long.
 - **How much can we verify individually?**
-  Week 1 combines student-reported local readiness with GitHub workflow checks.
+  The setup lab combines student-reported local readiness with GitHub workflow checks.
   A successful workflow verifies the runner’s environment.
   A checker can verify deployed behavior and configuration, while a quiz can probe reasoning about a changed case.
   Neither establishes who operated a debugger.
@@ -38,13 +39,12 @@ They establish neither the 2027 requirements nor how often students struggled wi
 
 ## Student and staff time
 
-Weeks 1–10 each have a 90-minute lecture and a 180-minute lab.
-Session 11 reserves three hours per group for defenses only.
-Weeks 2–9 share 80 lab minutes ({routine}).
-Each bullet for weeks 2–9 represents one required investigation, including its evidence, report work and verification.
+Each plan lists the time budget for each scheduled session.
+Labs marked for the shared routine reserve 80 minutes ({routine}).
+Each bullet in those labs represents one required investigation, including its evidence, report work and verification.
 Plan two substantial investigations in 100 minutes or three when shorter cases fit.
-Week 9 proposes three because the load report is a self-contained comparison using supplied results.
-Weeks 1, 10 and 11 show the full session.
+The telemetry lab proposes three because the load report is a self-contained comparison using supplied results.
+Setup, investigation workshop and defense plans show the full session.
 These are planning estimates awaiting timing data from first-year students.
 
 Of 81 clock hours, {contact_hours:g} are scheduled.

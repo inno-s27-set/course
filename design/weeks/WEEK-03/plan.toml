@@ -1,0 +1,21 @@
+week = "persistence"
+status = "draft"
+title = "Submissions disappear when a container is replaced"
+notes = "../topics/containers"
+swp = "Reproducible configuration"
+requires = ["setup", "revision"]
+level = "Analyze"
+check = "Given a changed mount, predict which record survives replacement and use the observed storage path to explain the result."
+limit = "Inspect supplied images and mounts. Explain automatic cleanup. Defer full manual teardown, orchestration and backup administration."
+
+[lecture]
+minutes = 90
+focus = "A volume preserves PostgreSQL data across replacement but complicates clean resets. Compare the container’s writable layer."
+
+[lab]
+minutes = 180
+routine = true
+tasks = [
+  [15, "Why did saving time out? Inspect Compose logs, recover only the application service and verify a successful save"],
+  [85, "Why does a record survive restart but disappear after replacement? Compare both operations, trace the data directory to its mount, patch it and test persistence locally and on staging with a fresh submission"],
+]

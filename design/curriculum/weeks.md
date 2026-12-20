@@ -1,6 +1,7 @@
 # Eleven-session teaching plan
 
-> This schedule covers the alternative project.
+> These notes preserve the original numbering for the alternative project.
+> Use the [week register](../weeks/README.md) for editable plans and teaching order.
 > Start with the [Lecture Polls project](../course-decisions/cdr/CDR-002.md) for new labs.
 > See the [individual investigation and live defense](../assessment/exam.md) for the current direction.
 

@@ -1,0 +1,21 @@
+week = "access"
+status = "draft"
+title = "A teacher cannot open their own exercise"
+notes = "../topics/browser"
+swp = "Customer access"
+requires = ["staging"]
+level = "Analyze"
+check = "Use the API contract and a changed request to distinguish a missing session from an authenticated user lacking permission."
+limit = "Inspect the browser and API with disposable accounts. Defer frontend development and implementing authentication."
+
+[lecture]
+minutes = 90
+focus = "Server sessions allow central revocation but require a lookup. Compare a self-contained signed token before expiry."
+
+[lab]
+minutes = 180
+routine = true
+tasks = [
+  [30, "Is the teacher signed in? Inspect the page, request, session cookie and status and match the response ID to an OpenObserve event to check the session"],
+  [70, "Why is the owner denied access? Vary identity and ownership in API requests, apply the supplied fix and rerun allowed and denied cases"],
+]

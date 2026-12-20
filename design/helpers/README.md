@@ -1,9 +1,33 @@
 # Generate and check design reviews
 
-## Scope review and week 7 guide
+## Edit a week plan
 
-Edit [weekly data](../curriculum/scope.toml) and the [review introduction template](../curriculum/scope-intro.template.md), then run `python3 design/helpers/render_scope.py` from the repository root with Python 3.11 or later.
-The same command generates the [week 7 inventory, instructor guide and assessment coverage](../pilots/week7/week7.md) from the [pilot data](../pilots/week7/week7.toml) and weekly schedule.
+Open the [register](../weeks/README.md) and follow the source link for a plan.
+To add a draft, create `design/weeks/WEEK-NN/plan.toml` with an unused two-digit ID and add that ID to the [schedule](../weeks/schedule.toml).
+Move the ID in the schedule to change the teaching order.
+Keep directory names, problem keys and evidence IDs stable.
+
+```toml
+title = "Count votes"
+problem = "What happens when a student changes their vote?"
+```
+
+The default status is `draft`.
+The directory ID doubles as the problem key until you supply a stable `week` key.
+List earlier problem keys in `requires`.
+Use [the setup plan](../weeks/WEEK-01/plan.toml) as a complete example.
+Both `[lecture]` and `[lab]` accept a `focus`, a budget in `minutes` and a `tasks` list of pairs such as `[[15, "Predict the result"], [75, "Compare implementations"]]`.
+Timed tasks must fill the budget, including the shared 80 minutes for labs with `routine = true`.
+A draft without a summary `check` needs no competency target.
+The [earlier teaching notes](../curriculum/weeks.md) preserve the original examples and numbering.
+
+Run `python3 -B design/helpers/render_scope.py` from the repository root with Python 3.11 or later.
+It generates the register, each plan README and the [scope review](../curriculum/scope.md) using the [introduction template](../curriculum/scope-intro.template.md).
+Run `python3 -B design/helpers/test_weeks.py` and the [full design checks](../AGENTS.md#validate-from-the-repository-root) after editing shared inputs.
+
+### Detailed lab plans
+
+See the [counting plan](../weeks/WEEK-07/plan.toml) for the instructor guide and assessment coverage.
 Give each outcome, activity and check a unique ID.
 List prerequisite outcomes first and reference outcome IDs from the activities and checks.
 Enter minutes once per activity, even when several outcomes share it.
@@ -11,13 +35,13 @@ List each activity’s OP IDs in `operations` or explain the absence of a separa
 Use `operation_tools` for the TOOL ID used in this pilot for each operation with a known tool.
 Give each outcome CMP IDs in `targets` and a `rationale` explaining what guided practice leaves untested.
 The pilot review reads the linked catalogue titles, so regenerate it after renaming a record.
-Commit both generated documents alongside their inputs.
+Commit generated documents alongside their inputs.
 Use `python3 design/helpers/render_scope.py --check` to detect stale output.
 
 ## Review planned tool exposure
 
-The [matrix and weekly summary](../curriculum/tools.md) cover the [count pilot](../pilots/week7/week7.toml).
-Its `week` key determines the week number in [schedule order](../curriculum/scope.toml).
+The [matrix and weekly summary](../curriculum/tools.md) cover the [count pilot](../weeks/WEEK-07/plan.toml).
+The directory ID determines its position in the [schedule](../weeks/schedule.toml).
 Keep tool IDs in the teaching records. Each category is independent.
 
 - In `[lecture]`, use `mentioned_tools` and `demonstrated_tools` arrays of TOOL IDs.
@@ -60,12 +84,12 @@ Commit the regenerated HTML with its inputs.
 The generator builds an in-memory SQLite database, prints coverage by outcome and checks the saved page for drift with `--check`.
 The [template](review.template.html) contains the offline controls and course-wide grading explanation.
 
-- Keep the stable problem keys in [scope.toml](../curriculum/scope.toml) and [competencies.toml](../curriculum/competencies.toml) aligned.
+- Keep the stable problem keys in [week plans](../weeks/README.md) and [competencies.toml](../curriculum/competencies.toml) aligned.
   Each problem supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
   The routine profile sets the intended autonomy and permitted aids unless the problem has its own profile.
   Practice can include more help.
-- Edit detailed actions, prerequisites, checkpoints and evidence limits in [week7.toml](../pilots/week7/week7.toml).
+- Edit detailed actions, prerequisites, checkpoints and evidence limits in [plan.toml](../weeks/WEEK-07/plan.toml).
   Classify each check in the competency file by agreement and evidence type.
   The pilot inherits the counting problem’s prerequisites at entry.
   Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.

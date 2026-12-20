@@ -1,0 +1,21 @@
+week = "staging"
+status = "draft"
+title = "The service responds on the VM but the laptop cannot reach it"
+notes = "../topics/networking"
+swp = "Release verification"
+requires = ["revision", "persistence"]
+level = "Analyze"
+check = "Identify the failed hop and show that the declared route and external HTTP response meet the requirement. Report checkout and build identity separately if needed."
+limit = "Use the assigned IP and port. Defer DNS administration, TLS provisioning and production operations."
+
+[lecture]
+minutes = 90
+focus = "Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Introduce the exam format."
+
+[lab]
+minutes = 180
+routine = true
+tasks = [
+  [35, "Which revision is running on the VM? Connect over SSH, check the checkout, build and verify the running revision"],
+  [65, "Why can only the VM reach the service? Compare requests with OpenObserve events through an SSH tunnel and inspect the binding and Caddy route (35 min). Patch, redeploy and repeat both hosts’ checks (30 min)"],
+]

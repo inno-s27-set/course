@@ -5,19 +5,19 @@ import re
 import sqlite3
 import tomllib
 
-from render_scope import CURRICULUM, PILOT, HELPERS, render, render_pilot
+from render_scope import render_pilot
+from week_plans import CURRICULUM, HELPERS, load_weeks, validate
 
 
-def load(name):
-    directory = PILOT if name == "week7" else CURRICULUM
-    return tomllib.loads((directory / f"{name}.toml").read_text())
+def load_competencies():
+    return tomllib.loads((CURRICULUM / "competencies.toml").read_text())
 
 
 def model(weeks, pilot, data):
-    render(weeks)
+    validate(weeks)
     render_pilot(weeks, pilot)
     targets = data["targets"]
-    if targets.keys() != weeks.keys():
+    if targets.keys() != {k for k, w in weeks.items() if "check" in w}:
         raise ValueError("Each scheduled problem needs one exit target")
     if data["pilot"].keys() != {c["id"] for c in pilot["checks"]}:
         raise ValueError("Classify every pilot check exactly once")
@@ -68,19 +68,23 @@ def populate(db, weeks, pilot, data, targets):
 
     profiles = data["profiles"]
     for number, (key, week) in enumerate(weeks.items(), 1):
+        if key not in targets:
+            add(key, "Draft", week["title"], week["problem"])
+            continue
         t = targets[key]
+        focus = (week.get("lecture") or week["lab"])["focus"]
         add(key, "Competency", t["name"], t["task"], t["why"],
-            "SWP 2026 · " + t["source"], week["title"], "Session focus · " + week["decision"],
+            "SWP 2026 · " + t["source"], week["title"], "Session focus · " + focus,
             profiles.get(key, profiles["routine"]),
             "Success · " + week["check"], week["limit"], "Gap · " + t["gap"],
             level=week["level"])
         connect(key, "requires", week["requires"])
         if key != pilot["week"]:
-            for i, (minutes, task) in enumerate(week["tasks"], 1):
+            for i, (minutes, task) in enumerate(week["lab"]["tasks"], 1):
                 aid = f"{key}-{i}"
                 add(aid, "Activity", task, minutes=minutes)
                 connect(key, "practice", [aid])
-        if 2 <= number <= 9:
+        if week["lab"].get("routine"):
             early = number <= 5
             period = "2–5" if early else "6–9"
             prompt = ("Find the running service or identify the checkout and show how you verified it."
@@ -90,7 +94,7 @@ def populate(db, weeks, pilot, data, targets):
                 "Guidance and incorrect answers count for participation.",
                 status="Agreed", evidence="Sample")
             connect(key, "check", [f"{key}-sample"])
-        if number <= 9:
+        if key not in ("workshop", "defense"):
             cid = f"{key}-criterion"
             add(cid, "Check", "Candidate individual check", week["check"],
                 "No separate pass threshold for this performance.",
@@ -179,12 +183,14 @@ def html(db, pilot):
             <h2>{clean(r["title"])}</h2>{body}</article>''')
     schedule = db.execute("""SELECT week,id,title,
         (SELECT sum(minutes) FROM item WHERE week=t.week) minutes
-        FROM item t WHERE kind='Competency' ORDER BY week""")
+        FROM item t WHERE kind IN ('Competency','Draft') ORDER BY week""")
     nav = "".join(f'<button value="{r["week"]}">W{r["week"]} · {clean(r["title"])}'
                   f' · {r["minutes"]} min</button>' for r in schedule)
     options = "".join(f'<option>{x}</option>' for x in sorted({r["evidence"] for r in rows} - {""}))
+    number = db.execute("SELECT week FROM item WHERE id=?", (pilot["week"],)).fetchone()[0]
     return ((HELPERS / "review.template.html").read_text().replace("@schedule@", nav)
-            .replace("@options@", options).replace("@help@", clean(pilot["help"]))
+            .replace("@pilot_week@", str(number)).replace("@options@", options)
+            .replace("@help@", clean(pilot["help"]))
             .replace("@cards@", "\n".join(cards)))
 
 
@@ -192,8 +198,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    pilot = load("week7")
-    db = model(load("scope"), pilot, load("competencies"))
+    weeks = load_weeks()
+    pilot = weeks["count"]
+    db = model(weeks, pilot, load_competencies())
     output = html(db, pilot)
     path = CURRICULUM / "competencies.html"
     coverage = list(db.execute("SELECT * FROM coverage ORDER BY week,id"))

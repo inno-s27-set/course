@@ -1,10 +1,45 @@
 week = "count"
+status = "draft"
+title = "Three submissions from two students inflate the teacher’s count"
+notes = "../topics/database"
+swp = "Changed acceptance criteria"
+requires = ["handler", "persistence"]
+level = "Analyze"
+check = "Predict and query the second exercise, verify counts of two and one and explain how a missing filter could escape a single-exercise test."
+limit = "Adapt supplied filters and interpret a supplied join on seeded data. Join authoring and repair are optional. Defer schema design, migration authoring and a separate transaction lab."
 problem = "The dashboard shows four students for X. Which submissions belong to X, and how many different students made them?"
 help = "Students may work in pairs, consult the wiki, ask a TA and use [progressive hints and the repair sequence](../../delivery/reference.md#help-at-the-point-of-failure)."
 materials = "Supply the schema, seeded records, queries, patches and tests. Introduce SQL and keys here."
 
+context = """
+This earlier [submission-counting study](../../topics/database.md#week-7-live-pilot-prerequisites) is separate from the [Lecture Polls project](../../course-decisions/cdr/CDR-002.md)."""
+background = """
+Students have practiced persistence, request correlation, source navigation, debugging and deployment."""
+instructions = """
+Start with the faulty build on staging and the [student instructions](../../curriculum/weeks.md#week-7-example-to-pilot)."""
+support_notes = """
+Count shared activities once and measure TA time separately.
+During the pilot, record delays and which steps required help.
+Students can request a [practical check](../../assessment/assessment.md#requesting-a-practical-check) at either marked step.
+Serve scheduled and overdue requests before early requests."""
+assessment_notes = """
+Use the criteria for feedback during practice.
+A TA samples a completed checkpoint during an [individual check](../../assessment/assessment.md#frequency).
+Participation counts toward the lab pass requirement even with guidance.
+There is no requirement to observe every outcome for each student.
+Only the [API cases and report completeness](../../assessment/assessment.md#week-7-counting-checks) earn lab points."""
+
 [lecture]
-# Mentioned and demonstrated tools have not been reviewed.
+minutes = 90
+focus = "Counting rows answers how many attempts occurred. Counting distinct students needs an identity and an exercise filter. Compare both against the changed requirement."
+
+[lab]
+minutes = 180
+routine = true
+tasks = [
+  [45, "Which submissions reach the service? Run a supplied join to match submissions to student names. Compare pgAdmin and SQL results with OpenObserve and repository code, verify the filter patch with an integration test and fresh staging log and record a hypothesis"],
+  [55, "What does the service count? Compare SQL aggregates with the local debugger, test and deploy the repair, verify both counts before and after a repeat submission, reset the fixture and evaluate the simulated claim using the same test evidence"],
+]
 
 [operation_tools]
 OP-001 = "TOOL-005"

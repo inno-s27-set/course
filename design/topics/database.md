@@ -67,16 +67,16 @@ Use the [student instructions](../curriculum/weeks.md#week-7-example-to-pilot) a
 The ordinary setup period covers starting the lab and connecting to staging.
 Record delays there as well as during the investigations.
 
-Follow the [instructor guide](../pilots/week7/week7.md#instructor-guide) for the ten timed steps and suggested support.
+Follow the [instructor guide](../weeks/WEEK-07/README.md#instructor-guide) for the ten timed steps and suggested support.
 The two investigations use the full 45 and 55 minutes available.
 Measure both deployments, the debugger switch and the checker wait separately.
 If the guided path overruns, first remove repeated setup or lookup steps and preserve both repair checks.
 
 ### Provisional outcomes after the walkthrough
 
-Use the [five provisional outcomes](../pilots/week7/week7.md#curriculum-inventory) to plan the pilot.
+Use the [five provisional outcomes](../weeks/WEEK-07/README.md#curriculum-inventory) to plan the pilot.
 The broader topic list above includes ideas outside the required pilot.
-Review [assessment coverage](../pilots/week7/week7.md#assessment-coverage) before drawing conclusions from a passing API case.
+Review [assessment coverage](../weeks/WEEK-07/README.md#assessment-coverage) before drawing conclusions from a passing API case.
 Record any guidance during the pilot and measure TA observation time separately.
 Revisit the criteria and timing after observing a first-year student.
 

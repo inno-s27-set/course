@@ -29,7 +29,7 @@ Continue the interview one material decision at a time.
 Explain tradeoffs, recommend an option, wait for the instructor’s choice and record it in the relevant design files.
 The goal is a first-year spring course another instructor can teach with minimal consultation.
 
-See the [week 7 pilot inventory](pilots/week7/week7.md) before considering expansion.
+See the [week 7 pilot inventory](weeks/WEEK-07/README.md) before considering expansion.
 
 ### Week 7 pilot
 
@@ -46,7 +46,7 @@ The local Django reference in `external/team-OK-itpd/app/v2/debug_gym/` differs 
   Preserve server receipts and allow at least 24 hours after recovery.
 - Questions 161–173 set [checkpoint eligibility and the request queue](assessment/assessment.md#eligible-practical-checkpoints), TA discretion and an offline fallback.
   The [workload simulation](pilots/week7/week7-workload.md) uses hypothetical requests for one TA and 25 students.
-- Questions 154–160 produced the [week 7 inventory](pilots/week7/week7.md) and revised the lab pass requirements.
+- Questions 154–160 produced the [week 7 inventory](weeks/WEEK-07/README.md) and revised the lab pass requirements.
   Students need 24/30 and both [individual practical checks](assessment/assessment.md#formative-practical-checks).
   Guided demonstrations count and performance is ungraded.
   Export both completion statuses to Moodle weekly alongside available marks.
@@ -79,10 +79,10 @@ The checker, web interface and deployment workflows are design decisions and pro
 - Run `git status --short` before editing.
   Preserve the existing index and unrelated local changes in `syllabus.md`, `meetings`, `lab-vms`, `TODO.md`, `external/` and `labs/`.
   Local external references may be absent in another checkout.
-- Edit [scope.toml](curriculum/scope.toml) for weekly records and [scope-intro.template.md](curriculum/scope-intro.template.md) for the review introduction.
+- Edit [week plans](weeks/README.md) for weekly records and [scope-intro.template.md](curriculum/scope-intro.template.md) for the review introduction.
   Update the relevant handwritten notes alongside them.
   Regenerate [scope.md](curriculum/scope.md) from the repository root with `python3 design/helpers/render_scope.py` using Python 3.11 or later.
-  The same command generates [week7.md](pilots/week7/week7.md) from [week7.toml](pilots/week7/week7.toml) and the weekly schedule.
+  The same command generates [counting guide](weeks/WEEK-07/README.md) from [plan.toml](weeks/WEEK-07/plan.toml) and the weekly schedule.
   Keep both generated files with their inputs.
 - Run `python3 design/helpers/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
   Use `.vscode/eslint/node_modules/.bin/eslint` on changed Markdown files when available.
@@ -161,7 +161,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 
 ## Follow-up after the week 7 paper pilot
 
-1. Review the [inventory](pilots/week7/week7.md#curriculum-inventory), [instructor guide](pilots/week7/week7.md#instructor-guide) and [assessment coverage](pilots/week7/week7.md#assessment-coverage) before expanding to other weeks.
+1. Review the [inventory](weeks/WEEK-07/README.md#curriculum-inventory), [instructor guide](weeks/WEEK-07/README.md#instructor-guide) and [assessment coverage](weeks/WEEK-07/README.md#assessment-coverage) before expanding to other weeks.
    The generator already checks IDs, references, prerequisites, coverage, eligible checkpoints, shared activity minutes and output freshness.
 2. When Debugging Gym is ready, pilot both investigations with a first-year student.
    Measure TA time separately and compare actual queues with the [paper scenarios](pilots/week7/week7-workload.md).
@@ -433,7 +433,7 @@ Question 159 includes both practical check statuses in the weekly Moodle export 
 
 ### Structured inventory · Question 160
 
-Question 160 pilots a [curriculum inventory](pilots/week7/week7.md#curriculum-inventory), [instructor guide](pilots/week7/week7.md#instructor-guide) and [assessment coverage](pilots/week7/week7.md#assessment-coverage) for week 7 only.
+Question 160 pilots a [curriculum inventory](weeks/WEEK-07/README.md#curriculum-inventory), [instructor guide](weeks/WEEK-07/README.md#instructor-guide) and [assessment coverage](weeks/WEEK-07/README.md#assessment-coverage) for week 7 only.
 Review the structure before expanding to other weeks.
 Timings remain unverified.
 

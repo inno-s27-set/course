@@ -11,7 +11,7 @@ Use the [glossary](glossary.md) to look up a term.
 
 Solid arrows show relationships described in the catalogues, teaching plans or assessment guidance, including records still marked **proposed**.
 Dashed arrows show proposed links from individual teaching activities and outcomes to named OP and CMP records.
-The Week 7 pilot records these proposed links for [activities](pilots/week7/week7.md#operations-and-tools) and [outcomes](pilots/week7/week7.md#competencies-practised).
+The Week 7 pilot records these proposed links for [activities](weeks/WEEK-07/README.md#operations-and-tools) and [outcomes](weeks/WEEK-07/README.md#competencies-practised).
 It does not imply that every link is stored or checked automatically.
 
 ```mermaid
@@ -45,7 +45,7 @@ For example, [diagnosing a discrepancy](competencies/cmp/CMP-003.md#dependencies
 
 The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary.md#problem).
 A problem keeps its identity if it moves to another week.
-The [Week 7 pilot](pilots/week7/week7.toml) shows how to break a problem down into [learning outcomes](glossary.md#learning-outcome).
+The [Week 7 pilot](weeks/WEEK-07/plan.toml) shows how to break a problem down into [learning outcomes](glossary.md#learning-outcome).
 Each outcome states an action, a [criterion](glossary.md#criterion) and a limit on what is expected.
 
 An [activity](glossary.md#activity) gives students practice.

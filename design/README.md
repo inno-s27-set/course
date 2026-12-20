@@ -3,6 +3,7 @@
 [Lecture Polls](https://github.com/inno-s27-set/lecture-polls) is the proposed teaching application for SET.
 See [what still needs checking](checks.md) before scheduling student sessions.
 Start with the [target competencies](competencies/README.md) and [individual exam](assessment/exam.md).
+Browse the [week plans](weeks/README.md) for lecture and lab activities in the earlier sequence.
 Review [planned tool exposure](curriculum/tools.md) in the Week 7 pilot.
 Browse the [topics](topics/README.md), [tools](tools/README.md) and [operations](operations/README.md) used in practice.
 See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.
@@ -37,7 +38,7 @@ Its submission-counting labs illustrate how to teach inspection, debugging and t
 Their setup, timings and grading rules still need review before reuse with Lecture Polls.
 
 - Review [which topic outcomes students should perform independently](curriculum/topic-outcomes.md) and the estimated practice time.
-- Compare the [teaching plan](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
+- Compare the [earlier teaching notes](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
 - Consult the [competency interview](design-handoff.md) for open questions about independent coding and the [earlier handoff](handoff.md) for assessment questions.
 - Review the [grading baseline](assessment/assessment.md), [TA grading guide](assessment/grading.md) and [comparison of exam formats](course-decisions/cdr/CDR-008.md).
 - See [delivery](delivery/) for lab operations, [topics](topics/) for worked examples and the [week 7 study](pilots/week7/) for workload estimates.

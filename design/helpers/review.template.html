@@ -18,7 +18,7 @@ output{display:block;margin-bottom:12px}aside{border-left:4px solid #be6b36;padd
 <header><small>SET / CURRICULUM REVIEW</small><h1>Exit competencies</h1>
 <p>This catalogue pairs the earlier lab plan with the proposed individual exam. See the <a href="../competencies/README.md">current targets</a> and <a href="../course-decisions/cdr/CDR-002.md">Lecture Polls project</a>.</p>
 <p>Can each student investigate a familiar system and defend a change? These targets draw on the 2026 Software Project assignments. The 2027 requirements remain unconfirmed.</p>
-<aside><b>Week 7 · A passing API can hide a missing skill</b>
+<aside><b>Week @pilot_week@ · A passing API can hide a missing skill</b>
 <p>Apply both supplied patches without starting the debugger. Filtering can earn 40 points, distinct counting 40 and the combined case 10. Report completeness can add 10. Even 100/100 leaves the breakpoint and runtime comparison unobserved. <a href="#W7-03">Trace W7-03 →</a></p></aside>
 <details><summary>Passing rules and limits of the evidence</summary>
 <p>The provisional weights are 30% labs, 40% quizzes and 30% exam. The lab minimum is 80% and the quiz minimum is 50% across the best eight. The overall 60% mark is provisional.</p>
@@ -29,7 +29,7 @@ output{display:block;margin-bottom:12px}aside{border-left:4px solid #be6b36;padd
 <p>Minutes cover scheduled tasks once, excluding lectures and the shared 80-minute routine in weeks 2–9. Defense time covers the group. Six-minute slots are an estimate to verify.</p>
 <nav>@schedule@</nav></details></header>
 <form>
-<button type="button" id="catalogue">Catalogue</button><button type="button" id="pilot">Week 7</button>
+<button type="button" id="catalogue">Catalogue</button><button type="button" id="pilot">Week @pilot_week@</button>
 <button type="button" id="gaps">Evidence gaps</button><button type="reset">All records</button>
 <select aria-label="Evidence" id="evidence"><option value="">All evidence</option>@options@</select>
 <select aria-label="Agreement" id="statusFilter"><option value="">All statuses</option><option>Agreed</option><option>Proposed</option></select>
@@ -52,7 +52,7 @@ function show(){
     if(!card.hidden)count++
   }
   for(const b of document.querySelectorAll('button'))
-    b.setAttribute('aria-pressed',String((b.value||({pilot:'7',catalogue:'catalogue',gaps:'gaps'}[b.id]||'all'))===mode))
+    b.setAttribute('aria-pressed',String((b.value||({pilot:'@pilot_week@',catalogue:'catalogue',gaps:'gaps'}[b.id]||'all'))===mode))
   document.querySelector('output').textContent=(/^\d+$/.test(mode)?'Week '+mode:mode)+' · '+count+' records'
 }
 function select(view){
@@ -62,7 +62,7 @@ function select(view){
 }
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{select(b.value);form.scrollIntoView()}
 field('catalogue').onclick=()=>select('catalogue')
-field('pilot').onclick=()=>select('7')
+field('pilot').onclick=()=>select('@pilot_week@')
 field('gaps').onclick=()=>select('gaps')
 form.querySelector('[type=reset]').onclick=e=>{e.preventDefault();select('all')}
 form.oninput=e=>{
