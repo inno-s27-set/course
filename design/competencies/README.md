@@ -1,6 +1,7 @@
 # SET target competencies
 
-By the end of SET, each student should be able to **independently evaluate a familiar system against supplied quality criteria, judge whether the checks support that evaluation, diagnose faults and justify which change, if any, to make**.
+Students should be able to take a familiar application from a known revision to a justified decision about a change.
+That includes reading the code, investigating failures, checking requirements, preparing a focused change and explaining what the evidence supports.
 
 ## Conditions for independent work
 
@@ -15,7 +16,7 @@ In labs, students [adapt supplied checks](../delivery/independent-work.md#what-s
 
 Use the records below to review expected performance and the evidence that would demonstrate it.
 The dependencies describe which skills an investigation draws on.
-[CDR-003](../course-decisions/cdr/CDR-003.md) explains the choice of targets.
+[CDR-003](../course-decisions/cdr/CDR-003.md) explains the exam’s emphasis on diagnosis and repair evaluation.
 The [Software Project examples](../curriculum/swp-evidence.md) come from 2026 and illustrate where students might use these skills.
 
 | CMP                       | Title                                           | Status   |
@@ -26,6 +27,55 @@ The [Software Project examples](../curriculum/swp-evidence.md) come from 2026 an
 | [CMP-004](cmp/CMP-004.md) | Evaluate competing repairs                      | current  |
 | [CMP-005](cmp/CMP-005.md) | Judge compliance with supplied quality criteria | proposed |
 | [CMP-006](cmp/CMP-006.md) | Judge whether a check can detect a violation    | proposed |
+| [CMP-007](cmp/CMP-007.md) | Run a known revision                            | proposed |
+| [CMP-008](cmp/CMP-008.md) | Explain how code transforms an input            | proposed |
+| [CMP-009](cmp/CMP-009.md) | Verify a deployed revision                      | proposed |
+| [CMP-010](cmp/CMP-010.md) | Prepare a focused change for review             | proposed |
+| [CMP-011](cmp/CMP-011.md) | Communicate evidence for a decision             | proposed |
+| [CMP-012](cmp/CMP-012.md) | Inspect stored state for a specific case        | proposed |
+| [CMP-013](cmp/CMP-013.md) | Localize a service reachability failure         | proposed |
+| [CMP-014](cmp/CMP-014.md) | Verify an access rule                           | proposed |
+
+## How the targets fit together
+
+Each [independent action in the topic review](../curriculum/topic-outcomes.md#independent-actions) has a record, including skills that the exam may never sample.
+The same exercise can reveal different needs for practice.
+
+- A student can run the requested revision (CMP-007) yet fail to find a working comparison (CMP-001).
+- Reading the tally loop (CMP-008), tracing a request (CMP-002), inspecting storage (CMP-012) and locating a reachability failure (CMP-013) answer different questions during diagnosis (CMP-003).
+- Checking the deployed build (CMP-009) and checking an access rule (CMP-014) require different evidence even when both support a compliance verdict (CMP-005).
+- Choosing a repair (CMP-004), isolating its edits for review (CMP-010) and handing over reproducible evidence (CMP-011) can each succeed or fail independently.
+
+We recommend adopting CMP-007 through CMP-014 as explicit learning targets.
+Instructors still need to review the proposed scope and decide where to collect individual evidence.
+The practice examples use the existing exercises in the topic review.
+They add no mandatory visits or passing requirements.
+
+**Recommend adopting CMP-005 and CMP-006 as separate targets.**
+A student can correctly accept the observed tally yet trust a test that would also accept the wrong distribution.
+Conversely, showing that a test misses a violation does not establish whether the running system violates the rule.
+Both decisions matter even when there is no repair to compare.
+The [worked example](#worked-example--should-we-change-the-tally) illustrates the difference.
+
+Instructors still need to decide whether to adopt CMP-005 and CMP-006 and whether both judgments should be required for a pass.
+Keep those decisions separate.
+Use the [exam pilot](../assessment/grading.md#pilot-before-setting-policy) to check whether students can produce both kinds of evidence in time and whether TAs agree on borderline submissions.
+
+## What the exam can establish
+
+The [individual evidence map](../assessment/assessment.md#individual-evidence-in-the-exam-pilot) and [proposed minimums](../assessment/grading.md#proposed-minimums) govern the pilot.
+CMP-001 through CMP-003 contribute to investigation and CMP-004 through CMP-006 to evaluation.
+The third minimum, independence, requires live reasoning on a changed case.
+All three would be required to pass.
+There is no separate pass mark per record.
+Guided practice, automatic results and quiz answers cannot replace the individual evidence.
+
+With [one TA for 25 students](../assessment/exam.md#defense-capacity), mark the frozen reports and repairs outside the defense.
+Each six-minute slot allows five minutes for one replay, predictions for both repairs, a check and a proposed next check.
+Recording and transitions take the final minute.
+That leaves 30 minutes of reserve in 180 minutes even if nobody defends early.
+The TA cannot independently recheck every claim live.
+If students need more time, trial a faster fixture or add capacity before adopting the minimums.
 
 ## Worked example — Should we change the tally?
 

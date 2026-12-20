@@ -1,7 +1,7 @@
 # What should students do independently in SET?
 
 This proposal tests what first-year students in different [Software Project roles](swp-evidence.md) could practise within [81 hours](../constraints.md#con-006).
-It leaves the [competency records](../competencies/README.md), passing rules and weekly schedule open for separate review.
+See the [competency records](../competencies/README.md) for the proposed scope and the limits of individual assessment.
 The [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project) cases below are exercise designs awaiting novice trials.
 
 ## When would a sub-competency help?
@@ -20,9 +20,8 @@ Use these two questions to check the distinction.
 - Can the student predict which value the tally loop replaces on the second vote?
   If they can run the debugger but cannot predict the result, trace the loop by hand with another voter.
 
-A single parent in frontmatter would hide the reuse of both abilities in diagnosis.
-For now, record the decision and the supporting operation side by side.
-Revisit separate records if instructors need to track progress on these abilities across exercises.
+[Reading code](../competencies/cmp/CMP-008.md) and [inspecting stored state](../competencies/cmp/CMP-012.md) have separate proposed records so instructors can give different feedback on the same investigation.
+Both contribute to tracing and diagnosis.
 
 ## Reading the review
 
@@ -32,11 +31,9 @@ Revisit separate records if instructors need to track progress on these abilitie
 **Deferred** means no course time is reserved.
 The first use of every operation is [guided](../delivery/reference.md#reducing-guidance-within-and-across-labs).
 
-A **candidate** is a decision worth reviewing as a course target, either on its own or within an existing competency.
-A **skill** helps obtain evidence.
-**Knowledge** supplies a concept needed to interpret it.
-These roles describe why we teach an action.
-For example, students can independently select a shell command even though command use is a supporting skill.
+Each row links to the competency that makes the independent action explicit.
+A skill such as choosing a shell operation can be a target in its own right and help a student demonstrate another target.
+The linked records distinguish current targets from proposals.
 
 Assume [Java and data structures](../constraints.md#con-002) and [little prior tool experience](../assumptions.md#asm-001).
 Staff supply a working example, reset procedure, requirements, syntax references and conventional tools.
@@ -51,22 +48,22 @@ Week numbers refer to [2026 SWP assignments](swp-evidence.md).
 The incidents illustrate possible uses across roles.
 Letters connect actions to the shared exercises below.
 
-| Exercise and role | SWP use | Staff supply | Student decision | Observable Lecture Polls evidence |
+| Exercise and target | SWP use | Staff supply | Student decision | Observable Lecture Polls evidence |
 | --- | --- | --- | --- | --- |
-| A · Shell skill | W2, start a teammate’s checkout | Command reference and run instructions | Which directory and operation will verify this checkout? | Show the working path, run its tally test and explain the exit result. |
-| A · Reproduce a report, candidate | W6–7, hand off a customer failure | Build label, empty poll and latest-vote rule | Which input exposes the discrepancy and which nearby case should work? | Record revision, reset, votes, expected and actual counts. Replay with and without a switch. |
-| A · Read code, candidate | W3, review a peer’s change | Short Python function and dictionary example | Which update determines Ana’s final contribution? | Predict the entry before and after her second vote, point to the executed line and reconcile the result. |
-| B · Git skill | W3, check a contribution before review | Prepared branch, patch and Git reference | Which changes belong in the proposed fix? | Show the staged diff containing the tally fix and explain why a local settings edit was excluded. |
-| B · Verify a release, candidate | W4 and W6–7, check the customer version | Deployment steps, CI run and running revision identifier | Does the reviewed change actually serve this URL? | Compare reviewed, tested and running revisions. Repeat the switch on staging and report any mismatch. |
-| C · Trace a request, candidate | W5, use a diagram during maintenance | Component map, browser tools and example event filter | Which request and handler correspond to this action? | Match poll, choice and request ID across the browser and server event. Identify the handler and explain what remains unknown about storage. |
-| D · SQL skill | W5, check a storage assumption | Schema and [working lookup](../delivery/independent-work.md#sql-query) | Which row would reveal a lost update? | Adapt the poll and voter filters. Show Ana’s choice before and after the switch and explain why Ben’s row alone cannot settle it. |
-| D · Diagnose a fault, candidate | W6–7, locate a customer-reported error | Seeded poll, source and inspection tools | What observation distinguishes a lost write from a tally error? | Predict the stored choice under each cause. If B persisted, compare the tally input and output and identify the update that credits A. |
-| E · Localize an outage, candidate | W6–7, investigate an unreachable demo | Host diagram, port mapping and probe examples | Which two locations should see the same service? | Compare a VM request with a laptop request to the published endpoint. Bound the failure to the path still unverified and name the next check. |
-| F · Check access, candidate | W4, verify a release against an access rule | Owner and second teacher sessions, close request and reset | What control and state check distinguish a valid denial from a broken close action? | Show that voting remains open after the other teacher is denied and closes for the owner. |
-| G · Challenge a test, candidate | W4, review green CI | [Python example](../delivery/independent-work.md#python-test) and total-only assertion | Which incorrect result passes and what assertion would reject it? | Ana votes A, Ben B, then Ana B. Show why 1/1 passes and adapt the check to require 0/2. |
-| G · Judge compliance, candidate | W4, report acceptance evidence | [Workload runner and thresholds](../delivery/independent-work.md#workload-configuration) | Which condition must change and what verdict does each run support? | Hold 100 voters fixed, compare concurrency 10 and 20, report timely requests and counted votes separately. Flag missing measurements. |
-| H · Compare repairs, candidate | W3–4, recommend a change for release | Two patches, reset, priorities and checks | Which case separates the candidates and which change, if any, is justified? | Replay the report and a working control on each reset build. Reject a fast wrong tally and a correct late one. Verify any selected fix on both cases. |
-| H · Communicate evidence, candidate | W6–7, hand over a decision | Short report template and run results | Which facts let a teammate repeat the check and what remains uncertain? | Give the build, fixture, steps, prediction, observation and limited conclusion. Explain why a correct tally with no timing data leaves latency open. |
+| A · Run a known revision · [CMP-007](../competencies/cmp/CMP-007.md) | W2, start a teammate’s checkout | Command reference and run instructions | Which directory and operation will verify this checkout? | Show the working path, run its tally test and explain the exit result. |
+| A · Reproduce a report · [CMP-001](../competencies/cmp/CMP-001.md) | W6–7, hand off a customer failure | Build label, empty poll and latest-vote rule | Which input exposes the discrepancy and which nearby case should work? | Record revision, reset, votes, expected and actual counts. Replay with and without a switch. |
+| A · Read code · [CMP-008](../competencies/cmp/CMP-008.md) | W3, review a peer’s change | Short Python function and dictionary example | Which update determines Ana’s final contribution? | Predict the entry before and after her second vote, point to the executed line and reconcile the result. |
+| B · Prepare a change · [CMP-010](../competencies/cmp/CMP-010.md) | W3, check a contribution before review | Prepared branch, patch and Git reference | Which changes belong in the proposed fix? | Show the staged diff containing the tally fix and explain why a local settings edit was excluded. |
+| B · Verify a release · [CMP-009](../competencies/cmp/CMP-009.md) | W4 and W6–7, check the customer version | Deployment steps, CI run and running revision identifier | Does the reviewed change actually serve this URL? | Compare reviewed, tested and running revisions. Repeat the switch on staging and report any mismatch. |
+| C · Trace a request · [CMP-002](../competencies/cmp/CMP-002.md) | W5, use a diagram during maintenance | Component map, browser tools and example event filter | Which request and handler correspond to this action? | Match poll, choice and request ID across the browser and server event. Identify the handler and explain what remains unknown about storage. |
+| D · SQL skill · [CMP-012](../competencies/cmp/CMP-012.md) | W5, check a storage assumption | Schema and [working lookup](../delivery/independent-work.md#sql-query) | Which row would reveal a lost update? | Adapt the poll and voter filters. Show Ana’s choice before and after the switch and explain why Ben’s row alone cannot settle it. |
+| D · Diagnose a fault · [CMP-003](../competencies/cmp/CMP-003.md) | W6–7, locate a customer-reported error | Seeded poll, source and inspection tools | What observation distinguishes a lost write from a tally error? | Predict the stored choice under each cause. If B persisted, compare the tally input and output and identify the update that credits A. |
+| E · Localize an outage · [CMP-013](../competencies/cmp/CMP-013.md) | W6–7, investigate an unreachable demo | Host diagram, port mapping and probe examples | Which two locations should see the same service? | Compare a VM request with a laptop request to the published endpoint. Bound the failure to the path still unverified and name the next check. |
+| F · Check access · [CMP-014](../competencies/cmp/CMP-014.md) | W4, verify a release against an access rule | Owner and second teacher sessions, close request and reset | What control and state check distinguish a valid denial from a broken close action? | Show that voting remains open after the other teacher is denied and closes for the owner. |
+| G · Challenge a test · [CMP-006](../competencies/cmp/CMP-006.md) | W4, review green CI | [Python example](../delivery/independent-work.md#python-test) and total-only assertion | Which incorrect result passes and what assertion would reject it? | Ana votes A, Ben B, then Ana B. Show why 1/1 passes and adapt the check to require 0/2. |
+| G · Judge compliance · [CMP-005](../competencies/cmp/CMP-005.md) | W4, report acceptance evidence | [Workload runner and thresholds](../delivery/independent-work.md#workload-configuration) | Which condition must change and what verdict does each run support? | Hold 100 voters fixed, compare concurrency 10 and 20, report timely requests and counted votes separately. Flag missing measurements. |
+| H · Compare repairs · [CMP-004](../competencies/cmp/CMP-004.md) | W3–4, recommend a change for release | Two patches, reset, priorities and checks | Which case separates the candidates and which change, if any, is justified? | Replay the report and a working control on each reset build. Reject a fast wrong tally and a correct late one. Verify any selected fix on both cases. |
+| H · Communicate evidence · [CMP-011](../competencies/cmp/CMP-011.md) | W6–7, hand over a decision | Short report template and run results | Which facts let a teammate repeat the check and what remains uncertain? | Give the build, fixture, steps, prediction, observation and limited conclusion. Explain why a correct tally with no timing data leaves latency open. |
 
 ## Boundaries by topic
 
