@@ -30,7 +30,7 @@ See the [integration investigation](../topics/integration.md) and [proposed retr
 | Pull a prebuilt image | VM needs registry access. | A pinned image can reuse the tested artifact. Publishing and accessing images adds setup. |
 | Deploy directly from hosted CI | Runner needs a reliable route to the VM. | Reduces manual steps but makes deployment depend on connectivity we cannot guarantee. |
 
-The connectivity constraint rules out relying on direct deployment from hosted CI.
+The [connectivity constraint](../constraints.md#con-012) rules out relying on direct deployment from hosted CI.
 Pulling an image remains feasible.
 For SET, source deployment makes the checkout and build visible to students.
 

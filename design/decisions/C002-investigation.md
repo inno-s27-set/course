@@ -5,7 +5,7 @@ The application choice and assessment logistics need a pilot.
 
 ## Why change the project?
 
-The [course constraints](../constraints.md) leave limited time to teach both the tools and an unfamiliar product.
+Given [students’ starting skills](../constraints.md#con-002), teaching the tools leaves little [practice time](../constraints.md#con-007) for learning an unfamiliar product.
 Debugging Gym combines editor integration, workspaces, submission processing and instructor workflows.
 A first-year student could spend most of an investigation learning how the product works.
 A student who plants their own defect also starts with knowledge of the cause.
