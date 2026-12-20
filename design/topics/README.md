@@ -32,7 +32,9 @@ Link [concepts](../concepts/README.md) where students distinguish things, [princ
 Keep reusable definitions and rules in those records.
 Give enough context to follow the case without opening every link.
 
-Under the [proposed membership model](../model.md#catalogue), give each guide one list of the concept, principle and operation IDs it develops.
+For [explicit membership](../model.md#catalogue), follow [Containers](containers.md#members).
+Use one `## Members` section with one link per bullet.
+Use the record’s full heading, including its ID, as the link text.
 An item can belong to several guides.
 The links in the index above help readers browse.
 Keep timed instructions, teaching roles, guidance, outcomes and checks in the [problem plan](../model.md#plans-and-assessment).

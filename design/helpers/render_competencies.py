@@ -19,8 +19,17 @@ def model(weeks, pilot, data):
     targets = data["targets"]
     if targets.keys() != {k for k, w in weeks.items() if "check" in w}:
         raise ValueError("Each scheduled problem needs one exit target")
-    if data["pilot"].keys() != {c["id"] for c in pilot["checks"]}:
-        raise ValueError("Classify every pilot check exactly once")
+    for key, plan in weeks.items():
+        if "checks" not in plan:
+            continue
+        profiles = data["pilot"] if key == pilot["week"] else data.get("checks", {}).get(key, {})
+        if profiles.keys() != {c["id"] for c in plan["checks"]}:
+            raise ValueError(f"Classify every check in {key} exactly once")
+        for ident, (status, evidence) in profiles.items():
+            if status not in {"Agreed", "Proposed"} or evidence not in {
+                "Sample", "Result", "Completeness", "Practice", "Quiz"
+            }:
+                raise ValueError(f"Invalid pilot evidence for {ident}")
     db = sqlite3.connect(":memory:")
     db.row_factory = sqlite3.Row
     try:
@@ -115,8 +124,6 @@ def populate(db, weeks, pilot, data, targets):
                     connect(oid, "practice", [a["id"]])
             for c in pilot["checks"]:
                 status, evidence = data["pilot"][c["id"]]
-                if evidence not in {"Sample", "Result", "Completeness", "Practice", "Quiz"}:
-                    raise ValueError(f"Invalid pilot evidence for {c['id']}")
                 add(c["id"], "Check", c["kind"], c["evidence"], c["limit"],
                     status=status, evidence=evidence)
                 for oid in c["outcomes"]:

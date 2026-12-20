@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from render_competencies import html, load_competencies, model
-from render_scope import views
+from render_scope import topic_memberships, views
 from render_tools import render as render_tools
 from week_plans import CURRICULUM, WEEKS, load_weeks
 
@@ -28,6 +28,86 @@ class WeekTests(unittest.TestCase):
         folder.mkdir()
         (folder / "plan.toml").write_text('title = "Voting"\nproblem = "Which vote counts?"\n')
         return self.schedule([*self.order, folder.name])
+
+    def test_teaching_links(self):
+        weeks = load_weeks(self.root)
+        pages = views(weeks, self.root)
+        page = pages[self.root / "WEEK-03/README.md"]
+        self.assertIn("CONCEPT-003", topic_memberships()["containers"])
+        self.assertNotIn("CONCEPT-003", page)
+        for source, role, ref in [
+            ("Lecture", "Exposure", "CONCEPT-001"),
+            ("compare", "Guided practice", "OP-015"),
+            ("repair", "Assumed prerequisite", "OP-010"),
+            ("W3-02", "Required for outcome", "PRIN-001"),
+            ("mount-demo", "Demonstration (guided)", "PRIN-002"),
+        ]:
+            row = next(line for line in page.splitlines() if line.startswith(f"| {source} | {role} |"))
+            self.assertIn(ref, row)
+            if source == "mount-demo":
+                self.assertNotIn("PRIN-001", row)
+        self.assertIn("Lecture · 90 min", page)
+        self.assertIn("Lab · 180 min", page)
+        self.assertEqual([m for m, _ in weeks["persistence"]["lab"]["tasks"]], [15, 85])
+        self.assertEqual(load_competencies()["checks"]["persistence"], {
+            "recovery-demo": ["Proposed", "Sample"], "mount-demo": ["Proposed", "Sample"]})
+
+    def test_reading_and_legacy_operations_do_not_imply_roles(self):
+        weeks = load_weeks(self.root)
+        weeks["setup"]["notes"] = "../topics/containers"
+        pages = views(weeks, self.root)
+        for ident in ("WEEK-01", "WEEK-07"):
+            self.assertNotIn("## Teaching links", pages[self.root / ident / "README.md"])
+        self.assertIn("OP-006", pages[self.root / "WEEK-07/README.md"])
+
+    def test_partial_mapping_and_unspecified_help(self):
+        weeks = load_weeks(self.root)
+        plan = weeks["persistence"]
+        del plan["checks"][0]["guidance"]
+        del plan["checks"][1]["items"]
+        page = views(weeks, self.root)[self.root / "WEEK-03/README.md"]
+        self.assertIn("| recovery-demo | Demonstration (unknown) |", page)
+        self.assertNotIn("| mount-demo | Demonstration", page)
+
+    def test_missing_check_classification(self):
+        weeks = load_weeks(self.root)
+        data = load_competencies()
+        del data["checks"]["persistence"]["mount-demo"]
+        with self.assertRaisesRegex(ValueError, "Classify every check in persistence"):
+            model(weeks, weeks["count"], data)
+
+    def test_invalid_members(self):
+        valid = "[OP-015 · Inspect a running container](../operations/op/OP-015.md)"
+        guide = self.root / "guide.md"
+        guide.write_text(f"## Members\n\n- {valid}\n")
+        self.assertEqual(topic_memberships(self.root), {"guide": ["OP-015"]})
+        for member in (valid, "OP-015", valid.replace("OP-015", "OP-999"),
+                       valid.replace("OP-015.md", "OP-012.md"),
+                       "[TOOL-011 · Docker](../tools/tool/TOOL-011.md)"):
+            with self.subTest(member=member), self.assertRaises(ValueError):
+                guide.write_text(f"## Members\n\n- {valid}\n- {member}\n")
+                topic_memberships(self.root)
+
+    def test_invalid_teaching_links(self):
+        for group, field, value, error in [
+            ("lecture", "introduce", ["CONCEPT-999"], "CONCEPT reference"),
+            ("activities", "teaching", {"PRIN-999": "guided"}, "PRIN reference"),
+            ("activities", "teaching", {"OP-015": "graded"}, "teaching role"),
+            ("activities", "teaching", {"OP-999": "guided"}, "OP reference"),
+            ("outcomes", "items", ["CMP-001"], "teaching item"),
+            ("outcomes", "items", ["OP-015", "OP-015"], "distinct"),
+            ("checks", "items", ["PRIN-002"], "exceeds linked outcomes"),
+            ("checks", "outcomes", ["W7-01"], "outcome references"),
+            ("checks", "guidance", "graded", "guidance"),
+            ("activities", "minutes", 16, "activity minutes"),
+        ]:
+            with self.subTest(group=group, value=value):
+                weeks = load_weeks(self.root)
+                records = weeks["persistence"][group]
+                record = records if group == "lecture" else records[0]
+                record[field] = value
+                with self.assertRaisesRegex(ValueError, error):
+                    views(weeks, self.root)
 
     def test_partial_draft(self):
         weeks = self.draft()

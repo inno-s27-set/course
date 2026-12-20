@@ -59,7 +59,7 @@ Derive these views from the source, even when an index or example repeats a link
 
 | Link | Meaning | Source | Derived inverse |
 | --- | --- | --- | --- |
-| Topic groups concept, principle or operation | The guide develops this distinction, prediction or action. An item may belong to several topics or none. | Proposed explicit member list in each topic guide, by record ID | Topics for an item |
+| Topic groups concept, principle or operation | The guide develops this distinction, prediction or action. An item may belong to several topics or none. | Optional [Members list](topics/containers.md#members) in the guide, by record ID | Topics for an item |
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
 | Tool enables operation | Students can perform the action with this tool. | Existing OP **Tools** list | Operations available with a tool |
 | Operation supports competency | The action can contribute to a decision. | Proposed CMP references on the OP record. Today its **Independent decision** gives an example. | Operations that can support a competency |
@@ -83,11 +83,11 @@ In the [Week 7 pilot](weeks/WEEK-07/plan.toml), every detailed outcome has at le
 | Plan recommends reading | A page supplies background. | Existing `notes` path, required with a summary `check` | Plans pointing to a page |
 | Plan contains activities, defines outcomes and specifies checks | Each detailed record belongs to one problem. | Existing `plan.toml` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
 | Activity addresses outcome | Students work towards this performance. | Existing `activities[].outcomes` | Activities for an outcome |
-| Activity uses concept, principle or operation | Students encounter or use this item in a specific role. | Existing `activities[].operations` for OP IDs. Proposed concept and principle IDs and a role and guidance per item | Activities using an item, by role |
-| Outcome requires concept, principle or operation | The performance depends on this item. | Proposed item IDs on the outcome. Existing `outcomes[].requires` names earlier outcomes only. | Outcomes depending on an item |
+| Activity uses concept, principle or operation | Students encounter or use this item in a specific role. | [Granular links](helpers/README.md#granular-teaching-links) in `activities[].teaching` or legacy OP IDs in `activities[].operations` | Activities using an item, by role |
+| Outcome requires concept, principle or operation | The performance depends on this item. | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only. | Outcomes depending on an item |
 | Outcome targets competency | The performance contributes to a broader ability. | Existing `outcomes[].targets` and `rationale` | Outcomes targeting a CMP |
 | Outcome states criterion | The standard for this performance. | Existing `outcomes[].criterion` | Outcome owning the criterion |
-| Check samples outcome | The check probes a particular part of the performance. | Existing `checks[].outcomes`, `evidence` and `limit` | Checks for an outcome |
+| Check samples outcome | The check probes a particular part of the performance. | `checks[].outcomes`, `evidence` and `limit`, with optional `items` and `guidance` | Checks for an outcome |
 | Check elicits evidence | A student may produce observations or explanations. | Existing `checks[].evidence` describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation |
 | Criterion evaluates evidence | Decide which part of the standard the observation meets. | Judgment against the outcome criterion and limit | Evidence considered for a criterion |
 | Evidence informs competency | Decide what the student demonstrated with the help received. | Judgment using the CMP's expectations and the observed work | Evidence supporting a competency judgment |
@@ -119,7 +119,7 @@ Missing links in a partially mapped plan leave coverage unknown.
 
 ### One topic across weeks, several topics in one activity
 
-These interpretations illustrate the proposed roles using draft plans.
+These interpretations illustrate the roles using draft plans. Only Week 3 records them explicitly.
 
 - In [Week 3](weeks/WEEK-03/plan.toml), introduce the writable layer and named volume.
   Students practise [inspecting mounts](operations/op/OP-015.md) and compare their prediction with what survives replacement.

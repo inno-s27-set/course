@@ -59,6 +59,7 @@ def render(weeks):
 
 
 def views(weeks, root=WEEKS):
+    topic_memberships()
     output = {CURRICULUM / "scope.md": render(weeks)}
     index = ["# Week plans", "", HEADER, "",
              "These drafts describe the earlier Debugging Gym sequence.",
@@ -99,8 +100,94 @@ def catalogue_title(ref, folder):
     return title
 
 
-def catalogue_link(ref, folder):
-    return f"[{catalogue_title(ref, folder)}](../../{folder}/{ref}.md)"
+def catalogue_link(ref, folder, prefix="../../"):
+    return f"[{catalogue_title(ref, folder)}]({prefix}{folder}/{ref}.md)"
+
+
+ITEM_FOLDERS = {"CONCEPT": "concepts/concept", "PRIN": "principles/prin", "OP": "operations/op"}
+
+
+def item_links(refs):
+    if (not isinstance(refs, list) or not refs or not all(isinstance(ref, str) for ref in refs)
+            or len(set(refs)) != len(refs)):
+        raise ValueError(f"Expected distinct teaching items: {refs}")
+    links = []
+    for ref in refs:
+        folder = ITEM_FOLDERS.get(ref.partition("-")[0])
+        if not folder:
+            raise ValueError(f"Invalid teaching item: {ref}")
+        links.append(catalogue_link(ref, folder))
+    return "<br>".join(links)
+
+
+def topic_memberships(root=HELPERS.parent / "topics"):
+    members = {}
+    for path in root.glob("*.md"):
+        sections = re.split(r"^## Members[ ]*$", path.read_text(), flags=re.M)
+        if len(sections) == 1:
+            continue
+        if len(sections) != 2:
+            raise ValueError(f"Duplicate membership list in {path}")
+        body = sections[1].split("\n## ", 1)[0].strip()
+        refs = []
+        for line in body.splitlines():
+            ref = line.removeprefix("- [").partition(" · ")[0]
+            folder = ITEM_FOLDERS.get(ref.partition("-")[0])
+            if not folder or line != "- " + catalogue_link(ref, folder, prefix="../"):
+                raise ValueError(f"Invalid member link in {path}: {line}")
+            refs.append(ref)
+        if not refs or len(refs) != len(set(refs)):
+            raise ValueError(f"Expected distinct members in {path}")
+        members[path.stem] = refs
+    return members
+
+
+def teaching_links(plan):
+    rows = []
+
+    def row(source, role, refs):
+        rows.append(f"| {source} | {role} | {item_links(refs)} |")
+
+    lecture = plan.get("lecture", {})
+    if "introduce" in lecture:
+        row("Lecture", "Exposure", lecture["introduce"])
+    roles = {"introduce": "Exposure", "assume": "Assumed prerequisite",
+             "guided": "Guided practice", "independent": "Independent practice",
+             "practise": "Practice (guidance unknown)"}
+    for step in plan["activities"]:
+        if "teaching" not in step:
+            continue
+        teaching = step["teaching"]
+        if not isinstance(teaching, dict) or not teaching or "operations" in step:
+            raise ValueError(f"Invalid teaching mapping for {step['id']}")
+        grouped = {}
+        for ref, role in teaching.items():
+            if not isinstance(role, str) or role not in roles:
+                raise ValueError(f"Invalid teaching role: {role}")
+            grouped.setdefault(role, []).append(ref)
+        for role, refs in grouped.items():
+            row(step["id"], roles[role], refs)
+    required = {}
+    for outcome in plan["outcomes"]:
+        if "items" in outcome:
+            row(outcome["id"], "Required for outcome", outcome["items"])
+            required[outcome["id"]] = outcome["items"]
+    for check in plan["checks"]:
+        if "items" not in check:
+            continue
+        guidance = check.get("guidance", "unknown")
+        if guidance not in ("guided", "independent", "unknown"):
+            raise ValueError(f"Invalid guidance for {check['id']}")
+        row(check["id"], f"Demonstration ({guidance})", check["items"])
+        allowed = {ref for oid in check["outcomes"] for ref in required.get(oid, [])}
+        if set(check["items"]) - allowed:
+            raise ValueError(f"Check exceeds linked outcomes: {check['id']}")
+    if not rows:
+        return []
+    return ["## Teaching links", "",
+            "Demonstrations show what a prompt asks for. Actual performance and help received can vary.",
+            "Unlisted items have unknown coverage.", "",
+            "| Source | Role | Item |", "| --- | --- | --- |", *rows, ""]
 
 
 def pilot_mappings(outcomes, activities, tools):
@@ -113,7 +200,7 @@ def pilot_mappings(outcomes, activities, tools):
     ]
     used = set()
     for step in activities:
-        refs = step.get("operations", [])
+        refs = step.get("operations", [ref for ref in step.get("teaching", {}) if ref.startswith("OP-")])
         reason = step.get("no_operation", "").strip()
         if bool(refs) == bool(reason) or len(refs) != len(set(refs)):
             raise ValueError(f"Invalid operation mapping for {step['id']}")
@@ -230,6 +317,7 @@ def render_pilot(weeks, pilot):
                 lines.append(f"| {a['minutes']} | {label} · {a['id']} — {a['task']} | {a['support']} | {', '.join(a['outcomes'])} |")
         lines.append("")
     lines.extend([
+        *teaching_links(pilot),
         *pilot_mappings(outcomes, activities, pilot.get("operation_tools", {})), "",
         "## Assessment coverage", "",
         pilot.get("assessment_notes", ""), "",
@@ -237,7 +325,8 @@ def render_pilot(weeks, pilot):
         "| --- | --- | --- | --- |",
     ])
     for c in checks:
-        lines.append(f"| {c['kind']} | {', '.join(c['outcomes'])} | {c['evidence']} | {c['limit']} |")
+        label = c["kind"] + (f" · {c['id']}" if "items" in c else "")
+        lines.append(f"| {label} | {', '.join(c['outcomes'])} | {c['evidence']} | {c['limit']} |")
     return "\n".join(line if line.startswith(("|", "<!--")) else line.replace(". ", ".\n") for line in lines) + "\n"
 
 

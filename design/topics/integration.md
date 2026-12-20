@@ -82,7 +82,7 @@ If setup overruns, reduce build time or simplify the exercise while retaining bo
 
 ### Week 3 — Will a submission survive replacement?
 
-Use the [local recovery and persistence exercise](containers.md#targeted-recovery-in-week-3) to diagnose the mount and test the patch.
+Use the [local recovery and persistence exercise](../weeks/WEEK-03/README.md#instructor-guide) to diagnose the mount and test the patch.
 Deploy the merged fix and check it against a fresh record on staging.
 Use a supplied operation to replace just the disposable database container while preserving named volumes.
 Check that its container ID changed and retrieve the same submission by ID and content.

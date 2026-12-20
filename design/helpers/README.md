@@ -38,6 +38,22 @@ The pilot review reads the linked catalogue titles, so regenerate it after renam
 Commit generated documents alongside their inputs.
 Use `python3 design/helpers/render_scope.py --check` to detect stale output.
 
+### Granular teaching links
+
+See the [persistence plan](../weeks/WEEK-03/plan.toml) and its [generated table](../weeks/WEEK-03/README.md#teaching-links).
+Use CONCEPT, PRIN and OP IDs from the catalogues.
+Membership and reading links never supply teaching roles.
+
+- List lecture exposure in `lecture.introduce`.
+- For an activity, use `teaching` in place of `operations`, for example `teaching = { PRIN-002 = "guided", OP-010 = "assume" }`.
+  Use `introduce` for exposure, `assume` for prior knowledge and `guided`, `independent` or `practise` for practice with known or unspecified help.
+  Explain support in the activity. Keep `no_operation` if there is no OP.
+- List items needed for an outcome in `items`. Keep prerequisite outcomes in `requires`.
+- On a check, use `items` only for the subset of the linked outcomes that the prompt can establish.
+  Use `guidance` for `guided` or `independent` work. Omitted guidance stays unknown.
+  Classify checks in [competencies.toml](../curriculum/competencies.toml) under `[checks.<problem key>]`.
+  The counting pilot retains `[pilot]` and remains the detailed example in the HTML and tool reviews.
+
 ## Review planned tool exposure
 
 The [matrix and weekly summary](../curriculum/tools.md) cover the [count pilot](../weeks/WEEK-07/plan.toml).
@@ -55,7 +71,7 @@ Keep tool IDs in the teaching records. Each category is independent.
   The optional debugger observation and the proposed quiz about test inputs each have `tested_tools = []`.
 
 A question mark alongside named tools means the list may be incomplete.
-Earlier weeks lack structured coverage, so the pilot cannot establish first exposure or reuse.
+Earlier weeks lack a complete tool review, so the pilot cannot establish first exposure or reuse.
 Regenerate after changing the inputs, including operation links or tool titles, and commit the review with them.
 
 ```sh

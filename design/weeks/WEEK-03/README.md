@@ -22,3 +22,87 @@ Allow 80 minutes for the [shared routine](../../curriculum/scope.md#student-and-
 **Analyze** — Given a changed mount, predict which record survives replacement and use the observed storage path to explain the result.
 
 **Depth limit** — Inspect supplied images and mounts. Explain automatic cleanup. Defer full manual teardown, orchestration and backup administration.
+
+Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../topics/containers.md#example-investigation) students use.
+See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [competencies practised](#competencies-practised) and [assessment coverage](#assessment-coverage).
+
+## Curriculum inventory
+
+Students have already applied a patch and deployed a revision to staging.
+Supply one disposable application container with a transient hang, a healthy database with a known submission, a lookup and a mount patch.
+Each student operates their own instance with wiki syntax and TA help available.
+
+| Outcome | Bloom level | Requires | Student action | Satisfactory evidence | Depth limit |
+| --- | --- | --- | --- | --- | --- |
+| W3-01 | Apply | Lecture | Identify and restart only the hung service, then retry the save. | Show a successful request, uninterrupted database uptime and the original submission. | Use the prepared fault and probes. |
+| W3-02 | Analyze | W3-01 | Compare database restart and replacement, correct the mount and explain the result. | Use container IDs and mount paths to explain the lost submission and predict when a fresh one survives. | Apply the supplied patch. No volume recovery or Compose authoring. |
+
+## Instructor guide
+
+Record the original submission ID and value and PostgreSQL uptime before intervention.
+Allow 100 minutes for the 2 investigations.
+Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback.
+The default signal leaves no opportunity for application cleanup.
+
+### Why did saving time out? · 15 minutes
+
+| Minutes | Student action and expected observation | Support and pilot notes | Outcomes |
+| ---: | --- | --- | --- |
+| 15 | **Eligible for a practical check** · recover — Reproduce the timeout. Identify the project and service with `docker compose ps` and inspect recent service logs. Stop and start only the application normally. Retry the save and verify the original record and database uptime. | If the hang recurs after every restart, ask when to redeploy a corrected revision. A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place. Deleting volumes destroys evidence. | W3-01 |
+
+### Why does a record survive restart but disappear after replacement? · 85 minutes
+
+| Minutes | Student action and expected observation | Support and pilot notes | Outcomes |
+| ---: | --- | --- | --- |
+| 35 | **Practice** · compare — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same submission after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. | Supply the replacement command. Ask why a successful restart test concealed the missing mount. | W3-02 |
+| 50 | **Eligible for a practical check** · repair — Apply the patch mounting `records` at `/data`. Locally and on staging, save a fresh submission, replace the database container and verify the same record and volume. Explain what automatic cleanup retains. | Provide the staging procedure. Compare mount source and destination before and after replacement. The patch cannot restore discarded data. | W3-02 |
+
+## Teaching links
+
+Demonstrations show what a prompt asks for.
+Actual performance and help received can vary.
+Unlisted items have unknown coverage.
+
+| Source | Role | Item |
+| --- | --- | --- |
+| Lecture | Exposure | [CONCEPT-001 · Container writable layer](../../concepts/concept/CONCEPT-001.md)<br>[CONCEPT-002 · Named volume](../../concepts/concept/CONCEPT-002.md)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../principles/prin/PRIN-002.md) |
+| recover | Guided practice | [OP-015 · Inspect a running container](../../operations/op/OP-015.md)<br>[OP-012 · Send an HTTP request](../../operations/op/OP-012.md) |
+| compare | Guided practice | [CONCEPT-001 · Container writable layer](../../concepts/concept/CONCEPT-001.md)<br>[CONCEPT-002 · Named volume](../../concepts/concept/CONCEPT-002.md)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../principles/prin/PRIN-001.md)<br>[OP-015 · Inspect a running container](../../operations/op/OP-015.md) |
+| repair | Guided practice | [CONCEPT-002 · Named volume](../../concepts/concept/CONCEPT-002.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../principles/prin/PRIN-002.md)<br>[OP-015 · Inspect a running container](../../operations/op/OP-015.md) |
+| repair | Assumed prerequisite | [OP-010 · Apply a supplied patch](../../operations/op/OP-010.md) |
+| W3-01 | Required for outcome | [OP-015 · Inspect a running container](../../operations/op/OP-015.md)<br>[OP-012 · Send an HTTP request](../../operations/op/OP-012.md) |
+| W3-02 | Required for outcome | [CONCEPT-001 · Container writable layer](../../concepts/concept/CONCEPT-001.md)<br>[CONCEPT-002 · Named volume](../../concepts/concept/CONCEPT-002.md)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../principles/prin/PRIN-002.md)<br>[OP-015 · Inspect a running container](../../operations/op/OP-015.md) |
+| recovery-demo | Demonstration (guided) | [OP-015 · Inspect a running container](../../operations/op/OP-015.md)<br>[OP-012 · Send an HTTP request](../../operations/op/OP-012.md) |
+| mount-demo | Demonstration (guided) | [CONCEPT-002 · Named volume](../../concepts/concept/CONCEPT-002.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../principles/prin/PRIN-002.md)<br>[OP-015 · Inspect a running container](../../operations/op/OP-015.md) |
+
+## Operations and tools
+
+Each row follows one activity in the instructor guide.
+Only tools identified in the pilot or its linked instructions are named.
+
+| Activity | Operations and tools |
+| --- | --- |
+| recover | [OP-015 · Inspect a running container](../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../tools/tool/TOOL-012.md)<br>[OP-012 · Send an HTTP request](../../operations/op/OP-012.md) |
+| compare | [OP-015 · Inspect a running container](../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../tools/tool/TOOL-012.md) |
+| repair | [OP-015 · Inspect a running container](../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../tools/tool/TOOL-012.md)<br>[OP-010 · Apply a supplied patch](../../operations/op/OP-010.md) |
+
+## Competencies practised
+
+These proposed links describe guided practice.
+They add no individual passing requirements.
+
+| Outcome | Targets | What the evidence can establish |
+| --- | --- | --- |
+| W3-01 | [CMP-017 · Recover one service without losing state](../../competencies/cmp/CMP-017.md) | Uptime and the original record distinguish recovery from a reset. The supplied fault leaves service selection in a different failure untested. |
+| W3-02 | [CMP-012 · Inspect stored state for a specific case](../../competencies/cmp/CMP-012.md)<br>[CMP-003 · Diagnose the cause of a discrepancy](../../competencies/cmp/CMP-003.md) | Matching the same record to a storage path tests the diagnosis. The supplied lookup and patch leave independent query selection and repair untested. |
+
+## Assessment coverage
+
+These proposed prompts fit the [sampled practical checks](../../assessment/assessment.md#frequency).
+Record hints given.
+Neither prompt adds points or an individual passing requirement.
+
+| Evidence type | Related outcomes | What to check | Limits of the evidence |
+| --- | --- | --- | --- |
+| Proposed demonstration · recovery-demo | W3-01 | Show the retry and its response, identify the running services and compare database uptime and the original record. | Use the supplied probes. A successful save alone cannot establish continuity. |
+| Proposed demonstration · mount-demo | W3-02 | Given a replacement using a different empty volume at `/data`, predict which submission remains visible. Inspect the mount and explain the result using its source and destination. | Supply the inspection command. An absent submission cannot establish deletion of the original volume. |

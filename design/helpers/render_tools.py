@@ -86,7 +86,7 @@ def render(weeks, pilot, profiles):
     evidence, unknown, unmapped = coverage(pilot, profiles, tools)
     number = list(weeks).index(pilot["week"]) + 1
     current = set().union(*evidence.values())
-    # Only the count pilot has structured records so far.
+    # Only the count pilot has a reviewed tool inventory.
     introduced, reused = history(current, [None] * (number - 1))
 
     def names(refs, partial=False):

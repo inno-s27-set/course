@@ -82,6 +82,10 @@ workshop = "Investigate individually under supervision with supplied references 
 defense = "Use the frozen submission under the same independence rules. Predict aloud before using the laptop. Distinguish independent choices from responses after hints."
 
 # Classifications apply to the specific pilot checks, separate from course rules.
+[checks.persistence]
+recovery-demo = ["Proposed", "Sample"]
+mount-demo = ["Proposed", "Sample"]
+
 [pilot]
 filter-demo = ["Agreed", "Sample"]
 repeat-demo = ["Agreed", "Sample"]
