@@ -11,3 +11,6 @@
 	path = private
 	url = https://github.com/inno-s27-set/private.git
 	update = none
+[submodule "lecture-polls"]
+	path = lecture-polls
+	url = https://github.com/inno-s27-set/lecture-polls.git
