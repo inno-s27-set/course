@@ -1,7 +1,7 @@
 # Concepts
 
 A concept names something students need to recognize or distinguish.
-The [Containers example](../topics/containers.md#example-investigation) starts with storage.
+The [Containers example](../topics/containers.md#worked-example) starts with storage.
 
 - [CONCEPT-001 · Container writable layer](concept/CONCEPT-001.md)
 - [CONCEPT-002 · Named volume](concept/CONCEPT-002.md)

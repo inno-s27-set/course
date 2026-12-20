@@ -6,7 +6,7 @@ Start with the [target competencies](competencies/README.md) and [individual exa
 Browse the [week plans](weeks/README.md) for lecture and lab activities in the earlier sequence.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
 Review [planned tool exposure](curriculum/tools.md) in the Week 7 pilot.
-See how the [worked example in Containers](topics/containers.md#example-investigation) connects [concepts](concepts/README.md) and [principles](principles/README.md).
+See how the [worked example in Containers](topics/containers.md#worked-example) connects [concepts](concepts/README.md) and [principles](principles/README.md).
 Browse the [topics](topics/README.md), [tools](tools/README.md) and [operations](operations/README.md) used in practice.
 See which [capabilities](capabilities/README.md) the Week 3 [exercise](exercises/README.md) requires and how the [software](software/README.md) measures up.
 See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.

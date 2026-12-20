@@ -10,5 +10,5 @@ Removing the container discards that layer.
 A file saved only in that layer remains after a restart, assuming the application leaves it alone.
 A new container from the same image has its own layer and cannot recover that file from the image.
 
-In the [storage investigation](../../topics/containers.md#example-investigation), [inspect the container](../../operations/op/OP-015.md) before and after each step.
+In the [storage investigation](../../topics/containers.md#worked-example), [inspect the container](../../operations/op/OP-015.md) before and after each step.
 Compare container IDs to check whether the test actually replaced the container.

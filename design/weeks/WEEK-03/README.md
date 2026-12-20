@@ -23,7 +23,7 @@ Allow 80 minutes for the [shared routine](../../curriculum/scope.md#student-and-
 
 **Depth limit** — Inspect supplied images and mounts. Explain automatic cleanup. Defer full manual teardown, orchestration and backup administration.
 
-Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../topics/containers.md#example-investigation) students use.
+Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../topics/containers.md#worked-example) students use.
 See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [competencies practised](#competencies-practised) and [assessment coverage](#assessment-coverage).
 
 ## Curriculum inventory

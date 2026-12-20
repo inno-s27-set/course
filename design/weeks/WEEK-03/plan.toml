@@ -8,7 +8,7 @@ level = "Analyze"
 check = "Given a changed mount, predict which record survives replacement and use the observed storage path to explain the result."
 limit = "Inspect supplied images and mounts. Explain automatic cleanup. Defer full manual teardown, orchestration and backup administration."
 
-context = "Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../topics/containers.md#example-investigation) students use."
+context = "Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../topics/containers.md#worked-example) students use."
 background = "Students have already applied a patch and deployed a revision to staging."
 materials = "Supply one disposable application container with a transient hang, a healthy database with a known submission, a lookup and a mount patch."
 help = "Each student operates their own instance with wiki syntax and TA help available."

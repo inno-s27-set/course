@@ -6,6 +6,6 @@ status: proposed
 
 A bind mount makes a specific host file or directory accessible at a path inside a container.
 
-In the [storage investigation](../../topics/containers.md#example-investigation), compare `./records:/data` with `records:/data` in Compose.
+In the [storage investigation](../../topics/containers.md#worked-example), compare `./records:/data` with `records:/data` in Compose.
 The first uses a host directory and the second uses a [named volume](CONCEPT-002.md).
 Both expose the same destination, so inspect the mount type and source to tell them apart.

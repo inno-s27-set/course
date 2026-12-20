@@ -27,7 +27,7 @@ Explain the problem students face, what they should learn and what falls outside
 Work through a case that connects the distinctions students make, the prediction they draw and the evidence they check.
 Change one condition to test whether students can use the reasoning again.
 
-The [Containers example](containers.md#example-investigation) walks through the storage failure, the repair and a follow-up question.
+The [Containers example](containers.md#worked-example) walks through the storage failure, the repair and a follow-up question.
 Link [concepts](../concepts/README.md) where students distinguish things, [principles](../principles/README.md) where they explain a result and [operations](../operations/README.md) where they act.
 Keep reusable definitions and rules in those records.
 Give enough context to follow the case without opening every link.

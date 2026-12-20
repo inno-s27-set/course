@@ -23,26 +23,27 @@ Leave kernel namespaces, cgroups, storage drivers, detailed image optimization a
 
 See the [persistence plan](../weeks/WEEK-03/README.md#instructor-guide) for targeted recovery and the storage lab.
 
-## Example investigation
+## Worked example
 
-A synthetic submission survives a database container restart but disappears after replacement.
+A submission survives a database container restart but disappears when the container is replaced.
 Why did the restart give us false confidence?
 
-1. [Inspect the running container](../operations/op/OP-015.md).
-   The database writes to `/data`, but the only mount is `records:/backup`.
-   The [named volume](../concepts/concept/CONCEPT-002.md) covers `/backup`, so the submission goes to the [container writable layer](../concepts/concept/CONCEPT-001.md).
-2. Predict the result of each test before running it.
-   [Restarting preserves the layer](../principles/prin/PRIN-001.md), so the submission remains.
-   Replacing the container gives it a fresh layer.
-   Compare container IDs and look up the submission after each test.
-3. Apply the supplied patch that mounts `records:/data`.
-   Write a fresh submission and replace the container again.
-   Verify that the replacement [reuses the same storage](../principles/prin/PRIN-002.md) and can read the new submission.
-   Correcting the mount cannot recover the discarded layer.
+[Inspecting the running container](../operations/op/OP-015.md) reveals a mismatch.
+The database writes to `/data`, but the only mount, `records:/backup`, puts the [named volume](../concepts/concept/CONCEPT-002.md) at `/backup`.
+The submission therefore lands in the [container’s writable layer](../concepts/concept/CONCEPT-001.md).
 
-For a changed case, use a [bind mount](../concepts/concept/CONCEPT-003.md) at `/data`.
-If the replacement points to a different, empty host directory, does a missing submission prove deletion?
-Ask students to identify the original directory and explain what they would check there.
+After a restart, the container ID stays the same and the submission is still readable.
+That result is consistent with either storage location because [a restart preserves the writable layer](../principles/prin/PRIN-001.md).
+A replacement has a new ID and a fresh writable layer, so the submission is gone.
+
+The supplied patch mounts `records` at `/data`.
+A fresh submission now survives replacement because the new container [reuses the same volume](../principles/prin/PRIN-002.md).
+The patch cannot recover the submission from the discarded layer.
+
+What if `/data` is a [bind mount](../concepts/concept/CONCEPT-003.md) and the replacement points to a different, empty host directory?
+Does a missing submission prove deletion? Which directory would you check first, and why?
+
+Practise the diagnosis in [EX-001 · Diagnose a lost submission and verify the repair](../exercises/ex/EX-001.md).
 
 ## Unscheduled proposals
 

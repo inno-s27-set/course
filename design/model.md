@@ -195,7 +195,7 @@ These interpretations illustrate the roles using draft plans. Only Week 3 record
 
 ## What students practise
 
-In the [Containers example](topics/containers.md#example-investigation), students distinguish a named volume from a container’s writable layer.
+In the [Containers example](topics/containers.md#worked-example), students distinguish a named volume from a container’s writable layer.
 These are [concepts](glossary.md#concept).
 Students apply a [principle](glossary.md#principle) about the lifetime of each kind of storage to predict which files survive replacement.
 They inspect the running container to check the assumptions behind their prediction.
