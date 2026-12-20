@@ -1,5 +1,8 @@
 # Final project proposal
 
+> This earlier recorded project and its rubric are retained for comparison.
+> See the [individual investigation and live defense](exam.md) for the current direction.
+
 Each student introduces a defect into Debugging Gym itself and records a demonstration of how to diagnose and repair it.
 The investigation must cross at least one architectural boundary.
 The student submits the recording in advance and the TA assesses it before the individual live defense.

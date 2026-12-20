@@ -1,5 +1,8 @@
 # Assessment and passing criteria
 
+> The final project rules below describe the earlier assessment model.
+> See the [individual investigation and live defense](exam.md) for the current direction.
+
 ## Agreed grading model
 
 Compute each component as a percentage, then calculate the course score as 0.30 × labs + 0.40 × quizzes + 0.30 × final project and defense.

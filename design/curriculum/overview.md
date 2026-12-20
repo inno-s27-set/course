@@ -1,5 +1,8 @@
 # Course design and teaching principles
 
+> The Gym project, agent permissions and workload below reflect the earlier plan.
+> See the [individual investigation and live defense](../assessment/exam.md) for the current direction.
+
 The agreed structure follows the system across weeks, uses problems to drive labs and teaches tool fundamentals and tradeoffs in lectures.
 The [syllabus](../../syllabus.md) lists candidate skills and project choices.
 Inclusion there does not yet imply a graded outcome.

@@ -63,6 +63,7 @@
         excludes = [
           "lab-vms/**"
           "meetings/**"
+          "private/**"
           "TODO.md"
           "labs/**"
           "inno-se-toolkit/**"

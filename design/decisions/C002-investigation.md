@@ -1,0 +1,35 @@
+# C002 — Independent investigation in a familiar application
+
+Course design direction, 20 December 2026.
+The application choice and assessment logistics need a pilot.
+
+## Why change the project?
+
+The [course constraints](../constraints.md) leave limited time to teach both the tools and an unfamiliar product.
+Debugging Gym combines editor integration, workspaces, submission processing and instructor workflows.
+A first-year student could spend most of an investigation learning how the product works.
+A student who plants their own defect also starts with knowledge of the cause.
+
+## Teaching project to pilot
+
+Use a small lecture polling application as the leading candidate.
+A teacher opens and closes a question.
+Students vote and may change their choice while voting is open.
+Only the latest choice counts.
+After closure students can see results, and only the owner can manage the poll.
+Start with seeded users and page refreshes.
+Defer live updates, registration and external integrations.
+
+Begin with Python functions and add storage and HTTP as students learn to inspect them.
+Keep one traceable path from browser through API and service to SQL.
+Retain staging exercises for deployment, persistence and networking.
+Pilot whether students can sketch the system, predict where state changes and trace one request without step-by-step guidance.
+Use the existing Gym labs as examples of skills to transfer.
+Replacing every lab and its assessment evidence is a separate curriculum revision.
+
+## Assessment consequence
+
+Use an [unseen staff-prepared incident](../assessment/exam.md) for the individual final.
+Keep designing a defect as a possible practice activity.
+It exercises causal reasoning, but a rehearsed repair gives little evidence of how a student chooses an inspection when the cause is unknown.
+A familiar application with a small documented change tests whether students can update their understanding without learning a new stack during the exam.

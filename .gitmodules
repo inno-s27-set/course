@@ -7,3 +7,7 @@
 [submodule "debugging-gym"]
 	path = debugging-gym
 	url = https://github.com/inno-s27-set/debugging-gym.git
+[submodule "private"]
+	path = private
+	url = https://github.com/inno-s27-set/private.git
+	update = none

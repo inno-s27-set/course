@@ -1,5 +1,8 @@
 # Eleven-session teaching plan
 
+> The workshop and recording schedule below belongs to the earlier plan.
+> See the [individual investigation and live defense](../assessment/exam.md) for the current direction.
+
 The course follows Debugging Gym from first launch to evidence about its behavior on staging.
 Each lab opens with a user-visible problem.
 Lectures explain the relevant tool classes and why the project uses them.

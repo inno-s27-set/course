@@ -8,6 +8,7 @@ Course staff maintain both sets of records.
 | Record | Owner | Status |
 | --- | --- | --- |
 | [C001 — Deploy to staging from source](C001-staging.md) | SET | Accepted |
+| [C002 — Independent investigation](C002-investigation.md) | SET | Design direction, pilot pending |
 | [P001 — Cookie-based sessions](P001-sessions.md) | Debugging Gym | Decision agreed, implementation details to confirm |
 | [Product ADR template](product-template.md) | Debugging Gym | Proposed |
 
