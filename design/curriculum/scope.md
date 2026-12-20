@@ -298,8 +298,7 @@ Respond to a changed input or observation under the same independence rules as l
 - 30 min — Allow for delays and overruns.
 
 **Analyze** — Predict both repairs before using the laptop, demonstrate a check and explain the possible results of the next one.
-Show breakpoint choice, execution, a relevant value and the caller.
 
-**Depth limit** — Count debugger use once, in the investigation or a separate live task.
+**Depth limit** — Students choose their tools.
 Students who pass early in lab 10 are excused.
 Slot length remains provisional.

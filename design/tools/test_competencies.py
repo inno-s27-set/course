@@ -40,8 +40,7 @@ class ReviewTests(unittest.TestCase):
             WHERE src IN ('workshop','defense') AND relation='check'"""))),
             {("workshop", "investigation", "Proposed", "Rubric"),
              ("workshop", "submission", "Proposed", "Rubric"),
-             ("defense", "response", "Proposed", "Rubric"),
-             ("defense", "debugger", "Proposed", "Rubric")})
+             ("defense", "response", "Proposed", "Rubric")})
         self.assertEqual(dict(db.execute("""
             SELECT dst,evidence FROM link JOIN item ON item.id=dst
             WHERE src='W7-03' AND relation='check'""")),

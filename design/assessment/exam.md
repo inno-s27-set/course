@@ -17,6 +17,8 @@ The same independence rules apply during the defense.
 1. Read the customer report and requirements for a small unfamiliar change to the application.
    The assigned repository starts with one commit containing the broken system and all candidate patches.
    Several patches may pass the reported example.
+   For this pilot, at least one meets the mandatory criteria.
+   Staff supply the starting state, reset instructions, measurable criteria and a working but incomplete check.
 2. Reproduce the symptom and identify a comparison case.
    Give two plausible explanations and predict which observation would distinguish them.
    Match evidence across a relevant architectural boundary for the same input.
@@ -25,6 +27,8 @@ The same independence rules apply during the defense.
 3. Explain what each patch changes and predict how it will behave.
    Find an input that exposes a plausible but incorrect repair.
    Test that repair and your preferred patch separately from the same starting state.
+   Show a wrong result the supplied check accepts.
+   Adapt the input or assertion and run it against both results.
    Use the observed results and requirements to justify your choice.
 4. Leave your chosen patch applied and verify the original failure and the comparison case.
    Record expected and observed results for both.
@@ -37,15 +41,17 @@ Use a short Markdown file so a TA can find technical evidence quickly and read i
 Capture the report and repair together in one submission.
 The pilot must verify that staff can retrieve the submitted revision and its receipt time after later pushes.
 
-| Part | Prompt |
-| --- | --- |
-| Diagnosis | What input produced the symptom? What did you expect and observe? |
-| Diagnosis | Which two causes fit? What would each predict? |
+| Part      | Prompt                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------- |
+| Diagnosis | What input produced the symptom? What did you expect and observe?                                       |
+| Diagnosis | Which two causes fit? What would each predict?                                                          |
 | Diagnosis | Where did you inspect the same case on each side of the boundary? Which values changed your conclusion? |
-| Diagnosis | What caused the failure, why does the comparison behave differently and what should change? |
-| Repair | How does each patch meet or violate the requirements? Which did you choose and why? |
-| Repair | Which input exposed a faulty patch? What did you predict and observe for both patches? |
-| Repair | What happened before and after repair for each case? What remains unverified? |
+| Diagnosis | What caused the failure, why does the comparison behave differently and what should change?             |
+| Repair    | How does each patch meet or violate the requirements? Which did you choose and why?                     |
+| Repair    | Which input exposed a faulty patch? What did you predict and observe for both patches?                  |
+| Repair    | Which violation escaped the supplied check? What did the revised check accept and reject?               |
+| Repair    | For each criterion, what did you expect and measure under which conditions? What can you conclude?      |
+| Repair    | What happened before and after repair for each case? What remains unverified?                           |
 
 ## Individual defense
 
@@ -58,21 +64,58 @@ The submitted work stays frozen.
 - When the TA changes an input or observation, predict aloud how two candidate repairs would behave before using the laptop.
   Demonstrate a check.
   Choose a next check and explain what its possible results would mean.
-- Demonstrate debugger use briefly.
-  If the live investigation already shows breakpoint choice, triggering execution, inspecting a value and identifying the caller, count that evidence once.
-  Otherwise use a short separate task.
-  An investigation can earn full diagnostic credit without using a debugger.
+
+Choose your own tools for both sessions.
+Try the [public practice incident](grading.md#lecture-polls-practice-example) and review the [proposed minimums](grading.md#proposed-minimums).
+Keep assessed variants and follow-up questions private.
 Given the [limits of supervision on personal laptops](../constraints.md#con-016), assess the reasoning the student demonstrates live.
 A correct patch alone earns no credit for explaining the choice.
 
 ## Defense capacity
 
-A 180-minute session for 25 students allows 7 minutes 12 seconds per student including transitions with no reserve.
-Six-minute slots leave 30 minutes for delays.
-A proposed ten-minute defense fits only 18 students with no reserve, requiring at least seven early defenses or extra capacity.
-Volunteers cannot be assumed.
+These are timing targets for a rehearsal with first-year students.
+Use one TA and 25 students with **no early defenses** for the baseline.
+Record actual start and finish times, interruptions, assistance and unfinished evidence by student and phase.
 
-Pilot the shortest workable common slot, including the separate debugger task and scoring.
-Check whether the TA can supervise lab 10 while conducting early defenses.
-If the slot cannot accommodate everyone, arrange extra assessment capacity before announcing the schedule.
-Set scoring weights, passing minimums, missed-defense arrangements and reassessment rules after the pilot.
+### Lab 10 timing sheet
+
+After the 15-minute paper quiz, start the clock at collection and include the handover to laptops.
+Students can allocate the 165 minutes differently.
+
+| Elapsed minutes | Work                                                            | Evidence at the end                  |
+| --------------- | --------------------------------------------------------------- | ------------------------------------ |
+| 0–15            | Collect papers, open the repository, start and reset the system | Known starting state                 |
+| 15–35           | Read requirements and reproduce both cases                      | Expected and observed results        |
+| 35–75           | Predict, trace and diagnose                                     | Matched observations and explanation |
+| 75–115          | Reset between patches, compare and strengthen the check         | Contrasting runs and verdicts        |
+| 115–135         | Apply the chosen repair and verify both cases                   | Before and after results             |
+| 135–155         | Finish the report from notes                                    | Evidence, decision and limits        |
+| 155–165         | Submit and confirm receipt                                      | Frozen revision and timestamp        |
+
+Replay the session with a mock early finisher and a prepared submission.
+Include TA review time before the slot.
+During the defense, stage a failed reset and a second student's submission problem.
+Compare response times, interruptions, loss of room oversight and missed receipts with the baseline.
+If supervision lapses, help is delayed or the defense is cut short, require separate cover or keep every defense in lab 11.
+Do not shorten anyone's investigation to make space.
+If students repeatedly lose submission time to writing or recovery, shorten the report or improve recovery and rerun the trial.
+
+### Lab 11 timing sheet
+
+Complete [submission marking](grading.md#pilot-before-setting-policy) outside the session.
+Have each student ready with the frozen revision and fixture before their slot.
+
+| Slot clock | Activity                                                      |
+| ---------- | ------------------------------------------------------------- |
+| 0:00–1:00  | Reproduce decisive evidence and explain it.                   |
+| 1:00–2:00  | Hear the changed case and predict both repairs with reasons.  |
+| 2:00–4:00  | Choose, run and interpret a check.                            |
+| 4:00–5:00  | Explain the next check and its possible outcomes.             |
+| 5:00–6:00  | TA records the judgment and any hints, then changes students. |
+
+Run five blocks of five slots, each followed by six minutes of reserve.
+That gives 25 × 6 = 150 minutes and 30 minutes for setup delays, breaks and overruns.
+Track the queue and total elapsed time, including scoring and transitions.
+If reasoning gets cut off or the group exceeds 180 minutes, retest a faster fixture or book additional capacity before publication.
+For example, at eight minutes with the same reserve, one TA can cover 18 students in 144 minutes.
+Book a second TA or a separate session for the other seven (56 minutes plus reserve).

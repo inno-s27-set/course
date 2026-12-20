@@ -5,17 +5,36 @@ The [candidate patches are visible from the start](../course-decisions/cdr/CDR-0
 A student may learn the cause by reading a diff.
 Judge how they support the diagnosis, without trying to infer when they discovered it.
 
+## Proposed minimums
+
+Trial three separate judgments for every student.
+Record **demonstrated** or **missing** for each, with a citation or a live observation.
+All three must be demonstrated for a pilot pass.
+A strong result in one cannot compensate for another.
+Keep an interrupted observation pending and arrange an equivalent opportunity.
+These judgments do not set a numerical exam score.
+
+| Minimum       | Evidence required                                                                                                                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Investigation | The submitted investigation and explanation below establish how the fault accounts for the failure and the working comparison.                                                                                     |
+| Evaluation    | The submitted comparison and verification below justify the applied repair. Include a verdict against each mandatory criterion and demonstrate how an adapted check catches a missed violation.                    |
+| Independence  | Live, reproduce the decisive evidence, justify predictions for both repairs before running anything, choose and interpret a check, then explain how different results of a next check would affect the conclusion. |
+
+Use the [evidence map](assessment.md#individual-evidence-in-the-exam-pilot) to check coverage.
+Adoption depends on [timing, TA agreement and institutional review](#pilot-before-setting-policy).
+
 ## Mark the submitted work
 
 For each row, cite the report section or repair and note what the evidence establishes and what remains open.
 Accept other technically sound ways to reach a conclusion.
 
-| Judgment | Evidence to look for | Where to stop |
-| --- | --- | --- |
-| Investigation | A reproducible failure and working comparison, two plausible causes, different predictions and matched observations across a relevant boundary for the same input. The student explains which prediction fits. | Repeating a symptom establishes reproducibility. Naming the faulty line alone shows no test of alternatives. |
-| Explanation | The student traces the faulty operation to the symptom and explains why the comparison escapes it. | Ruling out one component still leaves the mechanism open. |
-| Patch comparison | The student explains each candidate against the requirements, predicts where two diverge and runs them separately from the same starting state. The results support the choice. | Selecting the right patch or passing an example common to both gives no reason to prefer one. |
-| Verification | The chosen repair is applied. The student compares expected and observed results before and after repair for the original and working cases and identifies limits. | A successful run on the original input leaves the regression check open. |
+| Judgment            | Evidence to look for                                                                                                                                                                                           | Where to stop                                                                                                    |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Investigation       | A reproducible failure and working comparison, two plausible causes, different predictions and matched observations across a relevant boundary for the same input. The student explains which prediction fits. | Repeating a symptom establishes reproducibility. Naming the faulty line alone shows no test of alternatives.     |
+| Explanation         | The student traces the faulty operation to the symptom and explains why the comparison escapes it.                                                                                                             | Ruling out one component still leaves the mechanism open.                                                        |
+| Patch comparison    | The student explains each candidate against the requirements, predicts where two diverge and runs them separately from the same starting state. The results support the choice.                                | Selecting the right patch or passing an example common to both gives no reason to prefer one.                    |
+| Criteria and checks | Compare measured values with supplied thresholds under stated conditions. Show a violation the original check accepts, then run the revision on failing and compliant results and identify a remaining gap.    | A passing total leaves the distribution unknown. An unmeasured mandatory condition leaves acceptance unresolved. |
+| Verification        | The chosen repair is applied. The student compares expected and observed results before and after repair for the original and working cases and identifies limits.                                             | A successful run on the original input leaves the regression check open.                                         |
 
 For the boundary check, identify what one side sent or stored and what the other received or read for the same case.
 One tool can show both sides even when the fault lies entirely in one component.
@@ -36,11 +55,9 @@ Record live evidence separately so a clarification does not silently fill a gap 
   Change one input or observation.
   Before the student uses the laptop, ask for predictions for two repairs and the reasoning behind them.
   Observe one check, then ask how the result affects the diagnosis and what possible outcomes of the next check would mean.
-- **Debugger use.**
-  Look for a justified breakpoint, an action that hits it, inspection of a relevant value and identification of the caller.
-  Count these actions once if the investigation already demonstrates them live.
-  Otherwise give a short separate debugger task.
-  A trace using HTTP and SQL alone can fully establish the diagnosis.
+- **Tool choice.**
+  Accept any suitable method.
+  Ask what the observation establishes, even when it matches the report.
 
 Record the question, the student's reasoning, any help and what they did independently afterward.
 A neutral reminder such as “What would you check next?” leaves independent credit available.
@@ -79,6 +96,24 @@ The last row distinguishes the repairs because B sorts after A even when A came 
 The first two rows verify the chosen repair against the failure and comparison.
 Checking only the total of two would miss every error here.
 
+### Worked evaluation
+
+For this exercise require exact counts and a results response within 500 ms on the fresh two-voter fixture.
+The threshold and timings are illustrative.
+Time the results request after closure, from sending it to receiving the complete response.
+Suppose Greatest takes 120 ms and Latest takes 320 ms on B then A.
+Both meet the time limit on this run.
+Reject Greatest because it credits B despite Ana's final A.
+Choose Latest, leave it applied and replay the first two rows.
+Suppose they return (1, 1) in 310 ms and (2, 0) in 300 milliseconds.
+Both meet the count and time requirements, including the working comparison.
+These runs leave larger polls untested.
+
+On B then A the supplied assertion `sum(counts) == 2` accepts both (1, 1) and (2, 0).
+Replace it with `counts == (2, 0)` for that input.
+It rejects Greatest and accepts Latest.
+Keep measuring time separately because this assertion cannot detect a slow response.
+
 ### Practice defense questions
 
 - “What if Ana switches back to A after voting A then B?
@@ -92,18 +127,48 @@ Checking only the total of two would miss every error here.
   A tally error alone cannot explain the mismatch.
   Accept a check that matches the poll and response to the rendered page and distinguishes stale data from a rendering error.
 
+### Calibrate borderline judgments
+
+Mark each example independently before comparing with the table.
+Assume all unmentioned evidence meets the minimum.
+
+| Observation                                                                                                    | Investigation | Evaluation   | Independence | Reason                                                                   |
+| -------------------------------------------------------------------------------------------------------------- | ------------- | ------------ | ------------ | ------------------------------------------------------------------------ |
+| Student selects Latest by name and runs only the reported switch.                                              | Demonstrated  | Missing      | Demonstrated | Both repairs pass. The selection could be a guess.                       |
+| Student shows the accepted request and stored B but never explains how the tally skips B.                      | Missing       | Demonstrated | Demonstrated | Ruling out a lost write leaves the mechanism unexplained.                |
+| Student omits the comparison replay from the report and supplies it live.                                      | Demonstrated  | Missing      | Demonstrated | Record the replay separately. The submitted verification is incomplete.  |
+| After “What would you check?”, the student predicts both results, chooses a replay and interprets the counts.  | Demonstrated  | Demonstrated | Demonstrated | The prompt supplied no choice.                                           |
+| TA suggests reading the API response. The student interprets it correctly but chooses no check independently.  | Demonstrated  | Demonstrated | Missing      | Credit interpretation only. Try a fresh condition without the hint.      |
+| Student repeats the submitted trace and guesses the new counts correctly without explaining either prediction. | Demonstrated  | Demonstrated | Missing      | Replay and correct numbers give no evidence of adapting the explanation. |
+
 ## Pilot before setting policy
 
-Have two TAs independently mark the same reports, repairs and live performances, including a correct guess, a partial trace and an answer after a hint.
-Time retrieval, reading, checking the repair, preparing a question and writing feedback separately from the [live slot including scoring and transitions](exam.md#defense-capacity).
-Estimate total marking time for 25 students and flag slow cases.
+Time retrieval, reading, checking the repair, preparing a question and writing feedback separately for each submission.
+For example, 1 + 4 + 3 + 1 + 1 minutes would require 250 TA minutes for 25 students outside the [live slots](exam.md#lab-11-timing-sheet).
+Sum actual times and report the longest cases and any failed retrievals.
+Verify that a later push cannot replace the captured revision or receipt.
 
-Compare the evidence each TA cited, judgments by row and classifications of prompts.
-Count disagreements and discuss whether missing observations, ambiguous criteria or different levels of help caused them.
-Try a brief live check for missing observations and measure whether it fits the slot.
-Revise the examples and repeat on fresh work before adopting the guide.
+For calibration, have a second TA silently score the same reports, repairs and performances without helping the operating TA.
+Include the borderline cases above.
+Before discussion, compare cited evidence, prompt classifications and each minimum.
+Report disagreements over jointly scored attempts for each minimum and for the overall decision, with pending attempts counted separately.
+For example, two different evaluation judgments in 25 paired ratings give 2/25 disagreement on evaluation.
+For each split, identify the missing observation or ambiguous rule.
+Try a brief clarification within the slot and record its duration separately.
+Keep live clarifications distinct from submitted evidence.
+Revise examples and repeat on fresh work if pass decisions differ or TAs repeatedly classify the same hint differently.
 
-Scoring weights, passing minimums and targeted reassessment are proposals pending pilot validation and review of university rules.
-Test whether proposed minimums would let a correct guess compensate for missing investigation or independent reasoning.
-For targeted reassessment, trial retaining demonstrated work and repeating only the missing skill, such as a fresh changed case for the defense.
-If the diagnosis itself needs revision, trial a fresh supervised investigation and defense together.
+### Targeted reassessment
+
+Trial retaining demonstrated evidence and recording the original and new judgments separately.
+Give the student the missing evidence requirement and an equivalent fresh prompt.
+
+- **Evaluation only** — Supply the established diagnosis and a fresh pair of patches.
+  Supervise a new comparison, check adaptation and verification.
+- **Independence only** — Keep the frozen work and use an unseen changed condition in another live slot.
+- **Both** — Combine the new evaluation with a defense of that work.
+- **Investigation missing** — Repeat the supervised investigation and defense on a fresh incident.
+  A changed diagnosis can invalidate the repair rationale and the live explanation.
+
+Keep these minimums and reassessment routes provisional until the timing and calibration trials succeed and the university confirms grading, reassessment, appeals and retention rules.
+Review missed defenses, numerical scoring and improvements to a passing score separately.

@@ -118,5 +118,5 @@ requires = ["workshop"]
 decision = "Reproduce decisive evidence from the frozen submission. Respond to a changed input or observation under the same independence rules as lab 10."
 tasks = [[150,"Pilot 25 individual slots of six minutes each, including scoring and transitions"],[30,"Allow for delays and overruns"]]
 level = "Analyze"
-check = "Predict both repairs before using the laptop, demonstrate a check and explain the possible results of the next one. Show breakpoint choice, execution, a relevant value and the caller."
-limit = "Count debugger use once, in the investigation or a separate live task. Students who pass early in lab 10 are excused. Slot length remains provisional."
+check = "Predict both repairs before using the laptop, demonstrate a check and explain the possible results of the next one."
+limit = "Students choose their tools. Students who pass early in lab 10 are excused. Slot length remains provisional."

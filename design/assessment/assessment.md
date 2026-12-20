@@ -13,7 +13,7 @@ Resolve submission recovery and reassessment procedures and confirm institutiona
 
 For planning, compute each component as a percentage and calculate 0.30 × labs + 0.40 × quizzes + 0.30 × individual exam.
 Check the [component and overall requirements](#passing-criteria) separately.
-The exam minimums remain open.
+Trial the [three exam minimums](grading.md#proposed-minimums) separately from the numerical grade.
 Passing labs requires participation in both [individual practical checks](#formative-practical-checks).
 Performance during the checks is ungraded.
 Confirm whether the university records SET as pass/fail or awards a grade.
@@ -104,10 +104,33 @@ Confirm the archive owner, staff access and institutional retention period befor
   Report quality and oral explanations carry no separate points.
   A passing check establishes the result under the tested conditions.
 - **Quizzes (40%)** — Assess individual conceptual reasoning with changed inputs, observations or constraints.
-- **Exam (provisional 30%)** — Pilot [investigation, explanation, patch comparison and verification](grading.md#mark-the-submitted-work), then assess independent reasoning and debugger use live.
+- **Exam (provisional 30%)** — Pilot [investigation, explanation, patch comparison and verification](grading.md#mark-the-submitted-work), then assess independent reasoning on a changed case using tools the student chooses.
 
 For example, the week 7 lab can check that two students making three submissions count as two and that another exercise is unaffected.
 The week 8 quiz can show a different dataset and ask which counting error a passing test would miss.
+
+### Individual evidence in the exam pilot
+
+Use the [target competencies](../curriculum/competencies.md) to prepare practice and quiz variants.
+Each student supplies the evidence in the last column.
+Lab results and selected quiz answers cannot replace it.
+
+| Target                                           | Lab practice                         | Possible quiz item                      | Required individual evidence                                                                                    |
+| ------------------------------------------------ | ------------------------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [CMP-001](../curriculum/competencies.md#cmp-001) | Replay a changed vote                | Which nearby case works?                | Report the starting state, failure and working comparison against the rule.                                     |
+| [CMP-002](../curriculum/competencies.md#cmp-002) | Follow a vote into storage           | Which row matches the request?          | Match both sides of one relevant boundary in the report.                                                        |
+| [CMP-003](../curriculum/competencies.md#cmp-003) | Contrast lost writes and stale reads | Which observation separates them?       | Report competing predictions, evidence and the mechanism behind both cases.                                     |
+| [CMP-004](../curriculum/competencies.md#cmp-004) | Compare repairs after a reset        | Which patch violates a requirement?     | Test competing repairs, justify the choice and submit the verified repair. Predict both live on a changed case. |
+| [CMP-005](../curriculum/competencies.md#cmp-005) | Check counts and response time       | What remains unknown from timing alone? | Report expected and observed values, verdicts and limits for supplied criteria.                                 |
+| [CMP-006](../curriculum/competencies.md#cmp-006) | Strengthen a total-only test         | Which wrong result passes?              | Show a missed violation and run an adapted check on wrong and compliant results.                                |
+
+In the [defense](exam.md#individual-defense), every student independently chooses and interprets a check.
+Sample one trace and one changed condition per student.
+Rotate boundaries, quality scenarios and test gaps across variants.
+Practise rejecting all repairs, leaving compliant systems unchanged and weighing tradeoffs between acceptable repairs in labs and quizzes.
+The repair exam samples an incident with at least one qualifying patch.
+It cannot establish mastery of every scenario or tool.
+Keep [formative debugger participation](../curriculum/competencies.md#supporting-operations-in-the-pilot) separate from exam proficiency and the current two-check roster.
 
 ## Lab weights
 
@@ -266,12 +289,12 @@ No regular coursework is due after the final session.
 
 ## Passing criteria
 
-| Component | Minimum | Status |
-| --- | --- | --- |
-| Labs | 80% of the weighted lab component (24/30) and both [practical checks](#frequency) completed | Agreed. |
-| Quizzes | 50% across the best eight quizzes (20/40) | Agreed. |
-| Individual exam | To be determined | [Pilot the criteria](grading.md#pilot-before-setting-policy) before setting minimums. |
-| Overall course score | 60/100 in addition to all component minimums | Provisional pending university confirmation. |
+| Component            | Minimum                                                                                     | Status                                                                                |
+| -------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Labs                 | 80% of the weighted lab component (24/30) and both [practical checks](#frequency) completed | Agreed.                                                                               |
+| Quizzes              | 50% across the best eight quizzes (20/40)                                                   | Agreed.                                                                               |
+| Individual exam      | Investigation, evaluation and independence must each be demonstrated in the pilot           | [Pilot the criteria](grading.md#pilot-before-setting-policy) before setting minimums. |
+| Overall course score | 60/100 in addition to all component minimums                                                | Provisional pending university confirmation.                                          |
 
 Under the working weights, 24 lab points, 20 quiz points and 15 weighted exam points total 59/100.
 That falls one point short of the proposed overall mark, regardless of component requirements.

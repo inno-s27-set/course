@@ -151,7 +151,7 @@ The supervised exam frees the five independent hours previously reserved for pro
   Use changed inputs, logs or diagrams in quiz questions.
   Week 10 has no subsequent quiz, so reserve it for integration or check new outcomes separately.
 - In the [individual exam](../assessment/exam.md), students diagnose a supplied incident, compare patches and submit their report and applied repair in class.
-  They reproduce decisive evidence, respond to a changed case and demonstrate debugger use live.
+  They choose their tools, reproduce decisive evidence and respond to a changed case live.
 
 ## Sandbox and sources of truth
 
