@@ -65,6 +65,7 @@ support = "If the hang recurs after every restart, ask when to redeploy a correc
 
 [[activities]]
 id = "compare"
+exercise = "EX-001"
 investigation = 2
 minutes = 35
 outcomes = ["W3-02"]
@@ -74,6 +75,7 @@ support = "Supply the replacement command. Ask why a successful restart test con
 
 [[activities]]
 id = "repair"
+exercise = "EX-001"
 investigation = 2
 minutes = 50
 outcomes = ["W3-02"]

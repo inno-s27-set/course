@@ -94,7 +94,7 @@ def catalogue_title(ref, folder):
     prefix = folder.split("/")[-1].upper()
     path = Path(folder) / f"{ref}.md"
     record = HELPERS.parent / path
-    if not re.fullmatch(rf"{prefix}-[0-9]{{3}}", ref) or not record.is_file():
+    if not isinstance(ref, str) or not re.fullmatch(rf"{prefix}-[0-9]{{3}}", ref) or not record.is_file():
         raise ValueError(f"Invalid {prefix} reference: {ref}")
     title = next((line[2:] for line in record.read_text().splitlines() if line.startswith("# ")), "")
     if not title.startswith(f"{ref} · "):
@@ -398,6 +398,8 @@ def render_pilot(weeks, pilot):
         for a in activities:
             if a["investigation"] == n:
                 label = "**Eligible for a practical check**" if a["id"] in eligible else "**Practice**"
+                if "exercise" in a:
+                    label += " · " + catalogue_link(a["exercise"], "exercises/ex")
                 lines.append(f"| {a['minutes']} | {label} · {a['id']} — {a['task']} | {a['support']} | {', '.join(a['outcomes'])} |")
         lines.append("")
     lines.extend([

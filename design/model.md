@@ -99,7 +99,7 @@ An [activity](glossary.md#activity) schedules part or all of that work.
 Splitting diagnosis and repair across two activities changes the timetable while preserving the exercise.
 A demonstration can stand alone.
 
-This view extends the diagram above. Only the activity-to-outcome link is recorded today.
+This view extends the diagram above. The [Week 3 pilot](exercises/README.md) records these links for one exercise.
 
 ```mermaid
 erDiagram
@@ -116,13 +116,13 @@ erDiagram
 
 | Link | Meaning | Source | Derived inverse |
 | --- | --- | --- | --- |
-| Activity implements exercise | An activity names at most one exercise. An exercise can await scheduling or span several activities. | Proposed reference on the activity in the plan | Activities for an exercise |
+| Activity implements exercise | An activity names at most one exercise. An exercise can await scheduling or span several activities. | Optional `activities[].exercise` in the plan | Activities for an exercise |
 | Activity addresses outcome | Each activity and each detailed outcome have at least one such link. Follow the exercise's activities within a plan to find its outcomes. | Existing `activities[].outcomes` | Exercises contributing to an outcome via its activities |
-| Exercise uses concept or principle | Identify any distinctions or rules students assume or practise. | Proposed item links with roles on the exercise | Exercises using an item, by role |
-| Exercise requires operation | Identify at least one action students must perform, including any assumed skills. | Proposed OP links with roles on the exercise | Exercises requiring an operation, by role |
-| Exercise requires capability | Specify any behavior, control or observation needed to complete the task. | Proposed capability references on the exercise | Exercises affected by a gap |
-| Software provides capability | Several applications or environments may provide the same capability. A requirement can have no known provider. | Proposed capability references with supporting evidence on each software record | Candidate providers for a capability |
-| Exercise or software cites constraint | Cite any applicable limits and explain their effect. Each limit can apply to many exercises and software choices. | Proposed links from each exercise or software record to [course constraints](constraints.md) | Exercises and software to review when a limit changes |
+| Exercise uses concept or principle | Identify any distinctions or rules students assume or practise. | Pilot item links with roles on the exercise | Exercises using an item, by role |
+| Exercise requires operation | Identify at least one action students must perform, including any assumed skills. | Pilot OP links with roles on the exercise | Exercises requiring an operation, by role |
+| Exercise requires capability | Specify any behavior, control or observation needed to complete the task. | Pilot capability references on the exercise | Exercises affected by a gap |
+| Software provides capability | Several applications or environments may provide the same capability. A requirement can have no known provider. | Pilot capability references with supporting evidence on each software record | Candidate providers for a capability |
+| Exercise or software cites constraint | Cite any applicable limits and explain their effect. Each limit can apply to many exercises and software choices. | Pilot links from each exercise or software record to [course constraints](constraints.md) | Exercises and software to review when a limit changes |
 
 Use **assume** for prerequisite concepts, principles and operations and **practise** for those students develop in the exercise.
 Keep the minutes, support and planned teaching roles for each step in the plan.
@@ -137,24 +137,19 @@ In reverse, collect the capabilities required by the planned exercises to define
 
 ### Week 3 persistence
 
-The [draft plan](weeks/WEEK-03/plan.toml) groups `compare` (35 minutes) and `repair` (50 minutes) as investigation 2.
-Both address W3-02. Together they form one proposed exercise to explain a lost submission and verify the mount repair.
-The 15-minute `recover` activity addresses the earlier W3-01 and brings the total to the [100-minute budget](constraints.md#con-007).
+[Lecture Polls](exercises/sw/SW-001.md) lacks a runnable save and lookup for [CAP-001](exercises/capabilities.md#cap-001).
+Until students can retrieve the same vote, neither a disappearance nor a successful repair can be demonstrated.
+Supply a working build with a lookup by poll and voter, or select another application that exposes an identifiable record.
 
-- In `compare`, students restart and then replace the database container. They use Docker Compose to [inspect the container](operations/op/OP-015.md) and explain why data written to `/data` outside the mount at `/backup` [survives only the restart](principles/prin/PRIN-001.md).
-- In `repair`, students already know how to [apply a supplied patch](operations/op/OP-010.md). They practise inspecting mounts again and test whether [reusing the named volume](principles/prin/PRIN-002.md) at `/data` preserves a fresh submission locally and on staging.
+The [lab environment](exercises/sw/SW-002.md) still needs a test of [CAP-003](exercises/capabilities.md#cap-003).
+Suppose students can restart the database but cannot replace its container.
+Follow [EX-001](exercises/ex/EX-001.md) to the [instructor guide](weeks/WEEK-03/README.md#instructor-guide).
+In `compare`, even a broken mount passes the restart test.
+In `repair`, students cannot show that the corrected mount preserves a fresh record across replacement.
+Both activities address W3-02.
 
-Students practise distinguishing the writable layer (CONCEPT-001) from a named volume (CONCEPT-002) in `compare` and apply the volume concept again in `repair`.
-
-The application must let students save and retrieve an identifiable submission.
-The lab environment must let them restart and replace the database separately, inspect container IDs and mounts, and retain the volume across replacement within [staging VM limits](constraints.md#con-011).
-These are requirements to verify for Lecture Polls and its environment.
-
-Suppose the environment allows only restarts.
-Then `compare` cannot expose the loss and `repair` cannot show that a fresh submission survives replacement.
-Even a broken mount passes the restart test.
 To preserve W3-02, provide controlled replacement or move the exercise to an environment that supports it.
-Otherwise revise the outcome and check to reflect what students can demonstrate.
+Otherwise revise the outcome and the [mount-demo check](weeks/WEEK-03/README.md#assessment-coverage) to reflect what students can demonstrate.
 
 ## Reading teaching coverage
 

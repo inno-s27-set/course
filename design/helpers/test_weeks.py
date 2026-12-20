@@ -29,6 +29,28 @@ class WeekTests(unittest.TestCase):
         (folder / "plan.toml").write_text('title = "Voting"\nproblem = "Which vote counts?"\n')
         return self.schedule([*self.order, folder.name])
 
+    def test_optional_exercise_links(self):
+        weeks = load_weeks(self.root)
+        steps = weeks["persistence"]["activities"]
+        page = self.root / "WEEK-03/README.md"
+        linked = views(weeks, self.root)
+        link = "(../../exercises/ex/EX-001.md)"
+        rows = [line for line in linked[page].splitlines() if link in line]
+        self.assertEqual(len(rows), 2)
+        for row, step in zip(rows, ("compare", "repair")):
+            self.assertIn(f"· {step} —", row)
+            self.assertIn("W3-02", row)
+        for step in steps:
+            step.pop("exercise", None)
+        standalone = views(weeks, self.root)
+        self.assertNotIn(link, standalone[page])
+        coverage = CURRICULUM / "topic-coverage.md"
+        self.assertEqual(linked[coverage], standalone[coverage])
+        for invalid in ("EX-999", "OP-015", ["EX-001"]):
+            steps[0]["exercise"] = invalid
+            with self.assertRaisesRegex(ValueError, "Invalid EX reference"):
+                views(weeks, self.root)
+
     def test_teaching_links(self):
         weeks = load_weeks(self.root)
         pages = views(weeks, self.root)

@@ -10,6 +10,7 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and pilot observations and workload studies in `pilots/weekN/`.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Keep student tool records in `tools/tool/TOOL-NNN.md` and update the [tool index](tools/README.md).
+- Follow the [exercise guide](exercises/README.md) for exercise, capability and software records.
 - Keep shared renderers, templates and tests in `helpers/`. See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
 
 ## Edit the sources
@@ -18,7 +19,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
-| `render_scope.py` | `weeks/schedule.toml`, `weeks/WEEK-NN/plan.toml`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `weeks/README.md`, `weeks/WEEK-NN/README.md` |
+| `render_scope.py` | `weeks/schedule.toml`, `weeks/WEEK-NN/plan.toml`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including exercises | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `weeks/README.md`, `weeks/WEEK-NN/README.md` |
 | `render_tools.py` | `weeks/schedule.toml`, `weeks/WEEK-NN/plan.toml`, `curriculum/competencies.toml`, OP tool links and TOOL records | `curriculum/tools.md` |
 | `render_competencies.py` | `weeks/schedule.toml`, `weeks/WEEK-NN/plan.toml`, `curriculum/competencies.toml`, `helpers/review.template.html` | `curriculum/competencies.html` |
 
