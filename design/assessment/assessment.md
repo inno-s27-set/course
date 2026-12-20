@@ -3,6 +3,13 @@
 > The final project rules below describe the earlier assessment model.
 > See the [individual investigation and live defense](exam.md) for the current direction.
 
+## Grading baseline for the individual exam
+
+Use the [earlier weights](#agreed-grading-model) of 30% labs, 40% quizzes and 30% final as a reference while developing the [exam rubric](exam.md#defense-capacity).
+The weights remain provisional for the new exam.
+[Moodle](../constraints.md#con-014) holds the official grades.
+Resolve submission recovery and reassessment procedures and confirm institutional grading, appeals, recording and retention rules before publishing requirements.
+
 ## Agreed grading model
 
 Compute each component as a percentage, then calculate the course score as 0.30 × labs + 0.40 × quizzes + 0.30 × final project and defense.

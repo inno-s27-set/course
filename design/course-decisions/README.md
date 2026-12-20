@@ -6,16 +6,56 @@ Use a course decision record (CDR) to explain which option we chose, what it cos
 
 | Course decision | Status |
 | --- | --- |
-| [CDR-001 — Deploy to staging from source](cdr/CDR-001.md) | Accepted for practice labs |
-| [CDR-002 — Independent investigation](cdr/CDR-002.md) | Current exam direction. Lecture Polls and exam logistics need a pilot. |
-| [CDR-003 — Why supply competing repairs?](cdr/CDR-003.md) | Diagnosis and evaluation of competing repairs. How much code students write in labs remains open. |
-| [CDR-004 — Lab time and grading baseline](cdr/CDR-004.md) | Working allocations pending the exam pilot. |
+| [CDR-001 — Deploy to staging from source over SSH](cdr/CDR-001.md) | Accepted for practice labs |
+| [CDR-002 — Pilot Lecture Polls](cdr/CDR-002.md) | Application suitability under evaluation |
+| [CDR-003 — Evaluate supplied repairs](cdr/CDR-003.md) | Current exam direction |
+| [CDR-004 — Allocate lab time](cdr/CDR-004.md) | Provisional schedule |
+| [CDR-005 — Use an unseen staff-prepared incident](cdr/CDR-005.md) | Current exam direction |
+| [CDR-006 — Release repairs at the start](cdr/CDR-006.md) | Current exam direction |
+| [CDR-007 — Check individual reasoning in a live defense](cdr/CDR-007.md) | Current exam direction, capacity unverified |
+
+## When to write or split a record
+
+Start with a question whose answer materially affects learning, assessment, workload or delivery.
+If the answer follows directly from a given limit, link to the constraint.
+Keep procedures, examples and provisional figures in the relevant course guide unless they embody a choice worth explaining.
+
+When a draft answers several questions, ask three more.
+
+1. Could we reverse one choice while keeping the other?
+2. Would we compare different alternatives or use different criteria?
+3. Could evidence lead us to accept or replace one choice while the other remains open?
+
+Split the record when all three answers are yes and each choice matters on its own.
+For example, we can keep supplying patches while delaying their release.
+[Whether to supply them](cdr/CDR-003.md) depends on what we want to assess.
+[When to release them](cdr/CDR-006.md) depends on how much they reveal and the cost of a second submission.
+A change to a deployment command rarely warrants a separate CDR.
+
+## How to write and review a record
+
+Use the chosen action as the title.
+State the status and give the decision or review date when known.
+Combine sections when a short paragraph answers several questions.
+
+| Section | What should a reader be able to explain? |
+| --- | --- |
+| Context | What problem needs a decision? Which linked constraints, assumptions or observations matter? |
+| Alternatives | How do credible options compare against the same criteria? |
+| Decision | Which criterion tipped the balance and why? |
+| Consequences | Who benefits, what does it cost and what remains uncertain? Which course materials depend on it? |
+| Revisit when | What observable result would change the choice? Where will we check it? |
+
+Distinguish a proposed comparison from alternatives actually considered.
+Link to changing procedures and pilot results so the reasoning remains useful when details change.
+Ask a student to explain one cost and compare the options using a supplied criterion.
+If they need the author's help, revise the record.
+Students need no ADR writing assignment.
+
+## Maintaining the records
 
 Assign the next available number and save the record in `cdr/` using its ID as the filename, for example `cdr/CDR-001.md`.
 When replacing a decision, retain the previous record, mark it superseded and link its successor.
 
 Keep product architecture decision records (ADRs) in the respective product repository.
 When a course decision affects a product, link to the relevant ADR by ID and include its revision in the lab release.
-
-In lecture, ask students to identify the problem, explain one cost of the chosen option and compare the alternatives against a supplied criterion.
-Students read the records and need no ADR writing assignment.

@@ -122,13 +122,13 @@ See [deployment from source](course-decisions/cdr/CDR-001.md).
 **Derived** — Under the [limits of supervision](#con-016), private repository access and passing checks alone cannot establish individual authorship.
 Assessment needs evidence of what the student can explain and verify independently.
 
-See the [live defense decision](course-decisions/cdr/CDR-002.md#assessment-consequence).
+See the [live defense decision](course-decisions/cdr/CDR-007.md).
 
 ### CON-014
 
 **Given** — Moodle is the [official gradebook](assessment/assessment.md#assessment-systems).
 
-See the [grading baseline](course-decisions/cdr/CDR-004.md#grading).
+See the [grading baseline](assessment/assessment.md#grading-baseline-for-the-individual-exam).
 
 ### CON-015
 
