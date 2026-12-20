@@ -31,6 +31,14 @@ Weeks omitted below have unknown coverage for every item.
 | [OP-010 · Apply a supplied patch](../operations/op/OP-010.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | [retest](../weeks/WEEK-04/README.md#instructor-guide) |
 | [OP-010 · Apply a supplied patch](../operations/op/OP-010.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | Unknown | Unknown | Unknown | [filter](../weeks/WEEK-07/README.md#instructor-guide)<br>[deploy](../weeks/WEEK-07/README.md#instructor-guide) |
 
+## [Browser](../topics/browser.md#members)
+
+| Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
+| --- | --- | --- | --- | --- | --- | --- |
+| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [inspect](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[trace](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[filter](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[deploy](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[repeat](../weeks/WEEK-07/README.md#instructor-guide) (guided) | [repeat-demo](../weeks/WEEK-07/README.md#assessment-coverage) (guided) | [W7-04](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |
+
 ## [Containers](../topics/containers.md#members)
 
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
@@ -108,9 +116,6 @@ Weeks omitted below have unknown coverage for every item.
 
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
 | --- | --- | --- | --- | --- | --- | --- |
-| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [inspect](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[trace](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[filter](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[deploy](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[repeat](../weeks/WEEK-07/README.md#instructor-guide) (guided) | [repeat-demo](../weeks/WEEK-07/README.md#assessment-coverage) (guided) | [W7-04](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 7](../weeks/WEEK-07/README.md) | Unknown | [filter](../weeks/WEEK-07/README.md#instructor-guide) (guided)<br>[deploy](../weeks/WEEK-07/README.md#instructor-guide) (guided) | Unknown | [W7-02](../weeks/WEEK-07/README.md#curriculum-inventory) | Unknown |

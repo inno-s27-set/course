@@ -9,6 +9,7 @@ These exercises await a runnable build and a rehearsal on the student setup.
 - [EX-004 · Compare a passing run with a running build](ex/EX-004.md)
 - [EX-005 · Locate a wrong choice in the voting rule](ex/EX-005.md)
 - [EX-006 · Explain both counts from stored choices](ex/EX-006.md)
+- [EX-007 · Compare the vote exchange with the results page](ex/EX-007.md)
 
 ## Adding records
 

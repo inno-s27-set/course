@@ -1,5 +1,29 @@
 # Browser investigation
 
+## Members
+
+- [OP-006 · Check a page after a browser action](../operations/op/OP-006.md)
+
+## Worked example
+
+In [EX-007](../exercises/ex/EX-007.md), predict what Ana should see after the owner closes poll 17.
+Ana and Ben chose A, then Ana switched to B while voting was open. Expect A = 1 and B = 1.
+
+Use the Network panel and separate teacher and student sessions. These example response fields are proposed.
+Keep the same build and poll throughout.
+
+1. In Ana’s session, capture the vote request for poll 17 with choice B and a response acknowledging B. A successful status alone leaves the choice unknown.
+2. Have the owner close voting. Refresh Ana’s results page and isolate the fresh results response for poll 17. Check that the browser fetched it and no later update replaced it.
+3. Suppose the response contains A = 1, B = 1 but the settled page shows A = 2, B = 0. The first observed disagreement is between received data and display. Record the response and screen together. Neither identifies a faulty expression or proves what was stored.
+
+What if the fresh response itself says A = 2, B = 0 and the page agrees?
+The discrepancy is already present in the response. Check [stored choices](database.md#worked-example) and the counting path before blaming rendering.
+
+[Week 7](../weeks/WEEK-07/README.md#teaching-links) already guides page checks, including the sampled repeat demonstration.
+That walkthrough uses submissions. It does not assess this proposed comparison of vote and results responses.
+
+## Earlier teaching material
+
 [Check a page after a browser action](../operations/op/OP-006.md).
 
 Use the browser to establish what the user saw, what the page requested and what it received.

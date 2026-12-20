@@ -18,6 +18,7 @@ Give it a separate record if it can be checked independently or supplied by anot
 - [CAP-013 · Inspect revision-specific check results](cap/CAP-013.md)
 - [CAP-014 · Inspect a decision across a call boundary](cap/CAP-014.md)
 - [CAP-015 · Read current choices for one poll](cap/CAP-015.md)
+- [CAP-016 · Inspect a vote acknowledgement and a results response](cap/CAP-016.md)
 
 ## Adding a capability
 
