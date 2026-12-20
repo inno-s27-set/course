@@ -11,7 +11,7 @@ See also the [course constraints](../constraints.md).
 
 Work individually during the supervised session.
 Use the supplied requirements, course references and conventional development tools.
-Coding agents, help from other students and sharing examination work are prohibited.
+Do not use [AI assistance](../delivery/independent-work.md), seek help from other students or share examination work.
 The same independence rules apply during the defense.
 
 1. Read the customer report and requirements for a small unfamiliar change to the application.

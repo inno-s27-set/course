@@ -5,6 +5,8 @@ Start with the [target competencies](curriculum/competencies.md) and [individual
 See the [TA grading guide](assessment/grading.md) for practice judgments and pilot checks.
 The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints.md) and [assumptions to verify](assumptions.md).
 
+See [independent work in labs and exams](delivery/independent-work.md) for permitted help, example adaptations and the novice timing pilot.
+
 ## First investigation · Trace a changed vote
 
 Ana and Ben both vote for A.

@@ -1,6 +1,6 @@
 # SET competency design handoff · 17 December 2026
 
-> This interview predates the decision to assess an unfamiliar failure.
+> This interview predates the decision to assess an unfamiliar failure and the [rules for AI assistance and required code edits](delivery/independent-work.md).
 > See the [target competencies](curriculum/competencies.md) and [individual investigation and live defense](assessment/exam.md) for the current direction.
 
 ## Where to resume

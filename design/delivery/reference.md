@@ -4,6 +4,8 @@ Introduce users and permissions in the lecture for the first lab that needs them
 Make troubleshooting available before the first setup task.
 Looking up a topic early carries no expectation of mastering it before instruction.
 
+Follow the [rules for independent work](independent-work.md) when choosing references, tools and help for each setting.
+
 ## Counting students and submissions
 
 Each submission row represents one attempt.

@@ -17,7 +17,7 @@ Keep the ID when moving or renaming a record and never reuse a retired ID.
 
 - [CON-001](#con-001) — Preparation for different SWP roles
 - [CON-002](#con-002) — Entry skills
-- [CON-003](#con-003) — Work without coding agents
+- [CON-003](#con-003) — Independent work and AI assistance
 - [CON-004](#con-004) — A system students can understand
 - [CON-005](#con-005) — Consistent delivery across instructors
 
@@ -56,7 +56,11 @@ See [what to teach first](course-decisions/cdr/CDR-003.md#what-to-teach-first).
 
 ### CON-003
 
-**Given** — Students must be able to complete SET without coding agents and judge changes they may later delegate.
+**Given** — Students may not use AI assistance during any lab or exam, including the live defense.
+
+**Given** — Every required activity must be feasible without AI.
+Students must be able to perform the steps themselves with supplied examples, syntax references and conventional tools, and judge changes they may later delegate.
+Check feasibility in a [timed novice pilot](delivery/independent-work.md#timing-pilot).
 
 See [independent work](curriculum/competencies.md#conditions-for-independent-work) and [exam rules](assessment/exam.md#lab-10).
 

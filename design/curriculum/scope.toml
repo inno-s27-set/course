@@ -108,7 +108,7 @@ decision = "Revisit one incident and compare two earlier choices under changed c
 tasks = [[15,"Take the final quiz with four questions on week 9 and one on weeks 1–8"],[165,"Reproduce the failure and comparison, test competing causes, compare candidate patches and submit the report and applied repair before leaving"]]
 level = "Evaluate"
 check = "Match observations across a boundary and explain the fault. Test two patches separately from the same starting state on an input that distinguishes them. Verify the chosen repair on the original and comparison cases."
-limit = "Work individually under supervision with supplied references and conventional tools. No coding agents, peer help or sharing exam work."
+limit = "Work individually under supervision with supplied references and conventional tools. No AI assistance, peer help or sharing exam work."
 
 [defense]
 title = "A maintainer challenges the explanation for a defect"

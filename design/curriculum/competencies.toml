@@ -78,7 +78,7 @@ gap = "Interpreting a trace after a hint leaves independent check selection unob
 
 [profiles]
 routine = "In a familiar application with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only."
-workshop = "Investigate individually under supervision with supplied references and conventional tools. No coding agents, peer help or sharing exam work."
+workshop = "Investigate individually under supervision with supplied references and conventional tools. No AI assistance, peer help or sharing exam work."
 defense = "Use the frozen submission under the same independence rules. Predict aloud before using the laptop. Distinguish independent choices from responses after hints."
 
 # Classifications apply to the specific pilot checks, separate from course rules.

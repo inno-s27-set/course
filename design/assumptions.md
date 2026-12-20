@@ -13,7 +13,9 @@ Most students arrive with little experience using Python, shells, Git, SQL, netw
 The cohort’s proficiency in each tool remains unverified.
 
 **Check** — Ask students to run a small program, inspect a change and interpret a failing test during setup.
-Check the remaining skills before their first use.
+Ask students to change one input and rerun the test with a syntax reference.
+Record where they need help and check the remaining skills before their first use.
+Use the [timing pilot](delivery/independent-work.md#timing-pilot) to check how much practice to allow.
 Use the results to adjust [tool instruction](course-decisions/cdr/CDR-003.md#what-to-teach-first) within [CON-002](constraints.md#con-002).
 
 ## ASM-002

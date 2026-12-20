@@ -285,7 +285,7 @@ Test two patches separately from the same starting state on an input that distin
 Verify the chosen repair on the original and comparison cases.
 
 **Depth limit** — Work individually under supervision with supplied references and conventional tools.
-No coding agents, peer help or sharing exam work.
+No AI assistance, peer help or sharing exam work.
 
 ## Week 11 — A maintainer challenges the explanation for a defect
 

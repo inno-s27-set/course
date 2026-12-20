@@ -7,9 +7,9 @@ By the end of SET, each student should be able to **independently diagnose a fau
 Students know the application and its ordinary behavior from practice.
 In the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md#teaching-project-to-pilot), they first explain why changing a vote moves one count between choices while the total stays the same.
 They investigate an unfamiliar problem with access to requirements, documentation, conventional development tools, tests and candidate patches.
-Each student chooses what to inspect, predicts what they expect to observe and defends their conclusions without help from a coding agent or another person.
+Each student chooses what to inspect, predicts what they expect to observe and defends their conclusions without AI assistance or another person supplying those decisions.
 The [individual exam](../assessment/exam.md) supplies the patches.
-How much code students should write independently in labs remains open.
+In labs, students [adapt supplied checks](../delivery/independent-work.md#what-students-change) and explain why the evidence matters.
 
 Use the records below to review expected performance and the evidence that would demonstrate it.
 The dependencies describe which skills an investigation draws on.

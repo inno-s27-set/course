@@ -1,6 +1,6 @@
 # Course design and teaching principles
 
-> The project, agent permissions and workload below reflect the earlier plan.
+> The project and workload below reflect the earlier plan.
 > For new labs, start with the [Lecture Polls pilot](../course-decisions/cdr/CDR-002.md).
 > See the [individual investigation and live defense](../assessment/exam.md) for the current direction.
 
@@ -125,10 +125,8 @@ The supervised exam frees the five independent hours previously reserved for pro
 
 ## Assessment design
 
-- Lab work allows AI assistance while students remain responsible for doing the work.
-  The [individual exam](../assessment/exam.md#lab-10) prohibits coding agents, peer help and sharing work throughout the investigation and defense.
-  Plan on students having no coding agent access.
-  Every activity and assessment must work without one.
+- [AI assistance is prohibited](../constraints.md#con-003) during all labs and exams.
+  Follow the [rules for references, tools and human help](../delivery/independent-work.md) for each setting.
   Use a [supplied patch and claim](../topics/quality.md#proposed-patch-review-exercise) to practice verification.
   Operating a coding agent is outside the assessed scope.
 - [Lab grades](../assessment/assessment.md#evidence-for-each-component) allocate 90% to technical results and 10% to report completeness.
