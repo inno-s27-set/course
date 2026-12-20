@@ -8,15 +8,16 @@
 ## Worked example
 
 In [EX-008](../exercises/ex/EX-008.md), Jo owns open poll 17. Kim also teaches but does not own it.
-Use only the supplied practice instance and disposable accounts. Verify both signed-in identities separately and keep credentials out of the evidence.
-Predict the outcome before each action. Use the supplied contract to interpret responses.
+Use only the supplied practice instance and disposable accounts. In separate browser profiles, confirm the active identities of Jo, Kim and Ana.
+Before either teacher acts, check that poll 17 is open, that Jo owns it and that Ana’s saved choice for this poll is A.
+Predict the outcome before each action. Record the method, target, status and relevant response fields without credentials. Interpret responses using the supplied contract.
 
 1. Kim asks to close poll 17. Expect a permission denial. Refresh the authoritative poll state in Jo’s session and verify it is still open.
 2. Have Ana change A to B. Confirm acceptance and read back B for Ana and poll 17. A denial message alone could hide a state change.
 3. With the poll still open, Jo sends the same close action. Expect success and a fresh closed state. Ana’s attempt to switch back must now fail. Verify B remains her latest choice.
 
 What if Kim’s session expired? A missing-session response leaves the ownership rule untested.
-Restore the seeded session, confirm Kim’s identity and repeat on the open fixture.
+Restore Kim’s session and recheck the starting state before repeating. If the poll closed despite the missing session, record that failure before resetting the fixture.
 A hidden close button alone tells us nothing about enforcement by the server.
 
 [Week 5](../weeks/WEEK-05/README.md) distinguishes missing sessions from denied access to an exercise.
