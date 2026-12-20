@@ -3,6 +3,9 @@ problem = "The dashboard shows four students for X. Which submissions belong to 
 help = "Students may work in pairs, consult the wiki, ask a TA and use [progressive hints and the repair sequence](../../delivery/reference.md#help-at-the-point-of-failure)."
 materials = "Supply the schema, seeded records, queries, patches and tests. Introduce SQL and keys here."
 
+[lecture]
+# Mentioned and demonstrated tools have not been reviewed.
+
 [operation_tools]
 OP-001 = "TOOL-005"
 OP-003 = "TOOL-003"
@@ -152,6 +155,7 @@ support = "Time the checker response and any retry. Reuse the earlier test resul
 
 [[checks]]
 id = "filter-demo"
+tested_tools = ["TOOL-004"]
 checkpoint = "predict"
 kind = "Sampled demonstration"
 outcomes = ["W7-01", "W7-02"]
@@ -160,6 +164,7 @@ limit = "A hypothesis about the service still needs confirmation."
 
 [[checks]]
 id = "debug-demo"
+tested_tools = []
 kind = "Optional observation"
 outcomes = ["W7-03"]
 evidence = "When possible, watch the student compare both SQL counts with the calculation in the debugger."
@@ -167,6 +172,7 @@ limit = "The earlier report alone cannot establish debugger use."
 
 [[checks]]
 id = "repeat-demo"
+tested_tools = ["TOOL-005"]
 checkpoint = "repeat"
 kind = "Sampled demonstration"
 outcomes = ["W7-04"]
@@ -203,6 +209,7 @@ limit = "The checker verifies required entries without grading the reasoning."
 
 [[checks]]
 id = "quiz"
+tested_tools = []
 kind = "Proposed quiz"
 outcomes = ["W7-05"]
 evidence = "Ask students to judge a different claim using supplied test inputs."

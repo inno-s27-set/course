@@ -14,6 +14,32 @@ The pilot review reads the linked catalogue titles, so regenerate it after renam
 Commit both generated documents alongside their inputs.
 Use `python3 design/helpers/render_scope.py --check` to detect stale output.
 
+## Review planned tool exposure
+
+The [matrix and weekly summary](../curriculum/tools.md) cover the [count pilot](../pilots/week7/week7.toml).
+Its `week` key determines the week number in [schedule order](../curriculum/scope.toml).
+Keep tool IDs in the teaching records. Each category is independent.
+
+- In `[lecture]`, use `mentioned_tools` and `demonstrated_tools` arrays of TOOL IDs.
+  An omitted array means unknown. An empty array means reviewed with no tools in that category.
+- Select a tool for each known operation in `[operation_tools]`, for example `OP-001 = "TOOL-005"`.
+  The selected tool must be linked from the operation. Each activity using that operation counts as practice.
+  An unmapped operation leaves the lab list incomplete. Other catalogue options receive no credit.
+- For checks classified as `Quiz` or `Sample` in [competencies.toml](../curriculum/competencies.toml), list `tested_tools` using the same array convention.
+  Include only tools the question tests or the individual practical check requires students to use.
+  The [repair rubrics](../assessment/assessment.md#verify-the-first-repair) call for OpenObserve and pgAdmin at separate checkpoints.
+  The optional debugger observation and the proposed quiz about test inputs each have `tested_tools = []`.
+
+A question mark alongside named tools means the list may be incomplete.
+Earlier weeks lack structured coverage, so the pilot cannot establish first exposure or reuse.
+Regenerate after changing the inputs, including operation links or tool titles, and commit the review with them.
+
+```sh
+python3 -B design/helpers/render_tools.py
+python3 -B design/helpers/render_tools.py --check
+python3 -B design/helpers/test_tools.py
+```
+
 ## Review exit competencies
 
 Open the generated [competency catalogue](../curriculum/competencies.html) locally in a browser.

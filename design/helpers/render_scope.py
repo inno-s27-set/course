@@ -60,7 +60,7 @@ def render(weeks):
     return header + intro + "\n" + "\n".join(sections).replace(". ", ".\n").replace("? ", "?\n")
 
 
-def catalogue_link(ref, folder):
+def catalogue_title(ref, folder):
     prefix = folder.split("/")[-1].upper()
     path = Path(folder) / f"{ref}.md"
     record = HELPERS.parent / path
@@ -69,7 +69,11 @@ def catalogue_link(ref, folder):
     title = next((line[2:] for line in record.read_text().splitlines() if line.startswith("# ")), "")
     if not title.startswith(f"{ref} · "):
         raise ValueError(f"Invalid catalogue heading in {path}")
-    return f"[{title}](../../{path})"
+    return title
+
+
+def catalogue_link(ref, folder):
+    return f"[{catalogue_title(ref, folder)}](../../{folder}/{ref}.md)"
 
 
 def pilot_mappings(outcomes, activities, tools):

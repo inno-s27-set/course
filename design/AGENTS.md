@@ -14,11 +14,12 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 
 ## Edit the sources
 
-Edit authored Markdown directly. The three reviews below are generated. Regenerate and commit every changed output alongside its inputs.
+Edit authored Markdown directly. The four reviews below are generated. Regenerate and commit every changed output alongside its inputs.
 
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
 | `render_scope.py` | `curriculum/scope.toml`, `curriculum/scope-intro.template.md`, `pilots/week7/week7.toml`, linked OP, TOOL and CMP titles | `curriculum/scope.md`, `pilots/week7/week7.md` |
+| `render_tools.py` | `curriculum/scope.toml`, `pilots/week7/week7.toml`, `curriculum/competencies.toml`, OP tool links and TOOL records | `curriculum/tools.md` |
 | `render_competencies.py` | `curriculum/scope.toml`, `pilots/week7/week7.toml`, `curriculum/competencies.toml`, `helpers/review.template.html` | `curriculum/competencies.html` |
 
 Keep problem keys stable when weeks move. Each key in `scope.toml` needs a matching target in `competencies.toml`, such as `[count]` and `[targets.count]`.
@@ -32,14 +33,17 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 
 ## Validate from the repository root
 
-Use Python 3.11 or later. Run both renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
+Use Python 3.11 or later. Run all renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
 
 ```sh
 python3 -B design/helpers/render_scope.py
 python3 -B design/helpers/render_competencies.py
+python3 -B design/helpers/render_tools.py
 python3 -B design/helpers/render_scope.py --check
 python3 -B design/helpers/render_competencies.py --check
+python3 -B design/helpers/render_tools.py --check
 python3 -B design/helpers/test_competencies.py
+python3 -B design/helpers/test_tools.py
 ```
 
 After a move, search the repository for the old path and filename. Check incoming links and resolve outgoing links and heading anchors from each document's new location, including generated Markdown and HTML.
