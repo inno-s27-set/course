@@ -43,5 +43,7 @@ Their setup, timings and grading rules still need review before reuse with Lectu
 
 ## Maintaining the design
 
+- The [course design model](model.md) connects student practice to assessment through a changed-vote example.
+- The [glossary](glossary.md) defines terms used across the design.
 - [Course decision records](course-decisions/README.md) explain course choices and their tradeoffs.
 - [Design helpers](helpers/README.md) list the inputs and commands for regenerating and checking the reviews.
