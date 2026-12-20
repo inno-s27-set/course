@@ -2,7 +2,7 @@
 id: doc-1
 title: SET competency and assessment work plan
 created_date: '2026-12-20T09:43:17Z'
-updated_date: '2026-12-20T16:00:28Z'
+updated_date: '2026-12-20T16:17:25Z'
 ---
 ## Scope
 
@@ -21,6 +21,8 @@ Staff supply measurable scenarios, thresholds, tools and adaptable examples. Stu
 3. Test the distinction on a poll with the correct total and wrong per-choice counts. Include a case where no change is needed.
 
 ## TASK-23 — Quality and testing scope
+
+[Lecture Polls TASK-1](https://github.com/inno-s27-set/lecture-polls/blob/main/backlog/tasks/task-1%20-%20Document-ISO-25010-quality-requirements-and-checks-for-Lecture-Polls.md) now tracks this work using the Debugging Gym QR and QRT format.
 
 1. Compare all nine product characteristics against SWP relevance, feasibility and teaching time. Start with functional suitability, performance efficiency, interaction capability, reliability and security as candidates.
 2. Draft scenarios for the selected subset. Count actions from a specified screen to visible confirmation and explain what requires user observation. Pair latency measurements with a check for missing votes.

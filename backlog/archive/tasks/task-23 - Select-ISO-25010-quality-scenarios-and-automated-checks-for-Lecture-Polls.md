@@ -4,7 +4,7 @@ title: Select ISO 25010 quality scenarios and automated checks for Lecture Polls
 status: To Do
 assignee: []
 created_date: '2026-12-20T09:41:13Z'
-updated_date: '2026-12-20T09:43:23Z'
+updated_date: '2026-12-20T16:16:53Z'
 labels: []
 dependencies:
   - TASK-21
@@ -12,6 +12,8 @@ references:
   - design/topics/quality.md
   - design/topics/testing.md
   - https://www.iso.org/standard/78176.html
+  - >-
+    https://github.com/inno-s27-set/lecture-polls/blob/main/backlog/tasks/task-1%20-%20Document-ISO-25010-quality-requirements-and-checks-for-Lecture-Polls.md
 documentation:
   - doc-1
 ordinal: 23000

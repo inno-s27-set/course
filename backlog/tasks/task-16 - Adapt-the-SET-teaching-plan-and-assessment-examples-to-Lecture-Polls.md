@@ -4,17 +4,18 @@ title: Adapt the SET teaching plan and assessment examples to Lecture Polls
 status: To Do
 assignee: []
 created_date: '2026-12-20T08:16:27Z'
-updated_date: '2026-12-20T16:00:14Z'
+updated_date: '2026-12-20T16:16:53Z'
 labels: []
 dependencies:
   - TASK-22
-  - TASK-23
 references:
   - design/course-decisions/cdr/CDR-002.md
   - design/curriculum/weeks.md
   - design/assessment/exam.md
   - >-
     https://github.com/inno-s27-set/lecture-polls/blob/main/docs/quality-requirements/QR-001.md
+  - >-
+    https://github.com/inno-s27-set/lecture-polls/blob/main/backlog/tasks/task-1%20-%20Document-ISO-25010-quality-requirements-and-checks-for-Lecture-Polls.md
 documentation:
   - doc-1
 type: docs
