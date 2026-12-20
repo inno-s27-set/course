@@ -4,7 +4,7 @@ title: Adapt the SET teaching plan and assessment examples to Lecture Polls
 status: To Do
 assignee: []
 created_date: '2026-12-20T08:16:27Z'
-updated_date: '2026-12-20T09:43:23Z'
+updated_date: '2026-12-20T16:00:14Z'
 labels: []
 dependencies:
   - TASK-22
@@ -33,6 +33,7 @@ CDR-002 selects Lecture Polls for the pilot, but instructors following the detai
 - [ ] #2 Practice and assessment examples identify observable evidence for the latest-choice rule, including a wrong tally that preserves the total vote count.
 - [ ] #3 The plan identifies which timing and workload estimates need a new pilot and confines Debugging Gym to alternative or historical material.
 - [ ] #4 The proposed sequence budgets adaptation, investigation, resets and verification within 800 minutes across labs 2–9 and identifies what to defer if novice timings exceed the budget.
+- [ ] #5 For the TASK-25 pilot, introduce debugger practice before the first lab 5 visit. Each lab offers eligible checkpoints for investigation (2–4), debugger use (5–6) or evaluation (7–9), with published questions and staff follow-ups and hints.
 <!-- AC:END -->
 
 ## Definition of Done

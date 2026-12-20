@@ -4,7 +4,7 @@ title: Design a pilot for individual SET competency minimums
 status: To Do
 assignee: []
 created_date: '2026-12-20T09:41:14Z'
-updated_date: '2026-12-20T09:43:23Z'
+updated_date: '2026-12-20T16:00:14Z'
 labels: []
 dependencies:
   - TASK-22
@@ -29,8 +29,8 @@ Lab results alone cannot demonstrate individual reasoning. Staff need a feasible
 <!-- AC:BEGIN -->
 - [ ] #1 Each target maps to lab practice, quiz evidence, submitted work or live observation. The proposal identifies mandatory individual evidence and sampled skills.
 - [ ] #2 A worked incident, changed condition and TA examples distinguish investigation, evaluation and independence, including hints, missing evidence and a correct guess.
-- [ ] #3 A pilot protocol tests the 165-minute investigation and 25 defenses in 180 minutes with one TA, including debugger use, transitions, scoring and a fallback if time runs out.
-- [ ] #4 Proposed minimums and targeted reassessment are clearly provisional pending timing, TA agreement and institutional review.
+- [ ] #3 Proposed minimums and targeted reassessment are clearly provisional pending timing, TA agreement and institutional review.
+- [ ] #4 The protocol times a 165-minute investigation and 25 defenses in 180 minutes with one TA, including scoring, transitions and a capacity fallback. Students choose tools. Remove the separate debugger task and criterion from the proposed exam and TA guide. Test lab 10 supervision without relying on early volunteers.
 <!-- AC:END -->
 
 ## Definition of Done
