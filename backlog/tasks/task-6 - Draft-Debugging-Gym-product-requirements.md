@@ -1,11 +1,11 @@
 ---
 id: TASK-6
 title: Draft Debugging Gym product requirements
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-17T17:58:37Z'
-updated_date: '2026-12-20T06:50:19Z'
+updated_date: '2026-12-20T15:29:10Z'
 labels: []
 dependencies: []
 ordinal: 6000
@@ -19,16 +19,16 @@ Reconcile the original product records and meeting evidence into a smaller Pytho
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Functional and quality records include testable criteria and source references.
-- [ ] #2 The draft separates product scope from architecture decisions.
+- [x] #1 Functional and quality records include testable criteria and source references.
+- [x] #2 The draft separates product scope from architecture decisions.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are verified and subtasks completed.
-- [ ] #2 Implementation notes briefly explain significant decisions, tradeoffs and rejected alternatives where relevant.
-- [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
-- [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
+- [x] #1 All acceptance criteria are verified and subtasks completed.
+- [x] #2 Implementation notes briefly explain significant decisions, tradeoffs and rejected alternatives where relevant.
+- [x] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
+- [x] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -477,4 +477,12 @@ Scope audit follow-up approved by instructor. FR-029 AC-11 through AC-14 require
 Batch 128 (AA) updates CON-009, FR-027 AC-07, FR-021 AC-09 and AC-10 and ADR-004. Each server validation run uses a fresh offline container. Pause dispatch until cleanup is confirmed if execution may still be active. Nix formatting, offline Lychee (1109 successful, 17 excluded, zero errors), numbering across 88 records, 188 local handoff links and whitespace passed. No runtime trial. Next clarify cleanup and operator visibility.
 
 Gym 5f800aa covers batches 128–141. Require cleanup before queue recovery, preserve accepted work during isolation outages and apply course-wide resource and host protections to every server run. Pin one report position per expected test. ADR-005 proposes suite-qualified unittest discovery and worker-only T and M bytes for timeout and confirmed memory termination. These details and transport remain open. Nix formatting and whitespace passed. Offline Lychee had 1191 successes, 17 exclusions and no errors. Checked 89 criterion sequences and 214 handoff links. A Python fixture confirmed reversed execution preserved report order. VM isolation and resource measurements remain outstanding.
+
+The instructor ended the drafting effort because Debugging Gym is no longer a course focus. The existing draft is sufficient. This supersedes earlier instructions to resume the interview. Verified that docs match Gym commit 5f800aa. All 89 functional and 5 quality records have numbered checks and trace references, and all five quality scenarios specify response measures. References link related specification records rather than citing individual meetings. Architecture decisions are in seven separate ADRs. The recorded formatting and offline link checks apply to the unchanged draft. No runtime trials were needed for documentation closure.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Closed the Python Gym requirements draft at 5f800aa as course priorities shifted. The draft covers 89 functional requirements and five quality scenarios, with architecture decisions kept separately. Verified criterion numbering and trace links. Formatting passed and the recorded offline link check had 1,191 successes, 17 exclusions and no errors. Remaining proposals are unresolved and runtime behavior is unverified. No further drafting is planned.
+<!-- SECTION:FINAL_SUMMARY:END -->
