@@ -1,5 +1,7 @@
 # Pair collaboration in individual forks
 
+[Review a proposed change](../operations/op/OP-013.md).
+
 Students sit together and work in pairs in labs 1–9.
 Each student owns a fork and takes both roles, author and reviewer.
 The main purpose is to help partners explain what they observe and resolve confusion together.

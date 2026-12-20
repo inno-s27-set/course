@@ -19,6 +19,12 @@ To see whether either can investigate a lost vote, change the case and ask which
 - [OP-008 · Run a supplied test](op/OP-008.md)
 - [OP-009 · Deploy a revision to staging](op/OP-009.md)
 - [OP-010 · Apply a supplied patch](op/OP-010.md)
+- [OP-011 · Activate the project environment](op/OP-011.md)
+- [OP-012 · Send an HTTP request](op/OP-012.md)
+- [OP-013 · Review a proposed change](op/OP-013.md)
+- [OP-014 · Inspect a workflow run](op/OP-014.md)
+- [OP-015 · Inspect a running container](op/OP-015.md)
+- [OP-016 · Run a supplied static check](op/OP-016.md)
 
 ## Adding a record
 

@@ -33,6 +33,9 @@ A shared repository with branches would require students to select the correct s
 
 ## Environment responsibilities
 
+[Activate the project environment](../operations/op/OP-011.md) with the supplied Nix shell.
+Set up [direnv](../tools/tool/TOOL-022.md) once per shell and review each checkout’s environment file before allowing it.
+
 | Environment | Purpose | Course provision and student activity |
 | --- | --- | --- |
 | Linux or macOS laptop | Development | Students follow project instructions to install host prerequisites such as Docker, activate the project tools and run the development instance. The provided Nix devShell supplies package managers including `uv` and `pnpm`. |

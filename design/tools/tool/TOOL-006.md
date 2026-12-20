@@ -11,5 +11,5 @@ Use separate profiles so the student submission leaves the teacher session intac
 
 ## Example
 
-[Check a page after a browser action](../../operations/op/OP-006.md) by reloading X as the teacher with the Network panel open.
+[Check a page after a browser action](../../operations/op/OP-006.md) by reloading X as the teacher with the Network panel in [Browser DevTools](TOOL-023.md) open.
 Find the response for X and copy its request ID for the log search.
