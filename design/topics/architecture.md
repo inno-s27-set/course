@@ -1,5 +1,43 @@
 # Using architecture to investigate a failure
 
+## Members
+
+- [OP-006 · Check a page after a browser action](../operations/op/OP-006.md)
+- [OP-007 · Find a call in source code](../operations/op/OP-007.md)
+- [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md)
+
+## Worked example
+
+Use this proposed diagram for [EX-010](../exercises/ex/EX-010.md).
+Assume the owner can read results after closure. The pilot specifies student visibility and leaves this teacher view to be verified.
+Arrows show calls. Results travel back along the same path. The three middle components share one backend process.
+
+```text
+Teacher browser ──HTTP──▶ Handler ──call──▶ Counting service ──call──▶ Repository ──SQL──▶ Database
+   render                 encode              tally choices             select rows        store votes
+```
+
+Only Ana and Ben voted in poll 17. Both started on A and Ana switched to B before closure.
+Predict what crosses each boundary when the teacher refreshes. Follow one isolated request on the same local build with a fixed fixture.
+Locate the handler from the requested route and step through its calls.
+
+| Observation on the return path | Expected | Example trace |
+| --- | --- | --- |
+| Current rows returned to the service | Ana B, Ben A | Ana B, Ben A |
+| Service result at the handler | A = 1, B = 1 | A = 1, B = 1 |
+| Encoded handler body for poll 17 | A = 1, B = 1 | A = 2, B = 0 |
+| Fresh HTTP body and settled page | A = 1, B = 1 | A = 2, B = 0 |
+
+The first disagreement lies between the handler receiving the correct pair and producing its body.
+Inspect the response mapping. The trace narrows the search without identifying a particular line.
+What if the handler receives A = 2, B = 0 despite correct repository rows?
+Follow the service calculation from those rows to its return value.
+
+[Week 7](../weeks/WEEK-07/README.md#teaching-links) shares page inspection, source navigation and debugger practice across topics.
+Its submission walkthrough leaves the proposed diagram interpretation unassessed.
+
+## Earlier teaching material
+
 Course staff provide and maintain the diagrams and requirements.
 Students use them to investigate a running system.
 Independent architecture audits, documentation maintenance and designing a new architecture are outside SET.

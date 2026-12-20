@@ -12,6 +12,7 @@ These exercises await a runnable build and a rehearsal on the student setup.
 - [EX-007 · Compare the vote exchange with the results page](ex/EX-007.md)
 - [EX-008 · Verify who can close a poll](ex/EX-008.md)
 - [EX-009 · Compare two checks for an ignored change](ex/EX-009.md)
+- [EX-010 · Locate the first wrong result on a request path](ex/EX-010.md)
 
 ## Adding records
 

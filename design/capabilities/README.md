@@ -21,6 +21,7 @@ Give it a separate record if it can be checked independently or supplied by anot
 - [CAP-016 · Inspect a vote acknowledgement and a results response](cap/CAP-016.md)
 - [CAP-017 · Compare owner and non-owner actions on an open resource](cap/CAP-017.md)
 - [CAP-018 · Replay the same actions with different assertions](cap/CAP-018.md)
+- [CAP-019 · Trace one result across component boundaries](cap/CAP-019.md)
 
 ## Adding a capability
 
