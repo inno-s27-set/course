@@ -12,6 +12,7 @@ Each activity with exposure or practice counts once across all items and topics.
 Lecture budgets and activities with only assumed prerequisites are excluded.
 
 - [Week 3](../weeks/WEEK-03/README.md) · 100 min
+- [Week 4](../weeks/WEEK-04/README.md) · 100 min
 
 Weeks omitted below have unknown coverage for every item.
 
@@ -20,15 +21,38 @@ Weeks omitted below have unknown coverage for every item.
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
 | --- | --- | --- | --- | --- | --- | --- |
 | [CONCEPT-001 · Container writable layer](../concepts/concept/CONCEPT-001.md) | [Week 3](../weeks/WEEK-03/README.md) | [Lecture](../weeks/WEEK-03/README.md#teaching-links) | [compare](../weeks/WEEK-03/README.md#instructor-guide) (guided) | Unknown | [W3-02](../weeks/WEEK-03/README.md#curriculum-inventory) | Unknown |
+| [CONCEPT-001 · Container writable layer](../concepts/concept/CONCEPT-001.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [CONCEPT-002 · Named volume](../concepts/concept/CONCEPT-002.md) | [Week 3](../weeks/WEEK-03/README.md) | [Lecture](../weeks/WEEK-03/README.md#teaching-links) | [compare](../weeks/WEEK-03/README.md#instructor-guide) (guided)<br>[repair](../weeks/WEEK-03/README.md#instructor-guide) (guided) | [mount-demo](../weeks/WEEK-03/README.md#assessment-coverage) (guided) | [W3-02](../weeks/WEEK-03/README.md#curriculum-inventory) | Unknown |
+| [CONCEPT-002 · Named volume](../concepts/concept/CONCEPT-002.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [CONCEPT-003 · Bind mount](../concepts/concept/CONCEPT-003.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-003 · Bind mount](../concepts/concept/CONCEPT-003.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [PRIN-001 · A container keeps its writable layer across restarts](../principles/prin/PRIN-001.md) | [Week 3](../weeks/WEEK-03/README.md) | [Lecture](../weeks/WEEK-03/README.md#teaching-links) | [compare](../weeks/WEEK-03/README.md#instructor-guide) (guided) | Unknown | [W3-02](../weeks/WEEK-03/README.md#curriculum-inventory) | Unknown |
+| [PRIN-001 · A container keeps its writable layer across restarts](../principles/prin/PRIN-001.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [PRIN-002 · A replacement can reuse mounted data](../principles/prin/PRIN-002.md) | [Week 3](../weeks/WEEK-03/README.md) | [Lecture](../weeks/WEEK-03/README.md#teaching-links) | [repair](../weeks/WEEK-03/README.md#instructor-guide) (guided) | [mount-demo](../weeks/WEEK-03/README.md#assessment-coverage) (guided) | [W3-02](../weeks/WEEK-03/README.md#curriculum-inventory) | Unknown |
+| [PRIN-002 · A replacement can reuse mounted data](../principles/prin/PRIN-002.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-015 · Inspect a running container](../operations/op/OP-015.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | [recover](../weeks/WEEK-03/README.md#instructor-guide) (guided)<br>[compare](../weeks/WEEK-03/README.md#instructor-guide) (guided)<br>[repair](../weeks/WEEK-03/README.md#instructor-guide) (guided) | [recovery-demo](../weeks/WEEK-03/README.md#assessment-coverage) (guided)<br>[mount-demo](../weeks/WEEK-03/README.md#assessment-coverage) (guided) | [W3-01](../weeks/WEEK-03/README.md#curriculum-inventory)<br>[W3-02](../weeks/WEEK-03/README.md#curriculum-inventory) | Unknown |
+| [OP-015 · Inspect a running container](../operations/op/OP-015.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+
+## [Networking](../topics/networking.md#members)
+
+| Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
+| --- | --- | --- | --- | --- | --- | --- |
+| [CONCEPT-004 · Loopback address](../concepts/concept/CONCEPT-004.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-004 · Loopback address](../concepts/concept/CONCEPT-004.md) | [Week 4](../weeks/WEEK-04/README.md) | [Lecture](../weeks/WEEK-04/README.md#teaching-links) | [probe](../weeks/WEEK-04/README.md#instructor-guide) (guided) | Unknown | [W4-02](../weeks/WEEK-04/README.md#curriculum-inventory) | Unknown |
+| [CONCEPT-005 · Published port](../concepts/concept/CONCEPT-005.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-005 · Published port](../concepts/concept/CONCEPT-005.md) | [Week 4](../weeks/WEEK-04/README.md) | [Lecture](../weeks/WEEK-04/README.md#teaching-links) | [probe](../weeks/WEEK-04/README.md#instructor-guide) (guided)<br>[retest](../weeks/WEEK-04/README.md#instructor-guide) (guided) | [route-demo](../weeks/WEEK-04/README.md#assessment-coverage) (guided) | [W4-02](../weeks/WEEK-04/README.md#curriculum-inventory) | Unknown |
+| [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../principles/prin/PRIN-003.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../principles/prin/PRIN-003.md) | [Week 4](../weeks/WEEK-04/README.md) | [Lecture](../weeks/WEEK-04/README.md#teaching-links) | [probe](../weeks/WEEK-04/README.md#instructor-guide) (guided) | [route-demo](../weeks/WEEK-04/README.md#assessment-coverage) (guided) | [W4-02](../weeks/WEEK-04/README.md#curriculum-inventory) | Unknown |
+| [OP-012 · Send an HTTP request](../operations/op/OP-012.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | [recover](../weeks/WEEK-03/README.md#instructor-guide) (guided) | [recovery-demo](../weeks/WEEK-03/README.md#assessment-coverage) (guided) | [W3-01](../weeks/WEEK-03/README.md#curriculum-inventory) | Unknown |
+| [OP-012 · Send an HTTP request](../operations/op/OP-012.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | [probe](../weeks/WEEK-04/README.md#instructor-guide) (guided)<br>[retest](../weeks/WEEK-04/README.md#instructor-guide) (guided) | [route-demo](../weeks/WEEK-04/README.md#assessment-coverage) (guided) | [W4-02](../weeks/WEEK-04/README.md#curriculum-inventory) | Unknown |
 
 ## Topic membership unknown
 
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
 | --- | --- | --- | --- | --- | --- | --- |
+| [OP-004 · Find a request in the logs](../operations/op/OP-004.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-004 · Find a request in the logs](../operations/op/OP-004.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | [probe](../weeks/WEEK-04/README.md#instructor-guide) (guided)<br>[retest](../weeks/WEEK-04/README.md#instructor-guide) (guided) | [route-demo](../weeks/WEEK-04/README.md#assessment-coverage) (guided) | [W4-02](../weeks/WEEK-04/README.md#curriculum-inventory) | Unknown |
+| [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | [verify-build](../weeks/WEEK-04/README.md#instructor-guide) (guided) | [build-demo](../weeks/WEEK-04/README.md#assessment-coverage) (guided) | [W4-01](../weeks/WEEK-04/README.md#curriculum-inventory) | [retest](../weeks/WEEK-04/README.md#instructor-guide) |
 | [OP-010 · Apply a supplied patch](../operations/op/OP-010.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | [repair](../weeks/WEEK-03/README.md#instructor-guide) |
-| [OP-012 · Send an HTTP request](../operations/op/OP-012.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | [recover](../weeks/WEEK-03/README.md#instructor-guide) (guided) | [recovery-demo](../weeks/WEEK-03/README.md#assessment-coverage) (guided) | [W3-01](../weeks/WEEK-03/README.md#curriculum-inventory) | Unknown |
+| [OP-010 · Apply a supplied patch](../operations/op/OP-010.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | [retest](../weeks/WEEK-04/README.md#instructor-guide) |

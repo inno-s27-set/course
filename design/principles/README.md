@@ -4,6 +4,7 @@ A principle states a relationship students can use to explain, predict or justif
 
 - [PRIN-001 · A container keeps its writable layer across restarts](prin/PRIN-001.md)
 - [PRIN-002 · A replacement can reuse mounted data](prin/PRIN-002.md)
+- [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](prin/PRIN-003.md)
 
 ## When to add a principle
 

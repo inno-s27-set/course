@@ -178,7 +178,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Lecture · 90 min**
 
-Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Introduce the exam format.
+Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Trace a laptop request through a published VM port to Caddy and the application. Predict which destinations a loopback-only mapping accepts. Introduce the exam format.
 
 **Lab · 180 min**
 

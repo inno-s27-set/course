@@ -86,6 +86,10 @@ defense = "Use the frozen submission under the same independence rules. Predict 
 recovery-demo = ["Proposed", "Sample"]
 mount-demo = ["Proposed", "Sample"]
 
+[checks.staging]
+build-demo = ["Proposed", "Sample"]
+route-demo = ["Proposed", "Sample"]
+
 [pilot]
 filter-demo = ["Agreed", "Sample"]
 repeat-demo = ["Agreed", "Sample"]

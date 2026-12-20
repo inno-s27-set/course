@@ -326,7 +326,7 @@ Provide progressive hints for request inspection, log lookup and source navigati
 Question 129 introduces [hands-on OpenObserve use](topics/observability.md#introducing-openobserve) in week 4 over an SSH tunnel after a week 1 demonstration and week 3 Compose logs.
 Introduce request correlation in week 5 and reuse it in week 7.
 Keep dashboard evaluation, traces and load evidence in week 9.
-Question 130 adopts a [guided comparison](topics/networking.md#example-investigation) of VM and laptop requests with application logs before and after repair.
+Question 130 adopts a [guided comparison](topics/networking.md#worked-example) of VM and laptop requests with application logs before and after repair.
 Use a successful request to check log visibility and inspect the published address to explain the failure.
 
 ### Week 7 verification · Questions 131–134

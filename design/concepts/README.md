@@ -6,6 +6,8 @@ The [Containers example](../topics/containers.md#worked-example) starts with sto
 - [CONCEPT-001 · Container writable layer](concept/CONCEPT-001.md)
 - [CONCEPT-002 · Named volume](concept/CONCEPT-002.md)
 - [CONCEPT-003 · Bind mount](concept/CONCEPT-003.md)
+- [CONCEPT-004 · Loopback address](concept/CONCEPT-004.md)
+- [CONCEPT-005 · Published port](concept/CONCEPT-005.md)
 
 ## When to add a concept
 

@@ -1,8 +1,10 @@
 # Exercises
 
-Can students [diagnose a lost submission](ex/EX-001.md) with [Lecture Polls](../software/sw/SW-001.md) on the [course lab environment](../software/sw/SW-002.md)?
-The application still needs a working save and lookup. The environment needs a rehearsal with that build.
-Read the [capabilities](../capabilities/README.md) as tests for any candidate combination.
+Check each exercise’s [capabilities](../capabilities/README.md) against [Lecture Polls](../software/sw/SW-001.md) and the [course lab environment](../software/sw/SW-002.md).
+Both exercises await a runnable build and a rehearsal on the student setup.
+
+- [EX-001 · Diagnose a lost submission and verify the repair](ex/EX-001.md)
+- [EX-002 · Diagnose an unreachable staging endpoint](ex/EX-002.md)
 
 ## Adding records
 

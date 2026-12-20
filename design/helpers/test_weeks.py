@@ -98,7 +98,10 @@ class WeekTests(unittest.TestCase):
         plan["reviewed_items"] = ["CONCEPT-001"]
         page = views(weeks, self.root)[CURRICULUM / "topic-coverage.md"]
         self.assertNotIn("WEEK-01", page)
-        rows = {line[3:line.index(" · ")]: line for line in page.splitlines() if line.startswith("| [")}
+        rows = {
+            line[3:line.index(" · ")]: line for line in page.splitlines()
+            if line.startswith("| [") and "WEEK-03/" in line
+        }
         self.assertIn("(guided) | Gap | [W3-02]", rows["CONCEPT-001"])
         self.assertNotIn("mount-demo", rows["PRIN-001"])
         self.assertIn("[mount-demo]", rows["PRIN-002"])
@@ -107,6 +110,18 @@ class WeekTests(unittest.TestCase):
         plan["reviewed_items"] = ["CONCEPT-999"]
         with self.assertRaisesRegex(ValueError, "CONCEPT reference"):
             views(weeks, self.root)
+
+    def test_networking_across_weeks(self):
+        page = views(load_weeks(self.root), self.root)[CURRICULUM / "topic-coverage.md"]
+        networking = page.split("## [Networking]", 1)[1].split("\n## ", 1)[0]
+        requests = [line for line in networking.splitlines() if line.startswith("| [OP-012")]
+        recovery = next(line for line in requests if "WEEK-03/" in line)
+        staging = next(line for line in requests if "WEEK-04/" in line)
+        self.assertIn("[recovery-demo]", recovery)
+        self.assertNotIn("[route-demo]", recovery)
+        for label in ("[probe]", "[retest]", "[route-demo]", "[W4-02]"):
+            self.assertIn(label, staging)
+        self.assertEqual(page.count("[Week 4](../weeks/WEEK-04/README.md) · 100 min"), 1)
 
     def test_shared_topics_and_repeated_teaching_after_move(self):
         self.draft()
@@ -122,7 +137,10 @@ class WeekTests(unittest.TestCase):
             persistence = order.index("WEEK-03") + 1
             self.assertEqual(page.count(f"[Week {persistence}](../weeks/WEEK-03/README.md) · 100 min"), 1)
             self.assertEqual(page.count("[recover]"), 3)
-            rows = [line for line in page.splitlines() if line.startswith("| [OP-015")]
+            rows = [
+                line for line in page.splitlines() if line.startswith("| [OP-015")
+                and ("WEEK-03/" in line or "WEEK-99/" in line)
+            ]
             self.assertEqual(len(rows), 4)
             self.assertEqual(rows[:2], rows[2:])
             lecture, lab = rows[:2] if position == 0 else rows[1::-1]

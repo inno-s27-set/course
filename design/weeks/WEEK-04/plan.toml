@@ -8,9 +8,18 @@ level = "Analyze"
 check = "Identify the failed hop and show that the declared route and external HTTP response meet the requirement. Report checkout and build identity separately if needed."
 limit = "Use the assigned IP and port. Defer DNS administration, TLS provisioning and production operations."
 
+context = "Use the [Networking example](../../topics/networking.md#worked-example) to separate the client location from the destination address."
+background = "Students have applied a patch and used staging in the persistence investigation."
+materials = "Provide the assigned VM IP, intended access rule, host diagram, release identifiers, a Caddy route to a recognizable API response and a patch that adds the assigned IP while preserving loopback."
+help = "Label each supplied command with its host. Prepare an OpenObserve view filtered to the API path."
+instructions = "Start with Caddy published only on VM loopback at port 8080. Keep the [viewer tunnel](../../topics/networking.md#staging-access-paths) separate from direct application requests."
+support_notes = "Use the same method, path and port throughout. Record whether each attempt connected before interpreting an HTTP status."
+assessment_notes = "Use these as [sampled practical checks](../../assessment/assessment.md#frequency). Record hints given. Neither adds points or a passing requirement."
+
 [lecture]
+introduce = ["CONCEPT-004", "CONCEPT-005", "PRIN-003"]
 minutes = 90
-focus = "Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Introduce the exam format."
+focus = "Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Trace a laptop request through a published VM port to Caddy and the application. Predict which destinations a loopback-only mapping accepts. Introduce the exam format."
 
 [lab]
 minutes = 180
@@ -19,3 +28,79 @@ tasks = [
   [35, "Which revision is running on the VM? Connect over SSH, check the checkout, build and verify the running revision"],
   [65, "Why can only the VM reach the service? Compare requests with OpenObserve events through an SSH tunnel and inspect the binding and Caddy route (35 min). Patch, redeploy and repeat both hosts’ checks (30 min)"],
 ]
+
+[operation_tools]
+OP-009 = "TOOL-014"
+OP-012 = "TOOL-016"
+OP-004 = "TOOL-004"
+
+[[outcomes]]
+id = "W4-01"
+targets = ["CMP-009"]
+rationale = "Comparing checkout and running build detects a stale deployment. The revision is supplied."
+level = "Apply"
+requires = []
+items = ["OP-009"]
+action = "Deploy the requested revision over SSH and identify the running build."
+criterion = "Match the requested revision to the checkout and running build, reporting each identifier separately."
+limit = "Use the supplied build and identity checks."
+
+[[outcomes]]
+id = "W4-02"
+targets = ["CMP-013", "CMP-002"]
+rationale = "The VM request to its own assigned IP isolates the destination change. The prepared probes leave independent probe selection untested."
+level = "Analyze"
+requires = ["W4-01"]
+items = ["CONCEPT-004", "CONCEPT-005", "PRIN-003", "OP-012", "OP-004"]
+action = "Locate the failed hop, apply the binding correction and verify the route from both hosts."
+criterion = "Explain all three results using the running binding. Show the expected laptop response and fresh application events after repair."
+limit = "Use the supplied route and patch. A missing event alone cannot locate the failure."
+
+[[activities]]
+id = "verify-build"
+investigation = 1
+minutes = 35
+outcomes = ["W4-01"]
+teaching = { OP-009 = "guided" }
+task = "Connect to the assigned VM over SSH. Check the host and checkout, build and deploy, then compare the running revision with the requested one."
+support = "Supply the identity probe. Ask how an older build could still be serving the current checkout."
+
+[[activities]]
+id = "probe"
+exercise = "EX-002"
+investigation = 2
+minutes = 35
+outcomes = ["W4-02"]
+teaching = { CONCEPT-004 = "guided", CONCEPT-005 = "guided", PRIN-003 = "guided", OP-012 = "guided", OP-004 = "guided" }
+task = "Open OpenObserve through SSH. From the VM, use curl against loopback and match the successful response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Inspect the published address and Caddy route to explain the two failures."
+support = "If the control event is missing, check the stream, filters, time window and ingestion delay. Repeat the successful control before interpreting silence."
+
+[[activities]]
+id = "retest"
+exercise = "EX-002"
+investigation = 2
+minutes = 30
+outcomes = ["W4-02"]
+teaching = { OP-010 = "assume", OP-009 = "assume", CONCEPT-005 = "guided", OP-012 = "guided", OP-004 = "guided" }
+task = "Apply the patch and redeploy. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Match each expected response to a fresh application event and check the viewer still binds only to loopback."
+support = "If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules. The results alone cannot identify a particular firewall or VPN fault."
+
+[[checks]]
+id = "build-demo"
+kind = "Proposed demonstration"
+checkpoint = "verify-build"
+outcomes = ["W4-01"]
+items = ["OP-009"]
+guidance = "guided"
+evidence = "Show the VM identity, checkout and running revision. Explain which observation establishes what is serving requests."
+limit = "Supply the commands. A matching checkout alone is insufficient."
+
+[[checks]]
+id = "route-demo"
+kind = "Proposed demonstration"
+checkpoint = "retest"
+outcomes = ["W4-02"]
+items = ["CONCEPT-005", "PRIN-003", "OP-012", "OP-004"]
+guidance = "guided"
+evidence = "Show the corrected binding, direct laptop response and matching event. If only the laptop failed while the VM still reached its assigned IP, explain why loopback alone would no longer fit and choose the next check."
+limit = "Provide the host diagram and prepared view. A working tunnel cannot establish direct access."
