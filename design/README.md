@@ -8,7 +8,7 @@ Trace [topic coverage by week](curriculum/topic-coverage.md) from individual ite
 Review [planned tool exposure](curriculum/tools.md) in the Week 7 pilot.
 See how the [worked example in Containers](topics/containers.md#example-investigation) connects [concepts](concepts/README.md) and [principles](principles/README.md).
 Browse the [topics](topics/README.md), [tools](tools/README.md) and [operations](operations/README.md) used in practice.
-Check which [exercise requirements](exercises/README.md) Lecture Polls and the lab environment can meet for Week 3.
+See which [capabilities](capabilities/README.md) the Week 3 [exercise](exercises/README.md) requires and how the [software](software/README.md) measures up.
 See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.
 The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints.md) and [assumptions to verify](assumptions.md).
 

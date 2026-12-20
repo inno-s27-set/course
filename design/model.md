@@ -137,11 +137,11 @@ In reverse, collect the capabilities required by the planned exercises to define
 
 ### Week 3 persistence
 
-[Lecture Polls](exercises/sw/SW-001.md) lacks a runnable save and lookup for [CAP-001](exercises/capabilities.md#cap-001).
+[Lecture Polls](software/sw/SW-001.md) lacks a runnable save and lookup for [CAP-001](capabilities/cap/CAP-001.md).
 Until students can retrieve the same vote, neither a disappearance nor a successful repair can be demonstrated.
 Supply a working build with a lookup by poll and voter, or select another application that exposes an identifiable record.
 
-The [lab environment](exercises/sw/SW-002.md) still needs a test of [CAP-003](exercises/capabilities.md#cap-003).
+The [lab environment](software/sw/SW-002.md) still needs a test of [CAP-003](capabilities/cap/CAP-003.md).
 Suppose students can restart the database but cannot replace its container.
 Follow [EX-001](exercises/ex/EX-001.md) to the [instructor guide](weeks/WEEK-03/README.md#instructor-guide).
 In `compare`, even a broken mount passes the restart test.

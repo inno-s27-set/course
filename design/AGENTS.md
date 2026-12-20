@@ -10,7 +10,7 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and pilot observations and workload studies in `pilots/weekN/`.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Keep student tool records in `tools/tool/TOOL-NNN.md` and update the [tool index](tools/README.md).
-- Follow the [exercise guide](exercises/README.md) for exercise, capability and software records.
+- Follow the guides for [exercises](exercises/README.md), [capabilities](capabilities/README.md) and [software](software/README.md).
 - Keep shared renderers, templates and tests in `helpers/`. See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
 
 ## Edit the sources

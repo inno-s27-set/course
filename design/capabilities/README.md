@@ -1,0 +1,16 @@
+# Capabilities
+
+A capability describes a behavior, control or observation that an [exercise](../exercises/README.md) requires.
+Give it a separate record if it can be checked independently or supplied by another provider.
+
+- [CAP-001 · Save and retrieve an identifiable record](cap/CAP-001.md)
+- [CAP-002 · Restart one service](cap/CAP-002.md)
+- [CAP-003 · Replace one service container](cap/CAP-003.md)
+- [CAP-004 · Trace a write to storage](cap/CAP-004.md)
+- [CAP-005 · Reattach persistent storage](cap/CAP-005.md)
+
+## Adding a capability
+
+Create `cap/CAP-NNN.md` with the next unused number and link it here.
+Keep the ID through renames and never reuse retired numbers.
+Describe a test that would establish support. Keep product names and evidence in the [software catalogue](../software/README.md).
