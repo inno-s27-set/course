@@ -1,6 +1,6 @@
 # SET target competencies
 
-By the end of SET, each student should be able to **independently diagnose a fault in a familiar software system and use evidence to justify a choice between candidate repairs**.
+By the end of SET, each student should be able to **independently evaluate a familiar system against supplied quality criteria, judge whether the checks support that evaluation, diagnose faults and justify which change, if any, to make**.
 
 ## Conditions for independent work
 
@@ -13,6 +13,7 @@ In labs, students [adapt supplied checks](../delivery/independent-work.md#what-s
 
 Use the records below to review expected performance and the evidence that would demonstrate it.
 The dependencies describe which skills an investigation draws on.
+CMP-005 and CMP-006 are proposals for the pilot.
 [CDR-003](../course-decisions/cdr/CDR-003.md) explains the choice of targets.
 The [Software Project examples](swp-evidence.md) come from 2026 and illustrate where students might use these skills.
 
@@ -64,15 +65,109 @@ A diagnosis helps the team decide where a change belongs.
 
 ### Evaluate competing repairs
 
-The student can judge proposed changes against the requirements and defend a choice using observed results.
+The student can compare supplied changes against mandatory requirements and explain tradeoffs using the priorities staff provide.
 
 - Predict how each patch will behave, including when several patches fix the reported example.
 - Find a case that exposes a plausible mistake and test the competing patches separately from the same starting state.
-- Justify the choice using the results and verify the original failure and the working comparison case with the chosen patch applied.
+- Rule out each patch that violates a mandatory criterion.
+  Reject all candidates if none qualifies.
+  Identify any missing evidence that prevents a decision.
+- Among acceptable patches, explain what the preferred change gains and gives up, such as faster responses at the cost of more memory.
+- If selecting a patch, apply it and verify the original failure and the working comparison case.
 
 **Dependencies** — [Reproduction](#cmp-001) and [diagnosis](#cmp-003) when evaluating repairs for the fault under investigation.
 
 **Why it matters** — A reviewer must be able to spot a change that passes existing tests while violating a requirement on an uncovered case.
+
+## CMP-005
+
+### Judge compliance with supplied quality criteria
+
+Given a scenario, starting state, metric and acceptance threshold, the student can decide whether the observed system meets the criterion under the stated conditions.
+
+- Choose what to measure and predict the acceptable result before running the scenario.
+- Record the conditions, expected and observed values and a verdict for each criterion.
+  Identify any criterion the observations leave unresolved.
+- Explain when the evidence warrants leaving the system unchanged.
+  Limit the conclusion to the conditions examined.
+
+**Dependencies** — None within SET.
+Students can evaluate ordinary behavior without first finding a fault.
+
+**Permitted support** — Staff supply reset instructions, a working check and a syntax reference.
+The student independently selects the observations and explains how they support each verdict.
+
+**Why it matters** — A reviewer can accept a change for a specified workload while leaving performance at higher loads open.
+
+## CMP-006
+
+### Judge whether a check can detect a violation
+
+Given a requirement and a passing check, the student can show which violations the check would catch and which could escape.
+
+- Identify the inputs exercised and the values the check actually compares.
+- Predict a wrong result that would still pass.
+  Show why the check accepts it and which requirement it violates.
+- Adapt the input or assertion and demonstrate that the revised check rejects the wrong result and accepts a compliant one.
+  Name a case still untested.
+
+**Dependencies** — [Judging compliance](#cmp-005) supplies the expected behavior for the comparison.
+A hypothetical wrong result is enough to expose a gap without diagnosing a fault in the application.
+
+**Permitted support** — Staff supply runnable examples, sample outputs and editing instructions.
+The student independently chooses the counterexample and the revision, then explains the before and after results.
+
+**Why it matters** — A team relying on a passing suite needs to know which regressions could still reach users.
+
+## Worked example — Should we change the tally?
+
+Use the [supplied tally example](../delivery/independent-work.md#python-test).
+Start with an empty poll.
+Ana votes A, Ben votes B, then Ana switches to B.
+Only the latest vote per person counts.
+For this exercise, staff also require the result within 500 ms on the supplied fixture.
+
+**Check the test (CMP-006).**
+Suppose a reviewer replaces the example’s exact comparison with `assert sum(actual.values()) == 2`.
+Both A = 1, B = 1 and A = 0, B = 2 pass.
+The first result could come from keeping Ana’s first vote.
+Compare the complete tally with `{"A": 0, "B": 2}` instead.
+This rejects the first result and accepts the second, but still says nothing about response time.
+
+**Check the system (CMP-005).**
+Suppose the unchanged system returns A = 0, B = 2 in 320 milliseconds.
+Both criteria hold for this run.
+Keep the implementation and strengthen the test.
+If only the total and elapsed time were recorded, the timing verdict would stand and the distribution would remain unknown.
+
+**Compare repairs (CMP-004).**
+Now suppose a faulty version counts all three submissions.
+The report mentions only the inflated total.
+Reset the poll before each replay.
+These illustrative results show why fixing the reported total is insufficient.
+
+| Candidate                               | A   | B   | Total | Elapsed | Verdict                              |
+| --------------------------------------- | --- | --- | ----- | ------- | ------------------------------------ |
+| Keep the first vote per person          | 1   | 1   | 2     | 120 ms  | Reject. Ana’s switch is lost.        |
+| Recompute the latest votes from history | 0   | 2   | 2     | 640 ms  | Reject. The result arrives too late. |
+
+Neither patch qualifies.
+The faster response cannot compensate for incorrect counts, and the correct counts cannot waive the deadline.
+
+## Supporting operations in the pilot
+
+Students use Python assertions, HTTP requests, SQL queries and debugger observations to gather evidence.
+For example, inspecting a stored choice helps [trace a vote](#cmp-002).
+Explaining why that observation rules out a cause contributes to [diagnosis](#cmp-003).
+
+Everyone practises debugger use and takes part in an individual formative lab check.
+For a changed request, each student chooses a breakpoint, runs to it and shows the TA a relevant value and the caller.
+Follow the [rules for guided demonstrations](../delivery/independent-work.md#references-tools-and-human-help).
+The check carries no points.
+Record a guided demonstration as participation only.
+Record which decisions the TA supplied so they cannot be mistaken for independent work.
+The pilot sets no separate debugger proficiency minimum.
+Students choose their tools for independent investigations.
 
 ## Referencing competencies
 
