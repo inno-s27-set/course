@@ -50,9 +50,21 @@ Have students explain when to redeploy a corrected revision and why deleting dat
 
 ## Example investigation
 
-A submission survives a container restart but disappears after the database container is replaced.
-The lab uses synthetic data.
-Students inspect the configured storage path and mount destination, then predict the effect of the supplied patch that aligns them.
-After applying the patch, write a fresh submission and replace the container again.
-Check that the new submission survives.
-Correcting the mount cannot by itself recover data already lost with the old container.
+A synthetic submission survives a database container restart but disappears after replacement.
+Why did the restart give us false confidence?
+
+1. [Inspect the running container](../operations/op/OP-015.md).
+   The database writes to `/data`, but the only mount is `records:/backup`.
+   The [named volume](../concepts/concept/CONCEPT-002.md) covers `/backup`, so the submission goes to the [container writable layer](../concepts/concept/CONCEPT-001.md).
+2. Predict the result of each test before running it.
+   [Restarting preserves the layer](../principles/prin/PRIN-001.md), so the submission remains.
+   Replacing the container gives it a fresh layer.
+   Compare container IDs and look up the submission after each test.
+3. Apply the supplied patch that mounts `records:/data`.
+   Write a fresh submission and replace the container again.
+   Verify that the replacement [reuses the same storage](../principles/prin/PRIN-002.md) and can read the new submission.
+   Correcting the mount cannot recover the discarded layer.
+
+For a changed case, use a [bind mount](../concepts/concept/CONCEPT-003.md) at `/data`.
+If the replacement points to a different, empty host directory, does a missing submission prove deletion?
+Ask students to identify the original directory and explain what they would check there.

@@ -19,6 +19,11 @@ See [what a check can establish](model.md#how-teaching-and-assessment-connect).
 An ability to choose what to do in a changed case, carry it out and explain the decision independently under the stated conditions.
 See [what students practise](model.md#what-students-practise).
 
+## Concept
+
+Something students need to recognize or distinguish, such as a named volume.
+See the [concept records](concepts/README.md).
+
 ## Criterion
 
 A standard for judging an observation or result, such as counting only the latest vote from each voter.
@@ -47,6 +52,11 @@ See [how teaching and assessment connect](model.md#how-teaching-and-assessment-c
 
 A reusable action with a result the student can show, such as running a query and displaying the rows it returns.
 See [what students practise](model.md#what-students-practise).
+
+## Principle
+
+A relationship students use to explain or predict what happens under stated conditions.
+See the [principle records](principles/README.md).
 
 ## Problem
 

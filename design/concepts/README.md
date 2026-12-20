@@ -1,0 +1,22 @@
+# Concepts
+
+A concept names something students need to recognize or distinguish.
+The [Containers example](../topics/containers.md#example-investigation) starts with storage.
+
+- [CONCEPT-001 · Container writable layer](concept/CONCEPT-001.md)
+- [CONCEPT-002 · Named volume](concept/CONCEPT-002.md)
+- [CONCEPT-003 · Bind mount](concept/CONCEPT-003.md)
+
+## When to add a concept
+
+Ask what students would confuse and how that would change their answer or action.
+Add a record if the distinction matters to a course outcome and students can use it again in a changed case.
+Keep incidental vocabulary in the [topic guide](../topics/README.md).
+For a prediction about how things behave, write a [principle](../principles/README.md).
+
+## What to record
+
+Create one file per idea in `concept/CONCEPT-NNN.md` and link it here.
+Give the term a short definition, contrast it with a plausible misconception and show how to recognize it in an example.
+Link prerequisite concepts when needed and point to a topic where students use the distinction.
+Reuse the same record across topics.

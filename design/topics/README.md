@@ -17,6 +17,19 @@ The [topic review](../curriculum/topic-outcomes.md#boundaries-by-topic) also cov
 - [Security](security.md)
 - [Testing](testing.md) · [Run a supplied test](../operations/op/OP-008.md) · [Run a supplied static check](../operations/op/OP-016.md)
 
+## What belongs in a topic guide
+
 Keep one guide per subject.
-Link reusable [operations](../operations/README.md) where students practise them.
+Add a guide when a subject needs its own teaching scope and worked examples.
+Keep a new example of an existing subject in its guide.
+
+Explain the problem students face, what they should learn and what falls outside the course.
+Work through a case that connects the distinctions students make, the prediction they draw and the evidence they check.
+Change one condition to test whether students can use the reasoning again.
+
+The [Containers example](containers.md#example-investigation) walks through the storage failure, the repair and a follow-up question.
+Link [concepts](../concepts/README.md) where students distinguish things, [principles](../principles/README.md) where they explain a result and [operations](../operations/README.md) where they act.
+Keep reusable definitions and rules in those records.
+Give enough context to follow the case without opening every link.
+
 Use the [competency inclusion rules](../competencies/README.md#when-to-add-a-competency) when a topic introduces a distinct decision students should make independently.

@@ -16,6 +16,9 @@ It does not imply that every link is stored or checked automatically.
 
 ```mermaid
 flowchart TD
+    Topic -->|introduces| Concept
+    Topic -->|applies| Principle
+    Principle -->|relates| Concept
     Topic -->|covers| Operation
     Tool -->|enables| Operation
     Operation -->|supports| Competency
@@ -30,6 +33,11 @@ flowchart TD
 ```
 
 ## What students practise
+
+In the [Containers example](topics/containers.md#example-investigation), students distinguish a named volume from a container’s writable layer.
+These are [concepts](glossary.md#concept).
+Students apply a [principle](glossary.md#principle) about the lifetime of each kind of storage to predict which files survive replacement.
+They inspect the running container to check the assumptions behind their prediction.
 
 A [topic](glossary.md#topic) gives an [operation](glossary.md#operation) its context.
 A [tool](glossary.md#tool) gives the student a way to perform it.
