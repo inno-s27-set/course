@@ -1,8 +1,8 @@
-# SET course constraints and their consequences
+# SET course constraints
 
-Use this register when changing the curriculum or assessment.
-It separates the course budget and instructor decisions from estimates that still need a pilot.
-The [teaching plan](curriculum/weeks.md) and [assessment model](assessment/assessment.md) retain the earlier project baseline for comparison.
+**Given** constraints come from confirmed conditions, resource limits or course requirements.
+**Derived** constraints follow from those limits, [assumptions](assumptions.md) or the current plan.
+When a premise changes, review the linked [course decisions](decisions/README.md).
 
 ## Index
 
@@ -34,140 +34,108 @@ Keep the ID when moving or renaming a record and never reuse a retired ID.
 - [CON-011](#con-011) — Staging VM resources
 - [CON-012](#con-012) — Deployment access
 - [CON-013](#con-013) — Evidence of individual authorship
-- [CON-014](#con-014) — Grading weights and official gradebook
-- [CON-015](#con-015) — Personal forks for practice labs
-- [CON-016](#con-016) — Sharing and undisclosed agent use on personal laptops
+- [CON-014](#con-014) — Official gradebook
+- [CON-015](#con-015) — Personal forks for practice labs (retired)
+- [CON-016](#con-016) — Limits of supervision on personal laptops
 
 ## Records
 
 ### CON-001
 
-First-year students will work on a customer product in a summer Software Project (SWP) team.
-Their eventual roles differ.
+**Given** — First-year students will work in different roles on customer products in summer Software Project (SWP) teams.
 
-**Design consequence** — Use the [shared competency targets](decisions/CDR-003.md) across roles.
-Use [past SWP work](curriculum/swp-evidence.md) as examples without assuming next summer's assignments.
+See [shared competency targets](decisions/CDR-003.md).
 
 ### CON-002
 
-Students studied Java and data structures.
-Independent practice varies.
-Assume little experience with Python, shells, Git, SQL, networking, web applications and automated tests.
+**Given** — Students studied Java and data structures.
 
-**Design consequence** — Teach the required Python and tool operations explicitly.
-Start with a small program, then combine skills in a familiar application.
-Provide syntax references, tests and patches so implementation speed does not dominate diagnosis.
+**Derived** — Given [expected entry skills](assumptions.md#asm-001), students must be able to learn the required tools within the [course workload](#con-006).
 
-See the [entry assumptions](design-handoff.md#starting-point-for-first-year-students) and [competencies under review](curriculum/competencies.html).
+See [what to teach first](decisions/CDR-003.md#what-to-teach-first).
 
 ### CON-003
 
-SET should be feasible without coding agents.
-Students need to judge changes they may delegate later.
+**Given** — Students must be able to complete SET without coding agents and judge changes they may later delegate.
 
-**Design consequence** — Practice predicting outcomes and checking claims against counterexamples.
-Require independent work in the final.
-Review the earlier permission for agent use in ordinary labs separately.
+See [independent work](decisions/CDR-003.md) and [exam rules](assessment/exam.md#lab-10).
 
 ### CON-004
 
-Students must be able to understand the system they investigate.
+**Derived** — To demonstrate [independent diagnosis](decisions/CDR-003.md) within the [practice budget](#con-007), students must understand the system well enough to recognize unexpected behavior.
 
-**Design consequence** — Pilot [a small polling application](decisions/CDR-002.md) and measure whether students can trace an action end to end.
-Keep the full Debugging Gym product separate from the minimum teaching scope.
+See the [polling application pilot](decisions/CDR-002.md#teaching-project-to-pilot).
 
 ### CON-005
 
-Another instructor should be able to run the course consistently.
+**Given** — Different instructors must be able to teach the course and assess the same evidence consistently.
 
-**Design consequence** — Document expected behavior, starting states, resets, permitted help, observable evidence and grading examples.
-Teach each required operation before assessing it.
+See [lab preparation](decisions/CDR-003.md#what-to-teach-first).
 
 ### CON-006
 
-Three credits provide 108 academic hours of 45 minutes, or 81 clock hours.
+**Given** — Three credits provide 108 academic hours of 45 minutes, or 81 clock hours.
 Ten 90-minute lectures and eleven 180-minute labs use 48 hours, including quizzes and defenses.
-
-**Design consequence** — That leaves 33 hours for all independent work.
-The earlier [workload budget](curriculum/overview.md#delivery-constraints) set aside five hours for recording a project.
-The in-class exam releases those hours and has no take-home submission.
+That leaves 33 hours for all independent work.
 
 ### CON-007
 
-Lab 0 shares the week 1 setup allowance.
-Reserve most of lab 1 for setup and recovery.
-Labs 2–9 currently allow 100 minutes each for investigation, repair and verification, or 800 minutes total.
-
-**Design consequence** — Adding a new tool consumes practice time elsewhere.
+**Derived** — Under the [current lab allocation](decisions/CDR-004.md#lab-time), labs 2–9 provide 100 minutes each for investigation, repair and verification.
+Teaching another tool within those 800 minutes reduces practice time.
 
 ### CON-008
 
-The working timetable has nine graded labs and nine 15-minute paper quizzes at the start of labs 2–10.
-
-**Design consequence** — The last quiz leaves 165 minutes in lab 10, including instructions, startup and submission.
-Lab 11 is reserved for defenses, subject to timetable confirmation.
+**Derived** — Given the [session length](#con-006) and [quiz schedule](decisions/CDR-004.md#lab-time), lab 10 has 165 minutes left for instructions, startup, investigation and submission.
+The lab 11 defense session still needs timetable confirmation.
 
 ### CON-009
 
-Plan for ten groups of 25, likely spread over four or five time slots.
-One TA supervises each group and may teach two groups separately.
-Students finish at different times.
+**Given** — SET has ten groups of 25 students with one TA per group.
+The [distribution across time slots](assumptions.md#asm-003) remains provisional.
 
-**Design consequence** — The [defense capacity calculation](assessment/exam.md#defense-capacity) must work even if nobody volunteers early.
-Check the impact of outstanding [practical checks](assessment/assessment.md#missed-practical-checks) on supervision.
+**Derived** — With [one defense session](#con-008) and no guaranteed early volunteers, each TA must be able to assess all 25 students in 180 minutes or receive extra capacity.
+See the [defense calculation](assessment/exam.md#defense-capacity).
 
 ### CON-010
 
-Students use personal laptops.
+**Given** — Students use personal laptops.
 University-controlled exam machines are unavailable.
 Many students start on Windows, while the existing lab plan targets Linux or macOS.
 
-**Design consequence** — Test the setup path on actual student machines before making it a prerequisite.
+See [environment checks](decisions/CDR-001.md#environment-checks).
 
 ### CON-011
 
-The [lab environment](delivery/lab-lifecycle.md#environment-responsibilities) provides one NixOS staging VM per student with two CPUs and 4 GB RAM.
+**Given** — The [lab environment](delivery/lab-lifecycle.md#environment-responsibilities) provides one NixOS staging VM per student with two CPUs and 4 GB RAM.
 
-**Design consequence** — Test the application and checker together within that budget.
+See [environment checks](decisions/CDR-001.md#environment-checks).
 
 ### CON-012
 
-SET has no production environment.
+**Given** — SET has no production environment.
 GitHub-hosted runners cannot reliably reach staging VMs inside the university network.
 
-**Design consequence** — Keep builds and tests independent of VM access.
-Students [deploy from source over SSH](decisions/CDR-001.md) and verify which revision reached staging.
+See [deployment from source](decisions/CDR-001.md).
 
 ### CON-013
 
-Private repository access cannot establish authorship under [personal laptop conditions](#con-016).
+**Derived** — Under the [limits of supervision](#con-016), private repository access and passing checks alone cannot establish individual authorship.
+Assessment needs evidence of what the student can explain and verify independently.
 
-**Design consequence** — Use supervision and a live individual demonstration.
-A passing automated check establishes observed behavior, while a live check shows whether the student can explain the cause and evaluate a proposed repair.
+See the [live defense decision](decisions/CDR-002.md#assessment-consequence).
 
 ### CON-014
 
-The [grading model](assessment/assessment.md#agreed-grading-model) budgets 30% for labs, 40% for quizzes and 30% for the final.
-Moodle is the official gradebook.
+**Given** — Moodle is the [official gradebook](assessment/assessment.md#assessment-systems).
 
-**Design consequence** — The new exam still needs its own rubric, submission recovery procedure and reassessment plan.
-Confirm institutional grading, appeals, recording and retention rules before publishing requirements.
+See the [grading baseline](decisions/CDR-004.md#grading).
 
 ### CON-015
 
-Students fork [practice lab repositories](delivery/lab-lifecycle.md#repository-isolation) into their personal GitHub accounts.
-
-**Design consequence** — The staging VM can [clone a public fork over HTTPS](topics/integration.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
-Keep unreleased incidents and solutions out of public forks.
-The [individual exam](assessment/exam.md#lab-10) uses an assigned repository.
+**Retired** — Personal practice forks are a [deployment choice](decisions/CDR-001.md#practice-forks).
+This ID remains available for earlier references.
 
 ### CON-016
 
-Assume students can share anything they can access on their [personal laptops](#con-010), including tasks, patches, observations, reports and complete solutions.
-They can also use coding agents without staff noticing.
-Both are possible throughout laptop work, even during supervised sessions.
-
-**Design consequence** — State the rules for permitted help separately.
-Design assessments to work even if students already have a complete answer.
-For [individual assessment](#con-013), change an input or observation live and ask the student to predict the result, justify it and demonstrate a check.
-A submission timestamp establishes when work arrived, not what help the student used.
+**Derived** — Given [personal laptops](#con-010) and [possible undisclosed help](assumptions.md#asm-002), supervision and a submission timestamp cannot establish what help a student used.
+This limits [what a submission can prove](#con-013).

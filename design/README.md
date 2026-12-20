@@ -1,6 +1,6 @@
 # SET course design
 
-Start with the [course constraints](constraints.md), the [target competencies](decisions/CDR-003.md), the [teaching project decision](decisions/CDR-002.md) and the [individual exam design](assessment/exam.md).
+Start with the [assumptions to verify](assumptions.md), the [course constraints](constraints.md), the [target competencies](decisions/CDR-003.md), the [teaching project decision](decisions/CDR-002.md) and the [individual exam design](assessment/exam.md).
 The detailed schedule, generated reviews and grading model still describe the earlier Debugging Gym proposal.
 
 ## What belongs in the course repository
