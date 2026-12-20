@@ -8,12 +8,13 @@
 ## Worked example
 
 In the proposed [release comparison](../exercises/ex/EX-004.md), the intended commit is `b2` (IDs abbreviated).
-A green run for `b2` shows that the changed-vote test actually ran and passed.
+The run for `b2` is green. Its test report names the changed-vote case and shows that it passed.
 The VM checkout also reads `b2`. If the release succeeded, what should the application report?
 
 Probe the running service on VM loopback before testing the external route.
-Suppose its embedded build revision is `a1`. The service still serves an older build even though the source has moved on.
-Deploy the clean `b2` checkout, repeat the identity probe and then check the poll response.
+Expect `b2`. Suppose the probe returns `a1`, the previous release. The checkout advanced while the service continued to serve the old build.
+Deploy the clean `b2` checkout and confirm that the probe now returns `b2`.
+To check behavior separately, change the same voter’s choice on the same poll and verify that the new choice replaces the old one.
 Matching revisions establish which source was built. They leave differences in configuration and data open.
 
 What if the probe returns no revision? Record identity as unresolved and obtain a build identifier before blaming the tested change.
