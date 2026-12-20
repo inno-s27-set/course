@@ -8,6 +8,7 @@ The [Containers example](../topics/containers.md#worked-example) starts with sto
 - [CONCEPT-003 · Bind mount](concept/CONCEPT-003.md)
 - [CONCEPT-004 · Loopback address](concept/CONCEPT-004.md)
 - [CONCEPT-005 · Published port](concept/CONCEPT-005.md)
+- [CONCEPT-006 · Authorization](concept/CONCEPT-006.md)
 
 ## When to add a concept
 

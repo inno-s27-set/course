@@ -10,6 +10,7 @@ These exercises await a runnable build and a rehearsal on the student setup.
 - [EX-005 · Locate a wrong choice in the voting rule](ex/EX-005.md)
 - [EX-006 · Explain both counts from stored choices](ex/EX-006.md)
 - [EX-007 · Compare the vote exchange with the results page](ex/EX-007.md)
+- [EX-008 · Verify who can close a poll](ex/EX-008.md)
 
 ## Adding records
 
