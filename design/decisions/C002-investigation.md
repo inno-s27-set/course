@@ -12,7 +12,7 @@ A student who plants their own defect also starts with knowledge of the cause.
 
 ## Teaching project to pilot
 
-Use a small lecture polling application as the leading candidate.
+To test whether [students can understand the system](../constraints.md#con-004), pilot a small lecture polling application.
 A teacher opens and closes a question.
 Students vote and may change their choice while voting is open.
 Only the latest choice counts.
@@ -30,6 +30,7 @@ Replacing every lab and its assessment evidence is a separate curriculum revisio
 ## Assessment consequence
 
 Use an [unseen staff-prepared incident](../assessment/exam.md) for the individual final.
+Students submit their diagnosis before seeing candidate repairs and defend their reasoning live to [demonstrate individual work](../constraints.md#con-013).
 Keep designing a defect as a possible practice activity.
 It exercises causal reasoning, but a rehearsed repair gives little evidence of how a student chooses an inspection when the cause is unknown.
 A familiar application with a small documented change tests whether students can update their understanding without learning a new stack during the exam.

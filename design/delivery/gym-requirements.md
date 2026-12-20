@@ -40,7 +40,7 @@ The [optional history exercise](../curriculum/weeks.md#optional-history-join) do
 
 ## Agreed engineering constraints
 
-- Use a FastAPI modular monolith, [cookie sessions](../decisions/P001-sessions.md), PostgreSQL and Docker Compose.
+- Use a FastAPI modular monolith, [cookie sessions](../../debugging-gym/docs/architecture/adr/ADR-006.md), PostgreSQL and Docker Compose.
   Keep the [request path](../topics/architecture.md) understandable in the code and diagrams.
   Document the API and expose the relevant request ID in responses and structured logs.
   Supply OpenObserve instrumentation and configuration.

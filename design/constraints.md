@@ -35,6 +35,7 @@ Keep the ID when moving or renaming a record and never reuse a retired ID.
 - [CON-012](#con-012) — Deployment access
 - [CON-013](#con-013) — Evidence of individual authorship
 - [CON-014](#con-014) — Grading weights and official gradebook
+- [CON-015](#con-015) — Personal forks for practice labs
 
 ## Records
 
@@ -131,9 +132,10 @@ The [lab environment](delivery/lab-lifecycle.md#environment-responsibilities) pr
 ### CON-012
 
 SET has no production environment.
-University network access limits deployment from hosted CI.
+GitHub-hosted runners cannot reliably reach staging VMs inside the university network.
 
-**Design consequence** — Use [deployment from source](decisions/C001-staging.md) for staging.
+**Design consequence** — Keep builds and tests independent of VM access.
+Students [deploy from source over SSH](decisions/C001-staging.md) and verify which revision reached staging.
 
 ### CON-013
 
@@ -149,3 +151,11 @@ Moodle is the official gradebook.
 
 **Design consequence** — The new exam still needs its own rubric, submission recovery procedure and reassessment plan.
 Confirm institutional grading, appeals, recording and retention rules before publishing requirements.
+
+### CON-015
+
+Students fork [practice lab repositories](delivery/lab-lifecycle.md#repository-isolation) into their personal GitHub accounts.
+
+**Design consequence** — The staging VM can [clone a public fork over HTTPS](topics/integration.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
+Keep unreleased incidents and solutions out of public forks.
+The [individual exam](assessment/exam.md#lab-10) uses an assigned repository.
