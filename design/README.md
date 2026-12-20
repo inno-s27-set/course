@@ -1,6 +1,6 @@
 # SET course design
 
-Start with the [course constraints](constraints.md), the [teaching project decision](decisions/C002-investigation.md) and the [individual exam design](assessment/exam.md).
+Start with the [course constraints](constraints.md), the [target competencies](decisions/C003-competencies.md), the [teaching project decision](decisions/C002-investigation.md) and the [individual exam design](assessment/exam.md).
 The detailed schedule, generated reviews and grading model still describe the earlier Debugging Gym proposal.
 
 ## What belongs in the course repository
@@ -18,7 +18,7 @@ Use the [scope review](curriculum/scope.md) to see what students investigate in 
 Use the [teaching plan](curriculum/weeks.md) to prepare a session.
 Open the [competency catalogue](curriculum/competencies.html) locally in a browser to compare intended skills with the evidence collected.
 
-Continue the [competency design interview](design-handoff.md) to prioritize skills and decide what students should do independently.
+Use the [competency interview](design-handoff.md) to review open questions about independent coding in labs.
 The [earlier interview handoff](handoff.md) covers assessment rules and the week 7 pilot.
 
 ## Find materials by purpose

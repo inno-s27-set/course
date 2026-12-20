@@ -44,7 +44,7 @@ Keep the ID when moving or renaming a record and never reuse a retired ID.
 First-year students will work on a customer product in a summer Software Project (SWP) team.
 Their eventual roles differ.
 
-**Design consequence** — Everyone should be able to trace a change, diagnose an unfamiliar failure and explain evidence for a repair.
+**Design consequence** — Use the [shared competency targets](decisions/C003-competencies.md) across roles.
 Use [past SWP work](curriculum/swp-evidence.md) as examples without assuming next summer's assignments.
 
 ### CON-002

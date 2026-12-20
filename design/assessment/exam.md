@@ -3,7 +3,7 @@
 This is the current design direction for labs 10 and 11.
 It replaces the [recorded project proposal](final.md) in planning.
 The scoring rubric, exact duration and submission mechanics still need a pilot.
-See the [decision rationale](../decisions/C002-investigation.md) and [course constraints](../constraints.md).
+See the [target competencies](../decisions/C003-competencies.md), [decision rationale](../decisions/C002-investigation.md) and [course constraints](../constraints.md).
 
 ## Lab 10
 
