@@ -64,6 +64,12 @@ Status describes adoption of the learning target.
 | [CMP-012](cmp/CMP-012.md) | Inspect stored state for a specific case        | proposed | Not required · Selecting and interpreting a stored row              |
 | [CMP-013](cmp/CMP-013.md) | Localize a service reachability failure         | proposed | Not required · Comparing probes from two locations                  |
 | [CMP-014](cmp/CMP-014.md) | Verify an access rule                           | proposed | Not required · Checking denial and legitimate access                |
+| [CMP-015](cmp/CMP-015.md) | Locate code by responsibility                   | proposed | Not required · Finding the implementation from a route              |
+| [CMP-016](cmp/CMP-016.md) | Interpret a CI run                              | proposed | Not required · Distinguishing failed and skipped checks             |
+| [CMP-017](cmp/CMP-017.md) | Recover one service without losing state        | proposed | Not required · Restoring service while preserving data              |
+| [CMP-018](cmp/CMP-018.md) | Prevent credential disclosure                   | proposed | Not required · Recognizing exposure before sharing                  |
+| [CMP-019](cmp/CMP-019.md) | Reconcile a metric with its source records      | proposed | Not required · Checking what a dashboard counts                     |
+| [CMP-020](cmp/CMP-020.md) | Determine which requirement applies             | proposed | Not required · Resolving the rule for a given case                  |
 
 ## How the targets fit together
 
@@ -75,9 +81,9 @@ The same exercise can reveal different needs for practice.
 - Checking the deployed build (CMP-009) and checking an access rule (CMP-014) require different evidence even when both support a compliance verdict (CMP-005).
 - Choosing a repair (CMP-004), isolating its edits for review (CMP-010) and handing over reproducible evidence (CMP-011) can each succeed or fail independently.
 
-We recommend adopting CMP-007 through CMP-014 as explicit learning targets.
+We recommend adopting CMP-007 through CMP-020 as explicit learning targets.
 Instructors still need to review the proposed scope and decide where to collect individual evidence.
-The practice examples use the existing exercises in the topic review.
+The [topic review](../curriculum/topic-outcomes.md#what-the-topic-review-changes) explains which practice the six newest proposals would replace and why each needs separate feedback.
 They add no mandatory visits or passing requirements.
 
 **Recommend adopting CMP-005 and CMP-006 as separate targets.**
