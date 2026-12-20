@@ -88,8 +88,8 @@ A passing automated check only establishes the behavior it tests.
 | 7 | How do stored records become a displayed count? Explain schema, query and aggregation using a tiny dataset. Show [how the counting requirement changed](../topics/quality.md#instructor-example--a-requirement-changes). | [Database](../topics/database.md) — Trace the incorrect student count from screen to API, OpenObserve and stored rows. Run the integration test. Use the [patch review](../topics/quality.md#proposed-patch-review-exercise) to distinguish evidence from an overstated claim. | Analyze — Predict the result for another exercise, query it and identify what the first test left unverified. |
 | 8 | What justifies a quality claim? Contrast static and dynamic evidence, coverage and requirements. | [Quality](../topics/testing.md) — CI passes despite a failed user journey. Inspect the workflow and test report, compare the browser test failure with staging logs and check a corrected workflow. | Evaluate — Choose the strongest justified claim for an unfamiliar green run and identify a missing case. |
 | 9 | How can we investigate a running system without pausing it? Compare logs, aggregate measurements and traces. | [Observability](../topics/observability.md) — A submission remains in Checking. Match request IDs in OpenObserve and inspect dashboard filters. Interpret the supplied load test against its requirement. | Evaluate — Distinguish failed requests from duplicate log entries and judge whether the load report supports the stated claim. |
-| 10 | Which engineering decisions would still make sense under changed constraints? Revisit one incident from the user's report to release evidence. | [Project workshop](../assessment/final.md#project-workshop-and-defense-schedule) — Take the final quiz, begin implementation and consult the TA during work. Feedback is advisory. Students who miss the consultation [complete it in writing](../assessment/final.md#if-you-miss-the-workshop-consultation). | Create — Design a reproducible defect and submit the recorded investigation 48 hours before session 11. |
-| 11 | No lecture. | [Individual defense](../assessment/final.md) — The TA reviews the recording in advance and changes one observation. | Analyze — Reconsider the diagnosis and select a check that distinguishes competing explanations. |
+| 10 | Which engineering decisions would still make sense under changed constraints? Revisit one incident from the user's report to release evidence. | [Supervised investigation](../assessment/exam.md#lab-10) — Take the final quiz, diagnose the supplied incident and compare candidate patches. | Evaluate — Justify the choice and submit the report and verified repair before leaving. |
+| 11 | No lecture. | [Individual defense](../assessment/exam.md#individual-defense) — Reproduce decisive evidence and demonstrate debugger use. | Analyze — Predict how two repairs respond to a changed case and choose a discriminating check. |
 
 ## Investigation structure
 
@@ -101,7 +101,7 @@ Keep extra cases optional and outside the graded checks.
 See the [weekly allocations](scope.md#student-and-staff-time).
 Mix independent cases with short chains where a repair reveals the next symptom.
 The weekly table names the central problem.
-Use separate schedules for setup, the workshop and defenses.
+Use separate schedules for setup, the supervised investigation and defenses.
 For each case, document the starting condition, symptom, evidence to collect, supplied repair, verification and any dependency on an earlier case.
 
 A typical prepared student should finish all required lab work during the 180-minute session, including verification, automated submission where applicable and partner approval.
@@ -295,11 +295,10 @@ The required counting investigations provide no evidence of join repair.
   Prioritize [missed checks](../assessment/assessment.md#missed-practical-checks) at the next opportunity.
   At two minutes per check, six or seven students per session take 12–14 TA minutes before transitions and follow-up.
   Use the [week 7 TA workload simulation](../pilots/week7/week7-workload.md) to plan measurements of help requests, practical checks and clustered early departures.
-- Session 10 — 15 minutes for the last quiz, 15 for planning, 130 for implementation and TA feedback, then 20 for rehearsal.
-  During the TA visit, use the running final project for any [outstanding practical checks](../assessment/assessment.md#missed-practical-checks).
-- Session 11 — 25 six-minute individual defense slots including transitions and 30 minutes for overruns.
-  Subject to university approval, [record the TA’s screen and audio](../assessment/final.md#evidence-from-the-live-defense) continuously for the group session.
-  For the [three-minute recording pilot](../assessment/final.md#recording-and-defense-pilot), budget 125 minutes per group for advance review, or 250 minutes for two groups.
+- Session 10 — Allow 15 minutes for the last quiz and 165 for investigation, verification and submission.
+  Test whether staff can supervise while handling early defenses and [outstanding practical checks](../assessment/assessment.md#missed-practical-checks).
+- Session 11 — Pilot 25 six-minute slots including transitions and 30 minutes for overruns.
+  [Check capacity](../assessment/exam.md#defense-capacity) without assuming any students pass early.
 
 ## Dependencies to pilot
 
@@ -310,8 +309,8 @@ The required counting investigations provide no evidence of join repair.
 - Revisit CI in stages.
   Read a run and compare the deployed revision in week 2, trace the manual deployment in week 4 and analyze a misleading result in week 8.
   Run formatting, lint and type checks in the guided workflow before interpreting their limits in week 8.
-- Introduce the final brief in week 4, practice designing a small cross-boundary defect in week 6 and allow five independent hours across the project.
-  Publish the [dedicated final project repository](../assessment/final.md#starting-repository) with a shared tagged revision by week 6.
+- Introduce the exam format in week 4 and practice tracing a fault across a boundary in week 6.
+  Test that students can compare [candidate patches](../course-decisions/cdr/CDR-006.md) from the same starting state.
   Require only techniques already practiced by the submission deadline.
 - For each lab decide whether evidence comes from the local instance, GitHub or staging.
   A VM-only checker cannot observe the local debugger, laptop setup or peer conversation.

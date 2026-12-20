@@ -126,10 +126,10 @@ def populate(db, weeks, pilot, data, targets):
             raise ValueError(f"Unknown competency for {key}")
     for c in data["final"]:
         if c["target"] not in ("workshop", "defense"):
-            raise ValueError("Final criteria must reference the workshop or defense")
+            raise ValueError("Final criteria must reference the investigation or defense")
         number = list(weeks).index(c["target"]) + 1
         add(c["id"], "Check", c["title"], c["criterion"],
-            status="Agreed", evidence=c["evidence"])
+            status="Proposed", evidence="Rubric")
         connect(c["target"], "check", [c["id"]])
     db.executemany("INSERT INTO link VALUES(?,?,?)", links)
 

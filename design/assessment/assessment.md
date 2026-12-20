@@ -1,19 +1,19 @@
 # Assessment and passing criteria
 
-> The final project rules below describe the earlier assessment model.
-> See the [individual investigation and live defense](exam.md) for the current direction.
+> Use the [individual investigation and live defense](exam.md) and [TA grading guide](grading.md) for the pilot.
 
 ## Grading baseline for the individual exam
 
-Use the [earlier weights](#agreed-grading-model) of 30% labs, 40% quizzes and 30% final as a reference while developing the [exam rubric](exam.md#defense-capacity).
+Use the [earlier weights](#working-grading-model) of 30% labs, 40% quizzes and 30% exam as a reference during the pilot.
 The weights remain provisional for the new exam.
 [Moodle](../constraints.md#con-014) holds the official grades.
 Resolve submission recovery and reassessment procedures and confirm institutional grading, appeals, recording and retention rules before publishing requirements.
 
-## Agreed grading model
+## Working grading model
 
-Compute each component as a percentage, then calculate the course score as 0.30 × labs + 0.40 × quizzes + 0.30 × final project and defense.
-Passing requires the overall course pass mark, the lab and quiz minimums and all three [final requirements](final.md#passing-the-final).
+For planning, compute each component as a percentage and calculate 0.30 × labs + 0.40 × quizzes + 0.30 × individual exam.
+Check the [component and overall requirements](#passing-criteria) separately.
+The exam minimums remain open.
 Passing labs requires participation in both [individual practical checks](#formative-practical-checks).
 Performance during the checks is ungraded.
 Confirm whether the university records SET as pass/fail or awards a grade.
@@ -23,9 +23,9 @@ Verify the overall pass mark and university reassessment rules before publicatio
 
 The custom web interface handles automated lab checks, attempt history, diagnostics, paper quiz entry, scoring and feedback.
 Course staff export lab scores, quiz scores and both practical check statuses to Moodle so the gradebook remains usable after the assessment service closes.
-Moodle holds the official gradebook, final project submissions, overall course grades, announcements and deadlines.
-TAs release [confirmed final assessment results](final.md#releasing-results) in Moodle after each group’s defense session.
-GitHub hosts course materials, the wiki, lab repositories and final project documentation.
+Moodle holds the official gradebook, overall course grades, announcements and deadlines.
+GitHub hosts course materials, the wiki and lab repositories.
+Pilot [exam submission and retrieval](exam.md#proposed-report-in-the-assigned-repository) before confirming the workflow and results schedule.
 
 Include a [group roster for formative checks](#spot-check-roster) in the lab section of the web interface.
 Leave the overall course dashboard to Moodle.
@@ -59,8 +59,8 @@ For [reassessment below the quiz minimum](#reassessment-below-the-quiz-minimum),
 Use the higher of the original best-eight total and the scaled cumulative test score, both out of 40.
 If an extra quiz follows a passing cumulative test, apply the one-point rule to the quiz contribution once and keep both raw scores unchanged.
 Use component totals for reconciliation and avoid counting them again as graded items.
-For example, 24 lab points, 32 quiz points and 8/10 on the final give 24 + 32 + 24 = 80/100.
-Apply the [passing criteria](#passing-criteria) separately, including the investigation and defense minimums.
+For example, 24 lab points, 32 quiz points and 80% on the exam give 24 + 32 + 24 = 80/100 under the working weights.
+Apply the [passing criteria](#passing-criteria) separately.
 
 ### Evidence to retain after shutdown
 
@@ -84,10 +84,9 @@ Use readable files such as CSV and JSON with a guide to the fields and scoring r
 - **Practical checks** — Preserve each student’s completion status for each period so staff can reconstruct the lab pass decision.
 - **Quizzes** — Preserve the marked papers or approved scans, variant questions and keys, entered responses, absence records and any corrections.
   Record which scores were dropped before and after any reassessment.
-- **Final** — Keep the student’s prerecorded demonstration, a copy of the referenced project materials, the five rubric scores, defense notes and the pass decision.
-  For a failing final, retain the [brief written explanation](final.md#ta-judgment-and-feedback) with the decision.
-- **Live defenses** — Subject to university approval, keep one [private screen and audio recording per group](final.md#evidence-from-the-live-defense).
-  The instructor will clarify the appeal procedure and recording retention period.
+- **Exam pilot** — Preserve the submitted report, applied repair, revision and receipt time under approved retention rules.
+  Keep [defense observations](grading.md#mark-the-live-defense) separate from the submitted evidence.
+  Document the judgment and explain any shortfall in writing.
 - **Corrections** — Record the previous and revised marks, reason, date and responsible staff member.
 
 Before shutdown, reconcile both practical check statuses, every imported grade and each component total against the final export.
@@ -105,8 +104,7 @@ Confirm the archive owner, staff access and institutional retention period befor
   Report quality and oral explanations carry no separate points.
   A passing check establishes the result under the tested conditions.
 - **Quizzes (40%)** — Assess individual conceptual reasoning with changed inputs, observations or constraints.
-- **Final (30%)** — Use the [10-point rubric](final.md#final-grading-rubric) for design (2), investigation (3), explanation (2), repair (1) and defense (2).
-  Each whole point contributes three percentage points to the course grade.
+- **Exam (provisional 30%)** — Pilot [investigation, explanation, patch comparison and verification](grading.md#mark-the-submitted-work), then assess independent reasoning and debugger use live.
 
 For example, the week 7 lab can check that two students making three submissions count as two and that another exercise is unaffected.
 The week 8 quiz can show a different dataset and ask which counting error a passing test would miss.
@@ -259,13 +257,11 @@ Option 3 counts Ada once but includes Chen, who submitted only to Y.
 Under the Friday and Saturday timetable, both groups of students share the same deadline for each of labs 1–9.
 Submit the lab, including its report, by 23:59 on the Thursday following the lab.
 Lab 9 is due on the Thursday before session 10, subject to [outage extensions](#submission-outages).
-Session 10 opens with the last quiz and continues with the [project workshop](final.md#project-workshop-and-defense-schedule).
-Students who miss the workshop must complete a [written TA consultation](final.md#if-you-miss-the-workshop-consultation) before submitting the project.
-Session 11 is reserved for individual defenses.
-The TA assesses each student individually.
-Students who invited a partner to try the exercise mention the request in their [final submission](final.md#proposed-submission).
-Submit the recording and GitHub repository link in Moodle 48 hours before the group's defense session starts.
-Keep the technical documentation in GitHub.
+Session 10 opens with the last quiz, leaving 165 minutes for the [supervised investigation](exam.md#lab-10).
+Submit the report and applied repair before leaving, by the end of that session.
+The submitted work stays frozen for the [individual defense](exam.md#individual-defense).
+Students who pass an early voluntary defense in session 10 are excused from session 11.
+Schedule everyone else in session 11.
 No regular coursework is due after the final session.
 
 ## Passing criteria
@@ -274,11 +270,11 @@ No regular coursework is due after the final session.
 | --- | --- | --- |
 | Labs | 80% of the weighted lab component (24/30) and both [practical checks](#frequency) completed | Agreed. |
 | Quizzes | 50% across the best eight quizzes (20/40) | Agreed. |
-| Final project and defense | 5/10 overall, 2/3 for investigation and 1/2 for defense | Agreed. All three must be met. |
+| Individual exam | To be determined | [Pilot the criteria](grading.md#pilot-before-setting-policy) before setting minimums. |
 | Overall course score | 60/100 in addition to all component minimums | Provisional pending university confirmation. |
 
-At 80% for labs, 50% for quizzes and 5/10 for the final, the weighted score is 24 + 20 + 15 = 59%.
-Under the provisional rule, a student with these scores and both checks completed needs one more course point from any component.
+Under the working weights, 24 lab points, 20 quiz points and 15 weighted exam points total 59/100.
+That falls one point short of the proposed overall mark, regardless of component requirements.
 Check unrounded scores against the floors.
 Avoid separate pass hurdles for each quiz.
 Inspect quiz difficulty and the effect of guessing during the quiz pilot.
@@ -289,14 +285,12 @@ Subject to university rules, students who meet every component minimum but fall 
 This includes students who first meet all component minimums after reassessment.
 Recalculate the course total using the updated marks and allow time for the overall shortfall procedure in the same reassessment round.
 
-Students may choose labs, quizzes or the final project and defense.
+The proposal allows a choice of labs, quizzes or the individual exam, subject to confirmation of exam reassessment rules.
 Keep the current passing component score unless the reassessment earns a higher score and meets every minimum for that component.
-For example, a final reassessment worth 8/10 with zero defense points cannot replace a passing 5/10.
 Keep the other two component scores and apply the same weights and passing criteria.
-For example, a student with 24/30 for labs, 20/40 for quizzes and 15/30 for a passing final could reach 60/100 by raising the quiz score to 21/40.
+For example, raising the quiz contribution from 20 to 21 would bring the 59-point example above to 60.
 
-Students who miss a [final minimum](final.md#passing-the-final) must address it through [targeted final reassessment](final.md#targeted-reassessment).
-Students who choose to [improve a passing final](final.md#improving-a-passing-final) may repeat only the defense with a new scenario or revise the recording and defend again.
+Pilot [targeted reassessment](grading.md#pilot-before-setting-policy) before deciding which exam evidence can carry over or how students may improve a passing result.
 
 ### Lab resubmissions for an overall shortfall
 
@@ -354,7 +348,7 @@ Students below 24/30 who also missed a check must satisfy both requirements.
 
 Students use a course web interface to request official checks and view their results for labs 1–9.
 The same interface handles [requests for individual practical checks](#requesting-a-practical-check).
-The final project submission stays in Moodle.
+The [exam submission](exam.md#lab-10) is separate from lab checking.
 
 ### Proposed student workflow
 
@@ -569,7 +563,7 @@ Passing both isolated checks with a complete report earns 90/100 if the combined
 Supply a lab-specific `REPORT.md` template in each repository.
 Each student completes it in their own fork during the investigation.
 TAs occasionally sample entries for feedback, for example during a spot check.
-Keep the final project submission separate.
+Keep the [exam report](exam.md#proposed-report-in-the-assigned-repository) separate.
 
 The proposed checker examines the submitted revision.
 
@@ -686,7 +680,7 @@ The SET roster shows readiness for the current session.
 Keep attendance in the university system only.
 The SET site has no departure approval button and stores no permission record or approval timestamp.
 
-The workshop and individual defense follow their [own schedule](final.md#project-workshop-and-defense-schedule).
+The [supervised exam and individual defense](exam.md) follow their own schedule.
 
 ## Formative practical checks
 
@@ -863,16 +857,15 @@ For example, in week 7 the student can show how they verified the running servic
 Record each demonstration against its own period on the [TA roster](#spot-check-roster).
 If the student completes only one, keep that completion and leave the other check pending.
 
-During the [week 10 workshop](final.md#project-workshop-and-defense-schedule), add any outstanding demonstrations to the student's individual TA visit.
-Use the student's running final project locally or on staging.
-There is no need to reopen an earlier lab.
+Plan for outstanding demonstrations when [testing exam capacity](../course-decisions/cdr/CDR-004.md#lab-time).
+Check whether staff can offer a separate visit without interrupting supervised work or reducing exam time.
 Choose a [prompt for each missed period](#frequency) and record each completion separately.
 
 - Weeks 2–5 — “Show me how you verified which revision you have checked out.”
 - Weeks 6–9 — “Repeat a request and show me how you matched it to a log entry or database record.”
 
 A student who missed both checks demonstrates both skills.
-The project discussion alone does not complete a check.
+The exam defense alone does not complete a practical check.
 Offer remaining checks during formal reassessment, subject to university rules.
 
 ### Spot-check roster

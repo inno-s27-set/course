@@ -90,7 +90,7 @@ Use the [existing catalogue](curriculum/competencies.html) to check for gaps onc
   An unseen incident in a running system also requires students to select tools and gather evidence.
 - Which investigations need a shared application?
   Keep some symptoms ambiguous so students practise choosing where to look.
-- How should the [current final project](assessment/final.md) change, if at all?
+- How should the [then-current final project](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md) change, if at all?
   A student who introduces a defect already knows its cause.
   The proposed six-minute defense includes transitions.
 

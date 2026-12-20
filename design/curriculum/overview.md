@@ -90,7 +90,7 @@ See [environment responsibilities and VM cleanup](../delivery/lab-lifecycle.md#e
 Pilot the actual service mix and checker together on that VM size.
 
 Each of the first ten weeks includes a 90-minute lecture and a 180-minute lab.
-Session 10 includes the project workshop.
+Session 10 includes the last quiz and the supervised investigation.
 Session 11 reserves three hours per group for individual defenses, subject to timetable and staffing confirmation.
 Weeks 2–10 begin the lab with a quiz.
 [Lab 0](weeks.md#lab-0-and-the-first-meeting) gives students a head start on setup.
@@ -100,7 +100,7 @@ A tutorial after the lecture is optional in the design and has no time allocatio
 
 The approved three credits provide 108 academic hours, or 81 clock hours at 45 minutes each.
 The following allocation is a proposal to pilot.
-All quizzes and the proposed final defense fit inside the scheduled labs by design.
+Pilot submission within the 165 minutes after the quiz and [check defense capacity](../assessment/exam.md#defense-capacity).
 
 | Student activity | Allocation | Total clock hours |
 | --- | --- | ---: |
@@ -108,14 +108,13 @@ All quizzes and the proposed final defense fit inside the scheduled labs by desi
 | Labs including quizzes and defense | 11 × 180 min | 33 |
 | Lab 0, catch-up and extra practice | Up to 2 hours per week | 20 |
 | Review for quizzes | 9 × 30 min | 4.5 |
-| Design, test and record the final exercise | 5 hours | 5 |
-| Unallocated time | | 3.5 |
+| Unallocated time | | 8.5 |
 | Total | | 81 |
 
 Design each lab for a typical prepared student to finish in class.
 The two clock hours per week are an allowance for preparation, delays or additional practice.
 Use the reserve for overruns or tutorials.
-Use the workshop for implementation and pilot the remaining independent work with a first-year student.
+The supervised exam frees the five independent hours previously reserved for producing a demonstration.
 
 ## Roles of teaching materials
 
@@ -127,7 +126,7 @@ Use the workshop for implementation and pilot the remaining independent work wit
 ## Assessment design
 
 - Lab work allows AI assistance while students remain responsible for doing the work.
-  Define permitted examples for labs and the separate rules for the final.
+  The [individual exam](../assessment/exam.md#lab-10) prohibits coding agents, peer help and sharing work throughout the investigation and defense.
   Plan on students having no coding agent access.
   Every activity and assessment must work without one.
   Use a [supplied patch and claim](../topics/quality.md#proposed-patch-review-exercise) to practice verification.
@@ -137,7 +136,7 @@ Use the workshop for implementation and pilot the remaining independent work wit
   TAs sample reports and provide feedback without scoring the answers.
   Assess individual reasoning through quizzes and the final.
 - The [assessment interface](../assessment/assessment.md#assessment-systems) handles labs and quizzes and exports grades to Moodle.
-  Moodle holds the official gradebook and final project submissions.
+  Moodle holds the official gradebook.
 - Students request official lab checks and view results through the [submission web interface](../assessment/assessment.md#lab-submission-web-interface).
   Define each check as an observable behavior under stated conditions.
   A pass establishes that behavior on the VM, leaving the student's diagnostic reasoning to be checked separately.
@@ -153,9 +152,8 @@ Use the workshop for implementation and pilot the remaining independent work wit
   Practice each assessed lecture decision in its corresponding lab.
   Use changed inputs, logs or diagrams in quiz questions.
   Week 10 has no subsequent quiz, so reserve it for integration or check new outcomes separately.
-- For the final, each student introduces a defect into Debugging Gym itself, records a diagnostic demonstration and answers an individual defense question.
-  Students may invite a partner to try the exercise and must mention any such request in the submission.
-  See the [draft assessment brief](../assessment/final.md).
+- In the [individual exam](../assessment/exam.md), students diagnose a supplied incident, compare patches and submit their report and applied repair in class.
+  They reproduce decisive evidence, respond to a changed case and demonstrate debugger use live.
 
 ## Sandbox and sources of truth
 
@@ -277,7 +275,7 @@ See [observability](../topics/observability.md) for the proposed OpenObserve inv
 
 See [security cases](../topics/security.md) for the proposed deployment and untrusted execution examples.
 
-See [assessment and passing criteria](../assessment/assessment.md) for the agreed 30/40/30 weights, 80% lab minimum, two required practical checks, 50% quiz minimum and final requirements.
+See [assessment and passing criteria](../assessment/assessment.md) for the lab and quiz requirements, provisional weights and open exam minimums.
 The overall pass mark is provisionally 60%.
 Confirm whether SET is pass/fail or awards a grade.
 

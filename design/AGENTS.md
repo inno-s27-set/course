@@ -5,7 +5,7 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 
 ## Where to add material
 
-- Put teaching plans, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the final project brief in `assessment/`.
+- Put teaching plans, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and pilot data and workload studies in `pilots/weekN/`.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Keep shared renderers, templates and tests in `tools/`. See the [tools guide](tools/README.md) for evidence classifications, catalogue review and workload simulation.
@@ -26,7 +26,7 @@ Give each pilot outcome, activity and check a unique ID. Reference outcome IDs f
 Use `extra_competencies` for additional skills practised without adding prerequisites.
 Count each activity's minutes once and keep pilot totals aligned with the weekly schedule.
 
-When [passing rules](assessment/assessment.md#passing-criteria) or the [final rubric](assessment/final.md#final-grading-rubric) change, review the evidence mappings, gap explanations, HTML template and test expectations together.
+When [passing rules](assessment/assessment.md#passing-criteria), the [exam](assessment/exam.md) or [TA grading guide](assessment/grading.md) change, review the evidence mappings, gap explanations, HTML template and test expectations together.
 
 ## Validate from the repository root
 

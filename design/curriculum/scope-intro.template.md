@@ -48,20 +48,12 @@ Weeks 1, 10 and 11 show the full session.
 These are planning estimates awaiting a first-year pilot.
 
 Of 81 clock hours, {contact_hours:g} are scheduled.
-Allow 20 for setup and catch-up including Lab 0, 4.5 for nine quiz reviews and 5 for independent project work.
-That leaves {reserve:g} hours in reserve.
-By week 6, publish the [dedicated final project repository](../assessment/final.md#starting-repository) with a tested, tagged starting revision and no deliberate faults.
+Allow 20 for setup and catch-up including Lab 0 and 4.5 for nine quiz reviews.
+That leaves {reserve:g} hours in reserve because the investigation and submission take place in class.
 
-Students who miss the workshop must complete a [written TA consultation](../assessment/final.md#if-you-miss-the-workshop-consultation) before submitting their project.
-Submit the recording and GitHub repository link in Moodle 48 hours before the group's defense session.
-Keep technical documentation in GitHub.
-Pilot a [three-minute demonstration](../assessment/final.md#recording-and-defense-pilot) with a timestamped summary verified by the TA and selective replay during the defense.
-A TA may cover up to two groups of 25 students.
-At three minutes of video and an estimated two minutes of marking and preparation per student, advance review takes 125 minutes per group or 250 minutes for two groups.
-A TA covering two groups also needs two separate three-hour defense sessions.
-Each student attends one six-minute slot including the transition.
-Confirm that the extra three-hour session fits the timetable and staffing allocation.
-Anyone who asked a partner to try the exercise mentions that request in the submission.
+Pilot [defense capacity](../assessment/exam.md#defense-capacity) for 25 students per group without counting on volunteers.
+A TA covering two groups needs two separate three-hour sessions.
+Measure [marking and preparation time](../assessment/grading.md#pilot-before-setting-policy) separately.
 
 ## How to read the weekly checks
 
@@ -73,10 +65,10 @@ Students can use [step-specific troubleshooting, optional hints and the complete
 For individual checks, vary the case so students choose the operation and target and may look up syntax.
 For Friday and Saturday groups, [labs 1–9 are due](../assessment/assessment.md#submission-schedule) the following Thursday at 23:59.
 Each student completes a [required report](../assessment/assessment.md#required-lab-reports) in their fork for each of these labs.
-The final quiz opens the [project workshop](../assessment/final.md#project-workshop-and-defense-schedule) in session 10.
-The course ends with the individual defense in session 11.
+The final quiz leaves 165 minutes for the [supervised investigation](../assessment/exam.md#lab-10) in session 10.
+Students who pass an early voluntary defense are excused from session 11.
 Include reporting in the existing activity estimates and pilot five minutes per lab.
-[Lab 1 contributes 2% of the course grade and labs 2–9 contribute 3.5% each](../assessment/assessment.md#lab-weights).
+Under the working weights, [lab 1 contributes 2% of the course grade and labs 2–9 contribute 3.5% each](../assessment/assessment.md#lab-weights).
 Passing the lab component requires at least 24/30 (80%) and [both individual practical checks](../assessment/assessment.md#frequency).
 Guided demonstrations count and performance carries no points.
 There is no minimum score for any individual lab.
@@ -107,7 +99,7 @@ Each subsequent quiz covers the previous week with four questions and revisits a
 Each 15-minute quiz has five one-point questions with four options and exactly one correct answer each.
 The [best eight of nine quizzes](../assessment/assessment.md#quiz-weights) each contribute up to 5% of the course grade.
 Passing the quiz component requires 50% across those eight quizzes (20/40).
-The [grading model](../assessment/assessment.md) assigns 30% to labs, 40% to quizzes and 30% to the individual final.
+The [working weights](../assessment/assessment.md#working-grading-model) of 30% labs, 40% quizzes and 30% exam remain provisional.
 The provisional [passing criteria](../assessment/assessment.md#passing-criteria) require 60/100 overall and all component minimums.
 Confirm whether SET is pass/fail or awards a grade and whether the university permits this threshold.
-[Passing the final](../assessment/final.md#passing-the-final) requires 5/10 overall, 2/3 for investigation and 1/2 for defense.
+Set exam minimums after [piloting the grading guide](../assessment/grading.md#pilot-before-setting-policy).

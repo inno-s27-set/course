@@ -38,7 +38,7 @@ title = "The service responds on the VM but the laptop cannot reach it"
 notes = "../topics/networking"
 swp = "Release verification"
 requires = ["revision","persistence"]
-decision = "Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Introduce the final brief."
+decision = "Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Introduce the exam format."
 tasks = [[35,"Which revision is running on the VM? Connect over SSH, check the checkout, build and verify the running revision"],[65,"Why can only the VM reach the service? Compare requests with OpenObserve events through an SSH tunnel and inspect the binding and Caddy route (35 min). Patch, redeploy and repeat both hosts’ checks (30 min)"]]
 level = "Analyze"
 check = "Identify the failed hop and show that the declared route and external HTTP response meet the requirement. Report checkout and build identity separately if needed."
@@ -100,23 +100,23 @@ check = "Show matching events for a fresh request, justify the failure count aft
 limit = "Use staff instrumentation and seeded activity. Defer alert configuration, tracing setup and load generation."
 
 [workshop]
-title = "Design and test a debugging exercise"
-notes = "../assessment/final"
+title = "Investigate an unfamiliar fault and justify a repair"
+notes = "../assessment/exam"
 swp = "Reproducible bug reports"
 requires = ["handler","count","quality"]
 decision = "Revisit one incident and compare two earlier choices under changed constraints. Explain which benefit is lost and which cost remains."
-tasks = [[15,"Take the final quiz with four questions on week 9 and one on weeks 1–8"],[15,"Sketch the symptom, boundary and comparison case"],[130,"Implement and test the defect, consult the TA individually and use the running final project for any outstanding practical checks during the visit"],[20,"Rehearse the demo and check that the evidence distinguishes two plausible causes"]]
-level = "Create"
-check = "Submit separate Git commits for the defect and repair. Record evidence on both sides of a boundary. Explain why the repair works and verify both the trigger and comparison case. Reversing the defect is acceptable. For the pilot, submit a recording of up to three minutes and a link to the timestamped summary 48 hours before session 11."
-limit = "Demonstrate locally or on staging using the shared final project revision and practiced techniques. Students can implement the defect with or without an agent."
+tasks = [[15,"Take the final quiz with four questions on week 9 and one on weeks 1–8"],[165,"Reproduce the failure and comparison, test competing causes, compare candidate patches and submit the report and applied repair before leaving"]]
+level = "Evaluate"
+check = "Match observations across a boundary and explain the fault. Test two patches separately from the same starting state on an input that distinguishes them. Verify the chosen repair on the original and comparison cases."
+limit = "Work individually under supervision with supplied references and conventional tools. No coding agents, peer help or sharing exam work."
 
 [defense]
 title = "A maintainer challenges the explanation for a defect"
-notes = "../assessment/final"
+notes = "../assessment/exam"
 swp = "Technical handover"
 requires = ["workshop"]
-decision = "The TA verifies the summary against the recording and prepares a changed scenario in advance. Use the summary during the defense and replay excerpts as needed."
-tasks = [[150,"Schedule 25 individual slots of six minutes each, including transitions"],[30,"Allow for delays and overruns"]]
+decision = "Reproduce decisive evidence from the frozen submission. Respond to a changed input or observation under the same independence rules as lab 10."
+tasks = [[150,"Pilot 25 individual slots of six minutes each, including scoring and transitions"],[30,"Allow for delays and overruns"]]
 level = "Analyze"
-check = "Explain how the changed observation affects the diagnosis and select a check whose possible results distinguish the remaining explanations."
-limit = "Each student attends one slot. A self-authored case gives limited evidence of diagnosing an unfamiliar defect."
+check = "Predict both repairs before using the laptop, demonstrate a check and explain the possible results of the next one. Show breakpoint choice, execution, a relevant value and the caller."
+limit = "Count debugger use once, in the investigation or a separate live task. Students who pass early in lab 10 are excused. Slot length remains provisional."

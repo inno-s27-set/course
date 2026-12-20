@@ -28,7 +28,7 @@ The following capabilities come from the earlier lab plan.
 | [7](../topics/database.md) | Attempts retain submission, student and exercise IDs. A supplied join can retrieve names. The dashboard counts each student once per exercise. | Seed and reset scripts, independent filtering and counting faults, patches and [published cases](../assessment/assessment.md#week-7-counting-checks). |
 | [8](../topics/testing.md) | A stable browser journey can run against a known revision and produce a reproducible result. | A workflow that omits the relevant test, its repair and example reports. |
 | [9](../topics/observability.md) | Staff can follow a submission through Checking to a documented outcome and distinguish several events for one request from several requests. | A stuck submission, comparison attempt, dashboard, trace example and load report. |
-| [10–11](../assessment/final.md#starting-repository) | A fresh checkout of the working release supports changes across a documented boundary and repeatable verification. | Publish a separate tested tag by week 6 with diagrams, seed data and passing tests. |
+| [10–11](../assessment/exam.md) | Reproduce an assigned failure and compare repairs under identical conditions. | Supply the broken build and candidate patches in one commit with repeatable seed data. |
 
 ### Counting example for the working release
 
@@ -50,10 +50,10 @@ The [optional history exercise](../curriculum/weeks.md#optional-history-join) do
   Keep pgAdmin and OpenObserve on VM loopback behind [SSH forwarding](../topics/networking.md#staging-access-paths).
 - Verify a clean baseline before preparing [independent lab repositories](lab-lifecycle.md#repository-isolation).
   Keep deliberate defects, visible repairs, reset procedures and expected symptoms in the teaching materials.
-  Keep the final project baseline free of deliberate faults.
+  Keep unreleased exam variants separate from practice materials.
 - Distinguish the Gym’s exercise submissions from SET lab submissions.
   The [course assessment interface](../assessment/assessment.md#lab-submission-web-interface) owns official lab checking and quiz records.
-  Moodle holds official grades and final submissions.
+  Moodle holds official grades.
   Those workflows do not imply a gradebook inside the Gym.
 
 ## Questions for the product session

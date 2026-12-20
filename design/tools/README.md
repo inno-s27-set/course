@@ -16,7 +16,7 @@ Open the generated [competency catalogue](../curriculum/competencies.html) local
 The file works offline with no server or database installation.
 Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `W7-03` and follow `debug-demo` to see what an observer could establish.
 Links open the destination week and clear filters.
-Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and the [final rubric](../assessment/final.md#final-grading-rubric).
+Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 
 Run these commands from the repository root with Python 3.11 or later.
 
@@ -52,7 +52,7 @@ The [template](review.template.html) contains the offline controls and course-wi
 - Review the period prompts and final criteria against the assessment documents whenever rules change.
   A sampled checkpoint can satisfy a participation requirement even with help.
   Only agreed required minima count toward guaranteed proficiency in the coverage query.
-  Both current minima cover part of their target.
+  The exam criteria are proposed rubric rows. None establishes an agreed minimum.
   The gap explanations are instructor judgments, not automatic deductions from scores.
   Revisit them, the template and regression expectations if a rule changes.
 

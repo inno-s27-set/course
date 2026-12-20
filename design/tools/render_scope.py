@@ -14,7 +14,7 @@ LEVELS = {"Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"}
 
 def render(weeks):
     if len(weeks) != 11 or next(iter(weeks)) != "setup" or list(weeks)[-2:] != ["workshop", "defense"]:
-        raise ValueError("Expected eleven sessions ending with the workshop and defense")
+        raise ValueError("Expected eleven sessions ending with the investigation and defense")
     seen = {}
     sections = []
     contact = 0
@@ -49,8 +49,8 @@ def render(weeks):
             f"**Depth limit** — {week['limit']}", "",
         ])
     routine = ", ".join(f"{m} for {name}" for m, name in ROUTINE)
-    reserve = 81 - contact / 60 - 20 - 4.5 - 5
-    if reserve != 3.5:
+    reserve = 81 - contact / 60 - 20 - 4.5
+    if reserve != 8.5:
         raise ValueError("Unexpected independent study budget")
     intro = (CURRICULUM / "scope-intro.template.md").read_text().format(
         routine=routine, contact_hours=contact / 60, reserve=reserve

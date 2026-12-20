@@ -63,23 +63,23 @@ why = "Several log events can describe one failure and one workload can hide a b
 gap = "A selected log entry alone cannot establish deduplication or workload judgment."
 
 [targets.workshop]
-name = "Build a reproducible defect investigation"
+name = "Diagnose a supplied incident and justify a repair"
 task = "Hand a maintainer a repeatable failure, diagnosis and verified repair."
 source = "Weeks 6–7, parts 2–8 · simulated maintenance handover"
 why = "A comparison case lets another developer check whether the explanation predicts both results."
-gap = "Matched observations are required. A student can still pass with zero repair points and a weakly specified trigger."
+gap = "A patch can pass both original cases without the student showing why a competing repair fails. The pilot must test how graders distinguish these performances."
 
 [targets.defense]
 name = "Revise a diagnosis under questioning"
 task = "Respond when a maintainer reports conflicting evidence."
 source = "Weeks 6–7, parts 2–8 · assumed handover question"
 why = "A changed observation can invalidate the original explanation and redirect the investigation."
-gap = "A partly correct or prompted answer can pass without independently selecting a discriminating check."
+gap = "Interpreting a trace after a hint leaves independent check selection unobserved. The pilot has yet to establish a passing standard."
 
 [profiles]
 routine = "In a familiar application with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only."
-workshop = "Own the case and select the evidence on the shared revision. Use project documentation, TA consultation and optional agent or peer trials. Explain the result personally."
-defense = "Respond individually about your own case with the summary and recording available. Neutral reminders are allowed. Choose the next check without diagnostic hints."
+workshop = "Investigate individually under supervision with supplied references and conventional tools. No coding agents, peer help or sharing exam work."
+defense = "Use the frozen submission under the same independence rules. Predict aloud before using the laptop. Distinguish independent choices from responses after hints."
 
 # Classifications apply to the specific pilot checks, separate from course rules.
 [pilot]
@@ -101,20 +101,23 @@ W7-05 = ["quality"]
 [[final]]
 id = "investigation"
 target = "workshop"
-title = "Investigation · at least 2/3"
-criterion = "Match evidence across a relevant boundary to narrow the diagnosis. Identifying the fault earns the third point. Any relevant boundary can qualify, so no particular tool is required."
-evidence = "Required minimum"
+title = "Investigation and explanation"
+criterion = "Predict how two plausible causes differ. Match observations across a relevant boundary for the same input and explain both the failure and the working comparison."
 
 [[final]]
 id = "submission"
 target = "workshop"
-title = "Design, explanation and verification"
-criterion = "Up to two points for a reproducible, meaningful trigger and two for tracing the fault and comparison case. One for explaining the repair and verifying both cases. No separate minimum in these rows."
-evidence = "Rubric"
+title = "Patch comparison and verification"
+criterion = "Explain each patch against the requirements. Test two from the same baseline on a distinguishing input. Submit the applied repair and report expected and observed results for both original cases before and after repair."
 
 [[final]]
 id = "response"
 target = "defense"
-title = "Individual defense · at least 1/2"
-criterion = "Give a partly correct response or reason with a diagnostic hint. Earn both points by independently revising or defending the diagnosis and proposing a useful check."
-evidence = "Required minimum"
+title = "Live reasoning on a changed case"
+criterion = "Reproduce the decisive observation. Predict both repairs aloud before using the laptop, demonstrate one check and explain what the next check could establish. Record any hints separately."
+
+[[final]]
+id = "debugger"
+target = "defense"
+title = "Live debugger use"
+criterion = "Justify a breakpoint, trigger it, inspect a relevant value and identify the caller. Count this once during the investigation or a separate live task. Diagnosis can use other tools."

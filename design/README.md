@@ -33,7 +33,7 @@ Their setup, timings and grading rules still need review before reuse with Lectu
 
 - Compare the [teaching plan](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
 - Consult the [competency interview](design-handoff.md) for open questions about independent coding and the [earlier handoff](handoff.md) for assessment questions.
-- Review the [grading model](assessment/assessment.md) and [recorded project brief](assessment/final.md) when comparing assessment options.
+- Review the [grading baseline](assessment/assessment.md), [TA grading guide](assessment/grading.md) and [comparison of exam formats](course-decisions/cdr/CDR-008.md).
 - See [delivery](delivery/) for lab operations, [topics](topics/) for worked examples and the [week 7 study](pilots/week7/) for workload estimates.
 
 ## Maintaining the design

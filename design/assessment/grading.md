@@ -17,6 +17,10 @@ Accept other technically sound ways to reach a conclusion.
 | Patch comparison | The student explains each candidate against the requirements, predicts where two diverge and runs them separately from the same starting state. The results support the choice. | Selecting the right patch or passing an example common to both gives no reason to prefer one. |
 | Verification | The chosen repair is applied. The student compares expected and observed results before and after repair for the original and working cases and identifies limits. | A successful run on the original input leaves the regression check open. |
 
+For the boundary check, identify what one side sent or stored and what the other received or read for the same case.
+One tool can show both sides even when the fault lies entirely in one component.
+A diagram or an unrelated second observation leaves the comparison untested.
+
 One trace can support several judgments when the student draws distinct conclusions.
 For example, use a run to judge whether the original failure is fixed.
 Credit comparison separately only for reasoning and evidence that distinguish repairs.

@@ -50,20 +50,12 @@ Weeks 1, 10 and 11 show the full session.
 These are planning estimates awaiting a first-year pilot.
 
 Of 81 clock hours, 48 are scheduled.
-Allow 20 for setup and catch-up including Lab 0, 4.5 for nine quiz reviews and 5 for independent project work.
-That leaves 3.5 hours in reserve.
-By week 6, publish the [dedicated final project repository](../assessment/final.md#starting-repository) with a tested, tagged starting revision and no deliberate faults.
+Allow 20 for setup and catch-up including Lab 0 and 4.5 for nine quiz reviews.
+That leaves 8.5 hours in reserve because the investigation and submission take place in class.
 
-Students who miss the workshop must complete a [written TA consultation](../assessment/final.md#if-you-miss-the-workshop-consultation) before submitting their project.
-Submit the recording and GitHub repository link in Moodle 48 hours before the group's defense session.
-Keep technical documentation in GitHub.
-Pilot a [three-minute demonstration](../assessment/final.md#recording-and-defense-pilot) with a timestamped summary verified by the TA and selective replay during the defense.
-A TA may cover up to two groups of 25 students.
-At three minutes of video and an estimated two minutes of marking and preparation per student, advance review takes 125 minutes per group or 250 minutes for two groups.
-A TA covering two groups also needs two separate three-hour defense sessions.
-Each student attends one six-minute slot including the transition.
-Confirm that the extra three-hour session fits the timetable and staffing allocation.
-Anyone who asked a partner to try the exercise mentions that request in the submission.
+Pilot [defense capacity](../assessment/exam.md#defense-capacity) for 25 students per group without counting on volunteers.
+A TA covering two groups needs two separate three-hour sessions.
+Measure [marking and preparation time](../assessment/grading.md#pilot-before-setting-policy) separately.
 
 ## How to read the weekly checks
 
@@ -75,10 +67,10 @@ Students can use [step-specific troubleshooting, optional hints and the complete
 For individual checks, vary the case so students choose the operation and target and may look up syntax.
 For Friday and Saturday groups, [labs 1–9 are due](../assessment/assessment.md#submission-schedule) the following Thursday at 23:59.
 Each student completes a [required report](../assessment/assessment.md#required-lab-reports) in their fork for each of these labs.
-The final quiz opens the [project workshop](../assessment/final.md#project-workshop-and-defense-schedule) in session 10.
-The course ends with the individual defense in session 11.
+The final quiz leaves 165 minutes for the [supervised investigation](../assessment/exam.md#lab-10) in session 10.
+Students who pass an early voluntary defense are excused from session 11.
 Include reporting in the existing activity estimates and pilot five minutes per lab.
-[Lab 1 contributes 2% of the course grade and labs 2–9 contribute 3.5% each](../assessment/assessment.md#lab-weights).
+Under the working weights, [lab 1 contributes 2% of the course grade and labs 2–9 contribute 3.5% each](../assessment/assessment.md#lab-weights).
 Passing the lab component requires at least 24/30 (80%) and [both individual practical checks](../assessment/assessment.md#frequency).
 Guided demonstrations count and performance carries no points.
 There is no minimum score for any individual lab.
@@ -109,10 +101,10 @@ Each subsequent quiz covers the previous week with four questions and revisits a
 Each 15-minute quiz has five one-point questions with four options and exactly one correct answer each.
 The [best eight of nine quizzes](../assessment/assessment.md#quiz-weights) each contribute up to 5% of the course grade.
 Passing the quiz component requires 50% across those eight quizzes (20/40).
-The [grading model](../assessment/assessment.md) assigns 30% to labs, 40% to quizzes and 30% to the individual final.
+The [working weights](../assessment/assessment.md#working-grading-model) of 30% labs, 40% quizzes and 30% exam remain provisional.
 The provisional [passing criteria](../assessment/assessment.md#passing-criteria) require 60/100 overall and all component minimums.
 Confirm whether SET is pass/fail or awards a grade and whether the university permits this threshold.
-[Passing the final](../assessment/final.md#passing-the-final) requires 5/10 overall, 2/3 for investigation and 1/2 for defense.
+Set exam minimums after [piloting the grading guide](../assessment/grading.md#pilot-before-setting-policy).
 
 ## Week 1 — A teammate cannot start the application
 
@@ -175,7 +167,7 @@ Defer full manual teardown, orchestration and backup administration.
 
 **Lecture** — Building from source makes the checkout visible but takes time and can diverge from CI.
 Compare pulling a pinned image.
-Introduce the final brief.
+Introduce the exam format.
 
 - 35 min — Which revision is running on the VM?
 Connect over SSH, check the checkout, build and verify the running revision.
@@ -278,38 +270,36 @@ Compare the underlying logs and a trace of one attempt.
 **Depth limit** — Use staff instrumentation and seeded activity.
 Defer alert configuration, tracing setup and load generation.
 
-## Week 10 — Design and test a debugging exercise
+## Week 10 — Investigate an unfamiliar fault and justify a repair
 
-**[Topic notes](../assessment/final.md)** · Reproducible bug reports · Prerequisite weeks — 6, 7, 8
+**[Topic notes](../assessment/exam.md)** · Reproducible bug reports · Prerequisite weeks — 6, 7, 8
 
 **Lecture** — Revisit one incident and compare two earlier choices under changed constraints.
 Explain which benefit is lost and which cost remains.
 
 - 15 min — Take the final quiz with four questions on week 9 and one on weeks 1–8.
-- 15 min — Sketch the symptom, boundary and comparison case.
-- 130 min — Implement and test the defect, consult the TA individually and use the running final project for any outstanding practical checks during the visit.
-- 20 min — Rehearse the demo and check that the evidence distinguishes two plausible causes.
+- 165 min — Reproduce the failure and comparison, test competing causes, compare candidate patches and submit the report and applied repair before leaving.
 
-**Create** — Submit separate Git commits for the defect and repair.
-Record evidence on both sides of a boundary.
-Explain why the repair works and verify both the trigger and comparison case.
-Reversing the defect is acceptable.
-For the pilot, submit a recording of up to three minutes and a link to the timestamped summary 48 hours before session 11.
+**Evaluate** — Match observations across a boundary and explain the fault.
+Test two patches separately from the same starting state on an input that distinguishes them.
+Verify the chosen repair on the original and comparison cases.
 
-**Depth limit** — Demonstrate locally or on staging using the shared final project revision and practiced techniques.
-Students can implement the defect with or without an agent.
+**Depth limit** — Work individually under supervision with supplied references and conventional tools.
+No coding agents, peer help or sharing exam work.
 
 ## Week 11 — A maintainer challenges the explanation for a defect
 
-**[Topic notes](../assessment/final.md)** · Technical handover · Prerequisite weeks — 10
+**[Topic notes](../assessment/exam.md)** · Technical handover · Prerequisite weeks — 10
 
-**Defense** — The TA verifies the summary against the recording and prepares a changed scenario in advance.
-Use the summary during the defense and replay excerpts as needed.
+**Defense** — Reproduce decisive evidence from the frozen submission.
+Respond to a changed input or observation under the same independence rules as lab 10.
 
-- 150 min — Schedule 25 individual slots of six minutes each, including transitions.
+- 150 min — Pilot 25 individual slots of six minutes each, including scoring and transitions.
 - 30 min — Allow for delays and overruns.
 
-**Analyze** — Explain how the changed observation affects the diagnosis and select a check whose possible results distinguish the remaining explanations.
+**Analyze** — Predict both repairs before using the laptop, demonstrate a check and explain the possible results of the next one.
+Show breakpoint choice, execution, a relevant value and the caller.
 
-**Depth limit** — Each student attends one slot.
-A self-authored case gives limited evidence of diagnosing an unfamiliar defect.
+**Depth limit** — Count debugger use once, in the investigation or a separate live task.
+Students who pass early in lab 10 are excused.
+Slot length remains provisional.

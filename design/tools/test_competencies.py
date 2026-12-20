@@ -34,8 +34,14 @@ class ReviewTests(unittest.TestCase):
 
     def test_evidence(self):
         db = self.build()
-        self.assertEqual({r[0] for r in db.execute("SELECT id FROM coverage WHERE minima")},
-                         {"workshop", "defense"})
+        self.assertFalse(db.execute("SELECT id FROM coverage WHERE minima").fetchall())
+        self.assertEqual(set(map(tuple, db.execute("""
+            SELECT src,dst,status,evidence FROM link JOIN item ON item.id=dst
+            WHERE src IN ('workshop','defense') AND relation='check'"""))),
+            {("workshop", "investigation", "Proposed", "Rubric"),
+             ("workshop", "submission", "Proposed", "Rubric"),
+             ("defense", "response", "Proposed", "Rubric"),
+             ("defense", "debugger", "Proposed", "Rubric")})
         self.assertEqual(dict(db.execute("""
             SELECT dst,evidence FROM link JOIN item ON item.id=dst
             WHERE src='W7-03' AND relation='check'""")),

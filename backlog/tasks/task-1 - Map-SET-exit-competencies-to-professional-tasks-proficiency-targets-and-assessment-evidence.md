@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-17T10:58:05Z'
-updated_date: '2026-12-17T11:25:56Z'
+updated_date: '2026-12-20T08:56:37Z'
 labels: []
 dependencies: []
 references:
@@ -16,7 +16,8 @@ references:
   - design/scope.toml
   - design/week7.toml
   - design/assessment.md
-  - design/final.md
+  - >-
+    https://github.com/inno-s27-set/course/blob/efaf7c30972e194653a794e94bdbc510be7c3443/design/final.md
 modified_files:
   - design/README.md
   - design/competencies.toml

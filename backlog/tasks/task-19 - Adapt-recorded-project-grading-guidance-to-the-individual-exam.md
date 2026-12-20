@@ -5,12 +5,13 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-20T08:30:45Z'
-updated_date: '2026-12-20T08:36:02Z'
+updated_date: '2026-12-20T08:56:37Z'
 labels: []
 dependencies: []
 references:
-  - design/assessment/final.md
   - design/assessment/exam.md
+  - >-
+    https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md
 modified_files:
   - design/README.md
   - design/assessment/exam.md

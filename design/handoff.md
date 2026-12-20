@@ -63,9 +63,9 @@ The local Django reference in `external/team-OK-itpd/app/v2/debug_gym/` differs 
   Distinguish reassessment of a failed component from recovery of an overall shortfall.
 - Questions 110–115 set [two formative checks](assessment/assessment.md#formative-practical-checks) per student.
   Publish the prompts inline and let TAs record completion without typing.
-- Questions 116–124 define the [recording and defense pilot](assessment/final.md#recording-and-defense-pilot).
+- Questions 116–124 define the [recording and defense pilot](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#recording-and-defense-pilot).
   For up to 50 students per TA, test a three-minute student video, a verified timestamped summary, a question prepared in advance and selective replay.
-  The separate [continuous recording of each group’s live defenses](assessment/final.md#evidence-from-the-live-defense) requires university approval.
+  The separate [continuous recording of each group’s live defenses](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#evidence-from-the-live-defense) requires university approval.
 
 ## Current state and editing workflow
 
@@ -92,7 +92,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 
 ## Reading order
 
-1. [Course design](README.md), [eleven-session plan](curriculum/weeks.md), [assessment](assessment/assessment.md) and [final](assessment/final.md).
+1. [Course design](README.md), [eleven-session plan](curriculum/weeks.md), [assessment](assessment/assessment.md) and [final](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md).
 2. [SWP evidence](curriculum/swp-evidence.md) and the [December planning report](../meetings/meetings/14-12-26/report.md).
    Colleagues need a concrete inventory of problems, topics, depth, integrations, tradeoffs and estimated hours.
    The [November report](../meetings/meetings/30-11-26/report.md) explains earlier decisions.
@@ -171,7 +171,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 
 ## Open decisions with consequences
 
-- The instructor will clarify the university appeal procedure, deadlines and [live recording retention and deletion](assessment/final.md#evidence-from-the-live-defense).
+- The instructor will clarify the university appeal procedure, deadlines and [live recording retention and deletion](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#evidence-from-the-live-defense).
 - Confirm institutional pass and reassessment rules.
   Confirm whether SET is pass/fail or awards a grade and whether the provisional 60% overall minimum applies.
 - How much time can TAs spend observing practical work?
@@ -214,20 +214,20 @@ Question 59 confirmed an individual recorded demo assessed in advance by the TA 
 No paired activity is scheduled during defenses.
 A student who asks a partner to try solving the exercise must mention that request in the submission.
 Question 60 sets the recording deadline 48 hours before the group's defense session.
-Question 61 adopted the [project workshop and defense schedule](assessment/final.md#project-workshop-and-defense-schedule).
+Question 61 adopted the [project workshop and defense schedule](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#project-workshop-and-defense-schedule).
 Use session 10 for the quiz, consultations and implementation, then reserve session 11 for 25 six-minute slots plus 30 minutes of buffer.
 Confirm timetable and staffing availability separately.
 Question 62 requires an individual TA consultation during session 10.
 Students may start immediately and decide how to act on feedback.
 Question 63 requires an asynchronous written consultation before project submission if the workshop consultation is missed.
 Question 64 allows reversing the introduced change for full repair credit with an explanation and verification of the trigger and comparison case.
-Question 65 established a dedicated [final project repository](assessment/final.md#starting-repository) with a common tested revision published by week 6.
+Question 65 established a dedicated [final project repository](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#starting-repository) with a common tested revision published by week 6.
 Question 66 allows a local or staging demonstration under the same rubric.
 Question 67 requires two Git commits from the shared baseline, one introducing the defect and the next repairing it.
 Question 68 assigns the recording and repository link to Moodle and technical documentation to GitHub.
-Question 69 adopted the [10-point rubric](assessment/final.md#final-grading-rubric) with whole points for design (2), investigation (3), explanation (2), repair (1) and defense (2).
+Question 69 adopted the [10-point rubric](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#final-grading-rubric) with whole points for design (2), investigation (3), explanation (2), repair (1) and defense (2).
 Question 70 requires 5/10 overall, 2/3 for investigation and 1/2 for defense to pass the final.
-Question 71 adopted [targeted final reassessment](assessment/final.md#targeted-reassessment) subject to university rules.
+Question 71 adopted [targeted final reassessment](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#targeted-reassessment) subject to university rules.
 ### Checker and lab weights · Questions 72–79
 
 Question 72 keeps the highest total from one completed lab attempt, including the report.
@@ -270,7 +270,7 @@ Question 99 lets students who meet every component minimum but fall short overal
 Question 100 keeps the higher passing component score when reassessing an overall shortfall.
 Question 101 gives students choosing [quiz reassessment for an overall shortfall](assessment/assessment.md#extra-quiz-for-an-overall-shortfall) one additional cumulative five-question quiz and counts the best eight of ten.
 Question 102 allows [resubmission of up to two labs](assessment/assessment.md#lab-resubmissions-for-an-overall-shortfall) of the student’s choice for an overall shortfall, retaining the best complete attempt per lab.
-Question 103 lets students [improving a passing final](assessment/final.md#improving-a-passing-final) repeat only the defense with a new scenario or revise the recording and defend again.
+Question 103 lets students [improving a passing final](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#improving-a-passing-final) repeat only the defense with a new scenario or revise the recording and defend again.
 Question 104 reopens all nine labs for [students below 24/30](assessment/assessment.md#reassessment-below-the-lab-minimum) during a designated window.
 Students choose which labs to improve under the original checks and scoring rules.
 Question 105 adopts a [60-minute cumulative closed-book paper test](assessment/assessment.md#reassessment-below-the-quiz-minimum) for students below 20/40 on quizzes.
@@ -298,16 +298,16 @@ TAs can record a check without typing.
 
 Question 116 originally set a five-minute maximum, revised for the pilot in question 119.
 Question 117 permits cutting or speeding up waiting time while keeping relevant actions, evidence and state changes visible and readable.
-Question 118 uses a [structured summary](assessment/final.md#investigation-summary) in the existing GitHub documentation and a TA question prepared while grading in advance.
-Question 119 adopts a [three-minute recording pilot](assessment/final.md#recording-and-defense-pilot) with a TA-verified timestamped summary and selective replay.
+Question 118 uses a [structured summary](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#investigation-summary) in the existing GitHub documentation and a TA question prepared while grading in advance.
+Question 119 adopts a [three-minute recording pilot](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#recording-and-defense-pilot) with a TA-verified timestamped summary and selective replay.
 Test recall after two days and compare with full replay.
-Question 120 provides [reusable templates](assessment/final.md#reusable-question-templates) and an [optional AI drafting prompt](assessment/final.md#optional-ai-drafting-prompt), subject to university data rules.
+Question 120 provides [reusable templates](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#reusable-question-templates) and an [optional AI drafting prompt](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#optional-ai-drafting-prompt), subject to university data rules.
 The TA verifies and selects the question and grades the response.
-Question 121 allows full credit after a neutral reminder and caps the defense at 1/2 after a [diagnostic hint](assessment/final.md#prompting-during-the-defense).
-Question 122 leaves [grading judgment](assessment/final.md#ta-judgment-and-feedback) with the TA using the rubric and examples.
+Question 121 allows full credit after a neutral reminder and caps the defense at 1/2 after a [diagnostic hint](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#prompting-during-the-defense).
+Question 122 leaves [grading judgment](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#ta-judgment-and-feedback) with the TA using the rubric and examples.
 Require a brief written justification for a failing final and allow optional consultation with another TA.
-Question 123 releases [confirmed final assessment results](assessment/final.md#releasing-results) in Moodle after each group’s defense session.
-Question 124 adopts [one continuous private screen and audio recording](assessment/final.md#evidence-from-the-live-defense) per group’s defense session as standard, subject to university approval.
+Question 123 releases [confirmed final assessment results](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#releasing-results) in Moodle after each group’s defense session.
+Question 124 adopts [one continuous private screen and audio recording](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#evidence-from-the-live-defense) per group’s defense session as standard, subject to university approval.
 
 ### Week 7 pilot · Questions 125–128
 
