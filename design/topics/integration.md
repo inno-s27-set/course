@@ -1,5 +1,30 @@
 # Continuous integration and staging deployment
 
+## Members
+
+- [OP-014 · Inspect a workflow run](../operations/op/OP-014.md)
+- [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md)
+
+## Worked example
+
+In the proposed [release comparison](../exercises/ex/EX-004.md), the intended commit is `b2` (IDs abbreviated).
+A green run for `b2` shows that the changed-vote test actually ran and passed.
+The VM checkout also reads `b2`. If the release succeeded, what should the application report?
+
+Probe the running service on VM loopback before testing the external route.
+Suppose its embedded build revision is `a1`. The service still serves an older build even though the source has moved on.
+Deploy the clean `b2` checkout, repeat the identity probe and then check the poll response.
+Matching revisions establish which source was built. They leave differences in configuration and data open.
+
+What if the probe returns no revision? Record identity as unresolved and obtain a build identifier before blaming the tested change.
+If the green run only checked formatting, even a matching build leaves vote behavior untested.
+
+[Week 4](../weeks/WEEK-04/README.md#instructor-guide) guides deployment in W4-01 and samples it in the build demonstration.
+[EX-002](../exercises/ex/EX-002.md) assumes deployment during the shared retest. Check the intended revision again after the patch.
+The workflow comparison is an extension. [Week 2](../weeks/WEEK-02/README.md) uses an earlier link repair case.
+
+## Earlier teaching material
+
 [Deploy a revision to staging](../operations/op/OP-009.md).
 
 GitHub Actions builds and tests the change.

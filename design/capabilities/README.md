@@ -14,6 +14,8 @@ Give it a separate record if it can be checked independently or supplied by anot
 - [CAP-009 · Match a request to an application event](cap/CAP-009.md)
 - [CAP-010 · View private logs through a tunnel](cap/CAP-010.md)
 - [CAP-011 · Distinguish concurrent requests by identifier](cap/CAP-011.md)
+- [CAP-012 · Identify the running build independently of the checkout](cap/CAP-012.md)
+- [CAP-013 · Inspect revision-specific check results](cap/CAP-013.md)
 
 ## Adding a capability
 

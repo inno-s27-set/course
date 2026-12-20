@@ -35,6 +35,15 @@ Weeks omitted below have unknown coverage for every item.
 | [OP-015 · Inspect a running container](../operations/op/OP-015.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | [recover](../weeks/WEEK-03/README.md#instructor-guide) (guided)<br>[compare](../weeks/WEEK-03/README.md#instructor-guide) (guided)<br>[repair](../weeks/WEEK-03/README.md#instructor-guide) (guided) | [recovery-demo](../weeks/WEEK-03/README.md#assessment-coverage) (guided)<br>[mount-demo](../weeks/WEEK-03/README.md#assessment-coverage) (guided) | [W3-01](../weeks/WEEK-03/README.md#curriculum-inventory)<br>[W3-02](../weeks/WEEK-03/README.md#curriculum-inventory) | Unknown |
 | [OP-015 · Inspect a running container](../operations/op/OP-015.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 
+## [Integration](../topics/integration.md#members)
+
+| Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
+| --- | --- | --- | --- | --- | --- | --- |
+| [OP-014 · Inspect a workflow run](../operations/op/OP-014.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-014 · Inspect a workflow run](../operations/op/OP-014.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | [verify-build](../weeks/WEEK-04/README.md#instructor-guide) (guided) | [build-demo](../weeks/WEEK-04/README.md#assessment-coverage) (guided) | [W4-01](../weeks/WEEK-04/README.md#curriculum-inventory) | [retest](../weeks/WEEK-04/README.md#instructor-guide) |
+
 ## [Networking](../topics/networking.md#members)
 
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
@@ -59,7 +68,5 @@ Weeks omitted below have unknown coverage for every item.
 
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
 | --- | --- | --- | --- | --- | --- | --- |
-| [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | [verify-build](../weeks/WEEK-04/README.md#instructor-guide) (guided) | [build-demo](../weeks/WEEK-04/README.md#assessment-coverage) (guided) | [W4-01](../weeks/WEEK-04/README.md#curriculum-inventory) | [retest](../weeks/WEEK-04/README.md#instructor-guide) |
 | [OP-010 · Apply a supplied patch](../operations/op/OP-010.md) | [Week 3](../weeks/WEEK-03/README.md) | Unknown | Unknown | Unknown | Unknown | [repair](../weeks/WEEK-03/README.md#instructor-guide) |
 | [OP-010 · Apply a supplied patch](../operations/op/OP-010.md) | [Week 4](../weeks/WEEK-04/README.md) | Unknown | Unknown | Unknown | Unknown | [retest](../weeks/WEEK-04/README.md#instructor-guide) |
