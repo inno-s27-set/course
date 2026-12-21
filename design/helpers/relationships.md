@@ -33,7 +33,7 @@ Derive the reverse lookup in the last column from that source, even when an inde
 | Problem anchors plan | A plan can select one central problem. Several plans can select the same problem. | Optional `problem_id` in `plan.toml` | Plans for a problem |
 | Problem motivates exercise | A problem can motivate several exercises and an exercise can serve several problems. | **Exercises** links in the [problem record](../problems/README.md) | Problems an exercise helps investigate |
 | Software has variant | Each variant belongs to one application or environment. | `software` in the [variant record](../software/README.md) | Variants affected by a software change |
-| Activity uses variant | Zero or more per activity. A variant can be reused or await scheduling. | `activities[].variants` | Activities using a variant |
+| Plan owns variant | Exactly one per week in both directions. | Matching `PLAN-NNN` and `SV-NNN` numbers | Weekly scope and scheduled lab exercises |
 | Variant assumes concept, principle or operation | Record only prior knowledge required by the implementation. | `assumes` in the variant record | Earlier teaching to review |
 | Variant cites constraint | Explain which limits affect scope. | Constraint links in the variant record | Variants affected by a limit |
 | Variant or shared software provides capability | Evidence applies only under the tested conditions. | Capability assessments on variants or shared environment records | Candidate providers for a capability |

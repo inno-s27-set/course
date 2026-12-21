@@ -59,7 +59,6 @@ limit = "Use the supplied route and patch. A missing event alone cannot locate t
 
 [[activities]]
 id = "verify-build"
-variants = ["SV-002"]
 investigation = 1
 minutes = 35
 outcomes = ["W4-01"]
@@ -69,7 +68,6 @@ support = "Run the identity probe on the VM so it works before the repair. Missi
 
 [[activities]]
 id = "probe"
-variants = ["SV-002"]
 exercise = "EX-002"
 investigation = 2
 minutes = 35
@@ -80,7 +78,6 @@ support = "If several events match, pause other traffic and repeat the request i
 
 [[activities]]
 id = "retest"
-variants = ["SV-002"]
 exercise = "EX-002"
 investigation = 2
 minutes = 30

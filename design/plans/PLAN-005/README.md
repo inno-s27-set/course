@@ -6,6 +6,10 @@
 
 Prerequisites — [PLAN-004](../PLAN-004/README.md)
 
+**Weekly software** · [SV-005 · Poll ownership](../../software/sv/SV-005.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../../topics/browser.md) · Customer access
 
 **Lecture · 90 min**

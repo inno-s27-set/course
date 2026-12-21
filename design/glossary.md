@@ -121,7 +121,7 @@ Its identity stays the same across [variants](#software-variant).
 
 ## Software variant
 
-An independently scoped implementation of one [software](#software) system for a teaching purpose.
+An implementation of one [software](#software) system scoped to a single weekly plan.
 Its scope specifies the behavior students encounter, the knowledge it assumes and the details it hides.
 A build identifies a particular realization of that scope.
 Check [capabilities](#capability) against the build used for the activity.

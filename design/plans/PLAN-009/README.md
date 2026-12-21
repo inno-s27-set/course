@@ -6,6 +6,10 @@
 
 Prerequisites — [PLAN-004](../PLAN-004/README.md), [PLAN-006](../PLAN-006/README.md), [PLAN-008](../PLAN-008/README.md)
 
+**Weekly software** · [SV-009 · Results latency](../../software/sv/SV-009.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../../topics/observability.md) · Customer trial support
 
 **Lecture · 90 min**

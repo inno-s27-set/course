@@ -43,6 +43,9 @@ def load_plans(root=PLANS):
 def validate(plans):
     seen = set()
     for key, plan in plans.items():
+        for entry in (plan, *plan.get("activities", [])):
+            if "variants" in entry or "variant" in entry:
+                raise ValueError(f"{key} inherits its software variant from the week number")
         missing = set(plan["requires"]) - seen
         if missing:
             raise ValueError(f"{key} needs earlier plans for {sorted(missing)}")

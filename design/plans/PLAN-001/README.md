@@ -6,6 +6,10 @@
 
 Prerequisites — none
 
+**Weekly software** · [SV-001 · Python vote counter](../../software/sv/SV-001.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../../delivery/lab-lifecycle.md) · Runnable foundation
 
 **Lecture · 90 min**

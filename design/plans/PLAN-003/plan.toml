@@ -57,7 +57,6 @@ limit = "Apply the supplied patch. No volume recovery or Compose authoring."
 
 [[activities]]
 id = "recover"
-variants = ["SV-001"]
 investigation = 1
 minutes = 15
 outcomes = ["W3-01"]
@@ -67,7 +66,6 @@ support = "If the hang recurs after every restart, ask when to redeploy a correc
 
 [[activities]]
 id = "compare"
-variants = ["SV-001"]
 exercise = "EX-001"
 investigation = 2
 minutes = 35
@@ -78,7 +76,6 @@ support = "Supply the replacement command. Ask why a successful restart test con
 
 [[activities]]
 id = "repair"
-variants = ["SV-001"]
 exercise = "EX-001"
 investigation = 2
 minutes = 50

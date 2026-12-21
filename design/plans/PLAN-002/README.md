@@ -6,6 +6,10 @@
 
 Prerequisites — [PLAN-001](../PLAN-001/README.md)
 
+**Weekly software** · [SV-002 · Results links and deployment](../../software/sv/SV-002.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../../delivery/collaboration.md) · Individual contributions
 
 **Lecture · 90 min**

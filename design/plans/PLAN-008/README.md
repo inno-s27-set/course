@@ -6,6 +6,10 @@
 
 Prerequisites — [PLAN-002](../PLAN-002/README.md), [PLAN-007](../PLAN-007/README.md)
 
+**Weekly software** · [SV-008 · Regression checks for changed votes](../../software/sv/SV-008.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../../topics/testing.md) · Release acceptance
 
 **Lecture · 90 min**

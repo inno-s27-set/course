@@ -109,6 +109,10 @@ Keep exam minimums provisional pending [timing, TA agreement and institutional r
 
 [PLAN-001](../plans/PLAN-001/README.md) · draft · Prerequisite weeks — none
 
+**Weekly software** · [SV-001 · Python vote counter](../software/sv/SV-001.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../delivery/lab-lifecycle.md) · Runnable foundation
 
 **Lecture · 90 min**
@@ -131,6 +135,10 @@ Predict the latest choice for each voter in a Python dictionary. A Nix shell pin
 
 [PLAN-002](../plans/PLAN-002/README.md) · draft · Prerequisite weeks — 1
 
+**Weekly software** · [SV-002 · Results links and deployment](../software/sv/SV-002.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../delivery/collaboration.md) · Individual contributions
 
 **Lecture · 90 min**
@@ -151,6 +159,10 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 ## Week 3 — Votes disappear when a container is replaced
 
 [PLAN-003](../plans/PLAN-003/README.md) · draft · Prerequisite weeks — 1, 2
+
+**Weekly software** · [SV-003 · Vote storage](../software/sv/SV-003.md)
+
+**Lab exercises** · [EX-001 · Diagnose a lost vote and verify the repair](../exercises/ex/EX-001.md)
 
 [Topic notes](../topics/containers.md) · Reproducible configuration
 
@@ -175,6 +187,10 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-004](../plans/PLAN-004/README.md) · draft · Prerequisite weeks — 2, 3
 
+**Weekly software** · [SV-004 · Staging reachability](../software/sv/SV-004.md)
+
+**Lab exercises** · [EX-002 · Diagnose an unreachable staging endpoint](../exercises/ex/EX-002.md)
+
 [Topic notes](../topics/networking.md) · Release verification
 
 [PROB-002 · A staging service responds only on the VM](../problems/prob/PROB-002.md)
@@ -198,6 +214,10 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-005](../plans/PLAN-005/README.md) · draft · Prerequisite weeks — 4
 
+**Weekly software** · [SV-005 · Poll ownership](../software/sv/SV-005.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../topics/browser.md) · Customer access
 
 **Lecture · 90 min**
@@ -219,6 +239,10 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-006](../plans/PLAN-006/README.md) · draft · Prerequisite weeks — 5
 
+**Weekly software** · [SV-006 · Vote change handler](../software/sv/SV-006.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../topics/backend.md) · Maintenance and architecture
 
 **Lecture · 90 min**
@@ -239,6 +263,10 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 ## Week 7 — Why does Ana’s vote still count for A after the total is fixed?
 
 [PLAN-007](../plans/PLAN-007/README.md) · draft · Prerequisite weeks — 6, 3
+
+**Weekly software** · [SV-007 · Current choices and totals](../software/sv/SV-007.md)
+
+**Lab exercises** · No exercises linked yet
 
 [Topic notes](../topics/database.md) · Changed acceptance criteria
 
@@ -263,6 +291,10 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-008](../plans/PLAN-008/README.md) · draft · Prerequisite weeks — 2, 7
 
+**Weekly software** · [SV-008 · Regression checks for changed votes](../software/sv/SV-008.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../topics/testing.md) · Release acceptance
 
 **Lecture · 90 min**
@@ -283,6 +315,10 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 ## Week 9 — Poll results time out on staging
 
 [PLAN-009](../plans/PLAN-009/README.md) · draft · Prerequisite weeks — 4, 6, 8
+
+**Weekly software** · [SV-009 · Results latency](../software/sv/SV-009.md)
+
+**Lab exercises** · No exercises linked yet
 
 [Topic notes](../topics/observability.md) · Customer trial support
 
@@ -306,6 +342,10 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-010](../plans/PLAN-010/README.md) · draft · Prerequisite weeks — 6, 7, 8
 
+**Weekly software** · [SV-010 · Individual fault investigation](../software/sv/SV-010.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../assessment/exam.md) · Reproducible bug reports
 
 **Lecture · 90 min**
@@ -324,6 +364,10 @@ Revisit one incident and compare two earlier choices under changed constraints. 
 ## Week 11 — A maintainer challenges the explanation for a defect
 
 [PLAN-011](../plans/PLAN-011/README.md) · draft · Prerequisite weeks — 10
+
+**Weekly software** · [SV-011 · Frozen submission replay](../software/sv/SV-011.md)
+
+**Lab exercises** · No exercises linked yet
 
 [Topic notes](../assessment/exam.md) · Technical handover
 

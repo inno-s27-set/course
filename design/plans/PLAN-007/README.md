@@ -6,6 +6,10 @@
 
 Prerequisites — [PLAN-006](../PLAN-006/README.md), [PLAN-003](../PLAN-003/README.md)
 
+**Weekly software** · [SV-007 · Current choices and totals](../../software/sv/SV-007.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../../topics/database.md) · Changed acceptance criteria
 
 Ana and Ben voted A in poll 17. Ana switched to B. Why does the closed poll show three votes for A and none for B?

@@ -6,6 +6,10 @@
 
 Prerequisites — [PLAN-005](../PLAN-005/README.md)
 
+**Weekly software** · [SV-006 · Vote change handler](../../software/sv/SV-006.md)
+
+**Lab exercises** · No exercises linked yet
+
 [Topic notes](../../topics/backend.md) · Maintenance and architecture
 
 **Lecture · 90 min**

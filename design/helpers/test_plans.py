@@ -3,6 +3,7 @@ from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from render_competencies import html, load_competencies, model
 from render_scope import topic_coverage, topic_memberships, variant_assumptions, views
@@ -20,6 +21,17 @@ class PlanTests(unittest.TestCase):
         self.draft_id = f"PLAN-{self.next_week:03}"
 
     def draft(self):
+        design = self.root.parent
+        for path in PLANS.parent.iterdir():
+            if path.is_dir() and path.name not in ("plans", "software"):
+                (design / path.name).symlink_to(path)
+        copytree(PLANS.parent / "software", design / "software")
+        ref = f"SV-{self.next_week:03}"
+        (design / "software/sv" / f"{ref}.md").write_text(
+            f'# {ref} · Voting\n\n```toml\nsoftware = "SW-001"\nassumes = []\n```\n')
+        catalogue = patch("render_scope.HELPERS", design / "helpers")
+        catalogue.start()
+        self.addCleanup(catalogue.stop)
         folder = self.root / self.draft_id
         folder.mkdir()
         (folder / "plan.toml").write_text('title = "Voting"\nproblem = "Which vote counts?"\n')
@@ -47,7 +59,8 @@ class PlanTests(unittest.TestCase):
         linked = views(plans, self.root)
         link = "(../../exercises/ex/EX-001.md)"
         rows = [line for line in linked[page].splitlines() if link in line]
-        self.assertEqual(len(rows), 2)
+        self.assertEqual(len(rows), 3)
+        self.assertIn("Lab exercises", rows.pop(0))
         for row, step in zip(rows, ("compare", "repair")):
             self.assertIn(f"· {step} —", row)
             self.assertIn("W3-02", row)
@@ -67,22 +80,27 @@ class PlanTests(unittest.TestCase):
             with self.subTest(record=path.name):
                 variant_assumptions(path.stem)
 
-    def test_variants_are_independent_of_exercises_and_coverage(self):
+    def test_one_variant_per_week(self):
         plans = load_plans(self.root)
-        step = plans["persistence"]["activities"][0]
-        page = self.root / "PLAN-003/README.md"
-        before = views(plans, self.root)
-        step["variants"] = ["SV-001", "SV-002"]
-        after = views(plans, self.root)
-        self.assertIn("| recover | [SV-001", after[page])
-        self.assertIn("| recover | [SV-002", after[page])
-        self.assertIn("No earlier teaching mapped", after[page])
-        coverage = CURRICULUM / "topic-coverage.md"
-        self.assertEqual(before[coverage], after[coverage])
-        for invalid in ([], "SV-001", ["SV-001"] * 2, ["SW-001"], ["SV-999"]):
-            step["variants"] = invalid
-            with self.assertRaises(ValueError):
-                views(plans, self.root)
+        pages = views(plans, self.root)
+        expected = {f"SV-{plan['week']:03}" for plan in plans.values()}
+        self.assertEqual(expected, {p.stem for p in (PLANS.parent / "software/sv").glob("*.md")})
+        for plan in plans.values():
+            page = pages[self.root / plan["id"] / "README.md"]
+            self.assertIn(f"**Weekly software** · [SV-{plan['week']:03} ·", page)
+        pilot = plans["persistence"]
+        for entry in (pilot, pilot["activities"][0]):
+            for field in ("variant", "variants"):
+                entry[field] = "SV-004"
+                with self.assertRaisesRegex(ValueError, "week number"):
+                    views(plans, self.root)
+                del entry[field]
+
+    def test_missing_weekly_variant(self):
+        plans = self.draft()
+        (self.root.parent / f"software/sv/SV-{self.next_week:03}.md").unlink()
+        with self.assertRaisesRegex(ValueError, "Invalid SV reference"):
+            views(plans, self.root)
 
     def test_variant_preparation_precedes_use(self):
         plans = load_plans(self.root)
@@ -90,9 +108,9 @@ class PlanTests(unittest.TestCase):
         self.assertIn("Guided practice in PLAN-003 repair", views(plans, self.root)[staging])
         pilot = plans["persistence"]
         pilot["lecture"]["introduce"].append("OP-015")
-        for step in pilot["activities"]:
-            step["variants"] = ["SV-002"]
-        page = views(plans, self.root)[self.root / "PLAN-003/README.md"]
+        with patch("render_scope.variant_assumptions", return_value=["OP-015", "OP-007"]):
+            page = views(plans, self.root)[self.root / "PLAN-003/README.md"]
+        self.assertIn("No earlier teaching mapped", page)
         self.assertIn("Exposure only in PLAN-003 lecture", page)
         self.assertIn("Guided practice in PLAN-003 recover", page)
         self.assertIn("Guided practice in PLAN-003 compare", page)
@@ -186,7 +204,7 @@ class PlanTests(unittest.TestCase):
             "route-demo": ("retest", ["W4-02"], "guided"),
         })
         page = views(plans, self.root)[self.root / "PLAN-004/README.md"]
-        self.assertEqual(page.count("(../../exercises/ex/EX-002.md)"), 2)
+        self.assertEqual(page.count("(../../exercises/ex/EX-002.md)"), 3)
 
     def test_networking_across_weeks(self):
         page = views(load_plans(self.root), self.root)[CURRICULUM / "topic-coverage.md"]
