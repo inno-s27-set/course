@@ -11,3 +11,6 @@
 [submodule "lecture-polls"]
 	path = lecture-polls
 	url = https://github.com/inno-s27-set/lecture-polls.git
+[submodule "wiki"]
+	path = wiki
+	url = https://github.com/inno-s27-set/wiki.git

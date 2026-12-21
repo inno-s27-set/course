@@ -126,17 +126,54 @@ The [SSH page](../../external/inno-se-toolkit/se-toolkit-lab-4/wiki/ssh.md#permi
 Reuse these patterns.
 Check any copied commands against this year's supported environments.
 
-## Navigation requirement and delivery proposal
+## Instructor wiki checkout
+
+The [public wiki](https://github.com/inno-s27-set/wiki) holds shared explanations and troubleshooting.
+The course pins the reviewed wiki commit at `wiki/` so instructors can reproduce the reference for each course revision.
+Student labs can link directly to the public default branch and receive later corrections.
+Keep lab-specific paths, startup commands and expected results in the lab.
+
+From the course root, run this after cloning or switching course revisions.
+It checks out only the recorded wiki revision and requires no private credentials for the wiki.
+
+```sh
+git submodule update --init -- wiki
+```
+
+### Propose a wiki change
+
+Start a branch from the latest public main branch in a clean wiki checkout.
+Replace `clarify-path` with a descriptive branch name.
+
+```sh
+git -C wiki fetch origin
+git -C wiki switch -c clarify-path origin/main
+```
+
+Follow the [wiki contribution guide](https://github.com/inno-s27-set/wiki/blob/main/CONTRIBUTING.md) to test examples and preserve released links.
+Commit the edits inside `wiki/`, push the branch to the wiki repository or a fork and open a pull request against `inno-s27-set/wiki`.
+Keep instructor notes and solutions private.
+
+### Advance the course pin
+
+After merge, replace `REVIEWED_SHA` with the full commit ID reviewed on the wiki's main branch.
+From the course root, inspect the changes and commit the new pin separately.
+
+```sh
+git -C wiki fetch origin
+git -C wiki switch --detach REVIEWED_SHA
+git diff --submodule=log -- wiki
+git add -- wiki
+git commit -m "docs: advance the reviewed wiki revision" -- wiki
+```
+
+Keep merged commits reachable in the public wiki so older course checkouts can still fetch them.
+To revisit an earlier reference, switch to that course revision and repeat the wiki checkout command above.
+
+## Navigation test
 
 Students should be able to open the relevant explanation from a lab step and resume at that step without losing their place.
 Setup help must be available while the development environment is still broken.
-
-Proposed approach — maintain common concepts once in the course repository.
-When preparing a lab release, export a pinned copy of the Markdown and its assets into the lab's tracked `wiki/` directory.
-Record the source revision and check relative links, headings and images in the released tree.
-Keep lab-specific paths, startup commands and expected results in the lab.
-Fix shared material at the source and refresh only the affected lab snapshots.
-This costs repository space and a release step, while preserving independent updates and local navigation after a normal clone.
 
 Give the same novice two tasks in a fresh checkout before starting any services.
 
