@@ -125,7 +125,7 @@ A link to a guide tells readers where to look.
 It says nothing about which parts students encounter.
 
 If an activity implements an exercise, follow the exercise to its required capabilities.
-Then check which software provides them.
+Then check which software variants the activity uses and what the lab environment supplies.
 
 Read the symbol beside each entity as the number allowed for one entity at the other end.
 `||` means exactly one, `o|` or `|o` zero or one, `o{` or `}o` zero or more, and `|{` or `}|` one or more.
@@ -150,6 +150,13 @@ erDiagram
     EXERCISE }o--o{ PRINCIPLE : uses
     EXERCISE }o--|{ OPERATION : requires
     EXERCISE }o--o{ CAPABILITY : requires
+    SOFTWARE ||--o{ SOFTWARE_VARIANT : has
+    ACTIVITY }o--o{ SOFTWARE_VARIANT : uses
+    SOFTWARE_VARIANT }o--o{ CONCEPT : assumes
+    SOFTWARE_VARIANT }o--o{ PRINCIPLE : assumes
+    SOFTWARE_VARIANT }o--o{ OPERATION : assumes
+    SOFTWARE_VARIANT }o--o{ CONSTRAINT : cites
+    SOFTWARE_VARIANT }o--o{ CAPABILITY : provides
     SOFTWARE }o--o{ CAPABILITY : provides
     EXERCISE }o--o{ CONSTRAINT : cites
     SOFTWARE }o--o{ CONSTRAINT : cites
@@ -217,9 +224,25 @@ To find an exercise’s outcomes in a plan, follow its activities to the outcome
 To find the exercises contributing to an outcome, follow the same links in reverse.
 An unscheduled exercise has no plan-specific outcome yet.
 
+A [software variant](glossary.md#software-variant) bounds the implementation students encounter.
+An activity selects the variant so the same exercise can run against different implementations.
+Several activities may share one variant or compare several.
+Each variant has its own functional and quality requirements in the product repository.
+Teaching order implies no inheritance of features or requirements.
+
+Review what students must understand to complete the task.
+Compare the variant’s assumptions with earlier teaching and practice.
+Keep new learning in the activity’s teaching roles and explain which details the supplied interface hides.
+An assumption adds no teaching coverage.
+Remove complexity that serves no required capability or learning goal.
+
+> **Example — Lecture Polls.**
+> A supplied lookup lets students test whether a vote survives container replacement before they learn SQL.
+> If students must choose the query filters themselves, the plan needs to teach that operation or show earlier preparation.
+
 A tool enables a student to perform an operation.
 Its presence alone cannot establish that the target system exposes the necessary state.
-For each required capability, look for evidence that the chosen application and lab environment together provide it under the cited constraints.
+For each required capability, look for evidence that the selected variants and lab environment together provide it under the cited constraints.
 Treat unverified support as an open question.
 When a capability is missing, students may complete the task yet lack the evidence needed to demonstrate the outcome.
 

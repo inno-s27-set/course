@@ -15,6 +15,9 @@ problem_id = "PROB-003"
 problem = "What happens when a student changes their vote?"
 ```
 
+On a detailed activity, list the [software variants](../software/README.md) in `variants`.
+The instructor guide shows the most recent earlier practice, falling back to exposure or a review warning.
+
 Use `problem_id` to link an existing [engineering problem](../problems/README.md).
 The optional `problem` text is a prompt for this plan. Either field can appear on its own.
 

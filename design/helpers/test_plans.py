@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from render_competencies import html, load_competencies, model
-from render_scope import topic_coverage, topic_memberships, views
+from render_scope import topic_coverage, topic_memberships, variant_assumptions, views
 from render_tools import render as render_tools
 from plans import CURRICULUM, PLANS, load_plans
 
@@ -61,6 +61,41 @@ class PlanTests(unittest.TestCase):
             steps[0]["exercise"] = invalid
             with self.assertRaisesRegex(ValueError, "Invalid EX reference"):
                 views(plans, self.root)
+
+    def test_all_variant_records_link_to_known_software_and_items(self):
+        for path in (PLANS.parent / "software/sv").glob("*.md"):
+            with self.subTest(record=path.name):
+                variant_assumptions(path.stem)
+
+    def test_variants_are_independent_of_exercises_and_coverage(self):
+        plans = load_plans(self.root)
+        step = plans["persistence"]["activities"][0]
+        page = self.root / "PLAN-003/README.md"
+        before = views(plans, self.root)
+        step["variants"] = ["SV-001", "SV-002"]
+        after = views(plans, self.root)
+        self.assertIn("| recover | [SV-001", after[page])
+        self.assertIn("| recover | [SV-002", after[page])
+        self.assertIn("No earlier teaching mapped", after[page])
+        coverage = CURRICULUM / "topic-coverage.md"
+        self.assertEqual(before[coverage], after[coverage])
+        for invalid in ([], "SV-001", ["SV-001"] * 2, ["SW-001"], ["SV-999"]):
+            step["variants"] = invalid
+            with self.assertRaises(ValueError):
+                views(plans, self.root)
+
+    def test_variant_preparation_precedes_use(self):
+        plans = load_plans(self.root)
+        staging = self.root / "PLAN-004/README.md"
+        self.assertIn("Guided practice in PLAN-003 repair", views(plans, self.root)[staging])
+        pilot = plans["persistence"]
+        pilot["lecture"]["introduce"].append("OP-015")
+        for step in pilot["activities"]:
+            step["variants"] = ["SV-002"]
+        page = views(plans, self.root)[self.root / "PLAN-003/README.md"]
+        self.assertIn("Exposure only in PLAN-003 lecture", page)
+        self.assertIn("Guided practice in PLAN-003 recover", page)
+        self.assertIn("Guided practice in PLAN-003 compare", page)
 
     def test_teaching_links(self):
         plans = load_plans(self.root)

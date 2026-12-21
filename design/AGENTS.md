@@ -35,7 +35,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
-| `render_scope.py` | `plans/PLAN-NNN/plan.toml`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and exercises | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/PLAN-NNN/README.md` |
+| `render_scope.py` | `plans/PLAN-NNN/plan.toml`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems, exercises and software variants with their assumptions | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/PLAN-NNN/README.md` |
 | `render_tools.py` | `plans/PLAN-NNN/plan.toml`, `curriculum/competencies.toml`, OP tool links and TOOL records | `curriculum/tools.md` |
 | `render_competencies.py` | `plans/PLAN-NNN/plan.toml`, `curriculum/competencies.toml`, `helpers/review.template.html` | `curriculum/competencies.html` |
 

@@ -59,6 +59,17 @@ The default signal leaves no opportunity for application cleanup.
 | 35 | **Practice** · [EX-001 · Diagnose a lost vote and verify the repair](../../exercises/ex/EX-001.md) · compare — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. | Supply the replacement command. Ask why a successful restart test concealed the missing mount. | W3-02 |
 | 50 | **Eligible for a practical check** · [EX-001 · Diagnose a lost vote and verify the repair](../../exercises/ex/EX-001.md) · repair — Apply the patch mounting `records` at `/data`. Locally and on staging, save a fresh vote, replace the database container and verify the same record and volume. Explain what automatic cleanup retains. | Provide the staging procedure. Compare mount source and destination before and after replacement. The patch cannot restore discarded data. | W3-02 |
 
+## Software variants
+
+Review earlier teaching separately from [capability evidence](../../software/README.md#review-a-software-change).
+Practice does not establish mastery.
+
+| Activity | Variant | Assumptions and earlier preparation |
+| --- | --- | --- |
+| recover | [SV-001 · Vote storage](../../software/sv/SV-001.md) | No additional prerequisites |
+| compare | [SV-001 · Vote storage](../../software/sv/SV-001.md) | No additional prerequisites |
+| repair | [SV-001 · Vote storage](../../software/sv/SV-001.md) | No additional prerequisites |
+
 ## Teaching links
 
 Demonstrations show what a prompt asks for.

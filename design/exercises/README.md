@@ -31,7 +31,8 @@ Describe the question it helps answer there.
 ## Scheduling and review
 
 In a [weekly plan](../plans/PLAN-003/plan.toml), set `exercise = "EX-001"` on each relevant activity.
-Omit the field for standalone activities. Keep outcomes, timing, support and teaching roles in the plan.
+Omit the field for standalone activities.
+Select [software variants](../software/README.md) on the activity independently of the exercise. Keep outcomes, timing, support and teaching roles in the plan.
 An exercise can await scheduling. Its item lists never add teaching coverage.
 
 To review a gap, find the capability ID in `ex/`, then the exercise ID in the plans.
@@ -40,7 +41,7 @@ Follow each matching activity's `outcomes` in the same plan and review the corre
 ### Review a persistence gap
 
 In [EX-001](ex/EX-001.md), students need to [retrieve the same record](../capabilities/cap/CAP-001.md) before and after each intervention.
-Check the [application](../software/sw/SW-001.md) for that lookup and the [lab environment](../software/sw/SW-002.md) for [controlled container replacement](../capabilities/cap/CAP-003.md).
+Check the [storage variant](../software/sv/SV-001.md) for that lookup and the [lab environment](../software/sw/SW-002.md) for [controlled container replacement](../capabilities/cap/CAP-003.md).
 
 Suppose students can restart the database but cannot replace its container.
 In the [instructor guide](../plans/PLAN-003/README.md#instructor-guide), find the activities that address W3-02.

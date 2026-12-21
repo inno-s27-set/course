@@ -32,6 +32,10 @@ Derive the reverse lookup in the last column from that source, even when an inde
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
 | Problem anchors plan | A plan can select one central problem. Several plans can select the same problem. | Optional `problem_id` in `plan.toml` | Plans for a problem |
 | Problem motivates exercise | A problem can motivate several exercises and an exercise can serve several problems. | **Exercises** links in the [problem record](../problems/README.md) | Problems an exercise helps investigate |
-| Software provides capability | Several applications or environments may provide the same capability. A requirement can have no known provider. | Pilot capability references with supporting evidence on each software record | Candidate providers for a capability |
+| Software has variant | Each variant belongs to one application or environment. | `software` in the [variant record](../software/README.md) | Variants affected by a software change |
+| Activity uses variant | Zero or more per activity. A variant can be reused or await scheduling. | `activities[].variants` | Activities using a variant |
+| Variant assumes concept, principle or operation | Record only prior knowledge required by the implementation. | `assumes` in the variant record | Earlier teaching to review |
+| Variant cites constraint | Explain which limits affect scope. | Constraint links in the variant record | Variants affected by a limit |
+| Variant or shared software provides capability | Evidence applies only under the tested conditions. | Capability assessments on variants or shared environment records | Candidate providers for a capability |
 | Tool enables operation | Students can perform the action with this tool. | Existing OP **Tools** list | Operations available with a tool |
 | Topic groups concept, principle or operation | The guide develops this distinction, prediction or action. An item may belong to several topics or none. | Optional [Members list](../topics/containers.md#members) in the guide, by record ID | Topics for an item |

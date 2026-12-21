@@ -5,7 +5,8 @@
 Publish each lab in a separate repository.
 Each student forks that lab's repository and works in their own fork.
 Each lab ships a runnable version of the code needed for that investigation.
-For [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project), start with Python functions and add storage and HTTP as students learn to inspect them.
+For [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project), select the [software variant](../software/README.md) for each activity and record its ID alongside the release revisions.
+Include only the layers the investigation needs.
 Start from a tested baseline and allow fixes between lab releases.
 Record any deliberate fault and its expected symptom separately from baseline behavior.
 Previous forks retain student work and review history.

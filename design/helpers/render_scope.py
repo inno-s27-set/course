@@ -1,6 +1,7 @@
 """Generate the proposed scope review with Python 3.11+."""
 import argparse
 import re
+import tomllib
 from pathlib import Path
 from posixpath import normpath
 from typing import NamedTuple
@@ -324,6 +325,63 @@ def pilot_mappings(outcomes, activities, tools):
     return lines
 
 
+def variant_assumptions(ref):
+    catalogue_title(ref, "software/sv")
+    source = (HELPERS.parent / "software/sv" / f"{ref}.md").read_text()
+    blocks = re.findall(r"^```toml\n(.*?)^```$", source, re.M | re.S)
+    if len(blocks) != 1:
+        raise ValueError(f"Expected one TOML block in {ref}")
+    record = tomllib.loads(blocks[0])
+    catalogue_title(record.get("software"), "software/sw")
+    refs = record.get("assumes")
+    if refs != []:
+        item_links(refs)
+    return refs
+
+
+def variant_review(plans, pilot):
+    exposure, practice = {}, {}
+    rows = []
+    for plan in plans.values():
+        for ref in plan.get("lecture", {}).get("introduce", []):
+            exposure[ref] = f"{plan['id']} lecture"
+        for step in plan.get("activities", []):
+            source = f"{plan['id']} {step['id']}"
+            if plan is pilot and "variants" in step:
+                variants = step["variants"]
+                if (not isinstance(variants, list) or not variants
+                        or not all(isinstance(v, str) for v in variants)
+                        or len(set(variants)) != len(variants)):
+                    raise ValueError(f"Expected distinct variants in {source}")
+                for variant in variants:
+                    link = catalogue_link(variant, "software/sv")
+                    evidence = []
+                    for ref in variant_assumptions(variant):
+                        if ref in practice:
+                            status = practice[ref]
+                        elif ref in exposure:
+                            status = f"Exposure only in {exposure[ref]}. Review practice."
+                        else:
+                            status = "Review required. No earlier teaching mapped."
+                        evidence.append(f"{item_links([ref])} — {status}")
+                    detail = "<br>".join(evidence) or "No additional prerequisites"
+                    rows.append(f"| {step['id']} | {link} | {detail} |")
+            for ref, role in step.get("teaching", {}).items():
+                if role == "introduce":
+                    exposure[ref] = source
+                elif role in ("guided", "independent", "practise"):
+                    practice[ref] = f"{ACTIVITY_ROLES[role][0]} in {source}"
+        if plan is pilot:
+            break
+    if not rows:
+        return []
+    return ["## Software variants", "",
+            "Review earlier teaching separately from [capability evidence](../../software/README.md#review-a-software-change).",
+            "Practice does not establish mastery.", "",
+            "| Activity | Variant | Assumptions and earlier preparation |",
+            "| --- | --- | --- |", *rows, ""]
+
+
 def render_pilot(plans, pilot):
     key = pilot["key"]
     plan = plans[key]
@@ -411,6 +469,7 @@ def render_pilot(plans, pilot):
                 lines.append(f"| {a['minutes']} | {label} · {a['id']} — {a['task']} | {a['support']} | {', '.join(a['outcomes'])} |")
         lines.append("")
     lines.extend([
+        *variant_review(plans, plan),
         *teaching_links(pilot),
         *pilot_mappings(outcomes, activities, pilot.get("operation_tools", {})), "",
         "## Assessment coverage", "",

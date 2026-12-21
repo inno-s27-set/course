@@ -117,7 +117,14 @@ The number in the [plan ID](plans/README.md) gives the teaching week. Prerequisi
 ## Software
 
 The application students investigate or the lab environment that runs it and exposes controls and observations.
-Evaluate each as a provider of [capabilities](#capability) for an exercise.
+Its identity stays the same across [variants](#software-variant).
+
+## Software variant
+
+An independently scoped implementation of one [software](#software) system for a teaching purpose.
+Its scope specifies the behavior students encounter, the knowledge it assumes and the details it hides.
+A build identifies a particular realization of that scope.
+Check [capabilities](#capability) against the build used for the activity.
 
 ## SWP
 
