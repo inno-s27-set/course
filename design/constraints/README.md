@@ -1,7 +1,11 @@
 # SET course constraints
 
-**Given** constraints come from confirmed conditions, resource limits or course requirements.
-**Derived** constraints follow from those limits, [assumptions](../assumptions/README.md) or the current plan.
+Each record states one constraint.
+Set `origin` in the frontmatter of each active record.
+
+- `given` — The constraint comes from confirmed conditions, resource limits or course requirements.
+- `derived` — The constraint follows from those limits, [assumptions](../assumptions/README.md) or the current plan.
+
 When a premise changes, review the linked [course decisions](../course-decisions/README.md).
 
 ## Index
@@ -13,7 +17,7 @@ IDs follow creation order, so numbers within a topic may have gaps.
 Assign the next ID after the highest issued number, create `con/CON-NNN.md` and link it under the relevant topic below.
 Keep the ID when moving or renaming a record and never reuse a retired ID.
 
-Set `status` to `active` or `retired`.
+Set `status` in frontmatter to `active` or `retired`.
 State the given conditions or link the premises of a derived limit.
 Explain how the limit affects the course and link the relevant decisions.
 
@@ -21,7 +25,9 @@ Explain how the limit affects the course and link the relevant decisions.
 
 - [CON-001](con/CON-001.md) — Preparation for different SWP roles
 - [CON-002](con/CON-002.md) — Entry skills
-- [CON-003](con/CON-003.md) — Independent work and AI assistance
+- [CON-017](con/CON-017.md) — Time to learn required tools
+- [CON-003](con/CON-003.md) — AI assistance in labs and exams
+- [CON-018](con/CON-018.md) — Feasibility without AI
 - [CON-004](con/CON-004.md) — A system students can understand
 - [CON-005](con/CON-005.md) — Consistent delivery across instructors
 
@@ -30,7 +36,8 @@ Explain how the limit affects the course and link the relevant decisions.
 - [CON-006](con/CON-006.md) — Course workload
 - [CON-007](con/CON-007.md) — Setup and investigation time
 - [CON-008](con/CON-008.md) — Quiz and exam timetable
-- [CON-009](con/CON-009.md) — Group staffing and defense capacity
+- [CON-009](con/CON-009.md) — Group staffing
+- [CON-019](con/CON-019.md) — Defense capacity
 
 ### Environment and assessment
 
