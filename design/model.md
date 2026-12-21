@@ -14,6 +14,9 @@ To find when students use it, start with the activity or outcome in a problem pl
 A link to a guide tells readers where to look.
 It says nothing about which parts students encounter.
 
+If an activity implements an exercise, follow the exercise to its required capabilities.
+Then check which software provides them.
+
 Read the symbol beside each entity as the number allowed for one entity at the other end.
 `||` means exactly one, `o|` or `|o` zero or one, `o{` or `}o` zero or more, and `|{` or `}|` one or more.
 The diagram includes proposed relationships.
@@ -32,6 +35,14 @@ erDiagram
     PLAN ||--o{ ACTIVITY : contains
     PLAN ||--o{ OUTCOME : defines
     PLAN ||--o{ CHECK : specifies
+    ACTIVITY }o--o| EXERCISE : implements
+    EXERCISE }o--o{ CONCEPT : uses
+    EXERCISE }o--o{ PRINCIPLE : uses
+    EXERCISE }o--|{ OPERATION : requires
+    EXERCISE }o--o{ CAPABILITY : requires
+    SOFTWARE }o--o{ CAPABILITY : provides
+    EXERCISE }o--o{ CONSTRAINT : cites
+    SOFTWARE }o--o{ CONSTRAINT : cites
     ACTIVITY }|--|{ OUTCOME : addresses
     ACTIVITY }o--o{ CONCEPT : uses
     ACTIVITY }o--o{ PRINCIPLE : uses
@@ -92,32 +103,18 @@ In the [Week 7 pilot](weeks/WEEK-07/plan.toml), every detailed outcome has at le
 | Criterion evaluates evidence | Decide which part of the standard the observation meets. | Judgment against the outcome criterion and limit | Evidence considered for a criterion |
 | Evidence informs competency | Decide what the student demonstrated with the help received. | Judgment using the CMP's expectations and the observed work | Evidence supporting a competency judgment |
 
-## Exercises and software
+### Exercises and software
 
 An [exercise](glossary.md#exercise) describes what students set out to accomplish.
 An [activity](glossary.md#activity) schedules part or all of that work.
 Splitting diagnosis and repair across two activities changes the timetable while preserving the exercise.
 A demonstration can stand alone.
 
-This view extends the diagram above. The [exercise catalogue](exercises/README.md) records these links for persistence and staging.
-
-```mermaid
-erDiagram
-    ACTIVITY }o--o| EXERCISE : implements
-    ACTIVITY }|--|{ OUTCOME : addresses
-    EXERCISE }o--o{ CONCEPT : uses
-    EXERCISE }o--o{ PRINCIPLE : uses
-    EXERCISE }o--|{ OPERATION : requires
-    EXERCISE }o--o{ CAPABILITY : requires
-    SOFTWARE }o--o{ CAPABILITY : provides
-    EXERCISE }o--o{ CONSTRAINT : cites
-    SOFTWARE }o--o{ CONSTRAINT : cites
-```
+The [exercise catalogue](exercises/README.md) records these links for persistence and staging.
 
 | Link | Meaning | Source | Derived inverse |
 | --- | --- | --- | --- |
 | Activity implements exercise | An activity names at most one exercise. An exercise can await scheduling or span several activities. | Optional `activities[].exercise` in the plan | Activities for an exercise |
-| Activity addresses outcome | Each activity and each detailed outcome have at least one such link. Follow the exercise's activities within a plan to find its outcomes. | Existing `activities[].outcomes` | Exercises contributing to an outcome via its activities |
 | Exercise uses concept or principle | Identify any distinctions or rules students assume or practise. | Pilot item links with roles on the exercise | Exercises using an item, by role |
 | Exercise requires operation | Identify at least one action students must perform, including any assumed skills. | Pilot OP links with roles on the exercise | Exercises requiring an operation, by role |
 | Exercise requires capability | Specify any behavior, control or observation needed to complete the task. | Pilot capability references on the exercise | Exercises affected by a gap |
@@ -127,6 +124,8 @@ erDiagram
 Use **assume** for prerequisite concepts, principles and operations and **practise** for those students develop in the exercise.
 Keep the minutes, support and planned teaching roles for each step in the plan.
 Derive scheduled coverage from those activities alone.
+To find an exercise’s outcomes in a plan, follow its activities to the outcomes they address.
+To find the exercises contributing to an outcome, follow the same links in reverse.
 An unscheduled exercise has no plan-specific outcome yet.
 
 A tool enables a student to perform an operation. Its presence alone cannot establish that the target system exposes the necessary state.
@@ -135,7 +134,7 @@ Treat unverified support as an open question.
 If a capability is missing, follow the affected activities to their outcomes before changing the exercise or selecting different software.
 In reverse, collect the capabilities required by the planned exercises to define what a replacement application must supply after accounting for what the environment already provides.
 
-### Week 3 persistence
+#### Week 3 persistence
 
 [Lecture Polls](software/sw/SW-001.md) lacks a runnable save and lookup for [CAP-001](capabilities/cap/CAP-001.md).
 Until students can retrieve the same vote, neither a disappearance nor a successful repair can be demonstrated.
