@@ -30,4 +30,45 @@ Preserve past evaluations and issue a new ID when replacing a goal with a materi
 
 ## Index
 
-No goals recorded yet.
+| ID                        | Goal                                                   | Iteration | Status   |
+| ------------------------- | ------------------------------------------------------ | --------- | -------- |
+| [TOS-001](tos/TOS-001.md) | Students independently investigate and verify a repair | S27       | proposed |
+| [TOS-002](tos/TOS-002.md) | Every course pass has individual evidence              | S27       | proposed |
+
+## S27 proposal
+
+Two failures matter even in isolation.
+SET could teach too few students to investigate a problem on their own.
+It could also certify students who still need someone else to make the crucial decisions.
+The first question concerns the whole cohort, the second concerns each pass.
+Both follow from the [handoff to Software Project](../curriculum/overview.md#purpose-and-handoff).
+
+Neither target has been agreed or evaluated.
+The course lead should record the decision and the actual grade submission deadline before teaching starts.
+These proposals leave [grading policy](../assessment/assessment.md#grading-baseline-for-the-individual-exam) open.
+
+### Evaluating S27
+
+Once the mandatory set is agreed, require **all met** for success.
+**Any missed** establishes failure, even with another goal unverified.
+Otherwise report **insufficient evidence**.
+An empty agreed set cannot establish success.
+For a known nonempty denominator, compare exact fractions without rounding.
+Count unknown outcomes first as unsuccessful and then as successful.
+If both calculations agree, use that verdict and report the gap.
+If they differ, leave the measure unverified.
+Reconcile missing population records before claiming a rate.
+
+> **Example — S27 review.**
+> With both goals adopted, 85 demonstrations among 100 students and evidence for all 82 passes would meet both.
+> With 84 demonstrations and two unknowns, the range is 84–86%, so sound passes alone leave success unverified.
+> With 83 and one unknown, even 84% falls short, regardless of an incomplete pass audit.
+> One confirmed unsupported pass defeats success even with 99 demonstrations.
+
+### Earlier targets considered
+
+| Earlier S27 target                                                      | Why it was excluded                                                                                                               |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| At least 85% of students pass the course                                | A passing grade alone cannot establish independent investigation.                                                                 |
+| At least 85% of students match more than 80% of tools to their purposes | Recall alone cannot show whether students can choose a tool for an unfamiliar problem.                                            |
+| Median setup time under two academic hours per lab                      | The median hides long delays and can leave less than the [100 minutes reserved for investigation](../constraints/con/CON-007.md). |

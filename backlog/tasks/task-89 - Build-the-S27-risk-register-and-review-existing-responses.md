@@ -4,7 +4,7 @@ title: Build the S27 risk register and review existing responses
 status: To Do
 assignee: []
 created_date: '2026-12-21T11:36:48Z'
-updated_date: '2026-12-21T11:39:47Z'
+updated_date: '2026-12-21T12:18:52Z'
 labels: []
 dependencies:
   - TASK-88
@@ -48,3 +48,9 @@ Review the current design for ways course goals, delivery or compliance could fa
 6. Update CDR links to risks mitigated and goals advanced where the rationale supports them. For each response state what observation would justify revisiting the decision. Identify mitigation, contingency, evidence collection and owner gaps. Search active and historical Backlog records before linking or creating focused follow-ups with measurable completion criteria.
 7. Reconcile every goal and retrospective candidate against the register. Trace one risk from source to response, trigger, fallback and verification and one new risk with no historical PP. Check that untested mitigation leaves uncertainty visible, verify reverse lookups and run documentation and link checks.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From TASK-88 review: Check whether setup delays or interruptions displace the 100 minutes of investigation in labs 2–9, including students who never finish setup. No readiness cutoff was adopted. Review full-group defense trials for equivalent prompts, hint recording, TA agreement and recovery slots. Confirm who can reconcile enrollment, withdrawals, attempts and grades under retention rules and test that reconciliation before adopting the goals.
+<!-- SECTION:NOTES:END -->
