@@ -3,14 +3,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from week_plans import load_weeks
+from plans import load_plans
 from render_competencies import load_competencies
 from render_tools import coverage, generate, history, inventory, render
 
 
 class ToolTests(unittest.TestCase):
     def setUp(self):
-        self.pilot = load_weeks()["count"]
+        self.pilot = load_plans()["count"]
         self.profiles = load_competencies()["pilot"]
         self.tools = inventory()
         self.quiz = next(c for c in self.pilot["checks"] if c["id"] == "quiz")
@@ -43,7 +43,7 @@ class ToolTests(unittest.TestCase):
         for op, tool in [("OP-001", "TOOL-999"), ("OP-001", "TOOL-006"),
                          ("OP-999", "TOOL-005")]:
             with self.subTest(op=op, tool=tool), self.assertRaises(ValueError):
-                pilot = load_weeks()["count"]
+                pilot = load_plans()["count"]
                 pilot["operation_tools"][op] = tool
                 coverage(pilot, self.profiles, self.tools)
         self.quiz["tested_tools"] = ["TOOL-999"]

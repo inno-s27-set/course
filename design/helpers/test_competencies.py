@@ -3,23 +3,23 @@ import re
 import unittest
 
 from render_scope import HELPERS, activity_operations, render_pilot
-from week_plans import load_weeks
+from plans import load_plans
 from render_competencies import html, load_competencies, model
 
 
 class ReviewTests(unittest.TestCase):
     def setUp(self):
-        self.weeks = load_weeks()
-        self.pilot = self.weeks["count"]
+        self.plans = load_plans()
+        self.pilot = self.plans["count"]
         self.data = load_competencies()
 
     def build(self):
-        db = model(self.weeks, self.pilot, self.data)
+        db = model(self.plans, self.pilot, self.data)
         self.addCleanup(db.close)
         return db
 
     def test_pilot_mappings(self):
-        guide = render_pilot(self.weeks, self.pilot)
+        guide = render_pilot(self.plans, self.pilot)
         guide = guide.split("## Operations and tools", 1)[1]
         for step in self.pilot["activities"]:
             row = next(line for line in guide.splitlines() if line.startswith(f"| {step['id']} |"))
@@ -47,19 +47,19 @@ class ReviewTests(unittest.TestCase):
             ("operation_tools", "OP-005", "TOOL-999", "TOOL reference"),
         ]:
             with self.subTest(group=group, field=field):
-                pilot = load_weeks()["count"]
+                pilot = load_plans()["count"]
                 item = pilot[group] if group == "operation_tools" else pilot[group][0]
                 if field == "operations":
                     item.pop("teaching", None)
                 item[field] = value
                 with self.assertRaisesRegex(ValueError, error):
-                    render_pilot(self.weeks, pilot)
+                    render_pilot(self.plans, pilot)
 
     def test_schedule_and_links(self):
         db = self.build()
         self.assertEqual(db.execute(
             "SELECT sum(minutes) FROM item WHERE week=?",
-            (list(self.weeks).index("count") + 1,)).fetchone()[0], 100)
+            (list(self.plans).index("count") + 1,)).fetchone()[0], 100)
         self.assertEqual(db.execute("SELECT sum(minutes) FROM item").fetchone()[0],
                          11 * 180 - 8 * 80)
         page = html(db, self.pilot)
@@ -89,8 +89,8 @@ class ReviewTests(unittest.TestCase):
             "SELECT id FROM coverage WHERE NOT activities OR NOT checks").fetchall())
 
     def test_cycle(self):
-        self.weeks["setup"]["requires"] = ["revision"]
-        with self.assertRaisesRegex(ValueError, "earlier weeks"):
+        self.plans["setup"]["requires"] = ["revision"]
+        with self.assertRaisesRegex(ValueError, "earlier plans"):
             self.build()
 
     def test_pilot_cycle(self):

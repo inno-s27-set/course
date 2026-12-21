@@ -33,7 +33,7 @@ A student can continue working while queued, so waiting time need not equal lost
 
 ## How to run the exercise
 
-Use the [week 7 walkthrough](../../weeks/WEEK-07/README.md#instructor-guide) and the [ordinary lab timetable](../../curriculum/weeks.md#timing-assumptions).
+Use the [week 7 walkthrough](../../plans/PLAN-007/README.md#instructor-guide) and the [ordinary lab timetable](../../curriculum/weeks.md#timing-assumptions).
 Students and the TA work in parallel.
 
 | Elapsed minutes | Students | TA |

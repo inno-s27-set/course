@@ -1,7 +1,7 @@
 # Eleven-session teaching plan
 
 Follow the [Lecture Polls proposal](../course-decisions/cdr/CDR-002.md) from a Python function to a running system.
-The [week register](../weeks/README.md) contains the editable plans and teaching order.
+The [plan register](../plans/README.md) contains the editable plans and teaching order.
 All activities depend on [software still to be supplied](../software/sw/SW-001.md).
 Time them with first-year students before adopting the estimates.
 
@@ -108,7 +108,7 @@ When a common delay is avoidable, fix the workflow before cutting a learning act
 
 ## Practice budget
 
-Each row splits the 100 investigation minutes in the [weekly plans](../weeks/README.md).
+Each row splits the 100 investigation minutes in the [weekly plans](../plans/README.md).
 Adaptation includes changing a supplied input, filter or check. Investigation includes reading, diagnosis and repair.
 Count waits, report entries and scheduled visits within the relevant activity. Keep routine setup, quiz, review and debrief in the other 80 minutes.
 These estimates replace the earlier project timings for planning. The [topic exercise estimates](topic-outcomes.md#can-the-practice-fit) are a separate grouping of practice and do not add hours.
@@ -157,7 +157,7 @@ Students show the action live and explain the result. Staff use the last two col
 
 ### Week 7 example to pilot
 
-Use the [paper walkthrough](../topics/database.md#week-7-paper-walkthrough) and [timed guide](../weeks/WEEK-07/README.md#instructor-guide).
+Use the [paper walkthrough](../topics/database.md#week-7-paper-walkthrough) and [timed guide](../plans/PLAN-007/README.md#instructor-guide).
 Teach the SQL lookup on a different voter first. Record the revision, time, hints and how many students complete the working trace unaided.
 Give each student only the opening prompt, access to the working build and the reference for a different voter.
 Record their prediction and how far they get individually before offering hints or pair work.

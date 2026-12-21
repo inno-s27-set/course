@@ -6,23 +6,23 @@ import sqlite3
 import tomllib
 
 from render_scope import render_pilot
-from week_plans import CURRICULUM, HELPERS, load_weeks, validate
+from plans import CURRICULUM, HELPERS, load_plans, validate
 
 
 def load_competencies():
     return tomllib.loads((CURRICULUM / "competencies.toml").read_text())
 
 
-def model(weeks, pilot, data):
-    validate(weeks)
-    render_pilot(weeks, pilot)
+def model(plans, pilot, data):
+    validate(plans)
+    render_pilot(plans, pilot)
     targets = data["targets"]
-    if targets.keys() != {k for k, w in weeks.items() if "check" in w}:
+    if targets.keys() != {k for k, w in plans.items() if "check" in w}:
         raise ValueError("Each scheduled problem needs one exit target")
-    for key, plan in weeks.items():
+    for key, plan in plans.items():
         if "checks" not in plan:
             continue
-        profiles = data["pilot"] if key == pilot["week"] else data.get("checks", {}).get(key, {})
+        profiles = data["pilot"] if key == pilot["key"] else data.get("checks", {}).get(key, {})
         if profiles.keys() != {c["id"] for c in plan["checks"]}:
             raise ValueError(f"Classify every check in {key} exactly once")
         for ident, (status, evidence) in profiles.items():
@@ -33,14 +33,14 @@ def model(weeks, pilot, data):
     db = sqlite3.connect(":memory:")
     db.row_factory = sqlite3.Row
     try:
-        populate(db, weeks, pilot, data, targets)
+        populate(db, plans, pilot, data, targets)
     except Exception:
         db.close()
         raise
     return db
 
 
-def populate(db, weeks, pilot, data, targets):
+def populate(db, plans, pilot, data, targets):
     db.executescript("""
         PRAGMA foreign_keys = ON;
         CREATE TABLE item(
@@ -76,24 +76,24 @@ def populate(db, weeks, pilot, data, targets):
         links.extend((key, relation, ref) for ref in refs)
 
     profiles = data["profiles"]
-    for number, (key, week) in enumerate(weeks.items(), 1):
+    for number, (key, plan) in enumerate(plans.items(), 1):
         if key not in targets:
-            add(key, "Draft", week["title"], week["problem"])
+            add(key, "Draft", plan["title"], plan["problem"])
             continue
         t = targets[key]
-        focus = (week.get("lecture") or week["lab"])["focus"]
+        focus = (plan.get("lecture") or plan["lab"])["focus"]
         add(key, "Competency", t["name"], t["task"], t["why"],
-            "SWP 2026 · " + t["source"], week["title"], "Session focus · " + focus,
+            "SWP 2026 · " + t["source"], plan["title"], "Session focus · " + focus,
             profiles.get(key, profiles["routine"]),
-            "Success · " + week["check"], week["limit"], "Gap · " + t["gap"],
-            level=week["level"])
-        connect(key, "requires", week["requires"])
-        if key != pilot["week"]:
-            for i, (minutes, task) in enumerate(week["lab"]["tasks"], 1):
+            "Success · " + plan["check"], plan["limit"], "Gap · " + t["gap"],
+            level=plan["level"])
+        connect(key, "requires", plan["requires"])
+        if key != pilot["key"]:
+            for i, (minutes, task) in enumerate(plan["lab"]["tasks"], 1):
                 aid = f"{key}-{i}"
                 add(aid, "Activity", task, minutes=minutes)
                 connect(key, "practice", [aid])
-        if week["lab"].get("routine"):
+        if plan["lab"].get("routine"):
             early = number <= 5
             period = "2–5" if early else "6–9"
             prompt = ("Find the running service or identify the checkout and show how you verified it."
@@ -105,16 +105,16 @@ def populate(db, weeks, pilot, data, targets):
             connect(key, "check", [f"{key}-sample"])
         if key not in ("workshop", "defense"):
             cid = f"{key}-criterion"
-            add(cid, "Check", "Candidate individual check", week["check"],
+            add(cid, "Check", "Candidate individual check", plan["check"],
                 "No separate pass threshold for this performance.",
                 status="Proposed", evidence="Practice")
             connect(key, "check", [cid])
-        if key == pilot["week"]:
+        if key == pilot["key"]:
             for o in pilot["outcomes"]:
                 oid = o["id"]
                 add(oid, "Outcome", o["action"], profiles["routine"], pilot["materials"],
                     "Success · " + o["criterion"], o["limit"], level=o["level"])
-                connect(oid, "requires", o["requires"] or week["requires"])
+                connect(oid, "requires", o["requires"] or plan["requires"])
                 connect(oid, "develops", [key, *data["extra_competencies"].get(oid, [])])
             for a in pilot["activities"]:
                 add(a["id"], "Activity", a["task"], "Guidance · " + a["support"],
@@ -138,7 +138,7 @@ def populate(db, weeks, pilot, data, targets):
     for c in data["final"]:
         if c["target"] not in ("workshop", "defense"):
             raise ValueError("Final criteria must reference the investigation or defense")
-        number = list(weeks).index(c["target"]) + 1
+        number = list(plans).index(c["target"]) + 1
         add(c["id"], "Check", c["title"], c["criterion"],
             status="Proposed", evidence="Rubric")
         connect(c["target"], "check", [c["id"]])
@@ -194,7 +194,7 @@ def html(db, pilot):
     nav = "".join(f'<button value="{r["week"]}">W{r["week"]} · {clean(r["title"])}'
                   f' · {r["minutes"]} min</button>' for r in schedule)
     options = "".join(f'<option>{x}</option>' for x in sorted({r["evidence"] for r in rows} - {""}))
-    number = db.execute("SELECT week FROM item WHERE id=?", (pilot["week"],)).fetchone()[0]
+    number = db.execute("SELECT week FROM item WHERE id=?", (pilot["key"],)).fetchone()[0]
     return ((HELPERS / "review.template.html").read_text().replace("@schedule@", nav)
             .replace("@pilot_week@", str(number)).replace("@options@", options)
             .replace("@help@", clean(pilot["help"]))
@@ -205,9 +205,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    weeks = load_weeks()
-    pilot = weeks["count"]
-    db = model(weeks, pilot, load_competencies())
+    plans = load_plans()
+    pilot = plans["count"]
+    db = model(plans, pilot, load_competencies())
     output = html(db, pilot)
     path = CURRICULUM / "competencies.html"
     coverage = list(db.execute("SELECT * FROM coverage ORDER BY week,id"))

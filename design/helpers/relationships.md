@@ -28,7 +28,7 @@ Derive the reverse lookup in the last column from that source, even when an inde
 | Outcome targets competency | The performance contributes to a broader ability. | Existing `outcomes[].targets` and `rationale` | Outcomes targeting a CMP |
 | Plan contains activities, defines outcomes and specifies checks | Each detailed record belongs to one plan. | Existing `plan.toml` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
 | Plan recommends reading | A page supplies background. | Existing `notes` path, required with a summary `check` | Plans pointing to a page |
-| Position schedules plan | The entry's position gives the teaching week. | Existing `schedule.toml` order of directory IDs. The plan's `week` is its stable plan key. | Current position of a plan |
+| Position schedules plan | The entry's position gives the teaching week. | Existing `schedule.toml` order of directory IDs. The plan's `key` stays fixed when it moves. | Current position of a plan |
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
 | Problem anchors plan | A plan can select one central problem. Several plans can select the same problem. | Optional `problem_id` in `plan.toml` | Plans for a problem |
 | Problem motivates exercise | A problem can motivate several exercises and an exercise can serve several problems. | **Exercises** links in the [problem record](../problems/README.md) | Problems an exercise helps investigate |

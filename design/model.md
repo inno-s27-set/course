@@ -60,7 +60,7 @@ The plan describes the [evidence](glossary.md#evidence) to look for.
 
 > **Example — Lecture Polls, week 7 pilot.**
 > Each voter contributes only their latest choice in a poll.
-> The [pilot’s `api-count` check](weeks/WEEK-07/plan.toml) covers two outcomes.
+> The [pilot’s `api-count` check](plans/PLAN-007/plan.toml) covers two outcomes.
 > Students diagnose why the tally credits Ana with A after she switches to B and verify the repair.
 > Running the check shows which counts the API actually returns.
 > The result leaves open whether the student used a debugger or inspected a stored choice.
@@ -120,7 +120,7 @@ See [how to trace coverage across plans](helpers/README.md#trace-coverage-across
 ## How the parts fit together
 
 A topic groups material.
-To find when students use it, start with the activity or outcome in a problem plan and look up the plan's position in the [schedule](weeks/schedule.toml).
+To find when students use it, start with the activity or outcome in a problem plan and look up the plan's position in the [schedule](plans/schedule.toml).
 A link to a guide tells readers where to look.
 It says nothing about which parts students encounter.
 
@@ -194,14 +194,16 @@ Catalogue backlinks, index entries and incidental mentions help readers navigate
 
 A plan can name one central problem through `problem_id`.
 Plans without a catalogue link can still describe their situation in the title or pose a question in `problem`.
-The plan key `week` identifies the plan across schedule changes.
+The directory ID (`PLAN-NNN`) identifies the plan in the schedule.
+Prerequisites and competency targets use the plan’s `key`, which defaults to the directory ID.
+Both stay fixed when the plan moves.
 
 A plan may be unscheduled.
 Each occupied position selects one plan, at most once in the schedule.
 A summary plan can omit the lists of activities, outcomes and checks.
 
 > **Example — Lecture Polls.**
-> In the [week 7 plan](weeks/WEEK-07/plan.toml), every detailed outcome has at least one activity and one check.
+> In the [week 7 plan](plans/PLAN-007/plan.toml), every detailed outcome has at least one activity and one check.
 > Each activity and check names at least one outcome in that plan.
 
 ### Exercises and software

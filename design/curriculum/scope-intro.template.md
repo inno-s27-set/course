@@ -1,7 +1,7 @@
 # SET scope review
 
 This proposal starts with Python voting rules, traces a changed vote through HTTP and SQL, then asks students to investigate an unfamiliar incident and defend a repair.
-See the [week register](../weeks/README.md) for the teaching order and individual plans.
+See the [plan register](../plans/README.md) for the teaching order and individual plans.
 See the [Lecture Polls project](../course-decisions/cdr/CDR-002.md) for current planning.
 
 Students follow one system from a clean checkout through a customer incident.
@@ -21,7 +21,7 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
   In the staging lab, time the first [OpenObserve lookup](../topics/observability.md#introducing-openobserve) alongside the network checks.
-  See the [counting plan](../weeks/WEEK-07/README.md) for the timed steps and assessment coverage.
+  See the [counting plan](../plans/PLAN-007/README.md) for the timed steps and assessment coverage.
   See the [800-minute budget and pilot checkpoints](weeks.md#practice-budget) for proposed cuts and timing risks.
   In the telemetry lab, supply the dashboard filters if setup runs long.
 - **How much can we verify individually?**

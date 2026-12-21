@@ -1,0 +1,17 @@
+key = "defense"
+status = "draft"
+title = "A maintainer challenges the explanation for a defect"
+notes = "../assessment/exam"
+swp = "Technical handover"
+requires = ["workshop"]
+level = "Analyze"
+check = "Predict both repairs before using the laptop, demonstrate a check and explain the possible results of the next one."
+limit = "Students choose their tools. Students who pass early in lab 10 are excused. Slot length remains provisional."
+
+[lab]
+minutes = 180
+focus = "Reproduce decisive evidence from the frozen submission. Respond to a changed input or observation under the same independence rules as lab 10."
+tasks = [
+  [150, "Time 25 individual slots of six minutes each, including scoring and transitions"],
+  [30, "Allow for delays and overruns"],
+]

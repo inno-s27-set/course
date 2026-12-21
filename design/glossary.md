@@ -112,7 +112,7 @@ It can motivate several [exercises](#exercise) and anchor several [plans](#probl
 ## Problem plan
 
 The teaching record for a [problem](#problem), including time, tasks and expected performance.
-Each plan has its own stable key, independent of the problem ID and [scheduled position](weeks/schedule.toml).
+Each plan has its own stable key, independent of the problem ID and [scheduled position](plans/schedule.toml).
 
 ## Software
 

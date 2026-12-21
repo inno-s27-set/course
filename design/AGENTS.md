@@ -6,7 +6,7 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 ## Where to add material
 
 - Keep target competencies in `competencies/cmp/CMP-NNN.md` and update the [index](competencies/README.md) when adding a record or changing its title or status.
-- Put editable teaching plans in `weeks/WEEK-NN/plan.toml` and teaching order in `weeks/schedule.toml`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
+- Put editable teaching plans in `plans/PLAN-NNN/plan.toml` and teaching order in `plans/schedule.toml`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and pilot observations and workload studies in `pilots/weekN/`.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Keep student tool records in `tools/tool/TOOL-NNN.md` and update the [tool index](tools/README.md).
@@ -34,11 +34,11 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
-| `render_scope.py` | `weeks/schedule.toml`, `weeks/WEEK-NN/plan.toml`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and exercises | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `weeks/README.md`, `weeks/WEEK-NN/README.md` |
-| `render_tools.py` | `weeks/schedule.toml`, `weeks/WEEK-NN/plan.toml`, `curriculum/competencies.toml`, OP tool links and TOOL records | `curriculum/tools.md` |
-| `render_competencies.py` | `weeks/schedule.toml`, `weeks/WEEK-NN/plan.toml`, `curriculum/competencies.toml`, `helpers/review.template.html` | `curriculum/competencies.html` |
+| `render_scope.py` | `plans/schedule.toml`, `plans/PLAN-NNN/plan.toml`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and exercises | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/PLAN-NNN/README.md` |
+| `render_tools.py` | `plans/schedule.toml`, `plans/PLAN-NNN/plan.toml`, `curriculum/competencies.toml`, OP tool links and TOOL records | `curriculum/tools.md` |
+| `render_competencies.py` | `plans/schedule.toml`, `plans/PLAN-NNN/plan.toml`, `curriculum/competencies.toml`, `helpers/review.template.html` | `curriculum/competencies.html` |
 
-Keep plan keys stable when weeks move. Each plan with a summary check needs a matching target in `competencies.toml`, such as `week = "count"` and `[targets.count]`.
+Keep plan keys stable when weeks move. Each plan with a summary check needs a matching target in `competencies.toml`, such as `key = "count"` and `[targets.count]`.
 In both the weekly schedule and pilot outcome list, `requires` may reference only earlier entries. Schedule prerequisite activities first.
 
 Give each pilot outcome, activity and check a unique ID. Reference outcome IDs from activities and checks, and classify each check by ID in `competencies.toml`.
@@ -60,7 +60,7 @@ python3 -B design/helpers/render_competencies.py --check
 python3 -B design/helpers/render_tools.py --check
 python3 -B design/helpers/test_competencies.py
 python3 -B design/helpers/test_tools.py
-python3 -B design/helpers/test_weeks.py
+python3 -B design/helpers/test_plans.py
 ```
 
 After a move, search the repository for the old path and filename. Check incoming links and resolve outgoing links and heading anchors from each document's new location, including generated Markdown and HTML.

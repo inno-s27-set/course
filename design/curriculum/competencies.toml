@@ -1,4 +1,4 @@
-# The key selects a stable problem in the week register. Sources refer to swp-evidence.md.
+# Each target key identifies a teaching plan. Sources refer to swp-evidence.md.
 [targets.setup]
 name = "Reproduce a working environment"
 task = "Bring up a teammate’s foundation from a clean checkout."

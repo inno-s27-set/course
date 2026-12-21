@@ -24,8 +24,8 @@ What if the handler already sees A? Compare the captured request with the decode
 A return value alone leaves the committed write unresolved.
 To verify the stored result separately, [look up both votes](../capabilities/cap/CAP-001.md) for poll 17 after the request completes. Expect B for Ana and A for Ben.
 
-[Week 6](../weeks/WEEK-06/README.md) checks a second vote request at a breakpoint.
-[Week 7](../weeks/WEEK-07/README.md#teaching-links) guides the source search and debugger comparison.
+[Week 6](../plans/PLAN-006/README.md) checks a second vote request at a breakpoint.
+[Week 7](../plans/PLAN-007/README.md#teaching-links) guides the source search and debugger comparison.
 Applying supplied patches is assumed there, as in the Week 3 repair and Week 4 retest. Neither a passing test nor an applied patch shows that a student inspected a runtime value.
 
 ## Teaching notes

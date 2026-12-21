@@ -52,7 +52,7 @@ What if the VM already gets the expected response at its assigned IP before the 
 Which explanation can you rule out, and what would you check next?
 
 Practise the comparison in [EX-002 · Diagnose an unreachable staging endpoint](../exercises/ex/EX-002.md).
-See the [Week 4 instructor guide](../weeks/WEEK-04/README.md#instructor-guide) for the prepared checks.
+See the [Week 4 instructor guide](../plans/PLAN-004/README.md#instructor-guide) for the prepared checks.
 
 ## Proposed individual checks
 

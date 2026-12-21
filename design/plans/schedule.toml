@@ -1,0 +1,14 @@
+# Directory IDs stay fixed when teaching order changes.
+order = [
+  "PLAN-001",
+  "PLAN-002",
+  "PLAN-003",
+  "PLAN-004",
+  "PLAN-005",
+  "PLAN-006",
+  "PLAN-007",
+  "PLAN-008",
+  "PLAN-009",
+  "PLAN-010",
+  "PLAN-011",
+]

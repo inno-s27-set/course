@@ -4,7 +4,7 @@
 See [what still needs checking](checks.md) before scheduling student sessions.
 Start with the [target competencies](competencies/README.md) and [individual exam](assessment/exam.md).
 Browse [engineering problems](problems/README.md) to see which exercises can help investigate each situation.
-Browse the [week plans](weeks/README.md) for lecture and lab activities in the proposed sequence.
+Browse the [teaching plans](plans/README.md) for lecture and lab activities in the proposed sequence.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
 Review [planned tool exposure](curriculum/tools.md) in the Week 7 pilot.
 See how the [worked example in Containers](topics/containers.md#worked-example) connects [concepts](concepts/README.md) and [principles](principles/README.md).
