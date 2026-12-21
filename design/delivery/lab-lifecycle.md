@@ -13,7 +13,26 @@ A student can start any lab without completing the preceding one.
 
 Separate repositories let instructors fix a published lab while preparing a later one.
 The tradeoff is repeated setup for students and potential drift across copies for instructors.
-A shared repository with branches would require students to select the correct starting branch and manage earlier changes on a protected main branch.
+A shared student repository with branches would require students to select the correct starting branch and manage earlier changes on a protected main branch.
+
+## Prepare and publish a lab
+
+Use the private instructor repository described in [CDR-009](../course-decisions/cdr/CDR-009.md).
+
+1. Define shared functional and quality requirements once and reference them from each lab that needs them.
+   Choose the simplest tested commit on `main` that supports the investigation.
+   If several labs reuse it, a tag gives that revision a memorable name without requiring a product milestone.
+2. Create a `lab/NN` branch from that commit.
+   Record which behavior the variant adds, changes or omits and check that working version before introducing deliberate faults.
+   Keep the assignment, fixtures, checks and exercise-specific changes on the branch.
+3. Fix shared defects on `main` and apply the fix only to affected branches.
+   Recheck each variant against its own requirements and expected symptoms.
+4. Export only student materials into a standalone repository with one initial commit.
+   For exercises that require Git history, construct the commits students need to inspect.
+   Exclude instructor history, private notes and unreleased solutions from every published revision.
+5. Keep a private release record with the lab ID, baseline commit on `main`, exact lab branch commit, destination repository and published commit.
+   Preserve the source revisions so another instructor can reproduce the export.
+   Publish corrections as new commits and record each new source and published revision, preserving the original starting point for existing forks.
 
 ## Proposed instructor procedure
 
