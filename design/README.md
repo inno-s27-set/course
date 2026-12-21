@@ -11,7 +11,7 @@ See how the [worked example in Containers](topics/containers.md#worked-example) 
 Browse the [topics](topics/README.md), [tools](tools/README.md) and [operations](operations/README.md) used in practice.
 See which [capabilities](capabilities/README.md) the Week 3 [exercise](exercises/README.md) requires and how the [software](software/README.md) measures up.
 See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.
-The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints.md) and [assumptions to verify](assumptions.md).
+The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints/README.md) and [assumptions to verify](assumptions/README.md).
 
 See [independent work in labs and exams](delivery/independent-work.md) for permitted help, example adaptations and the timed exercise for beginners.
 

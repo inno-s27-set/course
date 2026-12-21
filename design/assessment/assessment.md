@@ -6,7 +6,7 @@ Use the [individual investigation and live defense](exam.md) and [TA grading gui
 
 Use the [earlier weights](#working-grading-model) of 30% labs, 40% quizzes and 30% exam as a reference during the exam pilot.
 The weights remain provisional for the new exam.
-[Moodle](../constraints.md#con-014) holds the official grades.
+[Moodle](../constraints/con/CON-014.md) holds the official grades.
 Resolve submission recovery and reassessment procedures and confirm institutional grading, appeals, recording and retention rules before publishing requirements.
 
 ## Working grading model

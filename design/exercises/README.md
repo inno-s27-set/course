@@ -23,7 +23,7 @@ Link new exercises here.
 Create `ex/EX-NNN.md` for a student task with a distinct goal and observable result.
 Link at least one operation and any relevant concepts and principles.
 Use **Assume** for prerequisites and **Practise** for items students develop in the exercise.
-Link required capabilities and explain how applicable [constraints](../constraints.md) affect the task.
+Link required capabilities and explain how applicable [constraints](../constraints/README.md) affect the task.
 
 Link the exercise from the **Exercises** section of each relevant [problem record](../problems/README.md).
 Describe the question it helps answer there.

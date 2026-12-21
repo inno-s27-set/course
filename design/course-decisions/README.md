@@ -1,7 +1,7 @@
 # Course decision records
 
-Record uncertain premises and how to check them in [SET assumptions](../assumptions.md).
-Record given limits and link derived constraints to their premises in [SET constraints](../constraints.md).
+Record uncertain premises and how to check them in [SET assumptions](../assumptions/README.md).
+Record given limits and link derived constraints to their premises in [SET constraints](../constraints/README.md).
 Use a course decision record (CDR) to explain which option we chose, what it costs and when to reconsider it.
 
 | Course decision | Status |

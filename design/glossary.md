@@ -45,7 +45,7 @@ See the [concept records](concepts/README.md).
 
 ## Constraint
 
-A [course requirement or limit](constraints.md) that affects how authors design an exercise or select software.
+A [course requirement or limit](constraints/README.md) that affects how authors design an exercise or select software.
 
 > **Example.**
 > The memory available on the staging server limits which services can run together.

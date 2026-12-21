@@ -1,6 +1,6 @@
 # Independent work in SET labs and exams
 
-[CON-003](../constraints.md#con-003) prohibits AI assistance throughout labs and exams.
+[CON-003](../constraints/con/CON-003.md) prohibits AI assistance throughout labs and exams.
 Disable AI completion and chat in editors and other tools.
 Do not use AI to generate, explain or review code, interpret output or draft answers.
 A claim printed in a staff exercise is material to evaluate.
@@ -78,7 +78,7 @@ Even 99 timely responses fail to establish acceptance if the results show only 9
 ## Timed exercise
 
 Recruit first-year students with little independent Python practice.
-Check [entry skills](../assumptions.md#asm-001) by observing a first run and a small input edit.
+Check [entry skills](../assumptions/asm/ASM-001.md) by observing a first run and a small input edit.
 After the planned instruction, give each student a fresh case, the supplied references and tools, with AI disabled.
 Have them work alone so a partner cannot hide a missing step.
 
@@ -87,8 +87,8 @@ Include retries and submission where required.
 For each student, log elapsed time, unfinished steps and every intervention.
 If someone needs a hint, record where unaided progress stopped and time the assisted remainder separately.
 
-Compare the full investigation with the [100 minutes available in each of labs 2–9](../constraints.md#con-007).
+Compare the full investigation with the [100 minutes available in each of labs 2–9](../constraints/con/CON-007.md).
 Review slow and incomplete attempts alongside typical times.
 If syntax or setup crowds out interpretation, supply the missing example or simplify the fixture and repeat with a fresh case.
 Keep the choice of evidence with the student.
-Check the [exam schedule](../constraints.md#con-008) separately.
+Check the [exam schedule](../constraints/con/CON-008.md) separately.

@@ -21,18 +21,18 @@ Only observing students can tell us whether they recognize it or how long they n
   Test [submission retrieval](assessment/exam.md#proposed-report-in-the-assigned-repository) after a later push.
   Resolve failures before timing work that depends on these operations.
 - **Walk through the exam.**
-  Give staff [the report and repairs in advance](assumptions.md#asm-002).
+  Give staff [the report and repairs in advance](assumptions/asm/ASM-002.md).
   Try to pass by repeating the reported example or reading the patch.
   Revise the incident or changed case if either shortcut satisfies the [criteria](assessment/grading.md) without an explanation.
 - **Estimate staffing.**
-  Check [timetable overlaps](assumptions.md#asm-003) and compare lab visit schedules using simulated queues.
+  Check [timetable overlaps](assumptions/asm/ASM-003.md) and compare lab visit schedules using simulated queues.
   Use the estimates to choose a schedule to try, then measure actual waits, missed visits and delayed help in a representative lab.
 
 ## Questions for students
 
 | Question                                            | What to observe                                                                                                                                                                                  | What the result changes                                                                                             |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Can beginners work with the tools?                  | During [setup](assumptions.md#asm-001), ask students to edit an input, rerun a test and explain a failure. Record help needed.                                                                   | Adjust instruction before the first independent task.                                                               |
+| Can beginners work with the tools?                  | During [setup](assumptions/asm/ASM-001.md), ask students to edit an input, rerun a test and explain a failure. Record help needed.                                                                   | Adjust instruction before the first independent task.                                                               |
 | Can students follow the voting rule?                | After HTTP and SQL practice, ask for a prediction and an [unaided trace](course-decisions/cdr/CDR-002.md#revisit-when) of a normal vote change. Record the first point where help is needed.     | If the prediction is right but the trace breaks down, simplify the path and retry before choosing an exam incident. |
 | Does a lab fit?                                     | [Time a fresh investigation](delivery/independent-work.md#timed-exercise) including setup, retries, verification and reporting. Compare the full set of activities with 100 minutes in labs 2–9. | Shorten or defer work that crowds out interpretation or verification. Retest the revised case.                      |
 | Do quizzes distinguish understanding from guessing? | Review [quiz responses](assessment/assessment.md) for difficulty and plausible guesses. Time staff entry and verification separately with 25 papers.                                             | Revise weak questions and adjust the marking workload.                                                              |
@@ -53,7 +53,7 @@ Only observing students can tell us whether they recognize it or how long they n
 4. **Confirm policy separately.**
    Ask the university which grading, reassessment, appeals and retention rules apply before adopting minimums or carrying evidence forward.
 
-Record observations against the relevant [assumption](assumptions.md) or linked procedure, including who took part, conditions, help given and what changed.
+Record observations against the relevant [assumption](assumptions/README.md) or linked procedure, including who took part, conditions, help given and what changed.
 Keep estimates separate from observations.
 The [Week 7 workload simulation](studies/ta-workload/historical/debugging-gym.md) models an earlier Debugging Gym lab.
 Reuse its method if useful.

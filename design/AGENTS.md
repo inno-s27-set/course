@@ -8,6 +8,7 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 - Keep target competencies in `competencies/cmp/CMP-NNN.md` and update the [index](competencies/README.md) when adding a record or changing its title or status.
 - Put editable teaching plans in `plans/PLAN-NNN/plan.toml`. Use the three-digit week number for `NNN`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and studies in `studies/<study-name>/`. Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
+- Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md). Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Keep student tool records in `tools/tool/TOOL-NNN.md` and update the [tool index](tools/README.md).
 - Follow the guides for [problems](problems/README.md), [exercises](exercises/README.md), [capabilities](capabilities/README.md) and [software](software/README.md).

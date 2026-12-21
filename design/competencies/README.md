@@ -27,7 +27,7 @@ Give an outcome its own CMP when all four answers are yes.
 3. **Distinct evidence.**
    Can we describe a plausible mistake that another CMP would miss and give different practice in response?
 4. **Practice.**
-   Can we name a guided example and a changed case for repeated practice within the [course budget](../constraints.md#con-006)?
+   Can we name a guided example and a changed case for repeated practice within the [course budget](../constraints/con/CON-006.md)?
    Flag untested timings and say what would give way if the exercise overruns.
 
 Keep prescribed steps in the exercise instructions.

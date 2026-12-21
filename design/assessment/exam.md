@@ -6,7 +6,7 @@ Test how students submit the report and repair and how staff retrieve them befor
 Use the rehearsal to measure timing and compare TA judgments.
 Use the [TA grading guide](grading.md) to assess the report, applied repair and live defense during the exam pilot.
 See the [target competencies](../competencies/README.md) and the decisions on [incident design](../course-decisions/cdr/CDR-005.md), [patch release](../course-decisions/cdr/CDR-006.md) and [live defense](../course-decisions/cdr/CDR-007.md).
-See also the [course constraints](../constraints.md).
+See also the [course constraints](../constraints/README.md).
 
 ## Lab 10
 
@@ -69,7 +69,7 @@ The submitted work stays frozen.
 Choose your own tools for both sessions.
 Try the [public practice incident](grading.md#lecture-polls-practice-example) and review the [proposed minimums](grading.md#proposed-minimums).
 Keep assessed variants and follow-up questions private.
-Given the [limits of supervision on personal laptops](../constraints.md#con-016), assess the reasoning the student demonstrates live.
+Given the [limits of supervision on personal laptops](../constraints/con/CON-016.md), assess the reasoning the student demonstrates live.
 A correct patch alone earns no credit for explaining the choice.
 
 ## Defense capacity
