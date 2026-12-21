@@ -2,31 +2,48 @@
 status: open
 iteration: S27
 owner: Lab instructor
+likelihood: high
+impact: high
 ---
 
 # RISK-012 · TA queues displace checks and help
 
 When scheduled visits coincide with technical problems, one TA may miss timely requests and carry unfinished work into later sessions.
 
-- **Likelihood — High.**
-  [CON-009](../../constraints/con/CON-009.md) gives one TA for 25 students.
-  The [workload study](../../studies/ta-workload/README.md) identifies competing demands but supplies no observed wait times.
-- **Impact — High.**
-  A student waiting for technical help may lose the chance to practise the independent investigation required by [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-  Repeated waits cut into [CON-007](../../constraints/con/CON-007.md) and unresolved checks may delay a lab pass or consume defense time.
+## Likelihood
+
+[CON-009](../../constraints/con/CON-009.md) gives one TA for 25 students.
+The [workload study](../../studies/ta-workload/README.md) identifies competing demands but supplies no observed wait times.
+
+## Impact
+
+A student waiting for technical help may lose the chance to practise the independent investigation required by [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+Repeated waits cut into [CON-007](../../constraints/con/CON-007.md) and unresolved checks may delay a lab pass or consume defense time.
 
 ## Response to test
 
-- **Review** during labs 2–9 and weekly marking.
-  Flag unserved requests at departure or quiz processing that consumes the next support period.
-- **Prevent.**
-  Compare the current two periods with the three-period proposal, stagger visits and budget quiz entry separately.
-- **If triggered.**
-  Log timely requests, schedule make-ups outside defense slots and reduce peak visits or request cover.
-- **Verify.**
-  Measure actual waits, missed visits and retries in a busy group and time entry and verification for 25 papers separately.
-- **Remaining exposure.**
-  Shared TA assignments under [ASM-003](../../assumptions/asm/ASM-003.md) can remove apparent spare time.
+### Review trigger
+
+Review during labs 2–9 and weekly marking.
+Flag unserved requests at departure or quiz processing that consumes the next support period.
+
+### Prevention
+
+Compare the current two periods with the three-period proposal, stagger visits and budget quiz entry separately.
+
+### If triggered
+
+Log timely requests, schedule make-ups outside defense slots and reduce peak visits or request cover.
+
+### Verification
+
+Measure actual waits, missed visits and retries in a busy group and time entry and verification for 25 papers separately.
+
+### Remaining exposure
+
+Shared TA assignments under [ASM-003](../../assumptions/asm/ASM-003.md) can remove apparent spare time.
+
+## Next review
 
 Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
 See [review responsibilities](../README.md#s27-review) and TASK-25 for scheduling, TASK-93 for observed waits and TASK-94 for quiz processing.

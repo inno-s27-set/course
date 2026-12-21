@@ -2,33 +2,50 @@
 status: open
 iteration: S27
 owner: Lab instructor
+likelihood: high
+impact: high
 ---
 
 # RISK-007 · Students cannot trace ordinary behavior
 
 If the application hides the rule or configuration, beginners may misread a normal vote change and diagnose the wrong component.
 
-- **Likelihood — High.**
-  [PP-002](../../pain-points/pp/PP-002.md), [PP-003](../../pain-points/pp/PP-003.md) and [PP-013](../../pain-points/pp/PP-013.md) report gaps in debugging, understanding and configuration.
-  [ASM-001](../../assumptions/asm/ASM-001.md) makes several unfamiliar layers plausible.
-- **Impact — High.**
-  Without a reliable comparison students cannot justify a cause under [TOS-001](../../threshold-of-success/tos/TOS-001.md) or use the system as intended under [CON-004](../../constraints/con/CON-004.md).
+## Likelihood
+
+[PP-002](../../pain-points/pp/PP-002.md), [PP-003](../../pain-points/pp/PP-003.md) and [PP-013](../../pain-points/pp/PP-013.md) report gaps in debugging, understanding and configuration.
+[ASM-001](../../assumptions/asm/ASM-001.md) makes several unfamiliar layers plausible.
+
+## Impact
+
+Without a reliable comparison students cannot justify a cause under [TOS-001](../../threshold-of-success/tos/TOS-001.md) or use the system as intended under [CON-004](../../constraints/con/CON-004.md).
 
 ## Response to test
 
-- **Review** after HTTP and SQL practice and before introducing a fault.
-  Flag an incorrect prediction or the first boundary a student cannot cross without help.
-- **Prevent.**
-  Use the limited voting rule under evaluation, a short architecture map and a visible configuration change.
-  Check the working build first.
-- **If triggered.**
-  Simplify the path, demonstrate the missing connection and postpone the incident until students can trace a fresh change.
-- **Verify.**
-  Ask for both counts, the request, stored choice and effect of one setting without hints.
-  Record where each trace stops.
-- **Remaining exposure.**
-  [PP-005](../../pain-points/pp/PP-005.md) concerns SWP documentation.
-  A successful trace cannot establish that students can document an architectural decision.
+### Review trigger
+
+Review after HTTP and SQL practice and before introducing a fault.
+Flag an incorrect prediction or the first boundary a student cannot cross without help.
+
+### Prevention
+
+Use the limited voting rule under evaluation, a short architecture map and a visible configuration change.
+Check the working build first.
+
+### If triggered
+
+Simplify the path, demonstrate the missing connection and postpone the incident until students can trace a fresh change.
+
+### Verification
+
+Ask for both counts, the request, stored choice and effect of one setting without hints.
+Record where each trace stops.
+
+### Remaining exposure
+
+[PP-005](../../pain-points/pp/PP-005.md) concerns SWP documentation.
+A successful trace cannot establish that students can document an architectural decision.
+
+## Next review
 
 Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
 See [review responsibilities](../README.md#s27-review) and TASK-93.

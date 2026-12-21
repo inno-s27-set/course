@@ -2,34 +2,51 @@
 status: open
 iteration: S27
 owner: Lab instructor
+likelihood: medium
+impact: high
 ---
 
 # RISK-006 · Required work assumes access to AI
 
 If examples omit steps that authors delegated, beginners without an agent may need extra time or hints to finish independently.
 
-- **Likelihood — Medium.**
-  [ASM-001](../../assumptions/asm/ASM-001.md) leaves prior skill uncertain.
-  The [free access concern](../../pain-points/README.md#risk-review) establishes no actual service shortage.
-- **Impact — High.**
-  An essential step requiring AI breaches [CON-018](../../constraints/con/CON-018.md).
-  Reliance on hints can also leave students unable to choose evidence independently for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-  Buying access cannot resolve [CON-003](../../constraints/con/CON-003.md), and extra preparation can exceed the 33 independent hours in [CON-006](../../constraints/con/CON-006.md).
+## Likelihood
+
+[ASM-001](../../assumptions/asm/ASM-001.md) leaves prior skill uncertain.
+The [free access concern](../../pain-points/README.md#risk-review) establishes no actual service shortage.
+
+## Impact
+
+An essential step requiring AI breaches [CON-018](../../constraints/con/CON-018.md).
+Reliance on hints can also leave students unable to choose evidence independently for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+Buying access cannot resolve [CON-003](../../constraints/con/CON-003.md), and extra preparation can exceed the 33 independent hours in [CON-006](../../constraints/con/CON-006.md).
 
 ## Response to test
 
-- **Review** before releasing each required activity.
-  Flag a missing unaided step, an overrun or extra preparation concentrated among beginners without prior agent access.
-- **Prevent.**
-  Supply syntax references and complete examples for mechanics while leaving evidence selection open.
-- **If triggered.**
-  Replace the missing example, simplify the fixture or remove incidental work and repeat on a new case.
-- **Verify.**
-  Use the [timed exercise](../../delivery/independent-work.md#timed-exercise) with AI disabled.
-  Compare elapsed and unfinished work by prior access and entry skill, including lookup, retries and help, against each activity budget.
-- **Remaining exposure.**
-  Prior access and experience may coincide.
-  Timing differences alone cannot establish a cause.
+### Review trigger
+
+Review before releasing each required activity.
+Flag a missing unaided step, an overrun or extra preparation concentrated among beginners without prior agent access.
+
+### Prevention
+
+Supply syntax references and complete examples for mechanics while leaving evidence selection open.
+
+### If triggered
+
+Replace the missing example, simplify the fixture or remove incidental work and repeat on a new case.
+
+### Verification
+
+Use the [timed exercise](../../delivery/independent-work.md#timed-exercise) with AI disabled.
+Compare elapsed and unfinished work by prior access and entry skill, including lookup, retries and help, against each activity budget.
+
+### Remaining exposure
+
+Prior access and experience may coincide.
+Timing differences alone cannot establish a cause.
+
+## Next review
 
 Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
 See [review responsibilities](../README.md#s27-review) and TASK-93.

@@ -7,13 +7,14 @@ A new risk can arise without a previous incident.
 ## Adding and reviewing a record
 
 Create `risk/RISK-NNN.md` using the next number after the highest issued, starting at 001.
-Keep the ID permanently and update the index link, title, owner and status whenever they change.
+Keep the ID permanently and update the index whenever the link, title, owner, status or ratings change.
 
 - Set `status` in frontmatter to `open`, `monitoring` or `closed`.
   Name the owner and iteration.
 - State the uncertain event and its effect on delivery, a [constraint](../constraints/README.md) or a [mandatory goal](../threshold-of-success/README.md).
   Link affected records and cite supporting observations and [assumptions](../assumptions/README.md) where relevant.
-- Estimate likelihood and impact separately and explain the evidence and uncertainty behind each.
+- Set `likelihood` and `impact` in frontmatter to `low`, `medium` or `high` using the [S27 criteria](#s27-review).
+  Explain the evidence and uncertainty under separate Likelihood and Impact headings.
 - Describe proposed prevention, contingency and remaining exposure.
   Find selected responses through [decision links](../helpers/relationships.md#course-review).
   Track implementation in Backlog.
@@ -25,31 +26,34 @@ Explain closure or reopening and retain the history.
 
 ## Index
 
-S27 risks are grouped by status, then ordered by impact and likelihood.
+Group risks by status and list the highest exposure first, breaking ties by higher impact.
+Calculate exposure in the index by multiplying likelihood by impact, using 1 for Low, 2 for Medium and 3 for High.
+Use the score to prioritize reviews.
+It does not estimate expected loss.
 The owner column names the proposed review role or an explicit vacancy.
 
-| ID                           | Risk                                                | Status | Impact | Likelihood | Owner                     |
-| ---------------------------- | --------------------------------------------------- | ------ | ------ | ---------- | ------------------------- |
-| [RISK-002](risk/RISK-002.md) | Laptop differences consume investigation time       | open   | High   | High       | Lab infrastructure lead   |
-| [RISK-007](risk/RISK-007.md) | Students cannot trace ordinary behavior             | open   | High   | High       | Lab instructor            |
-| [RISK-008](risk/RISK-008.md) | Students follow commands without choosing evidence  | open   | High   | High       | Lab instructor            |
-| [RISK-012](risk/RISK-012.md) | TA queues displace checks and help                  | open   | High   | High       | Lab instructor            |
-| [RISK-014](risk/RISK-014.md) | Lab 10 ends before students can submit              | open   | High   | High       | Exam coordinator          |
-| [RISK-016](risk/RISK-016.md) | Lab 11 cannot accommodate every defense             | open   | High   | High       | Exam coordinator          |
-| [RISK-001](risk/RISK-001.md) | Concurrent downloads delay a whole group            | open   | High   | Medium     | Lab infrastructure lead   |
-| [RISK-003](risk/RISK-003.md) | A failed staging build cannot be recovered in class | open   | High   | Medium     | Lab infrastructure lead   |
-| [RISK-004](risk/RISK-004.md) | Published variants contain the wrong starting state | open   | High   | Medium     | Release owner unassigned  |
-| [RISK-005](risk/RISK-005.md) | An optional agent can change personal files         | open   | High   | Medium     | Safety owner unassigned   |
-| [RISK-006](risk/RISK-006.md) | Required work assumes access to AI                  | open   | High   | Medium     | Lab instructor            |
-| [RISK-009](risk/RISK-009.md) | Unequal practice goes unnoticed                     | open   | High   | Medium     | Lab instructor            |
-| [RISK-013](risk/RISK-013.md) | Repair candidates give away the diagnosis           | open   | High   | Medium     | Exam coordinator          |
-| [RISK-015](risk/RISK-015.md) | Staff cannot retrieve the submitted revision        | open   | High   | Medium     | Exam coordinator          |
-| [RISK-017](risk/RISK-017.md) | Defense prompts and hints change the pass decision  | open   | High   | Medium     | Exam coordinator          |
-| [RISK-018](risk/RISK-018.md) | Report marking misses the grade deadline            | open   | High   | Medium     | SET course lead           |
-| [RISK-019](risk/RISK-019.md) | Grade records cannot support either audit           | open   | High   | Medium     | SET course lead           |
-| [RISK-020](risk/RISK-020.md) | Evidence handling conflicts with university rules   | open   | High   | Medium     | Policy liaison unassigned |
-| [RISK-010](risk/RISK-010.md) | Quiz wording or coverage distorts marks             | open   | Medium | High       | Quiz coordinator          |
-| [RISK-011](risk/RISK-011.md) | Later groups receive exposed quiz sets              | open   | Medium | Medium     | Quiz coordinator          |
+| ID                           | Risk                                                | Status | Impact | Likelihood | Exposure | Owner                     |
+| ---------------------------- | --------------------------------------------------- | ------ | ------ | ---------- | -------- | ------------------------- |
+| [RISK-002](risk/RISK-002.md) | Laptop differences consume investigation time       | open   | High   | High       | 9        | Lab infrastructure lead   |
+| [RISK-007](risk/RISK-007.md) | Students cannot trace ordinary behavior             | open   | High   | High       | 9        | Lab instructor            |
+| [RISK-008](risk/RISK-008.md) | Students follow commands without choosing evidence  | open   | High   | High       | 9        | Lab instructor            |
+| [RISK-012](risk/RISK-012.md) | TA queues displace checks and help                  | open   | High   | High       | 9        | Lab instructor            |
+| [RISK-014](risk/RISK-014.md) | Lab 10 ends before students can submit              | open   | High   | High       | 9        | Exam coordinator          |
+| [RISK-016](risk/RISK-016.md) | Lab 11 cannot accommodate every defense             | open   | High   | High       | 9        | Exam coordinator          |
+| [RISK-001](risk/RISK-001.md) | Concurrent downloads delay a whole group            | open   | High   | Medium     | 6        | Lab infrastructure lead   |
+| [RISK-003](risk/RISK-003.md) | A failed staging build cannot be recovered in class | open   | High   | Medium     | 6        | Lab infrastructure lead   |
+| [RISK-004](risk/RISK-004.md) | Published variants contain the wrong starting state | open   | High   | Medium     | 6        | Release owner unassigned  |
+| [RISK-005](risk/RISK-005.md) | An optional agent can change personal files         | open   | High   | Medium     | 6        | Safety owner unassigned   |
+| [RISK-006](risk/RISK-006.md) | Required work assumes access to AI                  | open   | High   | Medium     | 6        | Lab instructor            |
+| [RISK-009](risk/RISK-009.md) | Unequal practice goes unnoticed                     | open   | High   | Medium     | 6        | Lab instructor            |
+| [RISK-013](risk/RISK-013.md) | Repair candidates give away the diagnosis           | open   | High   | Medium     | 6        | Exam coordinator          |
+| [RISK-015](risk/RISK-015.md) | Staff cannot retrieve the submitted revision        | open   | High   | Medium     | 6        | Exam coordinator          |
+| [RISK-017](risk/RISK-017.md) | Defense prompts and hints change the pass decision  | open   | High   | Medium     | 6        | Exam coordinator          |
+| [RISK-018](risk/RISK-018.md) | Report marking misses the grade deadline            | open   | High   | Medium     | 6        | SET course lead           |
+| [RISK-019](risk/RISK-019.md) | Grade records cannot support either audit           | open   | High   | Medium     | 6        | SET course lead           |
+| [RISK-020](risk/RISK-020.md) | Evidence handling conflicts with university rules   | open   | High   | Medium     | 6        | Policy liaison unassigned |
+| [RISK-010](risk/RISK-010.md) | Quiz wording or coverage distorts marks             | open   | Medium | High       | 6        | Quiz coordinator          |
+| [RISK-011](risk/RISK-011.md) | Later groups receive exposed quiz sets              | open   | Medium | Medium     | 4        | Quiz coordinator          |
 
 ## S27 review
 

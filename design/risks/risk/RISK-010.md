@@ -2,31 +2,48 @@
 status: open
 iteration: S27
 owner: Quiz coordinator
+likelihood: high
+impact: medium
 ---
 
 # RISK-010 · Quiz wording or coverage distorts marks
 
 An ambiguous stem or an untaught prerequisite may cause prepared students to lose marks for reasons unrelated to the intended outcome.
 
-- **Likelihood — High.**
-  [PP-010](../../pain-points/pp/PP-010.md) and [PP-011](../../pain-points/pp/PP-011.md) report both defects and nine quizzes create repeated opportunities.
-  Item frequency is unknown.
-- **Impact — Medium.**
-  [CON-005](../../constraints/con/CON-005.md) requires comparable delivery.
-  A disputed item affects marks, though staff can review and rescore it.
+## Likelihood
+
+[PP-010](../../pain-points/pp/PP-010.md) and [PP-011](../../pain-points/pp/PP-011.md) report both defects and nine quizzes create repeated opportunities.
+Item frequency is unknown.
+
+## Impact
+
+[CON-005](../../constraints/con/CON-005.md) requires comparable delivery.
+A disputed item affects marks, though staff can review and rescore it.
 
 ## Response to test
 
-- **Review** before printing and after each sitting.
-  Flag competing defensible answers or an answer with no support in the material available before the quiz.
-- **Prevent.**
-  Have two reviewers answer independently and cite the taught basis for each option.
-- **If triggered.**
-  Replace the item before use or refer affected papers for a consistent scoring correction under approved rules.
-- **Verify.**
-  Repeat the blind review and compare corrected marks across every affected variant against the agreed key.
-- **Remaining exposure.**
-  Agreement between authors can still hide beginner misinterpretations.
+### Review trigger
+
+Review before printing and after each sitting.
+Flag competing defensible answers or an answer with no support in the material available before the quiz.
+
+### Prevention
+
+Have two reviewers answer independently and cite the taught basis for each option.
+
+### If triggered
+
+Replace the item before use or refer affected papers for a consistent scoring correction under approved rules.
+
+### Verification
+
+Repeat the blind review and compare corrected marks across every affected variant against the agreed key.
+
+### Remaining exposure
+
+Agreement between authors can still hide beginner misinterpretations.
+
+## Next review
 
 Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
 See [review responsibilities](../README.md#s27-review) and TASK-94.

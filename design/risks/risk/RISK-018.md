@@ -2,30 +2,47 @@
 status: open
 iteration: S27
 owner: SET course lead
+likelihood: medium
+impact: high
 ---
 
 # RISK-018 · Report marking misses the grade deadline
 
 If locating decisive observations takes longer than budgeted, graders may rush reviews or leave attempts unresolved at the cutoff.
 
-- **Likelihood — Medium.**
-  [PP-014](../../pain-points/pp/PP-014.md) reports slow written marking but supplies no timings for this short report.
-  [ASM-003](../../assumptions/asm/ASM-003.md) may concentrate multiple groups on one TA.
-- **Impact — High.**
-  Late judgments can prevent evaluation of [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md) and delay official grades under [CON-014](../../constraints/con/CON-014.md).
+## Likelihood
+
+[PP-014](../../pain-points/pp/PP-014.md) reports slow written marking but supplies no timings for this short report.
+[ASM-003](../../assumptions/asm/ASM-003.md) may concentrate multiple groups on one TA.
+
+## Impact
+
+Late judgments can prevent evaluation of [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md) and delay official grades under [CON-014](../../constraints/con/CON-014.md).
 
 ## Response to test
 
-- **Review** after pilot marking and daily during grading.
-  Flag projected remaining review time above available staff hours before submission.
-- **Prevent.**
-  Use consistent report locations, citations and a marking rota that budgets moderation separately.
-- **If triggered.**
-  Reassign pending scripts to calibrated staff and escalate a projected deadline miss without dropping minimums.
-- **Verify.**
-  Time a full group of reports separately from defenses, include disagreements and rechecks and compare totals per TA with the timetable.
-- **Remaining exposure.**
-  Borderline cases may cluster unevenly between groups.
+### Review trigger
+
+Review after pilot marking and daily during grading.
+Flag projected remaining review time above available staff hours before submission.
+
+### Prevention
+
+Use consistent report locations, citations and a marking rota that budgets moderation separately.
+
+### If triggered
+
+Reassign pending scripts to calibrated staff and escalate a projected deadline miss without dropping minimums.
+
+### Verification
+
+Time a full group of reports separately from defenses, include disagreements and rechecks and compare totals per TA with the timetable.
+
+### Remaining exposure
+
+Borderline cases may cluster unevenly between groups.
+
+## Next review
 
 Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
 See [review responsibilities](../README.md#s27-review) and TASK-98.
