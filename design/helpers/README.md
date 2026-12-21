@@ -2,6 +2,8 @@
 
 ## Edit a week plan
 
+See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.
+
 Open the [register](../weeks/README.md) and follow the source link for a plan.
 To add a draft, create `design/weeks/WEEK-NN/plan.toml` with an unused two-digit ID and add that ID to the [schedule](../weeks/schedule.toml).
 Move the ID in the schedule to change the teaching order.
