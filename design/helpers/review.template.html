@@ -17,19 +17,23 @@ output{display:block;margin-bottom:12px}aside{border-left:4px solid #be6b36;padd
 </style>
 <header><small>SET / CURRICULUM REVIEW</small><h1>Exit competencies</h1>
 <p>This catalogue pairs the Lecture Polls lab plan with the proposed individual exam. See the <a href="../competencies/README.md">current targets</a> and <a href="../course-decisions/cdr/CDR-002.md">Lecture Polls project</a>.</p>
-<p>Can each student investigate a familiar system and defend a change? These targets draw on the 2026 Software Project assignments. The 2027 requirements remain unconfirmed.</p>
+<p>Each target links to planned practice and checks. A link can cover one part of a skill. The <a href="../assessment/assessment.md#individual-evidence-in-the-exam-pilot">exam pilot</a> asks every student for CMP-001 through CMP-006 on one incident and samples part of CMP-011. No CMP has an agreed individual minimum.</p>
+<details><summary>Historical sources and planned checks</summary>
+<p>The <a href="swp-evidence.md">2026 Software Project assignments</a> motivate the professional tasks. The 2027 requirements remain unconfirmed. The earlier counting pilot specified checks for exercise filtering and distinct students across repeated submissions. Those checks provide no evidence about changes of vote.</p>
+<p>The Lecture Polls checks below describe planned opportunities. Agreed marks a documented check. Proposed marks a trial. Neither records an observed student result. Automatic checks establish behavior on tested inputs. A complete report can still contain faulty reasoning.</p></details>
 <aside><b>Week @pilot_week@ · A passing API can hide a missing skill</b>
 <p>Apply both supplied patches without starting the debugger. Filtering can earn 40 points, choice counting 40 and the combined case 10. Report completeness can add 10. Even 100/100 leaves the breakpoint and runtime comparison unobserved. <a href="#W7-03">Trace W7-03 →</a></p></aside>
 <details><summary>Passing rules and limits of the evidence</summary>
 <p>The provisional weights are 30% labs, 40% quizzes and 30% exam. The lab minimum is 80% and the quiz minimum is 50% across the best eight. The overall 60% mark is provisional.</p>
 <p>Every student participates in one practical check in weeks 2–5 and one in weeks 6–9. Guided work counts. A specific checkpoint samples only some students. @help@ These practice conditions differ from the exit targets.</p>
+<p>The <a href="weeks.md#proposed-three-period-pilot">formative pilot</a> adds a <a href="#debug-visit">live debugger visit in labs 5–6</a> between investigation and evaluation visits. Record guided participation separately from independent decisions. The <a href="#debug-demo">optional Week 7 observation</a> offers further practice. Students choose their tools in the defense.</p>
 <p>The supervised report, applied repair and live defense provide proposed evidence. The <a href="../assessment/grading.md#proposed-minimums">three proposed minimums</a> await validation. A gap identifies a skill the passing rules do not guarantee. It says nothing about actual attainment.</p>
-<p>See the <a href="swp-evidence.md">assignment evidence</a>, <a href="../assessment/assessment.md#passing-criteria">passing rules</a>, <a href="../assessment/exam.md">exam</a> and <a href="../assessment/grading.md">TA grading guide</a>. Agreed marks documented rules and named checks. Proposed items are review candidates only.</p></details>
+<p>See the <a href="swp-evidence.md">assignment evidence</a>, <a href="../assessment/assessment.md#passing-criteria">passing rules</a>, <a href="../assessment/exam.md">exam</a> and <a href="../assessment/grading.md">TA grading guide</a>.</p></details>
 <details><summary>Weekly schedule · select a session</summary>
 <p>Minutes cover scheduled tasks once, excluding lectures and the shared 80-minute routine in weeks 2–9. Defense time covers the group. Six-minute slots are an estimate to verify.</p>
 <nav>@schedule@</nav></details></header>
 <form>
-<button type="button" id="catalogue">Catalogue</button><button type="button" id="pilot">Week @pilot_week@</button>
+<button type="button" id="catalogue">CMP targets</button><button type="button" id="problems">Weekly problems</button><button type="button" id="pilot">Week @pilot_week@</button>
 <button type="button" id="gaps">Evidence gaps</button><button type="reset">All records</button>
 <select aria-label="Evidence" id="evidence"><option value="">All evidence</option>@options@</select>
 <select aria-label="Agreement" id="statusFilter"><option value="">All statuses</option><option>Agreed</option><option>Proposed</option></select>
@@ -45,14 +49,14 @@ function show(){
   let count=0
   for(const card of cards){
     const d=card.dataset
-    const inView=mode==='all'||mode===d.week||(mode==='catalogue'&&d.kind==='Competency')||
+    const inView=mode==='all'||mode===d.week||(mode==='catalogue'&&d.kind==='CMP')||(mode==='problems'&&d.kind==='Competency')||
       (mode==='gaps'&&card.querySelector('strong'))
     card.hidden=!(inView&&(!evidence||evidence===d.evidence)&&(!status||status===d.status)
       &&card.textContent.toLowerCase().includes(field('query').value.toLowerCase().trim()))
     if(!card.hidden)count++
   }
   for(const b of document.querySelectorAll('button'))
-    b.setAttribute('aria-pressed',String((b.value||({pilot:'@pilot_week@',catalogue:'catalogue',gaps:'gaps'}[b.id]||'all'))===mode))
+    b.setAttribute('aria-pressed',String((b.value||({pilot:'@pilot_week@',catalogue:'catalogue',problems:'problems',gaps:'gaps'}[b.id]||'all'))===mode))
   document.querySelector('output').textContent=(/^\d+$/.test(mode)?'Week '+mode:mode)+' · '+count+' records'
 }
 function select(view){
@@ -62,18 +66,19 @@ function select(view){
 }
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{select(b.value);form.scrollIntoView()}
 field('catalogue').onclick=()=>select('catalogue')
+field('problems').onclick=()=>select('problems')
 field('pilot').onclick=()=>select('@pilot_week@')
 field('gaps').onclick=()=>select('gaps')
 form.querySelector('[type=reset]').onclick=e=>{e.preventDefault();select('all')}
 form.oninput=e=>{
-  if(e.target.tagName==='SELECT'&&['catalogue','gaps'].includes(mode))mode='all'
+  if(e.target.tagName==='SELECT'&&['catalogue','problems','gaps'].includes(mode))mode='all'
   show()
 }
 form.onsubmit=e=>e.preventDefault()
 function jump(hash){
   const target=field(hash.slice(1))
   if(!target||target.tagName!=='ARTICLE')return
-  select(target.dataset.week)
+  select(target.dataset.week||'catalogue')
   target.scrollIntoView({block:'center'})
 }
 document.addEventListener('click',e=>{if(e.target.hash)jump(e.target.hash)})

@@ -5,7 +5,7 @@ import re
 import sqlite3
 import tomllib
 
-from render_scope import render_pilot
+from render_scope import catalogue_title, render_pilot
 from plans import CURRICULUM, HELPERS, load_plans, validate
 
 
@@ -52,6 +52,9 @@ def populate(db, plans, pilot, data, targets):
         CREATE TABLE link(
             src TEXT REFERENCES item, relation TEXT, dst TEXT REFERENCES item,
             PRIMARY KEY(src,relation,dst));
+        CREATE TABLE cmp(id TEXT PRIMARY KEY, title TEXT, gap TEXT);
+        CREATE TABLE mapping(
+            cmp TEXT REFERENCES cmp, item TEXT REFERENCES item, PRIMARY KEY(cmp,item));
         CREATE VIEW coverage AS
           SELECT o.id, o.week, count(DISTINCT a.id) activities,
                  count(DISTINCT c.id) checks,
@@ -94,6 +97,21 @@ def populate(db, plans, pilot, data, targets):
                 aid = f"{key}-{i}"
                 add(aid, "Activity", task, minutes=minutes)
                 connect(key, "practice", [aid])
+            for c in plan.get("checks", []):
+                status, evidence = data["checks"][key][c["id"]]
+                add(c["id"], "Check", c["kind"], c["evidence"], c["limit"],
+                    status=status, evidence=evidence)
+                connect(key, "check", [c["id"]])
+        if key == "access":
+            add("debug-visit", "Check", "Formative debugger visit · labs 5–6",
+                "After guided practice, each student chooses a breakpoint for a changed request, "
+                "runs to it, shows the TA a relevant value and the caller, predicts the response "
+                "and resumes to check it.",
+                "Record which decisions the TA supplied. Guided work counts only for participation. "
+                "The visit earns no points and has no proficiency minimum.",
+                status="Proposed", evidence="Sample")
+            for session in ("access", "handler"):
+                connect(session, "check", ["debug-visit"])
         if plan["lab"].get("routine"):
             early = number <= 5
             period = "2–5" if early else "6–9"
@@ -144,6 +162,33 @@ def populate(db, plans, pilot, data, targets):
             status="Proposed", evidence="Rubric")
         connect(c["target"], "check", [c["id"]])
     db.executemany("INSERT INTO link VALUES(?,?,?)", links)
+    records = {path.stem for path in (HELPERS.parent / "competencies/cmp").glob("CMP-*.md")}
+    if data["gaps"].keys() != records:
+        raise ValueError("Describe the evidence gap for every CMP record")
+    for ref in sorted(records):
+        title = catalogue_title(ref, "competencies/cmp")
+        gap = data["gaps"][ref]
+        if not gap.strip():
+            raise ValueError(f"Missing gap for {ref}")
+        db.execute("INSERT INTO cmp VALUES(?,?,?)", (ref, title, gap))
+
+    def map_item(key, refs):
+        if not isinstance(refs, list) or not refs or len(set(refs)) != len(refs):
+            raise ValueError(f"Expected distinct CMP references for {key}")
+        for ref in refs:
+            if ref not in records:
+                raise ValueError(f"Invalid CMP reference for {key}: {ref}")
+            db.execute("INSERT INTO mapping VALUES(?,?)", (ref, key))
+
+    for key, target in targets.items():
+        map_item(key, target["practice"])
+    for outcome in pilot["outcomes"]:
+        map_item(outcome["id"], outcome["targets"])
+    checks = {row[0] for row in db.execute("SELECT id FROM item WHERE kind='Check'")}
+    if data["check_targets"].keys() != checks:
+        raise ValueError("Map every check to CMP records exactly once")
+    for key, refs in data["check_targets"].items():
+        map_item(key, refs)
 
 
 RELATIONS = {
@@ -167,6 +212,34 @@ def html(db, pilot):
         LEFT JOIN coverage c ON i.id=c.id ORDER BY i.week,i.rowid
     """))
     cards = []
+    for ref, title, gap in db.execute("SELECT * FROM cmp ORDER BY id"):
+        linked = list(db.execute("""
+            SELECT i.* FROM mapping m JOIN item i ON i.id=m.item
+            WHERE m.cmp=? ORDER BY i.week,i.rowid""", (ref,)))
+        groups = {
+            "Practice": {"", "Practice"},
+            "Lab observation · guidance allowed": {"Sample"},
+            "Automatic result": {"Result"},
+            "Report completeness": {"Completeness"},
+            "Quiz reasoning": {"Quiz"},
+            "Individual exam pilot": {"Rubric"},
+        }
+        body = ""
+        for label, types in groups.items():
+            links = " ".join(anchor(i) for i in linked
+                             if i["evidence"] in types and i["id"] not in ("workshop", "defense"))
+            if links or label in ("Practice", "Individual exam pilot"):
+                body += f'<footer>{label} · {links or "None mapped"}</footer>'
+        sessions = " ".join(anchor(i) for i in linked if i["id"] in ("workshop", "defense"))
+        if sessions:
+            body += f'<footer>Exam sessions · {sessions}</footer>'
+        agreed = {i["evidence"] for i in linked if i["status"] == "Agreed"}
+        if agreed == {"Result"}:
+            body += "<strong>Automatic results only among agreed checks</strong>"
+        cards.append(f'''<article id="{ref}" data-kind="CMP">
+            <small>Lecture Polls · target review</small>
+            <h2><a href="../competencies/cmp/{ref}.md">{clean(title)}</a></h2>
+            {body}<strong>Gap · {clean(gap)}</strong></article>''')
     for r in rows:
         key = r["id"]
         meta = [f'W{r["week"]}', r["kind"], key, r["level"], r["status"], r["evidence"]]
@@ -178,6 +251,10 @@ def html(db, pilot):
             if not r["activities"] or not r["checks"]:
                 warning += " · Missing practice or check"
             body += f'<strong>{warning}</strong>'
+        refs = db.execute("SELECT cmp AS id FROM mapping WHERE item=? ORDER BY cmp", (key,))
+        links = " ".join(map(anchor, refs))
+        if links:
+            body += f'<footer>Targets {links}</footer>'
         for rel, labels in RELATIONS.items():
             for (src, dst), label in zip([("src", "dst"), ("dst", "src")], labels):
                 refs = db.execute(f"""SELECT i.id FROM link l JOIN item i ON i.id=l.{dst}

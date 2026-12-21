@@ -88,6 +88,61 @@ class ReviewTests(unittest.TestCase):
         self.assertFalse(db.execute(
             "SELECT id FROM coverage WHERE NOT activities OR NOT checks").fetchall())
 
+    def test_cmp_review(self):
+        db = self.build()
+        page = html(db, self.pilot)
+        records = {p.stem for p in (HELPERS.parent / "competencies/cmp").glob("CMP-*.md")}
+        self.assertEqual(set(re.findall(r'<article id="(CMP-\d+)"', page)), records)
+        for ref in records:
+            card = page.split(f'<article id="{ref}"')[1].split("</article>")[0]
+            self.assertIn(f'href="../competencies/cmp/{ref}.md"', card)
+            self.assertIn("Practice ·", card)
+            self.assertIn("Gap ·", card)
+            if ref not in {f"CMP-{n:03}" for n in (1, 2, 3, 4, 5, 6, 11)}:
+                self.assertIn("Individual exam pilot · None mapped", card)
+            else:
+                self.assertIn('Individual exam pilot · <a', card)
+            self.assertEqual("Automatic results only" in card, ref == "CMP-005")
+        for ref, key in db.execute("SELECT cmp,item FROM mapping"):
+            for src, dst in ((ref, key), (key, ref)):
+                card = page.split(f'<article id="{src}"')[1].split("</article>")[0]
+                self.assertIn(f'href="#{dst}"', card)
+        self.assertIn("earlier counting pilot", page)
+        self.assertIn("planned opportunities", page)
+
+    def test_cmp_check_classifications(self):
+        db = self.build()
+        evidence = dict(db.execute("SELECT id,evidence FROM item WHERE kind='Check'"))
+        for key in ("recovery-demo", "mount-demo", "build-demo", "route-demo",
+                    "debug-visit", "debug-demo"):
+            self.assertEqual(evidence[key], "Sample")
+        self.assertEqual(evidence["api-filter"], "Result")
+        self.assertEqual(evidence["api-count"], "Result")
+        self.assertEqual(evidence["report"], "Completeness")
+        self.assertEqual(evidence["quiz"], "Quiz")
+        self.assertEqual(evidence["claim"], "Practice")
+        self.assertEqual({r[0] for r in db.execute(
+            "SELECT src FROM link WHERE dst='debug-visit'")}, {"access", "handler"})
+        visit = db.execute("SELECT * FROM item WHERE id='debug-visit'").fetchone()
+        self.assertEqual(visit["status"], "Proposed")
+        for phrase in ("breakpoint", "caller", "Guided work counts only for participation",
+                       "no points", "no proficiency minimum"):
+            self.assertIn(phrase, visit["body"])
+        for row in db.execute("SELECT * FROM item WHERE week=11 OR evidence='Rubric'"):
+            self.assertNotIn("debugger", row["body"].lower())
+
+    def test_invalid_cmp_references(self):
+        for item, key in ((self.data["targets"]["setup"], "practice"),
+                          (self.data["check_targets"], "api-count")):
+            original = item[key]
+            item[key] = ["CMP-999"]
+            with self.assertRaisesRegex(ValueError, "Invalid CMP reference"):
+                self.build()
+            item[key] = original
+        del self.data["check_targets"]["debug-demo"]
+        with self.assertRaisesRegex(ValueError, "Map every check"):
+            self.build()
+
     def test_cycle(self):
         self.plans["setup"]["requires"] = ["revision"]
         with self.assertRaisesRegex(ValueError, "earlier plans"):

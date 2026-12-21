@@ -135,6 +135,8 @@ python3 -B design/helpers/test_tools.py
 
 Open the generated [competency catalogue](../curriculum/competencies.html) locally in a browser.
 The file works offline with no server or database installation.
+Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
+Use **Weekly problems** to review each session’s professional task and limits.
 Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `W7-03` and follow `debug-demo` to see what an observer could establish.
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
@@ -155,6 +157,10 @@ The [template](review.template.html) contains the offline controls and course-wi
 - Keep the stable plan keys in [teaching plans](../plans/README.md) and [competencies.toml](../curriculum/competencies.toml) aligned.
   Each plan supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
+  List the CMP IDs practised in each target’s `practice` array and map each check ID in `[check_targets]` to the narrower action or result it covers.
+  Use the plan’s `targets` for detailed Week 7 outcomes.
+  Describe the remaining limit for each CMP in `[gaps]`, including targets with no scheduled practice.
+  The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
 - Edit detailed actions, prerequisites, checkpoints and evidence limits in [plan.toml](../plans/plan/PLAN-007/plan.toml).

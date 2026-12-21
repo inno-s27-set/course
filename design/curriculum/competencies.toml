@@ -1,5 +1,6 @@
 # Each target key identifies a teaching plan. Sources refer to swp-evidence.md.
 [targets.setup]
+practice = ["CMP-007", "CMP-008", "CMP-010"]
 name = "Reproduce a working environment"
 task = "Bring up a teammate’s foundation from a clean checkout."
 source = "Week 2, part 4"
@@ -7,6 +8,7 @@ why = "A tool left over in one terminal can hide a missing setup step for the ne
 gap = "A running instance can come from a partner’s setup."
 
 [targets.revision]
+practice = ["CMP-001", "CMP-007", "CMP-008", "CMP-009", "CMP-010", "CMP-016"]
 name = "Deliver a reviewed change"
 task = "Trace a contribution from a pull request to the customer’s version."
 source = "Week 3, part 2 and week 4, parts 3–10"
@@ -14,6 +16,7 @@ why = "Approval and merge leave customers on the previous build until deployment
 gap = "A working link cannot identify who traced the stale revision or reviewed the change."
 
 [targets.persistence]
+practice = ["CMP-003", "CMP-012", "CMP-017"]
 name = "Protect application state"
 task = "Replace a service without losing customer records."
 source = "Week 5, parts 3–5 · assumed configuration incident"
@@ -21,6 +24,7 @@ why = "A restart can conceal a missing mount until the team replaces the contain
 gap = "Surviving data does not show that the student can predict the effect of a changed mount."
 
 [targets.staging]
+practice = ["CMP-002", "CMP-009", "CMP-013"]
 name = "Verify a release across hosts"
 task = "Diagnose a customer’s unreachable staging build."
 source = "Week 4, parts 3–10"
@@ -28,6 +32,7 @@ why = "A local smoke test bypasses parts of the customer’s network path."
 gap = "External success can follow a supplied patch without locating the failed hop."
 
 [targets.access]
+practice = ["CMP-001", "CMP-002", "CMP-003", "CMP-008", "CMP-014"]
 name = "Diagnose access decisions"
 task = "Investigate a denied customer action while preserving other users’ restrictions."
 source = "Weeks 6–7, parts 2–8 · assumed trial incident"
@@ -35,6 +40,7 @@ why = "Confusing a missing session with denied ownership can lead to relaxing a 
 gap = "Passing allowed and denied cases does not establish interpretation of a new request."
 
 [targets.handler]
+practice = ["CMP-001", "CMP-002", "CMP-003", "CMP-008", "CMP-015"]
 name = "Trace a service decision"
 task = "Locate the branch that misclassifies a valid vote."
 source = "Week 5, parts 3–5 and weeks 6–7, parts 2–8"
@@ -42,6 +48,7 @@ why = "The caller and runtime input distinguish handler errors from a faulty ser
 gap = "A passing regression test leaves breakpoint choice, caller inspection and interpretation unseen."
 
 [targets.count]
+practice = ["CMP-001", "CMP-002", "CMP-003", "CMP-005", "CMP-006", "CMP-008", "CMP-009", "CMP-011", "CMP-012", "CMP-015", "CMP-019"]
 name = "Reconcile stored data with a requirement"
 task = "Correct a customer metric after the counting rule changes."
 source = "Week 4, parts 3–10 · assumed acceptance change"
@@ -49,6 +56,7 @@ why = "A plausible total can hide a vote credited to the wrong choice."
 gap = "A correct API response can follow the visible repairs without inspecting a single row or pausing the service."
 
 [targets.quality]
+practice = ["CMP-004", "CMP-005", "CMP-006", "CMP-016"]
 name = "Evaluate release evidence"
 task = "Decide which acceptance claims a green build supports."
 source = "Week 4, parts 3–10"
@@ -56,6 +64,7 @@ why = "The workflow may omit a failing journey even when every executed test pas
 gap = "An improved workflow does not show that the student independently found the missing case."
 
 [targets.telemetry]
+practice = ["CMP-002", "CMP-005", "CMP-019"]
 name = "Interpret operational evidence"
 task = "Report the extent of a customer incident and the limits of a load trial."
 source = "Weeks 6–7, parts 2–8 · assumed support task"
@@ -63,6 +72,7 @@ why = "Several log events can describe one failure and one workload can hide a b
 gap = "A selected log entry alone cannot establish deduplication or workload judgment."
 
 [targets.workshop]
+practice = ["CMP-001", "CMP-002", "CMP-003", "CMP-004", "CMP-005", "CMP-006", "CMP-011"]
 name = "Diagnose a supplied incident and justify a repair"
 task = "Hand a maintainer a repeatable failure, diagnosis and verified repair."
 source = "Weeks 6–7, parts 2–8 · simulated maintenance handover"
@@ -70,6 +80,7 @@ why = "A comparison case lets another developer check whether the explanation pr
 gap = "A patch can pass both original cases without the student showing why a competing repair fails. Compare how graders distinguish these performances."
 
 [targets.defense]
+practice = ["CMP-003", "CMP-004", "CMP-011"]
 name = "Revise a diagnosis under questioning"
 task = "Respond when a maintainer reports conflicting evidence."
 source = "Weeks 6–7, parts 2–8 · assumed handover question"
@@ -110,16 +121,75 @@ W7-05 = ["quality"]
 id = "investigation"
 target = "workshop"
 title = "Investigation and explanation"
-criterion = "Predict how two plausible causes differ. Match observations across a relevant boundary for the same input and explain both the failure and the working comparison."
+criterion = "Report the starting state, failure and working comparison against the rule. Predict how two plausible causes differ. Match observations across a relevant boundary for the same input and explain both the failure and the working comparison."
 
 [[final]]
 id = "submission"
 target = "workshop"
 title = "Patch comparison and verification"
-criterion = "Explain each patch against the requirements. Test two from the same baseline on a distinguishing input. Show how a stronger check detects a missed violation and accepts a compliant result. Submit the applied repair and report expected and observed results for both original cases before and after repair."
+criterion = "Give verdicts and limits for the supplied quality criteria. Explain each patch against the requirements. Test two from the same baseline on a distinguishing input. Show how a stronger check detects a missed violation and accepts a compliant result. Submit the applied repair and report expected and observed results for both original cases before and after repair."
 
 [[final]]
 id = "response"
 target = "defense"
 title = "Live reasoning on a changed case"
 criterion = "Reproduce the decisive observation. Predict both repairs aloud before using the laptop, demonstrate one check and explain what the next check could establish. Record any hints separately."
+
+# Map the specific action or result, which may cover only part of a problem.
+[check_targets]
+revision-sample = ["CMP-007"]
+persistence-sample = ["CMP-007"]
+staging-sample = ["CMP-007"]
+access-sample = ["CMP-007"]
+handler-sample = ["CMP-002"]
+count-sample = ["CMP-002"]
+quality-sample = ["CMP-002"]
+telemetry-sample = ["CMP-002"]
+setup-criterion = ["CMP-007", "CMP-008"]
+revision-criterion = ["CMP-009"]
+persistence-criterion = ["CMP-003", "CMP-012"]
+staging-criterion = ["CMP-009", "CMP-013"]
+access-criterion = ["CMP-014"]
+handler-criterion = ["CMP-002", "CMP-008"]
+count-criterion = ["CMP-002", "CMP-005", "CMP-012", "CMP-019"]
+quality-criterion = ["CMP-006", "CMP-016"]
+telemetry-criterion = ["CMP-002", "CMP-005", "CMP-019"]
+recovery-demo = ["CMP-017"]
+mount-demo = ["CMP-003", "CMP-012"]
+build-demo = ["CMP-009"]
+route-demo = ["CMP-002", "CMP-013"]
+filter-demo = ["CMP-002", "CMP-003", "CMP-012"]
+repeat-demo = ["CMP-012", "CMP-019"]
+debug-demo = ["CMP-003", "CMP-008", "CMP-019"]
+claim = ["CMP-006"]
+api-filter = ["CMP-005"]
+api-count = ["CMP-005", "CMP-019"]
+report = ["CMP-002", "CMP-003", "CMP-011"]
+quiz = ["CMP-006"]
+debug-visit = ["CMP-002", "CMP-008"]
+investigation = ["CMP-001", "CMP-002", "CMP-003", "CMP-011"]
+submission = ["CMP-004", "CMP-005", "CMP-006", "CMP-011"]
+response = ["CMP-003", "CMP-004", "CMP-011"]
+
+# What remains open even if the proposed checks succeed.
+[gaps]
+CMP-001 = "One assigned incident leaves reproduction in a different environment untested."
+CMP-002 = "The exam samples one boundary. A matched log does not show that the student can trace a database write."
+CMP-003 = "Explaining one fault leaves alternative mechanisms in other incidents untested."
+CMP-004 = "Every exam incident has a qualifying repair. Students may never need to reject both."
+CMP-005 = "A verdict on supplied criteria leaves other workloads and quality attributes open."
+CMP-006 = "One adapted check leaves gaps in other branches and assertions untested."
+CMP-007 = "A guided checkout can succeed without the student noticing a revision mismatch."
+CMP-008 = "Showing a value after a hint leaves independent prediction through code untested."
+CMP-009 = "A student may verify a link without matching the reviewed, tested and running revisions."
+CMP-010 = "A guided patch can include unrelated edits. No individual staging decision is checked."
+CMP-011 = "The exam requires explanations. A teammate’s ability to replay the handover remains untested."
+CMP-012 = "The student may follow a supplied lookup or trace a different boundary in the exam."
+CMP-013 = "A guided demonstration can supply the next probe and its location."
+CMP-014 = "Explaining a denial leaves the legitimate owner’s access and resulting state unchecked."
+CMP-015 = "Following a supplied path can bypass finding the implementation from a route."
+CMP-016 = "A green run can be explained without distinguishing a skipped job from a failed one."
+CMP-017 = "Supplied probes can carry the student through recovery without an independent choice."
+CMP-018 = "No scheduled check asks the student to identify an exposed secret and decide what to revoke."
+CMP-019 = "Correct counts can come from supplied repairs without reconciling the metric with individual records."
+CMP-020 = "Using a supplied rule leaves selection between conflicting versions untested."
