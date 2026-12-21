@@ -5,6 +5,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+import yaml
+
 from render_competencies import html, load_competencies, model
 from render_scope import topic_coverage, topic_memberships, variant_assumptions, views
 from render_tools import render as render_tools
@@ -54,6 +56,28 @@ class PlanTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid PROB reference"):
                 views(plans, self.root)
 
+    def test_weekly_sections_and_metadata(self):
+        plans = load_plans(self.root)
+        pages = views(plans, self.root)
+        for plan in plans.values():
+            page = pages[self.records / plan["id"] / "README.md"]
+            start, metadata, body = page.split("---", 2)
+            self.assertEqual(start, "")
+            self.assertEqual(yaml.safe_load(metadata), {
+                "week": plan["week"], "status": plan["status"],
+                "requires": [plans[key]["id"] for key in plan["requires"]],
+                "software_variant": f"SV-{plan['week']:03}",
+            })
+            self.assertIn("## Overview\n", body)
+            for kind in ("lecture", "lab"):
+                if kind in plan:
+                    label = "Defense" if plan["key"] == "defense" else kind.title()
+                    self.assertIn(f"## {label} · {plan[kind]['minutes']} min\n", body)
+            if "check" in plan:
+                self.assertIn(f"## Check · {plan['level']}\n", body)
+            if "limit" in plan:
+                self.assertIn("## Depth limit\n", body)
+
     def test_optional_exercise_links(self):
         plans = load_plans(self.root)
         steps = plans["persistence"]["activities"]
@@ -101,7 +125,7 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(expected, {p.stem for p in (PLANS.parent / "software-variants/sv").glob("*.md")})
         for plan in plans.values():
             page = pages[self.records / plan["id"] / "README.md"]
-            self.assertIn(f"**Software variant** · [SV-{plan['week']:03} ·", page)
+            self.assertIn(f"### Teaching materials\n\n- Software variant — [SV-{plan['week']:03} ·", page)
         pilot = plans["persistence"]
         for entry in (pilot, pilot["activities"][0]):
             for field in ("variant", "variants"):
