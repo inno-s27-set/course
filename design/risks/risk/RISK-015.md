@@ -1,0 +1,33 @@
+---
+status: open
+iteration: S27
+owner: Exam coordinator
+---
+
+# RISK-015 · Staff cannot retrieve the submitted revision
+
+If the submission service records only a moving branch or loses a receipt, staff may grade a later push or be unable to establish what arrived on time.
+
+- **Likelihood — Medium.**
+  The [proposed repository procedure](../../assessment/exam.md#proposed-report-in-the-assigned-repository) still requires a retrieval test.
+  No earlier incident is assumed.
+- **Impact — High.**
+  Loss of the report or applied repair can leave both [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md) unverifiable even after a successful defense.
+
+## Response to test
+
+- **Review** at lab 10 receipt and before grading.
+  Flag a missing timestamp, identity mismatch or retrieved content differing from the captured revision.
+- **Prevent.**
+  Capture student, attempt, revision, report, repair and server receipt together and return a confirmation.
+- **If triggered.**
+  Preserve conflicting records, recover the authorized snapshot or request an approved replacement.
+  Keep the case unresolved meanwhile.
+- **Verify.**
+  Push another revision, interrupt the service and retrieve the original contents and time from a separate staff session.
+  Reconcile all receipts.
+- **Remaining exposure.**
+  A backup sharing the same failure mode can disappear with the original.
+
+Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
+See [review responsibilities](../README.md#s27-review) and TASK-96.

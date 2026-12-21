@@ -1,0 +1,32 @@
+---
+status: open
+iteration: S27
+owner: Exam coordinator
+---
+
+# RISK-017 · Defense prompts and hints change the pass decision
+
+If a changed case is easier or the TA names the evidence, a rehearsed answer may count as independent or equivalent work may receive different judgments.
+
+- **Likelihood — Medium.**
+  [ASM-002](../../assumptions/asm/ASM-002.md) permits prior exposure as a planning assumption.
+  No paired ratings yet establish prompt equivalence or agreement.
+- **Impact — High.**
+  One unsupported pass defeats [TOS-002](../../threshold-of-success/tos/TOS-002.md).
+  Inconsistent judgments also distort [TOS-001](../../threshold-of-success/tos/TOS-001.md) and breach [CON-005](../../constraints/con/CON-005.md).
+
+## Response to test
+
+- **Review** before the pilot and throughout regular and replacement defenses.
+  Flag a minimum on which reviewers disagree, missing help notes or a supplied choice credited as independent.
+- **Prevent.**
+  Calibrate comparable changed cases and record the prompt, prediction, evidence choice, result and exact help.
+- **If triggered.**
+  Hold disputed judgments for moderation and obtain a fresh independent choice under approved reassessment rules if needed.
+- **Verify.**
+  Have two TAs independently score borderline and pre-seen work, compare each minimum and repeat on new prompts within full slots.
+- **Remaining exposure.**
+  Agreement cannot establish authorship of the entire submission under [CON-016](../../constraints/con/CON-016.md).
+
+Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
+See [review responsibilities](../README.md#s27-review) and TASK-97 and TASK-98.

@@ -1,0 +1,33 @@
+---
+status: open
+iteration: S27
+owner: Lab instructor
+---
+
+# RISK-008 · Students follow commands without choosing evidence
+
+Nested instructions and long command lists may encourage copying, leaving students unable to select a check when the symptom changes.
+
+- **Likelihood — High.**
+  [PP-007](../../pain-points/pp/PP-007.md), [PP-009](../../pain-points/pp/PP-009.md) and [PP-015](../../pain-points/pp/PP-015.md) report navigation and recall problems.
+  Under [ASM-001](../../assumptions/asm/ASM-001.md) repeated guided success may conceal dependence.
+- **Impact — High.**
+  Students can complete practice yet fail the independent evidence choice in [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+  Relearning commands also consumes [CON-017](../../constraints/con/CON-017.md) time.
+
+## Response to test
+
+- **Review** at each transition to independent practice.
+  Flag a student who can replay the recipe but cannot name a discriminating observation.
+- **Prevent.**
+  Group commands by purpose and show a running quality check with an explicit criterion.
+  [PP-004](../../pain-points/pp/PP-004.md) motivates testing that example with SWP staff.
+- **If triggered.**
+  Teach the missed operation separately, then remove tool names from a new prompt.
+- **Verify.**
+  Record the chosen observation, prediction, adapted check and interpretation on a fresh case, separating prompted attempts from unaided ones.
+- **Remaining exposure.**
+  Recognizing a tool name or one familiar fixture says little about transfer.
+
+Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
+See [review responsibilities](../README.md#s27-review) and TASK-93.

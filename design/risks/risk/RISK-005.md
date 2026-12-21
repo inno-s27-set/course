@@ -1,0 +1,33 @@
+---
+status: open
+iteration: S27
+owner: Safety owner unassigned
+---
+
+# RISK-005 · An optional agent can change personal files
+
+Outside labs and exams, an agent with broad laptop permissions could delete unrelated work or disclose personal data.
+
+- **Likelihood — Medium.**
+  The [laptop warning](../../pain-points/README.md#risk-review) identifies possible access on [CON-010](../../constraints/con/CON-010.md) machines but reports no incident.
+- **Impact — High.**
+  Even one student could suffer irreversible loss.
+  The [CON-003](../../constraints/con/CON-003.md) prohibition during assessed sessions leaves optional work outside them exposed.
+
+## Response to test
+
+- **Review** before recommending any optional tool and on permission changes.
+  Stop if a disposable test file outside the workspace is readable or writable.
+- **Prevent.**
+  Keep agents out of required work.
+  For optional demonstrations use an isolated disposable account without personal mounts or credentials.
+- **If triggered.**
+  Stop use, revoke access, notify the designated incident contact and seek restoration from an independent backup.
+  Omit the demonstration if isolation is unavailable.
+- **Verify.**
+  Test denied reads and writes against dummy files and rehearse restoration and the no-VM path without real student data.
+- **Remaining exposure.**
+  Personal configurations can differ and recovery cannot undo disclosure.
+
+Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
+See [review responsibilities](../README.md#s27-review) and TASK-92.

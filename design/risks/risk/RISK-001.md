@@ -1,0 +1,32 @@
+---
+status: open
+iteration: S27
+owner: Lab infrastructure lead
+---
+
+# RISK-001 · Concurrent downloads delay a whole group
+
+When fresh forks require the same uncached inputs, simultaneous requests may stall and displace practice across a group.
+
+- **Likelihood — Medium.**
+  [PP-001](../../pain-points/pp/PP-001.md) reports delays, but the [Nix concern](../../pain-points/README.md#risk-review) documents no throttling or confirmed dependency.
+- **Impact — High.**
+  One shared bottleneck could take minutes from all 25 investigations under [CON-007](../../constraints/con/CON-007.md) and reduce preparation for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+
+## Response to test
+
+- **Review** before lab 1 and at each fresh start through lab 9.
+  Check request logs for throttling or retries that consume investigation time.
+- **Prevent.**
+  Inventory actual downloads, pin inputs and prefetch large shared dependencies before the session.
+- **If triggered.**
+  Switch to a tested local copy or prepared VM and reschedule displaced practice if neither works.
+- **Verify.**
+  Start 25 cold clients together, force a cache miss and time recovery.
+  Check whether recovery preserves the full 100 minutes in labs 2–9.
+  Compare first and later starts, counting students who never start as having zero practice minutes.
+- **Remaining exposure.**
+  A warm rehearsal can hide upstream changes and overlapping groups under [ASM-003](../../assumptions/asm/ASM-003.md).
+
+Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
+See [review responsibilities](../README.md#s27-review) and TASK-90.

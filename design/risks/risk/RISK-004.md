@@ -1,0 +1,31 @@
+---
+status: open
+iteration: S27
+owner: Release owner unassigned
+---
+
+# RISK-004 · Published variants contain the wrong starting state
+
+Independent branches can miss a shared fix or export private history, so students may receive a broken fixture or a revealed solution.
+
+- **Likelihood — Medium.**
+  The [release trial](../../delivery/lab-lifecycle.md#prepare-and-publish-a-lab) requires selective updates and fresh exports.
+  Reproduction has yet to be demonstrated.
+- **Impact — High.**
+  An entire group could lose comparable practice under [CON-005](../../constraints/con/CON-005.md) or see the answer before demonstrating [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+
+## Response to test
+
+- **Review** before publication and after each shared correction.
+  Stop on a missing intended fault, unexpected history or exposed answer.
+- **Prevent.**
+  Record base and branch revisions, required history and expected failing and passing cases per release.
+- **If triggered.**
+  Withdraw the export, rebuild from verified revisions and replace any exposed assessment case.
+- **Verify.**
+  Apply one fix to two branches, independently reproduce both exports and inspect student-visible history and behavior from clean forks.
+- **Remaining exposure.**
+  Withdrawal cannot erase copies already shared under [ASM-002](../../assumptions/asm/ASM-002.md).
+
+Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
+See [review responsibilities](../README.md#s27-review) and TASK-91.

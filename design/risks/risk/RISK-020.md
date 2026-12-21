@@ -1,0 +1,36 @@
+---
+status: open
+iteration: S27
+owner: Policy liaison unassigned
+---
+
+# RISK-020 · Evidence handling conflicts with university rules
+
+If staff assume permission to store, share or reuse assessment evidence, a retention or appeals rule may prohibit the planned audit or expose private records.
+
+- **Likelihood — Medium.**
+  The [grading baseline](../../assessment/assessment.md#grading-baseline-for-the-individual-exam) explicitly leaves policy unresolved.
+  [Public lab reports](../../assessment/assessment.md#required-lab-reports) can also expose private details in screenshots or logs.
+  No violation is documented.
+- **Impact — High.**
+  Unauthorized access harms students and premature deletion can preclude appeals and verification of [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md).
+
+## Response to test
+
+- **Review** before collecting data, before publishing reports, before each reassessment and at shutdown.
+  Flag missing authority, an unexpected reader or a retention date before required review.
+- **Prevent.**
+  Inspect reports and attachments for identifiers and credentials before pushing to a public fork.
+  Confirm grading, appeal, recording, access and deletion rules with the university and assign authorized custodians for each source.
+- **If triggered.**
+  Suspend affected collection or sharing, restrict access and refer conflicts to the university.
+  If a credential was published, arrange immediate revocation even if the file has been removed.
+  Use approved alternatives and declare evidence gaps.
+- **Verify.**
+  In a private rehearsal, seed a mock report with dummy credentials and verify that reviewers remove them before release.
+  Rehearse authorized retrieval, denied access, reassessment and scheduled deletion on synthetic records against written decisions.
+- **Remaining exposure.**
+  Rules or authorized personnel may change before the cutoff.
+
+Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
+See [review responsibilities](../README.md#s27-review) and TASK-99.

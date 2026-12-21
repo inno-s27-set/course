@@ -1,0 +1,33 @@
+---
+status: open
+iteration: S27
+owner: Exam coordinator
+---
+
+# RISK-014 · Lab 10 ends before students can submit
+
+The retained quiz and supervised deadline may leave too little time for setup, investigation, writing and receipt, especially during interruptions.
+
+- **Likelihood — High.**
+  [CON-008](../../constraints/con/CON-008.md) leaves 165 minutes and the [timing plan](../../assessment/exam.md#lab-10) uses the entire window.
+  Beginner speed under [ASM-001](../../assumptions/asm/ASM-001.md) is unknown.
+- **Impact — High.**
+  An unfinished attempt can prevent a valid demonstration for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+  Early defenses can divert the only supervisor under [CON-009](../../constraints/con/CON-009.md).
+
+## Response to test
+
+- **Review** during the pilot and each sitting.
+  Flag any missing receipt 165 minutes after quiz collection, delayed technical help or omitted comparison.
+- **Prevent.**
+  Rehearse a short report and protected submission time with no early defenses as the baseline.
+- **If triggered.**
+  Stop early defenses, log interruptions and seek authorized replacement sittings.
+  Revisit quiz placement if only 180 minutes works.
+- **Verify.**
+  Compare matched fresh cases with and without the quiz and record times by phase, incomplete work, help waits and recovery after a machine failure.
+- **Remaining exposure.**
+  A shorter report may omit evidence needed for grading.
+
+Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
+See [review responsibilities](../README.md#s27-review) and TASK-95.
