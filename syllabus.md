@@ -192,7 +192,6 @@ Why CS:
   - CS: [Lecture Polls](design/course-decisions/cdr/CDR-002.md) for the pilot
     - W1: Students can predict a tally in Python and trace a changed vote through HTTP and SQL.
     - L1: The application still needs implementation and a first-year trial.
-  - AS1: [Debugging Gym](design/delivery/gym-requirements.md)
 
 ## Skills
 

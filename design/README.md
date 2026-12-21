@@ -26,8 +26,7 @@ Authorized staff can run `git submodule update --init --checkout private` when n
 
 ## Teaching and assessment materials
 
-[Debugging Gym](delivery/gym-requirements.md) remains an alternative.
-The historical workload study cannot establish timings for Lecture Polls.
+The TA workload study cannot establish timings for Lecture Polls.
 
 - Review [which topic outcomes students should perform independently](curriculum/topic-outcomes.md) and the estimated practice time.
 - Compare the [teaching notes](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.

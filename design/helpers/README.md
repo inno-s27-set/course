@@ -175,4 +175,4 @@ The [template](review.template.html) contains the offline controls and course-wi
 ## TA workload
 
 Run `python3 design/helpers/simulate_workload.py --all` to compare teaching plans.
-See the [study guide](../studies/ta-workload/README.md) for scenario inputs, skipped plans and historical replay.
+See the [study guide](../studies/ta-workload/README.md) for scenario inputs and skipped plans.

@@ -35,17 +35,13 @@ See the [week 7 pilot inventory](plans/PLAN-007/README.md) before considering ex
 
 Review the [paper walkthrough and draft outcomes](topics/database.md#week-7-paper-walkthrough) before expanding the inventory.
 Pilot the proposed 45 and 55 minutes, including the report and simulated claim review.
-The live pilot awaits a fully working Debugging Gym.
-For the separate product session, start with [what SET needs from Debugging Gym](delivery/gym-requirements.md).
-The instructor will discuss product requirements and build the full application separately.
-The local Django reference in `external/team-OK-itpd/app/v2/debug_gym/` differs from the planned FastAPI application.
 
 ### Latest decisions
 
 - Questions 174–178 set [outage extensions](assessment/assessment.md#submission-outages) for all affected students.
   Preserve server receipts and allow at least 24 hours after recovery.
 - Questions 161–173 set [checkpoint eligibility and the request queue](assessment/assessment.md#eligible-practical-checkpoints), TA discretion and an offline fallback.
-  The [workload simulation](studies/ta-workload/historical/debugging-gym.md) uses hypothetical requests for one TA and 25 students.
+  The [TA workload study](studies/ta-workload/README.md) uses hypothetical requests for one TA and 25 students.
 - Questions 154–160 produced the [week 7 inventory](plans/PLAN-007/README.md) and revised the lab pass requirements.
   Students need 24/30 and both [individual practical checks](assessment/assessment.md#formative-practical-checks).
   Guided demonstrations count and performance is ungraded.
@@ -53,7 +49,7 @@ The local Django reference in `external/team-OK-itpd/app/v2/debug_gym/` differs 
 - Questions 144–153 set [attendance and early departure](assessment/assessment.md#attendance-and-early-departure) for labs 1–9.
   Students scan at the end or obtain TA permission to leave early and receive manual attendance in the university system.
   See [the decision log](#interview-decisions) for the review rules and infrastructure exception.
-- Questions 141–143 produced the week 7 paper walkthrough, provisional outcomes and product discussion brief.
+- Questions 141–143 produced the week 7 paper walkthrough and provisional outcomes.
   No live trial has taken place.
 - Questions 125–140 developed the [paired counting investigations](curriculum/weeks.md#week-7-example-to-pilot), [scoring](assessment/assessment.md#week-7-counting-checks) and formative prompts.
   Labs 2–9 each have two or three investigations.
@@ -87,8 +83,8 @@ The checker, web interface and deployment workflows are design decisions and pro
 - Run `python3 design/helpers/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
   Use `.vscode/eslint/node_modules/.bin/eslint` on changed Markdown files when available.
   Check staged and unstaged changes separately.
-- Run `python3 design/helpers/simulate_workload.py --historical` to reproduce the workload scenarios.
-  If the model changes, reconcile the results with [the historical study](studies/ta-workload/historical/debugging-gym.md).
+- Run `python3 design/helpers/simulate_workload.py --all` to review the workload scenarios across teaching plans.
+  If the model changes, reconcile the results with the [TA workload study](studies/ta-workload/README.md).
 
 ## Reading order
 
@@ -115,7 +111,7 @@ The checker, web interface and deployment workflows are design decisions and pro
   The wiki interface remains open.
   Course documentation is authoritative.
   Flag any deliberately questionable artifact explicitly.
-- Each of the nine graded labs has its own repository with a complete runnable Debugging Gym, pinned dependencies and visible patches.
+- Each of the nine graded labs has its own repository with a complete runnable teaching application, pinned dependencies and visible patches.
   Reduce diagnostic guidance over time.
   Mix independent and chained failures.
   Default to two substantial investigations in labs 2–9, or three when shorter cases fit.
@@ -150,7 +146,7 @@ The checker, web interface and deployment workflows are design decisions and pro
   Prioritize deployed state and configuration.
   Peer review history and CI activity are secondary.
   VM checks cannot certify individual reasoning or local tool operation.
-- Each student designs a bug in Debugging Gym itself, records a reproducible investigation crossing an architectural boundary and answers a changed scenario in an individual defense.
+- Each student designs a bug in the teaching application itself, records a reproducible investigation crossing an architectural boundary and answers a changed scenario in an individual defense.
   No peer solution required.
   The student must use evidence from both sides.
   Counting commands invites gaming.
@@ -163,8 +159,8 @@ The checker, web interface and deployment workflows are design decisions and pro
 
 1. Review the [inventory](plans/PLAN-007/README.md#curriculum-inventory), [instructor guide](plans/PLAN-007/README.md#instructor-guide) and [assessment coverage](plans/PLAN-007/README.md#assessment-coverage) before expanding to other weeks.
    The generator already checks IDs, references, prerequisites, coverage, eligible checkpoints, shared activity minutes and output freshness.
-2. When Debugging Gym is ready, pilot both investigations with a first-year student.
-   Measure TA time separately and compare actual queues with the [paper scenarios](studies/ta-workload/historical/debugging-gym.md).
+2. When Lecture Polls is ready, pilot both investigations with a first-year student.
+   Measure TA time separately and compare actual queues with the [simulated scenarios](studies/ta-workload/README.md).
    Ask a second instructor to teach or grade from the material.
 3. Reconcile broad topic lists with the finite schedule.
    Identify any practical claim assessed solely by a conceptual quiz.
@@ -372,15 +368,15 @@ Question 141 takes the student walkthrough first, then revises the design and dr
 The paper walkthrough is complete.
 Student timings remain unverified.
 
-### Debugging Gym readiness · Question 142
+### Live pilot readiness · Question 142
 
-Question 142 requires a fully working Debugging Gym before the [live pilot](topics/database.md#week-7-live-pilot-prerequisites).
+Question 142 requires a fully working teaching application before the [live pilot](topics/database.md#week-7-live-pilot-prerequisites).
 The instructor will discuss requirements separately and then build the product.
 Verify the working revision before introducing the teaching faults in the week 7 lab copy.
 
 ### Product discussion · Question 143
 
-Question 143 collects [course-driven requirements](delivery/gym-requirements.md) for the separate product session.
+Question 143 collects course-driven requirements for the separate product session.
 Distinguish working product behavior from the lab faults, course infrastructure and assessment procedures.
 
 ### Lab attendance · Questions 144–153
@@ -465,8 +461,8 @@ Optional early requests do not block departure and pending checks can carry over
 
 ### TA workload · Question 169
 
-Question 169 authorized a [week 7 paper simulation](studies/ta-workload/historical/debugging-gym.md) for one TA and 25 students.
-Run `python3 design/helpers/simulate_workload.py --historical` to reproduce the three scenarios and sensitivity checks.
+Question 169 authorized a week 7 paper simulation for one TA and 25 students.
+Run `python3 design/helpers/simulate_workload.py --plan PLAN-007` to reproduce the [TA workload study](studies/ta-workload/README.md) scenarios.
 Moving six visits earlier cleared the required queue in the late rush scenario.
 The arrival times, service durations and service order across different kinds of requests are assumptions for the pilot.
 

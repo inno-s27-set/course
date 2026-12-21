@@ -1,9 +1,7 @@
 """Regression tests for the one-TA workload study."""
-from contextlib import redirect_stdout
-from io import StringIO
 import unittest
 
-from simulate_workload import historical, load_plans, requests, schedule, simulate
+from simulate_workload import load_plans, requests, schedule, simulate
 
 
 class WorkloadTests(unittest.TestCase):
@@ -27,17 +25,6 @@ class WorkloadTests(unittest.TestCase):
                         help_minutes=5, check_minutes=3, leave_minutes=1)
         self.assertEqual([(j.kind, j.start) for j in jobs],
                          [("due", 0), ("help", None), ("leave", 3)])
-
-    def test_historical_scenarios(self):
-        output = StringIO()
-        with redirect_stdout(output):
-            historical()
-        lines = output.getvalue().splitlines()
-        for kind, counts in [("due", [7, 9, 8, 9, 8, 6, 9, 9]),
-                             ("leave", [8, 8, 1, 8, 0, 1, 3, 4])]:
-            self.assertEqual([int(line.split()[1].split("/")[0]) for line in lines
-                              if line.startswith(f"  {kind}:")], counts)
-
 
 if __name__ == "__main__":
     unittest.main()

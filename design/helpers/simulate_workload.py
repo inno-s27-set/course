@@ -46,19 +46,6 @@ def report(name, arrivals, **options):
         print(f"  {kind}: {len(waits)}/{len(group)} served, max wait {max(waits, default='—')}")
 
 
-def historical():
-    config = tomllib.loads((STUDY / "historical/debugging-gym.toml").read_text())
-    scenarios = config.pop("scenarios")
-    variants = config.pop("variants")
-    for name, arrivals in scenarios.items():
-        report(name, arrivals, **config)
-    for name, variant in variants.items():
-        arrivals = scenarios[variant["base"]]
-        changes = {k: variant[k] for k in arrivals if k in variant}
-        options = {k: variant.get(k, v) for k, v in config.items()}
-        report(name, arrivals | changes, **options)
-
-
 def schedule(plan, briefing, closing):
     lab = plan.get("lab", {})
     if not lab.get("routine"):
@@ -95,13 +82,9 @@ def requests(events, *sources):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--historical", action="store_true", help="replay Debugging Gym")
     mode.add_argument("--plan", metavar="PLAN-NNN")
     mode.add_argument("--all", action="store_true", help="review every teaching plan")
     args = parser.parse_args()
-    if args.historical:
-        historical()
-        return
     plans = {p["id"]: p for p in load_plans().values()}
     if args.plan and args.plan not in plans:
         parser.error(f"unknown plan {args.plan}")

@@ -55,6 +55,5 @@ Only observing students can tell us whether they recognize it or how long they n
 
 Record observations against the relevant [assumption](assumptions/README.md) or linked procedure, including who took part, conditions, help given and what changed.
 Keep estimates separate from observations.
-The [Week 7 workload simulation](studies/ta-workload/historical/debugging-gym.md) models an earlier Debugging Gym lab.
-Reuse its method if useful.
+The [TA workload study](studies/ta-workload/README.md) models hypothetical queues for the current plans.
 Its timings cannot establish feasibility for Lecture Polls.
