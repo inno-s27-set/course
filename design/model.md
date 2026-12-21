@@ -60,25 +60,45 @@ erDiagram
 
 ## Who maintains each link?
 
-Read the last column in reverse.
-Derive these views from the source, even when an index or example repeats a link.
-**Existing** describes current records, including draft plans and proposed catalogue entries.
-**Proposed** describes a link the current format does not capture explicitly.
-**Judgment** requires a person to interpret evidence.
+Find a link by the entity it starts from, then use the **Source** column to see where to maintain it.
 
-### Catalogue
+Derive the reverse lookup in the last column from that source, even when an index or example repeats the link.
+
+- **Existing** describes current records, including draft plans and proposed catalogue entries.
+- **Proposed** describes a link the current format does not capture explicitly.
+- **Judgment** requires a person to interpret evidence.
 
 | Link | Meaning | Source | Derived inverse |
 | --- | --- | --- | --- |
-| Topic groups concept, principle or operation | The guide develops this distinction, prediction or action. An item may belong to several topics or none. | Optional [Members list](topics/containers.md#members) in the guide, by record ID | Topics for an item |
-| Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
-| Tool enables operation | Students can perform the action with this tool. | Existing OP **Tools** list | Operations available with a tool |
+| Activity addresses outcome | Students work towards this performance. | Existing `activities[].outcomes` | Activities for an outcome |
+| Activity implements exercise | An activity names at most one exercise. An exercise can await scheduling or span several activities. | Optional `activities[].exercise` in the plan | Activities for an exercise |
+| Activity uses concept, principle or operation | Students encounter or use this item in a specific role. | [Granular links](helpers/README.md#granular-teaching-links) in `activities[].teaching` or legacy OP IDs in `activities[].operations` | Activities using an item, by role |
+| Check elicits evidence | A student may produce observations or explanations. | Existing `checks[].evidence` describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation |
+| Check samples outcome | The check probes a particular part of the performance. | `checks[].outcomes`, `evidence` and `limit`, with optional `items` and `guidance` | Checks for an outcome |
+| Criterion evaluates evidence | Decide which part of the standard the observation meets. | Judgment against the outcome criterion and limit | Evidence considered for a criterion |
+| Evidence informs competency | Decide what the student demonstrated with the help received. | Judgment using the CMP's expectations and the observed work | Evidence supporting a competency judgment |
+| Exercise or software cites constraint | Cite any applicable limits and explain their effect. Each limit can apply to many exercises and software choices. | Pilot links from each exercise or software record to [course constraints](constraints.md) | Exercises and software to review when a limit changes |
+| Exercise requires capability | Specify any behavior, control or observation needed to complete the task. | Pilot capability references on the exercise | Exercises affected by a gap |
+| Exercise requires operation | Identify at least one action students must perform, including any assumed skills. | Pilot OP links with roles on the exercise | Exercises requiring an operation, by role |
+| Exercise uses concept or principle | Identify any distinctions or rules students assume or practise. | Pilot item links with roles on the exercise | Exercises using an item, by role |
 | Operation supports competency | The action can contribute to a decision. | Proposed CMP references on the OP record. Today its **Independent decision** gives an example. | Operations that can support a competency |
+| Outcome requires concept, principle or operation | The performance depends on this item. | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only. | Outcomes depending on an item |
+| Outcome states criterion | The standard for this performance. | Existing `outcomes[].criterion` | Outcome owning the criterion |
+| Outcome targets competency | The performance contributes to a broader ability. | Existing `outcomes[].targets` and `rationale` | Outcomes targeting a CMP |
+| Plan contains activities, defines outcomes and specifies checks | Each detailed record belongs to one problem. | Existing `plan.toml` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
+| Plan recommends reading | A page supplies background. | Existing `notes` path, required with a summary `check` | Plans pointing to a page |
+| Position schedules plan | The entry's position gives the teaching week. | Existing `schedule.toml` order of directory IDs. The plan's `week` is its stable problem key. | Current position of a plan |
+| Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
+| Software provides capability | Several applications or environments may provide the same capability. A requirement can have no known provider. | Pilot capability references with supporting evidence on each software record | Candidate providers for a capability |
+| Tool enables operation | Students can perform the action with this tool. | Existing OP **Tools** list | Operations available with a tool |
+| Topic groups concept, principle or operation | The guide develops this distinction, prediction or action. An item may belong to several topics or none. | Optional [Members list](topics/containers.md#members) in the guide, by record ID | Topics for an item |
 
+### Catalogue
+
+When recording explicit topic membership, maintain it only in the guide’s [Members list](topics/containers.md#members).
 Keep the existing OP **Topic** field as a navigation link during migration.
 For example, [OP-011](operations/op/OP-011.md) points to lab setup in delivery guidance.
 Do not turn that link into a topic or treat it as an exhaustive membership list.
-When adopting explicit membership, maintain it only in the guide.
 Treat catalogue backlinks, index entries and incidental mentions as pointers.
 
 ### Plans and assessment
@@ -88,21 +108,6 @@ Each occupied position selects one plan, at most once in the schedule.
 A summary plan can omit all three detailed lists.
 In the [Week 7 pilot](weeks/WEEK-07/plan.toml), every detailed outcome has at least one activity and one check, and each activity and check names at least one outcome in that plan.
 
-| Link | Meaning | Source | Derived inverse |
-| --- | --- | --- | --- |
-| Position schedules plan | The entry's position gives the teaching week. | Existing `schedule.toml` order of directory IDs. The plan's `week` is its stable problem key. | Current position of a plan |
-| Plan recommends reading | A page supplies background. | Existing `notes` path, required with a summary `check` | Plans pointing to a page |
-| Plan contains activities, defines outcomes and specifies checks | Each detailed record belongs to one problem. | Existing `plan.toml` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
-| Activity addresses outcome | Students work towards this performance. | Existing `activities[].outcomes` | Activities for an outcome |
-| Activity uses concept, principle or operation | Students encounter or use this item in a specific role. | [Granular links](helpers/README.md#granular-teaching-links) in `activities[].teaching` or legacy OP IDs in `activities[].operations` | Activities using an item, by role |
-| Outcome requires concept, principle or operation | The performance depends on this item. | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only. | Outcomes depending on an item |
-| Outcome targets competency | The performance contributes to a broader ability. | Existing `outcomes[].targets` and `rationale` | Outcomes targeting a CMP |
-| Outcome states criterion | The standard for this performance. | Existing `outcomes[].criterion` | Outcome owning the criterion |
-| Check samples outcome | The check probes a particular part of the performance. | `checks[].outcomes`, `evidence` and `limit`, with optional `items` and `guidance` | Checks for an outcome |
-| Check elicits evidence | A student may produce observations or explanations. | Existing `checks[].evidence` describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation |
-| Criterion evaluates evidence | Decide which part of the standard the observation meets. | Judgment against the outcome criterion and limit | Evidence considered for a criterion |
-| Evidence informs competency | Decide what the student demonstrated with the help received. | Judgment using the CMP's expectations and the observed work | Evidence supporting a competency judgment |
-
 ### Exercises and software
 
 An [exercise](glossary.md#exercise) describes what students set out to accomplish.
@@ -110,16 +115,7 @@ An [activity](glossary.md#activity) schedules part or all of that work.
 Splitting diagnosis and repair across two activities changes the timetable while preserving the exercise.
 A demonstration can stand alone.
 
-The [exercise catalogue](exercises/README.md) records these links for persistence and staging.
-
-| Link | Meaning | Source | Derived inverse |
-| --- | --- | --- | --- |
-| Activity implements exercise | An activity names at most one exercise. An exercise can await scheduling or span several activities. | Optional `activities[].exercise` in the plan | Activities for an exercise |
-| Exercise uses concept or principle | Identify any distinctions or rules students assume or practise. | Pilot item links with roles on the exercise | Exercises using an item, by role |
-| Exercise requires operation | Identify at least one action students must perform, including any assumed skills. | Pilot OP links with roles on the exercise | Exercises requiring an operation, by role |
-| Exercise requires capability | Specify any behavior, control or observation needed to complete the task. | Pilot capability references on the exercise | Exercises affected by a gap |
-| Software provides capability | Several applications or environments may provide the same capability. A requirement can have no known provider. | Pilot capability references with supporting evidence on each software record | Candidate providers for a capability |
-| Exercise or software cites constraint | Cite any applicable limits and explain their effect. Each limit can apply to many exercises and software choices. | Pilot links from each exercise or software record to [course constraints](constraints.md) | Exercises and software to review when a limit changes |
+The [exercise catalogue](exercises/README.md) shows how persistence and staging exercises link to teaching items and required capabilities.
 
 Use **assume** for prerequisite concepts, principles and operations and **practise** for those students develop in the exercise.
 Keep the minutes, support and planned teaching roles for each step in the plan.
