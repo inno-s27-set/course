@@ -66,7 +66,7 @@ def views(weeks, root=WEEKS):
     members = topic_memberships()
     output = {CURRICULUM / "scope.md": render(weeks)}
     index = ["# Week plans", "", HEADER, "",
-             "These drafts describe the earlier Debugging Gym sequence.",
+             "These drafts follow a vote from Python rules through HTTP and SQL to an individual investigation.",
              "See [Lecture Polls](../course-decisions/cdr/CDR-002.md) for the proposed teaching application.", "",
              "Edit the [teaching order](schedule.toml) or an individual plan.",
              "The record ID stays fixed when a plan moves.",

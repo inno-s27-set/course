@@ -36,7 +36,7 @@ gap = "Passing allowed and denied cases does not establish interpretation of a n
 
 [targets.handler]
 name = "Trace a service decision"
-task = "Locate the branch that misclassifies a valid submission."
+task = "Locate the branch that misclassifies a valid vote."
 source = "Week 5, parts 3–5 and weeks 6–7, parts 2–8"
 why = "The caller and runtime input distinguish handler errors from a faulty service rule."
 gap = "A passing regression test leaves breakpoint choice, caller inspection and interpretation unseen."
@@ -45,7 +45,7 @@ gap = "A passing regression test leaves breakpoint choice, caller inspection and
 name = "Reconcile stored data with a requirement"
 task = "Correct a customer metric after the counting rule changes."
 source = "Week 4, parts 3–10 · assumed acceptance change"
-why = "A plausible total can count attempts twice or include another exercise."
+why = "A plausible total can hide a vote credited to the wrong choice."
 gap = "A correct API response can follow the visible repairs without inspecting a single row or pausing the service."
 
 [targets.quality]

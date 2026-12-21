@@ -24,20 +24,18 @@ Repeat in isolation or obtain a shared identifier before attributing either even
 The guided probe and retest share W4-02 and its route demonstration with Networking.
 They establish application reachability. The vote investigation remains a proposal.
 
-## Earlier teaching material
+## Teaching notes
 
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), match the browser request for a changed vote to a server event for the same request.
 Ask what additional evidence would show that the change persisted.
 
 [Find a request in the logs](../operations/op/OP-004.md).
 
-> The examples below come from the earlier submission-based labs.
-
-Debugging Gym has a modular FastAPI backend.
+Assume a modular FastAPI backend for this lab.
 A call between modules can occur inside one process.
 Draw process boundaries explicitly so students can distinguish a module call from a network request.
 
-Course staff implement instrumentation in Debugging Gym and supply telemetry configuration, example queries and dashboard configuration.
+Course staff implement instrumentation in the Lecture Polls lab build and supply telemetry configuration, example queries and dashboard configuration.
 Show one instrumented operation in the source and its corresponding event in OpenObserve.
 Students only need to recognize where the observation came from.
 Students use OpenObserve to investigate staging behavior.
@@ -46,7 +44,7 @@ Introduce the purpose of alerts in lecture only.
 
 ## Introducing OpenObserve
 
-- **Week 1** — The instructor shows a submission and its recorded event during the opening demonstration.
+- **Week 1** — The instructor shows a vote change and its recorded event during the opening demonstration.
   Students do not need to set up the viewer.
 - **Week 3** — Use `docker compose logs` for the application service during timeout recovery.
   Identify the process that wrote the message.
@@ -65,8 +63,8 @@ If a fresh event is missing, check the selected stream, time window and ingestio
 
 ## Proposed lecture boundary
 
-Use one slow submission to contrast three questions.
-How often are submissions slow?
+Use one slow results request to contrast three questions.
+How often are results slow?
 Which events were recorded for this attempt?
 Where did this request spend its time?
 
@@ -92,11 +90,16 @@ Verify that the staging clock, query time window and ingestion delay permit a re
 
 ### Guidance in week 9
 
+Use the [closed-poll workload and report](quality.md#worked-example) for the final 25 minutes.
+Supply the dispatch log with the report. Editing a setting alone cannot establish the load that ran.
+
 In the first request comparison, guide students through selecting the staging stream, setting the time range and filtering by the successful request’s ID.
 Include the query in the guide and show how to match the result to the response.
 
 For the second request, give only the symptom and the question.
-The submission stays in Checking.
+The results request times out.
+Use a client that records a distinct ID before each attempt and a service that logs that same ID on receipt.
+A timeout can leave the client without response headers. A receipt event establishes arrival but leaves completion unresolved.
 Which observation first distinguishes this attempt from the successful one, and what would you check next?
 
 If the evidence suggests a stale deployment or stopped service, expect students to choose and perform the relevant Git or Docker checks using earlier practice.

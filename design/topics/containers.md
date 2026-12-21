@@ -26,25 +26,25 @@ See the [persistence plan](../weeks/WEEK-03/README.md#instructor-guide) for targ
 
 ## Worked example
 
-A submission survives a database container restart but disappears when the container is replaced.
+A vote survives a database container restart but disappears when the container is replaced.
 Why did the restart give us false confidence?
 
 [Inspecting the running container](../operations/op/OP-015.md) reveals a mismatch.
 The database writes to `/data`, but the only mount, `records:/backup`, puts the [named volume](../concepts/concept/CONCEPT-002.md) at `/backup`.
-The submission therefore lands in the [container’s writable layer](../concepts/concept/CONCEPT-001.md).
+The vote therefore lands in the [container’s writable layer](../concepts/concept/CONCEPT-001.md).
 
-After a restart, the container ID stays the same and the submission is still readable.
+After a restart, the container ID stays the same and the vote is still readable.
 That result is consistent with either storage location because [a restart preserves the writable layer](../principles/prin/PRIN-001.md).
-A replacement has a new ID and a fresh writable layer, so the submission is gone.
+A replacement has a new ID and a fresh writable layer, so the vote is gone.
 
 The supplied patch mounts `records` at `/data`.
-A fresh submission now survives replacement because the new container [reuses the same volume](../principles/prin/PRIN-002.md).
-The patch cannot recover the submission from the discarded layer.
+A fresh vote now survives replacement because the new container [reuses the same volume](../principles/prin/PRIN-002.md).
+The patch cannot recover the vote from the discarded layer.
 
 What if `/data` is a [bind mount](../concepts/concept/CONCEPT-003.md) and the replacement points to a different, empty host directory?
-Does a missing submission prove deletion? Which directory would you check first, and why?
+Does a missing vote prove deletion? Which directory would you check first, and why?
 
-Practise the diagnosis in [EX-001 · Diagnose a lost submission and verify the repair](../exercises/ex/EX-001.md).
+Practise the diagnosis in [EX-001 · Diagnose a lost vote and verify the repair](../exercises/ex/EX-001.md).
 
 ## Unscheduled proposals
 

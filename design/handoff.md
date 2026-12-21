@@ -347,7 +347,7 @@ Week 7 folds the claim review into the second repair and makes the history join 
 
 ### Database scope · Question 136
 
-Question 136 includes a [supplied join](curriculum/weeks.md#inspect-the-submissions) in the first investigation.
+Question 136 includes a [supplied join](curriculum/weeks.md#inspect-the-votes) in the first investigation.
 Students match submissions to names and count by student ID.
 Independent join authoring and repair remain outside the required scope.
 

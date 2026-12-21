@@ -115,9 +115,9 @@ Confirm the archive owner, staff access and institutional retention period befor
 - **Quizzes (40%)** — Assess individual conceptual reasoning with changed inputs, observations or constraints.
 - **Exam (provisional 30%)** — Assess [investigation, explanation, patch comparison and verification](grading.md#mark-the-submitted-work), then assess independent reasoning on a changed case using tools the student chooses.
 
-> **Example — Debugging Gym, week 7 pilot.**
-> A submission records one student’s attempt at an exercise.
-> The week 7 lab can check that three submissions from two students count as two students and that another exercise is unaffected.
+> **Example — Lecture Polls, week 7 pilot.**
+> Ana and Ben vote A and Ana switches to B. The total stays at two.
+> The lab checks both counts after closing and verifies that another poll is unaffected.
 > The week 8 quiz can show a different dataset and ask which counting error a passing test would miss.
 
 ### Individual evidence in the exam pilot
@@ -269,35 +269,21 @@ Keep the preparation set within the planned 30 minutes, including review of earl
 
 ### Practice example for session 8
 
-In Debugging Gym, each submission records one student’s attempt at an exercise.
+Review [counting current votes](../delivery/reference.md#counting-current-votes).
+In poll 17, Ana chooses A, Ben chooses B, then Ana switches to B.
+Ana also votes A in poll 18. Both polls close.
+Which test would detect a tally that keeps Ana’s first choice for poll 17?
 
-**Outcome** — Predict how filtering and counting distinct students affect an exercise total.
-Review [counting students and submissions](../delivery/reference.md#counting-students-and-submissions).
-
-The teacher wants the number of different students who submitted to exercise X.
-The database contains these four submissions.
-
-| Exercise | Student |
-| -------- | ------- |
-| X        | Ada     |
-| X        | Ada     |
-| X        | Ben     |
-| Y        | Chen    |
-
-Which calculation meets the requirement even if more submissions arrive?
-
-1. Count every row in the table.
-2. Count every row for X.
-3. Count distinct student IDs across the whole table.
-4. Keep only rows for X and count distinct student IDs.
+1. Check that the total for poll 17 is two.
+2. Check that the results request succeeds.
+3. Check that poll 17 shows A=0 and B=2.
+4. Check that poll 18 shows A=1 and B=0.
 
 <details>
 <summary>Check your reasoning</summary>
 
-Option 4 gives two students, Ada and Ben.
-Option 1 counts all four attempts.
-Option 2 excludes Y but counts Ada twice.
-Option 3 counts Ada once but includes Chen, who submitted only to Y.
+Option 3 checks the distribution. Keeping Ana’s first choice gives 1/1 and still passes the total check.
+A successful request and an unchanged control poll can both accompany this error.
 
 </details>
 
@@ -574,10 +560,9 @@ Changes in student forks cannot change the official scoring rules.
 Keep grading infrastructure, credentials and student grade records private.
 Record the lab revision, checker version, timestamp and results outside the disposable VM.
 
-> **Example — Debugging Gym, week 7 pilot.**
-> A submission records one student’s attempt at an exercise.
-> Publish the rule that a second submission by the same student for the same exercise must leave the distinct student count unchanged.
-> Check the relationship before and after a repeat submission using more than one dataset.
+> **Example — Lecture Polls, week 7 pilot.**
+> Publish the latest-choice rule and check both counts after a switch.
+> Vary the starting choices and include another poll to detect a missing filter.
 
 If inputs vary, publish the generator and its rules and report the exact failing case so students can reproduce it.
 Keep fixtures isolated so retries start from equivalent conditions.
@@ -610,35 +595,34 @@ Keep the 10 report points separate from the technical allocation.
 
 ### Week 7 counting checks
 
-In the Debugging Gym pilot, each submission records one student’s attempt at an exercise.
-Grade the deployed API on independent, published datasets for the same submitted revision.
-Each letter denotes a student ID and each occurrence denotes one submission.
-Check both exercises in the two-exercise cases so a constant response of two cannot pass them.
+Grade the deployed Lecture Polls API on fresh fixtures for the same submitted revision.
+Run each sequence while voting is open, close each seeded poll as its owner and compare both counts after refresh.
+The tally columns give A/B. A dash means the poll is absent.
 
-| Requirement        | Submissions to X | Submissions to Y | Checked count for X | Checked count for Y | Points |
-| ------------------ | ---------------- | ---------------- | ------------------: | ------------------: | -----: |
-| Exercise filtering | A, B             | C                |                   2 |                   1 |     40 |
-| Distinct students  | A, A, B          | None             |                   2 |            Unscored |     40 |
-| Both together      | A, A, B          | C                |                   2 |                   1 |     10 |
+| Requirement | Poll 17 in order | Poll 18 | Expected 17 | Expected 18 | Points |
+| --- | --- | --- | --- | --- | ---: |
+| Poll filter | Ana A, Ben A | Ana A | 2/0 | 1/0 | 40 |
+| Latest choice, forward switch | Ana A, Ben A, Ana B | — | 1/1 | — | 40 for both directions |
+| Latest choice, reverse switch | Ana B, Ben A, Ana A | — | 2/0 | — | Included above |
+| Both together | Ana A, Ben A, Ana B | Ana A | 1/1 | 1/0 | 10 |
 
-Run all three cases even when one fails.
-Award the filtering and distinct-student checks independently.
+Run all cases independently. The first uses only A so the faulty assignment of B to A cannot mask a correct filter.
+Run the two single-poll sequences on separate resets. Award the 40 counting points only if both pass.
+Keeping the alphabetically greatest choice passes the forward switch but returns 1/1 on the reverse switch.
+These API results cannot establish which voter’s row changed.
 
-> **Example — Debugging Gym, week 7 pilot.**
-> A repair that filters correctly but still counts rows returns three for X in the combined case and keeps filtering credit.
-> A repair that counts distinct students across all exercises passes the X check on the single-exercise dataset but would incorrectly return two for Y if it were scored.
-
-Score only X on the single-exercise dataset to isolate duplicate counting.
-Use the combined case to verify both behaviors together.
+> **Example — Lecture Polls.**
+> With only the filter repaired, the combined case gives 2/0 for poll 17.
+> With only the tally repaired, the same request includes the other poll’s A and gives 2/1.
 
 The [repository test and runtime inspection](../curriculum/weeks.md#verify-the-first-repair) guide the investigation.
 Official technical credit depends on the observed API results.
-Award each row’s points when all scored counts in that row match.
+Award filtering and combined credit independently when both polls match in the corresponding row.
 Add 10 points for a [complete report](#required-lab-reports) from the same attempt.
 
-> **Example — Debugging Gym, week 7 pilot.**
+> **Example — Lecture Polls, week 7 pilot.**
 > Passing only the filtering check with a complete report earns 40 + 10 = 50/100.
-> Passing both isolated checks with a complete report earns 90/100 if the combined check fails.
+> Passing both isolated requirements with a complete report earns 90/100 if the combined check fails.
 
 ## Required lab reports
 
@@ -680,7 +664,7 @@ Test a local readiness script that writes a small `readiness.json` alongside a s
 The student runs it from a fresh terminal after following the setup guide.
 No inbound connection to the laptop is needed.
 
-- Check project shell activation, Docker availability, application startup and access to a known seeded exercise on the local instance.
+- Check project shell activation, Docker availability and the supplied Python tally test in a fresh checkout.
   Report each result as passed, failed or blocked by an earlier check.
 - Save only a format version, lab release identifier, check identifiers, results and predefined diagnostic codes.
   Keep detailed diagnostics on the laptop.
@@ -697,22 +681,21 @@ Avoid duplicating output the checker already collects.
 
 ### Example report entry for week 2
 
-A student updates the instructions page in Debugging Gym.
+A student repairs the results links for two closed polls in Lecture Polls.
 
-1. **Prediction** — After the merge and before redeployment, which instructions will the teacher see?
+1. **Prediction** — After the merge and before redeployment, which poll will the teacher see?
 2. **Observation** — Record the actual link destination and the short revision shown by the last successful deployment.
 3. **Interpretation** — Which action changed the page the teacher saw?
 
 ### Week 7 report after the first repair
 
-In the Debugging Gym pilot, the dashboard should count distinct students for exercise X.
-Each submission records one attempt.
+Ana and Ben voted A in poll 17. Ana then switched to B. Poll 18 has one A.
 Complete this entry in `REPORT.md` after [verifying the first repair](../curriculum/weeks.md#verify-the-first-repair) and before investigating the remaining discrepancy.
 Keep each answer brief.
 
-1. How many students does the dashboard show for X?
-2. How many submissions did the repository return for X on this request?
-3. Why can the repository integration test pass while the dashboard count is wrong?
+1. What are the displayed counts for A and B after closing poll 17?
+2. Which poll, voter and choice values did the repository return for this request?
+3. Why can the repository integration test pass while the tally is wrong?
 4. Where do you suspect the remaining fault is, and how would it explain the count?
 5. What would you inspect next, and what would you expect to see if your hypothesis is correct?
 
@@ -794,8 +777,8 @@ Label each checkpoint **Practice** or **Eligible for a practical check** in the 
   The TA chooses a published question and may ask a follow-up.
   Guide students who are struggling through the eligible demonstration and record it as guided.
 
-In week 7 of the Debugging Gym pilot, opening pgAdmin and running the supplied query alone are practice.
-Students can demonstrate [the first repair](#verify-the-first-repair) or [verify that a repeat attempt leaves the student count unchanged](#verify-the-second-repair).
+In week 7, opening pgAdmin and running the supplied query alone are practice.
+Students can [evaluate the filter repair](#verify-the-first-repair) or [verify a fresh switch](#verify-the-second-repair).
 One demonstration completes the check for the period.
 
 ### Requesting a practical check
@@ -862,8 +845,8 @@ When resuming checks, keep the existing queue order.
 While circulating, a TA who notices that a student with a scheduled or overdue check has reached an eligible checkpoint may offer to conduct the check on the spot.
 Start an unqueued check only when both sections of the queue are empty.
 
-> **Example — Debugging Gym, week 7 pilot.**
-> After a student verifies the exercise filter, ask them to show the evidence.
+> **Example — Lecture Polls, week 7 pilot.**
+> After a student verifies the poll filter, ask them to show the evidence.
 
 Record the demonstration directly on the roster without requiring a website request.
 TAs need not monitor every student's progress.
@@ -889,29 +872,26 @@ Include all four fields below for each question in the instructor guide.
 
 **Eligible for a practical check**
 
-In Debugging Gym, each submission records one student’s attempt at an exercise.
-Use the [week 7 checkpoint](../curriculum/weeks.md#verify-the-first-repair) before the student investigates the service calculation.
+Use the [week 7 checkpoint](../curriculum/weeks.md#verify-the-first-repair) before inspecting the service calculation.
 
-| Completed milestone          | Demonstration request                                                                      | Satisfactory response                                                                                                                                                                                           | Suggested hint                                                      |
-| ---------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Verified the exercise filter | Show me the evidence that the first repair worked. Why is the displayed count still wrong? | The student matches the fresh request to its OpenObserve event and shows that all three submissions belong to X. They identify two distinct student IDs and explain that counting attempts would produce three. | Compare the submission IDs and student IDs for X. Which ID repeats? |
+| Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
+| --- | --- | --- | --- |
+| Verified the poll filter | What does the passing repository test establish, and what remains wrong? | Match the fresh request to its OpenObserve event. Only poll 17 remains, with Ana on B and Ben on A. The API still returns 2/0. | Compare the poll IDs first, then group the choices by hand. |
 
-Accept counting attempts as a hypothesis at this point.
-The repository test checks which submissions were returned.
-Students confirm the service calculation in the next investigation.
+Ask which runtime value would test the student’s explanation. Accept a hypothesis until the debugger confirms it.
 
 #### Verify the second repair
 
 **Eligible for a practical check**
 
-In Debugging Gym, a repeat submission is another attempt by the same student at the same exercise.
-Use the [repeat-submission checkpoint](../curriculum/weeks.md#verify-the-second-repair) while the extra attempt is visible.
+Use the [fresh switch checkpoint](../curriculum/weeks.md#verify-the-second-repair) before reset.
 
-| Completed milestone          | Demonstration request                                                                             | Satisfactory response                                                                                                                                                           | Suggested hint                                                                                              |
-| ---------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Verified a repeat submission | Show me how you verified that another submission was stored without increasing the student count. | The student shows the fourth submission for X in pgAdmin, matches its student ID to an earlier attempt and shows that the refreshed dashboard still reports two students for X. | If the submission had never been saved, what would the dashboard show? Where could you tell the difference? |
+| Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
+| --- | --- | --- | --- |
+| Verified a switch | How do you know the accepted change counted only in the intended poll? | Show Ana’s A becoming B in pgAdmin, Ben’s unchanged A and the closed results of 1/1 for 17 and 1/0 for 18. | Which voter and poll identify the changed row? |
 
-If the student has reset the fixture, use another completed eligible checkpoint or repeat the submission if time permits.
+Ask which incorrect tally a total-only test would accept.
+After reset, repeat the switch if time permits or use another completed eligible checkpoint.
 
 ### Placement in lab tasks
 
@@ -963,8 +943,8 @@ Use subsequent labs first, even after the original period ends.
 In weeks 6–9, a TA may handle an overdue first-period check and a scheduled second-period check in one visit.
 Ask for a separate demonstration for each period.
 
-> **Example — Debugging Gym, week 7 pilot.**
-> The student can show how they verified the running service’s revision, then trace a fresh dashboard request to its OpenObserve event.
+> **Example — Lecture Polls, week 7 pilot.**
+> The student can show how they verified the running service’s revision, then trace a fresh poll results request to its OpenObserve event.
 
 Record each demonstration against its own period on the [TA roster](#spot-check-roster).
 If the student completes only one, keep that completion and leave the other check pending.

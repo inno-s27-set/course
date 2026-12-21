@@ -1,6 +1,6 @@
 # Course design and teaching principles
 
-> The project and workload below reflect the earlier plan.
+> These Lecture Polls activities and workload estimates await novice trials.
 > For new labs, start with the [Lecture Polls project](../course-decisions/cdr/CDR-002.md).
 > See the [individual investigation and live defense](../assessment/exam.md) for the current direction.
 
@@ -13,11 +13,8 @@ Inclusion there does not yet imply a graded outcome.
 Prepare first-year students to work on a customer product in a summer Software Project team without routine technical guidance.
 Students should be able to take responsibility for changes, including agent-generated changes, and explain what evidence supports their quality claims.
 
-See [what SET needs from Debugging Gym](../delivery/gym-requirements.md) for the product discussion.
-SET uses individual Debugging Gym instances.
-Running another student's exercise submission is optional.
-The product design should also support a shared course of fewer than 300 students.
-See [operating scenarios](../topics/security.md#two-operating-scenarios) for the implications.
+Use individual practice instances with seeded voters and teachers.
+See [operating scenarios](../topics/security.md#two-operating-scenarios) for the limits of an individual deployment.
 
 The handoff succeeds when another instructor can select the intended starting state, teach the relevant concepts, run and reset the exercise, and grade an unfamiliar submission consistently with the course author.
 The instructor should know what help is allowed and which details students can look up.
@@ -44,7 +41,7 @@ For each major decision taught in SET, students should be able to do three thing
 | Outcome | Revised Bloom level | Evidence |
 | --- | --- | --- |
 | A. Explain the problem the chosen approach addresses. | Understand | Connect a project need to a capability of the approach. |
-| B. Explain why Debugging Gym uses it and identify a downside. | Understand | Relate a benefit and a cost to actual project constraints. |
+| B. Explain why Lecture Polls uses it and identify a downside. | Understand | Relate a benefit and a cost to actual project constraints. |
 | C. Compare the chosen approach with a supplied alternative using given criteria. | Analyze | Use the same criteria for both options and trace a difference in consequences to the design choice that causes it. |
 
 SET does not require students to recommend a solution for a new project, discover alternatives independently or define evaluation criteria.
@@ -157,7 +154,7 @@ The supervised exam frees the five independent hours previously reserved for pro
 
 Students may rely on supplied materials unless the exercise explicitly identifies a fault or an area under investigation.
 Course staff supply and maintain the requirements and architecture documentation as the authoritative account of intended behavior.
-A lab can announce a faulty submission count without revealing which component causes it.
+A lab can announce a faulty vote count without revealing which component causes it.
 If tests or patches are themselves under investigation, say so in the brief.
 Verification remains useful even with a trusted patch because students must establish what changed in their running instance.
 
@@ -202,10 +199,7 @@ Interpreting supplied evidence and independently choosing where to collect evide
 - [30 November](../../meetings/meetings/30-11-26/report.md#6-decisions) — Keep a manual route through labs, allow editor choice, teach basic diagnosis, and check both the result and individual understanding.
 - [14 December](../../meetings/meetings/14-12-26/report.md#6-decisions) — Use observable skills, explain decisions and integrations, and avoid requiring a full project build.
   Inventory candidate problems, depth, tradeoffs and time before cutting scope.
-- Current proposal — Use Debugging Gym as the common system with guided investigations and reproducible fixes.
-  Confirm which course uses the supplied project and whether students also face unfamiliar systems.
-  Distinguish the editor supported by the product from the editor students use to work on the product.
-  Exercise isolation remains an open architecture decision.
+- Current proposal — Evaluate Lecture Polls with guided investigations and reproducible fixes.
 
 ## Candidate outcome record
 
@@ -214,28 +208,28 @@ Keep time spent on shared tasks separate to avoid counting it once per outcome.
 
 ### Trial case — Incorrect count on a teacher's screen
 
-Suppose two students submitted work, one of them twice.
-A teacher sees three on a card labeled “Students who submitted”.
-Give the student the counting rule, a known set of submissions and a way to reproduce the display.
+Ana and Ben choose A and Ana switches to B.
+After closing, the results page shows 2/0 instead of 1/1.
+Give the student the latest-choice rule and a way to replay the votes.
 
 - Lecture — Distinguish an expected value from an observed one.
   Explain how an HTTP response connects a screen to a service and how a stored record can differ from a displayed aggregate.
   Defer database internals.
 - Guided lab — Predict the count, inspect the request and response, replay with the same user and filters, then compare service inputs and stored records.
   Record the first discrepancy supported by evidence and explain how the visible patch addresses it.
-  Repeat the original check and check a case with one submission per student.
-- Candidate individual check — Give another instance where the response contains two and the screen shows three.
+  Repeat the original check and check a case with no changes of choice.
+- Candidate individual check — Give another instance where the response contains 1/1 and the screen shows 2/0.
   Ask the student to choose the next inspection and explain what observation would change their conclusion.
   Credit a justified investigation of how the page uses that response.
   A passing answer must distinguish what was observed from what remains hypothetical.
   Replaying a request alone cannot establish that the database caused the error.
 - Open scope decision — Should students interpret supplied evidence, collect it using a known procedure, choose the investigation, or also verify a repair independently?
 
-### Candidate OpenObserve task — A submission remains in Checking
+### Candidate OpenObserve task — Poll results time out
 
-Trace a known submission through service logs using its identifier, environment and time window.
-If the verifier reports success, ask what evidence would distinguish a failed status update from a stale browser view.
-A single successful verification cannot rule out intermittent failures.
+Trace a results request through service logs by request ID, environment and time window.
+If the service recorded a timely response, what would distinguish a network delay from a stalled page?
+A successful retry cannot rule out intermittent failures.
 
 ## Decisions to resolve in order
 
@@ -268,10 +262,10 @@ See [browser investigation](../topics/browser.md) for the scope of developer too
 
 See [FastAPI debugging](../topics/backend.md) for a proposed local workflow and its connection to observability.
 
-Debugging Gym uses a modular monolith.
+Use a modular monolith for the proposed lab walkthrough.
 See [observability](../topics/observability.md) for the proposed OpenObserve investigation and lecture scope.
 
-See [security cases](../topics/security.md) for the proposed deployment and untrusted execution examples.
+See [security cases](../topics/security.md) for the proposed deployment and access control examples.
 
 See [assessment and passing criteria](../assessment/assessment.md) for the lab and quiz requirements, provisional weights and open exam minimums.
 The overall pass mark is provisionally 60%.

@@ -10,16 +10,16 @@ Prerequisites — none
 
 **Lecture · 90 min**
 
-A Nix shell pins project tools but requires activation in each new terminal. Compare what a host installation makes available.
+Predict the latest choice for each voter in a Python dictionary. A Nix shell pins project tools but requires activation in each new terminal. Compare what a host installation makes available.
 
 **Lab · 180 min**
 
 - 15 min — Group failures by the first failed prerequisite
 - 95 min — Resolve access, Nix and Docker blockers
-- 25 min — Fork, enter the shell and launch Compose
+- 25 min — Fork, enter the shell and run the supplied Python vote counter
 - 30 min — Follow a guided patch and PR review
 - 15 min — Repeat the smoke check in a fresh terminal
 
-**Apply** — Locate a tool inside the shell and open the seeded exercise from a fresh checkout. Record any step completed only on a partner’s machine.
+**Apply** — Locate a tool inside the shell and run the Python tally check for a switch from A to B from a fresh checkout. Record any step completed only on a partner’s machine.
 
 **Depth limit** — Use the platform guide. Defer Nix authoring and independent Git recovery.

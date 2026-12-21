@@ -28,17 +28,19 @@ Ask what a [lookup by poll and voter](database.md#worked-example) would need to 
 Trying this extension requires [identifiable vote retrieval](../capabilities/cap/CAP-001.md), which the [pilot](../software/sw/SW-001.md) still lacks.
 
 [Week 7](../weeks/WEEK-07/README.md#teaching-links) uses supplied tests in the existing filter and deploy steps.
-W7-05 asks whether a single-exercise test can expose a missing filter. Reviewing saved results adds no test run.
-[Week 8](../weeks/WEEK-08/README.md) asks what a green workflow establishes. The vote comparison remains proposed.
+W7-05 asks whether a single-poll test can expose a missing filter. Reviewing saved results adds no test run.
+[Week 8](../weeks/WEEK-08/README.md) asks what a green workflow establishes. Use the [public practice repairs](../assessment/grading.md#lecture-polls-practice-example) in the 70-minute investigation.
+Budget 40 minutes for the assertion, browser replay and workflow check and 30 for a local comparison.
+Give students the two patches without the answer table. Have them predict a case that separates the patches before running each from the same clean starting revision.
+Keep Ben on A and reset before each sequence. Verify the selected repair on the reported switch and a no-switch control.
+If time runs short, supply the browser trace and CI reports and retain the independent comparison.
 
-## Earlier teaching material
+## Teaching notes
 
 [Run a supplied test](../operations/op/OP-008.md).
 
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), check both choice counts after a voter switches from A to B.
 A test that checks only the total also passes if the application ignores the change.
-
-> The examples below come from the earlier submission-based labs.
 
 ## Practical outcomes
 
@@ -46,15 +48,15 @@ Students explain the purpose and limits of each check (Understand), locate and r
 Course staff supply the tests and tool configurations.
 Distribute the checks across relevant labs.
 
-| Check | Proposed practice in Debugging Gym | Limit to identify |
+| Check | Proposed practice in Lecture Polls | Limit to identify |
 | --- | --- | --- |
 | Unit | Run a counting rule on supplied in-memory records. | The database query may return different records. |
-| Integration | Run the repository against a seeded database. | The service may request the wrong exercise. |
-| API | Request the count for one exercise and compare the response with the fixture. | The page may render another field. |
-| End-to-end | Submit twice and inspect the teacher's count through the browser. | Other workflows remain untested. |
-| Regression | Run a supplied duplicate-submission case before and after the patch. | A different counting defect can still pass. |
-| Load | Run the [status check](quality.md) under the specified workload. | Higher loads remain untested. |
-| Smoke | Check that the deployed version starts and serves a known page. | The submission workflow may still fail. |
+| Integration | Run the repository against a seeded database. | The service may request the wrong poll. |
+| API | Request the count for one poll and compare the response with the fixture. | The page may render another field. |
+| End-to-end | Change a vote, close voting and inspect both counts through the browser. | Other workflows remain untested. |
+| Regression | Run a supplied changed-vote case before and after the patch. | A different counting defect can still pass. |
+| Load | Run the [results check](quality.md) under the specified workload. | Higher loads remain untested. |
+| Smoke | Check that the deployed version starts and serves a known page. | The voting workflow may still fail. |
 
 Teach these as overlapping descriptions.
 One API test can exercise real component integration and guard against a regression.
@@ -80,22 +82,20 @@ A green CI run alone cannot establish individual tool use.
 
 ## Coverage demonstration
 
-Assume only the creator may view a private exercise.
-The following illustrative implementation has a defect.
+Assume a voter may change a choice only while voting is open and the requested choice belongs to the poll.
+This faulty implementation ignores the second condition.
 
 ```python
-def can_view(is_public, is_owner):
+def can_vote(is_open, valid_choice):
     allowed = False
-    if is_public:
+    if is_open:
         allowed = True
     return allowed
 ```
 
-A passing test for a public exercise executes every executable line in the function.
-The false branch remains unvisited.
-A supplied test for a private exercise viewed by a non-owner takes that branch and passes.
-Both outcomes of the conditional have now been exercised.
-A third supplied test for the owner of a private exercise exposes the defect.
+A valid choice in an open poll exercises every executable line.
+A valid choice in a closed poll also tests the false branch and is correctly rejected.
+An invalid choice in an open poll exposes the defect despite full branch coverage.
 
 Show the three runs in sequence.
 Ask which requirement remains unchecked after the second run and why the coverage report cannot answer it.
@@ -106,7 +106,7 @@ See the [coverage.py branch measurement guide](https://coverage.readthedocs.io/e
 ## Formal verification in lecture
 
 Compare observing specific executions with proving a stated property under explicit assumptions.
-For example, a proof that non-owners cannot view private exercises still permits an implementation that denies access to everyone.
+For example, a proof that non-owners cannot close polls still permits an implementation that denies access to everyone.
 The owner access rule needs a separate property.
 A proof is only as useful as the properties and assumptions chosen.
 Use the [Dafny guide](https://dafny.org/dafny/OnlineTutorial/guide) as instructor background.

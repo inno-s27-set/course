@@ -21,9 +21,9 @@ What if the fresh response itself says A = 2, B = 0 and the page agrees?
 The discrepancy is already present in the response. Check [stored choices](database.md#worked-example) and the counting path before blaming rendering.
 
 [Week 7](../weeks/WEEK-07/README.md#teaching-links) already guides page checks, including the sampled repeat demonstration.
-That walkthrough uses submissions. It does not assess this proposed comparison of vote and results responses.
+The walkthrough also compares the stored choices with the result returned after closing.
 
-## Earlier teaching material
+## Teaching notes
 
 [Check a page after a browser action](../operations/op/OP-006.md).
 
@@ -45,13 +45,13 @@ A student can identify a likely client-side problem without locating the faulty 
 ## Browser automation in the existing end-to-end exercise
 
 Introduce Playwright and Selenium WebDriver as examples of tools that automate browser interactions.
-Use a supplied test for the submission count.
+Use a supplied test for the final poll tally.
 Compare the repeatability of the automated journey with the flexibility of an exploratory inspection.
 Students do not need to write browser tests or learn two tools.
 
 Proposed demonstration if using Playwright — open a recorded trace at a failed count assertion.
-Match the DOM snapshot and the corresponding API response for the same exercise.
-If the response contains two and the page shows three, investigate whether the page used that response before blaming a backend calculation.
+Match the DOM snapshot and the corresponding API response for the same poll.
+If the response contains 1/1 and the page shows 2/0, investigate whether the page used that response before blaming a backend calculation.
 A quiz can supply a snapshot and response and ask which conclusions follow.
 Keep cross-browser execution illustrative.
 

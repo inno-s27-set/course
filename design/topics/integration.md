@@ -22,9 +22,9 @@ If the green run only checked formatting, even a matching build leaves vote beha
 
 [Week 4](../weeks/WEEK-04/README.md#instructor-guide) guides deployment in W4-01 and samples it in the build demonstration.
 [EX-002](../exercises/ex/EX-002.md) assumes deployment during the shared retest. Check the intended revision again after the patch.
-The workflow comparison is an extension. [Week 2](../weeks/WEEK-02/README.md) uses an earlier link repair case.
+The workflow comparison is an extension. [Week 2](../weeks/WEEK-02/README.md) uses a results link repair.
 
-## Earlier teaching material
+## Teaching notes
 
 [Deploy a revision to staging](../operations/op/OP-009.md).
 
@@ -86,19 +86,18 @@ After deployment, students may commit changes confined to [designated report pat
 
 ### Week 2 — The teacher still sees the old page
 
-A teacher opens an exercise and follows its instructions link.
-It opens the instructions for a different exercise.
-Provide two seeded exercises with distinct instructions and a small link correction in a visible patch.
+A teacher follows the results link for closed poll 17 and sees poll 18.
+Supply two closed polls with different tallies and a small link correction in a visible patch.
 
 1. Deploy the starting revision of the student's fork during setup.
    Reproduce the wrong destination on staging.
 2. Apply the patch on a branch, inspect its diff and check both links locally.
    Review the CI result, obtain partner approval and merge.
 3. Reload staging before deploying.
-   The link still leads to the wrong exercise even though the fix is on main.
+   The link still leads to the wrong poll even though the fix is on main.
    Compare the merged commit with the revision reported by the deployment command.
 4. Deploy the merged revision and follow both links again.
-   Verify that each leads to its own instructions.
+   Verify that each leads to the expected poll ID and tally.
 
 The checker follows both links on staging and compares their targets with the fixture.
 Verify the [running revision](../assessment/assessment.md#matching-a-deployment-to-a-submission) before crediting these results to the submitted commit.
@@ -106,12 +105,12 @@ This exercise needs two builds within the lab budget.
 Measure SSH login, cloning and both builds on a basic VM.
 If setup overruns, reduce build time or simplify the exercise while retaining both student deployments.
 
-### Week 3 — Will a submission survive replacement?
+### Week 3 — Will a vote survive replacement?
 
 Use the [local recovery and persistence exercise](../weeks/WEEK-03/README.md#instructor-guide) to diagnose the mount and test the patch.
 Deploy the merged fix and check it against a fresh record on staging.
 Use a supplied operation to replace just the disposable database container while preserving named volumes.
-Check that its container ID changed and retrieve the same submission by ID and content.
+Check that its container ID changed and retrieve the same vote by poll, voter and choice.
 Restarting the existing container or finding a seeded row would leave persistence untested.
 
 The checker verifies the declared and active mount and the survival of its own unique record across replacement.

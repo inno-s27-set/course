@@ -6,13 +6,15 @@ Looking up a topic early carries no expectation of mastering it before instructi
 
 Follow the [rules for independent work](independent-work.md) when choosing references, tools and help for each setting.
 
-## Counting students and submissions
+## Counting current votes
 
-Each submission row represents one attempt.
-A student who retries an exercise adds another row with the same student ID.
-To count the students who submitted to one exercise, first restrict the rows to that exercise with `WHERE`.
-Then use `COUNT(DISTINCT student_id)` to count each student once.
-Use `COUNT(*)` on the same rows when the question asks how many attempts were made.
+Use the [current votes view](../topics/database.md#worked-example) with one row per poll and voter.
+Filter by poll before grouping by choice. Count an absent choice as zero.
+If the source stores every change, select the latest accepted choice for each voter in that poll first.
+
+> **Example — Lecture Polls.**
+> Ana and Ben choose A. Ana switches to B.
+> A falls from two to one and B rises from zero to one. The total stays at two.
 
 ## Commands in lab guides
 
@@ -75,12 +77,12 @@ Keep investigation hints available to students separately.
 
 ### Example from week 7
 
-**Checkpoint** — With the supplied fixture, exercise X opens and shows four students.
+**Checkpoint** — With the faulty fixture, closed poll 17 shows A=3 and B=0.
 That incorrect count is the starting condition.
 
 **Check your understanding**
 
-- Show which exercise you opened and where you see the count.
+- Show which poll you opened and where you see both counts.
 - How would you reproduce this observation for a teammate?
 
 A TA may ask you to demonstrate one of these.
@@ -89,29 +91,29 @@ No written answers are required.
 **Troubleshooting**
 
 - **The page is unreachable.**
-  Check the lab service status and address, restart any stopped required service and reopen X.
-- **The count is already two.**
+  Check the lab service status and address, restart any stopped required service and reload poll 17.
+- **The tally is already 1/1.**
   Check the running revision and fixture against the starting instructions.
   Use the supplied replay procedure if the repair is already active.
 
 <details>
 <summary>Hint 1 — Where could the extra records enter?</summary>
 
-Compare the exercise in the request with the exercise IDs returned by the repository.
+Compare the requested poll with the poll IDs returned by the repository.
 
 </details>
 
 <details>
 <summary>Hint 2 — What should the first repair change?</summary>
 
-X has three submissions from two students.
-Which of the four rows belongs to a different exercise?
+Only Ana and Ben voted in poll 17.
+Which of the three rows belongs to poll 18?
 
 </details>
 
 In the released lab, follow these hints with the tested query and the full repair sequence.
 The [counting investigation](../curriculum/weeks.md#week-7-example-to-pilot) specifies the intermediate checks.
-After the filter patch, a count of three means the first repair worked and the second fault is now visible.
+After filtering, 2/0 is the right total but the wrong tally. Verify the returned rows before investigating the calculation.
 
 ## Proposed reference structure
 

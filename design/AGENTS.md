@@ -21,9 +21,9 @@ Return to ordinary prose when the general explanation resumes.
 
 If the meaning depends on an application or pilot, name it in the label and explain unfamiliar terms on first use.
 
-> **Example — Debugging Gym.**
-> A submission records one student’s attempt at an exercise.
-> If Ana tries twice and Ben tries once, the dashboard should count two students across three submissions.
+> **Example — Lecture Polls.**
+> Ana and Ben vote A. Ana changes to B.
+> Each voter’s latest choice counts, so A and B finish with one vote each.
 
 Use a “Worked example” heading for longer walkthroughs.
 An existing example heading is enough for the material it covers.

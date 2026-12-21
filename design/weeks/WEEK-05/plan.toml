@@ -1,6 +1,6 @@
 week = "access"
 status = "draft"
-title = "A teacher cannot open their own exercise"
+title = "A teacher cannot close their own poll"
 notes = "../topics/browser"
 swp = "Customer access"
 requires = ["staging"]
@@ -10,12 +10,12 @@ limit = "Inspect the browser and API with disposable accounts. Defer frontend de
 
 [lecture]
 minutes = 90
-focus = "Server sessions allow central revocation but require a lookup. Compare a self-contained signed token before expiry."
+focus = "Demonstrate a breakpoint, caller inspection and resume in the session lookup. Server sessions allow central revocation but require a lookup. Compare a self-contained signed token before expiry."
 
 [lab]
 minutes = 180
 routine = true
 tasks = [
-  [30, "Is the teacher signed in? Inspect the page, request, session cookie and status and match the response ID to an OpenObserve event to check the session"],
-  [70, "Why is the owner denied access? Vary identity and ownership in API requests, apply the supplied fix and rerun allowed and denied cases"],
+  [30, "First practise stepping through the local session check using the guided example before any visit. Is the teacher signed in? Inspect the page, request, session presence and status and match the response ID to an OpenObserve event to check the session"],
+  [70, "Why is the owner denied access? Reproduce via the API and inspect the ownership comparison. Apply the supplied fix, then choose a breakpoint in the ownership check. Replay as a different teacher locally, show the caller and both IDs, resume and verify denial leaves voting open. Verify the owner can close it and run the authorization tests"],
 ]

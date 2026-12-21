@@ -31,17 +31,7 @@ Ben accounts for the remaining A. Ana contributes only B. Omitting the poll filt
 What if the table retains every change? Use the documented latest accepted version per poll and voter before grouping.
 Without a reliable order, ask for a current-state view. Counting distinct voters within each historical choice would count Ana twice.
 
-The [Week 7 walkthrough](../weeks/WEEK-07/README.md#teaching-links) keeps all submission attempts.
-A fourth attempt for X leaves its two distinct students unchanged. That exercise checks identity and scope, while the vote proposal also needs the current choice.
-
-## Earlier teaching material
-
-[Browse stored rows](../operations/op/OP-005.md).
-
-For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), compare the stored choices for the same poll before and after Ana switches from A to B.
-Explain which record determines Ana’s contribution and why Ben’s vote still counts for A.
-
-[Execute a read-only SQL query](../operations/op/OP-001.md).
+See the [Week 7 walkthrough](../weeks/WEEK-07/README.md#teaching-links) for the corresponding activities.
 
 ## What does running a SQL script demonstrate?
 
@@ -64,7 +54,7 @@ The [exam pilot](../assessment/assessment.md#individual-evidence-in-the-exam-pil
 To assess CMP-012 for everyone, each variant would need a storage question and a marker would need to check each student’s selection, observations and interpretation.
 The current pilot reserves no time for that additional requirement.
 
-## Earlier submission examples
+## Teaching assumptions
 
 The in-depth database course comes in the spring of year two.
 Assume no prior SQL experience.
@@ -74,32 +64,29 @@ ORM-specific tracing depends on the implementation and remains open.
 ## Proposed lesson and checks
 
 Explain how the application and pgAdmin act as clients of PostgreSQL.
-Follow one stored submission from a row through a supplied query to an API response.
-In the [week 7 pilot](../curriculum/weeks.md#inspect-the-submissions), students first count students by hand in the pgAdmin table view.
-They then run a supplied query and adapt its filter to reproduce their selection of submissions for one exercise.
-Show how a foreign key in a submission matches the primary key of a student.
-Students run a supplied `JOIN` with the same exercise filter and explain why a student’s name appears once per attempt.
-Use a quiz variant with two students who share a name to check which identifier determines the count.
-After the first repair, students [compare both SQL counts and inspect the service in the debugger](../curriculum/weeks.md#test-the-hypothesis-about-the-remaining-discrepancy).
-Keep the same exercise filter for both aggregates so only the counting rule changes.
+Follow one stored choice from a row through a supplied query to an API response.
+In the [week 7 pilot](../curriculum/weeks.md#inspect-the-votes), compare the pgAdmin view with a lookup restricted to one poll.
+Join voter IDs to the supplied account table to display names. Ask which key distinguishes two people with the same name.
+After filtering, [compare SQL with the debugger](../curriculum/weeks.md#test-the-hypothesis-about-the-remaining-discrepancy).
+Keep the poll fixed while grouping by choice.
 
 | Outcome | Bloom level | Practice and individual check |
 | --- | --- | --- |
-| Interpret tables, rows, columns, primary keys and foreign keys | Understand | Navigate the schema in pgAdmin. Given a diagram and sample rows, identify which student submitted to which exercise. |
-| Run and adapt a supplied query | Apply | Change the exercise ID in a supplied filter, run it and show the matching records. |
+| Interpret tables, rows, columns, primary keys and foreign keys | Understand | Navigate the schema in pgAdmin. Given a diagram and sample rows, identify which voter chose B in which poll. |
+| Run and adapt a supplied query | Apply | Change the poll ID in a supplied filter, run it and show the matching records. |
 | Explain SELECT, WHERE, JOIN and COUNT | Understand | Predict the result of a supplied query before executing it. Use a second small dataset in the quiz. |
 | Explain transaction atomicity and rollback | Understand | Inspect the result of a supplied failed transaction. Predict which changes remain after rollback. |
 | Use migrations and seed data | Apply | Run the provided migration and seed procedure on a disposable instance. Verify the expected schema and sample records. |
 | Explain persistence | Understand | Predict which records survive container replacement with the configured volume and check the result. |
 
-The [history join repair](../curriculum/weeks.md#optional-history-join) is optional.
-Require students to run and interpret a supplied join.
+The [history join](../curriculum/weeks.md#optional-history-join) is optional.
+In the full pilot, require students to run and interpret a supplied join. If timing requires supplying the joined rows, record only interpretation as practised.
 Writing a join independently and repairing an incorrect join are outside the required scope.
 
 ## Week 7 paper walkthrough
 
 These are planning estimates for a prepared first-year student, with no measured timings yet.
-Use the [student instructions](../curriculum/weeks.md#week-7-example-to-pilot) and start with the faulty build on staging.
+Begin with the [opening prompt](../curriculum/weeks.md#student-opening-prompt) on a working build. Keep the worked solution for feedback after recording the unaided trace.
 The ordinary setup period covers starting the lab and connecting to staging.
 Record delays there as well as during the investigations.
 
@@ -118,13 +105,9 @@ Revisit the criteria and timing after observing a first-year student.
 
 ### Week 7 live pilot prerequisites
 
-These prerequisites apply only to the earlier week 7 submission-counting study.
-
-Verify the teacher dashboard on a known working revision with two exercises, three seeded student identities and a repeat submission path.
-Store attempts in PostgreSQL and provide pgAdmin, a local debugger launch configuration and a staging deployment with request IDs and OpenObserve.
-Supply the two independent patches, regression and integration tests, published API cases and a reset that restores the starting data.
-The repeat submission only needs to persist an attempt for this pilot.
-Executing submitted code is unnecessary for the counting investigation.
+Prepare two seeded polls, separate voter and owner sessions, a current votes view and a reproducible switch.
+Provide pgAdmin, a local debugger and staging events with request IDs.
+Supply independent filter and tally patches, tests, published API cases and resets for both open and closed states.
 
 Confirm the working revision passes the published cases before introducing the two teaching faults in the lab copy.
 Run the faulty build, each repair alone and both together against the same cases.
@@ -135,13 +118,8 @@ Record official submission time only once the checker is available.
 
 ## Candidate extension — Check a stated rule against stored records
 
-Suppose the supplied requirement says a submission marked as finished must have a recorded completion time.
-Show two records with missing completion times, one pending and one finished.
-Only the finished record violates the stated rule.
-The evidence establishes a stored inconsistency.
-Determining how it arose requires further evidence about the write path.
-
-Contrast this with two valid submissions by one student.
-If the screen should count distinct students but counts submissions, the records can be correct while the result is wrong.
-This comparison can be folded into the existing counting exercise.
-It requires no constraint design or manual data repair.
+> **Example — Lecture Polls.**
+> Suppose the lab requires a closing time for every closed poll.
+> An open poll and a closed poll both lack that value. Only the closed poll violates the rule.
+> The records establish an inconsistency. Inspect the write path to explain its cause.
+> By contrast, correctly stored choices A and B can still produce a faulty tally of 2/0.

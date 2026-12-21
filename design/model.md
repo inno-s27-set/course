@@ -58,12 +58,12 @@ A [check](glossary.md#check) gives someone a chance to observe what they achieve
 Both can address several outcomes.
 The plan describes the [evidence](glossary.md#evidence) to look for.
 
-> **Example — Debugging Gym, week 7 pilot.**
-> A submission records one student’s attempt at an exercise.
+> **Example — Lecture Polls, week 7 pilot.**
+> Each voter contributes only their latest choice in a poll.
 > The [pilot’s `api-count` check](weeks/WEEK-07/plan.toml) covers two outcomes.
-> Students diagnose why the dashboard counts attempts instead of distinct students and verify the repair.
+> Students diagnose why the tally credits Ana with A after she switches to B and verify the repair.
 > Running the check shows which counts the API actually returns.
-> The result leaves open whether the student used a debugger or inspected a new row.
+> The result leaves open whether the student used a debugger or inspected a stored choice.
 
 To judge a competency, compare the evidence with the expected performance and account for any help the student received.
 Whether every student must demonstrate that competency is a [separate assessment decision](competencies/README.md#what-the-exam-can-establish).
@@ -200,7 +200,7 @@ A plan may be unscheduled.
 Each occupied position selects one plan, at most once in the schedule.
 A summary plan can omit the lists of activities, outcomes and checks.
 
-> **Example — Debugging Gym.**
+> **Example — Lecture Polls.**
 > In the [week 7 plan](weeks/WEEK-07/plan.toml), every detailed outcome has at least one activity and one check.
 > Each activity and check names at least one outcome in that plan.
 

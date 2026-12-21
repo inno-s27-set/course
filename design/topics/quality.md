@@ -37,7 +37,7 @@ What if the same report timed only the handler? Even 1,000 fast handler calls wo
 [Week 9](../weeks/WEEK-09/README.md) provides a report for interpretation. Running the poll test remains a proposal.
 The [Week 7 test runs](../weeks/WEEK-07/README.md#teaching-links) practise test execution on functional cases only.
 
-## Earlier teaching material
+## Teaching notes
 
 Students interpret supplied requirements, run supplied tests and judge the evidence.
 Course staff provide the requirements, tests, data and expected test conditions.
@@ -45,8 +45,8 @@ Writing quality requirements and implementing tests are outside the assessed sco
 
 ## Proposed lesson
 
-A teacher wants students to see their submission status promptly during a lab.
-Compare “the status page is fast” with a measurable requirement for the status API.
+A teacher wants students to see poll results promptly after voting closes.
+Compare “the results page is fast” with a measurable requirement for the results API.
 Explain what the API measurement leaves out of the teacher's experience.
 Use the example to introduce performance, then contrast it with reliability during a service restart and maintainability when a counting rule changes.
 Discuss why a fast isolated check is useful during development and why the team also runs a slower test under concurrent use.
@@ -55,7 +55,7 @@ Leave load generator implementation and statistical modeling outside the lesson.
 ## Proposed lab
 
 Illustrative requirement Q1 applies to the supplied lab VM, seeded dataset and specified build.
-With 20 simulated users polling for five minutes after warm-up, at least 99% of all status requests must return HTTP 200 within 500 milliseconds.
+With 20 simulated users polling for five minutes after warm-up, at least 99% of all results requests must return HTTP 200 within 500 milliseconds.
 Timeouts count as failures.
 Use client-observed elapsed time.
 Test the load and thresholds on the course VM before adopting these numbers.
@@ -73,10 +73,10 @@ Test the load and thresholds on the course VM before adopting these numbers.
 
 | Outcome | Revised Bloom level | Practice | Individual evidence |
 | --- | --- | --- | --- |
-| A. Explain how stakeholder expectations shape quality | Understand | Link the teacher's concern to delayed status updates. | Select why API latency alone leaves part of the concern unresolved. |
+| A. Explain how stakeholder expectations shape quality | Understand | Link the teacher's concern to delayed results. | Select why API latency alone leaves part of the concern unresolved. |
 | B. Recognize quality characteristics | Understand | Classify examples of slow responses, failed recovery and costly code changes. | Match new scenarios to performance, reliability and maintainability. |
 | C. Distinguish testable requirements from ambiguous ones | Analyze | Compare “fast” with Q1. | Identify which missing condition prevents a verdict. |
-| D. Recognize contradictory requirements | Analyze | Apply two access rules to the same teacher and exercise. | Use the [private exercise question](architecture.md#quiz-variant-on-conflicting-requirements) with changed roles. |
+| D. Recognize contradictory requirements | Analyze | Apply two access rules to the same teacher and poll. | Use the [poll ownership question](architecture.md#quiz-variant-on-conflicting-requirements) with changed roles. |
 | E. Trace a test to a requirement | Analyze | Map Q1 clauses to test configuration, measurements and assertions. | Select which clause a supplied test excerpt leaves unchecked. |
 | F. Run supplied tests and interpret results | Apply | Run the functional and load checks against the specified instance. | Proposed checker validates the target, configuration, completed run and submitted verdict. Check whether the runner exposes these records. |
 | G. Identify limits of passing tests | Analyze | Explain why the functional check can pass despite slow responses. | Select the plausible failure that a green test would miss. |
@@ -107,19 +107,16 @@ Use the existing counting lab to practice evaluating an agent's claim without re
 Label the following statement as a simulated response under review.
 The course requirements, supplied patch and tests remain trustworthy.
 
-> I fixed the count for students who submit twice.
-> The passing test also proves that submissions from other exercises cannot affect the count.
+> **Example — Lecture Polls, simulated claim.**
+> I fixed the tally after a changed vote.
+> The passing test also proves that votes in other polls cannot affect this result.
 
-Supply a patch that counts distinct students and a passing test with repeated submissions to a single exercise.
-The requirement calls for distinct students per exercise.
+1. Inspect the patch. Ana and Ben vote A in poll 17, then Ana changes to B. Predict both counts.
+2. Run the supplied regression test. A result of 1/1 supports the switch for this input.
+3. Add Ana’s A in poll 18 on a fresh fixture. Predict the result for 17 before rerunning.
+   If poll 17 now shows 2/1, the calculation includes the unrelated A.
 
-1. Inspect the diff and predict the result for two students and three submissions.
-2. Run the supplied regression test and identify which part of the claim it checks.
-3. Choose a provided fixture where a third student submits only to another exercise.
-   Predict the count for the original exercise, run the supplied check and report what the extra evidence establishes.
-
-The first test supports the duplicate-submission claim for its input.
-It cannot establish isolation between exercises because it contains only one exercise.
+A single-poll test cannot establish isolation between polls.
 A correct patch can come with an overstated explanation.
 
 For the closed-book quiz, show a different claim and the full test inputs.
@@ -136,17 +133,17 @@ Creating, deprecating and maintaining requirements remains outside the assessed 
 
 | ID | Requirement | Status in release 2 | Related evidence |
 | --- | --- | --- | --- |
-| R12 | The teacher's summary card shows the number of submissions for the selected exercise. | Superseded by R19 | Release 1 test T12 expects three for the example below. |
-| R19 | The teacher's summary card shows the number of distinct students who submitted to the selected exercise. | Active from release 2 | Change request C7, implementation PR 24 and test T19 expecting two. |
+| R12 | Count every accepted choice in the poll. | Superseded by R19 | T12 expects A=2, B=1. |
+| R19 | Count only the latest accepted choice per voter in the poll. | Active from release 2 | Change C7, PR 24 and T19 expecting A=1, B=1. |
 
 1. Show where the course stores the versioned requirements alongside the project.
    Open the release 1 revision, where R12 was active.
 2. Explain the reason for C7.
-   Teachers want to know how many students participated, and retries inflate the old count.
+   Students should be able to change their minds without gaining another vote.
 3. Show the release 2 change adding R19, marking R12 as superseded and linking the old and new records.
    If a rule is deprecated before retirement, record when it still applies and when its replacement takes effect.
 4. Follow R19 to the acceptance example, implementation change and test result for the deployed revision.
-   With two students and three submissions, ask which expected result belongs to each release.
+   Ana and Ben vote A, then Ana switches to B. Which expected result belongs to each release?
 
 The old test can correctly describe release 1 and give the wrong verdict for release 2.
 Checking a requirement therefore starts with identifying which version applies.

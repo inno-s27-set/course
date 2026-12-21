@@ -2,7 +2,7 @@
 
 # SET scope review
 
-This review covers the earlier lab sequence.
+This proposal starts with Python voting rules, traces a changed vote through HTTP and SQL, then asks students to investigate an unfamiliar incident and defend a repair.
 See the [week register](../weeks/README.md) for the teaching order and individual plans.
 See the [Lecture Polls project](../course-decisions/cdr/CDR-002.md) for current planning.
 
@@ -24,9 +24,8 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Measure both on a VM still running the preceding lab before relying on these estimates.
   In the staging lab, time the first [OpenObserve lookup](../topics/observability.md#introducing-openobserve) alongside the network checks.
   See the [counting plan](../weeks/WEEK-07/README.md) for the timed steps and assessment coverage.
-  The counting plan keeps the history join as [optional practice](weeks.md#optional-history-join).
-  Required work no longer demonstrates that a student can repair a join.
-  In the telemetry lab, the load report is the first candidate to defer if telemetry setup runs long.
+  See the [800-minute budget and pilot checkpoints](weeks.md#practice-budget) for proposed cuts and timing risks.
+  In the telemetry lab, supply the dashboard filters if setup runs long.
 - **How much can we verify individually?**
   The setup lab combines student-reported local readiness with GitHub workflow checks.
   A successful workflow verifies the runner’s environment.
@@ -114,21 +113,21 @@ Keep exam minimums provisional pending [timing, TA agreement and institutional r
 
 **Lecture · 90 min**
 
-A Nix shell pins project tools but requires activation in each new terminal. Compare what a host installation makes available.
+Predict the latest choice for each voter in a Python dictionary. A Nix shell pins project tools but requires activation in each new terminal. Compare what a host installation makes available.
 
 **Lab · 180 min**
 
 - 15 min — Group failures by the first failed prerequisite
 - 95 min — Resolve access, Nix and Docker blockers
-- 25 min — Fork, enter the shell and launch Compose
+- 25 min — Fork, enter the shell and run the supplied Python vote counter
 - 30 min — Follow a guided patch and PR review
 - 15 min — Repeat the smoke check in a fresh terminal
 
-**Apply** — Locate a tool inside the shell and open the seeded exercise from a fresh checkout. Record any step completed only on a partner’s machine.
+**Apply** — Locate a tool inside the shell and run the Python tally check for a switch from A to B from a fresh checkout. Record any step completed only on a partner’s machine.
 
 **Depth limit** — Use the platform guide. Defer Nix authoring and independent Git recovery.
 
-## Week 2 — The teacher still sees the wrong instructions after a merge
+## Week 2 — The teacher still sees the wrong poll results after a merge
 
 [WEEK-02](../weeks/WEEK-02/README.md) · draft · Prerequisite weeks — 1
 
@@ -142,20 +141,20 @@ Protected branches make review visible but add a dependency on a partner. Compar
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 70 min — Which revision contains the correct instructions? Trace the wrong link through branch history, protect main, patch and test both links locally and check the PR diff and CI run
+- 70 min — Predict the Python tally after a switch and run the test. Which revision links to the correct results? Trace the wrong link through branch history, protect main, patch and test both links locally and check the PR diff and CI run
 - 30 min — Why is staging still stale after review and merge? Compare the deployed revision with main, deploy main and verify both destinations
 
-**Apply** — Show the merged change and verify both exercise links on staging. Explain why the page was still wrong after the merge.
+**Apply** — Show the merged change and verify both poll links on staging. Explain why the page was still wrong after the merge.
 
 **Depth limit** — Read a supplied workflow. Defer advanced history repair and grading written reviews.
 
-## Week 3 — Submissions disappear when a container is replaced
+## Week 3 — Votes disappear when a container is replaced
 
 [WEEK-03](../weeks/WEEK-03/README.md) · draft · Prerequisite weeks — 1, 2
 
 [Topic notes](../topics/containers.md) · Reproducible configuration
 
-[PROB-001 · A saved submission disappears after container replacement](../problems/prob/PROB-001.md)
+[PROB-001 · A saved vote disappears after container replacement](../problems/prob/PROB-001.md)
 
 **Lecture · 90 min**
 
@@ -166,7 +165,7 @@ A volume preserves PostgreSQL data across replacement but complicates clean rese
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 - 15 min — Why did saving time out? Inspect Compose logs, recover only the application service and verify a successful save
-- 85 min — Why does a record survive restart but disappear after replacement? Compare both operations, trace the data directory to its mount, patch it and test persistence locally and on staging with a fresh submission
+- 85 min — Why does a record survive restart but disappear after replacement? Compare both operations, trace the data directory to its mount, patch it and test persistence locally and on staging with a fresh vote
 
 **Analyze** — Given a changed mount, predict which record survives replacement and use the observed storage path to explain the result.
 
@@ -195,7 +194,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Depth limit** — Use the assigned IP and port. Defer DNS administration, TLS provisioning and production operations.
 
-## Week 5 — A teacher cannot open their own exercise
+## Week 5 — A teacher cannot close their own poll
 
 [WEEK-05](../weeks/WEEK-05/README.md) · draft · Prerequisite weeks — 4
 
@@ -203,20 +202,20 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Lecture · 90 min**
 
-Server sessions allow central revocation but require a lookup. Compare a self-contained signed token before expiry.
+Demonstrate a breakpoint, caller inspection and resume in the session lookup. Server sessions allow central revocation but require a lookup. Compare a self-contained signed token before expiry.
 
 **Lab · 180 min**
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 30 min — Is the teacher signed in? Inspect the page, request, session cookie and status and match the response ID to an OpenObserve event to check the session
-- 70 min — Why is the owner denied access? Vary identity and ownership in API requests, apply the supplied fix and rerun allowed and denied cases
+- 30 min — First practise stepping through the local session check using the guided example before any visit. Is the teacher signed in? Inspect the page, request, session presence and status and match the response ID to an OpenObserve event to check the session
+- 70 min — Why is the owner denied access? Reproduce via the API and inspect the ownership comparison. Apply the supplied fix, then choose a breakpoint in the ownership check. Replay as a different teacher locally, show the caller and both IDs, resume and verify denial leaves voting open. Verify the owner can close it and run the authorization tests
 
 **Analyze** — Use the API contract and a changed request to distinguish a missing session from an authenticated user lacking permission.
 
 **Depth limit** — Inspect the browser and API with disposable accounts. Defer frontend development and implementing authentication.
 
-## Week 6 — A valid submission gets the wrong status
+## Week 6 — A valid vote change gets the wrong status
 
 [WEEK-06](../weeks/WEEK-06/README.md) · draft · Prerequisite weeks — 5
 
@@ -230,37 +229,37 @@ Separating the FastAPI handler and service makes a rule easier to test in isolat
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 65 min — Why does a valid submission receive the wrong status? Inspect the input and caller at a local breakpoint, compare the service branch with its staging log, patch it and run unit and regression checks
-- 35 min — Can a small change reproduce a failure across two components? Introduce the defect, trace its effect, reverse it and verify recovery
+- 65 min — Why does a valid vote change receive the wrong status? Match Ana’s switch to the HTTP handler. Inspect the input and caller at a local breakpoint, compare the service branch with its staging log, patch it and run unit and regression checks
+- 35 min — Can a small change reproduce a failure across two components? On a reset local copy introduce a defect that permits voting after closure. Choose a breakpoint, replay a switch after closure and inspect the caller and open flag. Revert, reset and verify rejection and an unchanged choice
 
 **Apply** — Pause a second request, show its input and caller and identify the value that selected the branch. A passing test leaves debugger use unobserved.
 
 **Depth limit** — Navigate supplied code and make a small change. Defer designing a new architecture and writing ADRs.
 
-## Week 7 — Three submissions from two students inflate the teacher’s count
+## Week 7 — Why does Ana’s vote still count for A after the total is fixed?
 
 [WEEK-07](../weeks/WEEK-07/README.md) · draft · Prerequisite weeks — 6, 3
 
 [Topic notes](../topics/database.md) · Changed acceptance criteria
 
-The dashboard shows four students for X. Which submissions belong to X, and how many different students made them?
+Ana and Ben voted A in poll 17. Ana switched to B. Why does the closed poll show three votes for A and none for B?
 
 **Lecture · 90 min**
 
-Counting rows answers how many attempts occurred. Counting distinct students needs an identity and an exercise filter. Compare both against the changed requirement.
+Compare a history of accepted votes with a view of current choices. Predict both counts before grouping by choice within one poll.
 
 **Lab · 180 min**
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 45 min — Which submissions reach the service? Run a supplied join to match submissions to student names. Compare pgAdmin and SQL results with OpenObserve and repository code, verify the filter patch with an integration test and fresh staging log and record a hypothesis
-- 55 min — What does the service count? Compare SQL aggregates with the local debugger, test and deploy the repair, verify both counts before and after a repeat submission, reset the fixture and evaluate the simulated claim using the same test evidence
+- 45 min — Which votes belong to this poll? Trace Ana’s switch from the browser to the stored choice. Compare poll IDs in the query and results event, test the filter repair and predict the remaining error
+- 55 min — Which choice gets Ana’s vote? Compare grouped SQL with the debugger, test and deploy the tally repair, replay the switch on fresh data and evaluate the test claim before reset
 
-**Analyze** — Predict how a missing filter could escape the single-exercise test. Verify that the dashboard shows two students for X and one for Y before and after a repeat submission to X.
+**Analyze** — Trace Ana’s switch through HTTP and SQL. Explain why 2/0 fails despite a total of two, then verify 1/1 and an unchanged control poll.
 
 **Depth limit** — Adapt supplied filters and interpret a supplied join on seeded data. Join authoring and repair are optional. Defer schema design, migration authoring and a separate transaction lab.
 
-## Week 8 — CI passes while a customer journey fails
+## Week 8 — CI passes while a changed vote counts for the wrong choice
 
 [WEEK-08](../weeks/WEEK-08/README.md) · draft · Prerequisite weeks — 2, 7
 
@@ -274,14 +273,14 @@ A unit check gives quick feedback on the rule. A slower browser check also exerc
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 30 min — What did the green run check? Match the requirement to workflow steps and static check reports and verify which case is missing
-- 70 min — Would the workflow catch the failure? Replay the missing browser case on the same revision, compare staging logs and verify the patched workflow against the new report
+- 30 min — What did the green run check? Match the requirement to workflow steps and static check reports and verify why a total-only test accepts A=2, B=0 instead of 1/1
+- 70 min — Would the workflow catch the failure? Adapt the Python assertion to check both choices. Replay the switch through closure, match the failure to staging logs and verify the corrected workflow catches it. Compare two supplied Python repairs on fresh fixtures with both switch directions and explain which to keep
 
 **Evaluate** — For an unfamiliar green run, select the strongest claim supported by the executed checks and name a concrete untested case.
 
 **Depth limit** — Run and critique supplied tests. Defer building a test suite and designing CI from scratch.
 
-## Week 9 — A submission stays in Checking on staging
+## Week 9 — Poll results time out on staging
 
 [WEEK-09](../weeks/WEEK-09/README.md) · draft · Prerequisite weeks — 4, 6, 8
 
@@ -295,9 +294,9 @@ A dashboard summarizes frequency but can obscure repeated events for one request
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 35 min — Trigger two attempts and match response IDs to OpenObserve events
+- 35 min — Request the same closed poll twice. Match the successful response to OpenObserve. For the timeout, use the request ID recorded by the supplied client before dispatch to look for matching events
 - 40 min — Align dashboard filters and compare failed requests with error records
-- 25 min — Judge a supplied load report against the stated workload and threshold. Check the timing boundary and account for failed attempts
+- 25 min — Set the request interval to 100 ms in the supplied example and check the recorded dispatches against it. Judge the closed-poll results report against the 99% target. Check the timing boundary and account for failed attempts
 
 **Evaluate** — Show matching events for a fresh request, explain the deduplicated failure count and justify the performance verdict using the tested workload, timing boundary and all attempts, including failures.
 

@@ -22,7 +22,7 @@ Demonstrate once that merging is blocked before approval.
    Swap roles during the lab.
 2. Each student creates a topic branch, applies the supplied patch, checks the diff, runs the relevant checks and pushes the commit.
 3. Open a PR into the same fork's `main`.
-   A short title such as “Lab 4 — Fix the submission count” is sufficient.
+   A short title such as “Lab 7 — Fix the vote count” is sufficient.
    Leave the description optional.
 4. Look at each other's changes together, discuss questions aloud, approve when ready and merge.
    Verify the result on `main`.

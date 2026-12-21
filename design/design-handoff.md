@@ -9,15 +9,14 @@ The instructor chose Python.
 Start the next conversation with the first competency, reading and debugging a small program.
 Ask one question at a time and wait for the instructor’s decision.
 
-> A supplied Python function counts submissions.
-> The teacher wants a count of distinct students.
-> Ana submits twice and Ben once.
-> The function returns three.
+> **Example — Lecture Polls.**
+> A Python function counts votes. Ana and Ben choose A, then Ana switches to B.
+> The function returns A=2 and B=0 instead of A=1 and B=1.
 > Once students have traced the result to the faulty line, what should each student do independently?
 > Should they verify a supplied fix, choose between competing fixes, or write the repair themselves?
 
 I recommend starting with choosing and verifying a repair.
-For example, a patch that subtracts one passes the original example.
+A patch that always moves one vote from A to B passes the original case.
 Ask students to find an input that exposes the flaw and explain what result they expect.
 This isolates the ability to challenge a plausible fix before introducing SQL or a web application.
 The instructor has yet to decide how much implementation to require.

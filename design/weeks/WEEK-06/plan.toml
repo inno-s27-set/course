@@ -1,6 +1,6 @@
 week = "handler"
 status = "draft"
-title = "A valid submission gets the wrong status"
+title = "A valid vote change gets the wrong status"
 notes = "../topics/backend"
 swp = "Maintenance and architecture"
 requires = ["access"]
@@ -16,6 +16,6 @@ focus = "Separating the FastAPI handler and service makes a rule easier to test 
 minutes = 180
 routine = true
 tasks = [
-  [65, "Why does a valid submission receive the wrong status? Inspect the input and caller at a local breakpoint, compare the service branch with its staging log, patch it and run unit and regression checks"],
-  [35, "Can a small change reproduce a failure across two components? Introduce the defect, trace its effect, reverse it and verify recovery"],
+  [65, "Why does a valid vote change receive the wrong status? Match Ana’s switch to the HTTP handler. Inspect the input and caller at a local breakpoint, compare the service branch with its staging log, patch it and run unit and regression checks"],
+  [35, "Can a small change reproduce a failure across two components? On a reset local copy introduce a defect that permits voting after closure. Choose a breakpoint, replay a switch after closure and inspect the caller and open flag. Revert, reset and verify rejection and an unchanged choice"],
 ]

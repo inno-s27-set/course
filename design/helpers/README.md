@@ -94,7 +94,7 @@ python3 -B design/helpers/test_weeks.py
   They inspect the [published port](../concepts/concept/CONCEPT-005.md), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
-- In the [submission count plan](../weeks/WEEK-07/plan.toml), one tracing activity draws on Browser (OP-006), Observability (OP-004) and Backend (OP-007).
+- In the [vote count plan](../weeks/WEEK-07/plan.toml), one tracing activity draws on Browser (OP-006), Observability (OP-004) and Backend (OP-007).
   Students use a supplied log message to locate the missing filter.
   All three operations count as guided practice, but the tracing activity contributes its minutes only once.
   A passing API check cannot establish that the student found the code independently.

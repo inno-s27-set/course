@@ -4,7 +4,7 @@
 See [what still needs checking](checks.md) before scheduling student sessions.
 Start with the [target competencies](competencies/README.md) and [individual exam](assessment/exam.md).
 Browse [engineering problems](problems/README.md) to see which exercises can help investigate each situation.
-Browse the [week plans](weeks/README.md) for lecture and lab activities in the earlier sequence.
+Browse the [week plans](weeks/README.md) for lecture and lab activities in the proposed sequence.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
 Review [planned tool exposure](curriculum/tools.md) in the Week 7 pilot.
 See how the [worked example in Containers](topics/containers.md#worked-example) connects [concepts](concepts/README.md) and [principles](principles/README.md).
@@ -35,14 +35,13 @@ Check public tasks, commits, generated files and archives for accidental disclos
 The course works without the instructor checkout.
 Authorized staff can run `git submodule update --init --checkout private` when needed.
 
-## Earlier lab and assessment materials
+## Teaching and assessment materials
 
 [Debugging Gym](delivery/gym-requirements.md) remains an alternative.
-Its submission-counting labs illustrate how to teach inspection, debugging and testing.
-Their setup, timings and grading rules still need review before reuse with Lecture Polls.
+The historical workload study cannot establish timings for Lecture Polls.
 
 - Review [which topic outcomes students should perform independently](curriculum/topic-outcomes.md) and the estimated practice time.
-- Compare the [earlier teaching notes](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
+- Compare the [teaching notes](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
 - Consult the [competency interview](design-handoff.md) for open questions about independent coding and the [earlier handoff](handoff.md) for assessment questions.
 - Review the [grading baseline](assessment/assessment.md), [TA grading guide](assessment/grading.md) and [comparison of exam formats](course-decisions/cdr/CDR-008.md).
 - See [delivery](delivery/) for lab operations, [topics](topics/) for worked examples and the [week 7 study](pilots/week7/) for workload estimates.

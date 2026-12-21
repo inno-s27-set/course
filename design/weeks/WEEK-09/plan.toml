@@ -1,6 +1,6 @@
 week = "telemetry"
 status = "draft"
-title = "A submission stays in Checking on staging"
+title = "Poll results time out on staging"
 notes = "../topics/observability"
 swp = "Customer trial support"
 requires = ["staging", "handler", "quality"]
@@ -16,7 +16,7 @@ focus = "A dashboard summarizes frequency but can obscure repeated events for on
 minutes = 180
 routine = true
 tasks = [
-  [35, "Trigger two attempts and match response IDs to OpenObserve events"],
+  [35, "Request the same closed poll twice. Match the successful response to OpenObserve. For the timeout, use the request ID recorded by the supplied client before dispatch to look for matching events"],
   [40, "Align dashboard filters and compare failed requests with error records"],
-  [25, "Judge a supplied load report against the stated workload and threshold. Check the timing boundary and account for failed attempts"],
+  [25, "Set the request interval to 100 ms in the supplied example and check the recorded dispatches against it. Judge the closed-poll results report against the 99% target. Check the timing boundary and account for failed attempts"],
 ]

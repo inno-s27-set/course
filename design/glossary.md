@@ -21,8 +21,8 @@ Something the application or lab environment must let students do or observe.
 An [operation](#operation) describes the student's action.
 A capability describes what the [software](#software) makes possible.
 
-> **Example — Debugging Gym.**
-> A submission records one student’s attempt at an exercise.
+> **Example — Lecture Polls.**
+> A vote records a voter’s choice for a poll.
 > Students must be able to look up that same record after a restart.
 
 ## Check

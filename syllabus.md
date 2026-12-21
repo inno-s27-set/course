@@ -189,11 +189,10 @@ Why CS:
 ### The app
 
 - P: Which system to use in the course?
-  - CS: Debugging Gym
-    - W1: The app idea is well-meaning - help students improve their debugging skills
-    - W2: The system has a design that motivates using tools that we want to teach
-    - L1: The system requirements and design are quite complicated
-  - AS1: ??
+  - CS: [Lecture Polls](design/course-decisions/cdr/CDR-002.md) for the pilot
+    - W1: Students can predict a tally in Python and trace a changed vote through HTTP and SQL.
+    - L1: The application still needs implementation and a first-year trial.
+  - AS1: [Debugging Gym](design/delivery/gym-requirements.md)
 
 ## Skills
 

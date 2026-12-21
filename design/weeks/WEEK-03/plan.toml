@@ -1,7 +1,7 @@
 week = "persistence"
 status = "draft"
 problem_id = "PROB-001"
-title = "Submissions disappear when a container is replaced"
+title = "Votes disappear when a container is replaced"
 notes = "../topics/containers"
 swp = "Reproducible configuration"
 requires = ["setup", "revision"]
@@ -11,9 +11,9 @@ limit = "Inspect supplied images and mounts. Explain automatic cleanup. Defer fu
 
 context = "Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../topics/containers.md#worked-example) students use."
 background = "Students have already applied a patch and deployed a revision to staging."
-materials = "Supply one disposable application container with a transient hang, a healthy database with a known submission, a lookup and a mount patch."
+materials = "Supply one disposable application container with a transient hang, a healthy database with a known vote, a lookup and a mount patch."
 help = "Each student operates their own instance with wiki syntax and TA help available."
-instructions = "Record the original submission ID and value and PostgreSQL uptime before intervention."
+instructions = "Record the original poll, voter and choice and PostgreSQL uptime before intervention."
 support_notes = "Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback. The default signal leaves no opportunity for application cleanup."
 assessment_notes = "These proposed prompts fit the [sampled practical checks](../../assessment/assessment.md#frequency). Record hints given. Neither prompt adds points or an individual passing requirement."
 
@@ -27,7 +27,7 @@ minutes = 180
 routine = true
 tasks = [
   [15, "Why did saving time out? Inspect Compose logs, recover only the application service and verify a successful save"],
-  [85, "Why does a record survive restart but disappear after replacement? Compare both operations, trace the data directory to its mount, patch it and test persistence locally and on staging with a fresh submission"],
+  [85, "Why does a record survive restart but disappear after replacement? Compare both operations, trace the data directory to its mount, patch it and test persistence locally and on staging with a fresh vote"],
 ]
 
 [operation_tools]
@@ -41,7 +41,7 @@ level = "Apply"
 requires = []
 items = ["OP-015", "OP-012"]
 action = "Identify and restart only the hung service, then retry the save."
-criterion = "Show a successful request, uninterrupted database uptime and the original submission."
+criterion = "Show a successful request, uninterrupted database uptime and the original vote."
 limit = "Use the prepared fault and probes."
 
 [[outcomes]]
@@ -52,7 +52,7 @@ level = "Analyze"
 requires = ["W3-01"]
 items = ["CONCEPT-001", "CONCEPT-002", "PRIN-001", "PRIN-002", "OP-015"]
 action = "Compare database restart and replacement, correct the mount and explain the result."
-criterion = "Use container IDs and mount paths to explain the lost submission and predict when a fresh one survives."
+criterion = "Use container IDs and mount paths to explain the lost vote and predict when a fresh one survives."
 limit = "Apply the supplied patch. No volume recovery or Compose authoring."
 
 [[activities]]
@@ -71,7 +71,7 @@ investigation = 2
 minutes = 35
 outcomes = ["W3-02"]
 teaching = { CONCEPT-001 = "guided", CONCEPT-002 = "guided", PRIN-001 = "guided", OP-015 = "guided" }
-task = "Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same submission after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`."
+task = "Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`."
 support = "Supply the replacement command. Ask why a successful restart test concealed the missing mount."
 
 [[activities]]
@@ -81,7 +81,7 @@ investigation = 2
 minutes = 50
 outcomes = ["W3-02"]
 teaching = { CONCEPT-002 = "guided", PRIN-002 = "guided", OP-015 = "guided", OP-010 = "assume" }
-task = "Apply the patch mounting `records` at `/data`. Locally and on staging, save a fresh submission, replace the database container and verify the same record and volume. Explain what automatic cleanup retains."
+task = "Apply the patch mounting `records` at `/data`. Locally and on staging, save a fresh vote, replace the database container and verify the same record and volume. Explain what automatic cleanup retains."
 support = "Provide the staging procedure. Compare mount source and destination before and after replacement. The patch cannot restore discarded data."
 
 [[checks]]
@@ -101,5 +101,5 @@ checkpoint = "repair"
 outcomes = ["W3-02"]
 items = ["CONCEPT-002", "PRIN-002", "OP-015"]
 guidance = "guided"
-evidence = "Given a replacement using a different empty volume at `/data`, predict which submission remains visible. Inspect the mount and explain the result using its source and destination."
-limit = "Supply the inspection command. An absent submission cannot establish deletion of the original volume."
+evidence = "Given a replacement using a different empty volume at `/data`, predict which vote remains visible. Inspect the mount and explain the result using its source and destination."
+limit = "Supply the inspection command. An absent vote cannot establish deletion of the original volume."

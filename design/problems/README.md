@@ -3,7 +3,7 @@
 A problem describes a situation worth investigating. Start with what someone can observe and what they expected to happen.
 The exercises below each problem offer ways to investigate it. A [plan](../weeks/README.md) selects the work students actually do.
 
-- [PROB-001 · A saved submission disappears after container replacement](prob/PROB-001.md)
+- [PROB-001 · A saved vote disappears after container replacement](prob/PROB-001.md)
 - [PROB-002 · A staging service responds only on the VM](prob/PROB-002.md)
 - [PROB-003 · A changed vote leaves the tally unchanged](prob/PROB-003.md)
 
