@@ -1,42 +1,54 @@
 # SET course design model
 
-A student runs a query and shows the right row.
-What can we conclude?
-That depends on who chose the row, what the student predicted and how they interpreted the result.
+> **Example.**
+> A student runs a query and shows the right row.
+> What can we conclude?
+> That depends on who chose the row, what the student predicted and how they interpreted the result.
 
 Use this model to connect what students practise to what we can assess.
 Use the [glossary](glossary.md) to look up a term.
 
 ## What students practise
 
-In the [Containers example](topics/containers.md#worked-example), students distinguish a named volume from a container’s writable layer.
-These are [concepts](glossary.md#concept).
-Students apply a [principle](glossary.md#principle) about the lifetime of each kind of storage to predict which files survive replacement.
-They inspect the running container to check the assumptions behind their prediction.
+Students distinguish [concepts](glossary.md#concept) and use [principles](glossary.md#principle) to make predictions.
+
+> **Example.**
+> In the [Containers guide](topics/containers.md#worked-example), students distinguish a named volume from a container’s writable layer.
+> Students use the lifetime of each kind of storage to predict which files survive container replacement.
+> They inspect the running container to check the assumptions behind their prediction.
 
 Several [topics](glossary.md#topic) can give the same [operation](glossary.md#operation) different contexts.
 A [tool](glossary.md#tool) gives the student a way to perform it.
-For example, the database guide covers reading stored data, and several SQL clients can run the same query.
+
+> **Example.**
+> The database guide covers reading stored data, and several SQL clients can run the same query.
 
 One operation can contribute to several [competencies](glossary.md#competency).
-Reading a row helps a student [inspect stored state](competencies/cmp/CMP-012.md).
-Matching it to a request also helps them [trace system behavior](competencies/cmp/CMP-002.md).
+
+> **Example.**
+> Reading a row helps a student [inspect stored state](competencies/cmp/CMP-012.md).
+> Matching it to a request also helps them [trace system behavior](competencies/cmp/CMP-002.md).
+
 Competencies can draw on other competencies.
-For example, [diagnosing a discrepancy](competencies/cmp/CMP-003.md#dependencies) draws on reproduction and tracing.
+
+> **Example.**
+> [Diagnosing a discrepancy](competencies/cmp/CMP-003.md#dependencies) draws on reproduction and tracing.
 
 ## How teaching and assessment connect
 
 The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary.md#problem).
-For example, [a changed vote leaves the tally unchanged](problems/prob/PROB-003.md).
-One [exercise](exercises/ex/EX-007.md) asks whether the page agrees with the server.
-[Another](exercises/ex/EX-006.md) asks what the stored choices imply.
-Either question could also help investigate a different problem.
+
+> **Example — Lecture Polls.**
+> [A changed vote leaves the tally unchanged](problems/prob/PROB-003.md).
+> One [exercise](exercises/ex/EX-007.md) asks whether the page agrees with the server.
+> [Another](exercises/ex/EX-006.md) asks what the stored choices imply.
+> Either question could also help investigate a different problem.
 
 A [problem record](problems/README.md) lists possible exercises.
 Several plans can use the same problem with different selections, timing or support.
 Only an activity in a scheduled plan tells us that students will work on a particular exercise.
 
-The [submission count pilot](weeks/WEEK-07/plan.toml) shows how to break a problem down into [learning outcomes](glossary.md#learning-outcome).
+A plan breaks a problem down into [learning outcomes](glossary.md#learning-outcome).
 Each outcome states an action, a [criterion](glossary.md#criterion) and a limit on what is expected.
 An outcome can depend on earlier outcomes in the plan.
 It can also name the concepts, principles and operations students need for the performance.
@@ -44,17 +56,21 @@ It can also name the concepts, principles and operations students need for the p
 An [activity](glossary.md#activity) can give students practice.
 A [check](glossary.md#check) gives someone a chance to observe what they achieved.
 Both can address several outcomes.
-For example, the pilot's `api-count` check covers both diagnosing the inflated count and verifying the repair.
 The plan describes the [evidence](glossary.md#evidence) to look for.
-Running the check shows which counts the API actually returns.
-The result leaves open whether the student used a debugger or inspected a new row.
+
+> **Example — Debugging Gym, week 7 pilot.**
+> A submission records one student’s attempt at an exercise.
+> The [pilot’s `api-count` check](weeks/WEEK-07/plan.toml) covers two outcomes.
+> Students diagnose why the dashboard counts attempts instead of distinct students and verify the repair.
+> Running the check shows which counts the API actually returns.
+> The result leaves open whether the student used a debugger or inspected a new row.
 
 To judge a competency, compare the evidence with the expected performance and account for any help the student received.
 Whether every student must demonstrate that competency is a [separate assessment decision](competencies/README.md#what-the-exam-can-establish).
 
 ## Worked example
 
-Ana switches her vote from A to B, but the screen still shows A.
+In Lecture Polls, Ana switches her vote from A to B, but the screen still shows A.
 Did the application store her new choice?
 
 1. **Guided practice.**
@@ -156,13 +172,18 @@ erDiagram
 ## Who maintains each link?
 
 Maintain each recorded link at its source and derive the reverse lookup from it.
-For example, an activity names the outcomes it addresses.
-To find activities for an outcome, read those same links in reverse.
+
+> **Example.**
+> An activity names the outcomes it addresses.
+> To find activities for an outcome, read those same links in reverse.
 
 The [relationship reference](helpers/relationships.md) lists the source for each link.
 Existing links include those recorded in drafts and pilots.
 Proposed links have no explicit field yet.
-Some relationships require judgment, such as deciding which part of a criterion a student's work meets.
+Some relationships require judgment.
+
+> **Example.**
+> A reviewer decides which part of a criterion a student's work meets.
 
 ### Catalogue
 
@@ -178,14 +199,19 @@ The plan key `week` identifies the plan across schedule changes.
 A plan may be unscheduled.
 Each occupied position selects one plan, at most once in the schedule.
 A summary plan can omit the lists of activities, outcomes and checks.
-In the [submission count pilot](weeks/WEEK-07/plan.toml), every detailed outcome has at least one activity and one check, and each activity and check names at least one outcome in that plan.
+
+> **Example — Debugging Gym.**
+> In the [week 7 plan](weeks/WEEK-07/plan.toml), every detailed outcome has at least one activity and one check.
+> Each activity and check names at least one outcome in that plan.
 
 ### Exercises and software
 
 An [exercise](glossary.md#exercise) describes what students set out to accomplish.
 An [activity](glossary.md#activity) schedules part or all of that work.
-Splitting diagnosis and repair across two activities changes the timetable while preserving the exercise.
 A demonstration can stand alone.
+
+> **Example.**
+> Splitting diagnosis and repair across two activities changes the timetable while preserving the exercise.
 
 The plan records the time, support and teaching roles for each activity.
 Only scheduled activities contribute to planned exercise coverage.
@@ -193,8 +219,12 @@ To find an exercise’s outcomes in a plan, follow its activities to the outcome
 To find the exercises contributing to an outcome, follow the same links in reverse.
 An unscheduled exercise has no plan-specific outcome yet.
 
-A tool enables a student to perform an operation. Its presence alone cannot establish that the target system exposes the necessary state.
+A tool enables a student to perform an operation.
+Its presence alone cannot establish that the target system exposes the necessary state.
 For each required capability, look for evidence that the chosen application and lab environment together provide it under the cited constraints.
 Treat unverified support as an open question.
 When a capability is missing, students may complete the task yet lack the evidence needed to demonstrate the outcome.
-The [persistence example](exercises/README.md#review-a-persistence-gap) shows why a restart alone cannot verify a storage repair.
+
+> **Example.**
+> In the [persistence exercise](exercises/README.md#review-a-persistence-gap), a record can survive a database restart and still disappear when the container is replaced.
+> A restart alone cannot verify the repair.

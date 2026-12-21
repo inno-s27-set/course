@@ -41,7 +41,10 @@ One tool can show both sides even when the fault lies entirely in one component.
 A diagram or an unrelated second observation leaves the comparison untested.
 
 One trace can support several judgments when the student draws distinct conclusions.
-For example, use a run to judge whether the original failure is fixed.
+
+> **Example.**
+> A run can show that the original failure is fixed.
+
 Credit comparison separately only for reasoning and evidence that distinguish repairs.
 Extra tools, repeated runs and replaying the same trace live earn no additional credit by themselves.
 
@@ -60,25 +63,28 @@ Record live evidence separately so a clarification does not silently fill a gap 
   Ask what the observation establishes, even when it matches the report.
 
 Record the question, the student's reasoning, any help and what they did independently afterward.
-A neutral reminder such as “What would you check next?” leaves independent credit available.
-A diagnostic hint such as “Could you inspect the API response?” supplies the evidence source.
-After that hint, credit the student's interpretation if sound, but do not credit them with choosing that source independently.
+A neutral reminder leaves independent credit available.
+When a diagnostic hint supplies the evidence source, credit sound interpretation but withhold independent credit for choosing that source.
 Repeating the hint demonstrates no reasoning.
 Apply the same standard to early and scheduled defenses.
 
+> **Example.**
+> “What would you check next?” is a neutral reminder.
+> “Could you inspect the API response?” tells the student where to look.
+
 ## Lecture Polls practice example
 
-This fictional variant of the [changed-vote exercise](../README.md#first-investigation--trace-a-changed-vote) stores vote history in submission order.
+This fictional variant of the [changed-vote exercise](../README.md#first-investigation--trace-a-changed-vote) records votes in the order they arrive.
 Only each voter's latest choice counts.
 Ben votes A and Ana votes A, then switches to B before closure.
 The closed poll shows two votes for A and none for B.
 Without the switch, those counts are correct.
 
-| Student evidence | TA judgment |
-| --- | --- |
-| “The patch takes the last vote, so the code must take the first.” | A hypothesis. Ask what observation would distinguish it from a lost update. |
-| For the same poll, a lost update would leave Ana's last stored choice at A. If the code counted only the first vote, B would still be stored. The student matches Ana's accepted B request to her new B row after A. | The trace rules out a lost write. It leaves open how the results were computed. |
-| The student shows that the code keeps the first row for each voter and skips later rows. Ana's B is skipped, while without a switch each voter's only row is also their latest. | Explains both outcomes. A breakpoint in the counting function alone would leave the boundary check missing. |
+| Student evidence                                                                                                                                                                                                     | TA judgment                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| “The patch takes the last vote, so the code must take the first.”                                                                                                                                                    | A hypothesis. Ask what observation would distinguish it from a lost update.                                 |
+| For the same poll, a lost update would leave Ana's last stored choice at A. If the code counted only the first vote, B would still be stored. The student matches Ana's accepted B request to her new B row after A. | The trace rules out a lost write. It leaves open how the results were computed.                             |
+| The student shows that the code keeps the first row for each voter and skips later rows. Ana's B is skipped, while without a switch each voter's only row is also their latest.                                      | Explains both outcomes. A breakpoint in the counting function alone would leave the boundary check missing. |
 
 Two repairs pass the reported case.
 One keeps the alphabetically greatest choice per voter and one keeps the latest.
@@ -87,10 +93,10 @@ The table gives expected results for TA calibration, in the order **(A, B)**.
 Students need to report their own observations.
 
 | Ana's votes with Ben fixed at A | Required | Broken | Greatest | Latest |
-| --- | --- | --- | --- | --- |
-| A then B | (1, 1) | (2, 0) | (1, 1) | (1, 1) |
-| A only | (2, 0) | (2, 0) | (2, 0) | (2, 0) |
-| B then A | (2, 0) | (1, 1) | (1, 1) | (2, 0) |
+| ------------------------------- | -------- | ------ | -------- | ------ |
+| A then B                        | (1, 1)   | (2, 0) | (1, 1)   | (1, 1) |
+| A only                          | (2, 0)   | (2, 0) | (2, 0)   | (2, 0) |
+| B then A                        | (2, 0)   | (1, 1) | (1, 1)   | (2, 0) |
 
 The last row distinguishes the repairs because B sorts after A even when A came last.
 The first two rows verify the chosen repair against the failure and comparison.
@@ -135,7 +141,7 @@ Assume all unmentioned evidence meets the minimum.
 | Observation                                                                                                    | Investigation | Evaluation   | Independence | Reason                                                                   |
 | -------------------------------------------------------------------------------------------------------------- | ------------- | ------------ | ------------ | ------------------------------------------------------------------------ |
 | Student selects Latest by name and runs only the reported switch.                                              | Demonstrated  | Missing      | Demonstrated | Both repairs pass. The selection could be a guess.                       |
-| Student shows the accepted request and stored B but never explains how the code skips B.                      | Missing       | Demonstrated | Demonstrated | Ruling out a lost write leaves the mechanism unexplained.                |
+| Student shows the accepted request and stored B but never explains how the code skips B.                       | Missing       | Demonstrated | Demonstrated | Ruling out a lost write leaves the mechanism unexplained.                |
 | Student omits the comparison replay from the report and supplies it live.                                      | Demonstrated  | Missing      | Demonstrated | Record the replay separately. The submitted verification is incomplete.  |
 | After “What would you check?”, the student predicts both results, chooses a replay and interprets the counts.  | Demonstrated  | Demonstrated | Demonstrated | The prompt supplied no choice.                                           |
 | TA suggests reading the API response. The student interprets it correctly but chooses no check independently.  | Demonstrated  | Demonstrated | Missing      | Credit interpretation only. Try a fresh condition without the hint.      |
@@ -144,7 +150,10 @@ Assume all unmentioned evidence meets the minimum.
 ## Pilot before setting policy
 
 Time retrieval, reading, checking the repair, preparing a question and writing feedback separately for each submission.
-For example, 1 + 4 + 3 + 1 + 1 minutes would require 250 TA minutes for 25 students outside the [live slots](exam.md#lab-11-timing-sheet).
+
+> **Example — exam pilot.**
+> If the five steps take 1 + 4 + 3 + 1 + 1 minutes per student, 25 students require 250 TA minutes outside the [live slots](exam.md#lab-11-timing-sheet).
+
 Sum actual times and report the longest cases and any failed retrievals.
 Verify that a later push cannot replace the captured revision or receipt.
 
@@ -152,7 +161,10 @@ For calibration, have a second TA silently score the same reports, repairs and p
 Include the borderline cases above.
 Before discussion, compare cited evidence, prompt classifications and each minimum.
 Report disagreements over jointly scored attempts for each minimum and for the overall decision, with pending attempts counted separately.
-For example, two different evaluation judgments in 25 paired ratings give 2/25 disagreement on evaluation.
+
+> **Example — exam pilot.**
+> If two TAs disagree on evaluation for two of 25 attempts they both marked, the disagreement rate is 2/25 (8%).
+
 For each split, identify the missing observation or ambiguous rule.
 Try a brief clarification within the slot and record its duration separately.
 Keep live clarifications distinct from submitted evidence.

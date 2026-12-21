@@ -7,16 +7,23 @@ Add a term here whenever readers need a shared meaning, even if it has no place 
 ## Activity
 
 A scheduled task that addresses one or more [learning outcomes](#learning-outcome).
-An activity can cover one step of an [exercise](#exercise) or stand alone, as when an instructor models a command.
+An activity can cover one step of an [exercise](#exercise) or stand alone.
 The plan assigns time and support to the activity.
 See [teaching coverage](model.md#reading-teaching-coverage).
 See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).
 
+> **Example.**
+> An instructor models a command in a stand-alone activity.
+
 ## Capability
 
-Something the application or lab environment must let students do or observe, such as looking up the same submission after a restart.
+Something the application or lab environment must let students do or observe.
 An [operation](#operation) describes the student's action.
 A capability describes what the [software](#software) makes possible.
+
+> **Example — Debugging Gym.**
+> A submission records one student’s attempt at an exercise.
+> Students must be able to look up that same record after a restart.
 
 ## Check
 
@@ -30,17 +37,26 @@ See [what students practise](model.md#what-students-practise).
 
 ## Concept
 
-Something students need to recognize or distinguish, such as a named volume.
+Something students need to recognize or distinguish.
 See the [concept records](concepts/README.md).
+
+> **Example.**
+> Students distinguish a named volume from a container’s writable layer.
 
 ## Constraint
 
-A [course requirement or limit](constraints.md) that affects how authors design an exercise or select software, such as the resources available on staging.
+A [course requirement or limit](constraints.md) that affects how authors design an exercise or select software.
+
+> **Example.**
+> The memory available on the staging server limits which services can run together.
 
 ## Criterion
 
-A standard for judging an observation or result, such as counting only the latest vote from each voter.
+A standard for judging an observation or result.
 See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).
+
+> **Example — Lecture Polls.**
+> The tally must count only the latest vote from each voter.
 
 ## Evidence
 
@@ -51,7 +67,9 @@ See the [worked example](model.md#worked-example).
 
 A practical task defined by a starting situation, a goal and an observable result.
 Students may need several [activities](#activity) to complete it.
-For example, diagnosing a lost submission and verifying the repair form [one persistence exercise](exercises/README.md#review-a-persistence-gap).
+
+> **Example.**
+> Diagnosing why a saved record disappears after container replacement and verifying the repair form [one persistence exercise](exercises/README.md#review-a-persistence-gap).
 
 ## Guided practice
 
@@ -69,8 +87,11 @@ See [how teaching and assessment connect](model.md#how-teaching-and-assessment-c
 
 ## Operation
 
-A reusable action with a result the student can show, such as running a query and displaying the rows it returns.
+A reusable action with a result the student can show.
 See [what students practise](model.md#what-students-practise).
+
+> **Example.**
+> Run a query and display the rows it returns.
 
 ## Prerequisite
 
@@ -113,12 +134,17 @@ See [how to interpret the roles](model.md#reading-teaching-coverage).
 ## Tool
 
 A program or interface students use to perform an [operation](#operation).
-For example, students use Docker Compose to inspect a database container in the lab environment.
 See [what students practise](model.md#what-students-practise).
+
+> **Example.**
+> Students use Docker Compose to inspect a database container in the lab environment.
 
 ## Topic
 
-A subject students study, such as databases or observability.
+A subject students study.
 Give it a [guide](topics/README.md#what-belongs-in-a-topic-guide) when it needs its own scope and worked example.
 Membership groups reusable concepts, principles and operations.
 The [problem plan](#problem-plan) records when and how students use them.
+
+> **Example.**
+> Databases and observability are two topics.

@@ -21,7 +21,8 @@ Return to ordinary prose when the general explanation resumes.
 
 If the meaning depends on an application or pilot, name it in the label and explain unfamiliar terms on first use.
 
-> **Example — Debugging Gym.** A submission records one student’s attempt at an exercise.
+> **Example — Debugging Gym.**
+> A submission records one student’s attempt at an exercise.
 > If Ana tries twice and Ben tries once, the dashboard should count two students across three submissions.
 
 Use a “Worked example” heading for longer walkthroughs.

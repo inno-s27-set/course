@@ -6,8 +6,11 @@ That includes reading the code, investigating failures, checking requirements, p
 ## Conditions for independent work
 
 Students know the application and its ordinary behavior from practice.
-In the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), they first explain why changing a vote moves one count between choices while the total stays the same.
-They investigate an unfamiliar problem with access to requirements, documentation, conventional development tools, tests and candidate patches.
+
+> **Example — Lecture Polls.**
+> Students first explain why [changing a vote](../course-decisions/cdr/CDR-002.md#teaching-project) moves one count between choices while the total stays the same.
+
+Students investigate an unfamiliar problem with access to requirements, documentation, conventional development tools, tests and candidate patches.
 Each student chooses what to inspect, predicts what they expect to observe and defends their conclusions without AI assistance or another person supplying those decisions.
 The [individual exam](../assessment/exam.md) supplies the patches.
 In labs, students [adapt supplied checks](../delivery/independent-work.md#what-students-change) and explain why the evidence matters.
@@ -32,9 +35,10 @@ If only the tool changes, add an example to the existing record.
 Use the topic review for guided work, background knowledge and deferred outcomes.
 Decide separately whether every student will be assessed.
 
-For example, two checkouts can both pass the smoke test.
-Choosing the requested revision and spotting a mismatch warrants CMP-007 even when the student can already reproduce a failure.
-Running the supplied command in a directory chosen by the TA practises one step of that competency.
+> **Example.**
+> Two checkouts can both pass the smoke test.
+> Choosing the requested revision and spotting a mismatch warrants CMP-007 even when the student can already reproduce a failure.
+> Running the supplied command in a directory chosen by the TA practises one step of that competency.
 
 ## Competency records
 
@@ -76,10 +80,13 @@ Status describes adoption of the learning target.
 Each [independent action in the topic review](../curriculum/topic-outcomes.md#independent-actions) has a record, including skills that the exam may never sample.
 The same exercise can reveal different needs for practice.
 
-- A student can run the requested revision (CMP-007) yet fail to find a working comparison (CMP-001).
-- Reading the loop that counts votes (CMP-008), tracing a request (CMP-002), inspecting storage (CMP-012) and locating a reachability failure (CMP-013) answer different questions during diagnosis (CMP-003).
-- Checking the deployed build (CMP-009) and checking an access rule (CMP-014) require different evidence even when both support a compliance verdict (CMP-005).
-- Choosing a repair (CMP-004), isolating its edits for review (CMP-010) and handing over reproducible evidence (CMP-011) can each succeed or fail independently.
+> **Example — Lecture Polls.**
+> A student investigates an incorrect vote count.
+>
+> - A student can run the requested revision (CMP-007) yet fail to find a working comparison (CMP-001).
+> - Reading the loop that counts votes (CMP-008), tracing a request (CMP-002), inspecting storage (CMP-012) and locating a reachability failure (CMP-013) answer different questions during diagnosis (CMP-003).
+> - Checking the deployed build (CMP-009) and checking an access rule (CMP-014) require different evidence even when both support a compliance verdict (CMP-005).
+> - Choosing a repair (CMP-004), isolating its edits for review (CMP-010) and handing over reproducible evidence (CMP-011) can each succeed or fail independently.
 
 We recommend adopting CMP-007 through CMP-020 as explicit learning targets.
 Instructors still need to review the proposed scope and decide where to collect individual evidence.
@@ -87,10 +94,14 @@ The [topic review](../curriculum/topic-outcomes.md#what-the-topic-review-changes
 They add no mandatory visits or passing requirements.
 
 **Recommend adopting CMP-005 and CMP-006 as separate targets.**
-A student can correctly accept the observed vote counts yet trust a test that would also accept the wrong distribution.
-Conversely, showing that a test misses a violation does not establish whether the running system violates the rule.
+A compliance verdict (CMP-005) concerns the system’s behavior.
+A verdict on a check (CMP-006) concerns the violations it can detect.
+Showing that a test misses a violation does not establish whether the running system violates the rule.
 Both decisions matter even when there is no repair to compare.
-The [worked example](#worked-example--should-we-change-how-votes-are-counted) illustrates the difference.
+
+> **Example — Lecture Polls.**
+> A student can correctly accept the observed vote counts yet trust a test that would also accept the wrong distribution.
+> See the [worked example](#worked-example--should-we-change-how-votes-are-counted).
 
 Instructors still need to decide whether to adopt CMP-005 and CMP-006 and whether both judgments should be required for a pass.
 Keep those decisions separate.
@@ -100,8 +111,11 @@ Use the [exam pilot](../assessment/grading.md#pilot-before-setting-policy) to ch
 
 Count an action as assessed for everyone only if every variant requires it, each student supplies attributable evidence and a marker checks it against explicit criteria within the available time.
 Try to construct a passing route that skips the action.
-For example, a student can trace a request from browser to handler and diagnose a counting error without querying storage.
-Rotating SQL cases across the group cannot establish individual coverage.
+
+> **Example — Lecture Polls.**
+> A student can trace a request from browser to handler and diagnose a counting error without querying storage.
+
+Rotating cases across the group cannot establish that every student performed the action.
 
 The [individual evidence map](../assessment/assessment.md#individual-evidence-in-the-exam-pilot) and [proposed minimums](../assessment/grading.md#proposed-minimums) govern the pilot.
 CMP-001 through CMP-003 contribute to investigation and CMP-004 through CMP-006 to evaluation.
@@ -113,24 +127,34 @@ Guided practice, automatic results and quiz answers cannot replace the individua
 With [one TA for 25 students](../assessment/exam.md#defense-capacity), mark the frozen reports and repairs outside the defense.
 Each six-minute slot allows five minutes for one replay, predictions for both repairs, a check and a proposed next check.
 Recording and transitions take the final minute.
-That leaves 30 minutes of reserve in 180 minutes even if nobody defends early.
+
+> **Example — exam pilot.**
+> If nobody defends early, 25 six-minute slots take 150 of the available 180 minutes.
+> That leaves 30 minutes in reserve.
+
 The TA cannot independently recheck every claim live.
 If students need more time, trial a faster fixture or add capacity before adopting the minimums.
 
 These are planned assessment opportunities.
 [Timing and marker agreement](../assessment/grading.md#pilot-before-setting-policy) still need validation.
 A pass under the proposed minimums would support a judgment about one incident and one changed case.
-It would leave other boundaries, tools and decisions such as rejecting every repair untested.
+It would leave other boundaries, tools and decisions untested.
+
+> **Example — exam pilot.**
+> Every variant includes a qualifying patch, so a pass cannot show whether a student knows when to reject every repair.
 
 The [two lab checks](../assessment/assessment.md#frequency) require participation.
-Students can show a service or a revision, then match a request to a parameter, row or log.
+
+> **Example.**
+> Students can show a service or a revision, then match a request to a parameter, row or log.
+
 Both checks can be completed with guidance.
 Automated checks establish behavior on tested inputs and quizzes assess reasoning about supplied evidence.
 None establishes that every student can independently perform a particular tool operation.
 
 ## Worked example — Should we change how votes are counted?
 
-Use the [vote-counting example](../delivery/independent-work.md#python-test).
+Use the [Lecture Polls vote-counting example](../delivery/independent-work.md#python-test).
 Start with an empty poll.
 Ana votes A, Ben votes B, then Ana switches to B.
 Only the latest vote per person counts.
@@ -150,7 +174,7 @@ Keep the implementation and strengthen the test.
 If only the total and elapsed time were recorded, the timing verdict would stand and the distribution would remain unknown.
 
 **Compare repairs ([CMP-004](cmp/CMP-004.md)).**
-Now suppose a faulty version counts all three submissions.
+Now suppose a faulty version counts all three votes, including Ana’s superseded vote.
 The report mentions only the inflated total.
 Reset the poll before each replay.
 These illustrative results show why fixing the reported total is insufficient.
@@ -168,8 +192,10 @@ The faster response cannot compensate for incorrect counts, and the correct coun
 See the [operation records](../operations/README.md) for guided examples and the decisions students can make on a changed case.
 
 Students use Python assertions, HTTP requests, SQL queries and debugger observations to gather evidence.
-For example, inspecting a stored choice helps [trace a vote](cmp/CMP-002.md).
-Explaining why that observation rules out a cause contributes to [diagnosis](cmp/CMP-003.md).
+
+> **Example — Lecture Polls.**
+> Inspecting a stored choice helps [trace a vote](cmp/CMP-002.md).
+> Explaining why that observation rules out a cause contributes to [diagnosis](cmp/CMP-003.md).
 
 Everyone practises debugger use and takes part in an individual formative lab check.
 For a changed request, each student chooses a breakpoint, runs to it and shows the TA a relevant value and the caller.
@@ -182,6 +208,9 @@ Students choose their tools for independent investigations.
 
 ## Referencing competencies
 
-Link directly to the record, for example [CMP-003](cmp/CMP-003.md).
+Link directly to the record.
 Assign the next unused number above the highest issued ID.
 Keep IDs when renaming or moving competencies and never reuse retired IDs.
+
+> **Example.**
+> Refer to diagnosis as [CMP-003](cmp/CMP-003.md).

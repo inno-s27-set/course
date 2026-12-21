@@ -2,7 +2,7 @@
 
 This is the current design direction for labs 10 and 11.
 The [format decision](../course-decisions/cdr/CDR-008.md) explains why the investigation is supervised.
-Test submission and retrieval before the [exam pilot](../checks.md#exam-pilot-and-grading).
+Test how students submit the report and repair and how staff retrieve them before the [exam pilot](../checks.md#exam-pilot-and-grading).
 Use the rehearsal to measure timing and compare TA judgments.
 Use the [TA grading guide](grading.md) to assess the report, applied repair and live defense during the exam pilot.
 See the [target competencies](../competencies/README.md) and the decisions on [incident design](../course-decisions/cdr/CDR-005.md), [patch release](../course-decisions/cdr/CDR-006.md) and [live defense](../course-decisions/cdr/CDR-007.md).
@@ -115,8 +115,13 @@ Have each student ready with the frozen revision and fixture before their slot.
 | 5:00–6:00  | TA records the judgment and any hints, then changes students. |
 
 Run five blocks of five slots, each followed by six minutes of reserve.
-That gives 25 × 6 = 150 minutes and 30 minutes for setup delays, breaks and overruns.
+
+> **Example — lab 11 rehearsal.**
+> The 25 defenses take 25 × 6 = 150 minutes, leaving 30 minutes for setup delays, breaks and overruns.
+
 Track the queue and total elapsed time, including scoring and transitions.
 If reasoning gets cut off or the group exceeds 180 minutes, retest a faster fixture or book additional capacity before publication.
-For example, at eight minutes with the same reserve, one TA can cover 18 students in 144 minutes.
-Book a second TA or a separate session for the other seven (56 minutes plus reserve).
+
+> **Example — lab 11 rehearsal.**
+> With eight-minute slots and 30 minutes in reserve, one TA can cover 18 students in 144 minutes.
+> Book a second TA or a separate session for the other seven (56 minutes plus reserve).

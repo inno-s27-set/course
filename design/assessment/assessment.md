@@ -1,6 +1,6 @@
 # Assessment and passing criteria
 
-> Use the [individual investigation and live defense](exam.md) and [TA grading guide](grading.md) for the exam pilot.
+Use the [individual investigation and live defense](exam.md) and [TA grading guide](grading.md) for the exam pilot.
 
 ## Grading baseline for the individual exam
 
@@ -37,9 +37,9 @@ Each week, include both practical check statuses in the Moodle export alongside 
 Keep all 18 regular lab and quiz marks in Moodle.
 Add two zero-weight items visible to each student in their own gradebook.
 
-| Moodle item | Value from the TA roster |
-| --- | --- |
-| Practical check · Weeks 2–5 | Pending or Complete for the first period |
+| Moodle item                 | Value from the TA roster                  |
+| --------------------------- | ----------------------------------------- |
+| Practical check · Weeks 2–5 | Pending or Complete for the first period  |
 | Practical check · Weeks 6–9 | Pending or Complete for the second period |
 
 Export **Complete** for both guided and independent demonstrations.
@@ -59,20 +59,29 @@ For [reassessment below the quiz minimum](#reassessment-below-the-quiz-minimum),
 Use the higher of the original best-eight total and the scaled cumulative test score, both out of 40.
 If an extra quiz follows a passing cumulative test, apply the one-point rule to the quiz contribution once and keep both raw scores unchanged.
 Use component totals for reconciliation and avoid counting them again as graded items.
-For example, 24 lab points, 32 quiz points and 80% on the exam give 24 + 32 + 24 = 80/100 under the working weights.
+
+> **Example.**
+> 24 lab points, 32 quiz points and 80% on the exam give 24 + 32 + 24 = 80/100 under the working weights.
+
 Apply the [passing criteria](#passing-criteria) separately.
 
 ### Evidence to retain after shutdown
 
 Give each student a short explanation with each grade in Moodle.
-For example, “Lab 4 — 90/100.
-Attempt 3 earned 80/90 for technical checks and 10/10 for the report.
-The external request timed out (0/10).”
+
+> **Example.**
+> “Lab 4 — 90/100.
+> Attempt 3 earned 80/90 for technical checks and 10/10 for the report.
+> The external request timed out (0/10).”
+
 For quizzes, include the variant, recorded responses and missed question numbers after all groups finish.
 Keep the evidence accessible without links to the retired service.
 
 Retain a staff-only archive in approved university storage, keyed by student ID, assessment and attempt.
-Use readable files such as CSV and JSON with a guide to the fields and scoring rules.
+Use readable files with a guide to the fields and scoring rules.
+
+> **Example.**
+> Store grades in CSV files and detailed check results in JSON files.
 
 - **Every lab attempt** — Record the attempt ID, receipt time, eligibility, completion status, submitted and deployed revisions, checker version and all available results.
   Include per-check points, expected and observed results, report checks and reasons for blocked or interrupted runs.
@@ -106,8 +115,10 @@ Confirm the archive owner, staff access and institutional retention period befor
 - **Quizzes (40%)** — Assess individual conceptual reasoning with changed inputs, observations or constraints.
 - **Exam (provisional 30%)** — Assess [investigation, explanation, patch comparison and verification](grading.md#mark-the-submitted-work), then assess independent reasoning on a changed case using tools the student chooses.
 
-For example, the week 7 lab can check that two students making three submissions count as two and that another exercise is unaffected.
-The week 8 quiz can show a different dataset and ask which counting error a passing test would miss.
+> **Example — Debugging Gym, week 7 pilot.**
+> A submission records one student’s attempt at an exercise.
+> The week 7 lab can check that three submissions from two students count as two students and that another exercise is unaffected.
+> The week 8 quiz can show a different dataset and ask which counting error a passing test would miss.
 
 ### Individual evidence in the exam pilot
 
@@ -115,7 +126,7 @@ Use the [target competencies](../competencies/README.md) to prepare practice and
 Each student supplies the evidence in the last column.
 Lab results and selected quiz answers cannot replace it.
 
-| Target                                    | Lab practice                         | Possible quiz item                      | Required individual evidence                                                                                    |
+| Target                                    | Example lab practice (Lecture Polls) | Possible quiz item                      | Required individual evidence                                                                                    |
 | ----------------------------------------- | ------------------------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | [CMP-001](../competencies/cmp/CMP-001.md) | Replay a changed vote                | Which nearby case works?                | Report the starting state, failure and working comparison against the rule.                                     |
 | [CMP-002](../competencies/cmp/CMP-002.md) | Follow a vote into storage           | Which row matches the request?          | Match both sides of one relevant boundary in the report.                                                        |
@@ -136,11 +147,11 @@ Keep [formative debugger participation](../competencies/README.md#supporting-ope
 
 The table gives the maximum contribution in percentage points of the course grade.
 
-| Lab | Technical results | Report completeness | Total |
-| --- | ---: | ---: | ---: |
-| Lab 1 | 1.8 | 0.2 | 2 |
-| Each of labs 2–9 | 3.15 | 0.35 | 3.5 |
-| All nine labs | 27 | 3 | 30 |
+| Lab              | Technical results | Report completeness | Total |
+| ---------------- | ----------------: | ------------------: | ----: |
+| Lab 1            |               1.8 |                 0.2 |     2 |
+| Each of labs 2–9 |              3.15 |                0.35 |   3.5 |
+| All nine labs    |                27 |                   3 |    30 |
 
 Multiply each lab’s best complete score out of 100 by its course weight and divide by 100.
 Add the nine contributions to get the lab contribution out of 30.
@@ -161,7 +172,10 @@ Provide instructors with the answer, its rationale and the misconception behind 
 Budget an average of three minutes per question, including time to read any supplied evidence.
 The first quiz in session 2 covers week 1 exclusively.
 In sessions 3–10, use four questions on the previous week's lecture and lab and one on any earlier week.
-For example, session 8 can combine four questions on week 7 database work with one on week 3 container persistence.
+
+> **Example.**
+> Session 8 can combine four questions on week 7 database work with one on week 3 container persistence.
+
 Identify the source week and outcome of each question in the instructor key.
 
 Drop the lowest quiz score and add the remaining eight scores out of five.
@@ -172,15 +186,19 @@ The 50% quiz minimum corresponds to 20 of the 40 retained points.
 Enter a missed quiz as zero for this calculation.
 One absence can therefore be absorbed by the dropped score.
 With two missed quizzes, one zero still counts.
-For example, seven perfect scores and two absences yield 87.5% for quizzes and 35 of the 40 course points.
+
+> **Example.**
+> Seven perfect scores and two absences yield 87.5% for quizzes and 35 of the 40 course points.
 
 ## Marking paper quizzes
 
 Each student writes their identifier on the sheet bearing the printed variant code.
-After class, the TA selects the quiz and student in the web interface, confirms the printed variant code and enters all five responses in order, for example `ACBDA`.
+After class, the TA selects the quiz and student in the web interface, confirms the printed variant code and enters all five responses in order.
 The interface compares the responses with that variant’s key and awards one point per correct answer.
 Store the responses and variant alongside the score out of five.
-For example, the response `ACBDA` against the key `ACBCA` earns 4/5.
+
+> **Example.**
+> The response `ACBDA` against the key `ACBCA` earns 4/5.
 
 Keep each response in its original position, including blanks.
 Distinguish a missed quiz from a paper awaiting entry.
@@ -209,7 +227,10 @@ After all groups finish, show each question from the student's variant alongside
 Group released questions by learning outcome and link missed items to the relevant wiki sections and practice questions.
 
 Show the evidence behind each revision suggestion.
-For example, “Container persistence — 1 of 2 correct” links to both questions and highlights the missed one.
+
+> **Example.**
+> “Container persistence — 1 of 2 correct” links to both questions and highlights the missed one.
+
 For a single question, show the result with a limited-evidence note.
 Avoid inferring practical proficiency from a quiz answer.
 
@@ -223,7 +244,10 @@ Distribute several equivalent paper variants across the ten groups.
 Plan one variant per distinct quiz time slot.
 Groups starting simultaneously use the same paper and key.
 Give each later slot a fresh variant, even when only one group attends.
-For example, ten groups across four start times need four variants per quiz.
+
+> **Example.**
+> Ten groups across four start times need four variants per quiz.
+
 Print a variant code on each paper and its corresponding answer key.
 
 Plan the same five question slots across all variants.
@@ -245,6 +269,8 @@ Keep the preparation set within the planned 30 minutes, including review of earl
 
 ### Practice example for session 8
 
+In Debugging Gym, each submission records one student’s attempt at an exercise.
+
 **Outcome** — Predict how filtering and counting distinct students affect an exercise total.
 Review [counting students and submissions](../delivery/reference.md#counting-students-and-submissions).
 
@@ -252,11 +278,11 @@ The teacher wants the number of different students who submitted to exercise X.
 The database contains these four submissions.
 
 | Exercise | Student |
-| --- | --- |
-| X | Ada |
-| X | Ada |
-| X | Ben |
-| Y | Chen |
+| -------- | ------- |
+| X        | Ada     |
+| X        | Ada     |
+| X        | Ben     |
+| Y        | Chen    |
 
 Which calculation meets the requirement even if more submissions arrive?
 
@@ -289,15 +315,17 @@ No regular coursework is due after the final session.
 
 ## Passing criteria
 
-| Component            | Minimum                                                                                     | Status                                                                                |
-| -------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Labs                 | 80% of the weighted lab component (24/30) and both [practical checks](#frequency) completed | Agreed.                                                                               |
-| Quizzes              | 50% across the best eight quizzes (20/40)                                                   | Agreed.                                                                               |
+| Component            | Minimum                                                                                     | Status                                                                                  |
+| -------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Labs                 | 80% of the weighted lab component (24/30) and both [practical checks](#frequency) completed | Agreed.                                                                                 |
+| Quizzes              | 50% across the best eight quizzes (20/40)                                                   | Agreed.                                                                                 |
 | Individual exam      | Investigation, evaluation and independence must each be demonstrated in the exam pilot      | [Compare TA judgments](grading.md#pilot-before-setting-policy) before setting minimums. |
-| Overall course score | 60/100 in addition to all component minimums                                                | Provisional pending university confirmation.                                          |
+| Overall course score | 60/100 in addition to all component minimums                                                | Provisional pending university confirmation.                                            |
 
-Under the working weights, 24 lab points, 20 quiz points and 15 weighted exam points total 59/100.
-That falls one point short of the proposed overall mark, regardless of component requirements.
+> **Example.**
+> Under the working weights, 24 lab points, 20 quiz points and 15 weighted exam points total 59/100.
+> That falls one point short of the proposed overall mark, regardless of component requirements.
+
 Check unrounded scores against the floors.
 Avoid separate pass hurdles for each quiz.
 Inspect quiz difficulty and the effect of guessing using responses to a practice quiz.
@@ -311,7 +339,9 @@ Recalculate the course total using the updated marks and allow time for the over
 The proposal allows a choice of labs, quizzes or the individual exam, subject to confirmation of exam reassessment rules.
 Keep the current passing component score unless the reassessment earns a higher score and meets every minimum for that component.
 Keep the other two component scores and apply the same weights and passing criteria.
-For example, raising the quiz contribution from 20 to 21 would bring the 59-point example above to 60.
+
+> **Example.**
+> Raising the quiz contribution from 20 to 21 would bring the 59-point example above to 60.
 
 Rehearse [targeted reassessment](grading.md#pilot-before-setting-policy) before deciding which exam evidence can carry over or how students may improve a passing result.
 
@@ -321,7 +351,9 @@ Students who choose labs under this rule may resubmit up to two labs of their ch
 Use the original checks and [lab weights](#lab-weights).
 For each selected lab, retain the highest score from a single eligible complete attempt across the original submissions and reassessment.
 Keep all other lab marks unchanged and recalculate the weighted total out of 30.
-For example, raising two regular labs from 80% to 100% adds 0.7 course points each, bringing a course score of 59 to 60.4.
+
+> **Example.**
+> Raising two regular labs from 80% to 100% adds 0.7 course points each, bringing a course score of 59 to 60.4.
 
 The two-lab limit does not apply to [students below the lab minimum](#reassessment-below-the-lab-minimum).
 
@@ -330,15 +362,19 @@ The two-lab limit does not apply to [students below the lab minimum](#reassessme
 Students who choose quizzes under this rule take one additional 15-minute, closed-book paper quiz covering the whole course.
 Use five one-point questions with four options and one correct answer each.
 For students who passed through the regular quizzes, add the best eight of the ten scores to obtain the revised contribution out of 40.
-For example, if the lowest of the eight retained scores was 2/5, a new score of 3/5 adds one course point.
-A score of 2/5 or lower leaves the total unchanged.
+
+> **Example.**
+> If the lowest of the eight retained scores was 2/5, a new score of 3/5 adds one course point.
+> A score of 2/5 or lower leaves the total unchanged.
 
 Students below 20/40 take the [cumulative test](#reassessment-below-the-quiz-minimum) first.
 If they pass that test, meet all other component minimums and still fall short overall, use the following rule when they choose the extra quiz.
 A score of 3/5 or higher adds exactly one course point to the scaled cumulative test result.
 A score below 3/5 leaves it unchanged.
 Exclude this extra quiz from the best-eight calculation.
-For example, with 24/30 for labs, 20/40 from the cumulative test and 15/30 for a passing final, a 3/5 raises the quiz contribution to 21/40 and the course total to 60/100.
+
+> **Example.**
+> With 24/30 for labs, 20/40 from the cumulative test and 15/30 for a passing final, a 3/5 raises the quiz contribution to 21/40 and the course total to 60/100.
 
 ## Reassessment below the quiz minimum
 
@@ -348,10 +384,15 @@ Multiply the number of correct answers by two to obtain the reassessment score o
 The 50% minimum requires 10 correct answers out of 20.
 The cumulative test is scored separately from the best-eight calculation.
 A passing test replaces the original quiz contribution with the full scaled score, up to 40/40.
-For example, a student who originally earned 16/40 and answers 16 of 20 questions correctly earns 32/40 toward the course total.
+
+> **Example.**
+> A student who originally earned 16/40 and answers 16 of 20 questions correctly earns 32/40 toward the course total.
+
 If the student also fails the cumulative test, keep the higher of the two scores.
-For example, an original 16/40 and a reassessment of 6/20 (12/40) leave the quiz contribution at 16/40.
-The student still falls short of the 20/40 quiz minimum.
+
+> **Example.**
+> An original 16/40 and a reassessment of 6/20 (12/40) leave the quiz contribution at 16/40.
+> The student still falls short of the 20/40 quiz minimum.
 
 ## Reassessment below the lab minimum
 
@@ -396,10 +437,10 @@ Test recovery by closing the browser during a run, reopening the attempt and con
 For each lab, use the students’ linked GitHub accounts and registered forks to discover PRs and verify approval metadata through the GitHub API.
 Look across the lab’s registered forks so replacement reviewers and groups of three work without a pairing change.
 
-| Status | Evidence for this lab |
-| --- | --- |
-| Approval received | Another student approved the student’s own PR into `main` in their registered fork. |
-| Approval given | The student approved another student’s PR into `main` in that author’s registered fork. |
+| Status            | Evidence for this lab                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| Approval received | Another student approved the student’s own PR into `main` in their registered fork.     |
+| Approval given    | The student approved another student’s PR into `main` in that author’s registered fork. |
 
 For approval received, compare the revision the reviewer approved with the latest PR head before merge.
 Use the same [published report paths and file comparison](#matching-a-deployment-to-a-submission) as the deployment check.
@@ -425,9 +466,10 @@ Show the server timestamp and submitted commit ID on the receipt.
 Queued and running attempts remain eligible even when they start or finish after the deadline.
 Score repository files, including the report, at the recorded commit even if the branch advances.
 
-For example, a request received on Thursday at 23:58 counts even if checks run on Friday from 00:03 to 00:08.
-The commit identifies the submitted files.
-It cannot establish which services were running on the VM at 23:58.
+> **Example.**
+> A request received on Thursday at 23:58 counts even if checks run on Friday from 00:03 to 00:08.
+> The commit identifies the submitted files.
+> It cannot establish which services were running on the VM at 23:58.
 
 ### Submission outages
 
@@ -436,18 +478,21 @@ Ordinary queue delays do not count as outages.
 Extend the deadline for all affected students when a continuous outage of either service meets the applicable threshold.
 Do not add separate interruptions together.
 
-| Thursday | Minimum continuous outage |
-| --- | ---: |
-| 00:00–21:59 | 60 minutes |
-| 22:00–22:59 | 30 minutes |
-| 23:00–23:59 | 15 minutes |
+| Thursday    | Minimum continuous outage |
+| ----------- | ------------------------: |
+| 00:00–21:59 |                60 minutes |
+| 22:00–22:59 |                30 minutes |
+| 23:00–23:59 |                15 minutes |
 
 If monitoring confirms that official submissions were unavailable at any point from Thursday 23:55 through the 23:59 deadline, grant an extension regardless of duration.
 A checker-only outage in this interval still requires 15 continuous minutes.
 How to apply the thresholds to an outage spanning two time bands remains open.
 
 Use the later of the original deadline and 24 hours after the affected service recovers.
-For example, a checker outage from Thursday 23:10 to 23:25 meets the 15-minute threshold and moves the deadline to Friday at 23:25.
+
+> **Example.**
+> A checker outage from Thursday 23:10 to 23:25 meets the 15-minute threshold and moves the deadline to Friday at 23:25.
+
 Course staff announce the revised deadline in Moodle and apply it on the SET site.
 Students do not need to request individual extensions.
 
@@ -464,6 +509,7 @@ Students can continue working locally.
 
 Accept an exact match.
 When the IDs differ, show both and compare the two committed file trees using the course copy of the lab’s published report path list.
+Exclude designated report files from build inputs and runtime configuration.
 Accept the deployment if every difference is confined to designated report files.
 For a rename, check both the old and new paths.
 Any other difference, including a build or configuration change, blocks dependent staging checks.
@@ -474,10 +520,10 @@ A successful response or matching VM checkout alone cannot establish a match.
 Assess configuration and behavior as observed during the run.
 Matching commit IDs cannot prove that runtime settings stayed unchanged while queued.
 
-For example, a lab could designate `REPORT.md` and a dedicated `report/screenshots/` directory.
-Exclude those paths from build inputs and runtime configuration.
-A student can deploy, capture screenshots, commit the report and submit without rebuilding.
-Changing a Compose file in the same commit requires redeployment.
+> **Example.**
+> A lab could designate `REPORT.md` and a dedicated `report/screenshots/` directory.
+> A student can deploy, capture screenshots, commit the report and submit without rebuilding.
+> Changing a Compose file in the same commit requires redeployment.
 
 ## Automated lab checks
 
@@ -488,9 +534,11 @@ Score technical checks and report completeness together for the same submission.
 A completed attempt may include failed checks or a missing report.
 An interrupted run or checker infrastructure error cannot replace an earned score.
 
-For example, an attempt with 90 technical points and no report earns 90/100.
-A later attempt with 75 technical points and a complete report earns 85/100.
-The recorded score stays at 90/100.
+> **Example.**
+> An attempt with 90 technical points and no report earns 90/100.
+> A later attempt with 75 technical points and a complete report earns 85/100.
+> The recorded score stays at 90/100.
+
 To earn 100/100, the student must meet both requirements in one attempt.
 
 Prioritize the deployed system and its agreement with the intended configuration.
@@ -499,11 +547,11 @@ They may help diagnose a mismatch.
 
 For each staging lab, specify three things the checker can compare.
 
-| Evidence | Example for a deployment lab |
-| --- | --- |
-| Course requirement | The API must be accessible through Caddy on the assigned VM port. |
-| Submitted configuration | The selected revision declares the intended port mapping and proxy route. |
-| Running system | The published port and route match the declaration, and an external request returns the expected result. |
+| Evidence                | Example for a deployment lab                                                                             |
+| ----------------------- | -------------------------------------------------------------------------------------------------------- |
+| Course requirement      | The API must be accessible through Caddy on the assigned VM port.                                        |
+| Submitted configuration | The selected revision declares the intended port mapping and proxy route.                                |
+| Running system          | The published port and route match the declaration, and an external request returns the expected result. |
 
 Comparing the running system only with student-controlled files would accept a matching but incorrect configuration.
 Checking only the endpoint could accept a temporary manual fix that disappears on redeployment.
@@ -526,8 +574,11 @@ Changes in student forks cannot change the official scoring rules.
 Keep grading infrastructure, credentials and student grade records private.
 Record the lab revision, checker version, timestamp and results outside the disposable VM.
 
-For example, publish the rule that adding a second submission by the same student must leave the distinct student count unchanged.
-Check the relationship before and after a repeat submission using more than one dataset.
+> **Example — Debugging Gym, week 7 pilot.**
+> A submission records one student’s attempt at an exercise.
+> Publish the rule that a second submission by the same student for the same exercise must leave the distinct student count unchanged.
+> Check the relationship before and after a repeat submission using more than one dataset.
+
 If inputs vary, publish the generator and its rules and report the exact failing case so students can reproduce it.
 Keep fixtures isolated so retries start from equivalent conditions.
 
@@ -543,49 +594,58 @@ Award each requirement’s points when its check passes.
 Run independent checks even if another check fails.
 Report which prerequisite blocked any check that could not run.
 
-For example, a deployment investigation worth 30 points could use these checks.
+> **Example.**
+> A deployment investigation worth 30 points could use these checks.
+>
+> | Observable requirement                                                    | Points |
+> | ------------------------------------------------------------------------- | -----: |
+> | The running build matches the submission under the report path rule.      |     10 |
+> | The active port mapping and Caddy route match the required configuration. |     10 |
+> | A request from outside the VM returns the expected application response.  |     10 |
+>
+> If the first two checks pass and the external request fails, award 20/30 for this investigation.
 
-| Observable requirement | Points |
-| --- | ---: |
-| The running build matches the submission under the report path rule. | 10 |
-| The active port mapping and Caddy route match the required configuration. | 10 |
-| A request from outside the VM returns the expected application response. | 10 |
-
-If the first two checks pass and the external request fails, award 20/30 for this investigation.
 Use the [revision match](#matching-a-deployment-to-a-submission) as a prerequisite for crediting observations to the submitted build.
 Keep the 10 report points separate from the technical allocation.
 
 ### Week 7 counting checks
 
+In the Debugging Gym pilot, each submission records one student’s attempt at an exercise.
 Grade the deployed API on independent, published datasets for the same submitted revision.
 Each letter denotes a student ID and each occurrence denotes one submission.
 Check both exercises in the two-exercise cases so a constant response of two cannot pass them.
 
-| Requirement | Submissions to X | Submissions to Y | Checked count for X | Checked count for Y | Points |
-| --- | --- | --- | ---: | ---: | ---: |
-| Exercise filtering | A, B | C | 2 | 1 | 40 |
-| Distinct students | A, A, B | None | 2 | Unscored | 40 |
-| Both together | A, A, B | C | 2 | 1 | 10 |
+| Requirement        | Submissions to X | Submissions to Y | Checked count for X | Checked count for Y | Points |
+| ------------------ | ---------------- | ---------------- | ------------------: | ------------------: | -----: |
+| Exercise filtering | A, B             | C                |                   2 |                   1 |     40 |
+| Distinct students  | A, A, B          | None             |                   2 |            Unscored |     40 |
+| Both together      | A, A, B          | C                |                   2 |                   1 |     10 |
 
 Run all three cases even when one fails.
 Award the filtering and distinct-student checks independently.
-For example, a repair that filters correctly but still counts rows returns three for X in the combined case and keeps filtering credit.
-A repair that counts distinct students across all exercises passes the X check on the single-exercise dataset but would fail the empty Y check.
-Score only X on that dataset to isolate duplicate counting.
+
+> **Example — Debugging Gym, week 7 pilot.**
+> A repair that filters correctly but still counts rows returns three for X in the combined case and keeps filtering credit.
+> A repair that counts distinct students across all exercises passes the X check on the single-exercise dataset but would incorrectly return two for Y if it were scored.
+
+Score only X on the single-exercise dataset to isolate duplicate counting.
 Use the combined case to verify both behaviors together.
 
 The [repository test and runtime inspection](../curriculum/weeks.md#verify-the-first-repair) guide the investigation.
 Official technical credit depends on the observed API results.
 Award each row’s points when all scored counts in that row match.
 Add 10 points for a [complete report](#required-lab-reports) from the same attempt.
-Passing only one isolated check with a complete report earns 50/100.
-Passing both isolated checks with a complete report earns 90/100 if the combined check fails.
+
+> **Example — Debugging Gym, week 7 pilot.**
+> Passing only the filtering check with a complete report earns 40 + 10 = 50/100.
+> Passing both isolated checks with a complete report earns 90/100 if the combined check fails.
 
 ## Required lab reports
 
 Supply a lab-specific `REPORT.md` template in each repository.
 Each student completes it in their own fork during the investigation.
-TAs occasionally sample entries for feedback, for example during a spot check.
+TAs occasionally sample entries for feedback.
+They can do this during a spot check.
 Keep the [exam report](exam.md#proposed-report-in-the-assigned-repository) separate.
 
 The proposed checker examines the submitted revision.
@@ -601,8 +661,15 @@ A complete report can contain an incorrect explanation.
 Use changed cases in quizzes and the defense to assess reasoning.
 A complete report earns the full 10% for completeness.
 An incomplete or missing report at the submitted revision earns zero for that portion and leaves the attempt’s technical points intact.
-For example, passing every technical check with an incomplete report earns 90 out of 100 for the lab.
+
+> **Example.**
+> Passing every technical check with an incomplete report earns 90 out of 100 for the lab.
+
 Across the course, technical results account for 27 percentage points and report completeness accounts for 3.
+
+Use a cropped screenshot only when the visual state matters.
+Before publishing to a public fork, check for account details, tokens, cookies, private URLs and unrelated windows.
+Never request raw terminal logs or environment dumps.
 
 ### Local readiness in week 1
 
@@ -630,16 +697,16 @@ Avoid duplicating output the checker already collects.
 
 ### Example report entry for week 2
 
+A student updates the instructions page in Debugging Gym.
+
 1. **Prediction** — After the merge and before redeployment, which instructions will the teacher see?
 2. **Observation** — Record the actual link destination and the short revision shown by the last successful deployment.
 3. **Interpretation** — Which action changed the page the teacher saw?
 
-Use a cropped screenshot only when the visual state matters.
-Before publishing to a public fork, check for account details, tokens, cookies, private URLs and unrelated windows.
-Never request raw terminal logs or environment dumps.
-
 ### Week 7 report after the first repair
 
+In the Debugging Gym pilot, the dashboard should count distinct students for exercise X.
+Each submission records one attempt.
 Complete this entry in `REPORT.md` after [verifying the first repair](../curriculum/weeks.md#verify-the-first-repair) and before investigating the remaining discrepancy.
 Keep each answer brief.
 
@@ -661,7 +728,10 @@ All required technical checks must pass and the report must be complete in the s
 Obtain approval on your PR and review another student’s PR for this lab.
 If your partner is absent or still working, [arrange a replacement review](../delivery/collaboration.md#when-a-partner-is-absent-or-still-working) yourself.
 Before leaving early, complete every practical check due today or overdue from an earlier lab.
-For example, if you missed your week 3 check, complete it before leaving week 4 early even if no new check is scheduled.
+
+> **Example.**
+> If you missed your week 3 check, complete it before leaving week 4 early even if no new check is scheduled.
+
 A request for a future check is optional and does not prevent early departure.
 A guided demonstration counts.
 At the end of the lab, scan the university attendance QR code before leaving, even if work or a check remains outstanding.
@@ -695,9 +765,9 @@ The usual lab deadlines, [quiz scoring](#quiz-weights) and follow-up for missed 
 
 The SET roster shows readiness for the current session.
 
-| Status | Meaning |
-| --- | --- |
-| In progress | At least one requirement is incomplete or awaiting verification. |
+| Status         | Meaning                                                               |
+| -------------- | --------------------------------------------------------------------- |
+| In progress    | At least one requirement is incomplete or awaiting verification.      |
 | Ready to leave | All requirements are complete. The student still needs TA permission. |
 
 Keep attendance in the university system only.
@@ -724,8 +794,8 @@ Label each checkpoint **Practice** or **Eligible for a practical check** in the 
   The TA chooses a published question and may ask a follow-up.
   Guide students who are struggling through the eligible demonstration and record it as guided.
 
-In week 7, opening pgAdmin and running the supplied query alone are practice.
-Students can demonstrate [the first repair](#verify-the-first-repair) or [the repeat submission](#verify-the-second-repair).
+In week 7 of the Debugging Gym pilot, opening pgAdmin and running the supplied query alone are practice.
+Students can demonstrate [the first repair](#verify-the-first-repair) or [verify that a repeat attempt leaves the student count unchanged](#verify-the-second-repair).
 One demonstration completes the check for the period.
 
 ### Requesting a practical check
@@ -738,8 +808,11 @@ A raised hand does not reserve a place in the check queue.
 On the SET site, show each student their own scheduled lab and completion status for each period.
 List the current lab’s eligible checkpoints with their published questions.
 You can request a check before your scheduled lab within the same period (weeks 2–5 or weeks 6–9).
-For example, if you are scheduled for week 5 and complete the check in week 3, you do not need another check in week 5.
-Your weeks 6–9 check remains separate.
+
+> **Example.**
+> If you are scheduled for week 5 and complete the check in week 3, you do not need another check in week 5.
+> Your weeks 6–9 check remains separate.
+
 If the TA cannot fit in your early request, keep your original scheduled lab.
 
 1. When you reach an eligible checkpoint, select it and choose **Request TA check**.
@@ -777,7 +850,10 @@ Only the TA can record completion.
 
 Use your judgment when deciding whether to answer a question or take the next queued check.
 Give priority to students who cannot continue.
-For example, help a student who cannot connect to staging before visiting someone who can continue the investigation while waiting.
+
+> **Example.**
+> Help a student who cannot connect to staging before visiting someone who can continue the investigation while waiting.
+
 Review the queue regularly so required checks do not accumulate near the end of the lab.
 When resuming checks, keep the existing queue order.
 
@@ -785,7 +861,10 @@ When resuming checks, keep the existing queue order.
 
 While circulating, a TA who notices that a student with a scheduled or overdue check has reached an eligible checkpoint may offer to conduct the check on the spot.
 Start an unqueued check only when both sections of the queue are empty.
-For example, ask a student who has just verified the first repair to show the evidence.
+
+> **Example — Debugging Gym, week 7 pilot.**
+> After a student verifies the exercise filter, ask them to show the evidence.
+
 Record the demonstration directly on the roster without requiring a website request.
 TAs need not monitor every student's progress.
 
@@ -797,22 +876,24 @@ For a required check, choose a question at a completed eligible checkpoint.
 If none is ready, offer guidance, use an eligible checkpoint from an earlier lab for the same period or return later.
 
 Include all four fields below for each question in the instructor guide.
-These examples show how the prompt changes as a student progresses through deployment.
 
-| Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
-| --- | --- | --- | --- |
-| Connected to the VM | Show how you know which machine this shell is running on. | The student checks the host identity and compares it with the assigned VM. | Where can you find the expected host name? |
-| Application started | Which container is running the backend? Show how you know. | The student identifies the backend in the container list and interprets its current state. | Which column tells you the container’s state? |
-| Application started | What evidence would tell you whether the backend is responding to requests? | The student sends a request to the backend and shows the response. | What can you observe from the client? |
+#### Worked example — Deployment questions
+
+| Completed milestone | Demonstration request                                                       | Satisfactory response                                                                      | Suggested hint                                |
+| ------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| Connected to the VM | Show how you know which machine this shell is running on.                   | The student checks the host identity and compares it with the assigned VM.                 | Where can you find the expected host name?    |
+| Application started | Which container is running the backend? Show how you know.                  | The student identifies the backend in the container list and interprets its current state. | Which column tells you the container’s state? |
+| Application started | What evidence would tell you whether the backend is responding to requests? | The student sends a request to the backend and shows the response.                         | What can you observe from the client?         |
 
 #### Verify the first repair
 
 **Eligible for a practical check**
 
+In Debugging Gym, each submission records one student’s attempt at an exercise.
 Use the [week 7 checkpoint](../curriculum/weeks.md#verify-the-first-repair) before the student investigates the service calculation.
 
-| Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
-| --- | --- | --- | --- |
+| Completed milestone          | Demonstration request                                                                      | Satisfactory response                                                                                                                                                                                           | Suggested hint                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Verified the exercise filter | Show me the evidence that the first repair worked. Why is the displayed count still wrong? | The student matches the fresh request to its OpenObserve event and shows that all three submissions belong to X. They identify two distinct student IDs and explain that counting attempts would produce three. | Compare the submission IDs and student IDs for X. Which ID repeats? |
 
 Accept counting attempts as a hypothesis at this point.
@@ -823,10 +904,11 @@ Students confirm the service calculation in the next investigation.
 
 **Eligible for a practical check**
 
+In Debugging Gym, a repeat submission is another attempt by the same student at the same exercise.
 Use the [repeat-submission checkpoint](../curriculum/weeks.md#verify-the-second-repair) while the extra attempt is visible.
 
-| Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
-| --- | --- | --- | --- |
+| Completed milestone          | Demonstration request                                                                             | Satisfactory response                                                                                                                                                           | Suggested hint                                                                                              |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | Verified a repeat submission | Show me how you verified that another submission was stored without increasing the student count. | The student shows the fourth submission for X in pgAdmin, matches its student ID to an earlier attempt and shows that the refreshed dashboard still reports two students for X. | If the submission had never been saved, what would the dashboard show? Where could you tell the difference? |
 
 If the student has reset the fixture, use another completed eligible checkpoint or repeat the submission if time permits.
@@ -838,6 +920,8 @@ Show the eligibility label next to the prompt so students know when they can req
 Keep the expected observations and suggested hints in the instructor guide under the same checkpoint heading.
 Students can use the questions for practice without writing answers or waiting for a TA.
 
+> **Example.**
+>
 > **Checkpoint — Application started**
 >
 > **Eligible for a practical check**
@@ -857,7 +941,9 @@ Plan two individual checks per student, one in each of the following periods.
 The SET site automatically assigns each student one lab per period within their group.
 Shuffle the group roster independently for each period and distribute students evenly across its four labs.
 Weekly assignments must differ in size by at most one student.
-For a group of 25, one lab has seven students and the other three have six.
+
+> **Example.**
+> For a group of 25, one lab has seven students and the other three have six.
 
 At the start of the course, publish both assignments to each student and the group schedule to the TA.
 Keep the published assignments stable and record the actual check separately.
@@ -876,7 +962,10 @@ Use subsequent labs first, even after the original period ends.
 
 In weeks 6–9, a TA may handle an overdue first-period check and a scheduled second-period check in one visit.
 Ask for a separate demonstration for each period.
-For example, in week 7 the student can show how they verified the running service’s revision, then trace a fresh dashboard request to its OpenObserve event.
+
+> **Example — Debugging Gym, week 7 pilot.**
+> The student can show how they verified the running service’s revision, then trace a fresh dashboard request to its OpenObserve event.
+
 Record each demonstration against its own period on the [TA roster](#spot-check-roster).
 If the student completes only one, keep that completion and leave the other check pending.
 
@@ -927,7 +1016,10 @@ Students who completed a demonstration offline do not need to repeat it.
 
 Give verbal feedback during the check.
 A TA may also add a short practice suggestion in a separate field visible to that student in the web interface.
-For example, “Try finding the database container using the same steps you used for the backend.”
+
+> **Example.**
+> “Try finding the database container using the same steps you used for the backend.”
+
 The student can act on the verbal feedback even if the TA leaves the field blank.
 
 Allow the wiki and supplied instructions.
@@ -938,7 +1030,10 @@ Each student operates the tools and answers individually.
 The TA asks for one changed input, observes the action and records whether the student connected the observation to the question.
 If help was needed, revisit the skill with a different case when possible.
 Record infrastructure failures separately.
-At two minutes per check, 25 students × 2 checks take 100 TA minutes per group across eight labs, about 12–13 minutes per lab before follow-up visits and transitions.
-A TA covering two groups spends 200 minutes on these checks across both groups.
+
+> **Example.**
+> At two minutes per check, 25 students × 2 checks take 100 TA minutes per group across eight labs, about 12–13 minutes per lab before follow-up visits and transitions.
+> A TA covering two groups spends 200 minutes on these checks across both groups.
+
 These samples support narrow claims about the observed actions.
 They cannot certify every practical outcome.
