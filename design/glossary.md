@@ -51,7 +51,7 @@ See the [worked example](model.md#worked-example).
 
 A practical task defined by a starting situation, a goal and an observable result.
 Students may need several [activities](#activity) to complete it.
-For example, diagnosing a lost submission and verifying the repair form [one persistence exercise](model.md#persistence).
+For example, diagnosing a lost submission and verifying the repair form [one persistence exercise](exercises/README.md#review-a-persistence-gap).
 
 ## Guided practice
 

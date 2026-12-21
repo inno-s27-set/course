@@ -52,3 +52,14 @@ Their setup, timings and grading rules still need review before reuse with Lectu
 - The [glossary](glossary.md) defines terms used across the design.
 - [Course decision records](course-decisions/README.md) explain course choices and their tradeoffs.
 - [Design helpers](helpers/README.md) list the inputs and commands for regenerating and checking the reviews.
+
+### Where to record a change
+
+| What changed? | Where to record it |
+| --- | --- |
+| A term or abbreviation needs clarification | Update the [glossary](glossary.md). Update the [model](model.md) when relationships change. |
+| A subject needs its own scope and worked example | Add a [topic guide](topics/README.md#what-belongs-in-a-topic-guide). |
+| Students use another client for the same action | Follow the [tool rules](tools/README.md#adding-a-record) and link the client to the existing operation. |
+| Students perform a new reusable action with an observable result | Follow the [operation rules](operations/README.md#adding-a-record). Keep one-off instructions in the [exercise](exercises/README.md#adding-records). |
+| Students make a distinct decision independently | Apply the [competency inclusion rules](competencies/README.md#when-to-add-a-competency) before creating a CMP record. |
+| A change in software affects an exercise | [Review the required capabilities](software/README.md#review-a-software-change) and trace any gaps to the affected outcomes. |

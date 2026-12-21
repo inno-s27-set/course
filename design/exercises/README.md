@@ -21,7 +21,8 @@ Assign the next unused number for exercises. Keep IDs through renames and schedu
 Link new exercises here.
 
 Create `ex/EX-NNN.md` for a student task with a distinct goal and observable result.
-Link at least one operation and any relevant concepts and principles under **Assume** or **Practise**.
+Link at least one operation and any relevant concepts and principles.
+Use **Assume** for prerequisites and **Practise** for items students develop in the exercise.
 Link required capabilities and explain how applicable [constraints](../constraints.md) affect the task.
 
 ## Scheduling and review
@@ -32,4 +33,15 @@ An exercise can await scheduling. Its item lists never add teaching coverage.
 
 To review a gap, find the capability ID in `ex/`, then the exercise ID in the plans.
 Follow each matching activity's `outcomes` in the same plan and review the corresponding checks.
-See the [persistence example](../model.md#persistence).
+
+### Review a persistence gap
+
+In [EX-001](ex/EX-001.md), students need to [retrieve the same record](../capabilities/cap/CAP-001.md) before and after each intervention.
+Check the [application](../software/sw/SW-001.md) for that lookup and the [lab environment](../software/sw/SW-002.md) for [controlled container replacement](../capabilities/cap/CAP-003.md).
+
+Suppose students can restart the database but cannot replace its container.
+In the [instructor guide](../weeks/WEEK-03/README.md#instructor-guide), find the activities that address W3-02.
+A restart can preserve the record even with a broken mount, so repeating it after the patch cannot verify the repair.
+
+To keep W3-02, provide an environment where students can replace the container.
+Otherwise revise the outcome and its [assessment](../weeks/WEEK-03/README.md#assessment-coverage) to reflect what students can demonstrate.

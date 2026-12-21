@@ -78,6 +78,21 @@ python3 -B design/helpers/render_scope.py --check
 python3 -B design/helpers/test_weeks.py
 ```
 
+### Trace coverage across plans
+
+- In the [persistence plan](../weeks/WEEK-03/plan.toml), the instructor introduces the writable layer and named volume.
+  Students practise [inspecting mounts](../operations/op/OP-015.md) and compare their prediction with what survives replacement.
+  The summary check asks them to explain survival with a changed mount using [PRIN-002](../principles/prin/PRIN-002.md).
+  The Containers reading gives no evidence of practice with build caching.
+- In the [staging plan](../weeks/WEEK-04/plan.toml), students investigate a service reachable only from the VM.
+  They inspect the [published port](../concepts/concept/CONCEPT-005.md), which belongs to both Containers and Networking, and trace the proxy route.
+  The Networking reading alone would hide that overlap.
+  The task gives no reason to count storage again.
+- In the [submission count plan](../weeks/WEEK-07/plan.toml), one tracing activity draws on Browser (OP-006), Observability (OP-004) and Backend (OP-007).
+  Students use a supplied log message to locate the missing filter.
+  All three operations count as guided practice, but the tracing activity contributes its minutes only once.
+  A passing API check cannot establish that the student found the code independently.
+
 ## Review planned tool exposure
 
 The [matrix and weekly summary](../curriculum/tools.md) cover the [count pilot](../weeks/WEEK-07/plan.toml).

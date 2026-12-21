@@ -35,7 +35,9 @@ If only the tool changes, link another tool to the same operation.
 Copy an existing record and assign the next unused number above the highest issued ID.
 Keep IDs stable and never reuse retired numbers.
 Update this index and the tool record.
-Use **Topic** to point readers to relevant context, including delivery guidance when appropriate.
+During migration, keep the existing **Topic** field for navigation.
+For example, [OP-011](op/OP-011.md) points to lab setup in delivery guidance.
+That link neither makes lab setup a topic nor lists all the topics that use the operation.
 Follow the [topic guide rules](../topics/README.md#what-belongs-in-a-topic-guide) for membership.
 Keep the activity and its guidance in the problem plan.
 Use the [topic review](../curriculum/topic-outcomes.md#reading-the-review) to distinguish guided practice from independent decisions in each exercise.

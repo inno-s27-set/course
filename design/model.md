@@ -96,10 +96,7 @@ Derive the reverse lookup in the last column from that source, even when an inde
 ### Catalogue
 
 When recording explicit topic membership, maintain it only in the guide’s [Members list](topics/containers.md#members).
-Keep the existing OP **Topic** field as a navigation link during migration.
-For example, [OP-011](operations/op/OP-011.md) points to lab setup in delivery guidance.
-Do not turn that link into a topic or treat it as an exhaustive membership list.
-Treat catalogue backlinks, index entries and incidental mentions as pointers.
+Catalogue backlinks, index entries and incidental mentions help readers navigate.
 
 ### Plans and assessment
 
@@ -115,11 +112,8 @@ An [activity](glossary.md#activity) schedules part or all of that work.
 Splitting diagnosis and repair across two activities changes the timetable while preserving the exercise.
 A demonstration can stand alone.
 
-The [exercise catalogue](exercises/README.md) shows how persistence and staging exercises link to teaching items and required capabilities.
-
-Use **assume** for prerequisite concepts, principles and operations and **practise** for those students develop in the exercise.
-Keep the minutes, support and planned teaching roles for each step in the plan.
-Derive scheduled coverage from those activities alone.
+The plan records the time, support and teaching roles for each activity.
+Only scheduled activities contribute to planned exercise coverage.
 To find an exercise’s outcomes in a plan, follow its activities to the outcomes they address.
 To find the exercises contributing to an outcome, follow the same links in reverse.
 An unscheduled exercise has no plan-specific outcome yet.
@@ -127,21 +121,8 @@ An unscheduled exercise has no plan-specific outcome yet.
 A tool enables a student to perform an operation. Its presence alone cannot establish that the target system exposes the necessary state.
 For each required capability, look for evidence that the chosen application and lab environment together provide it under the cited constraints.
 Treat unverified support as an open question.
-If a capability is missing, follow the affected activities to their outcomes before changing the exercise or selecting different software.
-In reverse, collect the capabilities required by the planned exercises to define what a replacement application must supply after accounting for what the environment already provides.
-
-#### Persistence
-
-To demonstrate data loss and verify a repair, students must be able to [retrieve the same record](capabilities/cap/CAP-001.md) before and after each intervention.
-Check the [application](software/sw/SW-001.md) for that capability and the [lab environment](software/sw/SW-002.md) for [controlled container replacement](capabilities/cap/CAP-003.md).
-
-Suppose students can restart the database but cannot replace its container.
-Follow the [persistence exercise](exercises/ex/EX-001.md) to the [instructor guide](weeks/WEEK-03/README.md#instructor-guide).
-A restart can preserve the record even with a broken mount.
-Students therefore cannot use that test to distinguish a working mount from a broken one or verify the repair.
-
-To keep the outcome, provide an environment where students can replace the container.
-Otherwise revise the outcome and the [assessment](weeks/WEEK-03/README.md#assessment-coverage) to reflect what students can demonstrate.
+When a capability is missing, students may complete the task yet lack the evidence needed to demonstrate the outcome.
+The [persistence example](exercises/README.md#review-a-persistence-gap) shows why a restart alone cannot verify a storage repair.
 
 ## Reading teaching coverage
 
@@ -168,22 +149,10 @@ Keep the item, role and source visible.
 Neither membership nor `notes` contributes coverage on its own.
 Missing links in a partially mapped plan leave coverage unknown.
 
-### One topic across weeks, several topics in one activity
-
-The persistence and staging plans record teaching roles explicitly.
-
-- In the [persistence plan](weeks/WEEK-03/plan.toml), introduce the writable layer and named volume.
-  Students practise [inspecting mounts](operations/op/OP-015.md) and compare their prediction with what survives replacement.
-  The summary check asks them to explain survival with a changed mount using [PRIN-002](principles/prin/PRIN-002.md).
-  The Containers reading gives no evidence of practice with build caching.
-- In the [staging plan](weeks/WEEK-04/plan.toml), students investigate a service reachable only from the VM.
-  They inspect the [published port](concepts/concept/CONCEPT-005.md), which belongs to both Containers and Networking, and trace the proxy route.
-  The Networking reading alone would hide that overlap.
-  The task gives no reason to count storage again.
-- In the [submission count plan](weeks/WEEK-07/plan.toml), one tracing activity draws on Browser (OP-006), Observability (OP-004) and Backend (OP-007).
-  Students use a supplied log message to locate the missing filter.
-  Record guided practice for all three operations and count the activity’s duration once.
-  A passing API check cannot establish that the student found the code independently.
+An activity can draw on several topics at once.
+Count its duration once because the same minutes cover all those topics.
+A passing check alone cannot establish which steps students performed independently.
+See [how to trace coverage across plans](helpers/README.md#trace-coverage-across-plans).
 
 ## What students practise
 
@@ -237,13 +206,3 @@ Did the application store her new choice?
    The row alone cannot tell them where the display went wrong.
    That explanation and the two observations support [CMP-012](competencies/cmp/CMP-012.md).
    If a tutor supplied the filters, the same rows leave the student's ability to select the relevant case untested.
-
-## Where to record a change
-
-| What changed?                                                         | Where to record it                                                                                                    |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| A term needs clarification, such as an abbreviation or a kind of help | Add a [glossary entry](glossary.md) alone. Extend this model when the relationships change.                           |
-| A subject needs its own scope and worked example                                        | Add a [topic guide](topics/README.md).                                                                                |
-| Students use another client for the same action                       | Follow the [tool rules](tools/README.md#adding-a-record) and link it to the existing operation.                       |
-| Students perform a new reusable action with an observable result      | Follow the [operation rules](operations/README.md#adding-a-record). Keep one-off instructions in the exercise.        |
-| Students make a distinct decision independently                       | Apply the [competency inclusion rules](competencies/README.md#when-to-add-a-competency) before creating a CMP record. |
