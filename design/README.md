@@ -44,7 +44,7 @@ The historical workload study cannot establish timings for Lecture Polls.
 - Compare the [teaching notes](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
 - Consult the [competency interview](design-handoff.md) for open questions about independent coding and the [earlier handoff](handoff.md) for assessment questions.
 - Review the [grading baseline](assessment/assessment.md), [TA grading guide](assessment/grading.md) and [comparison of exam formats](course-decisions/cdr/CDR-008.md).
-- See [delivery](delivery/) for lab operations, [topics](topics/) for worked examples and the [week 7 study](pilots/week7/) for workload estimates.
+- See [delivery](delivery/) for lab operations, [topics](topics/) for worked examples and the [TA workload study](studies/ta-workload/README.md) for workload estimates.
 
 ## Maintaining the design
 

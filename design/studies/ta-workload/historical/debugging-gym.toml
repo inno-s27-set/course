@@ -1,0 +1,44 @@
+start = 20
+stop = 170
+help_minutes = 5
+check_minutes = 3
+leave_minutes = 1
+
+[scenarios."Normal"]
+help = [22, 30, 42, 58, 72, 90, 110, 132]
+due = [78, 81, 86, 92, 105, 124, 130]
+optional = [84, 128]
+leave = [144, 148, 152, 155, 158, 160, 161, 163]
+
+[scenarios."Busy"]
+help = [22, 25, 39, 40, 40, 40, 41, 41, 42, 76, 78, 79, 80, 81, 82, 113, 125, 136]
+due = [80, 81, 82, 85, 88, 100, 124, 128, 133]
+optional = [83, 129]
+leave = [151, 155, 158, 159, 160, 161, 162, 163]
+
+[scenarios."Late rush"]
+help = [22, 30, 42, 58, 72, 90, 110, 132, 143, 148]
+due = [130, 135, 140, 143, 146, 148, 150, 152, 154]
+optional = [156, 157]
+leave = [160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160, 160]
+
+[variants."Six earlier checks"]
+base = "Late rush"
+due = [80, 82, 84, 86, 88, 90, 150, 152, 154]
+
+[variants."Two-minute departure reviews"]
+base = "Late rush"
+leave_minutes = 2
+
+[variants."Four-minute checks"]
+base = "Late rush"
+check_minutes = 4
+
+[variants."Five more minutes for individual requests"]
+base = "Late rush"
+stop = 175
+
+[variants."Six earlier checks and two-minute reviews"]
+base = "Late rush"
+due = [80, 82, 84, 86, 88, 90, 150, 152, 154]
+leave_minutes = 2

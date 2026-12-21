@@ -7,7 +7,7 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 
 - Keep target competencies in `competencies/cmp/CMP-NNN.md` and update the [index](competencies/README.md) when adding a record or changing its title or status.
 - Put editable teaching plans in `plans/PLAN-NNN/plan.toml`. Use the three-digit week number for `NNN`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
-- Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and pilot observations and workload studies in `pilots/weekN/`.
+- Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and studies in `studies/<study-name>/`. Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Keep student tool records in `tools/tool/TOOL-NNN.md` and update the [tool index](tools/README.md).
 - Follow the guides for [problems](problems/README.md), [exercises](exercises/README.md), [capabilities](capabilities/README.md) and [software](software/README.md).
@@ -61,6 +61,7 @@ python3 -B design/helpers/render_tools.py --check
 python3 -B design/helpers/test_competencies.py
 python3 -B design/helpers/test_tools.py
 python3 -B design/helpers/test_plans.py
+python3 -B design/helpers/test_workload.py
 ```
 
 After a move, search the repository for the old path and filename. Check incoming links and resolve outgoing links and heading anchors from each document's new location, including generated Markdown and HTML.

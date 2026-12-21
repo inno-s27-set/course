@@ -45,7 +45,7 @@ The local Django reference in `external/team-OK-itpd/app/v2/debug_gym/` differs 
 - Questions 174–178 set [outage extensions](assessment/assessment.md#submission-outages) for all affected students.
   Preserve server receipts and allow at least 24 hours after recovery.
 - Questions 161–173 set [checkpoint eligibility and the request queue](assessment/assessment.md#eligible-practical-checkpoints), TA discretion and an offline fallback.
-  The [workload simulation](pilots/week7/week7-workload.md) uses hypothetical requests for one TA and 25 students.
+  The [workload simulation](studies/ta-workload/historical/debugging-gym.md) uses hypothetical requests for one TA and 25 students.
 - Questions 154–160 produced the [week 7 inventory](plans/PLAN-007/README.md) and revised the lab pass requirements.
   Students need 24/30 and both [individual practical checks](assessment/assessment.md#formative-practical-checks).
   Guided demonstrations count and performance is ungraded.
@@ -87,8 +87,8 @@ The checker, web interface and deployment workflows are design decisions and pro
 - Run `python3 design/helpers/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
   Use `.vscode/eslint/node_modules/.bin/eslint` on changed Markdown files when available.
   Check staged and unstaged changes separately.
-- Run `python3 design/pilots/week7/simulate_week7.py` to reproduce the workload scenarios.
-  If the model changes, reconcile the results with [week7-workload.md](pilots/week7/week7-workload.md).
+- Run `python3 design/helpers/simulate_workload.py --historical` to reproduce the workload scenarios.
+  If the model changes, reconcile the results with [the historical study](studies/ta-workload/historical/debugging-gym.md).
 
 ## Reading order
 
@@ -164,7 +164,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 1. Review the [inventory](plans/PLAN-007/README.md#curriculum-inventory), [instructor guide](plans/PLAN-007/README.md#instructor-guide) and [assessment coverage](plans/PLAN-007/README.md#assessment-coverage) before expanding to other weeks.
    The generator already checks IDs, references, prerequisites, coverage, eligible checkpoints, shared activity minutes and output freshness.
 2. When Debugging Gym is ready, pilot both investigations with a first-year student.
-   Measure TA time separately and compare actual queues with the [paper scenarios](pilots/week7/week7-workload.md).
+   Measure TA time separately and compare actual queues with the [paper scenarios](studies/ta-workload/historical/debugging-gym.md).
    Ask a second instructor to teach or grade from the material.
 3. Reconcile broad topic lists with the finite schedule.
    Identify any practical claim assessed solely by a conceptual quiz.
@@ -465,8 +465,8 @@ Optional early requests do not block departure and pending checks can carry over
 
 ### TA workload · Question 169
 
-Question 169 authorized a [week 7 paper simulation](pilots/week7/week7-workload.md) for one TA and 25 students.
-Run `python3 design/pilots/week7/simulate_week7.py` to reproduce the three scenarios and sensitivity checks.
+Question 169 authorized a [week 7 paper simulation](studies/ta-workload/historical/debugging-gym.md) for one TA and 25 students.
+Run `python3 design/helpers/simulate_workload.py --historical` to reproduce the three scenarios and sensitivity checks.
 Moving six visits earlier cleared the required queue in the late rush scenario.
 The arrival times, service durations and service order across different kinds of requests are assumptions for the pilot.
 

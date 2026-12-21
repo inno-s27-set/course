@@ -127,7 +127,7 @@ These estimates replace the earlier project timings for planning. The [topic exe
 
 Time cold starts, deployments, resets, debugger startup, checker retries and TA waits separately.
 Preserve predictions, an independent changed case and verification. Retest after each cut.
-The [historical workload simulation](../pilots/week7/week7-workload.md) cannot validate these estimates or TA capacity.
+The [historical workload simulation](../studies/ta-workload/historical/debugging-gym.md) cannot validate these estimates or TA capacity.
 
 ### Proposed three-period pilot
 
@@ -225,7 +225,7 @@ Use the documented order of accepted changes to select the latest per poll and v
   Schedule [two required practical checks per student](../assessment/assessment.md#frequency) across these eight labs, one in each four-week period.
   Prioritize [missed checks](../assessment/assessment.md#missed-practical-checks) at the next opportunity.
   At two minutes per check, six or seven students per session take 12–14 TA minutes before transitions and follow-up.
-  Use the [week 7 TA workload simulation](../pilots/week7/week7-workload.md) to plan measurements of help requests, practical checks and clustered early departures.
+  Use the [week 7 TA workload simulation](../studies/ta-workload/historical/debugging-gym.md) to plan measurements of help requests, practical checks and clustered early departures.
 - Session 10 — Allow 15 minutes for the last quiz and 165 for investigation, verification and submission.
   Test whether staff can supervise while handling early defenses and [outstanding practical checks](../assessment/assessment.md#missed-practical-checks).
 - Session 11 — Time 25 six-minute slots including transitions and 30 minutes for overruns.

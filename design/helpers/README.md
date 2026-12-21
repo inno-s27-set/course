@@ -82,6 +82,7 @@ Run from the repository root and commit the review with its inputs.
 python3 -B design/helpers/render_scope.py
 python3 -B design/helpers/render_scope.py --check
 python3 -B design/helpers/test_plans.py
+python3 -B design/helpers/test_workload.py
 ```
 
 ### Trace coverage across plans
@@ -171,6 +172,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   The gap explanations are instructor judgments, not automatic deductions from scores.
   Revisit them, the template and regression expectations if a rule changes.
 
-## Week 7 workload
+## TA workload
 
-Run `python3 design/pilots/week7/simulate_week7.py` from the repository root to reproduce the [workload scenarios](../pilots/week7/week7-workload.md).
+Run `python3 design/helpers/simulate_workload.py --all` to compare teaching plans.
+See the [study guide](../studies/ta-workload/README.md) for scenario inputs, skipped plans and historical replay.

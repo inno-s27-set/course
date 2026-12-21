@@ -1,16 +1,16 @@
-# Week 7 · Can one TA cover 25 students?
+# Debugging Gym, Week 7 · Can one TA cover 25 students?
 
 In the late rush scenario, moving six required checks to the first repair lets the TA finish all nine required checks and handle eight of fourteen early departures.
 With the same workload concentrated near the end, one required check carries over and only one student gets early departure.
-Try offering visits at the first eligible checkpoint during the live pilot.
+This historical exercise used invented arrivals. See the [TA workload study](../README.md) to run current plans.
 
 This is a paper simulation with invented request times and service durations.
 It tests scheduling choices and does not establish that one TA is sufficient.
 
 ## Three scenarios
 
-Run `python3 design/pilots/week7/simulate_week7.py` from the repository root.
-The [script](simulate_week7.py) lists every request time and prints the results.
+Run `python3 design/helpers/simulate_workload.py --historical` from the repository root.
+The [historical inputs](debugging-gym.toml) list every request time and sensitivity change.
 Counts show completed requests out of requests received.
 Waits measure minutes from request to start of service for students served.
 A student can continue working while queued, so waiting time need not equal lost work time.
@@ -33,7 +33,7 @@ A student can continue working while queued, so waiting time need not equal lost
 
 ## How to run the exercise
 
-Use the [week 7 walkthrough](../../plans/PLAN-007/README.md#instructor-guide) and the [ordinary lab timetable](../../curriculum/weeks.md#timing-assumptions).
+Use the original timetable below to reproduce the exercise.
 Students and the TA work in parallel.
 
 | Elapsed minutes | Students | TA |
@@ -60,8 +60,8 @@ Students progress at different speeds and may reach a checkpoint before or after
   Break simultaneous ties in favor of required checks.
   If a visit cannot finish before the closing block, try the next request that fits.
   This order across different kinds of work is a modeling choice.
-  In class, [TAs use judgment](../../assessment/assessment.md#balancing-help-and-practical-checks) and prioritize students who cannot continue.
-- Apply the [queue rules](../../assessment/assessment.md#requesting-a-practical-check) afterward.
+  In class, [TAs use judgment](../../../assessment/assessment.md#balancing-help-and-practical-checks) and prioritize students who cannot continue.
+- Apply the [queue rules](../../../assessment/assessment.md#requesting-a-practical-check) afterward.
   Carry overdue work forward, retain original assignments for unserved optional requests and use the normal end-of-lab scan for students still present.
 
 ## Change one assumption at a time
