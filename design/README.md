@@ -15,17 +15,6 @@ The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice 
 
 See [independent work in labs and exams](delivery/independent-work.md) for permitted help, example adaptations and the timed exercise for beginners.
 
-## First investigation · Trace a changed vote
-
-Ana and Ben both vote for A.
-Ana switches to B.
-Ask students to predict the result before they run the code.
-Each student contributes only their latest choice, so A and B each receive one vote.
-
-Start by counting votes in Python.
-Once students have practised HTTP and SQL, use the [changed-vote exercise](https://github.com/inno-s27-set/lecture-polls/blob/main/docs/quality-requirements/QR-001.md) to check whether they can follow Ana’s request to the stored choice and explain the result without hints.
-Check this ordinary behavior before introducing a fault.
-
 ## What belongs in the course repository
 
 Publish the rationale, learning outcomes, rules, resources, report template, criteria and independent practice examples.

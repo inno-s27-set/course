@@ -13,7 +13,7 @@ Only observing students can tell us whether they recognize it or how long they n
 ## Before involving students
 
 - **Check the example.**
-  Run the [changed vote](README.md#first-investigation--trace-a-changed-vote) on a working build.
+  Run the [changed vote](https://github.com/inno-s27-set/lecture-polls/blob/main/docs/quality-requirements/QR-001.md) on a working build.
   Verify that both choice counts, the request and the stored choice agree.
   Fix missing or misleading evidence before interpreting a student’s difficulty tracing it.
 - **Test the environment.**

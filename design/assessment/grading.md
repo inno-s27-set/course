@@ -74,7 +74,7 @@ Apply the same standard to early and scheduled defenses.
 
 ## Lecture Polls practice example
 
-This fictional variant of the [changed-vote exercise](../README.md#first-investigation--trace-a-changed-vote) records votes in the order they arrive.
+This fictional variant of the [changed-vote exercise](https://github.com/inno-s27-set/lecture-polls/blob/main/docs/quality-requirements/QR-001.md) records votes in the order they arrive.
 Only each voter's latest choice counts.
 Ben votes A and Ana votes A, then switches to B before closure.
 The closed poll shows two votes for A and none for B.
