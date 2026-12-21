@@ -42,7 +42,15 @@ Weeks can share code, requirements or a tested commit. Each week can change inde
 A comparison can use several builds or fault states within one weekly scope.
 
 Copy the structure of [SV-003](sv/SV-003.md).
-In the fenced TOML block, list the concepts, principles and operations students need beforehand in `assumes`. Use an empty array for no additional prerequisites.
+Start the file with YAML frontmatter above the title.
+
+- `status` records scope maturity (`draft`, `proposed` or `accepted`).
+- `assumes` lists the concepts, principles and operations students need beforehand for this variant.
+- `constraints` lists the constraint IDs cited in the scope and environment checks.
+- `implementation.status` records whether a runnable build exists. Use `unverified` when unknown, `unavailable` when none exists and `available` when one exists. Assess capability support separately.
+
+Use `[]` for an empty list.
+
 Describe what is visible, hidden or excluded and why. Keep exercise assumptions and teaching targets separate.
 The generated instructor guide reports earlier exposure or practice for each dependency.
 Review missing mappings and exposure without practice before expecting independent work.

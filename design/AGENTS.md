@@ -50,7 +50,7 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 
 ## Validate from the repository root
 
-Use Python 3.11 or later. Run all renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
+Use Python 3.11 or later with PyYAML (included in `nix develop`). Run all renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
 
 ```sh
 python3 -B design/helpers/render_scope.py

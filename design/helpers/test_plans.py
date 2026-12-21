@@ -28,7 +28,8 @@ class PlanTests(unittest.TestCase):
         copytree(PLANS.parent / "software-variants", design / "software-variants")
         ref = f"SV-{self.next_week:03}"
         (design / "software-variants/sv" / f"{ref}.md").write_text(
-            f'# {ref} · Voting\n\n```toml\nassumes = []\n```\n')
+            "---\nstatus: draft\nassumes: []\nconstraints: []\n"
+            f"implementation:\n  status: unverified\n---\n\n# {ref} · Voting\n")
         catalogue = patch("render_scope.HELPERS", design / "helpers")
         catalogue.start()
         self.addCleanup(catalogue.stop)
@@ -79,6 +80,18 @@ class PlanTests(unittest.TestCase):
         for path in (PLANS.parent / "software-variants/sv").glob("*.md"):
             with self.subTest(record=path.name):
                 variant_assumptions(path.stem)
+
+    def test_variant_frontmatter(self):
+        self.draft()
+        ref = f"SV-{self.next_week:03}"
+        path = self.root.parent / "software-variants/sv" / f"{ref}.md"
+        source = path.read_text()
+        for old, new in (("---", "~~~"), ("assumes: []", "assumes: ["),
+                         ("assumes: []", "assumes: OP-015"), ("draft", "unknown"),
+                         ("unverified", "unknown"), ("constraints: []", "constraints: [CON-999]")):
+            with self.subTest(new=new), self.assertRaises(ValueError):
+                path.write_text(source.replace(old, new))
+                variant_assumptions(ref)
 
     def test_one_variant_per_week(self):
         plans = load_plans(self.root)

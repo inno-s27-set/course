@@ -1,10 +1,11 @@
 """Generate the proposed scope review with Python 3.11+."""
 import argparse
 import re
-import tomllib
 from pathlib import Path
 from posixpath import normpath
 from typing import NamedTuple
+
+import yaml
 
 from plans import CURRICULUM, HELPERS, LEVELS, ROUTINE, PLANS, load_plans, validate
 
@@ -337,10 +338,24 @@ def pilot_mappings(outcomes, activities, tools):
 def variant_assumptions(ref):
     catalogue_title(ref, "software-variants/sv")
     source = (HELPERS.parent / "software-variants/sv" / f"{ref}.md").read_text()
-    blocks = re.findall(r"^```toml\n(.*?)^```$", source, re.M | re.S)
-    if len(blocks) != 1:
-        raise ValueError(f"Expected one TOML block in {ref}")
-    record = tomllib.loads(blocks[0])
+    frontmatter = re.match(r"---\n(.*?)^---$", source, re.M | re.S)
+    if not frontmatter:
+        raise ValueError(f"Expected YAML frontmatter in {ref}")
+    try:
+        record = yaml.safe_load(frontmatter[1])
+    except yaml.YAMLError as error:
+        raise ValueError(f"Invalid YAML in {ref}: {error}") from error
+    if not isinstance(record, dict) or record.get("status") not in ("draft", "proposed", "accepted"):
+        raise ValueError(f"Invalid scope status in {ref}")
+    implementation = record.get("implementation")
+    if not isinstance(implementation, dict) or implementation.get("status") not in (
+            "unverified", "unavailable", "available"):
+        raise ValueError(f"Invalid implementation status in {ref}")
+    constraints = record.get("constraints")
+    if not isinstance(constraints, list):
+        raise ValueError(f"Expected a constraints list in {ref}")
+    for constraint in constraints:
+        catalogue_title(constraint, "constraints/con")
     refs = record.get("assumes")
     if refs != []:
         item_links(refs)

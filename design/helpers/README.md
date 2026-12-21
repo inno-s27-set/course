@@ -31,8 +31,9 @@ Timed tasks must fill the budget, including the shared 80 minutes for labs with 
 A draft without a summary `check` needs no competency target.
 The [earlier teaching notes](../curriculum/weeks.md) preserve the original examples and numbering.
 
-Run `python3 -B design/helpers/render_scope.py` from the repository root with Python 3.11 or later.
-It generates the register, each plan README and the [scope review](../curriculum/scope.md) using the [introduction template](../curriculum/scope-intro.template.md).
+Run `python3 -B design/helpers/render_scope.py` from the repository root with Python 3.11 or later and PyYAML for software variant frontmatter.
+The course development shell (`nix develop`) supplies both.
+The scope renderer generates the register, each plan README and the [scope review](../curriculum/scope.md) using the [introduction template](../curriculum/scope-intro.template.md).
 Run `python3 -B design/helpers/test_plans.py` and the [full design checks](../AGENTS.md#validate-from-the-repository-root) after editing shared inputs.
 
 ### Detailed lab plans
@@ -138,7 +139,8 @@ Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `W7-03` 
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 
-Run these commands from the repository root with Python 3.11 or later.
+Run these commands from the repository root with Python 3.11 or later and PyYAML for software variant frontmatter.
+The course development shell (`nix develop`) supplies both.
 
 ```sh
 python3 -B design/helpers/render_competencies.py
