@@ -26,10 +26,12 @@ Derive the reverse lookup in the last column from that source, even when an inde
 | Outcome requires concept, principle or operation | The performance depends on this item. | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only. | Outcomes depending on an item |
 | Outcome states criterion | The standard for this performance. | Existing `outcomes[].criterion` | Outcome owning the criterion |
 | Outcome targets competency | The performance contributes to a broader ability. | Existing `outcomes[].targets` and `rationale` | Outcomes targeting a CMP |
-| Plan contains activities, defines outcomes and specifies checks | Each detailed record belongs to one problem. | Existing `plan.toml` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
+| Plan contains activities, defines outcomes and specifies checks | Each detailed record belongs to one plan. | Existing `plan.toml` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
 | Plan recommends reading | A page supplies background. | Existing `notes` path, required with a summary `check` | Plans pointing to a page |
-| Position schedules plan | The entry's position gives the teaching week. | Existing `schedule.toml` order of directory IDs. The plan's `week` is its stable problem key. | Current position of a plan |
+| Position schedules plan | The entry's position gives the teaching week. | Existing `schedule.toml` order of directory IDs. The plan's `week` is its stable plan key. | Current position of a plan |
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
+| Problem anchors plan | A plan can select one central problem. Several plans can select the same problem. | Optional `problem_id` in `plan.toml` | Plans for a problem |
+| Problem motivates exercise | A problem can motivate several exercises and an exercise can serve several problems. | **Exercises** links in the [problem record](../problems/README.md) | Problems an exercise helps investigate |
 | Software provides capability | Several applications or environments may provide the same capability. A requirement can have no known provider. | Pilot capability references with supporting evidence on each software record | Candidate providers for a capability |
 | Tool enables operation | Students can perform the action with this tool. | Existing OP **Tools** list | Operations available with a tool |
 | Topic groups concept, principle or operation | The guide develops this distinction, prediction or action. An item may belong to several topics or none. | Optional [Members list](../topics/containers.md#members) in the guide, by record ID | Topics for an item |

@@ -1,5 +1,6 @@
 week = "staging"
 status = "draft"
+problem_id = "PROB-002"
 title = "The service responds on the VM but the laptop cannot reach it"
 notes = "../topics/networking"
 swp = "Release verification"

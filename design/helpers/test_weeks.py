@@ -29,6 +29,21 @@ class WeekTests(unittest.TestCase):
         (folder / "plan.toml").write_text('title = "Voting"\nproblem = "Which vote counts?"\n')
         return self.schedule([*self.order, folder.name])
 
+    def test_problem_links_are_independent_of_prompts_and_plan_keys(self):
+        weeks = self.draft()
+        plan = weeks["WEEK-99"]
+        page = self.root / "WEEK-99/README.md"
+        self.assertNotIn("PROB-", views(weeks, self.root)[page])
+        plan["problem_id"] = weeks["persistence"]["problem_id"]
+        pages = views(weeks, self.root)
+        self.assertIn("Which vote counts?", pages[page])
+        self.assertIn("(../../problems/prob/PROB-001.md)", pages[page])
+        self.assertIn("(../problems/prob/PROB-001.md)", pages[CURRICULUM / "scope.md"])
+        for invalid in ("PROB-999", "EX-001", ["PROB-001"]):
+            plan["problem_id"] = invalid
+            with self.assertRaisesRegex(ValueError, "Invalid PROB reference"):
+                views(weeks, self.root)
+
     def test_optional_exercise_links(self):
         weeks = load_weeks(self.root)
         steps = weeks["persistence"]["activities"]

@@ -85,12 +85,13 @@ See the [principle records](principles/README.md).
 ## Problem
 
 An engineering situation that gives students a reason to investigate or change something.
-See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).
+A [problem record](problems/README.md) describes the symptoms, expected behavior and consequences.
+It can motivate several [exercises](#exercise) and anchor several [plans](#problem-plan).
 
 ## Problem plan
 
 The teaching record for a [problem](#problem), including time, tasks and expected performance.
-Its key stays fixed when its [scheduled position](weeks/schedule.toml) changes.
+Each plan has its own stable key, independent of the problem ID and [scheduled position](weeks/schedule.toml).
 
 ## Software
 

@@ -8,6 +8,8 @@ Prerequisites — [WEEK-02](../WEEK-02/README.md), [WEEK-03](../WEEK-03/README.m
 
 [Topic notes](../../topics/networking.md) · Release verification
 
+[PROB-002 · A staging service responds only on the VM](../../problems/prob/PROB-002.md)
+
 **Lecture · 90 min**
 
 Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Trace a laptop request through a published VM port to Caddy and the application. Predict which destinations a loopback-only mapping accepts. Introduce the exam format.

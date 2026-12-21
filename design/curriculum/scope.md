@@ -155,6 +155,8 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [Topic notes](../topics/containers.md) · Reproducible configuration
 
+[PROB-001 · A saved submission disappears after container replacement](../problems/prob/PROB-001.md)
+
 **Lecture · 90 min**
 
 A volume preserves PostgreSQL data across replacement but complicates clean resets. Compare the container’s writable layer.
@@ -175,6 +177,8 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 [WEEK-04](../weeks/WEEK-04/README.md) · draft · Prerequisite weeks — 2, 3
 
 [Topic notes](../topics/networking.md) · Release verification
+
+[PROB-002 · A staging service responds only on the VM](../problems/prob/PROB-002.md)
 
 **Lecture · 90 min**
 

@@ -29,7 +29,7 @@ def load_weeks(root=WEEKS):
         plan = tomllib.loads(path.read_text())
         key = plan.setdefault("week", ident)
         if key in weeks:
-            raise ValueError(f"Duplicate problem key {key}")
+            raise ValueError(f"Duplicate plan key {key}")
         plan["id"] = ident
         plan.setdefault("status", "draft")
         plan.setdefault("requires", [])

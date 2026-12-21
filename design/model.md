@@ -27,7 +27,15 @@ For example, [diagnosing a discrepancy](competencies/cmp/CMP-003.md#dependencies
 ## How teaching and assessment connect
 
 The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary.md#problem).
-A problem keeps its identity if it moves to another week.
+For example, [a changed vote leaves the tally unchanged](problems/prob/PROB-003.md).
+One [exercise](exercises/ex/EX-007.md) asks whether the page agrees with the server.
+[Another](exercises/ex/EX-006.md) asks what the stored choices imply.
+Either question could also help investigate a different problem.
+
+A [problem record](problems/README.md) lists possible exercises.
+Several plans can use the same problem with different selections, timing or support.
+Only an activity in a scheduled plan tells us that students will work on a particular exercise.
+
 The [submission count pilot](weeks/WEEK-07/plan.toml) shows how to break a problem down into [learning outcomes](glossary.md#learning-outcome).
 Each outcome states an action, a [criterion](glossary.md#criterion) and a limit on what is expected.
 An outcome can depend on earlier outcomes in the plan.
@@ -115,6 +123,8 @@ erDiagram
     PRINCIPLE }o--|{ CONCEPT : relates
     TOOL }o--o{ OPERATION : enables
     OPERATION }o--o{ COMPETENCY : supports
+    PROBLEM }o--o{ EXERCISE : motivates
+    PROBLEM |o--o{ PLAN : anchors
     POSITION |o--|| PLAN : schedules
     PLAN }o--o| READING : recommends
     PLAN ||--o{ ACTIVITY : contains
@@ -160,6 +170,10 @@ When recording explicit topic membership, maintain it only in the guide’s [Mem
 Catalogue backlinks, index entries and incidental mentions help readers navigate.
 
 ### Plans and assessment
+
+A plan can name one central problem through `problem_id`.
+Plans without a catalogue link can still describe their situation in the title or pose a question in `problem`.
+The plan key `week` identifies the plan across schedule changes.
 
 A plan may be unscheduled.
 Each occupied position selects one plan, at most once in the schedule.

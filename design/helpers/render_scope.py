@@ -15,6 +15,9 @@ def summary(week, prefix):
     if "notes" in week:
         topic = normpath(prefix + week["notes"] + ".md")
         lines += [f"[Topic notes]({topic}) · {week.get('swp', '')}", ""]
+    if "problem_id" in week:
+        base = normpath(prefix + "..") + "/"
+        lines += [catalogue_link(week["problem_id"], "problems/prob", prefix=base), ""]
     if week.get("problem"):
         lines += [week["problem"], ""]
     for kind in ("lecture", "lab"):

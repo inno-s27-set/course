@@ -7,16 +7,20 @@ See the [relationship reference](relationships.md) for the fields that connect p
 Open the [register](../weeks/README.md) and follow the source link for a plan.
 To add a draft, create `design/weeks/WEEK-NN/plan.toml` with an unused two-digit ID and add that ID to the [schedule](../weeks/schedule.toml).
 Move the ID in the schedule to change the teaching order.
-Keep directory names, problem keys and evidence IDs stable.
+Keep directory names, plan keys and evidence IDs stable.
 
 ```toml
 title = "Count votes"
+problem_id = "PROB-003"
 problem = "What happens when a student changes their vote?"
 ```
 
+Use `problem_id` to link an existing [engineering problem](../problems/README.md).
+The optional `problem` text is a prompt for this plan. Either field can appear on its own.
+
 The default status is `draft`.
-The directory ID doubles as the problem key until you supply a stable `week` key.
-List earlier problem keys in `requires`.
+The directory ID doubles as the plan key until you supply a stable `week` key.
+List earlier plan keys in `requires`.
 Use [the setup plan](../weeks/WEEK-01/plan.toml) as a complete example.
 Both `[lecture]` and `[lab]` accept a `focus`, a budget in `minutes` and a `tasks` list of pairs such as `[[15, "Predict the result"], [75, "Compare implementations"]]`.
 Timed tasks must fill the budget, including the shared 80 minutes for labs with `routine = true`.
@@ -53,7 +57,7 @@ Membership and reading links never supply teaching roles.
 - List items needed for an outcome in `items`. Keep prerequisite outcomes in `requires`.
 - On a check, use `items` only for the subset of the linked outcomes that the prompt can establish.
   Use `guidance` for `guided` or `independent` work. Omitted guidance stays unknown.
-  Classify checks in [competencies.toml](../curriculum/competencies.toml) under `[checks.<problem key>]`.
+  Classify checks in [competencies.toml](../curriculum/competencies.toml) under `[checks.<plan key>]`.
   The counting pilot retains `[pilot]` and remains the detailed example in the HTML and tool reviews.
 
 ## Review topic coverage by week
@@ -141,14 +145,14 @@ Commit the regenerated HTML with its inputs.
 The generator builds an in-memory SQLite database, prints coverage by outcome and checks the saved page for drift with `--check`.
 The [template](review.template.html) contains the offline controls and course-wide grading explanation.
 
-- Keep the stable problem keys in [week plans](../weeks/README.md) and [competencies.toml](../curriculum/competencies.toml) aligned.
-  Each problem supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
+- Keep the stable plan keys in [week plans](../weeks/README.md) and [competencies.toml](../curriculum/competencies.toml) aligned.
+  Each plan supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
-  The routine profile sets the intended autonomy and permitted aids unless the problem has its own profile.
+  The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
 - Edit detailed actions, prerequisites, checkpoints and evidence limits in [plan.toml](../weeks/WEEK-07/plan.toml).
   Classify each check in the competency file by agreement and evidence type.
-  The pilot inherits the counting problem’s prerequisites at entry.
+  The pilot inherits the counting plan’s prerequisites at entry.
   Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.
   These links do not impose prerequisites.
 - Put prerequisites before dependents in both schedules.

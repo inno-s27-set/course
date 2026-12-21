@@ -25,6 +25,9 @@ Link at least one operation and any relevant concepts and principles.
 Use **Assume** for prerequisites and **Practise** for items students develop in the exercise.
 Link required capabilities and explain how applicable [constraints](../constraints.md) affect the task.
 
+Link the exercise from the **Exercises** section of each relevant [problem record](../problems/README.md).
+Describe the question it helps answer there.
+
 ## Scheduling and review
 
 In a [weekly plan](../weeks/WEEK-03/plan.toml), set `exercise = "EX-001"` on each relevant activity.

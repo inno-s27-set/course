@@ -8,6 +8,8 @@ Prerequisites — [WEEK-01](../WEEK-01/README.md), [WEEK-02](../WEEK-02/README.m
 
 [Topic notes](../../topics/containers.md) · Reproducible configuration
 
+[PROB-001 · A saved submission disappears after container replacement](../../problems/prob/PROB-001.md)
+
 **Lecture · 90 min**
 
 A volume preserves PostgreSQL data across replacement but complicates clean resets. Compare the container’s writable layer.
