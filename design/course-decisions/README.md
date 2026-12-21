@@ -48,6 +48,8 @@ Combine sections when a short paragraph answers several questions.
 | Consequences | Who benefits, what does it cost and what remains uncertain? Which course materials depend on it? |
 | Revisit when | What observable result would change the choice? Where will we check it? |
 
+Link the [pain points](../pain-points/README.md) that motivated the choice, the [goals](../threshold-of-success/README.md) it advances and the [risks](../risks/README.md) it addresses where applicable.
+Identify the affected plans, delivery procedures and assessment rules.
 Distinguish a proposed comparison from alternatives actually considered.
 Link to changing procedures and pilot results so the reasoning remains useful when details change.
 Ask a student to explain one cost and compare the options using a supplied criterion.

@@ -38,3 +38,24 @@ Derive the reverse lookup in the last column from that source, even when an inde
 | Variant provides capability | Evidence applies only under the tested conditions. | Capability assessments on weekly variants | Candidate providers for a capability |
 | Tool enables operation | Students can perform the action with this tool. | Existing OP **Tools** list | Operations available with a tool |
 | Topic groups concept, principle or operation | The guide develops this distinction, prediction or action. An item may belong to several topics or none. | Optional [Members list](../topics/containers.md#members) in the guide, by record ID | Topics for an item |
+
+## Course review
+
+Maintain each link at its source and derive the inverse by finding references to the target.
+These links can be many-to-many.
+A past difficulty need not generate a risk, and an operational goal needs no competency.
+See the [setup example](../model.md#worked-example--setup-delays).
+
+| Link | Meaning | Source | Derived inverse |
+| --- | --- | --- | --- |
+| PP cites historical source | A report or observation documents a difficulty and consequence. | [Pain point](../pain-points/README.md) account | Pain points reported by a source |
+| TOS cites PP | The difficulty helps explain why failure matters. | [Goal](../threshold-of-success/README.md) rationale | Goals motivated by a pain point |
+| TOS concerns CMP | The goal measures a specified aspect of performance across students. | Goal definition | Goals involving a competency |
+| TOS specifies check or delivery record | Identify the planned prompt and criterion or the operational measurement. | Goal collection procedure | Goals relying on a check or delivery record |
+| TOS cites observed evidence | Aggregate individual judgments or actual delivery observations for the iteration. | Judgment in the dated goal evaluation | Evaluations using a result |
+| RISK cites PP or ASM | A past difficulty supports concern or a premise affects exposure. | [Risk](../risks/README.md) assessment | Risks to revisit after a correction or premise check |
+| RISK threatens TOS or CON | The event could prevent success or breach a limit. | Risk impact | Risks to a goal or constraint |
+| CDR cites PP, advances TOS or mitigates RISK | Explain what motivated the choice and its intended effects. | [Decision](../course-decisions/README.md) context and consequences | Decisions responding to a difficulty, goal or risk |
+| CDR shapes plan, delivery or assessment | Identify where the choice takes effect. | Decision consequences | Decisions behind a plan, procedure or assessment rule |
+| CON cites PP | Explain why the limit matters alongside its binding basis. | [Constraint](../constraints/README.md) rationale | Constraints informed by a difficulty |
+| CON derives from CDR | A chosen allocation determines a limit. | Derived constraint's premises | Limits to reconsider if the choice changes |

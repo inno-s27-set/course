@@ -37,6 +37,7 @@ The TA workload study cannot establish timings for Lecture Polls.
 ## Maintaining the design
 
 - The [course design model](model.md) connects student practice to assessment through a changed-vote example.
+- To [review an iteration](model.md#how-the-course-team-judges-an-iteration), record [past difficulties](pain-points/README.md), define the [threshold of success](threshold-of-success/README.md) and review [risks](risks/README.md).
 - The [relationship reference](helpers/relationships.md) shows where to maintain each link and how to look it up in reverse.
 - The [glossary](glossary.md) defines terms used across the design.
 - [Course decision records](course-decisions/README.md) explain course choices and their tradeoffs.

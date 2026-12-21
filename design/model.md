@@ -199,7 +199,8 @@ A plan can name one central problem through `problem_id`.
 Plans without a catalogue link can still describe their situation in the title or pose a question in `problem`.
 The directory ID (`PLAN-NNN`) gives the teaching week as a three-digit number.
 Prerequisites and competency targets use the plan’s `key`, which defaults to the directory ID.
-To change the teaching order, move content within or between weekly plans. Keep the directory IDs fixed.
+To change the teaching order, move content within or between weekly plans.
+Keep the directory IDs fixed.
 A summary plan can omit the lists of activities, outcomes and checks.
 
 > **Example — Lecture Polls.**
@@ -223,7 +224,8 @@ An unscheduled exercise has no plan-specific outcome yet.
 
 A [software variant](glossary.md#software-variant) bounds the implementation students encounter.
 Each weekly plan owns one variant with the same week number.
-Lecture demonstrations and lab tasks determine its scope. Only exercises scheduled in the lab contribute exercise requirements.
+Lecture demonstrations and lab tasks determine its scope.
+Only exercises scheduled in the lab contribute exercise requirements.
 The same exercise can run against different implementations in different weeks.
 Each variant has its own functional and quality requirements in the product repository.
 Teaching order implies no inheritance of features or requirements.
@@ -247,3 +249,60 @@ When a capability is missing, students may complete the task yet lack the eviden
 > **Example.**
 > In the [persistence exercise](exercises/README.md#review-a-persistence-gap), a record can survive a database restart and still disappear when the container is replaced.
 > A restart alone cannot verify the repair.
+
+## How the course team judges an iteration
+
+A [pain point](pain-points/README.md) (`PP-NNN`) records who experienced a difficulty and what happened as a result.
+An engineering problem (PROB) describes what students investigate.
+A [risk](risks/README.md) (`RISK-NNN`) describes an uncertain event that could disrupt delivery, breach a binding limit (CON) or prevent success.
+An assumption (ASM) states a premise the team can check.
+
+Define the [threshold of success](threshold-of-success/README.md) by asking which failures would each make the iteration unacceptable.
+Pair each failure with one mandatory SMART goal (`TOS-NNN`).
+The iteration succeeds only if it meets every such goal.
+An individual learning outcome supplies a standard for one student's work.
+A course goal specifies how to judge results across students or across delivery sessions.
+
+```text
+Past difficulty ──supports──► Risk ──threatens──► Goal or constraint
+       │                       ▲
+       │                       │ mitigates
+       └──motivates──► Decision┘
+                          │
+                          ├──► Plan and assessment ──► Check ──► Student work
+                          │                                           │
+                          └──► Delivery ──► Logs ──► Goal evaluation ◄┘
+```
+
+A course decision (CDR) explains the chosen response.
+Track the work to implement it in Backlog.
+Follow the [relationship reference](helpers/relationships.md#course-review) to find the evidence needed to judge its effects.
+
+### Worked example — setup delays
+
+The observations, outage, cache proposal, goals and counts below are hypothetical.
+The time allocation comes from the current design.
+
+1. **Observation and risk.**
+   Suppose last year's lab notes show that three groups lost practice time waiting for downloads.
+   Record the delay and lost time as a pain point.
+   The notes alone cannot establish the cause.
+   A future download service outage could leave groups unable to start lab 2.
+2. **Response.**
+   [CDR-004](course-decisions/cdr/CDR-004.md#lab-time) reserves most of lab 1 for setup and recovery.
+   Under that allocation, [CON-007](constraints/con/CON-007.md) leaves 100 minutes per lab in labs 2–9 for investigation, repair and verification.
+   A local cache could protect that time during an outage but would need testing after each release.
+   If selected, the cache decision would cite the risk and goal and link the revised setup procedure.
+3. **Delivery goal.**
+   Failure means fewer than 90% of scheduled lab 2 groups can start investigation within five minutes of their scheduled start.
+   Success requires at least 90% by that cutoff.
+   Compare the timetable with the first successful readiness check per group.
+   With complete logs, 18 of 20 groups on time would meet the goal.
+   Timing alone cannot show whether the cache caused the result or whether students learned anything.
+4. **Learning goal.**
+   Suppose the team also requires at least 80% of enrolled students to independently select and explain the relevant stored row by the end of the changed-vote lab.
+   Below 80% would miss the goal.
+   Use the [changed-case check](#worked-example) to judge each student's observations, explanation and actual help against the relevant part of [CMP-012](competencies/cmp/CMP-012.md).
+   Count each student once and keep absentees in the denominator.
+   If 78 of 100 qualify, the iteration misses the threshold even though setup met its target.
+   The planned prompt alone supplies no count.

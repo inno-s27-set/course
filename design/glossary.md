@@ -85,6 +85,11 @@ Work in which the student chooses what to inspect, predicts the result and expla
 A statement of what a student should be able to do in a particular learning context and how well they should do it.
 See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).
 
+## Pain point
+
+A [pain point](pain-points/README.md) (`PP-NNN`) records a difficulty experienced during a course iteration and its consequences.
+A [problem](#problem) gives students an engineering situation to investigate.
+
 ## Operation
 
 A reusable action with a result the student can show.
@@ -112,7 +117,14 @@ It can motivate several [exercises](#exercise) and anchor several [plans](#probl
 ## Problem plan
 
 The teaching record for a [problem](#problem), including time, tasks and expected performance.
-The number in the [plan ID](plans/README.md) gives the teaching week. Prerequisites and competency targets refer to the plan by its key.
+The number in the [plan ID](plans/README.md) gives the teaching week.
+Prerequisites and competency targets refer to the plan by its key.
+
+## Risk
+
+A [risk](risks/README.md) (`RISK-NNN`) is an uncertain event that could disrupt delivery, breach a constraint or prevent a goal from being met.
+An [assumption](assumptions/README.md) is a premise to verify.
+A [course decision](course-decisions/README.md) records a choice that may reduce exposure.
 
 ## Software variant
 
@@ -132,6 +144,13 @@ What a plan explicitly introduces, asks students to practise or checks for a par
 An assumption records prior knowledge.
 A reading link and topic membership alone establish no coverage.
 See [how to interpret the roles](model.md#reading-teaching-coverage).
+
+## Threshold of success
+
+The [threshold of success](threshold-of-success/README.md) is the minimal set of mandatory goals for one iteration.
+Each `TOS-NNN` pairs one failure condition with a specific, measurable, achievable, relevant and time-bound (SMART) goal.
+A [learning outcome](#learning-outcome) describes an individual's performance.
+A goal can concern performance across a cohort or the delivery of the course itself.
 
 ## Tool
 

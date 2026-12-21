@@ -21,6 +21,9 @@ Set `status` in frontmatter to `active` or `retired`.
 State the given conditions or link the premises of a derived limit.
 Explain how the limit affects the course and link the relevant decisions.
 
+A [pain point](../pain-points/README.md) can explain why a limit matters.
+Always state the condition or derivation that makes the limit binding.
+
 ### Students and outcomes
 
 - [CON-001](con/CON-001.md) — Preparation for different SWP roles

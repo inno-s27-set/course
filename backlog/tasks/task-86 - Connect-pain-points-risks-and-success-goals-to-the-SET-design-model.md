@@ -1,15 +1,26 @@
 ---
 id: TASK-86
 title: Connect pain points, risks and success goals to the SET design model
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@codex'
 created_date: '2026-12-21T11:36:16Z'
-updated_date: '2026-12-21T11:38:50Z'
+updated_date: '2026-12-21T11:44:01Z'
 labels: []
 dependencies: []
 references:
   - design/model.md
   - design/helpers/relationships.md
+modified_files:
+  - design/pain-points/README.md
+  - design/risks/README.md
+  - design/threshold-of-success/README.md
+  - design/README.md
+  - design/constraints/README.md
+  - design/course-decisions/README.md
+  - design/glossary.md
+  - design/helpers/relationships.md
+  - design/model.md
 ordinal: 47000
 ---
 
@@ -21,17 +32,17 @@ The teaching model explains individual performance. Designers also need to trace
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The glossary and model define PP-NNN, RISK-NNN and TOS-NNN and distinguish them from engineering problems, assumptions, constraints, decisions and individual learning outcomes.
-- [ ] #2 The relationship reference identifies link ownership and reverse lookups, including links to competencies, checks, delivery evidence and decisions.
-- [ ] #3 The design index points to record guidance for each type. A worked example connects an observation, risk, response, measurable goal and evidence.
+- [x] #1 The glossary and model define PP-NNN, RISK-NNN and TOS-NNN and distinguish them from engineering problems, assumptions, constraints, decisions and individual learning outcomes.
+- [x] #2 The relationship reference identifies link ownership and reverse lookups, including links to competencies, checks, delivery evidence and decisions.
+- [x] #3 The design index points to record guidance for each type. A worked example connects an observation, risk, response, measurable goal and evidence.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are verified and subtasks completed.
-- [ ] #2 Implementation notes briefly explain significant decisions, tradeoffs and rejected alternatives where relevant.
-- [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
-- [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
+- [x] #1 All acceptance criteria are verified and subtasks completed.
+- [x] #2 Implementation notes briefly explain significant decisions, tradeoffs and rejected alternatives where relevant.
+- [x] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
+- [x] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -45,3 +56,15 @@ The teaching model explains individual performance. Designers also need to trace
 6. Work through setup delays, a possible download outage, a cache proposal, CON-007 and CDR-004. Explain what timing records could establish and why a selected response alone cannot establish success. Label hypothetical values and avoid links to future records.
 7. Check both directions of each example against the relationship table, verify the diagram and run the design documentation and link checks. Confirm all guides are reachable from the index.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Kept course evaluation separate from individual assessment. Each goal pairs failure and success so that the two tests cannot drift. Source records own links and readers derive inverses to avoid duplicate maintenance. Reviewed the diagram and traced the example both ways, including the CDR-004 basis for CON-007. All three renderer checks, 39 design tests, ESLint and 199 local link/anchor checks across nine design files passed. Scoped diff check passed. Repository-wide diff check flags unrelated syllabus.md:208. No generated inputs changed.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added PP, RISK and TOS definitions, indexed record guides, relationship ownership and a worked example separating delivery timings from individual evidence and cohort results. Design checks passed. TASK-87 through TASK-89 will populate the catalogues. The illustrative targets are hypothetical.
+<!-- SECTION:FINAL_SUMMARY:END -->
