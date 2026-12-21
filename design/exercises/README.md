@@ -32,4 +32,4 @@ An exercise can await scheduling. Its item lists never add teaching coverage.
 
 To review a gap, find the capability ID in `ex/`, then the exercise ID in the plans.
 Follow each matching activity's `outcomes` in the same plan and review the corresponding checks.
-See the [Week 3 replacement example](../model.md#week-3-persistence).
+See the [persistence example](../model.md#persistence).

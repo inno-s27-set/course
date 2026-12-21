@@ -106,7 +106,7 @@ Treat catalogue backlinks, index entries and incidental mentions as pointers.
 A plan may be unscheduled.
 Each occupied position selects one plan, at most once in the schedule.
 A summary plan can omit all three detailed lists.
-In the [Week 7 pilot](weeks/WEEK-07/plan.toml), every detailed outcome has at least one activity and one check, and each activity and check names at least one outcome in that plan.
+In the [submission count pilot](weeks/WEEK-07/plan.toml), every detailed outcome has at least one activity and one check, and each activity and check names at least one outcome in that plan.
 
 ### Exercises and software
 
@@ -130,21 +130,18 @@ Treat unverified support as an open question.
 If a capability is missing, follow the affected activities to their outcomes before changing the exercise or selecting different software.
 In reverse, collect the capabilities required by the planned exercises to define what a replacement application must supply after accounting for what the environment already provides.
 
-#### Week 3 persistence
+#### Persistence
 
-[Lecture Polls](software/sw/SW-001.md) lacks a runnable save and lookup for [CAP-001](capabilities/cap/CAP-001.md).
-Until students can retrieve the same vote, neither a disappearance nor a successful repair can be demonstrated.
-Supply a working build with a lookup by poll and voter, or select another application that exposes an identifiable record.
+To demonstrate data loss and verify a repair, students must be able to [retrieve the same record](capabilities/cap/CAP-001.md) before and after each intervention.
+Check the [application](software/sw/SW-001.md) for that capability and the [lab environment](software/sw/SW-002.md) for [controlled container replacement](capabilities/cap/CAP-003.md).
 
-The [lab environment](software/sw/SW-002.md) still needs a test of [CAP-003](capabilities/cap/CAP-003.md).
 Suppose students can restart the database but cannot replace its container.
-Follow [EX-001](exercises/ex/EX-001.md) to the [instructor guide](weeks/WEEK-03/README.md#instructor-guide).
-In `compare`, even a broken mount passes the restart test.
-In `repair`, students cannot show that the corrected mount preserves a fresh record across replacement.
-Both activities address W3-02.
+Follow the [persistence exercise](exercises/ex/EX-001.md) to the [instructor guide](weeks/WEEK-03/README.md#instructor-guide).
+A restart can preserve the record even with a broken mount.
+Students therefore cannot use that test to distinguish a working mount from a broken one or verify the repair.
 
-To preserve W3-02, provide controlled replacement or move the exercise to an environment that supports it.
-Otherwise revise the outcome and the [mount-demo check](weeks/WEEK-03/README.md#assessment-coverage) to reflect what students can demonstrate.
+To keep the outcome, provide an environment where students can replace the container.
+Otherwise revise the outcome and the [assessment](weeks/WEEK-03/README.md#assessment-coverage) to reflect what students can demonstrate.
 
 ## Reading teaching coverage
 
@@ -173,19 +170,19 @@ Missing links in a partially mapped plan leave coverage unknown.
 
 ### One topic across weeks, several topics in one activity
 
-These interpretations illustrate the roles using draft plans. Weeks 3 and 4 record them explicitly.
+The persistence and staging plans record teaching roles explicitly.
 
-- In [Week 3](weeks/WEEK-03/plan.toml), introduce the writable layer and named volume.
+- In the [persistence plan](weeks/WEEK-03/plan.toml), introduce the writable layer and named volume.
   Students practise [inspecting mounts](operations/op/OP-015.md) and compare their prediction with what survives replacement.
   The summary check asks them to explain survival with a changed mount using [PRIN-002](principles/prin/PRIN-002.md).
   The Containers reading gives no evidence of practice with build caching.
-- In [Week 4](weeks/WEEK-04/plan.toml), students investigate a service reachable only from the VM.
+- In the [staging plan](weeks/WEEK-04/plan.toml), students investigate a service reachable only from the VM.
   They inspect the [published port](concepts/concept/CONCEPT-005.md), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
-- In [Week 7](weeks/WEEK-07/plan.toml), the ten-minute `trace` activity links Browser (OP-006), Observability (OP-004) and Backend (OP-007) to W7-02.
-  Students practise all three operations with guidance, reusing the Week 5 search and a supplied log message to locate the missing filter.
-  Count ten minutes once.
+- In the [submission count plan](weeks/WEEK-07/plan.toml), one tracing activity draws on Browser (OP-006), Observability (OP-004) and Backend (OP-007).
+  Students use a supplied log message to locate the missing filter.
+  Record guided practice for all three operations and count the activity’s duration once.
   A passing API check cannot establish that the student found the code independently.
 
 ## What students practise
@@ -209,13 +206,13 @@ For example, [diagnosing a discrepancy](competencies/cmp/CMP-003.md#dependencies
 
 The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary.md#problem).
 A problem keeps its identity if it moves to another week.
-The [Week 7 pilot](weeks/WEEK-07/plan.toml) shows how to break a problem down into [learning outcomes](glossary.md#learning-outcome).
+The [submission count pilot](weeks/WEEK-07/plan.toml) shows how to break a problem down into [learning outcomes](glossary.md#learning-outcome).
 Each outcome states an action, a [criterion](glossary.md#criterion) and a limit on what is expected.
 
 An [activity](glossary.md#activity) can give students practice.
 A [check](glossary.md#check) gives someone a chance to observe what they achieved.
 Both can address several outcomes.
-For example, the pilot's `api-count` check covers W7-03 and W7-04.
+For example, the pilot's `api-count` check covers both diagnosing the inflated count and verifying the repair.
 Its result provides [evidence](glossary.md#evidence) about the counts returned by the API.
 It leaves open whether the student used a debugger or inspected a new row.
 
