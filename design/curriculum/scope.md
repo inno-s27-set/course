@@ -23,7 +23,7 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
   In the staging lab, time the first [OpenObserve lookup](../topics/observability.md#introducing-openobserve) alongside the network checks.
-  See the [counting plan](../plans/PLAN-007/README.md) for the timed steps and assessment coverage.
+  See the [counting plan](../plans/plan/PLAN-007/README.md) for the timed steps and assessment coverage.
   See the [800-minute budget and pilot checkpoints](weeks.md#practice-budget) for proposed cuts and timing risks.
   In the telemetry lab, supply the dashboard filters if setup runs long.
 - **How much can we verify individually?**
@@ -107,7 +107,7 @@ Keep exam minimums provisional pending [timing, TA agreement and institutional r
 
 ## Week 1 — A teammate cannot start the application
 
-[PLAN-001](../plans/PLAN-001/README.md) · draft · Prerequisite weeks — none
+[PLAN-001](../plans/plan/PLAN-001/README.md) · draft · Prerequisite weeks — none
 
 **Weekly software** · [SV-001 · Python vote counter](../software-variants/sv/SV-001.md)
 
@@ -133,7 +133,7 @@ Predict the latest choice for each voter in a Python dictionary. A Nix shell pin
 
 ## Week 2 — The teacher still sees the wrong poll results after a merge
 
-[PLAN-002](../plans/PLAN-002/README.md) · draft · Prerequisite weeks — 1
+[PLAN-002](../plans/plan/PLAN-002/README.md) · draft · Prerequisite weeks — 1
 
 **Weekly software** · [SV-002 · Results links and deployment](../software-variants/sv/SV-002.md)
 
@@ -158,7 +158,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 3 — Votes disappear when a container is replaced
 
-[PLAN-003](../plans/PLAN-003/README.md) · draft · Prerequisite weeks — 1, 2
+[PLAN-003](../plans/plan/PLAN-003/README.md) · draft · Prerequisite weeks — 1, 2
 
 **Weekly software** · [SV-003 · Vote storage](../software-variants/sv/SV-003.md)
 
@@ -185,7 +185,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 4 — The service responds on the VM but the laptop cannot reach it
 
-[PLAN-004](../plans/PLAN-004/README.md) · draft · Prerequisite weeks — 2, 3
+[PLAN-004](../plans/plan/PLAN-004/README.md) · draft · Prerequisite weeks — 2, 3
 
 **Weekly software** · [SV-004 · Staging reachability](../software-variants/sv/SV-004.md)
 
@@ -212,7 +212,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 5 — A teacher cannot close their own poll
 
-[PLAN-005](../plans/PLAN-005/README.md) · draft · Prerequisite weeks — 4
+[PLAN-005](../plans/plan/PLAN-005/README.md) · draft · Prerequisite weeks — 4
 
 **Weekly software** · [SV-005 · Poll ownership](../software-variants/sv/SV-005.md)
 
@@ -237,7 +237,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 6 — A valid vote change gets the wrong status
 
-[PLAN-006](../plans/PLAN-006/README.md) · draft · Prerequisite weeks — 5
+[PLAN-006](../plans/plan/PLAN-006/README.md) · draft · Prerequisite weeks — 5
 
 **Weekly software** · [SV-006 · Vote change handler](../software-variants/sv/SV-006.md)
 
@@ -262,7 +262,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 7 — Why does Ana’s vote still count for A after the total is fixed?
 
-[PLAN-007](../plans/PLAN-007/README.md) · draft · Prerequisite weeks — 6, 3
+[PLAN-007](../plans/plan/PLAN-007/README.md) · draft · Prerequisite weeks — 6, 3
 
 **Weekly software** · [SV-007 · Current choices and totals](../software-variants/sv/SV-007.md)
 
@@ -289,7 +289,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 8 — CI passes while a changed vote counts for the wrong choice
 
-[PLAN-008](../plans/PLAN-008/README.md) · draft · Prerequisite weeks — 2, 7
+[PLAN-008](../plans/plan/PLAN-008/README.md) · draft · Prerequisite weeks — 2, 7
 
 **Weekly software** · [SV-008 · Regression checks for changed votes](../software-variants/sv/SV-008.md)
 
@@ -314,7 +314,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 9 — Poll results time out on staging
 
-[PLAN-009](../plans/PLAN-009/README.md) · draft · Prerequisite weeks — 4, 6, 8
+[PLAN-009](../plans/plan/PLAN-009/README.md) · draft · Prerequisite weeks — 4, 6, 8
 
 **Weekly software** · [SV-009 · Results latency](../software-variants/sv/SV-009.md)
 
@@ -340,7 +340,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 10 — Investigate an unfamiliar fault and justify a repair
 
-[PLAN-010](../plans/PLAN-010/README.md) · draft · Prerequisite weeks — 6, 7, 8
+[PLAN-010](../plans/plan/PLAN-010/README.md) · draft · Prerequisite weeks — 6, 7, 8
 
 **Weekly software** · [SV-010 · Individual fault investigation](../software-variants/sv/SV-010.md)
 
@@ -363,7 +363,7 @@ Revisit one incident and compare two earlier choices under changed constraints. 
 
 ## Week 11 — A maintainer challenges the explanation for a defect
 
-[PLAN-011](../plans/PLAN-011/README.md) · draft · Prerequisite weeks — 10
+[PLAN-011](../plans/plan/PLAN-011/README.md) · draft · Prerequisite weeks — 10
 
 **Weekly software** · [SV-011 · Frozen submission replay](../software-variants/sv/SV-011.md)
 

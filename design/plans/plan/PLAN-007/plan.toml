@@ -8,26 +8,26 @@ level = "Analyze"
 check = "Trace Ana’s switch through HTTP and SQL. Explain why 2/0 fails despite a total of two, then verify 1/1 and an unchanged control poll."
 limit = "Adapt supplied filters and interpret a supplied join on seeded data. Join authoring and repair are optional. Defer schema design, migration authoring and a separate transaction lab."
 problem = "Ana and Ben voted A in poll 17. Ana switched to B. Why does the closed poll show three votes for A and none for B?"
-help = "Students may work in pairs, consult the wiki, ask a TA and use [progressive hints and the repair sequence](../../delivery/reference.md#help-at-the-point-of-failure)."
+help = "Students may work in pairs, consult the wiki, ask a TA and use [progressive hints and the repair sequence](../../../delivery/reference.md#help-at-the-point-of-failure)."
 materials = "Supply the schema, seeded records, queries, patches and tests. Introduce SQL and keys here."
 
 context = """
-First trace a working switch without hints using the [pilot procedure](../../curriculum/weeks.md#week-7-example-to-pilot). Use a separate faulty copy for the repairs."""
+First trace a working switch without hints using the [pilot procedure](../../../curriculum/weeks.md#week-7-example-to-pilot). Use a separate faulty copy for the repairs."""
 background = """
 Students have practiced persistence, request correlation, source navigation, debugging and deployment."""
 instructions = """
-Start with the working build on staging. Give students only the [opening prompt](../../curriculum/weeks.md#student-opening-prompt) and reference for another voter. Record unaided progress before sharing the walkthrough."""
+Start with the working build on staging. Give students only the [opening prompt](../../../curriculum/weeks.md#student-opening-prompt) and reference for another voter. Record unaided progress before sharing the walkthrough."""
 support_notes = """
 Count shared activities once and measure TA time separately.
 During the pilot, record delays and which steps required help.
-Students can request a [practical check](../../assessment/assessment.md#requesting-a-practical-check) at either marked step.
+Students can request a [practical check](../../../assessment/assessment.md#requesting-a-practical-check) at either marked step.
 Serve scheduled and overdue requests before early requests."""
 assessment_notes = """
 Use the criteria for feedback during practice.
-A TA samples a completed checkpoint during an [individual check](../../assessment/assessment.md#frequency).
+A TA samples a completed checkpoint during an [individual check](../../../assessment/assessment.md#frequency).
 Participation counts toward the lab pass requirement even with guidance.
 There is no requirement to observe every outcome for each student.
-Only the [API cases and report completeness](../../assessment/assessment.md#week-7-counting-checks) earn lab points."""
+Only the [API cases and report completeness](../../../assessment/assessment.md#week-7-counting-checks) earn lab points."""
 
 [lecture]
 minutes = 90
@@ -55,7 +55,7 @@ targets = ["CMP-012", "CMP-019"]
 rationale = "The same voter can appear in both polls. A supplied join guides identification but leaves independent filter selection untested."
 level = "Apply"
 requires = []
-action = "After the introduction to keys, [inspect the rows](../../curriculum/weeks.md#inspect-the-votes), adapt the poll filter and run the supplied join."
+action = "After the introduction to keys, [inspect the rows](../../../curriculum/weeks.md#inspect-the-votes), adapt the poll filter and run the supplied join."
 criterion = "Match Ana’s request to her change from A to B in poll 17. Show Ben still has A and exclude poll 18."
 limit = "Use IDs to establish identity. No join writing or repair is required."
 
@@ -66,7 +66,7 @@ targets = ["CMP-002", "CMP-015", "CMP-003"]
 rationale = "The row from poll 18 explains the extra vote. A source hint can supply the route to the code."
 level = "Analyze"
 requires = ["W7-01"]
-action = "Use request correlation to [trace the unexpected row](../../curriculum/weeks.md#trace-the-first-discrepancy) and test the filter patch."
+action = "Use request correlation to [trace the unexpected row](../../../curriculum/weeks.md#trace-the-first-discrepancy) and test the filter patch."
 criterion = "Locate the missing poll filter. Show the passing repository test and a fresh results event with just the two rows for poll 17."
 limit = "Confirm the cause of the remaining 2/0 tally in W7-03."
 
@@ -77,7 +77,7 @@ targets = ["CMP-019", "CMP-008", "CMP-003"]
 rationale = "The total masks the wrong distribution. A report alone cannot show whether the student inspected the calculation."
 level = "Analyze"
 requires = ["W7-02"]
-action = "With the first repair in place, [compare the supplied aggregates](../../curriculum/weeks.md#test-the-hypothesis-about-the-remaining-discrepancy) and inspect the same data in the local debugger."
+action = "With the first repair in place, [compare the supplied aggregates](../../../curriculum/weeks.md#test-the-hypothesis-about-the-remaining-discrepancy) and inspect the same data in the local debugger."
 criterion = "Show 1/1 in SQL and the line that credits Ana’s B to A, returning 2/0."
 limit = "Trace the supplied service path. No ORM internals are required."
 
@@ -88,7 +88,7 @@ targets = ["CMP-009", "CMP-012", "CMP-019"]
 rationale = "A fresh switch tests the deployed revision. The final API tally alone cannot show whether the student checked storage."
 level = "Apply"
 requires = ["W7-03"]
-action = "Test and deploy the service patch and [repeat the switch](../../curriculum/weeks.md#verify-the-second-repair) on a fresh fixture."
+action = "Test and deploy the service patch and [repeat the switch](../../../curriculum/weeks.md#verify-the-second-repair) on a fresh fixture."
 criterion = "Show Ana’s saved B and Ben’s A. After closing, verify 1/1 for poll 17 and 1/0 for poll 18."
 limit = "Use the supplied cases and reset procedure. No test authoring is required."
 
@@ -99,7 +99,7 @@ targets = ["CMP-006"]
 rationale = "Predicting how a missing filter could pass the first test exposes a gap in the claim. The second case is supplied, so success leaves independent choice of a discriminating case untested."
 level = "Evaluate"
 requires = ["W7-03"]
-action = "Use the per-poll rule and the supplied tests to [review the simulated claim](../../topics/quality.md#proposed-patch-review-exercise). Predict the gap before running the second case."
+action = "Use the per-poll rule and the supplied tests to [review the simulated claim](../../../topics/quality.md#proposed-patch-review-exercise). Predict the gap before running the second case."
 criterion = "Explain why one poll cannot establish isolation. Show that Ana voting A in poll 18 leaves poll 17 at 1/1."
 limit = "Judge the supplied claim against these inputs. No general proof or live agent is required."
 
@@ -182,7 +182,7 @@ investigation = 2
 minutes = 12
 outcomes = ["W7-04"]
 task = "Reset to open poll 17 with both voters on A. Repeat the switch, inspect the saved B, close and verify both polls. Save evidence before resetting."
-support = "Keep the teacher and student sessions separate. Students can [update a queued request](../../assessment/assessment.md#requesting-a-practical-check) without losing their place. After reset, ask for a repeat or choose another eligible checkpoint."
+support = "Keep the teacher and student sessions separate. Students can [update a queued request](../../../assessment/assessment.md#requesting-a-practical-check) without losing their place. After reset, ask for a repeat or choose another eligible checkpoint."
 
 [[activities]]
 id = "review"
@@ -201,7 +201,7 @@ tested_tools = ["TOOL-004"]
 checkpoint = "predict"
 kind = "Sampled demonstration"
 outcomes = ["W7-01", "W7-02"]
-evidence = "At the [first checkpoint](../../assessment/assessment.md#verify-the-first-repair), ask for the matching IDs, fresh event and explanation of the remaining discrepancy."
+evidence = "At the [first checkpoint](../../../assessment/assessment.md#verify-the-first-repair), ask for the matching IDs, fresh event and explanation of the remaining discrepancy."
 limit = "A hypothesis about the service still needs confirmation."
 
 [[checks]]
@@ -222,7 +222,7 @@ tested_tools = ["TOOL-005"]
 checkpoint = "repeat"
 kind = "Sampled demonstration"
 outcomes = ["W7-04"]
-evidence = "At the [second checkpoint](../../assessment/assessment.md#verify-the-second-repair), ask for the stored B and both final tallies."
+evidence = "At the [second checkpoint](../../../assessment/assessment.md#verify-the-second-repair), ask for the stored B and both final tallies."
 limit = "The total alone cannot reveal a vote credited to the wrong choice."
 
 [[checks]]
@@ -250,7 +250,7 @@ limit = "API cases cannot establish debugger use or manual verification of the s
 id = "report"
 kind = "Graded completeness"
 outcomes = ["W7-02", "W7-03"]
-evidence = "A complete [first repair report](../../assessment/assessment.md#week-7-report-after-the-first-repair) earns 10 points."
+evidence = "A complete [first repair report](../../../assessment/assessment.md#week-7-report-after-the-first-repair) earns 10 points."
 limit = "The checker verifies required entries without grading the reasoning."
 
 [[checks]]

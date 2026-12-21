@@ -157,7 +157,7 @@ Students show the action live and explain the result. Staff use the last two col
 
 ### Week 7 example to pilot
 
-Use the [paper walkthrough](../topics/database.md#week-7-paper-walkthrough) and [timed guide](../plans/PLAN-007/README.md#instructor-guide).
+Use the [paper walkthrough](../topics/database.md#week-7-paper-walkthrough) and [timed guide](../plans/plan/PLAN-007/README.md#instructor-guide).
 Teach the SQL lookup on a different voter first. Record the revision, time, hints and how many students complete the working trace unaided.
 Give each student only the opening prompt, access to the working build and the reference for a different voter.
 Record their prediction and how far they get individually before offering hints or pair work.

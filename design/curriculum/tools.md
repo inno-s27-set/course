@@ -2,7 +2,7 @@
 
 # Planned tool exposure
 
-Only [Week 7](../plans/PLAN-007/plan.toml) has been reviewed for this pilot.
+Only [Week 7](../plans/plan/PLAN-007/plan.toml) has been reviewed for this pilot.
 All other weeks have unknown coverage. A question mark means information is missing.
 A dash means the reviewed records show no exposure in that category.
 Practical checks are sampled. They do not establish that every student used the tool.
@@ -53,7 +53,7 @@ Lab tool selections are missing for OP-007, OP-008, OP-009, OP-010.
 
 ## Evidence
 
-Activity and check IDs refer to the [pilot records](../plans/PLAN-007/plan.toml).
+Activity and check IDs refer to the [pilot records](../plans/plan/PLAN-007/plan.toml).
 
 ### TOOL-003
 

@@ -18,6 +18,6 @@ Under **Exercises**, link each relevant [exercise](../exercises/README.md) and s
 An exercise may appear in several records. A problem can await its first exercise or plan.
 Keep instructions and repairs in exercises, and timing, support and assessment in plans.
 
-To find plans for a problem, search [plan sources](../plans/) for its `problem_id`.
+To find plans for a problem, search [plan sources](../plans/plan/) for its `problem_id`.
 To find problems for an exercise, search this directory for its exercise ID.
 See the [relationship reference](../helpers/relationships.md) for link ownership.

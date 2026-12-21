@@ -59,7 +59,7 @@ def render(plans):
         ident = plan["id"]
         sections.extend([
             f"## Week {plan['week']} — {plan['title']}", "",
-            f"[{ident}](../plans/{ident}/README.md) · {plan['status']} · Prerequisite weeks — {prior}", "",
+            f"[{ident}](../plans/plan/{ident}/README.md) · {plan['status']} · Prerequisite weeks — {prior}", "",
             *summary(plan, ""),
         ])
     intro = (CURRICULUM / "scope-intro.template.md").read_text().format(
@@ -87,18 +87,18 @@ def views(plans, root=PLANS):
         lecture = plan.get("lecture", {}).get("minutes", "—")
         lab = plan.get("lab", {}).get("minutes", "—")
         title = plan["title"].replace("|", r"\|")
-        index.append(f"| {number} | [{ident}]({ident}/README.md) | {title} | {plan['status']} "
-                     f"| {lecture} | {lab} | [{variant}](../software-variants/sv/{variant}.md) | [Edit]({ident}/plan.toml) |")
+        index.append(f"| {number} | [{ident}](plan/{ident}/README.md) | {title} | {plan['status']} "
+                     f"| {lecture} | {lab} | [{variant}](../software-variants/sv/{variant}.md) | [Edit](plan/{ident}/plan.toml) |")
         prior = ", ".join(f"[{plans[p]['id']}](../{plans[p]['id']}/README.md)"
                           for p in plan["requires"]) or "none"
         lines = [f"# {ident} · {plan['title']}", "", HEADER, "",
-                 f"[Week {number}](../README.md) · {plan['status']} · [Edit plan](plan.toml)", "",
-                 f"Prerequisites — {prior}", "", *summary(plan, "../../curriculum/")]
+                 f"[Week {number}](../../README.md) · {plan['status']} · [Edit plan](plan.toml)", "",
+                 f"Prerequisites — {prior}", "", *summary(plan, "../../../curriculum/")]
         if "outcomes" in plan:
             lines.append(render_pilot(plans, plan))
         elif assumptions := variant_assumptions(variant):
             lines.extend(["## Software prerequisites", "", item_links(assumptions), ""])
-        output[root / ident / "README.md"] = "\n".join(lines).rstrip() + "\n"
+        output[root / "plan" / ident / "README.md"] = "\n".join(lines).rstrip() + "\n"
     output[root / "README.md"] = "\n".join(index) + "\n"
     output[CURRICULUM / "topic-coverage.md"] = topic_coverage(plans, members)
     return output
@@ -116,7 +116,7 @@ def catalogue_title(ref, folder):
     return title
 
 
-def catalogue_link(ref, folder, prefix="../../"):
+def catalogue_link(ref, folder, prefix="../../../"):
     return f"[{catalogue_title(ref, folder)}]({prefix}{folder}/{ref}.md)"
 
 
@@ -225,7 +225,7 @@ def teaching_links(plan):
         return []
     return ["## Teaching links", "",
             "Demonstrations show what a prompt asks for. Actual performance and help received can vary.",
-            "See [topic coverage](../../curriculum/topic-coverage.md) for reviewed gaps."
+            "See [topic coverage](../../../curriculum/topic-coverage.md) for reviewed gaps."
             if plan.get("reviewed_items") else "Unlisted items have unknown coverage.", "",
             "| Source | Role | Item |", "| --- | --- | --- |", *rows, ""]
 
@@ -246,10 +246,10 @@ def topic_coverage(plans, members):
         if "reviewed_items" in plan:
             item_links(reviewed)
         evidence = {ref: {} for ref in reviewed}
-        path = f"../plans/{plan['id']}/README.md"
+        path = f"../plans/plan/{plan['id']}/README.md"
         week = f"[Week {number}]({path})"
         for row in teaching_rows(plan):
-            destination = f"{path}#{row.anchor}" if "outcomes" in plan else f"../plans/{plan['id']}/plan.toml"
+            destination = f"{path}#{row.anchor}" if "outcomes" in plan else f"../plans/plan/{plan['id']}/plan.toml"
             link = f"[{row.source}]({destination})"
             if row.guidance:
                 link += f" ({row.guidance})"
@@ -395,7 +395,7 @@ def variant_review(plans, pilot):
     if not rows:
         return []
     return ["## Software prerequisites", "",
-            "Review earlier teaching separately from [capability evidence](../../software-variants/README.md#review-a-software-change).",
+            "Review earlier teaching separately from [capability evidence](../../../software-variants/README.md#review-a-software-change).",
             "Practice does not establish mastery.", "",
             "| Activity | Assumptions and earlier preparation |",
             "| --- | --- |", *rows, ""]

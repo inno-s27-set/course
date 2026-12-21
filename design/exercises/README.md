@@ -30,7 +30,7 @@ Describe the question it helps answer there.
 
 ## Scheduling and review
 
-In a [weekly plan](../plans/PLAN-003/plan.toml), set `exercise = "EX-001"` on each relevant activity.
+In a [weekly plan](../plans/plan/PLAN-003/plan.toml), set `exercise = "EX-001"` on each relevant activity.
 Omit the field for standalone activities.
 Review the [weekly variant](../software-variants/README.md) against the capabilities of every exercise included in the lab. Keep outcomes, timing, support and teaching roles in the plan.
 An exercise can await scheduling. Its item lists never add teaching coverage.
@@ -44,8 +44,8 @@ In [EX-001](ex/EX-001.md), students need to [retrieve the same record](../capabi
 Check the [storage variant](../software-variants/sv/SV-003.md) for both that lookup and [controlled container replacement](../capabilities/cap/CAP-003.md).
 
 Suppose students can restart the database but cannot replace its container.
-In the [instructor guide](../plans/PLAN-003/README.md#instructor-guide), find the activities that address W3-02.
+In the [instructor guide](../plans/plan/PLAN-003/README.md#instructor-guide), find the activities that address W3-02.
 A restart can preserve the record even with a broken mount, so repeating it after the patch cannot verify the repair.
 
 To keep W3-02, provide an environment where students can replace the container.
-Otherwise revise the outcome and its [assessment](../plans/PLAN-003/README.md#assessment-coverage) to reflect what students can demonstrate.
+Otherwise revise the outcome and its [assessment](../plans/plan/PLAN-003/README.md#assessment-coverage) to reflect what students can demonstrate.

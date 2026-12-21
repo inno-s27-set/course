@@ -31,7 +31,7 @@ Ben accounts for the remaining A. Ana contributes only B. Omitting the poll filt
 What if the table retains every change? Use the documented latest accepted version per poll and voter before grouping.
 Without a reliable order, ask for a current-state view. Counting distinct voters within each historical choice would count Ana twice.
 
-See the [Week 7 walkthrough](../plans/PLAN-007/README.md#teaching-links) for the corresponding activities.
+See the [Week 7 walkthrough](../plans/plan/PLAN-007/README.md#teaching-links) for the corresponding activities.
 
 ## What does running a SQL script demonstrate?
 
@@ -90,16 +90,16 @@ Begin with the [opening prompt](../curriculum/weeks.md#student-opening-prompt) o
 The ordinary setup period covers starting the lab and connecting to staging.
 Record delays there as well as during the investigations.
 
-Follow the [instructor guide](../plans/PLAN-007/README.md#instructor-guide) for the ten timed steps and suggested support.
+Follow the [instructor guide](../plans/plan/PLAN-007/README.md#instructor-guide) for the ten timed steps and suggested support.
 The two investigations use the full 45 and 55 minutes available.
 Measure both deployments, the debugger switch and the checker wait separately.
 If the guided path overruns, first remove repeated setup or lookup steps and preserve both repair checks.
 
 ### Provisional outcomes after the walkthrough
 
-Use the [five provisional outcomes](../plans/PLAN-007/README.md#curriculum-inventory) to plan the pilot.
+Use the [five provisional outcomes](../plans/plan/PLAN-007/README.md#curriculum-inventory) to plan the pilot.
 The broader topic list above includes ideas outside the required pilot.
-Review [assessment coverage](../plans/PLAN-007/README.md#assessment-coverage) before drawing conclusions from a passing API case.
+Review [assessment coverage](../plans/plan/PLAN-007/README.md#assessment-coverage) before drawing conclusions from a passing API case.
 Record any guidance during the pilot and measure TA observation time separately.
 Revisit the criteria and timing after observing a first-year student.
 

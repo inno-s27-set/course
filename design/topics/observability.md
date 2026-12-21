@@ -20,7 +20,7 @@ This establishes the stored change at read time. Survival across replacement nee
 What if neither response carries an ID? Time, path and status leave the two events ambiguous.
 Repeat in isolation or obtain a shared identifier before attributing either event.
 
-[Week 4](../plans/PLAN-004/README.md#instructor-guide) practises only the isolated, read-only version in [EX-002](../exercises/ex/EX-002.md).
+[Week 4](../plans/plan/PLAN-004/README.md#instructor-guide) practises only the isolated, read-only version in [EX-002](../exercises/ex/EX-002.md).
 The guided probe and retest share W4-02 and its route demonstration with Networking.
 They establish application reachability. The vote investigation remains a proposal.
 

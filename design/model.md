@@ -60,7 +60,7 @@ The plan describes the [evidence](glossary.md#evidence) to look for.
 
 > **Example — Lecture Polls, week 7 pilot.**
 > Each voter contributes only their latest choice in a poll.
-> The [pilot’s `api-count` check](plans/PLAN-007/plan.toml) covers two outcomes.
+> The [pilot’s `api-count` check](plans/plan/PLAN-007/plan.toml) covers two outcomes.
 > Students diagnose why the tally credits Ana with A after she switches to B and verify the repair.
 > Running the check shows which counts the API actually returns.
 > The result leaves open whether the student used a debugger or inspected a stored choice.
@@ -206,7 +206,7 @@ To change the teaching order, move content within or between weekly plans. Keep 
 A summary plan can omit the lists of activities, outcomes and checks.
 
 > **Example — Lecture Polls.**
-> In the [week 7 plan](plans/PLAN-007/plan.toml), every detailed outcome has at least one activity and one check.
+> In the [week 7 plan](plans/plan/PLAN-007/plan.toml), every detailed outcome has at least one activity and one check.
 > Each activity and check names at least one outcome in that plan.
 
 ### Exercises and software

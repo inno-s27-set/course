@@ -5,7 +5,7 @@
 See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.
 
 Open the [register](../plans/README.md) and follow the source link for a plan.
-To add a draft, create `design/plans/PLAN-NNN/plan.toml` using the next three-digit week number, starting at `001` without gaps.
+To add a draft, create `design/plans/plan/PLAN-NNN/plan.toml` using the next three-digit week number, starting at `001` without gaps.
 To change the teaching order, move content within or between weekly plans and review prerequisites and time budgets.
 Keep directory names, plan keys and evidence IDs stable.
 
@@ -25,7 +25,7 @@ The optional `problem` text is a prompt for this plan. Either field can appear o
 The default status is `draft`.
 The directory ID doubles as the plan key until you set `key` in the plan.
 List earlier plan keys in `requires`.
-Use [the setup plan](../plans/PLAN-001/plan.toml) as a complete example.
+Use [the setup plan](../plans/plan/PLAN-001/plan.toml) as a complete example.
 Both `[lecture]` and `[lab]` accept a `focus`, a budget in `minutes` and a `tasks` list of pairs such as `[[15, "Predict the result"], [75, "Compare implementations"]]`.
 Timed tasks must fill the budget, including the shared 80 minutes for labs with `routine = true`.
 A draft without a summary `check` needs no competency target.
@@ -38,7 +38,7 @@ Run `python3 -B design/helpers/test_plans.py` and the [full design checks](../AG
 
 ### Detailed lab plans
 
-See the [counting plan](../plans/PLAN-007/plan.toml) for the instructor guide and assessment coverage.
+See the [counting plan](../plans/plan/PLAN-007/plan.toml) for the instructor guide and assessment coverage.
 Give each outcome, activity and check a unique ID.
 List prerequisite outcomes first and reference outcome IDs from the activities and checks.
 Enter minutes once per activity, even when several outcomes share it.
@@ -51,7 +51,7 @@ Use `python3 design/helpers/render_scope.py --check` to detect stale output.
 
 ### Granular teaching links
 
-See the [persistence plan](../plans/PLAN-003/plan.toml) and its [generated table](../plans/PLAN-003/README.md#teaching-links).
+See the [persistence plan](../plans/plan/PLAN-003/plan.toml) and its [generated table](../plans/plan/PLAN-003/README.md#teaching-links).
 Use CONCEPT, PRIN and OP IDs from the catalogues.
 Membership and reading links never supply teaching roles.
 
@@ -92,22 +92,22 @@ python3 -B design/helpers/test_workload.py
 
 ### Trace coverage across plans
 
-- In the [persistence plan](../plans/PLAN-003/plan.toml), the instructor introduces the writable layer and named volume.
+- In the [persistence plan](../plans/plan/PLAN-003/plan.toml), the instructor introduces the writable layer and named volume.
   Students practise [inspecting mounts](../operations/op/OP-015.md) and compare their prediction with what survives replacement.
   The summary check asks them to explain survival with a changed mount using [PRIN-002](../principles/prin/PRIN-002.md).
   The Containers reading gives no evidence of practice with build caching.
-- In the [staging plan](../plans/PLAN-004/plan.toml), students investigate a service reachable only from the VM.
+- In the [staging plan](../plans/plan/PLAN-004/plan.toml), students investigate a service reachable only from the VM.
   They inspect the [published port](../concepts/concept/CONCEPT-005.md), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
-- In the [vote count plan](../plans/PLAN-007/plan.toml), one tracing activity draws on Browser (OP-006), Observability (OP-004) and Backend (OP-007).
+- In the [vote count plan](../plans/plan/PLAN-007/plan.toml), one tracing activity draws on Browser (OP-006), Observability (OP-004) and Backend (OP-007).
   Students use a supplied log message to locate the missing filter.
   All three operations count as guided practice, but the tracing activity contributes its minutes only once.
   A passing API check cannot establish that the student found the code independently.
 
 ## Review planned tool exposure
 
-The [matrix and weekly summary](../curriculum/tools.md) cover the [count pilot](../plans/PLAN-007/plan.toml).
+The [matrix and weekly summary](../curriculum/tools.md) cover the [count pilot](../plans/plan/PLAN-007/plan.toml).
 The pilot’s week comes from its plan directory number.
 Keep tool IDs in the teaching records. Each category is independent.
 
@@ -157,7 +157,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
-- Edit detailed actions, prerequisites, checkpoints and evidence limits in [plan.toml](../plans/PLAN-007/plan.toml).
+- Edit detailed actions, prerequisites, checkpoints and evidence limits in [plan.toml](../plans/plan/PLAN-007/plan.toml).
   Classify each check in the competency file by agreement and evidence type.
   The pilot inherits the counting plan’s prerequisites at entry.
   Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.

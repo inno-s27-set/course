@@ -17,6 +17,7 @@ class PlanTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name) / "plans"
         copytree(PLANS, self.root)
+        self.records = self.root / "plan"
         self.next_week = len(load_plans(self.root)) + 1
         self.draft_id = f"PLAN-{self.next_week:03}"
 
@@ -33,7 +34,7 @@ class PlanTests(unittest.TestCase):
         catalogue = patch("render_scope.HELPERS", design / "helpers")
         catalogue.start()
         self.addCleanup(catalogue.stop)
-        folder = self.root / self.draft_id
+        folder = self.records / self.draft_id
         folder.mkdir()
         (folder / "plan.toml").write_text('title = "Voting"\nproblem = "Which vote counts?"\n')
         return load_plans(self.root)
@@ -41,12 +42,12 @@ class PlanTests(unittest.TestCase):
     def test_problem_links_are_independent_of_prompts_and_plan_keys(self):
         plans = self.draft()
         plan = plans[self.draft_id]
-        page = self.root / self.draft_id / "README.md"
+        page = self.records / self.draft_id / "README.md"
         self.assertNotIn("PROB-", views(plans, self.root)[page])
         plan["problem_id"] = plans["persistence"]["problem_id"]
         pages = views(plans, self.root)
         self.assertIn("Which vote counts?", pages[page])
-        self.assertIn("(../../problems/prob/PROB-001.md)", pages[page])
+        self.assertIn("(../../../problems/prob/PROB-001.md)", pages[page])
         self.assertIn("(../problems/prob/PROB-001.md)", pages[CURRICULUM / "scope.md"])
         for invalid in ("PROB-999", "EX-001", ["PROB-001"]):
             plan["problem_id"] = invalid
@@ -56,9 +57,9 @@ class PlanTests(unittest.TestCase):
     def test_optional_exercise_links(self):
         plans = load_plans(self.root)
         steps = plans["persistence"]["activities"]
-        page = self.root / "PLAN-003/README.md"
+        page = self.records / "PLAN-003/README.md"
         linked = views(plans, self.root)
-        link = "(../../exercises/ex/EX-001.md)"
+        link = "(../../../exercises/ex/EX-001.md)"
         rows = [line for line in linked[page].splitlines() if link in line]
         self.assertEqual(len(rows), 3)
         self.assertIn("Lab exercises", rows.pop(0))
@@ -99,7 +100,7 @@ class PlanTests(unittest.TestCase):
         expected = {f"SV-{plan['week']:03}" for plan in plans.values()}
         self.assertEqual(expected, {p.stem for p in (PLANS.parent / "software-variants/sv").glob("*.md")})
         for plan in plans.values():
-            page = pages[self.root / plan["id"] / "README.md"]
+            page = pages[self.records / plan["id"] / "README.md"]
             self.assertIn(f"**Weekly software** · [SV-{plan['week']:03} ·", page)
         pilot = plans["persistence"]
         for entry in (pilot, pilot["activities"][0]):
@@ -117,12 +118,12 @@ class PlanTests(unittest.TestCase):
 
     def test_variant_preparation_precedes_use(self):
         plans = load_plans(self.root)
-        staging = self.root / "PLAN-004/README.md"
+        staging = self.records / "PLAN-004/README.md"
         self.assertIn("Guided practice in PLAN-003 repair", views(plans, self.root)[staging])
         pilot = plans["persistence"]
         pilot["lecture"]["introduce"].append("OP-015")
         with patch("render_scope.variant_assumptions", return_value=["OP-015", "OP-007"]):
-            page = views(plans, self.root)[self.root / "PLAN-003/README.md"]
+            page = views(plans, self.root)[self.records / "PLAN-003/README.md"]
         self.assertIn("No earlier teaching mapped", page)
         self.assertIn("Exposure only in PLAN-003 lecture", page)
         self.assertIn("Guided practice in PLAN-003 recover", page)
@@ -131,7 +132,7 @@ class PlanTests(unittest.TestCase):
     def test_teaching_links(self):
         plans = load_plans(self.root)
         pages = views(plans, self.root)
-        page = pages[self.root / "PLAN-003/README.md"]
+        page = pages[self.records / "PLAN-003/README.md"]
         self.assertIn("CONCEPT-003", topic_memberships()["containers"])
         self.assertNotIn("CONCEPT-003", page)
         for source, role, ref in [
@@ -155,7 +156,7 @@ class PlanTests(unittest.TestCase):
         plans = load_plans(self.root)
         plans["setup"]["notes"] = "../topics/containers"
         pages = views(plans, self.root)
-        self.assertIn("| debug | Guided practice |", pages[self.root / "PLAN-007/README.md"])
+        self.assertIn("| debug | Guided practice |", pages[self.records / "PLAN-007/README.md"])
         # Isolate the legacy format even as the live plan gains explicit roles.
         for step in plans["count"]["activities"]:
             if "teaching" in step:
@@ -164,15 +165,15 @@ class PlanTests(unittest.TestCase):
             entry.pop("items", None)
         pages = views(plans, self.root)
         for ident in ("PLAN-001", "PLAN-007"):
-            self.assertNotIn("## Teaching links", pages[self.root / ident / "README.md"])
-        self.assertIn("OP-006", pages[self.root / "PLAN-007/README.md"])
+            self.assertNotIn("## Teaching links", pages[self.records / ident / "README.md"])
+        self.assertIn("OP-006", pages[self.records / "PLAN-007/README.md"])
 
     def test_partial_mapping_and_unspecified_help(self):
         plans = load_plans(self.root)
         plan = plans["persistence"]
         del plan["checks"][0]["guidance"]
         del plan["checks"][1]["items"]
-        page = views(plans, self.root)[self.root / "PLAN-003/README.md"]
+        page = views(plans, self.root)[self.records / "PLAN-003/README.md"]
         self.assertIn("| recovery-demo | Demonstration (unknown) |", page)
         self.assertNotIn("| mount-demo | Demonstration", page)
 
@@ -216,8 +217,8 @@ class PlanTests(unittest.TestCase):
             "build-demo": ("verify-build", ["W4-01"], "guided"),
             "route-demo": ("retest", ["W4-02"], "guided"),
         })
-        page = views(plans, self.root)[self.root / "PLAN-004/README.md"]
-        self.assertEqual(page.count("(../../exercises/ex/EX-002.md)"), 3)
+        page = views(plans, self.root)[self.records / "PLAN-004/README.md"]
+        self.assertEqual(page.count("(../../../exercises/ex/EX-002.md)"), 3)
 
     def test_networking_across_weeks(self):
         page = views(load_plans(self.root), self.root)[CURRICULUM / "topic-coverage.md"]
@@ -234,16 +235,16 @@ class PlanTests(unittest.TestCase):
             binding = next(line for line in section.splitlines()
                            if line.startswith("| [CONCEPT-005") and "PLAN-004/" in line)
             self.assertIn("[route-demo]", binding)
-        self.assertEqual(page.count("[Week 4](../plans/PLAN-004/README.md) · 100 min"), 1)
+        self.assertEqual(page.count("[Week 4](../plans/plan/PLAN-004/README.md) · 100 min"), 1)
 
     def test_shared_topics_and_repeated_teaching(self):
         self.draft()
-        folder = self.root / self.draft_id
+        folder = self.records / self.draft_id
         with (folder / "plan.toml").open("a") as source:
             source.write('\n[lecture]\nintroduce = ["OP-015"]\n')
         members = {"containers": ["OP-015", "CONCEPT-001"], "other": ["OP-015", "OP-012"]}
         page = topic_coverage(load_plans(self.root), members)
-        self.assertEqual(page.count("[Week 3](../plans/PLAN-003/README.md) · 100 min"), 1)
+        self.assertEqual(page.count("[Week 3](../plans/plan/PLAN-003/README.md) · 100 min"), 1)
         self.assertEqual(page.count("[recover]"), 3)
         rows = [
             line for line in page.splitlines() if line.startswith("| [OP-015")
@@ -252,8 +253,8 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(len(rows), 4)
         self.assertEqual(rows[:2], rows[2:])
         lab, lecture = rows[:2]
-        self.assertIn(f"[Week {self.next_week}](../plans/{self.draft_id}/README.md) | [Lecture]", lecture)
-        self.assertIn("[Week 3](../plans/PLAN-003/README.md)", lab)
+        self.assertIn(f"[Week {self.next_week}](../plans/plan/{self.draft_id}/README.md) | [Lecture]", lecture)
+        self.assertIn("[Week 3](../plans/plan/PLAN-003/README.md)", lab)
 
     def test_missing_check_classification(self):
         plans = load_plans(self.root)
@@ -298,7 +299,7 @@ class PlanTests(unittest.TestCase):
     def test_partial_draft(self):
         plans = self.draft()
         pages = views(plans, self.root)
-        self.assertIn("Which vote counts?", pages[self.root / self.draft_id / "README.md"])
+        self.assertIn("Which vote counts?", pages[self.records / self.draft_id / "README.md"])
         self.assertIn("Voting | draft | — | —", pages[self.root / "README.md"])
         self.assertIn("Which vote counts?", pages[CURRICULUM / "scope.md"])
         db = model(plans, plans["count"], load_competencies())
@@ -309,9 +310,9 @@ class PlanTests(unittest.TestCase):
         plans = self.draft()
         number = 7
         pages = views(plans, self.root)
-        self.assertIn(f"| {number} | [PLAN-007](PLAN-007/README.md)", pages[self.root / "README.md"])
-        self.assertIn(f"[Week {number}](../README.md)", pages[self.root / "PLAN-007/README.md"])
-        self.assertIn("[PLAN-007](../PLAN-007/README.md)", pages[self.root / "PLAN-008/README.md"])
+        self.assertIn(f"| {number} | [PLAN-007](plan/PLAN-007/README.md)", pages[self.root / "README.md"])
+        self.assertIn(f"[Week {number}](../../README.md)", pages[self.records / "PLAN-007/README.md"])
+        self.assertIn("[PLAN-007](../PLAN-007/README.md)", pages[self.records / "PLAN-008/README.md"])
         self.assertIn(f"## Week {number} — " + plans["count"]["title"], pages[CURRICULUM / "scope.md"])
         data = load_competencies()
         db = model(plans, plans["count"], data)
@@ -323,19 +324,19 @@ class PlanTests(unittest.TestCase):
         self.assertIn(f"[W{number}](#tool-005)", tools)
 
     def test_invalid_week_directories(self):
-        folder = self.root / "PLAN-003"
+        folder = self.records / "PLAN-003"
         for name, reason in [("PLAN-03", "Invalid plan ID"), ("PLAN-099", "Expected PLAN-003")]:
             with self.subTest(name=name):
-                folder.rename(self.root / name)
+                folder.rename(self.records / name)
                 with self.assertRaisesRegex(ValueError, reason):
                     load_plans(self.root)
-                (self.root / name).rename(folder)
+                (self.records / name).rename(folder)
         (folder / "plan.toml").unlink()
         with self.assertRaisesRegex(ValueError, "Missing PLAN-003/plan.toml"):
             load_plans(self.root)
 
     def test_forward_prerequisite(self):
-        path = self.root / "PLAN-001/plan.toml"
+        path = self.records / "PLAN-001/plan.toml"
         path.write_text(path.read_text().replace("requires = []", 'requires = ["count"]'))
         with self.assertRaisesRegex(ValueError, "earlier plans"):
             load_plans(self.root)
@@ -345,7 +346,7 @@ class PlanTests(unittest.TestCase):
         for kind in ("lecture", "lab"):
             plans = load_plans(self.root)
             session = plans[self.draft_id][kind] = {"minutes": 20, "tasks": [[20, "Predict"]]}
-            page = views(plans, self.root)[self.root / self.draft_id / "README.md"]
+            page = views(plans, self.root)[self.records / self.draft_id / "README.md"]
             self.assertIn("20 min — Predict", page)
             session["minutes"] = 15
             with self.assertRaisesRegex(ValueError, kind + " minutes"):

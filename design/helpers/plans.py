@@ -12,7 +12,7 @@ LEVELS = {"Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"}
 
 
 def load_plans(root=PLANS):
-    folders = sorted(path for path in root.iterdir() if path.is_dir()
+    folders = sorted(path for path in (root / "plan").iterdir() if path.is_dir()
                      and (path.name.startswith("PLAN-") or (path / "plan.toml").is_file()))
     if not folders:
         raise ValueError("Expected at least one weekly plan")

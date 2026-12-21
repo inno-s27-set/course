@@ -20,7 +20,7 @@ What if Kim’s session expired? A missing-session response leaves the ownership
 Restore Kim’s session and recheck the starting state before repeating. If the poll closed despite the missing session, record that failure before resetting the fixture.
 A hidden close button alone tells us nothing about enforcement by the server.
 
-[Week 5](../plans/PLAN-005/README.md) distinguishes a missing session from denial of permission to close a poll.
+[Week 5](../plans/plan/PLAN-005/README.md) distinguishes a missing session from denial of permission to close a poll.
 
 Integrate two cases into deployment, architecture and observability.
 The university offers an optional security specialization later in the degree.

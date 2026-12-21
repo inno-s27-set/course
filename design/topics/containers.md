@@ -22,7 +22,7 @@ Compare native deployment, virtual machines and containers using environment con
 Compare Compose on one host with Kubernetes using multi-host scheduling and operational complexity.
 Leave kernel namespaces, cgroups, storage drivers, detailed image optimization and orchestration internals outside SET.
 
-See the [persistence plan](../plans/PLAN-003/README.md#instructor-guide) for targeted recovery and the storage lab.
+See the [persistence plan](../plans/plan/PLAN-003/README.md#instructor-guide) for targeted recovery and the storage lab.
 
 ## Worked example
 

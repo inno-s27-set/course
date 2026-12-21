@@ -29,7 +29,7 @@ Continue the interview one material decision at a time.
 Explain tradeoffs, recommend an option, wait for the instructor’s choice and record it in the relevant design files.
 The goal is a first-year spring course another instructor can teach with minimal consultation.
 
-See the [week 7 pilot inventory](plans/PLAN-007/README.md) before considering expansion.
+See the [week 7 pilot inventory](plans/plan/PLAN-007/README.md) before considering expansion.
 
 ### Week 7 pilot
 
@@ -42,7 +42,7 @@ Pilot the proposed 45 and 55 minutes, including the report and simulated claim r
   Preserve server receipts and allow at least 24 hours after recovery.
 - Questions 161–173 set [checkpoint eligibility and the request queue](assessment/assessment.md#eligible-practical-checkpoints), TA discretion and an offline fallback.
   The [TA workload study](studies/ta-workload/README.md) uses hypothetical requests for one TA and 25 students.
-- Questions 154–160 produced the [week 7 inventory](plans/PLAN-007/README.md) and revised the lab pass requirements.
+- Questions 154–160 produced the [week 7 inventory](plans/plan/PLAN-007/README.md) and revised the lab pass requirements.
   Students need 24/30 and both [individual practical checks](assessment/assessment.md#formative-practical-checks).
   Guided demonstrations count and performance is ungraded.
   Export both completion statuses to Moodle weekly alongside available marks.
@@ -78,7 +78,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 - Edit [teaching plans](plans/README.md) for weekly records and [scope-intro.template.md](curriculum/scope-intro.template.md) for the review introduction.
   Update the relevant handwritten notes alongside them.
   Regenerate [scope.md](curriculum/scope.md) from the repository root with `python3 design/helpers/render_scope.py` using Python 3.11 or later.
-  The same command generates [counting guide](plans/PLAN-007/README.md) from [plan.toml](plans/PLAN-007/plan.toml) and the weekly schedule.
+  The same command generates [counting guide](plans/plan/PLAN-007/README.md) from [plan.toml](plans/plan/PLAN-007/plan.toml) and the weekly schedule.
   Keep both generated files with their inputs.
 - Run `python3 design/helpers/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
   Use `.vscode/eslint/node_modules/.bin/eslint` on changed Markdown files when available.
@@ -157,7 +157,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 
 ## Follow-up after the week 7 paper pilot
 
-1. Review the [inventory](plans/PLAN-007/README.md#curriculum-inventory), [instructor guide](plans/PLAN-007/README.md#instructor-guide) and [assessment coverage](plans/PLAN-007/README.md#assessment-coverage) before expanding to other weeks.
+1. Review the [inventory](plans/plan/PLAN-007/README.md#curriculum-inventory), [instructor guide](plans/plan/PLAN-007/README.md#instructor-guide) and [assessment coverage](plans/plan/PLAN-007/README.md#assessment-coverage) before expanding to other weeks.
    The generator already checks IDs, references, prerequisites, coverage, eligible checkpoints, shared activity minutes and output freshness.
 2. When Lecture Polls is ready, pilot both investigations with a first-year student.
    Measure TA time separately and compare actual queues with the [simulated scenarios](studies/ta-workload/README.md).
@@ -429,7 +429,7 @@ Question 159 includes both practical check statuses in the weekly Moodle export 
 
 ### Structured inventory · Question 160
 
-Question 160 pilots a [curriculum inventory](plans/PLAN-007/README.md#curriculum-inventory), [instructor guide](plans/PLAN-007/README.md#instructor-guide) and [assessment coverage](plans/PLAN-007/README.md#assessment-coverage) for week 7 only.
+Question 160 pilots a [curriculum inventory](plans/plan/PLAN-007/README.md#curriculum-inventory), [instructor guide](plans/plan/PLAN-007/README.md#instructor-guide) and [assessment coverage](plans/plan/PLAN-007/README.md#assessment-coverage) for week 7 only.
 Review the structure before expanding to other weeks.
 Timings remain unverified.
 
