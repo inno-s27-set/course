@@ -13,6 +13,20 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 - Follow the guides for [problems](problems/README.md), [exercises](exercises/README.md), [capabilities](capabilities/README.md) and [software](software/README.md).
 - Keep shared renderers, templates and tests in `helpers/`. See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
 
+## Mark examples
+
+Write definitions, general rules and course decisions so they stand on their own.
+When introducing a scenario, put the whole example in a separate Markdown blockquote beginning with `**Example.**`.
+Return to ordinary prose when the general explanation resumes.
+
+If the meaning depends on an application or pilot, name it in the label and explain unfamiliar terms on first use.
+
+> **Example — Debugging Gym.** A submission records one student’s attempt at an exercise.
+> If Ana tries twice and Ben tries once, the dashboard should count two students across three submissions.
+
+Use a “Worked example” heading for longer walkthroughs.
+An existing example heading is enough for the material it covers.
+
 ## Edit the sources
 
 Edit authored Markdown directly. The reviews below are generated. Regenerate and commit every changed output alongside its inputs.
