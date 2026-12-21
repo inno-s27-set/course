@@ -12,25 +12,27 @@ LEVELS = {"Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"}
 
 
 def load_plans(root=PLANS):
-    order = tomllib.loads((root / "schedule.toml").read_text())["order"]
-    if not isinstance(order, list) or not order:
-        raise ValueError("Expected a nonempty schedule")
+    folders = sorted(path for path in root.iterdir() if path.is_dir()
+                     and (path.name.startswith("PLAN-") or (path / "plan.toml").is_file()))
+    if not folders:
+        raise ValueError("Expected at least one weekly plan")
+    for folder in folders:
+        if not re.fullmatch(r"PLAN-[0-9]{3}", folder.name):
+            raise ValueError(f"Invalid plan ID {folder.name}")
     plans = {}
-    seen = set()
-    for ident in order:
-        if not re.fullmatch(r"PLAN-[0-9]{3}", ident):
-            raise ValueError(f"Invalid plan ID {ident}")
-        if ident in seen:
-            raise ValueError(f"Duplicate schedule ID {ident}")
-        seen.add(ident)
-        path = root / ident / "plan.toml"
+    for week, folder in enumerate(folders, 1):
+        ident = folder.name
+        if ident != f"PLAN-{week:03}":
+            raise ValueError(f"Expected PLAN-{week:03} for week {week}, found {ident}")
+        path = folder / "plan.toml"
         if not path.is_file():
-            raise ValueError(f"Unknown schedule ID {ident}")
+            raise ValueError(f"Missing {ident}/plan.toml")
         plan = tomllib.loads(path.read_text())
         key = plan.setdefault("key", ident)
         if key in plans:
             raise ValueError(f"Duplicate plan key {key}")
         plan["id"] = ident
+        plan["week"] = week
         plan.setdefault("status", "draft")
         plan.setdefault("requires", [])
         plans[key] = plan

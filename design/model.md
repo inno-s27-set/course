@@ -107,7 +107,7 @@ Record actual hints when judging a demonstration.
 Leave unspecified guidance unknown.
 Bloom level, grades and the presence of a check cannot establish independence.
 
-Group explicit item links by topic and scheduled position.
+Group explicit item links by topic and week.
 Keep the item, role and source visible.
 Neither membership nor `notes` contributes coverage on its own.
 Missing links in a partially mapped plan leave coverage unknown.
@@ -120,7 +120,7 @@ See [how to trace coverage across plans](helpers/README.md#trace-coverage-across
 ## How the parts fit together
 
 A topic groups material.
-To find when students use it, start with the activity or outcome in a problem plan and look up the plan's position in the [schedule](plans/schedule.toml).
+To find when students use it, start with the activity or outcome in a problem plan and read the week number from its [plan ID](plans/README.md).
 A link to a guide tells readers where to look.
 It says nothing about which parts students encounter.
 
@@ -141,7 +141,6 @@ erDiagram
     OPERATION }o--o{ COMPETENCY : supports
     PROBLEM }o--o{ EXERCISE : motivates
     PROBLEM |o--o{ PLAN : anchors
-    POSITION |o--|| PLAN : schedules
     PLAN }o--o| READING : recommends
     PLAN ||--o{ ACTIVITY : contains
     PLAN ||--o{ OUTCOME : defines
@@ -194,12 +193,9 @@ Catalogue backlinks, index entries and incidental mentions help readers navigate
 
 A plan can name one central problem through `problem_id`.
 Plans without a catalogue link can still describe their situation in the title or pose a question in `problem`.
-The directory ID (`PLAN-NNN`) identifies the plan in the schedule.
+The directory ID (`PLAN-NNN`) gives the teaching week as a three-digit number.
 Prerequisites and competency targets use the plan’s `key`, which defaults to the directory ID.
-Both stay fixed when the plan moves.
-
-A plan may be unscheduled.
-Each occupied position selects one plan, at most once in the schedule.
+To change the teaching order, move content within or between weekly plans. Keep the directory IDs fixed.
 A summary plan can omit the lists of activities, outcomes and checks.
 
 > **Example — Lecture Polls.**

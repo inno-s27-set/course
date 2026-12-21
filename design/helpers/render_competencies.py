@@ -76,7 +76,8 @@ def populate(db, plans, pilot, data, targets):
         links.extend((key, relation, ref) for ref in refs)
 
     profiles = data["profiles"]
-    for number, (key, plan) in enumerate(plans.items(), 1):
+    for key, plan in plans.items():
+        number = plan["week"]
         if key not in targets:
             add(key, "Draft", plan["title"], plan["problem"])
             continue
@@ -138,7 +139,7 @@ def populate(db, plans, pilot, data, targets):
     for c in data["final"]:
         if c["target"] not in ("workshop", "defense"):
             raise ValueError("Final criteria must reference the investigation or defense")
-        number = list(plans).index(c["target"]) + 1
+        number = plans[c["target"]]["week"]
         add(c["id"], "Check", c["title"], c["criterion"],
             status="Proposed", evidence="Rubric")
         connect(c["target"], "check", [c["id"]])

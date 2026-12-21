@@ -5,8 +5,8 @@
 See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.
 
 Open the [register](../plans/README.md) and follow the source link for a plan.
-To add a draft, create `design/plans/PLAN-NNN/plan.toml` with an unused three-digit ID and add that ID to the [schedule](../plans/schedule.toml).
-Move the ID in the schedule to change the teaching order.
+To add a draft, create `design/plans/PLAN-NNN/plan.toml` using the next three-digit week number, starting at `001` without gaps.
+To change the teaching order, move content within or between weekly plans and review prerequisites and time budgets.
 Keep directory names, plan keys and evidence IDs stable.
 
 ```toml
@@ -75,7 +75,7 @@ A dash means no outcome or prerequisite link was found in the reviewed plan.
 Revisit the list when editing the plan.
 Neither topic readings nor legacy operation lists establish teaching roles.
 
-Regenerate after changing topic members, catalogue titles, teaching links or the schedule.
+Regenerate after changing topic members, catalogue titles, teaching links or weekly plans.
 Run from the repository root and commit the review with its inputs.
 
 ```sh
@@ -102,7 +102,7 @@ python3 -B design/helpers/test_plans.py
 ## Review planned tool exposure
 
 The [matrix and weekly summary](../curriculum/tools.md) cover the [count pilot](../plans/PLAN-007/plan.toml).
-The directory ID determines its position in the [schedule](../plans/schedule.toml).
+The pilot’s week comes from its plan directory number.
 Keep tool IDs in the teaching records. Each category is independent.
 
 - In `[lecture]`, use `mentioned_tools` and `demonstrated_tools` arrays of TOOL IDs.
@@ -157,7 +157,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   These links do not impose prerequisites.
 - Put prerequisites before dependents in both schedules.
   A cycle always contains a self-reference or forward edge, so the ordering check rejects cycles as well as unknown prerequisites.
-  Fix the reported ID or reorder the schedule and rerun.
+  Correct the reference or teach the prerequisite earlier, then rerun the checks.
   The existing pilot validator also checks timing, coverage and checkpoint references.
   SQLite enforces unique links and valid endpoints.
 - Read activity totals from the activity records, never by summing outcome rows.

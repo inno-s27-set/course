@@ -57,15 +57,12 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(history(current, [None, self.collect()]), (None, {"TOOL-005"}))
 
     def test_schedule_and_links(self):
-        result = render(["setup", "count"], self.pilot, self.profiles)
+        result = render(self.pilot, self.profiles)
         for ref in self.tools:
             self.assertEqual(result.count(f"../tools/tool/{ref}.md"), 1)
-        self.assertIn("[W2](#tool-005)", result)
+        self.assertIn("[W7](#tool-005)", result)
         self.assertIn("### TOOL-005", result)
         self.assertIn("| ? | ? | — | OpenObserve, pgAdmin |", result)
-        self.assertNotIn("[W7]", result)
-        with self.assertRaises(ValueError):
-            render(["setup"], self.pilot, self.profiles)
 
     def test_drift(self):
         with TemporaryDirectory() as directory:

@@ -1,5 +1,4 @@
 """Exercise the register from editable TOML through the generated reviews."""
-import json
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
@@ -17,22 +16,19 @@ class PlanTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name) / "plans"
         copytree(PLANS, self.root)
-        self.order = [plan["id"] for plan in load_plans(self.root).values()]
-
-    def schedule(self, order):
-        (self.root / "schedule.toml").write_text("order = " + json.dumps(order))
-        return load_plans(self.root)
+        self.next_week = len(load_plans(self.root)) + 1
+        self.draft_id = f"PLAN-{self.next_week:03}"
 
     def draft(self):
-        folder = self.root / "PLAN-099"
+        folder = self.root / self.draft_id
         folder.mkdir()
         (folder / "plan.toml").write_text('title = "Voting"\nproblem = "Which vote counts?"\n')
-        return self.schedule([*self.order, folder.name])
+        return load_plans(self.root)
 
     def test_problem_links_are_independent_of_prompts_and_plan_keys(self):
         plans = self.draft()
-        plan = plans["PLAN-099"]
-        page = self.root / "PLAN-099/README.md"
+        plan = plans[self.draft_id]
+        page = self.root / self.draft_id / "README.md"
         self.assertNotIn("PROB-", views(plans, self.root)[page])
         plan["problem_id"] = plans["persistence"]["problem_id"]
         pages = views(plans, self.root)
@@ -174,29 +170,24 @@ class PlanTests(unittest.TestCase):
             self.assertIn("[route-demo]", binding)
         self.assertEqual(page.count("[Week 4](../plans/PLAN-004/README.md) · 100 min"), 1)
 
-    def test_shared_topics_and_repeated_teaching_after_move(self):
+    def test_shared_topics_and_repeated_teaching(self):
         self.draft()
-        folder = self.root / "PLAN-099"
+        folder = self.root / self.draft_id
         with (folder / "plan.toml").open("a") as source:
             source.write('\n[lecture]\nintroduce = ["OP-015"]\n')
         members = {"containers": ["OP-015", "CONCEPT-001"], "other": ["OP-015", "OP-012"]}
-        for position in (0, 3):
-            order = self.order.copy()
-            order.insert(position, "PLAN-099")
-            plans = self.schedule(order)
-            page = topic_coverage(plans, members)
-            persistence = order.index("PLAN-003") + 1
-            self.assertEqual(page.count(f"[Week {persistence}](../plans/PLAN-003/README.md) · 100 min"), 1)
-            self.assertEqual(page.count("[recover]"), 3)
-            rows = [
-                line for line in page.splitlines() if line.startswith("| [OP-015")
-                and ("PLAN-003/" in line or "PLAN-099/" in line)
-            ]
-            self.assertEqual(len(rows), 4)
-            self.assertEqual(rows[:2], rows[2:])
-            lecture, lab = rows[:2] if position == 0 else rows[1::-1]
-            self.assertIn(f"[Week {position + 1}](../plans/PLAN-099/README.md) | [Lecture]", lecture)
-            self.assertIn(f"[Week {persistence}](../plans/PLAN-003/README.md)", lab)
+        page = topic_coverage(load_plans(self.root), members)
+        self.assertEqual(page.count("[Week 3](../plans/PLAN-003/README.md) · 100 min"), 1)
+        self.assertEqual(page.count("[recover]"), 3)
+        rows = [
+            line for line in page.splitlines() if line.startswith("| [OP-015")
+            and ("PLAN-003/" in line or f"{self.draft_id}/" in line)
+        ]
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[:2], rows[2:])
+        lab, lecture = rows[:2]
+        self.assertIn(f"[Week {self.next_week}](../plans/{self.draft_id}/README.md) | [Lecture]", lecture)
+        self.assertIn("[Week 3](../plans/PLAN-003/README.md)", lab)
 
     def test_missing_check_classification(self):
         plans = load_plans(self.root)
@@ -241,19 +232,16 @@ class PlanTests(unittest.TestCase):
     def test_partial_draft(self):
         plans = self.draft()
         pages = views(plans, self.root)
-        self.assertIn("Which vote counts?", pages[self.root / "PLAN-099/README.md"])
+        self.assertIn("Which vote counts?", pages[self.root / self.draft_id / "README.md"])
         self.assertIn("Voting | draft | — | —", pages[self.root / "README.md"])
         self.assertIn("Which vote counts?", pages[CURRICULUM / "scope.md"])
         db = model(plans, plans["count"], load_competencies())
         self.addCleanup(db.close)
         self.assertIn("Which vote counts?", html(db, plans["count"]))
 
-    def test_reorder(self):
-        self.draft()
-        order = self.order.copy()
-        order.insert(order.index("PLAN-007"), "PLAN-099")
-        plans = self.schedule(order)
-        number = order.index("PLAN-007") + 1
+    def test_week_numbers_across_reviews(self):
+        plans = self.draft()
+        number = 7
         pages = views(plans, self.root)
         self.assertIn(f"| {number} | [PLAN-007](PLAN-007/README.md)", pages[self.root / "README.md"])
         self.assertIn(f"[Week {number}](../README.md)", pages[self.root / "PLAN-007/README.md"])
@@ -265,23 +253,33 @@ class PlanTests(unittest.TestCase):
         page = html(db, plans["count"])
         self.assertIn(f"field('pilot').onclick=()=>select('{number}')", page)
         self.assertIn(f'id="W7-03" data-week="{number}"', page)
-        tools = render_tools(plans, plans["count"], data["pilot"])
+        tools = render_tools(plans["count"], data["pilot"])
         self.assertIn(f"[W{number}](#tool-005)", tools)
 
-    def test_invalid_schedule(self):
-        for order, reason in [([*self.order, self.order[0]], "Duplicate"),
-                              ([*self.order, "PLAN-98"], "Invalid plan ID"),
-                              ([*self.order, "PLAN-098"], "Unknown"),
-                              (self.order[::-1], "earlier plans")]:
-            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
-                self.schedule(order)
+    def test_invalid_week_directories(self):
+        folder = self.root / "PLAN-003"
+        for name, reason in [("PLAN-03", "Invalid plan ID"), ("PLAN-099", "Expected PLAN-003")]:
+            with self.subTest(name=name):
+                folder.rename(self.root / name)
+                with self.assertRaisesRegex(ValueError, reason):
+                    load_plans(self.root)
+                (self.root / name).rename(folder)
+        (folder / "plan.toml").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing PLAN-003/plan.toml"):
+            load_plans(self.root)
+
+    def test_forward_prerequisite(self):
+        path = self.root / "PLAN-001/plan.toml"
+        path.write_text(path.read_text().replace("requires = []", 'requires = ["count"]'))
+        with self.assertRaisesRegex(ValueError, "earlier plans"):
+            load_plans(self.root)
 
     def test_session_budgets(self):
         self.draft()
         for kind in ("lecture", "lab"):
             plans = load_plans(self.root)
-            session = plans["PLAN-099"][kind] = {"minutes": 20, "tasks": [[20, "Predict"]]}
-            page = views(plans, self.root)[self.root / "PLAN-099/README.md"]
+            session = plans[self.draft_id][kind] = {"minutes": 20, "tasks": [[20, "Predict"]]}
+            page = views(plans, self.root)[self.root / self.draft_id / "README.md"]
             self.assertIn("20 min — Predict", page)
             session["minutes"] = 15
             with self.assertRaisesRegex(ValueError, kind + " minutes"):

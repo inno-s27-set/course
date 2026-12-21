@@ -83,10 +83,10 @@ def history(current, previous):
     return (current - seen if complete else None), current & seen
 
 
-def render(plans, pilot, profiles):
+def render(pilot, profiles):
     tools = inventory()
     evidence, unknown, unmapped = coverage(pilot, profiles, tools)
-    number = list(plans).index(pilot["key"]) + 1
+    number = pilot["week"]
     current = set().union(*evidence.values())
     # Only the count pilot has a reviewed tool inventory.
     introduced, reused = history(current, [None] * (number - 1))
@@ -142,7 +142,7 @@ def render(plans, pilot, profiles):
 
 def generate(output, check):
     plans = load_plans()
-    result = render(plans, plans["count"], load_competencies()["pilot"])
+    result = render(plans["count"], load_competencies()["pilot"])
     if check:
         if not output.exists() or output.read_text() != result:
             raise ValueError("Stale tools.md. Regenerate with python3 design/helpers/render_tools.py")
