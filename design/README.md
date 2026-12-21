@@ -9,7 +9,7 @@ Trace [topic coverage by week](curriculum/topic-coverage.md) from individual ite
 Review [planned tool exposure](curriculum/tools.md) in the Week 7 pilot.
 See how the [worked example in Containers](topics/containers.md#worked-example) connects [concepts](concepts/README.md) and [principles](principles/README.md).
 Browse the [topics](topics/README.md), [tools](tools/README.md) and [operations](operations/README.md) used in practice.
-See which [capabilities](capabilities/README.md) the Week 3 [exercise](exercises/README.md) requires and how the selected [software variant](software/sv/SV-003.md) and [environment](software/sw/SW-002.md) measure up.
+See which [capabilities](capabilities/README.md) the Week 3 [exercise](exercises/README.md) requires and how the selected [software variant](software-variants/sv/SV-003.md) covers both application and environment requirements.
 See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.
 The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints/README.md) and [assumptions to verify](assumptions/README.md).
 
@@ -51,4 +51,4 @@ The TA workload study cannot establish timings for Lecture Polls.
 | Students use another client for the same action | Follow the [tool rules](tools/README.md#adding-a-record) and link the client to the existing operation. |
 | Students perform a new reusable action with an observable result | Follow the [operation rules](operations/README.md#adding-a-record). Keep one-off instructions in the [exercise](exercises/README.md#adding-records). |
 | Students make a distinct decision independently | Apply the [competency inclusion rules](competencies/README.md#when-to-add-a-competency) before creating a CMP record. |
-| A change in software affects an exercise | [Review the required capabilities](software/README.md#review-a-software-change) and trace any gaps to the affected outcomes. |
+| A change in software affects an exercise | [Review the required capabilities](software-variants/README.md#review-a-software-change) and trace any gaps to the affected outcomes. |

@@ -28,4 +28,4 @@ Give it a separate record if it can be checked independently or supplied by anot
 
 Create `cap/CAP-NNN.md` with the next unused number and link it here.
 Keep the ID through renames and never reuse retired numbers.
-Describe a test that would establish support. Keep product names and evidence in the [software catalogue](../software/README.md).
+Describe a test that would establish support. Keep product names and evidence in the [software variants](../software-variants/README.md).

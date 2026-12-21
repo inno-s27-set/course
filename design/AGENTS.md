@@ -11,7 +11,7 @@ Use the [competency handoff](design-handoff.md) for curriculum priorities and th
 - Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md). Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Keep student tool records in `tools/tool/TOOL-NNN.md` and update the [tool index](tools/README.md).
-- Follow the guides for [problems](problems/README.md), [exercises](exercises/README.md), [capabilities](capabilities/README.md) and [software](software/README.md).
+- Follow the guides for [problems](problems/README.md), [exercises](exercises/README.md), [capabilities](capabilities/README.md) and [software variants](software-variants/README.md).
 - Keep shared renderers, templates and tests in `helpers/`. See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
 
 ## Mark examples

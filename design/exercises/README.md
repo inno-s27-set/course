@@ -1,6 +1,6 @@
 # Exercises
 
-Check each exercise’s [capabilities](../capabilities/README.md) against [Lecture Polls](../software/sw/SW-001.md) and the [course lab environment](../software/sw/SW-002.md).
+Check each exercise’s [capabilities](../capabilities/README.md) against the application and environment in the [weekly variant](../software-variants/README.md).
 These exercises await a runnable build and a rehearsal on the student setup.
 
 - [EX-001 · Diagnose a lost vote and verify the repair](ex/EX-001.md)
@@ -32,7 +32,7 @@ Describe the question it helps answer there.
 
 In a [weekly plan](../plans/PLAN-003/plan.toml), set `exercise = "EX-001"` on each relevant activity.
 Omit the field for standalone activities.
-Review the [weekly variant](../software/README.md) against the capabilities of every exercise included in the lab. Keep outcomes, timing, support and teaching roles in the plan.
+Review the [weekly variant](../software-variants/README.md) against the capabilities of every exercise included in the lab. Keep outcomes, timing, support and teaching roles in the plan.
 An exercise can await scheduling. Its item lists never add teaching coverage.
 
 To review a gap, find the capability ID in `ex/`, then the exercise ID in the plans.
@@ -41,7 +41,7 @@ Follow each matching activity's `outcomes` in the same plan and review the corre
 ### Review a persistence gap
 
 In [EX-001](ex/EX-001.md), students need to [retrieve the same record](../capabilities/cap/CAP-001.md) before and after each intervention.
-Check the [storage variant](../software/sv/SV-003.md) for that lookup and the [lab environment](../software/sw/SW-002.md) for [controlled container replacement](../capabilities/cap/CAP-003.md).
+Check the [storage variant](../software-variants/sv/SV-003.md) for both that lookup and [controlled container replacement](../capabilities/cap/CAP-003.md).
 
 Suppose students can restart the database but cannot replace its container.
 In the [instructor guide](../plans/PLAN-003/README.md#instructor-guide), find the activities that address W3-02.

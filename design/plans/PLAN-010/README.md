@@ -6,7 +6,7 @@
 
 Prerequisites — [PLAN-006](../PLAN-006/README.md), [PLAN-007](../PLAN-007/README.md), [PLAN-008](../PLAN-008/README.md)
 
-**Weekly software** · [SV-010 · Individual fault investigation](../../software/sv/SV-010.md)
+**Weekly software** · [SV-010 · Individual fault investigation](../../software-variants/sv/SV-010.md)
 
 **Lab exercises** · No exercises linked yet
 

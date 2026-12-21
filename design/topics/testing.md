@@ -25,7 +25,7 @@ If a test skips or setup fails, record that separately. Neither result shows tha
 
 What if the implementation changes Ben’s vote instead of Ana’s? Both tests pass.
 Ask what a [lookup by poll and voter](database.md#worked-example) would need to show. Ana should have B and Ben should have A.
-Trying this extension requires [identifiable vote retrieval](../capabilities/cap/CAP-001.md), which the [pilot](../software/sw/SW-001.md) still lacks.
+Trying this extension requires [identifiable vote retrieval](../capabilities/cap/CAP-001.md), which the [pilot](../software-variants/full-pilot.md) still lacks.
 
 [Week 7](../plans/PLAN-007/README.md#teaching-links) uses supplied tests in the existing filter and deploy steps.
 W7-05 asks whether a single-poll test can expose a missing filter. Reviewing saved results adds no test run.

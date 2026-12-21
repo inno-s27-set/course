@@ -6,7 +6,7 @@
 
 Prerequisites — none
 
-**Weekly software** · [SV-001 · Python vote counter](../../software/sv/SV-001.md)
+**Weekly software** · [SV-001 · Python vote counter](../../software-variants/sv/SV-001.md)
 
 **Lab exercises** · No exercises linked yet
 

@@ -1,6 +1,6 @@
 # PROB-003 · A changed vote leaves the tally unchanged
 
-In this proposed [Lecture Polls](../../software/sw/SW-001.md) case, Ana and Ben both vote for A.
+In this proposed [Lecture Polls](../../course-decisions/cdr/CDR-002.md#teaching-project) case, Ana and Ben both vote for A.
 Ana changes her vote to B while voting is open and sees a confirmation.
 When the teacher closes the poll, the results page still shows two votes for A and none for B.
 

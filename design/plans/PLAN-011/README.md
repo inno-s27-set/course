@@ -6,7 +6,7 @@
 
 Prerequisites — [PLAN-010](../PLAN-010/README.md)
 
-**Weekly software** · [SV-011 · Frozen submission replay](../../software/sv/SV-011.md)
+**Weekly software** · [SV-011 · Frozen submission replay](../../software-variants/sv/SV-011.md)
 
 **Lab exercises** · No exercises linked yet
 

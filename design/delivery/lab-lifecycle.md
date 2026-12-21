@@ -5,7 +5,7 @@
 Publish each lab in a separate repository.
 Each student forks that lab's repository and works in their own fork.
 Each lab ships a runnable version of the code needed for that investigation.
-For [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project), record the plan’s [weekly variant](../software/README.md) ID alongside the release revisions.
+For [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project), record the plan’s [weekly variant](../software-variants/README.md) ID alongside the release revisions.
 Include only the layers the investigation needs.
 Start from a tested baseline and allow fixes between lab releases.
 Record any deliberate fault and its expected symptom separately from baseline behavior.

@@ -18,7 +18,7 @@ Derive the reverse lookup in the last column from that source, even when an inde
 | Check samples outcome | The check probes a particular part of the performance. | `checks[].outcomes`, `evidence` and `limit`, with optional `items` and `guidance` | Checks for an outcome |
 | Criterion evaluates evidence | Decide which part of the standard the observation meets. | Judgment against the outcome criterion and limit | Evidence considered for a criterion |
 | Evidence informs competency | Decide what the student demonstrated with the help received. | Judgment using the CMP's expectations and the observed work | Evidence supporting a competency judgment |
-| Exercise or software cites constraint | Cite any applicable limits and explain their effect. Each limit can apply to many exercises and software choices. | Pilot links from each exercise or software record to [course constraints](../constraints/README.md) | Exercises and software to review when a limit changes |
+| Exercise cites constraint | Cite any applicable limits and explain their effect. Each limit can apply to many exercises. | Pilot links from each exercise to [course constraints](../constraints/README.md) | Exercises to review when a limit changes |
 | Exercise requires capability | Specify any behavior, control or observation needed to complete the task. | Pilot capability references on the exercise | Exercises affected by a gap |
 | Exercise requires operation | Identify at least one action students must perform, including any assumed skills. | Pilot OP links with roles on the exercise | Exercises requiring an operation, by role |
 | Exercise uses concept or principle | Identify any distinctions or rules students assume or practise. | Pilot item links with roles on the exercise | Exercises using an item, by role |
@@ -32,10 +32,9 @@ Derive the reverse lookup in the last column from that source, even when an inde
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
 | Problem anchors plan | A plan can select one central problem. Several plans can select the same problem. | Optional `problem_id` in `plan.toml` | Plans for a problem |
 | Problem motivates exercise | A problem can motivate several exercises and an exercise can serve several problems. | **Exercises** links in the [problem record](../problems/README.md) | Problems an exercise helps investigate |
-| Software has variant | Each variant belongs to one application or environment. | `software` in the [variant record](../software/README.md) | Variants affected by a software change |
 | Plan owns variant | Exactly one per week in both directions. | Matching `PLAN-NNN` and `SV-NNN` numbers | Weekly scope and scheduled lab exercises |
 | Variant assumes concept, principle or operation | Record only prior knowledge required by the implementation. | `assumes` in the variant record | Earlier teaching to review |
 | Variant cites constraint | Explain which limits affect scope. | Constraint links in the variant record | Variants affected by a limit |
-| Variant or shared software provides capability | Evidence applies only under the tested conditions. | Capability assessments on variants or shared environment records | Candidate providers for a capability |
+| Variant provides capability | Evidence applies only under the tested conditions. | Capability assessments on weekly variants | Candidate providers for a capability |
 | Tool enables operation | Students can perform the action with this tool. | Existing OP **Tools** list | Operations available with a tool |
 | Topic groups concept, principle or operation | The guide develops this distinction, prediction or action. An item may belong to several topics or none. | Optional [Members list](../topics/containers.md#members) in the guide, by record ID | Topics for an item |

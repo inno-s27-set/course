@@ -6,7 +6,7 @@
 
 Prerequisites — [PLAN-002](../PLAN-002/README.md), [PLAN-003](../PLAN-003/README.md)
 
-**Weekly software** · [SV-004 · Staging reachability](../../software/sv/SV-004.md)
+**Weekly software** · [SV-004 · Staging reachability](../../software-variants/sv/SV-004.md)
 
 **Lab exercises** · [EX-002 · Diagnose an unreachable staging endpoint](../../exercises/ex/EX-002.md)
 
@@ -69,7 +69,7 @@ Record whether each attempt connected before interpreting an HTTP status.
 
 ## Software prerequisites
 
-Review earlier teaching separately from [capability evidence](../../software/README.md#review-a-software-change).
+Review earlier teaching separately from [capability evidence](../../software-variants/README.md#review-a-software-change).
 Practice does not establish mastery.
 
 | Activity | Assumptions and earlier preparation |

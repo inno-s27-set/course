@@ -15,7 +15,7 @@ problem_id = "PROB-003"
 problem = "What happens when a student changes their vote?"
 ```
 
-Create the matching [weekly variant](../software/README.md) in `software/sv/SV-NNN.md`. The plan number supplies its ID automatically.
+Create the matching [weekly variant](../software-variants/README.md) in `software-variants/sv/SV-NNN.md`. The plan number supplies its ID automatically.
 Set `exercise` on the lab activities that use it. Review the variant when lecture demonstrations, lab tasks or scheduled exercises change.
 The instructor guide shows the most recent earlier practice, falling back to exposure or a review warning.
 

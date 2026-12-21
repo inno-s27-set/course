@@ -23,12 +23,12 @@ class PlanTests(unittest.TestCase):
     def draft(self):
         design = self.root.parent
         for path in PLANS.parent.iterdir():
-            if path.is_dir() and path.name not in ("plans", "software"):
+            if path.is_dir() and path.name not in ("plans", "software-variants"):
                 (design / path.name).symlink_to(path)
-        copytree(PLANS.parent / "software", design / "software")
+        copytree(PLANS.parent / "software-variants", design / "software-variants")
         ref = f"SV-{self.next_week:03}"
-        (design / "software/sv" / f"{ref}.md").write_text(
-            f'# {ref} · Voting\n\n```toml\nsoftware = "SW-001"\nassumes = []\n```\n')
+        (design / "software-variants/sv" / f"{ref}.md").write_text(
+            f'# {ref} · Voting\n\n```toml\nassumes = []\n```\n')
         catalogue = patch("render_scope.HELPERS", design / "helpers")
         catalogue.start()
         self.addCleanup(catalogue.stop)
@@ -75,8 +75,8 @@ class PlanTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid EX reference"):
                 views(plans, self.root)
 
-    def test_all_variant_records_link_to_known_software_and_items(self):
-        for path in (PLANS.parent / "software/sv").glob("*.md"):
+    def test_all_variant_records_link_to_known_items(self):
+        for path in (PLANS.parent / "software-variants/sv").glob("*.md"):
             with self.subTest(record=path.name):
                 variant_assumptions(path.stem)
 
@@ -84,7 +84,7 @@ class PlanTests(unittest.TestCase):
         plans = load_plans(self.root)
         pages = views(plans, self.root)
         expected = {f"SV-{plan['week']:03}" for plan in plans.values()}
-        self.assertEqual(expected, {p.stem for p in (PLANS.parent / "software/sv").glob("*.md")})
+        self.assertEqual(expected, {p.stem for p in (PLANS.parent / "software-variants/sv").glob("*.md")})
         for plan in plans.values():
             page = pages[self.root / plan["id"] / "README.md"]
             self.assertIn(f"**Weekly software** · [SV-{plan['week']:03} ·", page)
@@ -98,7 +98,7 @@ class PlanTests(unittest.TestCase):
 
     def test_missing_weekly_variant(self):
         plans = self.draft()
-        (self.root.parent / f"software/sv/SV-{self.next_week:03}.md").unlink()
+        (self.root.parent / f"software-variants/sv/SV-{self.next_week:03}.md").unlink()
         with self.assertRaisesRegex(ValueError, "Invalid SV reference"):
             views(plans, self.root)
 

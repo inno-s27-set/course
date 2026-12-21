@@ -2,7 +2,7 @@
 
 Follow the [Lecture Polls proposal](../course-decisions/cdr/CDR-002.md) from a Python function to a running system.
 The [plan register](../plans/README.md) contains the editable plans and teaching order.
-All activities depend on [software still to be supplied](../software/sw/SW-001.md).
+Each week needs a tested [software variant](../software-variants/README.md) before delivery.
 Time them with first-year students before adopting the estimates.
 
 ## Lab 0 and the first meeting

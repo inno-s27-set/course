@@ -6,7 +6,7 @@
 
 Prerequisites — [PLAN-001](../PLAN-001/README.md), [PLAN-002](../PLAN-002/README.md)
 
-**Weekly software** · [SV-003 · Vote storage](../../software/sv/SV-003.md)
+**Weekly software** · [SV-003 · Vote storage](../../software-variants/sv/SV-003.md)
 
 **Lab exercises** · [EX-001 · Diagnose a lost vote and verify the repair](../../exercises/ex/EX-001.md)
 
