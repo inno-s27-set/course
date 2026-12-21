@@ -6,7 +6,7 @@
 
 Prerequisites — [PLAN-006](../PLAN-006/README.md), [PLAN-003](../PLAN-003/README.md)
 
-**Weekly software** · [SV-007 · Current choices and totals](../../../software-variants/sv/SV-007.md)
+**Software variant** · [SV-007 · Current choices and totals](../../../software-variants/sv/SV-007.md)
 
 **Lab exercises** · No exercises linked yet
 

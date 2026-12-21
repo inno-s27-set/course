@@ -6,7 +6,7 @@
 
 Prerequisites — [PLAN-001](../PLAN-001/README.md)
 
-**Weekly software** · [SV-002 · Results links and deployment](../../../software-variants/sv/SV-002.md)
+**Software variant** · [SV-002 · Results links and deployment](../../../software-variants/sv/SV-002.md)
 
 **Lab exercises** · No exercises linked yet
 

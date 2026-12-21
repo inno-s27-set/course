@@ -6,7 +6,7 @@
 
 Prerequisites — [PLAN-005](../PLAN-005/README.md)
 
-**Weekly software** · [SV-006 · Vote change handler](../../../software-variants/sv/SV-006.md)
+**Software variant** · [SV-006 · Vote change handler](../../../software-variants/sv/SV-006.md)
 
 **Lab exercises** · No exercises linked yet
 

@@ -19,7 +19,7 @@ See [how teaching and assessment connect](model.md#how-teaching-and-assessment-c
 
 Something the application or lab environment must let students do or observe.
 An [operation](#operation) describes the student's action.
-A capability describes what the [software](#software) makes possible.
+A capability describes what a [software variant](#software-variant) makes possible.
 
 > **Example — Lecture Polls.**
 > A vote records a voter’s choice for a poll.
@@ -45,7 +45,7 @@ See the [concept records](concepts/README.md).
 
 ## Constraint
 
-A [course requirement or limit](constraints/README.md) that affects how authors design an exercise or select software.
+A [course requirement or limit](constraints/README.md) that affects how authors design an exercise or scope a [software variant](#software-variant).
 
 > **Example.**
 > The memory available on the staging server limits which services can run together.
@@ -114,14 +114,9 @@ It can motivate several [exercises](#exercise) and anchor several [plans](#probl
 The teaching record for a [problem](#problem), including time, tasks and expected performance.
 The number in the [plan ID](plans/README.md) gives the teaching week. Prerequisites and competency targets refer to the plan by its key.
 
-## Software
-
-The application students investigate or the lab environment that runs it and exposes controls and observations.
-Its identity stays the same across [variants](#software-variant).
-
 ## Software variant
 
-An implementation of one [software](#software) system scoped to a single weekly plan.
+The application and lab environment scoped to one [weekly plan](#problem-plan).
 Its scope specifies the behavior students encounter, the knowledge it assumes and the details it hides.
 A build identifies a particular realization of that scope.
 Check [capabilities](#capability) against the build used for the activity.

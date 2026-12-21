@@ -6,7 +6,7 @@
 
 Prerequisites — [PLAN-002](../PLAN-002/README.md), [PLAN-003](../PLAN-003/README.md)
 
-**Weekly software** · [SV-004 · Staging reachability](../../../software-variants/sv/SV-004.md)
+**Software variant** · [SV-004 · Staging reachability](../../../software-variants/sv/SV-004.md)
 
 **Lab exercises** · [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md)
 
@@ -67,9 +67,9 @@ Record whether each attempt connected before interpreting an HTTP status.
 | 35 | **Practice** · [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md) · probe — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Inspect the published address and Caddy route to explain the two failures. | If several events match, pause other traffic and repeat the request in a fresh time window. If the control event is missing, check the stream, filters, time window and ingestion delay. Repeat the successful control before interpreting silence. | W4-02 |
 | 30 | **Eligible for a practical check** · [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md) · retest — Apply the patch and redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback. | If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules. The results alone cannot identify a particular firewall or VPN fault. | W4-02 |
 
-## Software prerequisites
+## Software variant prerequisites
 
-Review earlier teaching separately from [capability evidence](../../../software-variants/README.md#review-a-software-change).
+Review earlier teaching separately from [capability evidence](../../../software-variants/README.md#review-a-variant-change).
 Practice does not establish mastery.
 
 | Activity | Assumptions and earlier preparation |

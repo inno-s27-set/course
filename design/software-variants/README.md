@@ -65,7 +65,7 @@ Reference shared requirements explicitly. Nothing carries over by order or branc
 Link the applicable specification revision and tested build from the variant when available.
 Follow the [lab release procedure](../delivery/lab-lifecycle.md) to track source and student revisions.
 
-## Review a software change
+## Review a variant change
 
 For each scheduled exercise, check every required capability against the application and environment together in the weekly variant.
 Keep rehearsal instructions for unscheduled exercises in the full pilot assessment.

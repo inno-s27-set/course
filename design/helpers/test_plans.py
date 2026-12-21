@@ -101,7 +101,7 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(expected, {p.stem for p in (PLANS.parent / "software-variants/sv").glob("*.md")})
         for plan in plans.values():
             page = pages[self.records / plan["id"] / "README.md"]
-            self.assertIn(f"**Weekly software** · [SV-{plan['week']:03} ·", page)
+            self.assertIn(f"**Software variant** · [SV-{plan['week']:03} ·", page)
         pilot = plans["persistence"]
         for entry in (pilot, pilot["activities"][0]):
             for field in ("variant", "variants"):

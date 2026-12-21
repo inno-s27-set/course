@@ -19,7 +19,7 @@ def summary(plan, prefix):
         catalogue_link(a["exercise"], "exercises/ex", prefix=base)
         for a in plan.get("activities", []) if "exercise" in a
     ))
-    lines = [f"**Weekly software** · {variant}", "",
+    lines = [f"**Software variant** · {variant}", "",
              f"**Lab exercises** · {links or 'No exercises linked yet'}", ""]
     if "notes" in plan:
         topic = normpath(prefix + plan["notes"] + ".md")
@@ -97,7 +97,7 @@ def views(plans, root=PLANS):
         if "outcomes" in plan:
             lines.append(render_pilot(plans, plan))
         elif assumptions := variant_assumptions(variant):
-            lines.extend(["## Software prerequisites", "", item_links(assumptions), ""])
+            lines.extend(["## Software variant prerequisites", "", item_links(assumptions), ""])
         output[root / "plan" / ident / "README.md"] = "\n".join(lines).rstrip() + "\n"
     output[root / "README.md"] = "\n".join(index) + "\n"
     output[CURRICULUM / "topic-coverage.md"] = topic_coverage(plans, members)
@@ -394,8 +394,8 @@ def variant_review(plans, pilot):
             break
     if not rows:
         return []
-    return ["## Software prerequisites", "",
-            "Review earlier teaching separately from [capability evidence](../../../software-variants/README.md#review-a-software-change).",
+    return ["## Software variant prerequisites", "",
+            "Review earlier teaching separately from [capability evidence](../../../software-variants/README.md#review-a-variant-change).",
             "Practice does not establish mastery.", "",
             "| Activity | Assumptions and earlier preparation |",
             "| --- | --- |", *rows, ""]

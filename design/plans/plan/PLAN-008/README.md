@@ -6,7 +6,7 @@
 
 Prerequisites — [PLAN-002](../PLAN-002/README.md), [PLAN-007](../PLAN-007/README.md)
 
-**Weekly software** · [SV-008 · Regression checks for changed votes](../../../software-variants/sv/SV-008.md)
+**Software variant** · [SV-008 · Regression checks for changed votes](../../../software-variants/sv/SV-008.md)
 
 **Lab exercises** · No exercises linked yet
 

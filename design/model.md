@@ -150,16 +150,13 @@ erDiagram
     EXERCISE }o--o{ PRINCIPLE : uses
     EXERCISE }o--|{ OPERATION : requires
     EXERCISE }o--o{ CAPABILITY : requires
-    SOFTWARE ||--o{ SOFTWARE_VARIANT : has
     PLAN ||--|| SOFTWARE_VARIANT : owns
     SOFTWARE_VARIANT }o--o{ CONCEPT : assumes
     SOFTWARE_VARIANT }o--o{ PRINCIPLE : assumes
     SOFTWARE_VARIANT }o--o{ OPERATION : assumes
     SOFTWARE_VARIANT }o--o{ CONSTRAINT : cites
     SOFTWARE_VARIANT }o--o{ CAPABILITY : provides
-    SOFTWARE }o--o{ CAPABILITY : provides
     EXERCISE }o--o{ CONSTRAINT : cites
-    SOFTWARE }o--o{ CONSTRAINT : cites
     ACTIVITY }|--|{ OUTCOME : addresses
     ACTIVITY }o--o{ CONCEPT : uses
     ACTIVITY }o--o{ PRINCIPLE : uses
@@ -209,7 +206,7 @@ A summary plan can omit the lists of activities, outcomes and checks.
 > In the [week 7 plan](plans/plan/PLAN-007/plan.toml), every detailed outcome has at least one activity and one check.
 > Each activity and check names at least one outcome in that plan.
 
-### Exercises and software
+### Exercises and software variants
 
 An [exercise](glossary.md#exercise) describes what students set out to accomplish.
 An [activity](glossary.md#activity) schedules part or all of that work.

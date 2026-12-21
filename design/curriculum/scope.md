@@ -109,7 +109,7 @@ Keep exam minimums provisional pending [timing, TA agreement and institutional r
 
 [PLAN-001](../plans/plan/PLAN-001/README.md) · draft · Prerequisite weeks — none
 
-**Weekly software** · [SV-001 · Python vote counter](../software-variants/sv/SV-001.md)
+**Software variant** · [SV-001 · Python vote counter](../software-variants/sv/SV-001.md)
 
 **Lab exercises** · No exercises linked yet
 
@@ -135,7 +135,7 @@ Predict the latest choice for each voter in a Python dictionary. A Nix shell pin
 
 [PLAN-002](../plans/plan/PLAN-002/README.md) · draft · Prerequisite weeks — 1
 
-**Weekly software** · [SV-002 · Results links and deployment](../software-variants/sv/SV-002.md)
+**Software variant** · [SV-002 · Results links and deployment](../software-variants/sv/SV-002.md)
 
 **Lab exercises** · No exercises linked yet
 
@@ -160,7 +160,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-003](../plans/plan/PLAN-003/README.md) · draft · Prerequisite weeks — 1, 2
 
-**Weekly software** · [SV-003 · Vote storage](../software-variants/sv/SV-003.md)
+**Software variant** · [SV-003 · Vote storage](../software-variants/sv/SV-003.md)
 
 **Lab exercises** · [EX-001 · Diagnose a lost vote and verify the repair](../exercises/ex/EX-001.md)
 
@@ -187,7 +187,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-004](../plans/plan/PLAN-004/README.md) · draft · Prerequisite weeks — 2, 3
 
-**Weekly software** · [SV-004 · Staging reachability](../software-variants/sv/SV-004.md)
+**Software variant** · [SV-004 · Staging reachability](../software-variants/sv/SV-004.md)
 
 **Lab exercises** · [EX-002 · Diagnose an unreachable staging endpoint](../exercises/ex/EX-002.md)
 
@@ -214,7 +214,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-005](../plans/plan/PLAN-005/README.md) · draft · Prerequisite weeks — 4
 
-**Weekly software** · [SV-005 · Poll ownership](../software-variants/sv/SV-005.md)
+**Software variant** · [SV-005 · Poll ownership](../software-variants/sv/SV-005.md)
 
 **Lab exercises** · No exercises linked yet
 
@@ -239,7 +239,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-006](../plans/plan/PLAN-006/README.md) · draft · Prerequisite weeks — 5
 
-**Weekly software** · [SV-006 · Vote change handler](../software-variants/sv/SV-006.md)
+**Software variant** · [SV-006 · Vote change handler](../software-variants/sv/SV-006.md)
 
 **Lab exercises** · No exercises linked yet
 
@@ -264,7 +264,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-007](../plans/plan/PLAN-007/README.md) · draft · Prerequisite weeks — 6, 3
 
-**Weekly software** · [SV-007 · Current choices and totals](../software-variants/sv/SV-007.md)
+**Software variant** · [SV-007 · Current choices and totals](../software-variants/sv/SV-007.md)
 
 **Lab exercises** · No exercises linked yet
 
@@ -291,7 +291,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-008](../plans/plan/PLAN-008/README.md) · draft · Prerequisite weeks — 2, 7
 
-**Weekly software** · [SV-008 · Regression checks for changed votes](../software-variants/sv/SV-008.md)
+**Software variant** · [SV-008 · Regression checks for changed votes](../software-variants/sv/SV-008.md)
 
 **Lab exercises** · No exercises linked yet
 
@@ -316,7 +316,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-009](../plans/plan/PLAN-009/README.md) · draft · Prerequisite weeks — 4, 6, 8
 
-**Weekly software** · [SV-009 · Results latency](../software-variants/sv/SV-009.md)
+**Software variant** · [SV-009 · Results latency](../software-variants/sv/SV-009.md)
 
 **Lab exercises** · No exercises linked yet
 
@@ -342,7 +342,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-010](../plans/plan/PLAN-010/README.md) · draft · Prerequisite weeks — 6, 7, 8
 
-**Weekly software** · [SV-010 · Individual fault investigation](../software-variants/sv/SV-010.md)
+**Software variant** · [SV-010 · Individual fault investigation](../software-variants/sv/SV-010.md)
 
 **Lab exercises** · No exercises linked yet
 
@@ -365,7 +365,7 @@ Revisit one incident and compare two earlier choices under changed constraints. 
 
 [PLAN-011](../plans/plan/PLAN-011/README.md) · draft · Prerequisite weeks — 10
 
-**Weekly software** · [SV-011 · Frozen submission replay](../software-variants/sv/SV-011.md)
+**Software variant** · [SV-011 · Frozen submission replay](../software-variants/sv/SV-011.md)
 
 **Lab exercises** · No exercises linked yet
 

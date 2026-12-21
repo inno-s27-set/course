@@ -51,4 +51,4 @@ The TA workload study cannot establish timings for Lecture Polls.
 | Students use another client for the same action | Follow the [tool rules](tools/README.md#adding-a-record) and link the client to the existing operation. |
 | Students perform a new reusable action with an observable result | Follow the [operation rules](operations/README.md#adding-a-record). Keep one-off instructions in the [exercise](exercises/README.md#adding-records). |
 | Students make a distinct decision independently | Apply the [competency inclusion rules](competencies/README.md#when-to-add-a-competency) before creating a CMP record. |
-| A change in software affects an exercise | [Review the required capabilities](software-variants/README.md#review-a-software-change) and trace any gaps to the affected outcomes. |
+| A change to a software variant affects an exercise | [Review the required capabilities](software-variants/README.md#review-a-variant-change) and trace any gaps to the affected outcomes. |
