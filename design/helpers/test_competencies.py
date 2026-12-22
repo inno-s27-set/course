@@ -110,6 +110,50 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("earlier counting pilot", page)
         self.assertIn("planned opportunities", page)
 
+    def test_progression_in_teaching_order(self):
+        page = html(self.build(), self.pilot)
+        for ref in self.data["gaps"]:
+            card = page.split(f'<article id="{ref}"')[1].split("</article>")[0]
+            self.assertIn("Dependencies ·", card)
+            self.assertEqual(re.findall(r'PLAN-(\d+)/README.md">Week (\d+)', card),
+                             [(f"{w:03}", str(w)) for w in range(1, 12)])
+        gap = page.split('<article id="CMP-018"')[1].split("</article>")[0]
+        self.assertEqual(gap.count("No mapping"), 11)
+        lookup = page.split('<article id="CMP-012"')[1].split("</details>")[0]
+        self.assertIn("Guided practice · Staff supply the lookup", lookup)
+        self.assertIn("W3-02 · compare, repair", lookup)
+        self.assertIn("Independent attempt · Before hints", lookup)
+        self.assertIn("select poll and voter filters", lookup)
+        self.assertIn("W7-01 · inspect, join", lookup)
+        self.assertIn("transfer to another voter open", lookup)
+        self.assertEqual(lookup.split("Week 8</a>")[1].count("No mapping"), 4)
+
+    def test_shared_sample_and_automatic_result(self):
+        db = self.build()
+        self.assertEqual(list(map(tuple, db.execute("""
+            SELECT plan,stage FROM progression
+            WHERE cmp='CMP-008' AND source='debug-visit' ORDER BY plan"""))),
+            [("access", "Sample"), ("handler", "Sample")])
+        results = list(map(tuple, db.execute("""
+            SELECT cmp,stage,detail FROM progression
+            WHERE source='api-count' ORDER BY cmp""")))
+        self.assertEqual(results, [(ref, "Result", "Agreed · Student method unobserved")
+                                   for ref in ("CMP-005", "CMP-019")])
+
+    def test_unknown_support_and_invalid_review(self):
+        del self.data["progression"]["setup"]
+        del self.pilot["checks"][0]["guidance"]
+        db = self.build()
+        self.assertEqual(db.execute("""
+            SELECT stage FROM progression WHERE plan='setup' AND cmp='CMP-010'
+        """).fetchone()[0], "Unknown support")
+        self.assertIn("support unknown", db.execute("""
+            SELECT detail FROM progression WHERE source='filter-demo'
+        """).fetchone()[0])
+        self.data["progression"]["count"][0][1] = ["CMP-018"]
+        with self.assertRaisesRegex(ValueError, "Invalid progression decision"):
+            self.build()
+
     def test_cmp_check_classifications(self):
         db = self.build()
         evidence = dict(db.execute("SELECT id,evidence FROM item WHERE kind='Check'"))

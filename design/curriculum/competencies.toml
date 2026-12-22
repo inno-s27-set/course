@@ -193,3 +193,52 @@ CMP-017 = "Supplied probes can carry the student through recovery without an ind
 CMP-018 = "No scheduled check asks the student to identify an exposed secret and decide what to revoke."
 CMP-019 = "Correct counts can come from supplied repairs without reconciling the metric with individual records."
 CMP-020 = "Using a supplied rule leaves selection between conflicting versions untested."
+
+# Initial review of decisions in the weekly prompts. Each row applies only to
+# the named targets. Multiple stages may occur in one investigation.
+[progression]
+setup = [
+  ["Unknown support", ["CMP-007", "CMP-008"], "Students locate the tool and run the supplied tally in a fresh shell. The lecture asks for a prediction. Who selects the diagnostic step is unspecified."],
+  ["Guided practice", ["CMP-010"], "Students follow the patch and review procedure. Selecting the edits to stage remains open."],
+]
+revision = [
+  ["Unknown support", ["CMP-001", "CMP-007", "CMP-008"], "Students predict the tally and trace the wrong link through branch history. The plan names the comparison."],
+  ["Unknown support", ["CMP-009", "CMP-010", "CMP-016"], "Students check the diff and supplied workflow, compare main with staging and explain the stale page. Independent choice of probes is unspecified."],
+]
+persistence = [
+  ["Modelling", ["CMP-017"], "Staff model forced termination only as an emergency fallback."],
+  ["Guided practice", ["CMP-017"], "Students identify the hung service and use prepared probes to show recovery without a database reset."],
+  ["Guided practice", ["CMP-012", "CMP-003"], "Staff supply the lookup, replacement command and patch. Students predict whether the same vote survives restart and replacement, then explain the result from the mount path. The changed-volume prompt supplies the inspection command."],
+]
+staging = [
+  ["Guided practice", ["CMP-009"], "Students compare the supplied release ID with the running build and explain why the checkout alone is insufficient."],
+  ["Guided practice", ["CMP-002", "CMP-013"], "Staff specify hosts and probes. Students predict reachability and explain failures using the binding. Only the proposed laptop-only failure prompt asks them to choose the next check."],
+]
+access = [
+  ["Guided practice", ["CMP-008"], "Students step through a session check before choosing a breakpoint for a different teacher."],
+  ["Unknown support", ["CMP-001", "CMP-002", "CMP-003", "CMP-014"], "Students match the response to an event, inspect ownership and verify both teachers after a supplied fix. The plan specifies the cases and observations."],
+]
+handler = [
+  ["Unknown support", ["CMP-001", "CMP-002", "CMP-003", "CMP-008", "CMP-015"], "Students trace the status to a branch, then choose a breakpoint for a switch after closure and verify rejection. The plan names the open flag and caller."],
+]
+count = [
+  ["Independent attempt", ["CMP-012", "CMP-019"], "Before hints, students predict the tally and select poll and voter filters using a lookup for another voter. The prompt names Ana and the control poll. Students show which row changed and explain which choice counts."],
+  ["Guided practice", ["CMP-012", "CMP-019"], "The walkthrough supplies the join and aggregates. Students repeat the switch on a fresh fixture and check both polls. Replaying the same case leaves transfer to another voter open."],
+  ["Assumed", ["CMP-002", "CMP-015", "CMP-008", "CMP-009"], "The plan assumes prior request correlation, source navigation, debugging and deployment."],
+  ["Guided practice", ["CMP-002", "CMP-003", "CMP-015", "CMP-008"], "Students use a log hint to locate the missing filter, predict the remaining discrepancy and compare the supplied aggregate with the debugger."],
+  ["Guided practice", ["CMP-009", "CMP-006"], "Students deploy supplied patches and predict what a single-poll test misses before explaining the two-poll result."],
+  ["Unknown support", ["CMP-001", "CMP-005", "CMP-011"], "The plan specifies the faulty snapshot and report. No separate outcome identifies who chooses the reproduction steps, verdict or handover evidence."],
+]
+quality = [
+  ["Unknown support", ["CMP-004", "CMP-005", "CMP-006", "CMP-016"], "Students explain why a total-only test passes, adapt the assertion and justify a repair using both switch directions. The plan supplies the repairs and comparison cases."],
+]
+telemetry = [
+  ["Unknown support", ["CMP-002", "CMP-005", "CMP-019"], "Students compare success with timeout, explain duplicate errors and judge a supplied workload against 99%. The prompt specifies the request ID and timing boundary."],
+]
+workshop = [
+  ["Independent assessment", ["CMP-001", "CMP-002", "CMP-003", "CMP-011"], "Students choose a boundary, predict how competing causes differ and explain the failure and comparison in a supervised report. No particular lookup is required."],
+  ["Independent assessment", ["CMP-004", "CMP-005", "CMP-006", "CMP-011"], "Students choose a distinguishing input, test supplied repairs and explain verdicts and limits against supplied criteria."],
+]
+defense = [
+  ["Independent assessment", ["CMP-003", "CMP-004", "CMP-011"], "Given a changed observation, students predict both repairs aloud, demonstrate one check and explain the next. A hint can supply the choice."],
+]

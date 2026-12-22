@@ -52,7 +52,11 @@ def populate(db, plans, pilot, data, targets):
         CREATE TABLE link(
             src TEXT REFERENCES item, relation TEXT, dst TEXT REFERENCES item,
             PRIMARY KEY(src,relation,dst));
-        CREATE TABLE cmp(id TEXT PRIMARY KEY, title TEXT, gap TEXT);
+        CREATE TABLE cmp(id TEXT PRIMARY KEY, title TEXT, gap TEXT,
+                         performance TEXT, dependencies TEXT);
+        CREATE TABLE progression(
+            cmp TEXT REFERENCES cmp, plan TEXT REFERENCES item, stage TEXT,
+            detail TEXT, source TEXT REFERENCES item);
         CREATE TABLE mapping(
             cmp TEXT REFERENCES cmp, item TEXT REFERENCES item, PRIMARY KEY(cmp,item));
         CREATE VIEW coverage AS
@@ -170,7 +174,16 @@ def populate(db, plans, pilot, data, targets):
         gap = data["gaps"][ref]
         if not gap.strip():
             raise ValueError(f"Missing gap for {ref}")
-        db.execute("INSERT INTO cmp VALUES(?,?,?)", (ref, title, gap))
+        record = (HELPERS.parent / f"competencies/cmp/{ref}.md").read_text()
+
+        def section(name):
+            text = record.partition(f"## {name}\n")[2].partition("\n## ")[0].strip()
+            if not text:
+                raise ValueError(f"Missing {name} for {ref}")
+            return text
+
+        db.execute("INSERT INTO cmp VALUES(?,?,?,?,?)",
+                   (ref, title, gap, section("Expected performance"), section("Dependencies")))
 
     def map_item(key, refs):
         if not isinstance(refs, list) or not refs or len(set(refs)) != len(refs):
@@ -189,6 +202,62 @@ def populate(db, plans, pilot, data, targets):
         raise ValueError("Map every check to CMP records exactly once")
     for key, refs in data["check_targets"].items():
         map_item(key, refs)
+
+    add_progression(db, plans, data)
+
+
+def add_progression(db, plans, data):
+    def add(ref, key, stage, detail, source=None):
+        db.execute("INSERT INTO progression VALUES(?,?,?,?,?)",
+                   (ref, key, stage, detail, source))
+
+    reviews = data.get("progression", {})
+    if reviews.keys() - plans.keys():
+        raise ValueError("Unknown progression plan")
+    guidance = {}
+    for key, plan in plans.items():
+        practice = set(data["targets"].get(key, {}).get("practice", []))
+        reviewed = set()
+        for stage, refs, detail in reviews.get(key, []):
+            if stage not in {"Modelling", "Guided practice", "Independent attempt",
+                             "Independent assessment", "Assumed", "Unknown support"} or not (
+                    refs and set(refs) <= practice and detail.strip()):
+                raise ValueError(f"Invalid progression decision in {key}")
+            for ref in refs:
+                add(ref, key, stage, detail)
+                reviewed.add(ref)
+        for ref in sorted(practice - reviewed):
+            add(ref, key, "Unknown support", "Decision ownership has not been reviewed.")
+        help_text = plan.get("help") or data["profiles"].get(key)
+        if help_text:
+            for ref in sorted(practice):
+                add(ref, key, "Plan support", help_text)
+        for outcome in plan.get("outcomes", []):
+            oid = outcome["id"]
+            activities = [a["id"] for a in plan["activities"] if oid in a["outcomes"]]
+            for ref in outcome["targets"]:
+                add(ref, key, oid, ", ".join(activities) or "No mapped activity")
+        for check in plan.get("checks", []):
+            guidance[check["id"]] = check.get("guidance", "support unknown")
+
+    # A shared observation has one check ID but several eligible weeks.
+    # Follow the check links, including those from individual pilot outcomes.
+    checks = db.execute("""
+        SELECT DISTINCT m.cmp, p.id, c.id, c.status, c.evidence
+        FROM mapping m JOIN item c ON c.id=m.item
+        JOIN link l ON l.dst=c.id AND l.relation='check'
+        JOIN item owner ON owner.id=l.src
+        JOIN item p ON p.week=owner.week AND p.kind='Competency'
+        ORDER BY p.week,c.rowid""")
+    for ref, key, cid, status, evidence in checks:
+        detail = status
+        if evidence == "Sample":
+            detail += " · " + guidance.get(cid, "guidance allowed")
+        elif evidence == "Result":
+            detail += " · Student method unobserved"
+        elif evidence == "Practice":
+            detail += " · " + guidance.get(cid, "support unknown")
+        add(ref, key, evidence, detail, cid)
 
 
 RELATIONS = {
@@ -212,7 +281,9 @@ def html(db, pilot):
         LEFT JOIN coverage c ON i.id=c.id ORDER BY i.week,i.rowid
     """))
     cards = []
-    for ref, title, gap in db.execute("SELECT * FROM cmp ORDER BY id"):
+    weeks = list(db.execute("""
+        SELECT week,id FROM item WHERE kind IN ('Competency','Draft') ORDER BY week"""))
+    for ref, title, gap, performance, dependencies in db.execute("SELECT * FROM cmp ORDER BY id"):
         linked = list(db.execute("""
             SELECT i.* FROM mapping m JOIN item i ON i.id=m.item
             WHERE m.cmp=? ORDER BY i.week,i.rowid""", (ref,)))
@@ -224,7 +295,32 @@ def html(db, pilot):
             "Quiz reasoning": {"Quiz"},
             "Individual exam pilot": {"Rubric"},
         }
-        body = ""
+        deps = re.sub(r'\[([^]]+)\]\((CMP-\d+)\.md\)',
+                      r'<a href="#\2">\1 (\2)</a>', escape(dependencies))
+        body = f'<p>{clean(performance)}</p><p>Dependencies · {deps}</p>'
+        body += '<details><summary>Progression by week</summary>'
+        entries = {}
+        for key, stage, detail, source in db.execute("""
+                SELECT plan,stage,detail,source FROM progression WHERE cmp=? ORDER BY rowid""",
+                (ref,)):
+            label = escape(stage)
+            if stage == "Result":
+                label = "Automatic result"
+            elif stage == "Practice":
+                label = "Practice prompt"
+            if source:
+                label += f' <a href="#{source}">{source}</a>'
+            entries.setdefault(key, []).append(f'<li>{label} · {clean(detail)}</li>')
+        for week, key in weeks:
+            path = f"../plans/plan/PLAN-{week:03}/README.md"
+            body += f'\n<footer><a href="{path}">Week {week}</a>'
+            if key in entries:
+                body += f' · <a href="#{key}">{key}</a>'
+                body += '<ul>' + ''.join(entries[key]) + '</ul>'
+            else:
+                body += ' · No mapping'
+            body += '</footer>'
+        body += '\n</details>'
         for label, types in groups.items():
             links = " ".join(anchor(i) for i in linked
                              if i["evidence"] in types and i["id"] not in ("workshop", "defense"))

@@ -135,6 +135,15 @@ python3 -B design/helpers/test_tools.py
 
 Open the generated [competency catalogue](../curriculum/competencies.html) locally in a browser.
 The file works offline with no server or database installation.
+Open **Progression by week** on a target for the initial review across all plans.
+The catalogue reads expected performance and dependencies from the CMP headings.
+In `[progression]`, give each plan key a list of rows with the stage, applicable CMP IDs from its `practice` list and a decision review.
+Use `Modelling`, `Guided practice`, `Independent attempt`, `Independent assessment`, `Assumed` or `Unknown support`.
+Describe who selects the observation, predicts and explains it, the available help and what changes on the next attempt.
+Keep separate rows when help changes. Cite the prompt in the linked plan and record any actual hints during delivery.
+Missing reviews retain unknown support. Outcome and activity IDs come from the plans. Check links determine eligible weeks, so one shared check can appear twice.
+A result measures behavior only. Review these judgments after changing a prompt or its support.
+
 Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
 Use **Weekly problems** to review each session’s professional task and limits.
 Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `W7-03` and follow `debug-demo` to see what an observer could establish.

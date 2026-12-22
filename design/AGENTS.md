@@ -37,7 +37,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 | --- | --- | --- |
 | `render_scope.py` | `plans/plan/PLAN-NNN/plan.toml`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems, exercises and software variants with their assumptions | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
 | `render_tools.py` | `plans/plan/PLAN-NNN/plan.toml`, `curriculum/competencies.toml`, OP tool links and TOOL records | `curriculum/tools.md` |
-| `render_competencies.py` | `plans/plan/PLAN-NNN/plan.toml`, `curriculum/competencies.toml`, `helpers/review.template.html` | `curriculum/competencies.html` |
+| `render_competencies.py` | `plans/plan/PLAN-NNN/plan.toml`, `curriculum/competencies.toml`, `competencies/cmp/CMP-NNN.md`, `helpers/review.template.html` | `curriculum/competencies.html` |
 
 Keep each plan ID tied to its week. Change teaching order by editing the content of the affected plans. Each plan with a summary check needs a matching target in `competencies.toml`, such as `key = "count"` and `[targets.count]`.
 In both the weekly schedule and pilot outcome list, `requires` may reference only earlier entries. Schedule prerequisite activities first.
