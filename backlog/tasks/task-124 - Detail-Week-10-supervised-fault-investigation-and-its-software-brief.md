@@ -4,6 +4,7 @@ title: Detail Week 10 supervised fault investigation and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:57Z'
+updated_date: '2026-12-22T14:46:26Z'
 labels:
   - curriculum
 dependencies:
@@ -12,18 +13,19 @@ references:
   - design/plans/plan/PLAN-010/plan.toml
 documentation:
   - doc-3
+  - doc-4
 ordinal: 85000
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The assessment needs reproducible unfamiliar cases and comparable starting states. See the matching section in doc-3 for implementation and validation.
+The supervised investigation needs comparable starting states and observable reasoning even when students know the fault. Use doc-3 for planning and doc-4 for the evidence limits.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Keep fault details private and trace observations across a boundary.
+- [ ] #1 Provide the working implementation, fault changes and all repair candidates, and require matched observations across a boundary.
 - [ ] #2 Restore the same starting state for each candidate patch and test a distinguishing input.
 - [ ] #3 Verify the chosen repair on original and comparison cases under exam support rules.
 - [ ] #4 The Week 10 plan, variant and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.

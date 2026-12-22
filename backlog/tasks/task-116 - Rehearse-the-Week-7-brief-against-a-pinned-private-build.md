@@ -4,6 +4,7 @@ title: Rehearse the Week 7 brief against a pinned private build
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:21Z'
+updated_date: '2026-12-22T14:46:27Z'
 labels:
   - curriculum
 dependencies:
@@ -13,6 +14,7 @@ references:
   - design/delivery/lab-lifecycle.md
 documentation:
   - doc-3
+  - doc-4
 ordinal: 77000
 ---
 

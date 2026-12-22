@@ -4,23 +4,26 @@ title: Pilot the supervised lab 10 investigation
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:28Z'
+updated_date: '2026-12-22T14:46:26Z'
 labels: []
 dependencies: []
 references:
   - design/risks/risk/RISK-013.md
   - design/risks/risk/RISK-014.md
+documentation:
+  - doc-4
 ordinal: 56000
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Supplied repairs may reveal answers while writing and interruptions consume the exam window.
+Assume participants know the fault and repairs. Check whether rehearsed answers can earn unsupported credit while measuring writing time and interruptions.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Document staff shortcut attempts and beginner evidence for distinguishing causes and repairs on fresh incidents.
+- [ ] #1 Document staff shortcut attempts and beginner evidence for distinguishing causes and repairs with all patches available and a changed condition.
 - [ ] #2 Measure all phases through receipt without AI, compare 165 and 180 minutes, and test interruption recovery and supervision with and without early defenses.
 - [ ] #3 Record the responsible role, evidence, remaining gaps and next review in each referenced risk.
 <!-- AC:END -->
