@@ -1,5 +1,37 @@
 # Generate and check design reviews
 
+## Shared Nickel registry
+
+Instructors need the course checkout and the relevant private lab checked out at its pinned path under `labs/`.
+From the course root, run `git submodule update --init -- labs/lab-07` for Week 7.
+Use the course revision and its lab pin together to reproduce a build.
+Relative imports need no reverse submodule or separate registry release.
+Students can read generated instructions without Nickel or the course checkout.
+
+[The registry](../registry.ncl) exposes `concepts`, `principles`, `operations`, `tools` and `competencies`.
+Assign each Markdown record a unique lower snake_case `key` within its catalog in the YAML front matter.
+Use the canonical ID in the filename and heading and link the file from the catalog README.
+Keep the key and ID when editing a display title.
+
+> **Example — Lecture Polls.**
+> [Lecture 7](../../lectures/lecture-07/lecture.ncl) imports `../../design/registry.ncl`.
+> A lab at `labs/lab-07/lab/lab.ncl` gets the same `CONCEPT-009` with this expression.
+>
+> ```nickel
+> let r = import "../../../design/registry.ncl" in
+> r.concepts.composite_key
+> ```
+
+From the course root in `nix develop`, regenerate before building lectures or plans.
+Commit the generated file with the catalog changes.
+The check compares the registry with the indexed records without writing files.
+
+```sh
+python3 -B design/helpers/render_registry.py
+python3 -B design/helpers/render_registry.py --check
+python3 -B design/helpers/test_registry.py
+```
+
 ## Edit a teaching plan
 
 See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.

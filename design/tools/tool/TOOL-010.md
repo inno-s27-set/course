@@ -1,4 +1,6 @@
 ---
+key: pytest
+kind: framework
 status: proposed
 ---
 

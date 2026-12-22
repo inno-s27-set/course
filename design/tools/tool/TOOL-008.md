@@ -1,4 +1,6 @@
 ---
+key: github
+kind: platform
 status: proposed
 ---
 

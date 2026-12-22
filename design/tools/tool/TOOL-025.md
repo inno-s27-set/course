@@ -1,4 +1,6 @@
 ---
+key: pnpm
+kind: package_manager
 status: proposed
 ---
 

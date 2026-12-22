@@ -1,4 +1,6 @@
 ---
+key: swagger_ui
+kind: GUI
 status: proposed
 ---
 

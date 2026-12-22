@@ -1,4 +1,6 @@
 ---
+key: docker_compose
+kind: CLI
 status: proposed
 ---
 

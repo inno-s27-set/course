@@ -1,4 +1,6 @@
 ---
+key: openobserve
+kind: platform
 status: proposed
 ---
 

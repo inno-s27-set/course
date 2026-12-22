@@ -1,4 +1,6 @@
 ---
+key: poe
+kind: task_runner
 status: proposed
 ---
 

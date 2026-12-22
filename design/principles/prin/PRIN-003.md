@@ -1,4 +1,5 @@
 ---
+key: loopback_only_publication
 status: proposed
 ---
 

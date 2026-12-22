@@ -1,4 +1,6 @@
 ---
+key: ty
+kind: type_checker
 status: proposed
 ---
 

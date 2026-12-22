@@ -1,4 +1,6 @@
 ---
+key: direnv
+kind: CLI
 status: proposed
 ---
 

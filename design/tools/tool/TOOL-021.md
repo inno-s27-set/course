@@ -1,4 +1,6 @@
 ---
+key: ripgrep
+kind: CLI
 status: proposed
 ---
 

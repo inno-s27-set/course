@@ -1,4 +1,6 @@
 ---
+key: gitlens
+kind: extension
 status: proposed
 ---
 

@@ -1,4 +1,6 @@
 ---
+key: jq
+kind: CLI
 status: proposed
 ---
 

@@ -1,4 +1,5 @@
 ---
+key: measurement_boundary
 status: proposed
 ---
 

@@ -59,15 +59,17 @@ Prefer Playwright for the browser exercise. Choose a type checker when preparing
 - [TOOL-029 · jq](tool/TOOL-029.md)
 - [TOOL-030 · GitLens](tool/TOOL-030.md)
 
+### Application stack
+
+- [TOOL-032 · FastAPI](tool/TOOL-032.md) is the backend framework.
+- [TOOL-033 · PostgreSQL](tool/TOOL-033.md) is the database management system (DBMS). Students can connect through the [psql CLI](tool/TOOL-001.md).
+
 ## Names students may encounter
 
 Staff can introduce these names where they appear. Students need no separate installation or administration exercise for them.
-Give an item a tool record if students start using it directly.
 
 | Name | Where it appears |
 | --- | --- |
-| PostgreSQL (Postgres) | The [database server](../topics/database.md) stores votes. Students connect with psql or pgAdmin. |
-| FastAPI | The [backend](../topics/backend.md) defines request handlers with this Python framework. |
 | Uvicorn | The [debug launch configuration](../topics/backend.md#proposed-local-workflow) starts this server to receive HTTP requests for the Python application. |
 | Caddy | The [reverse proxy](../topics/networking.md) routes a request from a published port to the application. |
 | OpenTelemetry | Staff set up [instrumentation](../topics/observability.md). Students may see its name when following a request across trace spans. |
@@ -79,7 +81,10 @@ Give an item a tool record if students start using it directly.
 ## Adding a record
 
 Use the name students encounter in the lab.
-Describe the prepared environment, link the [operations](../operations/README.md) it supports and give a concrete example.
+Add a record when a lab identifies a stack component or students operate a tool directly.
+Record its [stable key](../helpers/README.md#shared-nickel-registry) and technology kind in the front matter.
+Reuse the same ID in both roles. Listing a stack component alone implies no student practice or teaching coverage.
+For direct use, describe the prepared environment, link the [operations](../operations/README.md) it supports and give a concrete example.
 For example, psql executes SQL queries and the Python interpreter runs Python programs.
 Keep languages and formats such as SQL, Python, Bash syntax and YAML in the relevant topic guides.
 

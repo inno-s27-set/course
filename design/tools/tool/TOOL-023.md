@@ -1,4 +1,6 @@
 ---
+key: browser_devtools
+kind: debugger
 status: proposed
 ---
 

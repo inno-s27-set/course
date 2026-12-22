@@ -1,4 +1,6 @@
 ---
+key: lab_script
+kind: script
 status: proposed
 ---
 

@@ -1,4 +1,6 @@
 ---
+key: psql
+kind: CLI
 status: proposed
 ---
 

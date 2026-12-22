@@ -1,4 +1,6 @@
 ---
+key: github_actions
+kind: CI
 status: proposed
 ---
 

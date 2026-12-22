@@ -1,4 +1,6 @@
 ---
+key: nix
+kind: package_manager
 status: proposed
 ---
 

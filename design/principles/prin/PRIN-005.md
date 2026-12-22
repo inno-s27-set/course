@@ -1,4 +1,5 @@
 ---
+key: moving_preserves_total
 status: proposed
 ---
 

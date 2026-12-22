@@ -1,4 +1,6 @@
 ---
+key: pgadmin
+kind: GUI
 status: proposed
 ---
 

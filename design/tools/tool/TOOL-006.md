@@ -1,4 +1,6 @@
 ---
+key: browser
+kind: browser
 status: proposed
 ---
 

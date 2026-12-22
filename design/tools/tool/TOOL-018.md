@@ -1,4 +1,6 @@
 ---
+key: ruff
+kind: linter
 status: proposed
 ---
 

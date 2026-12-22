@@ -1,4 +1,5 @@
 ---
+key: latest_accepted_update
 status: proposed
 ---
 

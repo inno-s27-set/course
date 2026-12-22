@@ -1,4 +1,6 @@
 ---
+key: git
+kind: VCS
 status: proposed
 ---
 

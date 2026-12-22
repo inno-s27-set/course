@@ -1,4 +1,5 @@
 ---
+key: authorization
 status: proposed
 ---
 

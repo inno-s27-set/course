@@ -1,4 +1,6 @@
 ---
+key: python_interpreter
+kind: interpreter
 status: proposed
 ---
 

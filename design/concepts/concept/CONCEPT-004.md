@@ -1,4 +1,5 @@
 ---
+key: loopback_address
 status: proposed
 ---
 

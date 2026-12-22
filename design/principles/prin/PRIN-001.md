@@ -1,4 +1,5 @@
 ---
+key: restart_preserves_writable_layer
 status: proposed
 ---
 

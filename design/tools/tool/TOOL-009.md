@@ -1,4 +1,6 @@
 ---
+key: vs_code
+kind: editor
 status: proposed
 ---
 

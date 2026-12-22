@@ -10,7 +10,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and studies in `studies/<study-name>/`. Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
 - Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md). Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
-- Keep student tool records in `tools/tool/TOOL-NNN.md` and update the [tool index](tools/README.md).
+- Keep tool and stack component records in `tools/tool/TOOL-NNN.md` and update the [tool index](tools/README.md).
 - Follow the guides for [problems](problems/README.md) and [exercises](exercises/README.md).
 - Keep shared renderers, templates and tests in `helpers/`. See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
 
@@ -35,6 +35,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
+| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Concept, principle, operation, tool and competency records and indexes | `registry.ncl` |
 | `render_exercises.py` | `exercises/ex/EX-NNN.ncl` | `exercises/ex/EX-NNN.md` and the list in `exercises/README.md` |
 | `render_scope.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and exercises | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
 | `render_readiness.py` | Plans, optional weekly `review.toml`, check classifications and software brief inputs | `plans/review.md` |
@@ -56,18 +57,21 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 Use Python 3.11 or later with PyYAML and Nickel (included in `nix develop`). Run all renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
 
 ```sh
+python3 -B design/helpers/render_registry.py
 python3 -B design/helpers/render_exercises.py
 python3 -B design/helpers/render_scope.py
 python3 -B design/helpers/render_competencies.py
 python3 -B design/helpers/render_tools.py
 python3 -B design/helpers/render_briefs.py
 python3 -B design/helpers/render_readiness.py
+python3 -B design/helpers/render_registry.py --check
 python3 -B design/helpers/render_exercises.py --check
 python3 -B design/helpers/render_scope.py --check
 python3 -B design/helpers/render_competencies.py --check
 python3 -B design/helpers/render_tools.py --check
 python3 -B design/helpers/render_briefs.py --check
 python3 -B design/helpers/render_readiness.py --check
+python3 -B design/helpers/test_registry.py
 python3 -B design/helpers/test_readiness.py
 python3 -B design/helpers/test_briefs.py
 python3 -B design/helpers/test_competencies.py

@@ -6,6 +6,7 @@ Start with the [target competencies](competencies/README.md) and [individual exa
 Browse [engineering problems](problems/README.md) to see which exercises can help investigate each situation.
 Browse the [teaching plans](plans/README.md) for lecture and lab activities in the proposed sequence.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
+Use the [shared Nickel registry](helpers/README.md#shared-nickel-registry) to reference catalog records from lectures and labs.
 Review [planned tool exposure](curriculum/tools.md) across all weeks.
 See how the [worked example in Containers](topics/containers.md#worked-example) connects [concepts](concepts/README.md) and [principles](principles/README.md).
 Browse the [topics](topics/README.md), [tools](tools/README.md) and [operations](operations/README.md) used in practice.

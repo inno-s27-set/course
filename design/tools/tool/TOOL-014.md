@@ -1,4 +1,6 @@
 ---
+key: ssh
+kind: CLI
 status: proposed
 ---
 

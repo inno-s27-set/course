@@ -1,4 +1,6 @@
 ---
+key: playwright
+kind: framework
 status: proposed
 ---
 

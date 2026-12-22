@@ -77,6 +77,8 @@ One recorded week means a single known appearance. Further uses may be missing.
 | [jq](../tools/tool/TOOL-029.md) | ? | ? | 0 |
 | [GitLens](../tools/tool/TOOL-030.md) | ? | ? | 0 |
 | [ty](../tools/tool/TOOL-031.md) | ? | ? | 0 |
+| [FastAPI](../tools/tool/TOOL-032.md) | ? | ? | 0 |
+| [PostgreSQL](../tools/tool/TOOL-033.md) | ? | ? | 0 |
 
 ## Evidence
 

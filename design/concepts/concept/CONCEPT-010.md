@@ -1,4 +1,5 @@
 ---
+key: current_state_and_event_history
 status: proposed
 ---
 

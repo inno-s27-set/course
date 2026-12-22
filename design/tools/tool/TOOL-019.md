@@ -1,4 +1,6 @@
 ---
+key: pyright
+kind: type_checker
 status: proposed
 ---
 

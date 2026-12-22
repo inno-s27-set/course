@@ -1,4 +1,6 @@
 ---
+key: python_debugger
+kind: debugger
 status: proposed
 ---
 

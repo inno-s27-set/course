@@ -1,4 +1,5 @@
 ---
+key: replacement_reuses_mounted_data
 status: proposed
 ---
 

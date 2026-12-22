@@ -1,4 +1,5 @@
 ---
+key: composite_key
 status: proposed
 ---
 

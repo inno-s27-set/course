@@ -1,4 +1,5 @@
 ---
+key: test_oracle
 status: proposed
 ---
 

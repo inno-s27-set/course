@@ -1,4 +1,6 @@
 ---
+key: curl
+kind: CLI
 status: proposed
 ---
 

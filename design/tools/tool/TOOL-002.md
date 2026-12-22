@@ -1,4 +1,6 @@
 ---
+key: uv
+kind: CLI
 status: proposed
 ---
 

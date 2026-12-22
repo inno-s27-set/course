@@ -1,4 +1,6 @@
 ---
+key: terminal_and_shell
+kind: shell
 status: proposed
 ---
 

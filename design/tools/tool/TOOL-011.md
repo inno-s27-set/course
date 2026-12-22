@@ -1,4 +1,6 @@
 ---
+key: docker
+kind: platform
 status: proposed
 ---
 
