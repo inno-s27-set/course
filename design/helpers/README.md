@@ -49,6 +49,29 @@ The pilot review reads the linked catalogue titles, so regenerate it after renam
 Commit generated documents alongside their inputs.
 Use `python3 design/helpers/render_scope.py --check` to detect stale output.
 
+### Scheduling activities
+
+Use `[[lecture.activities]]` for timed lecture work and keep `[[activities]]` for lab investigations.
+Omit the lecture list when the breakdown is unknown. Use `activities = []` under `[lecture]` for a reviewed lecture with no individually scheduled activities.
+A nonempty list must fill the lecture budget. Lab activities must fill each numbered `investigation` in order, excluding the shared routine.
+Only student lab activities can be practical checkpoints.
+
+Give each activity an `id`, positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
+Set `actor` to `"staff"` or `"student"` in lectures. Existing lab entries default to students.
+Optional `requires` lists earlier activity IDs in lecture then lab order.
+Use one optional `exercise` ID per activity. Follow the [splitting guidance](../exercises/README.md#scheduling-and-review) when the decision or support changes.
+
+Use arrays of short descriptions for `supplied` choices, `decisions` left to students and expected `results`.
+Omit an array for unknown detail. An empty array means the author reviewed the field and found none.
+Keep staff demonstrations to exposure and assumptions. Schedule student decisions in a separate student activity.
+For reasoning from existing evidence, explain why no operation is needed in `no_operation`.
+
+> **Example — Lecture Polls.**
+> A staff demonstration can use `teaching = { OP-001 = "introduce" }` and
+> `operation_tools = { OP-001 = "TOOL-001" }` to show a query in psql.
+> Students can then predict the count from the displayed rows with `supplied = ["Poll ID"]` and `decisions = ["Which rows count?"]`.
+> The lab can still use the weekly pgAdmin default for the same operation.
+
 ### Granular teaching links
 
 See the [persistence plan](../plans/plan/PLAN-003/plan.toml) and its [generated table](../plans/plan/PLAN-003/README.md#teaching-links).
@@ -114,7 +137,8 @@ Keep tool IDs in the teaching records. Each category is independent.
 - In `[lecture]`, use `mentioned_tools` and `demonstrated_tools` arrays of TOOL IDs.
   An omitted array means unknown. An empty array means reviewed with no tools in that category.
 - Select a tool for each known operation in `[operation_tools]`, for example `OP-001 = "TOOL-005"`.
-  The selected tool must be linked from the operation. Each activity using that operation counts as practice.
+  An activity's inline `operation_tools` overrides individual weekly choices for that activity only.
+  The operation must list the selected tool. Staff demonstrations and assumed operations give no practice credit.
   An unmapped operation leaves the lab list incomplete. Other catalogue options receive no credit.
 - For checks classified as `Quiz` or `Sample` in [competencies.toml](../curriculum/competencies.toml), list `tested_tools` using the same array convention.
   Include only tools the question tests or the individual practical check requires students to use.

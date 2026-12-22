@@ -1,11 +1,10 @@
 """Generate the pilot tool exposure review with Python 3.11+."""
 import argparse
 from collections import defaultdict
-import re
 
-from plans import load_plans
+from plans import activity_operations, load_plans, scheduled, validate_tools
 from render_competencies import load_competencies
-from render_scope import CURRICULUM, HELPERS, activity_operations, catalogue_title
+from render_scope import CURRICULUM, HELPERS, catalogue_title
 
 OUTPUT = CURRICULUM / "tools.md"
 CATEGORIES = ("Mentioned", "Demonstrated", "Practised", "Quiz", "Individual practical")
@@ -36,26 +35,25 @@ def coverage(pilot, profiles, tools):
     for category in ("Mentioned", "Demonstrated"):
         record(category, lecture.get(category.lower() + "_tools"), "lecture")
 
-    selected = pilot["operation_tools"]
-    used = set()
-    for activity in pilot["activities"]:
+    defaults = pilot.get("operation_tools", {})
+    used, unmapped = set(), set()
+    for activity in scheduled(pilot):
         operations = activity_operations(activity)
-        if bool(operations) == bool(activity.get("no_operation")):
-            raise ValueError(f"Invalid operations for {activity['id']}")
+        local = activity.get("operation_tools", {})
+        validate_tools(local, operations)
+        selected = defaults | local
         for op in operations:
-            if op not in used:
-                catalogue_title(op, "operations/op")
-                if op in selected:
-                    text = (HELPERS.parent / "operations/op" / f"{op}.md").read_text()
-                    options = re.findall(r"tools/tool/(TOOL-\d{3})\.md", text)
-                    if selected[op] not in options:
-                        raise ValueError(f"Invalid tool for {op}: {selected[op]}")
-                used.add(op)
-            if activity.get("teaching", {}).get(op) == "assume":
+            catalogue_title(op, "operations/op")
+            used.add(op)
+            if op not in selected:
+                unmapped.add(op)
+            role = activity.get("teaching", {}).get(op)
+            if role == "assume":
                 continue
-            record("Practised", [selected[op]] if op in selected else None, activity["id"])
-    if selected.keys() - used:
-        raise ValueError(f"Unused operation mappings: {selected.keys() - used}")
+            category = ("Demonstrated" if activity.get("actor") == "staff"
+                        or role == "introduce" else "Practised")
+            record(category, [selected[op]] if op in selected else None, activity["id"])
+    validate_tools(defaults, used)
 
     if profiles.keys() != {check["id"] for check in pilot["checks"]}:
         raise ValueError("Check IDs disagree with competency profiles")
@@ -66,7 +64,7 @@ def coverage(pilot, profiles, tools):
             record(category, check.get("tested_tools"), key)
         elif "tested_tools" in check:
             raise ValueError(f"Unexpected tested_tools for {key}")
-    return evidence, unknown, used - selected.keys()
+    return evidence, unknown, unmapped
 
 
 def history(current, previous):
@@ -113,7 +111,7 @@ def render(pilot, profiles):
         + " | ".join(names(evidence[c], c in unknown) for c in CATEGORIES[-2:]) + " |", "",
     ]
     if unmapped:
-        lines += ["Lab tool selections are missing for " + ", ".join(sorted(unmapped)) + ".", ""]
+        lines += ["Activity tool selections are missing for " + ", ".join(sorted(unmapped)) + ".", ""]
     lines += [
         "## Tool matrix", "",
         "| Tool | " + " | ".join(CATEGORIES) + " |",

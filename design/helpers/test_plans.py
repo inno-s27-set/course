@@ -9,8 +9,9 @@ import yaml
 
 from render_competencies import html, load_competencies, model
 from render_scope import topic_coverage, topic_memberships, variant_assumptions, views
-from render_tools import render as render_tools
-from plans import CURRICULUM, PLANS, load_plans
+from render_tools import coverage, inventory, render as render_tools
+from simulate_workload import schedule
+from plans import CURRICULUM, PLANS, load_plans, validate
 
 
 class PlanTests(unittest.TestCase):
@@ -77,6 +78,100 @@ class PlanTests(unittest.TestCase):
                 self.assertIn(f"## Check · {plan['level']}\n", body)
             if "limit" in plan:
                 self.assertIn("## Depth limit\n", body)
+
+    def lecture_plan(self):
+        path = self.records / "PLAN-007/plan.toml"
+        with path.open("a") as source:
+            source.write("""
+[[lecture.activities]]
+id = "model"
+actor = "staff"
+minutes = 50
+task = "Show the stored choices."
+support = "Project the query."
+outcomes = ["W7-01"]
+teaching = { OP-001 = "introduce" }
+operation_tools = { OP-001 = "TOOL-001" }
+supplied = ["Poll ID"]
+
+[[lecture.activities]]
+id = "forecast"
+actor = "student"
+minutes = 40
+task = "Predict the next count."
+support = "Leave the rows visible."
+requires = ["model"]
+outcomes = ["W7-01", "W7-02"]
+teaching = { CONCEPT-001 = "guided", PRIN-001 = "independent" }
+no_operation = "Reason from the projected rows."
+decisions = ["Which rows count?"]
+supplied = []
+results = ["One vote per voter."]
+""")
+        return load_plans(self.root)
+
+    def test_lecture_guide_and_lab_clock(self):
+        plans = self.lecture_plan()
+        plan = plans["count"]
+        plan["activities"][0]["requires"] = ["forecast"]
+        pages = views(plans, self.root)
+        page = pages[self.records / "PLAN-007/README.md"]
+        guide = page.split("## Instructor guide")[1].split("## Software variant")[0]
+        self.assertIn("The 180-minute lab includes 100 minutes for the 2 investigations "
+                      "and 80 minutes for the shared routine.", guide)
+        self.assertLess(guide.index("· model —"), guide.index("· forecast —"))
+        self.assertLess(guide.index("· forecast —"), guide.index("· inspect —"))
+        self.assertIn("**Staff demonstration** · model", guide)
+        self.assertIn("**Student practice** · forecast", guide)
+        self.assertIn("**Supplied choices** · None", guide)
+        self.assertIn("**Supplied choices** · Poll ID", guide)
+        self.assertEqual(guide.count("**Student decisions**"), 1)
+        self.assertIn("Which rows count?", guide)
+        self.assertIn("One vote per voter.", guide)
+        self.assertIn("No separate operation. Reason from the projected rows.", page)
+        self.assertIn("| model | Exposure |", page)
+        self.assertIn("TOOL-001", next(r for r in page.splitlines() if r.startswith("| model | [OP")))
+        self.assertIn("TOOL-005", next(r for r in page.splitlines() if r.startswith("| inspect | [OP")))
+        self.assertIn("PLAN-007/README.md) · 177 min", pages[CURRICULUM / "topic-coverage.md"])
+        self.assertEqual(schedule(plan, 5, 10), schedule(load_plans()["count"], 5, 10))
+        db = model(plans, plan, load_competencies())
+        self.addCleanup(db.close)
+        self.assertEqual(db.execute("SELECT sum(minutes) FROM item WHERE week=7").fetchone()[0], 100)
+        evidence, _, _ = coverage(plan, load_competencies()["pilot"], inventory())
+        self.assertEqual(evidence["Demonstrated"]["TOOL-001"], ["model"])
+        self.assertNotIn("TOOL-001", evidence["Practised"])
+
+    def test_empty_and_omitted_lecture(self):
+        plans = load_plans(self.root)
+        page = self.records / "PLAN-003/README.md"
+        self.assertNotIn("No individual lecture activities", views(plans, self.root)[page])
+        plans["persistence"]["lecture"]["activities"] = []
+        self.assertIn("No individual lecture activities", views(plans, self.root)[page])
+
+    def test_invalid_lecture(self):
+        plans = self.lecture_plan()
+        staff, student = plans["count"]["lecture"]["activities"]
+        for step, changes, error in [
+            (staff, {"id": "inspect"}, "duplicate ID"),
+            (staff, {"actor": None}, "actor"),
+            (staff, {"support": " "}, "support"),
+            (staff, {"teaching": {"OP-001": "guided"}}, "teaching role"),
+            (staff, {"decisions": ["Choose"]}, "Student decisions"),
+            (staff, {"requires": ["forecast"]}, "earlier activities"),
+            (staff, {"outcomes": ["W7-02"]}, "precedes prerequisite"),
+            (student, {"outcomes": ["missing"]}, "outcome references"),
+            (student, {"exercise": "EX-999"}, "EX reference"),
+            (student, {"minutes": 39}, "lecture budget"),
+            (student, {"investigation": 1}, "Lecture activity"),
+            (student, {"results": [" "]}, "results"),
+            (student, {"no_operation": ""}, "operation mapping"),
+            (staff, {"no_operation": "Reasoning"}, "operation mapping"),
+            (staff, {"operation_tools": {"OP-001": "TOOL-006"}}, "Invalid tool"),
+            (staff, {"operation_tools": {"OP-003": "TOOL-003"}}, "Unused"),
+        ]:
+            with self.subTest(changes=changes), patch.dict(step, changes):
+                with self.assertRaisesRegex(ValueError, error):
+                    validate(plans)
 
     def test_optional_exercise_links(self):
         plans = load_plans(self.root)

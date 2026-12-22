@@ -61,21 +61,21 @@ Each student operates their own instance with wiki syntax and TA help available.
 ## Instructor guide
 
 Record the original poll, voter and choice and PostgreSQL uptime before intervention.
-Allow 100 minutes for the 2 investigations.
+The 180-minute lab includes 100 minutes for the 2 investigations and 80 minutes for the shared routine.
 Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback.
 The default signal leaves no opportunity for application cleanup.
 
 ### Why did saving time out? · 15 minutes
 
-| Minutes | Student action and expected observation | Support and pilot notes | Outcomes |
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
 | 15 | **Eligible for a practical check** · recover — Reproduce the timeout. Identify the project and service with `docker compose ps` and inspect recent service logs. Stop and start only the application normally. Retry the save and verify the original record and database uptime. | If the hang recurs after every restart, ask when to redeploy a corrected revision. A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place. Deleting volumes destroys evidence. | W3-01 |
 
 ### Why does a record survive restart but disappear after replacement? · 85 minutes
 
-| Minutes | Student action and expected observation | Support and pilot notes | Outcomes |
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 35 | **Practice** · [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · compare — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. | Supply the replacement command. Ask why a successful restart test concealed the missing mount. | W3-02 |
+| 35 | **Student practice** · [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · compare — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. | Supply the replacement command. Ask why a successful restart test concealed the missing mount. | W3-02 |
 | 50 | **Eligible for a practical check** · [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · repair — Apply the patch mounting `records` at `/data`. Locally and on staging, save a fresh vote, replace the database container and verify the same record and volume. Explain what automatic cleanup retains. | Provide the staging procedure. Compare mount source and destination before and after replacement. The patch cannot restore discarded data. | W3-02 |
 
 ## Teaching links

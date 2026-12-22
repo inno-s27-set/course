@@ -68,7 +68,7 @@ Students may work in pairs, consult the wiki, ask a TA and use [progressive hint
 Start with the working build on staging.
 Give students only the [opening prompt](../../../curriculum/weeks.md#student-opening-prompt) and reference for another voter.
 Record unaided progress before sharing the walkthrough.
-Allow 100 minutes for the 2 investigations.
+The 180-minute lab includes 100 minutes for the 2 investigations and 80 minutes for the shared routine.
 Count shared activities once and measure TA time separately.
 During the pilot, record delays and which steps required help.
 Students can request a [practical check](../../../assessment/assessment.md#requesting-a-practical-check) at either marked step.
@@ -76,23 +76,23 @@ Serve scheduled and overdue requests before early requests.
 
 ### Which votes belong to this poll? · 45 minutes
 
-| Minutes | Student action and expected observation | Support and pilot notes | Outcomes |
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 10 | **Practice** · inspect — On the working build predict the tally, adapt the lookup to record both polls before the switch and capture Ana’s request in the browser. Match the request to its handler. | Prepare pgAdmin and a query example for another voter. Record hints separately. | W7-01 |
-| 8 | **Practice** · join — Repeat the lookup and run the supplied join. Verify the changed row and unchanged control, close and refresh. Identify the latest-choice rule, then load the faulty snapshot. | Record whether the trace was unaided. The snapshot includes Ana’s A in closed poll 18. | W7-01 |
-| 10 | **Practice** · trace — Match the 3/0 results request to its event. Find the row for poll 18 and locate the missing filter. | Reuse the week 5 search and provide the log message as a source navigation hint. | W7-02 |
-| 12 | **Practice** · filter — Apply the filter patch, test, deploy and repeat the request. The repository returns only poll 17 rows but the page shows 2/0. | Time the build and ingestion delay. Check the deployed revision before interpreting an old result. | W7-02 |
+| 10 | **Student practice** · inspect — On the working build predict the tally, adapt the lookup to record both polls before the switch and capture Ana’s request in the browser. Match the request to its handler. | Prepare pgAdmin and a query example for another voter. Record hints separately. | W7-01 |
+| 8 | **Student practice** · join — Repeat the lookup and run the supplied join. Verify the changed row and unchanged control, close and refresh. Identify the latest-choice rule, then load the faulty snapshot. | Record whether the trace was unaided. The snapshot includes Ana’s A in closed poll 18. | W7-01 |
+| 10 | **Student practice** · trace — Match the 3/0 results request to its event. Find the row for poll 18 and locate the missing filter. | Reuse the week 5 search and provide the log message as a source navigation hint. | W7-02 |
+| 12 | **Student practice** · filter — Apply the filter patch, test, deploy and repeat the request. The repository returns only poll 17 rows but the page shows 2/0. | Time the build and ingestion delay. Check the deployed revision before interpreting an old result. | W7-02 |
 | 5 | **Eligible for a practical check** · predict — Record both counts in the report, explain the passing test and predict what the next check will show. | Accept a testable hypothesis before debugger confirmation. | W7-02, W7-03 |
 
 ### Which choice gets Ana’s vote? · 55 minutes
 
-| Minutes | Student action and expected observation | Support and pilot notes | Outcomes |
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 8 | **Practice** · compare — Group current choices for poll 17 in SQL and compare 1/1 with the API’s 2/0. | Reuse the filter and change only the aggregation. | W7-03 |
-| 12 | **Practice** · debug — Pause the local service as it credits Ana’s B to A. Compare its input and result. | Verify the same seed data and first patch locally. Check which host the browser targets. | W7-03 |
-| 15 | **Practice** · deploy — Apply the tally patch, run both tests and deploy. Check 1/1 for poll 17 and 1/0 for poll 18. | Before running the two-poll case, predict what the single-poll test leaves untested. | W7-04, W7-05 |
+| 8 | **Student practice** · compare — Group current choices for poll 17 in SQL and compare 1/1 with the API’s 2/0. | Reuse the filter and change only the aggregation. | W7-03 |
+| 12 | **Student practice** · debug — Pause the local service as it credits Ana’s B to A. Compare its input and result. | Verify the same seed data and first patch locally. Check which host the browser targets. | W7-03 |
+| 15 | **Student practice** · deploy — Apply the tally patch, run both tests and deploy. Check 1/1 for poll 17 and 1/0 for poll 18. | Before running the two-poll case, predict what the single-poll test leaves untested. | W7-04, W7-05 |
 | 12 | **Eligible for a practical check** · repeat — Reset to open poll 17 with both voters on A. Repeat the switch, inspect the saved B, close and verify both polls. Save evidence before resetting. | Keep the teacher and student sessions separate. Students can [update a queued request](../../../assessment/assessment.md#requesting-a-practical-check) without losing their place. After reset, ask for a repeat or choose another eligible checkpoint. | W7-04 |
-| 8 | **Practice** · review — Explain the test claim using the saved results and submit the lab for checking. | Time the checker response and any retry. Reuse the earlier test results. | W7-05 |
+| 8 | **Student practice** · review — Explain the test claim using the saved results and submit the lab for checking. | Time the checker response and any retry. Reuse the earlier test results. | W7-05 |
 
 ## Teaching links
 

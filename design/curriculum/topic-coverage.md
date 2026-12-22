@@ -9,7 +9,7 @@ Outcomes and assumptions give context only. Assessment shows what a prompt reque
 ## Activity time
 
 Each activity with exposure or practice counts once across all items and topics.
-Lecture budgets and activities with only assumed prerequisites are excluded.
+Only timed activities count. Summary budgets and activities with only assumed prerequisites are excluded.
 
 - [Week 3](../plans/plan/PLAN-003/README.md) · 100 min
 - [Week 4](../plans/plan/PLAN-004/README.md) · 100 min

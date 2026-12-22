@@ -64,22 +64,22 @@ Supply the expected poll ID.
 
 Start with Caddy published only on VM loopback at port 8080.
 Keep the [viewer tunnel](../../../topics/networking.md#staging-access-paths) separate from direct application requests.
-Allow 100 minutes for the 2 investigations.
+The 180-minute lab includes 100 minutes for the 2 investigations and 80 minutes for the shared routine.
 Send one direct HTTP request at a time.
 Bypass client proxies and use the same method, path and port throughout.
 Record whether each attempt connected before interpreting an HTTP status.
 
 ### Which revision is running on the VM? · 35 minutes
 
-| Minutes | Student action and expected observation | Support and pilot notes | Outcomes |
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
 | 35 | **Eligible for a practical check** · verify-build — Connect to the assigned VM over SSH. Check the host and checkout, build and deploy, then compare the running revision with the requested one. | Run the identity probe on the VM so it works before the repair. Missing build metadata blocks verification. A checkout alone cannot identify the running build. | W4-01 |
 
 ### Why can only the VM reach the service? · 65 minutes
 
-| Minutes | Student action and expected observation | Support and pilot notes | Outcomes |
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 35 | **Practice** · [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md) · probe — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Inspect the published address and Caddy route to explain the two failures. | If several events match, pause other traffic and repeat the request in a fresh time window. If the control event is missing, check the stream, filters, time window and ingestion delay. Repeat the successful control before interpreting silence. | W4-02 |
+| 35 | **Student practice** · [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md) · probe — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Inspect the published address and Caddy route to explain the two failures. | If several events match, pause other traffic and repeat the request in a fresh time window. If the control event is missing, check the stream, filters, time window and ingestion delay. Repeat the successful control before interpreting silence. | W4-02 |
 | 30 | **Eligible for a practical check** · [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md) · retest — Apply the patch and redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback. | If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules. The results alone cannot identify a particular firewall or VPN fault. | W4-02 |
 
 ## Software variant prerequisites

@@ -63,6 +63,11 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(db.execute("SELECT sum(minutes) FROM item").fetchone()[0],
                          11 * 180 - 8 * 80)
         page = html(db, self.pilot)
+        buttons = re.findall(r'<button value="(\d+)">([^<]+)</button>', page)
+        self.assertEqual(len(buttons), len(self.plans))
+        for (week, title), plan in zip(buttons, self.plans.values()):
+            self.assertEqual(int(week), plan["week"])
+            self.assertTrue(title.endswith(f" · {plan['lab']['minutes']} min"), title)
         ids = re.findall(r'\bid="([^"]+)"', page)
         self.assertEqual(len(ids), len(set(ids)))
         for ref in re.findall(r'href="#([^"]+)"', page):

@@ -13,7 +13,7 @@ Practical checks are sampled. They do not establish that every student used the 
 | --- | --- | --- | --- | --- | --- |
 | 7 | Browser, OpenObserve, Python debugger, pgAdmin, ? | ? | ? | — | OpenObserve, pgAdmin |
 
-Lab tool selections are missing for OP-007, OP-008, OP-009, OP-010.
+Activity tool selections are missing for OP-007, OP-008, OP-009, OP-010.
 
 ## Tool matrix
 

@@ -6,7 +6,7 @@ import sqlite3
 import tomllib
 
 from render_scope import catalogue_title, render_pilot
-from plans import CURRICULUM, HELPERS, load_plans, validate
+from plans import CURRICULUM, HELPERS, load_plans, scheduled, validate
 
 
 def load_competencies():
@@ -43,6 +43,7 @@ def model(plans, pilot, data):
 def populate(db, plans, pilot, data, targets):
     db.executescript("""
         PRAGMA foreign_keys = ON;
+        CREATE TABLE session(week INTEGER PRIMARY KEY, lab_minutes INTEGER);
         CREATE TABLE item(
             id TEXT PRIMARY KEY, week INTEGER, kind TEXT, title TEXT, body TEXT,
             level TEXT, minutes INTEGER, status TEXT, evidence TEXT,
@@ -85,6 +86,7 @@ def populate(db, plans, pilot, data, targets):
     profiles = data["profiles"]
     for key, plan in plans.items():
         number = plan["week"]
+        db.execute("INSERT INTO session VALUES(?,?)", (number, plan.get("lab", {}).get("minutes")))
         if key not in targets:
             add(key, "Draft", plan["title"], plan["problem"])
             continue
@@ -140,8 +142,11 @@ def populate(db, plans, pilot, data, targets):
                 connect(oid, "requires", o["requires"] or plan["requires"])
                 connect(oid, "develops", [key, *data["extra_competencies"].get(oid, [])])
             for a in pilot["activities"]:
-                add(a["id"], "Activity", a["task"], "Guidance · " + a["support"],
-                    minutes=a["minutes"])
+                staff = a.get("actor") == "staff"
+                add(a["id"], "Demonstration" if staff else "Activity", a["task"],
+                    "Guidance · " + a["support"], minutes=a["minutes"])
+                if staff:
+                    continue
                 connect(key, "practice", [a["id"]])
                 for oid in a["outcomes"]:
                     connect(oid, "practice", [a["id"]])
@@ -234,7 +239,8 @@ def add_progression(db, plans, data):
                 add(ref, key, "Plan support", help_text)
         for outcome in plan.get("outcomes", []):
             oid = outcome["id"]
-            activities = [a["id"] for a in plan["activities"] if oid in a["outcomes"]]
+            activities = [a["id"] for a in scheduled(plan)
+                          if oid in a["outcomes"] and a.get("actor") != "staff"]
             for ref in outcome["targets"]:
                 add(ref, key, oid, ", ".join(activities) or "No mapped activity")
         for check in plan.get("checks", []):
@@ -362,11 +368,11 @@ def html(db, pilot):
             data-evidence="{r['evidence']}" data-status="{r['status']}">
             <small>{" · ".join(filter(None,meta))}</small>
             <h2>{clean(r["title"])}</h2>{body}</article>''')
-    schedule = db.execute("""SELECT week,id,title,
-        (SELECT sum(minutes) FROM item WHERE week=t.week) minutes
-        FROM item t WHERE kind IN ('Competency','Draft') ORDER BY week""")
-    nav = "".join(f'<button value="{r["week"]}">W{r["week"]} · {clean(r["title"])}'
-                  f' · {r["minutes"]} min</button>' for r in schedule)
+    schedule = db.execute("""SELECT week,title,lab_minutes FROM item JOIN session USING(week)
+        WHERE kind IN ('Competency','Draft') ORDER BY week""")
+    nav = "".join(f'<button value="{week}">W{week} · {clean(title)}'
+                  + (f' · {minutes} min' if minutes is not None else '') + '</button>'
+                  for week, title, minutes in schedule)
     options = "".join(f'<option>{x}</option>' for x in sorted({r["evidence"] for r in rows} - {""}))
     number = db.execute("SELECT week FROM item WHERE id=?", (pilot["key"],)).fetchone()[0]
     return ((HELPERS / "review.template.html").read_text().replace("@schedule@", nav)

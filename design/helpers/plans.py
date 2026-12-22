@@ -43,7 +43,17 @@ def load_plans(root=PLANS):
 def validate(plans):
     seen = set()
     for key, plan in plans.items():
-        for entry in (plan, *plan.get("activities", [])):
+        lecture = plan.get("lecture", {})
+        for group, field in ((lecture, "activities"), (plan, "activities"),
+                             (plan, "outcomes"), (plan, "checks")):
+            records = group.get(field, [])
+            if not isinstance(records, list) or any(not isinstance(r, dict) for r in records):
+                raise ValueError(f"Invalid {field} in {key}")
+        for field in ("mentioned_tools", "demonstrated_tools"):
+            validate_tool_list(lecture, field)
+        for check in plan.get("checks", []):
+            validate_tool_list(check, "tested_tools")
+        for entry in (plan, *scheduled(plan)):
             if "variants" in entry or "variant" in entry:
                 raise ValueError(f"{key} inherits its software variant from the week number")
         missing = set(plan["requires"]) - seen
@@ -78,3 +88,179 @@ def validate(plans):
                     raise ValueError(f"{key} needs two or three investigations")
             if tasks and minutes is not None and total != minutes:
                 raise ValueError(f"{key} allocates {total} of {minutes} {kind} minutes")
+        if any(field in plan for field in ("outcomes", "activities", "checks")) or lecture.get("activities"):
+            validate_schedule(plan)
+        elif "operation_tools" in plan:
+            validate_tools(plan["operation_tools"], [])
+
+
+def catalogue_title(ref, folder, root=HELPERS.parent):
+    prefix = folder.split("/")[-1].upper()
+    path = Path(folder) / f"{ref}.md"
+    record = root / path
+    if not isinstance(ref, str) or not re.fullmatch(rf"{prefix}-[0-9]{{3}}", ref) or not record.is_file():
+        raise ValueError(f"Invalid {prefix} reference: {ref}")
+    title = next((line[2:] for line in record.read_text().splitlines() if line.startswith("# ")), "")
+    if not title.startswith(f"{ref} · "):
+        raise ValueError(f"Invalid catalogue heading in {path}")
+    return title
+
+
+ITEM_FOLDERS = {"CONCEPT": "concepts/concept", "PRIN": "principles/prin", "OP": "operations/op"}
+
+
+ACTIVITY_ROLES = {
+    "introduce": ("Exposure", "introduce", ""),
+    "assume": ("Assumed prerequisite", "assume", ""),
+    "guided": ("Guided practice", "practice", "guided"),
+    "independent": ("Independent practice", "practice", "independent"),
+    "practise": ("Practice (guidance unknown)", "practice", "guidance unknown"),
+}
+
+
+def activity_operations(step):
+    return step.get("operations", [ref for ref in step.get("teaching", {}) if ref.startswith("OP-")])
+
+
+def scheduled(plan):
+    return plan.get("lecture", {}).get("activities", []) + plan.get("activities", [])
+
+
+def distinct(values):
+    return (isinstance(values, list) and all(isinstance(v, str) and v.strip() for v in values)
+            and len(values) == len(set(values)))
+
+
+def validate_tool_list(record, field):
+    refs = record.get(field, [])
+    if not distinct(refs):
+        raise ValueError(f"Invalid {field}: {refs}")
+    for ref in refs:
+        catalogue_title(ref, "tools/tool")
+
+
+def validate_tools(mapping, operations):
+    if not isinstance(mapping, dict) or mapping.keys() - set(operations):
+        raise ValueError(f"Unused or invalid operation mappings: {mapping}")
+    for op, tool in mapping.items():
+        catalogue_title(tool, "tools/tool")
+        source = (HELPERS.parent / "operations/op" / f"{op}.md").read_text()
+        if tool not in re.findall(r"tools/tool/(TOOL-\d{3})\.md", source):
+            raise ValueError(f"Invalid tool for {op}: {tool}")
+
+
+def validate_activity(step, lecture):
+    ident = step["id"]
+    actor = step.get("actor", None if lecture else "student")
+    if actor not in ("staff", "student"):
+        raise ValueError(f"Invalid actor at {ident}")
+    if type(step.get("minutes")) is not int or step["minutes"] <= 0:
+        raise ValueError(f"Invalid duration at {ident}")
+    for field in ("task", "support"):
+        if not isinstance(step.get(field), str) or not step[field].strip():
+            raise ValueError(f"Missing {field} at {ident}")
+    for field in ("decisions", "supplied", "results"):
+        if field in step and not distinct(step[field]):
+            raise ValueError(f"Invalid {field} at {ident}")
+    if actor == "staff" and step.get("decisions"):
+        raise ValueError(f"Student decisions during demonstration at {ident}")
+    if "exercise" in step:
+        catalogue_title(step["exercise"], "exercises/ex")
+    if "teaching" in step:
+        teaching = step["teaching"]
+        if not isinstance(teaching, dict) or not teaching or "operations" in step:
+            raise ValueError(f"Invalid teaching mapping for {ident}")
+        for ref, role in teaching.items():
+            folder = ITEM_FOLDERS.get(ref.partition("-")[0])
+            if not folder:
+                raise ValueError(f"Invalid teaching item: {ref}")
+            catalogue_title(ref, folder)
+            if (not isinstance(role, str) or role not in ACTIVITY_ROLES
+                    or actor == "staff" and role not in ("introduce", "assume")):
+                raise ValueError(f"Invalid teaching role at {ident}: {role}")
+    ops = activity_operations(step)
+    reason = step.get("no_operation")
+    if (not distinct(ops) or (ops and "no_operation" in step)
+            or (not ops and (not isinstance(reason, str) or not reason.strip()))):
+        raise ValueError(f"Invalid operation mapping for {ident}")
+    for op in step.get("operations", []):
+        catalogue_title(op, "operations/op")
+    validate_tools(step.get("operation_tools", {}), ops)
+
+
+def validate_schedule(plan):
+    key = plan["key"]
+    lecture = plan.get("lecture", {})
+    lecture_steps = lecture.get("activities", [])
+    activities = plan.get("activities", [])
+    outcomes, checks = plan.get("outcomes", []), plan.get("checks", [])
+    steps_in_order = scheduled(plan)
+    if not outcomes or not activities or not checks or not plan.get("lab", {}).get("tasks"):
+        raise ValueError(f"Incomplete detailed schedule in {key}")
+    ids = set()
+    for item in outcomes + steps_in_order + checks:
+        if not isinstance(item.get("id"), str) or not item["id"].strip() or item["id"] in ids:
+            raise ValueError(f"Missing or duplicate ID: {item.get('id')}")
+        ids.add(item["id"])
+
+    known = set()
+    for outcome in outcomes:
+        if not distinct(outcome.get("requires")):
+            raise ValueError(f"Invalid prerequisites for {outcome['id']}")
+        missing = set(outcome["requires"]) - known
+        if missing or outcome.get("level") not in LEVELS:
+            raise ValueError(f"Invalid level or prerequisite for {outcome['id']}: {missing}")
+        known.add(outcome["id"])
+    for label, records in (("activities", steps_in_order), ("checks", checks)):
+        covered = set()
+        for item in records:
+            if not distinct(item.get("outcomes")):
+                raise ValueError(f"Invalid outcome references in {item['id']}")
+            refs = set(item["outcomes"])
+            if not refs or refs - known:
+                raise ValueError(f"Invalid outcome references in {item['id']}")
+            covered.update(refs)
+        if covered != known:
+            raise ValueError(f"Missing {label} for {known - covered}")
+
+    earlier = set()
+    first = {}
+    for position, step in enumerate(steps_in_order):
+        in_lecture = position < len(lecture_steps)
+        validate_activity(step, in_lecture)
+        if in_lecture and "investigation" in step:
+            raise ValueError(f"Lecture activity in lab at {step['id']}")
+        needs = step.get("requires", [])
+        if not distinct(needs) or set(needs) - earlier:
+            raise ValueError(f"Expected earlier activities for {step['id']}")
+        earlier.add(step["id"])
+        for ref in step["outcomes"]:
+            first.setdefault(ref, position)
+    validate_tools(plan.get("operation_tools", {}),
+                   {op for step in steps_in_order for op in activity_operations(step)})
+    if lecture_steps and sum(a["minutes"] for a in lecture_steps) != lecture.get("minutes"):
+        raise ValueError(f"{key} activity minutes disagree with lecture budget")
+
+    steps = {a["id"]: a for a in activities if a.get("actor", "student") == "student"}
+    eligible = set()
+    for check in checks:
+        if "checkpoint" in check:
+            checkpoint = check["checkpoint"]
+            step = steps.get(checkpoint) if isinstance(checkpoint, str) else None
+            if not step or not set(step["outcomes"]).intersection(check["outcomes"]):
+                raise ValueError(f"Invalid eligible checkpoint for {check['id']}")
+            eligible.add(step["id"])
+
+    totals = [0] * len(plan["lab"]["tasks"])
+    for step in activities:
+        n = step.get("investigation")
+        if type(n) is not int or not 1 <= n <= len(totals) or any(totals[n:]):
+            raise ValueError(f"Invalid investigation order at {step['id']}")
+        totals[n - 1] += step["minutes"]
+    for outcome in outcomes:
+        if any(first[p] >= first[outcome["id"]] for p in outcome["requires"]):
+            raise ValueError(f"Activity precedes prerequisite for {outcome['id']}")
+    if {steps[ident]["investigation"] for ident in eligible} != set(range(1, len(totals) + 1)):
+        raise ValueError("Each investigation needs an eligible practical checkpoint")
+    if totals != [m for m, _ in plan["lab"]["tasks"]]:
+        raise ValueError(f"{key} activity minutes {totals} disagree with lab tasks")
