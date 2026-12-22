@@ -2,98 +2,174 @@
 
 # Planned tool exposure
 
-Only [Week 7](../plans/plan/PLAN-007/plan.toml) has been reviewed for this pilot.
-All other weeks have unknown coverage. A question mark means information is missing.
-A dash means the reviewed records show no exposure in that category.
-Practical checks are sampled. They do not establish that every student used the tool.
+A dash means reviewed and empty. A question mark marks incomplete records.
+First recorded lists the earliest evidence available, even when earlier weeks are unknown.
+New interfaces counts distinct first exposures only when earlier coverage is complete.
+Reuse requires a positive record in an earlier week. Staff supply counts toward neither.
+Individual practical checks sample students. They do not establish use by everyone.
 
 ## Weekly summary
 
-| Week | Recorded tools | Introduced | Reused | Quiz | Individual practical |
-| --- | --- | --- | --- | --- | --- |
-| 7 | Browser, Course script (./lab), OpenObserve, Python debugger, VS Code, pgAdmin, pytest | ? | ? | — | OpenObserve, pgAdmin |
+| Week | New interfaces | First recorded | Reused | Staff supply | Mentioned | Demonstrated | Practised | Assumed | Quiz | Individual practical |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [1](../plans/plan/PLAN-001/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [2](../plans/plan/PLAN-002/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [3](../plans/plan/PLAN-003/plan.toml) | ? | Docker Compose, ? | ? | ? | ? | ? | Docker Compose, ? | ? | — | ? |
+| [4](../plans/plan/PLAN-004/plan.toml) | ? | OpenObserve, SSH, curl, ? | ? | ? | ? | ? | OpenObserve, SSH, curl | SSH, ? | — | ? |
+| [5](../plans/plan/PLAN-005/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [6](../plans/plan/PLAN-006/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [7](../plans/plan/PLAN-007/plan.toml) | ? | Browser, Course script (./lab), Git, Python debugger, VS Code, pgAdmin, pytest | OpenObserve, ? | ? | — | pgAdmin | Browser, Course script (./lab), OpenObserve, Python debugger, VS Code, pgAdmin, pytest | Browser, Course script (./lab), Git, VS Code | — | OpenObserve, pgAdmin |
+| [8](../plans/plan/PLAN-008/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [9](../plans/plan/PLAN-009/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [10](../plans/plan/PLAN-010/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [11](../plans/plan/PLAN-011/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+
+## Selections and prerequisites
+
+Only earlier student practice supports an assumption or check.
+Checks follow their named activity. For checks without a checkpoint, only prior weeks count.
+
+- [W3 · recover](../plans/plan/PLAN-003/plan.toml#L59) — Missing tool selection for OP-012 (Practised).
+- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.toml#L88) — Tested tools unknown (Individual practical).
+- [W3 · repair](../plans/plan/PLAN-003/plan.toml#L78) — Missing tool selection for OP-010 (Assumed).
+- [W3 · mount-demo](../plans/plan/PLAN-003/plan.toml#L98) — Tested tools unknown (Individual practical).
+- [W4 · build-demo](../plans/plan/PLAN-004/plan.toml#L90) — Tested tools unknown (Individual practical).
+- [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Missing tool selection for OP-010 (Assumed).
+- [W4 · route-demo](../plans/plan/PLAN-004/plan.toml#L100) — Tested tools unknown (Individual practical).
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — Browser (Assumed). Prior practice unknown.
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — VS Code (Assumed). Prior practice unknown.
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Git (Assumed). Prior practice unknown.
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Course script (./lab) (Assumed). Prior practice unknown.
+- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L304) — Git (Assumed). Prior practice unknown.
 
 ## Tool matrix
 
-| Tool | Mentioned | Demonstrated | Practised | Quiz | Individual practical |
-| --- | --- | --- | --- | --- | --- |
-| [psql](../tools/tool/TOOL-001.md) | — | — | — | — | — |
-| [uv](../tools/tool/TOOL-002.md) | — | — | — | — | — |
-| [Python debugger](../tools/tool/TOOL-003.md) | — | — | [W7](#tool-003) | — | — |
-| [OpenObserve](../tools/tool/TOOL-004.md) | — | — | [W7](#tool-004) | — | [W7](#tool-004) |
-| [pgAdmin](../tools/tool/TOOL-005.md) | — | [W7](#tool-005) | [W7](#tool-005) | — | [W7](#tool-005) |
-| [Browser](../tools/tool/TOOL-006.md) | — | — | [W7](#tool-006) | — | — |
-| [Git](../tools/tool/TOOL-007.md) | — | — | — | — | — |
-| [GitHub](../tools/tool/TOOL-008.md) | — | — | — | — | — |
-| [VS Code](../tools/tool/TOOL-009.md) | — | — | [W7](#tool-009) | — | — |
-| [pytest](../tools/tool/TOOL-010.md) | — | — | [W7](#tool-010) | — | — |
-| [Docker](../tools/tool/TOOL-011.md) | — | — | — | — | — |
-| [Docker Compose](../tools/tool/TOOL-012.md) | — | — | — | — | — |
-| [Nix](../tools/tool/TOOL-013.md) | — | — | — | — | — |
-| [SSH](../tools/tool/TOOL-014.md) | — | — | — | — | — |
-| [GitHub Actions](../tools/tool/TOOL-015.md) | — | — | — | — | — |
-| [curl](../tools/tool/TOOL-016.md) | — | — | — | — | — |
-| [Swagger UI](../tools/tool/TOOL-017.md) | — | — | — | — | — |
-| [Ruff](../tools/tool/TOOL-018.md) | — | — | — | — | — |
-| [Pyright](../tools/tool/TOOL-019.md) | — | — | — | — | — |
-| [Playwright](../tools/tool/TOOL-020.md) | — | — | — | — | — |
-| [ripgrep](../tools/tool/TOOL-021.md) | — | — | — | — | — |
-| [direnv](../tools/tool/TOOL-022.md) | — | — | — | — | — |
-| [Browser DevTools](../tools/tool/TOOL-023.md) | — | — | — | — | — |
-| [Python interpreter](../tools/tool/TOOL-024.md) | — | — | — | — | — |
-| [pnpm](../tools/tool/TOOL-025.md) | — | — | — | — | — |
-| [Poe the Poet (poe)](../tools/tool/TOOL-026.md) | — | — | — | — | — |
-| [Course script (./lab)](../tools/tool/TOOL-027.md) | — | — | [W7](#tool-027) | — | — |
-| [Terminal and shell](../tools/tool/TOOL-028.md) | — | — | — | — | — |
-| [jq](../tools/tool/TOOL-029.md) | — | — | — | — | — |
-| [GitLens](../tools/tool/TOOL-030.md) | — | — | — | — | — |
-| [ty](../tools/tool/TOOL-031.md) | — | — | — | — | — |
+One recorded week means a single known appearance. Further uses may be missing.
+
+| Tool | First recorded | Later weeks | Recorded weeks |
+| --- | --- | --- | --- |
+| [psql](../tools/tool/TOOL-001.md) | ? | ? | 0 |
+| [uv](../tools/tool/TOOL-002.md) | ? | ? | 0 |
+| [Python debugger](../tools/tool/TOOL-003.md) | [W7](#tool-003) | ? | 1 |
+| [OpenObserve](../tools/tool/TOOL-004.md) | [W4](#tool-004) | [W7](#tool-004) | 2 |
+| [pgAdmin](../tools/tool/TOOL-005.md) | [W7](#tool-005) | ? | 1 |
+| [Browser](../tools/tool/TOOL-006.md) | [W7](#tool-006) | ? | 1 |
+| [Git](../tools/tool/TOOL-007.md) | [W7](#tool-007) | ? | 1 |
+| [GitHub](../tools/tool/TOOL-008.md) | ? | ? | 0 |
+| [VS Code](../tools/tool/TOOL-009.md) | [W7](#tool-009) | ? | 1 |
+| [pytest](../tools/tool/TOOL-010.md) | [W7](#tool-010) | ? | 1 |
+| [Docker](../tools/tool/TOOL-011.md) | ? | ? | 0 |
+| [Docker Compose](../tools/tool/TOOL-012.md) | [W3](#tool-012) | ? | 1 |
+| [Nix](../tools/tool/TOOL-013.md) | ? | ? | 0 |
+| [SSH](../tools/tool/TOOL-014.md) | [W4](#tool-014) | ? | 1 |
+| [GitHub Actions](../tools/tool/TOOL-015.md) | ? | ? | 0 |
+| [curl](../tools/tool/TOOL-016.md) | [W4](#tool-016) | ? | 1 |
+| [Swagger UI](../tools/tool/TOOL-017.md) | ? | ? | 0 |
+| [Ruff](../tools/tool/TOOL-018.md) | ? | ? | 0 |
+| [Pyright](../tools/tool/TOOL-019.md) | ? | ? | 0 |
+| [Playwright](../tools/tool/TOOL-020.md) | ? | ? | 0 |
+| [ripgrep](../tools/tool/TOOL-021.md) | ? | ? | 0 |
+| [direnv](../tools/tool/TOOL-022.md) | ? | ? | 0 |
+| [Browser DevTools](../tools/tool/TOOL-023.md) | ? | ? | 0 |
+| [Python interpreter](../tools/tool/TOOL-024.md) | ? | ? | 0 |
+| [pnpm](../tools/tool/TOOL-025.md) | ? | ? | 0 |
+| [Poe the Poet (poe)](../tools/tool/TOOL-026.md) | ? | ? | 0 |
+| [Course script (./lab)](../tools/tool/TOOL-027.md) | [W7](#tool-027) | ? | 1 |
+| [Terminal and shell](../tools/tool/TOOL-028.md) | ? | ? | 0 |
+| [jq](../tools/tool/TOOL-029.md) | ? | ? | 0 |
+| [GitLens](../tools/tool/TOOL-030.md) | ? | ? | 0 |
+| [ty](../tools/tool/TOOL-031.md) | ? | ? | 0 |
 
 ## Evidence
-
-Activity and check IDs refer to the [pilot records](../plans/plan/PLAN-007/plan.toml).
 
 ### TOOL-003
 
 **Python debugger**
 
-- Practised — `debug`
+- [W7 · debug](../plans/plan/PLAN-007/plan.toml#L290) — Practised · OP-003 · guided
 
 ### TOOL-004
 
 **OpenObserve**
 
-- Practised — `trace`, `filter`
-- Individual practical — `filter-demo`
+- [W4 · probe](../plans/plan/PLAN-004/plan.toml#L70) — Practised · OP-004 · guided
+- [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Practised · OP-004 · guided
+- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L235) — Practised · OP-004 · guided
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Practised · OP-004 · guided
+- [W7 · filter-demo](../plans/plan/PLAN-007/plan.toml#L345) — Individual practical · Agreed, guided
 
 ### TOOL-005
 
 **pgAdmin**
 
-- Demonstrated — `lecture`, `keys`, `lookup`, `group`
-- Practised — `inspect`, `join`, `compare`, `repeat`
-- Individual practical — `repeat-demo`
+- [W7 · lecture](../plans/plan/PLAN-007/plan.toml#L36) — Demonstrated
+- [W7 · keys](../plans/plan/PLAN-007/plan.toml#L43) — Demonstrated · OP-005
+- [W7 · lookup](../plans/plan/PLAN-007/plan.toml#L68) — Demonstrated · OP-001
+- [W7 · group](../plans/plan/PLAN-007/plan.toml#L94) — Demonstrated · OP-001
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — Practised · OP-005 · independent
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — Practised · OP-001 · independent
+- [W7 · join](../plans/plan/PLAN-007/plan.toml#L207) — Practised · OP-001 · guided
+- [W7 · compare](../plans/plan/PLAN-007/plan.toml#L276) — Practised · OP-001 · guided
+- [W7 · repeat](../plans/plan/PLAN-007/plan.toml#L318) — Practised · OP-005 · guided
+- [W7 · repeat-demo](../plans/plan/PLAN-007/plan.toml#L366) — Individual practical · Agreed, guided
 
 ### TOOL-006
 
 **Browser**
 
-- Practised — `page`, `trace`, `filter`, `deploy`, `repeat`
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — Assumed · OP-006
+- [W7 · page](../plans/plan/PLAN-007/plan.toml#L221) — Practised · OP-006 · guided
+- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L235) — Practised · OP-006 · guided
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Practised · OP-006 · guided
+- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L304) — Practised · OP-006 · guided
+- [W7 · repeat](../plans/plan/PLAN-007/plan.toml#L318) — Practised · OP-006 · guided
+
+### TOOL-007
+
+**Git**
+
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Assumed · OP-010
+- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L304) — Assumed · OP-010
 
 ### TOOL-009
 
 **VS Code**
 
-- Practised — `trace`
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — Assumed · OP-007
+- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L235) — Practised · OP-007 · guided
 
 ### TOOL-010
 
 **pytest**
 
-- Practised — `filter`, `deploy`
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Practised · OP-008 · guided
+- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L304) — Practised · OP-008 · guided
+
+### TOOL-012
+
+**Docker Compose**
+
+- [W3 · recover](../plans/plan/PLAN-003/plan.toml#L59) — Practised · OP-015 · guided
+- [W3 · compare](../plans/plan/PLAN-003/plan.toml#L68) — Practised · OP-015 · guided
+- [W3 · repair](../plans/plan/PLAN-003/plan.toml#L78) — Practised · OP-015 · guided
+
+### TOOL-014
+
+**SSH**
+
+- [W4 · verify-build](../plans/plan/PLAN-004/plan.toml#L61) — Practised · OP-009 · guided
+- [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Assumed · OP-009
+
+### TOOL-016
+
+**curl**
+
+- [W4 · probe](../plans/plan/PLAN-004/plan.toml#L70) — Practised · OP-012 · guided
+- [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Practised · OP-012 · guided
 
 ### TOOL-027
 
 **Course script (./lab)**
 
-- Practised — `deploy`
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Assumed · OP-009
+- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L304) — Practised · OP-009 · guided

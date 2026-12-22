@@ -1,7 +1,7 @@
 # Tools
 
 Use this inventory to choose tools for exercises and plan what staff supply.
-See [planned tool exposure](../curriculum/tools.md) for the Week 7 pilot.
+See [planned tool exposure](../curriculum/tools.md) across all weeks.
 All records are proposals. A listing adds no exam requirement.
 The [operations](../operations/README.md) describe what students do. A lab can select one of several tools for the same action.
 The [design helpers](../helpers/README.md) maintain course materials.

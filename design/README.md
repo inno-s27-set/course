@@ -6,7 +6,7 @@ Start with the [target competencies](competencies/README.md) and [individual exa
 Browse [engineering problems](problems/README.md) to see which exercises can help investigate each situation.
 Browse the [teaching plans](plans/README.md) for lecture and lab activities in the proposed sequence.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
-Review [planned tool exposure](curriculum/tools.md) in the Week 7 pilot.
+Review [planned tool exposure](curriculum/tools.md) across all weeks.
 See how the [worked example in Containers](topics/containers.md#worked-example) connects [concepts](concepts/README.md) and [principles](principles/README.md).
 Browse the [topics](topics/README.md), [tools](tools/README.md) and [operations](operations/README.md) used in practice.
 See which [capabilities](capabilities/README.md) the Week 3 [exercise](exercises/README.md) requires and how the selected [software variant](software-variants/sv/SV-003.md) covers both application and environment requirements.

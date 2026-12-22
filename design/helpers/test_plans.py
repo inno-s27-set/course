@@ -138,9 +138,9 @@ results = ["One vote per voter."]
         db = model(plans, plan, load_competencies())
         self.addCleanup(db.close)
         self.assertEqual(db.execute("SELECT sum(minutes) FROM item WHERE week=7").fetchone()[0], 100)
-        evidence, _, _ = coverage(plan, load_competencies()["pilot"], inventory())
-        self.assertEqual(evidence["Demonstrated"]["TOOL-001"], ["model"])
-        self.assertNotIn("TOOL-001", evidence["Practised"])
+        uses, _ = coverage(plan, load_competencies()["pilot"], inventory())
+        self.assertEqual([(u.category, u.source) for u in uses if u.tool == "TOOL-001"],
+                         [("Demonstrated", "model")])
 
     def test_empty_and_omitted_lecture(self):
         plans = load_plans(self.root)
@@ -441,7 +441,7 @@ results = ["One vote per voter."]
         page = html(db, plans["count"])
         self.assertIn(f"field('pilot').onclick=()=>select('{number}')", page)
         self.assertIn(f'id="W7-03" data-week="{number}"', page)
-        tools = render_tools(plans["count"], data["pilot"])
+        tools = render_tools(plans, data)
         self.assertIn(f"[W{number}](#tool-005)", tools)
 
     def test_invalid_week_directories(self):

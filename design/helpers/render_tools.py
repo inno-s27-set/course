@@ -1,14 +1,26 @@
-"""Generate the pilot tool exposure review with Python 3.11+."""
+"""Generate the weekly tool exposure review with Python 3.11+."""
 import argparse
 from collections import defaultdict
+from dataclasses import dataclass
+import re
 
-from plans import activity_operations, load_plans, scheduled, validate_tools
+from plans import PLANS, activity_operations, load_plans, scheduled, validate_tools
 from render_competencies import load_competencies
 from render_scope import CURRICULUM, HELPERS, catalogue_title
 
 OUTPUT = CURRICULUM / "tools.md"
-CATEGORIES = ("Mentioned", "Demonstrated", "Practised", "Quiz", "Individual practical")
+CATEGORIES = ("Staff supply", "Mentioned", "Demonstrated", "Practised", "Assumed",
+              "Quiz", "Individual practical")
 ASSESSMENT = {"Quiz": "Quiz", "Sample": "Individual practical"}
+
+
+@dataclass(frozen=True)
+class Use:
+    category: str
+    tool: str | None
+    source: str
+    detail: str = ""
+    operation: str = ""
 
 
 def inventory():
@@ -16,131 +28,185 @@ def inventory():
             for path in sorted((HELPERS.parent / "tools/tool").glob("TOOL-*.md"))}
 
 
-def coverage(pilot, profiles, tools):
-    """Keep positive evidence even when other records in a category are missing."""
-    evidence = {category: defaultdict(list) for category in CATEGORIES}
+def coverage(plan, profiles, tools):
+    """Emit checks after their checkpoint and keep missing evidence in sequence."""
+    uses = []
     unknown = set()
 
-    def record(category, refs, source):
+    def record(category, refs, source, detail=""):
         if refs is None:
             unknown.add(category)
             return
         if not isinstance(refs, list) or any(not isinstance(r, str) or r not in tools for r in refs):
             raise ValueError(f"Invalid tool references for {source}: {refs}")
-        for ref in refs:
-            if source not in evidence[category][ref]:
-                evidence[category][ref].append(source)
+        uses.extend(Use(category, ref, source, detail) for ref in refs)
 
-    lecture = pilot.get("lecture", {})
+    record("Staff supply", plan.get("staff_tools"), "staff_tools")
+    lecture = plan.get("lecture", {})
     for category in ("Mentioned", "Demonstrated"):
         record(category, lecture.get(category.lower() + "_tools"), "lecture")
 
-    defaults = pilot.get("operation_tools", {})
-    used, unmapped = set(), set()
-    for activity in scheduled(pilot):
+    checks = defaultdict(list)
+    if "checks" not in plan:
+        unknown.update(ASSESSMENT.values())
+    if profiles.keys() != {c["id"] for c in plan.get("checks", [])}:
+        raise ValueError(f"Check IDs disagree with competency profiles in {plan['key']}")
+    for check in plan.get("checks", []):
+        checks[check.get("checkpoint")].append(check)
+
+    def assess(checkpoint):
+        for check in checks.pop(checkpoint, []):
+            key = check["id"]
+            status, kind = profiles[key]
+            if kind in ASSESSMENT:
+                guidance = check.get("guidance", "guidance unknown")
+                if "tested_tools" not in check:
+                    uses.append(Use(ASSESSMENT[kind], None, key))
+                record(ASSESSMENT[kind], check.get("tested_tools"), key, f"{status}, {guidance}")
+            elif "tested_tools" in check:
+                raise ValueError(f"Unexpected tested_tools for {key}")
+
+    if "activities" not in plan:
+        unknown.update(("Practised", "Assumed"))
+    defaults = plan.get("operation_tools", {})
+    used = set()
+    assess(None)  # Without a checkpoint, only prior weeks establish practice.
+    for activity in scheduled(plan):
         operations = activity_operations(activity)
         local = activity.get("operation_tools", {})
         validate_tools(local, operations)
         selected = defaults | local
+        step = []
         for op in operations:
             catalogue_title(op, "operations/op")
             used.add(op)
-            if op not in selected:
-                unmapped.add(op)
-            role = activity.get("teaching", {}).get(op)
+            role = activity.get("teaching", {}).get(op, "practise")
             if role == "assume":
-                continue
-            category = ("Demonstrated" if activity.get("actor") == "staff"
-                        or role == "introduce" else "Practised")
-            record(category, [selected[op]] if op in selected else None, activity["id"])
+                category = "Assumed"
+            elif activity.get("actor") == "staff" or role == "introduce":
+                category = "Demonstrated"
+            else:
+                category = "Practised"
+            detail = {"practise": "guidance unknown", "assume": "", "introduce": ""}.get(role, role)
+            if op not in selected:
+                unknown.add(category)
+            step.append(Use(category, selected.get(op), activity["id"], detail, op))
+        # A prerequisite must already hold on entry to the activity.
+        uses.extend(sorted(step, key=lambda use: use.category != "Assumed"))
+        assess(activity["id"])
     validate_tools(defaults, used)
-
-    if profiles.keys() != {check["id"] for check in pilot["checks"]}:
-        raise ValueError("Check IDs disagree with competency profiles")
-    for check in pilot["checks"]:
-        key = check["id"]
-        category = ASSESSMENT.get(profiles[key][1])
-        if category:
-            record(category, check.get("tested_tools"), key)
-        elif "tested_tools" in check:
-            raise ValueError(f"Unexpected tested_tools for {key}")
-    return evidence, unknown, unmapped
+    if checks:
+        raise ValueError(f"Unknown checkpoints in {plan['key']}")
+    return uses, unknown
 
 
-def history(current, previous):
-    """An earlier positive record proves reuse even across gaps."""
-    seen = set()
-    complete = True
-    for week in previous:
-        if week is None:
-            complete = False
-        else:
-            evidence, unknown, _ = week
-            seen.update(set().union(*evidence.values()))
-            complete &= not unknown
-    return (current - seen if complete else None), current & seen
+def source_lines(path):
+    """Locate the authored plan fields for GitHub line links."""
+    lines = {}
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        if re.match(r"^\[lecture\]", line):
+            lines["lecture"] = number
+        elif re.match(r"^staff_tools\s*=", line):
+            lines["staff_tools"] = number
+        elif match := re.match(r"""^id\s*=\s*["']([^"']+)["']""", line):
+            lines[match[1]] = number
+    return lines
 
 
-def render(pilot, profiles):
+def render(plans, data, root=None):
     tools = inventory()
-    evidence, unknown, unmapped = coverage(pilot, profiles, tools)
-    number = pilot["week"]
-    current = set().union(*evidence.values())
-    # Only the count pilot has a reviewed tool inventory.
-    introduced, reused = history(current, [None] * (number - 1))
+    weekly, warnings = [], []
+    evidence = defaultdict(list)
+    appearances = defaultdict(list)
+    practised = set()
+    incomplete = set()
+    seen = set()
 
     def names(refs, partial=False):
-        if refs is None:
-            return "?"
         items = sorted(tools[r] for r in refs)
         if partial:
             items.append("?")
         return ", ".join(items) or "—"
 
+    for plan in sorted(plans.values(), key=lambda p: p["week"]):
+        key, number = plan["key"], plan["week"]
+        profiles = data["pilot"] if key == "count" else data.get("checks", {}).get(key, {})
+        uses, unknown = coverage(plan, profiles, tools)
+        path = f"plan/{plan['id']}/plan.toml"
+        anchors = source_lines(root / path) if root else {}
+        by_category = defaultdict(set)
+        prior_gap = incomplete - {"Staff supply"}
+        for use in uses:
+            anchor = f"#L{anchors[use.source]}" if use.source in anchors else ""
+            link = f"[W{number} · {use.source}](../plans/{path}{anchor})"
+            ref = use.tool
+            if ref is None:
+                issue = (f"Missing tool selection for {use.operation}" if use.operation
+                         else "Tested tools unknown")
+                warnings.append(f"- {link} — {issue} ({use.category}).")
+                if use.category == "Practised":
+                    incomplete.add("Practised")
+                continue
+            if use.category in ("Assumed", *ASSESSMENT.values()) and ref not in practised:
+                reason = ("Prior practice unknown" if "Practised" in incomplete
+                          else "No prior practice")
+                warnings.append(f"- {link} — {tools[ref]} ({use.category}). {reason}.")
+            if use.category == "Practised":
+                practised.add(ref)
+            by_category[use.category].add(ref)
+            detail = " · ".join(filter(None, (use.category, use.operation, use.detail)))
+            evidence[ref].append(f"- {link} — {detail}")
+
+        current = {u.tool for u in uses if u.tool and u.category != "Staff supply"}
+        for ref in current:
+            appearances[ref].append(number)
+        partial = unknown - {"Staff supply"}
+        new = current - seen
+        count = "?"
+        if not prior_gap and (new or not partial):
+            count = str(len(new)) + (" + ?" if partial else "")
+        cells = [f"[{number}](../plans/{path})", count, names(new, bool(partial)),
+                 names(current & seen, bool(partial or (prior_gap and new)))]
+        cells.extend(names(by_category[c], c in unknown) for c in CATEGORIES)
+        weekly.append("| " + " | ".join(cells) + " |")
+        seen.update(current)
+        incomplete.update(unknown)
+
+    columns = ("Week", "New interfaces", "First recorded", "Reused", *CATEGORIES)
     lines = [
         "<!-- Generated by render_tools.py. -->", "", "# Planned tool exposure", "",
-        f"Only [Week {number}](../plans/plan/{pilot['id']}/plan.toml) has been reviewed for this pilot.",
-        "All other weeks have unknown coverage. A question mark means information is missing.",
-        "A dash means the reviewed records show no exposure in that category.",
-        "Practical checks are sampled. They do not establish that every student used the tool.", "",
+        "A dash means reviewed and empty. A question mark marks incomplete records.",
+        "First recorded lists the earliest evidence available, even when earlier weeks are unknown.",
+        "New interfaces counts distinct first exposures only when earlier coverage is complete.",
+        "Reuse requires a positive record in an earlier week. Staff supply counts toward neither.",
+        "Individual practical checks sample students. They do not establish use by everyone.", "",
         "## Weekly summary", "",
-        "| Week | Recorded tools | Introduced | Reused | Quiz | Individual practical |",
-        "| --- | --- | --- | --- | --- | --- |",
-        f"| {number} | {names(current, bool(unknown))} | {names(introduced, bool(unknown))} "
-        f"| {names(reused, introduced is None)} | "
-        + " | ".join(names(evidence[c], c in unknown) for c in CATEGORIES[-2:]) + " |", "",
-    ]
-    if unmapped:
-        lines += ["Activity tool selections are missing for " + ", ".join(sorted(unmapped)) + ".", ""]
-    lines += [
+        "| " + " | ".join(columns) + " |", "|" + " --- |" * len(columns), *weekly, "",
+        "## Selections and prerequisites", "",
+        "Only earlier student practice supports an assumption or check.",
+        "Checks follow their named activity. For checks without a checkpoint, only prior weeks count.", "",
+        *(warnings or ["No warnings."]), "",
         "## Tool matrix", "",
-        "| Tool | " + " | ".join(CATEGORIES) + " |",
-        "| --- |" + " --- |" * len(CATEGORIES),
+        "One recorded week means a single known appearance. Further uses may be missing.", "",
+        "| Tool | First recorded | Later weeks | Recorded weeks |",
+        "| --- | --- | --- | --- |",
     ]
     for ref, name in tools.items():
-        cells = [f"[{name}](../tools/tool/{ref}.md)"]
-        for category, mapping in evidence.items():
-            if ref in mapping:
-                cells.append(f"[W{number}](#{ref.lower()})")
-            else:
-                cells.append("?" if category in unknown else "—")
-        lines.append("| " + " | ".join(cells) + " |")
-
-    lines += ["", "## Evidence", "",
-              f"Activity and check IDs refer to the [pilot records](../plans/plan/{pilot['id']}/plan.toml).", ""]
-    for ref in sorted(current):
-        lines += [f"### {ref}", "", f"**{tools[ref]}**", ""]
-        for category, mapping in evidence.items():
-            if ref in mapping:
-                sources = ", ".join(f"`{key}`" for key in mapping[ref])
-                lines.append(f"- {category} — {sources}")
-        lines.append("")
-    return "\n".join(lines).rstrip() + "\n"
+        weeks = appearances[ref]
+        links = [f"[W{n}](#{ref.lower()})" for n in weeks]
+        missing = "?" if incomplete - {"Staff supply"} else "—"
+        first = links[0] if links else missing
+        later = ", ".join(links[1:]) or missing
+        lines.append(f"| [{name}](../tools/tool/{ref}.md) | {first} | {later} | {len(weeks)} |")
+    lines += ["", "## Evidence"]
+    for ref in sorted(evidence):
+        lines += ["", f"### {ref}", "", f"**{tools[ref]}**", "", *evidence[ref]]
+    return "\n".join(lines) + "\n"
 
 
 def generate(output, check):
     plans = load_plans()
-    result = render(plans["count"], load_competencies()["pilot"])
+    result = render(plans, load_competencies(), PLANS)
     if check:
         if not output.exists() or output.read_text() != result:
             raise ValueError("Stale tools.md. Regenerate with python3 design/helpers/render_tools.py")

@@ -1,17 +1,18 @@
-"""Regression checks for the tool exposure pilot."""
+"""Regression checks for the tool exposure review."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from plans import load_plans
+from plans import PLANS, load_plans
 from render_competencies import load_competencies
-from render_tools import coverage, generate, history, inventory, render
+from render_tools import coverage, generate, Use, inventory, render
 
 
 class ToolTests(unittest.TestCase):
     def setUp(self):
         self.pilot = load_plans()["count"]
-        self.profiles = load_competencies()["pilot"]
+        self.data = load_competencies()
+        self.profiles = self.data["pilot"]
         self.tools = inventory()
         self.quiz = next(c for c in self.pilot["checks"] if c["id"] == "quiz")
 
@@ -19,36 +20,104 @@ class ToolTests(unittest.TestCase):
         return coverage(self.pilot, self.profiles, self.tools)
 
     def test_selected_tools_and_checks(self):
-        evidence, unknown, unmapped = self.collect()
-        self.assertIn("join", evidence["Practised"]["TOOL-005"])
-        self.assertNotIn("TOOL-001", evidence["Practised"])
-        self.assertEqual(evidence["Individual practical"],
-                         {"TOOL-004": ["filter-demo"], "TOOL-005": ["repeat-demo"]})
-        self.assertFalse(evidence["Quiz"])
-        self.assertFalse(unknown)
-        self.assertFalse(unmapped)
-        self.assertEqual(evidence["Demonstrated"]["TOOL-005"], ["lecture", "keys", "lookup", "group"])
-        self.assertIn("trace", evidence["Practised"]["TOOL-009"])
-        self.assertIn("filter", evidence["Practised"]["TOOL-010"])
-        self.assertEqual(evidence["Practised"]["TOOL-027"], ["deploy"])
-        self.assertNotIn("TOOL-007", evidence["Practised"])
+        uses, unknown = self.collect()
+        self.assertEqual(unknown, {"Staff supply"})
+        self.assertIn(Use("Practised", "TOOL-005", "join", "guided", "OP-001"), uses)
+        self.assertIn(Use("Practised", "TOOL-005", "inspect", "independent", "OP-001"), uses)
+        self.assertEqual([(u.tool, u.source) for u in uses if u.category == "Individual practical"],
+                         [("TOOL-004", "filter-demo"), ("TOOL-005", "repeat-demo")])
+        self.assertFalse(any(u.category == "Quiz" for u in uses))
+        self.assertEqual([u.source for u in uses if u.category == "Demonstrated"],
+                         ["lecture", "keys", "lookup", "group"])
+        practice = {u.tool for u in uses if u.category == "Practised"}
+        self.assertTrue({"TOOL-009", "TOOL-010", "TOOL-027"} <= practice)
+        self.assertTrue({"TOOL-001", "TOOL-007"}.isdisjoint(practice))
 
     def test_missing_selection(self):
         del self.pilot["operation_tools"]["OP-007"]
-        _, unknown, unmapped = self.collect()
-        self.assertEqual(unknown, {"Practised"})
-        self.assertEqual(unmapped, {"OP-007"})
+        uses, unknown = self.collect()
+        self.assertEqual(unknown, {"Staff supply", "Practised", "Assumed"})
+        self.assertEqual({u.operation for u in uses if not u.tool}, {"OP-007"})
 
     def test_independent_categories(self):
         self.pilot["lecture"] = dict(mentioned_tools=["TOOL-001"], demonstrated_tools=[])
         self.quiz["tested_tools"] = ["TOOL-003"]
-        evidence, unknown, _ = self.collect()
-        self.assertFalse(unknown)
-        self.assertEqual(evidence["Mentioned"], {"TOOL-001": ["lecture"]})
-        self.assertFalse(evidence["Demonstrated"])
-        self.assertEqual(evidence["Quiz"], {"TOOL-003": ["quiz"]})
+        uses, unknown = self.collect()
+        self.assertEqual(unknown, {"Staff supply"})
+        self.assertIn(Use("Mentioned", "TOOL-001", "lecture"), uses)
+        self.assertFalse(any(u.category == "Demonstrated" for u in uses))
+        self.assertIn(Use("Quiz", "TOOL-003", "quiz", "Proposed, guidance unknown"), uses)
         del self.quiz["tested_tools"]
         self.assertIn("Quiz", self.collect()[1])
+
+    def week(self, number, roles=(), kind=None):
+        key = f"week{number}"
+        plan = dict(week=number, key=key, id=f"PLAN-{number:03}", staff_tools=["TOOL-006"],
+                    lecture=dict(mentioned_tools=[], demonstrated_tools=[]),
+                    activities=[], checks=[])
+        for i, role in enumerate(roles):
+            plan["activities"].append(dict(id=f"step{i}", teaching={"OP-001": role},
+                                           operation_tools={"OP-001": "TOOL-005"}))
+        if kind:
+            plan["checks"].append(dict(id="verify", tested_tools=["TOOL-005"]))
+            self.data["checks"][key] = {"verify": ["Proposed", kind]}
+        return plan
+
+    def test_mixed_weeks(self):
+        first = self.week(1, ["introduce"], "Quiz")
+        first["lecture"]["mentioned_tools"] = ["TOOL-001", "TOOL-005"]
+        second = self.week(2, ["assume", "guided"], "Sample")
+        second["checks"][0]["checkpoint"] = "step1"
+        third = self.week(3)
+        del third["activities"], third["checks"]
+        last = self.week(4, ["assume", "independent"], "Quiz")
+        last["lecture"]["mentioned_tools"] = ["TOOL-006"]
+        result = render({p["key"]: p for p in (last, second, first, third)}, self.data)
+        self.assertIn("PLAN-001/plan.toml) | 2 | pgAdmin, psql | — | Browser", result)
+        self.assertIn("PLAN-002/plan.toml) | 0 | — | pgAdmin |", result)
+        self.assertIn("PLAN-004/plan.toml) | ? | Browser | pgAdmin, ? |", result)
+        self.assertIn("W1 · verify](../plans/plan/PLAN-001/plan.toml) — pgAdmin (Quiz). No prior practice", result)
+        self.assertIn("pgAdmin (Assumed). No prior practice", result)
+        self.assertEqual(result.count("No prior practice"), 2)
+        self.assertNotIn("Prior practice unknown", result)
+        self.assertIn("W2 · verify](../plans/plan/PLAN-002/plan.toml) — Individual practical", result)
+        self.assertIn("[W2](#tool-005), [W4](#tool-005) | 3 |", result)
+        self.assertIn("[W1](#tool-001) | ? | 1 |", result)
+        self.assertIn("W1 · staff_tools", result)
+
+    def test_checkpoint_precedes_later_practice(self):
+        first = self.week(1)
+        del first["activities"]
+        second = self.week(2, ["introduce", "guided"], "Sample")
+        second["checks"][0]["checkpoint"] = "step0"
+        result = render({"week1": first, "week2": second}, self.data)
+        self.assertIn("pgAdmin (Individual practical). Prior practice unknown", result)
+        del self.data["checks"]["week2"]
+        with self.assertRaisesRegex(ValueError, "Check IDs"):
+            render({"week2": second}, self.data)
+
+    def test_unanchored_quiz_and_empty_review(self):
+        first = self.week(1, ["guided"], "Quiz")
+        second = self.week(2)
+        result = render({"week1": first, "week2": second}, self.data)
+        self.assertIn("pgAdmin (Quiz). No prior practice", result)
+        self.assertIn("PLAN-002/plan.toml) | 0 | — | — | Browser | — | — | — | — | — | — |", result)
+        del first["checks"][0]["tested_tools"]
+        result = render({"week1": first}, self.data)
+        self.assertIn("Tested tools unknown (Quiz)", result)
+        self.assertIn("PLAN-001/plan.toml) | 1 + ? |", result)
+
+    def test_schedule_and_links(self):
+        plans = load_plans()
+        result = render(plans, self.data, PLANS)
+        for plan in plans.values():
+            self.assertIn(f"| [{plan['week']}](../plans/plan/{plan['id']}/plan.toml)", result)
+        for ref in self.tools:
+            self.assertEqual(result.count(f"../tools/tool/{ref}.md"), 1)
+        self.assertIn("[W7](#tool-005)", result)
+        self.assertIn("### TOOL-005", result)
+        self.assertIn("Missing tool selection for OP-012", result)
+        self.assertRegex(result, r"W7 · join\]\(../plans/plan/PLAN-007/plan.toml#L\d+\) — Practised · OP-001 · guided")
 
     def test_invalid_references(self):
         for op, tool in [("OP-001", "TOOL-999"), ("OP-001", "TOOL-006"),
@@ -60,20 +129,6 @@ class ToolTests(unittest.TestCase):
         self.quiz["tested_tools"] = ["TOOL-999"]
         with self.assertRaises(ValueError):
             self.collect()
-
-    def test_prior_evidence(self):
-        current = {"TOOL-001", "TOOL-005"}
-        self.assertEqual(history(current, []), (current, set()))
-        self.assertEqual(history(current, [None]), (None, set()))
-        self.assertEqual(history(current, [None, self.collect()]), (None, {"TOOL-005"}))
-
-    def test_schedule_and_links(self):
-        result = render(self.pilot, self.profiles)
-        for ref in self.tools:
-            self.assertEqual(result.count(f"../tools/tool/{ref}.md"), 1)
-        self.assertIn("[W7](#tool-005)", result)
-        self.assertIn("### TOOL-005", result)
-        self.assertIn("| ? | ? | — | OpenObserve, pgAdmin |", result)
 
     def test_drift(self):
         with TemporaryDirectory() as directory:

@@ -49,6 +49,7 @@ def validate(plans):
             records = group.get(field, [])
             if not isinstance(records, list) or any(not isinstance(r, dict) for r in records):
                 raise ValueError(f"Invalid {field} in {key}")
+        validate_tool_list(plan, "staff_tools")
         for field in ("mentioned_tools", "demonstrated_tools"):
             validate_tool_list(lecture, field)
         for check in plan.get("checks", []):

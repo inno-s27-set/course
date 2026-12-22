@@ -86,7 +86,7 @@ Membership and reading links never supply teaching roles.
 - On a check, use `items` only for the subset of the linked outcomes that the prompt can establish.
   Use `guidance` for `guided` or `independent` work. Omitted guidance stays unknown.
   Classify checks in [competencies.toml](../curriculum/competencies.toml) under `[checks.<plan key>]`.
-  The counting pilot retains `[pilot]` and remains the detailed example in the HTML and tool reviews.
+  The counting pilot retains `[pilot]` and remains the detailed example in the HTML review.
 
 ## Review topic coverage by week
 
@@ -130,10 +130,11 @@ python3 -B design/helpers/test_workload.py
 
 ## Review planned tool exposure
 
-The [matrix and weekly summary](../curriculum/tools.md) cover the [count pilot](../plans/plan/PLAN-007/plan.toml).
-The pilot’s week comes from its plan directory number.
+The [matrix and weekly summary](../curriculum/tools.md) cover all plans in week order.
+Each evidence link points to the source line in the weekly plan.
 Keep tool IDs in the teaching records. Each category is independent.
 
+- Use the top-level `staff_tools` array for interfaces staff provision. Supply alone gives no student exposure or practice credit.
 - In `[lecture]`, use `mentioned_tools` and `demonstrated_tools` arrays of TOOL IDs.
   An omitted array means unknown. An empty array means reviewed with no tools in that category.
 - Select a tool for each known operation in `[operation_tools]`, for example `OP-001 = "TOOL-005"`.
@@ -146,7 +147,11 @@ Keep tool IDs in the teaching records. Each category is independent.
   The optional debugger observation and the proposed quiz about test inputs each have `tested_tools = []`.
 
 A question mark alongside named tools means the list may be incomplete.
-Earlier weeks lack a complete tool review, so the pilot cannot establish first exposure or reuse.
+The report counts each newly encountered interface once per week, even when several operations use it.
+Incomplete earlier coverage leaves the introduction count unknown. Positive evidence still confirms reuse across gaps.
+Prerequisite warnings distinguish missing selections, unknown practice history and reviewed records without earlier practice.
+Assumptions are checked on entry to each activity. A check follows its named checkpoint.
+Without a checkpoint, only previous weeks establish prior practice.
 Regenerate after changing the inputs, including operation links or tool titles, and commit the review with them.
 
 ```sh
