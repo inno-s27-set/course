@@ -33,11 +33,14 @@ Git ignores both directories in the course repository.
 ## Shared corrections
 
 From the course root, set `source_lab` to the clone where the correction originated, `old` and `new` to its tested commits and `lab` to a clean clone under `labs/variants/`.
-For a lab that shares the poll rules, inspect and check the patch before applying it.
+Choose a requirement shared by both labs from the [Lecture Polls index](lab-07/docs/functional-requirements/README.md).
+Confirm that the same file describes the same behavior in both revisions of the source lab and in the target lab.
+For example, to share a correction to voting, inspect the patch and check that it applies cleanly.
 
 ```sh
+record=docs/functional-requirements/fr/FR-003.md
 patch=$(mktemp)
-git -C "$source_lab" diff "$old" "$new" -- POLL_RULES.md > "$patch"
+git -C "$source_lab" diff "$old" "$new" -- "$record" > "$patch"
 cat "$patch"
 git -C "$lab" status --short
 git -C "$lab" apply --check "$patch"
@@ -47,7 +50,9 @@ If the checkout is clean and the change belongs in this lab, run the following c
 
 ```sh
 git -C "$lab" apply "$patch"
-git -C "$source_lab" show "$new:POLL_RULES.md" | diff -u - "$lab/POLL_RULES.md"
+git -C "$source_lab" show "$new:$record" | diff -u - "$lab/$record"
 ```
 
-Resolve drift individually. Run the lab checks before updating its recorded revisions.
+Review any remaining differences for lab-specific behavior.
+Check links from the copied record and update the target lab’s requirements index if its entry changed.
+Run the lab checks before updating its recorded revisions.
