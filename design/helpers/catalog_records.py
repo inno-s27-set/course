@@ -1,0 +1,41 @@
+"""Validate Nickel catalog sources and update their pages and marked index."""
+import re
+
+from plans import export_nickel
+
+
+def generate_records(folder, check, *, kind, prefix, render, index):
+    catalog = folder.parent.name
+    records = {}
+    keys = set()
+    for path in sorted(folder.glob("*.ncl")):
+        if not re.fullmatch(rf"{prefix}-[0-9]{{3}}", path.stem):
+            raise ValueError(f"Invalid {kind} ID in {path}")
+        record = export_nickel(path, folder.parent / f"{kind}.ncl")
+        if record["key"] in keys:
+            raise ValueError(f"{path}: duplicate key {record['key']}")
+        keys.add(record["key"])
+        records[path.stem] = record
+    if not records:
+        raise ValueError(f"No {kind} sources in {folder}")
+    pages = {folder / f"{ref}.md": render(ref, record) for ref, record in records.items()}
+    if orphans := set(folder.glob(f"{prefix}-*.md")) - pages.keys():
+        raise ValueError(f"Missing {kind} sources for {sorted(orphans)}")
+    for path, content in pages.items():
+        for ref in re.findall(rf"\(({prefix}-[^/)#]+)\.md(?:#[^)]*)?\)", content):
+            if ref not in records:
+                raise ValueError(f"{path}: unknown {kind} {ref}")
+
+    guide = folder.parent / "README.md"
+    start, end = f"<!-- {catalog.title()} -->", f"<!-- End {catalog} -->"
+    before, marker, rest = guide.read_text().partition(start)
+    _, closing, after = rest.partition(end)
+    if not marker or not closing:
+        raise ValueError(f"Missing {kind} index markers in {guide}")
+    pages[guide] = before + "\n\n".join([start, index(records), end]) + after
+    for path, content in pages.items():
+        if check:
+            if not path.is_file() or path.read_text() != content:
+                raise ValueError(f"Stale {path}. Regenerate with render_{kind}_records.py")
+        else:
+            path.write_text(content)

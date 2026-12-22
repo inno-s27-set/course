@@ -1,9 +1,9 @@
 """Generate the competency pages and index table from CMP sources."""
 import argparse
-import re
 from textwrap import indent
 
-from plans import HELPERS, export_nickel
+from catalog_records import generate_records
+from plans import HELPERS
 
 
 def render(ref, record):
@@ -71,40 +71,8 @@ def table(records):
 
 
 def generate(design=HELPERS.parent, check=False):
-    folder = design / "competencies/cmp"
-    records = {}
-    keys = set()
-    for path in sorted(folder.glob("*.ncl")):
-        if not re.fullmatch(r"CMP-[0-9]{3}", path.stem):
-            raise ValueError(f"Invalid competency ID in {path}")
-        record = export_nickel(path, folder.parent / "competency.ncl")
-        if record["key"] in keys:
-            raise ValueError(f"{path}: duplicate key {record['key']}")
-        keys.add(record["key"])
-        records[path.stem] = record
-    if not records:
-        raise ValueError(f"No competency sources in {folder}")
-    pages = {folder / f"{ref}.md": render(ref, record) for ref, record in records.items()}
-    if orphans := set(folder.glob("CMP-*.md")) - pages.keys():
-        raise ValueError(f"Missing competency sources for {sorted(orphans)}")
-    for path, content in pages.items():
-        for ref in re.findall(r"\((CMP-[^/)#]+)\.md(?:#[^)]*)?\)", content):
-            if ref not in records:
-                raise ValueError(f"{path}: unknown competency {ref}")
-
-    guide = folder.parent / "README.md"
-    start, end = "<!-- Competencies -->", "<!-- End competencies -->"
-    before, marker, rest = guide.read_text().partition(start)
-    _, closing, after = rest.partition(end)
-    if not marker or not closing:
-        raise ValueError(f"Missing competency index markers in {guide}")
-    pages[guide] = before + "\n\n".join([start, table(records), end]) + after
-    for path, content in pages.items():
-        if check:
-            if not path.is_file() or path.read_text() != content:
-                raise ValueError(f"Stale {path}. Regenerate with render_competency_records.py")
-        else:
-            path.write_text(content)
+    generate_records(design / "competencies/cmp", check, kind="competency",
+                     prefix="CMP", render=render, index=table)
 
 
 if __name__ == "__main__":

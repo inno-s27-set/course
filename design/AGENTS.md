@@ -5,6 +5,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 
 ## Where to add material
 
+- Edit concepts in `concepts/concept/CONCEPT-NNN.ncl`. Regenerate the Markdown records and [index list](concepts/README.md) before the registry and reviews.
 - Edit target competencies in `competencies/cmp/CMP-NNN.ncl`. Regenerate the Markdown records and [index table](competencies/README.md) before the registry and reviews.
 - Put editable teaching plans in `plans/plan/PLAN-NNN/plan.ncl`. Use the three-digit week number for `NNN`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and studies in `studies/<study-name>/`. Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
@@ -35,6 +36,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
+| [`render_concept_records.py`](helpers/README.md#edit-a-concept) | `concepts/concept/CONCEPT-NNN.ncl` | `concepts/concept/CONCEPT-NNN.md` and the list in `concepts/README.md` |
 | [`render_competency_records.py`](helpers/README.md#edit-a-competency) | `competencies/cmp/CMP-NNN.ncl` | `competencies/cmp/CMP-NNN.md` and the table in `competencies/README.md` |
 | [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Concept, principle, operation, tool and competency records and indexes | `registry.ncl` |
 | `render_exercises.py` | `exercises/ex/EX-NNN.ncl` | `exercises/ex/EX-NNN.md` and the list in `exercises/README.md` |
@@ -58,6 +60,7 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 Use Python 3.11 or later with PyYAML and Nickel (included in `nix develop`). Run all renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
 
 ```sh
+python3 -B design/helpers/render_concept_records.py
 python3 -B design/helpers/render_competency_records.py
 python3 -B design/helpers/render_registry.py
 python3 -B design/helpers/render_exercises.py
@@ -66,6 +69,7 @@ python3 -B design/helpers/render_competencies.py
 python3 -B design/helpers/render_tools.py
 python3 -B design/helpers/render_briefs.py
 python3 -B design/helpers/render_readiness.py
+python3 -B design/helpers/render_concept_records.py --check
 python3 -B design/helpers/render_competency_records.py --check
 python3 -B design/helpers/render_registry.py --check
 python3 -B design/helpers/render_exercises.py --check
@@ -74,6 +78,7 @@ python3 -B design/helpers/render_competencies.py --check
 python3 -B design/helpers/render_tools.py --check
 python3 -B design/helpers/render_briefs.py --check
 python3 -B design/helpers/render_readiness.py --check
+python3 -B design/helpers/test_concept_records.py
 python3 -B design/helpers/test_competency_records.py
 python3 -B design/helpers/test_registry.py
 python3 -B design/helpers/test_readiness.py

@@ -1,5 +1,20 @@
 # Generate and check design reviews
 
+## Edit a concept
+
+Edit one [Nickel source](../concepts/concept/CONCEPT-001.ncl) per concept in `concepts/concept/CONCEPT-NNN.ncl`.
+The filename supplies the ID. The [contract](../concepts/concept.ncl) checks the key, title, status, definition and example.
+Write Markdown links relative to the generated page. Set `context` to name an application or pilot in the example label.
+The renderer adds the blockquote and updates the marked list in the [index](../concepts/README.md).
+
+From the course root in `nix develop`, run these commands before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
+
+```sh
+python3 -B design/helpers/render_concept_records.py
+python3 -B design/helpers/render_concept_records.py --check
+python3 -B design/helpers/test_concept_records.py
+```
+
 ## Edit a competency
 
 Edit one [Nickel source](../competencies/cmp/CMP-001.ncl) per competency in `competencies/cmp/CMP-NNN.ncl`.
@@ -32,7 +47,7 @@ Students can read generated instructions without Nickel or the course checkout.
 
 [The registry](../registry.ncl) exposes `concepts`, `principles`, `operations`, `tools` and `competencies`.
 Assign each record a unique lower snake_case `key` within its catalog.
-Set it in the Nickel source for competencies and in YAML front matter for the other catalogs.
+Set it in the Nickel source for concepts and competencies and in YAML front matter for the other catalogs.
 Use the canonical ID in the filename and heading and link the file from the catalog README.
 Keep the key and ID when editing a display title.
 
