@@ -38,6 +38,11 @@ lab/tasks/
     └── candidate-b.patch
 ```
 
+The course [exercise record](../design/exercises/README.md#adding-records) points to this directory at the pinned lab revision.
+In its README, identify the software version students run and explain how to reproduce each state.
+Link shared code and setup where useful. Specify any extra fixtures, patches or local replay, what to observe and how to reset and verify the starting state.
+Keep lecture-only fixtures with the demonstration and grading cases with the assessment or checker.
+
 Each task starts from the lab's working baseline without requiring patches from another task.
 In its README, describe the starting data and how to reproduce it.
 When a task uses patches, link to them and explain how to apply, verify and reset them from the lab root while preserving student edits.

@@ -46,7 +46,7 @@ The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary
 
 A [problem record](problems/README.md) lists possible exercises.
 Several plans can use the same problem with different selections, timing or support.
-Only an activity in a scheduled plan tells us that students will work on a particular exercise.
+The plan schedules the exercises students will work on.
 
 A plan breaks a problem down into [learning outcomes](glossary.md#learning-outcome).
 Each outcome states an action, a [criterion](glossary.md#criterion) and a limit on what is expected.
@@ -56,7 +56,8 @@ It can also name the concepts, principles and operations students need for the p
 An [activity](glossary.md#activity) can give students practice.
 A [check](glossary.md#check) gives someone a chance to observe what they achieved.
 Both can address several outcomes.
-The plan describes the [evidence](glossary.md#evidence) to look for.
+The activity describes the expected [evidence](glossary.md#evidence).
+The plan specifies what a check samples.
 
 > **Example — Lecture Polls, week 7 pilot.**
 > Each voter contributes only their latest choice in a poll.
@@ -124,8 +125,9 @@ To find when students use it, start with the activity or outcome in a problem pl
 A link to a guide tells readers where to look.
 It says nothing about which parts students encounter.
 
-If an activity implements an exercise, follow the exercise to its required capabilities.
-Then check which capabilities the weekly variant and lab environment provide together.
+For a scheduled exercise, compare its required capabilities with what students can observe in the pinned lab and its environment.
+Each activity belongs to either the exercise or the plan.
+The outcome links below apply to scheduled activities.
 
 Read the symbol beside each entity as the number allowed for one entity at the other end.
 `||` means exactly one, `o|` or `|o` zero or one, `o{` or `}o` zero or more, and `|{` or `}|` one or more.
@@ -142,20 +144,16 @@ erDiagram
     PROBLEM }o--o{ EXERCISE : motivates
     PROBLEM |o--o{ PLAN : anchors
     PLAN }o--o| READING : recommends
-    PLAN ||--o{ ACTIVITY : contains
+    PLAN |o--o{ ACTIVITY : defines
+    PLAN |o--o{ EXERCISE : schedules
+    LAB ||--o{ EXERCISE : owns
     PLAN ||--o{ OUTCOME : defines
     PLAN ||--o{ CHECK : specifies
-    ACTIVITY }o--o| EXERCISE : implements
+    EXERCISE |o--|{ ACTIVITY : defines
     EXERCISE }o--o{ CONCEPT : uses
     EXERCISE }o--o{ PRINCIPLE : uses
     EXERCISE }o--|{ OPERATION : requires
-    EXERCISE }o--o{ CAPABILITY : requires
-    PLAN ||--|| SOFTWARE_VARIANT : owns
-    SOFTWARE_VARIANT }o--o{ CONCEPT : assumes
-    SOFTWARE_VARIANT }o--o{ PRINCIPLE : assumes
-    SOFTWARE_VARIANT }o--o{ OPERATION : assumes
-    SOFTWARE_VARIANT }o--o{ CONSTRAINT : cites
-    SOFTWARE_VARIANT }o--o{ CAPABILITY : provides
+    EXERCISE ||--o{ CAPABILITY : requires
     EXERCISE }o--o{ CONSTRAINT : cites
     ACTIVITY }|--|{ OUTCOME : addresses
     ACTIVITY }o--o{ CONCEPT : uses
@@ -207,33 +205,29 @@ A summary plan can omit the lists of activities, outcomes and checks.
 > In the [week 7 plan](plans/plan/PLAN-007/plan.toml), every detailed outcome has at least one activity and one check.
 > Each activity and check names at least one outcome in that plan.
 
-### Exercises and software variants
+### Exercises and lab implementations
 
-An [exercise](glossary.md#exercise) defines the starting situation, goal, decisions, observable result and ways to vary the case.
-Its [requirements](exercises/README.md#adding-records) apply wherever the exercise runs.
-A scheduled [activity](glossary.md#activity) can implement all or part of one exercise or stand alone, as a demonstration can.
-Split activities when the decision, support, state under investigation or expected evidence changes.
+An [exercise](glossary.md#exercise) belongs to one lab and keeps its EX ID through renames.
+Another lab can reuse the problem, operations, tools and competencies in a separate EX. A draft explicitly lacks an implementation.
+An implemented EX identifies its directory in the lab revision pinned by the course.
 
-> **Example.**
-> Splitting diagnosis and repair across two activities changes the timetable while preserving the exercise.
+The [exercise record](exercises/README.md#adding-records) owns the goal, prerequisites and locally identified activities.
+Each activity gives a duration estimate, teaching roles, prompt, support, decisions and expected evidence.
+Distinguish choices supplied by the instructor from those students make, including who selects the evidence.
+The plan schedules the EX in order with a time budget and retains its own lecture and standalone activities.
+Only scheduled activities contribute to planned coverage.
+Follow their outcomes to find the relevant checks.
 
-The plan records minutes, prompts, support and teaching roles for each activity.
-Identify which choices the instructor supplies and which students make, including who selects the evidence.
-Only scheduled activities contribute to planned exercise coverage.
-To find an exercise’s outcomes in a plan, follow its activities to the outcomes they address.
-To find the exercises contributing to an outcome, follow the same links in reverse.
-An unscheduled exercise has no plan-specific outcome yet.
-
-A [software variant](glossary.md#software-variant) bounds the implementation students encounter.
-Each weekly plan owns one variant with the same week number.
-Lecture demonstrations and lab tasks determine its scope.
-Only exercises scheduled in the lab contribute exercise requirements.
-The same exercise can run against different implementations in different weeks.
-Each variant has its own functional and quality requirements in the product repository.
-Teaching order implies no inheritance of features or requirements.
+State only the capabilities required by that EX in concrete, checkable terms.
+Repeat a requirement in another EX when needed.
+No shared CAP ID is required.
+The [lab task directory](../labs/README.md#task-layout) specifies the reproducible version, including shared baseline, fixtures, patches, states, checks and reset as applicable.
+Lecture demonstrations own their setup and fixtures.
+Assessment criteria and checker materials own grading requirements and cases.
+During migration, older plans still describe exercise activities inline and use a [weekly software variant](glossary.md#software-variant).
 
 Review what students must understand to complete the task.
-Compare the variant’s assumptions with earlier teaching and practice.
+Compare the exercise’s assumptions with earlier teaching and practice.
 Keep new learning in the activity’s teaching roles and explain which details the supplied interface hides.
 An assumption adds no teaching coverage.
 Remove complexity that serves no required capability or learning goal.
@@ -244,7 +238,7 @@ Remove complexity that serves no required capability or learning goal.
 
 A tool enables a student to perform an operation.
 Its presence alone cannot establish that the target system exposes the necessary state.
-For each required capability, look for evidence that the weekly variant and lab environment together provide it under the cited constraints.
+For each required capability, look for evidence that the pinned implementation and lab environment together provide it under the cited constraints.
 Treat unverified support as an open question.
 When a capability is missing, students may complete the task yet lack the evidence needed to demonstrate the outcome.
 

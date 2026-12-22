@@ -6,9 +6,10 @@ Add a term here whenever readers need a shared meaning, even if it has no place 
 
 ## Activity
 
-A scheduled task that addresses one or more [learning outcomes](#learning-outcome).
+A unit of work that addresses one or more [learning outcomes](#learning-outcome) when scheduled.
 An activity can cover one step of an [exercise](#exercise) or stand alone.
-The plan records minutes, prompts, support and which choices students make themselves.
+The exercise records estimated minutes, prompts, support and student choices for its activities.
+The plan records these for lecture and standalone work.
 Start a new activity when the decision, level of help, working state or evidence expected from students changes.
 See [teaching coverage](model.md#reading-teaching-coverage).
 See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).
@@ -20,7 +21,7 @@ See [how teaching and assessment connect](model.md#how-teaching-and-assessment-c
 
 Something the application or lab environment must let students do or observe.
 An [operation](#operation) describes the student's action.
-A capability describes what a [software variant](#software-variant) makes possible.
+Each exercise states its own requirements so reviewers can check them against its implementation.
 
 > **Example — Lecture Polls.**
 > A vote records a voter’s choice for a poll.
@@ -66,8 +67,9 @@ See the [worked example](model.md#worked-example).
 
 ## Exercise
 
-A [reusable student task](exercises/README.md#adding-records) with a starting situation, goal, decisions, observable result and variations.
-The exercise describes the choices the task poses. The plan says which choices the instructor supplies.
+A [student task for one lab](exercises/README.md#adding-records) with a starting situation, goal, decisions, observable result and variations.
+The exercise describes the choices the task poses and which ones the instructor supplies.
+The plan schedules it with a time budget.
 Students may need several [activities](#activity) to complete it.
 
 > **Example.**
@@ -130,7 +132,7 @@ A [course decision](course-decisions/README.md) records a choice that may reduce
 
 ## Software variant
 
-The application and lab environment scoped to one [weekly plan](#problem-plan).
+An earlier way to scope the application and lab environment for one [weekly plan](#problem-plan).
 Its scope specifies the behavior students encounter, the knowledge it assumes and the details it hides.
 A build identifies a particular realization of that scope.
 Check [capabilities](#capability) against the build used for the activity.

@@ -1,7 +1,8 @@
 # Exercises
 
-Check each exercise’s [capabilities](../capabilities/README.md) against the application and environment in the [weekly variant](../software-variants/README.md).
-These exercises await a runnable build and a rehearsal on the student setup.
+One exercise (EX) describes what students practise in one lab.
+Follow the [worked example](#worked-example--compare-two-repairs) to trace a decision from the schedule to the software and evidence.
+During migration, earlier records still link to [shared capabilities](../capabilities/README.md) and [weekly variants](../software-variants/README.md).
 
 - [EX-001 · Diagnose a lost vote and verify the repair](ex/EX-001.md)
 - [EX-002 · Diagnose an unreachable staging endpoint](ex/EX-002.md)
@@ -18,60 +19,77 @@ These exercises await a runnable build and a rehearsal on the student setup.
 
 ## Adding records
 
-Assign the next unused number for exercises. Keep IDs through renames and scheduling changes and never recycle retired numbers.
-Link new exercises here.
+Create `ex/EX-NNN.md` with the next unused number, link it here and list it in the relevant [problems](../problems/README.md).
+Record the owning lab.
+Keep the ID through title, tool, fixture and schedule changes.
+Never recycle it.
+For another lab, create a separate EX even when both address the same problem.
 
-Create `ex/EX-NNN.md` for a student task with a distinct goal and observable result.
-Use the following headings for the parts that should survive a change of week, tool or fixture.
-
-| Section | What to record |
+| Field | What to record |
 | --- | --- |
-| Starting situation | What students encounter and what they can observe initially. |
-| Goal | The question to resolve or behavior to achieve. |
-| Decisions | Which observations to select, what to predict and what conclusions to draw. |
-| Observable result | What students can show and explain to justify their answer. |
-| Assume | Prerequisites students already need when they start. |
-| Practise | Actions and reasoning students develop during the work. |
-| Required capabilities | Link each capability and say what the application or environment must let students do or observe. |
-| Constraints | Link applicable [course limits](../constraints/README.md) and explain how they shape the task. |
-| Changed case | Vary a relevant condition and say what students must reconsider. |
+| Implementation | Use `draft` and omit the directory until the exercise exists. For `implemented`, give the actual [task directory](../../labs/README.md#task-layout) relative to the pinned lab root. |
+| Situation and goal | What students encounter, what they must resolve and how a changed case tests the same reasoning. |
+| Prerequisites | What students must already know or be able to do. Link applicable [constraints](../constraints/README.md). |
+| Required capabilities | List only the actions or observations this exercise requires. State the conditions and expected behavior, including any intended fault. Repeat a requirement where needed without assigning a CAP ID. |
+| Activities | Give each a stable local ID, earlier prerequisites, estimated minutes, prompt, supplied choices, support, decisions left to students and expected evidence. |
 
-Across **Assume** and **Practise**, link at least one [operation](../operations/README.md) and any relevant concepts and principles.
-Check that each operation’s observable result matches the student action.
-Keep the same ID if another tool or fixture still lets students answer the same question and demonstrate the result.
-
-Link the exercise from the **Exercises** section of each relevant [problem record](../problems/README.md).
-Describe the question it helps answer there.
+Link the [operations](../operations/README.md) students assume or practise and the [tools](../tools/README.md) they use.
+Connect scheduled activities to outcomes and through them to [competencies](../competencies/README.md).
+Split activities when the decision, support, working state or expected evidence changes.
+Keep steps together when they serve one decision under the same conditions.
 
 ## Scheduling and review
 
-In the weekly plan, link each activity to at most one exercise. Omit `exercise` for standalone work, including demonstrations.
-Record minutes, outcomes and teaching roles there. Use the activity’s task and support text to specify the prompt, expected evidence, supplied choices and decisions left to students.
+In the [weekly plan](../plans/README.md), place the EX reference in order and budget the sum of its activity estimates.
+Count each activity once even when it addresses several outcomes.
+Keep lecture and standalone work in the plan.
+Use the exercise ID together with the local ID when referring to a step outside its EX. For a gap, follow the affected activities to their outcomes and checks.
+Unscheduled proposals add no coverage.
 
-Start a new activity when students face a different decision, receive different support, move to a different working state or must produce different evidence.
-Keep steps together when they serve one decision under the same conditions.
+Check each requirement against the pinned implementation and environment.
+If the private checkout is unavailable, report the directory as unchecked.
+A directory alone proves no behavior.
+Record the revision, observations, timing and help during rehearsal.
 
-> **Example — Lecture Polls.**
-> In [Week 3](../plans/plan/PLAN-003/plan.toml), both `compare` and `repair` use `exercise = "EX-001"`.
-> Students first explain a loss with the original mount, then verify a fresh write with the corrected mount.
-> Supplying the replacement command leaves students free to choose how to prove replacement.
-> Telling them to compare container IDs supplies that choice too, as the comparison activity does.
+### Worked example — Compare two repairs
 
-> **Example — Lecture Polls.**
-> For [EX-006](ex/EX-006.md), a query template with blank filters leaves students to choose the poll and voter.
-> A query filled in for the reported vote lets students demonstrate execution and explain the rows.
-> That run alone cannot show they selected the right evidence independently.
+This illustration uses Lab 07’s third task.
+The ID below is a placeholder pending the pilot.
+The proposed timings have not been rehearsed.
 
-Review the [weekly variant](../software-variants/README.md) against the capabilities of every exercise included in the lab.
-An exercise can await scheduling. Its item lists never add teaching coverage.
+- **EX-NNN, Lab 07.**
+  Before a build exists, record `draft`.
+  The implemented version points to `lab/tasks/task-03/` in the [pinned lab](../../labs/README.md#instructor-checkout).
+- **Situation and goal.**
+  Ana switches to B while Ben keeps A.
+  Both candidate functions return one vote per choice.
+  Decide whether each counts the current votes correctly.
+- **Prerequisites.**
+  Students can tally by hand and [run Python](../operations/op/OP-002.md) with the [interpreter](../tools/tool/TOOL-024.md).
+- **Required capability.**
+  Students can run each candidate on a fresh copy of the same chosen pair of current votes for one poll and read the two counts separately for each candidate.
 
-To review a gap, find the capability ID in `ex/`, then the exercise ID in the plans.
-Follow each matching activity's `outcomes` in the same plan and review the corresponding checks.
+| Local ID | Estimate | Prompt and support | Decision and evidence |
+| --- | ---: | --- | --- |
+| `predict` | 5 min | Show both functions and the original 1/1 result. Ask for a changed input before running it. | Choose a pair that separates the candidates and write the required counts and both predictions. |
+| `compare` | 10 min | After `predict`, supply the runner and ask for a verdict on each function. | Compare observed counts with the rule. Explain how a wrong split can preserve the total. |
+
+The plan would schedule EX-NNN for 15 minutes.
+An outcome on [evaluating repairs](../competencies/cmp/CMP-004.md) could use the verdict from `EX-NNN/compare`.
+Two A votes require 2/0.
+Returning 1/1 preserves the total and fails the rule.
+The task README already shows a two-B case.
+To check independent selection, ask for a fresh case and record any hint that supplied the choice.
+
+The lab runs the baseline tally and a local alternative that splits every pair evenly.
+Rerun the example with fresh inputs to reset it.
+Neither a database nor a deployment is needed.
+A separate exercise on stored choices would need its own lookup requirement.
 
 ### Review a persistence gap
 
-In [EX-001](ex/EX-001.md), students need to [retrieve the same record](../capabilities/cap/CAP-001.md) before and after each intervention.
-Check the [storage variant](../software-variants/sv/SV-003.md) for both that lookup and [controlled container replacement](../capabilities/cap/CAP-003.md).
+In [EX-001](ex/EX-001.md), students need to retrieve the same record before and after each intervention.
+Check that the lab lets them replace the container while keeping the original storage available.
 
 Suppose students can restart the database but cannot replace its container.
 In the [instructor guide](../plans/plan/PLAN-003/README.md#instructor-guide), find the activities that address W3-02.
