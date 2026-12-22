@@ -2,7 +2,8 @@
 
 # SET scope review
 
-This proposal starts with Python voting rules, traces a changed vote through HTTP and SQL, then asks students to investigate an unfamiliar incident and defend a repair.
+This proposal starts with Python voting rules, traces a changed vote through HTTP and SQL, then asks students to explain a supplied incident and defend a repair on a changed case.
+Students can inspect the [working source, fault changes and all repairs](../course-decisions/cdr/CDR-006.md) throughout.
 See the [plan register](../plans/README.md) for the teaching order and individual plans.
 See the [Lecture Polls project](../course-decisions/cdr/CDR-002.md) for current planning.
 

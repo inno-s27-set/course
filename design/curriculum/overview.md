@@ -154,7 +154,7 @@ The supervised exam frees the five independent hours previously reserved for pro
 
 Students may rely on supplied materials unless the exercise explicitly identifies a fault or an area under investigation.
 Course staff supply and maintain the requirements and architecture documentation as the authoritative account of intended behavior.
-A lab can announce a faulty vote count without revealing which component causes it.
+Students may already know which component causes the failure.
 If tests or patches are themselves under investigation, say so in the brief.
 Verification remains useful even with a trusted patch because students must establish what changed in their running instance.
 
@@ -168,12 +168,13 @@ See [quality outcomes A–H and proposed assessment](../topics/quality.md).
 
 ## Lab conditions and prior knowledge
 
-Students clone a lab repository containing all repair patches from the start.
+In labs and the exam, students can inspect the [working implementation, fault changes and all repairs](../course-decisions/cdr/CDR-006.md) at any time.
 The [task guide](../delivery/reference.md#help-at-the-point-of-failure) makes the full sequence of commands, patches and checks available during the lab.
 Earlier groups can share solutions with later groups.
 Plan for students to know the intended fix before they begin.
 A working system demonstrates the result of a repair.
 It cannot establish how a student arrived at the diagnosis.
+Ask which observations distinguish two explanations of the symptom and watch the student choose and interpret a check on a changed case.
 
 Students have studied C and pointers, then object-oriented programming in Java.
 They have run Java programs and submitted assignments of up to about 1,000 lines.

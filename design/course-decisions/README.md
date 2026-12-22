@@ -10,8 +10,8 @@ Use a course decision record (CDR) to explain which option we chose, what it cos
 | [CDR-002 — Evaluate Lecture Polls](cdr/CDR-002.md)                            | Application suitability under evaluation    |
 | [CDR-003 — Evaluate supplied repairs](cdr/CDR-003.md) | Current exam direction |
 | [CDR-004 — Allocate lab time](cdr/CDR-004.md) | Provisional schedule |
-| [CDR-005 — Use an unseen staff-prepared incident](cdr/CDR-005.md) | Current exam direction |
-| [CDR-006 — Release repairs at the start](cdr/CDR-006.md) | Current exam direction |
+| [CDR-005 — Use a staff-prepared incident even when the cause is known](cdr/CDR-005.md) | Revised exam direction |
+| [CDR-006 — Make working source, fault changes and repairs available together](cdr/CDR-006.md) | Labs and exam |
 | [CDR-007 — Check individual reasoning in a live defense](cdr/CDR-007.md) | Current exam direction, capacity unverified |
 | [CDR-008 — Conduct the investigation during a supervised lab](cdr/CDR-008.md) | Current exam direction, timing unverified |
 | [CDR-009 — Prepare labs with independent histories](cdr/CDR-009.md) | Selected for a release trial |

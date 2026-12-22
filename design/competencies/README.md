@@ -10,9 +10,17 @@ Students know the application and its ordinary behavior from practice.
 > **Example — Lecture Polls.**
 > Students first explain why [changing a vote](../course-decisions/cdr/CDR-002.md#teaching-project) moves one count between choices while the total stays the same.
 
-Students investigate an unfamiliar problem with access to requirements, documentation, conventional development tools, tests and candidate patches.
-Each student chooses what to inspect, predicts what they expect to observe and defends their conclusions without AI assistance or another person supplying those decisions.
-The [individual exam](../assessment/exam.md) supplies the patches.
+In labs and the [individual exam](../assessment/exam.md), students can read the [working implementation, fault changes and every repair](../course-decisions/cdr/CDR-006.md) at any time.
+They may already know the cause.
+They can use requirements, documentation, conventional development tools and tests.
+For independent work, students choose what to inspect, predict results and defend their conclusions without AI assistance or another person supplying those decisions.
+
+Record which choices the materials or a hint supplied.
+A student who follows a supplied trace can still match observations for one input and explain their significance.
+To assess independent selection, observe the student choose where to look on a changed case.
+A supervised demonstration supports a claim about the decisions observed then.
+It cannot establish unaided discovery, authorship of earlier work or absence of rehearsal.
+
 In labs, students [adapt supplied checks](../delivery/independent-work.md#what-students-change) and explain why the evidence matters.
 
 ## When to add a competency
@@ -186,6 +194,20 @@ These illustrative results show why fixing the reported total is insufficient.
 
 Neither patch qualifies.
 The faster response cannot compensate for incorrect counts, and the correct counts cannot waive the deadline.
+
+### When both repairs pass the example
+
+In a separate practice pair, suppose one repair reverses the fault and counts each voter’s latest choice.
+The other always splits two votes evenly.
+Both meet the time limit and return 1/1 when Ana and Ben start on A and Ana switches to B.
+That switch alone cannot distinguish them.
+
+Reset to the same empty poll for each repair and have both voters choose B.
+The inverse should give 0/2 and the fixed split 1/1 because it ignores the choices.
+Suppose both predictions hold.
+The total check accepts both, while comparing each count with 0/2 rejects the fixed split.
+Select the inverse on this evidence and verify the original switch and the working two-B case again after applying it.
+The runs leave larger polls untested.
 
 ## Supporting operations in the exam
 

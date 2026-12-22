@@ -18,7 +18,8 @@ See [independent work in labs and exams](delivery/independent-work.md) for permi
 ## What belongs in the course repository
 
 Publish the rationale, learning outcomes, rules, resources, report template, criteria and independent practice examples.
-Keep unreleased exam and reassessment materials, solutions, variant assignments and specific defense prompts in the instructor submodule.
+Make the [working source, fault changes and candidate repairs](course-decisions/cdr/CDR-006.md) available to students.
+Keep staff verdicts, marking notes, unreleased exam and reassessment prompts, variant assignments and specific defense prompts in the instructor submodule.
 Keep student records in approved assessment systems.
 Check public tasks, commits, generated files and archives for accidental disclosure.
 The course works without the instructor checkout.

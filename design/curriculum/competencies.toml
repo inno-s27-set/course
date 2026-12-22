@@ -175,10 +175,10 @@ response = ["CMP-003", "CMP-004", "CMP-011"]
 [gaps]
 CMP-001 = "One assigned incident leaves reproduction in a different environment untested."
 CMP-002 = "The exam samples one boundary. A matched log does not show that the student can trace a database write."
-CMP-003 = "Explaining one fault leaves alternative mechanisms in other incidents untested."
-CMP-004 = "Every exam incident has a qualifying repair. Students may never need to reject both."
+CMP-003 = "Distinguishing two causes from matched observations cannot establish unaided discovery of a known fault."
+CMP-004 = "Recognizing a reversal cannot justify a verdict. Every exam incident has a qualifying repair, so rejecting both remains untested."
 CMP-005 = "A verdict on supplied criteria leaves other workloads and quality attributes open."
-CMP-006 = "One adapted check leaves gaps in other branches and assertions untested."
+CMP-006 = "Both repairs can pass a known example. Even a check that distinguishes them leaves other inputs untested."
 CMP-007 = "A guided checkout can succeed without the student noticing a revision mismatch."
 CMP-008 = "Showing a value after a hint leaves independent prediction through code untested."
 CMP-009 = "A student may verify a link without matching the reviewed, tested and running revisions."
@@ -187,7 +187,7 @@ CMP-011 = "The exam requires explanations. A teammate’s ability to replay the 
 CMP-012 = "The student may follow a supplied lookup or trace a different boundary in the exam."
 CMP-013 = "A guided demonstration can supply the next probe and its location."
 CMP-014 = "Explaining a denial leaves the legitimate owner’s access and resulting state unchecked."
-CMP-015 = "Following a supplied path can bypass finding the implementation from a route."
+CMP-015 = "Tracing a disclosed line leaves independent search for a responsibility outside the diff unobserved."
 CMP-016 = "A green run can be explained without distinguishing a skipped job from a failed one."
 CMP-017 = "Supplied probes can carry the student through recovery without an independent choice."
 CMP-018 = "No scheduled check asks the student to identify an exposed secret and decide what to revoke."
@@ -240,5 +240,5 @@ workshop = [
   ["Independent assessment", ["CMP-004", "CMP-005", "CMP-006", "CMP-011"], "Students choose a distinguishing input, test supplied repairs and explain verdicts and limits against supplied criteria."],
 ]
 defense = [
-  ["Independent assessment", ["CMP-003", "CMP-004", "CMP-011"], "Given a changed observation, students predict both repairs aloud, demonstrate one check and explain the next. A hint can supply the choice."],
+  ["Independent assessment", ["CMP-003", "CMP-004", "CMP-011"], "Given a changed observation, students predict both repairs aloud, choose and interpret one check and explain the next. A choice supplied by a hint needs a fresh independent demonstration."],
 ]

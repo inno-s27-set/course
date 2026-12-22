@@ -81,7 +81,7 @@ Input revision `74b6d9fb64cfa05077d5471a24fabd5d2f77780300badb5a32809e0fa72ad27e
 
 [Plan](plan/PLAN-003/plan.toml) · draft · [Variant](../software-variants/sv/SV-003.md) · [Brief](../software-variants/briefs/SV-003.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `5445734a55a311c17b82f46a3979cf36242b9fac2a429a8f846f1c9546af7796`
+Input revision `0193c0af4f24a3d6620746c3999f6c7496a0c55b4698669fc3ebd120383bebea`
 
 - Lecture · Reviewed absence of mentioned_tools, demonstrated_tools.
 - **Instructor review** · Unknown.
@@ -184,7 +184,7 @@ Input revision `812e1762926ffbe24740f45094f6a94e70f447b68ccd68f34aa86dc3f2bf30e1
 
 [Plan](plan/PLAN-007/plan.toml) · draft · [Variant](../software-variants/sv/SV-007.md) · [Brief](../software-variants/briefs/SV-007.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `0f7887d1015ed4a9efaa3e537333d13abd78844e40728b4df252ee1858d0ae01`
+Input revision `b585fbfa27272eaf6ad6a6562882e3db3953bc925ecbb817048976111f74d289`
 
 - **Activity design** · [Plan](plan/PLAN-007/plan.toml)
   - staff_tools unknown
