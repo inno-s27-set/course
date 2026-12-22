@@ -6,6 +6,10 @@ See [`syllabus.md`](./syllabus.md)
 
 ## Lectures
 
+## Labs
+
+See the [Lecture Polls instructor checkout](labs/README.md) for the pinned baseline.
+
 ## Formatting
 
 Organisation Markdown formatting is shared from this repo's root flake.

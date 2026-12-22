@@ -1,6 +1,6 @@
 # SET course design
 
-[Lecture Polls](https://github.com/inno-s27-set/lecture-polls) is the proposed teaching application for SET.
+[Lecture Polls](course-decisions/cdr/CDR-002.md#teaching-project) is the proposed teaching application for SET.
 See [what still needs checking](checks.md) before scheduling student sessions.
 Start with the [target competencies](competencies/README.md) and [individual exam](assessment/exam.md).
 Browse [engineering problems](problems/README.md) to see which exercises can help investigate each situation.
@@ -23,6 +23,8 @@ Keep student records in approved assessment systems.
 Check public tasks, commits, generated files and archives for accidental disclosure.
 The course works without the instructor checkout.
 Authorized staff can run `git submodule update --init --checkout private` when needed.
+For private meeting notes, run `git submodule update --init --checkout -- meetings`.
+See the [lab checkout instructions](../labs/README.md) for Lecture Polls.
 
 ## Teaching and assessment materials
 

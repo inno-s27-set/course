@@ -1,6 +1,7 @@
 [submodule "meetings"]
 	path = meetings
 	url = https://github.com/inno-s27-set/meetings.git
+	update = none
 [submodule "lab-vms"]
 	path = lab-vms
 	url = https://github.com/inno-s27-set/lab-vms.git
@@ -8,9 +9,10 @@
 	path = private
 	url = https://github.com/inno-s27-set/private.git
 	update = none
-[submodule "lecture-polls"]
-	path = lecture-polls
-	url = https://github.com/inno-s27-set/lecture-polls.git
+[submodule "labs/base"]
+	path = labs/base
+	url = https://github.com/inno-s27-set/lab-base.git
+	update = none
 [submodule "wiki"]
 	path = wiki
 	url = https://github.com/inno-s27-set/wiki.git
