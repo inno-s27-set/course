@@ -14,16 +14,19 @@ Work individually during the supervised session.
 Use the supplied requirements, course references and conventional development tools.
 Do not use [AI assistance](../delivery/independent-work.md), seek help from other students or share examination work.
 The same independence rules apply during the defense.
+You may consult the working source, fault changes and candidate repairs throughout both sessions.
+If you already know the cause, say so. You need only explain how the evidence tests it.
+Trying the investigation before reading the diffs is optional.
 
-1. Read the customer report and requirements for a small unfamiliar change to the application.
-   The assigned repository starts with one commit containing the broken system and all candidate patches.
+1. Read the customer report and requirements for a small change to the application.
+   Start from the supplied broken system.
    Several patches may pass the reported example.
    For this exam pilot, at least one meets the mandatory criteria.
    Staff supply the starting state, reset instructions, measurable criteria and a working but incomplete check.
-2. Reproduce the symptom and identify a comparison case.
-   Give two plausible explanations and predict which observation would distinguish them.
+2. Reproduce the symptom and a nearby working case.
+   Give two explanations that fit the symptom alone and predict a different observation under each.
    Match evidence across a relevant architectural boundary for the same input.
-   Explain how it narrows the diagnosis and how the faulty behavior causes the symptom.
+   Explain how the mechanism accounts for both cases and what observation would contradict it.
    Choose tools appropriate to the fault.
 3. Explain what each patch changes and predict how it will behave.
    Find an input that exposes a plausible but incorrect repair.
@@ -45,9 +48,9 @@ Verify that staff can retrieve the submitted revision and its receipt time after
 | Part      | Prompt                                                                                                  |
 | --------- | ------------------------------------------------------------------------------------------------------- |
 | Diagnosis | What input produced the symptom? What did you expect and observe?                                       |
-| Diagnosis | Which two causes fit? What would each predict?                                                          |
-| Diagnosis | Where did you inspect the same case on each side of the boundary? Which values changed your conclusion? |
-| Diagnosis | What caused the failure, why does the comparison behave differently and what should change?             |
+| Diagnosis | Which two causes fit the symptom alone? What different values would each predict?                                                          |
+| Diagnosis | What did each side of the boundary show for the same input? Which prediction do they support and why? |
+| Diagnosis | How does the fault explain the failure and working comparison? What result would rule it out?             |
 | Repair    | How does each patch meet or violate the requirements? Which did you choose and why?                     |
 | Repair    | Which input exposed a faulty patch? What did you predict and observe for both patches?                  |
 | Repair    | Which violation escaped the supplied check? What did the revised check accept and reject?               |
@@ -62,13 +65,13 @@ Everyone else has a scheduled individual defense in lab 11 under the same condit
 The submitted work stays frozen.
 
 - Reproduce the decisive part of the investigation live and explain what the observations establish.
-- When the TA changes an input or observation, predict aloud how two candidate repairs would behave before using the laptop.
-  Demonstrate a check.
+- When the TA changes an input, requirement or observation, explain aloud what each of two repairs would do and why before running either.
+  Choose and run a check yourself. Interpret its result against your predictions.
   Choose a next check and explain what its possible results would mean.
 
 Choose your own tools for both sessions.
 Try the [public practice incident](grading.md#lecture-polls-practice-example) and review the [proposed minimums](grading.md#proposed-minimums).
-Keep assessed variants and follow-up questions private.
+Do not share examination work or follow-up questions.
 Given the [limits of supervision on personal laptops](../constraints/con/CON-016.md), assess the reasoning the student demonstrates live.
 A correct patch alone earns no credit for explaining the choice.
 

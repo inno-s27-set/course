@@ -125,17 +125,20 @@ Confirm the archive owner, staff access and institutional retention period befor
 Use the [target competencies](../competencies/README.md) to prepare practice and quiz variants.
 Each student supplies the evidence in the last column.
 Lab results and selected quiz answers cannot replace it.
+Students may already know the cause and consult all diffs throughout the supervised exam.
+Assess how they support their explanation, regardless of when they learned it.
 
 | Target                                    | Example lab practice (Lecture Polls) | Possible quiz item                      | Required individual evidence                                                                                    |
 | ----------------------------------------- | ------------------------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | [CMP-001](../competencies/cmp/CMP-001.md) | Replay a changed vote                | Which nearby case works?                | Report the starting state, failure and working comparison against the rule.                                     |
 | [CMP-002](../competencies/cmp/CMP-002.md) | Follow a vote into storage           | Which row matches the request?          | Match both sides of one relevant boundary in the report.                                                        |
-| [CMP-003](../competencies/cmp/CMP-003.md) | Contrast lost writes and stale reads | Which observation separates them?       | Report competing predictions, evidence and the mechanism behind both cases.                                     |
+| [CMP-003](../competencies/cmp/CMP-003.md) | Contrast lost writes and stale reads | Which observation separates them?       | Predict how two causes fitting the symptom alone differ. Explain both cases and what could refute the diagnosis. |
 | [CMP-004](../competencies/cmp/CMP-004.md) | Compare repairs after a reset        | Which patch violates a requirement?     | Test competing repairs, justify the choice and submit the verified repair. Predict both live on a changed case. |
 | [CMP-005](../competencies/cmp/CMP-005.md) | Check counts and response time       | What remains unknown from timing alone? | Report expected and observed values, verdicts and limits for supplied criteria.                                 |
 | [CMP-006](../competencies/cmp/CMP-006.md) | Strengthen a total-only test         | Which wrong result passes?              | Show a missed violation and run an adapted check on wrong and compliant results.                                |
 
-In the [defense](exam.md#individual-defense), every student independently chooses and interprets a check.
+Use matched observations for the same input to explain which prediction fits.
+In the [defense](exam.md#individual-defense), every student justifies both predictions before running the changed case and independently chooses and interprets a check.
 Sample one trace and one changed condition per student.
 Rotate boundaries, quality scenarios and test gaps across variants.
 Practise rejecting all repairs, leaving compliant systems unchanged and weighing tradeoffs between acceptable repairs in labs and quizzes.
@@ -691,13 +694,13 @@ A student repairs the results links for two closed polls in Lecture Polls.
 
 Ana and Ben voted A in poll 17. Ana then switched to B. Poll 18 has one A.
 Complete this entry in `REPORT.md` after [verifying the first repair](../curriculum/weeks.md#verify-the-first-repair) and before investigating the remaining discrepancy.
-Keep each answer brief.
+Keep each answer brief. You may use the diffs and state a cause you already know.
 
-1. What are the displayed counts for A and B after closing poll 17?
-2. Which poll, voter and choice values did the repository return for this request?
-3. Why can the repository integration test pass while the tally is wrong?
-4. Where do you suspect the remaining fault is, and how would it explain the count?
-5. What would you inspect next, and what would you expect to see if your hypothesis is correct?
+1. What counts did you expect and see for poll 17 and the working comparison, poll 18?
+2. Which two causes fit the displayed symptom alone? What different rows would each predict?
+3. Match the results request to the repository event by ID. Which poll, voter and choice values came back?
+4. Which prediction fits? Why can the repository test pass while the tally is wrong? Why does poll 18 work?
+5. What would you inspect next? Which result would contradict your explanation?
 
 The checker verifies completeness only.
 When sampling entries, TAs can ask how a different observation would change the student’s hypothesis.

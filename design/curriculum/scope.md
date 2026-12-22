@@ -376,11 +376,11 @@ Revisit one incident and compare two earlier choices under changed constraints. 
 
 **Defense · 180 min**
 
-Reproduce decisive evidence from the frozen submission. Respond to a changed input or observation under the same independence rules as lab 10.
+Reproduce decisive evidence from the frozen submission. Respond to a changed input, requirement or observation under the same independence rules as lab 10.
 
 - 150 min — Time 25 individual slots of six minutes each, including scoring and transitions
 - 30 min — Allow for delays and overruns
 
-**Analyze** — Predict both repairs before using the laptop, demonstrate a check and explain the possible results of the next one.
+**Analyze** — Justify predictions for both repairs aloud before running the changed case. Independently choose, run and interpret a check and explain what the possible results of the next check would mean.
 
-**Depth limit** — Students choose their tools. Students who pass early in lab 10 are excused. Slot length remains provisional.
+**Depth limit** — Students may consult all diffs and choose their tools. Students who pass early in lab 10 are excused. Slot length remains provisional.

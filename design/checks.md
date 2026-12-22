@@ -22,7 +22,7 @@ Only observing students can tell us whether they recognize it or how long they n
   Resolve failures before timing work that depends on these operations.
 - **Walk through the exam.**
   Give staff [the report and repairs in advance](assumptions/asm/ASM-002.md).
-  Try to pass by repeating the reported example or reading the patch.
+  With working source and all diffs available, try to pass by replaying the example or reciting a reversal.
   Revise the incident or changed case if either shortcut satisfies the [criteria](assessment/grading.md) without an explanation.
 - **Estimate staffing.**
   Check [timetable overlaps](assumptions/asm/ASM-003.md) and compare lab visit schedules using simulated queues.
@@ -41,6 +41,8 @@ Only observing students can tell us whether they recognize it or how long they n
 
 1. **Time lab 10.**
    Check whether students can investigate, compare repairs, verify and submit within [165 minutes](assessment/exam.md#defense-capacity).
+   In the [supervised investigation](<../backlog/tasks/task-95 - Pilot-the-supervised-lab-10-investigation.md>) (TASK-95), allow prior knowledge.
+   Check for competing predictions, matched evidence, a working comparison and an observation that would contradict the explanation.
    Record interruptions and missed receipts.
    Test early defenses separately and drop them if supervision suffers.
 2. **Time lab 11.**
@@ -48,6 +50,8 @@ Only observing students can tell us whether they recognize it or how long they n
    If reasoning gets cut short, simplify setup or add capacity.
 3. **Compare judgments.**
    Have two TAs independently [score the same work](assessment/grading.md#pilot-before-setting-policy), including borderline attempts.
+   In [marking calibration](<../backlog/tasks/task-98 - Calibrate-individual-judgments-and-marking-workload.md>) (TASK-98), include [both reversals](assessment/grading.md#worked-example--reversing-the-fault).
+   Flag [unsupported credit](risks/risk/RISK-013.md) if replay or a supplied choice substitutes for reasoned predictions for both repairs and an independently chosen and interpreted check on a changed case.
    Resolve disagreements about hints and minimums and repeat on fresh work.
    Rehearse [reassessment](assessment/grading.md#targeted-reassessment) with equivalent cases.
 4. **Confirm policy separately.**

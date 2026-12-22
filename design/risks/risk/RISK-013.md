@@ -8,7 +8,7 @@ impact: high
 
 # RISK-013 · Repair candidates give away the diagnosis
 
-With all patches visible at startup, a student may match a code pattern or replay the reported case and receive credit without distinguishing causes.
+A student may earn credit by reciting a rehearsed diagnosis or reversing the known fault without testing alternatives or explaining a changed case.
 
 ## Likelihood
 
@@ -24,20 +24,21 @@ An apparent demonstration could inflate [TOS-001](../../threshold-of-success/tos
 ### Review trigger
 
 Review before each incident release.
-Flag a passing walkthrough with no competing prediction or distinguishing observation.
+Flag any minimum awarded for replay alone or a choice supplied by a hint.
 
 ### Prevention
 
-Use an unseen change and require alternatives that agree on the reported case but diverge elsewhere.
+Keep the working source and all diffs available. Require competing predictions from the symptom, matched observations, a working comparison and a possible falsifier.
+Change one condition live and observe the student justify both repair predictions before execution, then choose and interpret a check.
 
 ### If triggered
 
-Replace revealing candidates or trial staged release, counting the extra handoff against [CON-008](../../constraints/con/CON-008.md).
+Identify the unsupported judgment. Revise the prompt or scoring example and repeat calibration with the same access to patches.
 
 ### Verification
 
-Give staff the patches first and try the shortcut.
-Then observe beginners justifying two causes and checking a new case on a fresh incident.
+Use the [exam pilot checks](../../checks.md#exam-pilot-and-grading) for the supervised investigation (TASK-95) and marking calibration (TASK-98).
+Have two TAs independently score the [memorized and justified reversals](../../assessment/grading.md#worked-example--reversing-the-fault) and compare which choices they credited.
 
 ### Remaining exposure
 
@@ -46,4 +47,4 @@ Even sound justification cannot prove unaided discovery of the original fault.
 ## Next review
 
 Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
-See [review responsibilities](../README.md#s27-review) and TASK-95.
+See [review responsibilities](../README.md#s27-review) and the [exam pilot](../../checks.md#exam-pilot-and-grading).

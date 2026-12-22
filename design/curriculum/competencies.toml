@@ -89,8 +89,8 @@ gap = "Interpreting a trace after a hint leaves independent check selection unob
 
 [profiles]
 routine = "In a familiar application with changed inputs, choose the operation, target and interpretation independently. Use the wiki for syntax and supplied diagrams, queries, tests and patches. Ask for environment recovery help only."
-workshop = "Investigate individually under supervision with supplied references and conventional tools. No AI assistance, peer help or sharing exam work."
-defense = "Use the frozen submission under the same independence rules. Predict aloud before using the laptop. Distinguish independent choices from responses after hints."
+workshop = "Investigate individually under supervision with supplied references and conventional tools. You may already know the cause and consult all diffs throughout. No AI assistance, peer help or sharing exam work."
+defense = "Use the frozen submission under the same independence rules. You may consult all diffs. Explain both repair predictions aloud before running the changed case. Distinguish independent choices from responses after hints."
 
 # Classifications apply to the specific pilot checks, separate from course rules.
 [checks.persistence]
@@ -121,7 +121,7 @@ W7-05 = ["quality"]
 id = "investigation"
 target = "workshop"
 title = "Investigation and explanation"
-criterion = "Report the starting state, failure and working comparison against the rule. Predict how two plausible causes differ. Match observations across a relevant boundary for the same input and explain both the failure and the working comparison."
+criterion = "Report the starting state, failure and working comparison against the rule. Give two causes that fit the symptom alone and predict a different observation for each. Match observations across a relevant boundary for the same input. Explain why the evidence supports one cause, how it accounts for both cases and what observation would contradict it."
 
 [[final]]
 id = "submission"
@@ -133,7 +133,7 @@ criterion = "Give verdicts and limits for the supplied quality criteria. Explain
 id = "response"
 target = "defense"
 title = "Live reasoning on a changed case"
-criterion = "Reproduce the decisive observation. Predict both repairs aloud before using the laptop, demonstrate one check and explain what the next check could establish. Record any hints separately."
+criterion = "Reproduce the decisive observation. Explain aloud what each repair would do and why before running the changed case. Independently choose, run and interpret a check. Explain what different outcomes of the next check would mean. Record any hints separately."
 
 # Map the specific action or result, which may cover only part of a problem.
 [check_targets]
@@ -236,9 +236,9 @@ telemetry = [
   ["Unknown support", ["CMP-002", "CMP-005", "CMP-019"], "Students compare success with timeout, explain duplicate errors and judge a supplied workload against 99%. The prompt specifies the request ID and timing boundary."],
 ]
 workshop = [
-  ["Independent assessment", ["CMP-001", "CMP-002", "CMP-003", "CMP-011"], "Students choose a boundary, predict how competing causes differ and explain the failure and comparison in a supervised report. No particular lookup is required."],
+  ["Independent assessment", ["CMP-001", "CMP-002", "CMP-003", "CMP-011"], "Students choose a boundary, predict how competing causes differ and explain both cases in a supervised report. They identify an observation that would contradict their explanation. No particular lookup is required."],
   ["Independent assessment", ["CMP-004", "CMP-005", "CMP-006", "CMP-011"], "Students choose a distinguishing input, test supplied repairs and explain verdicts and limits against supplied criteria."],
 ]
 defense = [
-  ["Independent assessment", ["CMP-003", "CMP-004", "CMP-011"], "Given a changed observation, students predict both repairs aloud, choose and interpret one check and explain the next. A choice supplied by a hint needs a fresh independent demonstration."],
+  ["Independent assessment", ["CMP-003", "CMP-004", "CMP-011"], "Students justify both predictions aloud before running a changed case, independently choose and interpret one check and explain the next. A choice supplied by a hint needs a fresh independent demonstration."],
 ]
