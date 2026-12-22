@@ -2,8 +2,8 @@
 
 ## Repository isolation
 
-Use `lab-NN` for both the lab ID and its private branch, where `NN` is the two-digit [week number](../constraints/con/CON-006.md).
-When publishing a lab, use a separate repository named `inno-s27-set-lab-NN` so student forks retain the course and semester.
+Use `lab-NN` for the lab ID and `inno-s27-set/lab-NN` for the private repository, where `NN` is the two-digit [week number](../constraints/con/CON-006.md).
+When publishing a lab, use a separate repository named `inno-s27-set/inno-s27-set-lab-NN` so student forks retain the course and semester.
 Each student forks that lab's repository and works in their own fork.
 Each lab ships a runnable version of the code needed for that investigation.
 For [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project), record the plan’s [weekly variant](../software-variants/README.md) ID alongside the release revisions.
@@ -19,20 +19,17 @@ A shared student repository with branches would require students to select the c
 
 ## Prepare and publish a lab
 
-Use the private instructor repository described in [CDR-009](../course-decisions/cdr/CDR-009.md).
+Follow [CDR-009](../course-decisions/cdr/CDR-009.md).
 
-1. Define shared functional and quality requirements once and reference them from each lab that needs them.
-   Choose the simplest tested commit on `main` that supports the investigation.
-   If several labs reuse it, a tag gives that revision a memorable name without requiring a product milestone.
-2. Create the corresponding `lab-NN` branch from that commit.
-   Record which behavior the variant adds, changes or omits and check that working version before introducing deliberate faults.
-   Keep the assignment, fixtures, checks and exercise-specific changes on the branch.
-3. Fix shared defects on `main` and apply the fix only to affected branches.
+1. Choose the files the investigation needs and record which paths should match across which labs.
+2. Prepare the files in the lab’s own private repository and verify working behavior before introducing faults.
+3. Review changes to shared files and [apply selected diffs](../../labs/README.md#shared-corrections) to affected labs.
    Recheck each variant against its own requirements and expected symptoms.
-4. When publishing, export only student materials into a standalone repository with one initial commit.
+4. Verify that the private source and published destination follow the [repository naming convention](#repository-isolation) for the same week.
+   When publishing, export only student materials into a standalone repository with one initial commit.
    For exercises that require Git history, construct the commits students need to inspect.
    Exclude instructor history, private notes and unreleased solutions from every published revision.
-5. Keep a private release record with the lab ID, baseline commit on `main`, exact lab branch commit, destination repository and published commit.
+5. Keep a private release record with the lab ID, shared paths and participating labs, private repository and exact commit, destination repository and published commit.
    Preserve the source revisions so another instructor can reproduce the export.
    Release tags are optional. If used, name them `lab-NN/v1`, `lab-NN/v2` and so on.
    Publish corrections as new commits and record each new source and published revision, preserving the original starting point for existing forks.

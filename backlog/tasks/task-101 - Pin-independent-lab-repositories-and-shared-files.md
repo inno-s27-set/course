@@ -1,9 +1,10 @@
 ---
 id: TASK-101
-title: Pin weekly software variants in a private manifest
+title: Pin independent lab repositories and shared files
 status: To Do
 assignee: []
 created_date: '2026-12-21T13:04:12Z'
+updated_date: '2026-12-22T11:35:45Z'
 labels: []
 dependencies:
   - TASK-100
@@ -16,14 +17,14 @@ ordinal: 62000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Branch tips move while instructors prepare labs. A course commit must identify the tested software even before publication and after a subsequent correction.
+Pin each independent lab directly. Reuse the existing private Lecture Polls repository for lab-07. Record shared paths by participating labs so any lab can originate a correction.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 labs/base/variants.yaml on main maps each prepared SV-NNN to its matching lab-NN branch, full baseline SHA and full tested variant SHA.
-- [ ] #2 Unpublished entries need no tag or destination. Published entries retain source and destination revisions for each correction and identify the inno-s27-set-lab-NN repository.
-- [ ] #3 A check detects mismatched week IDs and missing revisions. A fresh checkout of an older course pin resolves both original variants after two branches advance.
+- [ ] #1 Map each prepared SV-NNN to lab-NN, its repository and full tested SHA. Record groups of labs and paths expected to match without requiring a baseline repository.
+- [ ] #2 Retain each published source and destination revision for corrections. Unpublished labs need no tag or destination.
+- [ ] #3 Detect mismatched weeks, missing commits and drift in declared files. Restore two earlier pins after both repositories advance without assuming shared ancestry.
 <!-- AC:END -->
 
 ## Definition of Done

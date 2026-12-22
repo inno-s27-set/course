@@ -89,7 +89,7 @@ Follow the [regeneration and drift checks](../AGENTS.md#validate-from-the-reposi
 ## Requirements and releases
 
 Keep the educational scope, constraints, capability tests and support judgments in this course.
-Prepare the implementation in the [private instructor repository](../course-decisions/cdr/CDR-009.md).
+Prepare the implementation in [independent private repositories](../course-decisions/cdr/CDR-009.md).
 Specify the exact application, environment, dependencies and checks in each lab repository.
 Reference shared requirements explicitly. Nothing carries over by order or branch ancestry.
 Link the applicable specification revision and tested build from the variant when available.

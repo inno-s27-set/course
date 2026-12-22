@@ -9,9 +9,9 @@
 	path = private
 	url = https://github.com/inno-s27-set/private.git
 	update = none
-[submodule "labs/base"]
-	path = labs/base
-	url = https://github.com/inno-s27-set/lab-base.git
+[submodule "labs/lab-07"]
+	path = labs/lab-07
+	url = https://github.com/inno-s27-set/lab-07.git
 	update = none
 [submodule "wiki"]
 	path = wiki
