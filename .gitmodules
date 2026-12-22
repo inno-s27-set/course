@@ -9,9 +9,45 @@
 	path = private
 	url = https://github.com/inno-s27-set/private.git
 	update = none
+[submodule "labs/lab-01"]
+	path = labs/lab-01
+	url = https://github.com/inno-s27-set/lab-01.git
+	update = none
+[submodule "labs/lab-02"]
+	path = labs/lab-02
+	url = https://github.com/inno-s27-set/lab-02.git
+	update = none
+[submodule "labs/lab-03"]
+	path = labs/lab-03
+	url = https://github.com/inno-s27-set/lab-03.git
+	update = none
+[submodule "labs/lab-04"]
+	path = labs/lab-04
+	url = https://github.com/inno-s27-set/lab-04.git
+	update = none
+[submodule "labs/lab-05"]
+	path = labs/lab-05
+	url = https://github.com/inno-s27-set/lab-05.git
+	update = none
+[submodule "labs/lab-06"]
+	path = labs/lab-06
+	url = https://github.com/inno-s27-set/lab-06.git
+	update = none
 [submodule "labs/lab-07"]
 	path = labs/lab-07
 	url = https://github.com/inno-s27-set/lab-07.git
+	update = none
+[submodule "labs/lab-08"]
+	path = labs/lab-08
+	url = https://github.com/inno-s27-set/lab-08.git
+	update = none
+[submodule "labs/lab-09"]
+	path = labs/lab-09
+	url = https://github.com/inno-s27-set/lab-09.git
+	update = none
+[submodule "labs/lab-10"]
+	path = labs/lab-10
+	url = https://github.com/inno-s27-set/lab-10.git
 	update = none
 [submodule "wiki"]
 	path = wiki

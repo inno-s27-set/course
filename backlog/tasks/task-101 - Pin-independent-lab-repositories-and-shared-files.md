@@ -1,10 +1,11 @@
 ---
 id: TASK-101
 title: Pin independent lab repositories and shared files
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-21T13:04:12Z'
-updated_date: '2026-12-22T11:35:45Z'
+updated_date: '2026-12-22T16:58:45Z'
 labels: []
 dependencies:
   - TASK-100
@@ -34,3 +35,17 @@ Pin each independent lab directly. Reuse the existing private Lecture Polls repo
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Scaffold independent lab repositories for Weeks 1–6 and 8–10 with three linked dummy exercise directories each. Preserve Lab 07.
+2. Verify directory links, repository pins and optional checkout behavior.
+3. Track tested builds, shared paths, release history and drift checks separately from the placeholder revisions.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Created private lab-01 through lab-06 and lab-08 through lab-10 with three placeholders each. Checked all 30 local exercise links, all nine new pins against pushed main branches, and default submodule skipping. The existing lab-07 pin 82daadd is six commits ahead of GitHub main 52a5084. Left that repository untouched. Placeholder revisions do not establish tested software or shared paths.
+<!-- SECTION:NOTES:END -->

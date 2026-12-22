@@ -2,7 +2,12 @@
 
 Students fork the published repository for each lab.
 A regular course clone needs no instructor credentials.
-Git skips the private Week 7 checkout during a recursive clone or a default submodule update.
+The course pins private instructor repositories for Labs 01–10 under `labs/lab-NN/`.
+Git skips these repositories during a recursive clone or a default submodule update.
+
+Lab 07 contains the pilot exercises.
+Labs 01–06 and 08–10 each have three placeholder exercise directories.
+These placeholders reserve paths while the exercises and software are in development.
 
 ## Repository names
 
@@ -55,7 +60,8 @@ When an exercise uses patches, link to them and explain how to apply, verify and
 
 ## Instructor checkout
 
-With read access to [lab-07](https://github.com/inno-s27-set/lab-07), run these commands from the course root after cloning or changing course revisions.
+From the course root, check out the lab you need after cloning or changing course revisions.
+For example, with read access to [lab-07](https://github.com/inno-s27-set/lab-07), run the following commands.
 
 ```sh
 git submodule update --init --checkout -- labs/lab-07
@@ -66,7 +72,8 @@ The explicit `--checkout` overrides `update = none` and checks out the recorded 
 A leading space in the status output confirms the pin.
 A `+` means the checkout differs from the course revision.
 
-Keep other [independent lab repositories](../design/delivery/lab-lifecycle.md#prepare-and-publish-a-lab) in local clones under `labs/variants/` and clones of student releases under `labs/published/`.
+For all ten labs, replace `labs/lab-07` with `labs/` in both commands.
+Keep extra working copies of [independent lab repositories](../design/delivery/lab-lifecycle.md#prepare-and-publish-a-lab) under `labs/variants/` and clones of student releases under `labs/published/`.
 Git ignores both directories in the course repository.
 
 ## Shared corrections
