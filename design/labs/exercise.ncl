@@ -1,10 +1,10 @@
-let shared = import "../exercises/shared.ncl" in
+let contracts = import "../contracts.ncl" in
 {
-  id | std.string.Matches "^EX-[0-9]{2}$",
-  student | { title | shared.title, sections | shared.sections },
-  requires | Array (std.string.Matches "^(CONCEPT|PRIN|OP)-[0-9]{3}$") | shared.unique,
-  outcomes | Array shared.outcome | std.array.NonEmpty,
-  activities | Array shared.activity | std.array.NonEmpty,
-  capabilities | std.record.FieldsMatch "^[a-z0-9_-]+$" | { _ : shared.text },
-  instructor | { evidence | Array shared.text | std.array.NonEmpty, notes | optional | shared.text },
+  id | contracts.lab_exercise_id,
+  student | { title | contracts.title, sections | contracts.sections },
+  requires | Array contracts.item_id | contracts.unique,
+  outcomes | Array contracts.outcome | std.array.NonEmpty,
+  activities | Array contracts.activity | std.array.NonEmpty,
+  capabilities | contracts.capabilities,
+  instructor | { evidence | Array contracts.text | std.array.NonEmpty, notes | optional | contracts.text },
 }

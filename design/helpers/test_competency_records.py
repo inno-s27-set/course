@@ -1,6 +1,6 @@
 """Exercise CMP contracts, page generation and catalogue drift detection."""
 from pathlib import Path
-from shutil import copytree
+from shutil import copy, copytree
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -12,6 +12,7 @@ class CompetencyTests(unittest.TestCase):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.design = Path(directory.name)
+        copy(HELPERS.parent / "contracts.ncl", self.design)
         folder = copytree(HELPERS.parent / "competencies", self.design / "competencies")
         self.guide = folder / "README.md"
         self.source = folder / "cmp/CMP-001.ncl"

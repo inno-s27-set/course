@@ -1,7 +1,7 @@
 """Check concept contracts, example rendering and catalog drift."""
 from pathlib import Path
 import re
-from shutil import copytree
+from shutil import copy, copytree
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -13,6 +13,7 @@ class ConceptTests(unittest.TestCase):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.design = Path(directory.name)
+        copy(HELPERS.parent / "contracts.ncl", self.design)
         folder = copytree(HELPERS.parent / "concepts", self.design / "concepts")
         self.source = folder / "concept/CONCEPT-001.ncl"
         self.page = self.source.with_suffix(".md")
