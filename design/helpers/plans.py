@@ -72,14 +72,21 @@ def check_directory(course, lab, pin, directory):
     return "verified"
 
 
-def load_exercise(ref, design):
-    title = catalogue_title(ref, "exercises/ex", design)
-    source = (design / f"exercises/ex/{ref}.md").read_text()
-    blocks = re.findall(r"^```toml\n(.*?)^```$", source, re.M | re.S)
-    if len(blocks) != 1:
-        raise ValueError(f"Expected one TOML block in {ref}")
-    record = tomllib.loads(blocks[0])
-    record["title"] = title
+def exercise_source(ref, design):
+    path = design / f"exercises/ex/{ref}.toml"
+    if not isinstance(ref, str) or not re.fullmatch(r"EX-[0-9]{3}", ref) or not path.is_file():
+        raise ValueError(f"Invalid EX reference: {ref}")
+    record = tomllib.loads(path.read_text())
+    title = record.get("title")
+    if not isinstance(title, str) or not title.strip() or "\n" in title:
+        raise ValueError(f"Invalid title in {path}")
+    record["title"] = f"{ref} · {title}"
+    return record
+
+
+def validate_exercise(ref, record):
+    if not re.fullmatch(r"lab-[0-9]{2}", str(record.get("lab", ""))):
+        raise ValueError(f"Invalid lab for {ref}")
     status = record.get("implementation")
     if status == "implemented":
         path = record.get("directory")
@@ -130,7 +137,7 @@ def resolve_exercises(plan, design):
         ref = entry["exercise"]
         if entry.keys() - {"exercise", "investigation", "minutes", "requires"}:
             raise ValueError(f"Inline activity or unexpected field for {ref}")
-        record = load_exercise(ref, design)
+        record = validate_exercise(ref, exercise_source(ref, design))
         if record.get("lab") != lab:
             raise ValueError(f"{ref} belongs to another lab, expected {lab}")
         if ref in exercises:
@@ -236,6 +243,8 @@ def validate(plans, design=HELPERS.parent):
 
 
 def catalogue_title(ref, folder, root=HELPERS.parent):
+    if folder == "exercises/ex":
+        return exercise_source(ref, root)["title"]
     prefix = folder.split("/")[-1].upper()
     path = Path(folder) / f"{ref}.md"
     record = root / path

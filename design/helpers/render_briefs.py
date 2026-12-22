@@ -2,7 +2,7 @@
 import argparse
 import re
 
-from plans import (HELPERS, ITEM_FOLDERS, catalogue_title, distinct, load_plans,
+from plans import (HELPERS, ITEM_FOLDERS, catalogue_title, distinct, exercise_source, load_plans,
                    load_variant, validate_software)
 from render_tools import source_lines
 
@@ -21,9 +21,8 @@ def exercise_requirements(plan, root=DESIGN):
             caps = plan["exercises"][ref]["capabilities"]
             requirements[ref] = (ids, [f"{ref}/{key}" for key in caps])
             continue
-        catalogue_title(ref, "exercises/ex", root)
-        source = (root / f"exercises/ex/{ref}.md").read_text()
-        section = source.partition("\n## Required capabilities\n")[2].split("\n## ", 1)[0]
+        record = exercise_source(ref, root)
+        section = record.get("sections", {}).get("Required capabilities", "")
         links = re.findall(r"\[(CAP-\d+)\]\(([^)]+)\)", section)
         if not links or len(links) != len(re.findall(r"\[CAP-", section)):
             raise ValueError(f"Expected explicit capability links in {ref}")

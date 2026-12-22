@@ -104,7 +104,7 @@ class BriefTests(unittest.TestCase):
             root = Path(directory)
             copytree(HELPERS.parent / "exercises", root / "exercises")
             (root / "capabilities").symlink_to(HELPERS.parent / "capabilities")
-            path = root / "exercises/ex/EX-001.md"
+            path = root / "exercises/ex/EX-001.toml"
             source = path.read_text()
             for broken in (source.replace("CAP-001", "CAP-999"),
                            source.replace("CAP-001.md", "CAP-002.md")):

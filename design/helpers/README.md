@@ -74,8 +74,8 @@ For reasoning from existing evidence, explain why no operation is needed in `no_
 
 ### Schedule an exercise
 
-In [the EX record](../exercises/README.md#adding-records), put the structured fields in one fenced `toml` block.
-Keep the catalogue heading and the human explanation outside it.
+Edit [the EX source](../exercises/README.md#adding-records) in `exercises/ex/EX-NNN.toml`.
+Run `python3 -B design/helpers/render_exercises.py` to refresh the catalogue and exercise pages.
 Use `lab = "lab-NN"` matching the plan’s week, with `implementation = "draft"` until a directory exists.
 Then set `implementation = "implemented"` and give `directory` relative to the lab root.
 Use one local key per required behavior in `[capabilities]`.
@@ -88,9 +88,10 @@ The loader reads plan outcomes first, then exercise outcomes in schedule order.
 
 #### Worked example — Compare two repairs
 
-For a draft exercise, the structured part of `EX-NNN.md` could include this activity for an existing outcome.
+For a draft exercise, `EX-NNN.toml` could include this activity for an existing outcome.
 
 ```toml
+title = "Compare two repairs"
 lab = "lab-07"
 implementation = "draft"
 

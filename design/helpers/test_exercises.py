@@ -9,6 +9,7 @@ import unittest
 from plans import load_plans
 from render_briefs import exercise_requirements, generate, render
 from render_competencies import load_competencies, model
+from render_exercises import generate as generate_exercises
 from render_readiness import build_status, evidence, input_revision, specification_gaps
 from render_scope import views
 from render_tools import render as tool_review
@@ -60,9 +61,7 @@ limit = "One input"
 software_need = "Supply two independent replay inputs."
 """
 
-EX = """# EX-900 · Compare
-
-```toml
+EX = """title = "Compare"
 lab = "lab-01"
 implementation = "draft"
 
@@ -96,7 +95,6 @@ task = "Give each verdict."
 support = "Ask about totals."
 outcomes = ["W1-01"]
 no_operation = "Reason from counts."
-```
 """
 
 
@@ -108,14 +106,33 @@ class ExerciseTests(unittest.TestCase):
         self.design = self.course / "design"
         self.plans = self.design / "plans"
         self.source = self.plans / "plan/PLAN-001/plan.toml"
-        self.exercise = self.design / "exercises/ex/EX-900.md"
+        self.exercise = self.design / "exercises/ex/EX-900.toml"
         for path, text in ((self.source, PLAN), (self.exercise, EX)):
             path.parent.mkdir(parents=True)
             path.write_text(text)
-        self.exercise.with_name("EX-999.md").write_text(EX.replace("EX-900", "EX-999"))
+        self.exercise.with_name("EX-999.toml").write_text(EX.replace("EX-900", "EX-999"))
 
     def plan(self):
         return load_plans(self.plans)["PLAN-001"]
+
+    def test_generated_exercises(self):
+        guide = self.design / "exercises/README.md"
+        guide.write_text("Guide\n<!-- Exercises -->\n<!-- End exercises -->\n")
+        page = self.exercise.with_suffix(".md")
+        generate_exercises(self.design)
+        generate_exercises(self.design, check=True)
+        self.assertIn("[EX-900 · Compare](ex/EX-900.md)", guide.read_text())
+        self.assertIn("### run · 50 min", page.read_text())
+        self.assertIn("Run each candidate on a fresh pair.", page.read_text())
+        for path in (page, guide):
+            with self.subTest(path=path):
+                path.write_text(path.read_text().replace("Compare", "Stale"))
+                with self.assertRaisesRegex(ValueError, "Stale"):
+                    generate_exercises(self.design, check=True)
+                generate_exercises(self.design)
+        self.exercise.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing exercise sources"):
+            generate_exercises(self.design, check=True)
 
     def test_shared_schedule(self):
         plans = load_plans(self.plans)
@@ -140,7 +157,7 @@ class ExerciseTests(unittest.TestCase):
         self.assertIn("EX-900 lacks a lab implementation.", specification_gaps(plan, None, requirements))
         self.assertEqual(evidence(plan, None, requirements, "x", {})[:2], ("Unknown", "Unknown"))
         revision = input_revision(plan, None, requirements, {}, {}, self.design)
-        self.exercise.with_name("EX-999.md").write_text("Different proposal")
+        self.exercise.with_name("EX-999.toml").write_text("Different proposal")
         self.assertEqual(revision, input_revision(plan, None, requirements, {}, {}, self.design))
         self.exercise.write_text(EX.replace("fresh pair", "new input"))
         self.assertNotEqual(revision, input_revision(plan, None, requirements, {}, {}, self.design))

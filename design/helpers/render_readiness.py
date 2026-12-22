@@ -19,7 +19,7 @@ def input_revision(plan, variant, requirements, profiles, target, root=DESIGN):
         paths.add(f"software-variants/sv/SV-{plan['week']:03}.md")
         paths.update(f"constraints/con/{ref}.md" for ref in variant["constraints"])
     for exercise, (_, caps) in requirements.items():
-        paths.add(f"exercises/ex/{exercise}.md")
+        paths.add(f"exercises/ex/{exercise}.toml")
         if variant is not None:
             paths.update(f"capabilities/cap/{cap}.md" for cap in caps)
     for outcome in plan.get("outcomes", []):

@@ -4,6 +4,8 @@ One exercise (EX) describes what students practise in one lab.
 Follow the [worked example](#worked-example--compare-two-repairs) to trace a decision from the schedule to the software and evidence.
 During migration, earlier records still link to [shared capabilities](../capabilities/README.md) and [weekly variants](../software-variants/README.md).
 
+<!-- Exercises -->
+
 - [EX-001 · Diagnose a lost vote and verify the repair](ex/EX-001.md)
 - [EX-002 · Diagnose an unreachable staging endpoint](ex/EX-002.md)
 - [EX-003 · Correlate a changed vote with a handler event](ex/EX-003.md)
@@ -19,11 +21,20 @@ During migration, earlier records still link to [shared capabilities](../capabil
 - [EX-013 · Explain two wrong results](ex/EX-013.md)
 - [EX-014 · Compare two repairs](ex/EX-014.md)
 
+<!-- End exercises -->
+
 See the [Week 7 pilot decisions](week-7.md) for retained IDs, proposals and missing practice.
 
 ## Adding records
 
-Create `ex/EX-NNN.md` with the next unused number, link it here and list it in the relevant [problems](../problems/README.md).
+Create `ex/EX-NNN.toml` with the next unused number and list the exercise in the relevant [problems](../problems/README.md).
+Set `title` without the ID and write the introduction in `description`.
+Follow the [scheduling guide](../helpers/README.md#schedule-an-exercise) for outcomes and activities.
+Earlier proposals keep their Markdown under named keys in `[sections]` until they have a lab schedule.
+
+Run `python3 -B design/helpers/render_exercises.py` from the repository root to refresh the pages and the list above.
+Use `--check` to detect stale output. Commit the TOML and generated Markdown together.
+
 Record the owning lab.
 Keep the ID through title, tool, fixture and schedule changes.
 Never recycle it.
