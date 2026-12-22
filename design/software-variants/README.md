@@ -56,6 +56,21 @@ The generated instructor guide reports earlier exposure or practice for each dep
 Review missing mappings and exposure without practice before expecting independent work.
 Neither a mapping nor earlier practice proves mastery.
 
+## Acceptance scenarios
+
+Use [SV-007](sv/SV-007.md) as a detailed template. Each variant owns local IDs for its
+`fixtures`, `faults`, `states`, `observations` and `transitions`. A state lists active faults.
+Each transition names a fixture, environment, action, resulting state (`to`) and expected
+observations (`observe`). Omit `from` for independent setup. Otherwise the previous
+scenario must leave the session in the required state. Describe reset and hidden details
+once for the variant. Map capabilities to expected observations in `capability_observations`.
+These are requirements. Record test evidence separately against a pinned build.
+
+Each lecture activity, lab activity and check in a detailed plan names the required
+transitions in `software` or explains why none are needed in `no_software`.
+Consecutive activities can share a transition without rerunning it.
+Checks can reference saved evidence from several scenarios without changing the running state.
+
 ## Requirements and releases
 
 Keep the educational scope, constraints, capability tests and support judgments in this course.

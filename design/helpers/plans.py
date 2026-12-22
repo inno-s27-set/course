@@ -3,6 +3,8 @@ from pathlib import Path
 import re
 import tomllib
 
+import yaml
+
 HELPERS = Path(__file__).resolve().parent
 PLANS = HELPERS.parent / "plans"
 CURRICULUM = HELPERS.parent / "curriculum"
@@ -36,11 +38,11 @@ def load_plans(root=PLANS):
         plan.setdefault("status", "draft")
         plan.setdefault("requires", [])
         plans[key] = plan
-    validate(plans)
+    validate(plans, root.parent if (root.parent / "software-variants").is_dir() else HELPERS.parent)
     return plans
 
 
-def validate(plans):
+def validate(plans, design=HELPERS.parent):
     seen = set()
     for key, plan in plans.items():
         lecture = plan.get("lecture", {})
@@ -91,6 +93,7 @@ def validate(plans):
                 raise ValueError(f"{key} allocates {total} of {minutes} {kind} minutes")
         if any(field in plan for field in ("outcomes", "activities", "checks")) or lecture.get("activities"):
             validate_schedule(plan)
+            validate_software(plan, load_variant(f"SV-{plan['week']:03}", design), design)
         elif "operation_tools" in plan:
             validate_tools(plan["operation_tools"], [])
 
@@ -265,3 +268,85 @@ def validate_schedule(plan):
         raise ValueError("Each investigation needs an eligible practical checkpoint")
     if totals != [m for m, _ in plan["lab"]["tasks"]]:
         raise ValueError(f"{key} activity minutes {totals} disagree with lab tasks")
+
+
+def load_variant(ref, root=HELPERS.parent):
+    catalogue_title(ref, "software-variants/sv", root)
+    source = (root / "software-variants/sv" / f"{ref}.md").read_text()
+    frontmatter = re.match(r"---\n(.*?)^---$", source, re.M | re.S)
+    if not frontmatter:
+        raise ValueError(f"Expected YAML frontmatter in {ref}")
+    try:
+        record = yaml.safe_load(frontmatter[1])
+    except yaml.YAMLError as error:
+        raise ValueError(f"Invalid YAML in {ref}: {error}") from error
+    if not isinstance(record, dict) or record.get("status") not in ("draft", "proposed", "accepted"):
+        raise ValueError(f"Invalid scope status in {ref}")
+    implementation = record.get("implementation")
+    if not isinstance(implementation, dict) or implementation.get("status") not in (
+            "unverified", "unavailable", "available"):
+        raise ValueError(f"Invalid implementation status in {ref}")
+    constraints = record.get("constraints")
+    if not isinstance(constraints, list):
+        raise ValueError(f"Expected a constraints list in {ref}")
+    for constraint in constraints:
+        catalogue_title(constraint, "constraints/con", root)
+    return record
+
+
+def validate_software(plan, record, root=HELPERS.parent):
+    steps = scheduled(plan)
+    checks = plan.get("checks", [])
+    transitions = record.get("transitions")
+    if transitions is None and not any("software" in step or "no_software" in step for step in steps + checks):
+        return  # An outline may still lack a software specification.
+    if not isinstance(transitions, dict) or not transitions:
+        raise ValueError(f"Missing software transitions for {plan['id']}")
+
+    def references(refs, group, owner, allow_empty=False):
+        if not distinct(refs) or (not refs and not allow_empty) or set(refs) - set(record[group]):
+            raise ValueError(f"Invalid {group} at {owner}")
+
+    for field in ("fixtures", "faults", "observations", "states"):
+        entries = record.get(field)
+        if not isinstance(entries, dict) or (not entries and field != "faults"):
+            raise ValueError(f"Invalid {field} for {plan['id']}")
+        for ref, value in entries.items():
+            if not isinstance(ref, str) or not ref.strip():
+                raise ValueError(f"Invalid ID in {field}")
+            if field == "states":
+                if not isinstance(value, dict):
+                    raise ValueError(f"Invalid state at {ref}")
+                references(value.get("faults"), "faults", ref, allow_empty=True)
+            elif not isinstance(value, str) or not value.strip():
+                raise ValueError(f"Missing {field} detail at {ref}")
+    for ref, change in transitions.items():
+        if not isinstance(change, dict) or not all(isinstance(change.get(k), str) and change[k].strip()
+                                                   for k in ("action", "environment")):
+            raise ValueError(f"Invalid transition at {ref}")
+        references([change.get("fixture")], "fixtures", ref)
+        references([change.get("to")], "states", ref)
+        if "from" in change:
+            references([change["from"]], "states", ref)
+        references(change.get("observe"), "observations", ref)
+    for cap, refs in record.get("capability_observations", {}).items():
+        catalogue_title(cap, "capabilities/cap", root)
+        references(refs, "observations", cap)
+
+    for group in (plan.get("lecture", {}).get("activities", []), plan.get("activities", []), checks):
+        current = previous = None
+        for entry in group:
+            ident = entry["id"]
+            if "no_software" in entry:
+                reason = entry["no_software"]
+                if "software" in entry or not isinstance(reason, str) or not reason.strip():
+                    raise ValueError(f"Invalid no_software at {ident}")
+                continue
+            references(entry.get("software"), "transitions", ident)
+            if group is checks:
+                continue  # Evidence may refer back to any earlier scenario.
+            for ref in entry["software"]:
+                change = transitions[ref]
+                if ref != previous and "from" in change and change["from"] != current:
+                    raise ValueError(f"Impossible transition {ref} from {current} at {ident}")
+                current, previous = change["to"], ref

@@ -36,11 +36,11 @@ Checks follow their named activity. For checks without a checkpoint, only prior 
 - [W4 · build-demo](../plans/plan/PLAN-004/plan.toml#L90) — Tested tools unknown (Individual practical).
 - [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Missing tool selection for OP-010 (Assumed).
 - [W4 · route-demo](../plans/plan/PLAN-004/plan.toml#L100) — Tested tools unknown (Individual practical).
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — Browser (Assumed). Prior practice unknown.
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — VS Code (Assumed). Prior practice unknown.
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Git (Assumed). Prior practice unknown.
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Course script (./lab) (Assumed). Prior practice unknown.
-- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L304) — Git (Assumed). Prior practice unknown.
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — Browser (Assumed). Prior practice unknown.
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — VS Code (Assumed). Prior practice unknown.
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Git (Assumed). Prior practice unknown.
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Course script (./lab) (Assumed). Prior practice unknown.
+- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L318) — Git (Assumed). Prior practice unknown.
 
 ## Tool matrix
 
@@ -86,7 +86,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **Python debugger**
 
-- [W7 · debug](../plans/plan/PLAN-007/plan.toml#L290) — Practised · OP-003 · guided
+- [W7 · debug](../plans/plan/PLAN-007/plan.toml#L303) — Practised · OP-003 · guided
 
 ### TOOL-004
 
@@ -94,9 +94,9 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 - [W4 · probe](../plans/plan/PLAN-004/plan.toml#L70) — Practised · OP-004 · guided
 - [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Practised · OP-004 · guided
-- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L235) — Practised · OP-004 · guided
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Practised · OP-004 · guided
-- [W7 · filter-demo](../plans/plan/PLAN-007/plan.toml#L345) — Individual practical · Agreed, guided
+- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L244) — Practised · OP-004 · guided
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Practised · OP-004 · guided
+- [W7 · filter-demo](../plans/plan/PLAN-007/plan.toml#L362) — Individual practical · Agreed, guided
 
 ### TOOL-005
 
@@ -104,46 +104,46 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 - [W7 · lecture](../plans/plan/PLAN-007/plan.toml#L36) — Demonstrated
 - [W7 · keys](../plans/plan/PLAN-007/plan.toml#L43) — Demonstrated · OP-005
-- [W7 · lookup](../plans/plan/PLAN-007/plan.toml#L68) — Demonstrated · OP-001
-- [W7 · group](../plans/plan/PLAN-007/plan.toml#L94) — Demonstrated · OP-001
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — Practised · OP-005 · independent
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — Practised · OP-001 · independent
-- [W7 · join](../plans/plan/PLAN-007/plan.toml#L207) — Practised · OP-001 · guided
-- [W7 · compare](../plans/plan/PLAN-007/plan.toml#L276) — Practised · OP-001 · guided
-- [W7 · repeat](../plans/plan/PLAN-007/plan.toml#L318) — Practised · OP-005 · guided
-- [W7 · repeat-demo](../plans/plan/PLAN-007/plan.toml#L366) — Individual practical · Agreed, guided
+- [W7 · lookup](../plans/plan/PLAN-007/plan.toml#L70) — Demonstrated · OP-001
+- [W7 · group](../plans/plan/PLAN-007/plan.toml#L98) — Demonstrated · OP-001
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — Practised · OP-005 · independent
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — Practised · OP-001 · independent
+- [W7 · join](../plans/plan/PLAN-007/plan.toml#L214) — Practised · OP-001 · guided
+- [W7 · compare](../plans/plan/PLAN-007/plan.toml#L288) — Practised · OP-001 · guided
+- [W7 · repeat](../plans/plan/PLAN-007/plan.toml#L333) — Practised · OP-005 · guided
+- [W7 · repeat-demo](../plans/plan/PLAN-007/plan.toml#L385) — Individual practical · Agreed, guided
 
 ### TOOL-006
 
 **Browser**
 
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — Assumed · OP-006
-- [W7 · page](../plans/plan/PLAN-007/plan.toml#L221) — Practised · OP-006 · guided
-- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L235) — Practised · OP-006 · guided
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Practised · OP-006 · guided
-- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L304) — Practised · OP-006 · guided
-- [W7 · repeat](../plans/plan/PLAN-007/plan.toml#L318) — Practised · OP-006 · guided
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — Assumed · OP-006
+- [W7 · page](../plans/plan/PLAN-007/plan.toml#L229) — Practised · OP-006 · guided
+- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L244) — Practised · OP-006 · guided
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Practised · OP-006 · guided
+- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L318) — Practised · OP-006 · guided
+- [W7 · repeat](../plans/plan/PLAN-007/plan.toml#L333) — Practised · OP-006 · guided
 
 ### TOOL-007
 
 **Git**
 
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Assumed · OP-010
-- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L304) — Assumed · OP-010
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Assumed · OP-010
+- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L318) — Assumed · OP-010
 
 ### TOOL-009
 
 **VS Code**
 
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L194) — Assumed · OP-007
-- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L235) — Practised · OP-007 · guided
+- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — Assumed · OP-007
+- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L244) — Practised · OP-007 · guided
 
 ### TOOL-010
 
 **pytest**
 
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Practised · OP-008 · guided
-- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L304) — Practised · OP-008 · guided
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Practised · OP-008 · guided
+- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L318) — Practised · OP-008 · guided
 
 ### TOOL-012
 
@@ -171,5 +171,5 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **Course script (./lab)**
 
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L249) — Assumed · OP-009
-- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L304) — Practised · OP-009 · guided
+- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Assumed · OP-009
+- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L318) — Practised · OP-009 · guided

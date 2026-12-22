@@ -41,6 +41,7 @@ focus = "Compare a history of accepted votes with a view of current choices. Pre
 
 [[lecture.activities]]
 id = "keys"
+software = ["demonstrate"]
 actor = "staff"
 minutes = 15
 outcomes = ["W7-01"]
@@ -53,6 +54,7 @@ results = ["A voter ID identifies an account. The pair of poll and voter IDs ide
 
 [[lecture.activities]]
 id = "identify"
+no_software = "Printed rows only."
 actor = "student"
 minutes = 10
 requires = ["keys"]
@@ -66,6 +68,7 @@ results = ["Only (41, 8) changes. Neither the name nor either ID alone isolates 
 
 [[lecture.activities]]
 id = "lookup"
+software = ["demonstrate"]
 actor = "staff"
 minutes = 20
 requires = ["identify"]
@@ -79,6 +82,7 @@ results = ["The filter returns one choice. The join adds a label without changin
 
 [[lecture.activities]]
 id = "history"
+no_software = "Paper history only."
 actor = "student"
 minutes = 15
 requires = ["lookup"]
@@ -92,6 +96,7 @@ results = ["History in 41 gives 1/2. Latest choices give 1/1. Without ordering, 
 
 [[lecture.activities]]
 id = "group"
+software = ["demonstrate"]
 actor = "staff"
 minutes = 15
 requires = ["history"]
@@ -105,6 +110,7 @@ results = ["Both polls together give 2/1. Filtering to 41 removes the unrelated 
 
 [[lecture.activities]]
 id = "forecast-counts"
+no_software = "Predict from supplied rows on paper."
 actor = "student"
 minutes = 15
 requires = ["group"]
@@ -192,6 +198,7 @@ limit = "Judge the supplied claim against these inputs. No general proof or live
 
 [[activities]]
 id = "inspect"
+software = ["switch"]
 teaching = { OP-006 = "assume", OP-005 = "independent", OP-001 = "independent", OP-007 = "assume" }
 investigation = 1
 minutes = 10
@@ -205,6 +212,7 @@ results = ["Predict 1/1. Show Ana A to B, Ben A and Ana’s A in 18 unchanged. T
 
 [[activities]]
 id = "join"
+software = ["switch"]
 teaching = { OP-001 = "guided" }
 investigation = 1
 minutes = 5
@@ -219,6 +227,7 @@ results = ["The joined rows identify Ana’s B and Ben’s A in 17. Ana’s A in
 
 [[activities]]
 id = "page"
+software = ["switch"]
 teaching = { OP-006 = "guided" }
 investigation = 1
 minutes = 3
@@ -233,6 +242,7 @@ results = ["The switch is acknowledged and both response and page show 1/1. The 
 
 [[activities]]
 id = "trace"
+software = ["reproduce"]
 teaching = { OP-006 = "guided", OP-004 = "guided", OP-007 = "guided" }
 investigation = 1
 minutes = 10
@@ -247,6 +257,7 @@ results = ["The page and response show 3/0. The matching event includes (18, Ana
 
 [[activities]]
 id = "filter"
+software = ["restrict"]
 teaching = { OP-010 = "assume", OP-008 = "guided", OP-009 = "assume", OP-006 = "guided", OP-004 = "guided" }
 investigation = 1
 minutes = 12
@@ -261,6 +272,7 @@ results = ["The tested and running revisions match. The test passes and the new 
 
 [[activities]]
 id = "predict"
+no_software = "Write a prediction from saved evidence."
 no_operation = "Students explain the existing results and predict the next observation before running another check."
 investigation = 1
 minutes = 5
@@ -274,6 +286,7 @@ results = ["Record 2/0 and both returned rows. The test checks row selection. Pr
 
 [[activities]]
 id = "compare"
+software = ["restrict"]
 teaching = { OP-001 = "guided" }
 investigation = 2
 minutes = 8
@@ -288,6 +301,7 @@ results = ["SQL gives 1/1 for 17 while the API gives 2/0. The stored B survived.
 
 [[activities]]
 id = "debug"
+software = ["restrict"]
 teaching = { OP-003 = "guided" }
 investigation = 2
 minutes = 12
@@ -302,6 +316,7 @@ results = ["Ana enters as B but the update increments A. The service returns 2/0
 
 [[activities]]
 id = "deploy"
+software = ["fix"]
 teaching = { OP-010 = "assume", OP-008 = "guided", OP-009 = "guided", OP-006 = "guided" }
 investigation = 2
 minutes = 15
@@ -316,6 +331,7 @@ results = ["Both tests pass. Without filtering, the second case would give 2/1 i
 
 [[activities]]
 id = "repeat"
+software = ["replay"]
 teaching = { OP-005 = "guided", OP-006 = "guided" }
 investigation = 2
 minutes = 12
@@ -330,6 +346,7 @@ results = ["Ana has B and Ben A in 17. After closure, 17 shows 1/1 and 18 still 
 
 [[activities]]
 id = "review"
+no_software = "Judge saved test results before administrative submission."
 no_operation = "Students judge the claim from saved results. Submitting the lab is an administrative step."
 investigation = 2
 minutes = 8
@@ -343,6 +360,7 @@ results = ["The first case supports the switch only. Adding Ana’s A in 18 leav
 
 [[checks]]
 id = "filter-demo"
+software = ["switch", "reproduce", "restrict"]
 items = ["OP-004"]
 guidance = "guided"
 tested_tools = ["TOOL-004"]
@@ -354,6 +372,7 @@ limit = "Guided reproduction cannot establish independent selection. The service
 
 [[checks]]
 id = "debug-demo"
+software = ["restrict"]
 items = ["OP-003", "OP-001"]
 guidance = "guided"
 tested_tools = []
@@ -364,6 +383,7 @@ limit = "The earlier report alone cannot establish debugger use."
 
 [[checks]]
 id = "repeat-demo"
+software = ["replay"]
 items = ["OP-005", "OP-006"]
 guidance = "guided"
 tested_tools = ["TOOL-005"]
@@ -375,6 +395,7 @@ limit = "The total alone cannot reveal a vote credited to the wrong choice."
 
 [[checks]]
 id = "claim"
+no_software = "Review the saved explanation and test inputs."
 kind = "Practice"
 outcomes = ["W7-05"]
 evidence = "Review the explanation of the simulated claim against both test inputs."
@@ -382,6 +403,7 @@ limit = "Report completeness cannot establish sound judgment."
 
 [[checks]]
 id = "api-filter"
+software = ["grade-filter"]
 kind = "Graded API result"
 outcomes = ["W7-02"]
 evidence = "With no switch, 2/0 for 17 and 1/0 for 18 earn 40 points."
@@ -389,6 +411,7 @@ limit = "The result cannot establish how the student found the fault."
 
 [[checks]]
 id = "api-count"
+software = ["grade-count"]
 kind = "Graded API result"
 outcomes = ["W7-03", "W7-04"]
 evidence = "Passing both switch directions earns 40 points and the combined case earns 10."
@@ -396,6 +419,7 @@ limit = "API cases cannot establish debugger use or manual verification of the s
 
 [[checks]]
 id = "report"
+software = ["grade-report"]
 kind = "Graded completeness"
 outcomes = ["W7-02", "W7-03"]
 evidence = "A complete [first repair report](../../../assessment/assessment.md#week-7-report-after-the-first-repair) earns 10 points."
@@ -403,6 +427,7 @@ limit = "The checker verifies required entries without grading the reasoning."
 
 [[checks]]
 id = "quiz"
+no_software = "Use supplied test inputs on paper."
 tested_tools = []
 kind = "Proposed quiz"
 outcomes = ["W7-05"]

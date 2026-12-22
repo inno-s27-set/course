@@ -12,7 +12,7 @@ from render_competencies import html, load_competencies, model
 from render_scope import topic_coverage, topic_memberships, variant_assumptions, views
 from render_tools import coverage, inventory, render as render_tools
 from simulate_workload import schedule
-from plans import CURRICULUM, PLANS, load_plans, validate
+from plans import CURRICULUM, PLANS, load_plans, load_variant, validate, validate_software
 
 
 class PlanTests(unittest.TestCase):
@@ -80,11 +80,50 @@ class PlanTests(unittest.TestCase):
             if "limit" in plan:
                 self.assertIn("## Depth limit\n", body)
 
+    def test_changed_vote_scenarios(self):
+        variant = load_variant("SV-007")
+        self.assertEqual(variant["implementation"]["status"], "unverified")
+        for transition, state, result, counts in [
+            ("switch", "working", "correct", "1/1"),
+            ("reproduce", "faulty", "extra", "3/0"),
+            ("restrict", "filtered", "partial", "2/0"),
+            ("fix", "repaired", "correct", "1/1"),
+            ("replay", "repaired", "correct", "1/1"),
+        ]:
+            scenario = variant["transitions"][transition]
+            self.assertEqual(scenario["to"], state)
+            self.assertTrue({"rows", "revision", result} <= set(scenario["observe"]))
+            self.assertIn(counts, variant["observations"][result])
+            self.assertIn("(18, Ana, A)", variant["observations"]["rows"])
+        self.assertIn("identity", variant["capability_observations"]["CAP-001"])
+        self.assertIn("control", variant["capability_observations"]["CAP-015"])
+
+    def test_broken_software_references(self):
+        plan = load_plans(self.root)["count"]
+        variant = load_variant("SV-007")
+        change = variant["transitions"]["restrict"]
+        for entry, field, value in [
+            (plan["lecture"]["activities"][0], "software", []),
+            (plan["activities"][0], "software", ["unknown"]),
+            (plan["checks"][0], "software", ["unknown"]),
+            (plan["checks"][-1], "no_software", " "),
+            (change, "from", "working"),
+            (change, "to", "unknown"),
+            (change, "fixture", "unknown"),
+            (change, "observe", ["unknown"]),
+            (variant["states"]["filtered"], "faults", ["unknown"]),
+            (variant["capability_observations"], "CAP-001", ["unknown"]),
+        ]:
+            with self.subTest(field=field, value=value), patch.dict(entry, {field: value}):
+                with self.assertRaises(ValueError):
+                    validate_software(plan, variant)
+
     def lecture_plan(self):
         plans = load_plans(self.root)
         plans["count"]["lecture"]["activities"] = tomllib.loads("""
 [[lecture.activities]]
 id = "model"
+software = ["demonstrate"]
 actor = "staff"
 minutes = 50
 task = "Show the stored choices."
@@ -96,6 +135,7 @@ supplied = ["Poll ID"]
 
 [[lecture.activities]]
 id = "forecast"
+no_software = "Paper prediction."
 actor = "student"
 minutes = 40
 task = "Predict the next count."
