@@ -5,7 +5,7 @@ requires:
 - PLAN-004
 - PLAN-006
 - PLAN-008
-software_variant: SV-009
+exercises: []
 ---
 
 # PLAN-009 · Poll results time out on staging
@@ -20,7 +20,7 @@ Prerequisites — [PLAN-004](../PLAN-004/README.md), [PLAN-006](../PLAN-006/READ
 
 ### Teaching materials
 
-- Software variant — [SV-009 · Results latency](../../../software-variants/sv/SV-009.md)
+- Implementation — [Instructor brief](../../../plans/plan/PLAN-009/brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../topics/observability.md) · Customer trial support
 

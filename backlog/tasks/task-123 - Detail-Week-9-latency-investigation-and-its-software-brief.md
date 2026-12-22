@@ -4,7 +4,7 @@ title: Detail Week 9 latency investigation and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:56Z'
-updated_date: '2026-12-22T17:19:17Z'
+updated_date: '2026-12-22T17:28:36Z'
 labels:
   - curriculum
 dependencies:
@@ -27,7 +27,7 @@ Successful timings alone can conceal failures and duplicate events. See the matc
 - [ ] #1 Define the workload, timing boundary and expected service behavior.
 - [ ] #2 Correlate a fresh request and distinguish repeated events from distinct failed attempts.
 - [ ] #3 Include failures in the verdict and retain the raw observations.
-- [ ] #4 The Week 9 plan, variant and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
+- [ ] #4 The Week 9 plan, scheduled exercises, instructor brief and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
 <!-- AC:END -->
 
 ## Definition of Done

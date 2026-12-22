@@ -1,19 +1,19 @@
 # Software variants
 
 [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project) is the course application.
-Each weekly variant specifies the application behavior and environment students need for that week’s demonstrations, lab tasks and assessment.
+These records are historical. Use the [plan and instructor brief](../plans/README.md) for each week and edit [exercise requirements](../exercises/README.md) at their source.
 
-- [SV-001 · Python vote counter](sv/SV-001.md) · [Instructor brief](briefs/SV-001.md)
-- [SV-002 · Results links and deployment](sv/SV-002.md) · [Instructor brief](briefs/SV-002.md)
-- [SV-003 · Vote storage](sv/SV-003.md) · [Instructor brief](briefs/SV-003.md)
-- [SV-004 · Staging reachability](sv/SV-004.md) · [Instructor brief](briefs/SV-004.md)
-- [SV-005 · Poll ownership](sv/SV-005.md) · [Instructor brief](briefs/SV-005.md)
-- [SV-006 · Vote change handler](sv/SV-006.md) · [Instructor brief](briefs/SV-006.md)
+- [SV-001 · Python vote counter](sv/SV-001.md) · [Current brief](../plans/plan/PLAN-001/brief.md)
+- [SV-002 · Results links and deployment](sv/SV-002.md) · [Current brief](../plans/plan/PLAN-002/brief.md)
+- [SV-003 · Vote storage](sv/SV-003.md) · [Current brief](../plans/plan/PLAN-003/brief.md)
+- [SV-004 · Staging reachability](sv/SV-004.md) · [Current brief](../plans/plan/PLAN-004/brief.md)
+- [SV-005 · Poll ownership](sv/SV-005.md) · [Current brief](../plans/plan/PLAN-005/brief.md)
+- [SV-006 · Vote change handler](sv/SV-006.md) · [Current brief](../plans/plan/PLAN-006/brief.md)
 - [SV-007 · Current choices and totals](sv/SV-007.md) · [Superseded by the Week 7 pilot](../exercises/week-7.md)
-- [SV-008 · Regression checks for changed votes](sv/SV-008.md) · [Instructor brief](briefs/SV-008.md)
-- [SV-009 · Results latency](sv/SV-009.md) · [Instructor brief](briefs/SV-009.md)
-- [SV-010 · Individual fault investigation](sv/SV-010.md) · [Instructor brief](briefs/SV-010.md)
-- [SV-011 · Frozen submission replay](sv/SV-011.md) · [Instructor brief](briefs/SV-011.md)
+- [SV-008 · Regression checks for changed votes](sv/SV-008.md) · [Current brief](../plans/plan/PLAN-008/brief.md)
+- [SV-009 · Results latency](sv/SV-009.md) · [Current brief](../plans/plan/PLAN-009/brief.md)
+- [SV-010 · Individual fault investigation](sv/SV-010.md) · [Current brief](../plans/plan/PLAN-010/brief.md)
+- [SV-011 · Frozen submission replay](sv/SV-011.md) · [Current brief](../plans/plan/PLAN-011/brief.md)
 
 The [full pilot assessment](full-pilot.md) is a reference across exercises.
 Before weekly numbering, SV-001 meant vote storage (now SV-003), SV-002 meant staging reachability (now SV-004) and SV-003 meant the full pilot.

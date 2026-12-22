@@ -4,7 +4,8 @@ status: draft
 requires:
 - PLAN-001
 - PLAN-002
-software_variant: SV-003
+exercises:
+- EX-001
 ---
 
 # PLAN-003 · Votes disappear when a container is replaced
@@ -23,7 +24,7 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
 
 ### Teaching materials
 
-- Software variant — [SV-003 · Vote storage](../../../software-variants/sv/SV-003.md)
+- Implementation — [Instructor brief](../../../plans/plan/PLAN-003/brief.md)
 - Lab exercises — [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md)
 - [Topic notes](../../../topics/containers.md) · Reproducible configuration
 - Problem — [PROB-001 · A saved vote disappears after container replacement](../../../problems/prob/PROB-001.md)
@@ -84,8 +85,8 @@ The default signal leaves no opportunity for application cleanup.
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 35 | **Student practice** · [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · compare — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. Compare the successful empty result with the supplied failed lookup.<br>After recover<br>**Student decisions** · Which ID must change? · Does the mount cover the write? · Did a lookup succeed with no record or fail to reach storage?<br>**Expected results** · Restart preserves the vote. Replacement changes the database ID and loses the vote outside the mount. Failed access cannot establish absence. | Supply the replacement command. Ask why a successful restart test concealed the missing mount.<br>**Supplied choices** · Keyed lookup, restart and replacement commands, effective data directory and failed-access control | W3-02 |
-| 50 | **Eligible for a practical check** · [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · repair — Apply the supplied patch mounting `records` at `/data` and check the Git diff. Save a fresh vote locally, replace only the database and verify the same record and volume. Predict the result with an empty volume, change the source and reattach the first one. Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote. Explain what automatic cleanup retains.<br>After compare<br>**Student decisions** · Which fresh vote would test the repair? · Would a new volume at the same destination show that vote?<br>**Expected results** · In each environment the fresh vote follows the original source across replacement. A different empty source hides it. Reattaching the first volume reveals it again. | Provide the staging procedure. Compare mount source and destination before and after replacement. The patch cannot restore discarded data.<br>**Supplied choices** · Git patch, staging procedure, replacement and volume controls | W3-02 |
+| 35 | **Student practice** · [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · EX-001/compare — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. Compare the successful empty result with the supplied failed lookup.<br>After recover<br>**Student decisions** · Which ID must change? · Does the mount cover the write? · Did a lookup succeed with no record or fail to reach storage?<br>**Expected results** · Restart preserves the vote. Replacement changes the database ID and loses the vote outside the mount. Failed access cannot establish absence. | Supply the replacement command. Ask why a successful restart test concealed the missing mount.<br>**Supplied choices** · Keyed lookup, restart and replacement commands, effective data directory and failed-access control | W3-02 |
+| 50 | **Eligible for a practical check** · [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · EX-001/repair — Apply the supplied patch mounting `records` at `/data` and check the Git diff. Save a fresh vote locally, replace only the database and verify the same record and volume. Predict the result with an empty volume, change the source and reattach the first one. Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote. Explain what automatic cleanup retains.<br>After EX-001/compare<br>**Student decisions** · Which fresh vote would test the repair? · Would a new volume at the same destination show that vote?<br>**Expected results** · In each environment the fresh vote follows the original source across replacement. A different empty source hides it. Reattaching the first volume reveals it again. | Provide the staging procedure. Compare mount source and destination before and after replacement. The patch cannot restore discarded data.<br>**Supplied choices** · Git patch, staging procedure, replacement and volume controls | W3-02 |
 
 ## Teaching links
 
@@ -97,9 +98,9 @@ Unlisted items have unknown coverage.
 | --- | --- | --- |
 | Lecture | Exposure | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md)<br>[CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
 | recover | Guided practice | [OP-012 · Send an HTTP request](../../../operations/op/OP-012.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md) |
-| compare | Guided practice | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md)<br>[CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md) |
-| repair | Guided practice | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
-| repair | Assumed prerequisite | [OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md)<br>[OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md) |
+| EX-001/compare | Guided practice | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md)<br>[CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md) |
+| EX-001/repair | Guided practice | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
+| EX-001/repair | Assumed prerequisite | [OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md)<br>[OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md) |
 | W3-01 | Required for outcome | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) |
 | W3-02 | Required for outcome | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md)<br>[CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md) |
 | recovery-demo | Demonstration (guided) | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) |
@@ -117,8 +118,8 @@ Only tools identified in the pilot or its linked instructions are named.
 | predict-storage | No separate operation. Predict from printed paths before the reveal. |
 | predict-source | No separate operation. Interpret supplied lookup results. |
 | recover | [OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) with [TOOL-016 · curl](../../../tools/tool/TOOL-016.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md) |
-| compare | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md) |
-| repair | [OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) with [TOOL-027 · Course script (./lab)](../../../tools/tool/TOOL-027.md)<br>[OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md) with [TOOL-007 · Git](../../../tools/tool/TOOL-007.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md) |
+| EX-001/compare | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md) |
+| EX-001/repair | [OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) with [TOOL-027 · Course script (./lab)](../../../tools/tool/TOOL-027.md)<br>[OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md) with [TOOL-007 · Git](../../../tools/tool/TOOL-007.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md) |
 
 ## Competencies practised
 

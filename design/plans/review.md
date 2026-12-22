@@ -9,7 +9,7 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 | ---: | --- | --- | --- | --- | --- | --- | --- |
 | [1](#week-1) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
 | [2](#week-2) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
-| [3](#week-3) | Complete | Complete | Complete | Complete | Unknown | Unknown | unavailable |
+| [3](#week-3) | Complete | Complete | Complete | Gaps | Unknown | Unknown | unavailable |
 | [4](#week-4) | Complete | Complete | Gaps | Gaps | Unknown | Unknown | unavailable |
 | [5](#week-5) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
 | [6](#week-6) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
@@ -21,9 +21,9 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 
 ## Week 1
 
-[Plan](plan/PLAN-001/plan.ncl) · draft · [Variant](../software-variants/sv/SV-001.md) · [Brief](../software-variants/briefs/SV-001.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-001/plan.ncl) · draft · [Brief](plan/PLAN-001/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `6f0fde094af3e3eab86c0e02feea4f24b5b12f2e4c513f99a3a2813c30e74333`
+Input revision `01cb0b9ca59dac59facccbe73422afa96be8d237181c0786b3559c0d5cb2ee49`
 
 - **Learning design** · [Plan](plan/PLAN-001/plan.ncl)
   - outcomes
@@ -34,25 +34,19 @@ Input revision `6f0fde094af3e3eab86c0e02feea4f24b5b12f2e4c513f99a3a2813c30e74333
   - lecture mentioned_tools unknown
   - lecture demonstrated_tools unknown
   - lab activities unknown
-- **Implementation specification** · [Variant](../software-variants/sv/SV-001.md)
+- **Implementation specification** · [Brief](plan/PLAN-001/brief.md)
   - Schedule lab activities and identify required exercises or standalone work.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
-  - Specify fixtures, faults, states, transitions and observable acceptance scenarios.
-  - Document the visible application interfaces in the variant.
-  - Document the environment responsibilities in the variant.
-  - Document how to reset the fixtures in the variant.
-  - Document what to hide or exclude in the variant.
-  - Document any unresolved engineering choices in the variant.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
 ## Week 2
 
-[Plan](plan/PLAN-002/plan.ncl) · draft · [Variant](../software-variants/sv/SV-002.md) · [Brief](../software-variants/briefs/SV-002.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-002/plan.ncl) · draft · [Brief](plan/PLAN-002/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `cabccfa415b58cb8fd4fa05eacaf27ec883007b521c4f2ecdd7d883083cfa63a`
+Input revision `f134dda01d7a434dc80a64aa1210d458f489e0a8cb69e63d935439824524f8e6`
 
 - **Learning design** · [Plan](plan/PLAN-002/plan.ncl)
   - outcomes
@@ -63,26 +57,22 @@ Input revision `cabccfa415b58cb8fd4fa05eacaf27ec883007b521c4f2ecdd7d883083cfa63a
   - lecture mentioned_tools unknown
   - lecture demonstrated_tools unknown
   - lab activities unknown
-- **Implementation specification** · [Variant](../software-variants/sv/SV-002.md)
+- **Implementation specification** · [Brief](plan/PLAN-002/brief.md)
   - Schedule lab activities and identify required exercises or standalone work.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
-  - Specify fixtures, faults, states, transitions and observable acceptance scenarios.
-  - Document the visible application interfaces in the variant.
-  - Document the environment responsibilities in the variant.
-  - Document how to reset the fixtures in the variant.
-  - Document what to hide or exclude in the variant.
-  - Document any unresolved engineering choices in the variant.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
 ## Week 3
 
-[Plan](plan/PLAN-003/plan.ncl) · draft · [Variant](../software-variants/sv/SV-003.md) · [Brief](../software-variants/briefs/SV-003.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-003/plan.ncl) · draft · [Brief](plan/PLAN-003/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `21af8ae5715af574f5a9150412d81820e4bc8edb121104fc4cd901ca0a167ec6`
+Input revision `9b442e516529778aaf7ab82e9fd4b68865b36b6cdf136259af4f6ff96bba44ce`
 
+- **Implementation specification** · [Brief](plan/PLAN-003/brief.md)
+  - EX-001 lacks a lab implementation.
 - Lecture · Reviewed absence of mentioned_tools, demonstrated_tools.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
@@ -90,43 +80,31 @@ Input revision `21af8ae5715af574f5a9150412d81820e4bc8edb121104fc4cd901ca0a167ec6
 
 ## Week 4
 
-[Plan](plan/PLAN-004/plan.ncl) · draft · [Variant](../software-variants/sv/SV-004.md) · [Brief](../software-variants/briefs/SV-004.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-004/plan.ncl) · draft · [Brief](plan/PLAN-004/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `d5b8a35799fd03d4dc5dbaae75f59ab5079bb35d37b4ff0f6d82c6a70150a194`
+Input revision `70d226816781ad437436b6d2eea85acba95fc41cc927f7f0866525471e89565b`
 
 - **Activity design** · [Plan](plan/PLAN-004/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
   - lecture mentioned_tools unknown
   - lecture demonstrated_tools unknown
-  - verify-build lacks supplied, decisions, results
-  - probe lacks supplied, decisions, results
-  - retest lacks supplied, decisions, results, tool for OP-010
+  - EX-002/probe lacks tool for OP-015
+  - EX-002/retest lacks tool for OP-010
   - build-demo tested_tools unknown
   - route-demo tested_tools unknown
-- **Implementation specification** · [Variant](../software-variants/sv/SV-004.md)
+- **Implementation specification** · [Brief](plan/PLAN-004/brief.md)
   - Specify the lecture activities and their software needs.
-  - Specify fixtures, faults, states, transitions and observable acceptance scenarios.
-  - Document the visible application interfaces in the variant.
-  - Document the environment responsibilities in the variant.
-  - Document how to reset the fixtures in the variant.
-  - Document what to hide or exclude in the variant.
-  - Document any unresolved engineering choices in the variant.
-  - Map CAP-006 to observable acceptance criteria.
-  - Map CAP-007 to observable acceptance criteria.
-  - Map CAP-008 to observable acceptance criteria.
-  - Map CAP-009 to observable acceptance criteria.
-  - Map CAP-010 to observable acceptance criteria.
-  - Map CAP-012 to observable acceptance criteria.
+  - EX-002 lacks a lab implementation.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
 ## Week 5
 
-[Plan](plan/PLAN-005/plan.ncl) · draft · [Variant](../software-variants/sv/SV-005.md) · [Brief](../software-variants/briefs/SV-005.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-005/plan.ncl) · draft · [Brief](plan/PLAN-005/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `61ddc35c7284fa2aa776a1ff11f9de721c0820b7d7f73c1caa56d37c9e8b521a`
+Input revision `66f3e9b05d60b14b02167e35d1d6663ae3c7402f0c50317e60c9f587419e171a`
 
 - **Learning design** · [Plan](plan/PLAN-005/plan.ncl)
   - outcomes
@@ -137,25 +115,19 @@ Input revision `61ddc35c7284fa2aa776a1ff11f9de721c0820b7d7f73c1caa56d37c9e8b521a
   - lecture mentioned_tools unknown
   - lecture demonstrated_tools unknown
   - lab activities unknown
-- **Implementation specification** · [Variant](../software-variants/sv/SV-005.md)
+- **Implementation specification** · [Brief](plan/PLAN-005/brief.md)
   - Schedule lab activities and identify required exercises or standalone work.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
-  - Specify fixtures, faults, states, transitions and observable acceptance scenarios.
-  - Document the visible application interfaces in the variant.
-  - Document the environment responsibilities in the variant.
-  - Document how to reset the fixtures in the variant.
-  - Document what to hide or exclude in the variant.
-  - Document any unresolved engineering choices in the variant.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
 ## Week 6
 
-[Plan](plan/PLAN-006/plan.ncl) · draft · [Variant](../software-variants/sv/SV-006.md) · [Brief](../software-variants/briefs/SV-006.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-006/plan.ncl) · draft · [Brief](plan/PLAN-006/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `21737a745f80c96bae5d4b262dd47c3ffbb78aad4abc3e266389674c6ef7bd38`
+Input revision `2299ed9797e877b98f1a57c3290ba1db85ae2c47e4b7205abb60a076a42ab384`
 
 - **Learning design** · [Plan](plan/PLAN-006/plan.ncl)
   - outcomes
@@ -166,16 +138,10 @@ Input revision `21737a745f80c96bae5d4b262dd47c3ffbb78aad4abc3e266389674c6ef7bd38
   - lecture mentioned_tools unknown
   - lecture demonstrated_tools unknown
   - lab activities unknown
-- **Implementation specification** · [Variant](../software-variants/sv/SV-006.md)
+- **Implementation specification** · [Brief](plan/PLAN-006/brief.md)
   - Schedule lab activities and identify required exercises or standalone work.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
-  - Specify fixtures, faults, states, transitions and observable acceptance scenarios.
-  - Document the visible application interfaces in the variant.
-  - Document the environment responsibilities in the variant.
-  - Document how to reset the fixtures in the variant.
-  - Document what to hide or exclude in the variant.
-  - Document any unresolved engineering choices in the variant.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
@@ -195,9 +161,9 @@ Input revision `903ca1e5190de09f01a6e39a2a3f122f96eac1b6e92534a62917a7fb8044599b
 
 ## Week 8
 
-[Plan](plan/PLAN-008/plan.ncl) · draft · [Variant](../software-variants/sv/SV-008.md) · [Brief](../software-variants/briefs/SV-008.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-008/plan.ncl) · draft · [Brief](plan/PLAN-008/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `0c55ba5c50030f0111c6424d3f3f0dbc05052eb3af433662cb79d20a4298b8ff`
+Input revision `c075f0ccfc39b6a51b01bb16ce79de7d3e1327f77db823c1908d6517100010e3`
 
 - **Learning design** · [Plan](plan/PLAN-008/plan.ncl)
   - outcomes
@@ -208,25 +174,19 @@ Input revision `0c55ba5c50030f0111c6424d3f3f0dbc05052eb3af433662cb79d20a4298b8ff
   - lecture mentioned_tools unknown
   - lecture demonstrated_tools unknown
   - lab activities unknown
-- **Implementation specification** · [Variant](../software-variants/sv/SV-008.md)
+- **Implementation specification** · [Brief](plan/PLAN-008/brief.md)
   - Schedule lab activities and identify required exercises or standalone work.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
-  - Specify fixtures, faults, states, transitions and observable acceptance scenarios.
-  - Document the visible application interfaces in the variant.
-  - Document the environment responsibilities in the variant.
-  - Document how to reset the fixtures in the variant.
-  - Document what to hide or exclude in the variant.
-  - Document any unresolved engineering choices in the variant.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
 ## Week 9
 
-[Plan](plan/PLAN-009/plan.ncl) · draft · [Variant](../software-variants/sv/SV-009.md) · [Brief](../software-variants/briefs/SV-009.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-009/plan.ncl) · draft · [Brief](plan/PLAN-009/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `ec986a4ec606fc9c5119f83cc02c886e56b65c4825efcd87946858fa5fd75f1a`
+Input revision `91ba194c360f11bf7597341b169bd36da2680f226b2dd4326b610f97dbe6014a`
 
 - **Learning design** · [Plan](plan/PLAN-009/plan.ncl)
   - outcomes
@@ -237,25 +197,19 @@ Input revision `ec986a4ec606fc9c5119f83cc02c886e56b65c4825efcd87946858fa5fd75f1a
   - lecture mentioned_tools unknown
   - lecture demonstrated_tools unknown
   - lab activities unknown
-- **Implementation specification** · [Variant](../software-variants/sv/SV-009.md)
+- **Implementation specification** · [Brief](plan/PLAN-009/brief.md)
   - Schedule lab activities and identify required exercises or standalone work.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
-  - Specify fixtures, faults, states, transitions and observable acceptance scenarios.
-  - Document the visible application interfaces in the variant.
-  - Document the environment responsibilities in the variant.
-  - Document how to reset the fixtures in the variant.
-  - Document what to hide or exclude in the variant.
-  - Document any unresolved engineering choices in the variant.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
 ## Week 10
 
-[Plan](plan/PLAN-010/plan.ncl) · draft · [Variant](../software-variants/sv/SV-010.md) · [Brief](../software-variants/briefs/SV-010.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-010/plan.ncl) · draft · [Brief](plan/PLAN-010/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `dd287592a33abec1b7e113601e8a770fa0fc02c3ca425775957a7110aa9ea852`
+Input revision `e1ff759efcbac168d88b9735cf6a86d1ab7bb407e9048e5c12ad1ea3c4787853`
 
 - **Learning design** · [Plan](plan/PLAN-010/plan.ncl)
   - outcomes
@@ -266,25 +220,19 @@ Input revision `dd287592a33abec1b7e113601e8a770fa0fc02c3ca425775957a7110aa9ea852
   - lecture mentioned_tools unknown
   - lecture demonstrated_tools unknown
   - lab activities unknown
-- **Implementation specification** · [Variant](../software-variants/sv/SV-010.md)
+- **Implementation specification** · [Brief](plan/PLAN-010/brief.md)
   - Schedule lab activities and identify required exercises or standalone work.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
-  - Specify fixtures, faults, states, transitions and observable acceptance scenarios.
-  - Document the visible application interfaces in the variant.
-  - Document the environment responsibilities in the variant.
-  - Document how to reset the fixtures in the variant.
-  - Document what to hide or exclude in the variant.
-  - Document any unresolved engineering choices in the variant.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
 ## Week 11
 
-[Plan](plan/PLAN-011/plan.ncl) · draft · [Variant](../software-variants/sv/SV-011.md) · [Brief](../software-variants/briefs/SV-011.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-011/plan.ncl) · draft · [Brief](plan/PLAN-011/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `b19fb8090ad935e80c7ef6f45f6bcebf5b000752f1ce6d591f35691cecc57a26`
+Input revision `0ceab6a3df86ecfe1e86ecca2b5b084ef349e57c56a4ada77e093a00a6e425b6`
 
 - **Learning design** · [Plan](plan/PLAN-011/plan.ncl)
   - outcomes
@@ -292,15 +240,9 @@ Input revision `b19fb8090ad935e80c7ef6f45f6bcebf5b000752f1ce6d591f35691cecc57a26
 - **Activity design** · [Plan](plan/PLAN-011/plan.ncl)
   - staff_tools unknown
   - lab activities unknown
-- **Implementation specification** · [Variant](../software-variants/sv/SV-011.md)
+- **Implementation specification** · [Brief](plan/PLAN-011/brief.md)
   - Schedule lab activities and identify required exercises or standalone work.
   - Identify the checks and their evidence.
-  - Specify fixtures, faults, states, transitions and observable acceptance scenarios.
-  - Document the visible application interfaces in the variant.
-  - Document the environment responsibilities in the variant.
-  - Document how to reset the fixtures in the variant.
-  - Document what to hide or exclude in the variant.
-  - Document any unresolved engineering choices in the variant.
 - Lecture · Inapplicable to the defense.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.

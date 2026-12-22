@@ -17,7 +17,7 @@
     {
       heading = "Required capabilities",
       text = m%"
-        [CAP-016](../../capabilities/cap/CAP-016.md) is required. Supply separate seeded accounts and the response contract.
+        Supply separate seeded voter and owner sessions and the response contract. Capture the change acknowledgement, close as owner and reload as voter. Match the fresh tally payload and settled page to the same poll.
         Check the [pilot assessment](../../software-variants/full-pilot.md) and rehearse on the [student setup](../../software-variants/full-pilot.md#browser-investigation) before scheduling.
       "%,
     },

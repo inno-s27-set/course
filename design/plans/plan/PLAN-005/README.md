@@ -3,7 +3,7 @@ week: 5
 status: draft
 requires:
 - PLAN-004
-software_variant: SV-005
+exercises: []
 ---
 
 # PLAN-005 · A teacher cannot close their own poll
@@ -18,7 +18,7 @@ Prerequisites — [PLAN-004](../PLAN-004/README.md)
 
 ### Teaching materials
 
-- Software variant — [SV-005 · Poll ownership](../../../software-variants/sv/SV-005.md)
+- Implementation — [Instructor brief](../../../plans/plan/PLAN-005/brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../topics/browser.md) · Customer access
 

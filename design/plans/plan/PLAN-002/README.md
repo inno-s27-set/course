@@ -3,7 +3,7 @@ week: 2
 status: draft
 requires:
 - PLAN-001
-software_variant: SV-002
+exercises: []
 ---
 
 # PLAN-002 · The teacher still sees the wrong poll results after a merge
@@ -18,7 +18,7 @@ Prerequisites — [PLAN-001](../PLAN-001/README.md)
 
 ### Teaching materials
 
-- Software variant — [SV-002 · Results links and deployment](../../../software-variants/sv/SV-002.md)
+- Implementation — [Instructor brief](../../../plans/plan/PLAN-002/brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../delivery/collaboration.md) · Individual contributions
 

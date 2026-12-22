@@ -3,7 +3,7 @@ week: 6
 status: draft
 requires:
 - PLAN-005
-software_variant: SV-006
+exercises: []
 ---
 
 # PLAN-006 · A valid vote change gets the wrong status
@@ -18,7 +18,7 @@ Prerequisites — [PLAN-005](../PLAN-005/README.md)
 
 ### Teaching materials
 
-- Software variant — [SV-006 · Vote change handler](../../../software-variants/sv/SV-006.md)
+- Implementation — [Instructor brief](../../../plans/plan/PLAN-006/brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../topics/backend.md) · Maintenance and architecture
 

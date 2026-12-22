@@ -4,6 +4,7 @@ title: Review progression and software scope after all eleven plans are detailed
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:37:07Z'
+updated_date: '2026-12-22T17:28:40Z'
 labels:
   - curriculum
 dependencies:
@@ -32,7 +33,7 @@ Individual weeks can look complete while relying on untaught skills or introduci
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Every active competency has a reviewed progression or an explained gap, with planned support and individual evidence distinguished.
-- [ ] #2 Tool and variant assumptions are checked in schedule order and unresolved issues have source links and dispositions.
+- [ ] #2 Tool, exercise and environment prerequisites are checked in schedule order and unresolved issues have source links and dispositions.
 - [ ] #3 All generated reports agree with the plans and identify unrehearsed weeks without claiming delivery readiness.
 <!-- AC:END -->
 

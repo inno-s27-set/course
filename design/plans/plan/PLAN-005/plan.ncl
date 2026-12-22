@@ -12,6 +12,9 @@
     minutes = 90,
     focus = "Demonstrate a breakpoint, caller inspection and resume in the session lookup. Server sessions allow central revocation but require a lookup. Compare a self-contained signed token before expiry.",
   },
+  software_requirements = [
+    "Expose session lookup and the ownership check in a local debugger. Supply owner and non-owner sessions, request IDs, matching events and a resettable open poll. Keep account provisioning outside the investigation.",
+  ],
   lab = {
     minutes = 180,
     routine = true,

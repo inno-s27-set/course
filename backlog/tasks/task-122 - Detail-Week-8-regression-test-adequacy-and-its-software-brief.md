@@ -4,7 +4,7 @@ title: Detail Week 8 regression test adequacy and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:55Z'
-updated_date: '2026-12-22T17:19:15Z'
+updated_date: '2026-12-22T17:28:35Z'
 labels:
   - curriculum
 dependencies:
@@ -27,7 +27,7 @@ A green run can miss a faulty tally. See the matching section in doc-3 for imple
 - [ ] #1 Pair a passing weak test with an input that exposes the untested behavior.
 - [ ] #2 Record which checks ran and what evidence each layer contributes.
 - [ ] #3 Use an unfamiliar run to elicit a bounded claim and counterexample.
-- [ ] #4 The Week 8 plan, variant and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
+- [ ] #4 The Week 8 plan, scheduled exercises, instructor brief and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
 <!-- AC:END -->
 
 ## Definition of Done

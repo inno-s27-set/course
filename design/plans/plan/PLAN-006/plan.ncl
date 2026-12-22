@@ -12,6 +12,9 @@
     minutes = 90,
     focus = "Separating the FastAPI handler and service makes a rule easier to test in isolation but adds a call to trace. Compare an inline rule.",
   },
+  software_requirements = [
+    "Expose the FastAPI handler, service branch and poll state for the same switch before and after closure. Supply staging events and resettable local tests so students can compare the HTTP status with the stored choice without implementing a client.",
+  ],
   lab = {
     minutes = 180,
     routine = true,

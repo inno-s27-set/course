@@ -4,7 +4,7 @@ title: Detail Week 6 handler debugging and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:54Z'
-updated_date: '2026-12-22T17:19:18Z'
+updated_date: '2026-12-22T17:28:34Z'
 labels:
   - curriculum
 dependencies:
@@ -27,7 +27,7 @@ A passing test cannot establish live debugger use. See the matching section in d
 - [ ] #1 Contrast two vote-change requests and identify the branch that selects the status.
 - [ ] #2 Capture the paused input, caller and deciding value on the second request.
 - [ ] #3 Distinguish a supplied breakpoint from independent navigation.
-- [ ] #4 The Week 6 plan, variant and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
+- [ ] #4 The Week 6 plan, scheduled exercises, instructor brief and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
 <!-- AC:END -->
 
 ## Definition of Done

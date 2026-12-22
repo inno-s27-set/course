@@ -244,7 +244,8 @@ def validate(plans, design=HELPERS.parent):
                     if ("software" in entry or len(needs) > 1 or any(
                             not isinstance(entry[k], str) or not entry[k].strip() for k in needs)):
                         raise ValueError(f"Invalid software need at {entry['id']}")
-                    if "exercise" in entry and entry["exercise"] not in plan["exercises"]:
+                    if "exercise" in entry and (not isinstance(entry["exercise"], str)
+                                                or entry["exercise"] not in plan["exercises"]):
                         raise ValueError(f"Unscheduled exercise at {entry['id']}")
             else:
                 validate_software(plan, load_variant(f"SV-{plan['week']:03}", design), design)

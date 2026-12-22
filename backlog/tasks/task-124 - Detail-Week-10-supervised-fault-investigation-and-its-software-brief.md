@@ -4,7 +4,7 @@ title: Detail Week 10 supervised fault investigation and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:57Z'
-updated_date: '2026-12-22T17:19:18Z'
+updated_date: '2026-12-22T17:28:37Z'
 labels:
   - curriculum
 dependencies:
@@ -28,7 +28,7 @@ The supervised investigation needs comparable starting states and observable rea
 - [ ] #1 Provide the working implementation, fault changes and all repair candidates, and require matched observations across a boundary.
 - [ ] #2 Restore the same starting state for each candidate patch and test a distinguishing input.
 - [ ] #3 Verify the chosen repair on original and comparison cases under exam support rules.
-- [ ] #4 The Week 10 plan, variant and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
+- [ ] #4 The Week 10 plan, scheduled exercises, instructor brief and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
 <!-- AC:END -->
 
 ## Definition of Done

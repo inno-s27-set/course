@@ -24,7 +24,7 @@
     {
       heading = "Required capabilities",
       text = m%"
-        [CAP-014](../../capabilities/cap/CAP-014.md) is required. The [local debugger setup](../../software-variants/full-pilot.md#local-debugging) also needs rehearsal.
+        Pause one repeatable request in caller and callee. Inspect the frame, arguments, selected branch and result. Reset the seed and repeat at the same stops after the supplied change. The [local debugger setup](../../software-variants/full-pilot.md#local-debugging) also needs rehearsal.
         See the [pilot assessment](../../software-variants/full-pilot.md) before scheduling.
       "%,
     },

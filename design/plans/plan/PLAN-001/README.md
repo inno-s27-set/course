@@ -2,7 +2,7 @@
 week: 1
 status: draft
 requires: []
-software_variant: SV-001
+exercises: []
 ---
 
 # PLAN-001 · A teammate cannot start the application
@@ -17,7 +17,7 @@ Prerequisites — none
 
 ### Teaching materials
 
-- Software variant — [SV-001 · Python vote counter](../../../software-variants/sv/SV-001.md)
+- Implementation — [Instructor brief](../../../plans/plan/PLAN-001/brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../delivery/lab-lifecycle.md) · Runnable foundation
 

@@ -15,4 +15,6 @@ A Software Project team reviewing a customer report needs to establish where the
 - [EX-006 · Explain both counts from stored choices](../../exercises/ex/EX-006.md) — What tally do the stored choices support?
 - [EX-013 · Explain two wrong results](../../exercises/ex/EX-013.md) — Which error changes the total and which changes only the split?
 - [EX-014 · Compare two repairs](../../exercises/ex/EX-014.md) — Which input separates two candidates that pass the same example?
+- [EX-009 · Compare two checks for an ignored change](../../exercises/ex/EX-009.md) — Could the total stay right when the switch is ignored?
+- [EX-010 · Locate the first wrong result on a request path](../../exercises/ex/EX-010.md) — Did the computed counts survive response encoding?
 - [EX-012 · Separate a poll filter fault from a tally fault](../../exercises/ex/EX-012.md) — Why can the total be right while both choice counts are wrong?

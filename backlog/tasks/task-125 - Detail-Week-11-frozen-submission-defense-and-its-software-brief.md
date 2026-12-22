@@ -4,7 +4,7 @@ title: Detail Week 11 frozen submission defense and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:58Z'
-updated_date: '2026-12-22T17:19:17Z'
+updated_date: '2026-12-22T17:28:38Z'
 labels:
   - curriculum
 dependencies:
@@ -28,7 +28,7 @@ A live workspace may differ from the submitted work. See the matching section in
 - [ ] #1 Identify the frozen submission and verify a clean replay with a recovery path.
 - [ ] #2 With all diffs available, elicit justified predictions for both repairs before execution and observe the student independently choose, run and interpret a check on the changed case.
 - [ ] #3 Record interpretation of the next possible results within the defense timetable.
-- [ ] #4 The Week 11 plan, variant and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
+- [ ] #4 The Week 11 plan, scheduled exercises, instructor brief and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
 <!-- AC:END -->
 
 ## Definition of Done

@@ -4,7 +4,7 @@ status: draft
 requires:
 - PLAN-002
 - PLAN-007
-software_variant: SV-008
+exercises: []
 ---
 
 # PLAN-008 · CI passes while a changed vote counts for the wrong choice
@@ -19,7 +19,7 @@ Prerequisites — [PLAN-002](../PLAN-002/README.md), [PLAN-007](../PLAN-007/READ
 
 ### Teaching materials
 
-- Software variant — [SV-008 · Regression checks for changed votes](../../../software-variants/sv/SV-008.md)
+- Implementation — [Instructor brief](../../../plans/plan/PLAN-008/brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../topics/testing.md) · Release acceptance
 

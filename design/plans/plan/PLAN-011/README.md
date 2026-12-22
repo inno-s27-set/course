@@ -3,7 +3,7 @@ week: 11
 status: draft
 requires:
 - PLAN-010
-software_variant: SV-011
+exercises: []
 ---
 
 # PLAN-011 · A maintainer challenges the explanation for a defect
@@ -18,7 +18,7 @@ Prerequisites — [PLAN-010](../PLAN-010/README.md)
 
 ### Teaching materials
 
-- Software variant — [SV-011 · Frozen submission replay](../../../software-variants/sv/SV-011.md)
+- Implementation — [Instructor brief](../../../plans/plan/PLAN-011/brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../assessment/exam.md) · Technical handover
 

@@ -12,6 +12,9 @@
     minutes = 90,
     focus = "Protected branches make review visible but add a dependency on a partner. Compare a direct push using the same change.",
   },
+  software_requirements = [
+    "Supply two results links, a small Python tally test and a branch history that reveals the wrong destination. Make the deployed revision visible so students can distinguish a merged fix from a deployed fix without tracing the backend.",
+  ],
   lab = {
     minutes = 180,
     routine = true,

@@ -4,7 +4,8 @@ status: draft
 requires:
 - PLAN-002
 - PLAN-003
-software_variant: SV-004
+exercises:
+- EX-002
 ---
 
 # PLAN-004 · The service responds on the VM but the laptop cannot reach it
@@ -23,7 +24,7 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
 
 ### Teaching materials
 
-- Software variant — [SV-004 · Staging reachability](../../../software-variants/sv/SV-004.md)
+- Implementation — [Instructor brief](../../../plans/plan/PLAN-004/brief.md)
 - Lab exercises — [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md)
 - [Topic notes](../../../topics/networking.md) · Release verification
 - Problem — [PROB-002 · A staging service responds only on the VM](../../../problems/prob/PROB-002.md)
@@ -73,25 +74,14 @@ Record whether each attempt connected before interpreting an HTTP status.
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 35 | **Eligible for a practical check** · verify-build — Connect to the assigned VM over SSH. Check the host and checkout, build and deploy, then compare the running revision with the requested one. | Run the identity probe on the VM so it works before the repair. Missing build metadata blocks verification. A checkout alone cannot identify the running build. | W4-01 |
+| 35 | **Eligible for a practical check** · verify-build — Connect to the assigned VM over SSH. Check the host and checkout, build and deploy, then compare the running revision with the requested one.<br>**Student decisions** · Which observation identifies the serving build?<br>**Expected results** · Compare requested, checked-out and running IDs separately. Missing runtime metadata leaves identity unknown. | Run the identity probe on the VM so it works before the repair. Missing build metadata blocks verification. A checkout alone cannot identify the running build.<br>**Supplied choices** · Host, requested commit, SSH, build and identity commands | W4-01 |
 
 ### Why can only the VM reach the service? · 65 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 35 | **Student practice** · [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md) · probe — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Inspect the published address and Caddy route to explain the two failures. | If several events match, pause other traffic and repeat the request in a fresh time window. If the control event is missing, check the stream, filters, time window and ingestion delay. Repeat the successful control before interpreting silence. | W4-02 |
-| 30 | **Eligible for a practical check** · [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md) · retest — Apply the patch and redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback. | If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules. The results alone cannot identify a particular firewall or VPN fault. | W4-02 |
-
-## Software variant prerequisites
-
-Review earlier teaching separately from [capability evidence](../../../software-variants/README.md#review-a-variant-change).
-Practice does not establish mastery.
-
-| Activity | Assumptions and earlier preparation |
-| --- | --- |
-| verify-build | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md) — Guided practice in PLAN-003 repair |
-| probe | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md) — Guided practice in PLAN-003 repair |
-| retest | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md) — Guided practice in PLAN-003 repair |
+| 35 | **Student practice** · [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md) · EX-002/probe — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Identify the running container and inspect the published address and Caddy route to explain the two failures.<br>After verify-build<br>**Student decisions** · Which destination should fail from each host? · Can a missing event locate the failed hop?<br>**Expected results** · Only VM loopback returns the poll and a fresh event. Both assigned-address attempts fail to connect. The publication excludes that address. | If several events match, pause other traffic and repeat the request in a fresh time window. If the control event is missing, check the stream, filters, time window and ingestion delay. Repeat the successful control before interpreting silence.<br>**Supplied choices** · Host-labelled curl commands, known poll ID, diagram and filtered viewer | W4-02 |
+| 30 | **Eligible for a practical check** · [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md) · EX-002/retest — Apply the patch and redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback.<br>After EX-002/probe<br>**Student decisions** · Which observations verify the route and private viewer? · What would a laptop-only failure leave unresolved?<br>**Expected results** · Both bindings reach the unchanged upstream. Three direct responses match three distinct events. The viewer stays on loopback. | If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules. The results alone cannot identify a particular firewall or VPN fault.<br>**Supplied choices** · Binding patch, deployment and identity probes | W4-02 |
 
 ## Teaching links
 
@@ -103,9 +93,10 @@ Unlisted items have unknown coverage.
 | --- | --- | --- |
 | Lecture | Exposure | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md)<br>[CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
 | verify-build | Guided practice | [OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) |
-| probe | Guided practice | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md)<br>[CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
-| retest | Guided practice | [CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) |
-| retest | Assumed prerequisite | [OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md)<br>[OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md) |
+| EX-002/probe | Guided practice | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md)<br>[CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
+| EX-002/probe | Assumed prerequisite | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md) |
+| EX-002/retest | Guided practice | [CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) |
+| EX-002/retest | Assumed prerequisite | [OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md)<br>[OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md) |
 | W4-01 | Required for outcome | [OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) |
 | W4-02 | Required for outcome | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md)<br>[CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md) |
 | build-demo | Demonstration (guided) | [OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) |
@@ -119,8 +110,8 @@ Only tools identified in the pilot or its linked instructions are named.
 | Activity | Operations and tools |
 | --- | --- |
 | verify-build | [OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) with [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md) |
-| probe | [OP-004 · Find a request in the logs](../../../operations/op/OP-004.md) with [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) with [TOOL-016 · curl](../../../tools/tool/TOOL-016.md) |
-| retest | [OP-004 · Find a request in the logs](../../../operations/op/OP-004.md) with [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md)<br>[OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) with [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md)<br>[OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) with [TOOL-016 · curl](../../../tools/tool/TOOL-016.md) |
+| EX-002/probe | [OP-004 · Find a request in the logs](../../../operations/op/OP-004.md) with [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) with [TOOL-016 · curl](../../../tools/tool/TOOL-016.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md) |
+| EX-002/retest | [OP-004 · Find a request in the logs](../../../operations/op/OP-004.md) with [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md)<br>[OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) with [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md)<br>[OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) with [TOOL-016 · curl](../../../tools/tool/TOOL-016.md) |
 
 ## Competencies practised
 

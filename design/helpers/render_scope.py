@@ -92,7 +92,7 @@ def views(plans, root=PLANS):
              "These drafts follow a vote from Python rules through HTTP and SQL to an individual investigation.",
              "See [Lecture Polls](../course-decisions/cdr/CDR-002.md) for the proposed teaching application.", "",
              "Review [planning completeness and rehearsal evidence](review.md) by week.",
-             "Follow the instructor brief for migrated plans and the weekly variant for earlier plans.",
+             "Follow each instructor brief for exercise, setup and assessment requirements.",
              "To change the teaching order, move content within or between weekly plans.",
              "See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).", "",
              "| Week | Record | Problem | Status | Lecture (min) | Lab or defense (min) | Implementation | Source |",

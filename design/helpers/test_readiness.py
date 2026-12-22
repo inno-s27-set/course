@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from plans import HELPERS, load_plans, load_variant
+from plans import HELPERS, load_plans
 from render_briefs import exercise_requirements
 from render_competencies import load_competencies
 from render_readiness import design_gaps, evidence, input_revision, render
@@ -13,29 +13,29 @@ from render_readiness import design_gaps, evidence, input_revision, render
 class ReadinessTests(unittest.TestCase):
     def setUp(self):
         self.plan = load_plans()["persistence"]
-        self.variant = load_variant("SV-003")
         self.profiles = load_competencies()["checks"]["persistence"]
         self.requirements = exercise_requirements(self.plan)
-        self.variant["implementation"] = {"status": "available", "build": "a" * 40,
-                                          "environment": "laptop-and-staging-v1"}
+        self.plan["exercises"]["EX-001"]["implementation"] = "implemented"
+        self.plan["lab_pin"] = "a" * 40
+        self.plan["lab"]["environment"] = "laptop-and-staging-v1"
         self.record = {
             "review": {"reviewer": "Instructor", "revision": "current", "verdict": "accepted",
                        "decisions": "Prediction precedes help", "evidence": "Control distinguishes absence"},
             "rehearsal": {"revision": "current", "build": "a" * 40, "environment": "laptop-and-staging-v1",
                           "observer": "Tester", "minutes": 97, "deviations": [], "verdict": "passed",
-                          "capabilities": {cap: "provided" for cap in self.variant["capability_observations"]},
-                          "observations": {key: {ref: "Synthetic measurement" for ref in scenario["observe"]}
-                                           for key, scenario in self.variant["transitions"].items()}},
+                          "capabilities": {cap: "provided" for cap in self.requirements["EX-001"][1]},
+                          "observations": {step["id"]: {"result": "Synthetic measurement"}
+                                           for step in self.plan["activities"]}},
         }
 
     def evaluate(self, record):
-        return evidence(self.plan, self.variant, self.requirements, "current", record)
+        return evidence(self.plan, None, self.requirements, "current", record)
 
     def test_summary_and_pilot_comparison(self):
         page = render()
         self.assertEqual(page.count("](#week-"), len(load_plans()))
         self.assertIn("| [1](#week-1) | Complete | Gaps | Gaps | Gaps |", page)
-        self.assertIn("| [3](#week-3) | Complete | Complete | Complete | Complete |", page)
+        self.assertIn("| [3](#week-3) | Complete | Complete | Complete | Gaps |", page)
         self.assertIn("| [7](#week-7) | Complete | Complete | Gaps | Complete |", page)
         self.assertIn("staff_tools unknown", page)
         self.assertIn("Reviewed absence", page)
@@ -43,13 +43,10 @@ class ReadinessTests(unittest.TestCase):
 
     def test_unknown_tools_and_incomplete_coverage(self):
         del self.plan["operation_tools"]["OP-012"]
-        del self.variant["capability_observations"]["CAP-001"]
-        _, _, activities, software = design_gaps(self.plan, self.variant, self.requirements, self.profiles)
+        del self.plan["activities"][0]["software_need"]
+        _, _, activities, software = design_gaps(self.plan, None, self.requirements, self.profiles)
         self.assertIn("recover lacks tool for OP-012", activities)
-        self.assertIn("Map CAP-001 to observable acceptance criteria.", software)
-        self.variant["states"]["orphan"] = {"faults": []}
-        with self.assertRaisesRegex(ValueError, "Unused states"):
-            design_gaps(self.plan, self.variant, self.requirements, self.profiles)
+        self.assertIn("Specify software needs for lab recover.", software)
 
     def test_build_never_implies_review_or_rehearsal(self):
         self.assertEqual(self.evaluate({})[:2], ("Unknown", "Unknown"))
@@ -69,14 +66,14 @@ class ReadinessTests(unittest.TestCase):
             run = deepcopy(self.record)
             run["rehearsal"][key] = value
             self.assertEqual(self.evaluate(run)[1], "Incomplete")
-        self.record["rehearsal"]["capabilities"]["CAP-001"] = "missing"
+        self.record["rehearsal"]["capabilities"]["EX-001/lookup"] = "missing"
         self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
 
     def test_repeated_observations_and_absent_capabilities(self):
         run = self.record["rehearsal"]
-        self.variant["transitions"]["repeat"] = self.variant["transitions"]["retain"]
+        self.plan["activities"].append({"id": "repeat"})
         self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
-        run["observations"]["repeat"] = run["observations"]["retain"]
+        run["observations"]["repeat"] = run["observations"]["EX-001/repair"]
         self.assertEqual(self.evaluate(self.record)[1], "Passed in 97 min")
         self.requirements.clear()
         del run["capabilities"]
@@ -86,26 +83,25 @@ class ReadinessTests(unittest.TestCase):
 
     def test_unresolved_learning_links(self):
         self.plan["outcomes"][0]["targets"] = ["CMP-999"]
-        gaps = design_gaps(self.plan, self.variant, self.requirements, {})[1]
+        gaps = design_gaps(self.plan, None, self.requirements, {})[1]
         self.assertTrue(any("CMP-999" in gap for gap in gaps))
         self.assertTrue(any("../curriculum/competencies.toml" in gap for gap in gaps))
 
     def test_input_revision_tracks_authored_sources(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
-            paths = ["plans/plan/PLAN-003/plan.ncl", "software-variants/sv/SV-003.md", "exercises/ex/EX-001.ncl"]
-            paths.extend(f"capabilities/cap/{ref}.md" for ref in self.variant["capability_observations"])
+            paths = ["plans/plan/PLAN-003/plan.ncl", "exercises/ex/EX-001.ncl", "competencies/cmp/CMP-012.md"]
             for path in paths:
                 (root / path).parent.mkdir(parents=True, exist_ok=True)
                 (root / path).write_bytes((HELPERS.parent / path).read_bytes())
-            previous = input_revision(self.plan, self.variant, self.requirements, self.profiles, {}, root)
+            previous = input_revision(self.plan, None, self.requirements, self.profiles, {}, root)
             self.profiles["mount-demo"] = ["Agreed", "Sample"]
-            changed = input_revision(self.plan, self.variant, self.requirements, self.profiles, {}, root)
+            changed = input_revision(self.plan, None, self.requirements, self.profiles, {}, root)
             self.assertNotEqual(previous, changed)
             previous = changed
             for path in paths:
                 (root / path).write_text("changed")
-                current = input_revision(self.plan, self.variant, self.requirements, self.profiles, {}, root)
+                current = input_revision(self.plan, None, self.requirements, self.profiles, {}, root)
                 self.assertNotEqual(previous, current)
                 previous = current
 

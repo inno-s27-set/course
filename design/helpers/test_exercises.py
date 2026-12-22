@@ -139,13 +139,15 @@ class ExerciseTests(unittest.TestCase):
     def test_catalogue_metadata(self):
         command = [sys.executable, "-B", Path(__file__).with_name("exercises.py")]
         records = json.loads(subprocess.check_output(command))
-        proposal = records["EX-001"]
-        self.assertEqual(proposal["concepts"], ["CONCEPT-001", "CONCEPT-002"])
-        self.assertEqual(proposal["principles"], ["PRIN-001", "PRIN-002"])
-        self.assertEqual(proposal["teaching"]["OP-010"], "assume")
-        self.assertEqual(proposal["teaching"]["OP-015"], "practise")
-        self.assertEqual(proposal["activities"], [])
-        self.assertEqual(proposal["competencies"], [])
+        persistence = records["EX-001"]
+        self.assertEqual(persistence["concepts"], ["CONCEPT-001", "CONCEPT-002"])
+        self.assertEqual(persistence["principles"], ["PRIN-001", "PRIN-002"])
+        self.assertEqual(persistence["activities"][1]["teaching"]["OP-010"], "assume")
+        self.assertEqual(persistence["competencies"], ["CMP-003", "CMP-012"])
+        self.assertEqual(records["EX-003"]["teaching"]["OP-004"], "practise")
+        self.assertEqual(records["EX-003"]["activities"], [])
+        for record in records.values():
+            self.assertNotIn("CAP-", json.dumps(record))
         compare = records["EX-014"]
         self.assertEqual(compare["operations"], ["OP-002"])
         self.assertEqual(compare["competencies"], ["CMP-004", "CMP-005", "CMP-006"])

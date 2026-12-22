@@ -126,7 +126,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(gap.count("No mapping"), 11)
         lookup = page.split('<article id="CMP-012"')[1].split("</details>")[0]
         self.assertIn("Guided practice · Staff supply the lookup", lookup)
-        self.assertIn("W3-02 · predict-storage, predict-source, compare, repair", lookup)
+        self.assertIn("W3-02 · predict-storage, predict-source, EX-001/compare, EX-001/repair", lookup)
         self.assertIn("Independent attempt · Before hints", lookup)
         self.assertIn("select poll and voter filters", lookup)
         self.assertIn("W7-01 · identify, history, EX-006/inspect, EX-006/join, EX-006/page", lookup)

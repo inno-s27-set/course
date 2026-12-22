@@ -12,6 +12,9 @@
     minutes = 90,
     focus = "A dashboard summarizes frequency but can obscure repeated events for one request. Compare the underlying logs and a trace of one attempt.",
   },
+  software_requirements = [
+    "Serve a known closed poll under a repeatable workload. Record request IDs before dispatch and expose events, dashboard filters and dispatch times. Include timeouts in the report so students can evaluate the target without building a load generator.",
+  ],
   lab = {
     minutes = 180,
     routine = true,

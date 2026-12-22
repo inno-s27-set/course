@@ -5,7 +5,7 @@ requires:
 - PLAN-006
 - PLAN-007
 - PLAN-008
-software_variant: SV-010
+exercises: []
 ---
 
 # PLAN-010 · Investigate a fault and justify a repair
@@ -20,7 +20,7 @@ Prerequisites — [PLAN-006](../PLAN-006/README.md), [PLAN-007](../PLAN-007/READ
 
 ### Teaching materials
 
-- Software variant — [SV-010 · Individual fault investigation](../../../software-variants/sv/SV-010.md)
+- Implementation — [Instructor brief](../../../plans/plan/PLAN-010/brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../assessment/exam.md) · Reproducible bug reports
 

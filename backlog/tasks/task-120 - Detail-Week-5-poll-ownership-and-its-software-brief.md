@@ -4,7 +4,7 @@ title: Detail Week 5 poll ownership and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:53Z'
-updated_date: '2026-12-22T17:19:14Z'
+updated_date: '2026-12-22T17:28:32Z'
 labels:
   - curriculum
 dependencies:
@@ -27,7 +27,7 @@ A rejected close request can have different causes. See the matching section in 
 - [ ] #1 Prepare owner, non-owner and missing-session cases against the same poll.
 - [ ] #2 Compare the contract, response and resulting poll state after each request.
 - [ ] #3 Change the request and ask students to justify the distinction without supplying the diagnosis.
-- [ ] #4 The Week 5 plan, variant and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
+- [ ] #4 The Week 5 plan, scheduled exercises, instructor brief and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
 <!-- AC:END -->
 
 ## Definition of Done

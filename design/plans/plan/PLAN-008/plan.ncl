@@ -12,6 +12,9 @@
     minutes = 90,
     focus = "A unit check gives quick feedback on the rule. A slower browser check also exercises integration and rendering. Compare which failures each could reveal.",
   },
+  software_requirements = [
+    "Run a total-only check and a per-choice assertion against repeatable switches in both directions. Include the workflow, browser replay through closure, staging events and two candidate repairs. Supply the fixtures so students can focus on what each check detects.",
+  ],
   lab = {
     minutes = 180,
     routine = true,

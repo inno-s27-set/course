@@ -29,11 +29,12 @@ Individual practical checks sample students. They do not establish use by everyo
 Only earlier student practice supports an assumption or check.
 Checks follow their named activity. For checks without a checkpoint, only prior weeks count.
 
-- [W3 · repair](../plans/plan/PLAN-003/plan.ncl#L161) — Course script (./lab) (Assumed). Prior practice unknown.
-- [W3 · repair](../plans/plan/PLAN-003/plan.ncl#L161) — Git (Assumed). Prior practice unknown.
-- [W4 · build-demo](../plans/plan/PLAN-004/plan.ncl#L108) — Tested tools unknown (Individual practical).
-- [W4 · retest](../plans/plan/PLAN-004/plan.ncl#L90) — Missing tool selection for OP-010 (Assumed).
-- [W4 · route-demo](../plans/plan/PLAN-004/plan.ncl#L118) — Tested tools unknown (Individual practical).
+- [W3 · EX-001/repair](../exercises/ex/EX-001.md) — Course script (./lab) (Assumed). Prior practice unknown.
+- [W3 · EX-001/repair](../exercises/ex/EX-001.md) — Git (Assumed). Prior practice unknown.
+- [W4 · build-demo](../plans/plan/PLAN-004/plan.ncl#L79) — Tested tools unknown (Individual practical).
+- [W4 · EX-002/probe](../exercises/ex/EX-002.md) — Missing tool selection for OP-015 (Assumed).
+- [W4 · EX-002/retest](../exercises/ex/EX-002.md) — Missing tool selection for OP-010 (Assumed).
+- [W4 · route-demo](../plans/plan/PLAN-004/plan.ncl#L90) — Tested tools unknown (Individual practical).
 - [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L174) — psql (Individual practical). Prior practice unknown.
 - [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L174) — Python interpreter (Individual practical). Prior practice unknown.
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Browser (Assumed). Prior practice unknown.
@@ -93,8 +94,8 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **OpenObserve**
 
-- [W4 · probe](../plans/plan/PLAN-004/plan.ncl#L74) — Practised · OP-004 · guided
-- [W4 · retest](../plans/plan/PLAN-004/plan.ncl#L90) — Practised · OP-004 · guided
+- [W4 · EX-002/probe](../exercises/ex/EX-002.md) — Practised · OP-004 · guided
+- [W4 · EX-002/retest](../exercises/ex/EX-002.md) — Practised · OP-004 · guided
 
 ### TOOL-005
 
@@ -116,7 +117,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **Git**
 
-- [W3 · repair](../plans/plan/PLAN-003/plan.ncl#L161) — Assumed · OP-010
+- [W3 · EX-001/repair](../exercises/ex/EX-001.md) — Assumed · OP-010
 
 ### TOOL-009
 
@@ -130,28 +131,28 @@ One recorded week means a single known appearance. Further uses may be missing.
 **Docker Compose**
 
 - [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L19) — Staff supply
-- [W3 · recover](../plans/plan/PLAN-003/plan.ncl#L124) — Practised · OP-015 · guided
-- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L184) — Individual practical · Proposed, guided
-- [W3 · compare](../plans/plan/PLAN-003/plan.ncl#L141) — Practised · OP-015 · guided
-- [W3 · repair](../plans/plan/PLAN-003/plan.ncl#L161) — Practised · OP-015 · guided
-- [W3 · mount-demo](../plans/plan/PLAN-003/plan.ncl#L196) — Individual practical · Proposed, guided
+- [W3 · recover](../plans/plan/PLAN-003/plan.ncl#L117) — Practised · OP-015 · guided
+- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L142) — Individual practical · Proposed, guided
+- [W3 · EX-001/compare](../exercises/ex/EX-001.md) — Practised · OP-015 · guided
+- [W3 · EX-001/repair](../exercises/ex/EX-001.md) — Practised · OP-015 · guided
+- [W3 · mount-demo](../plans/plan/PLAN-003/plan.ncl#L154) — Individual practical · Proposed, guided
 
 ### TOOL-014
 
 **SSH**
 
-- [W4 · verify-build](../plans/plan/PLAN-004/plan.ncl#L63) — Practised · OP-009 · guided
-- [W4 · retest](../plans/plan/PLAN-004/plan.ncl#L90) — Assumed · OP-009
+- [W4 · verify-build](../plans/plan/PLAN-004/plan.ncl#L56) — Practised · OP-009 · guided
+- [W4 · EX-002/retest](../exercises/ex/EX-002.md) — Assumed · OP-009
 
 ### TOOL-016
 
 **curl**
 
 - [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L19) — Staff supply
-- [W3 · recover](../plans/plan/PLAN-003/plan.ncl#L124) — Practised · OP-012 · guided
-- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L184) — Individual practical · Proposed, guided
-- [W4 · probe](../plans/plan/PLAN-004/plan.ncl#L74) — Practised · OP-012 · guided
-- [W4 · retest](../plans/plan/PLAN-004/plan.ncl#L90) — Practised · OP-012 · guided
+- [W3 · recover](../plans/plan/PLAN-003/plan.ncl#L117) — Practised · OP-012 · guided
+- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L142) — Individual practical · Proposed, guided
+- [W4 · EX-002/probe](../exercises/ex/EX-002.md) — Practised · OP-012 · guided
+- [W4 · EX-002/retest](../exercises/ex/EX-002.md) — Practised · OP-012 · guided
 
 ### TOOL-024
 
@@ -169,7 +170,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 **Course script (./lab)**
 
 - [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L19) — Staff supply
-- [W3 · repair](../plans/plan/PLAN-003/plan.ncl#L161) — Assumed · OP-009
+- [W3 · EX-001/repair](../exercises/ex/EX-001.md) — Assumed · OP-009
 
 ### TOOL-028
 

@@ -11,7 +11,7 @@ from render_competencies import html, load_competencies, model
 from render_scope import topic_coverage, topic_memberships, variant_assumptions, views
 from render_tools import coverage, inventory, render as render_tools
 from simulate_workload import schedule
-from plans import CURRICULUM, PLANS, load_plans, load_variant, validate, validate_software
+from plans import CURRICULUM, PLANS, load_plans, validate
 
 
 class PlanTests(unittest.TestCase):
@@ -89,23 +89,14 @@ class PlanTests(unittest.TestCase):
         self.assertEqual([c["checkpoint"] for c in plan["checks"] if "checkpoint" in c],
                          ["EX-006/page", "EX-014/judge"])
 
-    def test_broken_software_references(self):
-        plan = load_plans(self.root)["persistence"]
-        variant = load_variant("SV-003")
-        change = variant["transitions"]["resume"]
-        for entry, field, value in [
-            (plan["activities"][0], "software", ["unknown"]),
-            (plan["checks"][0], "software", ["unknown"]),
-            (change, "from", "missing"),
-            (change, "to", "unknown"),
-            (change, "fixture", "unknown"),
-            (change, "observe", ["unknown"]),
-            (variant["states"]["recovered"], "faults", ["unknown"]),
-            (variant["capability_observations"], "CAP-001", ["unknown"]),
-        ]:
-            with self.subTest(field=field, value=value), patch.dict(entry, {field: value}):
-                with self.assertRaises(ValueError):
-                    validate_software(plan, variant)
+    def test_direct_software_needs(self):
+        plans = load_plans(self.root)
+        plan = plans["persistence"]
+        for entry in (plan["activities"][0], plan["checks"][0]):
+            for field, value in (("software", ["unknown"]), ("software_need", " "), ("no_software", "Paper")):
+                with self.subTest(field=field), patch.dict(entry, {field: value}):
+                    with self.assertRaisesRegex(ValueError, "Invalid software need"):
+                        validate(plans)
 
     def lecture_plan(self):
         plans = load_plans(self.root)
@@ -215,7 +206,7 @@ class PlanTests(unittest.TestCase):
         rows = [line for line in linked[page].splitlines() if link in line]
         self.assertEqual(len(rows), 3)
         self.assertIn("Lab exercises", rows.pop(0))
-        for row, step in zip(rows, ("compare", "repair")):
+        for row, step in zip(rows, ("EX-001/compare", "EX-001/repair")):
             self.assertIn(f"· {step} —", row)
             self.assertIn("W3-02", row)
         for step in steps:
@@ -226,7 +217,7 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(linked[coverage], standalone[coverage])
         for invalid in ("EX-999", "OP-015", ["EX-001"]):
             steps[0]["exercise"] = invalid
-            with self.assertRaisesRegex(ValueError, "Invalid EX reference"):
+            with self.assertRaisesRegex(ValueError, "Unscheduled exercise"):
                 views(plans, self.root)
 
     def test_all_variant_records_link_to_known_items(self):
@@ -246,18 +237,15 @@ class PlanTests(unittest.TestCase):
                 path.write_text(source.replace(old, new))
                 variant_assumptions(ref)
 
-    def test_one_variant_per_week(self):
+    def test_all_weeks_use_local_briefs(self):
         plans = load_plans(self.root)
         pages = views(plans, self.root)
-        expected = {f"SV-{plan['week']:03}" for plan in plans.values()}
-        self.assertEqual(expected, {p.stem for p in (PLANS.parent / "software-variants/sv").glob("*.md")})
         for plan in plans.values():
             page = pages[self.records / plan["id"] / "README.md"]
-            if "exercises" in plan:
-                self.assertIn("Implementation — [Instructor brief]", page)
-                self.assertNotIn("SV-", page)
-                continue
-            self.assertIn(f"### Teaching materials\n\n- Software variant — [SV-{plan['week']:03} ·", page)
+            self.assertIn("Implementation — [Instructor brief]", page)
+            self.assertNotIn("SV-", page)
+            if not plan["exercises"]:
+                self.assertTrue(plan["software_requirements"])
         pilot = plans["persistence"]
         for entry in (pilot, pilot["activities"][0]):
             for field in ("variant", "variants"):
@@ -272,18 +260,10 @@ class PlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid SV reference"):
             views(plans, self.root)
 
-    def test_variant_preparation_precedes_use(self):
+    def test_container_inspection_precedes_staging(self):
         plans = load_plans(self.root)
-        staging = self.records / "PLAN-004/README.md"
-        self.assertIn("Guided practice in PLAN-003 repair", views(plans, self.root)[staging])
-        pilot = plans["persistence"]
-        pilot["lecture"]["introduce"].append("OP-015")
-        with patch("render_scope.variant_assumptions", return_value=["OP-015", "OP-007"]):
-            page = views(plans, self.root)[self.records / "PLAN-003/README.md"]
-        self.assertIn("No earlier teaching mapped", page)
-        self.assertIn("Exposure only in PLAN-003 lecture", page)
-        self.assertIn("Guided practice in PLAN-003 recover", page)
-        self.assertIn("Guided practice in PLAN-003 compare", page)
+        self.assertEqual(plans["persistence"]["activities"][-1]["teaching"]["OP-015"], "guided")
+        self.assertEqual(plans["staging"]["activities"][1]["teaching"]["OP-015"], "assume")
 
     def test_teaching_links(self):
         plans = load_plans(self.root)
@@ -293,8 +273,8 @@ class PlanTests(unittest.TestCase):
         self.assertNotIn("CONCEPT-003", page)
         for source, role, ref in [
             ("Lecture", "Exposure", "CONCEPT-001"),
-            ("compare", "Guided practice", "OP-015"),
-            ("repair", "Assumed prerequisite", "OP-010"),
+            ("EX-001/compare", "Guided practice", "OP-015"),
+            ("EX-001/repair", "Assumed prerequisite", "OP-010"),
             ("W3-02", "Required for outcome", "PRIN-001"),
             ("mount-demo", "Demonstration (guided)", "PRIN-002"),
         ]:
@@ -349,7 +329,7 @@ class PlanTests(unittest.TestCase):
         self.assertNotIn("mount-demo", rows["PRIN-001"])
         self.assertIn("[mount-demo]", rows["PRIN-002"])
         self.assertIn("Unknown | Unknown | Unknown | Unknown | Unknown", rows["CONCEPT-003"])
-        self.assertIn("Unknown | Unknown | Unknown | Unknown | [repair]", rows["OP-010"])
+        self.assertIn("Unknown | Unknown | Unknown | Unknown | [EX-001/repair]", rows["OP-010"])
         plan["reviewed_items"] = ["CONCEPT-999"]
         with self.assertRaisesRegex(ValueError, "CONCEPT reference"):
             views(plans, self.root)
@@ -362,8 +342,8 @@ class PlanTests(unittest.TestCase):
             for step in plan["activities"]
         ], [
             ("verify-build", 35, None, ["W4-01"]),
-            ("probe", 35, "EX-002", ["W4-02"]),
-            ("retest", 30, "EX-002", ["W4-02"]),
+            ("EX-002/probe", 35, "EX-002", ["W4-02"]),
+            ("EX-002/retest", 30, "EX-002", ["W4-02"]),
         ])
         self.assertEqual(load_competencies()["checks"]["staging"], {
             "build-demo": ["Proposed", "Sample"], "route-demo": ["Proposed", "Sample"]})
@@ -372,7 +352,7 @@ class PlanTests(unittest.TestCase):
             for check in plan["checks"]
         }, {
             "build-demo": ("verify-build", ["W4-01"], "guided"),
-            "route-demo": ("retest", ["W4-02"], "guided"),
+            "route-demo": ("EX-002/retest", ["W4-02"], "guided"),
         })
         page = views(plans, self.root)[self.records / "PLAN-004/README.md"]
         self.assertEqual(page.count("(../../../exercises/ex/EX-002.md)"), 3)
@@ -385,7 +365,7 @@ class PlanTests(unittest.TestCase):
         staging = next(line for line in requests if "PLAN-004/" in line)
         self.assertIn("[recovery-demo]", recovery)
         self.assertNotIn("[route-demo]", recovery)
-        for label in ("[probe]", "[retest]", "[route-demo]", "[W4-02]"):
+        for label in ("[EX-002/probe]", "[EX-002/retest]", "[route-demo]", "[W4-02]"):
             self.assertIn(label, staging)
         containers = page.split("## [Containers]", 1)[1].split("\n## ", 1)[0]
         for section in (containers, networking):

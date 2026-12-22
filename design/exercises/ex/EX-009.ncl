@@ -17,7 +17,7 @@
     {
       heading = "Required capabilities",
       text = m%"
-        [CAP-018](../../capabilities/cap/CAP-018.md) is required. Check [local test execution](../../software-variants/full-pilot.md#test-execution).
+        Reset two voters between runs. Run total and per-choice assertions separately on correct and ignored-switch implementations. Report expected and actual values for all four combinations and distinguish failure from skipped execution. Check [local test execution](../../software-variants/full-pilot.md#test-execution).
         See the [pilot assessment](../../software-variants/full-pilot.md) before scheduling.
       "%,
     },

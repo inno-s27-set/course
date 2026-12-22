@@ -2,7 +2,7 @@
 
 One exercise (EX) describes what students practise in one lab.
 Follow the [worked example](#worked-example--compare-two-repairs) to trace a decision from the schedule to the software and evidence.
-During migration, earlier records still link to [shared capabilities](../capabilities/README.md) and [weekly variants](../software-variants/README.md).
+The [weekly briefs](../plans/README.md) collect scheduled requirements. The [full pilot assessment](../software-variants/full-pilot.md) records earlier implementation gaps.
 
 <!-- Exercises -->
 
@@ -25,6 +25,23 @@ During migration, earlier records still link to [shared capabilities](../capabil
 
 See the [Week 7 pilot decisions](week-7.md) for retained IDs, proposals and missing practice.
 
+## Unscheduled proposals
+
+These links identify possible teaching goals. Only scheduled activities contribute coverage.
+Follow each EX for its operations, constraints and acceptance checks.
+
+| EX | Problem or plan context | Disposition and possible competency |
+| --- | --- | --- |
+| [EX-003](ex/EX-003.md) | [Changed tally](../problems/prob/PROB-003.md) | Retain for [request tracing](../competencies/cmp/CMP-002.md) when overlapping requests have distinct IDs and independent commit evidence. |
+| [EX-004](ex/EX-004.md) | [Week 2 deployment](../plans/plan/PLAN-002/README.md) | Retain for [CI interpretation](../competencies/cmp/CMP-016.md) and [runtime verification](../competencies/cmp/CMP-009.md). A merge alone leaves both the executed test and running revision unknown. |
+| [EX-005](ex/EX-005.md) | [Changed tally](../problems/prob/PROB-003.md) | Retain the wrong-choice [branch diagnosis](../competencies/cmp/CMP-008.md) separately from Week 6’s status decision. |
+| [EX-007](ex/EX-007.md) | [Changed tally](../problems/prob/PROB-003.md) | [EX-006/page](ex/EX-006.md) absorbs the [browser trace](../competencies/cmp/CMP-002.md). Do not budget twice. |
+| [EX-008](ex/EX-008.md) | [Week 5 ownership](../plans/plan/PLAN-005/README.md) | Retain for [access verification](../competencies/cmp/CMP-014.md). Two signed-in teachers leave the missing-session case open. |
+| [EX-009](ex/EX-009.md) | [Changed tally](../problems/prob/PROB-003.md) | Retain the four-run [assertion comparison](../competencies/cmp/CMP-006.md) for Week 8 review. It leaves workflow and browser coverage open. |
+| [EX-010](ex/EX-010.md) | [Changed tally](../problems/prob/PROB-003.md) | Retain the [boundary trace](../competencies/cmp/CMP-002.md) for a response mapping defect. The Lab 07 tally replay ends before encoding. |
+| [EX-011](ex/EX-011.md) | [Week 9 latency](../plans/plan/PLAN-009/README.md) | Retain for [quality evaluation](../competencies/cmp/CMP-005.md). Use report interpretation only until the workload is rehearsed. |
+| [EX-012](ex/EX-012.md) | [Changed tally](../problems/prob/PROB-003.md) | Retain the [sequential diagnosis](../competencies/cmp/CMP-003.md) pending separate patch, deployment and reset evidence. |
+
 ## Adding records
 
 Create `ex/EX-NNN.ncl` with the next unused number and list the exercise in the relevant [problems](../problems/README.md).
@@ -32,7 +49,7 @@ Set `title` without the ID and write the introduction in `description`.
 Follow the [scheduling guide](../helpers/README.md#schedule-an-exercise) for outcomes and activities.
 The [Nickel contract](exercise.ncl) defines two forms of exercise.
 
-- A [proposal](ex/EX-001.ncl) keeps Markdown in an ordered `sections` array of records with `heading` and `text`. Declare teaching roles in the exercise’s `teaching` record.
+- A [proposal](ex/EX-003.ncl) keeps Markdown in an ordered `sections` array of records with `heading` and `text`. Declare teaching roles in the exercise’s `teaching` record.
 - A [lab exercise](ex/EX-014.ncl) declares `lab`, `implementation`, `capabilities` and an ordered `activities` array. Assign teaching roles per activity. Each local outcome lists its competency IDs in `targets`.
 
 Map concept, principle and operation IDs to `assume` for prerequisites, `introduce` for exposure, or `guided`, `independent` or `practise` for practice.
@@ -42,7 +59,7 @@ Outcome membership alone says nothing about the teaching role.
 From the repository root with Nickel on PATH, run `python3 -B design/helpers/exercises.py` to validate all sources and print JSON keyed by EX ID.
 The command checks catalogue references and adds the competencies targeted by each activity’s local outcomes.
 It lists references to outcomes defined elsewhere in `external_outcomes` and leaves those competency links for the weekly plan to resolve.
-To check one record’s structure, run `nickel export --apply-contract design/exercises/exercise.ncl design/exercises/ex/EX-001.ncl`.
+To check one record’s structure, run `nickel export --apply-contract design/exercises/exercise.ncl design/exercises/ex/EX-003.ncl`.
 
 Run `python3 -B design/helpers/render_exercises.py` from the repository root to refresh the pages and the list above.
 Use `--check` to detect stale output. Commit the Nickel source and generated Markdown together.

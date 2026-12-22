@@ -4,7 +4,7 @@ title: Detail Week 2 merge and staging verification and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:51Z'
-updated_date: '2026-12-22T17:19:16Z'
+updated_date: '2026-12-22T17:28:29Z'
 labels:
   - curriculum
 dependencies:
@@ -27,7 +27,7 @@ A merged correction may leave the old code running. See the matching section in 
 - [ ] #1 Trace two poll links through the merge, deployment and external response.
 - [ ] #2 Contrast a stale deployment with the corrected revision using both links.
 - [ ] #3 Separate repository evidence from running build identity.
-- [ ] #4 The Week 2 plan, variant and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
+- [ ] #4 The Week 2 plan, scheduled exercises, instructor brief and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
 <!-- AC:END -->
 
 ## Definition of Done
