@@ -15,7 +15,7 @@ def load_competencies():
 
 def model(plans, pilot, data):
     validate(plans)
-    render_pilot(plans, pilot)
+    render_pilot(pilot)
     targets = data["targets"]
     if targets.keys() != {k for k, w in plans.items() if "check" in w}:
         raise ValueError("Each scheduled problem needs one exit target")

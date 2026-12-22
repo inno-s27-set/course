@@ -8,7 +8,7 @@ from unittest.mock import patch
 import yaml
 
 from render_competencies import html, load_competencies, model
-from render_scope import topic_coverage, topic_memberships, variant_assumptions, views
+from render_scope import topic_coverage, topic_memberships, views
 from render_tools import coverage, inventory, render as render_tools
 from simulate_workload import schedule
 from plans import CURRICULUM, PLANS, load_plans, validate
@@ -25,18 +25,6 @@ class PlanTests(unittest.TestCase):
         self.draft_id = f"PLAN-{self.next_week:03}"
 
     def draft(self):
-        design = self.root.parent
-        for path in PLANS.parent.iterdir():
-            if path.is_dir() and path.name not in ("plans", "software-variants"):
-                (design / path.name).symlink_to(path)
-        copytree(PLANS.parent / "software-variants", design / "software-variants")
-        ref = f"SV-{self.next_week:03}"
-        (design / "software-variants/sv" / f"{ref}.md").write_text(
-            "---\nstatus: draft\nassumes: []\nconstraints: []\n"
-            f"implementation:\n  status: unverified\n---\n\n# {ref} · Voting\n")
-        catalogue = patch("render_scope.HELPERS", design / "helpers")
-        catalogue.start()
-        self.addCleanup(catalogue.stop)
         folder = self.records / self.draft_id
         folder.mkdir()
         (folder / "plan.ncl").write_text('{ title = "Voting", problem = "Which vote counts?" }\n')
@@ -67,8 +55,7 @@ class PlanTests(unittest.TestCase):
             self.assertEqual(yaml.safe_load(metadata), {
                 "week": plan["week"], "status": plan["status"],
                 "requires": [plans[key]["id"] for key in plan["requires"]],
-                **({"exercises": list(plan["exercises"])} if "exercises" in plan else
-                   {"software_variant": f"SV-{plan['week']:03}"}),
+                "exercises": list(plan["exercises"]),
             })
             self.assertIn("## Overview\n", body)
             for kind in ("lecture", "lab"):
@@ -138,7 +125,7 @@ class PlanTests(unittest.TestCase):
         plan["activities"][0]["requires"] = ["forecast"]
         pages = views(plans, self.root)
         page = pages[self.records / "PLAN-007/README.md"]
-        guide = page.split("## Instructor guide")[1].split("## Software variant")[0]
+        guide = page.split("## Instructor guide")[1]
         self.assertIn("The 180-minute lab includes 100 minutes for the 2 investigations "
                       "and 80 minutes for the shared routine.", guide)
         self.assertLess(guide.index("· model —"), guide.index("· forecast —"))
@@ -220,23 +207,6 @@ class PlanTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unscheduled exercise"):
                 views(plans, self.root)
 
-    def test_all_variant_records_link_to_known_items(self):
-        for path in (PLANS.parent / "software-variants/sv").glob("*.md"):
-            with self.subTest(record=path.name):
-                variant_assumptions(path.stem)
-
-    def test_variant_frontmatter(self):
-        self.draft()
-        ref = f"SV-{self.next_week:03}"
-        path = self.root.parent / "software-variants/sv" / f"{ref}.md"
-        source = path.read_text()
-        for old, new in (("---", "~~~"), ("assumes: []", "assumes: ["),
-                         ("assumes: []", "assumes: OP-015"), ("draft", "unknown"),
-                         ("unverified", "unknown"), ("constraints: []", "constraints: [CON-999]")):
-            with self.subTest(new=new), self.assertRaises(ValueError):
-                path.write_text(source.replace(old, new))
-                variant_assumptions(ref)
-
     def test_all_weeks_use_local_briefs(self):
         plans = load_plans(self.root)
         pages = views(plans, self.root)
@@ -247,18 +217,19 @@ class PlanTests(unittest.TestCase):
             if not plan["exercises"]:
                 self.assertTrue(plan["software_requirements"])
         pilot = plans["persistence"]
-        for entry in (pilot, pilot["activities"][0]):
-            for field in ("variant", "variants"):
+        for entry in (pilot, pilot["activities"][0], pilot["checks"][0]):
+            for field in ("variant", "variants", "software_variant"):
                 entry[field] = "SV-004"
-                with self.assertRaisesRegex(ValueError, "week number"):
+                with self.assertRaisesRegex(ValueError, "weekly software variant"):
                     views(plans, self.root)
                 del entry[field]
 
-    def test_missing_weekly_variant(self):
+    def test_draft_without_exercises_or_software_requirements(self):
         plans = self.draft()
-        (self.root.parent / f"software-variants/sv/SV-{self.next_week:03}.md").unlink()
-        with self.assertRaisesRegex(ValueError, "Invalid SV reference"):
-            views(plans, self.root)
+        self.assertEqual(plans[self.draft_id]["exercises"], {})
+        page = views(plans, self.root)[self.records / self.draft_id / "README.md"]
+        self.assertIn("[Instructor brief]", page)
+        self.assertNotIn("SV-", page)
 
     def test_container_inspection_precedes_staging(self):
         plans = load_plans(self.root)

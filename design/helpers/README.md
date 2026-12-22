@@ -183,9 +183,10 @@ Use `--check` to detect drift. Keep editorial status, build availability and obs
 | Outline | Teaching problem or performance check, depth limit, level and time budgets |
 | Learning design | Outcomes with actions, criteria, limits, competency targets and reasons. Each check has evidence, limits and a classification. |
 | Activity design | Scheduled work with support, supplied choices, decisions, results and tools for operations and sampled checks |
-| Implementation specification | Weekly scope, scheduled exercises, direct needs, environment, reset, exclusions and observable acceptance scenarios |
+| Implementation specification | Scheduled exercise implementations and direct software needs for lectures, standalone activities and checks |
 | Rehearsal | Instructor acceptance and a timed walkthrough on the matching build and environment with all observations and capability verdicts |
 
+Inspect fixtures, reset steps and observable results in each [lab exercise directory](../../labs/README.md#exercise-layout).
 The first four levels report fields independently. Broken references fail validation.
 An omitted list is unknown. Use an empty list only for a reviewed absence.
 The defense has no lecture, so lecture requirements are inapplicable there.

@@ -220,11 +220,9 @@ Follow their outcomes to find the relevant checks.
 
 State only the capabilities required by that EX in concrete, checkable terms.
 Repeat a requirement in another EX when needed.
-No shared CAP ID is required.
 The [lab exercise directory](../labs/README.md#exercise-layout) specifies the reproducible version, including shared baseline, fixtures, patches, states, checks and reset as applicable.
 Lecture demonstrations own their setup and fixtures.
 Assessment criteria and checker materials own grading requirements and cases.
-During migration, older plans still describe exercise activities inline and use a [weekly software variant](glossary.md#software-variant).
 
 Review what students must understand to complete the task.
 Compare the exercise’s assumptions with earlier teaching and practice.

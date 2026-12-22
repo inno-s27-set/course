@@ -9,7 +9,7 @@ Trace [topic coverage by week](curriculum/topic-coverage.md) from individual ite
 Review [planned tool exposure](curriculum/tools.md) across all weeks.
 See how the [worked example in Containers](topics/containers.md#worked-example) connects [concepts](concepts/README.md) and [principles](principles/README.md).
 Browse the [topics](topics/README.md), [tools](tools/README.md) and [operations](operations/README.md) used in practice.
-See which [capabilities](capabilities/README.md) the Week 3 [exercise](exercises/README.md) requires and how the selected [software variant](software-variants/sv/SV-003.md) covers both application and environment requirements.
+Compare the [storage exercise requirements](exercises/ex/EX-001.md#required-capabilities) with the [Week 3 instructor brief](plans/plan/PLAN-003/brief.md) and the [full pilot assessment](delivery/full-pilot.md).
 See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.
 The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints/README.md) and [assumptions to verify](assumptions/README.md).
 
@@ -57,4 +57,4 @@ The TA workload study cannot establish timings for Lecture Polls.
 | Students perform a new reusable action with an observable result | Follow the [operation rules](operations/README.md#adding-a-record). Keep session instructions with the [activity](exercises/README.md#scheduling-and-review). |
 | A student task has a distinct goal and observable result | [Write an exercise for its lab](exercises/README.md#adding-records) and schedule it in the weekly plan. |
 | Students make a distinct decision independently | Apply the [competency inclusion rules](competencies/README.md#when-to-add-a-competency) before creating a CMP record. |
-| A change to a software variant affects an exercise | [Review the required capabilities](software-variants/README.md#review-a-variant-change) and trace any gaps to the affected outcomes. |
+| A lab implementation changes | [Review each affected exercise](exercises/README.md#scheduling-and-review) and trace any gaps to the affected outcomes. |

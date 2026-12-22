@@ -17,8 +17,8 @@
     {
       heading = "Required capabilities",
       text = m%"
-        Compare planned starts with unique attempts. Capture dispatch, completion or timeout, status and body validation. Include a late reply, wrong result and timeout. Flag missing starts or incomplete reports before computing the success fraction. Rehearse the [runner and VM](../../software-variants/full-pilot.md#timed-results).
-        See the [pilot assessment](../../software-variants/full-pilot.md) before scheduling.
+        Compare planned starts with unique attempts. Capture dispatch, completion or timeout, status and body validation. Include a late reply, wrong result and timeout. Flag missing starts or incomplete reports before computing the success fraction. Rehearse the [runner and VM](../../delivery/full-pilot.md#timed-results).
+        See the [pilot assessment](../../delivery/full-pilot.md) before scheduling.
       "%,
     },
     {

@@ -15,6 +15,7 @@ Only observing students can tell us whether they recognize it or how long they n
 - **Check the example.**
   Run the [changed vote](https://github.com/inno-s27-set/lecture-polls/blob/c9abcabf742fa22be09de17c868f60945cea159d/docs/quality-requirements/QR-001.md) on a working build.
   Verify that both choice counts, the request and the stored choice agree.
+  Review the [full pilot assessment](delivery/full-pilot.md) for missing observations and unverified environment checks.
   Fix missing or misleading evidence before interpreting a student’s difficulty tracing it.
 - **Test the environment.**
   On the intended VM, measure [startup and reset](delivery/lab-lifecycle.md), repeat a failed deployment and run the checker.

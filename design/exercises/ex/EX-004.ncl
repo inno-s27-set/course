@@ -18,8 +18,8 @@
       heading = "Required capabilities",
       text = m%"
         Compare two successful runs on a student fork. Expose each commit and executed steps so a named test can run in one and be skipped in the other. Advance only the checkout and confirm the service still reports the old build until redeployment, then the new one.
-        The [pilot application](../../software-variants/full-pilot.md) lacks a running build and vote test.
-        Verify the [VM identity probe and fork log access](../../software-variants/full-pilot.md#release-comparison) before scheduling.
+        The [pilot application](../../delivery/full-pilot.md) lacks a running build and vote test.
+        Verify the [VM identity probe and fork log access](../../delivery/full-pilot.md#release-comparison) before scheduling.
       "%,
     },
     {

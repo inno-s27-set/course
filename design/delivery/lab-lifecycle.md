@@ -6,7 +6,8 @@ Use `lab-NN` for the lab ID and `inno-s27-set/lab-NN` for the private repository
 When publishing a lab, use a separate repository named `inno-s27-set/inno-s27-set-lab-NN` so student forks retain the course and semester.
 Each student forks that lab's repository and works in their own fork.
 Each lab ships a runnable version of the code needed for that investigation.
-For [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project), record the plan’s [weekly variant](../software-variants/README.md) ID alongside the release revisions.
+Record each [exercise ID](../exercises/README.md) and directory alongside the release revisions.
+Identify the baseline and any patches needed to reproduce each exercise in that directory.
 Include only the layers the investigation needs.
 Start from a tested baseline and allow fixes between lab releases.
 Record any deliberate fault and its expected symptom separately from baseline behavior.
@@ -25,7 +26,7 @@ Follow [CDR-009](../course-decisions/cdr/CDR-009.md).
    Follow the [exercise layout](../../labs/README.md#exercise-layout) for exercise instructions and optional patches.
 2. Prepare the files in the lab’s own private repository and verify working behavior before introducing faults.
 3. Review changes to shared files and [apply selected diffs](../../labs/README.md#shared-corrections) to affected labs.
-   Recheck each variant against its own requirements and expected symptoms.
+   Recheck each affected exercise against its own requirements and expected symptoms.
 4. Verify that the private source and published destination follow the [repository naming convention](#repository-isolation) for the same week.
    When publishing, export only student materials into a standalone repository with one initial commit.
    For exercises that require Git history, construct the commits students need to inspect.

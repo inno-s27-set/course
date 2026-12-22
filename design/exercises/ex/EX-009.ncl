@@ -17,8 +17,8 @@
     {
       heading = "Required capabilities",
       text = m%"
-        Reset two voters between runs. Run total and per-choice assertions separately on correct and ignored-switch implementations. Report expected and actual values for all four combinations and distinguish failure from skipped execution. Check [local test execution](../../software-variants/full-pilot.md#test-execution).
-        See the [pilot assessment](../../software-variants/full-pilot.md) before scheduling.
+        Reset two voters between runs. Run total and per-choice assertions separately on correct and ignored-switch implementations. Report expected and actual values for all four combinations and distinguish failure from skipped execution. Check [local test execution](../../delivery/full-pilot.md#test-execution).
+        See the [pilot assessment](../../delivery/full-pilot.md) before scheduling.
       "%,
     },
     {

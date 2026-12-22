@@ -19,7 +19,7 @@ class ReviewTests(unittest.TestCase):
         return db
 
     def test_pilot_mappings(self):
-        guide = render_pilot(self.plans, self.pilot)
+        guide = render_pilot(self.pilot)
         guide = guide.split("## Operations and tools", 1)[1]
         for step in self.pilot["activities"]:
             row = next(line for line in guide.splitlines() if line.startswith(f"| {step['id']} |"))
@@ -53,7 +53,7 @@ class ReviewTests(unittest.TestCase):
                     item.pop("teaching", None)
                 item[field] = value
                 with self.assertRaisesRegex(ValueError, error):
-                    render_pilot(self.plans, pilot)
+                    render_pilot(pilot)
 
     def test_schedule_and_links(self):
         db = self.build()

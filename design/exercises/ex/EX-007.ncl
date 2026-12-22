@@ -18,7 +18,7 @@
       heading = "Required capabilities",
       text = m%"
         Supply separate seeded voter and owner sessions and the response contract. Capture the change acknowledgement, close as owner and reload as voter. Match the fresh tally payload and settled page to the same poll.
-        Check the [pilot assessment](../../software-variants/full-pilot.md) and rehearse on the [student setup](../../software-variants/full-pilot.md#browser-investigation) before scheduling.
+        Check the [pilot assessment](../../delivery/full-pilot.md) and rehearse on the [student setup](../../delivery/full-pilot.md#browser-investigation) before scheduling.
       "%,
     },
     {

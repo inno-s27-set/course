@@ -25,7 +25,7 @@ If a test skips or setup fails, record that separately. Neither result shows tha
 
 What if the implementation changes Ben’s vote instead of Ana’s? Both tests pass.
 Ask what a [lookup by poll and voter](database.md#worked-example) would need to show. Ana should have B and Ben should have A.
-Trying this extension requires [identifiable vote retrieval](../capabilities/cap/CAP-001.md), which the [pilot](../software-variants/full-pilot.md) still lacks.
+Trying this extension requires [identifiable vote retrieval](../exercises/ex/EX-006.md#required-capabilities), which the [pilot](../delivery/full-pilot.md) still lacks.
 
 [Week 7](../plans/plan/PLAN-007/README.md#teaching-links) uses a local comparison of two tally functions.
 W7-05 asks which pair exposes an incorrect even split and why checking only the total misses it.

@@ -58,7 +58,7 @@ class BriefTests(unittest.TestCase):
         page = render(plan)
         for detail in ("loopback", "missing-ID", "assigned IP", "distinct events", "upstream", "tunnel"):
             self.assertIn(detail, page)
-        gaps = specification_gaps(plan, None, exercise_requirements(plan))
+        gaps = specification_gaps(plan)
         self.assertIn("EX-002 lacks a lab implementation.", gaps)
         self.assertIn("Specify the lecture activities and their software needs.", gaps)
 
@@ -76,7 +76,7 @@ class BriefTests(unittest.TestCase):
             root = Path(directory) / "design"
             copytree(HELPERS.parent / "plans", root / "plans")
             for path in HELPERS.parent.iterdir():
-                if path.name not in ("software-variants", "capabilities", "plans") and path.is_dir():
+                if path.name != "plans" and path.is_dir():
                     (root / path.name).symlink_to(path)
             generate(root)
             pages = {p: p.read_bytes() for p in (root / "plans/plan").glob("*/brief.md")}

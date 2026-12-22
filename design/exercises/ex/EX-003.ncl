@@ -24,7 +24,7 @@
       heading = "Required capabilities",
       text = m%"
         Send two requests to the same path within one second. Match each distinct response ID to exactly one handler entry in the isolated stream. Independently read the latest choice by poll and voter before and after the switch. Distinguish absence from failed access.
-        See the [pilot assessment](../../software-variants/full-pilot.md) before scheduling.
+        See the [pilot assessment](../../delivery/full-pilot.md) before scheduling.
       "%,
     },
     {

@@ -18,8 +18,8 @@
     {
       heading = "Required capabilities",
       text = m%"
-        Trace one isolated owner request for a closed poll through returned rows, computed counts, encoded body and settled page. Inspect caller, arguments, branch and result. Restore the seed and repeat at the same stops with only a response mapping defect. The body changes while computed counts stay fixed. Rehearse [the complete trace](../../software-variants/full-pilot.md#results-trace).
-        See the [pilot assessment](../../software-variants/full-pilot.md) before scheduling.
+        Trace one isolated owner request for a closed poll through returned rows, computed counts, encoded body and settled page. Inspect caller, arguments, branch and result. Restore the seed and repeat at the same stops with only a response mapping defect. The body changes while computed counts stay fixed. Rehearse [the complete trace](../../delivery/full-pilot.md#results-trace).
+        See the [pilot assessment](../../delivery/full-pilot.md) before scheduling.
       "%,
     },
     {

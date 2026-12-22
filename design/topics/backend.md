@@ -22,7 +22,7 @@ Suppose the rule returns A. If all inputs match and the branch keeps the old cho
 If the handler sees B but passes A, inspect the caller’s argument instead.
 What if the handler already sees A? Compare the captured request with the decoded value before changing the rule.
 A return value alone leaves the committed write unresolved.
-To verify the stored result separately, [look up both votes](../capabilities/cap/CAP-001.md) for poll 17 after the request completes. Expect B for Ana and A for Ben.
+To verify the stored result separately, [look up both votes](../exercises/ex/EX-006.md#required-capabilities) for poll 17 after the request completes. Expect B for Ana and A for Ben.
 
 [Week 6](../plans/plan/PLAN-006/README.md) checks a second vote request at a breakpoint.
 [Week 7](../plans/plan/PLAN-007/README.md#teaching-links) guides the source search and debugger comparison.

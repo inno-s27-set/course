@@ -2,7 +2,7 @@
 
 One exercise (EX) describes what students practise in one lab.
 Follow the [worked example](#worked-example--compare-two-repairs) to trace a decision from the schedule to the software and evidence.
-The [weekly briefs](../plans/README.md) collect scheduled requirements. The [full pilot assessment](../software-variants/full-pilot.md) records earlier implementation gaps.
+The [weekly briefs](../plans/README.md) collect scheduled requirements. The [full pilot assessment](../delivery/full-pilot.md) records earlier implementation gaps.
 
 <!-- Exercises -->
 

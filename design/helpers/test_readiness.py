@@ -29,7 +29,7 @@ class ReadinessTests(unittest.TestCase):
         }
 
     def evaluate(self, record):
-        return evidence(self.plan, None, self.requirements, "current", record)
+        return evidence(self.plan, self.requirements, "current", record)
 
     def test_summary_and_pilot_comparison(self):
         page = render()
@@ -44,7 +44,7 @@ class ReadinessTests(unittest.TestCase):
     def test_unknown_tools_and_incomplete_coverage(self):
         del self.plan["operation_tools"]["OP-012"]
         del self.plan["activities"][0]["software_need"]
-        _, _, activities, software = design_gaps(self.plan, None, self.requirements, self.profiles)
+        _, _, activities, software = design_gaps(self.plan, self.profiles)
         self.assertIn("recover lacks tool for OP-012", activities)
         self.assertIn("Specify software needs for lab recover.", software)
 
@@ -83,7 +83,7 @@ class ReadinessTests(unittest.TestCase):
 
     def test_unresolved_learning_links(self):
         self.plan["outcomes"][0]["targets"] = ["CMP-999"]
-        gaps = design_gaps(self.plan, None, self.requirements, {})[1]
+        gaps = design_gaps(self.plan, {})[1]
         self.assertTrue(any("CMP-999" in gap for gap in gaps))
         self.assertTrue(any("../curriculum/competencies.toml" in gap for gap in gaps))
 
@@ -94,14 +94,14 @@ class ReadinessTests(unittest.TestCase):
             for path in paths:
                 (root / path).parent.mkdir(parents=True, exist_ok=True)
                 (root / path).write_bytes((HELPERS.parent / path).read_bytes())
-            previous = input_revision(self.plan, None, self.requirements, self.profiles, {}, root)
+            previous = input_revision(self.plan, self.profiles, {}, root)
             self.profiles["mount-demo"] = ["Agreed", "Sample"]
-            changed = input_revision(self.plan, None, self.requirements, self.profiles, {}, root)
+            changed = input_revision(self.plan, self.profiles, {}, root)
             self.assertNotEqual(previous, changed)
             previous = changed
             for path in paths:
                 (root / path).write_text("changed")
-                current = input_revision(self.plan, None, self.requirements, self.profiles, {}, root)
+                current = input_revision(self.plan, self.profiles, {}, root)
                 self.assertNotEqual(previous, current)
                 previous = current
 

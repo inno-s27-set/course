@@ -11,7 +11,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 - Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md). Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Keep student tool records in `tools/tool/TOOL-NNN.md` and update the [tool index](tools/README.md).
-- Follow the guides for [problems](problems/README.md), [exercises](exercises/README.md), [capabilities](capabilities/README.md) and [software variants](software-variants/README.md).
+- Follow the guides for [problems](problems/README.md) and [exercises](exercises/README.md).
 - Keep shared renderers, templates and tests in `helpers/`. See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
 
 ## Mark examples
@@ -36,9 +36,9 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
 | `render_exercises.py` | `exercises/ex/EX-NNN.ncl` | `exercises/ex/EX-NNN.md` and the list in `exercises/README.md` |
-| `render_scope.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems, exercises and software variants with their assumptions | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
+| `render_scope.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and exercises | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
 | `render_readiness.py` | Plans, optional weekly `review.toml`, check classifications and software brief inputs | `plans/review.md` |
-| `render_briefs.py` | Weekly plans, scheduled exercises and their requirements, or legacy software variants | `plans/plan/PLAN-NNN/brief.md` or legacy `software-variants/briefs/SV-NNN.md` |
+| `render_briefs.py` | Weekly plans, scheduled exercises and their requirements | `plans/plan/PLAN-NNN/brief.md` |
 | `render_tools.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/competencies.toml`, OP tool links and TOOL records | `curriculum/tools.md` |
 | `render_competencies.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/competencies.toml`, `competencies/cmp/CMP-NNN.md`, `helpers/review.template.html` | `curriculum/competencies.html` |
 

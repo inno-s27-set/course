@@ -17,8 +17,8 @@
     {
       heading = "Required capabilities",
       text = m%"
-        Verify two teachers’ identities and poll ownership. After the non-owner’s denied close, accept a separate voter’s change. After the owner closes, reject another change. Read back poll state and the voter’s latest choice after each step, distinguishing absence from failed access. Verify [session isolation](../../software-variants/full-pilot.md#account-separation).
-        See the [pilot assessment](../../software-variants/full-pilot.md) before scheduling.
+        Verify two teachers’ identities and poll ownership. After the non-owner’s denied close, accept a separate voter’s change. After the owner closes, reject another change. Read back poll state and the voter’s latest choice after each step, distinguishing absence from failed access. Verify [session isolation](../../delivery/full-pilot.md#account-separation).
+        See the [pilot assessment](../../delivery/full-pilot.md) before scheduling.
       "%,
     },
     {

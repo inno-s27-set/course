@@ -47,7 +47,7 @@ See the [concept records](concepts/README.md).
 
 ## Constraint
 
-A [course requirement or limit](constraints/README.md) that affects how authors design an exercise or scope a [software variant](#software-variant).
+A [course requirement or limit](constraints/README.md) that affects how authors design an exercise or implement its [required capabilities](#capability).
 
 > **Example.**
 > The memory available on the staging server limits which services can run together.
@@ -129,13 +129,6 @@ Prerequisites and competency targets refer to the plan by its key.
 A [risk](risks/README.md) (`RISK-NNN`) is an uncertain event that could disrupt delivery, breach a constraint or prevent a goal from being met.
 An [assumption](assumptions/README.md) is a premise to verify.
 A [course decision](course-decisions/README.md) records a choice that may reduce exposure.
-
-## Software variant
-
-An earlier way to scope the application and lab environment for one [weekly plan](#problem-plan).
-Its scope specifies the behavior students encounter, the knowledge it assumes and the details it hides.
-A build identifies a particular realization of that scope.
-Check [capabilities](#capability) against the build used for the activity.
 
 ## SWP
 
