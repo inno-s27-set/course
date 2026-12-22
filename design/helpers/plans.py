@@ -298,7 +298,9 @@ def validate_software(plan, record, root=HELPERS.parent):
     steps = scheduled(plan)
     checks = plan.get("checks", [])
     transitions = record.get("transitions")
-    if transitions is None and not any("software" in step or "no_software" in step for step in steps + checks):
+    local_data = {"fixtures", "states", "faults", "observations", "capability_observations"}
+    if (transitions is None and not local_data.intersection(record)
+            and not any("software" in step or "no_software" in step for step in steps + checks)):
         return  # An outline may still lack a software specification.
     if not isinstance(transitions, dict) or not transitions:
         raise ValueError(f"Missing software transitions for {plan['id']}")
@@ -329,7 +331,10 @@ def validate_software(plan, record, root=HELPERS.parent):
         if "from" in change:
             references([change["from"]], "states", ref)
         references(change.get("observe"), "observations", ref)
-    for cap, refs in record.get("capability_observations", {}).items():
+    mappings = record.get("capability_observations", {})
+    if not isinstance(mappings, dict):
+        raise ValueError(f"Invalid capability observations for {plan['id']}")
+    for cap, refs in mappings.items():
         catalogue_title(cap, "capabilities/cap", root)
         references(refs, "observations", cap)
 

@@ -1,0 +1,110 @@
+"""Check weekly implementation handoffs and the boundary between scope and evidence."""
+from pathlib import Path
+from shutil import copytree
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from plans import HELPERS, load_plans, load_variant
+from render_briefs import exercise_requirements, generate, render, specification_gaps
+
+
+class BriefTests(unittest.TestCase):
+    def setUp(self):
+        self.plans = load_plans()
+        self.plan = self.plans["count"]
+
+    def test_scheduled_lab_only(self):
+        self.plan["lecture"]["activities"][0]["exercise"] = "EX-002"
+        self.plan["checks"][0]["exercise"] = "EX-004"
+        self.plan["candidates"] = ["EX-001"]
+        requirements = exercise_requirements(self.plan)
+        self.assertEqual(set(requirements), {"EX-006", "EX-007", "EX-012"})
+        self.assertEqual(requirements["EX-006"], (["inspect", "join"], ["CAP-001", "CAP-015"]))
+        page = render(self.plan)
+        for excluded in ("CAP-002", "CAP-006", "CAP-013", "EX-004", "EX-001"):
+            self.assertNotIn(excluded, page)
+        self.assertEqual(page.count("[CAP-015 ·"), 1)
+        self.assertIn("EX-006, EX-012", page)
+        for ident in ("keys", "predict", "api-filter", "report"):
+            self.assertIn(f"[{ident}]", page)
+
+    def test_scenarios_and_evidence_boundary(self):
+        variant = load_variant("SV-007")
+        self.assertFalse(specification_gaps(self.plan, variant, exercise_requirements(self.plan)))
+        variant["implementation"] = {"status": "available", "revision": "https://example.org/revision"}
+        with patch("render_briefs.load_variant", return_value=variant):
+            page = render(self.plan)
+            self.assertIn("Capability support remains unverified", page)
+            self.assertIn("[Tested revision](https://example.org/revision)", page)
+            for ident in variant["states"]:
+                self.assertIn(f"**{ident}**", page)
+            for ident in variant["transitions"]:
+                self.assertIn(f"### {ident} ·", page)
+            for result in variant["observations"].values():
+                self.assertIn(result, page)
+            variant["transitions"]["unused"] = variant["transitions"]["switch"]
+            with self.assertRaisesRegex(ValueError, "Unscheduled transition"):
+                render(self.plan)
+
+    def test_orphan_observations(self):
+        variant = load_variant("SV-007")
+        variant["observations"]["ghost"] = "Never observed"
+        variant["capability_observations"]["CAP-001"] = ["ghost"]
+        with patch("render_briefs.load_variant", return_value=variant):
+            with self.assertRaisesRegex(ValueError, "Unused observations"):
+                render(self.plan)
+        partial = load_variant("SV-001")
+        partial["capability_observations"] = {"CAP-001": ["missing"]}
+        with patch("render_briefs.load_variant", return_value=partial):
+            with self.assertRaisesRegex(ValueError, "Missing software transitions"):
+                render(self.plans["setup"])
+
+    def test_partial_week(self):
+        plan = self.plans["setup"].copy()
+        plan.pop("activities", None)
+        plan.pop("checks", None)
+        page = render(plan)
+        self.assertIn("Schedule lab activities", page)
+        self.assertIn("No exercise capabilities assigned", page)
+        self.assertNotIn("CAP-015", page)
+
+    def test_dangling_links(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            copytree(HELPERS.parent / "exercises", root / "exercises")
+            (root / "capabilities").symlink_to(HELPERS.parent / "capabilities")
+            path = root / "exercises/ex/EX-006.md"
+            source = path.read_text()
+            for broken in (source.replace("CAP-001", "CAP-999"),
+                           source.replace("CAP-001.md", "CAP-002.md")):
+                path.write_text(broken)
+                with self.assertRaisesRegex(ValueError, "Invalid CAP"):
+                    exercise_requirements(self.plan, root)
+        self.plan["activities"][0]["exercise"] = "EX-999"
+        with self.assertRaisesRegex(ValueError, "Invalid EX"):
+            exercise_requirements(self.plan)
+
+    def test_determinism_and_drift(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for path in HELPERS.parent.iterdir():
+                if path.name != "software-variants" and path.is_dir():
+                    (root / path.name).symlink_to(path)
+            copytree(HELPERS.parent / "software-variants/sv", root / "software-variants/sv")
+            folder = root / "software-variants/briefs"
+            generate(root)
+            pages = {p: p.read_bytes() for p in folder.glob("*.md")}
+            self.assertEqual(len(pages), len(self.plans))
+            generate(root)
+            self.assertEqual(pages, {p: p.read_bytes() for p in pages})
+            generate(root, check=True)
+            page = folder / "SV-007.md"
+            page.write_text("stale")
+            with self.assertRaisesRegex(SystemExit, "SV-007.md"):
+                generate(root, check=True)
+            self.assertEqual(page.read_text(), "stale")
+
+
+if __name__ == "__main__":
+    unittest.main()

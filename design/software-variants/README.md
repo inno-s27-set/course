@@ -3,17 +3,17 @@
 [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project) is the course application.
 Each weekly variant specifies the application behavior and environment students need for that week’s demonstrations, lab tasks and assessment.
 
-- [SV-001 · Python vote counter](sv/SV-001.md)
-- [SV-002 · Results links and deployment](sv/SV-002.md)
-- [SV-003 · Vote storage](sv/SV-003.md)
-- [SV-004 · Staging reachability](sv/SV-004.md)
-- [SV-005 · Poll ownership](sv/SV-005.md)
-- [SV-006 · Vote change handler](sv/SV-006.md)
-- [SV-007 · Current choices and totals](sv/SV-007.md)
-- [SV-008 · Regression checks for changed votes](sv/SV-008.md)
-- [SV-009 · Results latency](sv/SV-009.md)
-- [SV-010 · Individual fault investigation](sv/SV-010.md)
-- [SV-011 · Frozen submission replay](sv/SV-011.md)
+- [SV-001 · Python vote counter](sv/SV-001.md) · [Instructor brief](briefs/SV-001.md)
+- [SV-002 · Results links and deployment](sv/SV-002.md) · [Instructor brief](briefs/SV-002.md)
+- [SV-003 · Vote storage](sv/SV-003.md) · [Instructor brief](briefs/SV-003.md)
+- [SV-004 · Staging reachability](sv/SV-004.md) · [Instructor brief](briefs/SV-004.md)
+- [SV-005 · Poll ownership](sv/SV-005.md) · [Instructor brief](briefs/SV-005.md)
+- [SV-006 · Vote change handler](sv/SV-006.md) · [Instructor brief](briefs/SV-006.md)
+- [SV-007 · Current choices and totals](sv/SV-007.md) · [Instructor brief](briefs/SV-007.md)
+- [SV-008 · Regression checks for changed votes](sv/SV-008.md) · [Instructor brief](briefs/SV-008.md)
+- [SV-009 · Results latency](sv/SV-009.md) · [Instructor brief](briefs/SV-009.md)
+- [SV-010 · Individual fault investigation](sv/SV-010.md) · [Instructor brief](briefs/SV-010.md)
+- [SV-011 · Frozen submission replay](sv/SV-011.md) · [Instructor brief](briefs/SV-011.md)
 
 The [full pilot assessment](full-pilot.md) is a reference across exercises.
 Before weekly numbering, SV-001 meant vote storage (now SV-003), SV-002 meant staging reachability (now SV-004) and SV-003 meant the full pilot.
@@ -70,6 +70,21 @@ Each lecture activity, lab activity and check in a detailed plan names the requi
 transitions in `software` or explains why none are needed in `no_software`.
 Consecutive activities can share a transition without rerunning it.
 Checks can reference saved evidence from several scenarios without changing the running state.
+
+## Instructor briefs
+
+The [generator](../helpers/render_briefs.py) uses the opening scope text before the first
+second-level heading. Record `application`, `environment`, `hidden`, `reset` and `open_questions`
+as text in the variant frontmatter. Link the product specification and tested build when available
+using HTTPS URLs in `implementation.specification` and `implementation.revision`.
+Keep private patches, solutions and build manifests in the private repository.
+
+Only lab activities with an `exercise` contribute exercise capabilities.
+Use explicit links under “Required capabilities” in each exercise.
+The brief lists shared capabilities once, links all contributing activities and shows
+the acceptance scenarios for demonstrations, standalone tasks and checks separately.
+Review unresolved gaps and measured support before delivery.
+Follow the [regeneration and drift checks](../AGENTS.md#validate-from-the-repository-root).
 
 ## Requirements and releases
 
