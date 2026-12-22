@@ -1,5 +1,27 @@
 # Generate and check design reviews
 
+## Edit a competency
+
+Edit one [Nickel source](../competencies/cmp/CMP-001.ncl) per competency in `competencies/cmp/CMP-NNN.ncl`.
+The filename supplies the stable ID.
+The [contract](../competencies/competency.ncl) checks the record when the renderer exports it.
+Keep adoption status separate from exam coverage.
+For required evidence, give the proposed minimum’s area in `exam.area`.
+For partial or optional evidence, omit that field and explain the limits in `exam.minimum`.
+Write Markdown links relative to the generated page beside the source.
+
+From the course root in `nix develop`, run the following commands.
+
+```sh
+python3 -B design/helpers/render_competency_records.py
+python3 -B design/helpers/render_competency_records.py --check
+python3 -B design/helpers/test_competency_records.py
+```
+
+The renderer updates each Markdown page and only the marked table in the [index](../competencies/README.md).
+Commit those outputs with the specs and regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
+Weekly mappings and evidence gaps remain in [competencies.toml](../curriculum/competencies.toml).
+
 ## Shared Nickel registry
 
 Instructors need the course checkout and the relevant private lab checked out at its pinned path under `labs/`.
@@ -9,7 +31,8 @@ Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
 
 [The registry](../registry.ncl) exposes `concepts`, `principles`, `operations`, `tools` and `competencies`.
-Assign each Markdown record a unique lower snake_case `key` within its catalog in the YAML front matter.
+Assign each record a unique lower snake_case `key` within its catalog.
+Set it in the Nickel source for competencies and in YAML front matter for the other catalogs.
 Use the canonical ID in the filename and heading and link the file from the catalog README.
 Keep the key and ID when editing a display title.
 

@@ -65,6 +65,8 @@ The [Software Project examples](../curriculum/swp-evidence.md) come from 2026 an
 **Not required** means a student can complete the exam without demonstrating the listed action.
 Status describes adoption of the learning target.
 
+<!-- Competencies -->
+
 | CMP                       | Title                                           | Status   | Exam pilot                                                          |
 | ------------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------- |
 | [CMP-001](cmp/CMP-001.md) | Reproduce a discrepancy                         | current  | Required · Failure and working comparison                           |
@@ -87,6 +89,8 @@ Status describes adoption of the learning target.
 | [CMP-018](cmp/CMP-018.md) | Prevent credential disclosure                   | proposed | Not required · Recognizing exposure before sharing                  |
 | [CMP-019](cmp/CMP-019.md) | Reconcile a metric with its source records      | proposed | Not required · Checking what a dashboard counts                     |
 | [CMP-020](cmp/CMP-020.md) | Determine which requirement applies             | proposed | Not required · Resolving the rule for a given case                  |
+
+<!-- End competencies -->
 
 ## How the targets fit together
 
@@ -235,7 +239,8 @@ Students choose their tools for independent investigations.
 
 ## Referencing competencies
 
-Link directly to the record.
+Link directly to the generated Markdown record.
+[Edit its Nickel source](../helpers/README.md#edit-a-competency) to change the record or its row in the table.
 Assign the next unused number above the highest issued ID.
 Keep IDs when renaming or moving competencies and never reuse retired IDs.
 

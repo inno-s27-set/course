@@ -5,7 +5,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 
 ## Where to add material
 
-- Keep target competencies in `competencies/cmp/CMP-NNN.md` and update the [index](competencies/README.md) when adding a record or changing its title or status.
+- Edit target competencies in `competencies/cmp/CMP-NNN.ncl`. Regenerate the Markdown records and [index table](competencies/README.md) before the registry and reviews.
 - Put editable teaching plans in `plans/plan/PLAN-NNN/plan.ncl`. Use the three-digit week number for `NNN`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and studies in `studies/<study-name>/`. Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
 - Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md). Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
@@ -35,6 +35,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
+| [`render_competency_records.py`](helpers/README.md#edit-a-competency) | `competencies/cmp/CMP-NNN.ncl` | `competencies/cmp/CMP-NNN.md` and the table in `competencies/README.md` |
 | [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Concept, principle, operation, tool and competency records and indexes | `registry.ncl` |
 | `render_exercises.py` | `exercises/ex/EX-NNN.ncl` | `exercises/ex/EX-NNN.md` and the list in `exercises/README.md` |
 | `render_scope.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and exercises | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
@@ -57,6 +58,7 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 Use Python 3.11 or later with PyYAML and Nickel (included in `nix develop`). Run all renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
 
 ```sh
+python3 -B design/helpers/render_competency_records.py
 python3 -B design/helpers/render_registry.py
 python3 -B design/helpers/render_exercises.py
 python3 -B design/helpers/render_scope.py
@@ -64,6 +66,7 @@ python3 -B design/helpers/render_competencies.py
 python3 -B design/helpers/render_tools.py
 python3 -B design/helpers/render_briefs.py
 python3 -B design/helpers/render_readiness.py
+python3 -B design/helpers/render_competency_records.py --check
 python3 -B design/helpers/render_registry.py --check
 python3 -B design/helpers/render_exercises.py --check
 python3 -B design/helpers/render_scope.py --check
@@ -71,6 +74,7 @@ python3 -B design/helpers/render_competencies.py --check
 python3 -B design/helpers/render_tools.py --check
 python3 -B design/helpers/render_briefs.py --check
 python3 -B design/helpers/render_readiness.py --check
+python3 -B design/helpers/test_competency_records.py
 python3 -B design/helpers/test_registry.py
 python3 -B design/helpers/test_readiness.py
 python3 -B design/helpers/test_briefs.py
