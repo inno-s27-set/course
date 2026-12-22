@@ -92,6 +92,44 @@ python3 -B design/helpers/labs.py design/helpers/fixtures/lab-07
 python3 -B design/helpers/test_labs.py
 ```
 
+## Generate and stage student instructions
+
+Edit `student.title` and the ordered `student.sections` in each scheduled `exercise.ncl`.
+Write the prompts, commands and requests for evidence as Markdown in each section’s `text`.
+Resolve links from the exercise directory.
+Keep answers, grading criteria and teaching notes outside `student`.
+Review the rendered text for accidental disclosures before publishing.
+
+From the course root with Nickel available, set `lab` to the fixture or a migrated private checkout.
+Generate and commit the READMEs alongside the specs in that repository.
+Run the second command before publication to detect missing or changed output without rewriting it.
+
+```sh
+lab=design/helpers/fixtures/lab-07
+python3 -B design/helpers/render_lab_readmes.py "$lab"
+python3 -B design/helpers/render_lab_readmes.py "$lab" --check
+```
+
+To prepare a [student release](../design/delivery/lab-lifecycle.md#prepare-and-publish-a-lab), choose a new directory outside the private checkout.
+The renderer checks the READMEs and copies them with their original paths.
+Repeat `--include` for each reviewed file students need, including the root README, application, scripts, patches and fixtures.
+Directories, symlinks and Nickel sources are rejected.
+Review every included file for staff material.
+
+### Worked example — Trace a changed choice
+
+Stage the fixture and run the first exercise from the student directory.
+
+```sh
+release="$(mktemp -d)/lab-07"
+python3 -B design/helpers/render_lab_readmes.py "$lab" --release "$release" \
+  --include lab/exercises/exercise-01/events.csv
+(cd "$release/lab/exercises/exercise-01" && cat README.md && cat events.csv)
+```
+
+Students need only the published files and the tools listed in their lab instructions.
+The fixture illustrates publication and assumes a separate seeded PostgreSQL database for the second exercise.
+
 ## Instructor checkout
 
 From the course root, check out the lab you need after cloning or changing course revisions.

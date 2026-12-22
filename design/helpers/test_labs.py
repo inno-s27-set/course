@@ -1,12 +1,17 @@
 """Exercise the public fixture at the same paths as pinned private labs."""
+import csv
 from os.path import relpath
 from pathlib import Path
-from shutil import copytree
+import re
+from shutil import copytree, which
+import sqlite3
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
 from labs import load_lab, resolve
 from plans import HELPERS
+from render_lab_readmes import generate
 
 
 class LabTests(unittest.TestCase):
@@ -64,6 +69,77 @@ class LabTests(unittest.TestCase):
         self.assertEqual(lab["investigations"][1]["schedule"][0]["minutes"], 55)
         self.assertEqual(set(exercise["student"]), {"title", "sections"})
         self.assertTrue(exercise["instructor"]["evidence"])
+
+    def test_readme_drift(self):
+        generate(self.lab, check=True)
+        page = self.exercise.with_name("README.md")
+        expected = page.read_bytes()
+        page.unlink()
+        with self.assertRaisesRegex(ValueError, "Stale .*exercise-03"):
+            generate(self.lab, check=True)
+        generate(self.lab)
+        self.assertEqual(page.read_bytes(), expected)
+        self.replace(self.exercise, "Predict the current", "Sketch the current")
+        release = self.course / "release"
+        with self.assertRaisesRegex(ValueError, "Stale .*exercise-03"):
+            generate(self.lab, release=release)
+        self.assertFalse(release.exists())
+        self.assertEqual(page.read_bytes(), expected)
+        generate(self.lab)
+        self.assertIn("Sketch the current", page.read_text())
+        generate(self.lab, check=True)
+
+    def test_student_release(self):
+        exercises = Path("lab/exercises")
+        trace = exercises / "exercise-01"
+        query = exercises / "exercise-03"
+        for name in ("answers.md", "rubric.md", "notes.txt"):
+            (self.lab / query / name).write_text("Staff only")
+        release = self.course / "release"
+        generate(self.lab, release=release, include=[trace / "events.csv"])
+        self.assertEqual({p.relative_to(release) for p in release.rglob("*") if p.is_file()},
+                         {trace / "README.md", trace / "events.csv", query / "README.md"})
+
+        # Remove access to the course imports and expose only the documented command.
+        (self.course / "design").unlink()
+        commands = self.course / "bin"
+        commands.mkdir()
+        (commands / "cat").symlink_to(which("cat"))
+        prompt = (release / trace / "README.md").read_text()
+        self.assertIn("Give the final counts.", prompt)
+        self.assertIn("[event list](events.csv)", prompt)
+        self.assertIn("`cat events.csv`", prompt)
+        result = subprocess.run(["cat", "events.csv"], cwd=release / trace,
+                                env={"PATH": str(commands)}, check=True, capture_output=True)
+        self.assertEqual(result.stdout, (release / trace / "events.csv").read_bytes())
+        self.assertIn(b"7,Ana,B", result.stdout)
+
+        page = (release / query / "README.md").read_text()
+        self.assertEqual(re.findall(r"^## (.*)$", page, re.M), ["Predict", "Verify", "Evidence"])
+        self.assertIn("Predict the current rows for poll 7.", page)
+        self.assertIn("`SELECT voter, choice FROM votes WHERE poll_id = 7;`", page)
+        self.assertIn("Submit your predicted rows and the query output", page)
+        # Replay the released events to smoke-test the portable SELECT without a server.
+        database = sqlite3.connect(":memory:")
+        self.addCleanup(database.close)
+        database.execute("CREATE TABLE votes (poll_id INTEGER, voter, choice, PRIMARY KEY (poll_id, voter))")
+        events = csv.reader(result.stdout.decode().splitlines())
+        next(events)
+        database.executemany("INSERT OR REPLACE INTO votes VALUES (?, ?, ?)", events)
+        sql, = re.findall(r"`(SELECT [^`]+)`", page)
+        self.assertCountEqual(database.execute(sql), [("Ana", "B"), ("Ben", "A")])
+
+        for private in ("Ana has only B", "Identify the row replaced", "Discuss the overwritten",
+                        "Supply a read-only connection", "CONCEPT-009", "exercise.ncl"):
+            self.assertNotIn(private, page)
+
+    def test_release_rejects_private_paths(self):
+        release = self.course / "release"
+        (self.lab / "alias").symlink_to(self.exercise)
+        for path in (Path("alias"), Path("lab/lab.ncl"), Path("lab/exercises"), Path("../lab-07/alias")):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "regular student file"):
+                generate(self.lab, release=release, include=[path])
+            self.assertFalse(release.exists())
 
     def test_invalid_sources(self):
         for path, old, new, error in [

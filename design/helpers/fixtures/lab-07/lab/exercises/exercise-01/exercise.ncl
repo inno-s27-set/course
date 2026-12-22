@@ -5,7 +5,16 @@ let state = r.concepts.current_state_and_event_history in
   id = "EX-01",
   student = {
     title = "Trace a changed choice",
-    sections = [{ heading = "Trace", text = "Mark each change on the printed event list. Give the final counts." }],
+    sections = [
+      {
+        heading = "Trace",
+        text = m%"
+          Print the [event list](events.csv) or run `cat events.csv` from this directory.
+          Mark each change on the list.
+          Give the final counts.
+        "%,
+      },
+    ],
   },
   requires = [],
   outcomes = [{

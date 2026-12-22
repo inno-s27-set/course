@@ -29,6 +29,7 @@ Follow [CDR-009](../course-decisions/cdr/CDR-009.md).
    Recheck each affected exercise against its own requirements and expected symptoms.
 4. Verify that the private source and published destination follow the [repository naming convention](#repository-isolation) for the same week.
    When publishing, export only student materials into a standalone repository with one initial commit.
+   For labs with Nickel specs, [stage the generated instructions and reviewed files](../../labs/README.md#generate-and-stage-student-instructions) in a fresh directory.
    For exercises that require Git history, construct the commits students need to inspect.
    Include the working source, deliberate fault changes and every candidate repair together. Students may inspect all diffs from the start, including during supervised work.
    Exclude private development history, staff verdicts and marking notes from every published revision.
