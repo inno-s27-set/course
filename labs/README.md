@@ -14,6 +14,39 @@ Use the two-digit week number in each [repository name](../design/delivery/lab-l
 | Published repository | `inno-s27-set/inno-s27-set-lab-07` |
 | Student fork | `<username>/inno-s27-set-lab-07` |
 
+## Task layout
+
+Give every exercise a directory named `lab/tasks/task-NN/`, where `NN` is its two-digit number within the lab.
+Put the title and instructions in `README.md` so a title change leaves links intact.
+Link to each task README from the lab's root README.
+Keep task-specific patches, fixtures and scripts beside the instructions.
+
+A task can use the working application unchanged, introduce a change, or also offer repairs for comparison.
+For example, a lab with all three kinds of task could use this layout.
+
+```text
+lab/tasks/
+├── task-01/
+│   └── README.md
+├── task-02/
+│   ├── README.md
+│   └── change.patch
+└── task-03/
+    ├── README.md
+    ├── change.patch
+    ├── candidate-a.patch
+    └── candidate-b.patch
+```
+
+Each task starts from the lab's working baseline without requiring patches from another task.
+In its README, describe the starting data and how to reproduce it.
+When a task uses patches, link to them and explain how to apply, verify and reset them from the lab root while preserving student edits.
+
+- `change.patch` applies to the working baseline. It may introduce a regression or add new functionality that contains a bug.
+  State the intended behavior, including any new requirements.
+- `candidate-a.patch`, `candidate-b.patch` and subsequent candidates each apply to a fresh copy of the same changed state with identical data.
+  Test each candidate separately. A repair must preserve all required behavior, so reverting the change only works if it also preserves any required new functionality.
+
 ## Instructor checkout
 
 With read access to [lab-07](https://github.com/inno-s27-set/lab-07), run these commands from the course root after cloning or changing course revisions.

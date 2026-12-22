@@ -22,6 +22,7 @@ A shared student repository with branches would require students to select the c
 Follow [CDR-009](../course-decisions/cdr/CDR-009.md).
 
 1. Choose the files the investigation needs and record which paths should match across which labs.
+   Follow the [task layout](../../labs/README.md#task-layout) for exercise instructions and optional patches.
 2. Prepare the files in the lab’s own private repository and verify working behavior before introducing faults.
 3. Review changes to shared files and [apply selected diffs](../../labs/README.md#shared-corrections) to affected labs.
    Recheck each variant against its own requirements and expected symptoms.
@@ -168,7 +169,7 @@ If build identity is unavailable, follow the [limits on revision claims](../topi
 Use the first recurring setup problem to teach why a script is useful.
 Show the manual checks once, then let students inspect which commands the script runs and what a failed exit status means.
 
-For the [mixed investigation structure](../curriculum/weeks.md#investigation-structure), first try shipping the intended defects together.
+Within a single task using the [mixed investigation structure](../curriculum/weeks.md#investigation-structure), first try shipping the intended defects together.
 Use one cumulative branch where repairs are compatible and check each transition separately.
 Reserve scenario switching for cases that need conflicting starting states.
 For several independent investigations, identify the starting revision and seed data for each.
@@ -185,6 +186,6 @@ Test the PR workflow before using independent branches that merge back into the 
 - If interrupted, report which checks passed and which state needs recovery.
   Rebuild only disposable scenario data when requested.
   Preserve student edits and unrelated resources.
-- If one investigation intentionally depends on another, state the dependency in the lab and verify the prerequisite directly.
+- If one step depends on another within a task, state the dependency and verify the prerequisite directly.
 
 Test recovery by repeating activation, starting with a different scenario, interrupting setup between the code and seed steps, applying a manual fix and retrying with uncommitted work.
