@@ -36,6 +36,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
 | `render_scope.py` | `plans/plan/PLAN-NNN/plan.toml`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems, exercises and software variants with their assumptions | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
+| `render_readiness.py` | Plans, optional weekly `review.toml`, check classifications and software brief inputs | `plans/review.md` |
 | `render_briefs.py` | Weekly plans, software variants, scheduled lab exercises and linked capabilities | `software-variants/briefs/SV-NNN.md` |
 | `render_tools.py` | `plans/plan/PLAN-NNN/plan.toml`, `curriculum/competencies.toml`, OP tool links and TOOL records | `curriculum/tools.md` |
 | `render_competencies.py` | `plans/plan/PLAN-NNN/plan.toml`, `curriculum/competencies.toml`, `competencies/cmp/CMP-NNN.md`, `helpers/review.template.html` | `curriculum/competencies.html` |
@@ -58,10 +59,13 @@ python3 -B design/helpers/render_scope.py
 python3 -B design/helpers/render_competencies.py
 python3 -B design/helpers/render_tools.py
 python3 -B design/helpers/render_briefs.py
+python3 -B design/helpers/render_readiness.py
 python3 -B design/helpers/render_scope.py --check
 python3 -B design/helpers/render_competencies.py --check
 python3 -B design/helpers/render_tools.py --check
 python3 -B design/helpers/render_briefs.py --check
+python3 -B design/helpers/render_readiness.py --check
+python3 -B design/helpers/test_readiness.py
 python3 -B design/helpers/test_briefs.py
 python3 -B design/helpers/test_competencies.py
 python3 -B design/helpers/test_tools.py

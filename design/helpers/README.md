@@ -88,6 +88,56 @@ Membership and reading links never supply teaching roles.
   Classify checks in [competencies.toml](../curriculum/competencies.toml) under `[checks.<plan key>]`.
   The counting pilot retains `[pilot]` and remains the detailed example in the HTML review.
 
+## Weekly planning review
+
+Open the [weekly review](../plans/review.md) before scheduling a new pilot.
+Run `python3 -B design/helpers/render_readiness.py` after changing the sources.
+Use `--check` to detect drift. Keep editorial status, build availability and observed support separate.
+
+| Level | Evidence to inspect |
+| --- | --- |
+| Outline | Teaching problem or performance check, depth limit, level and time budgets |
+| Learning design | Outcomes with actions, criteria, limits, competency targets and reasons. Each check has evidence, limits and a classification. |
+| Activity design | Scheduled work with support, supplied choices, decisions, results and tools for operations and sampled checks |
+| Implementation specification | Weekly scope, scheduled exercises, direct needs, environment, reset, exclusions and observable acceptance scenarios |
+| Rehearsal | Instructor acceptance and a timed walkthrough on the matching build and environment with all observations and capability verdicts |
+
+The first four levels report fields independently. Broken references fail validation.
+An omitted list is unknown. Use an empty list only for a reviewed absence.
+The defense has no lecture, so lecture requirements are inapplicable there.
+Use `no_operation` and `no_software` for activities where the corresponding requirement does not apply.
+
+### Review the two pilots together
+
+| Question | [Week 3](../plans/review.md#week-3) | [Week 7](../plans/review.md#week-7) |
+| --- | --- | --- |
+| What did the student decide? | Predict which vote survives a storage change before revealing the result. A supplied lookup leaves probe selection untested. | Select poll and voter filters before hints. Record which decisions a hint supplied. |
+| What would discriminate between explanations? | Compare absence with failed access and reattach the original volume. | Check voter identity and the control poll even when the total agrees. |
+| What still needs evidence? | The pilot lacks an executable lookup. Verify laptop and staging separately. | Staff tool supply is unknown. Measure deployment and log delays on the pinned revision. |
+
+For other weeks, identify a changed case and record which decisions remain independent.
+Use one exercise link across repeated activities. Map each activity to the scenario it needs.
+Keep the two pilots' interface choices local to them.
+
+### Record a judgment or rehearsal
+
+Store optional evidence in `plans/plan/PLAN-NNN/review.toml` beside the plan.
+Copy the current input revision printed in the generated weekly review only after inspecting those inputs.
+It covers the plan, variant, constraints, outcome competencies, weekly target and check classifications, scheduled lab exercises and their capability records.
+A changed input makes prior evidence stale. Repeat the affected review or walkthrough before updating the revision.
+
+- In `[review]`, record `revision`, `reviewer`, the judgment of decision quality in `decisions`,
+  and the judgment of evidence sufficiency in `evidence`. Use `verdict = "accepted"` or `"revise"`.
+- Before a walkthrough, pin `implementation.build` to the full 40- or 64-character lowercase commit ID
+  and `implementation.environment` to the exact tested platform and configuration identifier in the variant.
+  Mark the build available only when it exists. Regenerate the review before recording evidence.
+- In `[rehearsal]`, record `revision`, `observer`, matching `build` and `environment`, measured `minutes`
+  and unresolved `deviations`. The budget covers the scheduled investigation or defense work excluding the shared routine.
+  Use `deviations = []` only after checking for discrepancies. Record a successful run as `verdict = "passed"`.
+- For each scenario, add a table such as `[rehearsal.observations.replay]` and record each expected observation ID with its actual result, including relevant platforms and controls. Record repeated observations separately for each scenario.
+  In `[rehearsal.capabilities]`, record each scheduled capability as `"provided"`, `"missing"` or `"unverified"`.
+  If there are no required capabilities, include the empty table to record that review. Only a complete run within budget with all capabilities provided can pass. Retain sensitive traces in the private repository.
+
 ## Review topic coverage by week
 
 Open [topic coverage](../curriculum/topic-coverage.md) to follow an item across scheduled weeks.
