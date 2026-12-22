@@ -70,9 +70,10 @@ def check_directory(course, lab, pin, directory):
     return "verified"
 
 
-def export_nickel(path, contract):
+def export_nickel(path, contract=None):
+    options = ["--apply-contract", contract] if contract else []
     try:
-        result = subprocess.run(["nickel", "export", "--apply-contract", contract, path],
+        result = subprocess.run(["nickel", "export", *options, path],
                                 capture_output=True, text=True)
     except FileNotFoundError as error:
         raise ValueError("Install Nickel or enter nix develop to read plans and exercises") from error

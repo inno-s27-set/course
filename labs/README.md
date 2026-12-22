@@ -58,6 +58,40 @@ When an exercise uses patches, link to them and explain how to apply, verify and
 - `candidate-a.patch`, `candidate-b.patch` and subsequent candidates each apply to a fresh copy of the same changed state with identical data.
   Test each candidate separately. A repair must preserve all required behavior, so reverting the change only works if it also preserves any required new functionality.
 
+## Lab-owned Nickel specifications
+
+The [public fixture](../design/helpers/fixtures/lab-07/lab/lab.ncl) shows how to author a lab in the course checkout.
+Existing labs still use the course exercise catalog during migration.
+
+1. Import the [lab contract](../design/labs/lab.ncl) and [registry](../design/registry.ncl) in `lab/lab.ncl`.
+   In a pinned checkout, use `../../../design/labs/lab.ncl` and `../../../design/registry.ncl` from `lab/lab.ncl`.
+   Exercise specs need two more `../` segments.
+   Give the lab a stable `LAB-NN` ID, describe its environment and list its stack.
+   Order investigations and their schedules as students encounter them.
+   Each schedule entry is a standalone activity or an exercise ID with allocated minutes.
+2. Put each [exercise spec](../design/helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
+   Match its `EX-NN` ID to the directory and keep it through title or schedule changes.
+   Use the [exercise contract](../design/labs/exercise.ncl). Put publishable instructions in `student` and private evidence in `instructor`.
+3. List required concepts, principles and operations in the exercise’s `requires`.
+   Give each activity local outcome IDs and record teaching roles, support and estimated minutes.
+   Standalone activities use the lab’s outcomes.
+   On activities and outcomes, `requires` names earlier entries of the same kind in the same scope.
+4. Add the scheduled minutes within each investigation, then add the investigation budgets and `routine_minutes` to get the lab total.
+   Count each allocation once. Exercise estimates can differ from the time reserved for practice and help.
+
+> **Example — Lecture Polls.**
+> The fixture runs FastAPI and PostgreSQL. Students need the composite key concept to predict the rows.
+> They use psql for the read-only query. Both `stack` and `operation_tools` use the same tool registry.
+> Refer to the prediction as `LAB-07/EX-03/predict` outside the lab. Another lab can have its own `EX-03`.
+
+From the course root, validate the fixture and list its qualified IDs.
+Replace `design/helpers/fixtures/lab-07` with a lab checkout that uses these contracts to validate its scheduled exercises.
+
+```sh
+python3 -B design/helpers/labs.py design/helpers/fixtures/lab-07
+python3 -B design/helpers/test_labs.py
+```
+
 ## Instructor checkout
 
 From the course root, check out the lab you need after cloning or changing course revisions.

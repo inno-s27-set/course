@@ -1,0 +1,49 @@
+let r = import "../../../../../../registry.ncl" in
+let Exercise = import "../../../../../../labs/exercise.ncl" in
+let key = r.concepts.composite_key in
+let query = r.operations.execute_read_only_query in
+{
+  id = "EX-03",
+  student = {
+    title = "Check the stored votes",
+    sections = [
+      { heading = "Predict", text = "Ana votes A and then B. Ben votes A. Predict the current rows for poll 7." },
+      { heading = "Verify", text = "In psql run `SELECT voter, choice FROM votes WHERE poll_id = 7;` and explain any difference from your prediction." },
+    ],
+  },
+  requires = [key],
+  outcomes = [{
+    id = "rows",
+    level = "Analyze",
+    requires = [],
+    items = [key, query],
+    targets = [r.competencies.inspect_stored_state],
+    action = "Compare predicted and stored choices.",
+    criterion = "Identify the row replaced by Ana’s second vote.",
+    limit = "The snapshot cannot establish event order.",
+    rationale = "A correct count can hide a wrong voter assignment.",
+  }],
+  activities = [
+    {
+      id = "predict",
+      minutes = 15,
+      task = "Sketch the final rows.",
+      support = "Supply the column names.",
+      outcomes = ["rows"],
+      teaching = { "%{key}" = "assume" },
+      no_operation = "Work on paper.",
+    },
+    {
+      id = "inspect",
+      minutes = 30,
+      requires = ["predict"],
+      task = "Run the query and explain the rows.",
+      support = "Supply a read-only connection and the query.",
+      outcomes = ["rows"],
+      teaching = { "%{query}" = "guided" },
+      operation_tools = { "%{query}" = r.tools.psql },
+    },
+  ],
+  capabilities = { seed = "Replay the three votes for poll 7." },
+  instructor = { evidence = ["Ana has only B and Ben has only A. Ask which columns identify a vote."] },
+} | Exercise

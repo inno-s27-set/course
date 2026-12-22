@@ -1,0 +1,98 @@
+"""Exercise the public fixture at the same paths as pinned private labs."""
+from os.path import relpath
+from pathlib import Path
+from shutil import copytree
+from tempfile import TemporaryDirectory
+import unittest
+
+from labs import load_lab, resolve
+from plans import HELPERS
+
+
+class LabTests(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.course = Path(directory.name)
+        (self.course / "design").symlink_to(HELPERS.parent, target_is_directory=True)
+        self.lab = self.course / "labs/lab-07"
+        self.fixture = HELPERS / "fixtures/lab-07"
+        copytree(self.fixture, self.lab)
+        # The fixture lives under design/helpers/fixtures, while checkouts live under labs.
+        for source in self.lab.rglob("*.ncl"):
+            original = self.fixture / source.relative_to(self.lab)
+            old = relpath(HELPERS.parent, original.parent)
+            new = relpath(self.course / "design", source.parent)
+            source.write_text(source.read_text().replace(f'import "{old}/', f'import "{new}/'))
+        self.schedule = self.lab / "lab/lab.ncl"
+        self.exercise = self.lab / "lab/exercises/exercise-03/exercise.ncl"
+
+    def replace(self, path, old, new):
+        source = path.read_text()
+        self.assertIn(old, source)
+        path.write_text(source.replace(old, new, 1))
+
+    def test_fixture_matches_checkout(self):
+        self.assertEqual(load_lab(self.fixture), load_lab(self.lab))
+
+    def test_two_repositories_and_reordering(self):
+        other = self.course / "labs/lab-08"
+        copytree(self.lab, other)
+        self.replace(other / "lab/lab.ncl", "LAB-07", "LAB-08")
+        self.replace(other / self.exercise.relative_to(self.lab), "Sketch", "Draw")
+        ref = "LAB-07/EX-03/predict"
+        before = resolve(self.course, ref)
+        self.assertEqual(before["task"], "Sketch the final rows.")
+        self.assertEqual(resolve(self.course, "LAB-08/EX-03/predict")["task"], "Draw the final rows.")
+        self.replace(self.schedule, "EX-01", "EX-02")
+        self.replace(self.schedule, "EX-03", "EX-01")
+        self.replace(self.schedule, "EX-02", "EX-03")
+        self.replace(self.exercise, "Check the stored votes", "Read the rows")
+        self.assertEqual(resolve(self.course, ref), before)
+        with self.assertRaisesRegex(ValueError, "Unknown lab reference"):
+            resolve(self.course, "LAB-07/EX-03/missing")
+
+    def test_separate_tools_requirements_and_estimates(self):
+        index = load_lab(self.lab)
+        lab = index["LAB-07"]
+        exercise = index["LAB-07/EX-03"]
+        self.assertEqual(lab["stack"], ["TOOL-032", "TOOL-033"])
+        self.assertEqual(exercise["requires"], ["CONCEPT-009"])
+        self.assertEqual(index["LAB-07/EX-03/inspect"]["operation_tools"], {"OP-001": "TOOL-001"})
+        self.assertEqual(index["LAB-07/orient"]["minutes"], 5)
+        self.assertEqual(sum(a["minutes"] for a in exercise["activities"]), 45)
+        self.assertEqual(lab["investigations"][1]["schedule"][0]["minutes"], 55)
+        self.assertEqual(set(exercise["student"]), {"title", "sections"})
+        self.assertTrue(exercise["instructor"]["evidence"])
+
+    def test_invalid_sources(self):
+        for path, old, new, error in [
+            (self.schedule, "LAB-07", "LAB-08", "unexpected lab ID"),
+            (self.schedule, "EX-01", "EX-03", "Duplicate ID LAB-07/EX-03"),
+            (self.schedule, "EX-01", "EX-02", "Missing LAB-07/EX-02"),
+            (self.schedule, "storage", "choices", "Duplicate ID choices"),
+            (self.schedule, "180", "179", "allocated 180 of 179"),
+            (self.schedule, "40", "41", "investigation budget"),
+            (self.schedule, "40", "0", "contract"),
+            (self.schedule, "r.tools.fastapi", '"TOOL-999"', "TOOL-999"),
+            (self.exercise, "EX-03", "EX-04", "expected EX-03"),
+            (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),
+            (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
+            (self.exercise, 'outcomes = ["rows"]', 'outcomes = ["absent"]', "absent"),
+            (self.exercise, "requires = [key]", 'requires = ["CONCEPT-999"]', "CONCEPT-999"),
+            (self.exercise, "requires = [key]", "requires = [r.tools.fastapi]", "contract"),
+            (self.exercise, "r.tools.psql", "r.tools.fastapi", "Invalid tool"),
+            (self.exercise, "minutes = 15", "minutes = -1", "contract"),
+        ]:
+            with self.subTest(old=old, new=new):
+                source = path.read_text()
+                try:
+                    self.replace(path, old, new)
+                    with self.assertRaisesRegex(ValueError, error):
+                        load_lab(self.lab)
+                finally:
+                    path.write_text(source)
+
+
+if __name__ == "__main__":
+    unittest.main()

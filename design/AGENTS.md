@@ -81,6 +81,7 @@ python3 -B design/helpers/render_readiness.py --check
 python3 -B design/helpers/test_concept_records.py
 python3 -B design/helpers/test_competency_records.py
 python3 -B design/helpers/test_registry.py
+python3 -B design/helpers/test_labs.py
 python3 -B design/helpers/test_readiness.py
 python3 -B design/helpers/test_briefs.py
 python3 -B design/helpers/test_competencies.py

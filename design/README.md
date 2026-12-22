@@ -26,7 +26,7 @@ Check public tasks, commits, generated files and archives for accidental disclos
 The course works without the instructor checkout.
 Authorized staff can run `git submodule update --init --checkout private` when needed.
 For private meeting notes, run `git submodule update --init --checkout -- meetings`.
-See the [lab checkout instructions](../labs/README.md) for Lecture Polls.
+See the [lab checkout instructions](../labs/README.md) for Lecture Polls and the [lab-owned Nickel specifications](../labs/README.md#lab-owned-nickel-specifications) for the migration fixture.
 
 ## Teaching and assessment materials
 
