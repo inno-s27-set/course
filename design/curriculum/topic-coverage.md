@@ -97,7 +97,7 @@ Weeks omitted below have unknown coverage for every item.
 | [OP-014 · Inspect a workflow run](../operations/op/OP-014.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-014 · Inspect a workflow run](../operations/op/OP-014.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-014 · Inspect a workflow run](../operations/op/OP-014.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | [repair](../plans/plan/PLAN-003/README.md#instructor-guide) |
 | [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | [verify-build](../plans/plan/PLAN-004/README.md#instructor-guide) (guided) | [build-demo](../plans/plan/PLAN-004/README.md#assessment-coverage) (guided) | [W4-01](../plans/plan/PLAN-004/README.md#curriculum-inventory) | [retest](../plans/plan/PLAN-004/README.md#instructor-guide) |
 | [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [deploy](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | [W7-04](../plans/plan/PLAN-007/README.md#curriculum-inventory) | [filter](../plans/plan/PLAN-007/README.md#instructor-guide) |
 

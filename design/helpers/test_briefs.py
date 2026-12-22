@@ -7,12 +7,39 @@ from unittest.mock import patch
 
 from plans import HELPERS, load_plans, load_variant
 from render_briefs import exercise_requirements, generate, render, specification_gaps
+from render_competencies import load_competencies
+from render_tools import coverage, inventory
 
 
 class BriefTests(unittest.TestCase):
     def setUp(self):
         self.plans = load_plans()
         self.plan = self.plans["count"]
+
+    def test_persistence_and_counting_pilots(self):
+        plan = self.plans["persistence"]
+        self.assertEqual([(step["id"], step["minutes"], step.get("exercise"))
+                          for step in plan["activities"]], [
+            ("recover", 15, None), ("compare", 35, "EX-001"), ("repair", 50, "EX-001")])
+        self.assertEqual(exercise_requirements(plan), {
+            "EX-001": (["compare", "repair"], ["CAP-001", "CAP-002", "CAP-003", "CAP-004", "CAP-005"])})
+        page = render(plan)
+        self.assertEqual(page.count("[EX-001 ·"), 1)
+        for number in range(1, 6):
+            self.assertEqual(page.count(f"[CAP-{number:03} ·"), 1)
+        for scenario in ("resume", "restart", "replace", "unavailable", "correct", "retain", "fresh-volume"):
+            self.assertIn(f"### {scenario} ·", page)
+        self.assertIn("lacks the executable CAP-001 lookup", page)
+        self.assertIn("**unavailable**", page)
+        self.assertNotIn("CAP-015", page)
+        self.assertIn("CAP-015", render(self.plan))
+        data = load_competencies()
+        uses, unknown = coverage(plan, data["checks"]["persistence"], inventory())
+        self.assertFalse(unknown)
+        self.assertEqual({u.tool for u in uses if u.category == "Practised"}, {"TOOL-012", "TOOL-016"})
+        self.assertFalse(any(u.operation == "OP-001" or u.tool in ("TOOL-001", "TOOL-005") for u in uses))
+        counts, _ = coverage(self.plan, data["pilot"], inventory())
+        self.assertTrue(any(u.operation == "OP-001" and u.category == "Practised" for u in counts))
 
     def test_scheduled_lab_only(self):
         self.plan["lecture"]["activities"][0]["exercise"] = "EX-002"

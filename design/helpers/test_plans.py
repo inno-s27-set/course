@@ -185,6 +185,8 @@ results = ["One vote per voter."]
     def test_empty_and_omitted_lecture(self):
         plans = load_plans(self.root)
         page = self.records / "PLAN-003/README.md"
+        plans["persistence"]["lecture"].pop("activities", None)
+        plans["persistence"]["activities"][0].pop("requires", None)
         self.assertNotIn("No individual lecture activities", views(plans, self.root)[page])
         plans["persistence"]["lecture"]["activities"] = []
         self.assertIn("No individual lecture activities", views(plans, self.root)[page])

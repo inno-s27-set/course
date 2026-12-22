@@ -65,18 +65,27 @@ The 180-minute lab includes 100 minutes for the 2 investigations and 80 minutes 
 Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback.
 The default signal leaves no opportunity for application cleanup.
 
+### Lecture activities · 90 minutes
+
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
+| ---: | --- | --- | --- |
+| 15 | **Staff demonstration** · isolate — Model a stalled save while the database stays healthy. Contrast stopping one service with clearing the whole project.<br>**Student decisions** · None<br>**Expected results** · A timeout alone cannot identify a failed component. A stable database ID and uninterrupted uptime help rule out a reset. | Use a different project and vote from the lab. Mark each service start time.<br>**Supplied choices** · Service timeline, timeout and successful lookup | W3-01 |
+| 25 | **Staff demonstration** · layers — Draw the writable layer and a separate named volume. Trace a write inside a mount and another outside it. Compare restart with replacement.<br>After isolate<br>**Student decisions** · None<br>**Expected results** · A restart keeps both locations. Replacement discards the old layer and can reattach the volume. | Leave the layer and volume labels visible. Separate container identity from process uptime.<br>**Supplied choices** · Before and after diagrams with IDs, write paths and mount destinations | W3-02 |
+| 30 | **Student practice** · predict-storage — Predict which of two records survives restart and replacement when only one write falls under the mount. Explain why both may survive restart.<br>After layers<br>**Student decisions** · Which data moves with the volume? · Can a successful restart establish durability?<br>**Expected results** · Both survive restart. Only the write under /store survives replacement with the same volume. | Collect individual predictions before pair discussion. Reveal only the container IDs first.<br>**Supplied choices** · A write to /cache and another to /store with a volume at /store | W3-02 |
+| 20 | **Student practice** · predict-source — Predict the result when the destination stays fixed and the volume source changes. Compare an empty lookup with an unavailable service.<br>After predict-storage<br>**Student decisions** · Which source should be reattached? · When does a failed lookup establish absence?<br>**Expected results** · An empty replacement volume hides the old record. An access failure says nothing about its presence. | Ask what evidence would distinguish a disconnected volume from deletion.<br>**Supplied choices** · Two volume IDs and three possible lookup outcomes | W3-02 |
+
 ### Why did saving time out? · 15 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 15 | **Eligible for a practical check** · recover — Reproduce the timeout. Identify the project and service with `docker compose ps` and inspect recent service logs. Stop and start only the application normally. Retry the save and verify the original record and database uptime. | If the hang recurs after every restart, ask when to redeploy a corrected revision. A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place. Deleting volumes destroys evidence. | W3-01 |
+| 15 | **Eligible for a practical check** · recover — Reproduce the timeout. Identify the project and service with `docker compose ps` and inspect recent service logs. Stop and start only the application normally. Retry the supplied curl save and verify the original record and database uptime.<br>After predict-source<br>**Student decisions** · Which service needs restarting? · What would rule out a database reset?<br>**Expected results** · The retry saves a second vote. The original vote, database ID and uninterrupted database uptime establish continuity. | If the hang recurs after every restart, ask when to redeploy a corrected revision. A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place. Deleting volumes destroys evidence.<br>**Supplied choices** · Compose project and logs, timed curl save, keyed lookup and database uptime probe | W3-01 |
 
 ### Why does a record survive restart but disappear after replacement? · 85 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 35 | **Student practice** · [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · compare — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. | Supply the replacement command. Ask why a successful restart test concealed the missing mount. | W3-02 |
-| 50 | **Eligible for a practical check** · [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · repair — Apply the patch mounting `records` at `/data`. Locally and on staging, save a fresh vote, replace the database container and verify the same record and volume. Explain what automatic cleanup retains. | Provide the staging procedure. Compare mount source and destination before and after replacement. The patch cannot restore discarded data. | W3-02 |
+| 35 | **Student practice** · [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · compare — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. Compare the successful empty result with the supplied failed lookup.<br>After recover<br>**Student decisions** · Which ID must change? · Does the mount cover the write? · Did a lookup succeed with no record or fail to reach storage?<br>**Expected results** · Restart preserves the vote. Replacement changes the database ID and loses the vote outside the mount. Failed access cannot establish absence. | Supply the replacement command. Ask why a successful restart test concealed the missing mount.<br>**Supplied choices** · Keyed lookup, restart and replacement commands, effective data directory and failed-access control | W3-02 |
+| 50 | **Eligible for a practical check** · [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · repair — Apply the supplied patch mounting `records` at `/data` and check the Git diff. Save a fresh vote locally, replace only the database and verify the same record and volume. Predict the result with an empty volume, change the source and reattach the first one. Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote. Explain what automatic cleanup retains.<br>After compare<br>**Student decisions** · Which fresh vote would test the repair? · Would a new volume at the same destination show that vote?<br>**Expected results** · In each environment the fresh vote follows the original source across replacement. A different empty source hides it. Reattaching the first volume reveals it again. | Provide the staging procedure. Compare mount source and destination before and after replacement. The patch cannot restore discarded data.<br>**Supplied choices** · Git patch, staging procedure, replacement and volume controls | W3-02 |
 
 ## Teaching links
 
@@ -90,7 +99,7 @@ Unlisted items have unknown coverage.
 | recover | Guided practice | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) |
 | compare | Guided practice | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md)<br>[CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md) |
 | repair | Guided practice | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md) |
-| repair | Assumed prerequisite | [OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md) |
+| repair | Assumed prerequisite | [OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md)<br>[OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) |
 | W3-01 | Required for outcome | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) |
 | W3-02 | Required for outcome | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md)<br>[CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md)<br>[OP-015 · Inspect a running container](../../../operations/op/OP-015.md) |
 | recovery-demo | Demonstration (guided) | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) |
@@ -103,9 +112,13 @@ Only tools identified in the pilot or its linked instructions are named.
 
 | Activity | Operations and tools |
 | --- | --- |
-| recover | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) |
+| isolate | No separate operation. Read a printed service timeline. |
+| layers | No separate operation. Trace writes on a diagram. |
+| predict-storage | No separate operation. Predict from printed paths before the reveal. |
+| predict-source | No separate operation. Interpret supplied lookup results. |
+| recover | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md)<br>[OP-012 · Send an HTTP request](../../../operations/op/OP-012.md) with [TOOL-016 · curl](../../../tools/tool/TOOL-016.md) |
 | compare | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md) |
-| repair | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md)<br>[OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md) |
+| repair | [OP-015 · Inspect a running container](../../../operations/op/OP-015.md) with [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md)<br>[OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md) with [TOOL-007 · Git](../../../tools/tool/TOOL-007.md)<br>[OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) with [TOOL-027 · Course script (./lab)](../../../tools/tool/TOOL-027.md) |
 
 ## Competencies practised
 
@@ -120,10 +133,11 @@ They add no individual passing requirements.
 ## Assessment coverage
 
 These proposed prompts fit the [sampled practical checks](../../../assessment/assessment.md#frequency).
-Record hints given.
+Record the prediction before hints and note who chose the probe.
+A supplied command leaves independent probe selection untested.
 Neither prompt adds points or an individual passing requirement.
 
 | Evidence type | Related outcomes | What to check | Limits of the evidence |
 | --- | --- | --- | --- |
 | Proposed demonstration · recovery-demo | W3-01 | Show the retry and its response, identify the running services and compare database uptime and the original record. | Use the supplied probes. A successful save alone cannot establish continuity. |
-| Proposed demonstration · mount-demo | W3-02 | Given a replacement using a different empty volume at `/data`, predict which vote remains visible. Inspect the mount and explain the result using its source and destination. | Supply the inspection command. An absent vote cannot establish deletion of the original volume. |
+| Proposed demonstration · mount-demo | W3-02 | Given a replacement using a different empty volume at `/data`, predict which vote remains visible. Inspect the mount and explain the result using its source and destination. | Supply the inspection command. Record predictions before hints. A supplied inspection command cannot establish independent probe selection. An absent vote cannot establish deletion of the original volume. |

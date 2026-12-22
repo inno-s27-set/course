@@ -116,7 +116,9 @@ class ToolTests(unittest.TestCase):
             self.assertEqual(result.count(f"../tools/tool/{ref}.md"), 1)
         self.assertIn("[W7](#tool-005)", result)
         self.assertIn("### TOOL-005", result)
-        self.assertIn("Missing tool selection for OP-012", result)
+        self.assertRegex(result, r"W3 · recover\]\(../plans/plan/PLAN-003/plan.toml#L\d+\) — Practised · OP-012 · guided")
+        del plans["persistence"]["operation_tools"]["OP-012"]
+        self.assertIn("Missing tool selection for OP-012", render(plans, self.data, PLANS))
         self.assertRegex(result, r"W7 · join\]\(../plans/plan/PLAN-007/plan.toml#L\d+\) — Practised · OP-001 · guided")
 
     def test_invalid_references(self):
