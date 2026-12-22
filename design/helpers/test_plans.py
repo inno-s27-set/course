@@ -20,6 +20,7 @@ class PlanTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name) / "design/plans"
         copytree(PLANS, self.root)
+        (self.root.parents[1] / "lectures").symlink_to(PLANS.parents[1] / "lectures")
         self.records = self.root / "plan"
         self.next_week = len(load_plans(self.root)) + 1
         self.draft_id = f"PLAN-{self.next_week:03}"

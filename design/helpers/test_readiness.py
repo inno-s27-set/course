@@ -89,11 +89,15 @@ class ReadinessTests(unittest.TestCase):
 
     def test_input_revision_tracks_authored_sources(self):
         with TemporaryDirectory() as folder:
-            root = Path(folder)
+            root = Path(folder) / "design"
             paths = ["plans/plan/PLAN-003/plan.ncl", "exercises/ex/EX-001.ncl", "competencies/cmp/CMP-012.md"]
             for path in paths:
                 (root / path).parent.mkdir(parents=True, exist_ok=True)
                 (root / path).write_bytes((HELPERS.parent / path).read_bytes())
+            lecture = "../lectures/lecture-03/lecture.ncl"
+            (root / lecture).parent.mkdir(parents=True)
+            (root / lecture).write_text("{}")
+            paths.append(lecture)
             previous = input_revision(self.plan, self.profiles, {}, root)
             self.profiles["mount-demo"] = ["Agreed", "Sample"]
             changed = input_revision(self.plan, self.profiles, {}, root)

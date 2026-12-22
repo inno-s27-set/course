@@ -75,6 +75,7 @@ class BriefTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory) / "design"
             copytree(HELPERS.parent / "plans", root / "plans")
+            (root.parent / "lectures").symlink_to(HELPERS.parents[1] / "lectures")
             for path in HELPERS.parent.iterdir():
                 if path.name != "plans" and path.is_dir():
                     (root / path.name).symlink_to(path)
