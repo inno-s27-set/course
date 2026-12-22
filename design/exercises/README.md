@@ -21,18 +21,47 @@ Assign the next unused number for exercises. Keep IDs through renames and schedu
 Link new exercises here.
 
 Create `ex/EX-NNN.md` for a student task with a distinct goal and observable result.
-Link at least one operation and any relevant concepts and principles.
-Use **Assume** for prerequisites and **Practise** for items students develop in the exercise.
-Link required capabilities and explain how applicable [constraints](../constraints/README.md) affect the task.
+Use the following headings for the parts that should survive a change of week, tool or fixture.
+
+| Section | What to record |
+| --- | --- |
+| Starting situation | What students encounter and what they can observe initially. |
+| Goal | The question to resolve or behavior to achieve. |
+| Decisions | Which observations to select, what to predict and what conclusions to draw. |
+| Observable result | What students can show and explain to justify their answer. |
+| Assume | Prerequisites students already need when they start. |
+| Practise | Actions and reasoning students develop during the work. |
+| Required capabilities | Link each capability and say what the application or environment must let students do or observe. |
+| Constraints | Link applicable [course limits](../constraints/README.md) and explain how they shape the task. |
+| Changed case | Vary a relevant condition and say what students must reconsider. |
+
+Across **Assume** and **Practise**, link at least one [operation](../operations/README.md) and any relevant concepts and principles.
+Check that each operation’s observable result matches the student action.
+Keep the same ID if another tool or fixture still lets students answer the same question and demonstrate the result.
 
 Link the exercise from the **Exercises** section of each relevant [problem record](../problems/README.md).
 Describe the question it helps answer there.
 
 ## Scheduling and review
 
-In a [weekly plan](../plans/plan/PLAN-003/plan.toml), set `exercise = "EX-001"` on each relevant activity.
-Omit the field for standalone activities.
-Review the [weekly variant](../software-variants/README.md) against the capabilities of every exercise included in the lab. Keep outcomes, timing, support and teaching roles in the plan.
+In the weekly plan, link each activity to at most one exercise. Omit `exercise` for standalone work, including demonstrations.
+Record minutes, outcomes and teaching roles there. Use the activity’s task and support text to specify the prompt, expected evidence, supplied choices and decisions left to students.
+
+Start a new activity when students face a different decision, receive different support, move to a different working state or must produce different evidence.
+Keep steps together when they serve one decision under the same conditions.
+
+> **Example — Lecture Polls.**
+> In [Week 3](../plans/plan/PLAN-003/plan.toml), both `compare` and `repair` use `exercise = "EX-001"`.
+> Students first explain a loss with the original mount, then verify a fresh write with the corrected mount.
+> Supplying the replacement command leaves students free to choose how to prove replacement.
+> Telling them to compare container IDs supplies that choice too, as the comparison activity does.
+
+> **Example — Lecture Polls.**
+> For [EX-006](ex/EX-006.md), a query template with blank filters leaves students to choose the poll and voter.
+> A query filled in for the reported vote lets students demonstrate execution and explain the rows.
+> That run alone cannot show they selected the right evidence independently.
+
+Review the [weekly variant](../software-variants/README.md) against the capabilities of every exercise included in the lab.
 An exercise can await scheduling. Its item lists never add teaching coverage.
 
 To review a gap, find the capability ID in `ex/`, then the exercise ID in the plans.

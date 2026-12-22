@@ -29,7 +29,7 @@ To see whether either can investigate a lost vote, change the case and ask which
 ## Adding a record
 
 Give a reusable action a verb and an observable result.
-Keep tool-specific instructions in the linked tool record and one-off steps in the exercise.
+Keep tool-specific instructions in the linked tool record and session-specific steps in the [scheduled activity](../exercises/README.md#scheduling-and-review).
 If only the tool changes, link another tool to the same operation.
 
 Copy an existing record and assign the next unused number above the highest issued ID.

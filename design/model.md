@@ -209,14 +209,16 @@ A summary plan can omit the lists of activities, outcomes and checks.
 
 ### Exercises and software variants
 
-An [exercise](glossary.md#exercise) describes what students set out to accomplish.
-An [activity](glossary.md#activity) schedules part or all of that work.
-A demonstration can stand alone.
+An [exercise](glossary.md#exercise) defines the starting situation, goal, decisions, observable result and ways to vary the case.
+Its [requirements](exercises/README.md#adding-records) apply wherever the exercise runs.
+A scheduled [activity](glossary.md#activity) can implement all or part of one exercise or stand alone, as a demonstration can.
+Split activities when the decision, support, state under investigation or expected evidence changes.
 
 > **Example.**
 > Splitting diagnosis and repair across two activities changes the timetable while preserving the exercise.
 
-The plan records the time, support and teaching roles for each activity.
+The plan records minutes, prompts, support and teaching roles for each activity.
+Identify which choices the instructor supplies and which students make, including who selects the evidence.
 Only scheduled activities contribute to planned exercise coverage.
 To find an exercise’s outcomes in a plan, follow its activities to the outcomes they address.
 To find the exercises contributing to an outcome, follow the same links in reverse.

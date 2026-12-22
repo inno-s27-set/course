@@ -8,7 +8,8 @@ Add a term here whenever readers need a shared meaning, even if it has no place 
 
 A scheduled task that addresses one or more [learning outcomes](#learning-outcome).
 An activity can cover one step of an [exercise](#exercise) or stand alone.
-The plan assigns time and support to the activity.
+The plan records minutes, prompts, support and which choices students make themselves.
+Start a new activity when the decision, level of help, working state or evidence expected from students changes.
 See [teaching coverage](model.md#reading-teaching-coverage).
 See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).
 
@@ -65,7 +66,8 @@ See the [worked example](model.md#worked-example).
 
 ## Exercise
 
-A practical task defined by a starting situation, a goal and an observable result.
+A [reusable student task](exercises/README.md#adding-records) with a starting situation, goal, decisions, observable result and variations.
+The exercise describes the choices the task poses. The plan says which choices the instructor supplies.
 Students may need several [activities](#activity) to complete it.
 
 > **Example.**

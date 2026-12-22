@@ -5,6 +5,11 @@ Find a link below by its starting entity.
 The **Source** column identifies where to maintain the link or which judgment it requires.
 Derive the reverse lookup in the last column from that source, even when an index or example repeats the link.
 
+Keep the starting situation, goal, decisions, observable result and variations in the [exercise record](../exercises/README.md#adding-records).
+In the plan, record minutes, prompts, support and who chooses the evidence in each activity.
+Describe supplied choices in the activity’s task or support text.
+[Split activities](../exercises/README.md#scheduling-and-review) when the decision, support, working state or expected evidence changes.
+
 - **Existing** describes current records, including draft plans and proposed catalogue entries.
 - **Proposed** describes a link the current format does not capture explicitly.
 - **Judgment** requires a person to interpret evidence.
@@ -12,7 +17,7 @@ Derive the reverse lookup in the last column from that source, even when an inde
 | Link | Meaning | Source | Derived inverse |
 | --- | --- | --- | --- |
 | Activity addresses outcome | Students work towards this performance. | Existing `activities[].outcomes` | Activities for an outcome |
-| Activity implements exercise | An activity names at most one exercise. An exercise can await scheduling or span several activities. | Optional `activities[].exercise` in the plan | Activities for an exercise |
+| Activity implements exercise | An activity names at most one exercise. An exercise can await scheduling or span several activities. Demonstrations can stand alone. | Optional `activities[].exercise` in the plan | Activities for an exercise |
 | Activity uses concept, principle or operation | Students encounter or use this item in a specific role. | [Granular links](README.md#granular-teaching-links) in `activities[].teaching` or legacy OP IDs in `activities[].operations` | Activities using an item, by role |
 | Check elicits evidence | A student may produce observations or explanations. | Existing `checks[].evidence` describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation |
 | Check samples outcome | The check probes a particular part of the performance. | `checks[].outcomes`, `evidence` and `limit`, with optional `items` and `guidance` | Checks for an outcome |
