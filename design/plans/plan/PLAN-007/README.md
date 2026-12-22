@@ -17,17 +17,19 @@ software_variant: SV-007
 
 Prerequisites — [PLAN-006](../PLAN-006/README.md), [PLAN-003](../PLAN-003/README.md)
 
-First trace a working switch without hints using the [pilot procedure](../../../curriculum/weeks.md#week-7-example-to-pilot). Use a separate faulty copy for the repairs.
+First trace a working switch without hints using the [pilot procedure](../../../curriculum/weeks.md#week-7-example-to-pilot). In the separate faulty copy, poll 17 starts at 3/0. The first repair exposes the 2/0 symptom in PROB-003. The second restores 1/1. Track Ana’s A in poll 18 as the unchanged control.
+The lecture models a different case. The report prediction and simulated claim review are standalone reasoning tasks using evidence from the repairs.
 
 See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [competencies practised](#competencies-practised) and [assessment coverage](#assessment-coverage).
 
 ### Teaching materials
 
 - Software variant — [SV-007 · Current choices and totals](../../../software-variants/sv/SV-007.md)
-- Lab exercises — No exercises linked yet
+- Lab exercises — [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md), [EX-007 · Compare the vote exchange with the results page](../../../exercises/ex/EX-007.md), [EX-012 · Separate a poll filter fault from a tally fault](../../../exercises/ex/EX-012.md)
 - [Topic notes](../../../topics/database.md) · Changed acceptance criteria
+- Problem — [PROB-003 · A changed vote leaves the tally unchanged](../../../problems/prob/PROB-003.md)
 
-Ana and Ben voted A in poll 17. Ana switched to B. Why does the closed poll show three votes for A and none for B?
+On the working build, predict both counts when Ana switches from A to B in poll 17. Can you trace her choice from request to refreshed result?
 
 ## Lecture · 90 min
 
@@ -53,7 +55,7 @@ Adapt supplied filters and interpret a supplied join on seeded data. Join author
 Students have practiced persistence, request correlation, source navigation, debugging and deployment.
 Supply the schema, seeded records, queries, patches and tests.
 Introduce SQL and keys here.
-Students may work in pairs, consult the wiki, ask a TA and use [progressive hints and the repair sequence](../../../delivery/reference.md#help-at-the-point-of-failure).
+After the individual attempt, students may work in pairs, consult the wiki, ask a TA and use [progressive hints and the repair sequence](../../../delivery/reference.md#help-at-the-point-of-failure).
 
 | Outcome | Bloom level | Requires | Student action | Satisfactory evidence | Depth limit |
 | --- | --- | --- | --- | --- | --- |
@@ -67,32 +69,47 @@ Students may work in pairs, consult the wiki, ask a TA and use [progressive hint
 
 Start with the working build on staging.
 Give students only the [opening prompt](../../../curriculum/weeks.md#student-opening-prompt) and reference for another voter.
-Record unaided progress before sharing the walkthrough.
+At ten minutes or the first request for help, record the revision, elapsed time, prediction, filters chosen and last step completed alone.
+Mark any unfinished steps.
+Record the first hint, its time and which decision it supplied before allowing pairs or giving the walkthrough.
+Stop if the working build fails.
 The 180-minute lab includes 100 minutes for the 2 investigations and 80 minutes for the shared routine.
 Count shared activities once and measure TA time separately.
 During the pilot, record delays and which steps required help.
 Students can request a [practical check](../../../assessment/assessment.md#requesting-a-practical-check) at either marked step.
 Serve scheduled and overdue requests before early requests.
 
+### Lecture activities · 90 minutes
+
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
+| ---: | --- | --- | --- |
+| 15 | **Staff demonstration** · keys — Show how the application and pgAdmin read the same database. Trace a voter ID from a current choice to the account table.<br>**Student decisions** · None<br>**Expected results** · A voter ID identifies an account. The pair of poll and voter IDs identifies a current choice. | Use polls 41 and 42 throughout the lecture. Keep the lab fixture unseen.<br>**Supplied choices** · Schema and read-only current choices view | W7-01 |
+| 10 | **Student practice** · identify — Mark the row that would change if voter 8 switches in poll 41.<br>After keys<br>**Student decisions** · Which columns rule out each other row?<br>**Expected results** · Only (41, 8) changes. Neither the name nor either ID alone isolates it. | Show two accounts with the same display name. Ask for a reason before revealing the key.<br>**Supplied choices** · Rows (41, 8, B), (41, 9, B) and (42, 8, A) | W7-01 |
+| 20 | **Staff demonstration** · lookup — Model SELECT and WHERE for voter 8 in poll 41, then join accounts by voter ID and show the name beside each ID.<br>After identify<br>**Student decisions** · None<br>**Expected results** · The filter returns one choice. The join adds a label without changing its identity. | Leave a copy of this lookup available for the lab. Show how to refresh after a committed change.<br>**Supplied choices** · Read-only SQL and the account join | W7-01 |
+| 15 | **Student practice** · history — Predict A/B for the accepted history and for current choices in poll 41.<br>After lookup<br>**Student decisions** · Which earlier choice is superseded? Which row belongs to another poll?<br>**Expected results** · History in 41 gives 1/2. Latest choices give 1/1. Without ordering, use the current view. | Collect predictions before displaying the current view. Ask what information would be missing without the order.<br>**Supplied choices** · Voters 8 and 9 chose B in 41, then 8 chose A in 41. Voter 8 also chose A in 42. | W7-01 |
+| 15 | **Staff demonstration** · group — Show WHERE before GROUP BY choice and COUNT(*). Contrast the current rows across both polls with those for 41.<br>After history<br>**Student decisions** · None<br>**Expected results** · Both polls together give 2/1. Filtering to 41 removes the unrelated A. | Keep the contributing IDs visible beside the aggregate. Explain that a missing group contributes zero.<br>**Supplied choices** · Grouped query and current rows | W7-02 |
+| 15 | **Student practice** · forecast-counts — Now voter 9 also switches to A in 41. Predict the groups before the reveal and judge a response of 1/1.<br>After group<br>**Student decisions** · What counts should the API return? Could checking only the total catch this error?<br>**Expected results** · SQL returns one A group of two, so A/B is 2/0. Compare the service input and output because both totals are two. | Ask pairs to name the next values to inspect if the total agrees.<br>**Supplied choices** · Same current view and query restricted to 41 | W7-03 |
+
 ### Which votes belong to this poll? · 45 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 10 | **Student practice** · inspect — On the working build predict the tally, adapt the lookup to record both polls before the switch and capture Ana’s request in the browser. Match the request to its handler. | Prepare pgAdmin and a query example for another voter. Record hints separately. | W7-01 |
-| 8 | **Student practice** · join — Repeat the lookup and run the supplied join. Verify the changed row and unchanged control, close and refresh. Identify the latest-choice rule, then load the faulty snapshot. | Record whether the trace was unaided. The snapshot includes Ana’s A in closed poll 18. | W7-01 |
-| 10 | **Student practice** · trace — Match the 3/0 results request to its event. Find the row for poll 18 and locate the missing filter. | Reuse the week 5 search and provide the log message as a source navigation hint. | W7-02 |
-| 12 | **Student practice** · filter — Apply the filter patch, test, deploy and repeat the request. The repository returns only poll 17 rows but the page shows 2/0. | Time the build and ingestion delay. Check the deployed revision before interpreting an old result. | W7-02 |
-| 5 | **Eligible for a practical check** · predict — Record both counts in the report, explain the passing test and predict what the next check will show. | Accept a testable hypothesis before debugger confirmation. | W7-02, W7-03 |
+| 10 | **Student practice** · [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · inspect — Work alone through the opening prompt. Capture the switch and acknowledgement, follow the handler to the write and keep both lookups.<br>**Student decisions** · Which filters identify the same choice across the switch? Which rows should stay fixed?<br>**Expected results** · Predict 1/1. Show Ana A to B, Ben A and Ana’s A in 18 unchanged. Trace the replacement by key and check the refreshed result. | Prepare pgAdmin in advance. Record progress before any hint, including where the student stopped.<br>**Supplied choices** · Opening prompt, working build and lookup for a different voter | W7-01 |
+| 5 | **Student practice** · [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · join — Finish or review the lookup and replacement rule. Run the supplied join and explain which rows count.<br>After inspect<br>**Student decisions** · Which IDs establish identity even if names coincide?<br>**Expected results** · The joined rows identify Ana’s B and Ben’s A in 17. Ana’s A in 18 contributes to neither count. | Supply missing steps only after recording the individual attempt. Use the saved before and after rows.<br>**Supplied choices** · Account join and any missing lookup steps | W7-01 |
+| 3 | **Student practice** · [EX-007 · Compare the vote exchange with the results page](../../../exercises/ex/EX-007.md) · page — Use the saved acknowledgement, close as owner if needed and refresh as Ana. Compare the fresh response with the settled page for poll 17.<br>After join<br>**Student decisions** · Do the acknowledgement, response and page agree with the expected switch?<br>**Expected results** · The switch is acknowledged and both response and page show 1/1. The acknowledgement alone cannot establish the tally. | Keep the owner and voter profiles separate. Check the poll and session before comparing counts.<br>**Supplied choices** · Response fields and separate sessions | W7-01 |
+| 10 | **Student practice** · [EX-012 · Separate a poll filter fault from a tally fault](../../../exercises/ex/EX-012.md) · trace — Load the faulty copy. Match the 3/0 results request to its event. Find the row for poll 18 and locate the missing filter.<br>After page<br>**Student decisions** · Which row cannot belong to this request? Which call chose it?<br>**Expected results** · The page and response show 3/0. The matching event includes (18, Ana, A) alongside (17, Ana, B) and (17, Ben, A). The query lacks a poll predicate. | Search OpenObserve by request ID. Offer the log message as a VS Code search hint only after students try to find the caller.<br>**Supplied choices** · Faulty snapshot with closed polls and the results URL | W7-02 |
+| 12 | **Student practice** · [EX-012 · Separate a poll filter fault from a tally fault](../../../exercises/ex/EX-012.md) · filter — Check and apply the filter patch with Git, inspect the diff and run the repository case with pytest. Deploy with `./lab deploy`, verify the revision and repeat the request.<br>After trace<br>**Student decisions** · What shows the new build is running? Which row disappeared from the fresh event?<br>**Expected results** · The tested and running revisions match. The test passes and the new event contains only Ana B and Ben A for 17, yet the page shows 2/0. | Time the build and ingestion delay. Check the deployed revision before interpreting an old result.<br>**Supplied choices** · Git patch, pytest repository case and staging command | W7-02 |
+| 5 | **Eligible for a practical check** · predict — Record both counts in the report, explain the passing test and predict what the next check will show.<br>After filter<br>**Student decisions** · What could account for 2/0? What observation would contradict your explanation?<br>**Expected results** · Record 2/0 and both returned rows. The test checks row selection. Predict where the correct B might first become a credit to A. | Accept a testable hypothesis before debugger confirmation.<br>**Supplied choices** · Five prompts in REPORT.md | W7-02, W7-03 |
 
 ### Which choice gets Ana’s vote? · 55 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 8 | **Student practice** · compare — Group current choices for poll 17 in SQL and compare 1/1 with the API’s 2/0. | Reuse the filter and change only the aggregation. | W7-03 |
-| 12 | **Student practice** · debug — Pause the local service as it credits Ana’s B to A. Compare its input and result. | Verify the same seed data and first patch locally. Check which host the browser targets. | W7-03 |
-| 15 | **Student practice** · deploy — Apply the tally patch, run both tests and deploy. Check 1/1 for poll 17 and 1/0 for poll 18. | Before running the two-poll case, predict what the single-poll test leaves untested. | W7-04, W7-05 |
-| 12 | **Eligible for a practical check** · repeat — Reset to open poll 17 with both voters on A. Repeat the switch, inspect the saved B, close and verify both polls. Save evidence before resetting. | Keep the teacher and student sessions separate. Students can [update a queued request](../../../assessment/assessment.md#requesting-a-practical-check) without losing their place. After reset, ask for a repeat or choose another eligible checkpoint. | W7-04 |
-| 8 | **Student practice** · review — Explain the test claim using the saved results and submit the lab for checking. | Time the checker response and any retry. Reuse the earlier test results. | W7-05 |
+| 8 | **Student practice** · [EX-012 · Separate a poll filter fault from a tally fault](../../../exercises/ex/EX-012.md) · compare — Group current choices for poll 17 in SQL and compare 1/1 with the API’s 2/0.<br>After predict<br>**Student decisions** · Which poll belongs in the filter? What does the difference localize?<br>**Expected results** · SQL gives 1/1 for 17 while the API gives 2/0. The stored B survived. The calculation still needs inspection. | Reuse the filter and change only the aggregation.<br>**Supplied choices** · Read-only GROUP BY query on current choices | W7-03 |
+| 12 | **Student practice** · [EX-012 · Separate a poll filter fault from a tally fault](../../../exercises/ex/EX-012.md) · debug — Step through the local tally for Ana and compare the input, accumulator and return value.<br>After compare<br>**Student decisions** · Where does the calculated count first diverge from the input?<br>**Expected results** · Ana enters as B but the update increments A. The service returns 2/0 before rendering. | Verify the same seed data and first patch locally. Check which host the browser targets.<br>**Supplied choices** · Local seed, filter repair and debugger launch configuration | W7-03 |
+| 15 | **Student practice** · [EX-012 · Separate a poll filter fault from a tally fault](../../../exercises/ex/EX-012.md) · deploy — Check the Git diff after applying the tally patch. Run the single-poll case, predict and run the two-poll case on fresh data, then deploy, verify the revision and refresh both closed polls.<br>After debug<br>**Student decisions** · Before the second run, could a missing filter pass the first? What would it return with the extra A?<br>**Expected results** · Both tests pass. Without filtering, the second case would give 2/1 instead of 1/1 for 17. The running revision matches the tested one and returns 1/1 for 17 and 1/0 for 18. | Supply pytest IDs and guide the comparison of the revision reported by `./lab deploy` with the tested commit.<br>**Supplied choices** · Tally patch, simulated claim, one-poll and two-poll pytest cases | W7-04, W7-05 |
+| 12 | **Eligible for a practical check** · [EX-012 · Separate a poll filter fault from a tally fault](../../../exercises/ex/EX-012.md) · repeat — Reset to open poll 17 with both voters on A. Repeat the switch, inspect the saved B, close and verify both polls. Save evidence before resetting.<br>After deploy<br>**Student decisions** · Which stored values and refreshed results would rule out a lost switch or a change to the control?<br>**Expected results** · Ana has B and Ben A in 17. After closure, 17 shows 1/1 and 18 still has Ana’s A and shows 1/0. | Keep the teacher and student sessions separate. Students can [update a queued request](../../../assessment/assessment.md#requesting-a-practical-check) without losing their place. After reset, ask for a repeat or choose another eligible checkpoint.<br>**Supplied choices** · Reset procedure and separate owner and voter sessions | W7-04 |
+| 8 | **Student practice** · review — Explain the test claim using the saved results and submit the lab for checking.<br>After repeat<br>**Student decisions** · Which part of the claim exceeds the evidence?<br>**Expected results** · The first case supports the switch only. Adding Ana’s A in 18 leaves 17 at 1/1 for this fixture. Neither run proves isolation for all inputs. | Time the checker response and any retry. Reuse the earlier test results.<br>**Supplied choices** · Simulated claim and both saved test inputs and results | W7-05 |
 
 ## Teaching links
 
@@ -102,8 +119,13 @@ Unlisted items have unknown coverage.
 
 | Source | Role | Item |
 | --- | --- | --- |
-| inspect | Guided practice | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md)<br>[OP-005 · Browse stored rows](../../../operations/op/OP-005.md)<br>[OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) |
+| keys | Exposure | [OP-005 · Browse stored rows](../../../operations/op/OP-005.md) |
+| lookup | Exposure | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) |
+| group | Exposure | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) |
+| inspect | Assumed prerequisite | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md)<br>[OP-007 · Find a call in source code](../../../operations/op/OP-007.md) |
+| inspect | Independent practice | [OP-005 · Browse stored rows](../../../operations/op/OP-005.md)<br>[OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) |
 | join | Guided practice | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) |
+| page | Guided practice | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) |
 | trace | Guided practice | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md)<br>[OP-007 · Find a call in source code](../../../operations/op/OP-007.md) |
 | filter | Assumed prerequisite | [OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md)<br>[OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) |
 | filter | Guided practice | [OP-008 · Run a supplied test](../../../operations/op/OP-008.md)<br>[OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md) |
@@ -128,14 +150,21 @@ Only tools identified in the pilot or its linked instructions are named.
 
 | Activity | Operations and tools |
 | --- | --- |
-| inspect | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md)<br>[OP-005 · Browse stored rows](../../../operations/op/OP-005.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md)<br>[OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md) |
+| keys | [OP-005 · Browse stored rows](../../../operations/op/OP-005.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md) |
+| identify | No separate operation. Annotate printed rows. |
+| lookup | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md) |
+| history | No separate operation. Tally ordered changes on paper. |
+| group | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md) |
+| forecast-counts | No separate operation. Predict grouped results from the projected rows. |
+| inspect | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md)<br>[OP-005 · Browse stored rows](../../../operations/op/OP-005.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md)<br>[OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md)<br>[OP-007 · Find a call in source code](../../../operations/op/OP-007.md) with [TOOL-009 · VS Code](../../../tools/tool/TOOL-009.md) |
 | join | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md) |
-| trace | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md) with [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md)<br>[OP-007 · Find a call in source code](../../../operations/op/OP-007.md) |
-| filter | [OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md)<br>[OP-008 · Run a supplied test](../../../operations/op/OP-008.md)<br>[OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md)<br>[OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md) with [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md) |
+| page | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md) |
+| trace | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md) with [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md)<br>[OP-007 · Find a call in source code](../../../operations/op/OP-007.md) with [TOOL-009 · VS Code](../../../tools/tool/TOOL-009.md) |
+| filter | [OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md) with [TOOL-007 · Git](../../../tools/tool/TOOL-007.md)<br>[OP-008 · Run a supplied test](../../../operations/op/OP-008.md) with [TOOL-010 · pytest](../../../tools/tool/TOOL-010.md)<br>[OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) with [TOOL-027 · Course script (./lab)](../../../tools/tool/TOOL-027.md)<br>[OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md) with [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md) |
 | predict | No separate operation. Students explain the existing results and predict the next observation before running another check. |
 | compare | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md) |
 | debug | [OP-003 · Pause at a breakpoint and inspect a value](../../../operations/op/OP-003.md) with [TOOL-003 · Python debugger](../../../tools/tool/TOOL-003.md) |
-| deploy | [OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md)<br>[OP-008 · Run a supplied test](../../../operations/op/OP-008.md)<br>[OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md)<br>[OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md) |
+| deploy | [OP-010 · Apply a supplied patch](../../../operations/op/OP-010.md) with [TOOL-007 · Git](../../../tools/tool/TOOL-007.md)<br>[OP-008 · Run a supplied test](../../../operations/op/OP-008.md) with [TOOL-010 · pytest](../../../tools/tool/TOOL-010.md)<br>[OP-009 · Deploy a revision to staging](../../../operations/op/OP-009.md) with [TOOL-027 · Course script (./lab)](../../../tools/tool/TOOL-027.md)<br>[OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md) |
 | repeat | [OP-005 · Browse stored rows](../../../operations/op/OP-005.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md)<br>[OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md) |
 | review | No separate operation. Students judge the claim from saved results. Submitting the lab is an administrative step. |
 
@@ -146,14 +175,18 @@ They add no individual passing requirements.
 
 | Outcome | Targets | What the evidence can establish |
 | --- | --- | --- |
-| W7-01 | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md)<br>[CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) | The same voter can appear in both polls. A supplied join guides identification but leaves independent filter selection untested. |
-| W7-02 | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md)<br>[CMP-015 · Locate code by responsibility](../../../competencies/cmp/CMP-015.md)<br>[CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md) | The row from poll 18 explains the extra vote. A source hint can supply the route to the code. |
+| W7-01 | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md)<br>[CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) | The same voter can appear in both polls. Only filters selected before hints show unaided choice. The supplied join shows how names relate to IDs. |
+| W7-02 | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md)<br>[CMP-015 · Locate code by responsibility](../../../competencies/cmp/CMP-015.md)<br>[CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md) | The row from poll 18 explains the extra vote. Record whether a log hint supplied the route to the code. |
 | W7-03 | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md)<br>[CMP-008 · Explain how code transforms an input](../../../competencies/cmp/CMP-008.md)<br>[CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md) | The total masks the wrong distribution. A report alone cannot show whether the student inspected the calculation. |
-| W7-04 | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md)<br>[CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md)<br>[CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) | A fresh switch tests the deployed revision. The final API tally alone cannot show whether the student checked storage. |
+| W7-04 | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md)<br>[CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md)<br>[CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) | A fresh switch tests the deployed revision. The final API tally alone cannot show whether the student checked storage or the running revision. |
 | W7-05 | [CMP-006 · Judge whether a check can detect a violation](../../../competencies/cmp/CMP-006.md) | Predicting how a missing filter could pass the first test exposes a gap in the claim. The second case is supplied, so success leaves independent choice of a discriminating case untested. |
 
 ## Assessment coverage
 
+Review each student’s initial choice of filters against the hints received.
+Keep a supplied predicate, search term or breakpoint separate from a choice the student justified unaided.
+Ask which observation changed their diagnosis.
+A passing API run can follow both supplied patches without any SQL, log or debugger inspection.
 Use the criteria for feedback during practice.
 A TA samples a completed checkpoint during an [individual check](../../../assessment/assessment.md#frequency).
 Participation counts toward the lab pass requirement even with guidance.
@@ -162,11 +195,11 @@ Only the [API cases and report completeness](../../../assessment/assessment.md#w
 
 | Evidence type | Related outcomes | What to check | Limits of the evidence |
 | --- | --- | --- | --- |
-| Sampled demonstration · filter-demo | W7-01, W7-02 | At the [first checkpoint](../../../assessment/assessment.md#verify-the-first-repair), ask for the matching IDs, fresh event and explanation of the remaining discrepancy. | A hypothesis about the service still needs confirmation. |
+| Sampled demonstration · filter-demo | W7-01, W7-02 | At the [first checkpoint](../../../assessment/assessment.md#verify-the-first-repair), ask which IDs isolate the changed row, which row disappeared from the fresh event and why 2/0 still fails. Compare with the opening record and note any supplied filters or source hint. | Guided reproduction cannot establish independent selection. The service hypothesis still needs confirmation. |
 | Optional observation · debug-demo | W7-03 | When possible, watch the student compare both SQL counts with the calculation in the debugger. | The earlier report alone cannot establish debugger use. |
-| Sampled demonstration · repeat-demo | W7-04 | At the [second checkpoint](../../../assessment/assessment.md#verify-the-second-repair), ask for the stored B and both final tallies. | The total alone cannot reveal a vote credited to the wrong choice. |
+| Sampled demonstration · repeat-demo | W7-04 | At the [second checkpoint](../../../assessment/assessment.md#verify-the-second-repair), ask for the tested and running revisions, the stored B and both final tallies. | The total alone cannot reveal a vote credited to the wrong choice. |
 | Practice | W7-05 | Review the explanation of the simulated claim against both test inputs. | Report completeness cannot establish sound judgment. |
-| Graded API result | W7-02 | Poll filtering earns 40 points. | The result cannot establish how the student found the fault. |
+| Graded API result | W7-02 | With no switch, 2/0 for 17 and 1/0 for 18 earn 40 points. | The result cannot establish how the student found the fault. |
 | Graded API result | W7-03, W7-04 | Passing both switch directions earns 40 points and the combined case earns 10. | API cases cannot establish debugger use or manual verification of the stored change. |
 | Graded completeness | W7-02, W7-03 | A complete [first repair report](../../../assessment/assessment.md#week-7-report-after-the-first-repair) earns 10 points. | The checker verifies required entries without grading the reasoning. |
 | Proposed quiz | W7-05 | Ask students to judge a different claim using supplied test inputs. | This probes individual reasoning but cannot demonstrate that the student ran the tests. |

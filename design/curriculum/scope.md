@@ -266,11 +266,13 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Software variant** · [SV-007 · Current choices and totals](../software-variants/sv/SV-007.md)
 
-**Lab exercises** · No exercises linked yet
+**Lab exercises** · [EX-006 · Explain both counts from stored choices](../exercises/ex/EX-006.md), [EX-007 · Compare the vote exchange with the results page](../exercises/ex/EX-007.md), [EX-012 · Separate a poll filter fault from a tally fault](../exercises/ex/EX-012.md)
 
 [Topic notes](../topics/database.md) · Changed acceptance criteria
 
-Ana and Ben voted A in poll 17. Ana switched to B. Why does the closed poll show three votes for A and none for B?
+[PROB-003 · A changed vote leaves the tally unchanged](../problems/prob/PROB-003.md)
+
+On the working build, predict both counts when Ana switches from A to B in poll 17. Can you trace her choice from request to refreshed result?
 
 **Lecture · 90 min**
 

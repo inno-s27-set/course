@@ -2,6 +2,7 @@
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
+import tomllib
 import unittest
 from unittest.mock import patch
 
@@ -80,9 +81,8 @@ class PlanTests(unittest.TestCase):
                 self.assertIn("## Depth limit\n", body)
 
     def lecture_plan(self):
-        path = self.records / "PLAN-007/plan.toml"
-        with path.open("a") as source:
-            source.write("""
+        plans = load_plans(self.root)
+        plans["count"]["lecture"]["activities"] = tomllib.loads("""
 [[lecture.activities]]
 id = "model"
 actor = "staff"
@@ -107,8 +107,9 @@ no_operation = "Reason from the projected rows."
 decisions = ["Which rows count?"]
 supplied = []
 results = ["One vote per voter."]
-""")
-        return load_plans(self.root)
+""")["lecture"]["activities"]
+        validate(plans)
+        return plans
 
     def test_lecture_guide_and_lab_clock(self):
         plans = self.lecture_plan()
@@ -125,7 +126,7 @@ results = ["One vote per voter."]
         self.assertIn("**Student practice** · forecast", guide)
         self.assertIn("**Supplied choices** · None", guide)
         self.assertIn("**Supplied choices** · Poll ID", guide)
-        self.assertEqual(guide.count("**Student decisions**"), 1)
+        self.assertEqual(guide.split("### ", 2)[1].count("**Student decisions**"), 1)
         self.assertIn("Which rows count?", guide)
         self.assertIn("One vote per voter.", guide)
         self.assertIn("No separate operation. Reason from the projected rows.", page)
@@ -277,6 +278,7 @@ results = ["One vote per voter."]
         pages = views(plans, self.root)
         self.assertIn("| debug | Guided practice |", pages[self.records / "PLAN-007/README.md"])
         # Isolate the legacy format even as the live plan gains explicit roles.
+        plans["count"]["lecture"].pop("activities")
         for step in plans["count"]["activities"]:
             if "teaching" in step:
                 step["operations"] = list(step.pop("teaching"))

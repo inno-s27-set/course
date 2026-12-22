@@ -11,45 +11,43 @@ Practical checks are sampled. They do not establish that every student used the 
 
 | Week | Recorded tools | Introduced | Reused | Quiz | Individual practical |
 | --- | --- | --- | --- | --- | --- |
-| 7 | Browser, OpenObserve, Python debugger, pgAdmin, ? | ? | ? | — | OpenObserve, pgAdmin |
-
-Activity tool selections are missing for OP-007, OP-008, OP-009, OP-010.
+| 7 | Browser, Course script (./lab), OpenObserve, Python debugger, VS Code, pgAdmin, pytest | ? | ? | — | OpenObserve, pgAdmin |
 
 ## Tool matrix
 
 | Tool | Mentioned | Demonstrated | Practised | Quiz | Individual practical |
 | --- | --- | --- | --- | --- | --- |
-| [psql](../tools/tool/TOOL-001.md) | ? | ? | ? | — | — |
-| [uv](../tools/tool/TOOL-002.md) | ? | ? | ? | — | — |
-| [Python debugger](../tools/tool/TOOL-003.md) | ? | ? | [W7](#tool-003) | — | — |
-| [OpenObserve](../tools/tool/TOOL-004.md) | ? | ? | [W7](#tool-004) | — | [W7](#tool-004) |
-| [pgAdmin](../tools/tool/TOOL-005.md) | ? | ? | [W7](#tool-005) | — | [W7](#tool-005) |
-| [Browser](../tools/tool/TOOL-006.md) | ? | ? | [W7](#tool-006) | — | — |
-| [Git](../tools/tool/TOOL-007.md) | ? | ? | ? | — | — |
-| [GitHub](../tools/tool/TOOL-008.md) | ? | ? | ? | — | — |
-| [VS Code](../tools/tool/TOOL-009.md) | ? | ? | ? | — | — |
-| [pytest](../tools/tool/TOOL-010.md) | ? | ? | ? | — | — |
-| [Docker](../tools/tool/TOOL-011.md) | ? | ? | ? | — | — |
-| [Docker Compose](../tools/tool/TOOL-012.md) | ? | ? | ? | — | — |
-| [Nix](../tools/tool/TOOL-013.md) | ? | ? | ? | — | — |
-| [SSH](../tools/tool/TOOL-014.md) | ? | ? | ? | — | — |
-| [GitHub Actions](../tools/tool/TOOL-015.md) | ? | ? | ? | — | — |
-| [curl](../tools/tool/TOOL-016.md) | ? | ? | ? | — | — |
-| [Swagger UI](../tools/tool/TOOL-017.md) | ? | ? | ? | — | — |
-| [Ruff](../tools/tool/TOOL-018.md) | ? | ? | ? | — | — |
-| [Pyright](../tools/tool/TOOL-019.md) | ? | ? | ? | — | — |
-| [Playwright](../tools/tool/TOOL-020.md) | ? | ? | ? | — | — |
-| [ripgrep](../tools/tool/TOOL-021.md) | ? | ? | ? | — | — |
-| [direnv](../tools/tool/TOOL-022.md) | ? | ? | ? | — | — |
-| [Browser DevTools](../tools/tool/TOOL-023.md) | ? | ? | ? | — | — |
-| [Python interpreter](../tools/tool/TOOL-024.md) | ? | ? | ? | — | — |
-| [pnpm](../tools/tool/TOOL-025.md) | ? | ? | ? | — | — |
-| [Poe the Poet (poe)](../tools/tool/TOOL-026.md) | ? | ? | ? | — | — |
-| [Course script (./lab)](../tools/tool/TOOL-027.md) | ? | ? | ? | — | — |
-| [Terminal and shell](../tools/tool/TOOL-028.md) | ? | ? | ? | — | — |
-| [jq](../tools/tool/TOOL-029.md) | ? | ? | ? | — | — |
-| [GitLens](../tools/tool/TOOL-030.md) | ? | ? | ? | — | — |
-| [ty](../tools/tool/TOOL-031.md) | ? | ? | ? | — | — |
+| [psql](../tools/tool/TOOL-001.md) | — | — | — | — | — |
+| [uv](../tools/tool/TOOL-002.md) | — | — | — | — | — |
+| [Python debugger](../tools/tool/TOOL-003.md) | — | — | [W7](#tool-003) | — | — |
+| [OpenObserve](../tools/tool/TOOL-004.md) | — | — | [W7](#tool-004) | — | [W7](#tool-004) |
+| [pgAdmin](../tools/tool/TOOL-005.md) | — | [W7](#tool-005) | [W7](#tool-005) | — | [W7](#tool-005) |
+| [Browser](../tools/tool/TOOL-006.md) | — | — | [W7](#tool-006) | — | — |
+| [Git](../tools/tool/TOOL-007.md) | — | — | — | — | — |
+| [GitHub](../tools/tool/TOOL-008.md) | — | — | — | — | — |
+| [VS Code](../tools/tool/TOOL-009.md) | — | — | [W7](#tool-009) | — | — |
+| [pytest](../tools/tool/TOOL-010.md) | — | — | [W7](#tool-010) | — | — |
+| [Docker](../tools/tool/TOOL-011.md) | — | — | — | — | — |
+| [Docker Compose](../tools/tool/TOOL-012.md) | — | — | — | — | — |
+| [Nix](../tools/tool/TOOL-013.md) | — | — | — | — | — |
+| [SSH](../tools/tool/TOOL-014.md) | — | — | — | — | — |
+| [GitHub Actions](../tools/tool/TOOL-015.md) | — | — | — | — | — |
+| [curl](../tools/tool/TOOL-016.md) | — | — | — | — | — |
+| [Swagger UI](../tools/tool/TOOL-017.md) | — | — | — | — | — |
+| [Ruff](../tools/tool/TOOL-018.md) | — | — | — | — | — |
+| [Pyright](../tools/tool/TOOL-019.md) | — | — | — | — | — |
+| [Playwright](../tools/tool/TOOL-020.md) | — | — | — | — | — |
+| [ripgrep](../tools/tool/TOOL-021.md) | — | — | — | — | — |
+| [direnv](../tools/tool/TOOL-022.md) | — | — | — | — | — |
+| [Browser DevTools](../tools/tool/TOOL-023.md) | — | — | — | — | — |
+| [Python interpreter](../tools/tool/TOOL-024.md) | — | — | — | — | — |
+| [pnpm](../tools/tool/TOOL-025.md) | — | — | — | — | — |
+| [Poe the Poet (poe)](../tools/tool/TOOL-026.md) | — | — | — | — | — |
+| [Course script (./lab)](../tools/tool/TOOL-027.md) | — | — | [W7](#tool-027) | — | — |
+| [Terminal and shell](../tools/tool/TOOL-028.md) | — | — | — | — | — |
+| [jq](../tools/tool/TOOL-029.md) | — | — | — | — | — |
+| [GitLens](../tools/tool/TOOL-030.md) | — | — | — | — | — |
+| [ty](../tools/tool/TOOL-031.md) | — | — | — | — | — |
 
 ## Evidence
 
@@ -72,6 +70,7 @@ Activity and check IDs refer to the [pilot records](../plans/plan/PLAN-007/plan.
 
 **pgAdmin**
 
+- Demonstrated — `lecture`, `keys`, `lookup`, `group`
 - Practised — `inspect`, `join`, `compare`, `repeat`
 - Individual practical — `repeat-demo`
 
@@ -79,4 +78,22 @@ Activity and check IDs refer to the [pilot records](../plans/plan/PLAN-007/plan.
 
 **Browser**
 
-- Practised — `inspect`, `trace`, `filter`, `deploy`, `repeat`
+- Practised — `page`, `trace`, `filter`, `deploy`, `repeat`
+
+### TOOL-009
+
+**VS Code**
+
+- Practised — `trace`
+
+### TOOL-010
+
+**pytest**
+
+- Practised — `filter`, `deploy`
+
+### TOOL-027
+
+**Course script (./lab)**
+
+- Practised — `deploy`

@@ -25,14 +25,25 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(evidence["Individual practical"],
                          {"TOOL-004": ["filter-demo"], "TOOL-005": ["repeat-demo"]})
         self.assertFalse(evidence["Quiz"])
-        self.assertEqual(unknown, {"Mentioned", "Demonstrated", "Practised"})
-        self.assertIn("OP-007", unmapped)
+        self.assertFalse(unknown)
+        self.assertFalse(unmapped)
+        self.assertEqual(evidence["Demonstrated"]["TOOL-005"], ["lecture", "keys", "lookup", "group"])
+        self.assertIn("trace", evidence["Practised"]["TOOL-009"])
+        self.assertIn("filter", evidence["Practised"]["TOOL-010"])
+        self.assertEqual(evidence["Practised"]["TOOL-027"], ["deploy"])
+        self.assertNotIn("TOOL-007", evidence["Practised"])
+
+    def test_missing_selection(self):
+        del self.pilot["operation_tools"]["OP-007"]
+        _, unknown, unmapped = self.collect()
+        self.assertEqual(unknown, {"Practised"})
+        self.assertEqual(unmapped, {"OP-007"})
 
     def test_independent_categories(self):
         self.pilot["lecture"] = dict(mentioned_tools=["TOOL-001"], demonstrated_tools=[])
         self.quiz["tested_tools"] = ["TOOL-003"]
         evidence, unknown, _ = self.collect()
-        self.assertEqual(unknown, {"Practised"})
+        self.assertFalse(unknown)
         self.assertEqual(evidence["Mentioned"], {"TOOL-001": ["lecture"]})
         self.assertFalse(evidence["Demonstrated"])
         self.assertEqual(evidence["Quiz"], {"TOOL-003": ["quiz"]})

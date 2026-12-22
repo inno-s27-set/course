@@ -129,7 +129,7 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("W3-02 · compare, repair", lookup)
         self.assertIn("Independent attempt · Before hints", lookup)
         self.assertIn("select poll and voter filters", lookup)
-        self.assertIn("W7-01 · inspect, join", lookup)
+        self.assertIn("W7-01 · identify, history, inspect, join, page", lookup)
         self.assertIn("transfer to another voter open", lookup)
         self.assertEqual(lookup.split("Week 8</a>")[1].count("No mapping"), 4)
 
