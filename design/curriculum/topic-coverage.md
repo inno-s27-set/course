@@ -13,7 +13,7 @@ Only timed activities count. Summary budgets and activities with only assumed pr
 
 - [Week 3](../plans/plan/PLAN-003/README.md) · 100 min
 - [Week 4](../plans/plan/PLAN-004/README.md) · 100 min
-- [Week 7](../plans/plan/PLAN-007/README.md) · 135 min
+- [Week 7](../plans/plan/PLAN-007/README.md) · 175 min
 
 Weeks omitted below have unknown coverage for every item.
 
@@ -83,6 +83,18 @@ Weeks omitted below have unknown coverage for every item.
 
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
 | --- | --- | --- | --- | --- | --- | --- |
+| [CONCEPT-009 · Composite key](../concepts/concept/CONCEPT-009.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-009 · Composite key](../concepts/concept/CONCEPT-009.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-009 · Composite key](../concepts/concept/CONCEPT-009.md) | [Week 7](../plans/plan/PLAN-007/README.md) | [keys](../plans/plan/PLAN-007/README.md#instructor-guide) | [identify](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | Unknown | Unknown |
+| [CONCEPT-010 · Current state and event history](../concepts/concept/CONCEPT-010.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-010 · Current state and event history](../concepts/concept/CONCEPT-010.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-010 · Current state and event history](../concepts/concept/CONCEPT-010.md) | [Week 7](../plans/plan/PLAN-007/README.md) | [group](../plans/plan/PLAN-007/README.md#instructor-guide) | [history](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | Unknown | Unknown |
+| [PRIN-004 · The latest accepted update determines a replacement value](../principles/prin/PRIN-004.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [PRIN-004 · The latest accepted update determines a replacement value](../principles/prin/PRIN-004.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [PRIN-004 · The latest accepted update determines a replacement value](../principles/prin/PRIN-004.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [history](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | Unknown | Unknown |
+| [PRIN-005 · Moving one item between groups preserves the total](../principles/prin/PRIN-005.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [PRIN-005 · Moving one item between groups preserves the total](../principles/prin/PRIN-005.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [PRIN-005 · Moving one item between groups preserves the total](../principles/prin/PRIN-005.md) | [Week 7](../plans/plan/PLAN-007/README.md) | [group](../plans/plan/PLAN-007/README.md#instructor-guide) | [forecast-counts](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | Unknown | Unknown |
 | [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 7](../plans/plan/PLAN-007/README.md) | [keys](../plans/plan/PLAN-007/README.md#instructor-guide) | Unknown | Unknown | Unknown | Unknown |
@@ -154,7 +166,7 @@ Weeks omitted below have unknown coverage for every item.
 | --- | --- | --- | --- | --- | --- | --- |
 | [CONCEPT-007 · Test oracle](../concepts/concept/CONCEPT-007.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [CONCEPT-007 · Test oracle](../concepts/concept/CONCEPT-007.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [CONCEPT-007 · Test oracle](../concepts/concept/CONCEPT-007.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT-007 · Test oracle](../concepts/concept/CONCEPT-007.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [forecast-counts](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |

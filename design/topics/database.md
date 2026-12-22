@@ -2,6 +2,10 @@
 
 ## Members
 
+- [CONCEPT-009 · Composite key](../concepts/concept/CONCEPT-009.md)
+- [CONCEPT-010 · Current state and event history](../concepts/concept/CONCEPT-010.md)
+- [PRIN-004 · The latest accepted update determines a replacement value](../principles/prin/PRIN-004.md)
+- [PRIN-005 · Moving one item between groups preserves the total](../principles/prin/PRIN-005.md)
 - [OP-005 · Browse stored rows](../operations/op/OP-005.md)
 - [OP-001 · Execute a read-only SQL query](../operations/op/OP-001.md)
 

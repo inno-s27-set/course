@@ -1,3 +1,4 @@
+let summarize = import "../../../../lectures/lecture-07/coverage.ncl" in
 let material = import "../../../../lectures/lecture-07/lecture.ncl" in
 {
   key = "count",
@@ -20,21 +21,16 @@ let material = import "../../../../lectures/lecture-07/lecture.ncl" in
   assessment_notes = "Sample the working trace and the candidate verdicts. The [grading cases](../../../assessment/assessment.md#week-7-counting-checks) require a separate submitted build and checker. No points follow from a replay alone.",
   lecture = {
     mentioned_tools = [],
-    demonstrated_tools = ["TOOL-005"],
+    demonstrated_tools = std.array.dedup (std.array.flatten
+      (std.array.map (fun a => std.record.values a.operation_tools) activities)),
     minutes = 90,
     focus = material.focus,
-    activities = std.array.map (fun a => a & material.prompts."%{a.id}") [
+    activities = std.array.map (fun a => a & material.prompts."%{a.id}" & summarize material a.id) [
       {
         id = "keys",
         actor = "staff",
         minutes = 15,
         outcomes = ["W7-01"],
-        teaching = {
-          OP-005 = "introduce",
-        },
-        operation_tools = {
-          OP-005 = "TOOL-005",
-        },
       },
       {
         id = "identify",
@@ -45,38 +41,26 @@ let material = import "../../../../lectures/lecture-07/lecture.ncl" in
         no_operation = "Annotate printed rows.",
       },
       {
-        id = "lookup",
-        actor = "staff",
-        minutes = 20,
-        requires = ["identify"],
-        outcomes = ["W7-01"],
-        teaching = {
-          OP-001 = "introduce",
-        },
-        operation_tools = {
-          OP-001 = "TOOL-005",
-        },
-      },
-      {
         id = "history",
         actor = "student",
         minutes = 15,
-        requires = ["lookup"],
+        requires = ["identify"],
         outcomes = ["W7-01"],
         no_operation = "Tally ordered changes on paper.",
+      },
+      {
+        id = "lookup",
+        actor = "staff",
+        minutes = 20,
+        requires = ["history"],
+        outcomes = ["W7-01"],
       },
       {
         id = "group",
         actor = "staff",
         minutes = 15,
-        requires = ["history"],
+        requires = ["lookup"],
         outcomes = ["W7-02"],
-        teaching = {
-          OP-001 = "introduce",
-        },
-        operation_tools = {
-          OP-001 = "TOOL-005",
-        },
       },
       {
         id = "forecast-counts",

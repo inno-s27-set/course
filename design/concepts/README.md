@@ -11,6 +11,8 @@ The [Containers example](../topics/containers.md#worked-example) starts with sto
 - [CONCEPT-006 · Authorization](concept/CONCEPT-006.md)
 - [CONCEPT-007 · Test oracle](concept/CONCEPT-007.md)
 - [CONCEPT-008 · Measurement boundary](concept/CONCEPT-008.md)
+- [CONCEPT-009 · Composite key](concept/CONCEPT-009.md)
+- [CONCEPT-010 · Current state and event history](concept/CONCEPT-010.md)
 
 ## When to add a concept
 

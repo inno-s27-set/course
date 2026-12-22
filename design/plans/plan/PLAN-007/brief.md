@@ -51,8 +51,8 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-03`
 
 - Lecture · keys — Project read-only pgAdmin on a separate database. Reset to voters 8 and 9 with the same name and B in 41, plus voter 8 with A in 42.
 - Lecture · identify — Printed rows only.
-- Lecture · lookup — Join accounts by voter ID. Change voter 8 to A in 41 and refresh in a separate session.
 - Lecture · history — Paper history only.
+- Lecture · lookup — Join accounts by voter ID. Change voter 8 to A in 41 and refresh in a separate session.
 - Lecture · group — Group current choices for 41 and across polls. Verify 1/1 versus 2/1, then switch voter 9 to A in 41 and verify 2/0.
 - Lecture · forecast-counts — Predict from supplied rows on paper.
 - Check · filter-demo — Inspect the saved switch and stored choices in the working app.

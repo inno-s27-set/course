@@ -77,6 +77,24 @@ class PlanTests(unittest.TestCase):
         self.assertEqual([c["checkpoint"] for c in plan["checks"] if "checkpoint" in c],
                          ["EX-006/page", "EX-014/judge"])
 
+    def test_lecture_slide_coverage(self):
+        lecture = load_plans(self.root)["count"]["lecture"]
+        steps = lecture["activities"]
+        self.assertEqual([step["stage"] for step in steps], [
+            "Motivate", "Explain", "Derive", "Demonstrate", "Compare", "Check understanding"])
+        self.assertEqual(lecture["demonstrated_tools"], ["TOOL-005"])
+        for step in steps:
+            entries = step["coverage"]
+            for field in ("teaching", "operation_tools"):
+                self.assertEqual(step[field], {key: value for entry in entries
+                                               for key, value in entry[field].items()})
+            for entry in entries:
+                self.assertTrue(all(entry[key] for key in ("subject", "method", "level", "slide_id")))
+        self.assertEqual([e["slide_id"] for e in steps[3]["coverage"]], ["filter", "join", "refresh"])
+        self.assertEqual(steps[3]["teaching"], {"OP-001": "introduce"})
+        self.assertIn("tradeoff", steps[4]["coverage"][-1])
+        self.assertEqual(steps[-1]["teaching"]["CONCEPT-007"], "guided")
+
     def test_direct_software_needs(self):
         plans = load_plans(self.root)
         plan = plans["persistence"]

@@ -1,0 +1,12 @@
+---
+status: proposed
+---
+
+# CONCEPT-010 · Current state and event history
+
+Current state describes what holds now. An event history records changes over time.
+Several events can contribute to one current value, and different histories can end in the same state.
+
+> **Example — Lecture Polls.**
+> In the [vote investigation](../../topics/database.md#worked-example), a current B could follow an A or be the voter’s first choice.
+> To tell which happened, inspect the accepted events.

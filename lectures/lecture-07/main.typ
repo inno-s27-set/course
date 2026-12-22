@@ -81,9 +81,9 @@
     text(size: 38pt, weight: "bold", if notes [Slides #first–#last · #a.title] else if "use_problem" in s { data.question } else { s.title })
     v(12pt)
     if notes {
-      set text(size: 18pt)
+      set text(size: 16pt)
       set par(spacing: .7em)
-      label[#data.plan_id · #data.problem_id · #a.id · #a.outcomes.join(", ") · #a.actor]
+      label[#a.stage · #data.plan_id · #data.problem_id · #a.id · #a.outcomes.join(", ") · #a.actor]
       parbreak()
       strong[Setup ] + a.at("software_need", default: a.at("no_software", default: ""))
       parbreak()
@@ -92,9 +92,15 @@
       strong[Support ] + (if "reminder" in a { a.reminder + " " } else { "" }) + a.support
       parbreak()
       panel(a.results.join(" "))
-      if "principle" in a { strong[Principle ] + a.principle }
       v(1fr)
-      label((a.at("teaching", default: (:)).keys() + a.at("operation_tools", default: (:)).values() + a.at("concept_ids", default: ()) + a.at("concepts", default: ())).join(" · "))
+      for (offset, entry) in a.coverage.enumerate() {
+        parbreak()
+        strong(str(first + offset) + "  " + entry.subject)
+        h(1fr)
+        text(fill: teal, entry.method + " · " + entry.level)
+      }
+      parbreak()
+      label((a.teaching.pairs().map(((id, role)) => id + " (" + role + ")") + a.operation_tools.values()).join(" · "))
     } else {
       v(1fr)
       render(s)

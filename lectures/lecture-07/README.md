@@ -10,15 +10,28 @@ imports the focus and prompts for the course reviews. It owns the activity order
 timing, roles, and course links. [build.ncl](build.ncl) joins the two by activity ID.
 [Typst](main.typ) renders the slides and notes from the resulting JSON.
 The build checks that each slide appears once and that activity minutes add up.
-The plan supplies the [problem](../../design/problems/prob/PROB-003.md), outcomes,
-operation and tool IDs, and the exercises that follow the lecture.
-The final prediction uses the [test oracle](../../design/concepts/concept/CONCEPT-007.md).
-Other concept names and principles are local teaching notes. They do not change
-the plan’s coverage records.
+## Slide coverage
+
+In [lecture.ncl](lecture.ncl), give each slide a `coverage` record.
+Use `subject` for what students encounter, `method` for how they encounter it
+and `level` for the intended Bloom level. A demonstration can model analysis.
+Its level alone says nothing about student independence or assessment.
+
+Use `teaching` for catalogue IDs and roles and `operation_tools` for demonstrations.
+A slide can also explain a `connection` or compare alternatives in a `tradeoff`.
+The storage slide uses the same tradeoff text for projection and metadata.
+
+[coverage.ncl](coverage.ncl) follows each section’s slide order and retains
+each slide ID, method and level in the plan. It merges repeated item roles and
+tool selections within each activity. Conflicting roles for one item require
+separate activities under the current plan model. The plan derives demonstrated
+tools from the activities. Only explicit teaching links contribute to the
+[course coverage report](../../design/curriculum/topic-coverage.md).
+The final prediction is guided practice. It adds no graded check.
 
 ## Rehearsal
 
-Print slides 4, 9 and 14 for the paper activities. Pause before each reveal.
+Print slides 4, 6 and 15 for the paper activities. Pause before each reveal.
 Use the [database guide](../../design/topics/database.md) for the corresponding lab example.
 
 For a standalone SQL rehearsal, run [fixture.sql](fixture.sql) once in an empty
@@ -27,11 +40,11 @@ to the application or retain history. Use a separate writer session to simulate
 the app, committing each change before refreshing the projected read-only session.
 
 1. Run [lookup.sql](lookup.sql) and [join.sql](join.sql) before the first switch.
-2. Before slide 8, run `UPDATE current_votes SET choice = 'A' WHERE poll_id = 41 AND voter_id = 8;`
+2. Before slide 11, run `UPDATE current_votes SET choice = 'A' WHERE poll_id = 41 AND voter_id = 8;`
    in the writer session. Repeat the lookup. Leave poll 42 alone.
 3. On slides 12–13, run [count.sql](count.sql) with and without the poll filter.
-4. Before slide 14, switch voter 9 with the same update using `voter_id = 9`.
-   Collect predictions before rerunning the filtered count on slide 15.
+4. Before slide 15, switch voter 9 with the same update using `voter_id = 9`.
+   Collect predictions before rerunning the filtered count on slide 16.
 5. To repeat in this fixture, run `UPDATE current_votes SET choice = 'B' WHERE poll_id = 41;`.
 
 For the planned live demonstration, confirm both connections use the same
