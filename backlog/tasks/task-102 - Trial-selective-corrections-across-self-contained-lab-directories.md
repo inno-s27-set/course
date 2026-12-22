@@ -1,10 +1,10 @@
 ---
 id: TASK-102
-title: Trial selective diffs across independent lab repositories
+title: Trial selective corrections across self-contained lab directories
 status: To Do
 assignee: []
 created_date: '2026-12-21T13:04:13Z'
-updated_date: '2026-12-22T11:35:46Z'
+updated_date: '2026-12-22T23:51:06Z'
 labels: []
 dependencies:
   - TASK-101
@@ -18,15 +18,15 @@ ordinal: 63000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Evaluate plain Git for sharing small corrections. Consider just only if repeated commands warrant it.
+Evaluate plain Git for copying a correction between independent directories in the private labs repository. Each lab owns its copy and may diverge.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Propagate a requirement clarification to two labs with git diff and git apply --check. Detect conflicts and preserve local edits and deliberate differences.
-- [ ] #2 Compare a student export with a pinned published clone and detect an intentional difference. Explain missing publication data.
-- [ ] #3 Record commands, limitations and a recommendation on automation.
-- [ ] #4 Document how to compare declared shared paths directly between two unrelated pinned lab clones.
+- [ ] #1 Compare a student export with a pinned published clone and detect an intentional difference. Explain missing publication data.
+- [ ] #2 Record commands, limitations and a recommendation on automation.
+- [ ] #3 Apply a clarification to two lab directories in one change. Preserve unrelated edits and deliberate differences, and check each lab independently.
+- [ ] #4 Compare corresponding files at two pinned revisions without requiring a shared file or baseline.
 <!-- AC:END -->
 
 ## Definition of Done

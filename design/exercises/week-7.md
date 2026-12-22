@@ -4,7 +4,7 @@ The [schedule](../plans/plan/PLAN-007/README.md) budgets 45 minutes for the work
 The 80-minute routine is separate.
 These estimates await TASK-116.
 The [implementation brief](../plans/plan/PLAN-007/brief.md) lists requirements.
-Follow the directory in each EX at the [course pin](../../labs/README.md#instructor-checkout) for the runnable instructions.
+Follow the directory in each EX at the [course pin](../../labs.md#instructor-checkout) for the runnable instructions.
 
 ## Choosing an ID
 

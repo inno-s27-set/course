@@ -39,9 +39,9 @@ Weekly mappings and evidence gaps remain in [competencies.toml](../curriculum/co
 
 ## Shared Nickel registry
 
-Instructors need the course checkout and the relevant private lab checked out at its pinned path under `labs/`.
-For a fresh instructor checkout, run `git submodule update --init --checkout -- labs/` from the course root before generating weekly reports.
-For a single lab’s [student instructions](../../labs/README.md#generate-and-stage-student-instructions), only that checkout is needed.
+Instructors need the course checkout and the private repository pinned at `labs/`.
+For a fresh instructor checkout, run `git submodule update --init --checkout -- labs` from the course root before generating weekly reports.
+For a single lab’s [student instructions](../../labs.md#generate-and-stage-student-instructions), pass its directory under `labs/`.
 Use the course revision and its lab pin together to reproduce a build.
 Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
@@ -152,7 +152,7 @@ For reasoning from existing evidence, explain why no operation is needed in `no_
 
 ### Schedule an exercise
 
-Edit [student instructions](../../labs/README.md#lab-owned-nickel-specifications) in the private lab.
+Edit [student instructions](../../labs.md#lab-owned-nickel-specifications) in the private lab.
 The [course catalog](../exercises/README.md#adding-records) retains proposal text and the IDs used by weekly reviews.
 Follow the imports in scheduled records to edit their capabilities, activities and outcomes.
 Run `python3 -B design/helpers/render_exercises.py` to refresh the catalogue and exercise pages.
@@ -228,7 +228,7 @@ The implementation brief is `brief.md` beside `plan.ncl`.
 Check the terminal for directory results.
 The loader reads the gitlink from the course index and checks that commit’s tree when available in the private lab.
 Stage a changed pin before checking it.
-An unavailable pinned revision leaves the directory unchecked.
+An absent checkout leaves the directory unchecked. A missing commit in an initialized checkout fails validation.
 Missing imported lab sources prevent regeneration.
 Students can read the generated pages without those sources.
 A verified directory establishes only that the path exists.
@@ -263,7 +263,7 @@ Use `--check` to detect drift. Keep editorial status, build availability and obs
 | Implementation specification | Scheduled exercise implementations and direct software needs for lectures, standalone activities and checks |
 | Rehearsal | Instructor acceptance and a timed walkthrough on the matching build and environment with all observations and capability verdicts |
 
-Inspect fixtures, reset steps and observable results in each [lab exercise directory](../../labs/README.md#exercise-layout).
+Inspect fixtures, reset steps and observable results in each [lab exercise directory](../../labs.md#exercise-layout).
 The first four levels report fields independently. Broken references fail validation.
 An omitted list is unknown. Use an empty list only for a reviewed absence.
 The defense has no lecture, so lecture requirements are inapplicable there.

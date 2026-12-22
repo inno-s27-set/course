@@ -2,7 +2,7 @@
 
 ## Repository isolation
 
-Use `lab-NN` for the lab ID and `inno-s27-set/lab-NN` for the private repository, where `NN` is the two-digit [week number](../constraints/con/CON-006.md).
+Use `lab-NN` for the lab ID and private source directory, where `NN` is the two-digit [week number](../constraints/con/CON-006.md).
 When publishing a lab, use a separate repository named `inno-s27-set/inno-s27-set-lab-NN` so student forks retain the course and semester.
 Each student forks that lab's repository and works in their own fork.
 Each lab ships a runnable version of the code needed for that investigation.
@@ -14,26 +14,27 @@ Record any deliberate fault and its expected symptom separately from baseline be
 Previous forks retain student work and review history.
 A student can start any lab without completing the preceding one.
 
-Separate repositories let instructors fix a published lab while preparing a later one.
+Separate published repositories let instructors fix a published lab while preparing a later one.
 The tradeoff is repeated setup for students and potential drift across copies for instructors.
 A shared student repository with branches would require students to select the correct starting branch and manage earlier changes on a protected main branch.
 
 ## Prepare and publish a lab
 
-Follow [CDR-009](../course-decisions/cdr/CDR-009.md).
+Follow [CDR-010](../course-decisions/cdr/CDR-010.md).
+Use the [instructor checkout](../../labs.md#instructor-checkout) to prepare each lab.
 
-1. Choose the files the investigation needs and record which paths should match across which labs.
-   Follow the [exercise layout](../../labs/README.md#exercise-layout) for exercise instructions and optional patches.
-2. Prepare the files in the lab’s own private repository and verify working behavior before introducing faults.
-3. Review changes to shared files and [apply selected diffs](../../labs/README.md#shared-corrections) to affected labs.
+1. Keep every file the investigation needs inside its lab directory.
+   Follow the [exercise layout](../../labs.md#exercise-layout) for exercise instructions and optional patches.
+2. Prepare the files in that directory and verify working behavior before introducing faults.
+3. If a correction also applies elsewhere, [copy it selectively](../../labs.md#selective-corrections) into each affected lab.
    Recheck each affected exercise against its own requirements and expected symptoms.
-4. Verify that the private source and published destination follow the [repository naming convention](#repository-isolation) for the same week.
+4. Verify that the private directory and published destination follow the [repository naming convention](#repository-isolation) for the same week.
    When publishing, export only student materials into a standalone repository with one initial commit.
-   For labs with Nickel specs, [stage the generated instructions and reviewed files](../../labs/README.md#generate-and-stage-student-instructions) in a fresh directory.
+   For labs with Nickel specs, [stage the generated instructions and reviewed files](../../labs.md#generate-and-stage-student-instructions) in a fresh directory.
    For exercises that require Git history, construct the commits students need to inspect.
    Include the working source, deliberate fault changes and every candidate repair together. Students may inspect all diffs from the start, including during supervised work.
    Exclude private development history, staff verdicts and marking notes from every published revision.
-5. Keep a private release record with the lab ID, shared paths and participating labs, private repository and exact commit, destination repository and published commit.
+5. Keep a private release record with the lab ID, course revision, private repository, directory and exact commit, destination repository and published commit.
    Preserve the source revisions so another instructor can reproduce the export.
    Release tags are optional. If used, name them `lab-NN/v1`, `lab-NN/v2` and so on.
    Publish corrections as new commits and record each new source and published revision, preserving the original starting point for existing forks.

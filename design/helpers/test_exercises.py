@@ -311,11 +311,11 @@ class ExerciseTests(unittest.TestCase):
         fixture = lab / "exercises/compare/README.md"
         fixture.parent.mkdir(parents=True)
         fixture.write_text("Instructions")
-        git(lab, "init", "-q")
+        git(lab.parent, "init", "-q")
         git(lab, "add", "exercises")
         git(lab, "-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "Test")
         pin = git(lab, "rev-parse", "HEAD")
-        git(self.course, "update-index", "--add", "--cacheinfo", f"160000,{pin},labs/lab-01")
+        git(self.course, "update-index", "--add", "--cacheinfo", f"160000,{pin},labs")
         source = EX.replace('"draft"', '"implemented",\n  directory = "exercises/compare"')
         self.exercise.write_text(source)
         with redirect_stderr(StringIO()) as checked:
@@ -324,11 +324,16 @@ class ExerciseTests(unittest.TestCase):
         self.assertEqual(plan["lab_pin"], pin)
         self.assertIn("unverified", render(plan))
         hidden = self.course / "private"
-        lab.rename(hidden)
+        lab.parent.rename(hidden)
         with redirect_stderr(StringIO()) as absent:
             self.assertEqual(render(plan), render(self.plan()))
         self.assertIn("directory unchecked", absent.getvalue())
-        hidden.rename(lab)
+        hidden.rename(lab.parent)
+        missing = "1" * 40
+        git(self.course, "update-index", "--cacheinfo", f"160000,{missing},labs")
+        with self.assertRaisesRegex(ValueError, "Missing labs commit"):
+            self.plan()
+        git(self.course, "update-index", "--cacheinfo", f"160000,{pin},labs")
         (lab / "exercises/untracked").mkdir()
         self.exercise.write_text(source.replace("exercises/compare", "exercises/untracked"))
         with self.assertRaisesRegex(ValueError, "Missing directory"):

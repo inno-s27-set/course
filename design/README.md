@@ -27,7 +27,7 @@ Students can read the generated materials without private checkouts.
 Instructors need the private labs to regenerate weekly reviews and exercise instructions.
 Authorized staff can run `git submodule update --init --checkout private` when needed.
 For private meeting notes, run `git submodule update --init --checkout -- meetings`.
-See the [lab checkout instructions](../labs/README.md) for Lecture Polls and the [lab-owned Nickel specifications](../labs/README.md#lab-owned-nickel-specifications) for authoring and generation.
+See the [lab checkout instructions](../labs.md) for Lecture Polls and the [lab-owned Nickel specifications](../labs.md#lab-owned-nickel-specifications) for authoring and generation.
 
 ## Teaching and assessment materials
 

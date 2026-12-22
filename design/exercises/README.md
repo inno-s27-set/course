@@ -71,7 +71,7 @@ For another lab, create a separate EX even when both address the same problem.
 
 | Field | What to record |
 | --- | --- |
-| Implementation | Use `draft` and omit the directory until the exercise exists. For `implemented`, give the actual [exercise directory](../../labs/README.md#exercise-layout) relative to the pinned lab root. |
+| Implementation | Use `draft` and omit the directory until the exercise exists. For `implemented`, give the actual [exercise directory](../../labs.md#exercise-layout) relative to the pinned lab root. |
 | Situation and goal | What students encounter, what they must resolve and how a changed case tests the same reasoning. |
 | Prerequisites | What students must already know or be able to do. Link applicable [constraints](../constraints/README.md). |
 | Required capabilities | List only the actions or observations this exercise requires. State the conditions and expected behavior, including any intended fault. Repeat a requirement where needed without assigning a CAP ID. |
@@ -91,7 +91,7 @@ Use the exercise ID together with the local ID when referring to a step outside 
 Unscheduled proposals add no coverage.
 
 Check each requirement against the pinned implementation and environment.
-Instructors need the [private checkouts](../../labs/README.md#instructor-checkout) to regenerate the catalog and weekly reviews.
+Instructors need the [private checkout](../../labs.md#instructor-checkout) to regenerate the catalog and weekly reviews.
 A directory alone proves no behavior.
 Record the revision, observations, timing and help during rehearsal.
 
@@ -103,7 +103,7 @@ The proposed timings have not been rehearsed.
 
 - **EX-NNN, Lab 07.**
   Before a build exists, record `draft`.
-  The implemented version points to `lab/exercises/exercise-03/` in the [pinned lab](../../labs/README.md#instructor-checkout).
+  The implemented version points to `lab/exercises/exercise-03/` in the [pinned lab](../../labs.md#instructor-checkout).
 - **Situation and goal.**
   Ana switches to B while Ben keeps A.
   Both candidate functions return one vote per choice.

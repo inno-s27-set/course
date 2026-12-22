@@ -8,7 +8,7 @@ See [`syllabus.md`](./syllabus.md)
 
 ## Labs
 
-See the [Lecture Polls instructor checkout](labs/README.md) for the pinned baseline.
+See the [Lecture Polls instructor checkout](labs.md) for the pinned lab sources.
 
 ## Formatting
 

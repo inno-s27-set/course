@@ -2,8 +2,9 @@
 
 Students fork the published repository for each lab.
 A regular course clone needs no instructor credentials.
-The course pins private instructor repositories for Labs 01–10 under `labs/lab-NN/`.
-Git skips these repositories during a recursive clone or a default submodule update.
+The course pins [one private repository](design/course-decisions/cdr/CDR-010.md) at `labs/`.
+Each `lab-NN/` directory owns every file it ships.
+Git skips the private checkout during a recursive clone or default submodule update.
 
 Each private lab has three exercise READMEs generated from Nickel.
 Lab 07 contains the runnable pilot.
@@ -12,11 +13,12 @@ Their software and fixtures are still in development.
 
 ## Repository names
 
-Use the two-digit week number in each [repository name](../design/delivery/lab-lifecycle.md#repository-isolation).
+Use the two-digit week number in the source directory and [published repository name](design/delivery/lab-lifecycle.md#repository-isolation).
 
 | Role | Week 7 |
 | --- | --- |
-| Private instructor repository | `inno-s27-set/lab-07` |
+| Private instructor repository | `inno-s27-set/labs` |
+| Source directory | `lab-07/` |
 | Published repository | `inno-s27-set/inno-s27-set-lab-07` |
 | Student fork | `<username>/inno-s27-set-lab-07` |
 
@@ -45,7 +47,7 @@ lab/exercises/
     └── candidate-b.patch
 ```
 
-The course [exercise record](../design/exercises/README.md#adding-records) points to this directory at the pinned lab revision.
+The course [exercise record](design/exercises/README.md#adding-records) points to this directory at the pinned lab revision.
 In its README, identify the software version students run and explain how to reproduce each state.
 Link shared code and setup where useful. Specify any extra fixtures, patches or local replay, what to observe and how to reset and verify the starting state.
 Keep lecture-only fixtures with the demonstration and grading cases with the assessment or checker.
@@ -61,27 +63,27 @@ When an exercise uses patches, link to them and explain how to apply, verify and
 
 ## Lab-owned Nickel specifications
 
-The [public fixture](../design/helpers/fixtures/lab-07/lab/lab.ncl) shows how to author a lab in the course checkout.
-For Labs 01–10, edit the weekly lab tasks, time budgets and software requirements in the private repository’s `lab/plan.ncl`.
+The [public fixture](design/helpers/fixtures/lab-07/lab/lab.ncl) shows how to author a lab in the course checkout.
+For Labs 01–10, edit the weekly lab tasks, time budgets and software requirements in `labs/lab-NN/lab/plan.ncl`.
 The corresponding course plan imports that record for instructor reports.
 The private `lab/lab.ncl` connects those budgets to local exercise IDs.
 Labs 03 and 04 keep detailed requirements for the second investigation in `lab/investigation.ncl`.
 The course catalog imports these records and the three Lab 07 exercise specs to preserve existing report IDs.
 
-For a draft, use the [draft contract](../design/labs/draft.ncl) and list its ID in a schedule entry such as `{ drafts = ["EX-01", "EX-02"], minutes = 70 }`.
-The [group helper](../design/labs/draft_group.ncl) adds the selected task budgets once.
+For a draft, use the [draft contract](design/labs/draft.ncl) and list its ID in a schedule entry such as `{ drafts = ["EX-01", "EX-02"], minutes = 70 }`.
+The [group helper](design/labs/draft_group.ncl) adds the selected task budgets once.
 Drafts generate preview pages and cannot be staged for release.
 When the exercise is ready, replace its draft allocation with an individual allocation and complete the full contract below.
 
-1. Import the [lab contract](../design/labs/lab.ncl) and [registry](../design/registry.ncl) in `lab/lab.ncl`.
+1. Import the [lab contract](design/labs/lab.ncl) and [registry](design/registry.ncl) in `lab/lab.ncl`.
    In a pinned checkout, use `../../../design/labs/lab.ncl` and `../../../design/registry.ncl` from `lab/lab.ncl`.
    Exercise specs need two more `../` segments.
    Give the lab a stable `LAB-NN` ID, describe its environment and list its stack.
    Order investigations and their schedules as students encounter them.
    Each schedule entry is a standalone activity or an exercise ID with allocated minutes.
-2. Put each [exercise spec](../design/helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
+2. Put each [exercise spec](design/helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
    Match its `EX-NN` ID to the directory and keep it through title or schedule changes.
-   Use the [exercise contract](../design/labs/exercise.ncl). Put publishable instructions in `student` and private evidence in `instructor`.
+   Use the [exercise contract](design/labs/exercise.ncl). Put publishable instructions in `student` and private evidence in `instructor`.
 3. List required concepts, principles and operations in the exercise’s `requires`.
    Give each activity local outcome IDs and record teaching roles, support and estimated minutes.
    Standalone activities use the lab’s outcomes.
@@ -110,7 +112,7 @@ Resolve links from the exercise directory.
 Keep answers, grading criteria and teaching notes outside `student`.
 Review the rendered text for accidental disclosures before publishing.
 
-For all ten [instructor checkouts](#instructor-checkout), run these commands from the course root with Nickel available.
+For all ten [lab directories](#instructor-checkout), run these commands from the course root with Nickel available.
 
 ```sh
 for lab in labs/lab-??; do
@@ -129,7 +131,7 @@ python3 -B design/helpers/render_lab_readmes.py "$lab"
 python3 -B design/helpers/render_lab_readmes.py "$lab" --check
 ```
 
-To prepare a [student release](../design/delivery/lab-lifecycle.md#prepare-and-publish-a-lab), choose a new directory outside the private checkout.
+To prepare a [student release](design/delivery/lab-lifecycle.md#prepare-and-publish-a-lab), choose a new directory outside the private checkout.
 The renderer checks the READMEs and copies them with their original paths.
 Repeat `--include` for each reviewed file students need, including the root README, application, scripts, patches and fixtures.
 Directories, symlinks and Nickel sources are rejected.
@@ -151,45 +153,36 @@ The fixture illustrates publication and assumes a separate seeded PostgreSQL dat
 
 ## Instructor checkout
 
-From the course root, check out the lab you need after cloning or changing course revisions.
-For example, with read access to [lab-07](https://github.com/inno-s27-set/lab-07), run the following commands.
+With read access to [the private labs repository](https://github.com/inno-s27-set/labs), run these commands from the course root after cloning or changing course revisions.
 
 ```sh
-git submodule update --init --checkout -- labs/lab-07
-git submodule status -- labs/lab-07
+git submodule update --init --checkout -- labs
+git submodule status -- labs
 ```
 
 The explicit `--checkout` overrides `update = none` and checks out the recorded commit with a detached HEAD.
-A leading space in the status output confirms the pin.
-A `+` means the checkout differs from the course revision.
+A leading space confirms the pin. A `+` means the checkout differs from the course revision.
+Create a branch in `labs/` before editing.
+Push the private commit before staging the new course pin with `git add labs`.
+Keep extra checkouts and published clones under the course’s ignored `.scratch/` directory.
 
-For all ten labs, replace `labs/lab-07` with `labs/` in both commands.
-Keep extra working copies of [independent lab repositories](../design/delivery/lab-lifecycle.md#prepare-and-publish-a-lab) under `labs/variants/` and clones of student releases under `labs/published/`.
-Git ignores both directories in the course repository.
+When switching from the old ten-submodule layout, use a fresh course clone.
+Keep the old checkout until you have accounted for local branches, edits and untracked files.
 
-## Shared corrections
+## Selective corrections
 
-From the course root, set `source_lab` to the clone where the correction originated, `old` and `new` to its tested commits and `lab` to a clean clone under `labs/variants/`.
-Choose a requirement shared by both labs from the [Lecture Polls index](lab-07/docs/functional-requirements/README.md).
-Confirm that the same file describes the same behavior in both revisions of the source lab and in the target lab.
-For example, to share a correction to voting, inspect the patch and check that it applies cleanly.
+Each lab owns its copy.
+Review the correction in the source directory and decide which other labs need it.
+From the private repository root, set `source_lab` and `target_lab` to the two directory names, `record` to the lab-relative file and `old` and `new` to the source revisions.
 
 ```sh
-record=docs/functional-requirements/fr/FR-003.md
+git status --short
 patch=$(mktemp)
-git -C "$source_lab" diff "$old" "$new" -- "$record" > "$patch"
+git diff "$old" "$new" -- "$source_lab/$record" > "$patch"
 cat "$patch"
-git -C "$lab" status --short
-git -C "$lab" apply --check "$patch"
+git apply --check -p2 --directory="$target_lab" "$patch"
 ```
 
-If the checkout is clean and the change belongs in this lab, run the following commands.
-
-```sh
-git -C "$lab" apply "$patch"
-git -C "$source_lab" show "$new:$record" | diff -u - "$lab/$record"
-```
-
-Review any remaining differences for lab-specific behavior.
-Check links from the copied record and update the target lab’s requirements index if its entry changed.
-Run the lab checks before updating its recorded revisions.
+For a clean target and a relevant correction, run `git apply -p2 --directory="$target_lab" "$patch"`.
+Review the result with `git diff -- "$target_lab/$record"`.
+Preserve deliberate differences and test each affected lab before publication.

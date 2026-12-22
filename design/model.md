@@ -220,7 +220,7 @@ Follow their outcomes to find the relevant checks.
 
 State only the capabilities required by that EX in concrete, checkable terms.
 Repeat a requirement in another EX when needed.
-The [lab exercise directory](../labs/README.md#exercise-layout) specifies the reproducible version, including shared baseline, fixtures, patches, states, checks and reset as applicable.
+The [lab exercise directory](../labs.md#exercise-layout) specifies the reproducible version, including shared baseline, fixtures, patches, states, checks and reset as applicable.
 Lecture demonstrations own their setup and fixtures.
 Assessment criteria and checker materials own grading requirements and cases.
 

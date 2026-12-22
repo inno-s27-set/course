@@ -37,10 +37,25 @@ class LabTests(unittest.TestCase):
         self.assertIn(old, source)
         path.write_text(source.replace(old, new, 1))
 
+    def test_private_instructions_render_without_sibling_labs(self):
+        labs = HELPERS.parents[1] / "labs"
+        if not (labs / ".git").exists():
+            self.skipTest("Private labs checkout unavailable")
+        for week in range(1, 11):
+            name = f"lab-{week:02}"
+            with self.subTest(lab=name), TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "design").symlink_to(HELPERS.parent, target_is_directory=True)
+                isolated = root / "labs" / name
+                copytree(labs / name / "lab", isolated / "lab", symlinks=True)
+                for path in isolated.rglob("*"):
+                    self.assertFalse(path.is_symlink(), path)
+                generate(isolated, check=True)
+
     def test_fixture_matches_checkout(self):
         self.assertEqual(load_lab(self.fixture), load_lab(self.lab))
 
-    def test_two_repositories_and_reordering(self):
+    def test_two_lab_directories_and_reordering(self):
         other = self.course / "labs/lab-08"
         copytree(self.lab, other)
         self.replace(other / "lab/lab.ncl", "LAB-07", "LAB-08")

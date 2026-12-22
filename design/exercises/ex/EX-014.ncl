@@ -6,7 +6,7 @@ let exercise = import "../../../labs/lab-07/lab/exercises/exercise-03/exercise.n
     Students can already predict the counts for a pair and run a Python example.
     Vary the input after the first verdict to check transfer.
 
-    Use the [pinned lab](../../../labs/README.md#instructor-checkout) for instructions, checks and reset.
+    Use the [pinned lab](../../../labs.md#instructor-checkout) for instructions, checks and reset.
     The [investigation budget](../../constraints/con/CON-007.md) includes help and evidence collection.
   "%,
   lab = "lab-07",

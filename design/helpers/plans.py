@@ -53,19 +53,20 @@ def lab_pin(course, lab):
     """Use the index so a staged lab update is checked before the course commit."""
     if not (course / ".git").exists():
         return None
-    entry = git_output(course, "ls-files", "--stage", "--", f"labs/{lab}")
-    if not entry.startswith("160000 "):
+    entry = git_output(course, "ls-files", "--stage", "--", "labs")
+    if not entry.startswith("160000 ") or not entry.endswith("\tlabs"):
         raise ValueError(f"Missing submodule pin for {lab}")
     return entry.split()[1]
 
 
 def check_directory(course, lab, pin, directory):
     """Inspect the pinned tree, never a different revision or untracked files."""
-    checkout = course / "labs" / lab
-    if not pin or not (checkout / ".git").exists() or not git_output(
-            checkout, "cat-file", "-t", pin):
+    checkout = course / "labs"
+    if not pin or not (checkout / ".git").exists():
         return "unchecked"
-    if git_output(checkout, "cat-file", "-t", f"{pin}:{directory}") != "tree":
+    if git_output(checkout, "cat-file", "-t", pin) != "commit":
+        raise ValueError(f"Missing labs commit {pin}")
+    if git_output(checkout, "cat-file", "-t", f"{pin}:{lab}/{directory}") != "tree":
         raise ValueError(f"Missing directory in {lab} at {pin}: {directory}")
     return "verified"
 
