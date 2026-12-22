@@ -139,6 +139,9 @@ def render(plans, data, root=None):
         for use in uses:
             anchor = f"#L{anchors[use.source]}" if use.source in anchors else ""
             link = f"[W{number} · {use.source}](../plans/{path}{anchor})"
+            exercise, _, _ = use.source.partition("/")
+            if exercise in plan.get("exercises", {}):
+                link = f"[W{number} · {use.source}](../exercises/ex/{exercise}.md)"
             ref = use.tool
             if ref is None:
                 issue = (f"Missing tool selection for {use.operation}" if use.operation

@@ -1,6 +1,8 @@
 """Read the ordered teaching plans shared by the design reviews."""
 from pathlib import Path
 import re
+import subprocess
+import sys
 import tomllib
 
 import yaml
@@ -21,6 +23,7 @@ def load_plans(root=PLANS):
     for folder in folders:
         if not re.fullmatch(r"PLAN-[0-9]{3}", folder.name):
             raise ValueError(f"Invalid plan ID {folder.name}")
+    design = root.parent if (root.parent / "exercises").is_dir() else HELPERS.parent
     plans = {}
     for week, folder in enumerate(folders, 1):
         ident = folder.name
@@ -37,9 +40,134 @@ def load_plans(root=PLANS):
         plan["week"] = week
         plan.setdefault("status", "draft")
         plan.setdefault("requires", [])
+        resolve_exercises(plan, design)
         plans[key] = plan
-    validate(plans, root.parent if (root.parent / "software-variants").is_dir() else HELPERS.parent)
+    validate(plans, design)
     return plans
+
+
+def git_output(folder, *args):
+    result = subprocess.run(["git", "-C", folder, *args], capture_output=True, text=True)
+    return result.stdout.strip() if not result.returncode else ""
+
+
+def lab_pin(course, lab):
+    """Use the index so a staged lab update is checked before the course commit."""
+    if not (course / ".git").exists():
+        return None
+    entry = git_output(course, "ls-files", "--stage", "--", f"labs/{lab}")
+    if not entry.startswith("160000 "):
+        raise ValueError(f"Missing submodule pin for {lab}")
+    return entry.split()[1]
+
+
+def check_directory(course, lab, pin, directory):
+    """Inspect the pinned tree, never a different revision or untracked files."""
+    checkout = course / "labs" / lab
+    if not pin or not (checkout / ".git").exists() or not git_output(
+            checkout, "cat-file", "-t", pin):
+        return "unchecked"
+    if git_output(checkout, "cat-file", "-t", f"{pin}:{directory}") != "tree":
+        raise ValueError(f"Missing directory in {lab} at {pin}: {directory}")
+    return "verified"
+
+
+def load_exercise(ref, design):
+    title = catalogue_title(ref, "exercises/ex", design)
+    source = (design / f"exercises/ex/{ref}.md").read_text()
+    blocks = re.findall(r"^```toml\n(.*?)^```$", source, re.M | re.S)
+    if len(blocks) != 1:
+        raise ValueError(f"Expected one TOML block in {ref}")
+    record = tomllib.loads(blocks[0])
+    record["title"] = title
+    status = record.get("implementation")
+    if status == "implemented":
+        path = record.get("directory")
+        if not isinstance(path, str) or not all(
+                re.fullmatch(r"[a-zA-Z0-9_.-]+", part) and part not in (".", "..")
+                for part in path.rstrip("/").split("/")):
+            raise ValueError(f"Invalid implementation directory for {ref}")
+        record["directory"] = path.rstrip("/")
+    elif status != "draft" or "directory" in record:
+        raise ValueError(f"Invalid implementation for {ref}")
+    capabilities = record.get("capabilities")
+    if not isinstance(capabilities, dict) or any(
+            not re.fullmatch(r"[a-z0-9_-]+", key) or not isinstance(value, str) or not value.strip()
+            for key, value in capabilities.items()):
+        raise ValueError(f"Invalid local capabilities in {ref}")
+    for field in ("outcomes", "activities"):
+        entries = record.get(field, [])
+        if not isinstance(entries, list) or any(not isinstance(e, dict) for e in entries):
+            raise ValueError(f"Invalid {field} in {ref}")
+    return record
+
+
+def resolve_exercises(plan, design):
+    """Expand schedule entries once, before the shared validation and report pipeline."""
+    week = plan["week"]
+    entries = plan.get("activities", [])
+    if not isinstance(entries, list) or any(not isinstance(e, dict) for e in entries):
+        raise ValueError(f"Invalid activities in {plan['key']}")
+    if "lab_pin" in plan or "exercises" in plan:
+        raise ValueError("lab_pin and exercises are derived fields")
+    for entry in scheduled(plan):
+        if isinstance(entry, dict) and re.match(r"EX-[0-9]{3}/", str(entry.get("id", ""))):
+            raise ValueError("Qualified exercise IDs are reserved for resolved activities")
+    linked = any("exercise" in e and "id" not in e for e in entries)
+    if not linked and "software_requirements" not in plan and (
+            design / f"software-variants/sv/SV-{week:03}.md").is_file():
+        return  # Legacy inline schedules during migration.
+    if not distinct(plan.get("software_requirements", [])):
+        raise ValueError(f"Invalid software requirements in {plan['key']}")
+    lab = f"lab-{week:02}"
+    course = design.parent
+    exercises = plan["exercises"] = {}
+    expanded = []
+    for entry in entries:
+        if "exercise" not in entry:
+            expanded.append(entry)
+            continue
+        ref = entry["exercise"]
+        if entry.keys() - {"exercise", "investigation", "minutes", "requires"}:
+            raise ValueError(f"Inline activity or unexpected field for {ref}")
+        record = load_exercise(ref, design)
+        if record.get("lab") != lab:
+            raise ValueError(f"{ref} belongs to another lab, expected {lab}")
+        if ref in exercises:
+            raise ValueError(f"Repeated exercise {ref}")
+        exercises[ref] = record
+        if record["implementation"] == "implemented":
+            if "lab_pin" not in plan:
+                plan["lab_pin"] = lab_pin(course, lab)
+            pin = plan["lab_pin"]
+            status = check_directory(course, lab, pin, record["directory"])
+            print(f"{ref} {lab}/{record['directory']} — directory {status}", file=sys.stderr)
+        if record.get("outcomes"):
+            plan.setdefault("outcomes", []).extend(record["outcomes"])
+        requires = entry.get("requires", [])
+        if not distinct(requires):
+            raise ValueError(f"Invalid prerequisites for {ref}")
+        total = 0
+        for i, local in enumerate(record.get("activities", [])):
+            ident = local.get("id")
+            if not isinstance(ident, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", ident):
+                raise ValueError(f"Invalid local activity ID in {ref}")
+            if local.keys() & {"investigation", "exercise", "software", "software_need", "no_software"}:
+                raise ValueError(f"Unexpected scheduling or software field in {ref}/{ident}")
+            if not distinct(local.get("requires", [])):
+                raise ValueError(f"Invalid prerequisites for {ref}/{ident}")
+            needs = [f"{ref}/{key}" for key in local.get("requires", [])]
+            if i == 0:
+                needs.extend(requires)
+            if type(local.get("minutes")) is not int or local["minutes"] <= 0:
+                raise ValueError(f"Invalid duration in {ref}/{ident}")
+            total += local["minutes"]
+            expanded.append(dict(local, id=f"{ref}/{ident}", requires=needs, exercise=ref,
+                                 investigation=entry.get("investigation")))
+        if not total or type(entry.get("minutes")) is not int or entry["minutes"] != total:
+            raise ValueError(f"{ref} activity minutes {total} disagree with exercise budget")
+    if linked:
+        plan["activities"] = expanded
 
 
 def validate(plans, design=HELPERS.parent):
@@ -93,7 +221,16 @@ def validate(plans, design=HELPERS.parent):
                 raise ValueError(f"{key} allocates {total} of {minutes} {kind} minutes")
         if any(field in plan for field in ("outcomes", "activities", "checks")) or lecture.get("activities"):
             validate_schedule(plan)
-            validate_software(plan, load_variant(f"SV-{plan['week']:03}", design), design)
+            if "exercises" in plan:
+                for entry in scheduled(plan) + plan["checks"]:
+                    needs = entry.keys() & {"software_need", "no_software"}
+                    if ("software" in entry or len(needs) > 1 or any(
+                            not isinstance(entry[k], str) or not entry[k].strip() for k in needs)):
+                        raise ValueError(f"Invalid software need at {entry['id']}")
+                    if "exercise" in entry and entry["exercise"] not in plan["exercises"]:
+                        raise ValueError(f"Unscheduled exercise at {entry['id']}")
+            else:
+                validate_software(plan, load_variant(f"SV-{plan['week']:03}", design), design)
         elif "operation_tools" in plan:
             validate_tools(plan["operation_tools"], [])
 
@@ -153,7 +290,7 @@ def validate_tools(mapping, operations):
             raise ValueError(f"Invalid tool for {op}: {tool}")
 
 
-def validate_activity(step, lecture):
+def validate_activity(step, lecture, exercises=None):
     ident = step["id"]
     actor = step.get("actor", None if lecture else "student")
     if actor not in ("staff", "student"):
@@ -168,7 +305,7 @@ def validate_activity(step, lecture):
             raise ValueError(f"Invalid {field} at {ident}")
     if actor == "staff" and step.get("decisions"):
         raise ValueError(f"Student decisions during demonstration at {ident}")
-    if "exercise" in step:
+    if "exercise" in step and exercises is None:
         catalogue_title(step["exercise"], "exercises/ex")
     if "teaching" in step:
         teaching = step["teaching"]
@@ -231,7 +368,7 @@ def validate_schedule(plan):
     first = {}
     for position, step in enumerate(steps_in_order):
         in_lecture = position < len(lecture_steps)
-        validate_activity(step, in_lecture)
+        validate_activity(step, in_lecture, plan.get("exercises"))
         if in_lecture and "investigation" in step:
             raise ValueError(f"Lecture activity in lab at {step['id']}")
         needs = step.get("requires", [])

@@ -15,8 +15,8 @@ problem_id = "PROB-003"
 problem = "What happens when a student changes their vote?"
 ```
 
-Create the matching [weekly variant](../software-variants/README.md) in `software-variants/sv/SV-NNN.md`. The plan number supplies its ID automatically.
-Set `exercise` on the lab activities that use it. Review the variant when lecture demonstrations, lab tasks or scheduled exercises change.
+Use [exercise links](#schedule-an-exercise) for lab exercises.
+Earlier plans still use [weekly variants](../software-variants/README.md) and inline activity definitions during migration.
 The instructor guide shows the most recent earlier practice, falling back to exposure or a review warning.
 
 Use `problem_id` to link an existing [engineering problem](../problems/README.md).
@@ -59,7 +59,7 @@ Only student lab activities can be practical checkpoints.
 Give each activity an `id`, positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
 Set `actor` to `"staff"` or `"student"` in lectures. Existing lab entries default to students.
 Optional `requires` lists earlier activity IDs in lecture then lab order.
-Use one optional `exercise` ID per activity. Follow the [splitting guidance](../exercises/README.md#scheduling-and-review) when the decision or support changes.
+Follow the [splitting guidance](../exercises/README.md#scheduling-and-review) when the decision or support changes.
 
 Use arrays of short descriptions for `supplied` choices, `decisions` left to students and expected `results`.
 Omit an array for unknown detail. An empty array means the author reviewed the field and found none.
@@ -71,6 +71,77 @@ For reasoning from existing evidence, explain why no operation is needed in `no_
 > `operation_tools = { OP-001 = "TOOL-001" }` to show a query in psql.
 > Students can then predict the count from the displayed rows with `supplied = ["Poll ID"]` and `decisions = ["Which rows count?"]`.
 > The lab can still use the weekly pgAdmin default for the same operation.
+
+### Schedule an exercise
+
+In [the EX record](../exercises/README.md#adding-records), put the structured fields in one fenced `toml` block.
+Keep the catalogue heading and the human explanation outside it.
+Use `lab = "lab-NN"` matching the plan’s week, with `implementation = "draft"` until a directory exists.
+Then set `implementation = "implemented"` and give `directory` relative to the lab root.
+Use one local key per required behavior in `[capabilities]`.
+An empty table means the exercise requires no software.
+Give each `[[activities]]` entry a local ID.
+Use letters, digits, underscores and hyphens for the ID, with lowercase letters for capability keys.
+Keep `requires` inside the exercise local and in teaching order.
+Define exercise outcomes in `[[outcomes]]` using the same fields and stable IDs as the weekly plan.
+The loader reads plan outcomes first, then exercise outcomes in schedule order.
+
+#### Worked example — Compare two repairs
+
+For a draft exercise, the structured part of `EX-NNN.md` could include this activity for an existing outcome.
+
+```toml
+lab = "lab-07"
+implementation = "draft"
+
+[capabilities]
+replay = "Run each candidate on the same chosen pair of votes and read both counts."
+
+[[activities]]
+id = "compare"
+minutes = 15
+outcomes = ["W7-04"]
+task = "Choose a pair that distinguishes the candidates and compare their results."
+support = "Supply a runner."
+supplied = ["Original case and two candidates"]
+decisions = ["Which input separates the candidates?"]
+results = ["A verdict for each candidate supported by predicted and observed counts"]
+teaching = { OP-002 = "guided" }
+operation_tools = { OP-002 = "TOOL-024" }
+```
+
+In `plan.toml`, schedule the EX once at the right position among standalone activities.
+
+```toml
+[[activities]]
+exercise = "EX-NNN"
+investigation = 3
+minutes = 15
+requires = ["predict"]
+```
+
+Here `predict` is an earlier activity in the plan.
+A practical check can set `checkpoint = "EX-NNN/compare"`.
+
+#### Check a schedule
+
+Give each EX the sum of its activity minutes.
+Those activities fill the investigation budget alongside any standalone work.
+To require an earlier exercise activity, use its qualified `EX-NNN/local-id` in the schedule entry.
+Put lecture, standalone and grading requirements in `software_need` on the corresponding activity or check.
+Use `no_software` with a reason for work that needs none.
+Use top-level `software_requirements` for a list of shared setup needs or remaining outline requirements.
+During migration this field also selects the new format for weeks without scheduled exercises.
+
+Run the renderers below.
+The implementation brief for a migrated plan is `brief.md` beside `plan.toml`.
+Remove the obsolete generated weekly brief when migrating.
+Check the terminal for directory results.
+The loader reads the gitlink from the course index and checks that commit’s tree when available in the private lab.
+Stage a changed pin before checking it.
+An absent checkout or unavailable revision leaves the directory unchecked.
+Generated pages stay identical with and without the private checkout.
+A verified directory establishes only that the path exists.
 
 ### Granular teaching links
 
@@ -116,26 +187,30 @@ Use `no_operation` and `no_software` for activities where the corresponding requ
 | What still needs evidence? | The pilot lacks an executable lookup. Verify laptop and staging separately. | Staff tool supply is unknown. Measure deployment and log delays on the pinned revision. |
 
 For other weeks, identify a changed case and record which decisions remain independent.
-Use one exercise link across repeated activities. Map each activity to the scenario it needs.
+Schedule each exercise once and identify the software required for each decision.
 Keep the two pilots' interface choices local to them.
 
 ### Record a judgment or rehearsal
 
 Store optional evidence in `plans/plan/PLAN-NNN/review.toml` beside the plan.
 Copy the current input revision printed in the generated weekly review only after inspecting those inputs.
-It covers the plan, variant, constraints, outcome competencies, weekly target and check classifications, scheduled lab exercises and their capability records.
+It covers the plan, outcome competencies, weekly target and check classifications, and scheduled lab exercises with their local requirements.
+Earlier plans also include their variant, constraints and shared capability records.
 A changed input makes prior evidence stale. Repeat the affected review or walkthrough before updating the revision.
 
 - In `[review]`, record `revision`, `reviewer`, the judgment of decision quality in `decisions`,
   and the judgment of evidence sufficiency in `evidence`. Use `verdict = "accepted"` or `"revise"`.
-- Before a walkthrough, pin `implementation.build` to the full 40- or 64-character lowercase commit ID
-  and `implementation.environment` to the exact tested platform and configuration identifier in the variant.
+- For an exercise schedule, use the lab commit pinned in the course and set `environment` under `[lab]` to the exact tested configuration.
+  Report each activity’s observed `result` in a table such as `[rehearsal.observations."EX-NNN/compare"]`.
+  Include standalone lab activities by ID and qualify capability keys as `"EX-NNN/replay"`.
+- For an earlier weekly variant, pin `implementation.build` to the full 40- or 64-character lowercase commit ID and `implementation.environment` to the exact tested platform and configuration identifier in the variant.
   Mark the build available only when it exists. Regenerate the review before recording evidence.
 - In `[rehearsal]`, record `revision`, `observer`, matching `build` and `environment`, measured `minutes`
   and unresolved `deviations`. The budget covers the scheduled investigation or defense work excluding the shared routine.
   Use `deviations = []` only after checking for discrepancies. Record a successful run as `verdict = "passed"`.
-- For each scenario, add a table such as `[rehearsal.observations.replay]` and record each expected observation ID with its actual result, including relevant platforms and controls. Record repeated observations separately for each scenario.
-  In `[rehearsal.capabilities]`, record each scheduled capability as `"provided"`, `"missing"` or `"unverified"`.
+- For each legacy scenario, add a table such as `[rehearsal.observations.replay]` and record each expected observation ID with its actual result, including relevant platforms and controls.
+  Record repeated observations separately for each scenario.
+- In `[rehearsal.capabilities]`, record each scheduled capability as `"provided"`, `"missing"` or `"unverified"`.
   If there are no required capabilities, include the empty table to record that review. Only a complete run within budget with all capabilities provided can pass. Retain sensitive traces in the private repository.
 
 ## Review topic coverage by week

@@ -73,7 +73,7 @@ def populate(db, plans, pilot, data, targets):
     links = []
 
     def add(key, kind, title, *paragraphs, level="", minutes=0, status="", evidence=""):
-        if not re.fullmatch(r"[A-Za-z0-9_-]+", key) or not all(
+        if not re.fullmatch(r"(?:EX-[0-9]{3}/)?[A-Za-z0-9_-]+", key) or not all(
                 s.strip() for s in (title, *paragraphs)):
             raise ValueError(f"Invalid ID or blank content in {key}")
         db.execute("INSERT INTO item VALUES(?,?,?,?,?,?,?,?,?)",
@@ -99,10 +99,18 @@ def populate(db, plans, pilot, data, targets):
             level=plan["level"])
         connect(key, "requires", plan["requires"])
         if key != pilot["key"]:
-            for i, (minutes, task) in enumerate(plan["lab"]["tasks"], 1):
-                aid = f"{key}-{i}"
-                add(aid, "Activity", task, minutes=minutes)
-                connect(key, "practice", [aid])
+            if plan.get("exercises"):
+                for step in plan["activities"]:
+                    if step.get("actor") == "staff":
+                        continue
+                    aid = step["id"] if "exercise" in step else f"{key}-{step['id']}"
+                    add(aid, "Activity", step["task"], minutes=step["minutes"])
+                    connect(key, "practice", [aid])
+            else:
+                for i, (minutes, task) in enumerate(plan["lab"]["tasks"], 1):
+                    aid = f"{key}-{i}"
+                    add(aid, "Activity", task, minutes=minutes)
+                    connect(key, "practice", [aid])
             for c in plan.get("checks", []):
                 status, evidence = data["checks"][key][c["id"]]
                 add(c["id"], "Check", c["kind"], c["evidence"], c["limit"],

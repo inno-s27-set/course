@@ -6,11 +6,11 @@ These drafts follow a vote from Python rules through HTTP and SQL to an individu
 See [Lecture Polls](../course-decisions/cdr/CDR-002.md) for the proposed teaching application.
 
 Review [planning completeness and rehearsal evidence](review.md) by week.
-Each plan and its software variant share the same week number.
+Follow the instructor brief for migrated plans and the weekly variant for earlier plans.
 To change the teaching order, move content within or between weekly plans.
 See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).
 
-| Week | Record | Problem | Status | Lecture (min) | Lab or defense (min) | Variant | Source |
+| Week | Record | Problem | Status | Lecture (min) | Lab or defense (min) | Implementation | Source |
 | ---: | --- | --- | --- | ---: | ---: | --- | --- |
 | 1 | [PLAN-001](plan/PLAN-001/README.md) | A teammate cannot start the application | draft | 90 | 180 | [SV-001](../software-variants/sv/SV-001.md) | [Edit](plan/PLAN-001/plan.toml) |
 | 2 | [PLAN-002](plan/PLAN-002/README.md) | The teacher still sees the wrong poll results after a merge | draft | 90 | 180 | [SV-002](../software-variants/sv/SV-002.md) | [Edit](plan/PLAN-002/plan.toml) |
