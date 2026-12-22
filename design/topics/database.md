@@ -86,13 +86,13 @@ Writing a join independently and repairing an incorrect join are outside the req
 ## Week 7 paper walkthrough
 
 These are planning estimates for a prepared first-year student, with no measured timings yet.
-Begin with the [opening prompt](../curriculum/weeks.md#student-opening-prompt) on a working build. Keep the worked solution for feedback after recording the unaided trace.
+Begin with the [opening prompt](../curriculum/weeks.md#student-opening-prompt) on a working build. Keep all diffs available and record which decisions the student made or received.
 The ordinary setup period covers starting the lab and connecting to staging.
 Record delays there as well as during the investigations.
 
 Follow the [instructor guide](../plans/plan/PLAN-007/README.md#instructor-guide) for the ten timed steps and suggested support.
 The two investigations use the full 45 and 55 minutes available.
-Measure both deployments, the debugger switch and the checker wait separately.
+Measure both deployments, the debugger switch, the local comparison of the tally repair alone with both repairs, and the checker wait separately.
 If the guided path overruns, first remove repeated setup or lookup steps and preserve both repair checks.
 
 ### Provisional outcomes after the walkthrough

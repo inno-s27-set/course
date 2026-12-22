@@ -284,9 +284,9 @@ Compare a history of accepted votes with a view of current choices. Predict both
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 - 45 min — Which votes belong to this poll? Trace Ana’s switch from the browser to the stored choice. Compare poll IDs in the query and results event, test the filter repair and predict the remaining error
-- 55 min — Which choice gets Ana’s vote? Compare grouped SQL with the debugger, test and deploy the tally repair, replay the switch on fresh data and evaluate the test claim before reset
+- 55 min — Which choice gets Ana’s vote? Compare grouped SQL with the debugger, compare the tally repair alone with both repairs and deploy the verified combination, replay the switch on fresh data and evaluate the test claim before reset
 
-**Analyze** — Trace Ana’s switch through HTTP and SQL. Explain why 2/0 fails despite a total of two, then verify 1/1 and an unchanged control poll.
+**Analyze** — Trace the working 1/1 switch. Explain 3/0 and then 2/0 from the selected rows and tally. Compare repairs and verify 1/1 with poll 18 unchanged at 1/0.
 
 **Depth limit** — Adapt supplied filters and interpret a supplied join on seeded data. Join authoring and repair are optional. Defer schema design, migration authoring and a separate transaction lab.
 
@@ -311,7 +311,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 30 min — What did the green run check? Match the requirement to workflow steps and static check reports and verify why a total-only test accepts A=2, B=0 instead of 1/1
 - 70 min — Would the workflow catch the failure? Adapt the Python assertion to check both choices. Replay the switch through closure, match the failure to staging logs and verify the corrected workflow catches it. Compare two supplied Python repairs on fresh fixtures with both switch directions and explain which to keep
 
-**Evaluate** — For an unfamiliar green run, select the strongest claim supported by the executed checks and name a concrete untested case.
+**Evaluate** — For a passing CI run, select the strongest claim supported by the executed checks and name a concrete untested case.
 
 **Depth limit** — Run and critique supplied tests. Defer building a test suite and designing CI from scratch.
 
@@ -341,7 +341,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Depth limit** — Use staff instrumentation and seeded activity. Defer alert configuration, tracing setup and load generation.
 
-## Week 10 — Investigate an unfamiliar fault and justify a repair
+## Week 10 — Investigate a fault and justify a repair
 
 [PLAN-010](../plans/plan/PLAN-010/README.md) · draft · Prerequisite weeks — 6, 7, 8
 
@@ -362,7 +362,7 @@ Revisit one incident and compare two earlier choices under changed constraints. 
 
 **Evaluate** — Match observations across a boundary and explain the fault. Test two patches separately from the same starting state on an input that distinguishes them. Verify the chosen repair on the original and comparison cases.
 
-**Depth limit** — Work individually under supervision with supplied references and conventional tools. No AI assistance, peer help or sharing exam work.
+**Depth limit** — Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools. No AI assistance, peer help or sharing exam work.
 
 ## Week 11 — A maintainer challenges the explanation for a defect
 

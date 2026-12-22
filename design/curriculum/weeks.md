@@ -75,7 +75,7 @@ A passing automated check only establishes the behavior it tests.
 | 5 | What can the browser establish about an access failure? Compare session state with signed tokens. | [Web investigation](../topics/browser.md) — A teacher cannot close their own poll. Rehearse the debugger on a local session lookup before any visit. Inspect the page, request, session and response. Match the response ID to an OpenObserve event. Repeat via the documented API with the same identity. Run the supplied authorization tests. | Analyze — Distinguish missing authentication from denied access using a changed request and the API contract. |
 | 6 | What happens after a request reaches FastAPI? Compare a single handler with separated responsibilities. | [Backend](../topics/backend.md) — A valid vote change receives the wrong status. Trace a request through the handler and service, compare a branch with its staging log and run the supplied unit and regression tests. | Apply — Pause a second request and show its input and caller. Explain which value led to the observed result. |
 | 7 | How do stored records become a displayed count? Explain schema, query and aggregation using a tiny dataset. Show [how the counting requirement changed](../topics/quality.md#instructor-example--a-requirement-changes). | [Database](../topics/database.md) — Trace the incorrect vote tally from screen to API, OpenObserve and stored rows. Run the integration test. Use the [patch review](../topics/quality.md#proposed-patch-review-exercise) to distinguish evidence from an overstated claim. | Analyze — Predict the result for another poll, query it and identify what the first test left unverified. |
-| 8 | What justifies a quality claim? Contrast static and dynamic evidence, coverage and requirements. | [Quality](../topics/testing.md) — CI passes despite a failed user journey. Inspect the workflow and test report, compare the browser failure with staging logs and check a corrected workflow. Test competing repairs on a reverse switch. | Evaluate — Choose the strongest justified claim for an unfamiliar green run and identify a missing case. |
+| 8 | What justifies a quality claim? Contrast static and dynamic evidence, coverage and requirements. | [Quality](../topics/testing.md) — CI passes despite a failed user journey. Inspect the workflow and test report, compare the browser failure with staging logs and check a corrected workflow. Test competing repairs on a reverse switch. | Evaluate — Choose the strongest justified claim for a passing CI run and identify a missing case. |
 | 9 | How can we investigate a running system without pausing it? Compare logs, aggregate measurements and traces. | [Observability](../topics/observability.md) — Poll results time out. Match request IDs in OpenObserve and inspect dashboard filters. Interpret the supplied load test against its requirement. | Evaluate — Distinguish failed requests from duplicate log entries and judge whether the load report supports the stated claim. |
 | 10 | Which engineering decisions would still make sense under changed constraints? Revisit one incident from the user's report to release evidence. | [Supervised investigation](../assessment/exam.md#lab-10) — Take the final quiz, diagnose the supplied incident and compare candidate patches. | Evaluate — Justify the choice and submit the report and verified repair before leaving. |
 | 11 | No lecture. | [Individual defense](../assessment/exam.md#individual-defense) — Reproduce decisive evidence with tools of your choice. | Analyze — Predict how two repairs respond to a changed case and choose a discriminating check. |
@@ -158,10 +158,9 @@ Students show the action live and explain the result. Staff use the last two col
 ### Week 7 example to pilot
 
 Use the [paper walkthrough](../topics/database.md#week-7-paper-walkthrough) and [timed guide](../plans/plan/PLAN-007/README.md#instructor-guide).
-Teach the SQL lookup on a different voter first. Record the revision, time, hints and how many students complete the working trace unaided.
-Give each student only the opening prompt, access to the working build and the reference for a different voter.
-Record their prediction and how far they get individually before offering hints or pair work.
-Use the remaining steps as staff guidance. If students already know the example, vary the starting choices for the working trace only. Record the variant and adjust the expected counts.
+Teach the SQL lookup on a different voter first. Provide the working source, fault changes, repairs and reference lookup together. Students may read every diff before the opening prompt.
+Invite an individual trace. Record the revision, time, prediction and steps completed, including which choices the materials, hints or a partner supplied.
+Use the remaining steps as staff guidance. Ask students to justify each observation even if they know the expected result.
 Stop and fix any unexpected fault in the working version before using the teaching defects.
 
 #### Student opening prompt
@@ -182,12 +181,13 @@ Run the supplied join to match voter IDs to names. Close as owner and refresh. E
 
 Load the faulty copy with Ana on B and Ben on A in closed poll 17 and one A from Ana in closed poll 18.
 Poll 17 now shows 3/0. Match the results request ID to the repository event in OpenObserve.
-Compare the returned poll IDs with the request. Find the missing filter and test the supplied repair.
+Explain how the missing filter admits Ana’s A from 18 and why the tally counts her B as A. Check that the stored control is still A even though requesting 18 also returns 3/0. Test the filter repair.
 
 #### Verify the first repair
 
 Deploy the tested revision. Repeat the request and verify that the event contains only Ana’s B and Ben’s A for 17.
-The page still shows 2/0. Complete the [report entry](../assessment/assessment.md#week-7-report-after-the-first-repair).
+Poll 17 still shows 2/0. Request poll 18 again and record 1/0 instead of 3/0. The filter selects only Ana’s unchanged A, so the tally has no B to miscount.
+Complete the [report entry](../assessment/assessment.md#week-7-report-after-the-first-repair).
 
 **Eligible for a practical check** · **Check your understanding**
 
@@ -195,13 +195,16 @@ What does the passing repository test establish, and what remains wrong?
 
 #### Test the hypothesis about the remaining discrepancy
 
+Considering 2/0 alone, predict Ana’s stored choice under a lost switch and under a tally error. Which lookup distinguishes them? Why does the total fail to do so?
 Group the filtered rows by choice. Compare the SQL result with the local service input on the same fixture.
 Step through Ana’s B and locate the update that increments A. Check the returned counts before inspecting the page.
 
 #### Verify the second repair
 
-Apply the tally patch. Predict which defect the [single-poll test](../topics/quality.md#proposed-patch-review-exercise) could miss.
-Run both tests, deploy and verify the revision. Reset poll 17 to open with both voters on A.
+Compare the tally patch alone with both patches in separate local copies of the same faulty revision. Reset to the same seed for each run.
+Why can both pass the [single-poll test](../topics/quality.md#proposed-patch-review-exercise)? Predict and test what adding Ana’s A in poll 18 does to poll 17.
+Both give 1/1 with one poll. With two polls the tally patch alone gives 2/1 and both repairs give 1/1. Explain which result respects poll boundaries.
+Deploy both repairs and verify the revision and closed counts. Reset poll 17 to open with both voters on A.
 Replay Ana’s switch, inspect the stored B, close and refresh. Verify 1/1 for 17 and 1/0 for 18.
 Save observations before resetting. Evaluate the simulated claim against the two runs.
 

@@ -32,7 +32,7 @@ Each [weekly plan](../plans/README.md) owns exactly one Lecture Polls variant.
 Create `sv/SV-NNN.md` with the same number as `PLAN-NNN` and index it here.
 The week determines the ID. Keep it through scope changes, fixes and rebuilds.
 
-1. Review the lecture demonstrations and lab tasks. Identify what students must see and what the implementation can hide.
+1. Review the lecture demonstrations and lab tasks. Identify what students need to observe and which implementation details they can leave to supplied tools.
 2. Collect the distinct exercises linked by the lab’s activities. Only those exercises contribute [required capabilities](../capabilities/README.md). Review standalone tasks directly. A draft without exercise links still needs a scope review.
 3. Choose the smallest implementation that supports the demonstrations and evidence within the cited constraints. Compare its assumptions with earlier teaching.
 
@@ -51,7 +51,7 @@ Start the file with YAML frontmatter above the title.
 
 Use `[]` for an empty list.
 
-Describe what is visible, hidden or excluded and why. Keep exercise assumptions and teaching targets separate.
+Describe what students inspect, what supplied tools handle and what the exercise excludes. Keep exercise assumptions and teaching targets separate.
 The generated instructor guide reports earlier exposure or practice for each dependency.
 Review missing mappings and exposure without practice before expecting independent work.
 Neither a mapping nor earlier practice proves mastery.
@@ -62,8 +62,8 @@ Use [SV-007](sv/SV-007.md) as a detailed template. Each variant owns local IDs f
 `fixtures`, `faults`, `states`, `observations` and `transitions`. A state lists active faults.
 Each transition names a fixture, environment, action, resulting state (`to`) and expected
 observations (`observe`). Omit `from` for independent setup. Otherwise the previous
-scenario must leave the session in the required state. Describe reset and hidden details
-once for the variant. Map capabilities to expected observations in `capability_observations`.
+scenario must leave the session in the required state. Specify the starting revision, configuration, seed and checks for restoring each comparison without overwriting student edits.
+Describe details outside the teaching scope once for the variant. Map capabilities to expected observations in `capability_observations`.
 These are requirements. Record test evidence separately against a pinned build.
 
 Each lecture activity, lab activity and check in a detailed plan names the required
@@ -77,7 +77,8 @@ The [generator](../helpers/render_briefs.py) uses the opening scope text before 
 second-level heading. Record `application`, `environment`, `hidden`, `reset` and `open_questions`
 as text in the variant frontmatter. Link the product specification and tested build when available
 using HTTPS URLs in `implementation.specification` and `implementation.revision`.
-Keep private patches, solutions and build manifests in the private repository.
+Use `hidden` for details students need not operate or explain. Make the working source, fault changes and all repair candidates available together, even for supervised investigations and replay.
+Keep staff judgments, marking notes and private development history separate. A prediction needs a reason even when the diff is familiar.
 
 Only lab activities with an `exercise` contribute exercise capabilities.
 Use explicit links under “Required capabilities” in each exercise.

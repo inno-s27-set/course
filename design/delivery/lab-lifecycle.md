@@ -28,7 +28,8 @@ Follow [CDR-009](../course-decisions/cdr/CDR-009.md).
 4. Verify that the private source and published destination follow the [repository naming convention](#repository-isolation) for the same week.
    When publishing, export only student materials into a standalone repository with one initial commit.
    For exercises that require Git history, construct the commits students need to inspect.
-   Exclude instructor history, private notes and unreleased solutions from every published revision.
+   Include the working source, deliberate fault changes and every candidate repair together. Students may inspect all diffs from the start, including during supervised work.
+   Exclude private development history, staff verdicts and marking notes from every published revision.
 5. Keep a private release record with the lab ID, shared paths and participating labs, private repository and exact commit, destination repository and published commit.
    Preserve the source revisions so another instructor can reproduce the export.
    Release tags are optional. If used, name them `lab-NN/v1`, `lab-NN/v2` and so on.
@@ -42,7 +43,9 @@ Follow [CDR-009](../course-decisions/cdr/CDR-009.md).
   A shared mutable image tag could otherwise change several labs at once.
 - Check the complete baseline against the supplied regression suite.
   For a deliberately broken lab, confirm the intended symptom, check unaffected journeys and verify that the supplied repair restores expected behavior.
-  Students only exercise the features needed for the lab.
+  For each candidate, start a separate clean copy at the same named faulty revision with the same configuration and fresh seed.
+  Verify the active faults, initial records and target before replaying identical inputs. Record actual results against each requirement, even for a patch that simply undoes a change.
+  Test reset with a modified student checkout. Restore only disposable scenario data and use a fresh copy if switching code could overwrite edits. Confirm the original edits and saved evidence survive.
 - Test each release from a fresh fork and on a VM previously used for another lab.
   Confirm that the checker selects the intended lab and can distinguish a stale deployment.
 - For a correction, identify the affected lab and starting revision.

@@ -36,7 +36,7 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 
 ## Check · Evaluate
 
-For an unfamiliar green run, select the strongest claim supported by the executed checks and name a concrete untested case.
+For a passing CI run, select the strongest claim supported by the executed checks and name a concrete untested case.
 
 ## Depth limit
 

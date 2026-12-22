@@ -21,5 +21,5 @@ See [editing instructions](../helpers/README.md) and the [scope review](../curri
 | 7 | [PLAN-007](plan/PLAN-007/README.md) | Why does Ana’s vote still count for A after the total is fixed? | draft | 90 | 180 | [SV-007](../software-variants/sv/SV-007.md) | [Edit](plan/PLAN-007/plan.toml) |
 | 8 | [PLAN-008](plan/PLAN-008/README.md) | CI passes while a changed vote counts for the wrong choice | draft | 90 | 180 | [SV-008](../software-variants/sv/SV-008.md) | [Edit](plan/PLAN-008/plan.toml) |
 | 9 | [PLAN-009](plan/PLAN-009/README.md) | Poll results time out on staging | draft | 90 | 180 | [SV-009](../software-variants/sv/SV-009.md) | [Edit](plan/PLAN-009/plan.toml) |
-| 10 | [PLAN-010](plan/PLAN-010/README.md) | Investigate an unfamiliar fault and justify a repair | draft | 90 | 180 | [SV-010](../software-variants/sv/SV-010.md) | [Edit](plan/PLAN-010/plan.toml) |
+| 10 | [PLAN-010](plan/PLAN-010/README.md) | Investigate a fault and justify a repair | draft | 90 | 180 | [SV-010](../software-variants/sv/SV-010.md) | [Edit](plan/PLAN-010/plan.toml) |
 | 11 | [PLAN-011](plan/PLAN-011/README.md) | A maintainer challenges the explanation for a defect | draft | — | 180 | [SV-011](../software-variants/sv/SV-011.md) | [Edit](plan/PLAN-011/plan.toml) |
