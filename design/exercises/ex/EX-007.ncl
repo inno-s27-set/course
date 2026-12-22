@@ -1,0 +1,31 @@
+{
+  title = "Compare the vote exchange with the results page",
+  description = m%"
+    Unscheduled. [EX-006/page](EX-006.md) now covers this comparison in Lab 07.
+    The original proposal follows. Record Ana’s change while voting is open and compare the fresh results response with the page after closure. Identify the first observed discrepancy.
+  "%,
+  teaching = {
+    OP-006 = "practise",
+  },
+  sections = [
+    {
+      heading = "Practise",
+      text = m%"
+        [Check the page](../../operations/op/OP-006.md) and match each exchange to its session, action and poll.
+      "%,
+    },
+    {
+      heading = "Required capabilities",
+      text = m%"
+        [CAP-016](../../capabilities/cap/CAP-016.md) is required. Supply separate seeded accounts and the response contract.
+        Check the [pilot assessment](../../software-variants/full-pilot.md) and rehearse on the [student setup](../../software-variants/full-pilot.md#browser-investigation) before scheduling.
+      "%,
+    },
+    {
+      heading = "Constraints",
+      text = m%"
+        Use the [investigation budget](../../constraints/con/CON-007.md) to limit the case to one poll.
+      "%,
+    },
+  ],
+}

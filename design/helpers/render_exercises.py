@@ -1,7 +1,8 @@
 """Generate the exercise catalogue and individual Markdown pages from EX sources."""
 import argparse
 
-from plans import HELPERS, ITEM_FOLDERS, exercise_source, validate_exercise
+from exercises import catalogue
+from plans import HELPERS, ITEM_FOLDERS
 
 
 def link(ref):
@@ -11,7 +12,7 @@ def link(ref):
 
 
 def render(ref, record):
-    lines = [f"# {record['title']}", "", f"<!-- Generated from {ref}.toml by render_exercises.py -->", ""]
+    lines = [f"# {record['title']}", "", f"<!-- Generated from {ref}.ncl by render_exercises.py -->", ""]
     if record.get("description"):
         lines.extend([record["description"].strip(), ""])
     for heading, text in record.get("sections", {}).items():
@@ -35,8 +36,12 @@ def render(ref, record):
             detail = entry["level"] if outcome else f"{entry['minutes']} min"
             lines.extend([f"### {entry['id']} · {detail}", "",
                           entry["action" if outcome else "task"], ""])
-            for key, value in entry.items():
-                if key in ("id", "level", "minutes", "action", "task") or not value:
+            fields = ("items", "targets", "rationale", "requires", "criterion", "limit") if outcome else (
+                "actor", "outcomes", "requires", "support", "supplied", "decisions", "results",
+                "teaching", "operations", "operation_tools", "no_operation")
+            for key in fields:
+                value = entry.get(key)
+                if not value:
                     continue
                 if isinstance(value, dict):
                     value = ", ".join(f"{link(k)} ({link(v)})" for k, v in value.items())
@@ -52,15 +57,9 @@ def generate(design=HELPERS.parent, check=False):
     folder = design / "exercises/ex"
     pages = {}
     index = []
-    for source in sorted(folder.glob("EX-*.toml")):
-        ref = source.stem
-        record = exercise_source(ref, design)
-        if "sections" not in record or record.keys() - {"title", "description", "sections"}:
-            validate_exercise(ref, record)
-        pages[source.with_suffix(".md")] = render(ref, record)
+    for ref, record in catalogue(design).items():
+        pages[folder / f"{ref}.md"] = render(ref, record)
         index.append(f"- [{record['title']}](ex/{ref}.md)")
-    if not pages:
-        raise ValueError(f"No exercise sources in {folder}")
     if orphans := set(folder.glob("EX-*.md")) - pages.keys():
         raise ValueError(f"Missing exercise sources for {sorted(orphans)}")
     guide = folder.parent / "README.md"

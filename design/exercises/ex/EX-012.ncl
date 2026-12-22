@@ -1,0 +1,81 @@
+{
+  title = "Separate a poll filter fault from a tally fault",
+  description = m%"
+    Unscheduled Lab 07 draft. See the [pilot gaps](../week-7.md#what-the-pilot-leaves-open) before implementing the sequential repairs.
+  "%,
+  teaching = {
+    OP-010 = "assume",
+    OP-004 = "practise",
+    OP-007 = "practise",
+    OP-001 = "practise",
+    OP-003 = "practise",
+    OP-008 = "practise",
+    OP-009 = "practise",
+  },
+  sections = [
+    {
+      heading = "Starting situation",
+      text = m%"
+        Two voters chose A and one switched to B. The same voter has an A in another poll.
+        The closed target poll reports three A and zero B. Each voter’s latest choice counts once per poll.
+      "%,
+    },
+    {
+      heading = "Goal",
+      text = m%"
+        Find where the extra row enters the result and where a correct choice is credited to the wrong option. Verify each repair separately.
+      "%,
+    },
+    {
+      heading = "Decisions",
+      text = m%"
+        Which returned row violates the requested scope? Once the total is right, what observation would distinguish a lost choice from a calculation error?
+        Predict both counts before stepping through the calculation. Decide whether the running revision matches the one tested.
+      "%,
+    },
+    {
+      heading = "Observable result",
+      text = m%"
+        Match the request to the foreign row and the missing predicate.
+        After the filter repair, show only A and B as inputs but 2/0 as output. Identify the increment that credits B to A.
+        After the tally repair, repeat the switch from a fresh seed and show 1/1 with the other poll still at 1/0.
+      "%,
+    },
+    {
+      heading = "Assume",
+      text = m%"
+        Students can [apply a supplied patch](../../operations/op/OP-010.md), inspect its diff and read current choices by poll and voter.
+      "%,
+    },
+    {
+      heading = "Practise",
+      text = m%"
+        [Match the request to an event](../../operations/op/OP-004.md) and [find the query](../../operations/op/OP-007.md).
+        Compare [grouped rows](../../operations/op/OP-001.md) with [the calculation](../../operations/op/OP-003.md).
+        [Run the supplied tests](../../operations/op/OP-008.md) and [verify each deployment](../../operations/op/OP-009.md).
+      "%,
+    },
+    {
+      heading = "Required capabilities",
+      text = m%"
+        - [CAP-009](../../capabilities/cap/CAP-009.md) links each fresh request to the poll IDs and choices returned by the repository.
+        - [CAP-015](../../capabilities/cap/CAP-015.md) makes both polls independently readable across a reset and switch.
+        - [CAP-014](../../capabilities/cap/CAP-014.md) lets students pause the local calculation on the same inputs and inspect its return.
+        - [CAP-012](../../capabilities/cap/CAP-012.md) identifies the revision serving each result.
+      "%,
+    },
+    {
+      heading = "Constraints",
+      text = m%"
+        Fit the [investigation budget](../../constraints/con/CON-007.md) by supplying the seed, tests and two separate patches.
+        Keep breakpoints local so staging stays available.
+      "%,
+    },
+    {
+      heading = "Changed case",
+      text = m%"
+        The page still shows 3/0 after the filter test passes. Compare the running revision and a fresh event with the tested build before deciding whether to revisit the query.
+      "%,
+    },
+  ],
+}

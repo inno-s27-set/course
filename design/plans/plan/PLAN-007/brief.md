@@ -16,10 +16,10 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-01`
 
 **Required capabilities**
 
-- EX-006/write — A voter can replace A with B in an open poll without changing another voter or poll. Refresh shows the saved choice.
+- EX-006/display — After owner closure, the voter can compare both counts in a fresh results response and the rendered page.
 - EX-006/rows — A separate SQL session can inspect poll, voter and choice before and after the switch, join by account ID and distinguish an empty result from a query failure.
 - EX-006/trace — The vote response and a local server event share a request ID. Source identifies the handler and write.
-- EX-006/display — After owner closure, the voter can compare both counts in a fresh results response and the rendered page.
+- EX-006/write — A voter can replace A with B in an open poll without changing another voter or poll. Refresh shows the saved choice.
 
 ### [EX-013 · Explain two wrong results](../../../exercises/ex/EX-013.md) · 30 min
 
@@ -31,8 +31,8 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-02`
 
 **Required capabilities**
 
-- EX-013/snapshot — Students can group current choices by poll and choice and compare the target rows with the full three-row snapshot.
 - EX-013/replay — From the same rows, show all choices credited to A first across polls and then within poll 17. Run the working tally on the filtered pair without mutating storage.
+- EX-013/snapshot — Students can group current choices by poll and choice and compare the target rows with the full three-row snapshot.
 
 ### [EX-014 · Compare two repairs](../../../exercises/ex/EX-014.md) · 25 min
 

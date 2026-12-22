@@ -1,11 +1,14 @@
 """Check the course-only migration path and the optional pinned lab checkout."""
 from contextlib import redirect_stderr
 from io import StringIO
+import json
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+from exercises import catalogue
 from plans import load_plans
 from render_briefs import exercise_requirements, generate, render
 from render_competencies import load_competencies, model
@@ -61,40 +64,50 @@ limit = "One input"
 software_need = "Supply two independent replay inputs."
 """
 
-EX = """title = "Compare"
-lab = "lab-01"
-implementation = "draft"
-
-[capabilities]
-replay = "Run each candidate on a fresh pair."
-
-[[outcomes]]
-id = "W1-01"
-level = "Evaluate"
-requires = []
-action = "Compare."
-criterion = "Use counts."
-limit = "One poll."
-targets = ["CMP-004"]
-rationale = "A worked case supplies the choice."
-
-[[activities]]
-id = "run"
-minutes = 50
-task = "Run the two candidates."
-support = "Show the runner."
-outcomes = ["W1-01"]
-teaching = { OP-002 = "guided" }
-operation_tools = { OP-002 = "TOOL-024" }
-
-[[activities]]
-id = "judge"
-minutes = 30
-requires = ["run"]
-task = "Give each verdict."
-support = "Ask about totals."
-outcomes = ["W1-01"]
-no_operation = "Reason from counts."
+EX = """{
+  title = "Compare",
+  lab = "lab-01",
+  implementation = "draft",
+  capabilities = {
+    replay = "Run each candidate on a fresh pair.",
+  },
+  outcomes = [
+    {
+      id = "W1-01",
+      level = "Evaluate",
+      requires = [],
+      action = "Compare.",
+      criterion = "Use counts.",
+      limit = "One poll.",
+      targets = ["CMP-004"],
+      rationale = "A worked case supplies the choice.",
+    },
+  ],
+  activities = [
+    {
+      id = "run",
+      minutes = 50,
+      task = "Run the two candidates.",
+      support = "Show the runner.",
+      outcomes = ["W1-01"],
+      teaching = {
+        OP-002 = "guided",
+      },
+      operation_tools = {
+        OP-002 = "TOOL-024",
+      },
+    },
+    {
+      id = "judge",
+      minutes = 30,
+      requires = ["run"],
+      task = "Give each verdict.",
+      support = "Ask about totals.",
+      outcomes = ["W1-01"],
+      no_operation = "Reason from counts.",
+    },
+  ],
+}
 """
 
 
@@ -106,14 +119,60 @@ class ExerciseTests(unittest.TestCase):
         self.design = self.course / "design"
         self.plans = self.design / "plans"
         self.source = self.plans / "plan/PLAN-001/plan.toml"
-        self.exercise = self.design / "exercises/ex/EX-900.toml"
+        self.exercise = self.design / "exercises/ex/EX-900.ncl"
         for path, text in ((self.source, PLAN), (self.exercise, EX)):
             path.parent.mkdir(parents=True)
             path.write_text(text)
-        self.exercise.with_name("EX-999.toml").write_text(EX.replace("EX-900", "EX-999"))
+        self.exercise.with_name("EX-999.ncl").write_text(EX.replace("EX-900", "EX-999"))
 
     def plan(self):
         return load_plans(self.plans)["PLAN-001"]
+
+    def test_catalogue_metadata(self):
+        command = [sys.executable, "-B", Path(__file__).with_name("exercises.py")]
+        records = json.loads(subprocess.check_output(command))
+        proposal = records["EX-001"]
+        self.assertEqual(proposal["concepts"], ["CONCEPT-001", "CONCEPT-002"])
+        self.assertEqual(proposal["principles"], ["PRIN-001", "PRIN-002"])
+        self.assertEqual(proposal["teaching"]["OP-010"], "assume")
+        self.assertEqual(proposal["teaching"]["OP-015"], "practise")
+        self.assertEqual(proposal["activities"], [])
+        self.assertEqual(proposal["competencies"], [])
+        compare = records["EX-014"]
+        self.assertEqual(compare["operations"], ["OP-002"])
+        self.assertEqual(compare["competencies"], ["CMP-004", "CMP-005", "CMP-006"])
+        self.assertEqual(compare["activities"][-1]["competencies"], ["CMP-006"])
+
+    def test_external_outcomes_and_tools(self):
+        self.exercise.write_text(EX.replace('outcomes = ["W1-01"]', 'outcomes = ["W1-02"]'))
+        record = catalogue(self.design)["EX-900"]
+        self.assertEqual(record["external_outcomes"], ["W1-02"])
+        self.assertEqual(record["activities"][0]["competencies"], [])
+        self.assertEqual(record["tools"], ["TOOL-024"])
+
+    def test_proposal_contract(self):
+        source = """{
+          title = "Propose",
+          teaching = { OP-002 = "assume" },
+          sections = [{heading = "Goal", text = "Compare."}],
+        }"""
+        self.exercise.write_text(source)
+        self.assertEqual(catalogue(self.design)["EX-900"]["operations"], ["OP-002"])
+        for old, new in (("assume", "unknown"), ("OP-002", "CMP-004"),
+                         ("teaching", "roles"), ("Compare.", " ")):
+            with self.subTest(new=new), self.assertRaisesRegex(ValueError, "EX-900.ncl"):
+                self.exercise.write_text(source.replace(old, new))
+                catalogue(self.design)
+
+    def test_invalid_metadata(self):
+        for old, new in (
+            ("targets =", "target ="), ("CMP-004", "OP-004"), ("CMP-004", "CMP-999"),
+            ("guided", "unknown"), ("OP-002", "OP-999"), ("minutes = 50", "minutes = 0"),
+            ('requires = ["run"]', 'requires = ["judge"]'),
+        ):
+            with self.subTest(new=new), self.assertRaises(ValueError):
+                self.exercise.write_text(EX.replace(old, new))
+                catalogue(self.design)
 
     def test_generated_exercises(self):
         guide = self.design / "exercises/README.md"
@@ -157,7 +216,7 @@ class ExerciseTests(unittest.TestCase):
         self.assertIn("EX-900 lacks a lab implementation.", specification_gaps(plan, None, requirements))
         self.assertEqual(evidence(plan, None, requirements, "x", {})[:2], ("Unknown", "Unknown"))
         revision = input_revision(plan, None, requirements, {}, {}, self.design)
-        self.exercise.with_name("EX-999.toml").write_text("Different proposal")
+        self.exercise.with_name("EX-999.ncl").write_text("Different proposal")
         self.assertEqual(revision, input_revision(plan, None, requirements, {}, {}, self.design))
         self.exercise.write_text(EX.replace("fresh pair", "new input"))
         self.assertNotEqual(revision, input_revision(plan, None, requirements, {}, {}, self.design))
@@ -209,8 +268,8 @@ class ExerciseTests(unittest.TestCase):
             ('["run"]', '["missing"]', "earlier activities"),
             ('id = "run"', 'id = "judge"', "duplicate ID"),
             ("draft", "implemented", "directory"),
-            ('"draft"', '"draft"\ndirectory = "fake"', "Invalid implementation"),
-            ('"draft"', '"implemented"\ndirectory = "../escape"', "directory"),
+            ('"draft"', '"draft",\n  directory = "fake"', "Invalid implementation"),
+            ('"draft"', '"implemented",\n  directory = "../escape"', "directory"),
         ):
             with self.subTest(new=new), self.assertRaisesRegex(ValueError, message):
                 self.exercise.write_text(EX.replace(old, new))
@@ -247,7 +306,7 @@ class ExerciseTests(unittest.TestCase):
         git(lab, "-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "Test")
         pin = git(lab, "rev-parse", "HEAD")
         git(self.course, "update-index", "--add", "--cacheinfo", f"160000,{pin},labs/lab-01")
-        source = EX.replace('"draft"', '"implemented"\ndirectory = "exercises/compare"')
+        source = EX.replace('"draft"', '"implemented",\n  directory = "exercises/compare"')
         self.exercise.write_text(source)
         with redirect_stderr(StringIO()) as checked:
             plan = self.plan()

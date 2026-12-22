@@ -107,6 +107,7 @@
               config.packages.md-lint
               config.packages.md-shell-hook
               pkgs.nodejs_26
+              pkgs.nickel
               (pkgs.python3.withPackages (ps: [ ps.pyyaml ]))
             ];
             # Identical in every consumer repo; the script itself is

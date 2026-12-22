@@ -1,4 +1,5 @@
 """Read the ordered teaching plans shared by the design reviews."""
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -73,14 +74,21 @@ def check_directory(course, lab, pin, directory):
 
 
 def exercise_source(ref, design):
-    path = design / f"exercises/ex/{ref}.toml"
+    path = design / f"exercises/ex/{ref}.ncl"
     if not isinstance(ref, str) or not re.fullmatch(r"EX-[0-9]{3}", ref) or not path.is_file():
         raise ValueError(f"Invalid EX reference: {ref}")
-    record = tomllib.loads(path.read_text())
-    title = record.get("title")
-    if not isinstance(title, str) or not title.strip() or "\n" in title:
-        raise ValueError(f"Invalid title in {path}")
-    record["title"] = f"{ref} · {title}"
+    contract = HELPERS.parent / "exercises/exercise.ncl"
+    try:
+        result = subprocess.run(["nickel", "export", "--apply-contract", contract, path],
+                                capture_output=True, text=True)
+    except FileNotFoundError as error:
+        raise ValueError("Install Nickel or enter nix develop to read exercises") from error
+    if result.returncode:
+        raise ValueError(f"{path}: {result.stderr.strip()}")
+    record = json.loads(result.stdout)
+    if "sections" in record:
+        record["sections"] = {s["heading"]: s["text"] for s in record["sections"]}
+    record["title"] = f"{ref} · {record['title']}"
     return record
 
 

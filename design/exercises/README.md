@@ -27,13 +27,25 @@ See the [Week 7 pilot decisions](week-7.md) for retained IDs, proposals and miss
 
 ## Adding records
 
-Create `ex/EX-NNN.toml` with the next unused number and list the exercise in the relevant [problems](../problems/README.md).
+Create `ex/EX-NNN.ncl` with the next unused number and list the exercise in the relevant [problems](../problems/README.md).
 Set `title` without the ID and write the introduction in `description`.
 Follow the [scheduling guide](../helpers/README.md#schedule-an-exercise) for outcomes and activities.
-Earlier proposals keep their Markdown under named keys in `[sections]` until they have a lab schedule.
+The [Nickel contract](exercise.ncl) defines two forms of exercise.
+
+- A [proposal](ex/EX-001.ncl) keeps Markdown in an ordered `sections` array of records with `heading` and `text`. Declare teaching roles in the exercise’s `teaching` record.
+- A [lab exercise](ex/EX-014.ncl) declares `lab`, `implementation`, `capabilities` and an ordered `activities` array. Assign teaching roles per activity. Each local outcome lists its competency IDs in `targets`.
+
+Map concept, principle and operation IDs to `assume` for prerequisites, `introduce` for exposure, or `guided`, `independent` or `practise` for practice.
+Use `practise` when the amount of guidance is unknown.
+Outcome membership alone says nothing about the teaching role.
+
+From the repository root with Nickel on PATH, run `python3 -B design/helpers/exercises.py` to validate all sources and print JSON keyed by EX ID.
+The command checks catalogue references and adds the competencies targeted by each activity’s local outcomes.
+It lists references to outcomes defined elsewhere in `external_outcomes` and leaves those competency links for the weekly plan to resolve.
+To check one record’s structure, run `nickel export --apply-contract design/exercises/exercise.ncl design/exercises/ex/EX-001.ncl`.
 
 Run `python3 -B design/helpers/render_exercises.py` from the repository root to refresh the pages and the list above.
-Use `--check` to detect stale output. Commit the TOML and generated Markdown together.
+Use `--check` to detect stale output. Commit the Nickel source and generated Markdown together.
 
 Record the owning lab.
 Keep the ID through title, tool, fixture and schedule changes.

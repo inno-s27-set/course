@@ -93,7 +93,7 @@ class ReadinessTests(unittest.TestCase):
     def test_input_revision_tracks_authored_sources(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
-            paths = ["plans/plan/PLAN-003/plan.toml", "software-variants/sv/SV-003.md", "exercises/ex/EX-001.toml"]
+            paths = ["plans/plan/PLAN-003/plan.toml", "software-variants/sv/SV-003.md", "exercises/ex/EX-001.ncl"]
             paths.extend(f"capabilities/cap/{ref}.md" for ref in self.variant["capability_observations"])
             for path in paths:
                 (root / path).parent.mkdir(parents=True, exist_ok=True)

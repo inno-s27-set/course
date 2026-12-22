@@ -31,8 +31,8 @@ Timed tasks must fill the budget, including the shared 80 minutes for labs with 
 A draft without a summary `check` needs no competency target.
 The [earlier teaching notes](../curriculum/weeks.md) preserve the original examples and numbering.
 
-Run `python3 -B design/helpers/render_scope.py` from the repository root with Python 3.11 or later and PyYAML for software variant frontmatter.
-The course development shell (`nix develop`) supplies both.
+Run `python3 -B design/helpers/render_scope.py` from the repository root with Python 3.11 or later, PyYAML for software variant frontmatter and Nickel for exercises.
+The course development shell (`nix develop`) supplies all three.
 The scope renderer generates the register, each plan README and the [scope review](../curriculum/scope.md) using the [introduction template](../curriculum/scope-intro.template.md).
 Run `python3 -B design/helpers/test_plans.py` and the [full design checks](../AGENTS.md#validate-from-the-repository-root) after editing shared inputs.
 
@@ -74,41 +74,49 @@ For reasoning from existing evidence, explain why no operation is needed in `no_
 
 ### Schedule an exercise
 
-Edit [the EX source](../exercises/README.md#adding-records) in `exercises/ex/EX-NNN.toml`.
+Edit [the EX source](../exercises/README.md#adding-records) in `exercises/ex/EX-NNN.ncl`.
 Run `python3 -B design/helpers/render_exercises.py` to refresh the catalogue and exercise pages.
 Use `lab = "lab-NN"` matching the plan’s week, with `implementation = "draft"` until a directory exists.
 Then set `implementation = "implemented"` and give `directory` relative to the lab root.
-Use one local key per required behavior in `[capabilities]`.
-An empty table means the exercise requires no software.
-Give each `[[activities]]` entry a local ID.
+Use one local key per required behavior in the `capabilities` record.
+An empty record means the exercise requires no software.
+Give each `activities` entry a local ID.
 Use letters, digits, underscores and hyphens for the ID, with lowercase letters for capability keys.
 Keep `requires` inside the exercise local and in teaching order.
-Define exercise outcomes in `[[outcomes]]` using the same fields and stable IDs as the weekly plan.
+Define exercise outcomes in `outcomes` using the same fields and stable IDs as the weekly plan.
 The loader reads plan outcomes first, then exercise outcomes in schedule order.
 
 #### Worked example — Compare two repairs
 
-For a draft exercise, `EX-NNN.toml` could include this activity for an existing outcome.
+For a draft exercise, `EX-NNN.ncl` could include this activity for an existing outcome.
 
-```toml
-title = "Compare two repairs"
-lab = "lab-07"
-implementation = "draft"
-
-[capabilities]
-replay = "Run each candidate on the same chosen pair of votes and read both counts."
-
-[[activities]]
-id = "compare"
-minutes = 15
-outcomes = ["W7-04"]
-task = "Choose a pair that distinguishes the candidates and compare their results."
-support = "Supply a runner."
-supplied = ["Original case and two candidates"]
-decisions = ["Which input separates the candidates?"]
-results = ["A verdict for each candidate supported by predicted and observed counts"]
-teaching = { OP-002 = "guided" }
-operation_tools = { OP-002 = "TOOL-024" }
+```nickel
+{
+  title = "Compare two repairs",
+  lab = "lab-07",
+  implementation = "draft",
+  capabilities = {
+    replay = "Run each candidate on the same chosen pair of votes and read both counts.",
+  },
+  activities = [
+    {
+      id = "compare",
+      minutes = 15,
+      outcomes = ["W7-04"],
+      task = "Choose a pair that distinguishes the candidates and compare their results.",
+      support = "Supply a runner.",
+      supplied = ["Original case and two candidates"],
+      decisions = ["Which input separates the candidates?"],
+      results = ["A verdict for each candidate supported by predicted and observed counts"],
+      teaching = {
+        OP-002 = "guided",
+      },
+      operation_tools = {
+        OP-002 = "TOOL-024",
+      },
+    },
+  ],
+}
 ```
 
 In `plan.toml`, schedule the EX once at the right position among standalone activities.
@@ -305,8 +313,8 @@ Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `W7-03` 
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 
-Run these commands from the repository root with Python 3.11 or later and PyYAML for software variant frontmatter.
-The course development shell (`nix develop`) supplies both.
+Run these commands from the repository root with Python 3.11 or later, PyYAML for software variant frontmatter and Nickel for exercises.
+The course development shell (`nix develop`) supplies all three.
 
 ```sh
 python3 -B design/helpers/render_competencies.py
