@@ -184,7 +184,7 @@ Use `no_operation` and `no_software` for activities where the corresponding requ
 | --- | --- | --- |
 | What did the student decide? | Predict which vote survives a storage change before revealing the result. A supplied lookup leaves probe selection untested. | Select poll and voter filters before hints. Record which decisions a hint supplied. |
 | What would discriminate between explanations? | Compare absence with failed access and reattach the original volume. | Check voter identity and the control poll even when the total agrees. |
-| What still needs evidence? | The pilot lacks an executable lookup. Verify laptop and staging separately. | Staff tool supply is unknown. Measure deployment and log delays on the pinned revision. |
+| What still needs evidence? | The pilot lacks an executable lookup. Verify laptop and staging separately. | Staff tool supply is unknown. Time the local trace, reset and both replays at the pin. |
 
 For other weeks, identify a changed case and record which decisions remain independent.
 Schedule each exercise once and identify the software required for each decision.
@@ -248,8 +248,8 @@ python3 -B design/helpers/test_workload.py
   They inspect the [published port](../concepts/concept/CONCEPT-005.md), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
-- In the [vote count plan](../plans/plan/PLAN-007/plan.toml), one tracing activity draws on Browser (OP-006), Observability (OP-004) and Backend (OP-007).
-  Students use a supplied log message to locate the missing filter.
+- In the [vote count plan](../plans/plan/PLAN-007/plan.toml), EX-006/join draws on Database (OP-001), Observability (OP-004) and Backend (OP-007).
+  Students match a local event to a request and locate the write.
   All three operations count as guided practice, but the tracing activity contributes its minutes only once.
   A passing API check cannot establish that the student found the code independently.
 
@@ -300,7 +300,7 @@ A result measures behavior only. Review these judgments after changing a prompt 
 
 Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
 Use **Weekly problems** to review each session’s professional task and limits.
-Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `W7-03` and follow `debug-demo` to see what an observer could establish.
+Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `W7-03` and follow `replay-demo` to see what an observer could establish.
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 
@@ -321,12 +321,12 @@ The [template](review.template.html) contains the offline controls and course-wi
   Each plan supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
   List the CMP IDs practised in each target’s `practice` array and map each check ID in `[check_targets]` to the narrower action or result it covers.
-  Use the plan’s `targets` for detailed Week 7 outcomes.
+  Use each scheduled exercise’s outcome `targets` for Week 7.
   Describe the remaining limit for each CMP in `[gaps]`, including targets with no scheduled practice.
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
-- Edit detailed actions, prerequisites, checkpoints and evidence limits in [plan.toml](../plans/plan/PLAN-007/plan.toml).
+- Edit local actions and prerequisites in the [exercises](../exercises/week-7.md), then edit checkpoints and evidence limits in [plan.toml](../plans/plan/PLAN-007/plan.toml).
   Classify each check in the competency file by agreement and evidence type.
   The pilot inherits the counting plan’s prerequisites at entry.
   Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.
@@ -337,8 +337,8 @@ The [template](review.template.html) contains the offline controls and course-wi
   The existing pilot validator also checks timing, coverage and checkpoint references.
   SQLite enforces unique links and valid endpoints.
 - Read activity totals from the activity records, never by summing outcome rows.
-  Week 7 replaces both coarse investigations with ten steps totaling 100 minutes.
-  The shared prediction and deployment each appear once in the budget.
+  Week 7 replaces both coarse investigations with nine steps totaling 100 minutes.
+  Count each replay once even when it addresses multiple outcomes.
   Outside the pilot, activities describe the whole session including setup or transitions.
 - Review the period prompts and final criteria against the assessment documents whenever rules change.
   A sampled checkpoint can satisfy a participation requirement even with help.

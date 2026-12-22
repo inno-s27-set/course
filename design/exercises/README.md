@@ -16,6 +16,10 @@ During migration, earlier records still link to [shared capabilities](../capabil
 - [EX-010 · Locate the first wrong result on a request path](ex/EX-010.md)
 - [EX-011 · Judge a results latency claim](ex/EX-011.md)
 - [EX-012 · Separate a poll filter fault from a tally fault](ex/EX-012.md)
+- [EX-013 · Explain two wrong results](ex/EX-013.md)
+- [EX-014 · Compare two repairs](ex/EX-014.md)
+
+See the [Week 7 pilot decisions](week-7.md) for retained IDs, proposals and missing practice.
 
 ## Adding records
 
@@ -27,7 +31,7 @@ For another lab, create a separate EX even when both address the same problem.
 
 | Field | What to record |
 | --- | --- |
-| Implementation | Use `draft` and omit the directory until the exercise exists. For `implemented`, give the actual [task directory](../../labs/README.md#task-layout) relative to the pinned lab root. |
+| Implementation | Use `draft` and omit the directory until the exercise exists. For `implemented`, give the actual [exercise directory](../../labs/README.md#exercise-layout) relative to the pinned lab root. |
 | Situation and goal | What students encounter, what they must resolve and how a changed case tests the same reasoning. |
 | Prerequisites | What students must already know or be able to do. Link applicable [constraints](../constraints/README.md). |
 | Required capabilities | List only the actions or observations this exercise requires. State the conditions and expected behavior, including any intended fault. Repeat a requirement where needed without assigning a CAP ID. |
@@ -53,13 +57,13 @@ Record the revision, observations, timing and help during rehearsal.
 
 ### Worked example — Compare two repairs
 
-This illustration uses Lab 07’s third task.
-The ID below is a placeholder pending the pilot.
+This illustration uses Lab 07’s third exercise.
+The placeholder illustrates a possible split. [EX-014](ex/EX-014.md) gives the scheduled timing and activities.
 The proposed timings have not been rehearsed.
 
 - **EX-NNN, Lab 07.**
   Before a build exists, record `draft`.
-  The implemented version points to `lab/tasks/task-03/` in the [pinned lab](../../labs/README.md#instructor-checkout).
+  The implemented version points to `lab/exercises/exercise-03/` in the [pinned lab](../../labs/README.md#instructor-checkout).
 - **Situation and goal.**
   Ana switches to B while Ben keeps A.
   Both candidate functions return one vote per choice.
@@ -78,7 +82,7 @@ The plan would schedule EX-NNN for 15 minutes.
 An outcome on [evaluating repairs](../competencies/cmp/CMP-004.md) could use the verdict from `EX-NNN/compare`.
 Two A votes require 2/0.
 Returning 1/1 preserves the total and fails the rule.
-The task README already shows a two-B case.
+The exercise README already shows a two-B case.
 To check independent selection, ask for a fresh case and record any hint that supplied the choice.
 
 The lab runs the baseline tally and a local alternative that splits every pair evenly.

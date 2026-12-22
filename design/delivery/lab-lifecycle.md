@@ -22,7 +22,7 @@ A shared student repository with branches would require students to select the c
 Follow [CDR-009](../course-decisions/cdr/CDR-009.md).
 
 1. Choose the files the investigation needs and record which paths should match across which labs.
-   Follow the [task layout](../../labs/README.md#task-layout) for exercise instructions and optional patches.
+   Follow the [exercise layout](../../labs/README.md#exercise-layout) for exercise instructions and optional patches.
 2. Prepare the files in the lab’s own private repository and verify working behavior before introducing faults.
 3. Review changes to shared files and [apply selected diffs](../../labs/README.md#shared-corrections) to affected labs.
    Recheck each variant against its own requirements and expected symptoms.

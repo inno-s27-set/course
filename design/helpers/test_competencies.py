@@ -44,7 +44,7 @@ class ReviewTests(unittest.TestCase):
             ("activities", "operations", ["OP-999"], "OP reference"),
             ("outcomes", "targets", ["CMP-999"], "CMP reference"),
             ("outcomes", "rationale", " ", "competency mapping"),
-            ("operation_tools", "OP-005", "TOOL-999", "TOOL reference"),
+            ("operation_tools", "OP-001", "TOOL-999", "TOOL reference"),
         ]:
             with self.subTest(group=group, field=field):
                 pilot = load_plans()["count"]
@@ -89,7 +89,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(dict(db.execute("""
             SELECT dst,evidence FROM link JOIN item ON item.id=dst
             WHERE src='W7-03' AND relation='check'""")),
-            {"api-count": "Result", "debug-demo": "Sample", "report": "Completeness"})
+            {"api-count": "Result", "replay-demo": "Sample", "report": "Completeness"})
         self.assertFalse(db.execute(
             "SELECT id FROM coverage WHERE NOT activities OR NOT checks").fetchall())
 
@@ -107,7 +107,7 @@ class ReviewTests(unittest.TestCase):
                 self.assertIn("Individual exam pilot · None mapped", card)
             else:
                 self.assertIn('Individual exam pilot · <a', card)
-            self.assertEqual("Automatic results only" in card, ref == "CMP-005")
+            self.assertNotIn("Automatic results only", card)
         for ref, key in db.execute("SELECT cmp,item FROM mapping"):
             for src, dst in ((ref, key), (key, ref)):
                 card = page.split(f'<article id="{src}"')[1].split("</article>")[0]
@@ -129,8 +129,8 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("W3-02 · predict-storage, predict-source, compare, repair", lookup)
         self.assertIn("Independent attempt · Before hints", lookup)
         self.assertIn("select poll and voter filters", lookup)
-        self.assertIn("W7-01 · identify, history, inspect, join, page", lookup)
-        self.assertIn("transfer to another voter open", lookup)
+        self.assertIn("W7-01 · identify, history, EX-006/inspect, EX-006/join, EX-006/page", lookup)
+        self.assertIn("local server event", lookup)
         self.assertEqual(lookup.split("Week 8</a>")[1].count("No mapping"), 4)
 
     def test_shared_sample_and_automatic_result(self):
@@ -163,7 +163,7 @@ class ReviewTests(unittest.TestCase):
         db = self.build()
         evidence = dict(db.execute("SELECT id,evidence FROM item WHERE kind='Check'"))
         for key in ("recovery-demo", "mount-demo", "build-demo", "route-demo",
-                    "debug-visit", "debug-demo"):
+                    "debug-visit", "replay-demo"):
             self.assertEqual(evidence[key], "Sample")
         self.assertEqual(evidence["api-filter"], "Result")
         self.assertEqual(evidence["api-count"], "Result")
@@ -188,7 +188,7 @@ class ReviewTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid CMP reference"):
                 self.build()
             item[key] = original
-        del self.data["check_targets"]["debug-demo"]
+        del self.data["check_targets"]["replay-demo"]
         with self.assertRaisesRegex(ValueError, "Map every check"):
             self.build()
 

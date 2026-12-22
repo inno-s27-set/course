@@ -19,7 +19,7 @@ class PlanTests(unittest.TestCase):
     def setUp(self):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.root = Path(directory.name) / "plans"
+        self.root = Path(directory.name) / "design/plans"
         copytree(PLANS, self.root)
         self.records = self.root / "plan"
         self.next_week = len(load_plans(self.root)) + 1
@@ -68,7 +68,8 @@ class PlanTests(unittest.TestCase):
             self.assertEqual(yaml.safe_load(metadata), {
                 "week": plan["week"], "status": plan["status"],
                 "requires": [plans[key]["id"] for key in plan["requires"]],
-                "software_variant": f"SV-{plan['week']:03}",
+                **({"exercises": list(plan["exercises"])} if "exercises" in plan else
+                   {"software_variant": f"SV-{plan['week']:03}"}),
             })
             self.assertIn("## Overview\n", body)
             for kind in ("lecture", "lab"):
@@ -81,37 +82,26 @@ class PlanTests(unittest.TestCase):
                 self.assertIn("## Depth limit\n", body)
 
     def test_changed_vote_scenarios(self):
-        variant = load_variant("SV-007")
-        self.assertEqual(variant["implementation"]["status"], "unverified")
-        for transition, state, result, counts in [
-            ("switch", "working", "correct", "1/1"),
-            ("reproduce", "faulty", "extra", "3/0"),
-            ("restrict", "filtered", "partial", "2/0"),
-            ("fix", "repaired", "correct", "1/1"),
-            ("replay", "repaired", "correct", "1/1"),
-        ]:
-            scenario = variant["transitions"][transition]
-            self.assertEqual(scenario["to"], state)
-            self.assertTrue({"rows", "revision", result} <= set(scenario["observe"]))
-            self.assertIn(counts, variant["observations"][result])
-            self.assertIn("(18, Ana, A)", variant["observations"]["rows"])
-        self.assertIn("identity", variant["capability_observations"]["CAP-001"])
-        self.assertIn("control", variant["capability_observations"]["CAP-015"])
+        plan = load_plans(self.root)["count"]
+        self.assertEqual(list(plan["exercises"]), ["EX-006", "EX-013", "EX-014"])
+        self.assertEqual([a["id"] for a in plan["activities"] if "OP-002" in a.get("teaching", {})],
+                         ["EX-013/compare", "EX-013/explain", "EX-014/judge", "EX-014/vary"])
+        self.assertFalse(any("OP-009" in a.get("teaching", {}) for a in plan["activities"]))
+        self.assertEqual([c["checkpoint"] for c in plan["checks"] if "checkpoint" in c],
+                         ["EX-006/page", "EX-014/judge"])
 
     def test_broken_software_references(self):
-        plan = load_plans(self.root)["count"]
-        variant = load_variant("SV-007")
-        change = variant["transitions"]["restrict"]
+        plan = load_plans(self.root)["persistence"]
+        variant = load_variant("SV-003")
+        change = variant["transitions"]["resume"]
         for entry, field, value in [
-            (plan["lecture"]["activities"][0], "software", []),
             (plan["activities"][0], "software", ["unknown"]),
             (plan["checks"][0], "software", ["unknown"]),
-            (plan["checks"][-1], "no_software", " "),
-            (change, "from", "working"),
+            (change, "from", "missing"),
             (change, "to", "unknown"),
             (change, "fixture", "unknown"),
             (change, "observe", ["unknown"]),
-            (variant["states"]["filtered"], "faults", ["unknown"]),
+            (variant["states"]["recovered"], "faults", ["unknown"]),
             (variant["capability_observations"], "CAP-001", ["unknown"]),
         ]:
             with self.subTest(field=field, value=value), patch.dict(entry, {field: value}):
@@ -123,14 +113,14 @@ class PlanTests(unittest.TestCase):
         plans["count"]["lecture"]["activities"] = tomllib.loads("""
 [[lecture.activities]]
 id = "model"
-software = ["demonstrate"]
+software_need = "Project the database."
 actor = "staff"
 minutes = 50
 task = "Show the stored choices."
 support = "Project the query."
 outcomes = ["W7-01"]
 teaching = { OP-001 = "introduce" }
-operation_tools = { OP-001 = "TOOL-001" }
+operation_tools = { OP-001 = "TOOL-005" }
 supplied = ["Poll ID"]
 
 [[lecture.activities]]
@@ -161,7 +151,7 @@ results = ["One vote per voter."]
         self.assertIn("The 180-minute lab includes 100 minutes for the 2 investigations "
                       "and 80 minutes for the shared routine.", guide)
         self.assertLess(guide.index("· model —"), guide.index("· forecast —"))
-        self.assertLess(guide.index("· forecast —"), guide.index("· inspect —"))
+        self.assertLess(guide.index("· forecast —"), guide.index("· EX-006/inspect —"))
         self.assertIn("**Staff demonstration** · model", guide)
         self.assertIn("**Student practice** · forecast", guide)
         self.assertIn("**Supplied choices** · None", guide)
@@ -171,16 +161,16 @@ results = ["One vote per voter."]
         self.assertIn("One vote per voter.", guide)
         self.assertIn("No separate operation. Reason from the projected rows.", page)
         self.assertIn("| model | Exposure |", page)
-        self.assertIn("TOOL-001", next(r for r in page.splitlines() if r.startswith("| model | [OP")))
-        self.assertIn("TOOL-005", next(r for r in page.splitlines() if r.startswith("| inspect | [OP")))
-        self.assertIn("PLAN-007/README.md) · 177 min", pages[CURRICULUM / "topic-coverage.md"])
+        self.assertIn("TOOL-005", next(r for r in page.splitlines() if r.startswith("| model | [OP")))
+        self.assertIn("TOOL-001", next(r for r in page.splitlines() if r.startswith("| EX-006/inspect | [OP")))
+        self.assertIn("PLAN-007/README.md) · 175 min", pages[CURRICULUM / "topic-coverage.md"])
         self.assertEqual(schedule(plan, 5, 10), schedule(load_plans()["count"], 5, 10))
         db = model(plans, plan, load_competencies())
         self.addCleanup(db.close)
         self.assertEqual(db.execute("SELECT sum(minutes) FROM item WHERE week=7").fetchone()[0], 100)
         uses, _ = coverage(plan, load_competencies()["pilot"], inventory())
-        self.assertEqual([(u.category, u.source) for u in uses if u.tool == "TOOL-001"],
-                         [("Demonstrated", "model")])
+        self.assertEqual([(u.category, u.source) for u in uses if u.tool == "TOOL-005"],
+                         [("Demonstrated", "lecture"), ("Demonstrated", "model")])
 
     def test_empty_and_omitted_lecture(self):
         plans = load_plans(self.root)
@@ -195,7 +185,7 @@ results = ["One vote per voter."]
         plans = self.lecture_plan()
         staff, student = plans["count"]["lecture"]["activities"]
         for step, changes, error in [
-            (staff, {"id": "inspect"}, "duplicate ID"),
+            (staff, {"id": "EX-006/inspect"}, "duplicate ID"),
             (staff, {"actor": None}, "actor"),
             (staff, {"support": " "}, "support"),
             (staff, {"teaching": {"OP-001": "guided"}}, "teaching role"),
@@ -203,7 +193,7 @@ results = ["One vote per voter."]
             (staff, {"requires": ["forecast"]}, "earlier activities"),
             (staff, {"outcomes": ["W7-02"]}, "precedes prerequisite"),
             (student, {"outcomes": ["missing"]}, "outcome references"),
-            (student, {"exercise": "EX-999"}, "EX reference"),
+            (student, {"exercise": "EX-999"}, "Unscheduled exercise"),
             (student, {"minutes": 39}, "lecture budget"),
             (student, {"investigation": 1}, "Lecture activity"),
             (student, {"results": [" "]}, "results"),
@@ -263,6 +253,10 @@ results = ["One vote per voter."]
         self.assertEqual(expected, {p.stem for p in (PLANS.parent / "software-variants/sv").glob("*.md")})
         for plan in plans.values():
             page = pages[self.records / plan["id"] / "README.md"]
+            if "exercises" in plan:
+                self.assertIn("Implementation — [Instructor brief]", page)
+                self.assertNotIn("SV-", page)
+                continue
             self.assertIn(f"### Teaching materials\n\n- Software variant — [SV-{plan['week']:03} ·", page)
         pilot = plans["persistence"]
         for entry in (pilot, pilot["activities"][0]):
@@ -318,7 +312,7 @@ results = ["One vote per voter."]
         plans = load_plans(self.root)
         plans["setup"]["notes"] = "../topics/containers"
         pages = views(plans, self.root)
-        self.assertIn("| debug | Guided practice |", pages[self.records / "PLAN-007/README.md"])
+        self.assertIn("| EX-013/compare | Guided practice |", pages[self.records / "PLAN-007/README.md"])
         # Isolate the legacy format even as the live plan gains explicit roles.
         plans["count"]["lecture"].pop("activities")
         for step in plans["count"]["activities"]:

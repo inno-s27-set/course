@@ -13,7 +13,7 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 | [4](#week-4) | Complete | Complete | Gaps | Gaps | Unknown | Unknown | unavailable |
 | [5](#week-5) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
 | [6](#week-6) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
-| [7](#week-7) | Complete | Complete | Gaps | Complete | Unknown | Unknown | unverified |
+| [7](#week-7) | Complete | Complete | Gaps | Complete | Unknown | Unknown | pinned |
 | [8](#week-8) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
 | [9](#week-9) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
 | [10](#week-10) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
@@ -182,9 +182,9 @@ Input revision `812e1762926ffbe24740f45094f6a94e70f447b68ccd68f34aa86dc3f2bf30e1
 
 ## Week 7
 
-[Plan](plan/PLAN-007/plan.toml) · draft · [Variant](../software-variants/sv/SV-007.md) · [Brief](../software-variants/briefs/SV-007.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-007/plan.toml) · draft · [Brief](plan/PLAN-007/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `42b8a9a5aead82547f2367689b02507dacb9b789d2cf7419042db75d1ec0b2a7`
+Input revision `efbd3221cc8da1d99302a257145a9518e4abf06b3da91302b5077bf6d84f26bb`
 
 - **Activity design** · [Plan](plan/PLAN-007/plan.toml)
   - staff_tools unknown

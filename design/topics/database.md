@@ -65,9 +65,9 @@ ORM-specific tracing depends on the implementation and remains open.
 
 Explain how the application and pgAdmin act as clients of PostgreSQL.
 Follow one stored choice from a row through a supplied query to an API response.
-In the [week 7 pilot](../curriculum/weeks.md#inspect-the-votes), compare the pgAdmin view with a lookup restricted to one poll.
+In the [week 7 pilot](../exercises/week-7.md), use pgAdmin in the lecture and psql for the local lookup.
 Join voter IDs to the supplied account table to display names. Ask which key distinguishes two people with the same name.
-After filtering, [compare SQL with the debugger](../curriculum/weeks.md#test-the-hypothesis-about-the-remaining-discrepancy).
+After filtering, compare SQL with the read-only replay.
 Keep the poll fixed while grouping by choice.
 
 | Outcome | Bloom level | Practice and individual check |
@@ -86,14 +86,11 @@ Writing a join independently and repairing an incorrect join are outside the req
 ## Week 7 paper walkthrough
 
 These are planning estimates for a prepared first-year student, with no measured timings yet.
-Begin with the [opening prompt](../curriculum/weeks.md#student-opening-prompt) on a working build. Keep all diffs available and record which decisions the student made or received.
-The ordinary setup period covers starting the lab and connecting to staging.
-Record delays there as well as during the investigations.
-
-Follow the [instructor guide](../plans/plan/PLAN-007/README.md#instructor-guide) for the ten timed steps and suggested support.
-The two investigations use the full 45 and 55 minutes available.
-Measure both deployments, the debugger switch, the local comparison of the tally repair alone with both repairs, and the checker wait separately.
-If the guided path overruns, first remove repeated setup or lookup steps and preserve both repair checks.
+Follow the [instructor guide](../plans/plan/PLAN-007/README.md#instructor-guide) for nine timed activities.
+The working trace uses 45 minutes.
+The read-only replay and candidate comparison use 30 and 25 minutes respectively.
+Record setup time separately, then measure each reset and the help needed to complete each activity.
+Save the unaided prediction, filters and last step before giving a hint.
 
 ### Provisional outcomes after the walkthrough
 
@@ -105,6 +102,10 @@ Revisit the criteria and timing after observing a first-year student.
 
 ### Week 7 live pilot prerequisites
 
+Use the [Lab 07 brief](../plans/plan/PLAN-007/brief.md) to check the working trace and both local replays.
+Record any mismatch against the pinned exercise and repeat with a fresh fixture.
+
+The following prerequisites belong to the [unscheduled sequential repair proposal](../exercises/ex/EX-012.md).
 Prepare two seeded polls, separate voter and owner sessions, a current votes view and a reproducible switch.
 Provide pgAdmin, a local debugger and staging events with request IDs.
 Supply independent filter and tally patches, tests, published API cases and resets for both open and closed states.

@@ -18,7 +18,7 @@ See [editing instructions](../helpers/README.md) and the [scope review](../curri
 | 4 | [PLAN-004](plan/PLAN-004/README.md) | The service responds on the VM but the laptop cannot reach it | draft | 90 | 180 | [SV-004](../software-variants/sv/SV-004.md) | [Edit](plan/PLAN-004/plan.toml) |
 | 5 | [PLAN-005](plan/PLAN-005/README.md) | A teacher cannot close their own poll | draft | 90 | 180 | [SV-005](../software-variants/sv/SV-005.md) | [Edit](plan/PLAN-005/plan.toml) |
 | 6 | [PLAN-006](plan/PLAN-006/README.md) | A valid vote change gets the wrong status | draft | 90 | 180 | [SV-006](../software-variants/sv/SV-006.md) | [Edit](plan/PLAN-006/plan.toml) |
-| 7 | [PLAN-007](plan/PLAN-007/README.md) | Why does Ana’s vote still count for A after the total is fixed? | draft | 90 | 180 | [SV-007](../software-variants/sv/SV-007.md) | [Edit](plan/PLAN-007/plan.toml) |
+| 7 | [PLAN-007](plan/PLAN-007/README.md) | Why does Ana’s vote still count for A after the total is fixed? | draft | 90 | 180 | [Brief](plan/PLAN-007/brief.md) | [Edit](plan/PLAN-007/plan.toml) |
 | 8 | [PLAN-008](plan/PLAN-008/README.md) | CI passes while a changed vote counts for the wrong choice | draft | 90 | 180 | [SV-008](../software-variants/sv/SV-008.md) | [Edit](plan/PLAN-008/plan.toml) |
 | 9 | [PLAN-009](plan/PLAN-009/README.md) | Poll results time out on staging | draft | 90 | 180 | [SV-009](../software-variants/sv/SV-009.md) | [Edit](plan/PLAN-009/plan.toml) |
 | 10 | [PLAN-010](plan/PLAN-010/README.md) | Investigate a fault and justify a repair | draft | 90 | 180 | [SV-010](../software-variants/sv/SV-010.md) | [Edit](plan/PLAN-010/plan.toml) |

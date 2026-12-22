@@ -13,7 +13,7 @@ Only timed activities count. Summary budgets and activities with only assumed pr
 
 - [Week 3](../plans/plan/PLAN-003/README.md) · 100 min
 - [Week 4](../plans/plan/PLAN-004/README.md) · 100 min
-- [Week 7](../plans/plan/PLAN-007/README.md) · 137 min
+- [Week 7](../plans/plan/PLAN-007/README.md) · 135 min
 
 Weeks omitted below have unknown coverage for every item.
 
@@ -23,13 +23,13 @@ Weeks omitted below have unknown coverage for every item.
 | --- | --- | --- | --- | --- | --- | --- |
 | [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [page](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[trace](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[filter](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[deploy](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[repeat](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | [repeat-demo](../plans/plan/PLAN-007/README.md#assessment-coverage) (guided) | [W7-04](../plans/plan/PLAN-007/README.md#curriculum-inventory) | [inspect](../plans/plan/PLAN-007/README.md#instructor-guide) |
+| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [EX-006/page](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | [W7-01](../plans/plan/PLAN-007/README.md#curriculum-inventory) | [EX-006/inspect](../plans/plan/PLAN-007/README.md#instructor-guide) |
 | [OP-007 · Find a call in source code](../operations/op/OP-007.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-007 · Find a call in source code](../operations/op/OP-007.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-007 · Find a call in source code](../operations/op/OP-007.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [trace](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | [W7-02](../plans/plan/PLAN-007/README.md#curriculum-inventory) | [inspect](../plans/plan/PLAN-007/README.md#instructor-guide) |
+| [OP-007 · Find a call in source code](../operations/op/OP-007.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [EX-006/join](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | [W7-01](../plans/plan/PLAN-007/README.md#curriculum-inventory) | [EX-006/inspect](../plans/plan/PLAN-007/README.md#instructor-guide) |
 | [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [debug](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | [debug-demo](../plans/plan/PLAN-007/README.md#assessment-coverage) (guided) | [W7-03](../plans/plan/PLAN-007/README.md#curriculum-inventory) | Unknown |
+| [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 
 ## [Backend](../topics/backend.md#members)
 
@@ -37,13 +37,13 @@ Weeks omitted below have unknown coverage for every item.
 | --- | --- | --- | --- | --- | --- | --- |
 | [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [debug](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | [debug-demo](../plans/plan/PLAN-007/README.md#assessment-coverage) (guided) | [W7-03](../plans/plan/PLAN-007/README.md#curriculum-inventory) | Unknown |
+| [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-007 · Find a call in source code](../operations/op/OP-007.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-007 · Find a call in source code](../operations/op/OP-007.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-007 · Find a call in source code](../operations/op/OP-007.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [trace](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | [W7-02](../plans/plan/PLAN-007/README.md#curriculum-inventory) | [inspect](../plans/plan/PLAN-007/README.md#instructor-guide) |
+| [OP-007 · Find a call in source code](../operations/op/OP-007.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [EX-006/join](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | [W7-01](../plans/plan/PLAN-007/README.md#curriculum-inventory) | [EX-006/inspect](../plans/plan/PLAN-007/README.md#instructor-guide) |
 | [OP-010 · Apply a supplied patch](../operations/op/OP-010.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | [repair](../plans/plan/PLAN-003/README.md#instructor-guide) |
 | [OP-010 · Apply a supplied patch](../operations/op/OP-010.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | [retest](../plans/plan/PLAN-004/README.md#instructor-guide) |
-| [OP-010 · Apply a supplied patch](../operations/op/OP-010.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | [filter](../plans/plan/PLAN-007/README.md#instructor-guide)<br>[deploy](../plans/plan/PLAN-007/README.md#instructor-guide) |
+| [OP-010 · Apply a supplied patch](../operations/op/OP-010.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 
 ## [Browser](../topics/browser.md#members)
 
@@ -51,7 +51,7 @@ Weeks omitted below have unknown coverage for every item.
 | --- | --- | --- | --- | --- | --- | --- |
 | [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [page](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[trace](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[filter](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[deploy](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[repeat](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | [repeat-demo](../plans/plan/PLAN-007/README.md#assessment-coverage) (guided) | [W7-04](../plans/plan/PLAN-007/README.md#curriculum-inventory) | [inspect](../plans/plan/PLAN-007/README.md#instructor-guide) |
+| [OP-006 · Check a page after a browser action](../operations/op/OP-006.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [EX-006/page](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | [W7-01](../plans/plan/PLAN-007/README.md#curriculum-inventory) | [EX-006/inspect](../plans/plan/PLAN-007/README.md#instructor-guide) |
 
 ## [Containers](../topics/containers.md#members)
 
@@ -85,10 +85,10 @@ Weeks omitted below have unknown coverage for every item.
 | --- | --- | --- | --- | --- | --- | --- |
 | [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 7](../plans/plan/PLAN-007/README.md) | [keys](../plans/plan/PLAN-007/README.md#instructor-guide) | [inspect](../plans/plan/PLAN-007/README.md#instructor-guide) (independent)<br>[repeat](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | [repeat-demo](../plans/plan/PLAN-007/README.md#assessment-coverage) (guided) | [W7-01](../plans/plan/PLAN-007/README.md#curriculum-inventory)<br>[W7-04](../plans/plan/PLAN-007/README.md#curriculum-inventory) | Unknown |
+| [OP-005 · Browse stored rows](../operations/op/OP-005.md) | [Week 7](../plans/plan/PLAN-007/README.md) | [keys](../plans/plan/PLAN-007/README.md#instructor-guide) | Unknown | Unknown | Unknown | Unknown |
 | [OP-001 · Execute a read-only SQL query](../operations/op/OP-001.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-001 · Execute a read-only SQL query](../operations/op/OP-001.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-001 · Execute a read-only SQL query](../operations/op/OP-001.md) | [Week 7](../plans/plan/PLAN-007/README.md) | [lookup](../plans/plan/PLAN-007/README.md#instructor-guide)<br>[group](../plans/plan/PLAN-007/README.md#instructor-guide) | [inspect](../plans/plan/PLAN-007/README.md#instructor-guide) (independent)<br>[join](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[compare](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | [debug-demo](../plans/plan/PLAN-007/README.md#assessment-coverage) (guided) | [W7-01](../plans/plan/PLAN-007/README.md#curriculum-inventory)<br>[W7-03](../plans/plan/PLAN-007/README.md#curriculum-inventory) | Unknown |
+| [OP-001 · Execute a read-only SQL query](../operations/op/OP-001.md) | [Week 7](../plans/plan/PLAN-007/README.md) | [lookup](../plans/plan/PLAN-007/README.md#instructor-guide)<br>[group](../plans/plan/PLAN-007/README.md#instructor-guide) | [EX-006/inspect](../plans/plan/PLAN-007/README.md#instructor-guide) (independent)<br>[EX-006/join](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[EX-013/compare](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | [filter-demo](../plans/plan/PLAN-007/README.md#assessment-coverage) (guided)<br>[replay-demo](../plans/plan/PLAN-007/README.md#assessment-coverage) (guided) | [W7-01](../plans/plan/PLAN-007/README.md#curriculum-inventory)<br>[W7-02](../plans/plan/PLAN-007/README.md#curriculum-inventory)<br>[W7-03](../plans/plan/PLAN-007/README.md#curriculum-inventory) | Unknown |
 
 ## [Integration](../topics/integration.md#members)
 
@@ -99,7 +99,7 @@ Weeks omitted below have unknown coverage for every item.
 | [OP-014 · Inspect a workflow run](../operations/op/OP-014.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | [repair](../plans/plan/PLAN-003/README.md#instructor-guide) |
 | [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | [verify-build](../plans/plan/PLAN-004/README.md#instructor-guide) (guided) | [build-demo](../plans/plan/PLAN-004/README.md#assessment-coverage) (guided) | [W4-01](../plans/plan/PLAN-004/README.md#curriculum-inventory) | [retest](../plans/plan/PLAN-004/README.md#instructor-guide) |
-| [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [deploy](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | [W7-04](../plans/plan/PLAN-007/README.md#curriculum-inventory) | [filter](../plans/plan/PLAN-007/README.md#instructor-guide) |
+| [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 
 ## [Networking](../topics/networking.md#members)
 
@@ -124,7 +124,7 @@ Weeks omitted below have unknown coverage for every item.
 | --- | --- | --- | --- | --- | --- | --- |
 | [OP-004 · Find a request in the logs](../operations/op/OP-004.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-004 · Find a request in the logs](../operations/op/OP-004.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | [probe](../plans/plan/PLAN-004/README.md#instructor-guide) (guided)<br>[retest](../plans/plan/PLAN-004/README.md#instructor-guide) (guided) | [route-demo](../plans/plan/PLAN-004/README.md#assessment-coverage) (guided) | [W4-02](../plans/plan/PLAN-004/README.md#curriculum-inventory) | Unknown |
-| [OP-004 · Find a request in the logs](../operations/op/OP-004.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [trace](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[filter](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | [filter-demo](../plans/plan/PLAN-007/README.md#assessment-coverage) (guided) | [W7-02](../plans/plan/PLAN-007/README.md#curriculum-inventory) | Unknown |
+| [OP-004 · Find a request in the logs](../operations/op/OP-004.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [EX-006/join](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | [W7-01](../plans/plan/PLAN-007/README.md#curriculum-inventory) | Unknown |
 
 ## [Quality](../topics/quality.md#members)
 
@@ -135,7 +135,7 @@ Weeks omitted below have unknown coverage for every item.
 | [CONCEPT-008 · Measurement boundary](../concepts/concept/CONCEPT-008.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [filter](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[deploy](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | [W7-02](../plans/plan/PLAN-007/README.md#curriculum-inventory)<br>[W7-05](../plans/plan/PLAN-007/README.md#curriculum-inventory) | Unknown |
+| [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 
 ## [Security](../topics/security.md#members)
 
@@ -157,4 +157,12 @@ Weeks omitted below have unknown coverage for every item.
 | [CONCEPT-007 · Test oracle](../concepts/concept/CONCEPT-007.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 | [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
-| [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [filter](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[deploy](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | Unknown | [W7-02](../plans/plan/PLAN-007/README.md#curriculum-inventory)<br>[W7-05](../plans/plan/PLAN-007/README.md#curriculum-inventory) | Unknown |
+| [OP-008 · Run a supplied test](../operations/op/OP-008.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+
+## Topic membership unknown
+
+| Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
+| --- | --- | --- | --- | --- | --- | --- |
+| [OP-002 · Run a Python program](../operations/op/OP-002.md) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-002 · Run a Python program](../operations/op/OP-002.md) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [OP-002 · Run a Python program](../operations/op/OP-002.md) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | [EX-013/compare](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[EX-013/explain](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[EX-014/judge](../plans/plan/PLAN-007/README.md#instructor-guide) (guided)<br>[EX-014/vary](../plans/plan/PLAN-007/README.md#instructor-guide) (guided) | [replay-demo](../plans/plan/PLAN-007/README.md#assessment-coverage) (guided)<br>[repeat-demo](../plans/plan/PLAN-007/README.md#assessment-coverage) (guided) | [W7-02](../plans/plan/PLAN-007/README.md#curriculum-inventory)<br>[W7-03](../plans/plan/PLAN-007/README.md#curriculum-inventory)<br>[W7-04](../plans/plan/PLAN-007/README.md#curriculum-inventory)<br>[W7-05](../plans/plan/PLAN-007/README.md#curriculum-inventory) | Unknown |

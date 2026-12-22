@@ -598,6 +598,9 @@ Keep the 10 report points separate from the technical allocation.
 
 ### Week 7 counting checks
 
+These grading requirements need a submitted build, checker and report template beyond the [current local exercises](../exercises/week-7.md).
+The two replay scripts alone cannot earn these points.
+
 Grade the deployed Lecture Polls API on fresh fixtures for the same submitted revision.
 Run each sequence while voting is open, close each seeded poll as its owner and compare both counts after refresh.
 The tally columns give A/B. A dash means the poll is absent.
@@ -780,8 +783,9 @@ Label each checkpoint **Practice** or **Eligible for a practical check** in the 
   The TA chooses a published question and may ask a follow-up.
   Guide students who are struggling through the eligible demonstration and record it as guided.
 
-In week 7, opening pgAdmin and running the supplied query alone are practice.
-Students can [evaluate the filter repair](#verify-the-first-repair) or [verify a fresh switch](#verify-the-second-repair).
+In week 7, opening psql and running the supplied query alone are practice.
+For the [local pilot](../plans/plan/PLAN-007/README.md#instructor-guide), sample the working switch or the candidate verdicts.
+The earlier deployment proposal instead samples [the filter repair](#verify-the-first-repair) or [a fresh switch](#verify-the-second-repair).
 One demonstration completes the check for the period.
 
 ### Requesting a practical check
@@ -849,7 +853,7 @@ While circulating, a TA who notices that a student with a scheduled or overdue c
 Start an unqueued check only when both sections of the queue are empty.
 
 > **Example — Lecture Polls, week 7 pilot.**
-> After a student verifies the poll filter, ask them to show the evidence.
+> After a student compares the two candidates, ask which result passes the total check but fails the per-choice rule.
 
 Record the demonstration directly on the roster without requiring a website request.
 TAs need not monitor every student's progress.
@@ -872,6 +876,8 @@ Include all four fields below for each question in the instructor guide.
 | Application started | What evidence would tell you whether the backend is responding to requests? | The student sends a request to the backend and shows the response.                         | What can you observe from the client?         |
 
 #### Verify the first repair
+
+These two repair checkpoints apply to the proposed deployment sequence only.
 
 **Eligible for a practical check**
 

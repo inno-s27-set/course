@@ -4,7 +4,7 @@ title: Rehearse the Week 7 brief against a pinned private build
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:21Z'
-updated_date: '2026-12-22T14:46:27Z'
+updated_date: '2026-12-22T16:52:23Z'
 labels:
   - curriculum
 dependencies:
@@ -12,23 +12,26 @@ dependencies:
   - TASK-101
 references:
   - design/delivery/lab-lifecycle.md
+  - design/exercises/week-7.md
+  - design/plans/plan/PLAN-007/brief.md
 documentation:
   - doc-3
   - doc-4
+  - doc-5
 ordinal: 77000
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Validate whether an implementer can reproduce the changed-vote investigation from the brief and expose the required evidence within the teaching budget. See the matching section in doc-3 for implementation and validation.
+Rehearse the three local Lab 07 exercises against the pinned implementation and Week 7 brief. Record discrepancies with the separate grading requirements. The staged sequential repair proposal remains unscheduled.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A private specification and pinned build realize the four states with deterministic reset and executable acceptance checks.
-- [ ] #2 A timed walkthrough records environment, build, each observation, help, delays and capability verdicts against the plan.
-- [ ] #3 Discrepancies are traced to the plan, brief or product and retested or clearly marked unresolved. No release is published.
+- [ ] #1 At the course pin, verify a fresh working trace, a read-only replay of 3/0, 2/0 and 1/1, and both candidate functions on independent identical inputs. Check reset and repeatability for each exercise.
+- [ ] #2 Time the 45, 30 and 25 minute exercises and shared routine separately. Record revision, environment, each observation, local capability verdicts, waits, help, the ten-minute attempt and who chose the distinguishing case.
+- [ ] #3 Trace discrepancies to the plan, brief or product and retest or mark unresolved. Account for separate lecture and grading fixtures and missing deployment, debugger and repair evidence. Publish no release.
 <!-- AC:END -->
 
 ## Definition of Done

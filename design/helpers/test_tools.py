@@ -22,16 +22,17 @@ class ToolTests(unittest.TestCase):
     def test_selected_tools_and_checks(self):
         uses, unknown = self.collect()
         self.assertEqual(unknown, {"Staff supply"})
-        self.assertIn(Use("Practised", "TOOL-005", "join", "guided", "OP-001"), uses)
-        self.assertIn(Use("Practised", "TOOL-005", "inspect", "independent", "OP-001"), uses)
-        self.assertEqual([(u.tool, u.source) for u in uses if u.category == "Individual practical"],
-                         [("TOOL-004", "filter-demo"), ("TOOL-005", "repeat-demo")])
+        self.assertIn(Use("Practised", "TOOL-001", "EX-006/join", "guided", "OP-001"), uses)
+        self.assertIn(Use("Practised", "TOOL-001", "EX-006/inspect", "independent", "OP-001"), uses)
+        self.assertCountEqual([(u.tool, u.source) for u in uses if u.category == "Individual practical"],
+                         [("TOOL-001", "filter-demo"), ("TOOL-024", "repeat-demo"),
+                          ("TOOL-001", "replay-demo"), ("TOOL-024", "replay-demo")])
         self.assertFalse(any(u.category == "Quiz" for u in uses))
         self.assertEqual([u.source for u in uses if u.category == "Demonstrated"],
                          ["lecture", "keys", "lookup", "group"])
         practice = {u.tool for u in uses if u.category == "Practised"}
-        self.assertTrue({"TOOL-009", "TOOL-010", "TOOL-027"} <= practice)
-        self.assertTrue({"TOOL-001", "TOOL-007"}.isdisjoint(practice))
+        self.assertTrue({"TOOL-009", "TOOL-001", "TOOL-024"} <= practice)
+        self.assertTrue({"TOOL-027", "TOOL-007", "TOOL-003"}.isdisjoint(practice))
 
     def test_missing_selection(self):
         del self.pilot["operation_tools"]["OP-007"]
@@ -119,7 +120,7 @@ class ToolTests(unittest.TestCase):
         self.assertRegex(result, r"W3 · recover\]\(../plans/plan/PLAN-003/plan.toml#L\d+\) — Practised · OP-012 · guided")
         del plans["persistence"]["operation_tools"]["OP-012"]
         self.assertIn("Missing tool selection for OP-012", render(plans, self.data, PLANS))
-        self.assertRegex(result, r"W7 · join\]\(../plans/plan/PLAN-007/plan.toml#L\d+\) — Practised · OP-001 · guided")
+        self.assertRegex(result, r"W7 · EX-006/join\]\(../exercises/ex/EX-006.md\) — Practised · OP-001 · guided")
 
     def test_invalid_references(self):
         for op, tool in [("OP-001", "TOOL-999"), ("OP-001", "TOOL-006"),

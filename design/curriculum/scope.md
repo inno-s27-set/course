@@ -265,15 +265,15 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [PLAN-007](../plans/plan/PLAN-007/README.md) · draft · Prerequisite weeks — 6, 3
 
-**Software variant** · [SV-007 · Current choices and totals](../software-variants/sv/SV-007.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-007/brief.md)
 
-**Lab exercises** · [EX-006 · Explain both counts from stored choices](../exercises/ex/EX-006.md), [EX-007 · Compare the vote exchange with the results page](../exercises/ex/EX-007.md), [EX-012 · Separate a poll filter fault from a tally fault](../exercises/ex/EX-012.md)
+**Lab exercises** · [EX-006 · Explain both counts from stored choices](../exercises/ex/EX-006.md), [EX-013 · Explain two wrong results](../exercises/ex/EX-013.md), [EX-014 · Compare two repairs](../exercises/ex/EX-014.md)
 
 [Topic notes](../topics/database.md) · Changed acceptance criteria
 
 [PROB-003 · A changed vote leaves the tally unchanged](../problems/prob/PROB-003.md)
 
-On the working build, predict both counts when Ana switches from A to B in poll 17. Can you trace her choice from request to refreshed result?
+Can the total be right when the choices are wrong?
 
 **Lecture · 90 min**
 
@@ -283,12 +283,12 @@ Compare a history of accepted votes with a view of current choices. Predict both
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 45 min — Which votes belong to this poll? Trace Ana’s switch from the browser to the stored choice. Compare poll IDs in the query and results event, test the filter repair and predict the remaining error
-- 55 min — Which choice gets Ana’s vote? Compare grouped SQL with the debugger, compare the tally repair alone with both repairs and deploy the verified combination, replay the switch on fresh data and evaluate the test claim before reset
+- 45 min — Which choices count? Match Ana’s vote to the stored change and refreshed result
+- 55 min — Why can a correct total hide an error? Explain two wrong results and compare candidate repairs
 
-**Analyze** — Trace the working 1/1 switch. Explain 3/0 and then 2/0 from the selected rows and tally. Compare repairs and verify 1/1 with poll 18 unchanged at 1/0.
+**Analyze** — Trace the switch by ID. Explain 3/0, 2/0 and 1/1 from the replay. Choose an input that separates the tally candidates and defend both verdicts.
 
-**Depth limit** — Adapt supplied filters and interpret a supplied join on seeded data. Join authoring and repair are optional. Defer schema design, migration authoring and a separate transaction lab.
+**Depth limit** — Adapt supplied filters and interpret a supplied join. Keep the replay local. No patch deployment, debugger inspection or schema design is scheduled.
 
 ## Week 8 — CI passes while a changed vote counts for the wrong choice
 

@@ -5,33 +5,17 @@ notes = "../topics/database"
 swp = "Changed acceptance criteria"
 requires = ["handler", "persistence"]
 level = "Analyze"
-check = "Trace the working 1/1 switch. Explain 3/0 and then 2/0 from the selected rows and tally. Compare repairs and verify 1/1 with poll 18 unchanged at 1/0."
-limit = "Adapt supplied filters and interpret a supplied join on seeded data. Join authoring and repair are optional. Defer schema design, migration authoring and a separate transaction lab."
+check = "Trace the switch by ID. Explain 3/0, 2/0 and 1/1 from the replay. Choose an input that separates the tally candidates and defend both verdicts."
+limit = "Adapt supplied filters and interpret a supplied join. Keep the replay local. No patch deployment, debugger inspection or schema design is scheduled."
 problem_id = "PROB-003"
-problem = "On the working build, predict both counts when Ana switches from A to B in poll 17. Can you trace her choice from request to refreshed result?"
-help = "Students may work in pairs, consult the wiki, ask a TA and use [progressive hints and the repair sequence](../../../delivery/reference.md#help-at-the-point-of-failure)."
-materials = "Supply working source, both fault changes, both repairs, schema, seeded records, queries and tests together. Students may read all diffs at any time. Introduce SQL and keys here."
-
-context = """
-Invite an individual trace of a working switch using the [pilot procedure](../../../curriculum/weeks.md#week-7-example-to-pilot). In the separate faulty copy, poll 17 starts at 3/0. The first repair exposes the 2/0 symptom in PROB-003. The second restores 1/1. Track Ana’s A in poll 18 as the unchanged control.
-The lecture models a different case. The report prediction and simulated claim review are standalone reasoning tasks using evidence from the repairs."""
-background = """
-Students have practiced persistence, request correlation, source navigation, debugging and deployment."""
-instructions = """
-Start with the working build on staging. Point students to the [opening prompt](../../../curriculum/weeks.md#student-opening-prompt) and reference for another voter. At ten minutes or the first request for help, record the revision, elapsed time, prediction, filters chosen and last step completed. Note any decisions supplied by the materials. Mark any unfinished steps. Record the first hint, its time and which decision it supplied and note any work in pairs. Stop if the working build fails."""
-support_notes = """
-Count shared activities once and measure TA time separately.
-TASK-116 must time the local comparison and deployment in the 15-minute deploy step, including fixture resets and waiting for events. Both investigation budgets remain unverified. Record delays and help.
-Students can request a [practical check](../../../assessment/assessment.md#requesting-a-practical-check) at either marked step.
-Serve scheduled and overdue requests before early requests."""
-assessment_notes = """
-Review each student’s initial choice of filters against the hints received. Keep a supplied predicate, search term or breakpoint separate from a choice the student justified unaided.
-Ask which evidence distinguishes the explanations, even when students already know the cause. A changed line alone cannot demonstrate independent navigation. A passing API run can follow both supplied patches without any SQL, log or debugger inspection.
-Use the criteria for feedback during practice.
-A TA samples a completed checkpoint during an [individual check](../../../assessment/assessment.md#frequency).
-Participation counts toward the lab pass requirement even with guidance.
-There is no requirement to observe every outcome for each student.
-Only the [API cases and report completeness](../../../assessment/assessment.md#week-7-counting-checks) earn lab points."""
+problem = "Can the total be right when the choices are wrong?"
+help = "Start individually and log the first hint. Continue with the lab hints, a partner or TA."
+materials = "Use the pinned local app, its SQL and Python replays and the exercise evidence prompts."
+context = "The app works. Exercise 2 models two faults without changing it. Exercise 3 compares functions on independent inputs. See the [pilot decisions and gaps](../../../exercises/week-7.md)."
+background = "Students have practised persistence, request correlation and source navigation."
+instructions = "Confirm the starting fixture. Record unaided progress at ten minutes or the first request for help. Stop if the working comparison fails. Separate observations from predictions and supplied decisions."
+support_notes = "Both investigation budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests."
+assessment_notes = "Sample the working trace and the candidate verdicts. The [grading cases](../../../assessment/assessment.md#week-7-counting-checks) require a separate submitted build and checker. No points follow from a replay alone."
 
 [lecture]
 mentioned_tools = []
@@ -41,11 +25,12 @@ focus = "Compare a history of accepted votes with a view of current choices. Pre
 
 [[lecture.activities]]
 id = "keys"
-software = ["demonstrate"]
+software_need = "Project read-only pgAdmin on a separate database. Reset to voters 8 and 9 with the same name and B in 41, plus voter 8 with A in 42."
 actor = "staff"
 minutes = 15
 outcomes = ["W7-01"]
 teaching = { OP-005 = "introduce" }
+operation_tools = { OP-005 = "TOOL-005" }
 task = "Show how the application and pgAdmin read the same database. Trace a voter ID from a current choice to the account table."
 support = "Use polls 41 and 42 throughout the lecture. Ask students to explain how the same rule applies to the lab polls."
 supplied = ["Schema and read-only current choices view"]
@@ -68,12 +53,13 @@ results = ["Only (41, 8) changes. Neither the name nor either ID alone isolates 
 
 [[lecture.activities]]
 id = "lookup"
-software = ["demonstrate"]
+software_need = "Join accounts by voter ID. Change voter 8 to A in 41 and refresh in a separate session."
 actor = "staff"
 minutes = 20
 requires = ["identify"]
 outcomes = ["W7-01"]
 teaching = { OP-001 = "introduce" }
+operation_tools = { OP-001 = "TOOL-005" }
 task = "Model SELECT and WHERE for voter 8 in poll 41, then join accounts by voter ID and show the name beside each ID."
 support = "Leave a copy of this lookup available for the lab. Show how to refresh after a committed change."
 supplied = ["Read-only SQL and the account join"]
@@ -96,12 +82,13 @@ results = ["History in 41 gives 1/2. Latest choices give 1/1. Without ordering, 
 
 [[lecture.activities]]
 id = "group"
-software = ["demonstrate"]
+software_need = "Group current choices for 41 and across polls. Verify 1/1 versus 2/1, then switch voter 9 to A in 41 and verify 2/0."
 actor = "staff"
 minutes = 15
 requires = ["history"]
 outcomes = ["W7-02"]
 teaching = { OP-001 = "introduce" }
+operation_tools = { OP-001 = "TOOL-005" }
 task = "Show WHERE before GROUP BY choice and COUNT(*). Contrast the current rows across both polls with those for 41."
 support = "Keep the contributing IDs visible beside the aggregate. Explain that a missing group contributes zero."
 supplied = ["Grouped query and current rows"]
@@ -125,305 +112,101 @@ results = ["SQL returns one A group of two, so A/B is 2/0. Compare the service i
 [lab]
 minutes = 180
 routine = true
+environment = "Local Lecture Polls, PostgreSQL, browser, psql and locked Python environment"
 tasks = [
-  [45, "Which votes belong to this poll? Trace Ana’s switch from the browser to the stored choice. Compare poll IDs in the query and results event, test the filter repair and predict the remaining error"],
-  [55, "Which choice gets Ana’s vote? Compare grouped SQL with the debugger, compare the tally repair alone with both repairs and deploy the verified combination, replay the switch on fresh data and evaluate the test claim before reset"],
+  [45, "Which choices count? Match Ana’s vote to the stored change and refreshed result"],
+  [55, "Why can a correct total hide an error? Explain two wrong results and compare candidate repairs"],
 ]
 
 [operation_tools]
-OP-001 = "TOOL-005"
-OP-003 = "TOOL-003"
-OP-004 = "TOOL-004"
-OP-005 = "TOOL-005"
+OP-001 = "TOOL-001"
+OP-002 = "TOOL-024"
+OP-004 = "TOOL-028"
 OP-006 = "TOOL-006"
 OP-007 = "TOOL-009"
-OP-008 = "TOOL-010"
-OP-009 = "TOOL-027"
-OP-010 = "TOOL-007"
-
-[[outcomes]]
-id = "W7-01"
-items = ["OP-005", "OP-001"]
-targets = ["CMP-012", "CMP-019"]
-rationale = "The same voter can appear in both polls. Record whether a reference, diff or hint supplied the filter. The supplied join shows how names relate to IDs."
-level = "Apply"
-requires = []
-action = "After the introduction to keys, [inspect the rows](../../../curriculum/weeks.md#inspect-the-votes), adapt the poll filter and run the supplied join."
-criterion = "Match Ana’s request to her change from A to B in poll 17. Show Ben still has A and exclude poll 18."
-limit = "Use IDs to establish identity. No join writing or repair is required."
-
-[[outcomes]]
-id = "W7-02"
-items = ["OP-007", "OP-004", "OP-008"]
-targets = ["CMP-002", "CMP-015", "CMP-003"]
-rationale = "The row from poll 18 explains the extra vote. Record whether a log hint supplied the route to the code."
-level = "Analyze"
-requires = ["W7-01"]
-action = "Use request correlation to [trace the unexpected row](../../../curriculum/weeks.md#trace-the-first-discrepancy) and test the filter patch."
-criterion = "Locate the missing poll filter. Show the passing repository test and a fresh results event with just the two rows for poll 17."
-limit = "Confirm the cause of the remaining 2/0 tally in W7-03."
-
-[[outcomes]]
-id = "W7-03"
-items = ["OP-003", "OP-001"]
-targets = ["CMP-019", "CMP-008", "CMP-003"]
-rationale = "The total masks the wrong distribution. A report alone cannot show whether the student inspected the calculation."
-level = "Analyze"
-requires = ["W7-02"]
-action = "With the first repair in place, [compare the supplied aggregates](../../../curriculum/weeks.md#test-the-hypothesis-about-the-remaining-discrepancy) and inspect the same data in the local debugger."
-criterion = "Show 1/1 in SQL and the line that credits Ana’s B to A, returning 2/0."
-limit = "Trace the supplied service path. No ORM internals are required."
-
-[[outcomes]]
-id = "W7-04"
-items = ["OP-009", "OP-006", "OP-005"]
-targets = ["CMP-009", "CMP-012", "CMP-019"]
-rationale = "A fresh switch tests the deployed revision. The final API tally alone cannot show whether the student checked storage or the running revision."
-level = "Apply"
-requires = ["W7-03"]
-action = "Test and deploy the service patch and [repeat the switch](../../../curriculum/weeks.md#verify-the-second-repair) on a fresh fixture."
-criterion = "Show Ana’s saved B and Ben’s A. After closing, verify 1/1 for poll 17 and 1/0 for poll 18."
-limit = "Use the supplied cases and reset procedure. No test authoring is required."
-
-[[outcomes]]
-id = "W7-05"
-items = ["OP-008"]
-targets = ["CMP-006"]
-rationale = "Predicting how a missing filter could pass the first test exposes a gap in the claim. Students justify the supplied case. Independent case selection remains untested."
-level = "Evaluate"
-requires = ["W7-03"]
-action = "Use the per-poll rule and the supplied tests to [review the simulated claim](../../../topics/quality.md#proposed-patch-review-exercise). Predict and compare both repair combinations on identical inputs."
-criterion = "Explain why both pass with one poll and why adding Ana’s A in 18 changes 17 to 2/1 with the tally patch alone but leaves 1/1 with both."
-limit = "Judge the supplied claim against these inputs. No general proof or live agent is required."
 
 [[activities]]
-id = "inspect"
-software = ["switch"]
-teaching = { OP-006 = "assume", OP-005 = "independent", OP-001 = "independent", OP-007 = "assume" }
-investigation = 1
-minutes = 10
-outcomes = ["W7-01"]
-task = "Try the opening prompt individually with all diffs available. Capture the switch and acknowledgement, follow the handler to the write and keep both lookups."
-support = "Prepare pgAdmin in advance. Record progress before any hint, including where the student stopped."
 exercise = "EX-006"
-supplied = ["Opening prompt, working build, fault and repair diffs and lookup for a different voter"]
-decisions = ["Which filters identify the same choice across the switch? Which rows should stay fixed?"]
-results = ["Predict 1/1. Show Ana A to B, Ben A and Ana’s A in 18 unchanged. Trace the replacement by key and check the refreshed result."]
-
-[[activities]]
-id = "join"
-software = ["switch"]
-teaching = { OP-001 = "guided" }
 investigation = 1
-minutes = 5
-outcomes = ["W7-01"]
-task = "Finish or review the lookup and replacement rule. Run the supplied join and explain which rows count."
-support = "Supply missing steps only after recording the individual attempt. Use the saved before and after rows."
-exercise = "EX-006"
-requires = ["inspect"]
-supplied = ["Account join and any missing lookup steps"]
-decisions = ["Which IDs establish identity even if names coincide?"]
-results = ["The joined rows identify Ana’s B and Ben’s A in 17. Ana’s A in 18 contributes to neither count."]
+minutes = 45
 
 [[activities]]
-id = "page"
-software = ["switch"]
-teaching = { OP-006 = "guided" }
-investigation = 1
-minutes = 3
-outcomes = ["W7-01"]
-task = "Use the saved acknowledgement, close as owner if needed and refresh as Ana. Compare the fresh response with the settled page for poll 17."
-support = "Keep the owner and voter profiles separate. Check the poll and session before comparing counts."
-exercise = "EX-007"
-requires = ["join"]
-supplied = ["Response fields and separate sessions"]
-decisions = ["Do the acknowledgement, response and page agree with the expected switch?"]
-results = ["The switch is acknowledged and both response and page show 1/1. The acknowledgement alone cannot establish the tally."]
-
-[[activities]]
-id = "trace"
-software = ["reproduce"]
-teaching = { OP-006 = "guided", OP-004 = "guided", OP-007 = "guided" }
-investigation = 1
-minutes = 10
-outcomes = ["W7-02"]
-task = "Load the faulty copy. Match the 3/0 results request to its event. Explain how the missing filter admits the row for 18. Request 18 and check its stored choice."
-support = "Search OpenObserve by request ID. Offer the log message as a VS Code search hint only after students try to find the caller."
-exercise = "EX-012"
-requires = ["page"]
-supplied = ["Faulty snapshot with closed polls and the results URL"]
-decisions = ["Which row cannot belong to this request? Which call chose it?"]
-results = ["The page and response show 3/0. The matching event includes (18, Ana, A) alongside (17, Ana, B) and (17, Ben, A). The query lacks a poll predicate. Poll 18 also returns 3/0 although its only stored choice remains A."]
-
-[[activities]]
-id = "filter"
-software = ["restrict"]
-teaching = { OP-010 = "assume", OP-008 = "guided", OP-009 = "assume", OP-006 = "guided", OP-004 = "guided" }
-investigation = 1
-minutes = 12
-outcomes = ["W7-02"]
-task = "Check and apply the filter patch with Git, inspect the diff and run the repository case with pytest. Deploy with `./lab deploy`, verify the revision and request 17 and 18 again. Record both responses."
-support = "Time the build and ingestion delay. Check the deployed revision before interpreting an old result."
-exercise = "EX-012"
-requires = ["trace"]
-supplied = ["Git patch, pytest repository case and staging command"]
-decisions = ["What shows the new build is running? Which row disappeared from the event for 17? Why does 18 now work?"]
-results = ["The tested and running revisions match. The test passes and the new event contains only Ana B and Ben A for 17, yet the page shows 2/0. Poll 18 now returns 1/0 instead of 3/0. Only Ana’s unchanged A remains in scope, so no B can be miscounted."]
-
-[[activities]]
-id = "predict"
-no_software = "Write a prediction from saved evidence."
-no_operation = "Students explain the existing results and predict the next observation before running another check."
-investigation = 1
-minutes = 5
-outcomes = ["W7-02", "W7-03"]
-task = "Complete the report. From the 2/0 symptom alone, contrast a lost switch with a tally error and predict the stored choice under each."
-support = "Accept an explanation based on the visible patches. Ask what evidence would contradict it."
-requires = ["filter"]
-supplied = ["Five prompts in REPORT.md"]
-decisions = ["What could account for 2/0? What observation would contradict your explanation?"]
-results = ["Record 2/0 and both returned rows. The test checks row selection. A lost switch predicts stored A for Ana, a tally error predicts B. Both leave Ben on A and the total at two."]
-
-[[activities]]
-id = "compare"
-software = ["restrict"]
-teaching = { OP-001 = "guided" }
+exercise = "EX-013"
 investigation = 2
-minutes = 8
-outcomes = ["W7-03"]
-task = "Group current choices for poll 17 in SQL and compare 1/1 with the API’s 2/0."
-support = "Reuse the filter and change only the aggregation."
-exercise = "EX-012"
-requires = ["predict"]
-supplied = ["Read-only GROUP BY query on current choices"]
-decisions = ["Which poll belongs in the filter? What does the difference localize?"]
-results = ["SQL gives 1/1 for 17 while the API gives 2/0. The stored B survived. The calculation still needs inspection."]
+minutes = 30
+requires = ["EX-006/page"]
 
 [[activities]]
-id = "debug"
-software = ["restrict"]
-teaching = { OP-003 = "guided" }
+exercise = "EX-014"
 investigation = 2
-minutes = 12
-outcomes = ["W7-03"]
-task = "Step through the local tally for Ana and compare the input, accumulator and return value."
-support = "Verify the same seed data and first patch locally. Check which host the browser targets."
-exercise = "EX-012"
-requires = ["compare"]
-supplied = ["Local seed, filter repair and debugger launch configuration"]
-decisions = ["Where does the calculated count first diverge from the input?"]
-results = ["Ana enters as B but the update increments A. The service returns 2/0 before rendering."]
-
-[[activities]]
-id = "deploy"
-software = ["fix"]
-teaching = { OP-010 = "assume", OP-008 = "guided", OP-009 = "guided", OP-006 = "guided" }
-investigation = 2
-minutes = 15
-outcomes = ["W7-04", "W7-05"]
-task = "Use 7 minutes to compare the tally patch alone with both repairs in separate local copies of the same faulty revision. Check the diffs, predict both outcomes and run pytest on fresh identical seeds for each case and candidate. Use 8 minutes to deploy both repairs, verify the revision and refresh both closed polls."
-support = "Supply prepared copies, isolated fixtures and pytest IDs. Guide the comparison of the revision reported by `./lab deploy` with the tested commit."
-exercise = "EX-012"
-requires = ["debug"]
-supplied = ["Tally patch, simulated claim, one-poll and two-poll pytest cases"]
-decisions = ["Why does adding one A in another poll distinguish the repairs? Which combination satisfies both counting and isolation?"]
-results = ["Both give 1/1 in 17 alone. With Ana A in 18, the tally repair alone gives 2/1 for 17. Both repairs preserve 1/1. The running revision matches the tested one and returns 1/1 for 17 and 1/0 for 18."]
-
-[[activities]]
-id = "repeat"
-software = ["replay"]
-teaching = { OP-005 = "guided", OP-006 = "guided" }
-investigation = 2
-minutes = 12
-outcomes = ["W7-04"]
-task = "Reset to open poll 17 with both voters on A. Repeat the switch, inspect the saved B, close and verify both polls. Save evidence before resetting."
-support = "Keep the teacher and student sessions separate. Students can [update a queued request](../../../assessment/assessment.md#requesting-a-practical-check) without losing their place. After reset, ask for a repeat or choose another eligible checkpoint."
-exercise = "EX-012"
-requires = ["deploy"]
-supplied = ["Reset procedure and separate owner and voter sessions"]
-decisions = ["Which stored values and refreshed results would rule out a lost switch or a change to the control?"]
-results = ["Ana has B and Ben A in 17. After closure, 17 shows 1/1 and 18 still has Ana’s A and shows 1/0."]
-
-[[activities]]
-id = "review"
-no_software = "Judge saved test results before administrative submission."
-no_operation = "Students judge the claim from saved results. Submitting the lab is an administrative step."
-investigation = 2
-minutes = 8
-outcomes = ["W7-05"]
-task = "Explain the test claim using the saved results and submit the lab for checking."
-support = "Time the checker response and any retry. Reuse the earlier test results."
-requires = ["repeat"]
-supplied = ["Simulated claim and both saved test inputs and results"]
-decisions = ["Which part of the claim exceeds the evidence?"]
-results = ["The first case supports the switch only. Adding Ana’s A in 18 leaves 17 at 1/1 for this fixture. Neither run proves isolation for all inputs."]
+minutes = 25
 
 [[checks]]
 id = "filter-demo"
-software = ["switch", "reproduce", "restrict"]
-items = ["OP-004"]
+items = ["OP-001"]
 guidance = "guided"
-tested_tools = ["TOOL-004"]
-checkpoint = "predict"
+tested_tools = ["TOOL-001"]
+checkpoint = "EX-006/page"
 kind = "Sampled demonstration"
-outcomes = ["W7-01", "W7-02"]
-evidence = "At the [first checkpoint](../../../assessment/assessment.md#verify-the-first-repair), ask for the working 1/1 switch by ID. Which extra row contributed to 3/0? Why does removing it leave 2/0? What would a lost switch predict? Compare with the opening record and note any supplied filters or source hint."
-limit = "Guided reproduction cannot establish independent selection. The service hypothesis still needs confirmation."
+outcomes = ["W7-01"]
+evidence = "Ask the student to match the request, changed row and refreshed 1/1 result, explaining the control."
+limit = "Record any supplied lookup. A guided trace cannot establish independent selection."
+software_need = "Inspect the saved switch and stored choices in the working app."
 
 [[checks]]
-id = "debug-demo"
-software = ["restrict"]
-items = ["OP-003", "OP-001"]
+id = "replay-demo"
+items = ["OP-001", "OP-002"]
 guidance = "guided"
-tested_tools = []
+tested_tools = ["TOOL-001", "TOOL-024"]
 kind = "Optional observation"
-outcomes = ["W7-03"]
-evidence = "When possible, ask the student to show SQL 1/1 and step from Ana’s stored B to the increment of A and the returned 2/0."
-limit = "The earlier report alone cannot establish debugger use."
+outcomes = ["W7-02", "W7-03"]
+evidence = "Explain the extra row and contrast the faulty allocation with the working tally."
+limit = "A replay cannot demonstrate debugger use."
+software_need = "Use the read-only replay with the same recorded rows."
 
 [[checks]]
 id = "repeat-demo"
-software = ["replay"]
-items = ["OP-005", "OP-006"]
+items = ["OP-002"]
 guidance = "guided"
-tested_tools = ["TOOL-005"]
-checkpoint = "repeat"
+tested_tools = ["TOOL-024"]
+checkpoint = "EX-014/judge"
 kind = "Sampled demonstration"
 outcomes = ["W7-04"]
-evidence = "At the [second checkpoint](../../../assessment/assessment.md#verify-the-second-repair), ask for the tested and running revisions, Ana B and Ben A in 17, the unchanged A in 18 and the final 1/1 and 1/0 respectively."
-limit = "The total alone cannot reveal a vote credited to the wrong choice."
+evidence = "Show a pair on which both totals pass and only one candidate gives the required counts."
+limit = "The visible example can supply the input."
+software_need = "Run both functions with identical chosen votes."
 
 [[checks]]
 id = "claim"
 no_software = "Review the saved explanation and test inputs."
 kind = "Practice"
 outcomes = ["W7-05"]
-evidence = "Ask why both candidates pass with one poll. Check the matched starting states and the 2/1 versus 1/1 results when adding a second poll. Which repair combination meets both requirements and what remains untested?"
+evidence = "Which claim about the candidates is supported by the evidence? Explain what a total-only check misses."
 limit = "Report completeness cannot establish sound judgment."
 
 [[checks]]
 id = "api-filter"
-software = ["grade-filter"]
 kind = "Graded API result"
 outcomes = ["W7-02"]
 evidence = "With no switch, 2/0 for 17 and 1/0 for 18 earn 40 points."
 limit = "The result cannot establish how the student found the fault."
+software_need = "Separate grading requirement. Independently reset open polls, cast two A votes in 17 and one A in 18, close both as owner and compare the deployed API counts."
 
 [[checks]]
 id = "api-count"
-software = ["grade-count"]
 kind = "Graded API result"
-outcomes = ["W7-03", "W7-04"]
+outcomes = ["W7-03"]
 evidence = "Passing both switch directions earns 40 points and the combined case earns 10."
 limit = "API cases cannot establish debugger use or manual verification of the stored change."
+software_need = "Separate grading requirement. Use a fresh fixture per forward, reverse and combined sequence. Close as owner and compare both counts per poll on the submitted revision."
 
 [[checks]]
 id = "report"
-software = ["grade-report"]
 kind = "Graded completeness"
 outcomes = ["W7-02", "W7-03"]
 evidence = "A complete [first repair report](../../../assessment/assessment.md#week-7-report-after-the-first-repair) earns 10 points."
 limit = "The checker verifies required entries without grading the reasoning."
+software_need = "Separate grading requirement. Reject missing entries in the five prompts and accept complete entries without scoring reasoning."
 
 [[checks]]
 id = "quiz"

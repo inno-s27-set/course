@@ -151,11 +151,14 @@ Students show the action live and explain the result. Staff use the last two col
 | 4 · External probe | Where does the request stop? | Compare both hosts. What does a working tunnel leave untested? | Check the published address. |
 | 5 · Close request | Where would you pause to see whether another teacher can close this poll? | Compare the signed-in ID with the owner ID in the called function and show its caller. Did the denied request leave voting open? | Break before the comparison. |
 | 6 · Vote change | Where would you pause to explain the status of a switch after closure? | Show the caller and the open flag at the decision. What should happen to the stored choice? | Inspect the argument before stepping. |
-| 7 · Filter repair | What does the passing repository test establish, and what remains wrong? | Show the isolated rows. Why can 2/0 still pass a total check? | Group choices by hand. |
+| 7 · Candidate comparison | Which candidate fails on your chosen pair? | Show the expected and observed counts. Why does a total check miss the error? | Group choices by hand. |
 | 8 · Test replay | Which incorrect result passes the original check? | Run both assertions on 2/0. Does the stronger check accept 1/1? | Inspect each choice separately. |
 | 9 · Load report | Does this run meet the threshold? | Count timely successes over all starts. What if timeouts were omitted? | Check the denominator. |
 
 ### Week 7 example to pilot
+
+This earlier sequential repair proposal remains unscheduled.
+Use the [current pilot](../exercises/week-7.md) for the working app and local replays.
 
 Use the [paper walkthrough](../topics/database.md#week-7-paper-walkthrough) and [timed guide](../plans/plan/PLAN-007/README.md#instructor-guide).
 Teach the SQL lookup on a different voter first. Provide the working source, fault changes, repairs and reference lookup together. Students may read every diff before the opening prompt.

@@ -32,7 +32,7 @@ class BriefTests(unittest.TestCase):
         self.assertIn("lacks the executable CAP-001 lookup", page)
         self.assertIn("**unavailable**", page)
         self.assertNotIn("CAP-015", page)
-        self.assertIn("CAP-015", render(self.plan))
+        self.assertIn("EX-006/rows", render(self.plan))
         data = load_competencies()
         uses, unknown = coverage(plan, data["checks"]["persistence"], inventory())
         self.assertFalse(unknown)
@@ -46,18 +46,19 @@ class BriefTests(unittest.TestCase):
         self.plan["checks"][0]["exercise"] = "EX-004"
         self.plan["candidates"] = ["EX-001"]
         requirements = exercise_requirements(self.plan)
-        self.assertEqual(set(requirements), {"EX-006", "EX-007", "EX-012"})
-        self.assertEqual(requirements["EX-006"], (["inspect", "join"], ["CAP-001", "CAP-015"]))
+        self.assertEqual(set(requirements), {"EX-006", "EX-013", "EX-014"})
+        self.assertEqual(requirements["EX-006"][0], ["EX-006/inspect", "EX-006/join", "EX-006/page"])
         page = render(self.plan)
-        for excluded in ("CAP-002", "CAP-006", "CAP-013", "EX-004", "EX-001"):
+        for excluded in ("CAP-", "SV-", "EX-007", "EX-012", "EX-004", "EX-001"):
             self.assertNotIn(excluded, page)
-        self.assertEqual(page.count("[CAP-015 ·"), 1)
-        self.assertIn("EX-006, EX-012", page)
-        for ident in ("keys", "predict", "api-filter", "report"):
-            self.assertIn(f"[{ident}]", page)
+        self.assertEqual(page.count("EX-006/rows"), 1)
+        for ident in ("keys", "EX-013/predict", "api-filter", "report"):
+            self.assertIn(ident, page)
+        self.assertIn("Capability support remains unverified", page)
 
     def test_scenarios_and_evidence_boundary(self):
-        variant = load_variant("SV-007")
+        self.plan = self.plans["persistence"]
+        variant = load_variant("SV-003")
         self.assertFalse(specification_gaps(self.plan, variant, exercise_requirements(self.plan)))
         variant["implementation"] = {"status": "available", "revision": "https://example.org/revision"}
         with patch("render_briefs.load_variant", return_value=variant):
@@ -70,12 +71,13 @@ class BriefTests(unittest.TestCase):
                 self.assertIn(f"### {ident} ·", page)
             for result in variant["observations"].values():
                 self.assertIn(result, page)
-            variant["transitions"]["unused"] = variant["transitions"]["switch"]
+            variant["transitions"]["unused"] = variant["transitions"]["resume"]
             with self.assertRaisesRegex(ValueError, "Unscheduled transition"):
                 render(self.plan)
 
     def test_orphan_observations(self):
-        variant = load_variant("SV-007")
+        self.plan = self.plans["persistence"]
+        variant = load_variant("SV-003")
         variant["observations"]["ghost"] = "Never observed"
         variant["capability_observations"]["CAP-001"] = ["ghost"]
         with patch("render_briefs.load_variant", return_value=variant):
@@ -97,11 +99,12 @@ class BriefTests(unittest.TestCase):
         self.assertNotIn("CAP-015", page)
 
     def test_dangling_links(self):
+        self.plan = self.plans["persistence"]
         with TemporaryDirectory() as directory:
             root = Path(directory)
             copytree(HELPERS.parent / "exercises", root / "exercises")
             (root / "capabilities").symlink_to(HELPERS.parent / "capabilities")
-            path = root / "exercises/ex/EX-006.md"
+            path = root / "exercises/ex/EX-001.md"
             source = path.read_text()
             for broken in (source.replace("CAP-001", "CAP-999"),
                            source.replace("CAP-001.md", "CAP-002.md")):
@@ -114,21 +117,22 @@ class BriefTests(unittest.TestCase):
 
     def test_determinism_and_drift(self):
         with TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory) / "design"
+            copytree(HELPERS.parent / "plans", root / "plans")
             for path in HELPERS.parent.iterdir():
-                if path.name != "software-variants" and path.is_dir():
+                if path.name not in ("software-variants", "plans") and path.is_dir():
                     (root / path.name).symlink_to(path)
             copytree(HELPERS.parent / "software-variants/sv", root / "software-variants/sv")
             folder = root / "software-variants/briefs"
             generate(root)
-            pages = {p: p.read_bytes() for p in folder.glob("*.md")}
+            pages = {p: p.read_bytes() for p in [*folder.glob("*.md"), *(root / "plans/plan").glob("*/brief.md")]}
             self.assertEqual(len(pages), len(self.plans))
             generate(root)
             self.assertEqual(pages, {p: p.read_bytes() for p in pages})
             generate(root, check=True)
-            page = folder / "SV-007.md"
+            page = root / "plans/plan/PLAN-007/brief.md"
             page.write_text("stale")
-            with self.assertRaisesRegex(SystemExit, "SV-007.md"):
+            with self.assertRaisesRegex(SystemExit, "brief.md"):
                 generate(root, check=True)
             self.assertEqual(page.read_text(), "stale")
 

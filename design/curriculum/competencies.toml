@@ -48,12 +48,12 @@ why = "The caller and runtime input distinguish handler errors from a faulty ser
 gap = "A passing regression test leaves breakpoint choice, caller inspection and interpretation unseen."
 
 [targets.count]
-practice = ["CMP-001", "CMP-002", "CMP-003", "CMP-005", "CMP-006", "CMP-008", "CMP-009", "CMP-011", "CMP-012", "CMP-015", "CMP-019"]
+practice = ["CMP-002", "CMP-003", "CMP-004", "CMP-005", "CMP-006", "CMP-012", "CMP-015", "CMP-019"]
 name = "Reconcile stored data with a requirement"
 task = "Correct a customer metric after the counting rule changes."
 source = "Week 4, parts 3–10 · assumed acceptance change"
 why = "A plausible total can hide a vote credited to the wrong choice."
-gap = "A correct API response can follow the visible repairs without inspecting a single row or pausing the service."
+gap = "The local replays show neither a deployed repair nor a debugger stop. An API result alone cannot establish inspection of stored choices."
 
 [targets.quality]
 practice = ["CMP-004", "CMP-005", "CMP-006", "CMP-016"]
@@ -104,7 +104,7 @@ route-demo = ["Proposed", "Sample"]
 [pilot]
 filter-demo = ["Agreed", "Sample"]
 repeat-demo = ["Agreed", "Sample"]
-debug-demo = ["Proposed", "Sample"]
+replay-demo = ["Proposed", "Sample"]
 claim = ["Proposed", "Practice"]
 api-filter = ["Agreed", "Result"]
 api-count = ["Agreed", "Result"]
@@ -112,9 +112,9 @@ report = ["Agreed", "Completeness"]
 quiz = ["Proposed", "Quiz"]
 
 [extra_competencies]
-W7-02 = ["telemetry"]
-W7-03 = ["handler"]
-W7-04 = ["staging"]
+W7-01 = ["telemetry"]
+W7-03 = ["quality"]
+W7-04 = ["quality"]
 W7-05 = ["quality"]
 
 [[final]]
@@ -158,9 +158,9 @@ recovery-demo = ["CMP-017"]
 mount-demo = ["CMP-003", "CMP-012"]
 build-demo = ["CMP-009"]
 route-demo = ["CMP-002", "CMP-013"]
-filter-demo = ["CMP-002", "CMP-003", "CMP-012"]
-repeat-demo = ["CMP-012", "CMP-019"]
-debug-demo = ["CMP-003", "CMP-008", "CMP-019"]
+filter-demo = ["CMP-002", "CMP-012", "CMP-019"]
+repeat-demo = ["CMP-004", "CMP-005"]
+replay-demo = ["CMP-003", "CMP-019"]
 claim = ["CMP-006"]
 api-filter = ["CMP-005"]
 api-count = ["CMP-005", "CMP-019"]
@@ -223,11 +223,9 @@ handler = [
 ]
 count = [
   ["Independent attempt", ["CMP-012", "CMP-019"], "Before hints, students predict the tally and select poll and voter filters using a lookup for another voter. The prompt names Ana and the control poll. Students show which row changed and explain which choice counts."],
-  ["Guided practice", ["CMP-012", "CMP-019"], "The walkthrough supplies the join and aggregates. Students repeat the switch on a fresh fixture and check both polls. Replaying the same case leaves transfer to another voter open."],
-  ["Assumed", ["CMP-002", "CMP-015", "CMP-008", "CMP-009"], "The plan assumes prior request correlation, source navigation, debugging and deployment."],
-  ["Guided practice", ["CMP-002", "CMP-003", "CMP-015", "CMP-008"], "Students use a log hint to locate the missing filter, predict the remaining discrepancy and compare the supplied aggregate with the debugger."],
-  ["Guided practice", ["CMP-009", "CMP-006"], "Students deploy supplied patches and predict what a single-poll test misses before explaining the two-poll result."],
-  ["Unknown support", ["CMP-001", "CMP-005", "CMP-011"], "The plan specifies the faulty snapshot and report. No separate outcome identifies who chooses the reproduction steps, verdict or handover evidence."],
+  ["Guided practice", ["CMP-002", "CMP-012", "CMP-015", "CMP-019"], "Students use the supplied join, local server event and source to reconcile the changed choice with the refreshed result."],
+  ["Guided practice", ["CMP-003", "CMP-019"], "Students predict different stored choices under competing explanations and compare grouped SQL with the read-only replay."],
+  ["Guided practice", ["CMP-004", "CMP-005", "CMP-006"], "Students compare two functions on matched inputs and explain why a total can pass despite a wrong split. The visible example may supply the distinguishing pair."],
 ]
 quality = [
   ["Unknown support", ["CMP-004", "CMP-005", "CMP-006", "CMP-016"], "Students explain why a total-only test passes, adapt the assertion and justify a repair using both switch directions. The plan supplies the repairs and comparison cases."],

@@ -14,24 +14,25 @@ Use the two-digit week number in each [repository name](../design/delivery/lab-l
 | Published repository | `inno-s27-set/inno-s27-set-lab-07` |
 | Student fork | `<username>/inno-s27-set-lab-07` |
 
-## Task layout
+## Exercise layout
 
-Give every exercise a directory named `lab/tasks/task-NN/`, where `NN` is its two-digit number within the lab.
+An exercise is a unit of practice. A task is an action within it.
+Give every exercise a directory named `lab/exercises/exercise-NN/`, where `NN` is its two-digit number within the lab.
 Put the title and instructions in `README.md` so a title change leaves links intact.
-Link to each task README from the lab's root README.
-Keep task-specific patches, fixtures and scripts beside the instructions.
+Link to each exercise README from the lab's root README.
+Keep exercise-specific patches, fixtures and scripts beside the instructions.
 
-A task can use the working application unchanged, introduce a change, or also offer repairs for comparison.
-For example, a lab with all three kinds of task could use this layout.
+An exercise can use the working application unchanged, introduce a change, or also offer repairs for comparison.
+For example, a lab with all three kinds of exercise could use this layout.
 
 ```text
-lab/tasks/
-├── task-01/
+lab/exercises/
+├── exercise-01/
 │   └── README.md
-├── task-02/
+├── exercise-02/
 │   ├── README.md
 │   └── change.patch
-└── task-03/
+└── exercise-03/
     ├── README.md
     ├── change.patch
     ├── candidate-a.patch
@@ -43,9 +44,9 @@ In its README, identify the software version students run and explain how to rep
 Link shared code and setup where useful. Specify any extra fixtures, patches or local replay, what to observe and how to reset and verify the starting state.
 Keep lecture-only fixtures with the demonstration and grading cases with the assessment or checker.
 
-Each task starts from the lab's working baseline without requiring patches from another task.
+Each exercise starts from the lab's working baseline without requiring patches from another exercise.
 In its README, describe the starting data and how to reproduce it.
-When a task uses patches, link to them and explain how to apply, verify and reset them from the lab root while preserving student edits.
+When an exercise uses patches, link to them and explain how to apply, verify and reset them from the lab root while preserving student edits.
 
 - `change.patch` applies to the working baseline. It may introduce a regression or add new functionality that contains a bug.
   State the intended behavior, including any new requirements.

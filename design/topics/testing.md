@@ -27,8 +27,8 @@ What if the implementation changes Ben’s vote instead of Ana’s? Both tests p
 Ask what a [lookup by poll and voter](database.md#worked-example) would need to show. Ana should have B and Ben should have A.
 Trying this extension requires [identifiable vote retrieval](../capabilities/cap/CAP-001.md), which the [pilot](../software-variants/full-pilot.md) still lacks.
 
-[Week 7](../plans/plan/PLAN-007/README.md#teaching-links) uses supplied tests in the existing filter and deploy steps.
-W7-05 asks whether a single-poll test can expose a missing filter. Reviewing saved results adds no test run.
+[Week 7](../plans/plan/PLAN-007/README.md#teaching-links) uses a local comparison of two tally functions.
+W7-05 asks which pair exposes an incorrect even split and why checking only the total misses it.
 [Week 8](../plans/plan/PLAN-008/README.md) asks what a green workflow establishes. Use the [public practice repairs](../assessment/grading.md#lecture-polls-practice-example) in the 70-minute investigation.
 Budget 40 minutes for the assertion, browser replay and workflow check and 30 for a local comparison.
 Give students the two patches without the answer table. Have them predict a case that separates the patches before running each from the same clean starting revision.

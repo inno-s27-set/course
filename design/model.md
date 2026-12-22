@@ -61,8 +61,8 @@ The plan specifies what a check samples.
 
 > **Example — Lecture Polls, week 7 pilot.**
 > Each voter contributes only their latest choice in a poll.
-> The [pilot’s `api-count` check](plans/plan/PLAN-007/plan.toml) covers two outcomes.
-> Students diagnose why the tally credits Ana with A after she switches to B and verify the repair.
+> The [pilot’s `api-count` check](plans/plan/PLAN-007/plan.toml) samples the result associated with W7-03.
+> Students explain the erroneous allocation in a local replay. The deployed API check is a separate grading requirement.
 > Running the check shows which counts the API actually returns.
 > The result leaves open whether the student used a debugger or inspected a stored choice.
 
@@ -221,7 +221,7 @@ Follow their outcomes to find the relevant checks.
 State only the capabilities required by that EX in concrete, checkable terms.
 Repeat a requirement in another EX when needed.
 No shared CAP ID is required.
-The [lab task directory](../labs/README.md#task-layout) specifies the reproducible version, including shared baseline, fixtures, patches, states, checks and reset as applicable.
+The [lab exercise directory](../labs/README.md#exercise-layout) specifies the reproducible version, including shared baseline, fixtures, patches, states, checks and reset as applicable.
 Lecture demonstrations own their setup and fixtures.
 Assessment criteria and checker materials own grading requirements and cases.
 During migration, older plans still describe exercise activities inline and use a [weekly software variant](glossary.md#software-variant).

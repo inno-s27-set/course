@@ -9,7 +9,7 @@ Each weekly variant specifies the application behavior and environment students 
 - [SV-004 · Staging reachability](sv/SV-004.md) · [Instructor brief](briefs/SV-004.md)
 - [SV-005 · Poll ownership](sv/SV-005.md) · [Instructor brief](briefs/SV-005.md)
 - [SV-006 · Vote change handler](sv/SV-006.md) · [Instructor brief](briefs/SV-006.md)
-- [SV-007 · Current choices and totals](sv/SV-007.md) · [Instructor brief](briefs/SV-007.md)
+- [SV-007 · Current choices and totals](sv/SV-007.md) · [Superseded by the Week 7 pilot](../exercises/week-7.md)
 - [SV-008 · Regression checks for changed votes](sv/SV-008.md) · [Instructor brief](briefs/SV-008.md)
 - [SV-009 · Results latency](sv/SV-009.md) · [Instructor brief](briefs/SV-009.md)
 - [SV-010 · Individual fault investigation](sv/SV-010.md) · [Instructor brief](briefs/SV-010.md)

@@ -18,7 +18,7 @@ Individual practical checks sample students. They do not establish use by everyo
 | [4](../plans/plan/PLAN-004/plan.toml) | ? | OpenObserve, SSH, ? | curl, ? | ? | ? | ? | OpenObserve, SSH, curl | SSH, ? | — | ? |
 | [5](../plans/plan/PLAN-005/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | [6](../plans/plan/PLAN-006/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| [7](../plans/plan/PLAN-007/plan.toml) | ? | Browser, Python debugger, VS Code, pgAdmin, pytest | Course script (./lab), Git, OpenObserve, ? | ? | — | pgAdmin | Browser, Course script (./lab), OpenObserve, Python debugger, VS Code, pgAdmin, pytest | Browser, Course script (./lab), Git, VS Code | — | OpenObserve, pgAdmin |
+| [7](../plans/plan/PLAN-007/plan.toml) | ? | Browser, Python interpreter, Terminal and shell, VS Code, pgAdmin, psql | ? | ? | — | pgAdmin | Browser, Python interpreter, Terminal and shell, VS Code, psql | Browser, VS Code | — | Python interpreter, psql |
 | [8](../plans/plan/PLAN-008/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | [9](../plans/plan/PLAN-009/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | [10](../plans/plan/PLAN-010/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
@@ -34,11 +34,10 @@ Checks follow their named activity. For checks without a checkpoint, only prior 
 - [W4 · build-demo](../plans/plan/PLAN-004/plan.toml#L90) — Tested tools unknown (Individual practical).
 - [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Missing tool selection for OP-010 (Assumed).
 - [W4 · route-demo](../plans/plan/PLAN-004/plan.toml#L100) — Tested tools unknown (Individual practical).
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — Browser (Assumed). Prior practice unknown.
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — VS Code (Assumed). Prior practice unknown.
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Git (Assumed). Prior practice unknown.
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Course script (./lab) (Assumed). Prior practice unknown.
-- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L318) — Git (Assumed). Prior practice unknown.
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.toml#L157) — psql (Individual practical). Prior practice unknown.
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.toml#L157) — Python interpreter (Individual practical). Prior practice unknown.
+- [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Browser (Assumed). Prior practice unknown.
+- [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — VS Code (Assumed). Prior practice unknown.
 
 ## Tool matrix
 
@@ -46,16 +45,16 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 | Tool | First recorded | Later weeks | Recorded weeks |
 | --- | --- | --- | --- |
-| [psql](../tools/tool/TOOL-001.md) | ? | ? | 0 |
+| [psql](../tools/tool/TOOL-001.md) | [W7](#tool-001) | ? | 1 |
 | [uv](../tools/tool/TOOL-002.md) | ? | ? | 0 |
-| [Python debugger](../tools/tool/TOOL-003.md) | [W7](#tool-003) | ? | 1 |
-| [OpenObserve](../tools/tool/TOOL-004.md) | [W4](#tool-004) | [W7](#tool-004) | 2 |
+| [Python debugger](../tools/tool/TOOL-003.md) | ? | ? | 0 |
+| [OpenObserve](../tools/tool/TOOL-004.md) | [W4](#tool-004) | ? | 1 |
 | [pgAdmin](../tools/tool/TOOL-005.md) | [W7](#tool-005) | ? | 1 |
 | [Browser](../tools/tool/TOOL-006.md) | [W7](#tool-006) | ? | 1 |
-| [Git](../tools/tool/TOOL-007.md) | [W3](#tool-007) | [W7](#tool-007) | 2 |
+| [Git](../tools/tool/TOOL-007.md) | [W3](#tool-007) | ? | 1 |
 | [GitHub](../tools/tool/TOOL-008.md) | ? | ? | 0 |
 | [VS Code](../tools/tool/TOOL-009.md) | [W7](#tool-009) | ? | 1 |
-| [pytest](../tools/tool/TOOL-010.md) | [W7](#tool-010) | ? | 1 |
+| [pytest](../tools/tool/TOOL-010.md) | ? | ? | 0 |
 | [Docker](../tools/tool/TOOL-011.md) | ? | ? | 0 |
 | [Docker Compose](../tools/tool/TOOL-012.md) | [W3](#tool-012) | ? | 1 |
 | [Nix](../tools/tool/TOOL-013.md) | ? | ? | 0 |
@@ -69,22 +68,26 @@ One recorded week means a single known appearance. Further uses may be missing.
 | [ripgrep](../tools/tool/TOOL-021.md) | ? | ? | 0 |
 | [direnv](../tools/tool/TOOL-022.md) | ? | ? | 0 |
 | [Browser DevTools](../tools/tool/TOOL-023.md) | ? | ? | 0 |
-| [Python interpreter](../tools/tool/TOOL-024.md) | ? | ? | 0 |
+| [Python interpreter](../tools/tool/TOOL-024.md) | [W7](#tool-024) | ? | 1 |
 | [pnpm](../tools/tool/TOOL-025.md) | ? | ? | 0 |
 | [Poe the Poet (poe)](../tools/tool/TOOL-026.md) | ? | ? | 0 |
-| [Course script (./lab)](../tools/tool/TOOL-027.md) | [W3](#tool-027) | [W7](#tool-027) | 2 |
-| [Terminal and shell](../tools/tool/TOOL-028.md) | ? | ? | 0 |
+| [Course script (./lab)](../tools/tool/TOOL-027.md) | [W3](#tool-027) | ? | 1 |
+| [Terminal and shell](../tools/tool/TOOL-028.md) | [W7](#tool-028) | ? | 1 |
 | [jq](../tools/tool/TOOL-029.md) | ? | ? | 0 |
 | [GitLens](../tools/tool/TOOL-030.md) | ? | ? | 0 |
 | [ty](../tools/tool/TOOL-031.md) | ? | ? | 0 |
 
 ## Evidence
 
-### TOOL-003
+### TOOL-001
 
-**Python debugger**
+**psql**
 
-- [W7 · debug](../plans/plan/PLAN-007/plan.toml#L303) — Practised · OP-003 · guided
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.toml#L157) — Individual practical · Proposed, guided
+- [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Practised · OP-001 · independent
+- [W7 · EX-006/join](../exercises/ex/EX-006.md) — Practised · OP-001 · guided
+- [W7 · filter-demo](../plans/plan/PLAN-007/plan.toml#L145) — Individual practical · Agreed, guided
+- [W7 · EX-013/compare](../exercises/ex/EX-013.md) — Practised · OP-001 · guided
 
 ### TOOL-004
 
@@ -92,57 +95,35 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 - [W4 · probe](../plans/plan/PLAN-004/plan.toml#L70) — Practised · OP-004 · guided
 - [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Practised · OP-004 · guided
-- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L244) — Practised · OP-004 · guided
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Practised · OP-004 · guided
-- [W7 · filter-demo](../plans/plan/PLAN-007/plan.toml#L362) — Individual practical · Agreed, guided
 
 ### TOOL-005
 
 **pgAdmin**
 
-- [W7 · lecture](../plans/plan/PLAN-007/plan.toml#L36) — Demonstrated
-- [W7 · keys](../plans/plan/PLAN-007/plan.toml#L43) — Demonstrated · OP-005
-- [W7 · lookup](../plans/plan/PLAN-007/plan.toml#L70) — Demonstrated · OP-001
-- [W7 · group](../plans/plan/PLAN-007/plan.toml#L98) — Demonstrated · OP-001
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — Practised · OP-005 · independent
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — Practised · OP-001 · independent
-- [W7 · join](../plans/plan/PLAN-007/plan.toml#L214) — Practised · OP-001 · guided
-- [W7 · compare](../plans/plan/PLAN-007/plan.toml#L288) — Practised · OP-001 · guided
-- [W7 · repeat](../plans/plan/PLAN-007/plan.toml#L333) — Practised · OP-005 · guided
-- [W7 · repeat-demo](../plans/plan/PLAN-007/plan.toml#L385) — Individual practical · Agreed, guided
+- [W7 · lecture](../plans/plan/PLAN-007/plan.toml#L20) — Demonstrated
+- [W7 · keys](../plans/plan/PLAN-007/plan.toml#L27) — Demonstrated · OP-005
+- [W7 · lookup](../plans/plan/PLAN-007/plan.toml#L55) — Demonstrated · OP-001
+- [W7 · group](../plans/plan/PLAN-007/plan.toml#L84) — Demonstrated · OP-001
 
 ### TOOL-006
 
 **Browser**
 
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — Assumed · OP-006
-- [W7 · page](../plans/plan/PLAN-007/plan.toml#L229) — Practised · OP-006 · guided
-- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L244) — Practised · OP-006 · guided
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Practised · OP-006 · guided
-- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L318) — Practised · OP-006 · guided
-- [W7 · repeat](../plans/plan/PLAN-007/plan.toml#L333) — Practised · OP-006 · guided
+- [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Assumed · OP-006
+- [W7 · EX-006/page](../exercises/ex/EX-006.md) — Practised · OP-006 · guided
 
 ### TOOL-007
 
 **Git**
 
 - [W3 · repair](../plans/plan/PLAN-003/plan.toml#L150) — Assumed · OP-010
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Assumed · OP-010
-- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L318) — Assumed · OP-010
 
 ### TOOL-009
 
 **VS Code**
 
-- [W7 · inspect](../plans/plan/PLAN-007/plan.toml#L200) — Assumed · OP-007
-- [W7 · trace](../plans/plan/PLAN-007/plan.toml#L244) — Practised · OP-007 · guided
-
-### TOOL-010
-
-**pytest**
-
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Practised · OP-008 · guided
-- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L318) — Practised · OP-008 · guided
+- [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Assumed · OP-007
+- [W7 · EX-006/join](../exercises/ex/EX-006.md) — Practised · OP-007 · guided
 
 ### TOOL-012
 
@@ -172,11 +153,26 @@ One recorded week means a single known appearance. Further uses may be missing.
 - [W4 · probe](../plans/plan/PLAN-004/plan.toml#L70) — Practised · OP-012 · guided
 - [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Practised · OP-012 · guided
 
+### TOOL-024
+
+**Python interpreter**
+
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.toml#L157) — Individual practical · Proposed, guided
+- [W7 · EX-013/compare](../exercises/ex/EX-013.md) — Practised · OP-002 · guided
+- [W7 · EX-013/explain](../exercises/ex/EX-013.md) — Practised · OP-002 · guided
+- [W7 · EX-014/judge](../exercises/ex/EX-014.md) — Practised · OP-002 · guided
+- [W7 · repeat-demo](../plans/plan/PLAN-007/plan.toml#L168) — Individual practical · Agreed, guided
+- [W7 · EX-014/vary](../exercises/ex/EX-014.md) — Practised · OP-002 · guided
+
 ### TOOL-027
 
 **Course script (./lab)**
 
 - [W3 · staff_tools](../plans/plan/PLAN-003/plan.toml#L20) — Staff supply
 - [W3 · repair](../plans/plan/PLAN-003/plan.toml#L150) — Assumed · OP-009
-- [W7 · filter](../plans/plan/PLAN-007/plan.toml#L259) — Assumed · OP-009
-- [W7 · deploy](../plans/plan/PLAN-007/plan.toml#L318) — Practised · OP-009 · guided
+
+### TOOL-028
+
+**Terminal and shell**
+
+- [W7 · EX-006/join](../exercises/ex/EX-006.md) — Practised · OP-004 · guided
