@@ -1,8 +1,7 @@
-"""Exercise the register from editable TOML through the generated reviews."""
+"""Exercise the register from editable Nickel through the generated reviews."""
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
-import tomllib
 import unittest
 from unittest.mock import patch
 
@@ -40,7 +39,7 @@ class PlanTests(unittest.TestCase):
         self.addCleanup(catalogue.stop)
         folder = self.records / self.draft_id
         folder.mkdir()
-        (folder / "plan.toml").write_text('title = "Voting"\nproblem = "Which vote counts?"\n')
+        (folder / "plan.ncl").write_text('{ title = "Voting", problem = "Which vote counts?" }\n')
         return load_plans(self.root)
 
     def test_problem_links_are_independent_of_prompts_and_plan_keys(self):
@@ -110,34 +109,35 @@ class PlanTests(unittest.TestCase):
 
     def lecture_plan(self):
         plans = load_plans(self.root)
-        plans["count"]["lecture"]["activities"] = tomllib.loads("""
-[[lecture.activities]]
-id = "model"
-software_need = "Project the database."
-actor = "staff"
-minutes = 50
-task = "Show the stored choices."
-support = "Project the query."
-outcomes = ["W7-01"]
-teaching = { OP-001 = "introduce" }
-operation_tools = { OP-001 = "TOOL-005" }
-supplied = ["Poll ID"]
-
-[[lecture.activities]]
-id = "forecast"
-no_software = "Paper prediction."
-actor = "student"
-minutes = 40
-task = "Predict the next count."
-support = "Leave the rows visible."
-requires = ["model"]
-outcomes = ["W7-01", "W7-02"]
-teaching = { CONCEPT-001 = "guided", PRIN-001 = "independent" }
-no_operation = "Reason from the projected rows."
-decisions = ["Which rows count?"]
-supplied = []
-results = ["One vote per voter."]
-""")["lecture"]["activities"]
+        plans["count"]["lecture"]["activities"] = [
+            {
+                "id": "model",
+                "software_need": "Project the database.",
+                "actor": "staff",
+                "minutes": 50,
+                "task": "Show the stored choices.",
+                "support": "Project the query.",
+                "outcomes": ["W7-01"],
+                "teaching": {"OP-001": "introduce"},
+                "operation_tools": {"OP-001": "TOOL-005"},
+                "supplied": ["Poll ID"],
+            },
+            {
+                "id": "forecast",
+                "no_software": "Paper prediction.",
+                "actor": "student",
+                "minutes": 40,
+                "task": "Predict the next count.",
+                "support": "Leave the rows visible.",
+                "requires": ["model"],
+                "outcomes": ["W7-01", "W7-02"],
+                "teaching": {"CONCEPT-001": "guided", "PRIN-001": "independent"},
+                "no_operation": "Reason from the projected rows.",
+                "decisions": ["Which rows count?"],
+                "supplied": [],
+                "results": ["One vote per voter."],
+            },
+        ]
         validate(plans)
         return plans
 
@@ -397,8 +397,8 @@ results = ["One vote per voter."]
     def test_shared_topics_and_repeated_teaching(self):
         self.draft()
         folder = self.records / self.draft_id
-        with (folder / "plan.toml").open("a") as source:
-            source.write('\n[lecture]\nintroduce = ["OP-015"]\n')
+        with (folder / "plan.ncl").open("a") as source:
+            source.write('& { lecture = { introduce = ["OP-015"] } }\n')
         members = {"containers": ["OP-015", "CONCEPT-001"], "other": ["OP-015", "OP-012"]}
         page = topic_coverage(load_plans(self.root), members)
         self.assertEqual(page.count("[Week 3](../plans/plan/PLAN-003/README.md) · 100 min"), 1)
@@ -488,12 +488,18 @@ results = ["One vote per voter."]
                 with self.assertRaisesRegex(ValueError, reason):
                     load_plans(self.root)
                 (self.records / name).rename(folder)
-        (folder / "plan.toml").unlink()
-        with self.assertRaisesRegex(ValueError, "Missing PLAN-003/plan.toml"):
+        (folder / "plan.ncl").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing PLAN-003/plan.ncl"):
+            load_plans(self.root)
+
+    def test_plan_contract_reports_source_for_invalid_session(self):
+        path = self.records / "PLAN-001/plan.ncl"
+        path.write_text('{ title = "Draft", problem = "Which vote counts?", lecture = 90 }')
+        with self.assertRaisesRegex(ValueError, r"PLAN-001/plan\.ncl:"):
             load_plans(self.root)
 
     def test_forward_prerequisite(self):
-        path = self.records / "PLAN-001/plan.toml"
+        path = self.records / "PLAN-001/plan.ncl"
         path.write_text(path.read_text().replace("requires = []", 'requires = ["count"]'))
         with self.assertRaisesRegex(ValueError, "earlier plans"):
             load_plans(self.root)

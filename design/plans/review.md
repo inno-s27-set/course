@@ -21,14 +21,14 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 
 ## Week 1
 
-[Plan](plan/PLAN-001/plan.toml) · draft · [Variant](../software-variants/sv/SV-001.md) · [Brief](../software-variants/briefs/SV-001.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-001/plan.ncl) · draft · [Variant](../software-variants/sv/SV-001.md) · [Brief](../software-variants/briefs/SV-001.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `06953dedb4fb1ea3ca913c3ece7aeae7fe6bf13b0b42c246241dfef015b7d158`
+Input revision `6f0fde094af3e3eab86c0e02feea4f24b5b12f2e4c513f99a3a2813c30e74333`
 
-- **Learning design** · [Plan](plan/PLAN-001/plan.toml)
+- **Learning design** · [Plan](plan/PLAN-001/plan.ncl)
   - outcomes
   - checks
-- **Activity design** · [Plan](plan/PLAN-001/plan.toml)
+- **Activity design** · [Plan](plan/PLAN-001/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
   - lecture mentioned_tools unknown
@@ -50,14 +50,14 @@ Input revision `06953dedb4fb1ea3ca913c3ece7aeae7fe6bf13b0b42c246241dfef015b7d158
 
 ## Week 2
 
-[Plan](plan/PLAN-002/plan.toml) · draft · [Variant](../software-variants/sv/SV-002.md) · [Brief](../software-variants/briefs/SV-002.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-002/plan.ncl) · draft · [Variant](../software-variants/sv/SV-002.md) · [Brief](../software-variants/briefs/SV-002.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `74b6d9fb64cfa05077d5471a24fabd5d2f77780300badb5a32809e0fa72ad27e`
+Input revision `cabccfa415b58cb8fd4fa05eacaf27ec883007b521c4f2ecdd7d883083cfa63a`
 
-- **Learning design** · [Plan](plan/PLAN-002/plan.toml)
+- **Learning design** · [Plan](plan/PLAN-002/plan.ncl)
   - outcomes
   - checks
-- **Activity design** · [Plan](plan/PLAN-002/plan.toml)
+- **Activity design** · [Plan](plan/PLAN-002/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
   - lecture mentioned_tools unknown
@@ -79,9 +79,9 @@ Input revision `74b6d9fb64cfa05077d5471a24fabd5d2f77780300badb5a32809e0fa72ad27e
 
 ## Week 3
 
-[Plan](plan/PLAN-003/plan.toml) · draft · [Variant](../software-variants/sv/SV-003.md) · [Brief](../software-variants/briefs/SV-003.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-003/plan.ncl) · draft · [Variant](../software-variants/sv/SV-003.md) · [Brief](../software-variants/briefs/SV-003.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `a099617d899e546cd3692d3d4bcae720034421cf3941619fff7ed1b1fcd5d133`
+Input revision `21af8ae5715af574f5a9150412d81820e4bc8edb121104fc4cd901ca0a167ec6`
 
 - Lecture · Reviewed absence of mentioned_tools, demonstrated_tools.
 - **Instructor review** · Unknown.
@@ -90,11 +90,11 @@ Input revision `a099617d899e546cd3692d3d4bcae720034421cf3941619fff7ed1b1fcd5d133
 
 ## Week 4
 
-[Plan](plan/PLAN-004/plan.toml) · draft · [Variant](../software-variants/sv/SV-004.md) · [Brief](../software-variants/briefs/SV-004.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-004/plan.ncl) · draft · [Variant](../software-variants/sv/SV-004.md) · [Brief](../software-variants/briefs/SV-004.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `7b43e33067f09a141b9fe45f9c15257c1a0bb3a5cf54b52f329bab0ea7fb2d92`
+Input revision `d5b8a35799fd03d4dc5dbaae75f59ab5079bb35d37b4ff0f6d82c6a70150a194`
 
-- **Activity design** · [Plan](plan/PLAN-004/plan.toml)
+- **Activity design** · [Plan](plan/PLAN-004/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
   - lecture mentioned_tools unknown
@@ -124,14 +124,14 @@ Input revision `7b43e33067f09a141b9fe45f9c15257c1a0bb3a5cf54b52f329bab0ea7fb2d92
 
 ## Week 5
 
-[Plan](plan/PLAN-005/plan.toml) · draft · [Variant](../software-variants/sv/SV-005.md) · [Brief](../software-variants/briefs/SV-005.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-005/plan.ncl) · draft · [Variant](../software-variants/sv/SV-005.md) · [Brief](../software-variants/briefs/SV-005.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `5b18bf63f1e64f46196b39989b2ed782b30427d591ea34fd9585504379763bf5`
+Input revision `61ddc35c7284fa2aa776a1ff11f9de721c0820b7d7f73c1caa56d37c9e8b521a`
 
-- **Learning design** · [Plan](plan/PLAN-005/plan.toml)
+- **Learning design** · [Plan](plan/PLAN-005/plan.ncl)
   - outcomes
   - checks
-- **Activity design** · [Plan](plan/PLAN-005/plan.toml)
+- **Activity design** · [Plan](plan/PLAN-005/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
   - lecture mentioned_tools unknown
@@ -153,14 +153,14 @@ Input revision `5b18bf63f1e64f46196b39989b2ed782b30427d591ea34fd9585504379763bf5
 
 ## Week 6
 
-[Plan](plan/PLAN-006/plan.toml) · draft · [Variant](../software-variants/sv/SV-006.md) · [Brief](../software-variants/briefs/SV-006.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-006/plan.ncl) · draft · [Variant](../software-variants/sv/SV-006.md) · [Brief](../software-variants/briefs/SV-006.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `812e1762926ffbe24740f45094f6a94e70f447b68ccd68f34aa86dc3f2bf30e1`
+Input revision `21737a745f80c96bae5d4b262dd47c3ffbb78aad4abc3e266389674c6ef7bd38`
 
-- **Learning design** · [Plan](plan/PLAN-006/plan.toml)
+- **Learning design** · [Plan](plan/PLAN-006/plan.ncl)
   - outcomes
   - checks
-- **Activity design** · [Plan](plan/PLAN-006/plan.toml)
+- **Activity design** · [Plan](plan/PLAN-006/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
   - lecture mentioned_tools unknown
@@ -182,11 +182,11 @@ Input revision `812e1762926ffbe24740f45094f6a94e70f447b68ccd68f34aa86dc3f2bf30e1
 
 ## Week 7
 
-[Plan](plan/PLAN-007/plan.toml) · draft · [Brief](plan/PLAN-007/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-007/plan.ncl) · draft · [Brief](plan/PLAN-007/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `8a152ce9d2b3bd8058808189202566e9b78009d49548bc0df33a1df99d3398d4`
+Input revision `903ca1e5190de09f01a6e39a2a3f122f96eac1b6e92534a62917a7fb8044599b`
 
-- **Activity design** · [Plan](plan/PLAN-007/plan.toml)
+- **Activity design** · [Plan](plan/PLAN-007/plan.ncl)
   - staff_tools unknown
 - Lecture · Reviewed absence of mentioned_tools.
 - **Instructor review** · Unknown.
@@ -195,14 +195,14 @@ Input revision `8a152ce9d2b3bd8058808189202566e9b78009d49548bc0df33a1df99d3398d4
 
 ## Week 8
 
-[Plan](plan/PLAN-008/plan.toml) · draft · [Variant](../software-variants/sv/SV-008.md) · [Brief](../software-variants/briefs/SV-008.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-008/plan.ncl) · draft · [Variant](../software-variants/sv/SV-008.md) · [Brief](../software-variants/briefs/SV-008.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `9db2af02ff4ec45720e711ce79e2fad9f1fa2c70808b52db37fa827ff9a04d3a`
+Input revision `0c55ba5c50030f0111c6424d3f3f0dbc05052eb3af433662cb79d20a4298b8ff`
 
-- **Learning design** · [Plan](plan/PLAN-008/plan.toml)
+- **Learning design** · [Plan](plan/PLAN-008/plan.ncl)
   - outcomes
   - checks
-- **Activity design** · [Plan](plan/PLAN-008/plan.toml)
+- **Activity design** · [Plan](plan/PLAN-008/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
   - lecture mentioned_tools unknown
@@ -224,14 +224,14 @@ Input revision `9db2af02ff4ec45720e711ce79e2fad9f1fa2c70808b52db37fa827ff9a04d3a
 
 ## Week 9
 
-[Plan](plan/PLAN-009/plan.toml) · draft · [Variant](../software-variants/sv/SV-009.md) · [Brief](../software-variants/briefs/SV-009.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-009/plan.ncl) · draft · [Variant](../software-variants/sv/SV-009.md) · [Brief](../software-variants/briefs/SV-009.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `9fc0b2886e75d63baf5b8d4ffa67253e7480d400f8179d1a886d139dcd426ed2`
+Input revision `ec986a4ec606fc9c5119f83cc02c886e56b65c4825efcd87946858fa5fd75f1a`
 
-- **Learning design** · [Plan](plan/PLAN-009/plan.toml)
+- **Learning design** · [Plan](plan/PLAN-009/plan.ncl)
   - outcomes
   - checks
-- **Activity design** · [Plan](plan/PLAN-009/plan.toml)
+- **Activity design** · [Plan](plan/PLAN-009/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
   - lecture mentioned_tools unknown
@@ -253,14 +253,14 @@ Input revision `9fc0b2886e75d63baf5b8d4ffa67253e7480d400f8179d1a886d139dcd426ed2
 
 ## Week 10
 
-[Plan](plan/PLAN-010/plan.toml) · draft · [Variant](../software-variants/sv/SV-010.md) · [Brief](../software-variants/briefs/SV-010.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-010/plan.ncl) · draft · [Variant](../software-variants/sv/SV-010.md) · [Brief](../software-variants/briefs/SV-010.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `5c1a7423aa8bc6e7e929c87f61fce19ad011fd5f76daa0a47de90108f0503410`
+Input revision `dd287592a33abec1b7e113601e8a770fa0fc02c3ca425775957a7110aa9ea852`
 
-- **Learning design** · [Plan](plan/PLAN-010/plan.toml)
+- **Learning design** · [Plan](plan/PLAN-010/plan.ncl)
   - outcomes
   - checks
-- **Activity design** · [Plan](plan/PLAN-010/plan.toml)
+- **Activity design** · [Plan](plan/PLAN-010/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
   - lecture mentioned_tools unknown
@@ -282,14 +282,14 @@ Input revision `5c1a7423aa8bc6e7e929c87f61fce19ad011fd5f76daa0a47de90108f0503410
 
 ## Week 11
 
-[Plan](plan/PLAN-011/plan.toml) · draft · [Variant](../software-variants/sv/SV-011.md) · [Brief](../software-variants/briefs/SV-011.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
+[Plan](plan/PLAN-011/plan.ncl) · draft · [Variant](../software-variants/sv/SV-011.md) · [Brief](../software-variants/briefs/SV-011.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `76afc2afb359c7c54d948eb2ecf53923d7478132b4e5cc56b5660560eb92ee79`
+Input revision `b19fb8090ad935e80c7ef6f45f6bcebf5b000752f1ce6d591f35691cecc57a26`
 
-- **Learning design** · [Plan](plan/PLAN-011/plan.toml)
+- **Learning design** · [Plan](plan/PLAN-011/plan.ncl)
   - outcomes
   - checks
-- **Activity design** · [Plan](plan/PLAN-011/plan.toml)
+- **Activity design** · [Plan](plan/PLAN-011/plan.ncl)
   - staff_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Variant](../software-variants/sv/SV-011.md)

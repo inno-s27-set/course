@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-22T16:29:41Z'
-updated_date: '2026-12-22T16:32:02Z'
+updated_date: '2026-12-22T17:19:18Z'
 labels:
   - curriculum
 dependencies:
@@ -14,8 +14,8 @@ dependencies:
 references:
   - design/exercises/README.md
   - design/software-variants/README.md
-  - design/plans/plan/PLAN-003/plan.toml
-  - design/plans/plan/PLAN-004/plan.toml
+  - design/plans/plan/PLAN-003/plan.ncl
+  - design/plans/plan/PLAN-004/plan.ncl
 documentation:
   - doc-5
 ordinal: 95000

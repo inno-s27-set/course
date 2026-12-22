@@ -4,12 +4,13 @@ title: Detail Week 5 poll ownership and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:53Z'
+updated_date: '2026-12-22T17:19:14Z'
 labels:
   - curriculum
 dependencies:
   - TASK-115
 references:
-  - design/plans/plan/PLAN-005/plan.toml
+  - design/plans/plan/PLAN-005/plan.ncl
 documentation:
   - doc-3
 ordinal: 81000

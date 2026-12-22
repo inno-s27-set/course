@@ -14,7 +14,7 @@ LEVELS = ("Outline", "Learning design", "Activity design", "Implementation speci
 
 def input_revision(plan, variant, requirements, profiles, target, root=DESIGN):
     """Hash authored inputs only. Review records never include their own digest."""
-    paths = {f"plans/plan/{plan['id']}/plan.toml"}
+    paths = {f"plans/plan/{plan['id']}/plan.ncl"}
     if variant is not None:
         paths.add(f"software-variants/sv/SV-{plan['week']:03}.md")
         paths.update(f"constraints/con/{ref}.md" for ref in variant["constraints"])
@@ -203,7 +203,7 @@ def render(root=DESIGN):
             status = "pinned"
         lines.append(f"| [{week}](#week-{week}) | " + " | ".join(fields)
                      + f" | {review} | {rehearsal} | {status} |")
-        source = f"[Plan]({folder}/plan.toml)"
+        source = f"[Plan]({folder}/plan.ncl)"
         scope = f"[Variant](../software-variants/sv/{ref}.md)"
         brief = f"[Brief](../software-variants/briefs/{ref}.md)"
         if variant is None:

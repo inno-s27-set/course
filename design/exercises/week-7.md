@@ -40,7 +40,7 @@ Both give 1/1 in one poll, but adding the other poll’s A gives 2/1 versus 1/1.
 Verify both polls after a fresh switch and record reset time, log latency and deployment waits before scheduling this work.
 None of those deployment or debugger decisions earns practice coverage in this pilot.
 
-The [lecture](../plans/plan/PLAN-007/plan.toml) owns the separate projected database for polls 41 and 42.
+The [lecture](../plans/plan/PLAN-007/plan.ncl) owns the separate projected database for polls 41 and 42.
 The [assessment](../assessment/assessment.md#week-7-counting-checks) owns independent API resets, both switch directions, the combined case and report completeness.
 The working app and replays supply no faulty student submission, deployed checker or completed repair report.
 Reconcile those gaps before using the grading scheme.

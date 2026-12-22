@@ -4,7 +4,6 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-import tomllib
 
 import yaml
 
@@ -18,7 +17,7 @@ LEVELS = {"Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"}
 
 def load_plans(root=PLANS):
     folders = sorted(path for path in (root / "plan").iterdir() if path.is_dir()
-                     and (path.name.startswith("PLAN-") or (path / "plan.toml").is_file()))
+                     and (path.name.startswith("PLAN-") or (path / "plan.ncl").is_file()))
     if not folders:
         raise ValueError("Expected at least one weekly plan")
     for folder in folders:
@@ -30,10 +29,10 @@ def load_plans(root=PLANS):
         ident = folder.name
         if ident != f"PLAN-{week:03}":
             raise ValueError(f"Expected PLAN-{week:03} for week {week}, found {ident}")
-        path = folder / "plan.toml"
+        path = folder / "plan.ncl"
         if not path.is_file():
-            raise ValueError(f"Missing {ident}/plan.toml")
-        plan = tomllib.loads(path.read_text())
+            raise ValueError(f"Missing {ident}/plan.ncl")
+        plan = export_nickel(path, PLANS / "plan.ncl")
         key = plan.setdefault("key", ident)
         if key in plans:
             raise ValueError(f"Duplicate plan key {key}")
@@ -73,19 +72,22 @@ def check_directory(course, lab, pin, directory):
     return "verified"
 
 
-def exercise_source(ref, design):
-    path = design / f"exercises/ex/{ref}.ncl"
-    if not isinstance(ref, str) or not re.fullmatch(r"EX-[0-9]{3}", ref) or not path.is_file():
-        raise ValueError(f"Invalid EX reference: {ref}")
-    contract = HELPERS.parent / "exercises/exercise.ncl"
+def export_nickel(path, contract):
     try:
         result = subprocess.run(["nickel", "export", "--apply-contract", contract, path],
                                 capture_output=True, text=True)
     except FileNotFoundError as error:
-        raise ValueError("Install Nickel or enter nix develop to read exercises") from error
+        raise ValueError("Install Nickel or enter nix develop to read plans and exercises") from error
     if result.returncode:
         raise ValueError(f"{path}: {result.stderr.strip()}")
-    record = json.loads(result.stdout)
+    return json.loads(result.stdout)
+
+
+def exercise_source(ref, design):
+    path = design / f"exercises/ex/{ref}.ncl"
+    if not isinstance(ref, str) or not re.fullmatch(r"EX-[0-9]{3}", ref) or not path.is_file():
+        raise ValueError(f"Invalid EX reference: {ref}")
+    record = export_nickel(path, HELPERS.parent / "exercises/exercise.ncl")
     if "sections" in record:
         record["sections"] = {s["heading"]: s["text"] for s in record["sections"]}
     record["title"] = f"{ref} · {record['title']}"

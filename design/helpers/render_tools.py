@@ -104,11 +104,11 @@ def source_lines(path):
     """Locate the authored plan fields for GitHub line links."""
     lines = {}
     for number, line in enumerate(path.read_text().splitlines(), 1):
-        if re.match(r"^\[lecture\]", line):
+        if re.match(r"^\s*lecture\s*=", line):
             lines["lecture"] = number
-        elif re.match(r"^staff_tools\s*=", line):
+        elif re.match(r"^\s*staff_tools\s*=", line):
             lines["staff_tools"] = number
-        elif match := re.match(r"""^id\s*=\s*["']([^"']+)["']""", line):
+        elif match := re.match(r"""^\s*id\s*=\s*["']([^"']+)["']""", line):
             lines[match[1]] = number
     return lines
 
@@ -132,7 +132,7 @@ def render(plans, data, root=None):
         key, number = plan["key"], plan["week"]
         profiles = data["pilot"] if key == "count" else data.get("checks", {}).get(key, {})
         uses, unknown = coverage(plan, profiles, tools)
-        path = f"plan/{plan['id']}/plan.toml"
+        path = f"plan/{plan['id']}/plan.ncl"
         anchors = source_lines(root / path) if root else {}
         by_category = defaultdict(set)
         prior_gap = incomplete - {"Staff supply"}

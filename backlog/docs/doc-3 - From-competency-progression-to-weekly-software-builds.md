@@ -2,7 +2,7 @@
 id: doc-3
 title: From competency progression to weekly software builds
 created_date: '2026-12-21T15:35:19Z'
-updated_date: '2026-12-21T15:38:45Z'
+updated_date: '2026-12-22T17:19:06Z'
 labels:
   - curriculum
 ---
@@ -14,7 +14,7 @@ These are proposed implementation plans. Recheck the sources when starting each 
 
 ## Weekly procedure for TASK-117 through TASK-125
 
-1. Edit design/plans/plan/PLAN-NNN/plan.toml. Preserve the week and plan key. Review the problem, dependencies, competency targets and existing time budget.
+1. Edit design/plans/plan/PLAN-NNN/plan.ncl. Preserve the week and plan key. Review the problem, dependencies, competency targets and existing time budget.
 2. Write outcomes with action, criterion and limit. Select reusable exercises by goal and link them from scheduled lab activities. Account separately for demonstrations, standalone work, routine time and assessment.
 3. Record decisions, prompts, support, item roles, tool selections and evidence. Check what an observer can infer independently of automatic success. Keep assessment rules unchanged.
 4. Review the corresponding SV-NNN, its capabilities, constraints and assumptions. Specify only the states students or instructors need. Regenerate the brief and inspect every requirement against its source.
@@ -66,7 +66,7 @@ Start with `design/helpers/plans.py`.
 
 ## TASK-110 · Complete the Week 7 changed-vote teaching pilot
 
-Start with `design/plans/plan/PLAN-007/plan.toml`.
+Start with `design/plans/plan/PLAN-007/plan.ncl`.
 
 1. Review PROB-003 against the actual opening prompt. Match inspect and join to EX-006 where justified. Compare EX-007 with the actual page investigation. Write a separate exercise for uncovered repair work if needed.
 2. Map each W7 outcome to the decisions it leaves open and to a check with evidence and limits. Separate the unaided opening observation from subsequent guided work and record when help arrives.
@@ -102,7 +102,7 @@ Start with `design/software-variants/README.md`.
 
 ## TASK-114 · Test the planning workflow against Week 3 persistence
 
-Start with `design/plans/plan/PLAN-003/plan.toml`.
+Start with `design/plans/plan/PLAN-003/plan.ncl`.
 
 1. Review PLAN-003 recover, compare and repair against EX-001. Retain the 15, 35 and 50 minute allocations. Capture lecture predictions and the distinction between a supplied probe and an independent diagnosis.
 2. Specify service recovery, a write to /data with the volume at /backup, restart, replacement and a corrected mount. Include a new vote after repair and a different empty volume as the changed case.
@@ -129,7 +129,7 @@ Start with `design/delivery/lab-lifecycle.md`.
 
 ## TASK-117 · Detail Week 1 environment setup and Python tally and its software brief
 
-Start with `design/plans/plan/PLAN-001/plan.toml`.
+Start with `design/plans/plan/PLAN-001/plan.ncl`.
 
 1. Review PLAN-001 and SV-001 against the progression report. Start from a fresh checkout and identify the active shell, interpreter and tally command. Identify the decisions supplied and the ones students must make.
 2. Use the weekly procedure below. Compare a working tally with a changed vote and record what each student runs locally. Define the initial fixture, intervention, reset and observations needed to distinguish competing explanations.
@@ -138,7 +138,7 @@ Start with `design/plans/plan/PLAN-001/plan.toml`.
 
 ## TASK-118 · Detail Week 2 merge and staging verification and its software brief
 
-Start with `design/plans/plan/PLAN-002/plan.toml`.
+Start with `design/plans/plan/PLAN-002/plan.ncl`.
 
 1. Review PLAN-002 and SV-002 against the progression report. Trace two poll links through the merge, deployment and external response. Identify the decisions supplied and the ones students must make.
 2. Use the weekly procedure below. Contrast a stale deployment with the corrected revision using both links. Define the initial fixture, intervention, reset and observations needed to distinguish competing explanations.
@@ -147,7 +147,7 @@ Start with `design/plans/plan/PLAN-002/plan.toml`.
 
 ## TASK-119 · Detail Week 4 staging reachability and its software brief
 
-Start with `design/plans/plan/PLAN-004/plan.toml`.
+Start with `design/plans/plan/PLAN-004/plan.ncl`.
 
 1. Review PLAN-004 and SV-004 against the progression report. Preserve the on-VM success and laptop failure and isolate the failed hop. Identify the decisions supplied and the ones students must make.
 2. Use the weekly procedure below. Verify the declared route and a fresh external request with a matching event. Define the initial fixture, intervention, reset and observations needed to distinguish competing explanations.
@@ -156,7 +156,7 @@ Start with `design/plans/plan/PLAN-004/plan.toml`.
 
 ## TASK-120 · Detail Week 5 poll ownership and its software brief
 
-Start with `design/plans/plan/PLAN-005/plan.toml`.
+Start with `design/plans/plan/PLAN-005/plan.ncl`.
 
 1. Review PLAN-005 and SV-005 against the progression report. Prepare owner, non-owner and missing-session cases against the same poll. Identify the decisions supplied and the ones students must make.
 2. Use the weekly procedure below. Compare the contract, response and resulting poll state after each request. Define the initial fixture, intervention, reset and observations needed to distinguish competing explanations.
@@ -165,7 +165,7 @@ Start with `design/plans/plan/PLAN-005/plan.toml`.
 
 ## TASK-121 · Detail Week 6 handler debugging and its software brief
 
-Start with `design/plans/plan/PLAN-006/plan.toml`.
+Start with `design/plans/plan/PLAN-006/plan.ncl`.
 
 1. Review PLAN-006 and SV-006 against the progression report. Contrast two vote-change requests and identify the branch that selects the status. Identify the decisions supplied and the ones students must make.
 2. Use the weekly procedure below. Capture the paused input, caller and deciding value on the second request. Define the initial fixture, intervention, reset and observations needed to distinguish competing explanations.
@@ -174,7 +174,7 @@ Start with `design/plans/plan/PLAN-006/plan.toml`.
 
 ## TASK-122 · Detail Week 8 regression test adequacy and its software brief
 
-Start with `design/plans/plan/PLAN-008/plan.toml`.
+Start with `design/plans/plan/PLAN-008/plan.ncl`.
 
 1. Review PLAN-008 and SV-008 against the progression report. Pair a passing weak test with an input that exposes the untested behavior. Identify the decisions supplied and the ones students must make.
 2. Use the weekly procedure below. Record which checks ran and what evidence each layer contributes. Define the initial fixture, intervention, reset and observations needed to distinguish competing explanations.
@@ -183,7 +183,7 @@ Start with `design/plans/plan/PLAN-008/plan.toml`.
 
 ## TASK-123 · Detail Week 9 latency investigation and its software brief
 
-Start with `design/plans/plan/PLAN-009/plan.toml`.
+Start with `design/plans/plan/PLAN-009/plan.ncl`.
 
 1. Review PLAN-009 and SV-009 against the progression report. Define the workload, timing boundary and expected service behavior. Identify the decisions supplied and the ones students must make.
 2. Use the weekly procedure below. Correlate a fresh request and distinguish repeated events from distinct failed attempts. Define the initial fixture, intervention, reset and observations needed to distinguish competing explanations.
@@ -192,7 +192,7 @@ Start with `design/plans/plan/PLAN-009/plan.toml`.
 
 ## TASK-124 · Detail Week 10 supervised fault investigation and its software brief
 
-Start with `design/plans/plan/PLAN-010/plan.toml`.
+Start with `design/plans/plan/PLAN-010/plan.ncl`.
 
 1. Review PLAN-010 and SV-010 against the progression report. Keep fault details private and trace observations across a boundary. Identify the decisions supplied and the ones students must make.
 2. Use the weekly procedure below. Restore the same starting state for each candidate patch and test a distinguishing input. Define the initial fixture, intervention, reset and observations needed to distinguish competing explanations.
@@ -201,7 +201,7 @@ Start with `design/plans/plan/PLAN-010/plan.toml`.
 
 ## TASK-125 · Detail Week 11 frozen submission defense and its software brief
 
-Start with `design/plans/plan/PLAN-011/plan.toml`.
+Start with `design/plans/plan/PLAN-011/plan.ncl`.
 
 1. Review PLAN-011 and SV-011 against the progression report. Identify the frozen submission and verify a clean replay with a recovery path. Identify the decisions supplied and the ones students must make.
 2. Use the weekly procedure below. Elicit predictions about both repairs before laptop access and observe one check. Define the initial fixture, intervention, reset and observations needed to distinguish competing explanations.

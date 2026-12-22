@@ -2,7 +2,7 @@
 
 # Week 7 · Why does Ana’s vote still count for A after the total is fixed?
 
-Instructor implementation brief · [Plan](plan.toml) · [Instructor overview](README.md)
+Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)
 
 ## Scheduled lab exercises
 

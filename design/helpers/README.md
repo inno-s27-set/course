@@ -5,15 +5,20 @@
 See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.
 
 Open the [register](../plans/README.md) and follow the source link for a plan.
-To add a draft, create `design/plans/plan/PLAN-NNN/plan.toml` using the next three-digit week number, starting at `001` without gaps.
+To add a draft, create `design/plans/plan/PLAN-NNN/plan.ncl` using the next three-digit week number, starting at `001` without gaps.
 To change the teaching order, move content within or between weekly plans and review prerequisites and time budgets.
 Keep directory names, plan keys and evidence IDs stable.
 
-```toml
-title = "Count votes"
-problem_id = "PROB-003"
-problem = "What happens when a student changes their vote?"
+```nickel
+{
+  title = "Count votes",
+  problem_id = "PROB-003",
+  problem = "What happens when a student changes their vote?",
+}
 ```
+
+Each file evaluates to a record. The [plan contract](../plans/plan.ncl) checks its structure before Python resolves exercises and validates the schedule.
+To check one source, run `nickel export --apply-contract design/plans/plan.ncl design/plans/plan/PLAN-001/plan.ncl` from the repository root.
 
 Use [exercise links](#schedule-an-exercise) for lab exercises.
 Earlier plans still use [weekly variants](../software-variants/README.md) and inline activity definitions during migration.
@@ -25,20 +30,20 @@ The optional `problem` text is a prompt for this plan. Either field can appear o
 The default status is `draft`.
 The directory ID doubles as the plan key until you set `key` in the plan.
 List earlier plan keys in `requires`.
-Use [the setup plan](../plans/plan/PLAN-001/plan.toml) as a complete example.
-Both `[lecture]` and `[lab]` accept a `focus`, a budget in `minutes` and a `tasks` list of pairs such as `[[15, "Predict the result"], [75, "Compare implementations"]]`.
+Use [the setup plan](../plans/plan/PLAN-001/plan.ncl) as a complete example.
+Both `lecture` and `lab` accept a `focus`, a budget in `minutes` and a `tasks` list of pairs such as `[[15, "Predict the result"], [75, "Compare implementations"]]`.
 Timed tasks must fill the budget, including the shared 80 minutes for labs with `routine = true`.
 A draft without a summary `check` needs no competency target.
 The [earlier teaching notes](../curriculum/weeks.md) preserve the original examples and numbering.
 
-Run `python3 -B design/helpers/render_scope.py` from the repository root with Python 3.11 or later, PyYAML for software variant frontmatter and Nickel for exercises.
+Run `python3 -B design/helpers/render_scope.py` from the repository root with Python 3.11 or later, PyYAML for software variant frontmatter and Nickel for plans and exercises.
 The course development shell (`nix develop`) supplies all three.
 The scope renderer generates the register, each plan README and the [scope review](../curriculum/scope.md) using the [introduction template](../curriculum/scope-intro.template.md).
 Run `python3 -B design/helpers/test_plans.py` and the [full design checks](../AGENTS.md#validate-from-the-repository-root) after editing shared inputs.
 
 ### Detailed lab plans
 
-See the [counting plan](../plans/plan/PLAN-007/plan.toml) for the instructor guide and assessment coverage.
+See the [counting plan](../plans/plan/PLAN-007/plan.ncl) for the instructor guide and assessment coverage.
 Give each outcome, activity and check a unique ID.
 List prerequisite outcomes first and reference outcome IDs from the activities and checks.
 Enter minutes once per activity, even when several outcomes share it.
@@ -51,8 +56,8 @@ Use `python3 design/helpers/render_scope.py --check` to detect stale output.
 
 ### Scheduling activities
 
-Use `[[lecture.activities]]` for timed lecture work and keep `[[activities]]` for lab investigations.
-Omit the lecture list when the breakdown is unknown. Use `activities = []` under `[lecture]` for a reviewed lecture with no individually scheduled activities.
+List timed lecture work in `lecture.activities` and lab investigations in the top-level `activities` array.
+Omit the lecture list when the breakdown is unknown. Use `activities = []` under `lecture` for a reviewed lecture with no individually scheduled activities.
 A nonempty list must fill the lecture budget. Lab activities must fill each numbered `investigation` in order, excluding the shared routine.
 Only student lab activities can be practical checkpoints.
 
@@ -119,14 +124,15 @@ For a draft exercise, `EX-NNN.ncl` could include this activity for an existing o
 }
 ```
 
-In `plan.toml`, schedule the EX once at the right position among standalone activities.
+In `plan.ncl`, schedule the EX once at the right position among standalone activities.
 
-```toml
-[[activities]]
-exercise = "EX-NNN"
-investigation = 3
-minutes = 15
-requires = ["predict"]
+```nickel
+{
+  exercise = "EX-NNN",
+  investigation = 3,
+  minutes = 15,
+  requires = ["predict"],
+}
 ```
 
 Here `predict` is an earlier activity in the plan.
@@ -143,7 +149,7 @@ Use top-level `software_requirements` for a list of shared setup needs or remain
 During migration this field also selects the new format for weeks without scheduled exercises.
 
 Run the renderers below.
-The implementation brief for a migrated plan is `brief.md` beside `plan.toml`.
+The implementation brief for a migrated plan is `brief.md` beside `plan.ncl`.
 Remove the obsolete generated weekly brief when migrating.
 Check the terminal for directory results.
 The loader reads the gitlink from the course index and checks that commit’s tree when available in the private lab.
@@ -154,7 +160,7 @@ A verified directory establishes only that the path exists.
 
 ### Granular teaching links
 
-See the [persistence plan](../plans/plan/PLAN-003/plan.toml) and its [generated table](../plans/plan/PLAN-003/README.md#teaching-links).
+See the [persistence plan](../plans/plan/PLAN-003/plan.ncl) and its [generated table](../plans/plan/PLAN-003/README.md#teaching-links).
 Use CONCEPT, PRIN and OP IDs from the catalogues.
 Membership and reading links never supply teaching roles.
 
@@ -209,7 +215,7 @@ A changed input makes prior evidence stale. Repeat the affected review or walkth
 
 - In `[review]`, record `revision`, `reviewer`, the judgment of decision quality in `decisions`,
   and the judgment of evidence sufficiency in `evidence`. Use `verdict = "accepted"` or `"revise"`.
-- For an exercise schedule, use the lab commit pinned in the course and set `environment` under `[lab]` to the exact tested configuration.
+- For an exercise schedule, use the lab commit pinned in the course and set `environment` under `lab` to the exact tested configuration.
   Report each activity’s observed `result` in a table such as `[rehearsal.observations."EX-NNN/compare"]`.
   Include standalone lab activities by ID and qualify capability keys as `"EX-NNN/replay"`.
 - For an earlier weekly variant, pin `implementation.build` to the full 40- or 64-character lowercase commit ID and `implementation.environment` to the exact tested platform and configuration identifier in the variant.
@@ -231,7 +237,7 @@ Items with teaching links but no recorded membership appear separately.
 The time total counts each activity with explicit exposure or practice once, even when several items or outcomes share it.
 
 By default, missing roles are unknown.
-After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed_items = ["OP-015"]` before the first TOML table.
+After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed_items = ["OP-015"]` in the plan record.
 The review then marks missing exposure, practice or assessment as **Gap** for that item in that week.
 A dash means no outcome or prerequisite link was found in the reviewed plan.
 Revisit the list when editing the plan.
@@ -249,15 +255,15 @@ python3 -B design/helpers/test_workload.py
 
 ### Trace coverage across plans
 
-- In the [persistence plan](../plans/plan/PLAN-003/plan.toml), the instructor introduces the writable layer and named volume.
+- In the [persistence plan](../plans/plan/PLAN-003/plan.ncl), the instructor introduces the writable layer and named volume.
   Students practise [inspecting mounts](../operations/op/OP-015.md) and compare their prediction with what survives replacement.
   The summary check asks them to explain survival with a changed mount using [PRIN-002](../principles/prin/PRIN-002.md).
   The Containers reading gives no evidence of practice with build caching.
-- In the [staging plan](../plans/plan/PLAN-004/plan.toml), students investigate a service reachable only from the VM.
+- In the [staging plan](../plans/plan/PLAN-004/plan.ncl), students investigate a service reachable only from the VM.
   They inspect the [published port](../concepts/concept/CONCEPT-005.md), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
-- In the [vote count plan](../plans/plan/PLAN-007/plan.toml), EX-006/join draws on Database (OP-001), Observability (OP-004) and Backend (OP-007).
+- In the [vote count plan](../plans/plan/PLAN-007/plan.ncl), EX-006/join draws on Database (OP-001), Observability (OP-004) and Backend (OP-007).
   Students match a local event to a request and locate the write.
   All three operations count as guided practice, but the tracing activity contributes its minutes only once.
   A passing API check cannot establish that the student found the code independently.
@@ -265,13 +271,13 @@ python3 -B design/helpers/test_workload.py
 ## Review planned tool exposure
 
 The [matrix and weekly summary](../curriculum/tools.md) cover all plans in week order.
-Each evidence link points to the source line in the weekly plan.
+Keep `lecture`, `staff_tools` and each literal `id` assignment on separate lines so evidence links can point to the corresponding source lines.
 Keep tool IDs in the teaching records. Each category is independent.
 
 - Use the top-level `staff_tools` array for interfaces staff provision. Supply alone gives no student exposure or practice credit.
-- In `[lecture]`, use `mentioned_tools` and `demonstrated_tools` arrays of TOOL IDs.
+- In `lecture`, use `mentioned_tools` and `demonstrated_tools` arrays of TOOL IDs.
   An omitted array means unknown. An empty array means reviewed with no tools in that category.
-- Select a tool for each known operation in `[operation_tools]`, for example `OP-001 = "TOOL-005"`.
+- Select a tool for each known operation in `operation_tools`, for example `OP-001 = "TOOL-005"`.
   An activity's inline `operation_tools` overrides individual weekly choices for that activity only.
   The operation must list the selected tool. Staff demonstrations and assumed operations give no practice credit.
   An unmapped operation leaves the lab list incomplete. Other catalogue options receive no credit.
@@ -313,7 +319,7 @@ Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `W7-03` 
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 
-Run these commands from the repository root with Python 3.11 or later, PyYAML for software variant frontmatter and Nickel for exercises.
+Run these commands from the repository root with Python 3.11 or later, PyYAML for software variant frontmatter and Nickel for plans and exercises.
 The course development shell (`nix develop`) supplies all three.
 
 ```sh
@@ -335,7 +341,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
-- Edit local actions and prerequisites in the [exercises](../exercises/week-7.md), then edit checkpoints and evidence limits in [plan.toml](../plans/plan/PLAN-007/plan.toml).
+- Edit local actions and prerequisites in the [exercises](../exercises/week-7.md), then edit checkpoints and evidence limits in [plan.ncl](../plans/plan/PLAN-007/plan.ncl).
   Classify each check in the competency file by agreement and evidence type.
   The pilot inherits the counting plan’s prerequisites at entry.
   Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.

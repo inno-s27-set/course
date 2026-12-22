@@ -78,7 +78,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 - Edit [teaching plans](plans/README.md) for weekly records and [scope-intro.template.md](curriculum/scope-intro.template.md) for the review introduction.
   Update the relevant handwritten notes alongside them.
   Regenerate [scope.md](curriculum/scope.md) from the repository root with `python3 design/helpers/render_scope.py` using Python 3.11 or later.
-  The same command generates [counting guide](plans/plan/PLAN-007/README.md) from [plan.toml](plans/plan/PLAN-007/plan.toml) and the weekly schedule.
+  The same command generates [counting guide](plans/plan/PLAN-007/README.md) from [plan.ncl](plans/plan/PLAN-007/plan.ncl) and the weekly schedule.
   Keep both generated files with their inputs.
 - Run `python3 design/helpers/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
   Use `.vscode/eslint/node_modules/.bin/eslint` on changed Markdown files when available.

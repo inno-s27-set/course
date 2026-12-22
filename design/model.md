@@ -61,7 +61,7 @@ The plan specifies what a check samples.
 
 > **Example — Lecture Polls, week 7 pilot.**
 > Each voter contributes only their latest choice in a poll.
-> The [pilot’s `api-count` check](plans/plan/PLAN-007/plan.toml) samples the result associated with W7-03.
+> The [pilot’s `api-count` check](plans/plan/PLAN-007/plan.ncl) samples the result associated with W7-03.
 > Students explain the erroneous allocation in a local replay. The deployed API check is a separate grading requirement.
 > Running the check shows which counts the API actually returns.
 > The result leaves open whether the student used a debugger or inspected a stored choice.
@@ -202,7 +202,7 @@ Keep the directory IDs fixed.
 A summary plan can omit the lists of activities, outcomes and checks.
 
 > **Example — Lecture Polls.**
-> In the [week 7 plan](plans/plan/PLAN-007/plan.toml), every detailed outcome has at least one activity and one check.
+> In the [week 7 plan](plans/plan/PLAN-007/plan.ncl), every detailed outcome has at least one activity and one check.
 > Each activity and check names at least one outcome in that plan.
 
 ### Exercises and lab implementations

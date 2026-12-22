@@ -4,13 +4,13 @@ title: Detail Week 11 frozen submission defense and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:58Z'
-updated_date: '2026-12-22T15:10:18Z'
+updated_date: '2026-12-22T17:19:17Z'
 labels:
   - curriculum
 dependencies:
   - TASK-115
 references:
-  - design/plans/plan/PLAN-011/plan.toml
+  - design/plans/plan/PLAN-011/plan.ncl
 documentation:
   - doc-3
   - doc-4

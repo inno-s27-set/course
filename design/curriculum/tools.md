@@ -12,30 +12,30 @@ Individual practical checks sample students. They do not establish use by everyo
 
 | Week | New interfaces | First recorded | Reused | Staff supply | Mentioned | Demonstrated | Practised | Assumed | Quiz | Individual practical |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [1](../plans/plan/PLAN-001/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| [2](../plans/plan/PLAN-002/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| [3](../plans/plan/PLAN-003/plan.toml) | ? | Course script (./lab), Docker Compose, Git, curl | ? | Course script (./lab), Docker Compose, curl | — | — | Docker Compose, curl | Course script (./lab), Git | — | Docker Compose, curl |
-| [4](../plans/plan/PLAN-004/plan.toml) | ? | OpenObserve, SSH, ? | curl, ? | ? | ? | ? | OpenObserve, SSH, curl | SSH, ? | — | ? |
-| [5](../plans/plan/PLAN-005/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| [6](../plans/plan/PLAN-006/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| [7](../plans/plan/PLAN-007/plan.toml) | ? | Browser, Python interpreter, Terminal and shell, VS Code, pgAdmin, psql | ? | ? | — | pgAdmin | Browser, Python interpreter, Terminal and shell, VS Code, psql | Browser, VS Code | — | Python interpreter, psql |
-| [8](../plans/plan/PLAN-008/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| [9](../plans/plan/PLAN-009/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| [10](../plans/plan/PLAN-010/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| [11](../plans/plan/PLAN-011/plan.toml) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [1](../plans/plan/PLAN-001/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [2](../plans/plan/PLAN-002/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [3](../plans/plan/PLAN-003/plan.ncl) | ? | Course script (./lab), Docker Compose, Git, curl | ? | Course script (./lab), Docker Compose, curl | — | — | Docker Compose, curl | Course script (./lab), Git | — | Docker Compose, curl |
+| [4](../plans/plan/PLAN-004/plan.ncl) | ? | OpenObserve, SSH, ? | curl, ? | ? | ? | ? | OpenObserve, SSH, curl | SSH, ? | — | ? |
+| [5](../plans/plan/PLAN-005/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [6](../plans/plan/PLAN-006/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [7](../plans/plan/PLAN-007/plan.ncl) | ? | Browser, Python interpreter, Terminal and shell, VS Code, pgAdmin, psql | ? | ? | — | pgAdmin | Browser, Python interpreter, Terminal and shell, VS Code, psql | Browser, VS Code | — | Python interpreter, psql |
+| [8](../plans/plan/PLAN-008/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [9](../plans/plan/PLAN-009/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [10](../plans/plan/PLAN-010/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| [11](../plans/plan/PLAN-011/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 
 ## Selections and prerequisites
 
 Only earlier student practice supports an assumption or check.
 Checks follow their named activity. For checks without a checkpoint, only prior weeks count.
 
-- [W3 · repair](../plans/plan/PLAN-003/plan.toml#L150) — Git (Assumed). Prior practice unknown.
-- [W3 · repair](../plans/plan/PLAN-003/plan.toml#L150) — Course script (./lab) (Assumed). Prior practice unknown.
-- [W4 · build-demo](../plans/plan/PLAN-004/plan.toml#L90) — Tested tools unknown (Individual practical).
-- [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Missing tool selection for OP-010 (Assumed).
-- [W4 · route-demo](../plans/plan/PLAN-004/plan.toml#L100) — Tested tools unknown (Individual practical).
-- [W7 · replay-demo](../plans/plan/PLAN-007/plan.toml#L157) — psql (Individual practical). Prior practice unknown.
-- [W7 · replay-demo](../plans/plan/PLAN-007/plan.toml#L157) — Python interpreter (Individual practical). Prior practice unknown.
+- [W3 · repair](../plans/plan/PLAN-003/plan.ncl#L161) — Course script (./lab) (Assumed). Prior practice unknown.
+- [W3 · repair](../plans/plan/PLAN-003/plan.ncl#L161) — Git (Assumed). Prior practice unknown.
+- [W4 · build-demo](../plans/plan/PLAN-004/plan.ncl#L108) — Tested tools unknown (Individual practical).
+- [W4 · retest](../plans/plan/PLAN-004/plan.ncl#L90) — Missing tool selection for OP-010 (Assumed).
+- [W4 · route-demo](../plans/plan/PLAN-004/plan.ncl#L118) — Tested tools unknown (Individual practical).
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L174) — psql (Individual practical). Prior practice unknown.
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L174) — Python interpreter (Individual practical). Prior practice unknown.
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Browser (Assumed). Prior practice unknown.
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — VS Code (Assumed). Prior practice unknown.
 
@@ -83,27 +83,27 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **psql**
 
-- [W7 · replay-demo](../plans/plan/PLAN-007/plan.toml#L157) — Individual practical · Proposed, guided
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L174) — Individual practical · Proposed, guided
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Practised · OP-001 · independent
 - [W7 · EX-006/join](../exercises/ex/EX-006.md) — Practised · OP-001 · guided
-- [W7 · filter-demo](../plans/plan/PLAN-007/plan.toml#L145) — Individual practical · Agreed, guided
+- [W7 · filter-demo](../plans/plan/PLAN-007/plan.ncl#L162) — Individual practical · Agreed, guided
 - [W7 · EX-013/compare](../exercises/ex/EX-013.md) — Practised · OP-001 · guided
 
 ### TOOL-004
 
 **OpenObserve**
 
-- [W4 · probe](../plans/plan/PLAN-004/plan.toml#L70) — Practised · OP-004 · guided
-- [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Practised · OP-004 · guided
+- [W4 · probe](../plans/plan/PLAN-004/plan.ncl#L74) — Practised · OP-004 · guided
+- [W4 · retest](../plans/plan/PLAN-004/plan.ncl#L90) — Practised · OP-004 · guided
 
 ### TOOL-005
 
 **pgAdmin**
 
-- [W7 · lecture](../plans/plan/PLAN-007/plan.toml#L20) — Demonstrated
-- [W7 · keys](../plans/plan/PLAN-007/plan.toml#L27) — Demonstrated · OP-005
-- [W7 · lookup](../plans/plan/PLAN-007/plan.toml#L55) — Demonstrated · OP-001
-- [W7 · group](../plans/plan/PLAN-007/plan.toml#L84) — Demonstrated · OP-001
+- [W7 · lecture](../plans/plan/PLAN-007/plan.ncl#L20) — Demonstrated
+- [W7 · keys](../plans/plan/PLAN-007/plan.ncl#L27) — Demonstrated · OP-005
+- [W7 · lookup](../plans/plan/PLAN-007/plan.ncl#L59) — Demonstrated · OP-001
+- [W7 · group](../plans/plan/PLAN-007/plan.ncl#L92) — Demonstrated · OP-001
 
 ### TOOL-006
 
@@ -116,7 +116,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **Git**
 
-- [W3 · repair](../plans/plan/PLAN-003/plan.toml#L150) — Assumed · OP-010
+- [W3 · repair](../plans/plan/PLAN-003/plan.ncl#L161) — Assumed · OP-010
 
 ### TOOL-009
 
@@ -129,47 +129,47 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **Docker Compose**
 
-- [W3 · staff_tools](../plans/plan/PLAN-003/plan.toml#L20) — Staff supply
-- [W3 · recover](../plans/plan/PLAN-003/plan.toml#L121) — Practised · OP-015 · guided
-- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.toml#L165) — Individual practical · Proposed, guided
-- [W3 · compare](../plans/plan/PLAN-003/plan.toml#L135) — Practised · OP-015 · guided
-- [W3 · repair](../plans/plan/PLAN-003/plan.toml#L150) — Practised · OP-015 · guided
-- [W3 · mount-demo](../plans/plan/PLAN-003/plan.toml#L177) — Individual practical · Proposed, guided
+- [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L19) — Staff supply
+- [W3 · recover](../plans/plan/PLAN-003/plan.ncl#L124) — Practised · OP-015 · guided
+- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L184) — Individual practical · Proposed, guided
+- [W3 · compare](../plans/plan/PLAN-003/plan.ncl#L141) — Practised · OP-015 · guided
+- [W3 · repair](../plans/plan/PLAN-003/plan.ncl#L161) — Practised · OP-015 · guided
+- [W3 · mount-demo](../plans/plan/PLAN-003/plan.ncl#L196) — Individual practical · Proposed, guided
 
 ### TOOL-014
 
 **SSH**
 
-- [W4 · verify-build](../plans/plan/PLAN-004/plan.toml#L61) — Practised · OP-009 · guided
-- [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Assumed · OP-009
+- [W4 · verify-build](../plans/plan/PLAN-004/plan.ncl#L63) — Practised · OP-009 · guided
+- [W4 · retest](../plans/plan/PLAN-004/plan.ncl#L90) — Assumed · OP-009
 
 ### TOOL-016
 
 **curl**
 
-- [W3 · staff_tools](../plans/plan/PLAN-003/plan.toml#L20) — Staff supply
-- [W3 · recover](../plans/plan/PLAN-003/plan.toml#L121) — Practised · OP-012 · guided
-- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.toml#L165) — Individual practical · Proposed, guided
-- [W4 · probe](../plans/plan/PLAN-004/plan.toml#L70) — Practised · OP-012 · guided
-- [W4 · retest](../plans/plan/PLAN-004/plan.toml#L80) — Practised · OP-012 · guided
+- [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L19) — Staff supply
+- [W3 · recover](../plans/plan/PLAN-003/plan.ncl#L124) — Practised · OP-012 · guided
+- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L184) — Individual practical · Proposed, guided
+- [W4 · probe](../plans/plan/PLAN-004/plan.ncl#L74) — Practised · OP-012 · guided
+- [W4 · retest](../plans/plan/PLAN-004/plan.ncl#L90) — Practised · OP-012 · guided
 
 ### TOOL-024
 
 **Python interpreter**
 
-- [W7 · replay-demo](../plans/plan/PLAN-007/plan.toml#L157) — Individual practical · Proposed, guided
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L174) — Individual practical · Proposed, guided
 - [W7 · EX-013/compare](../exercises/ex/EX-013.md) — Practised · OP-002 · guided
 - [W7 · EX-013/explain](../exercises/ex/EX-013.md) — Practised · OP-002 · guided
 - [W7 · EX-014/judge](../exercises/ex/EX-014.md) — Practised · OP-002 · guided
-- [W7 · repeat-demo](../plans/plan/PLAN-007/plan.toml#L168) — Individual practical · Agreed, guided
+- [W7 · repeat-demo](../plans/plan/PLAN-007/plan.ncl#L185) — Individual practical · Agreed, guided
 - [W7 · EX-014/vary](../exercises/ex/EX-014.md) — Practised · OP-002 · guided
 
 ### TOOL-027
 
 **Course script (./lab)**
 
-- [W3 · staff_tools](../plans/plan/PLAN-003/plan.toml#L20) — Staff supply
-- [W3 · repair](../plans/plan/PLAN-003/plan.toml#L150) — Assumed · OP-009
+- [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L19) — Staff supply
+- [W3 · repair](../plans/plan/PLAN-003/plan.ncl#L161) — Assumed · OP-009
 
 ### TOOL-028
 

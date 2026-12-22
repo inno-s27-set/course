@@ -4,12 +4,13 @@ title: Detail Week 8 regression test adequacy and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:55Z'
+updated_date: '2026-12-22T17:19:15Z'
 labels:
   - curriculum
 dependencies:
   - TASK-115
 references:
-  - design/plans/plan/PLAN-008/plan.toml
+  - design/plans/plan/PLAN-008/plan.ncl
 documentation:
   - doc-3
 ordinal: 83000

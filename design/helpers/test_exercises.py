@@ -19,49 +19,57 @@ from render_tools import render as tool_review
 from simulate_workload import schedule
 
 
-PLAN = """
-title = "Pilot"
-problem = "Which input would distinguish the repairs?"
-candidates = ["EX-999"]
-
-[lab]
-routine = true
-minutes = 180
-tasks = [[20, "Prepare?"], [80, "Compare?"]]
-
-[[activities]]
-id = "prepare"
-investigation = 1
-minutes = 20
-outcomes = ["W1-01"]
-task = "Predict."
-support = "Give the rule."
-no_operation = "Paper prediction."
-no_software = "On paper."
-
-[[activities]]
-exercise = "EX-900"
-minutes = 80
-investigation = 2
-requires = ["prepare"]
-
-[[checks]]
-id = "prediction"
-checkpoint = "prepare"
-outcomes = ["W1-01"]
-kind = "Sample"
-evidence = "Prediction"
-limit = "On paper"
-no_software = "Read the prediction."
-
-[[checks]]
-id = "verdict"
-checkpoint = "EX-900/judge"
-outcomes = ["W1-01"]
-kind = "Sample"
-evidence = "Counts"
-limit = "One input"
-software_need = "Supply two independent replay inputs."
+PLAN = """{
+  title = "Pilot",
+  problem = "Which input would distinguish the repairs?",
+  candidates = ["EX-999"],
+  lab = {
+    routine = true,
+    minutes = 180,
+    tasks = [
+      [20, "Prepare?"],
+      [80, "Compare?"],
+    ],
+  },
+  activities = [
+    {
+      id = "prepare",
+      investigation = 1,
+      minutes = 20,
+      outcomes = ["W1-01"],
+      task = "Predict.",
+      support = "Give the rule.",
+      no_operation = "Paper prediction.",
+      no_software = "On paper.",
+    },
+    {
+      exercise = "EX-900",
+      minutes = 80,
+      investigation = 2,
+      requires = ["prepare"],
+    },
+  ],
+  checks = [
+    {
+      id = "prediction",
+      checkpoint = "prepare",
+      outcomes = ["W1-01"],
+      kind = "Sample",
+      evidence = "Prediction",
+      limit = "On paper",
+      no_software = "Read the prediction.",
+    },
+    {
+      id = "verdict",
+      checkpoint = "EX-900/judge",
+      outcomes = ["W1-01"],
+      kind = "Sample",
+      evidence = "Counts",
+      limit = "One input",
+      software_need = "Supply two independent replay inputs.",
+    },
+  ],
+}
 """
 
 EX = """{
@@ -118,7 +126,7 @@ class ExerciseTests(unittest.TestCase):
         self.course = Path(folder.name)
         self.design = self.course / "design"
         self.plans = self.design / "plans"
-        self.source = self.plans / "plan/PLAN-001/plan.toml"
+        self.source = self.plans / "plan/PLAN-001/plan.ncl"
         self.exercise = self.design / "exercises/ex/EX-900.ncl"
         for path, text in ((self.source, PLAN), (self.exercise, EX)):
             path.parent.mkdir(parents=True)
@@ -254,9 +262,9 @@ class ExerciseTests(unittest.TestCase):
             ('"EX-900/judge"', '"EX-900/missing"', "checkpoint"),
             ('["prepare"]', '["EX-900/judge"]', "earlier activities"),
             ("minutes = 80", "minutes = 81", "exercise budget"),
-            ("minutes = 80", 'minutes = 80\nid = "inline"', "Inline activity"),
-            ("[[checks]]\nid = \"prediction\"", '[[activities]]\nexercise = "EX-900"\nminutes = 80\n'
-             'investigation = 2\n[[checks]]\nid = "prediction"', "Repeated exercise"),
+            ("minutes = 80", 'minutes = 80, id = "inline"', "Inline activity"),
+            ('activities = [', 'activities = [{ exercise = "EX-900", minutes = 80, investigation = 2 },',
+             "Repeated exercise"),
         ):
             with self.subTest(new=new), self.assertRaisesRegex(ValueError, message):
                 self.source.write_text(PLAN.replace(old, new))
@@ -277,18 +285,18 @@ class ExerciseTests(unittest.TestCase):
 
     def test_authored_fields_cannot_fake_pins_or_local_activities(self):
         for field in ('lab_pin = "fake"', 'exercises = {}'):
-            self.source.write_text(field + "\n" + PLAN)
+            self.source.write_text(PLAN + "& { " + field + " }")
             with self.assertRaisesRegex(ValueError, "derived fields"):
                 self.plan()
         standalone = PLAN.replace('"prepare"', '"EX-999/fake"')
-        lecture = PLAN + '\n[[lecture.activities]]\nid = "EX-999/fake"\n'
+        lecture = PLAN + '& { lecture.activities = [{ id = "EX-999/fake" }] }'
         for source in (standalone, lecture):
             self.source.write_text(source)
             with self.assertRaisesRegex(ValueError, "reserved"):
                 self.plan()
 
     def test_standalone_outline_without_catalogues(self):
-        self.source.write_text('title = "Standalone"\nproblem = "What happened?"\n')
+        self.source.write_text('{ title = "Standalone", problem = "What happened?" }\n')
         self.assertIn("No exercises scheduled", render(self.plan()))
         self.assertNotIn("SV-", views(load_plans(self.plans), self.plans)[self.plans / "README.md"])
 

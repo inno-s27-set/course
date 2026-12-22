@@ -107,7 +107,7 @@ def views(plans, root=PLANS):
         lab = plan.get("lab", {}).get("minutes", "—")
         title = plan["title"].replace("|", r"\|")
         index.append(f"| {number} | [{ident}](plan/{ident}/README.md) | {title} | {plan['status']} "
-                     f"| {lecture} | {lab} | {implementation} | [Edit](plan/{ident}/plan.toml) |")
+                     f"| {lecture} | {lab} | {implementation} | [Edit](plan/{ident}/plan.ncl) |")
         requires = [plans[key]["id"] for key in plan["requires"]]
         metadata = {"week": number, "status": plan["status"], "requires": requires}
         if "exercises" in plan:
@@ -117,7 +117,7 @@ def views(plans, root=PLANS):
         prior = ", ".join(f"[{ref}](../{ref}/README.md)" for ref in requires) or "none"
         lines = ["---", yaml.safe_dump(metadata, sort_keys=False).rstrip(), "---", "",
                  f"# {ident} · {plan['title']}", "", HEADER, "",
-                 f"[Week {number}](../../README.md) · [Edit plan](plan.toml)", "",
+                 f"[Week {number}](../../README.md) · [Edit plan](plan.ncl)", "",
                  "## Overview", "", f"Prerequisites — {prior}", ""]
         if "outcomes" in plan:
             if plan.get("context"):
@@ -257,7 +257,7 @@ def topic_coverage(plans, members):
         path = f"../plans/plan/{plan['id']}/README.md"
         week = f"[Week {number}]({path})"
         for row in teaching_rows(plan):
-            destination = f"{path}#{row.anchor}" if "outcomes" in plan else f"../plans/plan/{plan['id']}/plan.toml"
+            destination = f"{path}#{row.anchor}" if "outcomes" in plan else f"../plans/plan/{plan['id']}/plan.ncl"
             link = f"[{row.source}]({destination})"
             if row.guidance:
                 link += f" ({row.guidance})"

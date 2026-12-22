@@ -31,11 +31,11 @@ Describe supplied choices in the activity’s task or support text.
 | Outcome requires concept, principle or operation | The performance depends on this item. | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only. | Outcomes depending on an item |
 | Outcome states criterion | The standard for this performance. | Existing `outcomes[].criterion` | Outcome owning the criterion |
 | Outcome targets competency | The performance contributes to a broader ability. | Existing `outcomes[].targets` and `rationale` | Outcomes targeting a CMP |
-| Plan contains activities, defines outcomes and specifies checks | A plan combines its own activities and outcomes with scheduled EX records. | Existing `plan.toml` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
+| Plan contains activities, defines outcomes and specifies checks | A plan combines its own activities and outcomes with scheduled EX records. | Existing `plan.ncl` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
 | Plan recommends reading | A page supplies background. | Existing `notes` path, required with a summary `check` | Plans pointing to a page |
 | Week identifies plan | Each teaching week has one plan. | `PLAN-NNN` uses the three-digit week number. | Weekly plan |
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
-| Problem anchors plan | A plan can select one central problem. Several plans can select the same problem. | Optional `problem_id` in `plan.toml` | Plans for a problem |
+| Problem anchors plan | A plan can select one central problem. Several plans can select the same problem. | Optional `problem_id` in `plan.ncl` | Plans for a problem |
 | Problem motivates exercise | A problem can motivate several exercises and an exercise can serve several problems. | **Exercises** links in the [problem record](../problems/README.md) | Problems an exercise helps investigate |
 | Plan owns variant | Earlier plans use one weekly variant until migration. | Matching `PLAN-NNN` and `SV-NNN` numbers | Weekly scope and scheduled lab exercises |
 | Variant assumes concept, principle or operation | Record only prior knowledge required by the implementation. | `assumes` in the variant record | Earlier teaching to review |
