@@ -142,6 +142,8 @@ def render(plans, data, root=None):
             exercise, _, _ = use.source.partition("/")
             if exercise in plan.get("exercises", {}):
                 link = f"[W{number} · {use.source}](../exercises/ex/{exercise}.md)"
+            elif root and not anchor and any(a["id"] == use.source for a in plan.get("activities", [])):
+                link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#instructor-guide)"
             ref = use.tool
             if ref is None:
                 issue = (f"Missing tool selection for {use.operation}" if use.operation

@@ -91,6 +91,8 @@ class ReadinessTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             root = Path(folder) / "design"
             paths = ["plans/plan/PLAN-003/plan.ncl", "exercises/ex/EX-001.ncl", "competencies/cmp/CMP-012.md"]
+            paths.extend(["../labs/lab-03/lab/plan.ncl", "../labs/lab-03/lab/investigation.ncl",
+                          "../labs/lab-03/lab/exercises/exercise-02/exercise.ncl"])
             for path in paths:
                 (root / path).parent.mkdir(parents=True, exist_ok=True)
                 (root / path).write_bytes((HELPERS.parent / path).read_bytes())

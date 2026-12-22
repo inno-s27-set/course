@@ -84,14 +84,14 @@ Keep steps together when they serve one decision under the same conditions.
 
 ## Scheduling and review
 
-In the [weekly plan](../plans/README.md), place the EX reference in order and budget the sum of its activity estimates.
+In the private lab’s `lab/plan.ncl`, place the EX reference in order and budget the sum of its activity estimates.
 Count each activity once even when it addresses several outcomes.
-Keep lecture and standalone work in the plan.
+Keep lecture work in the course plan and standalone lab work in the private lab plan.
 Use the exercise ID together with the local ID when referring to a step outside its EX. For a gap, follow the affected activities to their outcomes and checks.
 Unscheduled proposals add no coverage.
 
 Check each requirement against the pinned implementation and environment.
-If the private checkout is unavailable, report the directory as unchecked.
+Instructors need the [private checkouts](../../labs/README.md#instructor-checkout) to regenerate the catalog and weekly reviews.
 A directory alone proves no behavior.
 Record the revision, observations, timing and help during rehearsal.
 

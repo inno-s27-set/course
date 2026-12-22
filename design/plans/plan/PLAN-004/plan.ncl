@@ -21,59 +21,6 @@
     minutes = 90,
     focus = "Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Trace a laptop request through a published VM port to Caddy and the application. Predict which destinations a loopback-only mapping accepts. Introduce the exam format.",
   },
-  software_requirements = [
-    "Restore the original release and loopback-only publication with the same poll before each comparison. Save evidence and student edits first.",
-    "The pilot lacks a running API, application events and embedded build ID. Rehearse the stale build, bindings, direct requests and tunnel with a student account and laptop on the university network. VM smoke checks leave these controls unverified.",
-  ],
-  lab = {
-    minutes = 180,
-    routine = true,
-    tasks = [
-      [35, "Which revision is running on the VM? Connect over SSH, check the checkout, build and verify the running revision"],
-      [65, "Why can only the VM reach the service? Compare requests with OpenObserve events through an SSH tunnel and inspect the binding and Caddy route (35 min). Patch, redeploy and repeat both hosts’ checks (30 min)"],
-    ],
-  },
-  operation_tools = {
-    OP-009 = "TOOL-014",
-    OP-012 = "TOOL-016",
-    OP-004 = "TOOL-004",
-  },
-  outcomes = [
-    {
-      id = "W4-01",
-      targets = ["CMP-009"],
-      rationale = "Comparing checkout and running build detects a stale deployment. The revision is supplied.",
-      level = "Apply",
-      requires = [],
-      items = ["OP-009"],
-      action = "Deploy the requested revision over SSH and identify the running build.",
-      criterion = "Match the requested revision to the checkout and running build, reporting each identifier separately.",
-      limit = "Use the supplied build and identity checks.",
-    },
-  ],
-  activities = [
-    {
-      id = "verify-build",
-      software_need = "Use SSH to inspect the assigned VM, requested commit and checkout. Build and deploy there. Probe the embedded running revision over VM loopback before any binding repair.",
-      supplied = ["Host, requested commit, SSH, build and identity commands"],
-      decisions = ["Which observation identifies the serving build?"],
-      results = ["Compare requested, checked-out and running IDs separately. Missing runtime metadata leaves identity unknown."],
-      investigation = 1,
-      minutes = 35,
-      outcomes = ["W4-01"],
-      teaching = {
-        OP-009 = "guided",
-      },
-      task = "Connect to the assigned VM over SSH. Check the host and checkout, build and deploy, then compare the running revision with the requested one.",
-      support = "Run the identity probe on the VM so it works before the repair. Missing build metadata blocks verification. A checkout alone cannot identify the running build.",
-    },
-    {
-      exercise = "EX-002",
-      investigation = 2,
-      minutes = 65,
-      requires = ["verify-build"],
-    },
-  ],
   checks = [
     {
       id = "build-demo",
@@ -98,4 +45,4 @@
       limit = "Provide the host diagram and prepared view. A working tunnel cannot establish direct access.",
     },
   ],
-}
+} & (import "../../../../labs/lab-04/lab/plan.ncl")

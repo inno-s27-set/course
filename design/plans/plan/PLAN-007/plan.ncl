@@ -72,40 +72,6 @@ let material = import "../../../../lectures/lecture-07/lecture.ncl" in
       },
     ],
   },
-  lab = {
-    minutes = 180,
-    routine = true,
-    environment = "Local Lecture Polls, PostgreSQL, browser, psql and locked Python environment",
-    tasks = [
-      [45, "Which choices count? Match Ana’s vote to the stored change and refreshed result"],
-      [55, "Why can a correct total hide an error? Explain two wrong results and compare candidate repairs"],
-    ],
-  },
-  operation_tools = {
-    OP-001 = "TOOL-001",
-    OP-002 = "TOOL-024",
-    OP-004 = "TOOL-028",
-    OP-006 = "TOOL-006",
-    OP-007 = "TOOL-009",
-  },
-  activities = [
-    {
-      exercise = "EX-006",
-      investigation = 1,
-      minutes = 45,
-    },
-    {
-      exercise = "EX-013",
-      investigation = 2,
-      minutes = 30,
-      requires = ["EX-006/page"],
-    },
-    {
-      exercise = "EX-014",
-      investigation = 2,
-      minutes = 25,
-    },
-  ],
   checks = [
     {
       id = "filter-demo",
@@ -184,4 +150,4 @@ let material = import "../../../../lectures/lecture-07/lecture.ncl" in
       limit = "This probes individual reasoning but cannot demonstrate that the student ran the tests.",
     },
   ],
-}
+} & (import "../../../../labs/lab-07/lab/plan.ncl")

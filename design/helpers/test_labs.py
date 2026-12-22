@@ -70,6 +70,27 @@ class LabTests(unittest.TestCase):
         self.assertEqual(set(exercise["student"]), {"title", "sections"})
         self.assertTrue(exercise["instructor"]["evidence"])
 
+    def test_draft_group_shares_budget_and_cannot_be_released(self):
+        self.replace(self.schedule, '{ exercise = "EX-03", minutes = 55 }',
+                     '{ drafts = ["EX-02", "EX-03"], minutes = 55 }')
+        for number in ("02", "03"):
+            spec = self.exercise.parent.parent / f"exercise-{number}/exercise.ncl"
+            spec.parent.mkdir(exist_ok=True)
+            spec.write_text(f'''{{ id = "EX-{number}", student = {{
+              title = "Draft {number}", sections = [{{heading = "Try", text = "Predict."}}],
+            }} }}''')
+        generate(self.lab)
+        generate(self.lab, check=True)
+        self.assertEqual(self.exercise.with_name("README.md").read_text(),
+                         "# Draft 03\n\n## Try\n\nPredict.\n")
+        release = self.course / "release"
+        with self.assertRaisesRegex(ValueError, "Cannot release draft"):
+            generate(self.lab, release=release)
+        self.assertFalse(release.exists())
+        self.replace(self.schedule, 'drafts = ["EX-02", "EX-03"]', 'drafts = ["EX-03"]')
+        with self.assertRaisesRegex(ValueError, "Unscheduled exercise"):
+            generate(self.lab)
+
     def test_readme_drift(self):
         generate(self.lab, check=True)
         page = self.exercise.with_name("README.md")

@@ -41,6 +41,21 @@ def index_scope(scope, outcomes, activities, registry, index):
         earlier.add(step["id"])
 
 
+def read_exercise(root, ident, key, index, draft=False):
+    ref = f"{ident}/{key}"
+    path = root / "exercises" / f"exercise-{key[3:]}" / "exercise.ncl"
+    if not path.is_file():
+        raise ValueError(f"Missing {ref} at {path}")
+    contract = "draft.ncl" if draft else "exercise.ncl"
+    exercise = export_nickel(path, HELPERS.parent / "labs" / contract)
+    if exercise["id"] != key:
+        raise ValueError(f"{path}: expected {key}, found {exercise['id']}")
+    if draft:
+        exercise["draft"] = True
+    add(index, ref, exercise)
+    return exercise
+
+
 def load_lab(checkout):
     root = checkout / "lab"
     design = HELPERS.parent
@@ -61,20 +76,17 @@ def load_lab(checkout):
         if sum(entry["minutes"] for entry in part["schedule"]) != part["minutes"]:
             raise ValueError(f"{ident}/{part['id']}: allocation disagrees with investigation budget")
         for entry in part["schedule"]:
-            if "exercise" not in entry:
+            if "drafts" in entry:
+                for key in entry["drafts"]:
+                    read_exercise(root, ident, key, index, draft=True)
+            elif "exercise" in entry:
+                key = entry["exercise"]
+                exercise = read_exercise(root, ident, key, index)
+                ref = f"{ident}/{key}"
+                check_refs(ref, exercise["requires"], registry["items"])
+                index_scope(ref, exercise["outcomes"], exercise["activities"], registry, index)
+            else:
                 standalone.append(entry)
-                continue
-            key = entry["exercise"]
-            ref = f"{ident}/{key}"
-            path = root / "exercises" / f"exercise-{key[3:]}" / "exercise.ncl"
-            if not path.is_file():
-                raise ValueError(f"Missing {ref} at {path}")
-            exercise = export_nickel(path, design / "labs/exercise.ncl")
-            if exercise["id"] != key:
-                raise ValueError(f"{path}: expected {key}, found {exercise['id']}")
-            add(index, ref, exercise)
-            check_refs(ref, exercise["requires"], registry["items"])
-            index_scope(ref, exercise["outcomes"], exercise["activities"], registry, index)
 
     total = lab["routine_minutes"] + sum(part["minutes"] for part in investigations.values())
     if total != lab["minutes"]:

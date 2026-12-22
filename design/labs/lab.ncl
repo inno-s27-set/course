@@ -3,8 +3,16 @@ let Allocation = {
   exercise | contracts.lab_exercise_id,
   minutes | std.number.PosNat,
 } in
+let DraftGroup = {
+  drafts | Array contracts.lab_exercise_id | std.array.NonEmpty | contracts.unique,
+  minutes | std.number.PosNat,
+} in
 let Entry = std.contract.custom (fun label value =>
-  std.contract.check (if std.record.has_field "exercise" value then Allocation else contracts.activity) label value) in
+  let contract =
+    if std.record.has_field "drafts" value then DraftGroup
+    else if std.record.has_field "exercise" value then Allocation
+    else contracts.activity in
+  std.contract.check contract label value) in
 {
   id | contracts.lab_id,
   environment | contracts.text,

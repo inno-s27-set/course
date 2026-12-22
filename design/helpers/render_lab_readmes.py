@@ -19,6 +19,8 @@ def generate(checkout, check=False, release=None, include=()):
     pages = {}
     for record in load_lab(checkout).values():
         if "student" in record:
+            if release is not None and record.get("draft"):
+                raise ValueError(f"Cannot release draft exercise {record['id']}")
             path = exercises / f"exercise-{record['id'][3:]}" / "README.md"
             pages[path] = render(record["student"])
 

@@ -40,7 +40,8 @@ Weekly mappings and evidence gaps remain in [competencies.toml](../curriculum/co
 ## Shared Nickel registry
 
 Instructors need the course checkout and the relevant private lab checked out at its pinned path under `labs/`.
-From the course root, run `git submodule update --init -- labs/lab-07` for Week 7.
+For a fresh instructor checkout, run `git submodule update --init --checkout -- labs/` from the course root before generating weekly reports.
+For a single lab’s [student instructions](../../labs/README.md#generate-and-stage-student-instructions), only that checkout is needed.
 Use the course revision and its lab pin together to reproduce a build.
 Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
@@ -75,6 +76,9 @@ python3 -B design/helpers/test_registry.py
 See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.
 
 Open the [register](../plans/README.md) and follow the source link for a plan.
+Weeks 1–10 import the lab portion from `labs/lab-NN/lab/plan.ncl`.
+Edit lab tasks, allocations and software requirements there.
+Keep lectures, assessment checks and the Week 11 defense in the course plans.
 To add a draft, create `design/plans/plan/PLAN-NNN/plan.ncl` using the next three-digit week number, starting at `001` without gaps.
 To change the teaching order, move content within or between weekly plans and review prerequisites and time budgets.
 Keep directory names, plan keys and evidence IDs stable.
@@ -148,7 +152,9 @@ For reasoning from existing evidence, explain why no operation is needed in `no_
 
 ### Schedule an exercise
 
-Edit [the EX source](../exercises/README.md#adding-records) in `exercises/ex/EX-NNN.ncl`.
+Edit [student instructions](../../labs/README.md#lab-owned-nickel-specifications) in the private lab.
+The [course catalog](../exercises/README.md#adding-records) retains proposal text and the IDs used by weekly reviews.
+Follow the imports in scheduled records to edit their capabilities, activities and outcomes.
 Run `python3 -B design/helpers/render_exercises.py` to refresh the catalogue and exercise pages.
 Use `lab = "lab-NN"` matching the plan’s week, with `implementation = "draft"` until a directory exists.
 Then set `implementation = "implemented"` and give `directory` relative to the lab root.
@@ -193,7 +199,7 @@ For a draft exercise, `EX-NNN.ncl` could include this activity for an existing o
 }
 ```
 
-In `plan.ncl`, schedule the EX once at the right position among standalone activities.
+In the private `lab/plan.ncl`, schedule the EX once at the right position among standalone activities.
 
 ```nickel
 {
@@ -222,8 +228,9 @@ The implementation brief is `brief.md` beside `plan.ncl`.
 Check the terminal for directory results.
 The loader reads the gitlink from the course index and checks that commit’s tree when available in the private lab.
 Stage a changed pin before checking it.
-An absent checkout or unavailable revision leaves the directory unchecked.
-Generated pages stay identical with and without the private checkout.
+An unavailable pinned revision leaves the directory unchecked.
+Missing imported lab sources prevent regeneration.
+Students can read the generated pages without those sources.
 A verified directory establishes only that the path exists.
 
 ### Granular teaching links
@@ -278,7 +285,8 @@ Keep the two pilots' interface choices local to them.
 
 Store optional evidence in `plans/plan/PLAN-NNN/review.toml` beside the plan.
 Copy the current input revision printed in the generated weekly review only after inspecting those inputs.
-It covers the plan, outcome competencies, weekly target and check classifications, and scheduled lab exercises with their local requirements.
+It covers the plan, lecture source, outcome competencies, weekly target, check classifications and scheduled catalog records.
+It also includes the private lab’s top-level Nickel files and exercise specs, including draft prompts.
 A changed input makes prior evidence stale. Repeat the affected review or walkthrough before updating the revision.
 
 - In `[review]`, record `revision`, `reviewer`, the judgment of decision quality in `decisions`,

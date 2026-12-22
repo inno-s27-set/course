@@ -22,6 +22,7 @@ class PlanTests(unittest.TestCase):
         copytree(PLANS, self.root)
         (self.root.parent / "registry.ncl").symlink_to(PLANS.parent / "registry.ncl")
         (self.root.parents[1] / "lectures").symlink_to(PLANS.parents[1] / "lectures")
+        (self.root.parents[1] / "labs").symlink_to(PLANS.parents[1] / "labs")
         self.records = self.root / "plan"
         self.next_week = len(load_plans(self.root)) + 1
         self.draft_id = f"PLAN-{self.next_week:03}"

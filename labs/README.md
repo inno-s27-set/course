@@ -5,9 +5,10 @@ A regular course clone needs no instructor credentials.
 The course pins private instructor repositories for Labs 01–10 under `labs/lab-NN/`.
 Git skips these repositories during a recursive clone or a default submodule update.
 
-Lab 07 contains the pilot exercises.
-Labs 01–06 and 08–10 each have three placeholder exercise directories.
-These placeholders reserve paths while the exercises and software are in development.
+Each private lab has three exercise READMEs generated from Nickel.
+Lab 07 contains the runnable pilot.
+Labs 01–06 and 08–10 contain draft prompts based on the weekly tasks.
+Their software and fixtures are still in development.
 
 ## Repository names
 
@@ -23,7 +24,7 @@ Use the two-digit week number in each [repository name](../design/delivery/lab-l
 
 An exercise is a unit of practice. A task is an action within it.
 Give every exercise a directory named `lab/exercises/exercise-NN/`, where `NN` is its two-digit number within the lab.
-Put the title and instructions in `README.md` so a title change leaves links intact.
+Edit the title and instructions in `exercise.ncl` and [generate the adjacent README](#generate-and-stage-student-instructions).
 Link to each exercise README from the lab's root README.
 Keep exercise-specific patches, fixtures and scripts beside the instructions.
 
@@ -61,7 +62,16 @@ When an exercise uses patches, link to them and explain how to apply, verify and
 ## Lab-owned Nickel specifications
 
 The [public fixture](../design/helpers/fixtures/lab-07/lab/lab.ncl) shows how to author a lab in the course checkout.
-Existing labs still use the course exercise catalog during migration.
+For Labs 01–10, edit the weekly lab tasks, time budgets and software requirements in the private repository’s `lab/plan.ncl`.
+The corresponding course plan imports that record for instructor reports.
+The private `lab/lab.ncl` connects those budgets to local exercise IDs.
+Labs 03 and 04 keep detailed requirements for the second investigation in `lab/investigation.ncl`.
+The course catalog imports these records and the three Lab 07 exercise specs to preserve existing report IDs.
+
+For a draft, use the [draft contract](../design/labs/draft.ncl) and list its ID in a schedule entry such as `{ drafts = ["EX-01", "EX-02"], minutes = 70 }`.
+The [group helper](../design/labs/draft_group.ncl) adds the selected task budgets once.
+Drafts generate preview pages and cannot be staged for release.
+When the exercise is ready, replace its draft allocation with an individual allocation and complete the full contract below.
 
 1. Import the [lab contract](../design/labs/lab.ncl) and [registry](../design/registry.ncl) in `lab/lab.ncl`.
    In a pinned checkout, use `../../../design/labs/lab.ncl` and `../../../design/registry.ncl` from `lab/lab.ncl`.
@@ -100,7 +110,16 @@ Resolve links from the exercise directory.
 Keep answers, grading criteria and teaching notes outside `student`.
 Review the rendered text for accidental disclosures before publishing.
 
-From the course root with Nickel available, set `lab` to the fixture or a migrated private checkout.
+For all ten [instructor checkouts](#instructor-checkout), run these commands from the course root with Nickel available.
+
+```sh
+for lab in labs/lab-??; do
+  python3 -B design/helpers/render_lab_readmes.py "$lab" || break
+  python3 -B design/helpers/render_lab_readmes.py "$lab" --check || break
+done
+```
+
+For one lab, set `lab` to its checkout or the public fixture.
 Generate and commit the READMEs alongside the specs in that repository.
 Run the second command before publication to detect missing or changed output without rewriting it.
 

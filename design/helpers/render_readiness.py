@@ -18,6 +18,10 @@ def input_revision(plan, profiles, target, root=DESIGN):
     lecture = f"../lectures/lecture-{plan['week']:02}/lecture.ncl"
     if (root / lecture).is_file():
         paths.add(lecture)
+    lab = f"../labs/lab-{plan['week']:02}/lab"
+    for pattern in ("*.ncl", "exercises/exercise-*/exercise.ncl"):
+        for source in (root / lab).glob(pattern):
+            paths.add(str(source.relative_to(root)))
     for exercise in plan["exercises"]:
         paths.add(f"exercises/ex/{exercise}.ncl")
     for outcome in plan.get("outcomes", []):

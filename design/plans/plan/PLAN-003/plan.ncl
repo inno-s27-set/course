@@ -81,62 +81,6 @@
       },
     ],
   },
-  software_requirements = [
-    "Save evidence and edits before resetting. Restore the local recovery fixture. Start staging separately with the patched revision, healthy application and empty project-local records at /data. Verify serving revisions and preserve both volumes during comparisons.",
-    "The pilot lacks an executable keyed lookup. Choose exit codes, the failure control and the replacement command. Rehearse all container and mount checks as a student. Record platform, revision, observations and time separately for laptop and staging.",
-  ],
-  lab = {
-    minutes = 180,
-    routine = true,
-    tasks = [
-      [15, "Why did saving time out? Inspect Compose logs, recover only the application service and verify a successful save"],
-      [85, "Why does a record survive restart but disappear after replacement? Compare both operations, trace the data directory to its mount, patch it and test persistence locally and on staging with a fresh vote"],
-    ],
-  },
-  operation_tools = {
-    OP-009 = "TOOL-027",
-    OP-010 = "TOOL-007",
-    OP-012 = "TOOL-016",
-    OP-015 = "TOOL-012",
-  },
-  outcomes = [
-    {
-      id = "W3-01",
-      targets = ["CMP-017"],
-      rationale = "Uptime and the original record distinguish recovery from a reset. The supplied fault leaves service selection in a different failure untested.",
-      level = "Apply",
-      requires = [],
-      items = ["OP-015", "OP-012"],
-      action = "Identify and restart only the hung service, then retry the save.",
-      criterion = "Show a successful request, uninterrupted database uptime and the original vote.",
-      limit = "Use the prepared fault and probes.",
-    },
-  ],
-  activities = [
-    {
-      id = "recover",
-      requires = ["predict-source"],
-      software_need = "In a disposable local Compose project start with empty records at /backup and no mount covering /data. Seed poll 31 with Ada’s A. Capture IDs, uptimes and a successful lookup. Inject a one-shot application hang on Bo’s B save. Log the timeout. Normal application stop and start resets its uptime. Retry must save B while PostgreSQL keeps its ID, uninterrupted uptime and Ada’s A.",
-      supplied = ["Compose project and logs, timed curl save, keyed lookup and database uptime probe"],
-      decisions = ["Which service needs restarting?", "What would rule out a database reset?"],
-      results = ["The retry saves a second vote. The original vote, database ID and uninterrupted database uptime establish continuity."],
-      investigation = 1,
-      minutes = 15,
-      outcomes = ["W3-01"],
-      teaching = {
-        OP-015 = "guided",
-        OP-012 = "guided",
-      },
-      task = "Reproduce the timeout. Identify the project and service with `docker compose ps` and inspect recent service logs. Stop and start only the application normally. Retry the supplied curl save and verify the original record and database uptime.",
-      support = "If the hang recurs after every restart, ask when to redeploy a corrected revision. A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place. Deleting volumes destroys evidence.",
-    },
-    {
-      exercise = "EX-001",
-      investigation = 2,
-      minutes = 85,
-      requires = ["recover"],
-    },
-  ],
   checks = [
     {
       id = "recovery-demo",
@@ -163,4 +107,4 @@
       limit = "Supply the inspection command. Record predictions before hints. A supplied inspection command cannot establish independent probe selection. An absent vote cannot establish deletion of the original volume.",
     },
   ],
-}
+} & (import "../../../../labs/lab-03/lab/plan.ncl")
