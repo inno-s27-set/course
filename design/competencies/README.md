@@ -3,6 +3,11 @@
 Students should be able to take a familiar application from a known revision to a justified decision about a change.
 That includes reading the code, investigating failures, checking requirements, preparing a focused change and explaining what the evidence supports.
 
+In Software Project (SWP), students may use an AI agent to generate a change.
+They remain responsible for checking its quality and explaining why they would accept or reject it.
+SET gives students hands-on practice with those decisions [without AI assistance](../delivery/independent-work.md).
+They can learn agent workflows in SWP.
+
 ## Conditions for independent work
 
 Students know the application and its ordinary behavior from practice.

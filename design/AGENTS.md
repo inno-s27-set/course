@@ -1,7 +1,7 @@
 # Editing course design
 
 Use the [design index](README.md) to find existing material. Keep the index current when adding or moving guides.
-Use the [competency handoff](design-handoff.md) for curriculum priorities and the [earlier handoff](handoff.md) for open assessment questions.
+Use the [target competencies](competencies/README.md) and [decision on diagnosis and repair evaluation](course-decisions/cdr/CDR-003.md) for curriculum priorities and the [earlier handoff](handoff.md) for open assessment questions.
 
 ## Where to add material
 
