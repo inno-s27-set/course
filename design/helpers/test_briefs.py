@@ -19,10 +19,15 @@ class BriefTests(unittest.TestCase):
         plan = self.plans["persistence"]
         self.assertEqual([(step["id"], step["minutes"], step.get("exercise"))
                           for step in plan["activities"]], [
-            ("recover", 15, None), ("LAB-03/investigation-2/compare", 35, "LAB-03/investigation-2"), ("LAB-03/investigation-2/repair", 50, "LAB-03/investigation-2")])
-        steps, caps = exercise_requirements(plan)["LAB-03/investigation-2"]
-        self.assertEqual(steps, ["LAB-03/investigation-2/compare", "LAB-03/investigation-2/repair"])
-        self.assertEqual(set(caps), {f"LAB-03/investigation-2/{key}" for key in ("lookup", "path", "restart", "replace", "retain")})
+            ("LAB-03/EX-01/baseline", 5, "LAB-03/EX-01"),
+            ("LAB-03/EX-02/recover", 10, "LAB-03/EX-02"),
+            ("LAB-03/EX-03/compare", 35, "LAB-03/EX-03"),
+            ("LAB-03/EX-04/repair", 50, "LAB-03/EX-04")])
+        requirements = exercise_requirements(plan)
+        steps, caps = requirements["LAB-03/EX-03"]
+        self.assertEqual(steps, ["LAB-03/EX-03/compare"])
+        self.assertEqual(set(caps), {f"LAB-03/EX-03/{key}" for key in ("lookup", "restart", "replace")})
+        self.assertIn("LAB-03/EX-04/retain", requirements["LAB-03/EX-04"][1])
         page = render(plan)
         for cap in caps:
             self.assertEqual(page.count(cap), 1)
@@ -39,14 +44,14 @@ class BriefTests(unittest.TestCase):
         self.assertTrue(any(u.tool == "TOOL-001" and u.category == "Practised" for u in counts))
 
     def test_scheduled_lab_only(self):
-        self.plan["lecture"]["activities"][0]["exercise"] = "LAB-04/investigation-2"
+        self.plan["lecture"]["activities"][0]["exercise"] = "LAB-04/EX-02"
         self.plan["checks"][0]["exercise"] = "LAB-07/EX-96"
-        self.plan["candidates"] = ["LAB-03/investigation-2"]
+        self.plan["candidates"] = ["LAB-03/EX-03"]
         requirements = exercise_requirements(self.plan)
         self.assertEqual(set(requirements), {"LAB-07/EX-01", "LAB-07/EX-02", "LAB-07/EX-03", "LAB-07/EX-04"})
         self.assertEqual(requirements["LAB-07/EX-02"][0], ["LAB-07/EX-02/inspect", "LAB-07/EX-02/join", "LAB-07/EX-02/page"])
         page = render(self.plan)
-        for excluded in ("CAP-", "SV-", "LAB-07/EX-97", "LAB-07/EX-98", "LAB-07/EX-96", "LAB-03/investigation-2"):
+        for excluded in ("CAP-", "SV-", "LAB-07/EX-97", "LAB-07/EX-98", "LAB-07/EX-96", "LAB-03/EX-03"):
             self.assertNotIn(excluded, page)
         self.assertEqual(page.count("LAB-07/EX-02/rows"), 1)
         for ident in ("keys", "LAB-07/EX-03/predict", "api-filter", "report"):
@@ -59,7 +64,7 @@ class BriefTests(unittest.TestCase):
         for detail in ("loopback", "missing-ID", "assigned IP", "distinct events", "upstream", "tunnel"):
             self.assertIn(detail, page)
         gaps = specification_gaps(plan)
-        self.assertIn("LAB-04/investigation-2 lacks a lab implementation.", gaps)
+        self.assertIn("LAB-04/EX-02 lacks a lab implementation.", gaps)
         self.assertIn("Specify the lecture activities and their software needs.", gaps)
 
     def test_partial_week(self):
@@ -67,8 +72,8 @@ class BriefTests(unittest.TestCase):
         plan.pop("activities", None)
         plan.pop("checks", None)
         page = render(plan)
-        self.assertIn("Schedule the exercises and define their activities.", page)
-        self.assertIn("No exercises scheduled", page)
+        self.assertIn("Define activities for the scheduled exercises.", page)
+        self.assertIn("LAB-01/EX-01", page)
         self.assertIn("pinned shell", page)
 
     def test_determinism_and_drift(self):

@@ -87,96 +87,49 @@ def export_nickel(path, contract=None):
     return json.loads(result.stdout)
 
 
-def scheduled_record(course, lab, entry):
-    """Read a lab exercise or the shared investigation behind a draft group."""
-    root = course / "labs" / lab / "lab"
-    if "group" in entry:
-        key = entry["group"]
-        if key != f"investigation-{entry.get('investigation')}" or "exercise" in entry:
-            raise ValueError(f"Invalid investigation group {key}")
-        record = export_nickel(root / "investigation.ncl", HELPERS.parent / "labs/investigation.ncl")
-        record["implementation"] = "draft"
-    else:
-        key = entry["exercise"]
-        if not isinstance(key, str) or not re.fullmatch(r"EX-[0-9]{2}", key):
-            raise ValueError(f"Invalid lab exercise ID {key}")
-        directory = f"lab/exercises/exercise-{key[3:]}"
-        path = root.parent / directory / "exercise.ncl"
-        record = export_nickel(path, HELPERS.parent / "labs/exercise.ncl")
-        if record["id"] != key:
-            raise ValueError(f"{path}: expected {key}, found {record['id']}")
-        record.update(title=record["student"]["title"], implementation="implemented",
-                      directory=directory)
-    ref = f"{lab.upper()}/{key}"
-    record["lab"] = lab
-    earlier = entry.get("outcome_requires", [])
-    if not distinct(earlier):
-        raise ValueError(f"Invalid outcome prerequisites for {ref}")
-    for outcome in record["outcomes"]:
-        if not outcome["requires"]:
-            outcome["requires"] = earlier
-    return ref, record
-
-
 def resolve_exercises(plan, design):
-    """Expand schedule entries once, before the shared validation and report pipeline."""
-    week = plan["week"]
-    entries = plan.get("activities", [])
-    if not isinstance(entries, list) or any(not isinstance(e, dict) for e in entries):
-        raise ValueError(f"Invalid activities in {plan['key']}")
-    if "lab_pin" in plan or "exercises" in plan:
-        raise ValueError("lab_pin and exercises are derived fields")
+    """Build the weekly view from the same validated exercises as the student pages."""
+    from labs import load_lab
+
+    if plan.keys() & {"lab_pin", "exercises", "activities"}:
+        raise ValueError("lab_pin, exercises and lab activities are derived fields")
     for entry in scheduled(plan):
         if isinstance(entry, dict) and re.match(r"LAB-[0-9]{2}/", str(entry.get("id", ""))):
             raise ValueError("Qualified exercise IDs are reserved for resolved activities")
-    if not distinct(plan.get("software_requirements", [])):
-        raise ValueError(f"Invalid software requirements in {plan['key']}")
-    lab = f"lab-{week:02}"
-    course = design.parent
     exercises = plan["exercises"] = {}
+    if "lab_id" not in plan:
+        return
+    ident = f"LAB-{plan['week']:02}"
+    if plan["lab_id"] != ident or "lab" in plan:
+        raise ValueError(f"Expected a single lab reference to {ident}")
+    course = design.parent
+    lab = ident.lower()
+    index = load_lab(course / "labs" / lab)
+    spec = index[ident]
+    tasks = []
+    plan["lab"] = dict(spec, tasks=tasks, routine=bool(spec["routine_minutes"]))
+    plan["software_requirements"] = spec.get("software_requirements", [])
     expanded = []
-    for entry in entries:
-        if "exercise" not in entry and "group" not in entry:
-            expanded.append(entry)
-            continue
-        if entry.keys() - {"exercise", "group", "investigation", "minutes", "requires", "outcome_requires"}:
-            raise ValueError("Inline activity or unexpected schedule field")
-        ref, record = scheduled_record(course, lab, entry)
-        if ref in exercises:
-            raise ValueError(f"Repeated exercise {ref}")
-        exercises[ref] = record
-        if record["implementation"] == "implemented":
+    for key in spec["exercises"]:
+        ref = f"{ident}/{key}"
+        record = index[ref]
+        directory = f"lab/exercises/exercise-{key[3:]}"
+        draft = record.get("draft", False)
+        title = record["student"]["title"]
+        tasks.append([record["minutes"], title])
+        exercises[ref] = dict(record, lab=lab, directory=directory, title=title,
+                              implementation="draft" if draft else "implemented")
+        if not draft:
             if "lab_pin" not in plan:
                 plan["lab_pin"] = lab_pin(course, lab)
-            pin = plan["lab_pin"]
-            status = check_directory(course, lab, pin, record["directory"])
-            print(f"{ref} {lab}/{record['directory']} — directory {status}", file=sys.stderr)
+            status = check_directory(course, lab, plan["lab_pin"], directory)
+            print(f"{ref} {lab}/{directory} — directory {status}", file=sys.stderr)
         if record.get("outcomes"):
             plan.setdefault("outcomes", []).extend(record["outcomes"])
-        requires = entry.get("requires", [])
-        if not distinct(requires):
-            raise ValueError(f"Invalid prerequisites for {ref}")
-        total = 0
-        for i, local in enumerate(record.get("activities", [])):
-            ident = local.get("id")
-            if not isinstance(ident, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", ident):
-                raise ValueError(f"Invalid local activity ID in {ref}")
-            if local.keys() & {"investigation", "exercise", "software", "software_need", "no_software"}:
-                raise ValueError(f"Unexpected scheduling or software field in {ref}/{ident}")
-            if not distinct(local.get("requires", [])):
-                raise ValueError(f"Invalid prerequisites for {ref}/{ident}")
-            needs = [f"{ref}/{key}" for key in local.get("requires", [])]
-            if i == 0:
-                needs.extend(f"{lab.upper()}/{key}" if key.startswith("EX-") else key
-                             for key in requires)
-            if type(local.get("minutes")) is not int or local["minutes"] <= 0:
-                raise ValueError(f"Invalid duration in {ref}/{ident}")
-            total += local["minutes"]
-            expanded.append(dict(local, id=f"{ref}/{ident}", requires=needs, exercise=ref,
-                                 investigation=entry.get("investigation")))
-        if not total or type(entry.get("minutes")) is not int or entry["minutes"] != total:
-            raise ValueError(f"{ref} activity minutes {total} disagree with exercise budget")
-    if exercises:
+        for step in record.get("activities", []):
+            needs = [f"{ref}/{local}" for local in step.get("requires", [])]
+            expanded.append(dict(step, id=f"{ref}/{step['id']}", requires=needs, exercise=ref))
+    if expanded:
         plan["activities"] = expanded
 
 
@@ -224,16 +177,14 @@ def validate(plans):
                 raise ValueError(f"Invalid {kind} activity in {key}")
             total = sum(m for m, _ in tasks)
             if kind == "lab" and session.get("routine"):
-                total += sum(m for m, _ in ROUTINE)
-                if len(tasks) not in (2, 3):
-                    raise ValueError(f"{key} needs two or three investigations")
+                total += session["routine_minutes"]
             if tasks and minutes is not None and total != minutes:
                 raise ValueError(f"{key} allocates {total} of {minutes} {kind} minutes")
         if any(field in plan for field in ("outcomes", "activities", "checks")) or lecture.get("activities"):
             validate_schedule(plan)
             for entry in scheduled(plan) + plan["checks"]:
                 needs = entry.keys() & {"software_need", "no_software"}
-                if ("software" in entry or len(needs) > 1 or any(
+                if ("software" in entry or len(needs) > 1 or ("exercise" in entry and needs) or any(
                         not isinstance(entry[k], str) or not entry[k].strip() for k in needs)):
                     raise ValueError(f"Invalid software need at {entry['id']}")
                 if "exercise" in entry and (not isinstance(entry["exercise"], str)
@@ -408,9 +359,12 @@ def validate_schedule(plan):
     for position, step in enumerate(steps_in_order):
         in_lecture = position < len(lecture_steps)
         validate_activity(step, in_lecture)
-        if in_lecture and "investigation" in step:
-            raise ValueError(f"Lecture activity in lab at {step['id']}")
+        if in_lecture and "exercise" in step:
+            raise ValueError(f"Unscheduled exercise on lecture activity at {step['id']}")
         needs = step.get("requires", [])
+        if not in_lecture and needs and any(
+                not ref.startswith(f"{step.get('exercise')}/") for ref in needs):
+            raise ValueError(f"Expected local prerequisites for {step['id']}")
         if not distinct(needs) or set(needs) - earlier:
             raise ValueError(f"Expected earlier activities for {step['id']}")
         earlier.add(step["id"])
@@ -420,28 +374,26 @@ def validate_schedule(plan):
         raise ValueError(f"{key} activity minutes disagree with lecture budget")
 
     steps = {a["id"]: a for a in activities if a.get("actor", "student") == "student"}
-    eligible = set()
     for check in checks:
         if "checkpoint" in check:
             checkpoint = check["checkpoint"]
             step = steps.get(checkpoint) if isinstance(checkpoint, str) else None
             if not step or not set(step["outcomes"]).intersection(check["outcomes"]):
                 raise ValueError(f"Invalid eligible checkpoint for {check['id']}")
-            eligible.add(step["id"])
 
-    totals = [0] * len(plan["lab"]["tasks"])
-    for step in activities:
-        n = step.get("investigation")
-        if type(n) is not int or not 1 <= n <= len(totals) or any(totals[n:]):
-            raise ValueError(f"Invalid investigation order at {step['id']}")
-        totals[n - 1] += step["minutes"]
+    if not any("checkpoint" in check for check in checks):
+        raise ValueError("Expected an eligible practical checkpoint")
+    expected = [ref for ref, record in plan["exercises"].items()
+                for _ in record.get("activities", [])]
+    if [step.get("exercise") for step in activities] != expected:
+        raise ValueError("Invalid exercise order or unscheduled activity")
+    for ref, record in plan["exercises"].items():
+        total = sum(step["minutes"] for step in activities if step["exercise"] == ref)
+        if record.get("activities") and total != record["minutes"]:
+            raise ValueError(f"{ref} activity minutes disagree with exercise budget")
     for outcome in outcomes:
         if any(first[p] >= first[outcome["id"]] for p in outcome["requires"]):
             raise ValueError(f"Activity precedes prerequisite for {outcome['id']}")
-    if {steps[ident]["investigation"] for ident in eligible} != set(range(1, len(totals) + 1)):
-        raise ValueError("Each investigation needs an eligible practical checkpoint")
-    if totals != [m for m, _ in plan["lab"]["tasks"]]:
-        raise ValueError(f"{key} activity minutes {totals} disagree with lab tasks")
 
 
 def verify_checkout(course):

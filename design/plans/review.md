@@ -7,23 +7,23 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 
 | Week | Outline | Learning design | Activity design | Implementation specification | Instructor review | Rehearsal | Build |
 | ---: | --- | --- | --- | --- | --- | --- | --- |
-| [1](#week-1) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
-| [2](#week-2) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
+| [1](#week-1) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
+| [2](#week-2) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
 | [3](#week-3) | Complete | Complete | Complete | Gaps | Unknown | Unknown | unavailable |
 | [4](#week-4) | Complete | Complete | Gaps | Gaps | Unknown | Unknown | unavailable |
-| [5](#week-5) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
-| [6](#week-6) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
+| [5](#week-5) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
+| [6](#week-6) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
 | [7](#week-7) | Complete | Complete | Gaps | Complete | Unknown | Unknown | pinned |
-| [8](#week-8) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
-| [9](#week-9) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
-| [10](#week-10) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
+| [8](#week-8) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
+| [9](#week-9) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
+| [10](#week-10) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
 | [11](#week-11) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
 
 ## Week 1
 
 [Plan](plan/PLAN-001/plan.ncl) · draft · [Brief](plan/PLAN-001/brief.md) · [Exercises](plan/PLAN-001/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `d3273b267b82154ac5a3dd1f8f0831f06ec93e8ec27ce681bfb3d2025116baba`
+Input revision `1b1379e402f71d8a92ab8a547ecd2e07923f3642b032d120e291de295c7e6f8c`
 
 - **Learning design** · [Plan](plan/PLAN-001/plan.ncl)
   - outcomes
@@ -35,9 +35,12 @@ Input revision `d3273b267b82154ac5a3dd1f8f0831f06ec93e8ec27ce681bfb3d2025116baba
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-001/brief.md)
-  - Schedule the exercises and define their activities.
+  - Define activities for the scheduled exercises.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
+  - LAB-01/EX-01 lacks a lab implementation.
+  - LAB-01/EX-02 lacks a lab implementation.
+  - LAB-01/EX-03 lacks a lab implementation.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
@@ -46,7 +49,7 @@ Input revision `d3273b267b82154ac5a3dd1f8f0831f06ec93e8ec27ce681bfb3d2025116baba
 
 [Plan](plan/PLAN-002/plan.ncl) · draft · [Brief](plan/PLAN-002/brief.md) · [Exercises](plan/PLAN-002/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `c2006724b5ec8f8d44e68d2f3f66620e2f16e0d3bb5261d51b8bb8d965353400`
+Input revision `acb64c6d2a50c24b8f4a77320120672e851786ebb646fe6d6582c776a1ba56bb`
 
 - **Learning design** · [Plan](plan/PLAN-002/plan.ncl)
   - outcomes
@@ -58,9 +61,13 @@ Input revision `c2006724b5ec8f8d44e68d2f3f66620e2f16e0d3bb5261d51b8bb8d965353400
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-002/brief.md)
-  - Schedule the exercises and define their activities.
+  - Define activities for the scheduled exercises.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
+  - LAB-02/EX-01 lacks a lab implementation.
+  - LAB-02/EX-02 lacks a lab implementation.
+  - LAB-02/EX-03 lacks a lab implementation.
+  - LAB-02/EX-04 lacks a lab implementation.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
@@ -69,10 +76,13 @@ Input revision `c2006724b5ec8f8d44e68d2f3f66620e2f16e0d3bb5261d51b8bb8d965353400
 
 [Plan](plan/PLAN-003/plan.ncl) · draft · [Brief](plan/PLAN-003/brief.md) · [Exercises](plan/PLAN-003/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `5db5d7c085a2563b8786dc7fb649a53e16a70929de3f6618e4539854eeeb06ca`
+Input revision `cbfd380bf48b282c75ec14eac988445645cf580302418f093a0419ba25f10c2c`
 
 - **Implementation specification** · [Brief](plan/PLAN-003/brief.md)
-  - LAB-03/investigation-2 lacks a lab implementation.
+  - LAB-03/EX-01 lacks a lab implementation.
+  - LAB-03/EX-02 lacks a lab implementation.
+  - LAB-03/EX-03 lacks a lab implementation.
+  - LAB-03/EX-04 lacks a lab implementation.
 - Lecture · Reviewed absence of mentioned_tools, demonstrated_tools.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
@@ -82,7 +92,7 @@ Input revision `5db5d7c085a2563b8786dc7fb649a53e16a70929de3f6618e4539854eeeb06ca
 
 [Plan](plan/PLAN-004/plan.ncl) · draft · [Brief](plan/PLAN-004/brief.md) · [Exercises](plan/PLAN-004/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `a4fe405fe9477599530f1445fa9cd748f80e000ab56df716a761a391a0e00fce`
+Input revision `9ecf5c458100cb3d02115207ea69a41212b48b6bceaef9df7704eabbd0ccb37b`
 
 - **Activity design** · [Plan](plan/PLAN-004/plan.ncl)
   - staff_tools unknown
@@ -93,7 +103,9 @@ Input revision `a4fe405fe9477599530f1445fa9cd748f80e000ab56df716a761a391a0e00fce
   - route-demo tested_tools unknown
 - **Implementation specification** · [Brief](plan/PLAN-004/brief.md)
   - Specify the lecture activities and their software needs.
-  - LAB-04/investigation-2 lacks a lab implementation.
+  - LAB-04/EX-01 lacks a lab implementation.
+  - LAB-04/EX-02 lacks a lab implementation.
+  - LAB-04/EX-03 lacks a lab implementation.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
@@ -102,7 +114,7 @@ Input revision `a4fe405fe9477599530f1445fa9cd748f80e000ab56df716a761a391a0e00fce
 
 [Plan](plan/PLAN-005/plan.ncl) · draft · [Brief](plan/PLAN-005/brief.md) · [Exercises](plan/PLAN-005/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `5c79ba370ed09b58288ad0ea789a1cf11acb1e491c43e1031b8c72cc07db2c90`
+Input revision `bcace0877b91b88b2b2856526f82d310e895b250edcd88edde6ceccd4cce281a`
 
 - **Learning design** · [Plan](plan/PLAN-005/plan.ncl)
   - outcomes
@@ -114,9 +126,13 @@ Input revision `5c79ba370ed09b58288ad0ea789a1cf11acb1e491c43e1031b8c72cc07db2c90
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-005/brief.md)
-  - Schedule the exercises and define their activities.
+  - Define activities for the scheduled exercises.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
+  - LAB-05/EX-01 lacks a lab implementation.
+  - LAB-05/EX-02 lacks a lab implementation.
+  - LAB-05/EX-03 lacks a lab implementation.
+  - LAB-05/EX-04 lacks a lab implementation.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
@@ -125,7 +141,7 @@ Input revision `5c79ba370ed09b58288ad0ea789a1cf11acb1e491c43e1031b8c72cc07db2c90
 
 [Plan](plan/PLAN-006/plan.ncl) · draft · [Brief](plan/PLAN-006/brief.md) · [Exercises](plan/PLAN-006/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `692e83f3ac94ab814283344bb6d70c71dc7feafc4572f5d3815df95433198ec7`
+Input revision `61193fe7ce29e25756eac4c5e5569e25ef79f59a732be036a55d8aa59ef275da`
 
 - **Learning design** · [Plan](plan/PLAN-006/plan.ncl)
   - outcomes
@@ -137,9 +153,13 @@ Input revision `692e83f3ac94ab814283344bb6d70c71dc7feafc4572f5d3815df95433198ec7
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-006/brief.md)
-  - Schedule the exercises and define their activities.
+  - Define activities for the scheduled exercises.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
+  - LAB-06/EX-01 lacks a lab implementation.
+  - LAB-06/EX-02 lacks a lab implementation.
+  - LAB-06/EX-03 lacks a lab implementation.
+  - LAB-06/EX-04 lacks a lab implementation.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
@@ -148,7 +168,7 @@ Input revision `692e83f3ac94ab814283344bb6d70c71dc7feafc4572f5d3815df95433198ec7
 
 [Plan](plan/PLAN-007/plan.ncl) · draft · [Brief](plan/PLAN-007/brief.md) · [Exercises](plan/PLAN-007/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `76ac901fd89ad118080969c858d3b0e574821176e66a2dbf811652eef4393d51`
+Input revision `9562b169993c609e266d9930b2ad320d897d457dc66e5da28cc6b2f2fd7acbb2`
 
 - **Activity design** · [Plan](plan/PLAN-007/plan.ncl)
   - staff_tools unknown
@@ -161,7 +181,7 @@ Input revision `76ac901fd89ad118080969c858d3b0e574821176e66a2dbf811652eef4393d51
 
 [Plan](plan/PLAN-008/plan.ncl) · draft · [Brief](plan/PLAN-008/brief.md) · [Exercises](plan/PLAN-008/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `db60a151dd143ede9e34cf01bc179fc0df29b667e938f97d86c557b1cc81c53b`
+Input revision `869b622748ff701af933c32b356659536c620ba2bd8b5c086febe048f7451928`
 
 - **Learning design** · [Plan](plan/PLAN-008/plan.ncl)
   - outcomes
@@ -173,9 +193,13 @@ Input revision `db60a151dd143ede9e34cf01bc179fc0df29b667e938f97d86c557b1cc81c53b
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-008/brief.md)
-  - Schedule the exercises and define their activities.
+  - Define activities for the scheduled exercises.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
+  - LAB-08/EX-01 lacks a lab implementation.
+  - LAB-08/EX-02 lacks a lab implementation.
+  - LAB-08/EX-03 lacks a lab implementation.
+  - LAB-08/EX-04 lacks a lab implementation.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
@@ -184,7 +208,7 @@ Input revision `db60a151dd143ede9e34cf01bc179fc0df29b667e938f97d86c557b1cc81c53b
 
 [Plan](plan/PLAN-009/plan.ncl) · draft · [Brief](plan/PLAN-009/brief.md) · [Exercises](plan/PLAN-009/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `a4d014a83be12e639bc00205cd42f74739ca7f351e1e5134ebdfbe913125deed`
+Input revision `5a57a2a96e7bbf5e4047e3088cf712268dbbea338e636f4de0501d6f9754b3f4`
 
 - **Learning design** · [Plan](plan/PLAN-009/plan.ncl)
   - outcomes
@@ -196,9 +220,13 @@ Input revision `a4d014a83be12e639bc00205cd42f74739ca7f351e1e5134ebdfbe913125deed
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-009/brief.md)
-  - Schedule the exercises and define their activities.
+  - Define activities for the scheduled exercises.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
+  - LAB-09/EX-01 lacks a lab implementation.
+  - LAB-09/EX-02 lacks a lab implementation.
+  - LAB-09/EX-03 lacks a lab implementation.
+  - LAB-09/EX-04 lacks a lab implementation.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
@@ -207,7 +235,7 @@ Input revision `a4d014a83be12e639bc00205cd42f74739ca7f351e1e5134ebdfbe913125deed
 
 [Plan](plan/PLAN-010/plan.ncl) · draft · [Brief](plan/PLAN-010/brief.md) · [Exercises](plan/PLAN-010/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `a87fe86c8facf724c83842bd0b36f41a296ee2440810d5ffd1612271aa79c573`
+Input revision `b21e34c04fd0ea56882df7884256fc335b05e39527bc33df8f3d9ee8930c121e`
 
 - **Learning design** · [Plan](plan/PLAN-010/plan.ncl)
   - outcomes
@@ -219,9 +247,13 @@ Input revision `a87fe86c8facf724c83842bd0b36f41a296ee2440810d5ffd1612271aa79c573
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-010/brief.md)
-  - Schedule the exercises and define their activities.
+  - Define activities for the scheduled exercises.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
+  - LAB-10/EX-01 lacks a lab implementation.
+  - LAB-10/EX-02 lacks a lab implementation.
+  - LAB-10/EX-03 lacks a lab implementation.
+  - LAB-10/EX-04 lacks a lab implementation.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.

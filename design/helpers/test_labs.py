@@ -81,17 +81,16 @@ class LabTests(unittest.TestCase):
         self.assertEqual(index["LAB-07/EX-03/inspect"]["operations"][0]["tools"], ["TOOL-001"])
         self.assertEqual(index["LAB-07/EX-01/orient"]["minutes"], 5)
         self.assertEqual(sum(a["minutes"] for a in exercise["activities"]), 45)
-        self.assertEqual(lab["investigations"][1]["schedule"][0]["minutes"], 55)
+        self.assertEqual(exercise["minutes"], 45)
         self.assertEqual(set(exercise["student"]), {"title", "sections"})
         self.assertTrue(exercise["instructor"]["evidence"])
 
-    def test_draft_group_shares_budget_and_cannot_be_released(self):
-        self.replace(self.schedule, '{ exercise = "EX-03", minutes = 55 }',
-                     '{ drafts = ["EX-02", "EX-03"], minutes = 55 }')
+    def test_draft_has_own_budget_and_cannot_be_released(self):
+        self.replace(self.schedule, '"EX-03"', '"EX-02", "EX-03"')
         for number in ("02", "03"):
             spec = self.exercise.parent.parent / f"exercise-{number}/exercise.ncl"
             spec.parent.mkdir(exist_ok=True)
-            spec.write_text(f'''{{ id = "EX-{number}", student = {{
+            spec.write_text(f'''{{ id = "EX-{number}", draft = true, minutes = {20 if number == "02" else 25}, student = {{
               title = "Draft {number}", sections = [{{heading = "Try", text = "Predict."}}],
             }} }}''')
         generate(self.lab)
@@ -102,7 +101,8 @@ class LabTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Cannot release draft"):
             generate(self.lab, release=release)
         self.assertFalse(release.exists())
-        self.replace(self.schedule, 'drafts = ["EX-02", "EX-03"]', 'drafts = ["EX-03"]')
+        self.replace(self.schedule, '"EX-02", ', "")
+        self.replace(self.exercise, "minutes = 25", "minutes = 45")
         with self.assertRaisesRegex(ValueError, "Unscheduled exercise"):
             generate(self.lab)
 
@@ -180,15 +180,13 @@ class LabTests(unittest.TestCase):
     def test_invalid_sources(self):
         for path, old, new, error in [
             (self.schedule, "LAB-07", "LAB-08", "unexpected lab ID"),
-            (self.schedule, "EX-01", "EX-03", "Duplicate ID LAB-07/EX-03"),
+            (self.schedule, "EX-01", "EX-03", "contract"),
             (self.schedule, "EX-01", "EX-02", "Missing LAB-07/EX-02"),
-            (self.schedule, '{ exercise = "EX-01", minutes = 45 }',
-             '{ id = "orient", minutes = 45, operations = [{ action = "Read", result = "Done", role = "guided" }], outcomes = ["baseline"], task = "Read", support = "Help" }',
-             "contract"),
-            (self.schedule, "storage", "choices", "Duplicate ID choices"),
-            (self.schedule, "180", "179", "allocated 180 of 179"),
-            (self.schedule, "minutes = 45 }", "minutes = 46 }", "investigation budget"),
-            (self.schedule, "minutes = 45 }", "minutes = 0 }", "contract"),
+            (self.schedule, '"EX-01"', '{ id = "orient" }', "contract"),
+            (self.schedule, "170", "169", "allocated 170 of 169"),
+            (self.exercise, "minutes = 45", "minutes = 46", "exercise budget"),
+            (self.exercise, "minutes = 45", "minutes = 0", "contract"),
+            (self.exercise, 'requires = ["predict"]', 'requires = ["EX-01/trace"]', "out-of-order"),
             (self.schedule, "r.tools.fastapi", '"TOOL-999"', "TOOL-999"),
             (self.exercise, "EX-03", "EX-04", "expected EX-03"),
             (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),

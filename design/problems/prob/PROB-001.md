@@ -8,4 +8,5 @@ For a Software Project team, a release that loses customer data can undo work ev
 
 ## Exercises
 
-- [Diagnose a lost vote and verify the repair](../../plans/plan/PLAN-003/brief.md#lab-03investigation-2) — What survives a restart, and what survives replacement?
+- [Compare restart and replacement](../../plans/plan/PLAN-003/brief.md#lab-03ex-03) — What survives a restart, and what survives replacement?
+- [Verify the storage repair](../../plans/plan/PLAN-003/brief.md#lab-03ex-04) — Which volume retains a fresh vote?

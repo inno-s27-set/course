@@ -5,7 +5,11 @@ requires:
 - PLAN-002
 - PLAN-007
 quiz: QUIZ-08
-exercises: []
+exercises:
+- LAB-08/EX-01
+- LAB-08/EX-02
+- LAB-08/EX-03
+- LAB-08/EX-04
 ---
 
 # PLAN-008 · CI passes while a changed vote counts for the wrong choice
@@ -23,7 +27,7 @@ Quiz — QUIZ-08
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — No exercises linked yet
+- Lab exercises — [LAB-08/EX-01 · 1. Run the baseline tests](brief.md#lab-08ex-01), [LAB-08/EX-02 · 2. Read the passing workflow](brief.md#lab-08ex-02), [LAB-08/EX-03 · 3. Test each choice](brief.md#lab-08ex-03), [LAB-08/EX-04 · 4. Compare the candidate repairs](brief.md#lab-08ex-04)
 - [Topic notes](../../../topics/testing.md) · Release acceptance
 
 ## Lecture · 90 min
@@ -34,8 +38,10 @@ A unit check gives quick feedback on the rule. A slower browser check also exerc
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 30 min — What did the green run check? Match the requirement to workflow steps and static check reports and verify why a total-only test accepts A=2, B=0 instead of 1/1
-- 70 min — Would the workflow catch the failure? Adapt the Python assertion to check both choices. Replay the switch through closure, match the failure to staging logs and verify the corrected workflow catches it. Compare two supplied Python repairs on fresh fixtures with both switch directions and explain which to keep
+- 10 min — 1. Run the baseline tests
+- 20 min — 2. Read the passing workflow
+- 35 min — 3. Test each choice
+- 35 min — 4. Compare the candidate repairs
 
 ## Check · Evaluate
 

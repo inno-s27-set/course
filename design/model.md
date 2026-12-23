@@ -220,7 +220,7 @@ An implemented exercise identifies its directory in the lab revision pinned by t
 The [lab exercise specification](helpers/README.md#schedule-an-exercise) owns the goal, prerequisites and locally identified activities.
 Each activity gives a duration estimate, prompt, support, decisions, expected evidence and an ordered list of operations.
 Distinguish choices supplied by the instructor from those students make, including who selects the evidence.
-The lab allocates time to each exercise or group of drafts. Each exercise defines its activities. The weekly plan combines the lab schedule with the lecture and checks.
+The lab lists exercises in recommended order. Each exercise owns its time budget and supplies a starting state that students can reproduce independently. The weekly plan combines the lab schedule with the lecture and checks.
 Only scheduled activities contribute to planned coverage.
 Follow their outcomes to find the relevant checks.
 
@@ -247,7 +247,7 @@ Treat unverified support as an open question.
 When a capability is missing, students may complete the task yet lack the evidence needed to demonstrate the outcome.
 
 > **Example.**
-> In the [persistence exercise](plans/plan/PLAN-003/brief.md#lab-03investigation-2), a record can survive a database restart and still disappear when the container is replaced.
+> In the [persistence exercise](plans/plan/PLAN-003/brief.md#lab-03ex-03), a record can survive a database restart and still disappear when the container is replaced.
 > A restart alone cannot verify the repair.
 
 ## How the course team judges an iteration

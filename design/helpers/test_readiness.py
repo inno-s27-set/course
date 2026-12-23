@@ -15,7 +15,8 @@ class ReadinessTests(unittest.TestCase):
         self.plan = load_plans()["persistence"]
         self.profiles = load_competencies()["checks"]["persistence"]
         self.requirements = exercise_requirements(self.plan)
-        self.plan["exercises"]["LAB-03/investigation-2"]["implementation"] = "implemented"
+        for exercise in self.plan["exercises"].values():
+            exercise["implementation"] = "implemented"
         self.plan["lab_pin"] = "a" * 40
         self.plan["lab"]["environment"] = "laptop-and-staging-v1"
         self.record = {
@@ -23,7 +24,7 @@ class ReadinessTests(unittest.TestCase):
                        "decisions": "Prediction precedes help", "evidence": "Control distinguishes absence"},
             "rehearsal": {"revision": "current", "build": "a" * 40, "environment": "laptop-and-staging-v1",
                           "observer": "Tester", "minutes": 97, "deviations": [], "verdict": "passed",
-                          "capabilities": {cap: "provided" for cap in self.requirements["LAB-03/investigation-2"][1]},
+                          "capabilities": {cap: "provided" for _, caps in self.requirements.values() for cap in caps},
                           "observations": {step["id"]: {"result": "Synthetic measurement"}
                                            for step in self.plan["activities"]}},
         }
@@ -43,10 +44,10 @@ class ReadinessTests(unittest.TestCase):
 
     def test_unknown_tools_and_incomplete_coverage(self):
         del self.plan["activities"][0]["operations"][0]["tools"]
-        del self.plan["activities"][0]["software_need"]
+        self.plan["activities"][0].pop("exercise")
         _, _, activities, software = design_gaps(self.plan, self.profiles)
-        self.assertIn("recover lacks tools for operation 1", activities)
-        self.assertIn("Specify software needs for lab recover.", software)
+        self.assertIn("LAB-03/EX-01/baseline lacks tools for operation 1", activities)
+        self.assertIn("Specify software needs for lab LAB-03/EX-01/baseline.", software)
 
     def test_build_never_implies_review_or_rehearsal(self):
         self.assertEqual(self.evaluate({})[:2], ("Unknown", "Unknown"))
@@ -66,14 +67,14 @@ class ReadinessTests(unittest.TestCase):
             run = deepcopy(self.record)
             run["rehearsal"][key] = value
             self.assertEqual(self.evaluate(run)[1], "Incomplete")
-        self.record["rehearsal"]["capabilities"]["LAB-03/investigation-2/lookup"] = "missing"
+        self.record["rehearsal"]["capabilities"]["LAB-03/EX-03/lookup"] = "missing"
         self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
 
     def test_repeated_observations_and_absent_capabilities(self):
         run = self.record["rehearsal"]
         self.plan["activities"].append({"id": "repeat"})
         self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
-        run["observations"]["repeat"] = run["observations"]["LAB-03/investigation-2/repair"]
+        run["observations"]["repeat"] = run["observations"]["LAB-03/EX-04/repair"]
         self.assertEqual(self.evaluate(self.record)[1], "Passed in 97 min")
         self.requirements.clear()
         del run["capabilities"]
@@ -91,7 +92,7 @@ class ReadinessTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             root = Path(folder) / "design"
             paths = ["plans/plan/PLAN-003/plan.ncl", "competencies/cmp/CMP-012.md"]
-            paths.extend(["../labs/lab-03/lab/plan.ncl", "../labs/lab-03/lab/investigation.ncl",
+            paths.extend(["../labs/lab-03/lab/lab.ncl",
                           "../labs/lab-03/lab/exercises/exercise-02/exercise.ncl"])
             for path in paths:
                 (root / path).parent.mkdir(parents=True, exist_ok=True)

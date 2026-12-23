@@ -9,7 +9,7 @@ and slide order within each activity. Edit [session.ncl](session.ncl) for the
 activity order, timing, roles and prerequisites. Run `nickel export session.ncl`
 in this directory to inspect the lecture without the private labs.
 [PLAN-007](../../design/plans/plan/PLAN-007/plan.ncl) maps activity IDs to weekly
-outcomes and imports the lab schedule. [build.ncl](build.ncl) adds slide sections
+outcomes. [build.ncl](build.ncl) reads the exercise IDs from the lab and adds slide sections
 to the aligned activities for the deck.
 [Typst](main.typ) renders the slides and notes from the resulting JSON.
 The build checks that each slide appears once and that activity minutes add up.

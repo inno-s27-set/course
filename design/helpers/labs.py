@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from plans import HELPERS, export_nickel, operation_learning, validate_activity
+from plans import HELPERS, ROUTINE, export_nickel, operation_learning, validate_activity
 
 
 def check_refs(owner, refs, known):
@@ -42,17 +42,14 @@ def index_scope(scope, outcomes, activities, registry, index):
         earlier.add(step["id"])
 
 
-def read_exercise(root, ident, key, index, draft=False):
+def read_exercise(root, ident, key, index):
     ref = f"{ident}/{key}"
     path = root / "exercises" / f"exercise-{key[3:]}" / "exercise.ncl"
     if not path.is_file():
         raise ValueError(f"Missing {ref} at {path}")
-    contract = "draft.ncl" if draft else "exercise.ncl"
-    exercise = export_nickel(path, HELPERS.parent / "labs" / contract)
+    exercise = export_nickel(path, HELPERS.parent / "labs/spec.ncl")
     if exercise["id"] != key:
         raise ValueError(f"{path}: expected {key}, found {exercise['id']}")
-    if draft:
-        exercise["draft"] = True
     add(index, ref, exercise)
     return exercise
 
@@ -70,23 +67,20 @@ def load_lab(checkout):
         raise ValueError(f"{checkout}: unexpected lab ID {ident}")
     check_refs(ident, lab["stack"], registry["tools"].values())
     index = {ident: lab}
-    investigations = {}
-    for part in lab["investigations"]:
-        add(investigations, part["id"], part)
-        if sum(entry["minutes"] for entry in part["schedule"]) != part["minutes"]:
-            raise ValueError(f"{ident}/{part['id']}: allocation disagrees with investigation budget")
-        for entry in part["schedule"]:
-            if "drafts" in entry:
-                for key in entry["drafts"]:
-                    read_exercise(root, ident, key, index, draft=True)
-            else:
-                key = entry["exercise"]
-                exercise = read_exercise(root, ident, key, index)
-                ref = f"{ident}/{key}"
-                check_refs(ref, exercise["requires"], registry["items"])
-                index_scope(ref, exercise["outcomes"], exercise["activities"], registry, index)
+    total = lab["routine_minutes"]
+    shared = sum(minutes for minutes, _ in ROUTINE)
+    if total not in (0, shared):
+        raise ValueError(f"{ident}: shared routine must be 0 or {shared} minutes")
+    for key in lab["exercises"]:
+        exercise = read_exercise(root, ident, key, index)
+        ref = f"{ident}/{key}"
+        total += exercise["minutes"]
+        check_refs(ref, exercise.get("requires", []), registry["items"])
+        steps = exercise.get("activities", [])
+        if steps and sum(step["minutes"] for step in steps) != exercise["minutes"]:
+            raise ValueError(f"{ref}: activity minutes disagree with exercise budget")
+        index_scope(ref, exercise.get("outcomes", []), steps, registry, index)
 
-    total = lab["routine_minutes"] + sum(part["minutes"] for part in investigations.values())
     if total != lab["minutes"]:
         raise ValueError(f"{ident}: allocated {total} of {lab['minutes']} minutes")
     return index

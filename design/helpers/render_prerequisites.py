@@ -28,27 +28,16 @@ class Event(NamedTuple):
 
 
 def lab_steps(plan, index):
-    """Use local schedules once. Draft groups still rely on the weekly pilot schedule."""
+    """Trace each exercise in the recommended teaching order."""
     lab = f"LAB-{plan['week']:02}"
     steps = []
     entries = []
-    for number, part in enumerate(index[lab]["investigations"], 1):
-        # The weekly plan assigns shared teaching once per investigation.
-        shared = (step for step in plan.get("activities", [])
-                  if step.get("investigation") == number
-                  and not step.get("exercise", "").startswith(f"{lab}/EX-"))
-        for entry in part["schedule"]:
-            if "drafts" in entry:
-                steps.extend(shared)
-                continue
-            if "exercise" in entry:
-                scope = f"{lab}/{entry['exercise']}"
-                exercise = index[scope]
-                entries.append((len(steps), scope, exercise["requires"]))
-                for step in exercise["activities"]:
-                    steps.append(dict(step, id=f"{scope}/{step['id']}"))
-            else:
-                steps.append(dict(entry, id=f"{lab}/{entry['id']}"))
+    for key in index[lab]["exercises"]:
+        scope = f"{lab}/{key}"
+        exercise = index[scope]
+        entries.append((len(steps), scope, exercise.get("requires", [])))
+        for step in exercise.get("activities", []):
+            steps.append(dict(step, id=f"{scope}/{step['id']}"))
     return steps, entries
 
 
@@ -94,7 +83,11 @@ def trace(plans, labs):
 
     for (item, use), complete in sorted(needs.items(), key=lambda pair: pair[0][1]):
         events = evidence[item]
-        teaching = [e for e in events if e.role in ("introduce", "practice")]
+        # A sibling exercise may be skipped even when it appears earlier in the lab.
+        scope = "/".join(use.source.split("/")[:2])
+        teaching = [e for e in events if e.role in ("introduce", "practice")
+                    and (e.week != use.week or not e.source.startswith("LAB-")
+                         or e.source.startswith(scope + "/"))]
         if any(e.week < use.week or (
                 e.week == use.week and (e.order < use.order or (
                     e.order == use.order and 0 < e.operation < use.operation))
@@ -115,6 +108,7 @@ def render(plans, labs):
         "Entry requirements apply before the first exercise activity. Assumptions apply at the named step.",
         "Numbers follow lecture then lab order within each week. #0 denotes a lecture summary.",
         "Only earlier planned introduction or practice counts, including earlier operations in the same activity. Covered does not establish proficiency.",
+        "Practice in another exercise of the same lab is shown for context and cannot satisfy entry requirements.",
         "Missing requires an explicit item review in every week through use. Otherwise absence is unknown.",
         "Checks show only explicitly sampled items. A checkpoint gives the activity number.",
         "A dash means no mapped evidence. See [topic coverage](topic-coverage.md) for the weekly context.", "",

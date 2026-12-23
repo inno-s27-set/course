@@ -23,8 +23,7 @@ def summary(plan, prefix, *, sections=False):
     path = "brief.md" if sections else f"{base}plans/plan/{plan['id']}/brief.md"
     brief = f"[Instructor brief]({path})"
     links = ", ".join(dict.fromkeys(
-        exercise_link(a["exercise"], plan["exercises"][a["exercise"]], path)
-        for a in plan.get("activities", []) if "exercise" in a
+        exercise_link(ref, record, path) for ref, record in plan["exercises"].items()
     ))
     exercises = links or "No exercises linked yet"
     if sections:
@@ -53,7 +52,7 @@ def summary(plan, prefix, *, sections=False):
         if "focus" in session:
             lines += [session["focus"], ""]
         if session.get("routine"):
-            lines += [f"Allow {sum(m for m, _ in ROUTINE)} minutes for the [shared routine]({prefix}scope.md#student-and-staff-time).", ""]
+            lines += [f"Allow {session['routine_minutes']} minutes for the [shared routine]({prefix}scope.md#student-and-staff-time).", ""]
         if "tasks" in session:
             lines += [f"- {m} min — {task}" for m, task in session["tasks"]]
             lines.append("")
@@ -378,11 +377,11 @@ def render_pilot(pilot):
     outcomes, activities, checks = (pilot[k] for k in ("outcomes", "activities", "checks"))
     totals = [minutes for minutes, _ in pilot["lab"]["tasks"]]
     eligible = {check["checkpoint"] for check in checks if "checkpoint" in check}
-    timing = f"Allow {sum(totals)} minutes for the {len(totals)} investigations."
+    timing = f"Allow {sum(totals)} minutes for the {len(totals)} exercises."
     if pilot["lab"].get("routine"):
-        routine = sum(minutes for minutes, _ in ROUTINE)
+        routine = pilot["lab"]["routine_minutes"]
         timing = (f"The {pilot['lab']['minutes']}-minute lab includes {sum(totals)} minutes "
-                  f"for the {len(totals)} investigations and {routine} minutes for the shared routine.")
+                  f"for the {len(totals)} exercises and {routine} minutes for the shared routine.")
 
     lines = [
         "## Curriculum inventory", "",
@@ -392,7 +391,7 @@ def render_pilot(pilot):
         "| --- | --- | --- | --- | --- | --- |",
     ]
     for o in outcomes:
-        needs = ", ".join(o["requires"]) or "Lecture"
+        needs = ", ".join(o["requires"]) or "—"
         lines.append(f"| {o['id']} | {o['level']} | {needs} | {o['action']} | {o['criterion']} | {o['limit']} |")
     lines.extend([
         "", "## Instructor guide", "",
@@ -406,10 +405,15 @@ def render_pilot(pilot):
                       *activity_table(lecture["activities"], eligible, pilot["exercises"])])
     elif "activities" in lecture:
         lines.extend(["No individual lecture activities scheduled.", ""])
-    for n, minutes in enumerate(totals, 1):
-        title = pilot["lab"]["tasks"][n - 1][1].split("?")[0]
-        steps = [a for a in activities if a["investigation"] == n]
-        lines.extend([f"### {title}? · {minutes} minutes", "", *activity_table(steps, eligible, pilot["exercises"])])
+    for ref, exercise in pilot["exercises"].items():
+        title = exercise["title"]
+        minutes = exercise["minutes"]
+        steps = [a for a in activities if a["exercise"] == ref]
+        lines.extend([f"### {title} · {minutes} minutes", ""])
+        if steps:
+            lines.extend(activity_table(steps, eligible, pilot["exercises"]))
+        else:
+            lines.extend(["Draft exercise. Activities have yet to be defined.", ""])
     lines.extend([
         *teaching_links(pilot),
         *pilot_mappings(outcomes, scheduled(pilot)), "",
@@ -421,7 +425,7 @@ def render_pilot(pilot):
     for c in checks:
         label = c["kind"] + (f" · {c['id']}" if "items" in c else "")
         lines.append(f"| {label} | {', '.join(c['outcomes'])} | {c['evidence']} | {c['limit']} |")
-    return "\n".join(line if line.startswith(("|", "<!--")) else line.replace(". ", ".\n") for line in lines) + "\n"
+    return "\n".join(line if line.startswith(("|", "<!--", "#")) else line.replace(". ", ".\n") for line in lines) + "\n"
 
 
 if __name__ == "__main__":

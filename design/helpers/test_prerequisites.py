@@ -35,24 +35,24 @@ class PrerequisiteTests(unittest.TestCase):
         self.plans[6]["lab"] = {}
         self.assertEqual(self.entry()[2], "Unknown")
 
-    def test_draft_investigation_before_implemented_exercise(self):
-        self.lab["investigations"][0]["schedule"] = [{"drafts": ["EX-01"]}]
-        self.plan["activities"] = [
-            {"id": "demo", "investigation": 1, "teaching": {ITEM: "introduce"}},
-        ]
+    def test_draft_before_implemented_exercise(self):
+        self.labs[7]["LAB-07/EX-01"] = {
+            "draft": True,
+            "activities": [{"id": "demo", "teaching": {ITEM: "introduce"}}],
+        }
         _, use, status, events = self.entry()
-        self.assertEqual((use.order, status), (2, "Covered"))
-        self.assertEqual(events[0].source, "demo")
+        self.assertEqual((use.order, status), (2, "Missing"))
+        self.assertEqual(events[0].source, "LAB-07/EX-01/demo")
 
-    def test_lab_order_changes_status(self):
+    def test_sibling_exercise_cannot_supply_required_learning(self):
         self.labs[7]["LAB-07/EX-01/trace"]["teaching"][ITEM] = "independent"
-        self.assertEqual(self.entry()[2], "Covered")
-        self.lab["investigations"].reverse()
+        self.assertEqual(self.entry()[2], "Missing")
+        self.lab["exercises"].reverse()
         _, use, status, events = self.entry()
-        self.assertEqual((use.order, status), (1, "Late"))
+        self.assertEqual((use.order, status), (1, "Missing"))
         self.assertEqual(events[-1].guidance, "independent")
         del self.plans[6]["reviewed_items"]
-        self.assertIn("earlier coverage unknown", self.entry()[2])
+        self.assertEqual(self.entry()[2], "Unknown")
 
     def test_checks_sample_only_explicit_items_and_never_teach(self):
         self.plan["outcomes"] = [{"id": "rows", "items": [ITEM, "CMP-012"]}]

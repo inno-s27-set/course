@@ -48,6 +48,16 @@ class ReviewTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, error):
                     render_pilot(pilot)
 
+    def test_draft_without_activities_counts_once_in_a_mixed_lab(self):
+        ref = "LAB-07/EX-05"
+        self.pilot["exercises"][ref] = dict(title="Compare", minutes=10, implementation="draft")
+        self.pilot["lab"]["tasks"].append([10, "Compare"])
+        self.pilot["lab"]["minutes"] += 10
+        db = self.build()
+        self.assertEqual(db.execute("SELECT minutes FROM item WHERE id=?", (ref,)).fetchone()[0], 10)
+        self.assertEqual(db.execute("SELECT sum(minutes) FROM item WHERE week=7").fetchone()[0], 110)
+        self.assertIn("Activities have yet to be defined.", render_pilot(self.pilot))
+
     def test_schedule_and_links(self):
         db = self.build()
         self.assertEqual(db.execute(
@@ -119,7 +129,8 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(gap.count("No mapping"), 11)
         lookup = page.split('<article id="CMP-012"')[1].split("</details>")[0]
         self.assertIn("Guided practice · Staff supply the lookup", lookup)
-        self.assertIn("W3-02 · predict-storage, predict-source, LAB-03/investigation-2/compare, LAB-03/investigation-2/repair", lookup)
+        self.assertIn("W3-02 · predict-storage, predict-source, LAB-03/EX-03/compare", lookup)
+        self.assertIn("W3-03 · LAB-03/EX-04/repair", lookup)
         self.assertIn("Independent attempt · Before hints", lookup)
         self.assertIn("select poll and voter filters", lookup)
         self.assertIn("W7-01 · identify, history, LAB-07/EX-02/inspect, LAB-07/EX-02/join, LAB-07/EX-02/page", lookup)

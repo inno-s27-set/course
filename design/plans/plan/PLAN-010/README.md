@@ -6,7 +6,11 @@ requires:
 - PLAN-007
 - PLAN-008
 quiz: QUIZ-10
-exercises: []
+exercises:
+- LAB-10/EX-01
+- LAB-10/EX-02
+- LAB-10/EX-03
+- LAB-10/EX-04
 ---
 
 # PLAN-010 · Investigate a fault and justify a repair
@@ -24,7 +28,7 @@ Quiz — QUIZ-10
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — No exercises linked yet
+- Lab exercises — [LAB-10/EX-01 · 1. Complete the final quiz](brief.md#lab-10ex-01), [LAB-10/EX-02 · 2. Verify the exam workspace](brief.md#lab-10ex-02), [LAB-10/EX-03 · 3. Investigate the failure](brief.md#lab-10ex-03), [LAB-10/EX-04 · 4. Justify and submit a repair](brief.md#lab-10ex-04)
 - [Topic notes](../../../assessment/exam.md) · Reproducible bug reports
 
 ## Lecture · 90 min
@@ -33,8 +37,10 @@ Revisit one incident and compare two earlier choices under changed constraints. 
 
 ## Lab · 180 min
 
-- 15 min — Take the final quiz with four questions on week 9 and one on weeks 1–8
-- 165 min — Reproduce the failure and comparison, test competing causes, compare candidate patches and submit the report and applied repair before leaving
+- 15 min — 1. Complete the final quiz
+- 15 min — 2. Verify the exam workspace
+- 75 min — 3. Investigate the failure
+- 75 min — 4. Justify and submit a repair
 
 ## Check · Evaluate
 

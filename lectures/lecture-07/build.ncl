@@ -7,7 +7,7 @@ let material = import "lecture.ncl" in
   problem_id = plan.problem_id,
   question = plan.problem,
   topic = plan.notes,
-  exercises = std.array.map (fun a => a.exercise) plan.activities,
+  exercises = (import "../../labs/lab-07/lab/lab.ncl").exercises,
   lecture = plan.lecture & {
     # Replace the activity array with the enriched records.
     activities | force = std.array.map

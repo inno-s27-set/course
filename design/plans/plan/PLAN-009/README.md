@@ -6,7 +6,11 @@ requires:
 - PLAN-006
 - PLAN-008
 quiz: QUIZ-09
-exercises: []
+exercises:
+- LAB-09/EX-01
+- LAB-09/EX-02
+- LAB-09/EX-03
+- LAB-09/EX-04
 ---
 
 # PLAN-009 · Poll results time out on staging
@@ -24,7 +28,7 @@ Quiz — QUIZ-09
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — No exercises linked yet
+- Lab exercises — [LAB-09/EX-01 · 1. Check the staging client](brief.md#lab-09ex-01), [LAB-09/EX-02 · 2. Trace two requests](brief.md#lab-09ex-02), [LAB-09/EX-03 · 3. Count failed requests](brief.md#lab-09ex-03), [LAB-09/EX-04 · 4. Evaluate the results report](brief.md#lab-09ex-04)
 - [Topic notes](../../../topics/observability.md) · Customer trial support
 
 ## Lecture · 90 min
@@ -35,9 +39,10 @@ A dashboard summarizes frequency but can obscure repeated events for one request
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 35 min — Request the same closed poll twice. Match the successful response to OpenObserve. For the timeout, use the request ID recorded by the supplied client before dispatch to look for matching events
-- 40 min — Align dashboard filters and compare failed requests with error records
-- 25 min — Set the request interval to 100 ms in the supplied example and check the recorded dispatches against it. Judge the closed-poll results report against the 99% target. Check the timing boundary and account for failed attempts
+- 10 min — 1. Check the staging client
+- 25 min — 2. Trace two requests
+- 40 min — 3. Count failed requests
+- 25 min — 4. Evaluate the results report
 
 ## Check · Evaluate
 

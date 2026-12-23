@@ -71,6 +71,10 @@ def design_gaps(plan, profiles, root=DESIGN):
                 activities.append(f"lecture {field} unknown")
     if not plan.get("activities"):
         activities.append("lab activities unknown")
+    else:
+        for ref, exercise in plan["exercises"].items():
+            if not exercise.get("activities"):
+                activities.append(f"{ref} activities unknown")
     for step in scheduled(plan):
         missing = [field for field in ("supplied", "decisions", "results") if field not in step]
         for number, op in enumerate(activity_operations(step), 1):

@@ -91,8 +91,8 @@ python3 -B design/helpers/test_registry.py
 See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.
 
 Open the [register](../plans/README.md) and follow the source link for a plan.
-Weeks 1–10 import the lab portion from `labs/lab-NN/lab/plan.ncl`.
-Edit lab tasks, allocations and software requirements there.
+Weeks 1–10 use `lab_id` to select `labs/lab-NN/lab/lab.ncl`.
+Edit the recommended exercise order and shared software requirements there. Edit each budget in its exercise.
 Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
 For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.
 Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectures/lecture-03/session.ncl) and [Week 7](../../lectures/lecture-07/session.ncl) sessions.
@@ -128,8 +128,8 @@ The default status is `draft`.
 The directory ID doubles as the plan key until you set `key` in the plan.
 List earlier plan keys in `requires`.
 Use [the setup plan](../plans/plan/PLAN-001/plan.ncl) as a complete example.
-Both `lecture` and `lab` accept a `focus`, a budget in `minutes` and a `tasks` list of pairs such as `[[15, "Predict the result"], [75, "Compare implementations"]]`.
-Timed tasks must fill the budget, including the shared 80 minutes for labs with `routine = true`.
+Lecture summaries and the defense session accept a `focus`, a budget in `minutes` and a `tasks` list of pairs such as `[[15, "Predict the result"], [75, "Compare implementations"]]`.
+Timed tasks must fill the budget. Labs 02–09 reserve 80 minutes for the shared routine.
 A draft without a summary `check` needs no competency target.
 The [earlier teaching notes](../curriculum/weeks.md) preserve the original examples and numbering.
 
@@ -153,14 +153,14 @@ Use `python3 design/helpers/render_scope.py --check` to detect stale output.
 ### Scheduling activities
 
 List timed lecture work in `lecture.activities`. Define lab activities in each exercise’s `exercise.ncl`.
-The lab plan’s top-level `activities` array schedules exercises by ID or imports draft activities in teaching order.
+The loader expands the lab’s ordered `exercises` list and qualifies local activity IDs for reports.
 Omit the lecture list when the breakdown is unknown. Use `activities = []` under `lecture` for a reviewed lecture with no individually scheduled activities.
-A nonempty list must fill the lecture budget. Lab activities must fill each numbered `investigation` in order, excluding the shared routine.
+A nonempty list must fill the lecture budget. Lab activities must fill their own exercise budget.
 Only student lab activities can be practical checkpoints.
 
 Give each activity an `id`, positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
 Set `actor` to `"staff"` or `"student"` in lectures. Existing lab entries default to students.
-Optional `requires` lists earlier activity IDs in lecture then lab order.
+Optional `requires` lists earlier activity IDs within the same lecture or exercise.
 Follow the [splitting guidance](#schedule-an-exercise) when the decision or support changes.
 
 Use arrays of short descriptions for `supplied` choices, `decisions` left to students and expected `results`.
@@ -214,11 +214,11 @@ An operation has no shared ID. Refer to its activity and position when reviewing
 ### Schedule an exercise
 
 Edit [student instructions](../../labs.md#lab-owned-nickel-specifications) in the private lab.
-Keep proposed investigations in the relevant [topic notes](../topics/README.md) and link them from the problem.
-In the lab’s `lab/plan.ncl`, schedule an exercise by its local `EX-NN` ID. Its directory supplies the activities, outcomes and capabilities.
-Use `outcome_requires` to list earlier weekly outcomes required by every outcome that has no local prerequisite.
-When several drafts share one investigation budget, schedule the group once with `group = "investigation-2"` for the second investigation.
-Keep its [shared activities and instructor notes](../labs/investigation.ncl) in the lab’s `lab/investigation.ncl` until the individual exercises have their own activities.
+List the local `EX-NN` ID once in `lab/lab.ncl`.
+Give the exercise its own problem, starting state, time budget and observable result.
+Share setup instructions and provide a fresh fixture when another exercise could have changed the state.
+An exercise can require prior learning. It must work without completing another exercise.
+Keep instructor notes and required capabilities with the exercise, including detailed drafts.
 Split activities when the decision, support, working state or expected evidence changes.
 Use one local key per required behavior in the `capabilities` record.
 An empty record means the exercise requires no software.
@@ -268,28 +268,16 @@ This excerpt from a possible `exercise.ncl` shows the capabilities and activitie
 }
 ```
 
-In the private `lab/plan.ncl`, schedule the exercise once in teaching order.
-
-```nickel
-{
-  exercise = "EX-04",
-  investigation = 3,
-  minutes = 15,
-  requires = ["predict"],
-}
-```
-
-Here `predict` is an earlier activity in the plan.
+In `lab/lab.ncl`, include `"EX-04"` in the `exercises` array.
 A practical check can set `checkpoint = "LAB-07/EX-04/compare"`.
 
 #### Check a schedule
 
 Give each exercise the sum of its activity minutes.
-Those activities fill the investigation budget across the scheduled exercises.
-To require an earlier exercise activity, use its qualified `EX-NN/local-id` in the schedule entry.
-Put lecture, draft and grading requirements in `software_need` on the corresponding activity or check.
+The exercise budgets and `routine_minutes` must fill the lab total.
+Put lecture and grading requirements in `software_need` on the corresponding activity or check.
 Use `no_software` with a reason for work that needs none.
-Use top-level `software_requirements` for a list of shared setup needs or remaining outline requirements.
+Use `software_requirements` in `lab.ncl` for a list of shared setup needs or remaining outline requirements.
 Move outline requirements to the relevant exercise, activity or check as the plan becomes detailed.
 
 Run the renderers below.
@@ -415,7 +403,7 @@ Open the [prerequisite review](../curriculum/prerequisites.md) to compare each s
 The exercise pages derive prior learning by walking operations in order, first within each activity and then across the exercise. Explicit lab entry requirements still apply independently.
 The report also shows activity assumptions and each operation’s `requires` at the point of use.
 Only earlier operations can prepare a later operation within the same activity. An unsequenced activity link cannot establish that order.
-It walks investigations and activities in schedule order and uses the weekly schedule for labs that still contain only draft groups.
+The report shows other exercises in the same lab for context. They cannot satisfy an exercise’s prerequisites.
 Unscheduled proposals, stack membership, outcomes and check prompts earn no teaching credit.
 Only a check’s explicit `items` appear in the last column. Follow its link for the prompt and limits.
 An unplaced check has unknown order. Guidance left unspecified stays unknown.
@@ -520,7 +508,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   The existing pilot validator also checks timing, coverage and checkpoint references.
   SQLite enforces unique links and valid endpoints.
 - Read activity totals from the activity records, never by summing outcome rows.
-  Week 7 replaces both coarse investigations with nine steps totaling 100 minutes.
+  Week 7 has four exercises totaling 100 minutes.
   Count each replay once even when it addresses multiple outcomes.
   Outside the pilot, activities describe the whole session including setup or transitions.
 - Review the period prompts and final criteria against the assessment documents whenever rules change.

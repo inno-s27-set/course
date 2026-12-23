@@ -14,8 +14,8 @@ let Session = {
   status | optional | String,
   requires | optional | Array String,
   lecture | optional | Session,
+  lab_id | optional | String,
   lab | optional | Session,
-  activities | optional | Array Record,
   outcomes | optional | Array Record,
   checks | optional | Array Record,
   ..

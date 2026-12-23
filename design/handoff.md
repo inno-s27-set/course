@@ -52,7 +52,7 @@ Pilot the proposed 45 and 55 minutes, including the report and simulated claim r
 - Questions 141–143 produced the week 7 paper walkthrough and provisional outcomes.
   No live trial has taken place.
 - Questions 125–140 developed the [paired counting investigations](curriculum/weeks.md#week-7-example-to-pilot), [scoring](assessment/assessment.md#week-7-counting-checks) and formative prompts.
-  Labs 2–9 each have two or three investigations.
+  Labs 2–9 now schedule independent exercises within the 100-minute work budget.
   Introduce [OpenObserve](topics/observability.md#introducing-openobserve) hands-on in week 4.
 - Questions 96–109 set [passing and reassessment rules](assessment/assessment.md#passing-criteria).
   All component minimums together yield 59/100, one point below the provisional course pass mark.

@@ -73,7 +73,7 @@ def populate(db, plans, pilot, data, targets):
     links = []
 
     def add(key, kind, title, *paragraphs, level="", minutes=0, status="", evidence=""):
-        if not re.fullmatch(r"(?:LAB-[0-9]{2}/(?:EX-[0-9]{2}|investigation-[0-9]+)/)?[A-Za-z0-9_-]+", key) or not all(
+        if not re.fullmatch(r"(?:[A-Za-z0-9_-]+|LAB-[0-9]{2}/EX-[0-9]{2}(?:/[A-Za-z0-9_-]+)?)", key) or not all(
                 s.strip() for s in (title, *paragraphs)):
             raise ValueError(f"Invalid ID or blank content in {key}")
         db.execute("INSERT INTO item VALUES(?,?,?,?,?,?,?,?,?)",
@@ -98,8 +98,13 @@ def populate(db, plans, pilot, data, targets):
             "Success · " + plan["check"], plan["limit"], "Gap · " + t["gap"],
             level=plan["level"])
         connect(key, "requires", plan["requires"])
+        if plan.get("activities"):
+            for ref, exercise in plan["exercises"].items():
+                if not exercise.get("activities"):
+                    add(ref, "Activity", exercise["title"], minutes=exercise["minutes"])
+                    connect(key, "practice", [ref])
         if key != pilot["key"]:
-            if plan.get("exercises"):
+            if plan.get("activities"):
                 for step in plan["activities"]:
                     if step.get("actor") == "staff":
                         continue

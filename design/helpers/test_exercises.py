@@ -19,36 +19,11 @@ PLAN = """{
   title = "Pilot",
   problem = "Which input would distinguish the repairs?",
   candidates = ["LAB-01/EX-99"],
-  lab = {
-    routine = true,
-    minutes = 180,
-    tasks = [
-      [20, "Prepare?"],
-      [80, "Compare?"],
-    ],
-  },
-  activities = [
-    {
-      id = "prepare",
-      investigation = 1,
-      minutes = 20,
-      outcomes = ["W1-01"],
-      task = "Predict.",
-      support = "Give the rule.",
-      operations = [{action = "Predict.", result = "A count.", role = "guided", tools = []}],
-      no_software = "On paper.",
-    },
-    {
-      exercise = "EX-01",
-      minutes = 80,
-      investigation = 2,
-      requires = ["prepare"],
-    },
-  ],
+  lab_id = "LAB-01",
   checks = [
     {
       id = "prediction",
-      checkpoint = "prepare",
+      checkpoint = "LAB-01/EX-01/run",
       outcomes = ["W1-01"],
       kind = "Sample",
       evidence = "Prediction",
@@ -68,7 +43,18 @@ PLAN = """{
 }
 """
 
+LAB = """{
+  id = "LAB-01",
+  minutes = 180,
+  routine_minutes = 80,
+  environment = "Local replay",
+  stack = ["TOOL-024"],
+  exercises = ["EX-01"],
+}
+"""
+
 EX = """{
+  minutes = 100,
   id = "EX-01",
   student = { title = "Compare", sections = [{ heading = "Run", text = "Compare." }] },
   requires = [],
@@ -91,7 +77,7 @@ EX = """{
   activities = [
     {
       id = "run",
-      minutes = 50,
+      minutes = 70,
       task = "Run the two candidates.",
       support = "Show the runner.",
       outcomes = ["W1-01"],
@@ -123,6 +109,8 @@ class ExerciseTests(unittest.TestCase):
         for path, text in ((self.source, PLAN), (self.exercise, EX)):
             path.parent.mkdir(parents=True)
             path.write_text(text)
+        self.lab = self.exercise.parents[2] / "lab.ncl"
+        self.lab.write_text(LAB)
 
     def plan(self):
         return load_plans(self.plans)["PLAN-001"]
@@ -130,8 +118,8 @@ class ExerciseTests(unittest.TestCase):
     def test_shared_schedule(self):
         plans = load_plans(self.plans)
         plan = plans["PLAN-001"]
-        self.assertEqual([a["id"] for a in plan["activities"]], ["prepare", "LAB-01/EX-01/run", "LAB-01/EX-01/judge"])
-        self.assertEqual([a.get("requires") for a in plan["activities"]], [None, ["prepare"], ["LAB-01/EX-01/run"]])
+        self.assertEqual([a["id"] for a in plan["activities"]], ["LAB-01/EX-01/run", "LAB-01/EX-01/judge"])
+        self.assertEqual([a.get("requires") for a in plan["activities"]], [[], ["LAB-01/EX-01/run"]])
         self.assertEqual(schedule(plan, 5, 10)["last"], 135)
         guide = views(plans, self.plans)[self.source.with_name("README.md")]
         self.assertIn("LAB-01/EX-01/judge", guide)
@@ -154,50 +142,54 @@ class ExerciseTests(unittest.TestCase):
         tools = tool_review(plans, {"checks": {"PLAN-001": profiles}}, self.plans)
         self.assertIn("[W1 · LAB-01/EX-01/run](../plans/plan/PLAN-001/README.md#operations-and-tools)", tools)
 
+    def test_mixed_schedule_retains_draft_budget_and_capabilities(self):
+        self.lab.write_text(LAB.replace("180", "190").replace('"EX-01"', '"EX-01", "EX-02"'))
+        draft = self.exercise.parent.parent / "exercise-02/exercise.ncl"
+        draft.parent.mkdir()
+        draft.write_text("""{
+          id = "EX-02", draft = true, minutes = 10,
+          capabilities = { reset = "Supply a fresh poll." },
+          student = { title = "Reset", sections = [{ heading = "Try", text = "Reset." }] },
+        }""")
+        plan = self.plan()
+        self.assertEqual(plan["lab"]["tasks"][-1], [10, "Reset"])
+        self.assertEqual(exercise_requirements(plan)["LAB-01/EX-02"],
+                         ([], ["LAB-01/EX-02/reset"]))
+        self.assertEqual(build_status(plan), "unavailable")
+        self.assertIn("Reset · 10 min", render(plan))
+
+    def test_shared_routine_requires_the_full_time_allocation(self):
+        self.lab.write_text(LAB.replace("180", "170").replace("= 80", "= 70"))
+        with self.assertRaisesRegex(ValueError, "shared routine"):
+            self.plan()
+
     def test_mixed_competency_model(self):
         plans = load_plans()
         pilot = plans["count"]
-        for step in pilot["activities"]:
-            step.pop("software", None)
-            step.pop("exercise", None)
-        for step in pilot["lecture"]["activities"] + pilot["checks"]:
-            step.pop("software", None)
-        pilot["exercises"] = self.plan()["exercises"]
         step = pilot["activities"][0]
-        old = step["id"]
-        step.update(exercise="LAB-01/EX-01", id="LAB-01/EX-01/run")
-        for activity in pilot["activities"]:
-            if "requires" in activity:
-                activity["requires"] = [step["id"] if k == old else k for k in activity["requires"]]
-        for check in pilot["checks"]:
-            if check.get("checkpoint") == old:
-                check["checkpoint"] = step["id"]
+        self.assertEqual(step["exercise"], "LAB-07/EX-01")
         db = model(plans, pilot, load_competencies())
         self.addCleanup(db.close)
-        minutes, = db.execute("SELECT minutes FROM item WHERE id='LAB-01/EX-01/run'").fetchone()
+        minutes, = db.execute("SELECT minutes FROM item WHERE id='LAB-07/EX-01/start'").fetchone()
         self.assertEqual(minutes, step["minutes"])
 
     def test_invalid_schedules(self):
         for old, new, message in (
-            ('"EX-01"', '"EX-1"', "Invalid lab exercise ID"),
-            ('"EX-01"', '"EX-02"', "exercise-02"),
+            ('"LAB-01"', '"LAB-02"', "single lab reference"),
             ('"LAB-01/EX-01/judge"', '"judge"', "checkpoint"),
             ('"LAB-01/EX-01/judge"', '"LAB-01/EX-01/missing"', "checkpoint"),
-            ('["prepare"]', '["LAB-01/EX-01/judge"]', "earlier activities"),
-            ("minutes = 80", "minutes = 81", "exercise budget"),
-            ("minutes = 80", 'minutes = 80, id = "inline"', "Inline activity"),
-            ('activities = [', 'activities = [{ exercise = "EX-01", minutes = 80, investigation = 2 },',
-             "Repeated exercise"),
         ):
             with self.subTest(new=new), self.assertRaisesRegex(ValueError, message):
                 self.source.write_text(PLAN.replace(old, new))
                 self.plan()
         self.source.write_text(PLAN)
         for old, new, message in (
+            ("minutes = 100", "minutes = 101", "exercise budget"),
+            ('["run"]', '["EX-02/run"]', "out-of-order"),
             ('id = "EX-01"', 'id = "EX-02"', "expected EX-01"),
-            ('["run"]', '["judge"]', "earlier activities"),
-            ('["run"]', '["missing"]', "earlier activities"),
-            ('id = "run"', 'id = "judge"', "duplicate ID"),
+            ('["run"]', '["judge"]', "out-of-order"),
+            ('["run"]', '["missing"]', "out-of-order"),
+            ('id = "judge"', 'id = "run"', "Duplicate ID"),
         ):
             with self.subTest(new=new), self.assertRaisesRegex(ValueError, message):
                 self.exercise.write_text(EX.replace(old, new))
@@ -208,11 +200,11 @@ class ExerciseTests(unittest.TestCase):
             self.source.write_text(PLAN + "& { " + field + " }")
             with self.assertRaisesRegex(ValueError, "derived fields"):
                 self.plan()
-        standalone = PLAN.replace('"prepare"', '"LAB-01/EX-99/fake"')
+        standalone = PLAN + "& { activities = [] }"
         lecture = PLAN + '& { lecture.activities = [{ id = "LAB-01/EX-99/fake" }] }'
         for source in (standalone, lecture):
             self.source.write_text(source)
-            with self.assertRaisesRegex(ValueError, "reserved"):
+            with self.assertRaisesRegex(ValueError, "reserved|derived fields"):
                 self.plan()
 
     def test_standalone_outline_without_catalogues(self):
@@ -264,7 +256,7 @@ class ExerciseTests(unittest.TestCase):
         other.write_text(EX.replace("EX-01", "EX-02"))
         with self.assertRaisesRegex(ValueError, "Missing directory"):
             check_directory(self.course, lab.name, pin, "lab/exercises/exercise-02")
-        self.source.write_text(PLAN.replace("EX-01", "EX-02"))
+        self.lab.write_text(LAB.replace("EX-01", "EX-02"))
         with self.assertRaisesRegex(ValueError, "sources differ"):
             self.plan()
 

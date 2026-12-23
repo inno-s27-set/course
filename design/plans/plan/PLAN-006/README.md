@@ -4,7 +4,11 @@ status: draft
 requires:
 - PLAN-005
 quiz: QUIZ-06
-exercises: []
+exercises:
+- LAB-06/EX-01
+- LAB-06/EX-02
+- LAB-06/EX-03
+- LAB-06/EX-04
 ---
 
 # PLAN-006 · A valid vote change gets the wrong status
@@ -22,7 +26,7 @@ Quiz — QUIZ-06
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — No exercises linked yet
+- Lab exercises — [LAB-06/EX-01 · 1. Prepare the vote change](brief.md#lab-06ex-01), [LAB-06/EX-02 · 2. Trace a vote change](brief.md#lab-06ex-02), [LAB-06/EX-03 · 3. Check the status repair](brief.md#lab-06ex-03), [LAB-06/EX-04 · 4. Test a switch after closure](brief.md#lab-06ex-04)
 - [Topic notes](../../../topics/backend.md) · Maintenance and architecture
 
 ## Lecture · 90 min
@@ -33,8 +37,10 @@ Separating the FastAPI handler and service makes a rule easier to test in isolat
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 65 min — Why does a valid vote change receive the wrong status? Match Ana’s switch to the HTTP handler. Inspect the input and caller at a local breakpoint, compare the service branch with its staging log, patch it and run unit and regression checks
-- 35 min — Can a small change reproduce a failure across two components? On a reset local copy introduce a defect that permits voting after closure. Choose a breakpoint, replay a switch after closure and inspect the caller and open flag. Revert, reset and verify rejection and an unchanged choice
+- 10 min — 1. Prepare the vote change
+- 25 min — 2. Trace a vote change
+- 30 min — 3. Check the status repair
+- 35 min — 4. Test a switch after closure
 
 ## Check · Apply
 

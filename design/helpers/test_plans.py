@@ -68,7 +68,7 @@ class PlanTests(unittest.TestCase):
         self.assertIn("Which vote counts?", pages[page])
         self.assertIn("(../../../problems/prob/PROB-001.md)", pages[page])
         self.assertIn("(../problems/prob/PROB-001.md)", pages[CURRICULUM / "scope.md"])
-        for invalid in ("PROB-999", "LAB-03/investigation-2", ["PROB-001"]):
+        for invalid in ("PROB-999", "LAB-03/EX-03", ["PROB-001"]):
             plan["problem_id"] = invalid
             with self.assertRaisesRegex(ValueError, "Invalid PROB reference"):
                 views(plans, self.root)
@@ -102,12 +102,12 @@ class PlanTests(unittest.TestCase):
         self.assertEqual([a["id"] for a in plan["activities"] if any("TOOL-024" in op["tools"] for op in a["operations"])],
                          ["LAB-07/EX-03/compare", "LAB-07/EX-04/judge", "LAB-07/EX-04/vary"])
         dependencies = {o["id"]: o["requires"] for o in plan["outcomes"]}
-        self.assertEqual(dependencies["W7-02"], ["W7-01"])
+        self.assertEqual(dependencies["W7-02"], [])
         self.assertEqual(dependencies["W7-03"], ["W7-02"])
         for key in ("W7-04", "W7-05"):
-            self.assertEqual(dependencies[key], ["W7-03"])
+            self.assertEqual(dependencies[key], [])
         steps = {a["id"]: a for a in plan["activities"]}
-        self.assertEqual(steps["LAB-07/EX-04/choose"]["requires"], ["LAB-07/EX-03/explain"])
+        self.assertEqual(steps["LAB-07/EX-04/choose"]["requires"], [])
         self.assertIn("TOOL-023", steps["LAB-07/EX-03/explain"]["operations"][-1]["tools"])
         self.assertEqual(steps["LAB-07/EX-04/choose"]["operations"][0]["role"], "guided")
         self.assertFalse(any(any("TOOL-027" in op["tools"] for op in a["operations"]) for a in plan["activities"]))
@@ -137,7 +137,7 @@ class PlanTests(unittest.TestCase):
         self.assertIn("unavailable", check_sources(self.root))
         labs.mkdir()
         (labs / "lab-01").mkdir()
-        with self.assertRaisesRegex(ValueError, "lab-01/lab/plan.ncl"):
+        with self.assertRaisesRegex(ValueError, "lab-01/lab/lab.ncl"):
             check_sources(self.root)
 
     def test_lecture_tool_summary_excludes_practice_and_allows_unknown_tools(self):
@@ -225,11 +225,13 @@ class PlanTests(unittest.TestCase):
     def test_lecture_guide_and_lab_clock(self):
         plans = self.lecture_plan()
         plan = plans["count"]
-        plan["activities"][0]["requires"] = ["forecast"]
+        with patch.dict(plan["activities"][0], {"requires": ["forecast"]}):
+            with self.assertRaisesRegex(ValueError, "local prerequisites"):
+                validate(plans)
         pages = views(plans, self.root)
         page = pages[self.records / "PLAN-007/README.md"]
         guide = page.split("## Instructor guide")[1]
-        self.assertIn("The 180-minute lab includes 100 minutes for the 2 investigations "
+        self.assertIn("The 180-minute lab includes 100 minutes for the 4 exercises "
                       "and 80 minutes for the shared routine.", guide)
         self.assertLess(guide.index("· model —"), guide.index("· forecast —"))
         self.assertLess(guide.index("· forecast —"), guide.index("· LAB-07/EX-02/inspect —"))
@@ -272,11 +274,10 @@ class PlanTests(unittest.TestCase):
             (staff, {"teaching": {"CONCEPT-009": "guided"}}, "teaching role"),
             (staff, {"decisions": ["Choose"]}, "Student decisions"),
             (staff, {"requires": ["forecast"]}, "earlier activities"),
-            (staff, {"outcomes": ["W7-02"]}, "precedes prerequisite"),
+            (staff, {"outcomes": ["W7-03"]}, "precedes prerequisite"),
             (student, {"outcomes": ["missing"]}, "outcome references"),
             (student, {"exercise": "LAB-07/EX-99"}, "Unscheduled exercise"),
             (student, {"minutes": 39}, "lecture budget"),
-            (student, {"investigation": 1}, "Lecture activity"),
             (student, {"results": [" "]}, "results"),
             (student, {"no_operation": ""}, "operation mapping"),
             (staff, {"no_operation": "Reasoning"}, "operation mapping"),
@@ -290,27 +291,20 @@ class PlanTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, error):
                     validate(plans)
 
-    def test_optional_exercise_links(self):
+    def test_required_exercise_links(self):
         plans = load_plans(self.root)
         steps = plans["persistence"]["activities"]
         page = self.records / "PLAN-003/README.md"
         linked = views(plans, self.root)
-        link = "(brief.md#lab-03investigation-2)"
-        rows = [line for line in linked[page].splitlines() if link in line]
-        self.assertEqual(len(rows), 3)
-        self.assertIn("Lab exercises", rows.pop(0))
-        for row, step in zip(rows, ("LAB-03/investigation-2/compare", "LAB-03/investigation-2/repair")):
-            self.assertIn(f"· {step} —", row)
-            self.assertIn("W3-02", row)
         for step in steps:
-            step.pop("exercise", None)
-        standalone = views(plans, self.root)
-        self.assertNotIn(link, standalone[page])
-        coverage = CURRICULUM / "topic-coverage.md"
-        self.assertEqual(linked[coverage], standalone[coverage])
-        for invalid in ("LAB-07/EX-99", "CONCEPT-002", ["LAB-03/investigation-2"]):
+            link = "(brief.md#" + step["exercise"].lower().replace("/", "") + ")"
+            rows = [line for line in linked[page].splitlines() if link in line]
+            self.assertEqual(len(rows), 2)
+            self.assertIn("Lab exercises", rows[0])
+            self.assertIn(step["id"], rows[1])
+        for invalid in ("LAB-07/EX-99", "CONCEPT-002", ["LAB-03/EX-03"], None):
             steps[0]["exercise"] = invalid
-            with self.assertRaisesRegex(ValueError, "Unscheduled exercise"):
+            with self.assertRaisesRegex(ValueError, "exercise order"):
                 views(plans, self.root)
 
     def test_all_weeks_use_local_briefs(self):
@@ -360,8 +354,8 @@ class PlanTests(unittest.TestCase):
         self.assertNotIn("CONCEPT-003", page)
         for source, role, ref in [
             ("Lecture", "Exposure", "CONCEPT-001"),
-            ("LAB-03/investigation-2/compare", "3. Guided practice", "CONCEPT-001"),
-            ("LAB-03/investigation-2/repair", "3. Assumed prerequisite", "CONCEPT-002"),
+            ("LAB-03/EX-03/compare", "3. Guided practice", "CONCEPT-001"),
+            ("LAB-03/EX-04/repair", "3. Assumed prerequisite", "CONCEPT-002"),
             ("W3-02", "Required for outcome", "PRIN-001"),
             ("mount-demo", "Demonstration (guided)", "PRIN-002"),
         ]:
@@ -371,7 +365,7 @@ class PlanTests(unittest.TestCase):
                 self.assertNotIn("PRIN-001", row)
         self.assertIn("Lecture · 90 min", page)
         self.assertIn("Lab · 180 min", page)
-        self.assertEqual([m for m, _ in plans["persistence"]["lab"]["tasks"]], [15, 85])
+        self.assertEqual([m for m, _ in plans["persistence"]["lab"]["tasks"]], [5, 10, 35, 50])
         self.assertEqual(load_competencies()["checks"]["persistence"], {
             "recovery-demo": ["Proposed", "Sample"], "mount-demo": ["Proposed", "Sample"]})
 
@@ -416,7 +410,7 @@ class PlanTests(unittest.TestCase):
         self.assertNotIn("mount-demo", rows["PRIN-001"])
         self.assertIn("[mount-demo]", rows["PRIN-002"])
         self.assertIn("Unknown | Unknown | Unknown | Unknown | Unknown", rows["CONCEPT-003"])
-        self.assertIn("[LAB-03/investigation-2/repair]", rows["CONCEPT-002"])
+        self.assertIn("[LAB-03/EX-04/repair]", rows["CONCEPT-002"])
         inspection = next(line for line in page.splitlines() if line.startswith("| [CMP-012") and "PLAN-007/" in line)
         for number in (2, 3, 5):
             self.assertIn(f"[LAB-07/EX-02/inspect](../plans/plan/PLAN-007/README.md#operations-and-tools) · operation {number}", inspection)
@@ -432,9 +426,9 @@ class PlanTests(unittest.TestCase):
             (step["id"], step["minutes"], step.get("exercise"), step["outcomes"])
             for step in plan["activities"]
         ], [
-            ("verify-build", 35, None, ["W4-01"]),
-            ("LAB-04/investigation-2/probe", 35, "LAB-04/investigation-2", ["W4-02"]),
-            ("LAB-04/investigation-2/retest", 30, "LAB-04/investigation-2", ["W4-02"]),
+            ("LAB-04/EX-01/verify-build", 35, "LAB-04/EX-01", ["W4-01"]),
+            ("LAB-04/EX-02/probe", 35, "LAB-04/EX-02", ["W4-02"]),
+            ("LAB-04/EX-03/retest", 30, "LAB-04/EX-03", ["W4-03"]),
         ])
         self.assertEqual(load_competencies()["checks"]["staging"], {
             "build-demo": ["Proposed", "Sample"], "route-demo": ["Proposed", "Sample"]})
@@ -442,11 +436,11 @@ class PlanTests(unittest.TestCase):
             check["id"]: (check["checkpoint"], check["outcomes"], check["guidance"])
             for check in plan["checks"]
         }, {
-            "build-demo": ("verify-build", ["W4-01"], "guided"),
-            "route-demo": ("LAB-04/investigation-2/retest", ["W4-02"], "guided"),
+            "build-demo": ("LAB-04/EX-01/verify-build", ["W4-01"], "guided"),
+            "route-demo": ("LAB-04/EX-03/retest", ["W4-02", "W4-03"], "guided"),
         })
         page = views(plans, self.root)[self.records / "PLAN-004/README.md"]
-        self.assertEqual(page.count("(brief.md#lab-04investigation-2)"), 3)
+        self.assertEqual(page.count("(brief.md#lab-04ex-02)"), 2)
 
     def test_networking_across_weeks(self):
         page = views(load_plans(self.root), self.root)[CURRICULUM / "topic-coverage.md"]
@@ -456,7 +450,7 @@ class PlanTests(unittest.TestCase):
         staging = next(line for line in requests if "PLAN-004/" in line)
         self.assertNotIn("[recovery-demo]", recovery)
         self.assertNotIn("[route-demo]", recovery)
-        for label in ("[LAB-04/investigation-2/probe]", "[LAB-04/investigation-2/retest]", "[route-demo]", "[W4-02]"):
+        for label in ("[LAB-04/EX-02/probe]", "[LAB-04/EX-03/retest]", "[route-demo]", "[W4-02]"):
             self.assertIn(label, staging)
         containers = page.split("## [Containers]", 1)[1].split("\n## ", 1)[0]
         for section in (containers, networking):
@@ -472,8 +466,8 @@ class PlanTests(unittest.TestCase):
             source.write('& { lecture = { introduce = ["CONCEPT-002"] } }\n')
         members = {"containers": ["CONCEPT-002", "CONCEPT-001"], "other": ["CONCEPT-002", "CONCEPT-005"]}
         page = topic_coverage(load_plans(self.root), members)
-        self.assertEqual(page.count("[Week 3](../plans/plan/PLAN-003/README.md) · 175 min"), 1)
-        self.assertEqual(page.count("[recover]"), 1)
+        self.assertEqual(page.count("[Week 3](../plans/plan/PLAN-003/README.md) · 170 min"), 1)
+        self.assertEqual(page.count("[LAB-03/EX-02/recover]"), 1)
         rows = [
             line for line in page.splitlines() if line.startswith("| [CONCEPT-002")
             and ("PLAN-003/" in line or f"{self.draft_id}/" in line)

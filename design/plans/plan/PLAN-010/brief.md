@@ -6,7 +6,72 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-No exercises scheduled.
+### LAB-10/EX-01
+
+1. Complete the final quiz · 15 min
+
+Draft exercise. No implementation available.
+
+Answer four questions on Week 9 and one on Weeks 1–8 individually under supervision.
+Do not use AI assistance, consult peers or share exam work.
+
+Submit your answers before starting the investigation.
+
+**Required capabilities**
+
+Not specified yet.
+
+### LAB-10/EX-02
+
+2. Verify the exam workspace · 15 min
+
+Draft exercise. No implementation available.
+
+After submitting the quiz, work individually under supervision. Check the supplied revision and seed in your own working copy.
+
+Confirm that you can start the application and have separate copies for both repairs. Preserve the starting state for comparison.
+
+**Required capabilities**
+
+Not specified yet.
+
+### LAB-10/EX-03
+
+3. Investigate the failure · 75 min
+
+Draft exercise. No implementation available.
+
+Use a clean copy of the assigned faulty revision with its seed and the two supplied cases.
+
+Work individually under supervision without AI assistance, peer help or sharing exam work.
+Reproduce the failure and comparison case.
+Match observations across a component boundary for the same request and test competing explanations.
+
+Record the revision, inputs and observations.
+Explain which evidence distinguishes the causes.
+
+**Required capabilities**
+
+Not specified yet.
+
+### LAB-10/EX-04
+
+4. Justify and submit a repair · 75 min
+
+Draft exercise. No implementation available.
+
+Use the assigned faulty revision, seed, failure and comparison cases, and both supplied patches. Record a fresh baseline for each case.
+
+Work individually under supervision without AI assistance, peer help or sharing exam work.
+Test both candidates in separate copies of the same faulty revision with identical starting data.
+Choose an input that distinguishes them and verify your chosen repair on both original cases.
+
+Submit your report and applied repair before leaving.
+Include the predictions, observations and reason for your choice.
+
+**Required capabilities**
+
+Not specified yet.
 
 ## Other requirements
 
@@ -15,7 +80,11 @@ No exercises scheduled.
 
 ## Gaps and verification
 
-- Schedule the exercises and define their activities.
+- Define activities for the scheduled exercises.
 - Specify the lecture activities and their software needs.
 - Identify the checks and their evidence.
+- LAB-10/EX-01 lacks a lab implementation.
+- LAB-10/EX-02 lacks a lab implementation.
+- LAB-10/EX-03 lacks a lab implementation.
+- LAB-10/EX-04 lacks a lab implementation.
 - Capability support remains unverified in this brief. Check behavior on the pinned build.

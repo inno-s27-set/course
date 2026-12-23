@@ -130,7 +130,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("[W7](#tool-005)", result)
         self.assertIn("### TOOL-005", result)
         self.assertRegex(result, r"W7 · lookup\]\(../../lectures/lecture-07/session.ncl#L[0-9]+\)")
-        self.assertRegex(result, r"W3 · recover\]\(../plans/plan/PLAN-003/README.md#instructor-guide\) — Practised · 2. Submit the prepared save for Bo. · guided")
+        self.assertRegex(result, r"W3 · LAB-03/EX-02/recover\]\(../plans/plan/PLAN-003/README.md#operations-and-tools\) — Practised · 2. Submit the prepared save for Bo. · guided")
         self.assertRegex(result, r"W7 · LAB-07/EX-02/join\]\(../plans/plan/PLAN-007/README.md#operations-and-tools\) — Practised · 1. Join the choices .* · guided")
 
     def test_invalid_references(self):

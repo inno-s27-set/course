@@ -29,8 +29,8 @@ Individual practical checks sample students. They do not establish use by everyo
 Only earlier student practice supports an assumption or check.
 Checks follow their named activity. For checks without a checkpoint, only prior weeks count.
 
-- [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Git (Assumed). Prior practice unknown.
-- [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Course script (./lab) (Assumed). Prior practice unknown.
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Git (Assumed). Prior practice unknown.
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Course script (./lab) (Assumed). Prior practice unknown.
 - [W4 · build-demo](../plans/plan/PLAN-004/plan.ncl#L24) — Tested tools unknown (Individual practical).
 - [W4 · route-demo](../plans/plan/PLAN-004/plan.ncl#L35) — Tested tools unknown (Individual practical).
 - [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L60) — psql (Individual practical). Prior practice unknown.
@@ -108,11 +108,11 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **OpenObserve**
 
-- [W4 · LAB-04/investigation-2/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 1. Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. · guided
-- [W4 · LAB-04/investigation-2/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 3. Match the control to a fresh event by time, path and status. · guided
-- [W4 · LAB-04/investigation-2/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 4. Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt. · guided
-- [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 5. Match the responses to fresh application events. · guided
-- [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 6. Recheck the viewer publication and refresh it through SSH. · guided
+- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 1. Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. · guided
+- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 3. Match the control to a fresh event by time, path and status. · guided
+- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 4. Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt. · guided
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 5. Match the responses to fresh application events. · guided
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 6. Recheck the viewer publication and refresh it through SSH. · guided
 
 ### TOOL-005
 
@@ -139,9 +139,9 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **Git**
 
-- [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Assumed · 1. Apply the supplied mount patch and inspect the diff.
-- [W4 · verify-build](../plans/plan/PLAN-004/README.md#instructor-guide) — Practised · 1. Connect to the assigned VM and compare the checkout with the requested commit. · guided
-- [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 1. Advance the VM checkout to the supplied binding patch and inspect the diff.
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Assumed · 1. Apply the supplied mount patch and inspect the diff.
+- [W4 · LAB-04/EX-01/verify-build](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 1. Connect to the assigned VM and compare the checkout with the requested commit. · guided
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 1. Advance the VM checkout to the supplied binding patch and inspect the diff.
 - [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
 
 ### TOOL-009
@@ -157,54 +157,56 @@ One recorded week means a single known appearance. Further uses may be missing.
 **Docker Compose**
 
 - [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L28) — Staff supply
-- [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 1. Record both container IDs and uptimes and look up Ada in poll 31. · guided
-- [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 3. Inspect the project and logs and restart only the hung application. · guided
-- [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 4. Retry the save, look up the original vote and compare database identity and uptime. · guided
+- [W3 · LAB-03/EX-01/baseline](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 1. Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
+- [W3 · LAB-03/EX-02/recover](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 1. Record both container IDs and uptimes and look up Ada in poll 31. · guided
+- [W3 · LAB-03/EX-02/recover](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Inspect the project and logs and restart only the hung application. · guided
+- [W3 · LAB-03/EX-02/recover](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 4. Retry the save, look up the original vote and compare database identity and uptime. · guided
 - [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L36) — Individual practical · Proposed, guided
-- [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Restart only PostgreSQL. After readiness, compare IDs and uptimes and look up Ada in poll 31. · guided
-- [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Replace only PostgreSQL. After readiness, compare IDs and uptimes and repeat the lookup. · guided
-- [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 5. Compare the mount destination with the data directory. · guided
-- [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided
-- [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Save B for Ada in poll 32 locally. Replace PostgreSQL with records, then spare, then records again. Check the mount and vote after each replacement. · guided
-- [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 5. Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided
+- [W3 · LAB-03/EX-03/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Restart only PostgreSQL. After readiness, compare IDs and uptimes and look up Ada in poll 31. · guided
+- [W3 · LAB-03/EX-03/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Replace only PostgreSQL. After readiness, compare IDs and uptimes and repeat the lookup. · guided
+- [W3 · LAB-03/EX-03/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 5. Compare the mount destination with the data directory. · guided
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Save B for Ada in poll 32 locally. Replace PostgreSQL with records, then spare, then records again. Check the mount and vote after each replacement. · guided
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 5. Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided
 - [W3 · mount-demo](../plans/plan/PLAN-003/plan.ncl#L48) — Individual practical · Proposed, guided
-- [W4 · LAB-04/investigation-2/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 5. Inspect the running container’s publication and the Caddy route.
-- [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 3. Redeploy and compare the serving revision and routes.
+- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 5. Inspect the running container’s publication and the Caddy route.
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 3. Redeploy and compare the serving revision and routes.
 - [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
 
 ### TOOL-014
 
 **SSH**
 
-- [W4 · verify-build](../plans/plan/PLAN-004/README.md#instructor-guide) — Practised · 1. Connect to the assigned VM and compare the checkout with the requested commit. · guided
-- [W4 · verify-build](../plans/plan/PLAN-004/README.md#instructor-guide) — Practised · 2. Build and deploy the checkout. Probe the embedded revision over VM loopback. · guided
-- [W4 · LAB-04/investigation-2/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 1. Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. · guided
-- [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 1. Advance the VM checkout to the supplied binding patch and inspect the diff.
-- [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 2. Probe the running revision over VM loopback before redeploying. · guided
-- [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 3. Redeploy and compare the serving revision and routes.
-- [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 6. Recheck the viewer publication and refresh it through SSH. · guided
+- [W4 · LAB-04/EX-01/verify-build](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 1. Connect to the assigned VM and compare the checkout with the requested commit. · guided
+- [W4 · LAB-04/EX-01/verify-build](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 2. Build and deploy the checkout. Probe the embedded revision over VM loopback. · guided
+- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 1. Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. · guided
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 1. Advance the VM checkout to the supplied binding patch and inspect the diff.
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 2. Probe the running revision over VM loopback before redeploying. · guided
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 3. Redeploy and compare the serving revision and routes.
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 6. Recheck the viewer publication and refresh it through SSH. · guided
 
 ### TOOL-016
 
 **curl**
 
 - [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L28) — Staff supply
-- [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 1. Record both container IDs and uptimes and look up Ada in poll 31. · guided
-- [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 2. Submit the prepared save for Bo. · guided
-- [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 4. Retry the save, look up the original vote and compare database identity and uptime. · guided
+- [W3 · LAB-03/EX-01/baseline](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 1. Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
+- [W3 · LAB-03/EX-02/recover](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 1. Record both container IDs and uptimes and look up Ada in poll 31. · guided
+- [W3 · LAB-03/EX-02/recover](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Submit the prepared save for Bo. · guided
+- [W3 · LAB-03/EX-02/recover](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 4. Retry the save, look up the original vote and compare database identity and uptime. · guided
 - [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L36) — Individual practical · Proposed, guided
-- [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Restart only PostgreSQL. After readiness, compare IDs and uptimes and look up Ada in poll 31. · guided
-- [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Replace only PostgreSQL. After readiness, compare IDs and uptimes and repeat the lookup. · guided
-- [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 4. Run the unavailable-storage control for the same key and compare the two lookup statuses. · guided
-- [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided
-- [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Save B for Ada in poll 32 locally. Replace PostgreSQL with records, then spare, then records again. Check the mount and vote after each replacement. · guided
-- [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 5. Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided
-- [W4 · verify-build](../plans/plan/PLAN-004/README.md#instructor-guide) — Practised · 2. Build and deploy the checkout. Probe the embedded revision over VM loopback. · guided
-- [W4 · LAB-04/investigation-2/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 2. Request the poll directly over VM loopback and verify its ID. · guided
-- [W4 · LAB-04/investigation-2/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 4. Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt. · guided
-- [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 2. Probe the running revision over VM loopback before redeploying. · guided
-- [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 3. Redeploy and compare the serving revision and routes.
-- [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 4. Repeat all three requests one at a time. · guided
+- [W3 · LAB-03/EX-03/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Restart only PostgreSQL. After readiness, compare IDs and uptimes and look up Ada in poll 31. · guided
+- [W3 · LAB-03/EX-03/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Replace only PostgreSQL. After readiness, compare IDs and uptimes and repeat the lookup. · guided
+- [W3 · LAB-03/EX-03/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 4. Run the unavailable-storage control for the same key and compare the two lookup statuses. · guided
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Save B for Ada in poll 32 locally. Replace PostgreSQL with records, then spare, then records again. Check the mount and vote after each replacement. · guided
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 5. Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided
+- [W4 · LAB-04/EX-01/verify-build](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 2. Build and deploy the checkout. Probe the embedded revision over VM loopback. · guided
+- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 2. Request the poll directly over VM loopback and verify its ID. · guided
+- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 4. Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt. · guided
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 2. Probe the running revision over VM loopback before redeploying. · guided
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 3. Redeploy and compare the serving revision and routes.
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 4. Repeat all three requests one at a time. · guided
 
 ### TOOL-023
 
@@ -238,7 +240,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 **Course script (./lab)**
 
 - [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L28) — Staff supply
-- [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Assumed · 4. Deploy the patched revision and verify its identity.
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Assumed · 4. Deploy the patched revision and verify its identity.
 
 ### TOOL-028
 

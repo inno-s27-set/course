@@ -60,7 +60,7 @@ During ordinary labs, use these observations for feedback only.
 In labs 1–9, students stay until the end and scan the university attendance QR code.
 For [early departure](../assessment/assessment.md#recording-lab-attendance), the TA checks readiness on the SET site and manually marks attendance in the university system when granting permission.
 In weeks 1–9 each student completes a [required report](../assessment/assessment.md#required-lab-reports) by the [shared Thursday deadline](../assessment/assessment.md#submission-schedule) at 23:59 for Friday and Saturday groups.
-Include reporting time in the investigation budget.
+Include reporting time in the exercise budget.
 The course ends with [individual defenses](../assessment/assessment.md#submission-schedule) in session 11.
 Each [graded lab](../assessment/assessment.md#evidence-for-each-component) allocates 90% to technical results and 10% to report completeness.
 Use the following week's quiz for conceptual variants and observe practical work during the lab.
@@ -82,16 +82,16 @@ A passing automated check only establishes the behavior it tests.
 
 ## Investigation structure
 
-Choose the number of investigations by estimated student time.
-For labs 2–9, plan two substantial investigations by default or three when shorter cases fit.
-Count chained faults separately when each needs its own diagnosis and verification.
-Fold tool operations, evidence comparisons and conceptual questions into the investigation they support.
+Use the [weekly allocations](scope.md#student-and-staff-time) to choose how many independent exercises fit.
+Give each exercise its own starting condition, symptom or question, evidence to collect and verification step.
+Include the revision, seed data and any supplied repairs needed to reproduce that state.
+Students can follow the recommended order or start with any exercise.
+
+Keep a short chain of faults within one exercise when a repair reveals the next symptom.
+If the next diagnosis belongs to a separate exercise, supply a snapshot or reset procedure that reproduces the symptom without the earlier repair.
+Include tool operations, evidence comparisons and conceptual questions in the exercise they support.
 Keep extra cases optional and outside the graded checks.
-See the [weekly allocations](scope.md#student-and-staff-time).
-Mix independent cases with short chains where a repair reveals the next symptom.
-The weekly table names the central problem.
 Use separate schedules for setup, the supervised investigation and defenses.
-For each case, document the starting condition, symptom, evidence to collect, supplied repair, verification and any dependency on an earlier case.
 
 A typical prepared student should finish all required lab work during the 180-minute session, including verification, automated submission where applicable and partner approval.
 Keep the two hours of independent lab time available for catch-up and extra practice.
@@ -99,7 +99,7 @@ Lab 0 preparation shares this allowance in week 1.
 
 The proposed weeks 2–9 schedule leaves 100 minutes for investigation, repair and verification.
 Estimate each case from reading the symptom through checking the result.
-Include looking up concepts, discussing evidence, applying a patch, waiting for restarts or tests and preparing the next starting state.
+Include looking up concepts, discussing evidence, applying a patch, waiting for restarts or tests and reproducing the exercise’s starting state.
 Count shared setup, review and quiz time once in the lab schedule.
 Time the work with a first-year student and revise estimates using observed times.
 If students regularly run over, shorten or defer a case while preserving time to verify each repair.

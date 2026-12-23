@@ -11,12 +11,12 @@ The application records handler entry for `r7` and `r8`. Which event belongs to 
 Match `r8` in the same deployment. The handler saw that request.
 It could still roll back. With other writes paused, compare committed reads from a separate database session before and after the request.
 For poll 17, Ana’s current choice should move from A to B while Ben’s stays A.
-This establishes the stored change at read time. Survival across replacement needs a [separate test](../plans/plan/PLAN-003/brief.md#lab-03investigation-2).
+This establishes the stored change at read time. Survival across replacement needs a [separate test](../plans/plan/PLAN-003/brief.md#lab-03ex-03).
 
 What if neither response carries an ID? Time, path and status leave the two events ambiguous.
 Repeat in isolation or obtain a shared identifier before attributing either event.
 
-[Week 4](../plans/plan/PLAN-004/README.md#instructor-guide) practises only the isolated, read-only version in [the staging investigation](../plans/plan/PLAN-004/brief.md#lab-04investigation-2).
+[Week 4](../plans/plan/PLAN-004/README.md#instructor-guide) practises only the isolated, read-only version in [the staging investigation](../plans/plan/PLAN-004/brief.md#lab-04ex-02).
 The guided probe and retest share W4-02 and its route demonstration with Networking.
 They establish application reachability. The vote investigation remains a proposal.
 

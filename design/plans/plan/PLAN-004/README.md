@@ -6,7 +6,9 @@ requires:
 - PLAN-003
 quiz: QUIZ-04
 exercises:
-- LAB-04/investigation-2
+- LAB-04/EX-01
+- LAB-04/EX-02
+- LAB-04/EX-03
 ---
 
 # PLAN-004 · The service responds on the VM but the laptop cannot reach it
@@ -28,7 +30,7 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-04/investigation-2 · Diagnose an unreachable staging endpoint](brief.md#lab-04investigation-2)
+- Lab exercises — [LAB-04/EX-01 · 1. Verify the running build](brief.md#lab-04ex-01), [LAB-04/EX-02 · 2. Trace the unreachable request](brief.md#lab-04ex-02), [LAB-04/EX-03 · 3. Retest the route](brief.md#lab-04ex-03)
 - [Topic notes](../../../topics/networking.md) · Release verification
 - Problem — [PROB-002 · A staging service responds only on the VM](../../../problems/prob/PROB-002.md)
 
@@ -40,8 +42,9 @@ Building from source makes the checkout visible but takes time and can diverge f
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 35 min — Which revision is running on the VM? Connect over SSH, check the checkout, build and verify the running revision
-- 65 min — Why can only the VM reach the service? Compare requests with OpenObserve events through an SSH tunnel and inspect the binding and Caddy route (35 min). Patch, redeploy and repeat both hosts’ checks (30 min)
+- 35 min — 1. Verify the running build
+- 35 min — 2. Trace the unreachable request
+- 30 min — 3. Retest the route
 
 ## Check · Analyze
 
@@ -61,30 +64,36 @@ Supply the expected poll ID.
 
 | Outcome | Bloom level | Requires | Student action | Satisfactory evidence | Depth limit |
 | --- | --- | --- | --- | --- | --- |
-| W4-01 | Apply | Lecture | Deploy the requested revision over SSH and identify the running build. | Match the requested revision to the checkout and running build, reporting each identifier separately. | Use the supplied build and identity checks. |
-| W4-02 | Analyze | W4-01 | Locate the failed hop, apply the binding correction and verify the route from both hosts. | Explain all three results using the running binding. Show the expected laptop response and fresh application events after repair. | Use the supplied route and patch. A missing event alone cannot locate the failure. |
+| W4-01 | Apply | — | Deploy the requested revision over SSH and identify the running build. | Match the requested revision to the checkout and running build, reporting each identifier separately. | Use the supplied build and identity checks. |
+| W4-02 | Analyze | — | Locate the failed hop using three direct requests. | Explain the three initial results using the running binding. | Use the supplied route and probes. A missing event alone cannot locate the failure. |
+| W4-03 | Analyze | — | Verify the corrected publication and viewer isolation. | Match all three responses to events and verify the private viewer. | Use the supplied route and patch. A missing event alone cannot locate the failure. |
 
 ## Instructor guide
 
 Start with Caddy published only on VM loopback at port 8080.
 Keep the [viewer tunnel](../../../topics/networking.md#staging-access-paths) separate from direct application requests.
-The 180-minute lab includes 100 minutes for the 2 investigations and 80 minutes for the shared routine.
+The 180-minute lab includes 100 minutes for the 3 exercises and 80 minutes for the shared routine.
 Send one direct HTTP request at a time.
 Bypass client proxies and use the same method, path and port throughout.
 Record whether each attempt connected before interpreting an HTTP status.
 
-### Which revision is running on the VM? · 35 minutes
+### 1. Verify the running build · 35 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 35 | **Eligible for a practical check** · verify-build — Connect to the assigned VM over SSH. Check the host and checkout, build and deploy, then compare the running revision with the requested one.<br>**Student decisions** · Which observation identifies the serving build?<br>**Expected results** · Compare requested, checked-out and running IDs separately. Missing runtime metadata leaves identity unknown. | Run the identity probe on the VM so it works before the repair. Missing build metadata blocks verification. A checkout alone cannot identify the running build.<br>**Supplied choices** · Host, requested commit, SSH, build and identity commands | W4-01 |
+| 35 | **Eligible for a practical check** · [LAB-04/EX-01 · 1. Verify the running build](brief.md#lab-04ex-01) · LAB-04/EX-01/verify-build — Connect to the assigned VM over SSH. Check the host and checkout, build and deploy, then compare the running revision with the requested one.<br>**Student decisions** · Which observation identifies the serving build?<br>**Expected results** · Compare requested, checked-out and running IDs separately. Missing runtime metadata leaves identity unknown. | Run the identity probe on the VM so it works before the repair. Missing build metadata blocks verification. A checkout alone cannot identify the running build.<br>**Supplied choices** · Host, requested commit, SSH, build and identity commands | W4-01 |
 
-### Why can only the VM reach the service? · 65 minutes
+### 2. Trace the unreachable request · 35 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 35 | **Student practice** · [LAB-04/investigation-2 · Diagnose an unreachable staging endpoint](brief.md#lab-04investigation-2) · LAB-04/investigation-2/probe — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Identify the running container and inspect the published address and Caddy route to explain the two failures.<br>After verify-build<br>**Student decisions** · Which destination should fail from each host? · Can a missing event locate the failed hop?<br>**Expected results** · Only VM loopback returns the poll and a fresh event. Both assigned-address attempts fail to connect. The publication excludes that address. | If several events match, pause other traffic and repeat the request in a fresh time window. If the control event is missing, check the stream, filters, time window and ingestion delay. Repeat the successful control before interpreting silence.<br>**Supplied choices** · Host-labelled curl commands, known poll ID, diagram and filtered viewer | W4-02 |
-| 30 | **Eligible for a practical check** · [LAB-04/investigation-2 · Diagnose an unreachable staging endpoint](brief.md#lab-04investigation-2) · LAB-04/investigation-2/retest — Advance the checkout to the patch and verify that loopback still reports the old build. Redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback.<br>After LAB-04/investigation-2/probe<br>**Student decisions** · Which observations verify the route and private viewer? · What would a laptop-only failure leave unresolved?<br>**Expected results** · Both bindings reach the unchanged upstream. Three direct responses match three distinct events. The viewer stays on loopback. | If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules. The results alone cannot identify a particular firewall or VPN fault.<br>**Supplied choices** · Binding patch, deployment and identity probes | W4-02 |
+| 35 | **Student practice** · [LAB-04/EX-02 · 2. Trace the unreachable request](brief.md#lab-04ex-02) · LAB-04/EX-02/probe — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Identify the running container and inspect the published address and Caddy route to explain the two failures.<br>**Student decisions** · Which destination should fail from each host? · Can a missing event locate the failed hop?<br>**Expected results** · Only VM loopback returns the poll and a fresh event. Both assigned-address attempts fail to connect. The publication excludes that address. | If several events match, pause other traffic and repeat the request in a fresh time window. If the control event is missing, check the stream, filters, time window and ingestion delay. Repeat the successful control before interpreting silence.<br>**Supplied choices** · Host-labelled curl commands, known poll ID, diagram and filtered viewer | W4-02 |
+
+### 3. Retest the route · 30 minutes
+
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
+| ---: | --- | --- | --- |
+| 30 | **Eligible for a practical check** · [LAB-04/EX-03 · 3. Retest the route](brief.md#lab-04ex-03) · LAB-04/EX-03/retest — Advance the checkout to the patch and verify that loopback still reports the old build. Redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback.<br>**Student decisions** · Which observations verify the route and private viewer? · What would a laptop-only failure leave unresolved?<br>**Expected results** · Both bindings reach the unchanged upstream. Three direct responses match three distinct events. The viewer stays on loopback. | If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules. The results alone cannot identify a particular firewall or VPN fault.<br>**Supplied choices** · Binding patch, deployment and identity probes | W4-03 |
 
 ## Teaching links
 
@@ -95,20 +104,21 @@ Unlisted items have unknown coverage.
 | Source | Role | Item |
 | --- | --- | --- |
 | Lecture | Exposure | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md)<br>[CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
-| verify-build | 2. Guided practice | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
-| LAB-04/investigation-2/probe | 2. Guided practice | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md) |
-| LAB-04/investigation-2/probe | 4. Guided practice | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) |
-| LAB-04/investigation-2/probe | 6. Assumed prerequisite | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md) |
-| LAB-04/investigation-2/probe | 6. Guided practice | [CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md) |
-| LAB-04/investigation-2/probe | 6. Guided practice | [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
-| LAB-04/investigation-2/probe | 6. Guided practice | [CMP-013 · Localize a service reachability failure](../../../competencies/cmp/CMP-013.md) |
-| LAB-04/investigation-2/retest | 2. Guided practice | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
-| LAB-04/investigation-2/retest | 3. Assumed prerequisite | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
-| LAB-04/investigation-2/retest | 4. Assumed prerequisite | [CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md) |
-| LAB-04/investigation-2/retest | 4. Guided practice | [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
-| LAB-04/investigation-2/retest | 5. Guided practice | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) |
+| LAB-04/EX-01/verify-build | 2. Guided practice | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
+| LAB-04/EX-02/probe | 2. Guided practice | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md) |
+| LAB-04/EX-02/probe | 4. Guided practice | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) |
+| LAB-04/EX-02/probe | 6. Assumed prerequisite | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md) |
+| LAB-04/EX-02/probe | 6. Guided practice | [CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md) |
+| LAB-04/EX-02/probe | 6. Guided practice | [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
+| LAB-04/EX-02/probe | 6. Guided practice | [CMP-013 · Localize a service reachability failure](../../../competencies/cmp/CMP-013.md) |
+| LAB-04/EX-03/retest | 2. Guided practice | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
+| LAB-04/EX-03/retest | 3. Assumed prerequisite | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
+| LAB-04/EX-03/retest | 4. Assumed prerequisite | [CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md) |
+| LAB-04/EX-03/retest | 4. Guided practice | [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
+| LAB-04/EX-03/retest | 5. Guided practice | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) |
 | W4-01 | Required for outcome | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
 | W4-02 | Required for outcome | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md)<br>[CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
+| W4-03 | Required for outcome | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md)<br>[CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
 | build-demo | Demonstration (guided) | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
 | route-demo | Demonstration (guided) | [CONCEPT-004 · Loopback address](../../../concepts/concept/CONCEPT-004.md)<br>[CONCEPT-005 · Published port](../../../concepts/concept/CONCEPT-005.md)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
 
@@ -121,9 +131,9 @@ Only tools identified in the pilot or its linked instructions are named.
 
 | Activity | Operations and tools |
 | --- | --- |
-| verify-build | 1. Connect to the assigned VM and compare the checkout with the requested commit. The assigned host, requested commit and checkout ID are recorded separately. (Guided practice · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-007 · Git](../../../tools/tool/TOOL-007.md))<br>2. Build and deploy the checkout. Probe the embedded revision over VM loopback. The reported build matches the requested revision or remains unverified. (Guided practice · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md)) |
-| LAB-04/investigation-2/probe | 1. Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. The viewer listens only on VM loopback and is reachable through the tunnel. (Guided practice · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md))<br>2. Request the poll directly over VM loopback and verify its ID. The response contains the assigned poll ID. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>3. Match the control to a fresh event by time, path and status. The loopback control has a matching event. (Guided practice · [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md))<br>4. Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt. Both connections fail before HTTP. Neither produces a matching event. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md), [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md))<br>5. Inspect the running container’s publication and the Caddy route. Caddy publishes port 8080 only on VM loopback and routes the poll path to the application. (Assumed prerequisite · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md))<br>6. Explain which destinations the publication accepts. The binding explains both failures. (Guided practice · No tools) |
-| LAB-04/investigation-2/retest | 1. Advance the VM checkout to the supplied binding patch and inspect the diff. The checkout adds the assigned IP and retains loopback. The viewer configuration is unchanged. (Assumed prerequisite · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-007 · Git](../../../tools/tool/TOOL-007.md))<br>2. Probe the running revision over VM loopback before redeploying. The old build still serves requests. A missing ID leaves the build unverified. (Guided practice · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>3. Redeploy and compare the serving revision and routes. The VM serves the patched commit on both addresses with the original upstream. (Assumed prerequisite · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md), [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md))<br>4. Repeat all three requests one at a time. Each response identifies the assigned poll. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>5. Match the responses to fresh application events. Three distinct events confirm the route. (Guided practice · [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md))<br>6. Recheck the viewer publication and refresh it through SSH. The viewer remains bound only to VM loopback. (Guided practice · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md)) |
+| LAB-04/EX-01/verify-build | 1. Connect to the assigned VM and compare the checkout with the requested commit. The assigned host, requested commit and checkout ID are recorded separately. (Guided practice · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-007 · Git](../../../tools/tool/TOOL-007.md))<br>2. Build and deploy the checkout. Probe the embedded revision over VM loopback. The reported build matches the requested revision or remains unverified. (Guided practice · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md)) |
+| LAB-04/EX-02/probe | 1. Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. The viewer listens only on VM loopback and is reachable through the tunnel. (Guided practice · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md))<br>2. Request the poll directly over VM loopback and verify its ID. The response contains the assigned poll ID. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>3. Match the control to a fresh event by time, path and status. The loopback control has a matching event. (Guided practice · [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md))<br>4. Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt. Both connections fail before HTTP. Neither produces a matching event. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md), [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md))<br>5. Inspect the running container’s publication and the Caddy route. Caddy publishes port 8080 only on VM loopback and routes the poll path to the application. (Assumed prerequisite · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md))<br>6. Explain which destinations the publication accepts. The binding explains both failures. (Guided practice · No tools) |
+| LAB-04/EX-03/retest | 1. Advance the VM checkout to the supplied binding patch and inspect the diff. The checkout adds the assigned IP and retains loopback. The viewer configuration is unchanged. (Assumed prerequisite · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-007 · Git](../../../tools/tool/TOOL-007.md))<br>2. Probe the running revision over VM loopback before redeploying. The old build still serves requests. A missing ID leaves the build unverified. (Guided practice · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>3. Redeploy and compare the serving revision and routes. The VM serves the patched commit on both addresses with the original upstream. (Assumed prerequisite · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md), [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md))<br>4. Repeat all three requests one at a time. Each response identifies the assigned poll. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>5. Match the responses to fresh application events. Three distinct events confirm the route. (Guided practice · [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md))<br>6. Recheck the viewer publication and refresh it through SSH. The viewer remains bound only to VM loopback. (Guided practice · [TOOL-014 · SSH](../../../tools/tool/TOOL-014.md), [TOOL-004 · OpenObserve](../../../tools/tool/TOOL-004.md)) |
 
 ## Competencies practised
 
@@ -134,6 +144,7 @@ They add no individual passing requirements.
 | --- | --- | --- |
 | W4-01 | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) | Comparing checkout and running build detects a stale deployment. The revision is supplied. |
 | W4-02 | [CMP-013 · Localize a service reachability failure](../../../competencies/cmp/CMP-013.md)<br>[CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) | The VM request to its own assigned IP isolates the destination change. The prepared probes leave independent probe selection untested. |
+| W4-03 | [CMP-013 · Localize a service reachability failure](../../../competencies/cmp/CMP-013.md)<br>[CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) | The VM request to its own assigned IP isolates the destination change. The prepared probes leave independent probe selection untested. |
 
 ## Assessment coverage
 
@@ -144,4 +155,4 @@ Neither adds points or a passing requirement.
 | Evidence type | Related outcomes | What to check | Limits of the evidence |
 | --- | --- | --- | --- |
 | Proposed demonstration · build-demo | W4-01 | Show the VM identity, checkout and running revision. Explain which observation establishes what is serving requests. | Supply the commands. A matching checkout alone is insufficient. |
-| Proposed demonstration · route-demo | W4-02 | Identify whose loopback the SSH shell uses and explain all three initial results from the original binding. Show both bindings after repair, the poll ID from the direct laptop request and its matching event. If only the laptop failed while the VM still reached its assigned IP, explain why loopback alone would no longer fit and choose the next check. | Provide the host diagram and prepared view. A working tunnel cannot establish direct access. |
+| Proposed demonstration · route-demo | W4-02, W4-03 | Identify whose loopback the SSH shell uses and explain all three initial results from the original binding. Show both bindings after repair, the poll ID from the direct laptop request and its matching event. If only the laptop failed while the VM still reached its assigned IP, explain why loopback alone would no longer fit and choose the next check. | Provide the host diagram and prepared view. A working tunnel cannot establish direct access. |

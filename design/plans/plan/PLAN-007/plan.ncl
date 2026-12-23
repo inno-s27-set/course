@@ -26,7 +26,7 @@ let alignment = {
   context = "Exercises 1 and 2 verify the app and trace a vote. Exercise 3 models two faults without changing it. Exercise 4 compares functions on independent inputs. See the [pilot decisions and gaps](../../../curriculum/week-7.md).",
   background = "Assume prior practice with persistence and request correlation. [Finding the vote handler](../../../curriculum/week-7.md#finding-the-vote-handler) is required on the first attempt. Earlier practice remains unverified.",
   instructions = "Confirm the starting fixture. Record unaided progress at ten minutes or the first request for help. Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
-  support_notes = "Both investigation budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests.",
+  support_notes = "Exercise budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests.",
   assessment_notes = "Sample the working trace and the candidate verdicts. The [grading cases](../../../assessment/assessment.md#week-7-counting-checks) require a separate submitted build and checker. No points follow from a replay alone.",
   lecture = std.record.remove "activities" session & {
     activities = std.array.map
@@ -121,4 +121,5 @@ let alignment = {
       limit = "This probes individual reasoning but cannot demonstrate that the student ran the tests.",
     },
   ],
-} & (import "../../../../labs/lab-07/lab/plan.ncl")
+  lab_id = "LAB-07",
+}

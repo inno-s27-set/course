@@ -6,7 +6,10 @@ requires:
 - PLAN-002
 quiz: QUIZ-03
 exercises:
-- LAB-03/investigation-2
+- LAB-03/EX-01
+- LAB-03/EX-02
+- LAB-03/EX-03
+- LAB-03/EX-04
 ---
 
 # PLAN-003 · Votes disappear when a container is replaced
@@ -28,7 +31,7 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-03/investigation-2 · Diagnose a lost vote and verify the repair](brief.md#lab-03investigation-2)
+- Lab exercises — [LAB-03/EX-01 · 1. Start the recovery environment](brief.md#lab-03ex-01), [LAB-03/EX-02 · 2. Recover a stalled save](brief.md#lab-03ex-02), [LAB-03/EX-03 · 3. Compare restart and replacement](brief.md#lab-03ex-03), [LAB-03/EX-04 · 4. Verify the storage repair](brief.md#lab-03ex-04)
 - [Topic notes](../../../topics/containers.md) · Reproducible configuration
 - Problem — [PROB-001 · A saved vote disappears after container replacement](../../../problems/prob/PROB-001.md)
 
@@ -40,8 +43,10 @@ A volume preserves PostgreSQL data across replacement but complicates clean rese
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 15 min — Why did saving time out? Inspect Compose logs, recover only the application service and verify a successful save
-- 85 min — Why does a record survive restart but disappear after replacement? Compare both operations, trace the data directory to its mount, patch it and test persistence locally and on staging with a fresh vote
+- 5 min — 1. Start the recovery environment
+- 10 min — 2. Recover a stalled save
+- 35 min — 3. Compare restart and replacement
+- 50 min — 4. Verify the storage repair
 
 ## Check · Analyze
 
@@ -59,13 +64,15 @@ Each student operates their own instance with wiki syntax and TA help available.
 
 | Outcome | Bloom level | Requires | Student action | Satisfactory evidence | Depth limit |
 | --- | --- | --- | --- | --- | --- |
-| W3-01 | Apply | Lecture | Identify and restart only the hung service, then retry the save. | Show a successful request, uninterrupted database uptime and the original vote. | Use the prepared fault and probes. |
-| W3-02 | Analyze | W3-01 | Compare database restart and replacement, correct the mount and explain the result. | Use container IDs and mount paths to explain the lost vote and predict when a fresh one survives. | Apply the supplied patch. No volume recovery or Compose authoring. |
+| W3-00 | Apply | — | Establish a healthy service baseline. | Identify both services and verify the seeded choice and database uptime. | Use the prepared project and probes. |
+| W3-01 | Apply | — | Identify and restart only the hung service, then retry the save. | Show a successful request, uninterrupted database uptime and the original vote. | Use the prepared fault and probes. |
+| W3-02 | Analyze | — | Compare database restart and replacement and explain the loss. | Use container IDs and mount paths to explain why the vote disappeared. | Use the supplied commands. No repair or volume recovery. |
+| W3-03 | Analyze | — | Correct the mount and test which volume retains a fresh vote. | Verify the vote across replacement and explain the effect of changing the volume source. | Apply the supplied patch. No volume recovery or Compose authoring. |
 
 ## Instructor guide
 
 Record the original poll, voter and choice and PostgreSQL uptime before intervention.
-The 180-minute lab includes 100 minutes for the 2 investigations and 80 minutes for the shared routine.
+The 180-minute lab includes 100 minutes for the 4 exercises and 80 minutes for the shared routine.
 Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback.
 The default signal leaves no opportunity for application cleanup.
 
@@ -78,18 +85,29 @@ The default signal leaves no opportunity for application cleanup.
 | 30 | **Student practice** · predict-storage — Predict which of two records survives restart and replacement when only one write falls under the mount. Explain why both may survive restart.<br>After layers<br>**Student decisions** · Which data moves with the volume? · Can a successful restart establish durability?<br>**Expected results** · Both survive restart. Only the write under /store survives replacement with the same volume. | Collect individual predictions before pair discussion. Reveal only the container IDs first.<br>**Supplied choices** · A write to /cache and another to /store with a volume at /store | W3-02 |
 | 20 | **Student practice** · predict-source — Predict the result when the destination stays fixed and the volume source changes. Compare an empty lookup with an unavailable service.<br>After predict-storage<br>**Student decisions** · Which source should be reattached? · When does a failed lookup establish absence?<br>**Expected results** · An empty replacement volume hides the old record. An access failure says nothing about its presence. | Ask what evidence would distinguish a disconnected volume from deletion.<br>**Supplied choices** · Two volume IDs and three possible lookup outcomes | W3-02 |
 
-### Why did saving time out? · 15 minutes
+### 1. Start the recovery environment · 5 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 15 | **Eligible for a practical check** · recover — Record both IDs, uptimes and Ada’s vote before reproducing the timeout. Identify the project and service with `docker compose ps` and inspect recent service logs. Stop and start only the application normally. Retry the supplied curl save and verify the original record and database uptime.<br>After predict-source<br>**Student decisions** · Which service needs restarting? · What would rule out a database reset?<br>**Expected results** · The retry saves a second vote. The original vote, database ID and uninterrupted database uptime establish continuity. | If the hang recurs after every restart, ask when to redeploy a corrected revision. A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place. Deleting volumes destroys evidence.<br>**Supplied choices** · Compose project and logs, timed curl save, keyed lookup and database uptime probe | W3-01 |
+| 5 | **Student practice** · [LAB-03/EX-01 · 1. Start the recovery environment](brief.md#lab-03ex-01) · LAB-03/EX-01/baseline — Start the project and verify Ada’s A in poll 31.<br>**Student decisions** · Which identifiers distinguish the two services?<br>**Expected results** · Both service IDs, database uptime and the original choice. | Supply a keyed lookup and uptime probe.<br>**Supplied choices** · Seeded Compose project and probes | W3-00 |
 
-### Why does a record survive restart but disappear after replacement? · 85 minutes
+### 2. Recover a stalled save · 10 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 35 | **Student practice** · [LAB-03/investigation-2 · Diagnose a lost vote and verify the repair](brief.md#lab-03investigation-2) · LAB-03/investigation-2/compare — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. Compare the successful empty result with the supplied failed lookup.<br>After recover<br>**Student decisions** · Which ID must change? · Does the mount cover the write? · Did a lookup succeed with no record or fail to reach storage?<br>**Expected results** · Restart preserves the vote. Replacement changes the database ID and loses the vote outside the mount. Failed access cannot establish absence. | Supply the replacement command. Ask why a successful restart test concealed the missing mount.<br>**Supplied choices** · Keyed lookup, restart and replacement commands, effective data directory and failed-access control | W3-02 |
-| 50 | **Eligible for a practical check** · [LAB-03/investigation-2 · Diagnose a lost vote and verify the repair](brief.md#lab-03investigation-2) · LAB-03/investigation-2/repair — Apply the supplied patch mounting `records` at `/data` and check the Git diff. Recreate only PostgreSQL, verify the mount and confirm the old vote is still absent. Save a fresh vote locally, replace only the database and verify the same record and volume. Predict the result with an empty volume, change the source and reattach the first one. Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote. Explain what automatic cleanup retains.<br>After LAB-03/investigation-2/compare<br>**Student decisions** · Which fresh vote would test the repair? · Would a new volume at the same destination show that vote?<br>**Expected results** · In each environment the fresh vote follows the original source across replacement. A different empty source hides it. Reattaching the first volume reveals it again. | Provide the staging procedure. Compare mount source and destination before and after replacement. The patch cannot restore discarded data.<br>**Supplied choices** · Git patch, staging procedure, replacement and volume controls | W3-02 |
+| 10 | **Eligible for a practical check** · [LAB-03/EX-02 · 2. Recover a stalled save](brief.md#lab-03ex-02) · LAB-03/EX-02/recover — Record both IDs, uptimes and Ada’s vote before reproducing the timeout. Identify the project and service with `docker compose ps` and inspect recent service logs. Stop and start only the application normally. Retry the supplied curl save and verify the original record and database uptime.<br>**Student decisions** · Which service needs restarting? · What would rule out a database reset?<br>**Expected results** · The retry saves a second vote. The original vote, database ID and uninterrupted database uptime establish continuity. | If the hang recurs after every restart, ask when to redeploy a corrected revision. A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place. Deleting volumes destroys evidence.<br>**Supplied choices** · Compose project and logs, timed curl save, keyed lookup and database uptime probe | W3-01 |
+
+### 3. Compare restart and replacement · 35 minutes
+
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
+| ---: | --- | --- | --- |
+| 35 | **Student practice** · [LAB-03/EX-03 · 3. Compare restart and replacement](brief.md#lab-03ex-03) · LAB-03/EX-03/compare — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. Compare the successful empty result with the supplied failed lookup.<br>**Student decisions** · Which ID must change? · Does the mount cover the write? · Did a lookup succeed with no record or fail to reach storage?<br>**Expected results** · Restart preserves the vote. Replacement changes the database ID and loses the vote outside the mount. Failed access cannot establish absence. | Supply the replacement command. Ask why a successful restart test concealed the missing mount.<br>**Supplied choices** · Keyed lookup, restart and replacement commands, effective data directory and failed-access control | W3-02 |
+
+### 4. Verify the storage repair · 50 minutes
+
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
+| ---: | --- | --- | --- |
+| 50 | **Eligible for a practical check** · [LAB-03/EX-04 · 4. Verify the storage repair](brief.md#lab-03ex-04) · LAB-03/EX-04/repair — Apply the supplied patch mounting `records` at `/data` and check the Git diff. Recreate only PostgreSQL, verify the mount and confirm the old vote is still absent. Save a fresh vote locally, replace only the database and verify the same record and volume. Predict the result with an empty volume, change the source and reattach the first one. Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote. Explain what automatic cleanup retains.<br>**Student decisions** · Which fresh vote would test the repair? · Would a new volume at the same destination show that vote?<br>**Expected results** · In each environment the fresh vote follows the original source across replacement. A different empty source hides it. Reattaching the first volume reveals it again. | Provide the staging procedure. Compare mount source and destination before and after replacement. The patch cannot restore discarded data.<br>**Supplied choices** · Git patch, staging procedure, replacement and volume controls | W3-03 |
 
 ## Teaching links
 
@@ -107,19 +125,20 @@ Unlisted items have unknown coverage.
 | predict-storage | 1. Guided practice | [PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md) |
 | predict-source | 1. Assumed prerequisite | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md) |
 | predict-source | 1. Guided practice | [PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
-| recover | 3. Guided practice | [CMP-017 · Recover one service without losing state](../../../competencies/cmp/CMP-017.md) |
-| LAB-03/investigation-2/compare | 1. Guided practice | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md) |
-| LAB-03/investigation-2/compare | 2. Guided practice | [PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md) |
-| LAB-03/investigation-2/compare | 3. Guided practice | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md) |
-| LAB-03/investigation-2/compare | 4. Guided practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
-| LAB-03/investigation-2/compare | 5. Guided practice | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md) |
-| LAB-03/investigation-2/repair | 2. Guided practice | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md) |
-| LAB-03/investigation-2/repair | 3. Assumed prerequisite | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md) |
-| LAB-03/investigation-2/repair | 3. Guided practice | [PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
-| LAB-03/investigation-2/repair | 5. Guided practice | [PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
-| LAB-03/investigation-2/repair | 6. Guided practice | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md) |
+| LAB-03/EX-02/recover | 3. Guided practice | [CMP-017 · Recover one service without losing state](../../../competencies/cmp/CMP-017.md) |
+| LAB-03/EX-03/compare | 1. Guided practice | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md) |
+| LAB-03/EX-03/compare | 2. Guided practice | [PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md) |
+| LAB-03/EX-03/compare | 3. Guided practice | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md) |
+| LAB-03/EX-03/compare | 4. Guided practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
+| LAB-03/EX-03/compare | 5. Guided practice | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md) |
+| LAB-03/EX-04/repair | 2. Guided practice | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md) |
+| LAB-03/EX-04/repair | 3. Assumed prerequisite | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md) |
+| LAB-03/EX-04/repair | 3. Guided practice | [PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
+| LAB-03/EX-04/repair | 5. Guided practice | [PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
+| LAB-03/EX-04/repair | 6. Guided practice | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md) |
 | W3-01 | Required for outcome | [CMP-017 · Recover one service without losing state](../../../competencies/cmp/CMP-017.md) |
 | W3-02 | Required for outcome | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md)<br>[CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
+| W3-03 | Required for outcome | [CONCEPT-001 · Container writable layer](../../../concepts/concept/CONCEPT-001.md)<br>[CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
 | recovery-demo | Demonstration (guided) | [CMP-017 · Recover one service without losing state](../../../competencies/cmp/CMP-017.md) |
 | mount-demo | Demonstration (guided) | [CONCEPT-002 · Named volume](../../../concepts/concept/CONCEPT-002.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
 
@@ -136,9 +155,10 @@ Only tools identified in the pilot or its linked instructions are named.
 | layers | 1. Trace both writes on the diagram. Only the mounted write reaches the volume. (Exposure · No tools) |
 | predict-storage | 1. Mark surviving records after each intervention. Both survive restart. Only mounted data survives replacement. (Guided practice · No tools) |
 | predict-source | 1. Compare the two supplied lookup results. An empty volume gives a successful empty result. An unreachable service gives no answer. (Guided practice · No tools) |
-| recover | 1. Record both container IDs and uptimes and look up Ada in poll 31. Ada has A and both services have a baseline for comparison. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>2. Submit the prepared save for Bo. The request times out. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>3. Inspect the project and logs and restart only the hung application. The application uptime resets while the database keeps running. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md))<br>4. Retry the save, look up the original vote and compare database identity and uptime. Bo’s B and Ada’s A are present. The same database has run continuously. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md), [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md)) |
-| LAB-03/investigation-2/compare | 1. Predict the database ID and Ada’s choice after restart and replacement. Restart keeps the ID and vote. Replacement changes the ID and loses any vote stored only in the writable layer. (Guided practice · No tools)<br>2. Restart only PostgreSQL. After readiness, compare IDs and uptimes and look up Ada in poll 31. Only database uptime resets. Both IDs and Ada’s A remain unchanged. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>3. Replace only PostgreSQL. After readiness, compare IDs and uptimes and repeat the lookup. Only the database ID changes and its uptime resets. The lookup succeeds with no vote. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>4. Run the unavailable-storage control for the same key and compare the two lookup statuses. The control fails. Only the successful lookup establishes absence. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>5. Compare the mount destination with the data directory. The volume covers /backup while writes go to /data. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md)) |
-| LAB-03/investigation-2/repair | 1. Apply the supplied mount patch and inspect the diff. The diff changes the records destination from /backup to /data. (Assumed prerequisite · [TOOL-007 · Git](../../../tools/tool/TOOL-007.md))<br>2. Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. The records volume covers /data. The discarded vote is still absent. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>3. Save B for Ada in poll 32 locally. Replace PostgreSQL with records, then spare, then records again. Check the mount and vote after each replacement. The lookups return B, no vote, then B. Only the database ID changes and its uptime resets each time. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>4. Deploy the patched revision and verify its identity. The staging revision matches the patch. (Assumed prerequisite · [TOOL-027 · Course script (./lab)](../../../tools/tool/TOOL-027.md))<br>5. Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. The independent staging lookups also return B, no vote, then B. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>6. Explain what the deployment script retains when switching labs. Without confirmation of the previous grade, the stopped project and its data remain. After confirmation, obsolete project volumes can be removed. (Guided practice · No tools) |
+| LAB-03/EX-01/baseline | 1. Start the services, inspect their IDs and database uptime and look up Ada’s choice. The database is running and poll 31 returns A for Ada. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md)) |
+| LAB-03/EX-02/recover | 1. Record both container IDs and uptimes and look up Ada in poll 31. Ada has A and both services have a baseline for comparison. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>2. Submit the prepared save for Bo. The request times out. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>3. Inspect the project and logs and restart only the hung application. The application uptime resets while the database keeps running. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md))<br>4. Retry the save, look up the original vote and compare database identity and uptime. Bo’s B and Ada’s A are present. The same database has run continuously. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md), [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md)) |
+| LAB-03/EX-03/compare | 1. Predict the database ID and Ada’s choice after restart and replacement. Restart keeps the ID and vote. Replacement changes the ID and loses any vote stored only in the writable layer. (Guided practice · No tools)<br>2. Restart only PostgreSQL. After readiness, compare IDs and uptimes and look up Ada in poll 31. Only database uptime resets. Both IDs and Ada’s A remain unchanged. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>3. Replace only PostgreSQL. After readiness, compare IDs and uptimes and repeat the lookup. Only the database ID changes and its uptime resets. The lookup succeeds with no vote. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>4. Run the unavailable-storage control for the same key and compare the two lookup statuses. The control fails. Only the successful lookup establishes absence. (Guided practice · [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>5. Compare the mount destination with the data directory. The volume covers /backup while writes go to /data. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md)) |
+| LAB-03/EX-04/repair | 1. Apply the supplied mount patch and inspect the diff. The diff changes the records destination from /backup to /data. (Assumed prerequisite · [TOOL-007 · Git](../../../tools/tool/TOOL-007.md))<br>2. Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. The records volume covers /data. The discarded vote is still absent. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>3. Save B for Ada in poll 32 locally. Replace PostgreSQL with records, then spare, then records again. Check the mount and vote after each replacement. The lookups return B, no vote, then B. Only the database ID changes and its uptime resets each time. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>4. Deploy the patched revision and verify its identity. The staging revision matches the patch. (Assumed prerequisite · [TOOL-027 · Course script (./lab)](../../../tools/tool/TOOL-027.md))<br>5. Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. The independent staging lookups also return B, no vote, then B. (Guided practice · [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-016 · curl](../../../tools/tool/TOOL-016.md))<br>6. Explain what the deployment script retains when switching labs. Without confirmation of the previous grade, the stopped project and its data remain. After confirmation, obsolete project volumes can be removed. (Guided practice · No tools) |
 
 ## Competencies practised
 
@@ -147,8 +167,10 @@ They add no individual passing requirements.
 
 | Outcome | Targets | What the evidence can establish |
 | --- | --- | --- |
+| W3-00 | [CMP-017 · Recover one service without losing state](../../../competencies/cmp/CMP-017.md) | A recorded baseline makes a later continuity claim testable. |
 | W3-01 | [CMP-017 · Recover one service without losing state](../../../competencies/cmp/CMP-017.md) | Uptime and the original record distinguish recovery from a reset. The supplied fault leaves service selection in a different failure untested. |
-| W3-02 | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md)<br>[CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md) | Matching the same record to a storage path tests the diagnosis. The supplied lookup and patch leave independent query selection and repair untested. |
+| W3-02 | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md)<br>[CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md) | Matching the same record to a storage path tests the diagnosis. The supplied lookup leaves independent query selection untested. |
+| W3-03 | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md)<br>[CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md) | Matching the same record to a storage path tests the diagnosis. The supplied lookup and patch leave independent query selection and repair untested. |
 
 ## Assessment coverage
 
@@ -159,5 +181,5 @@ Neither prompt adds points or an individual passing requirement.
 
 | Evidence type | Related outcomes | What to check | Limits of the evidence |
 | --- | --- | --- | --- |
-| Proposed demonstration · recovery-demo | W3-01 | Show the retry and its response, identify the running services and compare database uptime and the original record. | Use the supplied probes. A successful save alone cannot establish continuity. |
-| Proposed demonstration · mount-demo | W3-02 | Given a replacement using a different empty volume at `/data`, predict which vote remains visible. Inspect the mount and explain the result using its source and destination. | Supply the inspection command. Record predictions before hints. A supplied inspection command cannot establish independent probe selection. An absent vote cannot establish deletion of the original volume. |
+| Proposed demonstration · recovery-demo | W3-00, W3-01 | Show the retry and its response, identify the running services and compare database uptime and the original record. | Use the supplied probes. A successful save alone cannot establish continuity. |
+| Proposed demonstration · mount-demo | W3-02, W3-03 | Given a replacement using a different empty volume at `/data`, predict which vote remains visible. Inspect the mount and explain the result using its source and destination. | Supply the inspection command. Record predictions before hints. A supplied inspection command cannot establish independent probe selection. An absent vote cannot establish deletion of the original volume. |

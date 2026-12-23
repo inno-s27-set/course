@@ -9,4 +9,5 @@
   check = "Locate a tool inside the shell and run the Python tally check for a switch from A to B from a fresh checkout. Record any step completed only on a partner’s machine.",
   limit = "Use the platform guide. Defer Nix authoring and independent Git recovery.",
   lecture = import "../../../../lectures/lecture-01/session.ncl",
-} & (import "../../../../labs/lab-01/lab/plan.ncl")
+  lab_id = "LAB-01",
+}

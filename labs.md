@@ -25,7 +25,9 @@ Use the two-digit week number in the source directory and [published repository 
 ## Exercise layout
 
 An exercise is a unit of practice. A task is an action within it.
-Use Exercise 1 to run and verify the lab environment. State what students should observe before continuing and include setup in the investigation budget.
+Give each exercise a problem, a reproducible starting state and an evidence check.
+Students can start any exercise without a solution, patch or saved data from another exercise.
+Link shared setup and reset instructions wherever they are needed. A setup exercise can ask students to verify the environment independently.
 Students with a working environment can go straight to the check. In the supervised final lab, keep the quiz first and verify the workspace immediately afterwards.
 Give every exercise a directory named `lab/exercises/exercise-NN/`, where `NN` is its two-digit number within the lab.
 Edit the title and instructions in `exercise.ncl` and [generate the adjacent README](#generate-and-stage-student-instructions).
@@ -49,7 +51,7 @@ lab/exercises/
     └── candidate-b.patch
 ```
 
-The course [exercise record](design/exercises/README.md#adding-records) points to this directory at the pinned lab revision.
+The [weekly plan](design/helpers/README.md#schedule-an-exercise) resolves the lab-local ID to this directory at the pinned lab revision.
 In its README, identify the software version students run and explain how to reproduce each state.
 Link shared code and setup where useful. Specify any extra fixtures, patches or local replay, what to observe and how to reset and verify the starting state.
 Keep lecture-only fixtures with the demonstration and grading cases with the assessment or checker.
@@ -66,32 +68,29 @@ When an exercise uses patches, link to them and explain how to apply, verify and
 ## Lab-owned Nickel specifications
 
 The [public fixture](design/helpers/fixtures/lab-07/lab/lab.ncl) shows how to author a lab in the course checkout.
-For Labs 01–10, edit the weekly lab tasks, time budgets and software requirements in `labs/lab-NN/lab/plan.ncl`.
-The corresponding course plan imports that record for instructor reports.
-The private `lab/lab.ncl` connects those budgets to local exercise IDs.
-Define lab activities in the corresponding `exercise.ncl`, including for drafts with detailed teaching notes.
-Labs 03 and 04 import draft activities into `lab/plan.ncl` and `lab/investigation.ncl` to preserve existing report IDs.
-Lab 07 schedules its four exercises by ID.
+For Labs 01–10, list local IDs in recommended order in `lab/lab.ncl`, for example `exercises = ["EX-01", "EX-02"]`.
+The lab owns its environment, software requirements, stack, total time and shared routine.
+Each `exercise.ncl` owns its minutes, student instructions and teaching material.
+Weekly plans reference the lab by `lab_id`. Reports and student pages read the same schedule.
 
-For a draft, use the [draft contract](design/labs/draft.ncl) and list its ID in a schedule entry such as `{ drafts = ["EX-01", "EX-02"], minutes = 70 }`.
-The [group helper](design/labs/draft_group.ncl) adds the selected task budgets once.
+For a draft, use the [draft contract](design/labs/draft.ncl) and set `draft = true`.
 Drafts generate preview pages and cannot be staged for release.
-When the exercise is ready, replace its draft allocation with an individual allocation and complete the full contract below.
+When the exercise is ready, remove the draft field and complete the full contract below.
 
 1. Import the [lab contract](design/labs/lab.ncl) and [registry](design/registry.ncl) in `lab/lab.ncl`.
    In a pinned checkout, use `../../../design/labs/lab.ncl` and `../../../design/registry.ncl` from `lab/lab.ncl`.
    Exercise specs need two more `../` segments.
    Give the lab a stable `LAB-NN` ID, describe its environment and list its stack.
-   Order investigations and their schedules as students encounter them.
-   Allocate minutes to an exercise ID or a group of drafts.
+   List each exercise ID once.
 2. Put each [exercise spec](design/helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
    Match its `EX-NN` ID to the directory and keep it through title or schedule changes.
    Use the [exercise contract](design/labs/exercise.ncl). Put publishable instructions in `student` and private evidence in `instructor`.
 3. List prior concepts, principles and competencies in the exercise’s `requires`. Give each activity one ordered list of [expected operations](design/helpers/README.md#activity-operations) with the learning needed, introduced or practised at each step.
    Give each activity local outcome IDs and record teaching roles, support and estimated minutes.
    On activities and outcomes, `requires` names earlier entries of the same kind in the same scope.
-4. Add the scheduled minutes within each investigation, then add the investigation budgets and `routine_minutes` to get the lab total.
-   Count each allocation once. Exercise estimates can differ from the time reserved for practice and help.
+4. When activities are defined, their minutes must add up to the exercise budget.
+   Add all exercise budgets and `routine_minutes` to get the lab total.
+   Reserve 80 minutes for the shared routine or use zero when the exercises cover the full session.
 
 > **Example — Lecture Polls.**
 > The fixture runs FastAPI and PostgreSQL. Students need the composite key concept to predict the rows.

@@ -17,7 +17,7 @@ Describe supplied choices in the activity’s task or support text.
 | Link | Meaning | Source | Derived inverse |
 | --- | --- | --- | --- |
 | Activity addresses outcome | Students work towards this performance. | Existing `activities[].outcomes` | Activities for an outcome |
-| Lab schedules exercise | A scheduled exercise supplies its local activities and outcomes once. | [Schedule entry](README.md#schedule-an-exercise) in the lab plan | Plan and time budget for an exercise |
+| Lab schedules exercise | A scheduled exercise supplies its local activities and outcomes once. | [Schedule entry](README.md#schedule-an-exercise) in `lab.ncl` | Order and exercise-owned time budget |
 | Activity uses concept, principle or competency | Give a role for learning that spans the activity. | Optional `activities[].teaching` | Activities by role |
 | Activity defines operation | One expected sequence per activity. Each action belongs to that activity alone. | Ordered [operations](README.md#activity-operations) in `activities[].operations` | Owning activity and position |
 | Operation requires, introduces or practises a concept, principle or competency | Separate prior learning from planned teaching and practice. | Local `requires`, `introduces` and `practises` lists | Scheduled actions by learning item and role |
@@ -31,13 +31,13 @@ Describe supplied choices in the activity’s task or support text.
 | Outcome requires concept, principle or competency | The performance depends on this item. | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only. | Outcomes depending on an item |
 | Outcome states criterion | The standard for this performance. | Existing `outcomes[].criterion` | Outcome owning the criterion |
 | Outcome targets competency | The performance contributes to a broader ability. | Existing `outcomes[].targets` and `rationale` | Outcomes targeting a CMP |
-| Plan contains activities, defines outcomes and specifies checks | A plan combines its own activities and outcomes with scheduled lab exercises. | Existing `plan.ncl` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
+| Plan contains activities, defines outcomes and specifies checks | A plan combines its own activities and outcomes with scheduled lab exercises. | Weekly `lab_id`, lecture activities, exercise outcomes and plan checks | Owning plan for each record |
 | Plan recommends reading | A page supplies background. | Existing `notes` path, required with a summary `check` | Plans pointing to a page |
 | Week identifies plan | Each teaching week has one plan. | `PLAN-NNN` uses the three-digit week number. | Weekly plan |
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
 | Problem anchors plan | A plan can select one central problem. Several plans can select the same problem. | Optional `problem_id` in `plan.ncl` | Plans for a problem |
 | Problem motivates exercise | A problem can motivate several exercises and an exercise can serve several problems. | **Exercises** links in the [problem record](../problems/README.md) | Problems an exercise helps investigate |
-| Lecture or draft activity requires software | State what the activity needs or why it needs none. | `software_need` or `no_software` on the activity | Demonstrations and draft exercises to rehearse |
+| Lecture activity or check requires software | State what the activity needs or why it needs none. | `software_need` or `no_software` on the activity | Demonstrations and draft exercises to rehearse |
 | Check requires software | Keep grading cases with the assessment or checker. | `software_need` or `no_software` on the check | Checks affected by a change |
 | Rehearsal tests a capability | Evidence applies to the tested revision and environment. | `rehearsal.capabilities` in the plan’s review, keyed by exercise and local name | Requirements with missing or unverified support |
 | Tool enables operation | Students can perform the action with this tool. | Local `operations[].tools` | Operations available with a tool |

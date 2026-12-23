@@ -3,6 +3,7 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
 let state = r.concepts.current_state_and_event_history in
 {
   id = "EX-01",
+  minutes = 45,
   student = {
     title = "Trace a changed choice",
     sections = [

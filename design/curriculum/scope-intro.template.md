@@ -41,9 +41,8 @@ They establish neither the 2027 requirements nor how often students struggled wi
 
 Each plan lists the time budget for each scheduled session.
 Labs marked for the shared routine reserve 80 minutes ({routine}).
-Each bullet in those labs represents one required investigation, including its evidence, report work and verification.
-Plan two substantial investigations in 100 minutes or three when shorter cases fit.
-The telemetry lab proposes three because the load report is a self-contained comparison using supplied results.
+Each bullet in those labs represents an exercise, including its evidence, report work and verification.
+The exercises share 100 minutes. Each has its own starting state and can be attempted independently.
 Setup, investigation workshop and defense plans show the full session.
 These are planning estimates awaiting timing data from first-year students.
 

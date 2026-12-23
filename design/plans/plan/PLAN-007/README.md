@@ -45,8 +45,10 @@ Compare a history of accepted votes with a view of current choices. Predict both
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 45 min — Run and verify the application. Which choices count? Match Ana’s vote to the stored change and refreshed result
-- 55 min — Why can a correct total hide an error? Explain two wrong results and compare candidate repairs
+- 10 min — 1. Run and verify the application
+- 35 min — 2. Change a vote
+- 30 min — 3. Explain two wrong results
+- 25 min — 4. Compare two repairs
 
 ## Check · Analyze
 
@@ -67,12 +69,12 @@ Continue with the lab hints, a partner or TA.
 
 | Outcome | Bloom level | Requires | Student action | Satisfactory evidence | Depth limit |
 | --- | --- | --- | --- | --- | --- |
-| W7-06 | Apply | Lecture | Run the supplied revision and verify the starting state. | Match a browser request to a server event for the recorded revision and show both draft polls. | Use the supplied startup commands and existing logs. |
-| W7-01 | Apply | Lecture | Match the changed vote to a request, event and stored choice. Reconcile the refreshed page with both counts. | Show Ana moving from A to B in 17 while Ben and poll 18 stay unchanged. Justify 1/1 from the selected rows. | Adapt supplied SQL. No join authoring or repair is required. |
-| W7-02 | Analyze | W7-01 | Explain how restricting the input removes one extra vote. | Identify the row from 18 and predict 3/0 across polls versus 2/0 within 17 under the faulty tally. | The replay models a missing predicate. It does not establish the cause of a live incident. |
+| W7-06 | Apply | — | Run the supplied revision and verify the starting state. | Match a browser request to a server event for the recorded revision and show both draft polls. | Use the supplied startup commands and existing logs. |
+| W7-01 | Apply | — | Match the changed vote to a request, event and stored choice. Reconcile the refreshed page with both counts. | Show Ana moving from A to B in 17 while Ben and poll 18 stay unchanged. Justify 1/1 from the selected rows. | Adapt supplied SQL. No join authoring or repair is required. |
+| W7-02 | Analyze | — | Explain how restricting the input removes one extra vote. | Identify the row from 18 and predict 3/0 across polls versus 2/0 within 17 under the faulty tally. | The replay models a missing predicate. It does not establish the cause of a live incident. |
 | W7-03 | Analyze | W7-02 | Contrast a lost switch with a counting error and test both predictions against the same rows. | Show that B persists and that the faulty replay gives 2/0 where SQL and the working tally give 1/1. | No debugger stop or deployed repair is demonstrated. |
-| W7-04 | Evaluate | W7-03 | Run both candidates from equivalent inputs and justify a verdict for each. | Show a compliant count and a violation that preserves the total. | A function-level comparison cannot verify storage, deployment or poll filtering. |
-| W7-05 | Evaluate | W7-03 | Choose a changed case and explain the limits of a passing check. | Predict both outputs for a new pair, compare with the observations and explain what remains untested. | Record partner suggestions and supplied cases separately from independent choices. |
+| W7-04 | Evaluate | — | Run both candidates from equivalent inputs and justify a verdict for each. | Show a compliant count and a violation that preserves the total. | A function-level comparison cannot verify storage, deployment or poll filtering. |
+| W7-05 | Evaluate | — | Choose a changed case and explain the limits of a passing check. | Predict both outputs for a new pair, compare with the observations and explain what remains untested. | Record partner suggestions and supplied cases separately from independent choices. |
 
 ## Instructor guide
 
@@ -80,8 +82,8 @@ Confirm the starting fixture.
 Record unaided progress at ten minutes or the first request for help.
 Stop if the working comparison fails.
 Separate observations from predictions and supplied decisions.
-The 180-minute lab includes 100 minutes for the 2 investigations and 80 minutes for the shared routine.
-Both investigation budgets are estimates.
+The 180-minute lab includes 100 minutes for the 4 exercises and 80 minutes for the shared routine.
+Exercise budgets are estimates.
 TASK-116 must time setup, resets, waiting and help.
 Serve due and overdue checks before early requests.
 
@@ -96,24 +98,33 @@ Serve due and overdue checks before early requests.
 | 15 | **Staff demonstration** · group — Show WHERE before GROUP BY choice and COUNT(*). Compare totals across polls and within 41. Explain why a switch preserves the total. Compare storing current choices with keeping a history.<br>After lookup<br>**Student decisions** · None<br>**Expected results** · Both polls together give 2/1. Filtering to 41 removes the unrelated A. | Keep the contributing IDs visible beside the aggregate. Ask which records would settle a dispute about an earlier vote.<br>**Supplied choices** · Grouped query and current rows | W7-02 |
 | 15 | **Student practice** · forecast-counts — Now voter 9 also switches to A in 41. Predict the groups before the reveal and judge a response of 1/1.<br>After group<br>**Student decisions** · What counts should the API return? Could checking only the total catch this error?<br>**Expected results** · SQL returns one A group of two, so A/B is 2/0. Compare the service input and output because both totals are two. | Ask pairs to name the next values to inspect if the total agrees.<br>**Supplied choices** · Same current view and query restricted to 41 | W7-03 |
 
-### Run and verify the application.
-Which choices count? · 45 minutes
+### 1. Run and verify the application · 10 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
 | 10 | **Student practice** · [LAB-07/EX-01 · 1. Run and verify the application](brief.md#lab-07ex-01) · LAB-07/EX-01/start — Run Lecture Polls locally and verify the starting state.<br>**Student decisions** · Can the current run be used for the trace?<br>**Expected results** · Show both draft polls and a matching request ID and revision. | Supply startup and reset commands.<br>**Supplied choices** · Locked dependencies and a seeded database | W7-06 |
+
+### 2. Change a vote · 35 minutes
+
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
+| ---: | --- | --- | --- |
 | 10 | **Student practice** · [LAB-07/EX-02 · 2. Change a vote](brief.md#lab-07ex-02) · LAB-07/EX-02/inspect — Predict the counts, save the starting rows, capture the switch and try to isolate the affected choice.<br>**Student decisions** · Which filters identify the same choice across the switch?<br>**Expected results** · Record the prediction, filters, elapsed time and last unaided step, including any unfinished work. | Attempt individually. Record progress at ten minutes or the first hint.<br>**Supplied choices** · Lookup for a different voter and the working application | W7-01 |
 | 15 | **Student practice** · [LAB-07/EX-02 · 2. Change a vote](brief.md#lab-07ex-02) · LAB-07/EX-02/join — Complete the lookup and explain which accounts and rows contribute. Match the request to the event and locate the write.<br>After LAB-07/EX-02/inspect<br>**Student decisions** · Which IDs connect these observations? Which row is a control?<br>**Expected results** · Show Ana A then B in 17, Ben A and Ana A in 18 unchanged, and the event and handler for the switch. | Offer missing steps after recording the first attempt.<br>**Supplied choices** · Account join and trace hints | W7-01 |
 | 10 | **Eligible for a practical check** · [LAB-07/EX-02 · 2. Change a vote](brief.md#lab-07ex-02) · LAB-07/EX-02/page — Compare the refreshed counts with the results response and the earlier prediction.<br>After LAB-07/EX-02/join<br>**Student decisions** · Which request supplied this page? Why does the other poll contribute nothing?<br>**Expected results** · Match the fresh 1/1 result to the selected choices. Record any discrepancy before continuing. | Check the active account and closure state before interpreting the display.<br>**Supplied choices** · Owner and voter roles | W7-01 |
 
-### Why can a correct total hide an error? · 55 minutes
+### 3. Explain two wrong results · 30 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 8 | **Student practice** · [LAB-07/EX-03 · 3. Explain two wrong results](brief.md#lab-07ex-03) · LAB-07/EX-03/predict — Predict the stored choice under two explanations for 2/0.<br>After LAB-07/EX-02/page<br>**Student decisions** · What observation would rule out each explanation?<br>**Expected results** · A lost switch predicts A. A tally error permits a stored B. | Collect the competing predictions before the replay.<br>**Supplied choices** · The reported 3/0 and 2/0 and an unchanged voter | W7-02 |
+| 8 | **Student practice** · [LAB-07/EX-03 · 3. Explain two wrong results](brief.md#lab-07ex-03) · LAB-07/EX-03/predict — Predict the stored choice under two explanations for 2/0.<br>**Student decisions** · What observation would rule out each explanation?<br>**Expected results** · A lost switch predicts A. A tally error permits a stored B. | Collect the competing predictions before the replay.<br>**Supplied choices** · The reported 3/0 and 2/0 and an unchanged voter | W7-02 |
 | 12 | **Student practice** · [LAB-07/EX-03 · 3. Explain two wrong results](brief.md#lab-07ex-03) · LAB-07/EX-03/compare — Compare grouped SQL with the inputs to both faulty counts.<br>After LAB-07/EX-03/predict<br>**Student decisions** · Which row explains the extra vote?<br>**Expected results** · Poll 18 adds Ana’s A. Restricting to 17 changes 3/0 to 2/0 while retaining a B. | Supply the grouping query and replay. Ask for predictions before revealing output.<br>**Supplied choices** · Grouping query and read-only Python replay | W7-02, W7-03 |
 | 10 | **Student practice** · [LAB-07/EX-03 · 3. Explain two wrong results](brief.md#lab-07ex-03) · LAB-07/EX-03/explain — Reconcile the working result and the faulty output on identical choices.<br>After LAB-07/EX-03/compare<br>**Student decisions** · What can the replay establish about the live application?<br>**Expected results** · The faulty tally credits both votes to A. The working API and tally give 1/1. Identify which observations came from each. | Ask for a reason to revise the preferred explanation.<br>**Supplied choices** · Grouping query and read-only Python replay | W7-03 |
-| 7 | **Student practice** · [LAB-07/EX-04 · 4. Compare two repairs](brief.md#lab-07ex-04) · LAB-07/EX-04/choose — Choose a pair that separates the candidates. Predict the rule and both outputs.<br>After LAB-07/EX-03/explain<br>**Student decisions** · Which input exposes an even split that preserves the total?<br>**Expected results** · Either matching pair exposes the split. Record whether the student chose it or used the supplied case. | Record whether the two-B example supplied the decision.<br>**Supplied choices** · Both functions, the original 1/1 result and a worked two-B case | W7-04, W7-05 |
+
+### 4. Compare two repairs · 25 minutes
+
+| Minutes | Action and expected observation | Support and pilot notes | Outcomes |
+| ---: | --- | --- | --- |
+| 7 | **Student practice** · [LAB-07/EX-04 · 4. Compare two repairs](brief.md#lab-07ex-04) · LAB-07/EX-04/choose — Choose a pair that separates the candidates. Predict the rule and both outputs.<br>**Student decisions** · Which input exposes an even split that preserves the total?<br>**Expected results** · Either matching pair exposes the split. Record whether the student chose it or used the supplied case. | Record whether the two-B example supplied the decision.<br>**Supplied choices** · Both functions, the original 1/1 result and a worked two-B case | W7-04, W7-05 |
 | 10 | **Eligible for a practical check** · [LAB-07/EX-04 · 4. Compare two repairs](brief.md#lab-07ex-04) · LAB-07/EX-04/judge — Compare observed and expected counts for each function and rerun the selected candidate.<br>After LAB-07/EX-04/choose<br>**Student decisions** · Which result passes the total check and fails the per-choice check?<br>**Expected results** · The even split fails on a matching pair. The working function passes the tested cases. | Ask for a verdict against the rule for each candidate.<br>**Supplied choices** · Supplied lab example | W7-04, W7-05 |
 | 8 | **Student practice** · [LAB-07/EX-04 · 4. Compare two repairs](brief.md#lab-07ex-04) · LAB-07/EX-04/vary — Predict both outputs for a partner’s changed input and justify a check.<br>After LAB-07/EX-04/judge<br>**Student decisions** · What does another passing example leave open?<br>**Expected results** · Explain the observed counts and the limits of the sample. Exclude claims about API behavior. | Record any suggestion that supplied the check.<br>**Supplied choices** · A partner-selected input | W7-05 |
 

@@ -8,13 +8,13 @@ DESIGN = HELPERS.parent
 
 def exercise_requirements(plan):
     """Read each scheduled lab exercise once. Candidate exercises have no effect."""
-    activities = {}
+    activities = {ref: [] for ref in plan["exercises"]}
     for step in plan.get("activities", []):
         if ref := step.get("exercise"):
-            activities.setdefault(ref, []).append(step["id"])
+            activities[ref].append(step["id"])
     requirements = {}
     for ref, ids in activities.items():
-        caps = plan["exercises"][ref]["capabilities"]
+        caps = plan["exercises"][ref].get("capabilities", {})
         requirements[ref] = (ids, [f"{ref}/{key}" for key in caps])
     return requirements
 
@@ -22,8 +22,10 @@ def exercise_requirements(plan):
 def specification_gaps(plan):
     """Structural gaps only. A complete specification makes no claim about a build."""
     gaps = []
-    if not plan.get("activities"):
+    if not plan["exercises"]:
         gaps.append("Schedule the exercises and define their activities.")
+    elif not plan.get("activities"):
+        gaps.append("Define activities for the scheduled exercises.")
     if plan.get("lecture") and not plan["lecture"].get("activities"):
         gaps.append("Specify the lecture activities and their software needs.")
     if not plan.get("checks"):
@@ -45,24 +47,31 @@ def render(plan):
     if not plan["exercises"]:
         lines.extend(["No exercises scheduled.", ""])
     for ref, record in plan["exercises"].items():
-        steps = [a for a in plan["activities"] if a.get("exercise") == ref]
-        minutes = sum(a["minutes"] for a in steps)
+        steps = [a for a in plan.get("activities", []) if a.get("exercise") == ref]
+        minutes = record["minutes"]
         lines.extend([f"### {ref}", "", f"{record['title']} · {minutes} min", ""])
         if record["implementation"] == "draft":
-            lines.extend(["Draft investigation. No implementation available.", ""])
-            if record.get("description"):
-                lines.extend([record["description"], ""])
-            for section in record["instructor"]:
+            lines.extend(["Draft exercise. No implementation available.", ""])
+            if not steps:
+                for section in record["student"]["sections"]:
+                    text = section["text"].removeprefix("The lab materials are still in preparation.").strip()
+                    if text:
+                        lines.extend([text, ""])
+            for section in record.get("instructor", []):
                 text = section["text"].replace("](../../../design/", "](../../../")
                 lines.extend([f"**{section['heading']}**", "", text, ""])
         else:
             lines.extend([f"Directory in the pinned lab · `{record['lab']}/{record['directory']}`", ""])
         for step in steps:
             lines.append(f"- {step['id']} · {step['minutes']} min — {step['task']}")
-        lines.extend(["", "**Required capabilities**", ""])
-        for key, value in record["capabilities"].items():
+        if steps:
+            lines.append("")
+        lines.extend(["**Required capabilities**", ""])
+        for key, value in record.get("capabilities", {}).items():
             lines.append(f"- {ref}/{key} — {value}")
-        if not record["capabilities"]:
+        if "capabilities" not in record:
+            lines.append("Not specified yet.")
+        elif not record["capabilities"]:
             lines.append("None required.")
         lines.append("")
     lines.extend(["## Other requirements", ""])

@@ -2,7 +2,10 @@
 week: 1
 status: draft
 requires: []
-exercises: []
+exercises:
+- LAB-01/EX-01
+- LAB-01/EX-02
+- LAB-01/EX-03
 ---
 
 # PLAN-001 · A teammate cannot start the application
@@ -18,7 +21,7 @@ Prerequisites — none
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — No exercises linked yet
+- Lab exercises — [LAB-01/EX-01 · 1. Check your development environment](brief.md#lab-01ex-01), [LAB-01/EX-02 · 2. Run the vote counter](brief.md#lab-01ex-02), [LAB-01/EX-03 · 3. Review a patch and repeat the check](brief.md#lab-01ex-03)
 - [Topic notes](../../../delivery/lab-lifecycle.md) · Runnable foundation
 
 ## Lecture · 90 min
@@ -27,11 +30,9 @@ Predict the latest choice for each voter in a Python dictionary. A Nix shell pin
 
 ## Lab · 180 min
 
-- 15 min — Group failures by the first failed prerequisite
-- 95 min — Resolve access, Nix and Docker blockers
-- 25 min — Fork, enter the shell and run the supplied Python vote counter
-- 30 min — Follow a guided patch and PR review
-- 15 min — Repeat the smoke check in a fresh terminal
+- 110 min — 1. Check your development environment
+- 25 min — 2. Run the vote counter
+- 45 min — 3. Review a patch and repeat the check
 
 ## Check · Apply
 

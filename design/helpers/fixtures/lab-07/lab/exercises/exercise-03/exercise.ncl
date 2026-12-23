@@ -3,6 +3,7 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
 let key = r.concepts.composite_key in
 {
   id = "EX-03",
+  minutes = 45,
   student = {
     title = "Check the stored votes",
     sections = [

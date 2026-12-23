@@ -6,7 +6,55 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-No exercises scheduled.
+### LAB-01/EX-01
+
+1. Check your development environment · 110 min
+
+Draft exercise. No implementation available.
+
+Verify that you can access the lab repository, enter the Nix environment and reach the Docker daemon.
+Resolve any blocker and repeat the check.
+
+Record which checks passed. If one failed, include the result after the fix.
+Note any step you could complete only on a partner’s machine.
+
+**Required capabilities**
+
+Not specified yet.
+
+### LAB-01/EX-02
+
+2. Run the vote counter · 25 min
+
+Draft exercise. No implementation available.
+
+Fork the repository and enter the development shell in a fresh checkout.
+Locate Python inside the shell.
+Predict the tally when one voter switches from A to B, then run the supplied counter.
+
+Compare your prediction with the output and identify the dictionary entry that changed.
+
+**Required capabilities**
+
+Not specified yet.
+
+### LAB-01/EX-03
+
+3. Review a patch and repeat the check · 45 min
+
+Draft exercise. No implementation available.
+
+Use a clean fork with the supplied counter, smoke test and review patch. Enter the development shell and run the test.
+
+Apply the guided patch and review its diff in a pull request.
+Open a fresh terminal, enter the shell again and repeat the smoke check.
+
+Show the reviewed change and the result from the new terminal.
+Which setup steps did you need to repeat?
+
+**Required capabilities**
+
+Not specified yet.
 
 ## Other requirements
 
@@ -14,7 +62,10 @@ No exercises scheduled.
 
 ## Gaps and verification
 
-- Schedule the exercises and define their activities.
+- Define activities for the scheduled exercises.
 - Specify the lecture activities and their software needs.
 - Identify the checks and their evidence.
+- LAB-01/EX-01 lacks a lab implementation.
+- LAB-01/EX-02 lacks a lab implementation.
+- LAB-01/EX-03 lacks a lab implementation.
 - Capability support remains unverified in this brief. Check behavior on the pinned build.
