@@ -11,7 +11,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and studies in `studies/<study-name>/`. Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
 - Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md). Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
-- Keep tool and stack component records in `tools/tool/TOOL-NNN.md` and update the [tool index](tools/README.md).
+- Edit tools and stack components in `tools/tool/TOOL-NNN.ncl`. Regenerate the Markdown records and [tool index](tools/README.md) before the registry and reviews.
 - Follow the guides for [problems](problems/README.md) and [exercises](exercises/README.md).
 - Keep shared renderers, templates and tests in `helpers/`. See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
 
@@ -38,6 +38,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 | --- | --- | --- |
 | [`render_concept_records.py`](helpers/README.md#edit-a-concept) | `concepts/concept/CONCEPT-NNN.ncl` | `concepts/concept/CONCEPT-NNN.md` and the list in `concepts/README.md` |
 | [`render_competency_records.py`](helpers/README.md#edit-a-competency) | `competencies/cmp/CMP-NNN.ncl` | `competencies/cmp/CMP-NNN.md` and the table in `competencies/README.md` |
+| [`render_tool_records.py`](helpers/README.md#edit-a-tool) | `tools/tool/TOOL-NNN.ncl` | `tools/tool/TOOL-NNN.md` and the grouped list in `tools/README.md` |
 | [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Concept, principle, tool and competency records and indexes | `registry.ncl` |
 | [`render_lab_readmes.py`](../labs.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles | Adjacent exercise `README.md` files |
 | `render_exercises.py` | `exercises/ex/EX-NNN.ncl` | `exercises/ex/EX-NNN.md` and the list in `exercises/README.md` |
@@ -65,6 +66,7 @@ Initialize the [private labs checkout](../labs.md#instructor-checkout) for instr
 python3 -B design/helpers/plans.py
 python3 -B design/helpers/render_concept_records.py
 python3 -B design/helpers/render_competency_records.py
+python3 -B design/helpers/render_tool_records.py
 python3 -B design/helpers/render_registry.py
 python3 -B design/helpers/render_exercises.py
 python3 -B design/helpers/render_scope.py
@@ -75,6 +77,7 @@ python3 -B design/helpers/render_briefs.py
 python3 -B design/helpers/render_readiness.py
 python3 -B design/helpers/render_concept_records.py --check
 python3 -B design/helpers/render_competency_records.py --check
+python3 -B design/helpers/render_tool_records.py --check
 python3 -B design/helpers/render_registry.py --check
 python3 -B design/helpers/render_exercises.py --check
 python3 -B design/helpers/render_scope.py --check
@@ -85,6 +88,7 @@ python3 -B design/helpers/render_briefs.py --check
 python3 -B design/helpers/render_readiness.py --check
 python3 -B design/helpers/test_concept_records.py
 python3 -B design/helpers/test_competency_records.py
+python3 -B design/helpers/test_tool_records.py
 python3 -B design/helpers/test_registry.py
 for lab in labs/lab-?? design/helpers/fixtures/lab-07; do
   python3 -B design/helpers/render_lab_readmes.py "$lab" --check || break

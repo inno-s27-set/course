@@ -37,6 +37,21 @@ The renderer updates each Markdown page and only the marked table in the [index]
 Commit those outputs with the specs and regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 Weekly mappings and evidence gaps remain in [competencies.toml](../curriculum/competencies.toml).
 
+## Edit a tool
+
+Edit one source in `tools/tool/TOOL-NNN.ncl`. The filename supplies the stable ID.
+The [contract](../tools/tool.ncl) accepts a [setup and example](../tools/tool/TOOL-001.ncl) for direct use or a [description](../tools/tool/TOOL-033.ncl) for a stack component.
+Set `group` to `lab`, `environment`, `supplied`, `candidate` or `stack`. Choose a unique positive `order` within that group.
+Write links relative to the generated page, except in `index_note`, which appears after the link in the [inventory](../tools/README.md).
+
+Run these commands before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
+
+```sh
+python3 -B design/helpers/render_tool_records.py
+python3 -B design/helpers/render_tool_records.py --check
+python3 -B design/helpers/test_tool_records.py
+```
+
 ## Shared Nickel registry
 
 Instructors need the course checkout and the private repository pinned at `labs/`.
@@ -48,7 +63,7 @@ Students can read generated instructions without Nickel or the course checkout.
 
 [The registry](../registry.ncl) exposes `concepts`, `principles`, `tools` and `competencies`.
 Assign each record a unique lower snake_case `key` within its catalog.
-Set it in the Nickel source for concepts and competencies and in YAML front matter for the other catalogs.
+Set it in the Nickel source for concepts, competencies and tools and in YAML front matter for principles.
 Use the canonical ID in the filename and heading and link the file from the catalog README.
 Keep the key and ID when editing a display title.
 

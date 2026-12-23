@@ -8,6 +8,8 @@ The [design helpers](../helpers/README.md) maintain course materials.
 
 ## Proposed records
 
+<!-- Tools -->
+
 ### Lab work
 
 Students use these interfaces to inspect evidence, change code or check a result.
@@ -64,6 +66,8 @@ Prefer Playwright for the browser exercise. Choose a type checker when preparing
 - [TOOL-032 · FastAPI](tool/TOOL-032.md) is the backend framework.
 - [TOOL-033 · PostgreSQL](tool/TOOL-033.md) is the database management system (DBMS). Students can connect through the [psql CLI](tool/TOOL-001.md).
 
+<!-- End tools -->
+
 ## Names students may encounter
 
 Staff can introduce these names where they appear. Students need no separate installation or administration exercise for them.
@@ -82,12 +86,12 @@ Staff can introduce these names where they appear. Students need no separate ins
 
 Use the name students encounter in the lab.
 Add a record when a lab identifies a stack component or students operate a tool directly.
-Record its [stable key](../helpers/README.md#shared-nickel-registry) and technology kind in the front matter.
+Record its [stable key](../helpers/README.md#shared-nickel-registry) and technology kind in the [Nickel source](tool/TOOL-001.ncl).
 Reuse the same ID in both roles. Listing a stack component alone implies no student practice or teaching coverage.
 For direct use, describe the prepared environment, describe the [actions](../operations/README.md) it supports and give a concrete example.
 For example, psql executes SQL queries and the Python interpreter runs Python programs.
 Keep languages and formats such as SQL, Python, Bash syntax and YAML in the relevant topic guides.
 
-Copy an existing record and assign the next unused number above the highest issued ID.
+Copy an existing `tool/TOOL-NNN.ncl` record and assign the next unused number above the highest issued ID.
 Keep IDs stable and never reuse retired numbers.
-Update this index and select the tool in each relevant activity’s operations.
+[Regenerate the pages and this index](../helpers/README.md#edit-a-tool) and select the tool in each relevant activity’s operations.
