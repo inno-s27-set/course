@@ -1,11 +1,12 @@
+let r = import "../../registry.ncl" in
 {
   title = "Compare two checks for an ignored change",
   description = m%"
     Proposed exercise. Predict and demonstrate which supplied checks detect an ignored switch. Explain a remaining blind spot.
   "%,
   teaching = {
-    OP-008 = "practise",
-    CONCEPT-007 = "practise",
+    "%{r.operations.run_test}" = "practise",
+    "%{r.concepts.test_oracle}" = "practise",
   },
   sections = [
     {

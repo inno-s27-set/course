@@ -1,3 +1,4 @@
+let r = import "../../../registry.ncl" in
 {
   quiz = "QUIZ-03",
   key = "persistence",
@@ -17,11 +18,11 @@
   instructions = "Record the original poll, voter and choice and PostgreSQL uptime before intervention.",
   support_notes = "Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback. The default signal leaves no opportunity for application cleanup.",
   assessment_notes = "These proposed prompts fit the [sampled practical checks](../../../assessment/assessment.md#frequency). Record the prediction before hints and note who chose the probe. A supplied command leaves independent probe selection untested. Neither prompt adds points or an individual passing requirement.",
-  staff_tools = ["TOOL-012", "TOOL-016", "TOOL-027"],
+  staff_tools = [r.tools.docker_compose, r.tools.curl, r.tools.lab_script],
   lecture = {
     minutes = 90,
     focus = "A volume preserves PostgreSQL data across replacement but complicates clean resets. Compare the container’s writable layer.",
-    introduce = ["CONCEPT-001", "CONCEPT-002", "PRIN-001", "PRIN-002"],
+    introduce = [r.concepts.container_writable_layer, r.concepts.named_volume, r.principles.restart_preserves_writable_layer, r.principles.replacement_reuses_mounted_data],
     mentioned_tools = [],
     demonstrated_tools = [],
     activities = [
@@ -86,11 +87,11 @@
     {
       id = "recovery-demo",
       software_need = "Show Bo’s successful retry alongside Ada’s original choice, service IDs and uptime before and after recovery.",
-      tested_tools = ["TOOL-012", "TOOL-016"],
+      tested_tools = [r.tools.docker_compose, r.tools.curl],
       kind = "Proposed demonstration",
       checkpoint = "recover",
       outcomes = ["W3-01"],
-      items = ["OP-015", "OP-012"],
+      items = [r.operations.inspect_container, r.operations.send_http_request],
       guidance = "guided",
       evidence = "Show the retry and its response, identify the running services and compare database uptime and the original record.",
       limit = "Use the supplied probes. A successful save alone cannot establish continuity.",
@@ -98,11 +99,11 @@
     {
       id = "mount-demo",
       software_need = "Compare the same fresh vote with records, spare and records reattached at /data after separate database replacements.",
-      tested_tools = ["TOOL-012"],
+      tested_tools = [r.tools.docker_compose],
       kind = "Proposed demonstration",
       checkpoint = "EX-001/repair",
       outcomes = ["W3-02"],
-      items = ["CONCEPT-002", "PRIN-002", "OP-015"],
+      items = [r.concepts.named_volume, r.principles.replacement_reuses_mounted_data, r.operations.inspect_container],
       guidance = "guided",
       evidence = "Given a replacement using a different empty volume at `/data`, predict which vote remains visible. Inspect the mount and explain the result using its source and destination.",
       limit = "Supply the inspection command. Record predictions before hints. A supplied inspection command cannot establish independent probe selection. An absent vote cannot establish deletion of the original volume.",

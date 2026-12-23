@@ -1,11 +1,12 @@
+let r = import "../../registry.ncl" in
 {
   title = "Verify who can close a poll",
   description = m%"
     Proposed exercise. Compare two authenticated teachers on the same open poll and demonstrate what a voter can do after each attempt.
   "%,
   teaching = {
-    CONCEPT-006 = "practise",
-    OP-012 = "practise",
+    "%{r.concepts.authorization}" = "practise",
+    "%{r.operations.send_http_request}" = "practise",
   },
   sections = [
     {

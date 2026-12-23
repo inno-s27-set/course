@@ -1,3 +1,4 @@
+let r = import "../../../registry.ncl" in
 let session = import "../../../../lectures/lecture-07/session.ncl" in
 let alignment = {
   "forecast-counts" = ["W7-03"],
@@ -35,9 +36,9 @@ let alignment = {
   checks = [
     {
       id = "filter-demo",
-      items = ["OP-001"],
+      items = [r.operations.execute_read_only_query],
       guidance = "guided",
-      tested_tools = ["TOOL-001"],
+      tested_tools = [r.tools.psql],
       checkpoint = "EX-006/page",
       kind = "Sampled demonstration",
       outcomes = ["W7-01"],
@@ -47,9 +48,9 @@ let alignment = {
     },
     {
       id = "replay-demo",
-      items = ["OP-001", "OP-002"],
+      items = [r.operations.execute_read_only_query, r.operations.run_python],
       guidance = "guided",
-      tested_tools = ["TOOL-001", "TOOL-024"],
+      tested_tools = [r.tools.psql, r.tools.python_interpreter],
       kind = "Optional observation",
       outcomes = ["W7-02", "W7-03"],
       evidence = "Explain the extra row and contrast the faulty allocation with the working tally.",
@@ -58,9 +59,9 @@ let alignment = {
     },
     {
       id = "repeat-demo",
-      items = ["OP-002"],
+      items = [r.operations.run_python],
       guidance = "guided",
-      tested_tools = ["TOOL-024"],
+      tested_tools = [r.tools.python_interpreter],
       checkpoint = "EX-014/judge",
       kind = "Sampled demonstration",
       outcomes = ["W7-04"],

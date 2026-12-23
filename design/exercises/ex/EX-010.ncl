@@ -1,12 +1,13 @@
+let r = import "../../registry.ncl" in
 {
   title = "Locate the first wrong result on a request path",
   description = m%"
     Proposed exercise. Follow the [supplied diagram](../../topics/architecture.md#worked-example) in both directions. Identify two adjacent observations that bracket the first wrong value.
   "%,
   teaching = {
-    OP-006 = "practise",
-    OP-007 = "practise",
-    OP-003 = "practise",
+    "%{r.operations.check_page}" = "practise",
+    "%{r.operations.find_call}" = "practise",
+    "%{r.operations.inspect_at_breakpoint}" = "practise",
   },
   sections = [
     {

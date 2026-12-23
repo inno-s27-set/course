@@ -1,3 +1,4 @@
+let r = import "../../../registry.ncl" in
 {
   quiz = "QUIZ-04",
   key = "staging",
@@ -18,7 +19,7 @@
   support_notes = "Send one direct HTTP request at a time. Bypass client proxies and use the same method, path and port throughout. Record whether each attempt connected before interpreting an HTTP status.",
   assessment_notes = "Use these as [sampled practical checks](../../../assessment/assessment.md#frequency). Record hints given. Neither adds points or a passing requirement.",
   lecture = {
-    introduce = ["CONCEPT-004", "CONCEPT-005", "PRIN-003"],
+    introduce = [r.concepts.loopback_address, r.concepts.published_port, r.principles.loopback_only_publication],
     minutes = 90,
     focus = "Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Trace a laptop request through a published VM port to Caddy and the application. Predict which destinations a loopback-only mapping accepts. Introduce the exam format.",
   },
@@ -29,7 +30,7 @@
       kind = "Proposed demonstration",
       checkpoint = "verify-build",
       outcomes = ["W4-01"],
-      items = ["OP-009"],
+      items = [r.operations.deploy_to_staging],
       guidance = "guided",
       evidence = "Show the VM identity, checkout and running revision. Explain which observation establishes what is serving requests.",
       limit = "Supply the commands. A matching checkout alone is insufficient.",
@@ -40,7 +41,7 @@
       kind = "Proposed demonstration",
       checkpoint = "EX-002/retest",
       outcomes = ["W4-02"],
-      items = ["CONCEPT-004", "CONCEPT-005", "PRIN-003", "OP-012", "OP-004"],
+      items = [r.concepts.loopback_address, r.concepts.published_port, r.principles.loopback_only_publication, r.operations.send_http_request, r.operations.find_request_in_logs],
       guidance = "guided",
       evidence = "Identify whose loopback the SSH shell uses and explain all three initial results from the original binding. Show both bindings after repair, the poll ID from the direct laptop request and its matching event. If only the laptop failed while the VM still reached its assigned IP, explain why loopback alone would no longer fit and choose the next check.",
       limit = "Provide the host diagram and prepared view. A working tunnel cannot establish direct access.",

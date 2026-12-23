@@ -1,11 +1,12 @@
+let r = import "../../registry.ncl" in
 {
   title = "Judge a results latency claim",
   description = m%"
     Proposed exercise. Compare the completed workload with the [proposed target](../../topics/quality.md#worked-example), classify all attempts and defend a verdict limited to that run.
   "%,
   teaching = {
-    OP-008 = "practise",
-    CONCEPT-008 = "practise",
+    "%{r.operations.run_test}" = "practise",
+    "%{r.concepts.measurement_boundary}" = "practise",
   },
   sections = [
     {

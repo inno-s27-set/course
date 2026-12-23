@@ -1,11 +1,12 @@
+let r = import "../../registry.ncl" in
 {
   title = "Compare a passing run with a running build",
   description = m%"
     Proposed exercise. Decide whether staging serves the revision whose vote test passed. Report the run, checkout and runtime IDs separately.
   "%,
   teaching = {
-    OP-014 = "practise",
-    OP-009 = "practise",
+    "%{r.operations.inspect_workflow_run}" = "practise",
+    "%{r.operations.deploy_to_staging}" = "practise",
   },
   sections = [
     {

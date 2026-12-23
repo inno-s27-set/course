@@ -1,12 +1,13 @@
+let r = import "../../registry.ncl" in
 {
   title = "Locate a wrong choice in the voting rule",
   description = m%"
     Proposed exercise. Predict the new choice and locate the first incorrect value for Ana. Apply the supplied rule repair only if the branch explains the defect, then repeat from the same seed.
   "%,
   teaching = {
-    OP-010 = "assume",
-    OP-007 = "practise",
-    OP-003 = "practise",
+    "%{r.operations.apply_patch}" = "assume",
+    "%{r.operations.find_call}" = "practise",
+    "%{r.operations.inspect_at_breakpoint}" = "practise",
   },
   sections = [
     {

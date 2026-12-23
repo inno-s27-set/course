@@ -1,3 +1,4 @@
+let r = import "../../registry.ncl" in
 {
   title = "Compare the vote exchange with the results page",
   description = m%"
@@ -5,7 +6,7 @@
     The original proposal follows. Record Ana’s change while voting is open and compare the fresh results response with the page after closure. Identify the first observed discrepancy.
   "%,
   teaching = {
-    OP-006 = "practise",
+    "%{r.operations.check_page}" = "practise",
   },
   sections = [
     {
