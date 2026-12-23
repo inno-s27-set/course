@@ -14,7 +14,7 @@ Keep the ID when the title, teaching order or exercise selection changes.
 Describe the affected person, observed and expected behavior, and why the difference matters for [Software Project](../curriculum/swp-evidence.md).
 Leave the cause open when the observations admit several explanations.
 
-Under **Exercises**, link each relevant [exercise](../exercises/README.md) and say which question it helps answer.
+Under **Exercises**, link each relevant [exercise](../helpers/README.md#schedule-an-exercise) and say which question it helps answer.
 An exercise may appear in several records. A problem can await its first exercise or plan.
 Keep instructions and repairs in exercises, and timing, support and assessment in plans.
 

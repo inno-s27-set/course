@@ -2,7 +2,7 @@
 
 ## Worked example
 
-For [EX-005](../exercises/ex/EX-005.md), start with Ana and Ben on A in open poll 17.
+For [the branch diagnosis](backend.md#proposal--locate-a-wrong-choice-in-the-voting-rule), start with Ana and Ben on A in open poll 17.
 Ana selects B. Before stepping into the voting rule, predict its inputs and return value.
 In this proposed implementation the rule takes the current choice and returns the replacement.
 
@@ -16,7 +16,7 @@ Suppose the rule returns A. If all inputs match and the branch keeps the old cho
 If the handler sees B but passes A, inspect the caller’s argument instead.
 What if the handler already sees A? Compare the captured request with the decoded value before changing the rule.
 A return value alone leaves the committed write unresolved.
-To verify the stored result separately, [look up both votes](../exercises/ex/EX-006.md#required-capabilities) for poll 17 after the request completes. Expect B for Ana and A for Ben.
+To verify the stored result separately, [look up both votes](../plans/plan/PLAN-007/brief.md#lab-07ex-02) for poll 17 after the request completes. Expect B for Ana and A for Ben.
 
 [Week 6](../plans/plan/PLAN-006/README.md) checks a second vote request at a breakpoint.
 [Week 7](../plans/plan/PLAN-007/README.md#teaching-links) guides the source search and debugger comparison.
@@ -55,3 +55,26 @@ Keep attaching to an existing process and container debugging outside the propos
   Use an ordinary breakpoint when replaying a single request is sufficient.
 
 Instructor references include [FastAPI debugging](https://fastapi.tiangolo.com/tutorial/debugging/) and [VS Code Python debugging](https://code.visualstudio.com/docs/python/debugging).
+
+## Proposal — Locate a wrong choice in the voting rule
+
+Retain the wrong-choice [branch diagnosis](../competencies/cmp/CMP-008.md) separately from Week 6’s status decision.
+
+Proposed exercise. Predict the new choice and locate the first incorrect value for Ana. Apply the supplied rule repair only if the branch explains the defect, then repeat from the same seed.
+
+### Assume
+
+Apply a supplied patch and verify its diff.
+
+### Practise
+
+Find the caller and inspect the arguments and return for one request.
+
+### Required capabilities
+
+Pause one repeatable request in caller and callee. Inspect the frame, arguments, selected branch and result. Reset the seed and repeat at the same stops after the supplied change. The [local debugger setup](../delivery/full-pilot.md#local-debugging) also needs rehearsal.
+See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
+
+### Constraints
+
+Use one worker on a [student laptop](../constraints/con/CON-010.md) and a separate local fixture to avoid blocking staging.

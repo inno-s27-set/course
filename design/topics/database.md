@@ -9,7 +9,7 @@
 
 ## Worked example
 
-Before [EX-006](../exercises/ex/EX-006.md), predict both counts for poll 17.
+Before [Lab 07 exercise 2](../plans/plan/PLAN-007/brief.md#lab-07ex-02), predict both counts for poll 17.
 Ana and Ben start on A. When Ana changes to B, A should fall from two to one and B should rise from zero to one.
 
 Use a proposed read-only view with one current choice per poll and voter.
@@ -67,7 +67,7 @@ ORM-specific tracing depends on the implementation and remains open.
 
 Explain how the application and pgAdmin act as clients of PostgreSQL.
 Follow one stored choice from a row through a supplied query to an API response.
-In the [week 7 pilot](../exercises/week-7.md), use pgAdmin in the lecture and psql for the local lookup.
+In the [week 7 pilot](../curriculum/week-7.md), use pgAdmin in the lecture and psql for the local lookup.
 Join voter IDs to the supplied account table to display names. Ask which key distinguishes two people with the same name.
 After filtering, compare SQL with the read-only replay.
 Keep the poll fixed while grouping by choice.
@@ -107,7 +107,7 @@ Revisit the criteria and timing after observing a first-year student.
 Use the [Lab 07 brief](../plans/plan/PLAN-007/brief.md) to check the working trace and both local replays.
 Record any mismatch against the pinned exercise and repeat with a fresh fixture.
 
-The following prerequisites belong to the [unscheduled sequential repair proposal](../exercises/ex/EX-012.md).
+The following prerequisites belong to the [unscheduled sequential repair proposal](database.md#proposal--separate-a-poll-filter-fault-from-a-tally-fault).
 Prepare two seeded polls, separate voter and owner sessions, a current votes view and a reproducible switch.
 Provide pgAdmin, a local debugger and staging events with request IDs.
 Supply independent filter and tally patches, tests, published API cases and resets for both open and closed states.
@@ -126,3 +126,55 @@ Record official submission time only once the checker is available.
 > An open poll and a closed poll both lack that value. Only the closed poll violates the rule.
 > The records establish an inconsistency. Inspect the write path to explain its cause.
 > By contrast, correctly stored choices A and B can still produce a faulty tally of 2/0.
+
+## Proposal — Separate a poll filter fault from a tally fault
+
+Retain the [sequential diagnosis](../competencies/cmp/CMP-003.md) pending separate patch, deployment and reset evidence.
+
+Unscheduled Lab 07 draft. See the [pilot gaps](../curriculum/week-7.md#what-the-pilot-leaves-open) before implementing the sequential repairs.
+
+### Starting situation
+
+Two voters chose A and one switched to B. The same voter has an A in another poll.
+The closed target poll reports three A and zero B. Each voter’s latest choice counts once per poll.
+
+### Goal
+
+Find where the extra row enters the result and where a correct choice is credited to the wrong option. Verify each repair separately.
+
+### Decisions
+
+Which returned row violates the requested scope? Once the total is right, what observation would distinguish a lost choice from a calculation error?
+Predict both counts before stepping through the calculation. Decide whether the running revision matches the one tested.
+
+### Observable result
+
+Match the request to the foreign row and the missing predicate.
+After the filter repair, show only A and B as inputs but 2/0 as output. Identify the increment that credits B to A.
+After the tally repair, repeat the switch from a fresh seed and show 1/1 with the other poll still at 1/0.
+
+### Assume
+
+Students can apply a supplied patch, inspect its diff and read current choices by poll and voter.
+
+### Practise
+
+Match the request to an event and find the query.
+Compare grouped rows with the calculation.
+Run the supplied tests and verify each deployment.
+
+### Required capabilities
+
+- Match each fresh request to a distinct event and the poll IDs and choices returned by the repository.
+- Reset two voters and a second poll sharing one voter. After a switch, check one current choice per voter and the unchanged control poll in a separate read-only session.
+- Repeat the same local input before and after each patch. Inspect the caller, arguments, branch and returned counts.
+- Advance the checkout alone and verify the old build still serves requests. Check the new running ID after each deployment.
+
+### Constraints
+
+Fit the [investigation budget](../constraints/con/CON-007.md) by supplying the seed, tests and two separate patches.
+Keep breakpoints local so staging stays available.
+
+### Changed case
+
+The page still shows 3/0 after the filter test passes. Compare the running revision and a fresh event with the tested build before deciding whether to revisit the query.

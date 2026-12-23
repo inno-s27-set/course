@@ -6,20 +6,65 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### [EX-001 · Diagnose a lost vote and verify the repair](../../../exercises/ex/EX-001.md) · 85 min
+### LAB-03/investigation-2
 
-Draft exercise. No implementation available.
+Diagnose a lost vote and verify the repair · 85 min
 
-- EX-001/compare · 35 min — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. Compare the successful empty result with the supplied failed lookup.
-- EX-001/repair · 50 min — Apply the supplied patch mounting `records` at `/data` and check the Git diff. Recreate only PostgreSQL, verify the mount and confirm the old vote is still absent. Save a fresh vote locally, replace only the database and verify the same record and volume. Predict the result with an empty volume, change the source and reattach the first one. Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote. Explain what automatic cleanup retains.
+Draft investigation. No implementation available.
+
+**Starting situation**
+
+A vote in a disposable database survives a restart but disappears when the database container is replaced.
+A named volume is attached. The database may be writing elsewhere.
+
+**Goal**
+
+Explain the loss and verify a mount repair locally and on staging.
+
+**Decisions**
+
+Which observations distinguish a restart from a replacement and a missing vote from a failed lookup?
+Which storage location receives the write? Predict what each intervention will preserve.
+Decide how to test the repair when the original vote is already gone.
+
+**Observable result**
+
+Show the same key and value before and after restart, then a successful lookup with no matching vote after replacement.
+Use container IDs and mount destinations to show that the original data directory lay in the discarded writable layer.
+In each environment, save a fresh vote after the patch. Show that the database container ID changes on replacement while the volume source and vote stay the same.
+Explain why correcting the mount cannot recover the original vote.
+
+**Assume**
+
+Students can apply a supplied patch and deploy a revision.
+No storage concept or principle is assumed.
+
+**Practise**
+
+Inspect the container to distinguish its [writable layer](../../../concepts/concept/CONCEPT-001.md) from a [named volume](../../../concepts/concept/CONCEPT-002.md).
+Predict what [restart preserves](../../../principles/prin/PRIN-001.md) and when [replacement can reuse mounted data](../../../principles/prin/PRIN-002.md).
+
+**Constraints**
+
+Rehearse on [student laptops](../../../constraints/con/CON-010.md) and a [two-CPU, 4 GB staging VM](../../../constraints/con/CON-011.md) on the [university network](../../../constraints/con/CON-012.md).
+Use a familiar record whose expected value students can predict [without learning another workflow](../../../constraints/con/CON-004.md).
+Keep the lookup and mount change small enough to perform [without AI](../../../constraints/con/CON-018.md) within the [investigation budget](../../../constraints/con/CON-007.md).
+
+**Changed case**
+
+Attach a fresh empty volume at the corrected destination while retaining the original volume.
+Predict the lookup result and use the volume source to explain why an absent vote here need not mean the write was lost.
+
+- LAB-03/investigation-2/compare · 35 min — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. Compare the successful empty result with the supplied failed lookup.
+- LAB-03/investigation-2/repair · 50 min — Apply the supplied patch mounting `records` at `/data` and check the Git diff. Recreate only PostgreSQL, verify the mount and confirm the old vote is still absent. Save a fresh vote locally, replace only the database and verify the same record and volume. Predict the result with an empty volume, change the source and reattach the first one. Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote. Explain what automatic cleanup retains.
 
 **Required capabilities**
 
-- EX-001/lookup — Save a distinctive vote and read the latest choice by poll and voter after each intervention. Distinguish successful absence from an access error with no value. Supply probes without exposing SQL, schema or accounts.
-- EX-001/path — Expose effective PostgreSQL writes at /data, initially uncovered even by implicit volumes. Inspect the project’s records source at /backup. Patch it to /data and recreate PostgreSQL. The discarded vote stays absent locally.
-- EX-001/replace — Replace only PostgreSQL with the same configuration and a fresh writable layer. Only its ID changes and its uptime resets. After readiness (31, Ada) is absent. A separate unavailable-storage probe for the same key fails without changing the project.
-- EX-001/restart — After recovery, restart only PostgreSQL. Its uptime resets with the same ID. After readiness (31, Ada) still returns A. Application ID and uptime continue.
-- EX-001/retain — Save B for Ada in poll 32 locally, then repeat the full repaired comparison on independent staging. After database replacement with records at /data, verify B and the same source. With empty spare at /data verify absence, then reattach records and retrieve B. Each replacement changes the database ID and resets its uptime while application ID and uptime continue.
+- LAB-03/investigation-2/lookup — Save a distinctive vote and read the latest choice by poll and voter after each intervention. Distinguish successful absence from an access error with no value. Supply probes without exposing SQL, schema or accounts.
+- LAB-03/investigation-2/path — Expose effective PostgreSQL writes at /data, initially uncovered even by implicit volumes. Inspect the project’s records source at /backup. Patch it to /data and recreate PostgreSQL. The discarded vote stays absent locally.
+- LAB-03/investigation-2/replace — Replace only PostgreSQL with the same configuration and a fresh writable layer. Only its ID changes and its uptime resets. After readiness (31, Ada) is absent. A separate unavailable-storage probe for the same key fails without changing the project.
+- LAB-03/investigation-2/restart — After recovery, restart only PostgreSQL. Its uptime resets with the same ID. After readiness (31, Ada) still returns A. Application ID and uptime continue.
+- LAB-03/investigation-2/retain — Save B for Ada in poll 32 locally, then repeat the full repaired comparison on independent staging. After database replacement with records at /data, verify B and the same source. With empty spare at /data verify absence, then reattach records and retrieve B. Each replacement changes the database ID and resets its uptime while application ID and uptime continue.
 
 ## Other requirements
 
@@ -35,5 +80,5 @@ Draft exercise. No implementation available.
 
 ## Gaps and verification
 
-- EX-001 lacks a lab implementation.
+- LAB-03/investigation-2 lacks a lab implementation.
 - Capability support remains unverified in this brief. Check behavior on the pinned build.

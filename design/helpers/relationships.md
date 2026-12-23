@@ -5,10 +5,10 @@ Find a link below by its starting entity.
 The **Source** column identifies where to maintain the link or which judgment it requires.
 Derive the reverse lookup in the last column from that source, even when an index or example repeats the link.
 
-Keep the starting situation, goal, decisions, observable result and variations in the [exercise record](../exercises/README.md#adding-records).
-Record minutes, prompts, support and evidence choices in the EX for exercise activities, in the [lecture session](../../lectures/lecture-07/session.ncl) and its material for lecture activities, and in the lab schedule for standalone work.
+Keep the starting situation, goal, decisions, observable result and variations in the [exercise record](../helpers/README.md#schedule-an-exercise).
+Record minutes, prompts, support and evidence choices in the lab exercise specification, in the [lecture session](../../lectures/lecture-07/session.ncl) and its material for lecture activities, and in the lab schedule for standalone work.
 Describe supplied choices in the activity’s task or support text.
-[Split activities](../exercises/README.md#scheduling-and-review) when the decision, support, working state or expected evidence changes.
+[Split activities](../helpers/README.md#schedule-an-exercise) when the decision, support, working state or expected evidence changes.
 
 - **Existing** describes current records, including draft plans and proposed catalogue entries.
 - **Proposed** describes a link the current format does not capture explicitly.
@@ -17,7 +17,7 @@ Describe supplied choices in the activity’s task or support text.
 | Link | Meaning | Source | Derived inverse |
 | --- | --- | --- | --- |
 | Activity addresses outcome | Students work towards this performance. | Existing `activities[].outcomes` | Activities for an outcome |
-| Plan schedules exercise | A scheduled EX supplies its local activities and outcomes once. | [Schedule entry](README.md#schedule-an-exercise) in the plan | Plan and time budget for an exercise |
+| Lab schedules exercise | A scheduled exercise supplies its local activities and outcomes once. | [Schedule entry](README.md#schedule-an-exercise) in the lab plan | Plan and time budget for an exercise |
 | Activity uses concept, principle or competency | Give a role for learning that spans the activity. | Optional `activities[].teaching` | Activities by role |
 | Activity defines operation | One expected sequence per activity. Each action belongs to that activity alone. | Ordered [operations](README.md#activity-operations) in `activities[].operations` | Owning activity and position |
 | Operation requires, introduces or practises a concept, principle or competency | Separate prior learning from planned teaching and practice. | Local `requires`, `introduces` and `practises` lists | Scheduled actions by learning item and role |
@@ -26,12 +26,12 @@ Describe supplied choices in the activity’s task or support text.
 | Criterion evaluates evidence | Decide which part of the standard the observation meets. | Judgment against the outcome criterion and limit | Evidence considered for a criterion |
 | Evidence informs competency | Decide what the student demonstrated with the help received. | Judgment using the CMP's expectations and the observed work | Evidence supporting a competency judgment |
 | Exercise cites constraint | Cite any applicable limits and explain their effect. Each limit can apply to many exercises. | Pilot links from each exercise to [course constraints](../constraints/README.md) | Exercises to review when a limit changes |
-| Exercise requires capability | Specify any behavior, control or observation needed to complete the task. | Local `capabilities` record in the EX | Exercises affected by a gap |
+| Exercise requires capability | Specify any behavior, control or observation needed to complete the task. | Local `capabilities` record in the lab exercise | Exercises affected by a gap |
 | Exercise requires prior learning | Explicit entry requirements apply before any of its activities. | Lab exercise `requires` plus review of its ordered actions | Exercises relying on an item |
 | Outcome requires concept, principle or competency | The performance depends on this item. | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only. | Outcomes depending on an item |
 | Outcome states criterion | The standard for this performance. | Existing `outcomes[].criterion` | Outcome owning the criterion |
 | Outcome targets competency | The performance contributes to a broader ability. | Existing `outcomes[].targets` and `rationale` | Outcomes targeting a CMP |
-| Plan contains activities, defines outcomes and specifies checks | A plan combines its own activities and outcomes with scheduled EX records. | Existing `plan.ncl` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
+| Plan contains activities, defines outcomes and specifies checks | A plan combines its own activities and outcomes with scheduled lab exercises. | Existing `plan.ncl` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
 | Plan recommends reading | A page supplies background. | Existing `notes` path, required with a summary `check` | Plans pointing to a page |
 | Week identifies plan | Each teaching week has one plan. | `PLAN-NNN` uses the three-digit week number. | Weekly plan |
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |

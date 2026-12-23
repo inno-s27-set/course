@@ -68,13 +68,13 @@ See the [worked example](model.md#worked-example).
 
 ## Exercise
 
-A [student task for one lab](exercises/README.md#adding-records) with a starting situation, goal, decisions, observable result and variations.
+A [student task for one lab](helpers/README.md#schedule-an-exercise) with a starting situation, goal, decisions, observable result and variations.
 The exercise describes the choices the task poses and which ones the instructor supplies.
 The plan schedules it with a time budget.
 Students may need several [activities](#activity) to complete it.
 
 > **Example.**
-> Diagnosing why a saved record disappears after container replacement and verifying the repair form [one persistence exercise](exercises/README.md#review-a-persistence-gap).
+> Diagnosing why a saved record disappears after container replacement and verifying the repair form [one persistence exercise](plans/plan/PLAN-003/brief.md#lab-03investigation-2).
 
 ## Guided practice
 

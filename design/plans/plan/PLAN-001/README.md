@@ -17,7 +17,7 @@ Prerequisites — none
 
 ### Teaching materials
 
-- Implementation — [Instructor brief](../../../plans/plan/PLAN-001/brief.md)
+- Implementation — [Instructor brief](brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../delivery/lab-lifecycle.md) · Runnable foundation
 

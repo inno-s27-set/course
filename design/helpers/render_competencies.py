@@ -73,7 +73,7 @@ def populate(db, plans, pilot, data, targets):
     links = []
 
     def add(key, kind, title, *paragraphs, level="", minutes=0, status="", evidence=""):
-        if not re.fullmatch(r"(?:EX-[0-9]{3}/)?[A-Za-z0-9_-]+", key) or not all(
+        if not re.fullmatch(r"(?:LAB-[0-9]{2}/(?:EX-[0-9]{2}|investigation-[0-9]+)/)?[A-Za-z0-9_-]+", key) or not all(
                 s.strip() for s in (title, *paragraphs)):
             raise ValueError(f"Invalid ID or blank content in {key}")
         db.execute("INSERT INTO item VALUES(?,?,?,?,?,?,?,?,?)",

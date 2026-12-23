@@ -6,7 +6,7 @@ Use `lab-NN` for the lab ID and private source directory, where `NN` is the two-
 When publishing a lab, use a separate repository named `inno-s27-set/inno-s27-set-lab-NN` so student forks retain the course and semester.
 Each student forks that lab's repository and works in their own fork.
 Each lab ships a runnable version of the code needed for that investigation.
-Record each [exercise ID](../exercises/README.md) and directory alongside the release revisions.
+Record each [exercise ID](../helpers/README.md#schedule-an-exercise) and directory alongside the release revisions.
 Identify the baseline and any patches needed to reproduce each exercise in that directory.
 Include only the layers the investigation needs.
 Start from a tested baseline and allow fixes between lab releases.

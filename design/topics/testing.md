@@ -6,7 +6,7 @@
 
 ## Worked example
 
-In [EX-009](../exercises/ex/EX-009.md), start each run with only Ana and Ben on A.
+In [the assertion comparison](testing.md#proposal--compare-two-checks-for-an-ignored-change), start each run with only Ana and Ben on A.
 While voting is open Ana changes to B. Close voting and read the tally.
 Before running either supplied case, predict which faulty result can pass each [test oracle](../concepts/concept/CONCEPT-007.md).
 Run each test on the latest-choice and ignored-change variants, for four runs in all.
@@ -24,7 +24,7 @@ If a test skips or setup fails, record that separately. Neither result shows tha
 
 What if the implementation changes Ben’s vote instead of Ana’s? Both tests pass.
 Ask what a [lookup by poll and voter](database.md#worked-example) would need to show. Ana should have B and Ben should have A.
-Trying this extension requires [identifiable vote retrieval](../exercises/ex/EX-006.md#required-capabilities), which the [pilot](../delivery/full-pilot.md) still lacks.
+Trying this extension requires [identifiable vote retrieval](../plans/plan/PLAN-007/brief.md#lab-07ex-02), which the [pilot](../delivery/full-pilot.md) still lacks.
 
 [Week 7](../plans/plan/PLAN-007/README.md#teaching-links) uses a local comparison of two tally functions.
 W7-05 asks which pair exposes an incorrect even split and why checking only the total misses it.
@@ -108,3 +108,22 @@ The owner access rule needs a separate property.
 A proof is only as useful as the properties and assumptions chosen.
 Use the [Dafny guide](https://dafny.org/dafny/OnlineTutorial/guide) as instructor background.
 No proof writing or verifier setup is proposed.
+
+## Proposal — Compare two checks for an ignored change
+
+Retain the four-run [assertion comparison](../competencies/cmp/CMP-006.md) for Week 8 review. It leaves workflow and browser coverage open.
+
+Proposed exercise. Predict and demonstrate which supplied checks detect an ignored switch. Explain a remaining blind spot.
+
+### Practise
+
+Run the supplied tests on both correct and faulty variants and compare their [oracles](../concepts/concept/CONCEPT-007.md).
+
+### Required capabilities
+
+Reset two voters between runs. Run total and per-choice assertions separately on correct and ignored-switch implementations. Report expected and actual values for all four combinations and distinguish failure from skipped execution. Check [local test execution](../delivery/full-pilot.md#test-execution).
+See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
+
+### Constraints
+
+Use the [investigation budget](../constraints/con/CON-007.md) to limit the case to one poll.

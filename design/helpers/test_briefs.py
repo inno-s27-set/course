@@ -19,17 +19,17 @@ class BriefTests(unittest.TestCase):
         plan = self.plans["persistence"]
         self.assertEqual([(step["id"], step["minutes"], step.get("exercise"))
                           for step in plan["activities"]], [
-            ("recover", 15, None), ("EX-001/compare", 35, "EX-001"), ("EX-001/repair", 50, "EX-001")])
-        steps, caps = exercise_requirements(plan)["EX-001"]
-        self.assertEqual(steps, ["EX-001/compare", "EX-001/repair"])
-        self.assertEqual(set(caps), {f"EX-001/{key}" for key in ("lookup", "path", "restart", "replace", "retain")})
+            ("recover", 15, None), ("LAB-03/investigation-2/compare", 35, "LAB-03/investigation-2"), ("LAB-03/investigation-2/repair", 50, "LAB-03/investigation-2")])
+        steps, caps = exercise_requirements(plan)["LAB-03/investigation-2"]
+        self.assertEqual(steps, ["LAB-03/investigation-2/compare", "LAB-03/investigation-2/repair"])
+        self.assertEqual(set(caps), {f"LAB-03/investigation-2/{key}" for key in ("lookup", "path", "restart", "replace", "retain")})
         page = render(plan)
         for cap in caps:
             self.assertEqual(page.count(cap), 1)
         for detail in ("one-shot", "(31, Ada)", "unavailable-storage", "poll 32", "empty spare", "staging"):
             self.assertIn(detail, page)
         self.assertIn("lacks an executable keyed lookup", page)
-        self.assertIn("EX-006/rows", render(self.plan))
+        self.assertIn("LAB-07/EX-02/rows", render(self.plan))
         data = load_competencies()
         uses, unknown = coverage(plan, data["checks"]["persistence"], inventory())
         self.assertFalse(unknown)
@@ -39,17 +39,17 @@ class BriefTests(unittest.TestCase):
         self.assertTrue(any(u.tool == "TOOL-001" and u.category == "Practised" for u in counts))
 
     def test_scheduled_lab_only(self):
-        self.plan["lecture"]["activities"][0]["exercise"] = "EX-002"
-        self.plan["checks"][0]["exercise"] = "EX-004"
-        self.plan["candidates"] = ["EX-001"]
+        self.plan["lecture"]["activities"][0]["exercise"] = "LAB-04/investigation-2"
+        self.plan["checks"][0]["exercise"] = "LAB-07/EX-96"
+        self.plan["candidates"] = ["LAB-03/investigation-2"]
         requirements = exercise_requirements(self.plan)
-        self.assertEqual(set(requirements), {"EX-015", "EX-006", "EX-013", "EX-014"})
-        self.assertEqual(requirements["EX-006"][0], ["EX-006/inspect", "EX-006/join", "EX-006/page"])
+        self.assertEqual(set(requirements), {"LAB-07/EX-01", "LAB-07/EX-02", "LAB-07/EX-03", "LAB-07/EX-04"})
+        self.assertEqual(requirements["LAB-07/EX-02"][0], ["LAB-07/EX-02/inspect", "LAB-07/EX-02/join", "LAB-07/EX-02/page"])
         page = render(self.plan)
-        for excluded in ("CAP-", "SV-", "EX-007", "EX-012", "EX-004", "EX-001"):
+        for excluded in ("CAP-", "SV-", "LAB-07/EX-97", "LAB-07/EX-98", "LAB-07/EX-96", "LAB-03/investigation-2"):
             self.assertNotIn(excluded, page)
-        self.assertEqual(page.count("EX-006/rows"), 1)
-        for ident in ("keys", "EX-013/predict", "api-filter", "report"):
+        self.assertEqual(page.count("LAB-07/EX-02/rows"), 1)
+        for ident in ("keys", "LAB-07/EX-03/predict", "api-filter", "report"):
             self.assertIn(ident, page)
         self.assertIn("Capability support remains unverified", page)
 
@@ -59,7 +59,7 @@ class BriefTests(unittest.TestCase):
         for detail in ("loopback", "missing-ID", "assigned IP", "distinct events", "upstream", "tunnel"):
             self.assertIn(detail, page)
         gaps = specification_gaps(plan)
-        self.assertIn("EX-002 lacks a lab implementation.", gaps)
+        self.assertIn("LAB-04/investigation-2 lacks a lab implementation.", gaps)
         self.assertIn("Specify the lecture activities and their software needs.", gaps)
 
     def test_partial_week(self):

@@ -12,7 +12,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 - Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md). Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Edit tools and stack components in `tools/tool/TOOL-NNN.ncl`. Regenerate the Markdown records and [tool index](tools/README.md) before the registry and reviews.
-- Follow the guides for [problems](problems/README.md) and [exercises](exercises/README.md).
+- Follow the guides for [problems](problems/README.md) and [exercises](helpers/README.md#schedule-an-exercise).
 - Keep shared renderers, templates and tests in `helpers/`. See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
 
 ## Mark examples
@@ -41,8 +41,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 | [`render_tool_records.py`](helpers/README.md#edit-a-tool) | `tools/tool/TOOL-NNN.ncl` | `tools/tool/TOOL-NNN.md` and the grouped list in `tools/README.md` |
 | [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Concept, principle, tool and competency records and indexes | `registry.ncl` |
 | [`render_lab_readmes.py`](../labs.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles | Adjacent exercise `README.md` files |
-| `render_exercises.py` | `exercises/ex/EX-NNN.ncl` | `exercises/ex/EX-NNN.md` and the list in `exercises/README.md` |
-| `render_scope.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and exercises | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
+| `render_scope.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and lab schedules | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
 | `render_prerequisites.py` | Weekly teaching and check links, lab schedules and exercise requirements | `curriculum/prerequisites.md` |
 | `render_readiness.py` | Plans, optional weekly `review.toml`, check classifications and software brief inputs | `plans/review.md` |
 | `render_briefs.py` | Weekly plans, scheduled exercises and their requirements | `plans/plan/PLAN-NNN/brief.md` |
@@ -68,7 +67,6 @@ python3 -B design/helpers/render_concept_records.py
 python3 -B design/helpers/render_competency_records.py
 python3 -B design/helpers/render_tool_records.py
 python3 -B design/helpers/render_registry.py
-python3 -B design/helpers/render_exercises.py
 python3 -B design/helpers/render_scope.py
 python3 -B design/helpers/render_prerequisites.py
 python3 -B design/helpers/render_competencies.py
@@ -79,7 +77,6 @@ python3 -B design/helpers/render_concept_records.py --check
 python3 -B design/helpers/render_competency_records.py --check
 python3 -B design/helpers/render_tool_records.py --check
 python3 -B design/helpers/render_registry.py --check
-python3 -B design/helpers/render_exercises.py --check
 python3 -B design/helpers/render_scope.py --check
 python3 -B design/helpers/render_prerequisites.py --check
 python3 -B design/helpers/render_competencies.py --check

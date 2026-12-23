@@ -35,6 +35,15 @@ class PrerequisiteTests(unittest.TestCase):
         self.plans[6]["lab"] = {}
         self.assertEqual(self.entry()[2], "Unknown")
 
+    def test_draft_investigation_before_implemented_exercise(self):
+        self.lab["investigations"][0]["schedule"] = [{"drafts": ["EX-01"]}]
+        self.plan["activities"] = [
+            {"id": "demo", "investigation": 1, "teaching": {ITEM: "introduce"}},
+        ]
+        _, use, status, events = self.entry()
+        self.assertEqual((use.order, status), (2, "Covered"))
+        self.assertEqual(events[0].source, "demo")
+
     def test_lab_order_changes_status(self):
         self.labs[7]["LAB-07/EX-01/trace"]["teaching"][ITEM] = "independent"
         self.assertEqual(self.entry()[2], "Covered")
@@ -50,9 +59,8 @@ class PrerequisiteTests(unittest.TestCase):
         self.plan["checks"] = [
             {"id": "query", "items": ["CMP-012"], "outcomes": ["rows"]},
             {"id": "key", "items": [ITEM], "outcomes": ["rows"], "guidance": "guided",
-             "checkpoint": "EX-014/predict"},
+             "checkpoint": "LAB-07/EX-03/predict"},
         ]
-        self.plan["exercises"] = {"EX-014": {"directory": "lab/exercises/exercise-03"}}
         _, _, status, events = self.entry()
         self.assertEqual(status, "Missing")
         self.assertEqual(events[-1], (7, 3, "key", "assessment", "guided", 0))

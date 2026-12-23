@@ -18,7 +18,7 @@ Prerequisites — [PLAN-010](../PLAN-010/README.md)
 
 ### Teaching materials
 
-- Implementation — [Instructor brief](../../../plans/plan/PLAN-011/brief.md)
+- Implementation — [Instructor brief](brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../assessment/exam.md) · Technical handover
 

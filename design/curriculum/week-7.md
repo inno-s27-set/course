@@ -4,24 +4,16 @@ The [schedule](../plans/plan/PLAN-007/README.md) budgets 10 minutes for setup, 3
 The 80-minute routine is separate.
 These estimates await TASK-116.
 The [implementation brief](../plans/plan/PLAN-007/brief.md) lists requirements.
-Follow the directory in each EX at the [course pin](../../labs.md#instructor-checkout) for the runnable instructions.
+Use the directories in the brief at the [course pin](../../labs.md#instructor-checkout) for runnable instructions.
 
-## Choosing an ID
+## Scheduled work
 
-Retain an ID when the central decision and evidence survive.
-A change in title, path or tool alone leaves the ID intact.
-When a proposal becomes one step of another exercise, record that disposition and avoid scheduling the same practice twice.
-Keep proposals with distinct decisions as unscheduled drafts until an implementation exists.
-Never reuse an old ID for a different investigation.
-
-| Record | Decision and evidence |
+| Lab exercise | Decision and evidence |
 | --- | --- |
-| [EX-015](ex/EX-015.md) | Exercise 1 verifies the running revision, request log and two draft polls. |
-| [EX-006](ex/EX-006.md) | Retained for exercise 2. Identify the changed row and account for both counts. The request and refreshed page extend that evidence. |
-| [EX-007](ex/EX-007.md) | Absorbed into EX-006/page. The existing browser comparison adds no separate exercise budget or coverage. |
-| [EX-012](ex/EX-012.md) | Unscheduled draft. Testing and deploying successive repairs requires evidence beyond a read-only replay. |
-| [EX-013](ex/EX-013.md) | New for exercise 3. Predict competing causes and isolate selection from allocation using a working snapshot. |
-| [EX-014](ex/EX-014.md) | New for exercise 4. Choose a distinguishing pair and judge each visible function on equivalent independent inputs. |
+| [LAB-07/EX-01](../plans/plan/PLAN-007/brief.md#lab-07ex-01) | Verify the running revision, request log and two draft polls. |
+| [LAB-07/EX-02](../plans/plan/PLAN-007/brief.md#lab-07ex-02) | Identify the changed row and account for both counts. Vary the voter to check filter selection. The [browser comparison](../topics/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) shares this budget. |
+| [LAB-07/EX-03](../plans/plan/PLAN-007/brief.md#lab-07ex-03) | Predict competing causes and isolate selection from allocation using a working snapshot. Ask which result changes without the unrelated choice. |
+| [LAB-07/EX-04](../plans/plan/PLAN-007/brief.md#lab-07ex-04) | Choose a distinguishing pair and judge each visible function on equivalent independent inputs. Vary the input after the first verdict. |
 
 ## What the pilot leaves open
 

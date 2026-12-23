@@ -15,7 +15,7 @@ class ReadinessTests(unittest.TestCase):
         self.plan = load_plans()["persistence"]
         self.profiles = load_competencies()["checks"]["persistence"]
         self.requirements = exercise_requirements(self.plan)
-        self.plan["exercises"]["EX-001"]["implementation"] = "implemented"
+        self.plan["exercises"]["LAB-03/investigation-2"]["implementation"] = "implemented"
         self.plan["lab_pin"] = "a" * 40
         self.plan["lab"]["environment"] = "laptop-and-staging-v1"
         self.record = {
@@ -23,7 +23,7 @@ class ReadinessTests(unittest.TestCase):
                        "decisions": "Prediction precedes help", "evidence": "Control distinguishes absence"},
             "rehearsal": {"revision": "current", "build": "a" * 40, "environment": "laptop-and-staging-v1",
                           "observer": "Tester", "minutes": 97, "deviations": [], "verdict": "passed",
-                          "capabilities": {cap: "provided" for cap in self.requirements["EX-001"][1]},
+                          "capabilities": {cap: "provided" for cap in self.requirements["LAB-03/investigation-2"][1]},
                           "observations": {step["id"]: {"result": "Synthetic measurement"}
                                            for step in self.plan["activities"]}},
         }
@@ -66,14 +66,14 @@ class ReadinessTests(unittest.TestCase):
             run = deepcopy(self.record)
             run["rehearsal"][key] = value
             self.assertEqual(self.evaluate(run)[1], "Incomplete")
-        self.record["rehearsal"]["capabilities"]["EX-001/lookup"] = "missing"
+        self.record["rehearsal"]["capabilities"]["LAB-03/investigation-2/lookup"] = "missing"
         self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
 
     def test_repeated_observations_and_absent_capabilities(self):
         run = self.record["rehearsal"]
         self.plan["activities"].append({"id": "repeat"})
         self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
-        run["observations"]["repeat"] = run["observations"]["EX-001/repair"]
+        run["observations"]["repeat"] = run["observations"]["LAB-03/investigation-2/repair"]
         self.assertEqual(self.evaluate(self.record)[1], "Passed in 97 min")
         self.requirements.clear()
         del run["capabilities"]
@@ -90,7 +90,7 @@ class ReadinessTests(unittest.TestCase):
     def test_input_revision_tracks_authored_sources(self):
         with TemporaryDirectory() as folder:
             root = Path(folder) / "design"
-            paths = ["plans/plan/PLAN-003/plan.ncl", "exercises/ex/EX-001.ncl", "competencies/cmp/CMP-012.md"]
+            paths = ["plans/plan/PLAN-003/plan.ncl", "competencies/cmp/CMP-012.md"]
             paths.extend(["../labs/lab-03/lab/plan.ncl", "../labs/lab-03/lab/investigation.ncl",
                           "../labs/lab-03/lab/exercises/exercise-02/exercise.ncl"])
             for path in paths:

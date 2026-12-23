@@ -6,21 +6,42 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### [EX-002 · Diagnose an unreachable staging endpoint](../../../exercises/ex/EX-002.md) · 65 min
+### LAB-04/investigation-2
 
-Draft exercise. No implementation available.
+Diagnose an unreachable staging endpoint · 65 min
 
-- EX-002/probe · 35 min — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Identify the running container and inspect the published address and Caddy route to explain the two failures.
-- EX-002/retest · 30 min — Advance the checkout to the patch and verify that loopback still reports the old build. Redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback.
+Draft investigation. No implementation available.
+
+Explain why the API responds on VM loopback while the laptop cannot connect to the assigned VM address.
+Use the VM’s request to its own assigned address and the running port mapping to test your explanation.
+After the supplied repair, show that all three requests reach the application and the viewer remains private.
+
+**Assume**
+
+Students can inspect the running container, apply a supplied patch and deploy the chosen revision.
+
+**Practise**
+
+Identify whose [loopback](../../../concepts/concept/CONCEPT-004.md) each client uses.
+Read the [published port](../../../concepts/concept/CONCEPT-005.md) and [predict which requests can use it](../../../principles/prin/PRIN-003.md).
+Send each request and match successful requests to events.
+
+**Constraints**
+
+Use the assigned VM from [inside the university network](../../../constraints/con/CON-012.md).
+Supply host-labelled commands and a prepared log view to fit the [investigation budget](../../../constraints/con/CON-007.md).
+
+- LAB-04/investigation-2/probe · 35 min — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Identify the running container and inspect the published address and Caddy route to explain the two failures.
+- LAB-04/investigation-2/retest · 30 min — Advance the checkout to the patch and verify that loopback still reports the old build. Redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback.
 
 **Required capabilities**
 
-- EX-002/binding — Inspect the running loopback-only publication on VM port 8080. Add the assigned IP and redeploy, preserving loopback, upstream route, application code and poll data.
-- EX-002/events — Isolate the student’s application and path in OpenObserve. Match successive successful requests to distinct events by time, path and status. Allow for ingestion delay and repeat a successful control before interpreting silence.
-- EX-002/requests — Bypass proxies and forwarding. Keep method, path and port fixed. VM loopback succeeds. VM and laptop requests to the assigned IP fail to connect before repair. All three return the poll after repair. Separate connection failure from HTTP status.
-- EX-002/response — Serve a known poll ID on one read-only path through Caddy. A fixed body suffices. Exclude writes, database access and login. A default proxy page must fail the check.
-- EX-002/revision — Advance only the checkout to the binding patch. The loopback probe must still identify the old build until redeployment, then the patched commit. A missing embedded ID leaves identity unresolved.
-- EX-002/viewer — Refresh the viewer through SSH while probing the application directly. Verify the viewer binds only to VM loopback before and after redeployment.
+- LAB-04/investigation-2/binding — Inspect the running loopback-only publication on VM port 8080. Add the assigned IP and redeploy, preserving loopback, upstream route, application code and poll data.
+- LAB-04/investigation-2/events — Isolate the student’s application and path in OpenObserve. Match successive successful requests to distinct events by time, path and status. Allow for ingestion delay and repeat a successful control before interpreting silence.
+- LAB-04/investigation-2/requests — Bypass proxies and forwarding. Keep method, path and port fixed. VM loopback succeeds. VM and laptop requests to the assigned IP fail to connect before repair. All three return the poll after repair. Separate connection failure from HTTP status.
+- LAB-04/investigation-2/response — Serve a known poll ID on one read-only path through Caddy. A fixed body suffices. Exclude writes, database access and login. A default proxy page must fail the check.
+- LAB-04/investigation-2/revision — Advance only the checkout to the binding patch. The loopback probe must still identify the old build until redeployment, then the patched commit. A missing embedded ID leaves identity unresolved.
+- LAB-04/investigation-2/viewer — Refresh the viewer through SSH while probing the application directly. Verify the viewer binds only to VM loopback before and after redeployment.
 
 ## Other requirements
 
@@ -33,5 +54,5 @@ Draft exercise. No implementation available.
 ## Gaps and verification
 
 - Specify the lecture activities and their software needs.
-- EX-002 lacks a lab implementation.
+- LAB-04/investigation-2 lacks a lab implementation.
 - Capability support remains unverified in this brief. Check behavior on the pinned build.

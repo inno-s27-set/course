@@ -6,7 +6,7 @@
 
 ## Worked example
 
-In [EX-008](../exercises/ex/EX-008.md), Jo owns open poll 17. Kim also teaches but does not own it.
+In [the ownership check](security.md#proposal--verify-who-can-close-a-poll), Jo owns open poll 17. Kim also teaches but does not own it.
 Use only the supplied practice instance and disposable accounts. In separate browser profiles, confirm the active identities of Jo, Kim and Ana.
 Before either teacher acts, check that poll 17 is open, that Jo owns it and that Ana’s saved choice for this poll is A.
 Predict the outcome before each action. Record the method, target, status and relevant response fields without credentials. Interpret responses using the supplied contract.
@@ -95,3 +95,22 @@ Use Caddy to route frontend, API and Swagger requests over HTTP on the universit
 This is a sandbox simplification.
 Revisit HTTPS before using real accounts or student data.
 See [staging access paths](networking.md#staging-access-paths).
+
+## Proposal — Verify who can close a poll
+
+Retain for [access verification](../competencies/cmp/CMP-014.md). Two signed-in teachers leave the missing-session case open.
+
+Proposed exercise. Compare two authenticated teachers on the same open poll and demonstrate what a voter can do after each attempt.
+
+### Practise
+
+Use [authorization](../concepts/concept/CONCEPT-006.md) to predict each result. Send the supplied requests and show state before and after each action.
+
+### Required capabilities
+
+Verify two teachers’ identities and poll ownership. After the non-owner’s denied close, accept a separate voter’s change. After the owner closes, reject another change. Read back poll state and the voter’s latest choice after each step, distinguishing absence from failed access. Verify [session isolation](../delivery/full-pilot.md#account-separation).
+See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
+
+### Constraints
+
+Use the [investigation budget](../constraints/con/CON-007.md) to limit the case to one poll.

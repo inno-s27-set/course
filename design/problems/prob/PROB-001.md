@@ -8,4 +8,4 @@ For a Software Project team, a release that loses customer data can undo work ev
 
 ## Exercises
 
-- [EX-001 · Diagnose a lost vote and verify the repair](../../exercises/ex/EX-001.md) — What survives a restart, and what survives replacement?
+- [Diagnose a lost vote and verify the repair](../../plans/plan/PLAN-003/brief.md#lab-03investigation-2) — What survives a restart, and what survives replacement?

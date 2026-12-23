@@ -38,8 +38,8 @@ The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary
 
 > **Example — Lecture Polls.**
 > [A changed vote leaves the tally unchanged](problems/prob/PROB-003.md).
-> One [exercise](exercises/ex/EX-007.md) asks whether the page agrees with the server.
-> [Another](exercises/ex/EX-006.md) asks what the stored choices imply.
+> The [browser comparison](topics/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) asks whether the page agrees with the server.
+> The [stored vote investigation](plans/plan/PLAN-007/brief.md#lab-07ex-02) asks what the stored choices imply.
 > Either question could also help investigate a different problem.
 
 A [problem record](problems/README.md) lists possible exercises.
@@ -151,8 +151,7 @@ erDiagram
     PROBLEM |o--o{ PLAN : anchors
     PLAN }o--o| READING : recommends
     PLAN |o--o{ ACTIVITY : defines
-    PLAN |o--o{ EXERCISE : schedules
-    LAB ||--o{ EXERCISE : owns
+    LAB ||--o{ EXERCISE : schedules
     PLAN ||--o{ OUTCOME : defines
     PLAN ||--o{ CHECK : specifies
     EXERCISE |o--|{ ACTIVITY : defines
@@ -214,19 +213,19 @@ A summary plan can omit the lists of activities, outcomes and checks.
 
 ### Exercises and lab implementations
 
-An [exercise](glossary.md#exercise) belongs to one lab and keeps its EX ID through renames.
-Another lab can reuse the problem, tools and competencies in a separate EX. A draft explicitly lacks an implementation.
-An implemented EX identifies its directory in the lab revision pinned by the course.
+An [exercise](glossary.md#exercise) belongs to one lab and keeps its lab-local ID through renames.
+Another lab can reuse the problem, tools and competencies in a separate exercise. A draft explicitly lacks an implementation.
+An implemented exercise identifies its directory in the lab revision pinned by the course.
 
-The [exercise record](exercises/README.md#adding-records) owns the goal, prerequisites and locally identified activities.
+The [lab exercise specification](helpers/README.md#schedule-an-exercise) owns the goal, prerequisites and locally identified activities.
 Each activity gives a duration estimate, prompt, support, decisions, expected evidence and an ordered list of operations.
 Distinguish choices supplied by the instructor from those students make, including who selects the evidence.
-The plan schedules the EX in order with a time budget and retains its own lecture and standalone activities.
+The lab schedules each exercise and standalone activity with a time budget. The weekly plan combines the lab schedule with the lecture and checks.
 Only scheduled activities contribute to planned coverage.
 Follow their outcomes to find the relevant checks.
 
-State only the capabilities required by that EX in concrete, checkable terms.
-Repeat a requirement in another EX when needed.
+State only the capabilities required by that exercise in concrete, checkable terms.
+Repeat a requirement in another exercise when needed.
 The [lab exercise directory](../labs.md#exercise-layout) specifies the reproducible version, including shared baseline, fixtures, patches, states, checks and reset as applicable.
 Lecture demonstrations own their setup and fixtures.
 Assessment criteria and checker materials own grading requirements and cases.
@@ -248,7 +247,7 @@ Treat unverified support as an open question.
 When a capability is missing, students may complete the task yet lack the evidence needed to demonstrate the outcome.
 
 > **Example.**
-> In the [persistence exercise](exercises/README.md#review-a-persistence-gap), a record can survive a database restart and still disappear when the container is replaced.
+> In the [persistence exercise](plans/plan/PLAN-003/brief.md#lab-03investigation-2), a record can survive a database restart and still disappear when the container is replaced.
 > A restart alone cannot verify the repair.
 
 ## How the course team judges an iteration

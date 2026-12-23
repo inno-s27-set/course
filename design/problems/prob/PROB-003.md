@@ -9,12 +9,12 @@ A Software Project team reviewing a customer report needs to establish where the
 
 ## Exercises
 
-- [EX-007 · Compare the vote exchange with the results page](../../exercises/ex/EX-007.md) — Does the page match the results response?
-- [EX-003 · Correlate a changed vote with a handler event](../../exercises/ex/EX-003.md) — Did the application handle Ana’s request and commit the change?
-- [EX-005 · Locate a wrong choice in the voting rule](../../exercises/ex/EX-005.md) — Which choice did the rule produce for Ana?
-- [EX-006 · Explain both counts from stored choices](../../exercises/ex/EX-006.md) — What tally do the stored choices support?
-- [EX-013 · Explain two wrong results](../../exercises/ex/EX-013.md) — Which error changes the total and which changes only the split?
-- [EX-014 · Compare two repairs](../../exercises/ex/EX-014.md) — Which input separates two candidates that pass the same example?
-- [EX-009 · Compare two checks for an ignored change](../../exercises/ex/EX-009.md) — Could the total stay right when the switch is ignored?
-- [EX-010 · Locate the first wrong result on a request path](../../exercises/ex/EX-010.md) — Did the computed counts survive response encoding?
-- [EX-012 · Separate a poll filter fault from a tally fault](../../exercises/ex/EX-012.md) — Why can the total be right while both choice counts are wrong?
+- [Compare the vote exchange with the results page](../../topics/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) — Does the page match the results response?
+- [Correlate a changed vote with a handler event](../../topics/observability.md#proposal--correlate-a-changed-vote-with-a-handler-event) — Did the application handle Ana’s request and commit the change?
+- [Locate a wrong choice in the voting rule](../../topics/backend.md#proposal--locate-a-wrong-choice-in-the-voting-rule) — Which choice did the rule produce for Ana?
+- [Explain both counts from stored choices](../../plans/plan/PLAN-007/brief.md#lab-07ex-02) — What tally do the stored choices support?
+- [Explain two wrong results](../../plans/plan/PLAN-007/brief.md#lab-07ex-03) — Which error changes the total and which changes only the split?
+- [Compare two repairs](../../plans/plan/PLAN-007/brief.md#lab-07ex-04) — Which input separates two candidates that pass the same example?
+- [Compare two checks for an ignored change](../../topics/testing.md#proposal--compare-two-checks-for-an-ignored-change) — Could the total stay right when the switch is ignored?
+- [Locate the first wrong result on a request path](../../topics/architecture.md#proposal--locate-the-first-wrong-result-on-a-request-path) — Did the computed counts survive response encoding?
+- [Separate a poll filter fault from a tally fault](../../topics/database.md#proposal--separate-a-poll-filter-fault-from-a-tally-fault) — Why can the total be right while both choice counts are wrong?

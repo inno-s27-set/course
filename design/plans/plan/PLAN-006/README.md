@@ -21,7 +21,7 @@ Quiz — QUIZ-06
 
 ### Teaching materials
 
-- Implementation — [Instructor brief](../../../plans/plan/PLAN-006/brief.md)
+- Implementation — [Instructor brief](brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../topics/backend.md) · Maintenance and architecture
 

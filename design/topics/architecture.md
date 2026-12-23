@@ -2,7 +2,7 @@
 
 ## Worked example
 
-Use this proposed diagram for [EX-010](../exercises/ex/EX-010.md).
+Use this proposed diagram for [the boundary trace](architecture.md#proposal--locate-the-first-wrong-result-on-a-request-path).
 Assume the owner can read results after closure. The pilot specifies student visibility and leaves this teacher view to be verified.
 Arrows show calls. Results travel back along the same path. The three middle components share one backend process.
 
@@ -86,3 +86,22 @@ Credit option 3.
 A team could negotiate a revision to R1 before accepting R2.
 The item assesses recognition of a contradiction under given rules.
 It leaves the policy decision to stakeholders.
+
+## Proposal — Locate the first wrong result on a request path
+
+Retain the [boundary trace](../competencies/cmp/CMP-002.md) for a response mapping defect. The Lab 07 tally replay ends before encoding.
+
+Proposed exercise. Follow the [supplied diagram](../topics/architecture.md#worked-example) in both directions. Identify two adjacent observations that bracket the first wrong value.
+
+### Practise
+
+Check the page, locate the call and inspect values across the return path.
+
+### Required capabilities
+
+Trace one isolated owner request for a closed poll through returned rows, computed counts, encoded body and settled page. Inspect caller, arguments, branch and result. Restore the seed and repeat at the same stops with only a response mapping defect. The body changes while computed counts stay fixed. Rehearse [the complete trace](../delivery/full-pilot.md#results-trace).
+See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
+
+### Constraints
+
+Use the [investigation budget](../constraints/con/CON-007.md) to limit the case to one poll.

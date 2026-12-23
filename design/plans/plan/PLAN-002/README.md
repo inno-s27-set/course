@@ -21,7 +21,7 @@ Quiz — QUIZ-02
 
 ### Teaching materials
 
-- Implementation — [Instructor brief](../../../plans/plan/PLAN-002/brief.md)
+- Implementation — [Instructor brief](brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../delivery/collaboration.md) · Individual contributions
 

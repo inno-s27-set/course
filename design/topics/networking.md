@@ -50,7 +50,7 @@ The log viewer stays on loopback behind its own SSH tunnel.
 What if the VM already gets the expected response at its assigned IP before the patch, but the laptop still times out?
 Which explanation can you rule out, and what would you check next?
 
-Practise the comparison in [EX-002 · Diagnose an unreachable staging endpoint](../exercises/ex/EX-002.md).
+Practise the comparison in [Diagnose an unreachable staging endpoint](../plans/plan/PLAN-004/brief.md#lab-04investigation-2).
 See the [Week 4 instructor guide](../plans/plan/PLAN-004/README.md#instructor-guide) for the prepared checks.
 
 ## Proposed individual checks

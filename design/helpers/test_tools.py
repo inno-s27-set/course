@@ -22,27 +22,27 @@ class ToolTests(unittest.TestCase):
     def test_selected_tools_and_checks(self):
         uses, unknown = self.collect()
         self.assertEqual(unknown, {"Staff supply"})
-        self.assertIn(Use("Practised", "TOOL-001", "EX-006/join", "guided", "1. Join the choices to accounts and compare with the saved rows from before the switch."), uses)
-        self.assertIn(Use("Practised", "TOOL-001", "EX-006/inspect", "independent", "2. Adapt the lookup to isolate Ana’s vote before the switch."), uses)
+        self.assertIn(Use("Practised", "TOOL-001", "LAB-07/EX-02/join", "guided", "1. Join the choices to accounts and compare with the saved rows from before the switch."), uses)
+        self.assertIn(Use("Practised", "TOOL-001", "LAB-07/EX-02/inspect", "independent", "2. Adapt the lookup to isolate Ana’s vote before the switch."), uses)
         self.assertCountEqual([(u.tool, u.source) for u in uses if u.category == "Individual practical"],
                          [("TOOL-001", "filter-demo"), ("TOOL-024", "repeat-demo"),
                           ("TOOL-001", "replay-demo"), ("TOOL-024", "replay-demo")])
         self.assertFalse(any(u.category == "Quiz" for u in uses))
         self.assertEqual([u.source for u in uses if u.category == "Demonstrated"],
                          ["lecture", "keys", "lookup", "lookup", "lookup", "group"])
-        self.assertIn(("EX-015/start", "TOOL-007"), {(u.source, u.tool) for u in uses if u.category == "Practised"})
+        self.assertIn(("LAB-07/EX-01/start", "TOOL-007"), {(u.source, u.tool) for u in uses if u.category == "Practised"})
         practice = {u.tool for u in uses if u.category == "Practised"}
         self.assertTrue({"TOOL-009", "TOOL-001", "TOOL-024"} <= practice)
         self.assertTrue({"TOOL-027", "TOOL-003"}.isdisjoint(practice))
 
     def test_missing_selection(self):
-        inspect = next(a for a in self.pilot["activities"] if a["id"] == "EX-006/inspect")
+        inspect = next(a for a in self.pilot["activities"] if a["id"] == "LAB-07/EX-02/inspect")
         capture = next(op for op in inspect["operations"]
                        if "TOOL-023" in op["tools"])
         del capture["tools"]
         uses, unknown = self.collect()
         self.assertIn("Assumed", unknown)
-        self.assertEqual([u.source for u in uses if u.tool is None], ["EX-006/inspect"])
+        self.assertEqual([u.source for u in uses if u.tool is None], ["LAB-07/EX-02/inspect"])
 
     def test_independent_categories(self):
         self.pilot["lecture"] = dict(mentioned_tools=["TOOL-001"], demonstrated_tools=[])
@@ -131,7 +131,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("### TOOL-005", result)
         self.assertRegex(result, r"W7 · lookup\]\(../../lectures/lecture-07/session.ncl#L[0-9]+\)")
         self.assertRegex(result, r"W3 · recover\]\(../plans/plan/PLAN-003/README.md#instructor-guide\) — Practised · 2. Submit the prepared save for Bo. · guided")
-        self.assertRegex(result, r"W7 · EX-006/join\]\(../exercises/ex/EX-006.md\) — Practised · 1. Join the choices .* · guided")
+        self.assertRegex(result, r"W7 · LAB-07/EX-02/join\]\(../plans/plan/PLAN-007/README.md#operations-and-tools\) — Practised · 1. Join the choices .* · guided")
 
     def test_invalid_references(self):
         for tools in (["TOOL-999"], ["TOOL-006", "TOOL-006"], ["OP-001"]):

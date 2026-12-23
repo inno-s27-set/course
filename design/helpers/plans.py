@@ -21,7 +21,8 @@ def load_plans(root=PLANS):
     for folder in folders:
         if not re.fullmatch(r"PLAN-[0-9]{3}", folder.name):
             raise ValueError(f"Invalid plan ID {folder.name}")
-    design = root.parent if (root.parent / "exercises").is_dir() else HELPERS.parent
+    design = root.parent
+    verify_checkout(design.parent)
     plans = {}
     for week, folder in enumerate(folders, 1):
         ident = folder.name
@@ -86,40 +87,35 @@ def export_nickel(path, contract=None):
     return json.loads(result.stdout)
 
 
-def exercise_source(ref, design):
-    path = design / f"exercises/ex/{ref}.ncl"
-    if not isinstance(ref, str) or not re.fullmatch(r"EX-[0-9]{3}", ref) or not path.is_file():
-        raise ValueError(f"Invalid EX reference: {ref}")
-    record = export_nickel(path, HELPERS.parent / "exercises/exercise.ncl")
-    if "sections" in record:
-        record["sections"] = {s["heading"]: s["text"] for s in record["sections"]}
-    record["title"] = f"{ref} · {record['title']}"
-    return record
-
-
-def validate_exercise(ref, record):
-    if not re.fullmatch(r"lab-[0-9]{2}", str(record.get("lab", ""))):
-        raise ValueError(f"Invalid lab for {ref}")
-    status = record.get("implementation")
-    if status == "implemented":
-        path = record.get("directory")
-        if not isinstance(path, str) or not all(
-                re.fullmatch(r"[a-zA-Z0-9_.-]+", part) and part not in (".", "..")
-                for part in path.rstrip("/").split("/")):
-            raise ValueError(f"Invalid implementation directory for {ref}")
-        record["directory"] = path.rstrip("/")
-    elif status != "draft" or "directory" in record:
-        raise ValueError(f"Invalid implementation for {ref}")
-    capabilities = record.get("capabilities")
-    if not isinstance(capabilities, dict) or any(
-            not re.fullmatch(r"[a-z0-9_-]+", key) or not isinstance(value, str) or not value.strip()
-            for key, value in capabilities.items()):
-        raise ValueError(f"Invalid local capabilities in {ref}")
-    for field in ("outcomes", "activities"):
-        entries = record.get(field, [])
-        if not isinstance(entries, list) or any(not isinstance(e, dict) for e in entries):
-            raise ValueError(f"Invalid {field} in {ref}")
-    return record
+def scheduled_record(course, lab, entry):
+    """Read a lab exercise or the shared investigation behind a draft group."""
+    root = course / "labs" / lab / "lab"
+    if "group" in entry:
+        key = entry["group"]
+        if key != f"investigation-{entry.get('investigation')}" or "exercise" in entry:
+            raise ValueError(f"Invalid investigation group {key}")
+        record = export_nickel(root / "investigation.ncl", HELPERS.parent / "labs/investigation.ncl")
+        record["implementation"] = "draft"
+    else:
+        key = entry["exercise"]
+        if not isinstance(key, str) or not re.fullmatch(r"EX-[0-9]{2}", key):
+            raise ValueError(f"Invalid lab exercise ID {key}")
+        directory = f"lab/exercises/exercise-{key[3:]}"
+        path = root.parent / directory / "exercise.ncl"
+        record = export_nickel(path, HELPERS.parent / "labs/exercise.ncl")
+        if record["id"] != key:
+            raise ValueError(f"{path}: expected {key}, found {record['id']}")
+        record.update(title=record["student"]["title"], implementation="implemented",
+                      directory=directory)
+    ref = f"{lab.upper()}/{key}"
+    record["lab"] = lab
+    earlier = entry.get("outcome_requires", [])
+    if not distinct(earlier):
+        raise ValueError(f"Invalid outcome prerequisites for {ref}")
+    for outcome in record["outcomes"]:
+        if not outcome["requires"]:
+            outcome["requires"] = earlier
+    return ref, record
 
 
 def resolve_exercises(plan, design):
@@ -131,7 +127,7 @@ def resolve_exercises(plan, design):
     if "lab_pin" in plan or "exercises" in plan:
         raise ValueError("lab_pin and exercises are derived fields")
     for entry in scheduled(plan):
-        if isinstance(entry, dict) and re.match(r"EX-[0-9]{3}/", str(entry.get("id", ""))):
+        if isinstance(entry, dict) and re.match(r"LAB-[0-9]{2}/", str(entry.get("id", ""))):
             raise ValueError("Qualified exercise IDs are reserved for resolved activities")
     if not distinct(plan.get("software_requirements", [])):
         raise ValueError(f"Invalid software requirements in {plan['key']}")
@@ -140,15 +136,12 @@ def resolve_exercises(plan, design):
     exercises = plan["exercises"] = {}
     expanded = []
     for entry in entries:
-        if "exercise" not in entry:
+        if "exercise" not in entry and "group" not in entry:
             expanded.append(entry)
             continue
-        ref = entry["exercise"]
-        if entry.keys() - {"exercise", "investigation", "minutes", "requires"}:
-            raise ValueError(f"Inline activity or unexpected field for {ref}")
-        record = validate_exercise(ref, exercise_source(ref, design))
-        if record.get("lab") != lab:
-            raise ValueError(f"{ref} belongs to another lab, expected {lab}")
+        if entry.keys() - {"exercise", "group", "investigation", "minutes", "requires", "outcome_requires"}:
+            raise ValueError("Inline activity or unexpected schedule field")
+        ref, record = scheduled_record(course, lab, entry)
         if ref in exercises:
             raise ValueError(f"Repeated exercise {ref}")
         exercises[ref] = record
@@ -174,7 +167,8 @@ def resolve_exercises(plan, design):
                 raise ValueError(f"Invalid prerequisites for {ref}/{ident}")
             needs = [f"{ref}/{key}" for key in local.get("requires", [])]
             if i == 0:
-                needs.extend(requires)
+                needs.extend(f"{lab.upper()}/{key}" if key.startswith("EX-") else key
+                             for key in requires)
             if type(local.get("minutes")) is not int or local["minutes"] <= 0:
                 raise ValueError(f"Invalid duration in {ref}/{ident}")
             total += local["minutes"]
@@ -250,8 +244,6 @@ def validate(plans):
 
 
 def catalogue_title(ref, folder, root=HELPERS.parent):
-    if folder == "exercises/ex":
-        return exercise_source(ref, root)["title"]
     prefix = folder.split("/")[-1].upper()
     path = Path(folder) / f"{ref}.md"
     record = root / path
@@ -452,6 +444,22 @@ def validate_schedule(plan):
         raise ValueError(f"{key} activity minutes {totals} disagree with lab tasks")
 
 
+def verify_checkout(course):
+    """Check the same lab inputs for validation and every weekly renderer."""
+    labs = course / "labs"
+    if not labs.exists() or not any(labs.iterdir()):
+        return
+    pin = lab_pin(course, "labs")
+    if pin:
+        if not (labs / ".git").exists() or git_output(labs, "rev-parse", "HEAD") != pin:
+            raise ValueError(f"Expected labs checkout at {pin}")
+        changes = subprocess.check_output(
+            ["git", "-C", labs, "status", "--porcelain", "--untracked-files=all", "--", "*.ncl"],
+            text=True)
+        if changes:
+            raise ValueError(f"Lab Nickel sources differ from {pin}:\n{changes}")
+
+
 def check_sources(root=PLANS):
     """Check public sessions even when the private schedules cannot be evaluated."""
     course = root.parents[1]
@@ -469,15 +477,6 @@ def check_sources(root=PLANS):
     labs = course / "labs"
     if not labs.exists() or not any(labs.iterdir()):
         return "Private lab evidence unavailable. Full weekly plans were not checked."
-    pin = lab_pin(course, "labs")
-    if pin:
-        if not (labs / ".git").exists() or git_output(labs, "rev-parse", "HEAD") != pin:
-            raise ValueError(f"Expected labs checkout at {pin}")
-        changes = subprocess.check_output(
-            ["git", "-C", labs, "status", "--porcelain", "--untracked-files=all", "--", "*.ncl"],
-            text=True)
-        if changes:
-            raise ValueError(f"Lab Nickel sources differ from {pin}:\n{changes}")
     plans = load_plans(root)
     return f"Validated {len(plans)} weekly plans."
 

@@ -32,10 +32,14 @@ def lab_steps(plan, index):
     lab = f"LAB-{plan['week']:02}"
     steps = []
     entries = []
-    aliases = {}
-    for part in index[lab]["investigations"]:
+    for number, part in enumerate(index[lab]["investigations"], 1):
+        # The weekly plan assigns shared teaching once per investigation.
+        shared = (step for step in plan.get("activities", [])
+                  if step.get("investigation") == number
+                  and not step.get("exercise", "").startswith(f"{lab}/EX-"))
         for entry in part["schedule"]:
             if "drafts" in entry:
+                steps.extend(shared)
                 continue
             if "exercise" in entry:
                 scope = f"{lab}/{entry['exercise']}"
@@ -43,12 +47,9 @@ def lab_steps(plan, index):
                 entries.append((len(steps), scope, exercise["requires"]))
                 for step in exercise["activities"]:
                     steps.append(dict(step, id=f"{scope}/{step['id']}"))
-                for old, record in plan.get("exercises", {}).items():
-                    if record.get("directory") == f"lab/exercises/exercise-{entry['exercise'][3:]}":
-                        aliases[old] = scope
             else:
                 steps.append(dict(entry, id=f"{lab}/{entry['id']}"))
-    return steps or plan.get("activities", []), entries, aliases
+    return steps, entries
 
 
 def trace(plans, labs):
@@ -64,7 +65,7 @@ def trace(plans, labs):
             reviewed = set(plan.get("reviewed_items", []))
         else:
             reviewed.intersection_update(plan.get("reviewed_items", []))
-        steps, entries, aliases = lab_steps(plan, index) if index else ([], [], {})
+        steps, entries = lab_steps(plan, index) if index else ([], [])
         lecture = plan.get("lecture", {}).get("activities", [])
         order = {step["id"]: i for i, step in enumerate(lecture + steps, 1)}
         lecture_ids = {step["id"] for step in lecture}
@@ -80,8 +81,7 @@ def trace(plans, labs):
             source = row.source
             if row.column == "assessment":
                 checkpoint = checks[source].get("checkpoint", "")
-                prefix, sep, local = checkpoint.partition("/")
-                position = order.get(aliases.get(prefix, prefix) + sep + local)
+                position = order.get(checkpoint)
             else:
                 position = 0 if source == "Lecture" else order[source]
                 if source in lecture_ids:

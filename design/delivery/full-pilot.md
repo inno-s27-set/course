@@ -3,7 +3,7 @@
 [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project) · Full application proposal · No runnable build at the assessed revision
 
 The findings below apply to the linked specification revision.
-See the [Week 7 pilot decisions](../exercises/week-7.md) for the working trace, isolated replays and remaining gaps in the pinned lab.
+See the [Week 7 pilot decisions](../curriculum/week-7.md) for the working trace, isolated replays and remaining gaps in the pinned lab.
 
 This unscheduled reference scope follows a changed vote through the browser, HTTP handler and SQL store.
 It excludes registration and live updates. The supplied accounts hide provisioning.
@@ -23,7 +23,7 @@ Check that the lookup reports a missing vote separately from an unavailable data
 A total alone could hide a different choice.
 
 **Missing — serve a recognizable application response and match a request to an application event.**
-The same specification has no running API or request events for [EX-002](../exercises/ex/EX-002.md).
+The same specification has no running API or request events for [the staging investigation](../plans/plan/PLAN-004/brief.md#lab-04investigation-2).
 On a working build, select a read-only poll path, verify a known poll identifier and match two successive requests to distinct application events in the lab viewer.
 
 **Missing — distinguish concurrent requests by identifier.**
@@ -33,7 +33,7 @@ The pilot specification supplies no executable handler or ID propagation. Rehear
 No runnable build exposes an embedded ID in the pilot specification. Rehearse the stale build comparison on the assigned VM.
 
 **Missing — inspect revision-specific check results for a changed vote.**
-The specification supplies no executable changed-vote test for the workflow. Supply contrasting runs before using [EX-004](../exercises/ex/EX-004.md).
+The specification supplies no executable changed-vote test for the workflow. Supply contrasting runs before using [the release comparison](../topics/integration.md#proposal--compare-a-passing-run-with-a-running-build).
 
 **Missing — inspect a decision across a call boundary.**
 The specification has no executable voting rule or repair patch. Verify the proposed call boundary against the eventual source and supply a repeatable fixture.
@@ -68,8 +68,8 @@ The [QEMU test](https://github.com/inno-s27-set/lab-vms/blob/5625ab5c65f34e9d090
 See the [lab lifecycle](../delivery/lab-lifecycle.md#environment-responsibilities) for laptop, CI and staging responsibilities.
 Verify exercise-specific behavior on the exact release and platform used by students.
 
-For [vote storage](../exercises/ex/EX-001.md), check restart, replacement, mount coverage and volume reattachment separately on the [student laptop](../constraints/con/CON-010.md) and [staging VM](../constraints/con/CON-011.md).
-For [staging reachability](../exercises/ex/EX-002.md), verify the binding change, direct requests from both hosts, distinct events and the private log tunnel on the [university network](../constraints/con/CON-012.md).
+For [vote storage](../plans/plan/PLAN-003/brief.md#lab-03investigation-2), check restart, replacement, mount coverage and volume reattachment separately on the [student laptop](../constraints/con/CON-010.md) and [staging VM](../constraints/con/CON-011.md).
+For [staging reachability](../plans/plan/PLAN-004/brief.md#lab-04investigation-2), verify the binding change, direct requests from both hosts, distinct events and the private log tunnel on the [university network](../constraints/con/CON-012.md).
 These controls remain unverified.
 
 ### Release comparison
@@ -95,7 +95,7 @@ With student permissions, open the practice data in pgAdmin and run the filtered
 ### Browser investigation
 
 **Unverified — inspect a vote acknowledgement and a results response.**
-On a student laptop, keep the owner and voter signed in separately for [EX-007](../exercises/ex/EX-007.md).
+On a student laptop, keep the owner and voter signed in separately for [the browser comparison](../topics/browser.md#proposal--compare-the-vote-exchange-with-the-results-page).
 Use the voter’s Network panel to read the vote acknowledgement and, after the owner closes voting, match a fresh results response to the poll on the refreshed page.
 
 ### Account separation

@@ -163,7 +163,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-003/brief.md)
 
-**Lab exercises** · [EX-001 · Diagnose a lost vote and verify the repair](../exercises/ex/EX-001.md)
+**Lab exercises** · [LAB-03/investigation-2 · Diagnose a lost vote and verify the repair](../plans/plan/PLAN-003/brief.md#lab-03investigation-2)
 
 [Topic notes](../topics/containers.md) · Reproducible configuration
 
@@ -190,7 +190,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-004/brief.md)
 
-**Lab exercises** · [EX-002 · Diagnose an unreachable staging endpoint](../exercises/ex/EX-002.md)
+**Lab exercises** · [LAB-04/investigation-2 · Diagnose an unreachable staging endpoint](../plans/plan/PLAN-004/brief.md#lab-04investigation-2)
 
 [Topic notes](../topics/networking.md) · Release verification
 
@@ -267,7 +267,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-007/brief.md)
 
-**Lab exercises** · [EX-015 · Run and verify the application](../exercises/ex/EX-015.md), [EX-006 · Explain both counts from stored choices](../exercises/ex/EX-006.md), [EX-013 · Explain two wrong results](../exercises/ex/EX-013.md), [EX-014 · Compare two repairs](../exercises/ex/EX-014.md)
+**Lab exercises** · [LAB-07/EX-01 · 1. Run and verify the application](../plans/plan/PLAN-007/brief.md#lab-07ex-01), [LAB-07/EX-02 · 2. Change a vote](../plans/plan/PLAN-007/brief.md#lab-07ex-02), [LAB-07/EX-03 · 3. Explain two wrong results](../plans/plan/PLAN-007/brief.md#lab-07ex-03), [LAB-07/EX-04 · 4. Compare two repairs](../plans/plan/PLAN-007/brief.md#lab-07ex-04)
 
 [Topic notes](../topics/database.md) · Changed acceptance criteria
 

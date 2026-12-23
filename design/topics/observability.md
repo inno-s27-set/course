@@ -2,7 +2,7 @@
 
 ## Worked example
 
-In [EX-003](../exercises/ex/EX-003.md), Ana and Ben both chose A in poll 17.
+In [the request trace](observability.md#proposal--correlate-a-changed-vote-with-a-handler-event), Ana and Ben both chose A in poll 17.
 Predict the result when Ana switches to B. Each choice should now have one vote.
 Suppose two successful vote requests reach the same path in the same second.
 Ana’s browser shows poll 17, choice B and response request ID `r8`.
@@ -11,12 +11,12 @@ The application records handler entry for `r7` and `r8`. Which event belongs to 
 Match `r8` in the same deployment. The handler saw that request.
 It could still roll back. With other writes paused, compare committed reads from a separate database session before and after the request.
 For poll 17, Ana’s current choice should move from A to B while Ben’s stays A.
-This establishes the stored change at read time. Survival across replacement needs a [separate test](../exercises/ex/EX-001.md).
+This establishes the stored change at read time. Survival across replacement needs a [separate test](../plans/plan/PLAN-003/brief.md#lab-03investigation-2).
 
 What if neither response carries an ID? Time, path and status leave the two events ambiguous.
 Repeat in isolation or obtain a shared identifier before attributing either event.
 
-[Week 4](../plans/plan/PLAN-004/README.md#instructor-guide) practises only the isolated, read-only version in [EX-002](../exercises/ex/EX-002.md).
+[Week 4](../plans/plan/PLAN-004/README.md#instructor-guide) practises only the isolated, read-only version in [the staging investigation](../plans/plan/PLAN-004/brief.md#lab-04investigation-2).
 The guided probe and retest share W4-02 and its route demonstration with Networking.
 They establish application reachability. The vote investigation remains a proposal.
 
@@ -101,3 +101,26 @@ Offer the following observations as optional hints in the task guide.
 
 A missing record alone cannot establish that an operation never occurred.
 Ask students to check the environment, filters, time range and whether the application emits the event.
+
+## Proposal — Correlate a changed vote with a handler event
+
+Retain for [request tracing](../competencies/cmp/CMP-002.md) when overlapping requests have distinct IDs and independent commit evidence.
+
+Proposed exercise. Identify which of two events belongs to Ana’s change and show separately whether the change committed.
+
+### Assume
+
+Use a supplied read-only query in a separate session.
+
+### Practise
+
+Find the matching event and justify the match when timestamps coincide.
+
+### Required capabilities
+
+Send two requests to the same path within one second. Match each distinct response ID to exactly one handler entry in the isolated stream. Independently read the latest choice by poll and voter before and after the switch. Distinguish absence from failed access.
+See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
+
+### Constraints
+
+Use the [investigation budget](../constraints/con/CON-007.md) to limit the case to one poll.

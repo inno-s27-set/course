@@ -43,7 +43,7 @@ The patch cannot recover the vote from the discarded layer.
 What if `/data` is a [bind mount](../concepts/concept/CONCEPT-003.md) and the replacement points to a different, empty host directory?
 Does a missing vote prove deletion? Which directory would you check first, and why?
 
-Practise the diagnosis in [EX-001 · Diagnose a lost vote and verify the repair](../exercises/ex/EX-001.md).
+Practise the diagnosis in [Diagnose a lost vote and verify the repair](../plans/plan/PLAN-003/brief.md#lab-03investigation-2).
 
 ## Unscheduled proposals
 

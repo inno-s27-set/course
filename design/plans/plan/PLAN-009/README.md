@@ -23,7 +23,7 @@ Quiz — QUIZ-09
 
 ### Teaching materials
 
-- Implementation — [Instructor brief](../../../plans/plan/PLAN-009/brief.md)
+- Implementation — [Instructor brief](brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../topics/observability.md) · Customer trial support
 

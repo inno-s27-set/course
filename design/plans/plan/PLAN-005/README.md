@@ -21,7 +21,7 @@ Quiz — QUIZ-05
 
 ### Teaching materials
 
-- Implementation — [Instructor brief](../../../plans/plan/PLAN-005/brief.md)
+- Implementation — [Instructor brief](brief.md)
 - Lab exercises — No exercises linked yet
 - [Topic notes](../../../topics/browser.md) · Customer access
 

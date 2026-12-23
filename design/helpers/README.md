@@ -100,7 +100,7 @@ Keep its [outcome links](../plans/plan/PLAN-007/plan.ncl), assessment checks, ot
 Run `python3 -B design/helpers/plans.py` to check lecture sessions.
 With an empty or absent `labs/`, the command reports private evidence as unavailable.
 With the checkout present, it checks the course pin and Nickel sources before validating all weekly plans.
-Report generation still requires the private checkout.
+Weekly report generation checks the same pin and rejects modified or untracked lab Nickel sources before writing reports.
 To add a draft, create `design/plans/plan/PLAN-NNN/plan.ncl` using the next three-digit week number, starting at `001` without gaps.
 To change the teaching order, move content within or between weekly plans and review prerequisites and time budgets.
 Keep directory names, plan keys and evidence IDs stable.
@@ -158,7 +158,7 @@ Only student lab activities can be practical checkpoints.
 Give each activity an `id`, positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
 Set `actor` to `"staff"` or `"student"` in lectures. Existing lab entries default to students.
 Optional `requires` lists earlier activity IDs in lecture then lab order.
-Follow the [splitting guidance](../exercises/README.md#scheduling-and-review) when the decision or support changes.
+Follow the [splitting guidance](#schedule-an-exercise) when the decision or support changes.
 
 Use arrays of short descriptions for `supplied` choices, `decisions` left to students and expected `results`.
 Omit an array for unknown detail. An empty array means the author reviewed the field and found none.
@@ -193,7 +193,7 @@ An operation has no shared ID. Refer to its activity and position when reviewing
 
 > **Example — Lecture Polls.**
 > Students receive a lookup for a different voter. They must choose both filters themselves.
-> The second action in [EX-006/inspect](../exercises/ex/EX-006.md#inspect--10-min) uses a composite key and practises inspecting stored state.
+> The second action in [LAB-07/EX-02/inspect](../plans/plan/PLAN-007/brief.md#lab-07ex-02) uses a composite key and practises inspecting stored state.
 >
 > ```nickel
 > {
@@ -211,11 +211,12 @@ An operation has no shared ID. Refer to its activity and position when reviewing
 ### Schedule an exercise
 
 Edit [student instructions](../../labs.md#lab-owned-nickel-specifications) in the private lab.
-The [course catalog](../exercises/README.md#adding-records) retains proposal text and the IDs used by weekly reviews.
-Follow the imports in scheduled records to edit their capabilities, activities and outcomes.
-Run `python3 -B design/helpers/render_exercises.py` to refresh the catalogue and exercise pages.
-Use `lab = "lab-NN"` matching the plan’s week, with `implementation = "draft"` until a directory exists.
-Then set `implementation = "implemented"` and give `directory` relative to the lab root.
+Keep proposed investigations in the relevant [topic notes](../topics/README.md) and link them from the problem.
+In the lab’s `lab/plan.ncl`, schedule an exercise by its local `EX-NN` ID. Its directory supplies the activities, outcomes and capabilities.
+Use `outcome_requires` to list earlier weekly outcomes required by every outcome that has no local prerequisite.
+When several drafts share one investigation budget, schedule the group once with `group = "investigation-2"` for the second investigation.
+Keep its [shared activities and instructor notes](../labs/investigation.ncl) in the lab’s `lab/investigation.ncl` until the individual exercises have their own activities.
+Split activities when the decision, support, working state or expected evidence changes.
 Use one local key per required behavior in the `capabilities` record.
 An empty record means the exercise requires no software.
 Give each `activities` entry a local ID.
@@ -226,13 +227,10 @@ The loader reads plan outcomes first, then exercise outcomes in schedule order.
 
 #### Worked example — Compare two repairs
 
-For a draft exercise, `EX-NNN.ncl` could include this activity for an existing outcome.
+This excerpt from a possible `exercise.ncl` shows the capabilities and activities for an existing outcome.
 
 ```nickel
 {
-  title = "Compare two repairs",
-  lab = "lab-07",
-  implementation = "draft",
   capabilities = {
     replay = "Run each candidate on the same chosen pair of votes and read both counts.",
   },
@@ -267,11 +265,11 @@ For a draft exercise, `EX-NNN.ncl` could include this activity for an existing o
 }
 ```
 
-In the private `lab/plan.ncl`, schedule the EX once at the right position among standalone activities.
+In the private `lab/plan.ncl`, schedule the exercise once at the right position among standalone activities.
 
 ```nickel
 {
-  exercise = "EX-NNN",
+  exercise = "EX-04",
   investigation = 3,
   minutes = 15,
   requires = ["predict"],
@@ -279,24 +277,24 @@ In the private `lab/plan.ncl`, schedule the EX once at the right position among 
 ```
 
 Here `predict` is an earlier activity in the plan.
-A practical check can set `checkpoint = "EX-NNN/compare"`.
+A practical check can set `checkpoint = "LAB-07/EX-04/compare"`.
 
 #### Check a schedule
 
-Give each EX the sum of its activity minutes.
+Give each exercise the sum of its activity minutes.
 Those activities fill the investigation budget alongside any standalone work.
-To require an earlier exercise activity, use its qualified `EX-NNN/local-id` in the schedule entry.
+To require an earlier exercise activity, use its qualified `EX-NN/local-id` in the schedule entry.
 Put lecture, standalone and grading requirements in `software_need` on the corresponding activity or check.
 Use `no_software` with a reason for work that needs none.
 Use top-level `software_requirements` for a list of shared setup needs or remaining outline requirements.
-Move outline requirements to the relevant EX, activity or check as the plan becomes detailed.
+Move outline requirements to the relevant exercise, activity or check as the plan becomes detailed.
 
 Run the renderers below.
 The implementation brief is `brief.md` beside `plan.ncl`.
 Check the terminal for directory results.
 The loader reads the gitlink from the course index and checks that commit’s tree when available in the private lab.
 Stage a changed pin before checking it.
-An absent checkout leaves the directory unchecked. A missing commit in an initialized checkout fails validation.
+A course-only checkout can validate public sessions and the lab fixture. A missing commit in an initialized checkout fails validation.
 Missing imported lab sources prevent regeneration.
 Students can read the generated pages without those sources.
 A verified directory establishes only that the path exists.
@@ -360,8 +358,8 @@ A changed input makes prior evidence stale. Repeat the affected review or walkth
 - In `[review]`, record `revision`, `reviewer`, the judgment of decision quality in `decisions`,
   and the judgment of evidence sufficiency in `evidence`. Use `verdict = "accepted"` or `"revise"`.
 - For an exercise schedule, use the lab commit pinned in the course and set `environment` under `lab` to the exact tested configuration.
-  Report each activity’s observed `result` in a table such as `[rehearsal.observations."EX-NNN/compare"]`.
-  Include standalone lab activities by ID and qualify capability keys as `"EX-NNN/replay"`.
+  Report each activity’s observed `result` in a table such as `[rehearsal.observations."LAB-07/EX-04/compare"]`.
+  Include standalone lab activities by ID and qualify capability keys as `"LAB-07/EX-04/replay"`.
 - In `[rehearsal]`, record `revision`, `observer`, matching `build` and `environment`, measured `minutes`
   and unresolved `deviations`. The budget covers the scheduled investigation or defense work excluding the shared routine.
   Use `deviations = []` only after checking for discrepancies. Record a successful run as `verdict = "passed"`.
@@ -403,7 +401,7 @@ python3 -B design/helpers/test_workload.py
   They inspect the [published port](../concepts/concept/CONCEPT-005.md), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
-- In the [vote count plan](../plans/plan/PLAN-007/plan.ncl), EX-006/join draws on database inspection, log correlation and source navigation.
+- In the [vote count plan](../plans/plan/PLAN-007/plan.ncl), LAB-07/EX-02/join draws on database inspection, log correlation and source navigation.
   Students match a local event to a request and locate the write.
   All three operations count as guided practice, but the tracing activity contributes its minutes only once.
   A passing API check cannot establish that the student found the code independently.
@@ -433,8 +431,8 @@ python3 -B design/helpers/test_prerequisites.py
 > **Example — Lecture Polls.**
 > A student matches `POST /polls/17/vote` to the FastAPI route `POST /polls/{poll_id}/vote`, then follows the handler to the write.
 > FastAPI also manages application lifespan. Locating the write requires no decision about startup or shutdown.
-> The fifth operation of `LAB-07/EX-01/inspect` assumes [source navigation](../competencies/cmp/CMP-015.md).
-> Guided practice in `LAB-07/EX-01/join` comes later. The filter demonstration samples stored state, leaving independent navigation untested.
+> The fifth operation of `LAB-07/EX-02/inspect` assumes [source navigation](../competencies/cmp/CMP-015.md).
+> Guided practice in `LAB-07/EX-02/join` comes later. The filter demonstration samples stored state, leaving independent navigation untested.
 
 ## Review planned tool exposure
 
@@ -508,7 +506,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
-- Edit local actions and prerequisites in the [exercises](../exercises/week-7.md), then edit checkpoints and evidence limits in [plan.ncl](../plans/plan/PLAN-007/plan.ncl).
+- Edit local actions and prerequisites in the [lab specifications](../../labs.md#lab-owned-nickel-specifications), then edit checkpoints and evidence limits in [plan.ncl](../plans/plan/PLAN-007/plan.ncl).
   Classify each check in the competency file by agreement and evidence type.
   The pilot inherits the counting plan’s prerequisites at entry.
   Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.

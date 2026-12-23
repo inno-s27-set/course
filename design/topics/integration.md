@@ -2,7 +2,7 @@
 
 ## Worked example
 
-In the proposed [release comparison](../exercises/ex/EX-004.md), the intended commit is `b2` (IDs abbreviated).
+In the proposed [release comparison](integration.md#proposal--compare-a-passing-run-with-a-running-build), the intended commit is `b2` (IDs abbreviated).
 The run for `b2` is green. Its test report names the changed-vote case and shows that it passed.
 The VM checkout also reads `b2`. If the release succeeded, what should the application report?
 
@@ -16,7 +16,7 @@ What if the probe returns no revision? Record identity as unresolved and obtain 
 If the green run only checked formatting, even a matching build leaves vote behavior untested.
 
 [Week 4](../plans/plan/PLAN-004/README.md#instructor-guide) guides deployment in W4-01 and samples it in the build demonstration.
-[EX-002](../exercises/ex/EX-002.md) assumes deployment during the shared retest. Check the intended revision again after the patch.
+[The staging investigation](../plans/plan/PLAN-004/brief.md#lab-04investigation-2) assumes deployment during the shared retest. Check the intended revision again after the patch.
 The workflow comparison is an extension. [Week 2](../plans/plan/PLAN-002/README.md) uses a results link repair.
 
 ## Teaching notes
@@ -147,3 +147,24 @@ Ask which evidence distinguishes a regression from a stale deployment.
 Each staging lab must expose the revision of the running build for assessment.
 For example, populate image metadata at build time and inspect the image used by the running application container.
 Test the workflow in a student fork, including required check names, triggers and manual dispatch.
+
+## Proposal — Compare a passing run with a running build
+
+Retain for [CI interpretation](../competencies/cmp/CMP-016.md) and [runtime verification](../competencies/cmp/CMP-009.md). A merge alone leaves both the executed test and running revision unknown.
+
+Proposed exercise. Decide whether staging serves the revision whose vote test passed. Report the run, checkout and runtime IDs separately.
+
+### Practise
+
+Inspect the run for the exact test and commit, then deploy and verify the selected revision.
+
+### Required capabilities
+
+Compare two successful runs on a student fork. Expose each commit and executed steps so a named test can run in one and be skipped in the other. Advance only the checkout and confirm the service still reports the old build until redeployment, then the new one.
+The [pilot application](../delivery/full-pilot.md) lacks a running build and vote test.
+Verify the [VM identity probe and fork log access](../delivery/full-pilot.md#release-comparison) before scheduling.
+
+### Constraints
+
+Use the [investigation budget](../constraints/con/CON-007.md) to limit the case to one poll.
+Deploy from the assigned VM on the [university network](../constraints/con/CON-012.md). Keep the workflow independent of VM access.

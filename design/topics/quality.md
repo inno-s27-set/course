@@ -6,7 +6,7 @@
 
 ## Worked example
 
-[EX-011](../exercises/ex/EX-011.md) proposes a performance target for Lecture Polls.
+[The latency proposal](quality.md#proposal--judge-a-results-latency-claim) sets a performance target for Lecture Polls.
 The [pilot requirement](https://github.com/inno-s27-set/lecture-polls/blob/f9eedfdcff5dd70ed924a7c375bc11b76ab4686d/docs/quality-requirements/QR-001.md) concerns analysability. The numbers below are illustrative and need rehearsal.
 
 Use a named build on an isolated course VM and a separate client on the university network.
@@ -148,3 +148,23 @@ The old test can correctly describe release 1 and give the wrong verdict for rel
 Checking a requirement therefore starts with identifying which version applies.
 Use the same example for the existing test-to-requirement outcome E.
 No extra graded deliverable is needed.
+
+## Proposal — Judge a results latency claim
+
+Retain for [quality evaluation](../competencies/cmp/CMP-005.md). Use report interpretation only until the workload is rehearsed.
+
+Proposed exercise. Compare the completed workload with the [proposed target](../topics/quality.md#worked-example), classify all attempts and defend a verdict limited to that run.
+
+### Practise
+
+Run a supplied test and verify the [measurement boundary](../concepts/concept/CONCEPT-008.md), build, seed, rate, duration and failures in its report.
+
+### Required capabilities
+
+Compare planned starts with unique attempts. Capture dispatch, completion or timeout, status and body validation. Include a late reply, wrong result and timeout. Flag missing starts or incomplete reports before computing the success fraction. Rehearse the [runner and VM](../delivery/full-pilot.md#timed-results).
+See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
+
+### Constraints
+
+Use only an isolated [course VM](../constraints/con/CON-011.md) on the [university network](../constraints/con/CON-012.md).
+Until staff rehearse execution, use a supplied report for interpretation only. It cannot show that students ran the test.

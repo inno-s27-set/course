@@ -47,9 +47,14 @@ def render(plan):
     for ref, record in plan["exercises"].items():
         steps = [a for a in plan["activities"] if a.get("exercise") == ref]
         minutes = sum(a["minutes"] for a in steps)
-        lines.extend([f"### [{record['title']}](../../../exercises/ex/{ref}.md) · {minutes} min", ""])
+        lines.extend([f"### {ref}", "", f"{record['title']} · {minutes} min", ""])
         if record["implementation"] == "draft":
-            lines.extend(["Draft exercise. No implementation available.", ""])
+            lines.extend(["Draft investigation. No implementation available.", ""])
+            if record.get("description"):
+                lines.extend([record["description"], ""])
+            for section in record["instructor"]:
+                text = section["text"].replace("](../../../design/", "](../../../")
+                lines.extend([f"**{section['heading']}**", "", text, ""])
         else:
             lines.extend([f"Directory in the pinned lab · `{record['lab']}/{record['directory']}`", ""])
         for step in steps:

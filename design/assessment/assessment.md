@@ -598,7 +598,7 @@ Keep the 10 report points separate from the technical allocation.
 
 ### Week 7 counting checks
 
-These grading requirements need a submitted build, checker and report template beyond the [current local exercises](../exercises/week-7.md).
+These grading requirements need a submitted build, checker and report template beyond the [current local exercises](../curriculum/week-7.md).
 The two replay scripts alone cannot earn these points.
 
 Grade the deployed Lecture Polls API on fresh fixtures for the same submitted revision.

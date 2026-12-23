@@ -23,8 +23,6 @@ def input_revision(plan, profiles, target, root=DESIGN):
     for pattern in ("*.ncl", "exercises/exercise-*/exercise.ncl"):
         for source in (root / lab).glob(pattern):
             paths.add(str(source.relative_to(root)))
-    for exercise in plan["exercises"]:
-        paths.add(f"exercises/ex/{exercise}.ncl")
     for outcome in plan.get("outcomes", []):
         for ref in outcome.get("targets", []):
             if isinstance(ref, str) and re.fullmatch(r"CMP-[0-9]{3}", ref):
@@ -191,7 +189,7 @@ def render(root=DESIGN):
                      + f" | {review} | {rehearsal} | {status} |")
         source = f"[Plan]({folder}/plan.ncl)"
         brief = f"[Brief]({folder}/brief.md)"
-        exercises = "[Exercises](../exercises/README.md)"
+        exercises = f"[Exercises]({folder}/brief.md#scheduled-lab-exercises)"
         evidence_link = f"[Evidence]({folder}/review.toml)" if path.exists() else "[Evidence guide](../helpers/README.md#weekly-planning-review)"
         details.extend(["", f"## Week {week}", "",
                         f"{source} · {plan['status']} · {brief} · {exercises} · {evidence_link}", "",

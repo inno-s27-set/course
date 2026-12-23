@@ -63,7 +63,6 @@ let Activity = {
   key = std.string.Matches "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
   status = Choice ["current", "proposed", "retired"],
   lab_id = std.string.Matches "^LAB-[0-9]{2}$",
-  lab_directory = std.string.Matches "^lab-[0-9]{2}$",
   lab_exercise_id = std.string.Matches "^EX-[0-9]{2}$",
   local_id = LocalId,
   item_id = ItemId,

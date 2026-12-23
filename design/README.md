@@ -6,12 +6,13 @@ Start with the [target competencies](competencies/README.md) and [individual exa
 Browse [engineering problems](problems/README.md) to see which exercises can help investigate each situation.
 Browse the [teaching plans](plans/README.md) for lecture and lab activities in the proposed sequence.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
+See the [Week 7 pilot decisions](curriculum/week-7.md) for the scheduled exercises and remaining gaps.
 Check [exercise prerequisites](curriculum/prerequisites.md) against earlier teaching and sampled checks.
 Use the [shared Nickel registry](helpers/README.md#shared-nickel-registry) to reference catalog records from lectures and labs.
 Review [planned tool exposure](curriculum/tools.md) across all weeks.
 See how the [worked example in Containers](topics/containers.md#worked-example) connects [concepts](concepts/README.md) and [principles](principles/README.md).
 Browse the [topics](topics/README.md) and [tools](tools/README.md) used in practice.
-Compare the [storage exercise requirements](exercises/ex/EX-001.md#required-capabilities) with the [Week 3 instructor brief](plans/plan/PLAN-003/brief.md) and the [full pilot assessment](delivery/full-pilot.md).
+Compare the [storage exercise requirements](plans/plan/PLAN-003/brief.md#lab-03investigation-2) with the [full pilot assessment](delivery/full-pilot.md).
 See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.
 The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints/README.md) and [assumptions to verify](assumptions/README.md).
 
@@ -57,7 +58,7 @@ The TA workload study cannot establish timings for Lecture Polls.
 | A term or abbreviation needs clarification | Update the [glossary](glossary.md). Update the [model](model.md) when relationships change. |
 | A subject needs its own scope and worked example | Add a [topic guide](topics/README.md#what-belongs-in-a-topic-guide). |
 | Students use another client for the same action | Follow the [tool rules](tools/README.md#adding-a-record) and list the client in the activity operation’s `tools` array. |
-| Students perform an action within an activity | Follow the [operation rules](helpers/README.md#activity-operations). Keep session instructions with the [activity](exercises/README.md#scheduling-and-review). |
-| A student task has a distinct goal and observable result | [Write an exercise for its lab](exercises/README.md#adding-records) and schedule it in the weekly plan. |
+| Students perform an action within an activity | Follow the [operation rules](helpers/README.md#activity-operations). Keep session instructions with the [activity](helpers/README.md#schedule-an-exercise). |
+| A student task has a distinct goal and observable result | [Write an exercise for its lab](helpers/README.md#schedule-an-exercise) and schedule it in the lab plan. |
 | Students make a distinct decision independently | Apply the [competency inclusion rules](competencies/README.md#when-to-add-a-competency) before creating a CMP record. |
-| A lab implementation changes | [Review each affected exercise](exercises/README.md#scheduling-and-review) and trace any gaps to the affected outcomes. |
+| A lab implementation changes | [Review each affected exercise](helpers/README.md#schedule-an-exercise) and trace any gaps to the affected outcomes. |

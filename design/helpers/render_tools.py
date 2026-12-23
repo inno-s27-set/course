@@ -133,9 +133,8 @@ def render(plans, data, root=None):
         for use in uses:
             anchor = f"#L{anchors[use.source]}" if use.source in anchors else ""
             link = f"[W{number} · {use.source}](../plans/{path}{anchor})"
-            exercise, _, _ = use.source.partition("/")
-            if exercise in plan.get("exercises", {}):
-                link = f"[W{number} · {use.source}](../exercises/ex/{exercise}.md)"
+            if use.source.rpartition("/")[0] in plan.get("exercises", {}):
+                link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#operations-and-tools)"
             elif use.source in lecture_lines and not anchor:
                 link = f"[W{number} · {use.source}](../../{session}#L{lecture_lines[use.source]})"
             elif root and not anchor and any(a["id"] == use.source for a in plan.get("activities", [])):

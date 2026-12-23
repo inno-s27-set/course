@@ -2,7 +2,7 @@
 
 Follow the [Lecture Polls proposal](../course-decisions/cdr/CDR-002.md) from a Python function to a running system.
 The [plan register](../plans/README.md) contains the editable plans and teaching order.
-Test each [scheduled exercise](../exercises/README.md) on its pinned implementation and verify the lecture and assessment setups separately.
+Test each [scheduled exercise](../helpers/README.md#schedule-an-exercise) on its pinned implementation and verify the lecture and assessment setups separately.
 Time the activities with first-year students before adopting the estimates.
 
 ## Lab 0 and the first meeting
@@ -158,7 +158,7 @@ Students show the action live and explain the result. Staff use the last two col
 ### Week 7 example to pilot
 
 This earlier sequential repair proposal remains unscheduled.
-Use the [current pilot](../exercises/week-7.md) for the working app and local replays.
+Use the [current pilot](../curriculum/week-7.md) for the working app and local replays.
 
 Use the [paper walkthrough](../topics/database.md#week-7-paper-walkthrough) and [timed guide](../plans/plan/PLAN-007/README.md#instructor-guide).
 Teach the SQL lookup on a different voter first. Provide the working source, fault changes, repairs and reference lookup together. Students may read every diff before the opening prompt.

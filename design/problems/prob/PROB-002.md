@@ -8,4 +8,4 @@ A Software Project team needs that distinction when giving a customer access to 
 
 ## Exercises
 
-- [EX-002 · Diagnose an unreachable staging endpoint](../../exercises/ex/EX-002.md) — Which addresses accept requests, and which service answers them?
+- [Diagnose an unreachable staging endpoint](../../plans/plan/PLAN-004/brief.md#lab-04investigation-2) — Which addresses accept requests, and which service answers them?
