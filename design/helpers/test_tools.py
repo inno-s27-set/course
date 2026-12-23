@@ -117,6 +117,7 @@ class ToolTests(unittest.TestCase):
             self.assertEqual(result.count(f"../tools/tool/{ref}.md"), 1)
         self.assertIn("[W7](#tool-005)", result)
         self.assertIn("### TOOL-005", result)
+        self.assertRegex(result, r"W7 · lookup\]\(../../lectures/lecture-07/session.ncl#L[0-9]+\)")
         self.assertRegex(result, r"W3 · recover\]\(../plans/plan/PLAN-003/README.md#instructor-guide\) — Practised · OP-012 · guided")
         del plans["persistence"]["operation_tools"]["OP-012"]
         self.assertIn("Missing tool selection for OP-012", render(plans, self.data, PLANS))

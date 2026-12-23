@@ -100,6 +100,10 @@ class ReadinessTests(unittest.TestCase):
             (root / lecture).parent.mkdir(parents=True)
             (root / lecture).write_text("{}")
             paths.append(lecture)
+            for name in ("session", "coverage"):
+                path = f"../lectures/lecture-03/{name}.ncl"
+                (root / path).write_text("{}")
+                paths.append(path)
             previous = input_revision(self.plan, self.profiles, {}, root)
             self.profiles["mount-demo"] = ["Agreed", "Sample"]
             changed = input_revision(self.plan, self.profiles, {}, root)

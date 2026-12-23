@@ -11,7 +11,7 @@ from render_competencies import html, load_competencies, model
 from render_scope import topic_coverage, topic_memberships, views
 from render_tools import coverage, inventory, render as render_tools
 from simulate_workload import schedule
-from plans import CURRICULUM, PLANS, load_plans, validate
+from plans import CURRICULUM, PLANS, check_sources, export_nickel, load_plans, validate
 
 
 class PlanTests(unittest.TestCase):
@@ -79,9 +79,24 @@ class PlanTests(unittest.TestCase):
         self.assertEqual([c["checkpoint"] for c in plan["checks"] if "checkpoint" in c],
                          ["EX-006/page", "EX-014/judge"])
 
+    def test_public_session_and_missing_private_schedule(self):
+        labs = self.root.parents[1] / "labs"
+        labs.unlink()  # Remove only the temporary symlink.
+        self.assertIn("unavailable", check_sources(self.root))
+        labs.mkdir()
+        (labs / "lab-01").mkdir()
+        with self.assertRaisesRegex(ValueError, "lab-01/lab/plan.ncl"):
+            check_sources(self.root)
+
     def test_lecture_slide_coverage(self):
         lecture = load_plans(self.root)["count"]["lecture"]
+        session = export_nickel(self.root.parents[1] / "lectures/lecture-07/session.ncl")
         steps = lecture["activities"]
+        self.assertEqual([step["outcomes"] for step in steps],
+                         [["W7-01"]] * 4 + [["W7-02"], ["W7-03"]])
+        self.assertEqual([{k: v for k, v in step.items() if k != "outcomes"} for step in steps],
+                         session["activities"])
+        self.assertEqual(sum(step["minutes"] for step in steps), session["minutes"])
         self.assertEqual([step["stage"] for step in steps], [
             "Motivate", "Explain", "Derive", "Demonstrate", "Compare", "Check understanding"])
         self.assertEqual(lecture["demonstrated_tools"], ["TOOL-005"])

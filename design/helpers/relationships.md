@@ -6,7 +6,7 @@ The **Source** column identifies where to maintain the link or which judgment it
 Derive the reverse lookup in the last column from that source, even when an index or example repeats the link.
 
 Keep the starting situation, goal, decisions, observable result and variations in the [exercise record](../exercises/README.md#adding-records).
-Record minutes, prompts, support and evidence choices in the EX for exercise activities and in the plan for lecture and standalone work.
+Record minutes, prompts, support and evidence choices in the EX for exercise activities, in the [lecture session](../../lectures/lecture-07/session.ncl) and its material for lecture activities, and in the lab schedule for standalone work.
 Describe supplied choices in the activity’s task or support text.
 [Split activities](../exercises/README.md#scheduling-and-review) when the decision, support, working state or expected evidence changes.
 

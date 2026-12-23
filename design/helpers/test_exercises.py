@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from exercises import catalogue
-from plans import load_plans
+from plans import check_sources, load_plans
 from render_briefs import exercise_requirements, generate, render
 from render_competencies import load_competencies, model
 from render_exercises import generate as generate_exercises
@@ -323,6 +323,13 @@ class ExerciseTests(unittest.TestCase):
         self.assertIn("directory verified", checked.getvalue())
         self.assertEqual(plan["lab_pin"], pin)
         self.assertIn("unverified", render(plan))
+        with redirect_stderr(StringIO()):
+            self.assertIn("Validated 1", check_sources(self.plans))
+        changed = lab / "plan.ncl"
+        changed.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "sources differ"):
+            check_sources(self.plans)
+        changed.unlink()
         hidden = self.course / "private"
         lab.parent.rename(hidden)
         with redirect_stderr(StringIO()) as absent:
@@ -331,6 +338,8 @@ class ExerciseTests(unittest.TestCase):
         hidden.rename(lab.parent)
         missing = "1" * 40
         git(self.course, "update-index", "--cacheinfo", f"160000,{missing},labs")
+        with self.assertRaisesRegex(ValueError, "Expected labs checkout"):
+            check_sources(self.plans)
         with self.assertRaisesRegex(ValueError, "Missing labs commit"):
             self.plan()
         git(self.course, "update-index", "--cacheinfo", f"160000,{pin},labs")

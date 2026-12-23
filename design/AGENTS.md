@@ -7,7 +7,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 
 - Edit concepts in `concepts/concept/CONCEPT-NNN.ncl`. Regenerate the Markdown records and [index list](concepts/README.md) before the registry and reviews.
 - Edit target competencies in `competencies/cmp/CMP-NNN.ncl`. Regenerate the Markdown records and [index table](competencies/README.md) before the registry and reviews.
-- Edit course plans in `plans/plan/PLAN-NNN/plan.ncl` and their imported lab schedules in `../labs/lab-NN/lab/plan.ncl`. Use the three-digit week number for `NNN`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
+- Edit course plans in `plans/plan/PLAN-NNN/plan.ncl`, imported lecture schedules in `../lectures/lecture-NN/session.ncl` and imported lab schedules in `../labs/lab-NN/lab/plan.ncl`. Use the three-digit week number for `NNN`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
 - Put lab operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and studies in `studies/<study-name>/`. Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
 - Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md). Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
@@ -61,6 +61,7 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 Initialize the [private labs checkout](../labs.md#instructor-checkout) for instructor generation. Use Python 3.11 or later with PyYAML and Nickel (included in `nix develop`). Run all renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
 
 ```sh
+python3 -B design/helpers/plans.py
 python3 -B design/helpers/render_concept_records.py
 python3 -B design/helpers/render_competency_records.py
 python3 -B design/helpers/render_registry.py

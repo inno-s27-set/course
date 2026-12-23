@@ -56,13 +56,13 @@ class RegistryTests(unittest.TestCase):
 
     def test_lecture_and_nested_lab(self):
         generate(HELPERS.parent, check=True)
-        lecture = export(HELPERS.parents[1] / "lectures/lecture-07/build.ncl")
+        lecture = export(HELPERS.parents[1] / "lectures/lecture-07/session.ncl")
         lab = self.course / "labs/lab-07/lab/lab.ncl"
         lab.parent.mkdir(parents=True)
         lab.write_text('let r = import "../../../design/registry.ncl" in r.concepts.composite_key\n')
         ref = export(lab)
         self.assertEqual(ref, "CONCEPT-009")
-        self.assertTrue(any(ref in activity["teaching"] for activity in lecture["lecture"]["activities"]))
+        self.assertTrue(any(ref in activity["teaching"] for activity in lecture["activities"]))
 
 
 if __name__ == "__main__":

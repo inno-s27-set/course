@@ -416,3 +416,40 @@ def validate_schedule(plan):
         raise ValueError("Each investigation needs an eligible practical checkpoint")
     if totals != [m for m, _ in plan["lab"]["tasks"]]:
         raise ValueError(f"{key} activity minutes {totals} disagree with lab tasks")
+
+
+def check_sources(root=PLANS):
+    """Check public sessions even when the private schedules cannot be evaluated."""
+    course = root.parents[1]
+    for source in sorted((course / "lectures").glob("lecture-*/session.ncl")):
+        session = export_nickel(source)
+        earlier = set()
+        for step in session["activities"]:
+            validate_activity(step, True)
+            if step["id"] in earlier or set(step.get("requires", [])) - earlier:
+                raise ValueError(f"{source}: invalid activity order at {step['id']}")
+            earlier.add(step["id"])
+        if sum(step["minutes"] for step in session["activities"]) != session["minutes"]:
+            raise ValueError(f"{source}: activity minutes disagree with lecture budget")
+
+    labs = course / "labs"
+    if not labs.exists() or not any(labs.iterdir()):
+        return "Private lab evidence unavailable. Full weekly plans were not checked."
+    pin = lab_pin(course, "labs")
+    if pin:
+        if not (labs / ".git").exists() or git_output(labs, "rev-parse", "HEAD") != pin:
+            raise ValueError(f"Expected labs checkout at {pin}")
+        changes = subprocess.check_output(
+            ["git", "-C", labs, "status", "--porcelain", "--untracked-files=all", "--", "*.ncl"],
+            text=True)
+        if changes:
+            raise ValueError(f"Lab Nickel sources differ from {pin}:\n{changes}")
+    plans = load_plans(root)
+    return f"Validated {len(plans)} weekly plans."
+
+
+if __name__ == "__main__":
+    try:
+        print(check_sources())
+    except ValueError as error:
+        sys.exit(str(error))

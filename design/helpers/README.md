@@ -78,7 +78,14 @@ See the [relationship reference](relationships.md) for the fields that connect p
 Open the [register](../plans/README.md) and follow the source link for a plan.
 Weeks 1–10 import the lab portion from `labs/lab-NN/lab/plan.ncl`.
 Edit lab tasks, allocations and software requirements there.
-Keep lectures, assessment checks and the Week 11 defense in the course plans.
+Week 7 imports the [lecture session](../../lectures/lecture-07/session.ncl).
+Edit the session for timing, activity order, roles and prerequisites.
+Keep its [outcome links](../plans/plan/PLAN-007/plan.ncl), assessment checks, other weeks’ lecture summaries and the Week 11 defense in the course plans.
+
+Run `python3 -B design/helpers/plans.py` to check lecture sessions.
+With an empty or absent `labs/`, the command reports private evidence as unavailable.
+With the checkout present, it checks the course pin and Nickel sources before validating all weekly plans.
+Report generation still requires the private checkout.
 To add a draft, create `design/plans/plan/PLAN-NNN/plan.ncl` using the next three-digit week number, starting at `001` without gaps.
 To change the teaching order, move content within or between weekly plans and review prerequisites and time budgets.
 Keep directory names, plan keys and evidence IDs stable.
@@ -285,7 +292,7 @@ Keep the two pilots' interface choices local to them.
 
 Store optional evidence in `plans/plan/PLAN-NNN/review.toml` beside the plan.
 Copy the current input revision printed in the generated weekly review only after inspecting those inputs.
-It covers the plan, lecture source, outcome competencies, weekly target, check classifications and scheduled catalog records.
+It covers the plan, lecture material, session, slide coverage, outcome competencies, weekly target, check classifications and scheduled catalog records.
 It also includes the private lab’s top-level Nickel files and exercise specs, including draft prompts.
 A changed input makes prior evidence stale. Repeat the affected review or walkthrough before updating the revision.
 

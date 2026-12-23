@@ -1,5 +1,12 @@
-let summarize = import "../../../../lectures/lecture-07/coverage.ncl" in
-let material = import "../../../../lectures/lecture-07/lecture.ncl" in
+let session = import "../../../../lectures/lecture-07/session.ncl" in
+let alignment = {
+  "forecast-counts" = ["W7-03"],
+  "group" = ["W7-02"],
+  "history" = ["W7-01"],
+  "identify" = ["W7-01"],
+  "keys" = ["W7-01"],
+  "lookup" = ["W7-01"],
+} in
 {
   key = "count",
   status = "draft",
@@ -19,58 +26,10 @@ let material = import "../../../../lectures/lecture-07/lecture.ncl" in
   instructions = "Confirm the starting fixture. Record unaided progress at ten minutes or the first request for help. Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
   support_notes = "Both investigation budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests.",
   assessment_notes = "Sample the working trace and the candidate verdicts. The [grading cases](../../../assessment/assessment.md#week-7-counting-checks) require a separate submitted build and checker. No points follow from a replay alone.",
-  lecture = {
-    mentioned_tools = [],
-    demonstrated_tools = std.array.dedup (std.array.flatten
-      (std.array.map (fun a => std.record.values a.operation_tools) activities)),
-    minutes = 90,
-    focus = material.focus,
-    activities = std.array.map (fun a => a & material.prompts."%{a.id}" & summarize material a.id) [
-      {
-        id = "keys",
-        actor = "staff",
-        minutes = 15,
-        outcomes = ["W7-01"],
-      },
-      {
-        id = "identify",
-        actor = "student",
-        minutes = 10,
-        requires = ["keys"],
-        outcomes = ["W7-01"],
-        no_operation = "Annotate printed rows.",
-      },
-      {
-        id = "history",
-        actor = "student",
-        minutes = 15,
-        requires = ["identify"],
-        outcomes = ["W7-01"],
-        no_operation = "Tally ordered changes on paper.",
-      },
-      {
-        id = "lookup",
-        actor = "staff",
-        minutes = 20,
-        requires = ["history"],
-        outcomes = ["W7-01"],
-      },
-      {
-        id = "group",
-        actor = "staff",
-        minutes = 15,
-        requires = ["lookup"],
-        outcomes = ["W7-02"],
-      },
-      {
-        id = "forecast-counts",
-        actor = "student",
-        minutes = 15,
-        requires = ["group"],
-        outcomes = ["W7-03"],
-        no_operation = "Predict grouped results from the projected rows.",
-      },
-    ],
+  lecture = std.record.remove "activities" session & {
+    activities = std.array.map
+      (fun a => a & { outcomes = alignment."%{a.id}" })
+      session.activities,
   },
   checks = [
     {

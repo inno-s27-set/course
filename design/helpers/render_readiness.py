@@ -15,9 +15,10 @@ LEVELS = ("Outline", "Learning design", "Activity design", "Implementation speci
 def input_revision(plan, profiles, target, root=DESIGN):
     """Hash authored inputs only. Review records never include their own digest."""
     paths = {f"plans/plan/{plan['id']}/plan.ncl"}
-    lecture = f"../lectures/lecture-{plan['week']:02}/lecture.ncl"
-    if (root / lecture).is_file():
-        paths.add(lecture)
+    for name in ("lecture", "session", "coverage"):
+        lecture = f"../lectures/lecture-{plan['week']:02}/{name}.ncl"
+        if (root / lecture).is_file():
+            paths.add(lecture)
     lab = f"../labs/lab-{plan['week']:02}/lab"
     for pattern in ("*.ncl", "exercises/exercise-*/exercise.ncl"):
         for source in (root / lab).glob(pattern):

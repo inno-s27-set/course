@@ -134,6 +134,9 @@ def render(plans, data, root=None):
         uses, unknown = coverage(plan, profiles, tools)
         path = f"plan/{plan['id']}/plan.ncl"
         anchors = source_lines(root / path) if root else {}
+        session = f"lectures/lecture-{number:02}/session.ncl"
+        source = root.parents[1] / session if root else None
+        lecture_lines = source_lines(source) if source and source.is_file() else {}
         by_category = defaultdict(set)
         prior_gap = incomplete - {"Staff supply"}
         for use in uses:
@@ -142,6 +145,8 @@ def render(plans, data, root=None):
             exercise, _, _ = use.source.partition("/")
             if exercise in plan.get("exercises", {}):
                 link = f"[W{number} · {use.source}](../exercises/ex/{exercise}.md)"
+            elif use.source in lecture_lines and not anchor:
+                link = f"[W{number} · {use.source}](../../{session}#L{lecture_lines[use.source]})"
             elif root and not anchor and any(a["id"] == use.source for a in plan.get("activities", [])):
                 link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#instructor-guide)"
             ref = use.tool
