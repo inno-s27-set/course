@@ -4,6 +4,7 @@ title: Reproduce two student releases after a shared fix
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:24Z'
+updated_date: '2026-12-23T13:00:55Z'
 labels: []
 dependencies: []
 references:
@@ -22,6 +23,7 @@ Private branches and fresh exports can lose fixes or expose solutions.
 - [ ] #1 Rebuild two public starting states from recorded revisions after one shared correction and verify intended faults and required history.
 - [ ] #2 Demonstrate detection, withdrawal and clean replacement of a faulty export in a private rehearsal.
 - [ ] #3 Record the responsible role, evidence, remaining gaps and next review in each referenced risk.
+- [ ] #4 Compare a rebuilt student export with a clone at the recorded published commit. Detect an intentional difference and identify any missing release data that prevents comparison.
 <!-- AC:END -->
 
 ## Definition of Done
