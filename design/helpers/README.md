@@ -93,9 +93,11 @@ See the [relationship reference](relationships.md) for the fields that connect p
 Open the [register](../plans/README.md) and follow the source link for a plan.
 Weeks 1–10 import the lab portion from `labs/lab-NN/lab/plan.ncl`.
 Edit lab tasks, allocations and software requirements there.
-Week 7 imports the [lecture session](../../lectures/lecture-07/session.ncl).
-Edit the session for timing, activity order, roles and prerequisites.
-Keep its [outcome links](../plans/plan/PLAN-007/plan.ncl), assessment checks, other weeks’ lecture summaries and the Week 11 defense in the course plans.
+Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
+For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.
+Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectures/lecture-03/session.ncl) and [Week 7](../../lectures/lecture-07/session.ncl) sessions.
+Map activity IDs to outcomes in [PLAN-003](../plans/plan/PLAN-003/plan.ncl) and [PLAN-007](../plans/plan/PLAN-007/plan.ncl).
+Keep assessment checks in the weekly plans and the defense schedule in [PLAN-011](../plans/plan/PLAN-011/plan.ncl).
 
 Run `python3 -B design/helpers/plans.py` to check lecture sessions.
 With an empty or absent `labs/`, the command reports private evidence as unavailable.

@@ -7,19 +7,19 @@ See [Lecture Polls](../course-decisions/cdr/CDR-002.md) for the proposed teachin
 
 Review [planning completeness and rehearsal evidence](review.md) by week.
 Follow each instructor brief for exercise, setup and assessment requirements.
-To change the teaching order, move content within or between weekly plans.
+Edit lecture sessions and lab schedules at their source. Keep outcome links and checks in the weekly plans.
 See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).
 
 | Week | Record | Problem | Status | Lecture (min) | Lab or defense (min) | Implementation | Source |
 | ---: | --- | --- | --- | ---: | ---: | --- | --- |
-| 1 | [PLAN-001](plan/PLAN-001/README.md) | A teammate cannot start the application | draft | 90 | 180 | [Brief](plan/PLAN-001/brief.md) | [Edit](plan/PLAN-001/plan.ncl) |
-| 2 | [PLAN-002](plan/PLAN-002/README.md) | The teacher still sees the wrong poll results after a merge | draft | 90 | 180 | [Brief](plan/PLAN-002/brief.md) | [Edit](plan/PLAN-002/plan.ncl) |
-| 3 | [PLAN-003](plan/PLAN-003/README.md) | Votes disappear when a container is replaced | draft | 90 | 180 | [Brief](plan/PLAN-003/brief.md) | [Edit](plan/PLAN-003/plan.ncl) |
-| 4 | [PLAN-004](plan/PLAN-004/README.md) | The service responds on the VM but the laptop cannot reach it | draft | 90 | 180 | [Brief](plan/PLAN-004/brief.md) | [Edit](plan/PLAN-004/plan.ncl) |
-| 5 | [PLAN-005](plan/PLAN-005/README.md) | A teacher cannot close their own poll | draft | 90 | 180 | [Brief](plan/PLAN-005/brief.md) | [Edit](plan/PLAN-005/plan.ncl) |
-| 6 | [PLAN-006](plan/PLAN-006/README.md) | A valid vote change gets the wrong status | draft | 90 | 180 | [Brief](plan/PLAN-006/brief.md) | [Edit](plan/PLAN-006/plan.ncl) |
-| 7 | [PLAN-007](plan/PLAN-007/README.md) | Why does Ana’s vote still count for A after the total is fixed? | draft | 90 | 180 | [Brief](plan/PLAN-007/brief.md) | [Edit](plan/PLAN-007/plan.ncl) |
-| 8 | [PLAN-008](plan/PLAN-008/README.md) | CI passes while a changed vote counts for the wrong choice | draft | 90 | 180 | [Brief](plan/PLAN-008/brief.md) | [Edit](plan/PLAN-008/plan.ncl) |
-| 9 | [PLAN-009](plan/PLAN-009/README.md) | Poll results time out on staging | draft | 90 | 180 | [Brief](plan/PLAN-009/brief.md) | [Edit](plan/PLAN-009/plan.ncl) |
-| 10 | [PLAN-010](plan/PLAN-010/README.md) | Investigate a fault and justify a repair | draft | 90 | 180 | [Brief](plan/PLAN-010/brief.md) | [Edit](plan/PLAN-010/plan.ncl) |
+| 1 | [PLAN-001](plan/PLAN-001/README.md) | A teammate cannot start the application | draft | [90](../../lectures/lecture-01/session.ncl) | 180 | [Brief](plan/PLAN-001/brief.md) | [Edit](plan/PLAN-001/plan.ncl) |
+| 2 | [PLAN-002](plan/PLAN-002/README.md) | The teacher still sees the wrong poll results after a merge | draft | [90](../../lectures/lecture-02/session.ncl) | 180 | [Brief](plan/PLAN-002/brief.md) | [Edit](plan/PLAN-002/plan.ncl) |
+| 3 | [PLAN-003](plan/PLAN-003/README.md) | Votes disappear when a container is replaced | draft | [90](../../lectures/lecture-03/session.ncl) | 180 | [Brief](plan/PLAN-003/brief.md) | [Edit](plan/PLAN-003/plan.ncl) |
+| 4 | [PLAN-004](plan/PLAN-004/README.md) | The service responds on the VM but the laptop cannot reach it | draft | [90](../../lectures/lecture-04/session.ncl) | 180 | [Brief](plan/PLAN-004/brief.md) | [Edit](plan/PLAN-004/plan.ncl) |
+| 5 | [PLAN-005](plan/PLAN-005/README.md) | A teacher cannot close their own poll | draft | [90](../../lectures/lecture-05/session.ncl) | 180 | [Brief](plan/PLAN-005/brief.md) | [Edit](plan/PLAN-005/plan.ncl) |
+| 6 | [PLAN-006](plan/PLAN-006/README.md) | A valid vote change gets the wrong status | draft | [90](../../lectures/lecture-06/session.ncl) | 180 | [Brief](plan/PLAN-006/brief.md) | [Edit](plan/PLAN-006/plan.ncl) |
+| 7 | [PLAN-007](plan/PLAN-007/README.md) | Why does Ana’s vote still count for A after the total is fixed? | draft | [90](../../lectures/lecture-07/session.ncl) | 180 | [Brief](plan/PLAN-007/brief.md) | [Edit](plan/PLAN-007/plan.ncl) |
+| 8 | [PLAN-008](plan/PLAN-008/README.md) | CI passes while a changed vote counts for the wrong choice | draft | [90](../../lectures/lecture-08/session.ncl) | 180 | [Brief](plan/PLAN-008/brief.md) | [Edit](plan/PLAN-008/plan.ncl) |
+| 9 | [PLAN-009](plan/PLAN-009/README.md) | Poll results time out on staging | draft | [90](../../lectures/lecture-09/session.ncl) | 180 | [Brief](plan/PLAN-009/brief.md) | [Edit](plan/PLAN-009/plan.ncl) |
+| 10 | [PLAN-010](plan/PLAN-010/README.md) | Investigate a fault and justify a repair | draft | [90](../../lectures/lecture-10/session.ncl) | 180 | [Brief](plan/PLAN-010/brief.md) | [Edit](plan/PLAN-010/plan.ncl) |
 | 11 | [PLAN-011](plan/PLAN-011/README.md) | A maintainer challenges the explanation for a defect | draft | — | 180 | [Brief](plan/PLAN-011/brief.md) | [Edit](plan/PLAN-011/plan.ncl) |

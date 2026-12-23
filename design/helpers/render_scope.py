@@ -95,7 +95,7 @@ def views(plans, root=PLANS):
              "See [Lecture Polls](../course-decisions/cdr/CDR-002.md) for the proposed teaching application.", "",
              "Review [planning completeness and rehearsal evidence](review.md) by week.",
              "Follow each instructor brief for exercise, setup and assessment requirements.",
-             "To change the teaching order, move content within or between weekly plans.",
+             "Edit lecture sessions and lab schedules at their source. Keep outcome links and checks in the weekly plans.",
              "See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).", "",
              "| Week | Record | Problem | Status | Lecture (min) | Lab or defense (min) | Implementation | Source |",
              "| ---: | --- | --- | --- | ---: | ---: | --- | --- |"]
@@ -105,6 +105,9 @@ def views(plans, root=PLANS):
         implementation = f"[Brief](plan/{ident}/brief.md)"
         lecture = plan.get("lecture", {}).get("minutes", "—")
         lab = plan.get("lab", {}).get("minutes", "—")
+        session = f"lectures/lecture-{number:02}/session.ncl"
+        if "lecture" in plan and (root.parents[1] / session).is_file():
+            lecture = f"[{lecture}](../../{session})"
         title = plan["title"].replace("|", r"\|")
         index.append(f"| {number} | [{ident}](plan/{ident}/README.md) | {title} | {plan['status']} "
                      f"| {lecture} | {lab} | {implementation} | [Edit](plan/{ident}/plan.ncl) |")

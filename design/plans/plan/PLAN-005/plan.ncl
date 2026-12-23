@@ -9,8 +9,5 @@
   level = "Analyze",
   check = "Use the API contract and a changed request to distinguish a missing session from an authenticated user lacking permission.",
   limit = "Inspect the browser and API with disposable accounts. Defer frontend development and implementing authentication.",
-  lecture = {
-    minutes = 90,
-    focus = "Demonstrate a breakpoint, caller inspection and resume in the session lookup. Server sessions allow central revocation but require a lookup. Compare a self-contained signed token before expiry.",
-  },
+  lecture = import "../../../../lectures/lecture-05/session.ncl",
 } & (import "../../../../labs/lab-05/lab/plan.ncl")

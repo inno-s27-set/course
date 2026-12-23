@@ -31,8 +31,8 @@ Checks follow their named activity. For checks without a checkpoint, only prior 
 
 - [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Git (Assumed). Prior practice unknown.
 - [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Course script (./lab) (Assumed). Prior practice unknown.
-- [W4 · build-demo](../plans/plan/PLAN-004/plan.ncl#L28) — Tested tools unknown (Individual practical).
-- [W4 · route-demo](../plans/plan/PLAN-004/plan.ncl#L39) — Tested tools unknown (Individual practical).
+- [W4 · build-demo](../plans/plan/PLAN-004/plan.ncl#L24) — Tested tools unknown (Individual practical).
+- [W4 · route-demo](../plans/plan/PLAN-004/plan.ncl#L35) — Tested tools unknown (Individual practical).
 - [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L60) — psql (Individual practical). Prior practice unknown.
 - [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L60) — Python interpreter (Individual practical). Prior practice unknown.
 - [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-007/README.md#operations-and-tools) — Browser (Assumed). Prior practice unknown.
@@ -156,18 +156,18 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **Docker Compose**
 
-- [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L21) — Staff supply
+- [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L28) — Staff supply
 - [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 1. Record both container IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 3. Inspect the project and logs and restart only the hung application. · guided
 - [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 4. Retry the save, look up the original vote and compare database identity and uptime. · guided
-- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L121) — Individual practical · Proposed, guided
+- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L36) — Individual practical · Proposed, guided
 - [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Restart only PostgreSQL. After readiness, compare IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Replace only PostgreSQL. After readiness, compare IDs and uptimes and repeat the lookup. · guided
 - [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 5. Compare the mount destination with the data directory. · guided
 - [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided
 - [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Save B for Ada in poll 32 locally. Replace PostgreSQL with records, then spare, then records again. Check the mount and vote after each replacement. · guided
 - [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 5. Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided
-- [W3 · mount-demo](../plans/plan/PLAN-003/plan.ncl#L133) — Individual practical · Proposed, guided
+- [W3 · mount-demo](../plans/plan/PLAN-003/plan.ncl#L48) — Individual practical · Proposed, guided
 - [W4 · LAB-04/investigation-2/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 5. Inspect the running container’s publication and the Caddy route.
 - [W4 · LAB-04/investigation-2/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 3. Redeploy and compare the serving revision and routes.
 - [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
@@ -188,11 +188,11 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **curl**
 
-- [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L21) — Staff supply
+- [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L28) — Staff supply
 - [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 1. Record both container IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 2. Submit the prepared save for Bo. · guided
 - [W3 · recover](../plans/plan/PLAN-003/README.md#instructor-guide) — Practised · 4. Retry the save, look up the original vote and compare database identity and uptime. · guided
-- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L121) — Individual practical · Proposed, guided
+- [W3 · recovery-demo](../plans/plan/PLAN-003/plan.ncl#L36) — Individual practical · Proposed, guided
 - [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 2. Restart only PostgreSQL. After readiness, compare IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 3. Replace only PostgreSQL. After readiness, compare IDs and uptimes and repeat the lookup. · guided
 - [W3 · LAB-03/investigation-2/compare](../plans/plan/PLAN-003/README.md#operations-and-tools) — Practised · 4. Run the unavailable-storage control for the same key and compare the two lookup statuses. · guided
@@ -237,7 +237,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **Course script (./lab)**
 
-- [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L21) — Staff supply
+- [W3 · staff_tools](../plans/plan/PLAN-003/plan.ncl#L28) — Staff supply
 - [W3 · LAB-03/investigation-2/repair](../plans/plan/PLAN-003/README.md#operations-and-tools) — Assumed · 4. Deploy the patched revision and verify its identity.
 
 ### TOOL-028

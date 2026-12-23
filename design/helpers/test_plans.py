@@ -14,6 +14,23 @@ from simulate_workload import schedule
 from plans import CURRICULUM, PLANS, check_sources, export_nickel, load_plans, validate
 
 
+class PublicSessionTests(unittest.TestCase):
+    def test_summary_requires_scope_and_budget_without_private_labs(self):
+        with TemporaryDirectory() as directory:
+            course = Path(directory)
+            source = course / "lectures/lecture-01/session.ncl"
+            source.parent.mkdir(parents=True)
+            root = course / "design/plans"
+            source.write_text('{ minutes = 90, focus = "Predict the result" }')
+            self.assertIn("unavailable", check_sources(root))
+            for record, error in (('{ minutes = 90 }', "focus"),
+                                  ('{ minutes = 0, focus = "Predict" }', "budget"),
+                                  ('{ minutes = 90, focus = "Predict", activities = [] }', "activity minutes")):
+                source.write_text(record)
+                with self.assertRaisesRegex(ValueError, error):
+                    check_sources(root)
+
+
 class PlanTests(unittest.TestCase):
     def setUp(self):
         directory = TemporaryDirectory()
@@ -96,6 +113,23 @@ class PlanTests(unittest.TestCase):
         self.assertFalse(any(any("TOOL-027" in op["tools"] for op in a["operations"]) for a in plan["activities"]))
         self.assertEqual([c["checkpoint"] for c in plan["checks"] if "checkpoint" in c],
                          ["LAB-07/EX-02/page", "LAB-07/EX-04/judge"])
+
+    def test_lecture_ownership_and_defense(self):
+        plans = load_plans(self.root)
+        for plan in plans.values():
+            week = plan["week"]
+            if week == 11:
+                self.assertNotIn("lecture", plan)
+                self.assertEqual(plan["lab"]["minutes"], 180)
+                continue
+            path = f"lectures/lecture-{week:02}/session.ncl"
+            self.assertIn(path, (self.records / plan["id"] / "plan.ncl").read_text())
+            session = export_nickel(self.root.parents[1] / path)
+            self.assertEqual("activities" in session, week in (3, 7))
+            for step in session.get("activities", []):
+                self.assertNotIn("outcomes", step)
+        steps = plans["persistence"]["lecture"]["activities"]
+        self.assertEqual([step["outcomes"] for step in steps], [["W3-01"]] + [["W3-02"]] * 3)
 
     def test_public_session_and_missing_private_schedule(self):
         labs = self.root.parents[1] / "labs"

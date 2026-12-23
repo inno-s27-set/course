@@ -9,8 +9,5 @@
   level = "Evaluate",
   check = "Match observations across a boundary and explain the fault. Test two patches separately from the same starting state on an input that distinguishes them. Verify the chosen repair on the original and comparison cases.",
   limit = "Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools. No AI assistance, peer help or sharing exam work.",
-  lecture = {
-    minutes = 90,
-    focus = "Revisit one incident and compare two earlier choices under changed constraints. Explain which benefit is lost and which cost remains.",
-  },
+  lecture = import "../../../../lectures/lecture-10/session.ncl",
 } & (import "../../../../labs/lab-10/lab/plan.ncl")

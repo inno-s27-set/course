@@ -18,11 +18,7 @@ let r = import "../../../registry.ncl" in
   instructions = "Start with Caddy published only on VM loopback at port 8080. Keep the [viewer tunnel](../../../topics/networking.md#staging-access-paths) separate from direct application requests.",
   support_notes = "Send one direct HTTP request at a time. Bypass client proxies and use the same method, path and port throughout. Record whether each attempt connected before interpreting an HTTP status.",
   assessment_notes = "Use these as [sampled practical checks](../../../assessment/assessment.md#frequency). Record hints given. Neither adds points or a passing requirement.",
-  lecture = {
-    introduce = [r.concepts.loopback_address, r.concepts.published_port, r.principles.loopback_only_publication],
-    minutes = 90,
-    focus = "Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Trace a laptop request through a published VM port to Caddy and the application. Predict which destinations a loopback-only mapping accepts. Introduce the exam format.",
-  },
+  lecture = import "../../../../lectures/lecture-04/session.ncl",
   checks = [
     {
       id = "build-demo",

@@ -1,4 +1,11 @@
 let r = import "../../../registry.ncl" in
+let session = import "../../../../lectures/lecture-03/session.ncl" in
+let alignment = {
+  "isolate" = ["W3-01"],
+  "layers" = ["W3-02"],
+  "predict-storage" = ["W3-02"],
+  "predict-source" = ["W3-02"],
+} in
 {
   quiz = "QUIZ-03",
   key = "persistence",
@@ -19,102 +26,10 @@ let r = import "../../../registry.ncl" in
   support_notes = "Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback. The default signal leaves no opportunity for application cleanup.",
   assessment_notes = "These proposed prompts fit the [sampled practical checks](../../../assessment/assessment.md#frequency). Record the prediction before hints and note who chose the probe. A supplied command leaves independent probe selection untested. Neither prompt adds points or an individual passing requirement.",
   staff_tools = [r.tools.docker_compose, r.tools.curl, r.tools.lab_script],
-  lecture = {
-    minutes = 90,
-    focus = "A volume preserves PostgreSQL data across replacement but complicates clean resets. Compare the container’s writable layer.",
-    introduce = [r.concepts.container_writable_layer, r.concepts.named_volume, r.principles.restart_preserves_writable_layer, r.principles.replacement_reuses_mounted_data],
-    mentioned_tools = [],
-    demonstrated_tools = [],
-    activities = [
-      {
-        id = "isolate",
-        operations = [
-          {
-            action = "Mark the stalled service on the timeline.",
-            result = "The database continues running.",
-            role = "introduce",
-            tools = [],
-          },
-        ],
-        actor = "staff",
-        minutes = 15,
-        outcomes = ["W3-01"],
-        no_software = "Project the supplied timeline.",
-        task = "Model a stalled save while the database stays healthy. Contrast stopping one service with clearing the whole project.",
-        support = "Use a different project and vote from the lab. Mark each service start time.",
-        supplied = ["Service timeline, timeout and successful lookup"],
-        decisions = [],
-        results = ["A timeout alone cannot identify a failed component. A stable database ID and uninterrupted uptime help rule out a reset."],
-      },
-      {
-        id = "layers",
-        operations = [
-          {
-            action = "Trace both writes on the diagram.",
-            result = "Only the mounted write reaches the volume.",
-            role = "introduce",
-            tools = [],
-            introduces = [r.concepts.container_writable_layer, r.concepts.named_volume],
-          },
-        ],
-        actor = "staff",
-        minutes = 25,
-        requires = ["isolate"],
-        outcomes = ["W3-02"],
-        no_software = "Use annotated diagrams of two containers and a named volume.",
-        task = "Draw the writable layer and a separate named volume. Trace a write inside a mount and another outside it. Compare restart with replacement.",
-        support = "Leave the layer and volume labels visible. Separate container identity from process uptime.",
-        supplied = ["Before and after diagrams with IDs, write paths and mount destinations"],
-        decisions = [],
-        results = ["A restart keeps both locations. Replacement discards the old layer and can reattach the volume."],
-      },
-      {
-        id = "predict-storage",
-        operations = [
-          {
-            action = "Mark surviving records after each intervention.",
-            result = "Both survive restart. Only mounted data survives replacement.",
-            role = "guided",
-            tools = [],
-            requires = [r.concepts.container_writable_layer, r.concepts.named_volume],
-            practises = [r.principles.restart_preserves_writable_layer],
-          },
-        ],
-        actor = "student",
-        minutes = 30,
-        requires = ["layers"],
-        outcomes = ["W3-02"],
-        no_software = "Use paper diagrams and lookup transcripts.",
-        task = "Predict which of two records survives restart and replacement when only one write falls under the mount. Explain why both may survive restart.",
-        support = "Collect individual predictions before pair discussion. Reveal only the container IDs first.",
-        supplied = ["A write to /cache and another to /store with a volume at /store"],
-        decisions = ["Which data moves with the volume?", "Can a successful restart establish durability?"],
-        results = ["Both survive restart. Only the write under /store survives replacement with the same volume."],
-      },
-      {
-        id = "predict-source",
-        operations = [
-          {
-            action = "Compare the two supplied lookup results.",
-            result = "An empty volume gives a successful empty result. An unreachable service gives no answer.",
-            role = "guided",
-            tools = [],
-            requires = [r.concepts.named_volume],
-            practises = [r.principles.replacement_reuses_mounted_data],
-          },
-        ],
-        actor = "student",
-        minutes = 20,
-        requires = ["predict-storage"],
-        outcomes = ["W3-02"],
-        no_software = "Use printed mount sources and lookup results.",
-        task = "Predict the result when the destination stays fixed and the volume source changes. Compare an empty lookup with an unavailable service.",
-        support = "Ask what evidence would distinguish a disconnected volume from deletion.",
-        supplied = ["Two volume IDs and three possible lookup outcomes"],
-        decisions = ["Which source should be reattached?", "When does a failed lookup establish absence?"],
-        results = ["An empty replacement volume hides the old record. An access failure says nothing about its presence."],
-      },
-    ],
+  lecture = std.record.remove "activities" session & {
+    activities = std.array.map
+      (fun a => a & { outcomes = alignment."%{a.id}" })
+      session.activities,
   },
   checks = [
     {

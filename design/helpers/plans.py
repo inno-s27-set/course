@@ -465,6 +465,12 @@ def check_sources(root=PLANS):
     course = root.parents[1]
     for source in sorted((course / "lectures").glob("lecture-*/session.ncl")):
         session = export_nickel(source)
+        if type(session.get("minutes")) is not int or session["minutes"] <= 0:
+            raise ValueError(f"{source}: invalid lecture budget")
+        if not isinstance(session.get("focus"), str) or not session["focus"].strip():
+            raise ValueError(f"{source}: missing lecture focus")
+        if "activities" not in session:
+            continue
         earlier = set()
         for step in session["activities"]:
             validate_activity(step, True)

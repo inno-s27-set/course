@@ -9,8 +9,5 @@
   level = "Evaluate",
   check = "For a passing CI run, select the strongest claim supported by the executed checks and name a concrete untested case.",
   limit = "Run and critique supplied tests. Defer building a test suite and designing CI from scratch.",
-  lecture = {
-    minutes = 90,
-    focus = "A unit check gives quick feedback on the rule. A slower browser check also exercises integration and rendering. Compare which failures each could reveal.",
-  },
+  lecture = import "../../../../lectures/lecture-08/session.ncl",
 } & (import "../../../../labs/lab-08/lab/plan.ncl")
