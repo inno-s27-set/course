@@ -25,7 +25,7 @@ def render(ref, record):
     if "description" in record:
         body = record["description"]
     else:
-        body = f"## Lab setup\n\n{record['setup']}\n\n## Example\n\n{record['example']}"
+        body = f"## Lab setup\n\n{record['setup']}"
     return f"""---
 key: {record['key']}
 kind: {record['kind']}

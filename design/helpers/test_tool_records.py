@@ -41,7 +41,8 @@ class ToolRecordTests(unittest.TestCase):
             ('kind = "CLI"', 'kind = " "'),
             ('group = "lab"', 'group = "other"'),
             ("order = 7", "order = 0"),
-            ("  example =", '  description = "Stack role",\n  example ='),
+            ("  setup =", '  description = "Stack role",\n  setup ='),
+            ("  setup =", '  example = "Run a query",\n  setup ='),
         ]:
             with self.subTest(new=new):
                 self.source.write_text(original.replace(old, new))

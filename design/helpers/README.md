@@ -40,7 +40,7 @@ Weekly mappings and evidence gaps remain in [competencies.toml](../curriculum/co
 ## Edit a tool
 
 Edit one source in `tools/tool/TOOL-NNN.ncl`. The filename supplies the stable ID.
-The [contract](../tools/tool.ncl) accepts a [setup and example](../tools/tool/TOOL-001.ncl) for direct use or a [description](../tools/tool/TOOL-033.ncl) for a stack component.
+The [contract](../tools/tool.ncl) accepts a [lab setup](../tools/tool/TOOL-001.ncl) for direct use or a [description](../tools/tool/TOOL-033.ncl) for a stack component.
 Set `group` to `lab`, `environment`, `supplied`, `candidate` or `stack`. Choose a unique positive `order` within that group.
 Write links relative to the generated page, except in `index_note`, which appears after the link in the [inventory](../tools/README.md).
 

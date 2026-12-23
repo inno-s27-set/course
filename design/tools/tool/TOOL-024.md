@@ -11,9 +11,3 @@ status: proposed
 ## Lab setup
 
 Staff specify the Python version and provide a script in the project environment.
-
-## Example
-
-[OP-002 · Run a Python program](../../operations/op/OP-002.md)
-
-Run `uv run python --version` and then `uv run python count_votes.py`. Here uv selects the environment and the Python interpreter executes the file.

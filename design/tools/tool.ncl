@@ -8,12 +8,10 @@ std.contract.Sequence [
     group | c.choice ["lab", "environment", "supplied", "candidate", "stack"],
     order | std.number.PosNat,
     setup | optional | c.text,
-    example | optional | c.text,
     description | optional | c.text,
     index_note | optional | c.title,
   },
   std.contract.from_predicate (fun tool =>
     let has = fun field => std.record.has_field field tool in
-    (has "setup" == has "example") &&
-    (has "setup" != has "description")),
+    has "setup" != has "description"),
 ]
