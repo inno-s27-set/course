@@ -58,7 +58,9 @@ Adapt supplied filters and interpret a supplied join. Keep the replay local. No 
 
 ## Curriculum inventory
 
-Students have practised persistence, request correlation and source navigation.
+Assume prior practice with persistence and request correlation.
+[Finding the vote handler](../../../curriculum/week-7.md#finding-the-vote-handler) is required on the first attempt.
+Earlier practice remains unverified.
 Use the pinned local app, its SQL and Python replays and the exercise evidence prompts.
 Start individually and log the first hint.
 Continue with the lab hints, a partner or TA.

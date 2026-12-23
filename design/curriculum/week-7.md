@@ -15,6 +15,25 @@ Use the directories in the brief at the [course pin](../../labs.md#instructor-ch
 | [LAB-07/EX-03](../plans/plan/PLAN-007/brief.md#lab-07ex-03) | Predict competing causes and isolate selection from allocation using a working snapshot. Ask which result changes without the unrelated choice. |
 | [LAB-07/EX-04](../plans/plan/PLAN-007/brief.md#lab-07ex-04) | Choose a distinguishing pair and judge each visible function on equivalent independent inputs. Vary the input after the first verdict. |
 
+## Finding the vote handler
+
+[Locate code by responsibility](../competencies/cmp/CMP-015.md) already covers matching a route to a handler and following the calls to the decision.
+The [Week 6 lab](../plans/plan/PLAN-006/README.md#lab--180-min) asks students to match the switch to a handler in its first investigation (draft `LAB-06/EX-02`).
+The lecture compares an inline rule with a service call.
+The [worked example](../topics/backend.md#worked-example) starts after decoding, and the [check](../plans/plan/PLAN-006/README.md#check--apply) samples the input, caller and branch at a breakpoint.
+None shows how students learn to match a concrete request to a parameterized route or whether they can find it unaided.
+
+> **Example — Lecture Polls.**
+> Match the response’s `X-Request-ID` to the log event, then match its `POST /polls/17/vote` to `@app.post("/polls/{poll_id}/vote")` in `backend/presentation/http.py`.
+> The method and path identify the handler, with 17 bound to `poll_id`.
+> Follow `Polls.vote` in `backend/application/use_cases.py` to `save_vote` in `backend/infrastructure/postgres.py`.
+> The poll and voter identify the stored choice. The request ID identifies one exchange.
+
+The [prerequisite report](prerequisites.md) therefore leaves earlier coverage unknown.
+The [first attempt](../plans/plan/PLAN-007/README.md#operations-and-tools) assumes CMP-015 in `inspect` before guided practice in `join` and `page`.
+The [filter demonstration](../plans/plan/PLAN-007/README.md#assessment-coverage) samples stored state.
+For TASK-116, record whether students find the handler before seeing the component map or receiving a route hint, and time any help separately.
+
 ## What the pilot leaves open
 
 The working application exposes the changed vote and a local request event.

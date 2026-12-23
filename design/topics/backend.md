@@ -19,8 +19,8 @@ A return value alone leaves the committed write unresolved.
 To verify the stored result separately, [look up both votes](../plans/plan/PLAN-007/brief.md#lab-07ex-02) for poll 17 after the request completes. Expect B for Ana and A for Ben.
 
 [Week 6](../plans/plan/PLAN-006/README.md) checks a second vote request at a breakpoint.
-[Week 7](../plans/plan/PLAN-007/README.md#teaching-links) guides the source search and debugger comparison.
-Applying supplied patches is assumed there, as in the Week 3 repair and Week 4 retest. Neither a passing test nor an applied patch shows that a student inspected a runtime value.
+[Week 7](../curriculum/week-7.md#finding-the-vote-handler) asks students to locate the write before offering trace hints.
+The pilot uses the working application and local replays. It provides no evidence of debugger use or patch application.
 
 ## Teaching notes
 
