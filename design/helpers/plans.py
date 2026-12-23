@@ -24,6 +24,7 @@ def load_plans(root=PLANS):
     design = root.parent
     verify_checkout(design.parent)
     plans = {}
+    registry = load_registry(root.parent)
     for week, folder in enumerate(folders, 1):
         ident = folder.name
         if ident != f"PLAN-{week:03}":
@@ -42,6 +43,7 @@ def load_plans(root=PLANS):
         plan["week"] = week
         plan.setdefault("status", "draft")
         plan.setdefault("requires", [])
+        prepare_plan(plan, registry)
         resolve_exercises(plan, design)
         plans[key] = plan
     validate(plans)
@@ -87,15 +89,49 @@ def export_nickel(path, contract=None):
     return json.loads(result.stdout)
 
 
-def resolve_exercises(plan, design):
-    """Build the weekly view from the same validated exercises as the student pages."""
-    from labs import load_lab
+def load_registry(design):
+    path = design / "registry.ncl"
+    return export_nickel(path if path.is_file() else HELPERS.parent / "registry.ncl")
 
+
+def localize_outcomes(record, plan_id, field="outcomes"):
+    """Strip only the owning plan's prefix, before checking uniqueness and coverage."""
+    refs = record.get(field)
+    if not distinct(refs):
+        raise ValueError(f"Invalid outcome references in {plan_id}/{record.get('id')}")
+    local = [ref.removeprefix(plan_id + "/") for ref in refs]
+    if not distinct(local) or any(not re.fullmatch(r"OUT-[0-9]{2}", ref) for ref in local):
+        raise ValueError(f"Invalid outcome references in {plan_id}/{record.get('id')}: {refs}")
+    record[field] = local
+
+
+def prepare_plan(plan, registry):
+    """Validate authored fields and resolve public outcome references before lab assembly."""
     if plan.keys() & {"lab_pin", "exercises", "activities"}:
         raise ValueError("lab_pin, exercises and lab activities are derived fields")
     for entry in scheduled(plan):
         if isinstance(entry, dict) and re.match(r"LAB-[0-9]{2}/", str(entry.get("id", ""))):
             raise ValueError("Qualified exercise IDs are reserved for resolved activities")
+    for item in scheduled(plan) + plan.get("checks", []):
+        localize_outcomes(item, plan["id"])
+    competencies = set(registry["competencies"].values())
+    items = competencies.union(registry["concepts"].values(), registry["principles"].values())
+    for outcome in plan.get("outcomes", []):
+        localize_outcomes(outcome, plan["id"], "requires")
+        if "key" in outcome:
+            namespace = "plan_" + plan["id"][5:]
+            binding = registry["outcomes"].get(namespace, {}).get(outcome["key"])
+            if binding != f"{plan['id']}/{outcome['id']}":
+                raise ValueError(f"Stale outcome registry for {plan['id']}/{outcome['key']}")
+        missing = (set(outcome["targets"]) - competencies) | (set(outcome.get("items", [])) - items)
+        if missing:
+            raise ValueError(f"{plan['id']}/{outcome['id']}: unknown catalogue references {sorted(missing)}")
+
+
+def resolve_exercises(plan, design):
+    """Build the weekly view from the same validated exercises as the student pages."""
+    from labs import load_lab
+
     exercises = plan["exercises"] = {}
     if "lab_id" not in plan:
         return
@@ -124,8 +160,6 @@ def resolve_exercises(plan, design):
                 plan["lab_pin"] = lab_pin(course, lab)
             status = check_directory(course, lab, plan["lab_pin"], directory)
             print(f"{ref} {lab}/{directory} — directory {status}", file=sys.stderr)
-        if record.get("outcomes"):
-            plan.setdefault("outcomes", []).extend(record["outcomes"])
         for step in record.get("activities", []):
             needs = [f"{ref}/{local}" for local in step.get("requires", [])]
             expanded.append(dict(step, id=f"{ref}/{step['id']}", requires=needs, exercise=ref))
@@ -319,15 +353,10 @@ def validate_activity(step, lecture):
         validate_operation(op, actor, f"{ident}/{number}")
 
 
-def validate_schedule(plan):
-    key = plan["key"]
-    lecture = plan.get("lecture", {})
-    lecture_steps = lecture.get("activities", [])
-    activities = plan.get("activities", [])
+def validate_outcome_links(plan, steps_in_order, *, complete=True):
+    """Only a complete schedule can establish activity coverage."""
+    key = plan["id"]
     outcomes, checks = plan.get("outcomes", []), plan.get("checks", [])
-    steps_in_order = scheduled(plan)
-    if not outcomes or not activities or not checks or not plan.get("lab", {}).get("tasks"):
-        raise ValueError(f"Incomplete detailed schedule in {key}")
     ids = set()
     for item in outcomes + steps_in_order + checks:
         if not isinstance(item.get("id"), str) or not item["id"].strip() or item["id"] in ids:
@@ -336,6 +365,8 @@ def validate_schedule(plan):
 
     known = set()
     for outcome in outcomes:
+        if not re.fullmatch(r"OUT-[0-9]{2}", outcome["id"]):
+            raise ValueError(f"Invalid outcome ID in {key}: {outcome['id']}")
         if not distinct(outcome.get("requires")):
             raise ValueError(f"Invalid prerequisites for {outcome['id']}")
         missing = set(outcome["requires"]) - known
@@ -349,10 +380,22 @@ def validate_schedule(plan):
                 raise ValueError(f"Invalid outcome references in {item['id']}")
             refs = set(item["outcomes"])
             if not refs or refs - known:
-                raise ValueError(f"Invalid outcome references in {item['id']}")
+                raise ValueError(f"Invalid outcome references in {key}/{item['id']}: {sorted(refs - known)}")
             covered.update(refs)
-        if covered != known:
+        if covered != known and (label == "checks" or complete):
             raise ValueError(f"Missing {label} for {known - covered}")
+
+
+def validate_schedule(plan):
+    key = plan["key"]
+    lecture = plan.get("lecture", {})
+    lecture_steps = lecture.get("activities", [])
+    activities = plan.get("activities", [])
+    outcomes, checks = plan.get("outcomes", []), plan.get("checks", [])
+    steps_in_order = scheduled(plan)
+    if not outcomes or not activities or not checks or not plan.get("lab", {}).get("tasks"):
+        raise ValueError(f"Incomplete detailed schedule in {key}")
+    validate_outcome_links(plan, steps_in_order)
 
     earlier = set()
     first = {}
@@ -434,6 +477,12 @@ def check_sources(root=PLANS):
 
     labs = course / "labs"
     if not labs.exists() or not any(labs.iterdir()):
+        registry = load_registry(root.parent)
+        for path in sorted((root / "plan").glob("PLAN-*/plan.ncl")):
+            plan = export_nickel(path, PLANS / "plan.ncl")
+            plan["id"] = path.parent.name
+            prepare_plan(plan, registry)
+            validate_outcome_links(plan, plan.get("lecture", {}).get("activities", []), complete=False)
         return "Private lab evidence unavailable. Full weekly plans were not checked."
     plans = load_plans(root)
     return f"Validated {len(plans)} weekly plans."

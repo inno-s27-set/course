@@ -39,7 +39,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 | [`render_concept_records.py`](helpers/README.md#edit-a-concept) | `concepts/concept/CONCEPT-NNN.ncl` | `concepts/concept/CONCEPT-NNN.md` and the list in `concepts/README.md` |
 | [`render_competency_records.py`](helpers/README.md#edit-a-competency) | `competencies/cmp/CMP-NNN.ncl` | `competencies/cmp/CMP-NNN.md` and the table in `competencies/README.md` |
 | [`render_tool_records.py`](helpers/README.md#edit-a-tool) | `tools/tool/TOOL-NNN.ncl` | `tools/tool/TOOL-NNN.md` and the grouped list in `tools/README.md` |
-| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Concept, principle, tool and competency records and indexes | `registry.ncl` |
+| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Concept, principle, tool and competency records and indexes, plus `plans/plan/PLAN-NNN/outcomes.ncl` | `registry.ncl` |
 | [`render_lab_readmes.py`](../labs.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles | Adjacent exercise `README.md` files |
 | `render_scope.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and lab schedules | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
 | `render_prerequisites.py` | Weekly teaching and check links, lab schedules and exercise requirements | `curriculum/prerequisites.md` |
@@ -51,7 +51,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 Keep each plan ID tied to its week. Change teaching order by editing the content of the affected plans. Each plan with a summary check needs a matching target in `competencies.toml`, such as `key = "count"` and `[targets.count]`.
 In both the weekly schedule and pilot outcome list, `requires` may reference only earlier entries. Schedule prerequisite activities first.
 
-Give each pilot outcome, activity and check a unique ID. Reference outcome IDs from activities and checks, and classify each check by ID in `competencies.toml`.
+Define outcomes in `outcomes.ncl` beside each detailed plan. Give each outcome, activity and check a unique ID within the plan. Use the generated outcome bindings in prerequisites, activities and checks, and classify each check by ID in `competencies.toml`.
 Use `extra_competencies` for additional skills practised without adding prerequisites.
 Count each activity's minutes once and keep pilot totals aligned with the weekly schedule.
 

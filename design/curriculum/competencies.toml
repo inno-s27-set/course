@@ -113,10 +113,10 @@ report = ["Agreed", "Completeness"]
 quiz = ["Proposed", "Quiz"]
 
 [extra_competencies]
-W7-01 = ["telemetry"]
-W7-03 = ["quality"]
-W7-04 = ["quality"]
-W7-05 = ["quality"]
+"PLAN-007/OUT-01" = ["telemetry"]
+"PLAN-007/OUT-03" = ["quality"]
+"PLAN-007/OUT-04" = ["quality"]
+"PLAN-007/OUT-05" = ["quality"]
 
 [[final]]
 id = "investigation"

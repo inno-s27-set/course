@@ -86,8 +86,8 @@ When the exercise is ready, remove the draft field and complete the full contrac
    Match its `EX-NN` ID to the directory and keep it through title or schedule changes.
    Use the [exercise contract](design/labs/exercise.ncl). Put publishable instructions in `student` and private evidence in `instructor`.
 3. List prior concepts, principles and competencies in the exercise’s `requires`. Give each activity one ordered list of [expected operations](design/helpers/README.md#activity-operations) with the learning needed, introduced or practised at each step.
-   Give each activity local outcome IDs and record teaching roles, support and estimated minutes.
-   On activities and outcomes, `requires` names earlier entries of the same kind in the same scope.
+   List named outcome bindings from the [weekly plan](design/helpers/README.md#detailed-lab-plans) in each activity’s `outcomes`. The course loader resolves these references when it assembles the plan.
+   Record teaching roles, support and estimated minutes. An activity’s `requires` names earlier activities in the same exercise.
 4. When activities are defined, their minutes must add up to the exercise budget.
    Add all exercise budgets and `routine_minutes` to get the lab total.
    Reserve 80 minutes for the shared routine or use zero when the exercises cover the full session.

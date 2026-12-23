@@ -17,7 +17,7 @@ Describe supplied choices in the activity’s task or support text.
 | Link | Meaning | Source | Derived inverse |
 | --- | --- | --- | --- |
 | Activity addresses outcome | Students work towards this performance. | Existing `activities[].outcomes` | Activities for an outcome |
-| Lab schedules exercise | A scheduled exercise supplies its local activities and outcomes once. | [Schedule entry](README.md#schedule-an-exercise) in `lab.ncl` | Order and exercise-owned time budget |
+| Lab schedules exercise | A scheduled exercise supplies its local activities and their outcome references once. | [Schedule entry](README.md#schedule-an-exercise) in `lab.ncl` | Order and exercise-owned time budget |
 | Activity uses concept, principle or competency | Give a role for learning that spans the activity. | Optional `activities[].teaching` | Activities by role |
 | Activity defines operation | One expected sequence per activity. Each action belongs to that activity alone. | Ordered [operations](README.md#activity-operations) in `activities[].operations` | Owning activity and position |
 | Operation requires, introduces or practises a concept, principle or competency | Separate prior learning from planned teaching and practice. | Local `requires`, `introduces` and `practises` lists | Scheduled actions by learning item and role |
@@ -31,7 +31,7 @@ Describe supplied choices in the activity’s task or support text.
 | Outcome requires concept, principle or competency | The performance depends on this item. | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only. | Outcomes depending on an item |
 | Outcome states criterion | The standard for this performance. | Existing `outcomes[].criterion` | Outcome owning the criterion |
 | Outcome targets competency | The performance contributes to a broader ability. | Existing `outcomes[].targets` and `rationale` | Outcomes targeting a CMP |
-| Plan contains activities, defines outcomes and specifies checks | A plan combines its own activities and outcomes with scheduled lab exercises. | Weekly `lab_id`, lecture activities, exercise outcomes and plan checks | Owning plan for each record |
+| Plan contains activities, defines outcomes and specifies checks | The plan defines the outcomes shared by lecture and lab activities. | Plan `outcomes.ncl`, lecture and exercise activities, and plan checks | Owning plan for each record |
 | Plan recommends reading | A page supplies background. | Existing `notes` path, required with a summary `check` | Plans pointing to a page |
 | Week identifies plan | Each teaching week has one plan. | `PLAN-NNN` uses the three-digit week number. | Weekly plan |
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |

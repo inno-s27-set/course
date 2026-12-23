@@ -8,6 +8,7 @@ let r = import "../../design/registry.ncl" in
   activities = [
     {
       id = "isolate",
+      outcomes = [r.outcomes.plan_003.restart_service],
       operations = [
         {
           action = "Mark the stalled service on the timeline.",
@@ -27,6 +28,7 @@ let r = import "../../design/registry.ncl" in
     },
     {
       id = "layers",
+      outcomes = [r.outcomes.plan_003.diagnose_storage],
       operations = [
         {
           action = "Trace both writes on the diagram.",
@@ -48,6 +50,7 @@ let r = import "../../design/registry.ncl" in
     },
     {
       id = "predict-storage",
+      outcomes = [r.outcomes.plan_003.diagnose_storage],
       operations = [
         {
           action = "Mark surviving records after each intervention.",
@@ -70,6 +73,7 @@ let r = import "../../design/registry.ncl" in
     },
     {
       id = "predict-source",
+      outcomes = [r.outcomes.plan_003.diagnose_storage],
       operations = [
         {
           action = "Compare the two supplied lookup results.",

@@ -7,7 +7,7 @@ See [Lecture Polls](../course-decisions/cdr/CDR-002.md) for the proposed teachin
 
 Review [planning completeness and rehearsal evidence](review.md) by week.
 Follow each instructor brief for exercise, setup and assessment requirements.
-Edit lecture sessions and lab schedules at their source. Keep outcome links and checks in the weekly plans.
+Edit lecture sessions and lab schedules at their source. Define outcomes and checks in the weekly plans. Link outcomes from activities.
 See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).
 
 | Week | Record | Problem | Status | Lecture (min) | Lab or defense (min) | Implementation | Source |

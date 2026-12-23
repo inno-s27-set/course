@@ -94,7 +94,7 @@ def views(plans, root=PLANS):
              "See [Lecture Polls](../course-decisions/cdr/CDR-002.md) for the proposed teaching application.", "",
              "Review [planning completeness and rehearsal evidence](review.md) by week.",
              "Follow each instructor brief for exercise, setup and assessment requirements.",
-             "Edit lecture sessions and lab schedules at their source. Keep outcome links and checks in the weekly plans.",
+             "Edit lecture sessions and lab schedules at their source. Define outcomes and checks in the weekly plans. Link outcomes from activities.",
              "See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).", "",
              "| Week | Record | Problem | Status | Lecture (min) | Lab or defense (min) | Implementation | Source |",
              "| ---: | --- | --- | --- | ---: | ---: | --- | --- |"]
@@ -116,9 +116,12 @@ def views(plans, root=PLANS):
             metadata["quiz"] = plan["quiz"]
         metadata["exercises"] = list(plan["exercises"])
         prior = ", ".join(f"[{ref}](../{ref}/README.md)" for ref in requires) or "none"
+        edit = "[Edit plan](plan.ncl)"
+        if (root / "plan" / ident / "outcomes.ncl").is_file():
+            edit += " · [Edit outcomes](outcomes.ncl)"
         lines = ["---", yaml.safe_dump(metadata, sort_keys=False).rstrip(), "---", "",
                  f"# {ident} · {plan['title']}", "", HEADER, "",
-                 f"[Week {number}](../../README.md) · [Edit plan](plan.ncl)", "",
+                 f"[Week {number}](../../README.md) · {edit}", "",
                  "## Overview", "", f"Prerequisites — {prior}", ""]
         if "quiz" in plan:
             lines.extend([f"Quiz — {plan['quiz']}", ""])
@@ -266,7 +269,8 @@ def topic_coverage(plans, members):
             if row.column in ("introduce", "practice") and row.anchor != "teaching-links":
                 timed_sources.add(row.source)
             destination = f"{path}#{row.anchor}" if "outcomes" in plan else f"../plans/plan/{plan['id']}/plan.ncl"
-            link = f"[{row.source}]({destination})"
+            source = f"{plan['id']}/{row.source}" if row.column == "required" else row.source
+            link = f"[{source}]({destination})"
             if row.operation:
                 link += f" · operation {row.operation}"
             if row.guidance:

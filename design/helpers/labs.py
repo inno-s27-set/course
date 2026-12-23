@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from plans import HELPERS, ROUTINE, export_nickel, operation_learning, validate_activity
+from plans import HELPERS, ROUTINE, export_nickel, localize_outcomes, operation_learning, validate_activity
 
 
 def check_refs(owner, refs, known):
@@ -18,20 +18,11 @@ def add(index, key, value):
     index[key] = value
 
 
-def index_scope(scope, outcomes, activities, registry, index):
-    """Outcome and activity prerequisites refer to earlier entries of their own kind."""
-    local = {}
-    for outcome in outcomes:
-        key = outcome["id"]
-        check_refs(key, outcome["requires"], local)
-        check_refs(key, outcome["targets"], registry["competencies"].values())
-        check_refs(key, outcome.get("items", []), registry["items"])
-        add(local, key, outcome)
-
+def index_activities(scope, activities, registry, index):
+    """Resolve activity prerequisites here. The weekly plan resolves outcomes."""
     earlier = set()
     for step in activities:
         ref = f"{scope}/{step['id']}"
-        check_refs(ref, step["outcomes"], local)
         check_refs(ref, step.get("requires", []), earlier)
         check_refs(ref, step.get("teaching", {}), registry["items"])
         validate_activity(step, lecture=False)
@@ -79,7 +70,9 @@ def load_lab(checkout):
         steps = exercise.get("activities", [])
         if steps and sum(step["minutes"] for step in steps) != exercise["minutes"]:
             raise ValueError(f"{ref}: activity minutes disagree with exercise budget")
-        index_scope(ref, exercise.get("outcomes", []), steps, registry, index)
+        for step in steps:
+            localize_outcomes(step, f"PLAN-{int(ident[4:]):03}")
+        index_activities(ref, steps, registry, index)
 
     if total != lab["minutes"]:
         raise ValueError(f"{ident}: allocated {total} of {lab['minutes']} minutes")

@@ -18,26 +18,6 @@ let state = r.concepts.current_state_and_event_history in
     ],
   },
   requires = [],
-  outcomes = [{
-    id = "baseline",
-    level = "Understand",
-    requires = [],
-    targets = [r.competencies.trace_behavior],
-    action = "Describe the initial poll.",
-    criterion = "Name the two voters and their choices.",
-    limit = "The page alone cannot establish how votes are stored.",
-    rationale = "The pair needs a common starting state.",
-  }, {
-    id = "counts",
-    level = "Apply",
-    requires = [],
-    items = [state],
-    targets = [r.competencies.trace_behavior],
-    action = "Trace the choices by voter.",
-    criterion = "Count each voter once.",
-    limit = "The trace covers one poll.",
-    rationale = "A changed choice separates history from current state.",
-  }],
   activities = [{
     id = "orient",
     operations = [
@@ -51,7 +31,7 @@ let state = r.concepts.current_state_and_event_history in
     minutes = 5,
     task = "Read the seeded poll aloud.",
     support = "Display the starting page.",
-    outcomes = ["baseline"],
+    outcomes = [r.outcomes.plan_007.trace_vote],
   }, {
     id = "trace",
     operations = [
@@ -63,7 +43,7 @@ let state = r.concepts.current_state_and_event_history in
       },
     ],
     minutes = 40,
-    outcomes = ["counts"],
+    outcomes = [r.outcomes.plan_007.explain_count],
     task = "Annotate each event.",
     support = "Model the first change.",
     teaching = { "%{state}" = "guided" },

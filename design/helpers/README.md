@@ -61,7 +61,7 @@ Use the course revision and its lab pin together to reproduce a build.
 Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
 
-[The registry](../registry.ncl) exposes `concepts`, `principles`, `tools` and `competencies`.
+[The registry](../registry.ncl) exposes `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
 Assign each record a unique lower snake_case `key` within its catalog.
 Set it in the Nickel source for concepts, competencies and tools and in YAML front matter for principles.
 Use the canonical ID in the filename and heading and link the file from the catalog README.
@@ -96,11 +96,11 @@ Edit the recommended exercise order and shared software requirements there. Edit
 Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
 For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.
 Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectures/lecture-03/session.ncl) and [Week 7](../../lectures/lecture-07/session.ncl) sessions.
-Map activity IDs to outcomes in [PLAN-003](../plans/plan/PLAN-003/plan.ncl) and [PLAN-007](../plans/plan/PLAN-007/plan.ncl).
+Use the plan’s registry bindings for outcomes on each lecture activity in `session.ncl`.
 Keep assessment checks in the weekly plans and the defense schedule in [PLAN-011](../plans/plan/PLAN-011/plan.ncl).
 
 Run `python3 -B design/helpers/plans.py` to check lecture sessions.
-With an empty or absent `labs/`, the command reports private evidence as unavailable.
+With an empty or absent `labs/`, the command still validates outcome definitions, lecture references and check coverage. It reports private evidence as unavailable.
 With the checkout present, it checks the course pin and Nickel sources before validating all weekly plans.
 Weekly report generation checks the same pin and rejects modified or untracked lab Nickel sources before writing reports.
 To add a draft, create `design/plans/plan/PLAN-NNN/plan.ncl` using the next three-digit week number, starting at `001` without gaps.
@@ -141,8 +141,20 @@ Run `python3 -B design/helpers/test_plans.py` and the [full design checks](../AG
 ### Detailed lab plans
 
 See the [counting plan](../plans/plan/PLAN-007/plan.ncl) for the instructor guide and assessment coverage.
-Give each outcome, activity and check a unique ID.
-List prerequisite outcomes first and reference outcome IDs from the activities and checks.
+Define each outcome once in [outcomes.ncl](../plans/plan/PLAN-007/outcomes.ncl) beside the plan and add `outcomes = (import "outcomes.ncl") r,` to `plan.ncl`.
+Write `outcomes.ncl` as a function `fun r => [...]` that receives the registry.
+Give each definition a stable `OUT-NN` ID and a unique snake_case `key` within its plan.
+Keep both literal so the [registry generator](#shared-nickel-registry) can read them before the registry exists.
+Regenerate after adding or changing a binding.
+Use named bindings for lecture activities, lab activities, checks and outcome prerequisites.
+A single outcome can span several exercises or appear in just one session.
+
+> **Example — Lecture Polls.**
+> `r.outcomes.plan_007.trace_vote` exports `PLAN-007/OUT-01`. The loader checks the plan prefix before using `OUT-01` locally.
+
+Use `PLAN-NNN/OUT-NN` in cross-plan references, including `extra_competencies` in the competency review.
+Give each activity and check a unique ID.
+List prerequisite outcomes first.
 Enter minutes once per activity, even when several outcomes share it.
 Write one ordered [operation list](#activity-operations) in each activity. Put selected tools on each action.
 Give each outcome CMP IDs in `targets` and a `rationale` explaining what guided practice leaves untested.
@@ -225,14 +237,15 @@ An empty record means the exercise requires no software.
 Give each `activities` entry a local ID.
 Use letters, digits, underscores and hyphens for the ID, with lowercase letters for capability keys.
 Keep `requires` inside the exercise local and in teaching order.
-Define exercise outcomes in `outcomes` using the same fields and stable IDs as the weekly plan.
-The loader reads plan outcomes first, then exercise outcomes in schedule order.
+List registry bindings in each activity’s `outcomes`. Standalone lab validation checks the format and plan prefix.
+The weekly loader resolves them against the scheduling plan and checks activity and assessment coverage.
 
 #### Worked example — Compare two repairs
 
 This excerpt from a possible `exercise.ncl` shows the capabilities and activities for an existing outcome.
 
 ```nickel
+let r = import "../../../../../design/registry.ncl" in
 {
   capabilities = {
     replay = "Run each candidate on the same chosen pair of votes and read both counts.",
@@ -241,7 +254,7 @@ This excerpt from a possible `exercise.ncl` shows the capabilities and activitie
     {
       id = "compare",
       minutes = 15,
-      outcomes = ["W7-04"],
+      outcomes = [r.outcomes.plan_007.evaluate_candidates],
       task = "Choose a pair that distinguishes the candidates and compare their results.",
       support = "Supply a runner.",
       supplied = ["Original case and two candidates"],
@@ -471,7 +484,7 @@ A result measures behavior only. Review these judgments after changing a prompt 
 
 Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
 Use **Weekly problems** to review each session’s professional task and limits.
-Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `W7-03` and follow `replay-demo` to see what an observer could establish.
+Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `PLAN-007/OUT-03` and follow `replay-demo` to see what an observer could establish.
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 
@@ -492,7 +505,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   Each plan supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
   List the CMP IDs practised in each target’s `practice` array and map each check ID in `[check_targets]` to the narrower action or result it covers.
-  Use each scheduled exercise’s outcome `targets` for Week 7.
+  Use the `targets` on each Week 7 plan outcome.
   Describe the remaining limit for each CMP in `[gaps]`, including targets with no scheduled practice.
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.

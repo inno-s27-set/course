@@ -1,11 +1,4 @@
 let r = import "../../../registry.ncl" in
-let session = import "../../../../lectures/lecture-03/session.ncl" in
-let alignment = {
-  "isolate" = ["W3-01"],
-  "layers" = ["W3-02"],
-  "predict-storage" = ["W3-02"],
-  "predict-source" = ["W3-02"],
-} in
 {
   quiz = "QUIZ-03",
   key = "persistence",
@@ -26,11 +19,8 @@ let alignment = {
   support_notes = "Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback. The default signal leaves no opportunity for application cleanup.",
   assessment_notes = "These proposed prompts fit the [sampled practical checks](../../../assessment/assessment.md#frequency). Record the prediction before hints and note who chose the probe. A supplied command leaves independent probe selection untested. Neither prompt adds points or an individual passing requirement.",
   staff_tools = [r.tools.docker_compose, r.tools.curl, r.tools.lab_script],
-  lecture = std.record.remove "activities" session & {
-    activities = std.array.map
-      (fun a => a & { outcomes = alignment."%{a.id}" })
-      session.activities,
-  },
+  outcomes = (import "outcomes.ncl") r,
+  lecture = import "../../../../lectures/lecture-03/session.ncl",
   checks = [
     {
       id = "recovery-demo",
@@ -39,7 +29,7 @@ let alignment = {
       tested_tools = [r.tools.docker_compose, r.tools.curl],
       kind = "Proposed demonstration",
       checkpoint = "LAB-03/EX-02/recover",
-      outcomes = ["W3-00", "W3-01"],
+      outcomes = [r.outcomes.plan_003.service_baseline, r.outcomes.plan_003.restart_service],
       guidance = "guided",
       evidence = "Show the retry and its response, identify the running services and compare database uptime and the original record.",
       limit = "Use the supplied probes. A successful save alone cannot establish continuity.",
@@ -50,7 +40,7 @@ let alignment = {
       tested_tools = [r.tools.docker_compose],
       kind = "Proposed demonstration",
       checkpoint = "LAB-03/EX-04/repair",
-      outcomes = ["W3-02", "W3-03"],
+      outcomes = [r.outcomes.plan_003.diagnose_storage, r.outcomes.plan_003.repair_mount],
       items = [r.concepts.named_volume, r.principles.replacement_reuses_mounted_data],
       guidance = "guided",
       evidence = "Given a replacement using a different empty volume at `/data`, predict which vote remains visible. Inspect the mount and explain the result using its source and destination.",

@@ -72,8 +72,11 @@ def populate(db, plans, pilot, data, targets):
     """)
     links = []
 
+    def pilot_ref(local):
+        return f"{pilot['id']}/{local}"
+
     def add(key, kind, title, *paragraphs, level="", minutes=0, status="", evidence=""):
-        if not re.fullmatch(r"(?:[A-Za-z0-9_-]+|LAB-[0-9]{2}/EX-[0-9]{2}(?:/[A-Za-z0-9_-]+)?)", key) or not all(
+        if not re.fullmatch(r"(?:[A-Za-z0-9_-]+|PLAN-[0-9]{3}/OUT-[0-9]{2}|LAB-[0-9]{2}/EX-[0-9]{2}(?:/[A-Za-z0-9_-]+)?)", key) or not all(
                 s.strip() for s in (title, *paragraphs)):
             raise ValueError(f"Invalid ID or blank content in {key}")
         db.execute("INSERT INTO item VALUES(?,?,?,?,?,?,?,?,?)",
@@ -149,10 +152,10 @@ def populate(db, plans, pilot, data, targets):
             connect(key, "check", [cid])
         if key == pilot["key"]:
             for o in pilot["outcomes"]:
-                oid = o["id"]
+                oid = pilot_ref(o["id"])
                 add(oid, "Outcome", o["action"], profiles["routine"], pilot["materials"],
                     "Success · " + o["criterion"], o["limit"], level=o["level"])
-                connect(oid, "requires", o["requires"] or plan["requires"])
+                connect(oid, "requires", [pilot_ref(ref) for ref in o["requires"]] or plan["requires"])
                 connect(oid, "develops", [key, *data["extra_competencies"].get(oid, [])])
             for a in pilot["activities"]:
                 staff = a.get("actor") == "staff"
@@ -162,16 +165,16 @@ def populate(db, plans, pilot, data, targets):
                     continue
                 connect(key, "practice", [a["id"]])
                 for oid in a["outcomes"]:
-                    connect(oid, "practice", [a["id"]])
+                    connect(pilot_ref(oid), "practice", [a["id"]])
             for c in pilot["checks"]:
                 status, evidence = data["pilot"][c["id"]]
                 add(c["id"], "Check", c["kind"], c["evidence"], c["limit"],
                     status=status, evidence=evidence)
                 for oid in c["outcomes"]:
-                    connect(oid, "check", [c["id"]])
+                    connect(pilot_ref(oid), "check", [c["id"]])
                 if "checkpoint" in c:
                     connect(c["id"], "checkpoint", [c["checkpoint"]])
-    if not data["extra_competencies"].keys() <= {o["id"] for o in pilot["outcomes"]}:
+    if not data["extra_competencies"].keys() <= {pilot_ref(o["id"]) for o in pilot["outcomes"]}:
         raise ValueError("Unknown pilot outcome")
     for key, refs in data["extra_competencies"].items():
         if not set(refs) <= targets.keys():
@@ -214,7 +217,7 @@ def populate(db, plans, pilot, data, targets):
     for key, target in targets.items():
         map_item(key, target["practice"])
     for outcome in pilot["outcomes"]:
-        map_item(outcome["id"], outcome["targets"])
+        map_item(pilot_ref(outcome["id"]), outcome["targets"])
     checks = {row[0] for row in db.execute("SELECT id FROM item WHERE kind='Check'")}
     if data["check_targets"].keys() != checks:
         raise ValueError("Map every check to CMP records exactly once")
@@ -255,7 +258,7 @@ def add_progression(db, plans, data):
             activities = [a["id"] for a in scheduled(plan)
                           if oid in a["outcomes"] and a.get("actor") != "staff"]
             for ref in outcome["targets"]:
-                add(ref, key, oid, ", ".join(activities) or "No mapped activity")
+                add(ref, key, f"{plan['id']}/{oid}", ", ".join(activities) or "No mapped activity")
         for check in plan.get("checks", []):
             guidance[check["id"]] = check.get("guidance", "support unknown")
 

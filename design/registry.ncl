@@ -76,4 +76,25 @@
     fastapi = "TOOL-032",
     postgresql = "TOOL-033",
   },
+  outcomes = {
+    plan_003 = {
+      service_baseline = "PLAN-003/OUT-00",
+      restart_service = "PLAN-003/OUT-01",
+      diagnose_storage = "PLAN-003/OUT-02",
+      repair_mount = "PLAN-003/OUT-03",
+    },
+    plan_004 = {
+      verify_build = "PLAN-004/OUT-01",
+      locate_failed_hop = "PLAN-004/OUT-02",
+      verify_publication = "PLAN-004/OUT-03",
+    },
+    plan_007 = {
+      verify_baseline = "PLAN-007/OUT-06",
+      trace_vote = "PLAN-007/OUT-01",
+      explain_count = "PLAN-007/OUT-02",
+      distinguish_faults = "PLAN-007/OUT-03",
+      evaluate_candidates = "PLAN-007/OUT-04",
+      vary_case = "PLAN-007/OUT-05",
+    },
+  },
 }

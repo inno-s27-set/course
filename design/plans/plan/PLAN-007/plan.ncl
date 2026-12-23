@@ -1,13 +1,4 @@
 let r = import "../../../registry.ncl" in
-let session = import "../../../../lectures/lecture-07/session.ncl" in
-let alignment = {
-  "forecast-counts" = ["W7-03"],
-  "group" = ["W7-02"],
-  "history" = ["W7-01"],
-  "identify" = ["W7-01"],
-  "keys" = ["W7-01"],
-  "lookup" = ["W7-01"],
-} in
 {
   quiz = "QUIZ-07",
   key = "count",
@@ -28,18 +19,15 @@ let alignment = {
   instructions = "Confirm the starting fixture. Record unaided progress at ten minutes or the first request for help. Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
   support_notes = "Exercise budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests.",
   assessment_notes = "Sample the working trace and the candidate verdicts. The [grading cases](../../../assessment/assessment.md#week-7-counting-checks) require a separate submitted build and checker. No points follow from a replay alone.",
-  lecture = std.record.remove "activities" session & {
-    activities = std.array.map
-      (fun a => a & { outcomes = alignment."%{a.id}" })
-      session.activities,
-  },
+  outcomes = (import "outcomes.ncl") r,
+  lecture = import "../../../../lectures/lecture-07/session.ncl",
   checks = [
     {
       id = "baseline-check",
       items = [r.competencies.run_known_revision],
       guidance = "guided",
       kind = "Ungraded self-check",
-      outcomes = ["W7-06"],
+      outcomes = [r.outcomes.plan_007.verify_baseline],
       evidence = "Show the two draft polls and match the page request to a log event for the recorded revision.",
       limit = "The revision label is supplied at startup. Check the working copy separately.",
       software_need = "Serve two draft polls and log the request ID and revision on page load.",
@@ -51,7 +39,7 @@ let alignment = {
       tested_tools = [r.tools.psql],
       checkpoint = "LAB-07/EX-02/page",
       kind = "Sampled demonstration",
-      outcomes = ["W7-01"],
+      outcomes = [r.outcomes.plan_007.trace_vote],
       evidence = "Ask the student to match the request, changed row and refreshed 1/1 result, explaining the control.",
       limit = "Record any supplied lookup. A guided trace cannot establish independent selection.",
       software_need = "Inspect the saved switch and stored choices in the working app.",
@@ -62,7 +50,7 @@ let alignment = {
       guidance = "guided",
       tested_tools = [r.tools.psql, r.tools.python_interpreter],
       kind = "Optional observation",
-      outcomes = ["W7-02", "W7-03"],
+      outcomes = [r.outcomes.plan_007.explain_count, r.outcomes.plan_007.distinguish_faults],
       evidence = "Explain the extra row and contrast the faulty allocation with the working tally.",
       limit = "A replay cannot demonstrate debugger use.",
       software_need = "Use the read-only replay with the same recorded rows.",
@@ -74,7 +62,7 @@ let alignment = {
       tested_tools = [r.tools.python_interpreter],
       checkpoint = "LAB-07/EX-04/judge",
       kind = "Sampled demonstration",
-      outcomes = ["W7-04"],
+      outcomes = [r.outcomes.plan_007.evaluate_candidates],
       evidence = "Show a pair on which both totals pass and only one candidate gives the required counts.",
       limit = "The visible example can supply the input.",
       software_need = "Run both functions with identical chosen votes.",
@@ -83,14 +71,14 @@ let alignment = {
       id = "claim",
       no_software = "Review the saved explanation and test inputs.",
       kind = "Practice",
-      outcomes = ["W7-05"],
+      outcomes = [r.outcomes.plan_007.vary_case],
       evidence = "Which claim about the candidates is supported by the evidence? Explain what a total-only check misses.",
       limit = "Report completeness cannot establish sound judgment.",
     },
     {
       id = "api-filter",
       kind = "Graded API result",
-      outcomes = ["W7-02"],
+      outcomes = [r.outcomes.plan_007.explain_count],
       evidence = "With no switch, 2/0 for 17 and 1/0 for 18 earn 40 points.",
       limit = "The result cannot establish how the student found the fault.",
       software_need = "Separate grading requirement. Independently reset open polls, cast two A votes in 17 and one A in 18, close both as owner and compare the deployed API counts.",
@@ -98,7 +86,7 @@ let alignment = {
     {
       id = "api-count",
       kind = "Graded API result",
-      outcomes = ["W7-03"],
+      outcomes = [r.outcomes.plan_007.distinguish_faults],
       evidence = "Passing both switch directions earns 40 points and the combined case earns 10.",
       limit = "API cases cannot establish debugger use or manual verification of the stored change.",
       software_need = "Separate grading requirement. Use a fresh fixture per forward, reverse and combined sequence. Close as owner and compare both counts per poll on the submitted revision.",
@@ -106,7 +94,7 @@ let alignment = {
     {
       id = "report",
       kind = "Graded completeness",
-      outcomes = ["W7-02", "W7-03"],
+      outcomes = [r.outcomes.plan_007.explain_count, r.outcomes.plan_007.distinguish_faults],
       evidence = "A complete [first repair report](../../../assessment/assessment.md#week-7-report-after-the-first-repair) earns 10 points.",
       limit = "The checker verifies required entries without grading the reasoning.",
       software_need = "Separate grading requirement. Reject missing entries in the five prompts and accept complete entries without scoring reasoning.",
@@ -116,7 +104,7 @@ let alignment = {
       no_software = "Use supplied test inputs on paper.",
       tested_tools = [],
       kind = "Proposed quiz",
-      outcomes = ["W7-05"],
+      outcomes = [r.outcomes.plan_007.vary_case],
       evidence = "Ask students to judge a different claim using supplied test inputs.",
       limit = "This probes individual reasoning but cannot demonstrate that the student ran the tests.",
     },

@@ -20,10 +20,13 @@ let Sections = std.contract.Sequence [
     let names = std.array.map (fun s => s.heading) xs in
     names == std.array.dedup names),
 ] in
+let OutcomeId = std.string.Matches "^OUT-[0-9]{2}$" in
+let OutcomeRef = std.string.Matches "^(PLAN-[0-9]{3}/)?OUT-[0-9]{2}$" in
 let Outcome = {
-  id | Text,
+  key | optional | std.string.Matches "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
+  id | OutcomeId,
   level | Choice ["Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"],
-  requires | Strings,
+  requires | Array OutcomeRef | Unique,
   items | optional | Array ItemId | Unique,
   targets | Array CompetencyId | std.array.NonEmpty | Unique,
   action | Text,
@@ -44,7 +47,7 @@ let Activity = {
   id | LocalId,
   actor | optional | Choice ["student", "staff"],
   minutes | std.number.PosNat,
-  outcomes | Strings | std.array.NonEmpty,
+  outcomes | Array OutcomeRef | Unique | std.array.NonEmpty,
   requires | optional | Strings,
   task | Text,
   support | Text,

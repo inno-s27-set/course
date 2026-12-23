@@ -91,7 +91,7 @@ class ReviewTests(unittest.TestCase):
              ("defense", "response", "Proposed", "Rubric")})
         self.assertEqual(dict(db.execute("""
             SELECT dst,evidence FROM link JOIN item ON item.id=dst
-            WHERE src='W7-03' AND relation='check'""")),
+            WHERE src='PLAN-007/OUT-03' AND relation='check'""")),
             {"api-count": "Result", "replay-demo": "Sample", "report": "Completeness"})
         self.assertFalse(db.execute(
             "SELECT id FROM coverage WHERE NOT activities OR NOT checks").fetchall())
@@ -129,11 +129,11 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(gap.count("No mapping"), 11)
         lookup = page.split('<article id="CMP-012"')[1].split("</details>")[0]
         self.assertIn("Guided practice · Staff supply the lookup", lookup)
-        self.assertIn("W3-02 · predict-storage, predict-source, LAB-03/EX-03/compare", lookup)
-        self.assertIn("W3-03 · LAB-03/EX-04/repair", lookup)
+        self.assertIn("PLAN-003/OUT-02 · predict-storage, predict-source, LAB-03/EX-03/compare", lookup)
+        self.assertIn("PLAN-003/OUT-03 · LAB-03/EX-04/repair", lookup)
         self.assertIn("Independent attempt · Before hints", lookup)
         self.assertIn("select poll and voter filters", lookup)
-        self.assertIn("W7-01 · identify, history, LAB-07/EX-02/inspect, LAB-07/EX-02/join, LAB-07/EX-02/page", lookup)
+        self.assertIn("PLAN-007/OUT-01 · identify, history, LAB-07/EX-02/inspect, LAB-07/EX-02/join, LAB-07/EX-02/page", lookup)
         self.assertIn("local server event", lookup)
         self.assertEqual(lookup.split("Week 8</a>")[1].count("No mapping"), 4)
 
@@ -203,12 +203,12 @@ class ReviewTests(unittest.TestCase):
             self.build()
 
     def test_pilot_cycle(self):
-        self.pilot["outcomes"][0]["requires"] = ["W7-03"]
+        self.pilot["outcomes"][0]["requires"] = ["OUT-03"]
         with self.assertRaisesRegex(ValueError, "prerequisite"):
             self.build()
 
     def test_unknown_reference(self):
-        self.data["extra_competencies"]["W7-03"] = ["missing"]
+        self.data["extra_competencies"]["PLAN-007/OUT-03"] = ["missing"]
         with self.assertRaisesRegex(ValueError, "Unknown competency"):
             self.build()
 

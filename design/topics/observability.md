@@ -17,7 +17,7 @@ What if neither response carries an ID? Time, path and status leave the two even
 Repeat in isolation or obtain a shared identifier before attributing either event.
 
 [Week 4](../plans/plan/PLAN-004/README.md#instructor-guide) practises only the isolated, read-only version in [the staging investigation](../plans/plan/PLAN-004/brief.md#lab-04ex-02).
-The guided probe and retest share W4-02 and its route demonstration with Networking.
+The guided probe and retest share [`PLAN-004/OUT-02`](../plans/plan/PLAN-004/outcomes.ncl) and its route demonstration with Networking.
 They establish application reachability. The vote investigation remains a proposal.
 
 ## Teaching notes

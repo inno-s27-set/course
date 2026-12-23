@@ -1,4 +1,5 @@
 # Check the record shapes used before Python resolves exercises and validates the schedule.
+let contracts = import "../contracts.ncl" in
 let Record = { .. } in
 let Session = {
   minutes | optional | std.number.PosNat,
@@ -16,7 +17,7 @@ let Session = {
   lecture | optional | Session,
   lab_id | optional | String,
   lab | optional | Session,
-  outcomes | optional | Array Record,
+  outcomes | optional | Array contracts.outcome | std.array.NonEmpty,
   checks | optional | Array Record,
   ..
 }

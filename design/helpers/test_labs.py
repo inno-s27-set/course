@@ -59,6 +59,10 @@ class LabTests(unittest.TestCase):
         other = self.course / "labs/lab-08"
         copytree(self.lab, other)
         self.replace(other / "lab/lab.ncl", "LAB-07", "LAB-08")
+        with self.assertRaisesRegex(ValueError, "PLAN-008.*PLAN-007"):
+            load_lab(other)
+        for path in other.rglob("exercise.ncl"):
+            path.write_text(re.sub(r"r\.outcomes\.plan_007\.[a-z_]+", '"OUT-01"', path.read_text()))
         self.replace(other / self.exercise.relative_to(self.lab), "Sketch the final", "Draw the final")
         ref = "LAB-07/EX-03/predict"
         before = resolve(self.course, ref)
@@ -191,7 +195,7 @@ class LabTests(unittest.TestCase):
             (self.exercise, "EX-03", "EX-04", "expected EX-03"),
             (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
-            (self.exercise, 'outcomes = ["rows"]', 'outcomes = ["absent"]', "absent"),
+            (self.exercise, 'outcomes = [r.outcomes.plan_007.distinguish_faults]', 'outcomes = ["absent"]', "contract"),
             (self.exercise, "requires = [key]", 'requires = ["CONCEPT-999"]', "CONCEPT-999"),
             (self.exercise, "requires = [key]", "requires = [r.tools.fastapi]", "contract"),
             (self.exercise, "r.tools.psql", '"TOOL-999"', "TOOL-999"),

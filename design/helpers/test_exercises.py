@@ -6,7 +6,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from plans import check_directory, check_sources, load_plans
+from plans import check_directory, check_sources, load_plans, validate
 from render_briefs import exercise_requirements, generate, render
 from render_competencies import load_competencies, model
 from render_readiness import build_status, evidence, input_revision
@@ -20,11 +20,23 @@ PLAN = """{
   problem = "Which input would distinguish the repairs?",
   candidates = ["LAB-01/EX-99"],
   lab_id = "LAB-01",
+  outcomes = [
+    {
+      id = "OUT-01",
+      level = "Evaluate",
+      requires = [],
+      action = "Compare.",
+      criterion = "Use counts.",
+      limit = "One poll.",
+      targets = ["CMP-004"],
+      rationale = "A worked case supplies the choice.",
+    },
+  ],
   checks = [
     {
       id = "prediction",
       checkpoint = "LAB-01/EX-01/run",
-      outcomes = ["W1-01"],
+      outcomes = ["OUT-01"],
       kind = "Sample",
       evidence = "Prediction",
       limit = "On paper",
@@ -33,7 +45,7 @@ PLAN = """{
     {
       id = "verdict",
       checkpoint = "LAB-01/EX-01/judge",
-      outcomes = ["W1-01"],
+      outcomes = ["OUT-01"],
       kind = "Sample",
       evidence = "Counts",
       limit = "One input",
@@ -62,25 +74,13 @@ EX = """{
   capabilities = {
     replay = "Run each candidate on a fresh pair.",
   },
-  outcomes = [
-    {
-      id = "W1-01",
-      level = "Evaluate",
-      requires = [],
-      action = "Compare.",
-      criterion = "Use counts.",
-      limit = "One poll.",
-      targets = ["CMP-004"],
-      rationale = "A worked case supplies the choice.",
-    },
-  ],
   activities = [
     {
       id = "run",
       minutes = 70,
       task = "Run the two candidates.",
       support = "Show the runner.",
-      outcomes = ["W1-01"],
+      outcomes = ["OUT-01"],
       operations = [{action = "Run both.", result = "Two counts.", role = "guided", tools = ["TOOL-024"]}],
     },
     {
@@ -89,7 +89,7 @@ EX = """{
       requires = ["run"],
       task = "Give each verdict.",
       support = "Ask about totals.",
-      outcomes = ["W1-01"],
+      outcomes = ["OUT-01"],
       operations = [{action = "Compare counts.", result = "A verdict.", role = "guided", tools = []}],
     },
   ],
@@ -114,6 +114,48 @@ class ExerciseTests(unittest.TestCase):
 
     def plan(self):
         return load_plans(self.plans)["PLAN-001"]
+
+    def test_outcomes_resolve_only_in_the_owning_plan(self):
+        self.exercise.write_text(EX.replace("OUT-01", "OUT-99"))
+        with self.assertRaisesRegex(ValueError, "Invalid outcome references.*OUT-99"):
+            self.plan()
+        self.exercise.write_text(EX)
+        for source, error in [
+            (PLAN.replace("requires = []", 'requires = ["OUT-01"]'), "prerequisite"),
+            (PLAN.replace("CMP-004", "CMP-999"), "unknown catalogue"),
+            (PLAN.replace("OUT-01", "PLAN-001/OUT-01"), "contract"),
+        ]:
+            self.source.write_text(source)
+            with self.assertRaisesRegex(ValueError, error):
+                self.plan()
+
+    def test_public_outcome_references_without_labs(self):
+        (self.course / "labs").rename(self.course / "private")
+        self.assertIn("unavailable", check_sources(self.plans))
+        for source in [
+            PLAN.replace('outcomes = ["OUT-01"]', 'outcomes = ["OUT-99"]', 1),
+            PLAN + '& { lecture.activities = [{ id = "poll", outcomes = ["OUT-99"] }] }',
+        ]:
+            self.source.write_text(source)
+            with self.assertRaisesRegex(ValueError, "Invalid outcome references.*OUT-99"):
+                check_sources(self.plans)
+
+    def test_foreign_plan_with_same_local_number(self):
+        (self.course / "labs").rename(self.course / "private")
+        for source in [
+            PLAN.replace('outcomes = ["OUT-01"]', 'outcomes = ["PLAN-002/OUT-01"]', 1),
+            PLAN + '& { lecture.activities = [{ id = "poll", outcomes = ["PLAN-002/OUT-01"] }] }',
+            PLAN.replace('requires = []', 'requires = ["PLAN-002/OUT-01"]'),
+        ]:
+            self.source.write_text(source)
+            with self.assertRaisesRegex(ValueError, "PLAN-001.*PLAN-002/OUT-01"):
+                check_sources(self.plans)
+
+    def test_duplicate_outcome_definition(self):
+        plan = self.plan()
+        plan["outcomes"].append(plan["outcomes"][0])
+        with self.assertRaisesRegex(ValueError, "duplicate ID"):
+            validate({"PLAN-001": plan})
 
     def test_shared_schedule(self):
         plans = load_plans(self.plans)

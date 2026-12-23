@@ -28,6 +28,22 @@ class RegistryTests(unittest.TestCase):
         self.output = self.design / "registry.ncl"
         generate(self.design, check=False)
 
+    def test_plan_scoped_outcomes_bootstrap_and_duplicates(self):
+        self.output.unlink()
+        for week in ("003", "007"):
+            path = self.design / f"plans/plan/PLAN-{week}/outcomes.ncl"
+            path.parent.mkdir(parents=True)
+            path.write_text('fun r => [{key = "start", id = "OUT-01", targets = [r.competencies.x]}]')
+        generate(self.design, check=False)
+        outcomes = export(self.output)["outcomes"]
+        self.assertEqual(outcomes["plan_003"]["start"], "PLAN-003/OUT-01")
+        self.assertEqual(outcomes["plan_007"]["start"], "PLAN-007/OUT-01")
+        for key, ident in [("start", "OUT-02"), ("other", "OUT-01")]:
+            path.write_text('fun r => [{key = "start", id = "OUT-01"}, '
+                            f'{{key = "{key}", id = "{ident}"}}]')
+            with self.assertRaisesRegex(ValueError, "duplicate outcome"):
+                generate(self.design, check=False)
+
     def test_title_change_preserves_bindings(self):
         self.concept.write_text(self.concept.read_text().replace("Composite key", "Compound key"))
         generate(self.design, check=True)
