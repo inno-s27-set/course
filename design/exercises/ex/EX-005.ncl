@@ -7,13 +7,13 @@
     {
       heading = "Assume",
       text = m%"
-        [Apply a supplied patch](../../operations/op/OP-010.md) and verify its diff.
+        Apply a supplied patch and verify its diff.
       "%,
     },
     {
       heading = "Practise",
       text = m%"
-        [Find the caller](../../operations/op/OP-007.md) and [inspect the arguments and return](../../operations/op/OP-003.md) for one request.
+        Find the caller and inspect the arguments and return for one request.
       "%,
     },
     {

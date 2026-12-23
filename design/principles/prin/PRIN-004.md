@@ -10,4 +10,4 @@ Without a reliable order, conflicting updates leave the result ambiguous. This r
 
 > **Example — Lecture Polls.**
 > For one poll and voter, A followed by B leaves B. Reverse the order and A remains.
-> [Query](../../operations/op/OP-001.md) the [current choices](../../topics/database.md#worked-example) to check the prediction.
+> Query the [current choices](../../topics/database.md#worked-example) to check the prediction.

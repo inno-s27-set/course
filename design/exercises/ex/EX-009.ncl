@@ -11,7 +11,7 @@ let r = import "../../registry.ncl" in
     {
       heading = "Practise",
       text = m%"
-        [Run the supplied tests](../../operations/op/OP-008.md) on both correct and faulty variants and compare their [oracles](../../concepts/concept/CONCEPT-007.md).
+        Run the supplied tests on both correct and faulty variants and compare their [oracles](../../concepts/concept/CONCEPT-007.md).
       "%,
     },
     {

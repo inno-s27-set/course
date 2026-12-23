@@ -21,8 +21,6 @@ The walkthrough also compares the stored choices with the result returned after 
 
 ## Teaching notes
 
-[Check a page after a browser action](../operations/op/OP-006.md).
-
 Use the browser to establish what the user saw, what the page requested and what it received.
 Leave JavaScript breakpoints, tracing framework state and locating frontend components outside the assessed scope.
 A student can identify a likely client-side problem without locating the faulty expression.

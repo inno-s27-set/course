@@ -17,7 +17,7 @@ Students distinguish [concepts](glossary.md#concept) and use [principles](glossa
 > Students use the lifetime of each kind of storage to predict which files survive container replacement.
 > They inspect the running container to check the assumptions behind their prediction.
 
-An [activity](glossary.md#activity) organizes a stage of work. Its [operations](operations/README.md) describe one expected path through that work.
+An [activity](glossary.md#activity) organizes a stage of work. Its [operations](helpers/README.md#activity-operations) describe one expected path through that work.
 The activity supplies the situation, actor, support and outcomes. Each operation describes an action, its expected result and any [tools](glossary.md#tool) used.
 Students can take another path. A successful result alone cannot establish which path they took.
 

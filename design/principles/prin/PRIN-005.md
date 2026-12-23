@@ -10,5 +10,5 @@ A total alone is therefore an incomplete [test oracle](../../concepts/concept/CO
 Adding a new item instead increases the total by one.
 
 > **Example — Lecture Polls.**
-> [Group the current votes](../../topics/database.md#worked-example) with a [read-only query](../../operations/op/OP-001.md).
+> [Group the current votes](../../topics/database.md#worked-example) with a read-only query.
 > A switch from B to A changes 1/1 to 2/0. Both totals are two.

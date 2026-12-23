@@ -7,13 +7,13 @@
     {
       heading = "Assume",
       text = m%"
-        Use a supplied [read-only query](../../operations/op/OP-001.md) in a separate session.
+        Use a supplied read-only query in a separate session.
       "%,
     },
     {
       heading = "Practise",
       text = m%"
-        [Find the matching event](../../operations/op/OP-004.md) and justify the match when timestamps coincide.
+        Find the matching event and justify the match when timestamps coincide.
       "%,
     },
     {

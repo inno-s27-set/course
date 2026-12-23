@@ -11,7 +11,7 @@
     {
       heading = "Assume",
       text = m%"
-        Students can [inspect the running container](../../operations/op/OP-015.md), [apply a supplied patch](../../operations/op/OP-010.md) and [deploy the chosen revision](../../operations/op/OP-009.md).
+        Students can inspect the running container, apply a supplied patch and deploy the chosen revision.
       "%,
     },
     {
@@ -19,7 +19,7 @@
       text = m%"
         Identify whose [loopback](../../concepts/concept/CONCEPT-004.md) each client uses.
         Read the [published port](../../concepts/concept/CONCEPT-005.md) and [predict which requests can use it](../../principles/prin/PRIN-003.md).
-        [Send each request](../../operations/op/OP-012.md) and [match successful requests to events](../../operations/op/OP-004.md).
+        Send each request and match successful requests to events.
       "%,
     },
     {

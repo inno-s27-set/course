@@ -220,8 +220,6 @@ The runs leave larger polls untested.
 
 ## Supporting operations in the exam
 
-See the [operation records](../operations/README.md) for guided examples and the decisions students can make on a changed case.
-
 Students use Python assertions, HTTP requests, SQL queries and debugger observations to gather evidence.
 
 > **Example — Lecture Polls.**

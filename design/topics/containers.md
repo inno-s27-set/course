@@ -28,7 +28,7 @@ See the [persistence plan](../plans/plan/PLAN-003/README.md#instructor-guide) fo
 A vote survives a database container restart but disappears when the container is replaced.
 Why did the restart give us false confidence?
 
-[Inspecting the running container](../operations/op/OP-015.md) reveals a mismatch.
+Inspecting the running container reveals a mismatch.
 The database writes to `/data`, but the only mount, `records:/backup`, puts the [named volume](../concepts/concept/CONCEPT-002.md) at `/backup`.
 The vote therefore lands in the [container’s writable layer](../concepts/concept/CONCEPT-001.md).
 

@@ -7,7 +7,7 @@ See the [Week 7 pilot decisions](../exercises/week-7.md) for the working trace, 
 
 This unscheduled reference scope follows a changed vote through the browser, HTTP handler and SQL store.
 It excludes registration and live updates. The supplied accounts hide provisioning.
-To follow the trace in QR-001, students must already be able to [send a request](../operations/op/OP-012.md), [find a call in Python source](../operations/op/OP-007.md) and [run a read-only query](../operations/op/OP-001.md).
+To follow the trace in QR-001, students must already be able to send a request, find a call in Python source and run a read-only query.
 Review each proposed exercise separately and narrow the scope where possible.
 
 ## Capability assessment

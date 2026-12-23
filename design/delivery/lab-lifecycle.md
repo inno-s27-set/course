@@ -59,7 +59,7 @@ Use the [instructor checkout](../../labs.md#instructor-checkout) to prepare each
 
 ## Environment responsibilities
 
-[Activate the project environment](../operations/op/OP-011.md) with the supplied Nix shell.
+Activate the project environment with the supplied Nix shell.
 Set up [direnv](../tools/tool/TOOL-022.md) once per shell and review each checkout’s environment file before allowing it.
 
 | Environment | Purpose | Course provision and student activity |

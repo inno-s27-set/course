@@ -77,7 +77,7 @@ For another lab, create a separate EX even when both address the same problem.
 | Required capabilities | List only the actions or observations this exercise requires. State the conditions and expected behavior, including any intended fault. Repeat a requirement where needed without assigning a CAP ID. |
 | Activities | Give each a stable local ID, earlier prerequisites, estimated minutes, prompt, supplied choices, support, decisions left to students and expected evidence. |
 
-Give each activity one ordered list of [expected operations](../operations/README.md). Specify learning roles and [tools](../tools/README.md) for each action.
+Give each activity one ordered list of [expected operations](../helpers/README.md#activity-operations). Specify learning roles and [tools](../tools/README.md) for each action.
 Connect scheduled activities to outcomes and through them to [competencies](../competencies/README.md).
 Split activities when the decision, support, working state or expected evidence changes.
 Keep steps together when they serve one decision under the same conditions.
@@ -109,7 +109,7 @@ The proposed timings have not been rehearsed.
   Both candidate functions return one vote per choice.
   Decide whether each counts the current votes correctly.
 - **Prerequisites.**
-  Students can tally by hand and [run Python](../operations/op/OP-002.md) with the [interpreter](../tools/tool/TOOL-024.md).
+  Students can tally by hand and run Python with the [interpreter](../tools/tool/TOOL-024.md).
 - **Required capability.**
   Students can run each candidate on a fresh copy of the same chosen pair of current votes for one poll and read the two counts separately for each candidate.
 

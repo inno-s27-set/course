@@ -11,7 +11,7 @@ let r = import "../../registry.ncl" in
     {
       heading = "Practise",
       text = m%"
-        Use [authorization](../../concepts/concept/CONCEPT-006.md) to predict each result. [Send the supplied requests](../../operations/op/OP-012.md) and show state before and after each action.
+        Use [authorization](../../concepts/concept/CONCEPT-006.md) to predict each result. Send the supplied requests and show state before and after each action.
       "%,
     },
     {

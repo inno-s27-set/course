@@ -98,7 +98,7 @@ A [problem](#problem) gives students an engineering situation to investigate.
 ## Operation
 
 An action within one activity, with an expected observable result.
-Its [learning requirements](operations/README.md) depend on the choices and help supplied.
+Its [learning requirements](helpers/README.md#activity-operations) depend on the choices and help supplied.
 Its position describes the instructor’s expectation. Students may act differently.
 
 > **Example — Lecture Polls.**

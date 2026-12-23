@@ -11,7 +11,7 @@ let r = import "../../registry.ncl" in
     {
       heading = "Practise",
       text = m%"
-        [Run a supplied test](../../operations/op/OP-008.md) and verify the [measurement boundary](../../concepts/concept/CONCEPT-008.md), build, seed, rate, duration and failures in its report.
+        Run a supplied test and verify the [measurement boundary](../../concepts/concept/CONCEPT-008.md), build, seed, rate, duration and failures in its report.
       "%,
     },
     {

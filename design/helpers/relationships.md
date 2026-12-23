@@ -19,7 +19,7 @@ Describe supplied choices in the activity’s task or support text.
 | Activity addresses outcome | Students work towards this performance. | Existing `activities[].outcomes` | Activities for an outcome |
 | Plan schedules exercise | A scheduled EX supplies its local activities and outcomes once. | [Schedule entry](README.md#schedule-an-exercise) in the plan | Plan and time budget for an exercise |
 | Activity uses concept, principle or competency | Give a role for learning that spans the activity. | Optional `activities[].teaching` | Activities by role |
-| Activity defines operation | One expected sequence per activity. Each action belongs to that activity alone. | Ordered [operations](../operations/README.md) in `activities[].operations` | Owning activity and position |
+| Activity defines operation | One expected sequence per activity. Each action belongs to that activity alone. | Ordered [operations](README.md#activity-operations) in `activities[].operations` | Owning activity and position |
 | Operation requires, introduces or practises a concept, principle or competency | Separate prior learning from planned teaching and practice. | Local `requires`, `introduces` and `practises` lists | Scheduled actions by learning item and role |
 | Check elicits evidence | A student may produce observations or explanations. | Existing `checks[].evidence` describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation |
 | Check samples outcome | The check probes a particular part of the performance. | `checks[].outcomes`, `evidence` and `limit`, with optional `items` and `guidance` | Checks for an outcome |

@@ -6,16 +6,16 @@ The [topic review](../curriculum/topic-outcomes.md#boundaries-by-topic) also cov
 ## Topic guides
 
 - [Architecture](architecture.md)
-- [Backend](backend.md) · [Run a Python program](../operations/op/OP-002.md) or [inspect a value at a breakpoint](../operations/op/OP-003.md) · [Apply a supplied patch](../operations/op/OP-010.md) · [Find a call in source code](../operations/op/OP-007.md)
-- [Browser](browser.md) · [Check a page after a browser action](../operations/op/OP-006.md)
-- [Containers](containers.md) · [Inspect a running container](../operations/op/OP-015.md)
-- [Database](database.md) · [Execute a read-only SQL query](../operations/op/OP-001.md) · [Browse stored rows](../operations/op/OP-005.md)
-- [Integration](integration.md) · [Deploy a revision to staging](../operations/op/OP-009.md) · [Inspect a workflow run](../operations/op/OP-014.md)
-- [Networking](networking.md) · [Send an HTTP request](../operations/op/OP-012.md)
-- [Observability](observability.md) · [Find a request in the logs](../operations/op/OP-004.md)
+- [Backend](backend.md)
+- [Browser](browser.md)
+- [Containers](containers.md)
+- [Database](database.md)
+- [Integration](integration.md)
+- [Networking](networking.md)
+- [Observability](observability.md)
 - [Quality](quality.md)
 - [Security](security.md)
-- [Testing](testing.md) · [Run a supplied test](../operations/op/OP-008.md) · [Run a supplied static check](../operations/op/OP-016.md)
+- [Testing](testing.md)
 
 ## What belongs in a topic guide
 
@@ -28,7 +28,7 @@ Work through a case that connects the distinctions students make, the prediction
 Change one condition to test whether students can use the reasoning again.
 
 The [Containers example](containers.md#worked-example) walks through the storage failure, the repair and a follow-up question.
-Link [concepts](../concepts/README.md) where students distinguish things, [principles](../principles/README.md) where they explain a result and [operations](../operations/README.md) where they act.
+Link [concepts](../concepts/README.md) where students distinguish things and [principles](../principles/README.md) where they explain a result.
 Keep reusable definitions and rules in concept and principle records. Describe the expected actions inside activities.
 Give enough context to follow the case without opening every link.
 

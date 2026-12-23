@@ -7,7 +7,7 @@
     {
       heading = "Practise",
       text = m%"
-        [Inspect the run](../../operations/op/OP-014.md) for the exact test and commit, then [deploy and verify](../../operations/op/OP-009.md) the selected revision.
+        Inspect the run for the exact test and commit, then deploy and verify the selected revision.
       "%,
     },
     {

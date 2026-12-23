@@ -27,10 +27,6 @@ Applying supplied patches is assumed there, as in the Week 3 repair and Week 4 r
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), follow the request that changes Ana’s vote from A to B.
 Pause in the handler and check which poll, voter and choice reach the voting rule.
 
-[Run a Python program](../operations/op/OP-002.md) or [inspect a value at a breakpoint](../operations/op/OP-003.md).
-
-[Find a call in source code](../operations/op/OP-007.md) and [apply a supplied patch](../operations/op/OP-010.md).
-
 ## Proposed local workflow
 
 Provide a VS Code launch configuration that starts the development FastAPI service through Uvicorn on the laptop with one worker and automatic reload disabled.

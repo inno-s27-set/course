@@ -7,7 +7,7 @@
     {
       heading = "Practise",
       text = m%"
-        [Check the page](../../operations/op/OP-006.md), [locate the call](../../operations/op/OP-007.md) and [inspect values](../../operations/op/OP-003.md) across the return path.
+        Check the page, locate the call and inspect values across the return path.
       "%,
     },
     {

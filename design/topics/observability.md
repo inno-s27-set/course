@@ -25,8 +25,6 @@ They establish application reachability. The vote investigation remains a propos
 For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), match the browser request for a changed vote to a server event for the same request.
 Ask what additional evidence would show that the change persisted.
 
-[Find a request in the logs](../operations/op/OP-004.md).
-
 Assume a modular FastAPI backend for this lab.
 A call between modules can occur inside one process.
 Draw process boundaries explicitly so students can distinguish a module call from a network request.

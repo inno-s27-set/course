@@ -132,7 +132,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Assumed · 4. Preserve the Network log and capture Ana’s switch to B in poll 17.
 - [W7 · EX-006/page](../exercises/ex/EX-006.md) — Assumed · 1. Refresh as Ana before closure and check her personal choice.
 - [W7 · EX-006/page](../exercises/ex/EX-006.md) — Assumed · 2. Close poll 17 as Mira and switch back to Ana.
-- [W7 · EX-006/page](../exercises/ex/EX-006.md) — Practised · 4. Refresh poll 17 and compare the page and results response with the prediction. · guided
+- [W7 · EX-006/page](../exercises/ex/EX-006.md) — Practised · 4. Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
 - [W7 · EX-013/explain](../exercises/ex/EX-013.md) — Practised · 2. Refresh as Ana and compare the live results response with the replay. · guided
 
 ### TOOL-007
@@ -210,7 +210,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Assumed · 4. Preserve the Network log and capture Ana’s switch to B in poll 17.
 - [W7 · EX-006/join](../exercises/ex/EX-006.md) — Practised · 2. Match the vote response’s X-Request-ID to the server event. · guided
-- [W7 · EX-006/page](../exercises/ex/EX-006.md) — Practised · 4. Refresh poll 17 and compare the page and results response with the prediction. · guided
+- [W7 · EX-006/page](../exercises/ex/EX-006.md) — Practised · 4. Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
 - [W7 · EX-013/explain](../exercises/ex/EX-013.md) — Practised · 2. Refresh as Ana and compare the live results response with the replay. · guided
 
 ### TOOL-024

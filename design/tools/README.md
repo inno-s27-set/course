@@ -3,7 +3,7 @@
 Use this inventory to understand what each tool does and choose tools for exercises.
 See [planned tool exposure](../curriculum/tools.md) across all weeks.
 All records are proposals. A listing adds no exam requirement.
-The [operations](../operations/README.md) describe what students do. A lab can select one of several tools for the same action.
+The [operations](../helpers/README.md#activity-operations) describe what students do. A lab can select one of several tools for the same action.
 The [design helpers](../helpers/README.md) maintain course materials.
 
 ## Proposed records
@@ -89,7 +89,7 @@ Add a record when a lab identifies a stack component or students operate a tool 
 Record its [stable key](../helpers/README.md#shared-nickel-registry) and technology kind in the [Nickel source](tool/TOOL-001.ncl).
 Reuse the same ID in both roles. Listing a stack component alone implies no student practice or teaching coverage.
 Use `description` to define what the tool is and what it does. Keep setup instructions in the [lab guide](../delivery/lab-lifecycle.md).
-Link to the tool from the [operations](../operations/README.md) that use it.
+Link to the tool from the [operations](../helpers/README.md#activity-operations) that use it.
 Keep languages and formats such as SQL, Python, Bash syntax and YAML in the relevant topic guides.
 
 Copy an existing `tool/TOOL-NNN.ncl` record and assign the next unused number above the highest issued ID.

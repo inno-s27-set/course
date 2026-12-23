@@ -36,14 +36,14 @@
     {
       heading = "Assume",
       text = m%"
-        Students can [apply a supplied patch](../../operations/op/OP-010.md) and [deploy a revision](../../operations/op/OP-009.md).
+        Students can apply a supplied patch and deploy a revision.
         No storage concept or principle is assumed.
       "%,
     },
     {
       heading = "Practise",
       text = m%"
-        [Inspect the container](../../operations/op/OP-015.md) to distinguish its [writable layer](../../concepts/concept/CONCEPT-001.md) from a [named volume](../../concepts/concept/CONCEPT-002.md).
+        Inspect the container to distinguish its [writable layer](../../concepts/concept/CONCEPT-001.md) from a [named volume](../../concepts/concept/CONCEPT-002.md).
         Predict what [restart preserves](../../principles/prin/PRIN-001.md) and when [replacement can reuse mounted data](../../principles/prin/PRIN-002.md).
       "%,
     },

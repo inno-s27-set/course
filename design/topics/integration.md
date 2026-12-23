@@ -21,8 +21,6 @@ The workflow comparison is an extension. [Week 2](../plans/plan/PLAN-002/README.
 
 ## Teaching notes
 
-[Deploy a revision to staging](../operations/op/OP-009.md).
-
 GitHub Actions builds and tests the change.
 Students connect to their NixOS staging VM over SSH, pull the source from their own fork and run Docker Compose there.
 The university network may require a VPN, and connectivity from hosted runners is unreliable.

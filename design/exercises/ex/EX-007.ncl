@@ -8,7 +8,7 @@
     {
       heading = "Practise",
       text = m%"
-        [Check the page](../../operations/op/OP-006.md) and match each exchange to its session, action and poll.
+        Check the page and match each exchange to its session, action and poll.
       "%,
     },
     {

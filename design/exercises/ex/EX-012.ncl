@@ -35,15 +35,15 @@
     {
       heading = "Assume",
       text = m%"
-        Students can [apply a supplied patch](../../operations/op/OP-010.md), inspect its diff and read current choices by poll and voter.
+        Students can apply a supplied patch, inspect its diff and read current choices by poll and voter.
       "%,
     },
     {
       heading = "Practise",
       text = m%"
-        [Match the request to an event](../../operations/op/OP-004.md) and [find the query](../../operations/op/OP-007.md).
-        Compare [grouped rows](../../operations/op/OP-001.md) with [the calculation](../../operations/op/OP-003.md).
-        [Run the supplied tests](../../operations/op/OP-008.md) and [verify each deployment](../../operations/op/OP-009.md).
+        Match the request to an event and find the query.
+        Compare grouped rows with the calculation.
+        Run the supplied tests and verify each deployment.
       "%,
     },
     {

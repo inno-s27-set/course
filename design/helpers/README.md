@@ -142,7 +142,7 @@ See the [counting plan](../plans/plan/PLAN-007/plan.ncl) for the instructor guid
 Give each outcome, activity and check a unique ID.
 List prerequisite outcomes first and reference outcome IDs from the activities and checks.
 Enter minutes once per activity, even when several outcomes share it.
-Write one ordered [operation list](../operations/README.md) in each activity. Put selected tools on each action.
+Write one ordered [operation list](#activity-operations) in each activity. Put selected tools on each action.
 Give each outcome CMP IDs in `targets` and a `rationale` explaining what guided practice leaves untested.
 The pilot review reads the linked catalogue titles, so regenerate it after renaming a record.
 Commit generated documents alongside their inputs.
@@ -165,6 +165,48 @@ Omit an array for unknown detail. An empty array means the author reviewed the f
 Keep staff demonstrations to exposure and assumptions. Schedule student decisions in a separate student activity.
 For paper predictions, give the expected response and set `tools = []`.
 Keep the anticipated path in the instructor material. The student prompt determines which steps to supply.
+
+### Activity operations
+
+An [activity](../glossary.md#activity) defines one expected sequence of actions in its own context.
+Each operation states what the actor does and the result an instructor could look for.
+An instructor can use this path to check feasibility and preparation. Students may choose a different path or stop early.
+Only a check or observation can establish what actually happened.
+
+Write a nonempty `operations` array in the [activity source](#scheduling-activities).
+Use the array order. The activity supplies the actor, task, time budget, support and outcomes.
+Keep an action separate when its result, required knowledge, tools or guidance matter for review.
+Include predictions and explanations that can be shown on paper.
+
+| Field | What to record |
+| --- | --- |
+| `action`, `result` | A specific action and its expected observable result |
+| `role` | `assume` for a familiar action, `introduce` for a demonstration, `guided` or `independent` for practice, `practise` if guidance is unknown |
+| `tools` | Selected tool references in this setting. Use `[]` for an action without a tool. Omit when undecided. |
+| `requires` | Concepts, principles or competencies needed before this action with the stated support |
+| `introduces` | Learning the instruction makes available during this action |
+| `practises` | Learning students exercise with the indicated level of help |
+
+The last three lists are optional. Give an item one role per operation.
+Use the [registry](../registry.ncl) for these learning references and tools.
+An operation has no shared ID. Refer to its activity and position when reviewing a particular plan revision.
+
+> **Example — Lecture Polls.**
+> Students receive a lookup for a different voter. They must choose both filters themselves.
+> The second action in [EX-006/inspect](../exercises/ex/EX-006.md#inspect--10-min) uses a composite key and practises inspecting stored state.
+>
+> ```nickel
+> {
+>   action = "Adapt the lookup to isolate Ana’s vote before the switch.",
+>   result = "The selected row shows A in poll 17.",
+>   role = "independent",
+>   tools = [r.tools.psql],
+>   requires = [r.concepts.composite_key],
+>   practises = [r.competencies.inspect_stored_state],
+> }
+> ```
+>
+> Supplying both filters would remove the need to choose the key. Seeing the same row would then tell us less about independent selection.
 
 ### Schedule an exercise
 
@@ -267,7 +309,7 @@ Membership and reading links never supply teaching roles.
 
 - List lecture exposure in `lecture.introduce`.
 - For learning across an activity, use `teaching`, for example `teaching = { PRIN-002 = "guided" }`.
-  Record narrower links on the [operation](../operations/README.md) where they apply.
+  Record narrower links on the [operation](#activity-operations) where they apply.
   Activity `requires` orders earlier activities. Operation `requires` names prior learning.
 - List items needed for an outcome in `items`. Keep prerequisite outcomes in `requires`.
 - On a check, use `items` only for the subset of the linked outcomes that the prompt can establish.
@@ -354,7 +396,7 @@ python3 -B design/helpers/test_workload.py
 ### Trace coverage across plans
 
 - In the [persistence plan](../plans/plan/PLAN-003/plan.ncl), the instructor introduces the writable layer and named volume.
-  Students practise [inspecting mounts](../operations/op/OP-015.md) and compare their prediction with what survives replacement.
+  Students practise inspecting mounts and compare their prediction with what survives replacement.
   The summary check asks them to explain survival with a changed mount using [PRIN-002](../principles/prin/PRIN-002.md).
   The Containers reading gives no evidence of practice with build caching.
 - In the [staging plan](../plans/plan/PLAN-004/plan.ncl), students investigate a service reachable only from the VM.
