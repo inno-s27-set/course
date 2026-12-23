@@ -4,6 +4,7 @@ status: draft
 requires:
 - PLAN-001
 - PLAN-002
+quiz: QUIZ-03
 exercises:
 - EX-001
 ---
@@ -17,6 +18,8 @@ exercises:
 ## Overview
 
 Prerequisites — [PLAN-001](../PLAN-001/README.md), [PLAN-002](../PLAN-002/README.md)
+
+Quiz — QUIZ-03
 
 Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../../topics/containers.md#worked-example) students use.
 

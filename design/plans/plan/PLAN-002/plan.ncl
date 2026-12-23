@@ -1,4 +1,5 @@
 {
+  quiz = "QUIZ-02",
   key = "revision",
   status = "draft",
   title = "The teacher still sees the wrong poll results after a merge",

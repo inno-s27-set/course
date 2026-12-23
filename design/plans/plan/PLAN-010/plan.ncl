@@ -1,4 +1,5 @@
 {
+  quiz = "QUIZ-10",
   key = "workshop",
   status = "draft",
   title = "Investigate a fault and justify a repair",

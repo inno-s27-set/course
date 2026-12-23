@@ -1,4 +1,5 @@
 {
+  quiz = "QUIZ-03",
   key = "persistence",
   status = "draft",
   problem_id = "PROB-001",

@@ -3,6 +3,7 @@ week: 2
 status: draft
 requires:
 - PLAN-001
+quiz: QUIZ-02
 exercises: []
 ---
 
@@ -15,6 +16,8 @@ exercises: []
 ## Overview
 
 Prerequisites — [PLAN-001](../PLAN-001/README.md)
+
+Quiz — QUIZ-02
 
 ### Teaching materials
 

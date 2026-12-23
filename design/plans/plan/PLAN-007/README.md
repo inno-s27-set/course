@@ -4,6 +4,7 @@ status: draft
 requires:
 - PLAN-006
 - PLAN-003
+quiz: QUIZ-07
 exercises:
 - EX-006
 - EX-013
@@ -19,6 +20,8 @@ exercises:
 ## Overview
 
 Prerequisites — [PLAN-006](../PLAN-006/README.md), [PLAN-003](../PLAN-003/README.md)
+
+Quiz — QUIZ-07
 
 The app works. Exercise 2 models two faults without changing it. Exercise 3 compares functions on independent inputs. See the [pilot decisions and gaps](../../../exercises/week-7.md).
 

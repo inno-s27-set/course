@@ -27,6 +27,12 @@ class PlanTests(unittest.TestCase):
         self.next_week = len(load_plans(self.root)) + 1
         self.draft_id = f"PLAN-{self.next_week:03}"
 
+    def test_quiz_matches_administration_week(self):
+        path = self.records / "PLAN-002/plan.ncl"
+        path.write_text(path.read_text().replace("QUIZ-02", "QUIZ-01"))
+        with self.assertRaisesRegex(ValueError, "PLAN-002 expects QUIZ-02"):
+            load_plans(self.root)
+
     def draft(self):
         folder = self.records / self.draft_id
         folder.mkdir()
@@ -58,6 +64,7 @@ class PlanTests(unittest.TestCase):
             self.assertEqual(yaml.safe_load(metadata), {
                 "week": plan["week"], "status": plan["status"],
                 "requires": [plans[key]["id"] for key in plan["requires"]],
+                **({"quiz": plan["quiz"]} if "quiz" in plan else {}),
                 "exercises": list(plan["exercises"]),
             })
             self.assertIn("## Overview\n", body)

@@ -8,6 +8,7 @@ let alignment = {
   "lookup" = ["W7-01"],
 } in
 {
+  quiz = "QUIZ-07",
   key = "count",
   status = "draft",
   title = "Why does Ana’s vote still count for A after the total is fixed?",

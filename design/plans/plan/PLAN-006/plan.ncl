@@ -1,4 +1,5 @@
 {
+  quiz = "QUIZ-06",
   key = "handler",
   status = "draft",
   title = "A valid vote change gets the wrong status",

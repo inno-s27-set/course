@@ -31,6 +31,9 @@ def load_plans(root=PLANS):
         if not path.is_file():
             raise ValueError(f"Missing {ident}/plan.ncl")
         plan = export_nickel(path, PLANS / "plan.ncl")
+        expected_quiz = f"QUIZ-{week:02}" if 2 <= week <= 10 else None
+        if plan.get("quiz") != expected_quiz:
+            raise ValueError(f"{ident} expects {expected_quiz or 'no quiz'}")
         key = plan.setdefault("key", ident)
         if key in plans:
             raise ValueError(f"Duplicate plan key {key}")

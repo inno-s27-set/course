@@ -1,4 +1,5 @@
 {
+  quiz = "QUIZ-05",
   key = "access",
   status = "draft",
   title = "A teacher cannot close their own poll",

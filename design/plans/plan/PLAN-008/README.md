@@ -4,6 +4,7 @@ status: draft
 requires:
 - PLAN-002
 - PLAN-007
+quiz: QUIZ-08
 exercises: []
 ---
 
@@ -16,6 +17,8 @@ exercises: []
 ## Overview
 
 Prerequisites — [PLAN-002](../PLAN-002/README.md), [PLAN-007](../PLAN-007/README.md)
+
+Quiz — QUIZ-08
 
 ### Teaching materials
 

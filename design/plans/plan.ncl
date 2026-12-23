@@ -8,6 +8,7 @@ let Session = {
   ..
 } in
 {
+  quiz | optional | String,
   key | optional | String,
   title | String,
   status | optional | String,

@@ -104,12 +104,16 @@ def views(plans, root=PLANS):
                      f"| {lecture} | {lab} | {implementation} | [Edit](plan/{ident}/plan.ncl) |")
         requires = [plans[key]["id"] for key in plan["requires"]]
         metadata = {"week": number, "status": plan["status"], "requires": requires}
+        if "quiz" in plan:
+            metadata["quiz"] = plan["quiz"]
         metadata["exercises"] = list(plan["exercises"])
         prior = ", ".join(f"[{ref}](../{ref}/README.md)" for ref in requires) or "none"
         lines = ["---", yaml.safe_dump(metadata, sort_keys=False).rstrip(), "---", "",
                  f"# {ident} · {plan['title']}", "", HEADER, "",
                  f"[Week {number}](../../README.md) · [Edit plan](plan.ncl)", "",
                  "## Overview", "", f"Prerequisites — {prior}", ""]
+        if "quiz" in plan:
+            lines.extend([f"Quiz — {plan['quiz']}", ""])
         if "outcomes" in plan:
             if plan.get("context"):
                 lines.extend([plan["context"], ""])

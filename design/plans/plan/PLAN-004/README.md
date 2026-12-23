@@ -4,6 +4,7 @@ status: draft
 requires:
 - PLAN-002
 - PLAN-003
+quiz: QUIZ-04
 exercises:
 - EX-002
 ---
@@ -17,6 +18,8 @@ exercises:
 ## Overview
 
 Prerequisites — [PLAN-002](../PLAN-002/README.md), [PLAN-003](../PLAN-003/README.md)
+
+Quiz — QUIZ-04
 
 Use the [Networking example](../../../topics/networking.md#worked-example) to separate the client location from the destination address.
 

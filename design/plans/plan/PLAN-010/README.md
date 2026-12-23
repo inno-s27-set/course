@@ -5,6 +5,7 @@ requires:
 - PLAN-006
 - PLAN-007
 - PLAN-008
+quiz: QUIZ-10
 exercises: []
 ---
 
@@ -17,6 +18,8 @@ exercises: []
 ## Overview
 
 Prerequisites — [PLAN-006](../PLAN-006/README.md), [PLAN-007](../PLAN-007/README.md), [PLAN-008](../PLAN-008/README.md)
+
+Quiz — QUIZ-10
 
 ### Teaching materials
 
