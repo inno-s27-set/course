@@ -150,7 +150,8 @@ Use `python3 design/helpers/render_scope.py --check` to detect stale output.
 
 ### Scheduling activities
 
-List timed lecture work in `lecture.activities` and lab investigations in the top-level `activities` array.
+List timed lecture work in `lecture.activities`. Define lab activities in each exercise’s `exercise.ncl`.
+The lab plan’s top-level `activities` array schedules exercises by ID or imports draft activities in teaching order.
 Omit the lecture list when the breakdown is unknown. Use `activities = []` under `lecture` for a reviewed lecture with no individually scheduled activities.
 A nonempty list must fill the lecture budget. Lab activities must fill each numbered `investigation` in order, excluding the shared routine.
 Only student lab activities can be practical checkpoints.
@@ -265,7 +266,7 @@ This excerpt from a possible `exercise.ncl` shows the capabilities and activitie
 }
 ```
 
-In the private `lab/plan.ncl`, schedule the exercise once at the right position among standalone activities.
+In the private `lab/plan.ncl`, schedule the exercise once in teaching order.
 
 ```nickel
 {
@@ -282,9 +283,9 @@ A practical check can set `checkpoint = "LAB-07/EX-04/compare"`.
 #### Check a schedule
 
 Give each exercise the sum of its activity minutes.
-Those activities fill the investigation budget alongside any standalone work.
+Those activities fill the investigation budget across the scheduled exercises.
 To require an earlier exercise activity, use its qualified `EX-NN/local-id` in the schedule entry.
-Put lecture, standalone and grading requirements in `software_need` on the corresponding activity or check.
+Put lecture, draft and grading requirements in `software_need` on the corresponding activity or check.
 Use `no_software` with a reason for work that needs none.
 Use top-level `software_requirements` for a list of shared setup needs or remaining outline requirements.
 Move outline requirements to the relevant exercise, activity or check as the plan becomes detailed.
@@ -326,7 +327,7 @@ Use `--check` to detect drift. Keep editorial status, build availability and obs
 | Outline | Teaching problem or performance check, depth limit, level and time budgets |
 | Learning design | Outcomes with actions, criteria, limits, competency targets and reasons. Each check has evidence, limits and a classification. |
 | Activity design | Scheduled work with support, supplied choices, decisions, results and tools for operations and sampled checks |
-| Implementation specification | Scheduled exercise implementations and direct software needs for lectures, standalone activities and checks |
+| Implementation specification | Scheduled exercise implementations and direct software needs for lectures, draft exercises and checks |
 | Rehearsal | Instructor acceptance and a timed walkthrough on the matching build and environment with all observations and capability verdicts |
 
 Inspect fixtures, reset steps and observable results in each [lab exercise directory](../../labs.md#exercise-layout).
@@ -359,7 +360,7 @@ A changed input makes prior evidence stale. Repeat the affected review or walkth
   and the judgment of evidence sufficiency in `evidence`. Use `verdict = "accepted"` or `"revise"`.
 - For an exercise schedule, use the lab commit pinned in the course and set `environment` under `lab` to the exact tested configuration.
   Report each activity’s observed `result` in a table such as `[rehearsal.observations."LAB-07/EX-04/compare"]`.
-  Include standalone lab activities by ID and qualify capability keys as `"LAB-07/EX-04/replay"`.
+  Include draft activities by their report ID and qualify capability keys as `"LAB-07/EX-04/replay"`.
 - In `[rehearsal]`, record `revision`, `observer`, matching `build` and `environment`, measured `minutes`
   and unresolved `deviations`. The budget covers the scheduled investigation or defense work excluding the shared routine.
   Use `deviations = []` only after checking for discrepancies. Record a successful run as `verdict = "passed"`.

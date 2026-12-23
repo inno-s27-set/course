@@ -18,6 +18,15 @@ let state = r.concepts.current_state_and_event_history in
   },
   requires = [],
   outcomes = [{
+    id = "baseline",
+    level = "Understand",
+    requires = [],
+    targets = [r.competencies.trace_behavior],
+    action = "Describe the initial poll.",
+    criterion = "Name the two voters and their choices.",
+    limit = "The page alone cannot establish how votes are stored.",
+    rationale = "The pair needs a common starting state.",
+  }, {
     id = "counts",
     level = "Apply",
     requires = [],
@@ -29,6 +38,20 @@ let state = r.concepts.current_state_and_event_history in
     rationale = "A changed choice separates history from current state.",
   }],
   activities = [{
+    id = "orient",
+    operations = [
+      {
+        action = "Read the starting poll aloud.",
+        result = "The group identifies the seeded poll.",
+        role = "guided",
+        tools = [],
+      },
+    ],
+    minutes = 5,
+    task = "Read the seeded poll aloud.",
+    support = "Display the starting page.",
+    outcomes = ["baseline"],
+  }, {
     id = "trace",
     operations = [
       {

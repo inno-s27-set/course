@@ -69,8 +69,9 @@ The [public fixture](design/helpers/fixtures/lab-07/lab/lab.ncl) shows how to au
 For Labs 01–10, edit the weekly lab tasks, time budgets and software requirements in `labs/lab-NN/lab/plan.ncl`.
 The corresponding course plan imports that record for instructor reports.
 The private `lab/lab.ncl` connects those budgets to local exercise IDs.
-Labs 03 and 04 keep detailed requirements for the second investigation in `lab/investigation.ncl`.
-The course catalog imports these records and the three Lab 07 exercise specs to preserve existing report IDs.
+Define lab activities in the corresponding `exercise.ncl`, including for drafts with detailed teaching notes.
+Labs 03 and 04 import draft activities into `lab/plan.ncl` and `lab/investigation.ncl` to preserve existing report IDs.
+Lab 07 schedules its four exercises by ID.
 
 For a draft, use the [draft contract](design/labs/draft.ncl) and list its ID in a schedule entry such as `{ drafts = ["EX-01", "EX-02"], minutes = 70 }`.
 The [group helper](design/labs/draft_group.ncl) adds the selected task budgets once.
@@ -82,13 +83,12 @@ When the exercise is ready, replace its draft allocation with an individual allo
    Exercise specs need two more `../` segments.
    Give the lab a stable `LAB-NN` ID, describe its environment and list its stack.
    Order investigations and their schedules as students encounter them.
-   Each schedule entry is a standalone activity or an exercise ID with allocated minutes.
+   Allocate minutes to an exercise ID or a group of drafts.
 2. Put each [exercise spec](design/helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
    Match its `EX-NN` ID to the directory and keep it through title or schedule changes.
    Use the [exercise contract](design/labs/exercise.ncl). Put publishable instructions in `student` and private evidence in `instructor`.
 3. List prior concepts, principles and competencies in the exercise’s `requires`. Give each activity one ordered list of [expected operations](design/helpers/README.md#activity-operations) with the learning needed, introduced or practised at each step.
    Give each activity local outcome IDs and record teaching roles, support and estimated minutes.
-   Standalone activities use the lab’s outcomes.
    On activities and outcomes, `requires` names earlier entries of the same kind in the same scope.
 4. Add the scheduled minutes within each investigation, then add the investigation budgets and `routine_minutes` to get the lab total.
    Count each allocation once. Exercise estimates can differ from the time reserved for practice and help.

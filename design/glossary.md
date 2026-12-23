@@ -7,10 +7,10 @@ Add a term here whenever readers need a shared meaning, even if it has no place 
 ## Activity
 
 A unit of work that addresses one or more [learning outcomes](#learning-outcome) when scheduled.
-An activity can cover one step of an [exercise](#exercise) or stand alone.
+Each lab activity belongs to an [exercise](#exercise).
 Its ordered [operations](#operation) describe one way the actor could complete the work.
 The exercise records estimated minutes, prompts, support and student choices for its activities.
-The plan records these for lecture and standalone work.
+The lecture session records these for lecture activities.
 Start a new activity when the decision, level of help, working state or evidence expected from students changes.
 See [teaching coverage](model.md#reading-teaching-coverage).
 See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).

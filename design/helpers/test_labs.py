@@ -79,7 +79,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(lab["stack"], ["TOOL-032", "TOOL-033"])
         self.assertEqual(exercise["requires"], ["CONCEPT-009"])
         self.assertEqual(index["LAB-07/EX-03/inspect"]["operations"][0]["tools"], ["TOOL-001"])
-        self.assertEqual(index["LAB-07/orient"]["minutes"], 5)
+        self.assertEqual(index["LAB-07/EX-01/orient"]["minutes"], 5)
         self.assertEqual(sum(a["minutes"] for a in exercise["activities"]), 45)
         self.assertEqual(lab["investigations"][1]["schedule"][0]["minutes"], 55)
         self.assertEqual(set(exercise["student"]), {"title", "sections"})
@@ -182,10 +182,13 @@ class LabTests(unittest.TestCase):
             (self.schedule, "LAB-07", "LAB-08", "unexpected lab ID"),
             (self.schedule, "EX-01", "EX-03", "Duplicate ID LAB-07/EX-03"),
             (self.schedule, "EX-01", "EX-02", "Missing LAB-07/EX-02"),
+            (self.schedule, '{ exercise = "EX-01", minutes = 45 }',
+             '{ id = "orient", minutes = 45, operations = [{ action = "Read", result = "Done", role = "guided" }], outcomes = ["baseline"], task = "Read", support = "Help" }',
+             "contract"),
             (self.schedule, "storage", "choices", "Duplicate ID choices"),
             (self.schedule, "180", "179", "allocated 180 of 179"),
-            (self.schedule, "40", "41", "investigation budget"),
-            (self.schedule, "40", "0", "contract"),
+            (self.schedule, "minutes = 45 }", "minutes = 46 }", "investigation budget"),
+            (self.schedule, "minutes = 45 }", "minutes = 0 }", "contract"),
             (self.schedule, "r.tools.fastapi", '"TOOL-999"', "TOOL-999"),
             (self.exercise, "EX-03", "EX-04", "expected EX-03"),
             (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),

@@ -35,7 +35,7 @@ Input revision `7b46f3e9f411747c5c02bd4c533009c296db29e92568d6b12c3425b80c0f1052
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-001/brief.md)
-  - Schedule lab activities and identify required exercises or standalone work.
+  - Schedule the exercises and define their activities.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
 - **Instructor review** · Unknown.
@@ -58,7 +58,7 @@ Input revision `e5054854ec012ca7a13fff9330304e5d6fa81c430ec615b37d6a3191fa8e479d
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-002/brief.md)
-  - Schedule lab activities and identify required exercises or standalone work.
+  - Schedule the exercises and define their activities.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
 - **Instructor review** · Unknown.
@@ -69,7 +69,7 @@ Input revision `e5054854ec012ca7a13fff9330304e5d6fa81c430ec615b37d6a3191fa8e479d
 
 [Plan](plan/PLAN-003/plan.ncl) · draft · [Brief](plan/PLAN-003/brief.md) · [Exercises](plan/PLAN-003/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `40c8a2d868e4049fa2da24f1879f1e3d09889faa870765116715ad48d043334f`
+Input revision `2a66b10e36eeb0643a0d578607dce4493970d1752897e93b4315f13234ef9106`
 
 - **Implementation specification** · [Brief](plan/PLAN-003/brief.md)
   - LAB-03/investigation-2 lacks a lab implementation.
@@ -82,7 +82,7 @@ Input revision `40c8a2d868e4049fa2da24f1879f1e3d09889faa870765116715ad48d043334f
 
 [Plan](plan/PLAN-004/plan.ncl) · draft · [Brief](plan/PLAN-004/brief.md) · [Exercises](plan/PLAN-004/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `6347397c715da81a0a453cfc28c24581904254bb599cf14665e4306fed3168d6`
+Input revision `6ba09793fe4210994bbcbe9ecd424385d493e8b091e0447e62b8c70b163514c2`
 
 - **Activity design** · [Plan](plan/PLAN-004/plan.ncl)
   - staff_tools unknown
@@ -114,7 +114,7 @@ Input revision `8bdbc23a5ac35d2d5d817e2a3c2dc30767232ec0658a1083b3d0d47129575c95
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-005/brief.md)
-  - Schedule lab activities and identify required exercises or standalone work.
+  - Schedule the exercises and define their activities.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
 - **Instructor review** · Unknown.
@@ -137,7 +137,7 @@ Input revision `e2d5c0f37e25643d055e08caa3d09969eea8a5fdf561531df6eacd22d03647fb
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-006/brief.md)
-  - Schedule lab activities and identify required exercises or standalone work.
+  - Schedule the exercises and define their activities.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
 - **Instructor review** · Unknown.
@@ -173,7 +173,7 @@ Input revision `ee76e21353da149ce8cf23f25c0226d2925eeeeae997e15e3e8333ca3e88bf48
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-008/brief.md)
-  - Schedule lab activities and identify required exercises or standalone work.
+  - Schedule the exercises and define their activities.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
 - **Instructor review** · Unknown.
@@ -196,7 +196,7 @@ Input revision `fc406f00746e6196e10dad4ddc52b376ab4b25c5de623c2610d9750c736a3419
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-009/brief.md)
-  - Schedule lab activities and identify required exercises or standalone work.
+  - Schedule the exercises and define their activities.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
 - **Instructor review** · Unknown.
@@ -219,7 +219,7 @@ Input revision `3cf5d3ef2ec5352dca75789a032c3622da6cfa10ff75683f14cf42b2ca7bbd4b
   - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-010/brief.md)
-  - Schedule lab activities and identify required exercises or standalone work.
+  - Schedule the exercises and define their activities.
   - Specify the lecture activities and their software needs.
   - Identify the checks and their evidence.
 - **Instructor review** · Unknown.
@@ -239,7 +239,7 @@ Input revision `0ceab6a3df86ecfe1e86ecca2b5b084ef349e57c56a4ada77e093a00a6e425b6
   - staff_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-011/brief.md)
-  - Schedule lab activities and identify required exercises or standalone work.
+  - Schedule the exercises and define their activities.
   - Identify the checks and their evidence.
 - Lecture · Inapplicable to the defense.
 - **Instructor review** · Unknown.

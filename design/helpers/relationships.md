@@ -6,7 +6,7 @@ The **Source** column identifies where to maintain the link or which judgment it
 Derive the reverse lookup in the last column from that source, even when an index or example repeats the link.
 
 Keep the starting situation, goal, decisions, observable result and variations in the [exercise record](../helpers/README.md#schedule-an-exercise).
-Record minutes, prompts, support and evidence choices in the lab exercise specification, in the [lecture session](../../lectures/lecture-07/session.ncl) and its material for lecture activities, and in the lab schedule for standalone work.
+Record minutes, prompts, support and evidence choices in the exercise specification for lab work and in the [lecture session](../../lectures/lecture-07/session.ncl) and its material for lecture activities.
 Describe supplied choices in the activity’s task or support text.
 [Split activities](../helpers/README.md#schedule-an-exercise) when the decision, support, working state or expected evidence changes.
 
@@ -37,7 +37,7 @@ Describe supplied choices in the activity’s task or support text.
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
 | Problem anchors plan | A plan can select one central problem. Several plans can select the same problem. | Optional `problem_id` in `plan.ncl` | Plans for a problem |
 | Problem motivates exercise | A problem can motivate several exercises and an exercise can serve several problems. | **Exercises** links in the [problem record](../problems/README.md) | Problems an exercise helps investigate |
-| Lecture or standalone activity requires software | State what the activity needs or why it needs none. | `software_need` or `no_software` on the activity | Demonstrations and standalone tasks to rehearse |
+| Lecture or draft activity requires software | State what the activity needs or why it needs none. | `software_need` or `no_software` on the activity | Demonstrations and draft exercises to rehearse |
 | Check requires software | Keep grading cases with the assessment or checker. | `software_need` or `no_software` on the check | Checks affected by a change |
 | Rehearsal tests a capability | Evidence applies to the tested revision and environment. | `rehearsal.capabilities` in the plan’s review, keyed by exercise and local name | Requirements with missing or unverified support |
 | Tool enables operation | Students can perform the action with this tool. | Local `operations[].tools` | Operations available with a tool |

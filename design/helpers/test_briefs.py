@@ -67,7 +67,7 @@ class BriefTests(unittest.TestCase):
         plan.pop("activities", None)
         plan.pop("checks", None)
         page = render(plan)
-        self.assertIn("Schedule lab activities", page)
+        self.assertIn("Schedule the exercises and define their activities.", page)
         self.assertIn("No exercises scheduled", page)
         self.assertIn("pinned shell", page)
 

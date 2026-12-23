@@ -14,7 +14,7 @@ No exercises scheduled.
 
 ## Gaps and verification
 
-- Schedule lab activities and identify required exercises or standalone work.
+- Schedule the exercises and define their activities.
 - Specify the lecture activities and their software needs.
 - Identify the checks and their evidence.
 - Capability support remains unverified in this brief. Check behavior on the pinned build.

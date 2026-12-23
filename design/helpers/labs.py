@@ -70,7 +70,6 @@ def load_lab(checkout):
         raise ValueError(f"{checkout}: unexpected lab ID {ident}")
     check_refs(ident, lab["stack"], registry["tools"].values())
     index = {ident: lab}
-    standalone = []
     investigations = {}
     for part in lab["investigations"]:
         add(investigations, part["id"], part)
@@ -80,19 +79,16 @@ def load_lab(checkout):
             if "drafts" in entry:
                 for key in entry["drafts"]:
                     read_exercise(root, ident, key, index, draft=True)
-            elif "exercise" in entry:
+            else:
                 key = entry["exercise"]
                 exercise = read_exercise(root, ident, key, index)
                 ref = f"{ident}/{key}"
                 check_refs(ref, exercise["requires"], registry["items"])
                 index_scope(ref, exercise["outcomes"], exercise["activities"], registry, index)
-            else:
-                standalone.append(entry)
 
     total = lab["routine_minutes"] + sum(part["minutes"] for part in investigations.values())
     if total != lab["minutes"]:
         raise ValueError(f"{ident}: allocated {total} of {lab['minutes']} minutes")
-    index_scope(ident, lab["outcomes"], standalone, registry, index)
     return index
 
 

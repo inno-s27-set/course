@@ -23,7 +23,7 @@ def specification_gaps(plan):
     """Structural gaps only. A complete specification makes no claim about a build."""
     gaps = []
     if not plan.get("activities"):
-        gaps.append("Schedule lab activities and identify required exercises or standalone work.")
+        gaps.append("Schedule the exercises and define their activities.")
     if plan.get("lecture") and not plan["lecture"].get("activities"):
         gaps.append("Specify the lecture activities and their software needs.")
     if not plan.get("checks"):
