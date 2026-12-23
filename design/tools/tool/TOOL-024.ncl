@@ -5,7 +5,7 @@
   title = "Python interpreter",
   group = "lab",
   order = 5,
-  setup = m%"
-    Staff specify the Python version and provide a script in the project environment.
+  description = m%"
+    A Python interpreter executes Python code from scripts, modules or an interactive prompt. It resolves imports using the active Python environment.
   "%,
 }

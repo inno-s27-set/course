@@ -6,7 +6,6 @@
   group = "stack",
   order = 1,
   description = m%"
-    The [backend](../../topics/backend.md) uses FastAPI to match HTTP requests to Python handlers.
+    FastAPI is a Python framework for building web APIs. It maps HTTP requests to [backend](../../topics/backend.md) functions and uses type annotations to validate input.
   "%,
-  index_note = "is the backend framework.",
 }

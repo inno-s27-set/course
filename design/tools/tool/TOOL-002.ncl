@@ -5,5 +5,7 @@
   title = "uv",
   group = "environment",
   order = 4,
-  setup = "Staff supply a project with uv available and identify its Python entry point.",
+  description = m%"
+    uv is a Python package and project manager. It resolves dependencies, creates virtual environments and runs commands in a project’s environment.
+  "%,
 }

@@ -1,6 +1,6 @@
 # Tools
 
-Use this inventory to choose tools for exercises and plan what staff supply.
+Use this inventory to understand what each tool does and choose tools for exercises.
 See [planned tool exposure](../curriculum/tools.md) across all weeks.
 All records are proposals. A listing adds no exam requirement.
 The [operations](../operations/README.md) describe what students do. A lab can select one of several tools for the same action.
@@ -34,7 +34,7 @@ Students use these interfaces to inspect evidence, change code or check a result
 
 ### Environment setup
 
-Set up direnv and its shell hook on the host. Verify the project environment in a fresh terminal before installing dependencies.
+These tools manage development environments and project dependencies.
 
 - [TOOL-028 · Terminal and shell](tool/TOOL-028.md)
 - [TOOL-013 · Nix](tool/TOOL-013.md)
@@ -63,8 +63,8 @@ Prefer Playwright for the browser exercise. Choose a type checker when preparing
 
 ### Application stack
 
-- [TOOL-032 · FastAPI](tool/TOOL-032.md) is the backend framework.
-- [TOOL-033 · PostgreSQL](tool/TOOL-033.md) is the database management system (DBMS). Students can connect through the [psql CLI](tool/TOOL-001.md).
+- [TOOL-032 · FastAPI](tool/TOOL-032.md)
+- [TOOL-033 · PostgreSQL](tool/TOOL-033.md)
 
 <!-- End tools -->
 
@@ -88,7 +88,8 @@ Use the name students encounter in the lab.
 Add a record when a lab identifies a stack component or students operate a tool directly.
 Record its [stable key](../helpers/README.md#shared-nickel-registry) and technology kind in the [Nickel source](tool/TOOL-001.ncl).
 Reuse the same ID in both roles. Listing a stack component alone implies no student practice or teaching coverage.
-For direct use, describe the prepared environment in the tool record. Link to the tool from the [operations](../operations/README.md) that use it.
+Use `description` to define what the tool is and what it does. Keep setup instructions in the [lab guide](../delivery/lab-lifecycle.md).
+Link to the tool from the [operations](../operations/README.md) that use it.
 Keep languages and formats such as SQL, Python, Bash syntax and YAML in the relevant topic guides.
 
 Copy an existing `tool/TOOL-NNN.ncl` record and assign the next unused number above the highest issued ID.

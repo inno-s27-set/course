@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-002.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff supply a project with uv available and identify its Python entry point.
+uv is a Python package and project manager. It resolves dependencies, creates virtual environments and runs commands in a project’s environment.

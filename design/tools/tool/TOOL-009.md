@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-009.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff provide the folder to open and a Python launch configuration.
+Visual Studio Code (VS Code) is a source code editor with an integrated terminal, debugging tools and extensions for individual languages.

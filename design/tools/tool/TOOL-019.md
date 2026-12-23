@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-019.ncl by render_tool_records.py -->
 
-## Lab setup
-
-If selected, staff supply the type checker, configuration and a fixture with a missing value.
+Pyright is a static type checker for Python. It uses annotations and inferred types to detect incompatible uses of values without running the program.

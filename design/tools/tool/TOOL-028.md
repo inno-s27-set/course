@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-028.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff identify the supported shells and give commands for the laptop and staging VM separately.
+A terminal displays text and passes keyboard input to a running program. A shell interprets commands, starts programs and connects their input and output.

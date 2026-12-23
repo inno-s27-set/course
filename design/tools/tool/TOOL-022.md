@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-022.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff supply installation instructions, a hook for each supported shell and a reviewed `.envrc` that activates the Nix environment.
+direnv is a shell extension that loads environment variables from an authorized `.envrc` file on entering a directory and restores the previous environment on leaving it.

@@ -5,5 +5,7 @@
   title = "Nix",
   group = "environment",
   order = 2,
-  setup = "Staff provide platform instructions and a flake with a development shell.",
+  description = m%"
+    Nix is a package manager and build system that can provide a project-specific development shell with a defined set of tools and dependencies.
+  "%,
 }

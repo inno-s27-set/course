@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-025.ncl by render_tool_records.py -->
 
-## Lab setup
-
-For labs with a frontend checkout, staff supply pnpm in the development shell and a lockfile.
+pnpm is a JavaScript package manager. It installs project dependencies from a shared package store and runs scripts defined in `package.json`.

@@ -5,7 +5,7 @@
   title = "pytest",
   group = "lab",
   order = 6,
-  setup = m%"
-    Staff include pytest in the project dependencies and supply a test identifier and fixture.
+  description = m%"
+    pytest is a Python testing framework. It discovers and runs tests, provides reusable test data through fixtures and reports how assertions failed.
   "%,
 }

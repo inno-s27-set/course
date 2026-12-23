@@ -5,5 +5,7 @@
   title = "Docker",
   group = "lab",
   order = 13,
-  setup = "Staff provide installation checks and identify the database data directory.",
+  description = m%"
+    Docker builds images and runs applications in containers. An image packages the application and its dependencies, and a container is an instance of that image.
+  "%,
 }

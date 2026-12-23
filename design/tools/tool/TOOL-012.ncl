@@ -5,5 +5,7 @@
   title = "Docker Compose",
   group = "lab",
   order = 14,
-  setup = "Staff supply the Compose file, project directory and service names.",
+  description = m%"
+    Docker Compose defines and runs multi-container applications. A Compose file describes services, the networks they share and the volumes they use for storage.
+  "%,
 }

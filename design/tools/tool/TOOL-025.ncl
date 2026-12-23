@@ -5,7 +5,7 @@
   title = "pnpm",
   group = "environment",
   order = 5,
-  setup = m%"
-    For labs with a frontend checkout, staff supply pnpm in the development shell and a lockfile.
+  description = m%"
+    pnpm is a JavaScript package manager. It installs project dependencies from a shared package store and runs scripts defined in `package.json`.
   "%,
 }

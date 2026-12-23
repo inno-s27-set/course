@@ -29,7 +29,8 @@ class ToolRecordTests(unittest.TestCase):
         self.assertIn("TOOL-001 · SQL client", self.page.read_text())
         index = self.guide.read_text()
         self.assertLess(index.index("TOOL-001 · SQL client"), index.index("TOOL-005 · pgAdmin"))
-        self.assertIn("## Lab setup", self.page.read_text())
+        self.assertIn("psql is a command-line client", self.page.read_text())
+        self.assertNotIn("## Lab setup", self.page.read_text())
         self.assertNotIn("## Lab setup", self.page.with_name("TOOL-033.md").read_text())
         self.guide.write_text(index.replace("SQL client", "Old title"))
         with self.assertRaisesRegex(ValueError, "Stale .*README.md"):
@@ -37,12 +38,15 @@ class ToolRecordTests(unittest.TestCase):
 
     def test_invalid_records(self):
         original = self.source.read_text()
+        description = original[original.index("  description ="):original.index('"%,') + 3]
         for old, new in [
             ('kind = "CLI"', 'kind = " "'),
             ('group = "lab"', 'group = "other"'),
             ("order = 7", "order = 0"),
-            ("  setup =", '  description = "Stack role",\n  setup ='),
-            ("  setup =", '  example = "Run a query",\n  setup ='),
+            (description, ""),
+            (description, '  description = " ",'),
+            (description, '  setup = "Prepare a database",' + description),
+            (description, '  example = "Run a query",' + description),
         ]:
             with self.subTest(new=new):
                 self.source.write_text(original.replace(old, new))

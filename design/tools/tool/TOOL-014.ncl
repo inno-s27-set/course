@@ -5,7 +5,7 @@
   title = "SSH",
   group = "lab",
   order = 15,
-  setup = m%"
-    Staff supply the VM address, username, host fingerprint and key setup instructions.
+  description = m%"
+    Secure Shell (SSH) is a protocol for authenticated, encrypted connections to remote machines. The ssh client can open a remote shell or run a single command.
   "%,
 }

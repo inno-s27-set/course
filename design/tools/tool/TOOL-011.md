@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-011.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff provide installation checks and identify the database data directory.
+Docker builds images and runs applications in containers. An image packages the application and its dependencies, and a container is an instance of that image.

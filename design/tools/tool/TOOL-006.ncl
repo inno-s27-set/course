@@ -5,8 +5,7 @@
   title = "Browser",
   group = "lab",
   order = 1,
-  setup = m%"
-    Staff provide the poll URL and separate teacher and student accounts.
-    Use separate profiles so voting as Ana leaves the teacher session intact.
+  description = m%"
+    A web browser retrieves resources over HTTP, renders pages and runs JavaScript. It also manages session data such as cookies.
   "%,
 }

@@ -5,7 +5,7 @@
   title = "Terminal and shell",
   group = "environment",
   order = 1,
-  setup = m%"
-    Staff identify the supported shells and give commands for the laptop and staging VM separately.
+  description = m%"
+    A terminal displays text and passes keyboard input to a running program. A shell interprets commands, starts programs and connects their input and output.
   "%,
 }

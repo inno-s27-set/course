@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-016.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff supply an HTTP URL reachable from the test host and a harmless status endpoint.
+curl is a command-line client for transferring data over network protocols. For HTTP, it can send a request and display the response headers and body.

@@ -5,5 +5,7 @@
   title = "VS Code",
   group = "lab",
   order = 3,
-  setup = "Staff provide the folder to open and a Python launch configuration.",
+  description = m%"
+    Visual Studio Code (VS Code) is a source code editor with an integrated terminal, debugging tools and extensions for individual languages.
+  "%,
 }

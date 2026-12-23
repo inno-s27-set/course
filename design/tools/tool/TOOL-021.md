@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-021.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff include `rg` in the shell and supply a log message from the running revision.
+ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories. By default it respects Git ignore rules.

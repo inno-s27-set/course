@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-013.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff provide platform instructions and a flake with a development shell.
+Nix is a package manager and build system that can provide a project-specific development shell with a defined set of tools and dependencies.

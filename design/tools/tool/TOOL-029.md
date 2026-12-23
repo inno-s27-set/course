@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-029.ncl by render_tool_records.py -->
 
-## Lab setup
-
-If selected, staff supply jq and a sample JSON response with a known field.
+jq is a command-line processor for JSON. Its filters select, transform and combine values from JSON input.

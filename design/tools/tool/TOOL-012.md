@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-012.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff supply the Compose file, project directory and service names.
+Docker Compose defines and runs multi-container applications. A Compose file describes services, the networks they share and the volumes they use for storage.

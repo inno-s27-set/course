@@ -5,7 +5,7 @@
   title = "GitLens",
   group = "candidate",
   order = 7,
-  setup = m%"
-    If selected, staff provide the VS Code extension and a checkout with the relevant history.
+  description = m%"
+    GitLens is a [VS Code](TOOL-009.md) extension that displays [Git](TOOL-007.md) history alongside source code, including the commit that last changed a line.
   "%,
 }

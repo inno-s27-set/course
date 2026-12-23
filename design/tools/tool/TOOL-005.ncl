@@ -5,7 +5,7 @@
   title = "pgAdmin",
   group = "lab",
   order = 8,
-  setup = m%"
-    Staff provide a connection to the seeded staging database and identify the current votes view.
+  description = m%"
+    pgAdmin is a graphical administration and query tool for [PostgreSQL](TOOL-033.md). It displays database objects and query results.
   "%,
 }

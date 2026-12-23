@@ -5,5 +5,7 @@
   title = "jq",
   group = "candidate",
   order = 6,
-  setup = "If selected, staff supply jq and a sample JSON response with a known field.",
+  description = m%"
+    jq is a command-line processor for JSON. Its filters select, transform and combine values from JSON input.
+  "%,
 }

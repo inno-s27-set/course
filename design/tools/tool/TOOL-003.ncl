@@ -5,7 +5,7 @@
   title = "Python debugger",
   group = "lab",
   order = 4,
-  setup = m%"
-    Staff provide a [local launch configuration](../../topics/backend.md#proposed-local-workflow) and a request that reaches the debug process.
+  description = m%"
+    A Python debugger pauses a [running program](../../topics/backend.md#proposed-local-workflow) at breakpoints and lets the programmer step through code and inspect variables in each stack frame.
   "%,
 }

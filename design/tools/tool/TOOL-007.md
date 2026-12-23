@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-007.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff supply a checkout, a patch and a base revision.
+Git is a distributed version control system. It records snapshots of files in commits and tracks how branches of history diverge and merge.

@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-024.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff specify the Python version and provide a script in the project environment.
+A Python interpreter executes Python code from scripts, modules or an interactive prompt. It resolves imports using the active Python environment.

@@ -5,7 +5,7 @@
   title = "curl",
   group = "lab",
   order = 16,
-  setup = m%"
-    Staff supply an HTTP URL reachable from the test host and a harmless status endpoint.
+  description = m%"
+    curl is a command-line client for transferring data over network protocols. For HTTP, it can send a request and display the response headers and body.
   "%,
 }

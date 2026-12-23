@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-003.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff provide a [local launch configuration](../../topics/backend.md#proposed-local-workflow) and a request that reaches the debug process.
+A Python debugger pauses a [running program](../../topics/backend.md#proposed-local-workflow) at breakpoints and lets the programmer step through code and inspect variables in each stack frame.

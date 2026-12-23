@@ -10,7 +10,7 @@ GROUPS = {
 Students use these interfaces to inspect evidence, change code or check a result.""",
     "environment": """### Environment setup
 
-Set up direnv and its shell hook on the host. Verify the project environment in a fresh terminal before installing dependencies.""",
+These tools manage development environments and project dependencies.""",
     "supplied": """### Supplied commands
 
 Students follow the lab instructions and check the result. Staff maintain the tasks and scripts.""",
@@ -22,10 +22,6 @@ Prefer Playwright for the browser exercise. Choose a type checker when preparing
 
 
 def render(ref, record):
-    if "description" in record:
-        body = record["description"]
-    else:
-        body = f"## Lab setup\n\n{record['setup']}"
     return f"""---
 key: {record['key']}
 kind: {record['kind']}
@@ -36,7 +32,7 @@ status: {record['status']}
 
 <!-- Generated from {ref}.ncl by render_tool_records.py -->
 
-{body}
+{record['description']}
 """
 
 
@@ -50,8 +46,7 @@ def listing(records):
             order = record["order"]
             if order in entries:
                 raise ValueError(f"{ref}: duplicate order {order} in {group}")
-            note = f" {record['index_note']}" if "index_note" in record else ""
-            entries[order] = f"- [{ref} · {record['title']}](tool/{ref}.md){note}"
+            entries[order] = f"- [{ref} · {record['title']}](tool/{ref}.md)"
         if entries:
             sections.append(intro + "\n\n" + "\n".join(entries[i] for i in sorted(entries)))
     return "\n\n".join(sections)

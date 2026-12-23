@@ -5,7 +5,7 @@
   title = "ripgrep",
   group = "candidate",
   order = 5,
-  setup = m%"
-    Staff include `rg` in the shell and supply a log message from the running revision.
+  description = m%"
+    ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories. By default it respects Git ignore rules.
   "%,
 }

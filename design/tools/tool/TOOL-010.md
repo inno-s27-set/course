@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-010.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff include pytest in the project dependencies and supply a test identifier and fixture.
+pytest is a Python testing framework. It discovers and runs tests, provides reusable test data through fixtures and reports how assertions failed.

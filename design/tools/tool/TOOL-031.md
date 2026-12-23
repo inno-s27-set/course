@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-031.ncl by render_tool_records.py -->
 
-## Lab setup
-
-If selected, staff supply ty and a fixture with an optional value.
+ty is a static type checker and language server for Python. It reports type errors and provides editors with type information about the code.

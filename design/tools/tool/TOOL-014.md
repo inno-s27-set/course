@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-014.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff supply the VM address, username, host fingerprint and key setup instructions.
+Secure Shell (SSH) is a protocol for authenticated, encrypted connections to remote machines. The ssh client can open a remote shell or run a single command.

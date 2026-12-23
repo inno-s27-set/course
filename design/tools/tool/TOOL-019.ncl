@@ -5,7 +5,7 @@
   title = "Pyright",
   group = "candidate",
   order = 3,
-  setup = m%"
-    If selected, staff supply the type checker, configuration and a fixture with a missing value.
+  description = m%"
+    Pyright is a static type checker for Python. It uses annotations and inferred types to detect incompatible uses of values without running the program.
   "%,
 }

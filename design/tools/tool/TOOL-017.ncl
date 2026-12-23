@@ -5,7 +5,7 @@
   title = "Swagger UI",
   group = "lab",
   order = 17,
-  setup = m%"
-    Staff expose the interactive API documentation and supply disposable accounts and request examples.
+  description = m%"
+    Swagger UI turns an OpenAPI description into interactive API documentation. It displays endpoints, parameters and response formats and can send requests to the API.
   "%,
 }

@@ -5,7 +5,7 @@
   title = "Course script (./lab)",
   group = "supplied",
   order = 2,
-  setup = m%"
-    Staff ship the proposed [deployment script](../../topics/integration.md) in the lab repository and document its checks.
+  description = m%"
+    `./lab` is the proposed [course deployment script](../../topics/integration.md). Its deploy command checks the repository and working tree before updating the staging instance from the student’s fork.
   "%,
 }

@@ -5,7 +5,7 @@
   title = "direnv",
   group = "environment",
   order = 3,
-  setup = m%"
-    Staff supply installation instructions, a hook for each supported shell and a reviewed `.envrc` that activates the Nix environment.
+  description = m%"
+    direnv is a shell extension that loads environment variables from an authorized `.envrc` file on entering a directory and restores the previous environment on leaving it.
   "%,
 }

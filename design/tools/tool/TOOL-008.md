@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-008.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff provide a forkable lab repository and a review partner or sample pull request.
+GitHub hosts [Git](TOOL-007.md) repositories and supports collaboration through issues, pull requests and code reviews.

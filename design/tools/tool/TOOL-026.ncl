@@ -5,7 +5,7 @@
   title = "Poe the Poet (poe)",
   group = "supplied",
   order = 1,
-  setup = m%"
-    If the lab uses Poe, staff include `poethepoet` in the project’s Python development dependencies and supply the task names.
+  description = m%"
+    Poe the Poet (`poe`) is a task runner for Python projects. It maps task names to commands, Python functions or sequences of other tasks.
   "%,
 }

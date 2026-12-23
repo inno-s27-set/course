@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-001.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff provide a connection command for a seeded database and a read-only account.
+psql is a command-line client for [PostgreSQL](TOOL-033.md). It sends SQL statements to the server and displays results and error messages.

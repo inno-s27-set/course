@@ -5,7 +5,7 @@
   title = "Browser DevTools",
   group = "lab",
   order = 2,
-  setup = m%"
-    Staff supply a browser profile and disposable poll data. The browser includes the developer tools.
+  description = m%"
+    Browser DevTools are built-in panels for inspecting a page’s live structure, styles, JavaScript execution, storage and network traffic.
   "%,
 }

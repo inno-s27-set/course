@@ -5,5 +5,7 @@
   title = "Ruff",
   group = "candidate",
   order = 2,
-  setup = "Staff supply project settings and a file with a known warning.",
+  description = m%"
+    Ruff is a Python linter and formatter. The linter flags potential problems in source code, and the formatter applies a consistent layout.
+  "%,
 }

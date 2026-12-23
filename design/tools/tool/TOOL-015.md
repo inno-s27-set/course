@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-015.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff supply a workflow and a run for a known revision.
+GitHub Actions runs automated workflows in response to repository events or manual requests. Each workflow defines jobs that run on machines called runners.

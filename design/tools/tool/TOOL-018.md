@@ -8,6 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-018.ncl by render_tool_records.py -->
 
-## Lab setup
-
-Staff supply project settings and a file with a known warning.
+Ruff is a Python linter and formatter. The linter flags potential problems in source code, and the formatter applies a consistent layout.
