@@ -1,4 +1,4 @@
-"""Generate shared Nickel bindings from the five course catalogs."""
+"""Generate shared Nickel bindings from the four course catalogs."""
 import argparse
 import re
 
@@ -6,7 +6,7 @@ import yaml
 
 from plans import HELPERS, ITEM_FOLDERS, catalogue_title
 
-FOLDERS = (*ITEM_FOLDERS.values(), "tools/tool", "competencies/cmp")
+FOLDERS = (*ITEM_FOLDERS.values(), "tools/tool")
 
 
 def bindings(design, folder):

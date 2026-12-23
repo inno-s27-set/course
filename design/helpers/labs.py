@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from plans import HELPERS, export_nickel, validate_activity
+from plans import HELPERS, export_nickel, operation_learning, validate_activity
 
 
 def check_refs(owner, refs, known):
@@ -34,9 +34,10 @@ def index_scope(scope, outcomes, activities, registry, index):
         check_refs(ref, step["outcomes"], local)
         check_refs(ref, step.get("requires", []), earlier)
         check_refs(ref, step.get("teaching", {}), registry["items"])
-        check_refs(ref, step.get("operations", []), registry["operations"].values())
-        check_refs(ref, step.get("operation_tools", {}).values(), registry["tools"].values())
         validate_activity(step, lecture=False)
+        for op in step["operations"]:
+            check_refs(ref, (item for item, _ in operation_learning(op)), registry["items"])
+            check_refs(ref, op.get("tools", []), registry["tools"].values())
         add(index, ref, step)
         earlier.add(step["id"])
 
@@ -61,7 +62,7 @@ def load_lab(checkout):
     design = HELPERS.parent
     lab = export_nickel(root / "lab.ncl", design / "labs/lab.ncl")
     registry = export_nickel(design / "registry.ncl")
-    registry["items"] = {ref for group in ("concepts", "principles", "operations")
+    registry["items"] = {ref for group in ("concepts", "principles", "competencies")
                          for ref in registry[group].values()}
     ident = lab["id"]
     folder = checkout.absolute().name

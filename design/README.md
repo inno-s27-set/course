@@ -57,7 +57,7 @@ The TA workload study cannot establish timings for Lecture Polls.
 | A term or abbreviation needs clarification | Update the [glossary](glossary.md). Update the [model](model.md) when relationships change. |
 | A subject needs its own scope and worked example | Add a [topic guide](topics/README.md#what-belongs-in-a-topic-guide). |
 | Students use another client for the same action | Follow the [tool rules](tools/README.md#adding-a-record) and link the client to the existing operation. |
-| Students perform a new reusable action with an observable result | Follow the [operation rules](operations/README.md#adding-a-record). Keep session instructions with the [activity](exercises/README.md#scheduling-and-review). |
+| Students perform an action within an activity | Follow the [operation rules](operations/README.md#adding-a-record). Keep session instructions with the [activity](exercises/README.md#scheduling-and-review). |
 | A student task has a distinct goal and observable result | [Write an exercise for its lab](exercises/README.md#adding-records) and schedule it in the weekly plan. |
 | Students make a distinct decision independently | Apply the [competency inclusion rules](competencies/README.md#when-to-add-a-competency) before creating a CMP record. |
 | A lab implementation changes | [Review each affected exercise](exercises/README.md#scheduling-and-review) and trace any gaps to the affected outcomes. |

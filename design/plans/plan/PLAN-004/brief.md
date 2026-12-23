@@ -11,7 +11,7 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 Draft exercise. No implementation available.
 
 - EX-002/probe · 35 min — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Identify the running container and inspect the published address and Caddy route to explain the two failures.
-- EX-002/retest · 30 min — Apply the patch and redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback.
+- EX-002/retest · 30 min — Advance the checkout to the patch and verify that loopback still reports the old build. Redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback.
 
 **Required capabilities**
 

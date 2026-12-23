@@ -30,12 +30,19 @@ let state = r.concepts.current_state_and_event_history in
   }],
   activities = [{
     id = "trace",
+    operations = [
+      {
+        action = "Annotate the printed events.",
+        result = "The trace shows the order of changes.",
+        role = "guided",
+        tools = [],
+      },
+    ],
     minutes = 40,
     outcomes = ["counts"],
     task = "Annotate each event.",
     support = "Model the first change.",
     teaching = { "%{state}" = "guided" },
-    no_operation = "Use the printed trace.",
   }],
   capabilities = { trace = "Provide an ordered list of vote events." },
   instructor = { evidence = ["Check that the student crosses out the superseded choice."] },

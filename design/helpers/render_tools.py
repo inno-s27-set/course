@@ -4,7 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 import re
 
-from plans import PLANS, activity_operations, load_plans, scheduled, validate_tools
+from plans import PLANS, activity_operations, load_plans, scheduled, validate_operation
 from render_competencies import load_competencies
 from render_scope import CURRICULUM, HELPERS, catalogue_title
 
@@ -68,19 +68,12 @@ def coverage(plan, profiles, tools):
 
     if "activities" not in plan:
         unknown.update(("Practised", "Assumed"))
-    defaults = plan.get("operation_tools", {})
-    used = set()
     assess(None)  # Without a checkpoint, only prior weeks establish practice.
     for activity in scheduled(plan):
         operations = activity_operations(activity)
-        local = activity.get("operation_tools", {})
-        validate_tools(local, operations)
-        selected = defaults | local
-        step = []
-        for op in operations:
-            catalogue_title(op, "operations/op")
-            used.add(op)
-            role = activity.get("teaching", {}).get(op, "practise")
+        for number, op in enumerate(operations, 1):
+            validate_operation(op, activity.get("actor", "student"), activity["id"])
+            role = op["role"]
             if role == "assume":
                 category = "Assumed"
             elif activity.get("actor") == "staff" or role == "introduce":
@@ -88,13 +81,11 @@ def coverage(plan, profiles, tools):
             else:
                 category = "Practised"
             detail = {"practise": "guidance unknown", "assume": "", "introduce": ""}.get(role, role)
-            if op not in selected:
+            if "tools" not in op:
                 unknown.add(category)
-            step.append(Use(category, selected.get(op), activity["id"], detail, op))
-        # A prerequisite must already hold on entry to the activity.
-        uses.extend(sorted(step, key=lambda use: use.category != "Assumed"))
+            for tool in op.get("tools", [None]):
+                uses.append(Use(category, tool, activity["id"], detail, f"{number}. {op['action']}"))
         assess(activity["id"])
-    validate_tools(defaults, used)
     if checks:
         raise ValueError(f"Unknown checkpoints in {plan['key']}")
     return uses, unknown

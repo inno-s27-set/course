@@ -1,13 +1,51 @@
 # Student operations
 
-An operation is an action a student can perform and show someone else.
-A [topic](../topics/README.md) describes what they study, a [tool](../tools/README.md) helps them act, and a [competency](../competencies/README.md) describes what they can decide and explain independently.
+An [activity](../glossary.md#activity) defines one expected sequence of actions in its own context.
+Each operation states what the actor does and the result an instructor could look for.
+An instructor can use this path to check feasibility and preparation. Students may choose a different path or stop early.
+Only a check or observation can establish what actually happened.
 
-For example, two students can run the same query and get the same row.
-If the instructions specify the voter, both have practised executing SQL.
-To see whether either can investigate a lost vote, change the case and ask which row would distinguish a lost write from a stale display.
+## Adding a record
 
-## Proposed records
+Write a nonempty `operations` array in the [activity source](../helpers/README.md#scheduling-activities).
+Use the array order. The activity supplies the actor, task, time budget, support and outcomes.
+Keep an action separate when its result, required knowledge, tools or guidance matter for review.
+Include predictions and explanations that can be shown on paper.
+
+| Field | What to record |
+| --- | --- |
+| `action`, `result` | A specific action and its expected observable result |
+| `role` | `assume` for a familiar action, `introduce` for a demonstration, `guided` or `independent` for practice, `practise` if guidance is unknown |
+| `tools` | Selected tool references in this setting. Use `[]` for an action without a tool. Omit when undecided. |
+| `requires` | Concepts, principles or competencies needed before this action with the stated support |
+| `introduces` | Learning the instruction makes available during this action |
+| `practises` | Learning students exercise with the indicated level of help |
+
+The last three lists are optional. Give an item one role per operation.
+Use the [registry](../registry.ncl) for these learning references and tools.
+An operation has no shared ID. Refer to its activity and position when reviewing a particular plan revision.
+
+> **Example — Lecture Polls.**
+> Students receive a lookup for a different voter. They must choose both filters themselves.
+> The second action in [EX-006/inspect](../exercises/ex/EX-006.md#inspect--10-min) uses a composite key and practises inspecting stored state.
+>
+> ```nickel
+> {
+>   action = "Adapt the lookup to isolate Ana’s vote before the switch.",
+>   result = "The selected row shows A in poll 17.",
+>   role = "independent",
+>   tools = [r.tools.psql],
+>   requires = [r.concepts.composite_key],
+>   practises = [r.competencies.inspect_stored_state],
+> }
+> ```
+>
+> Supplying both filters would remove the need to choose the key. Seeing the same row would then tell us less about independent selection.
+
+## Earlier examples
+
+These pages preserve worked examples and tool links for older references.
+Their OP numbers have no role in Nickel, topic membership, prerequisites or coverage.
 
 - [OP-001 · Execute a read-only SQL query](op/OP-001.md)
 - [OP-002 · Run a Python program](op/OP-002.md)
@@ -25,20 +63,3 @@ To see whether either can investigate a lost vote, change the case and ask which
 - [OP-014 · Inspect a workflow run](op/OP-014.md)
 - [OP-015 · Inspect a running container](op/OP-015.md)
 - [OP-016 · Run a supplied static check](op/OP-016.md)
-
-## Adding a record
-
-Give a reusable action a verb and an observable result.
-Keep tool-specific instructions in the linked tool record and session-specific steps in the [scheduled activity](../exercises/README.md#scheduling-and-review).
-If only the tool changes, link another tool to the same operation.
-
-Copy an existing record and assign the next unused number above the highest issued ID.
-Keep IDs stable and never reuse retired numbers.
-Update this index and the tool record.
-During migration, keep the existing **Topic** field for navigation.
-For example, [OP-011](op/OP-011.md) points to lab setup in delivery guidance.
-That link neither makes lab setup a topic nor lists all the topics that use the operation.
-Follow the [topic guide rules](../topics/README.md#what-belongs-in-a-topic-guide) for membership.
-Keep the activity and its guidance in the problem plan.
-Use the [topic review](../curriculum/topic-outcomes.md#reading-the-review) to distinguish guided practice from independent decisions in each exercise.
-A proposed operation adds no exam requirement.

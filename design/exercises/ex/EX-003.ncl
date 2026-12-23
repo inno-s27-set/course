@@ -1,13 +1,8 @@
-let r = import "../../registry.ncl" in
 {
   title = "Correlate a changed vote with a handler event",
   description = m%"
     Proposed exercise. Identify which of two events belongs to Ana’s change and show separately whether the change committed.
   "%,
-  teaching = {
-    "%{r.operations.execute_read_only_query}" = "assume",
-    "%{r.operations.find_request_in_logs}" = "practise",
-  },
   sections = [
     {
       heading = "Assume",

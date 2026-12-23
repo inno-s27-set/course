@@ -422,7 +422,7 @@ An applicable rule provides the expectation for <a href="#CMP-005">judging compl
 <article id="persistence-recover" data-week="3" data-kind="Activity"
             data-evidence="" data-status="">
             <small>W3 · Activity · persistence-recover · 15 min</small>
-            <h2>Reproduce the timeout. Identify the project and service with `docker compose ps` and inspect recent service logs. Stop and start only the application normally. Retry the supplied curl save and verify the original record and database uptime.</h2><footer>Practises <a href="#persistence">persistence</a></footer></article>
+            <h2>Record both IDs, uptimes and Ada’s vote before reproducing the timeout. Identify the project and service with `docker compose ps` and inspect recent service logs. Stop and start only the application normally. Retry the supplied curl save and verify the original record and database uptime.</h2><footer>Practises <a href="#persistence">persistence</a></footer></article>
 <article id="EX-001/compare" data-week="3" data-kind="Activity"
             data-evidence="" data-status="">
             <small>W3 · Activity · EX-001/compare · 35 min</small>
@@ -430,7 +430,7 @@ An applicable rule provides the expectation for <a href="#CMP-005">judging compl
 <article id="EX-001/repair" data-week="3" data-kind="Activity"
             data-evidence="" data-status="">
             <small>W3 · Activity · EX-001/repair · 50 min</small>
-            <h2>Apply the supplied patch mounting `records` at `/data` and check the Git diff. Save a fresh vote locally, replace only the database and verify the same record and volume. Predict the result with an empty volume, change the source and reattach the first one. Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote. Explain what automatic cleanup retains.</h2><footer>Practises <a href="#persistence">persistence</a></footer></article>
+            <h2>Apply the supplied patch mounting `records` at `/data` and check the Git diff. Recreate only PostgreSQL, verify the mount and confirm the old vote is still absent. Save a fresh vote locally, replace only the database and verify the same record and volume. Predict the result with an empty volume, change the source and reattach the first one. Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote. Explain what automatic cleanup retains.</h2><footer>Practises <a href="#persistence">persistence</a></footer></article>
 <article id="recovery-demo" data-week="3" data-kind="Check"
             data-evidence="Sample" data-status="Proposed">
             <small>W3 · Check · recovery-demo · Proposed · Sample</small>
@@ -462,7 +462,7 @@ An applicable rule provides the expectation for <a href="#CMP-005">judging compl
 <article id="EX-002/retest" data-week="4" data-kind="Activity"
             data-evidence="" data-status="">
             <small>W4 · Activity · EX-002/retest · 30 min</small>
-            <h2>Apply the patch and redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback.</h2><footer>Practises <a href="#staging">staging</a></footer></article>
+            <h2>Advance the checkout to the patch and verify that loopback still reports the old build. Redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback.</h2><footer>Practises <a href="#staging">staging</a></footer></article>
 <article id="build-demo" data-week="4" data-kind="Check"
             data-evidence="Sample" data-status="Proposed">
             <small>W4 · Check · build-demo · Proposed · Sample</small>
@@ -558,7 +558,7 @@ An applicable rule provides the expectation for <a href="#CMP-005">judging compl
 <article id="EX-006/inspect" data-week="7" data-kind="Activity"
             data-evidence="" data-status="">
             <small>W7 · Activity · EX-006/inspect · 10 min</small>
-            <h2>Predict the counts, capture the switch and try to isolate the affected choice.</h2><p>Guidance · Attempt individually. Record progress at ten minutes or the first hint.</p><footer>Practises <a href="#count">count</a> <a href="#W7-01">W7-01</a></footer></article>
+            <h2>Predict the counts, save the starting rows, capture the switch and try to isolate the affected choice.</h2><p>Guidance · Attempt individually. Record progress at ten minutes or the first hint.</p><footer>Practises <a href="#count">count</a> <a href="#W7-01">W7-01</a></footer></article>
 <article id="EX-006/join" data-week="7" data-kind="Activity"
             data-evidence="" data-status="">
             <small>W7 · Activity · EX-006/join · 20 min</small>

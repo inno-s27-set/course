@@ -4,7 +4,7 @@ let Proposal = {
   title | contracts.title,
   description | optional | contracts.text,
   sections | contracts.sections,
-  teaching | contracts.teaching,
+  teaching | optional | contracts.teaching,
 } in
 let Lab = {
   title | contracts.title,

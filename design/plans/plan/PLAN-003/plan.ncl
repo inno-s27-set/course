@@ -28,10 +28,17 @@ let r = import "../../../registry.ncl" in
     activities = [
       {
         id = "isolate",
+        operations = [
+          {
+            action = "Mark the stalled service on the timeline.",
+            result = "The database continues running.",
+            role = "introduce",
+            tools = [],
+          },
+        ],
         actor = "staff",
         minutes = 15,
         outcomes = ["W3-01"],
-        no_operation = "Read a printed service timeline.",
         no_software = "Project the supplied timeline.",
         task = "Model a stalled save while the database stays healthy. Contrast stopping one service with clearing the whole project.",
         support = "Use a different project and vote from the lab. Mark each service start time.",
@@ -41,11 +48,19 @@ let r = import "../../../registry.ncl" in
       },
       {
         id = "layers",
+        operations = [
+          {
+            action = "Trace both writes on the diagram.",
+            result = "Only the mounted write reaches the volume.",
+            role = "introduce",
+            tools = [],
+            introduces = [r.concepts.container_writable_layer, r.concepts.named_volume],
+          },
+        ],
         actor = "staff",
         minutes = 25,
         requires = ["isolate"],
         outcomes = ["W3-02"],
-        no_operation = "Trace writes on a diagram.",
         no_software = "Use annotated diagrams of two containers and a named volume.",
         task = "Draw the writable layer and a separate named volume. Trace a write inside a mount and another outside it. Compare restart with replacement.",
         support = "Leave the layer and volume labels visible. Separate container identity from process uptime.",
@@ -55,11 +70,20 @@ let r = import "../../../registry.ncl" in
       },
       {
         id = "predict-storage",
+        operations = [
+          {
+            action = "Mark surviving records after each intervention.",
+            result = "Both survive restart. Only mounted data survives replacement.",
+            role = "guided",
+            tools = [],
+            requires = [r.concepts.container_writable_layer, r.concepts.named_volume],
+            practises = [r.principles.restart_preserves_writable_layer],
+          },
+        ],
         actor = "student",
         minutes = 30,
         requires = ["layers"],
         outcomes = ["W3-02"],
-        no_operation = "Predict from printed paths before the reveal.",
         no_software = "Use paper diagrams and lookup transcripts.",
         task = "Predict which of two records survives restart and replacement when only one write falls under the mount. Explain why both may survive restart.",
         support = "Collect individual predictions before pair discussion. Reveal only the container IDs first.",
@@ -69,11 +93,20 @@ let r = import "../../../registry.ncl" in
       },
       {
         id = "predict-source",
+        operations = [
+          {
+            action = "Compare the two supplied lookup results.",
+            result = "An empty volume gives a successful empty result. An unreachable service gives no answer.",
+            role = "guided",
+            tools = [],
+            requires = [r.concepts.named_volume],
+            practises = [r.principles.replacement_reuses_mounted_data],
+          },
+        ],
         actor = "student",
         minutes = 20,
         requires = ["predict-storage"],
         outcomes = ["W3-02"],
-        no_operation = "Interpret supplied lookup results.",
         no_software = "Use printed mount sources and lookup results.",
         task = "Predict the result when the destination stays fixed and the volume source changes. Compare an empty lookup with an unavailable service.",
         support = "Ask what evidence would distinguish a disconnected volume from deletion.",
@@ -86,12 +119,12 @@ let r = import "../../../registry.ncl" in
   checks = [
     {
       id = "recovery-demo",
+      items = [r.competencies.recover_service],
       software_need = "Show Bo’s successful retry alongside Ada’s original choice, service IDs and uptime before and after recovery.",
       tested_tools = [r.tools.docker_compose, r.tools.curl],
       kind = "Proposed demonstration",
       checkpoint = "recover",
       outcomes = ["W3-01"],
-      items = [r.operations.inspect_container, r.operations.send_http_request],
       guidance = "guided",
       evidence = "Show the retry and its response, identify the running services and compare database uptime and the original record.",
       limit = "Use the supplied probes. A successful save alone cannot establish continuity.",
@@ -103,7 +136,7 @@ let r = import "../../../registry.ncl" in
       kind = "Proposed demonstration",
       checkpoint = "EX-001/repair",
       outcomes = ["W3-02"],
-      items = [r.concepts.named_volume, r.principles.replacement_reuses_mounted_data, r.operations.inspect_container],
+      items = [r.concepts.named_volume, r.principles.replacement_reuses_mounted_data],
       guidance = "guided",
       evidence = "Given a replacement using a different empty volume at `/data`, predict which vote remains visible. Inspect the mount and explain the result using its source and destination.",
       limit = "Supply the inspection command. Record predictions before hints. A supplied inspection command cannot establish independent probe selection. An absent vote cannot establish deletion of the original volume.",

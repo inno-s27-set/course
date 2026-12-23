@@ -1,49 +1,111 @@
+let r = import "../../design/registry.ncl" in
 let summarize = import "coverage.ncl" in
 let material = import "lecture.ncl" in
 {
   mentioned_tools = [],
   demonstrated_tools = std.array.dedup (std.array.flatten
-    (std.array.map (fun a => std.record.values a.operation_tools) activities)),
+    (std.array.map
+      (fun op => if op.role == "introduce" && std.record.has_field "tools" op then op.tools else [])
+      (std.array.flatten (std.array.map (fun a => a.operations) activities)))),
   minutes = 90,
   focus = material.focus,
   activities = std.array.map (fun a => a & material.prompts."%{a.id}" & summarize material a.id) [
     {
       id = "keys",
+      operations = [
+        {
+          action = "Browse the choices and match a voter to an account.",
+          result = "The poll and voter together identify a choice.",
+          role = "introduce",
+          tools = [r.tools.pgadmin],
+        },
+      ],
       actor = "staff",
       minutes = 15,
     },
     {
       id = "identify",
+      operations = [
+        {
+          action = "Mark the row affected by the switch.",
+          result = "The marked row belongs to voter 8 in poll 41.",
+          role = "guided",
+          tools = [],
+        },
+      ],
       actor = "student",
       minutes = 10,
       requires = ["keys"],
-      no_operation = "Annotate printed rows.",
     },
     {
       id = "history",
+      operations = [
+        {
+          action = "Tally the ordered updates and the current rows separately.",
+          result = "Poll 41 has A/B counts of 1/2 for events and 1/1 for current choices.",
+          role = "guided",
+          tools = [],
+        },
+      ],
       actor = "student",
       minutes = 15,
       requires = ["identify"],
-      no_operation = "Tally ordered changes on paper.",
     },
     {
       id = "lookup",
+      operations = [
+        {
+          action = "Filter the choices by poll and voter.",
+          result = "The query returns B for voter 8 in poll 41.",
+          role = "introduce",
+          tools = [r.tools.pgadmin],
+          requires = [r.concepts.composite_key],
+        },
+        {
+          action = "Join accounts by voter ID.",
+          result = "Each returned ID has a matching name.",
+          role = "introduce",
+          tools = [r.tools.pgadmin],
+        },
+        {
+          action = "After voter 8 switches to A in poll 41, rerun the lookup in a separate session.",
+          result = "The committed choice is A. Voter 9’s choice and the row in poll 42 are unchanged.",
+          role = "introduce",
+          tools = [r.tools.pgadmin],
+          introduces = [r.competencies.inspect_stored_state],
+        },
+      ],
       actor = "staff",
       minutes = 20,
       requires = ["history"],
     },
     {
       id = "group",
+      operations = [
+        {
+          action = "Group choices before and after filtering to poll 41.",
+          result = "A/B changes from 2/1 across both polls to 1/1 in poll 41.",
+          role = "introduce",
+          tools = [r.tools.pgadmin],
+        },
+      ],
       actor = "staff",
       minutes = 15,
       requires = ["lookup"],
     },
     {
       id = "forecast-counts",
+      operations = [
+        {
+          action = "Predict the groups after voter 9 switches to A.",
+          result = "A/B should be 2/0. The reported 1/1 has the right total but the wrong distribution.",
+          role = "guided",
+          tools = [],
+        },
+      ],
       actor = "student",
       minutes = 15,
       requires = ["group"],
-      no_operation = "Predict grouped results from the projected rows.",
     },
   ],
 }

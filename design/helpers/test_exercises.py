@@ -39,7 +39,7 @@ PLAN = """{
       outcomes = ["W1-01"],
       task = "Predict.",
       support = "Give the rule.",
-      no_operation = "Paper prediction.",
+      operations = [{action = "Predict.", result = "A count.", role = "guided", tools = []}],
       no_software = "On paper.",
     },
     {
@@ -98,12 +98,7 @@ EX = """{
       task = "Run the two candidates.",
       support = "Show the runner.",
       outcomes = ["W1-01"],
-      teaching = {
-        OP-002 = "guided",
-      },
-      operation_tools = {
-        OP-002 = "TOOL-024",
-      },
+      operations = [{action = "Run both.", result = "Two counts.", role = "guided", tools = ["TOOL-024"]}],
     },
     {
       id = "judge",
@@ -112,7 +107,7 @@ EX = """{
       task = "Give each verdict.",
       support = "Ask about totals.",
       outcomes = ["W1-01"],
-      no_operation = "Reason from counts.",
+      operations = [{action = "Compare counts.", result = "A verdict.", role = "guided", tools = []}],
     },
   ],
 }
@@ -142,14 +137,14 @@ class ExerciseTests(unittest.TestCase):
         persistence = records["EX-001"]
         self.assertEqual(persistence["concepts"], ["CONCEPT-001", "CONCEPT-002"])
         self.assertEqual(persistence["principles"], ["PRIN-001", "PRIN-002"])
-        self.assertEqual(persistence["activities"][1]["teaching"]["OP-010"], "assume")
+        self.assertEqual(persistence["activities"][1]["operations"][0]["role"], "assume")
         self.assertEqual(persistence["competencies"], ["CMP-003", "CMP-012"])
-        self.assertEqual(records["EX-003"]["teaching"]["OP-004"], "practise")
+        self.assertNotIn("operations", records["EX-003"])
         self.assertEqual(records["EX-003"]["activities"], [])
         for record in records.values():
             self.assertNotIn("CAP-", json.dumps(record))
         compare = records["EX-014"]
-        self.assertEqual(compare["operations"], ["OP-002"])
+        self.assertEqual(compare["tools"], ["TOOL-002", "TOOL-024"])
         self.assertEqual(compare["competencies"], ["CMP-004", "CMP-005", "CMP-006"])
         self.assertEqual(compare["activities"][-1]["competencies"], ["CMP-006"])
 
@@ -163,12 +158,12 @@ class ExerciseTests(unittest.TestCase):
     def test_proposal_contract(self):
         source = """{
           title = "Propose",
-          teaching = { OP-002 = "assume" },
+          teaching = { CONCEPT-002 = "assume" },
           sections = [{heading = "Goal", text = "Compare."}],
         }"""
         self.exercise.write_text(source)
-        self.assertEqual(catalogue(self.design)["EX-900"]["operations"], ["OP-002"])
-        for old, new in (("assume", "unknown"), ("OP-002", "CMP-004"),
+        self.assertEqual(catalogue(self.design)["EX-900"]["concepts"], ["CONCEPT-002"])
+        for old, new in (("assume", "unknown"), ("CONCEPT-002", "OP-002"),
                          ("teaching", "roles"), ("Compare.", " ")):
             with self.subTest(new=new), self.assertRaisesRegex(ValueError, "EX-900.ncl"):
                 self.exercise.write_text(source.replace(old, new))
@@ -177,7 +172,7 @@ class ExerciseTests(unittest.TestCase):
     def test_invalid_metadata(self):
         for old, new in (
             ("targets =", "target ="), ("CMP-004", "OP-004"), ("CMP-004", "CMP-999"),
-            ("guided", "unknown"), ("OP-002", "OP-999"), ("minutes = 50", "minutes = 0"),
+            ("guided", "unknown"), ("TOOL-024", "TOOL-999"), ("minutes = 50", "minutes = 0"),
             ('requires = ["run"]', 'requires = ["judge"]'),
         ):
             with self.subTest(new=new), self.assertRaises(ValueError):
@@ -193,6 +188,11 @@ class ExerciseTests(unittest.TestCase):
         self.assertIn("[EX-900 · Compare](ex/EX-900.md)", guide.read_text())
         self.assertIn("### run · 50 min", page.read_text())
         self.assertIn("Run each candidate on a fresh pair.", page.read_text())
+        self.assertIn("Tools — None", page.read_text())
+        self.exercise.write_text(EX.replace(', tools = []', ''))
+        generate_exercises(self.design)
+        self.assertIn("Tools — Unknown", page.read_text())
+        self.assertNotIn("Tools — None", page.read_text())
         for path in (page, guide):
             with self.subTest(path=path):
                 path.write_text(path.read_text().replace("Compare", "Stale"))

@@ -21,15 +21,13 @@ Use `subject` for what students encounter, `method` for how they encounter it
 and `level` for the intended Bloom level. A demonstration can model analysis.
 Its level alone says nothing about student independence or assessment.
 
-Use `teaching` for catalogue IDs and roles and `operation_tools` for demonstrations.
+Use `teaching` for slide learning items and roles. In `session.ncl`, list each activity’s expected `operations` in order with their tools and learning requirements.
 A slide can also explain a `connection` or compare alternatives in a `tradeoff`.
 The storage slide uses the same tradeoff text for projection and metadata.
 
 [coverage.ncl](coverage.ncl) follows each section’s slide order and retains
-each slide ID, method and level in the plan. It merges repeated item roles and
-tool selections within each activity. Conflicting roles for one item require
-separate activities under the current plan model. The session derives demonstrated
-tools from the activities. Only explicit teaching links contribute to the
+each slide ID, method and level in the plan. It merges repeated item roles within each activity. When the role changes within an activity, record the learning links on the individual operations.
+The session derives demonstrated tools from operations with the `introduce` role. Only explicit teaching links contribute to the
 [course coverage report](../../design/curriculum/topic-coverage.md).
 The final prediction is guided practice. It adds no graded check.
 

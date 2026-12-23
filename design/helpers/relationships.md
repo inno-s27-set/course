@@ -18,17 +18,17 @@ Describe supplied choices in the activity’s task or support text.
 | --- | --- | --- | --- |
 | Activity addresses outcome | Students work towards this performance. | Existing `activities[].outcomes` | Activities for an outcome |
 | Plan schedules exercise | A scheduled EX supplies its local activities and outcomes once. | [Schedule entry](README.md#schedule-an-exercise) in the plan | Plan and time budget for an exercise |
-| Activity uses concept, principle or operation | Students encounter or use this item in a specific role. | [Granular links](README.md#granular-teaching-links) in `activities[].teaching` or legacy OP IDs in `activities[].operations` | Activities using an item, by role |
+| Activity uses concept, principle or competency | Give a role for learning that spans the activity. | Optional `activities[].teaching` | Activities by role |
+| Activity defines operation | One expected sequence per activity. Each action belongs to that activity alone. | Ordered [operations](../operations/README.md) in `activities[].operations` | Owning activity and position |
+| Operation requires, introduces or practises a concept, principle or competency | Separate prior learning from planned teaching and practice. | Local `requires`, `introduces` and `practises` lists | Scheduled actions by learning item and role |
 | Check elicits evidence | A student may produce observations or explanations. | Existing `checks[].evidence` describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation |
 | Check samples outcome | The check probes a particular part of the performance. | `checks[].outcomes`, `evidence` and `limit`, with optional `items` and `guidance` | Checks for an outcome |
 | Criterion evaluates evidence | Decide which part of the standard the observation meets. | Judgment against the outcome criterion and limit | Evidence considered for a criterion |
 | Evidence informs competency | Decide what the student demonstrated with the help received. | Judgment using the CMP's expectations and the observed work | Evidence supporting a competency judgment |
 | Exercise cites constraint | Cite any applicable limits and explain their effect. Each limit can apply to many exercises. | Pilot links from each exercise to [course constraints](../constraints/README.md) | Exercises to review when a limit changes |
 | Exercise requires capability | Specify any behavior, control or observation needed to complete the task. | Local `capabilities` record in the EX | Exercises affected by a gap |
-| Exercise requires operation | Identify at least one action students must perform, including any assumed skills. | Pilot OP links with roles on the exercise | Exercises requiring an operation, by role |
-| Exercise uses concept or principle | Identify any distinctions or rules students assume or practise. | Pilot item links with roles on the exercise | Exercises using an item, by role |
-| Operation supports competency | The action can contribute to a decision. | Proposed CMP references on the OP record. Today its **Independent decision** gives an example. | Operations that can support a competency |
-| Outcome requires concept, principle or operation | The performance depends on this item. | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only. | Outcomes depending on an item |
+| Exercise requires prior learning | Explicit entry requirements apply before any of its activities. | Lab exercise `requires` plus review of its ordered actions | Exercises relying on an item |
+| Outcome requires concept, principle or competency | The performance depends on this item. | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only. | Outcomes depending on an item |
 | Outcome states criterion | The standard for this performance. | Existing `outcomes[].criterion` | Outcome owning the criterion |
 | Outcome targets competency | The performance contributes to a broader ability. | Existing `outcomes[].targets` and `rationale` | Outcomes targeting a CMP |
 | Plan contains activities, defines outcomes and specifies checks | A plan combines its own activities and outcomes with scheduled EX records. | Existing `plan.ncl` lists `activities`, `outcomes`, `checks` | Owning plan for each record |
@@ -40,8 +40,8 @@ Describe supplied choices in the activity’s task or support text.
 | Lecture or standalone activity requires software | State what the activity needs or why it needs none. | `software_need` or `no_software` on the activity | Demonstrations and standalone tasks to rehearse |
 | Check requires software | Keep grading cases with the assessment or checker. | `software_need` or `no_software` on the check | Checks affected by a change |
 | Rehearsal tests a capability | Evidence applies to the tested revision and environment. | `rehearsal.capabilities` in the plan’s review, keyed by exercise and local name | Requirements with missing or unverified support |
-| Tool enables operation | Students can perform the action with this tool. | Existing OP **Tools** list | Operations available with a tool |
-| Topic groups concept, principle or operation | The guide develops this distinction, prediction or action. An item may belong to several topics or none. | Optional [Members list](../topics/containers.md#members) in the guide, by record ID | Topics for an item |
+| Tool enables operation | Students can perform the action with this tool. | Local `operations[].tools` | Operations available with a tool |
+| Topic groups concept or principle | The guide develops this distinction or prediction. An item may belong to several topics or none. | Optional [Members list](../topics/containers.md#members) in the guide, by record ID | Topics for an item |
 
 ## Course review
 

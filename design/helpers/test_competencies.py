@@ -23,34 +23,27 @@ class ReviewTests(unittest.TestCase):
         guide = guide.split("## Operations and tools", 1)[1]
         for step in self.pilot["activities"]:
             row = next(line for line in guide.splitlines() if line.startswith(f"| {step['id']} |"))
-            for ref in activity_operations(step):
-                self.assertIn(f"operations/op/{ref}.md", row)
-            if "no_operation" in step:
-                self.assertIn(step["no_operation"], row)
+            for number, op in enumerate(activity_operations(step), 1):
+                self.assertIn(f"{number}. {op['action']} {op['result']}", row)
+                for tool in op["tools"]:
+                    self.assertIn(f"tools/tool/{tool}.md", row)
         for outcome in self.pilot["outcomes"]:
             row = next(line for line in guide.splitlines() if outcome["rationale"] in line)
             self.assertTrue(row.startswith(f"| {outcome['id']} |"))
             for ref in outcome["targets"]:
                 self.assertIn(f"competencies/cmp/{ref}.md", row)
-        for op, tool in self.pilot["operation_tools"].items():
-            self.assertIn(f"tools/tool/{tool}.md", guide)
-            self.assertIn(f"tools/tool/{tool}.md", (HELPERS.parent / f"operations/op/{op}.md").read_text())
-            self.assertIn(f"operations/op/{op}.md", (HELPERS.parent / f"tools/tool/{tool}.md").read_text())
 
     def test_invalid_pilot_mappings(self):
         for group, field, value, error in [
             ("activities", "operations", [], "operation mapping"),
             ("activities", "no_operation", "Conflicting explanation", "operation mapping"),
-            ("activities", "operations", ["OP-999"], "OP reference"),
+            ("activities", "operations", ["OP-999"], "Invalid operation"),
             ("outcomes", "targets", ["CMP-999"], "CMP reference"),
             ("outcomes", "rationale", " ", "competency mapping"),
-            ("operation_tools", "OP-001", "TOOL-999", "TOOL reference"),
         ]:
             with self.subTest(group=group, field=field):
                 pilot = load_plans()["count"]
-                item = pilot[group] if group == "operation_tools" else pilot[group][0]
-                if field == "operations":
-                    item.pop("teaching", None)
+                item = pilot[group][0]
                 item[field] = value
                 with self.assertRaisesRegex(ValueError, error):
                     render_pilot(pilot)

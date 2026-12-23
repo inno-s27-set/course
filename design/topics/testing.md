@@ -3,7 +3,6 @@
 ## Members
 
 - [CONCEPT-007 · Test oracle](../concepts/concept/CONCEPT-007.md)
-- [OP-008 · Run a supplied test](../operations/op/OP-008.md)
 
 ## Worked example
 

@@ -69,7 +69,7 @@ Input revision `5c2b204c4fca1f705366c8ec8916a8d46055ebc405b8e5b3d7c014e01a5c16f1
 
 [Plan](plan/PLAN-003/plan.ncl) · draft · [Brief](plan/PLAN-003/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `e8ec1db223931b006348472bb09de39527610c3a76dde376dad1b893e0463572`
+Input revision `23fb123546eda168ff1ec37331c821af81568e36b5e3534d4ae793ab12df750a`
 
 - **Implementation specification** · [Brief](plan/PLAN-003/brief.md)
   - EX-001 lacks a lab implementation.
@@ -82,15 +82,13 @@ Input revision `e8ec1db223931b006348472bb09de39527610c3a76dde376dad1b893e0463572
 
 [Plan](plan/PLAN-004/plan.ncl) · draft · [Brief](plan/PLAN-004/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `a6a6b73a610fd01d9ea68e6e59294966ee194f665f0a4bedfb72ac8b1b4c78a8`
+Input revision `5dce00b5fbf62da15deea14d1bd361f0d27582c1e5c7810e4b9409ae7480c70d`
 
 - **Activity design** · [Plan](plan/PLAN-004/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
   - lecture mentioned_tools unknown
   - lecture demonstrated_tools unknown
-  - EX-002/probe lacks tool for OP-015
-  - EX-002/retest lacks tool for OP-010
   - build-demo tested_tools unknown
   - route-demo tested_tools unknown
 - **Implementation specification** · [Brief](plan/PLAN-004/brief.md)
@@ -150,7 +148,7 @@ Input revision `6374adcd4257bf5514b3869a04c75eb94e95053b6b21e47be735b9aa2454d2c5
 
 [Plan](plan/PLAN-007/plan.ncl) · draft · [Brief](plan/PLAN-007/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `e7f586cb78e97c2975dc851e00deea5c43c4ed7ffd44e2d1452ec8c7c491c22d`
+Input revision `175bb5c15fce85fb1d8a33adc1a9502694b5889d0493ce13dee5aa60ca024bbc`
 
 - **Activity design** · [Plan](plan/PLAN-007/plan.ncl)
   - staff_tools unknown

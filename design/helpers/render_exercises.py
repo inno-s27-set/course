@@ -27,6 +27,9 @@ def render(ref, record):
         if not record["capabilities"]:
             lines.append("No software required.")
         lines.append("")
+    if record["entry_requirements"]:
+        lines.extend(["## Prior learning for the expected path", "",
+                      ", ".join(map(link, record["entry_requirements"])), ""])
     for group in ("outcomes", "activities"):
         if not record.get(group):
             continue
@@ -38,7 +41,7 @@ def render(ref, record):
                           entry["action" if outcome else "task"], ""])
             fields = ("items", "targets", "rationale", "requires", "criterion", "limit") if outcome else (
                 "actor", "outcomes", "requires", "support", "supplied", "decisions", "results",
-                "teaching", "operations", "operation_tools", "no_operation")
+                "teaching", "entry_requirements")
             for key in fields:
                 value = entry.get(key)
                 if not value:
@@ -46,10 +49,20 @@ def render(ref, record):
                 if isinstance(value, dict):
                     value = ", ".join(f"{link(k)} ({link(v)})" for k, v in value.items())
                 elif isinstance(value, list):
-                    value = ", ".join(map(link, value)) if key in ("items", "targets", "requires", "outcomes") else " ".join(value)
+                    value = ", ".join(map(link, value)) if key in ("items", "targets", "requires", "outcomes", "entry_requirements") else " ".join(value)
                 label = key.replace("_", " ").capitalize()
                 lines.append(f"- **{label}** — {value}")
             lines.append("")
+            if not outcome:
+                lines.extend(["**Expected operations**", ""])
+                for number, op in enumerate(entry["operations"], 1):
+                    lines.append(f"{number}. {op['action']} {op['result']} ({op['role']})")
+                    if not op.get("tools"):
+                        lines.append("   - Tools — " + ("None" if "tools" in op else "Unknown"))
+                    for field in ("tools", "requires", "introduces", "practises"):
+                        if op.get(field):
+                            lines.append(f"   - {field.capitalize()} — " + ", ".join(map(link, op[field])))
+                lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 

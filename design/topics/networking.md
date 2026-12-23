@@ -10,7 +10,6 @@ Domain registration, DNS administration and certificate provisioning are outside
 - [CONCEPT-004 · Loopback address](../concepts/concept/CONCEPT-004.md)
 - [CONCEPT-005 · Published port](../concepts/concept/CONCEPT-005.md)
 - [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../principles/prin/PRIN-003.md)
-- [OP-012 · Send an HTTP request](../operations/op/OP-012.md)
 
 ## Scope
 

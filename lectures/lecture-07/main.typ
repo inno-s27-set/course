@@ -100,7 +100,7 @@
         text(fill: teal, entry.method + " · " + entry.level)
       }
       parbreak()
-      label((a.teaching.pairs().map(((id, role)) => id + " (" + role + ")") + a.operation_tools.values()).join(" · "))
+      label((a.teaching.pairs().map(((id, role)) => id + " (" + role + ")") + a.operations.map(op => op.tools).flatten().dedup()).join(" · "))
     } else {
       v(1fr)
       render(s)

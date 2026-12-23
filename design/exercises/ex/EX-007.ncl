@@ -1,13 +1,9 @@
-let r = import "../../registry.ncl" in
 {
   title = "Compare the vote exchange with the results page",
   description = m%"
     Unscheduled. [EX-006/page](EX-006.md) now covers this comparison in Lab 07.
     The original proposal follows. Record Ana’s change while voting is open and compare the fresh results response with the page after closure. Identify the first observed discrepancy.
   "%,
-  teaching = {
-    "%{r.operations.check_page}" = "practise",
-  },
   sections = [
     {
       heading = "Practise",

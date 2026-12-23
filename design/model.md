@@ -17,17 +17,15 @@ Students distinguish [concepts](glossary.md#concept) and use [principles](glossa
 > Students use the lifetime of each kind of storage to predict which files survive container replacement.
 > They inspect the running container to check the assumptions behind their prediction.
 
-Several [topics](glossary.md#topic) can give the same [operation](glossary.md#operation) different contexts.
-A [tool](glossary.md#tool) gives the student a way to perform it.
+An [activity](glossary.md#activity) organizes a stage of work. Its [operations](operations/README.md) describe one expected path through that work.
+The activity supplies the situation, actor, support and outcomes. Each operation describes an action, its expected result and any [tools](glossary.md#tool) used.
+Students can take another path. A successful result alone cannot establish which path they took.
 
-> **Example.**
-> The database guide covers reading stored data, and several SQL clients can run the same query.
-
-One operation can contribute to several [competencies](glossary.md#competency).
-
-> **Example.**
-> Reading a row helps a student [inspect stored state](competencies/cmp/CMP-012.md).
-> Matching it to a request also helps them [trace system behavior](competencies/cmp/CMP-002.md).
+For each operation, distinguish what students already need from what instruction introduces and what they practise.
+All three roles can apply to concepts, principles and [competencies](glossary.md#competency).
+Read the actions in order. An earlier introduction or practice can provide planned preparation for a later action.
+A requirement that precedes all such preparation remains a prerequisite on entry. An explicit exercise entry requirement always applies before the first activity.
+Teaching coverage leaves individual readiness open.
 
 Competencies can draw on other competencies.
 
@@ -51,7 +49,7 @@ The plan schedules the exercises students will work on.
 A plan breaks a problem down into [learning outcomes](glossary.md#learning-outcome).
 Each outcome states an action, a [criterion](glossary.md#criterion) and a limit on what is expected.
 An outcome can depend on earlier outcomes in the plan.
-It can also name the concepts, principles and operations students need for the performance.
+It can also name the concepts, principles and competencies students need for the performance.
 
 An [activity](glossary.md#activity) can give students practice.
 A [check](glossary.md#check) gives someone a chance to observe what they achieved.
@@ -77,7 +75,7 @@ Did the application store her new choice?
 1. **Guided practice.**
    Give students a query for Ben's vote and ask them to show the row in [psql](tools/tool/TOOL-001.md).
    Running the same query in a graphical SQL client changes the tool.
-   The operation remains [execute a read-only SQL query](operations/op/OP-001.md).
+   The supplied filters let students retrieve the row without choosing the key.
 2. **Changed case.**
    Give students Ana's report and the working query for Ben.
    Ask them to predict what they would see if the write failed and if only the display was stale.
@@ -138,10 +136,17 @@ The diagram includes recorded links, proposed relationships and judgments.
 erDiagram
     TOPIC }o--o{ CONCEPT : groups
     TOPIC }o--o{ PRINCIPLE : groups
-    TOPIC }o--o{ OPERATION : groups
     PRINCIPLE }o--|{ CONCEPT : relates
     TOOL }o--o{ OPERATION : enables
-    OPERATION }o--o{ COMPETENCY : supports
+    OPERATION }o--o{ CONCEPT : requires
+    OPERATION }o--o{ CONCEPT : introduces
+    OPERATION }o--o{ CONCEPT : practises
+    OPERATION }o--o{ PRINCIPLE : requires
+    OPERATION }o--o{ PRINCIPLE : introduces
+    OPERATION }o--o{ PRINCIPLE : practises
+    OPERATION }o--o{ COMPETENCY : requires
+    OPERATION }o--o{ COMPETENCY : introduces
+    OPERATION }o--o{ COMPETENCY : practises
     PROBLEM }o--o{ EXERCISE : motivates
     PROBLEM |o--o{ PLAN : anchors
     PLAN }o--o| READING : recommends
@@ -153,16 +158,17 @@ erDiagram
     EXERCISE |o--|{ ACTIVITY : defines
     EXERCISE }o--o{ CONCEPT : uses
     EXERCISE }o--o{ PRINCIPLE : uses
-    EXERCISE }o--|{ OPERATION : requires
+    EXERCISE }o--o{ COMPETENCY : requires
     EXERCISE ||--o{ CAPABILITY : requires
     EXERCISE }o--o{ CONSTRAINT : cites
     ACTIVITY }|--|{ OUTCOME : addresses
     ACTIVITY }o--o{ CONCEPT : uses
     ACTIVITY }o--o{ PRINCIPLE : uses
-    ACTIVITY }o--o{ OPERATION : uses
+    ACTIVITY }o--o{ COMPETENCY : uses
+    ACTIVITY ||--|{ OPERATION : defines
     OUTCOME }o--o{ CONCEPT : requires
     OUTCOME }o--o{ PRINCIPLE : requires
-    OUTCOME }o--o{ OPERATION : requires
+    OUTCOME }o--o{ COMPETENCY : requires
     OUTCOME }o--o{ COMPETENCY : targets
     OUTCOME ||--|| CRITERION : states
     CHECK }|--|{ OUTCOME : samples
@@ -209,11 +215,11 @@ A summary plan can omit the lists of activities, outcomes and checks.
 ### Exercises and lab implementations
 
 An [exercise](glossary.md#exercise) belongs to one lab and keeps its EX ID through renames.
-Another lab can reuse the problem, operations, tools and competencies in a separate EX. A draft explicitly lacks an implementation.
+Another lab can reuse the problem, tools and competencies in a separate EX. A draft explicitly lacks an implementation.
 An implemented EX identifies its directory in the lab revision pinned by the course.
 
 The [exercise record](exercises/README.md#adding-records) owns the goal, prerequisites and locally identified activities.
-Each activity gives a duration estimate, teaching roles, prompt, support, decisions and expected evidence.
+Each activity gives a duration estimate, prompt, support, decisions, expected evidence and an ordered list of operations.
 Distinguish choices supplied by the instructor from those students make, including who selects the evidence.
 The plan schedules the EX in order with a time budget and retains its own lecture and standalone activities.
 Only scheduled activities contribute to planned coverage.

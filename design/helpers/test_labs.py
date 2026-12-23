@@ -59,7 +59,7 @@ class LabTests(unittest.TestCase):
         other = self.course / "labs/lab-08"
         copytree(self.lab, other)
         self.replace(other / "lab/lab.ncl", "LAB-07", "LAB-08")
-        self.replace(other / self.exercise.relative_to(self.lab), "Sketch", "Draw")
+        self.replace(other / self.exercise.relative_to(self.lab), "Sketch the final", "Draw the final")
         ref = "LAB-07/EX-03/predict"
         before = resolve(self.course, ref)
         self.assertEqual(before["task"], "Sketch the final rows.")
@@ -78,7 +78,7 @@ class LabTests(unittest.TestCase):
         exercise = index["LAB-07/EX-03"]
         self.assertEqual(lab["stack"], ["TOOL-032", "TOOL-033"])
         self.assertEqual(exercise["requires"], ["CONCEPT-009"])
-        self.assertEqual(index["LAB-07/EX-03/inspect"]["operation_tools"], {"OP-001": "TOOL-001"})
+        self.assertEqual(index["LAB-07/EX-03/inspect"]["operations"][0]["tools"], ["TOOL-001"])
         self.assertEqual(index["LAB-07/orient"]["minutes"], 5)
         self.assertEqual(sum(a["minutes"] for a in exercise["activities"]), 45)
         self.assertEqual(lab["investigations"][1]["schedule"][0]["minutes"], 55)
@@ -193,7 +193,11 @@ class LabTests(unittest.TestCase):
             (self.exercise, 'outcomes = ["rows"]', 'outcomes = ["absent"]', "absent"),
             (self.exercise, "requires = [key]", 'requires = ["CONCEPT-999"]', "CONCEPT-999"),
             (self.exercise, "requires = [key]", "requires = [r.tools.fastapi]", "contract"),
-            (self.exercise, "r.tools.psql", "r.tools.fastapi", "Invalid tool"),
+            (self.exercise, "r.tools.psql", '"TOOL-999"', "TOOL-999"),
+            (self.exercise, "r.tools.psql", "key", "contract"),
+            (self.exercise, 'role = "guided"', 'role = "guided", requires = ["OP-001"]', "contract"),
+            (self.exercise, 'role = "guided"', 'role = "guided", requires = ["CMP-999"]', "CMP-999"),
+            (self.exercise, 'role = "guided"', 'role = "guided", practises = [key, key]', "contract"),
             (self.exercise, "minutes = 15", "minutes = -1", "contract"),
         ]:
             with self.subTest(old=old, new=new):

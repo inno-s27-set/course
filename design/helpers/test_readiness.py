@@ -42,10 +42,10 @@ class ReadinessTests(unittest.TestCase):
         self.assertIn("Inapplicable to the defense", page)
 
     def test_unknown_tools_and_incomplete_coverage(self):
-        del self.plan["operation_tools"]["OP-012"]
+        del self.plan["activities"][0]["operations"][0]["tools"]
         del self.plan["activities"][0]["software_need"]
         _, _, activities, software = design_gaps(self.plan, self.profiles)
-        self.assertIn("recover lacks tool for OP-012", activities)
+        self.assertIn("recover lacks tools for operation 1", activities)
         self.assertIn("Specify software needs for lab recover.", software)
 
     def test_build_never_implies_review_or_rehearsal(self):

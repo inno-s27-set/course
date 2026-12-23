@@ -84,10 +84,10 @@ Use the name students encounter in the lab.
 Add a record when a lab identifies a stack component or students operate a tool directly.
 Record its [stable key](../helpers/README.md#shared-nickel-registry) and technology kind in the front matter.
 Reuse the same ID in both roles. Listing a stack component alone implies no student practice or teaching coverage.
-For direct use, describe the prepared environment, link the [operations](../operations/README.md) it supports and give a concrete example.
+For direct use, describe the prepared environment, describe the [actions](../operations/README.md) it supports and give a concrete example.
 For example, psql executes SQL queries and the Python interpreter runs Python programs.
 Keep languages and formats such as SQL, Python, Bash syntax and YAML in the relevant topic guides.
 
 Copy an existing record and assign the next unused number above the highest issued ID.
 Keep IDs stable and never reuse retired numbers.
-Update this index and link the tool from each relevant operation.
+Update this index and select the tool in each relevant activity’s operations.

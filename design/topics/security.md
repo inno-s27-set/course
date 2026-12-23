@@ -3,7 +3,6 @@
 ## Members
 
 - [CONCEPT-006 · Authorization](../concepts/concept/CONCEPT-006.md)
-- [OP-012 · Send an HTTP request](../operations/op/OP-012.md)
 
 ## Worked example
 

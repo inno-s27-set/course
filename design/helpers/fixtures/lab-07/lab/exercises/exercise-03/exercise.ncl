@@ -1,7 +1,6 @@
 let r = import "../../../../../../registry.ncl" in
 let Exercise = import "../../../../../../labs/exercise.ncl" in
 let key = r.concepts.composite_key in
-let query = r.operations.execute_read_only_query in
 {
   id = "EX-03",
   student = {
@@ -34,7 +33,7 @@ let query = r.operations.execute_read_only_query in
     id = "rows",
     level = "Analyze",
     requires = [],
-    items = [key, query],
+    items = [key],
     targets = [r.competencies.inspect_stored_state],
     action = "Compare predicted and stored choices.",
     criterion = "Identify the row replaced by Ana’s second vote.",
@@ -44,22 +43,35 @@ let query = r.operations.execute_read_only_query in
   activities = [
     {
       id = "predict",
+      operations = [
+        {
+          action = "Sketch the current rows.",
+          result = "Ana has B and Ben has A.",
+          role = "guided",
+          tools = [],
+        },
+      ],
       minutes = 15,
       task = "Sketch the final rows.",
       support = "Supply the column names.",
       outcomes = ["rows"],
       teaching = { "%{key}" = "assume" },
-      no_operation = "Work on paper.",
     },
     {
       id = "inspect",
+      operations = [
+        {
+          action = "Run the poll 7 query.",
+          result = "The stored votes match the sketch.",
+          role = "guided",
+          tools = [r.tools.psql],
+        },
+      ],
       minutes = 30,
       requires = ["predict"],
       task = "Run the query and explain the rows.",
       support = "Supply a read-only connection and the query.",
       outcomes = ["rows"],
-      teaching = { "%{query}" = "guided" },
-      operation_tools = { "%{query}" = r.tools.psql },
     },
   ],
   capabilities = { seed = "Replay the three votes for poll 7." },

@@ -1,11 +1,5 @@
 # Using architecture to investigate a failure
 
-## Members
-
-- [OP-006 · Check a page after a browser action](../operations/op/OP-006.md)
-- [OP-007 · Find a call in source code](../operations/op/OP-007.md)
-- [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md)
-
 ## Worked example
 
 Use this proposed diagram for [EX-010](../exercises/ex/EX-010.md).

@@ -1,9 +1,5 @@
 # Browser investigation
 
-## Members
-
-- [OP-006 · Check a page after a browser action](../operations/op/OP-006.md)
-
 ## Worked example
 
 In [EX-007](../exercises/ex/EX-007.md), predict what Ana should see after the owner closes poll 17.

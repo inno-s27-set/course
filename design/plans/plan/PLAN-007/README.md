@@ -96,7 +96,7 @@ Serve due and overdue checks before early requests.
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
-| 10 | **Student practice** · [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · EX-006/inspect — Predict the counts, capture the switch and try to isolate the affected choice.<br>**Student decisions** · Which filters identify the same choice across the switch?<br>**Expected results** · Record the prediction, filters, elapsed time and last unaided step, including any unfinished work. | Attempt individually. Record progress at ten minutes or the first hint.<br>**Supplied choices** · Lookup for a different voter and the working application | W7-01 |
+| 10 | **Student practice** · [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · EX-006/inspect — Predict the counts, save the starting rows, capture the switch and try to isolate the affected choice.<br>**Student decisions** · Which filters identify the same choice across the switch?<br>**Expected results** · Record the prediction, filters, elapsed time and last unaided step, including any unfinished work. | Attempt individually. Record progress at ten minutes or the first hint.<br>**Supplied choices** · Lookup for a different voter and the working application | W7-01 |
 | 20 | **Student practice** · [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · EX-006/join — Complete the lookup and explain which accounts and rows contribute. Match the request to the event and locate the write.<br>After EX-006/inspect<br>**Student decisions** · Which IDs connect these observations? Which row is a control?<br>**Expected results** · Show Ana A then B in 17, Ben A and Ana A in 18 unchanged, and the event and handler for the switch. | Offer missing steps after recording the first attempt.<br>**Supplied choices** · Account join and trace hints | W7-01 |
 | 15 | **Eligible for a practical check** · [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · EX-006/page — Compare the refreshed counts with the results response and the earlier prediction.<br>After EX-006/join<br>**Student decisions** · Which request supplied this page? Why does the other poll contribute nothing?<br>**Expected results** · Match the fresh 1/1 result to the selected choices. Record any discrepancy before continuing. | Check the active account and closure state before interpreting the display.<br>**Supplied choices** · Owner and voter roles | W7-01 |
 
@@ -105,9 +105,9 @@ Serve due and overdue checks before early requests.
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
 | 8 | **Student practice** · [EX-013 · Explain two wrong results](../../../exercises/ex/EX-013.md) · EX-013/predict — Predict the stored choice under two explanations for 2/0.<br>After EX-006/page<br>**Student decisions** · What observation would rule out each explanation?<br>**Expected results** · A lost switch predicts A. A tally error permits a stored B. | Collect the competing predictions before the replay.<br>**Supplied choices** · The reported 3/0 and 2/0 and an unchanged voter | W7-02 |
-| 12 | **Student practice** · [EX-013 · Explain two wrong results](../../../exercises/ex/EX-013.md) · EX-013/compare — Compare grouped SQL with the inputs to both faulty counts.<br>After EX-013/predict<br>**Student decisions** · Which row explains the extra vote?<br>**Expected results** · Poll 18 adds Ana’s A. Restricting to 17 changes 3/0 to 2/0 while retaining a B. | Supply the grouping query and replay. Ask for predictions before revealing output.<br>**Supplied choices** · Supplied lab example | W7-02, W7-03 |
-| 10 | **Student practice** · [EX-013 · Explain two wrong results](../../../exercises/ex/EX-013.md) · EX-013/explain — Reconcile the working result and the faulty output on identical choices.<br>After EX-013/compare<br>**Student decisions** · What can the replay establish about the live application?<br>**Expected results** · The faulty tally credits both votes to A. The working API and tally give 1/1. Identify which observations came from each. | Ask for a reason to revise the preferred explanation.<br>**Supplied choices** · Supplied lab example | W7-03 |
-| 7 | **Student practice** · [EX-014 · Compare two repairs](../../../exercises/ex/EX-014.md) · EX-014/choose — Choose a pair that separates the candidates. Predict the rule and both outputs.<br>**Student decisions** · Which input exposes an even split that preserves the total?<br>**Expected results** · Two A votes require 2/0 while the split gives 1/1. | Record whether the two-B example supplied the decision.<br>**Supplied choices** · Both functions and the original 1/1 result | W7-04, W7-05 |
+| 12 | **Student practice** · [EX-013 · Explain two wrong results](../../../exercises/ex/EX-013.md) · EX-013/compare — Compare grouped SQL with the inputs to both faulty counts.<br>After EX-013/predict<br>**Student decisions** · Which row explains the extra vote?<br>**Expected results** · Poll 18 adds Ana’s A. Restricting to 17 changes 3/0 to 2/0 while retaining a B. | Supply the grouping query and replay. Ask for predictions before revealing output.<br>**Supplied choices** · Grouping query and read-only Python replay | W7-02, W7-03 |
+| 10 | **Student practice** · [EX-013 · Explain two wrong results](../../../exercises/ex/EX-013.md) · EX-013/explain — Reconcile the working result and the faulty output on identical choices.<br>After EX-013/compare<br>**Student decisions** · What can the replay establish about the live application?<br>**Expected results** · The faulty tally credits both votes to A. The working API and tally give 1/1. Identify which observations came from each. | Ask for a reason to revise the preferred explanation.<br>**Supplied choices** · Grouping query and read-only Python replay | W7-03 |
+| 7 | **Student practice** · [EX-014 · Compare two repairs](../../../exercises/ex/EX-014.md) · EX-014/choose — Choose a pair that separates the candidates. Predict the rule and both outputs.<br>After EX-013/explain<br>**Student decisions** · Which input exposes an even split that preserves the total?<br>**Expected results** · Either matching pair exposes the split. Record whether the student chose it or used the supplied case. | Record whether the two-B example supplied the decision.<br>**Supplied choices** · Both functions, the original 1/1 result and a worked two-B case | W7-04, W7-05 |
 | 10 | **Eligible for a practical check** · [EX-014 · Compare two repairs](../../../exercises/ex/EX-014.md) · EX-014/judge — Compare observed and expected counts for each function and rerun the selected candidate.<br>After EX-014/choose<br>**Student decisions** · Which result passes the total check and fails the per-choice check?<br>**Expected results** · The even split fails on a matching pair. The working function passes the tested cases. | Ask for a verdict against the rule for each candidate.<br>**Supplied choices** · Supplied lab example | W7-04, W7-05 |
 | 8 | **Student practice** · [EX-014 · Compare two repairs](../../../exercises/ex/EX-014.md) · EX-014/vary — Predict both outputs for a partner’s changed input and justify a check.<br>After EX-014/judge<br>**Student decisions** · What does another passing example leave open?<br>**Expected results** · Explain the observed counts and the limits of the sample. Exclude claims about API behavior. | Record any suggestion that supplied the check.<br>**Supplied choices** · A partner-selected input | W7-05 |
 
@@ -119,51 +119,71 @@ Unlisted items have unknown coverage.
 
 | Source | Role | Item |
 | --- | --- | --- |
-| keys | Exposure | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md)<br>[OP-005 · Browse stored rows](../../../operations/op/OP-005.md) |
+| keys | Exposure | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
 | identify | Guided practice | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
 | history | Guided practice | [CONCEPT-010 · Current state and event history](../../../concepts/concept/CONCEPT-010.md)<br>[PRIN-004 · The latest accepted update determines a replacement value](../../../principles/prin/PRIN-004.md) |
-| lookup | Exposure | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) |
-| group | Exposure | [CONCEPT-010 · Current state and event history](../../../concepts/concept/CONCEPT-010.md)<br>[OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md)<br>[PRIN-005 · Moving one item between groups preserves the total](../../../principles/prin/PRIN-005.md) |
+| lookup | 1. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
+| lookup | 3. Exposure | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
+| group | Exposure | [CONCEPT-010 · Current state and event history](../../../concepts/concept/CONCEPT-010.md)<br>[PRIN-005 · Moving one item between groups preserves the total](../../../principles/prin/PRIN-005.md) |
 | forecast-counts | Guided practice | [CONCEPT-007 · Test oracle](../../../concepts/concept/CONCEPT-007.md)<br>[PRIN-005 · Moving one item between groups preserves the total](../../../principles/prin/PRIN-005.md) |
-| EX-006/inspect | Independent practice | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) |
-| EX-006/inspect | Assumed prerequisite | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md)<br>[OP-007 · Find a call in source code](../../../operations/op/OP-007.md) |
-| EX-006/join | Guided practice | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md)<br>[OP-007 · Find a call in source code](../../../operations/op/OP-007.md) |
-| EX-006/page | Guided practice | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) |
-| EX-013/compare | Guided practice | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md)<br>[OP-002 · Run a Python program](../../../operations/op/OP-002.md) |
-| EX-013/explain | Guided practice | [OP-002 · Run a Python program](../../../operations/op/OP-002.md) |
-| EX-014/judge | Guided practice | [OP-002 · Run a Python program](../../../operations/op/OP-002.md) |
-| EX-014/vary | Guided practice | [OP-002 · Run a Python program](../../../operations/op/OP-002.md) |
-| W7-01 | Required for outcome | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md)<br>[OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md)<br>[OP-007 · Find a call in source code](../../../operations/op/OP-007.md) |
-| W7-02 | Required for outcome | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md)<br>[OP-002 · Run a Python program](../../../operations/op/OP-002.md) |
-| W7-03 | Required for outcome | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md)<br>[OP-002 · Run a Python program](../../../operations/op/OP-002.md) |
-| W7-04 | Required for outcome | [OP-002 · Run a Python program](../../../operations/op/OP-002.md) |
-| W7-05 | Required for outcome | [OP-002 · Run a Python program](../../../operations/op/OP-002.md) |
-| filter-demo | Demonstration (guided) | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) |
-| replay-demo | Demonstration (guided) | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md)<br>[OP-002 · Run a Python program](../../../operations/op/OP-002.md) |
-| repeat-demo | Demonstration (guided) | [OP-002 · Run a Python program](../../../operations/op/OP-002.md) |
+| EX-006/inspect | 1. Independent practice | [PRIN-004 · The latest accepted update determines a replacement value](../../../principles/prin/PRIN-004.md) |
+| EX-006/inspect | 2. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
+| EX-006/inspect | 2. Independent practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
+| EX-006/inspect | 3. Independent practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
+| EX-006/inspect | 5. Independent practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
+| EX-006/inspect | 6. Assumed prerequisite | [CMP-015 · Locate code by responsibility](../../../competencies/cmp/CMP-015.md) |
+| EX-006/join | 1. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
+| EX-006/join | 1. Guided practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
+| EX-006/join | 2. Guided practice | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) |
+| EX-006/join | 3. Guided practice | [CMP-015 · Locate code by responsibility](../../../competencies/cmp/CMP-015.md) |
+| EX-006/page | 3. Guided practice | [CMP-015 · Locate code by responsibility](../../../competencies/cmp/CMP-015.md) |
+| EX-006/page | 4. Guided practice | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
+| EX-013/predict | 1. Assumed prerequisite | [PRIN-004 · The latest accepted update determines a replacement value](../../../principles/prin/PRIN-004.md) |
+| EX-013/predict | 1. Independent practice | [CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md) |
+| EX-013/compare | 1. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
+| EX-013/compare | 2. Guided practice | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
+| EX-013/compare | 3. Guided practice | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) |
+| EX-013/explain | 1. Guided practice | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
+| EX-013/explain | 2. Guided practice | [CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md) |
+| EX-014/choose | 1. Assumed prerequisite | [PRIN-005 · Moving one item between groups preserves the total](../../../principles/prin/PRIN-005.md) |
+| EX-014/choose | 1. Guided practice | [CONCEPT-007 · Test oracle](../../../concepts/concept/CONCEPT-007.md) |
+| EX-014/judge | 1. Assumed prerequisite | [CONCEPT-007 · Test oracle](../../../concepts/concept/CONCEPT-007.md) |
+| EX-014/judge | 1. Guided practice | [CMP-004 · Evaluate competing repairs](../../../competencies/cmp/CMP-004.md) |
+| EX-014/judge | 2. Guided practice | [CMP-005 · Judge compliance with supplied quality criteria](../../../competencies/cmp/CMP-005.md) |
+| EX-014/vary | 1. Guided practice | [CMP-006 · Judge whether a check can detect a violation](../../../competencies/cmp/CMP-006.md) |
+| W7-01 | Required for outcome | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
+| W7-02 | Required for outcome | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
+| W7-03 | Required for outcome | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
+| W7-04 | Required for outcome | [CMP-004 · Evaluate competing repairs](../../../competencies/cmp/CMP-004.md) |
+| W7-05 | Required for outcome | [CONCEPT-007 · Test oracle](../../../concepts/concept/CONCEPT-007.md) |
+| filter-demo | Demonstration (guided) | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
+| replay-demo | Demonstration (guided) | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
+| repeat-demo | Demonstration (guided) | [CMP-004 · Evaluate competing repairs](../../../competencies/cmp/CMP-004.md) |
 
 ## Operations and tools
 
-Each row follows one activity in the instructor guide.
+Each row shows one expected path.
+Students may take another path.
+Results describe what to look for.
 Only tools identified in the pilot or its linked instructions are named.
 
 | Activity | Operations and tools |
 | --- | --- |
-| keys | [OP-005 · Browse stored rows](../../../operations/op/OP-005.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md) |
-| identify | No separate operation. Annotate printed rows. |
-| history | No separate operation. Tally ordered changes on paper. |
-| lookup | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md) |
-| group | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) with [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md) |
-| forecast-counts | No separate operation. Predict grouped results from the projected rows. |
-| EX-006/inspect | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) with [TOOL-001 · psql](../../../tools/tool/TOOL-001.md)<br>[OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md)<br>[OP-007 · Find a call in source code](../../../operations/op/OP-007.md) with [TOOL-009 · VS Code](../../../tools/tool/TOOL-009.md) |
-| EX-006/join | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) with [TOOL-001 · psql](../../../tools/tool/TOOL-001.md)<br>[OP-004 · Find a request in the logs](../../../operations/op/OP-004.md) with [TOOL-028 · Terminal and shell](../../../tools/tool/TOOL-028.md)<br>[OP-007 · Find a call in source code](../../../operations/op/OP-007.md) with [TOOL-009 · VS Code](../../../tools/tool/TOOL-009.md) |
-| EX-006/page | [OP-006 · Check a page after a browser action](../../../operations/op/OP-006.md) with [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md) |
-| EX-013/predict | No separate operation. Reason from the reported symptom. |
-| EX-013/compare | [OP-001 · Execute a read-only SQL query](../../../operations/op/OP-001.md) with [TOOL-001 · psql](../../../tools/tool/TOOL-001.md)<br>[OP-002 · Run a Python program](../../../operations/op/OP-002.md) with [TOOL-024 · Python interpreter](../../../tools/tool/TOOL-024.md) |
-| EX-013/explain | [OP-002 · Run a Python program](../../../operations/op/OP-002.md) with [TOOL-024 · Python interpreter](../../../tools/tool/TOOL-024.md) |
-| EX-014/choose | No separate operation. Predict before running either function. |
-| EX-014/judge | [OP-002 · Run a Python program](../../../operations/op/OP-002.md) with [TOOL-024 · Python interpreter](../../../tools/tool/TOOL-024.md) |
-| EX-014/vary | [OP-002 · Run a Python program](../../../operations/op/OP-002.md) with [TOOL-024 · Python interpreter](../../../tools/tool/TOOL-024.md) |
+| keys | 1. Browse the choices and match a voter to an account. The poll and voter together identify a choice. (Exposure · [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md)) |
+| identify | 1. Mark the row affected by the switch. The marked row belongs to voter 8 in poll 41. (Guided practice · No tools) |
+| history | 1. Tally the ordered updates and the current rows separately. Poll 41 has A/B counts of 1/2 for events and 1/1 for current choices. (Guided practice · No tools) |
+| lookup | 1. Filter the choices by poll and voter. The query returns B for voter 8 in poll 41. (Exposure · [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md))<br>2. Join accounts by voter ID. Each returned ID has a matching name. (Exposure · [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md))<br>3. After voter 8 switches to A in poll 41, rerun the lookup in a separate session. The committed choice is A. Voter 9’s choice and the row in poll 42 are unchanged. (Exposure · [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md)) |
+| group | 1. Group choices before and after filtering to poll 41. A/B changes from 2/1 across both polls to 1/1 in poll 41. (Exposure · [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md)) |
+| forecast-counts | 1. Predict the groups after voter 9 switches to A. A/B should be 2/0. The reported 1/1 has the right total but the wrong distribution. (Guided practice · No tools) |
+| EX-006/inspect | 1. Predict the counts after Ana’s switch in poll 17. The prediction assigns one vote to each choice. (Independent practice · No tools)<br>2. Adapt the lookup to isolate Ana’s vote before the switch. The selected row shows A in poll 17. (Independent practice · [TOOL-001 · psql](../../../tools/tool/TOOL-001.md))<br>3. Save the current choices for both polls before changing the vote. Poll 17 has two A votes and poll 18 has Ana’s A. (Independent practice · [TOOL-001 · psql](../../../tools/tool/TOOL-001.md))<br>4. Preserve the Network log and capture Ana’s switch to B in poll 17. The vote request carries B and the response includes a request ID. (Assumed prerequisite · [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md), [TOOL-023 · Browser DevTools](../../../tools/tool/TOOL-023.md))<br>5. Repeat the lookup with the same filters. The selected row now shows B. (Independent practice · [TOOL-001 · psql](../../../tools/tool/TOOL-001.md))<br>6. Locate the vote handler in source. The handler matches the captured request. (Assumed prerequisite · [TOOL-009 · VS Code](../../../tools/tool/TOOL-009.md)) |
+| EX-006/join | 1. Join the choices to accounts and compare with the saved rows from before the switch. Ben’s choice and Ana’s vote in poll 18 stay unchanged. (Guided practice · [TOOL-001 · psql](../../../tools/tool/TOOL-001.md))<br>2. Match the vote response’s X-Request-ID to the server event. The event identifies the same request. (Guided practice · [TOOL-023 · Browser DevTools](../../../tools/tool/TOOL-023.md), [TOOL-028 · Terminal and shell](../../../tools/tool/TOOL-028.md))<br>3. Trace the event to the write in the handler. The write uses the matching poll and voter. (Guided practice · [TOOL-009 · VS Code](../../../tools/tool/TOOL-009.md)) |
+| EX-006/page | 1. Refresh as Ana before closure and check her personal choice. Ana sees B in poll 17. (Assumed prerequisite · [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md))<br>2. Close poll 17 as Mira and switch back to Ana. Poll 17 is closed and Ana can request results. (Assumed prerequisite · [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md))<br>3. Follow the results handler to the poll filter and tally. The query selects poll 17 and the tally counts each selected choice. (Guided practice · [TOOL-009 · VS Code](../../../tools/tool/TOOL-009.md))<br>4. Refresh poll 17 and compare the page and results response with the prediction. Both show 1/1 for the two current choices. (Guided practice · [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md), [TOOL-023 · Browser DevTools](../../../tools/tool/TOOL-023.md)) |
+| EX-013/predict | 1. Predict Ana’s stored choice under each explanation. A lost switch predicts A. A counting error allows B. (Independent practice · No tools) |
+| EX-013/compare | 1. Group the choices with and without the poll filter. Poll 18 adds one A. (Guided practice · [TOOL-001 · psql](../../../tools/tool/TOOL-001.md))<br>2. Predict both faulty counts and the working tally before running the script. The predictions are 3/0 across polls, 2/0 for poll 17 and 1/1 with the working tally. (Guided practice · No tools)<br>3. Run the supplied replay once and record the inputs and all three counts. Filtering removes one A but the faulty tally still reports 2/0. (Guided practice · [TOOL-002 · uv](../../../tools/tool/TOOL-002.md), [TOOL-024 · Python interpreter](../../../tools/tool/TOOL-024.md)) |
+| EX-013/explain | 1. Compare the two recorded tallies for poll 17 with the SQL rows. The faulty tally credits both votes to A while the working tally gives 1/1. (Guided practice · No tools)<br>2. Refresh as Ana and compare the live results response with the replay. The API gives 1/1. The faulty outputs occurred only in the replay. (Guided practice · [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md), [TOOL-023 · Browser DevTools](../../../tools/tool/TOOL-023.md)) |
+| EX-014/choose | 1. Choose a pair and predict the required counts and both candidates’ outputs. Two A votes require 2/0 and two B votes require 0/2. The split returns 1/1 for either pair. (Guided practice · No tools) |
+| EX-014/judge | 1. Run both functions on identical inputs and compare totals and per-choice counts. The split fails on a matching pair. The other candidate passes the sample. (Guided practice · [TOOL-002 · uv](../../../tools/tool/TOOL-002.md), [TOOL-024 · Python interpreter](../../../tools/tool/TOOL-024.md))<br>2. Give a verdict for each function and rerun the chosen function on both cases. The working tally passes both cases. The split preserves the total but violates the per-choice rule. (Guided practice · [TOOL-002 · uv](../../../tools/tool/TOOL-002.md), [TOOL-024 · Python interpreter](../../../tools/tool/TOOL-024.md)) |
+| EX-014/vary | 1. Restore both functions, predict their outputs for the partner’s input and run the revised check. The observed counts support a verdict limited to the tested case. (Guided practice · [TOOL-002 · uv](../../../tools/tool/TOOL-002.md), [TOOL-024 · Python interpreter](../../../tools/tool/TOOL-024.md)) |
 
 ## Competencies practised
 

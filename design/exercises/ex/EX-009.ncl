@@ -5,7 +5,6 @@ let r = import "../../registry.ncl" in
     Proposed exercise. Predict and demonstrate which supplied checks detect an ignored switch. Explain a remaining blind spot.
   "%,
   teaching = {
-    "%{r.operations.run_test}" = "practise",
     "%{r.concepts.test_oracle}" = "practise",
   },
   sections = [

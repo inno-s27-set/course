@@ -9,5 +9,4 @@ let combine = fun field =>
 {
   coverage = entries,
   teaching = combine "teaching",
-  operation_tools = combine "operation_tools",
 }

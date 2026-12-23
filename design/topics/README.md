@@ -29,11 +29,11 @@ Change one condition to test whether students can use the reasoning again.
 
 The [Containers example](containers.md#worked-example) walks through the storage failure, the repair and a follow-up question.
 Link [concepts](../concepts/README.md) where students distinguish things, [principles](../principles/README.md) where they explain a result and [operations](../operations/README.md) where they act.
-Keep reusable definitions and rules in those records.
+Keep reusable definitions and rules in concept and principle records. Describe the expected actions inside activities.
 Give enough context to follow the case without opening every link.
 
 For [explicit membership](../model.md#catalogue), follow [Containers](containers.md#members).
-Use one `## Members` section with one link per bullet.
+For concepts and principles, use one `## Members` section with one link per bullet.
 Use the record’s full heading, including its ID, as the link text.
 An item can belong to several guides.
 The links in the index above help readers browse.

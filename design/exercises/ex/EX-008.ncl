@@ -6,7 +6,6 @@ let r = import "../../registry.ncl" in
   "%,
   teaching = {
     "%{r.concepts.authorization}" = "practise",
-    "%{r.operations.send_http_request}" = "practise",
   },
   sections = [
     {

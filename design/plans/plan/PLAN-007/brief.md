@@ -10,7 +10,7 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 Directory in the pinned lab · `lab-07/lab/exercises/exercise-01`
 
-- EX-006/inspect · 10 min — Predict the counts, capture the switch and try to isolate the affected choice.
+- EX-006/inspect · 10 min — Predict the counts, save the starting rows, capture the switch and try to isolate the affected choice.
 - EX-006/join · 20 min — Complete the lookup and explain which accounts and rows contribute. Match the request to the event and locate the write.
 - EX-006/page · 15 min — Compare the refreshed counts with the results response and the earlier prediction.
 

@@ -36,7 +36,7 @@ let alignment = {
   checks = [
     {
       id = "filter-demo",
-      items = [r.operations.execute_read_only_query],
+      items = [r.competencies.inspect_stored_state],
       guidance = "guided",
       tested_tools = [r.tools.psql],
       checkpoint = "EX-006/page",
@@ -48,7 +48,7 @@ let alignment = {
     },
     {
       id = "replay-demo",
-      items = [r.operations.execute_read_only_query, r.operations.run_python],
+      items = [r.competencies.reconcile_metric],
       guidance = "guided",
       tested_tools = [r.tools.psql, r.tools.python_interpreter],
       kind = "Optional observation",
@@ -59,7 +59,7 @@ let alignment = {
     },
     {
       id = "repeat-demo",
-      items = [r.operations.run_python],
+      items = [r.competencies.evaluate_repairs],
       guidance = "guided",
       tested_tools = [r.tools.python_interpreter],
       checkpoint = "EX-014/judge",

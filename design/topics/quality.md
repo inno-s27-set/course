@@ -3,7 +3,6 @@
 ## Members
 
 - [CONCEPT-008 · Measurement boundary](../concepts/concept/CONCEPT-008.md)
-- [OP-008 · Run a supplied test](../operations/op/OP-008.md)
 
 ## Worked example
 

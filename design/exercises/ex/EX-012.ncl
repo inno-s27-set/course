@@ -1,18 +1,8 @@
-let r = import "../../registry.ncl" in
 {
   title = "Separate a poll filter fault from a tally fault",
   description = m%"
     Unscheduled Lab 07 draft. See the [pilot gaps](../week-7.md#what-the-pilot-leaves-open) before implementing the sequential repairs.
   "%,
-  teaching = {
-    "%{r.operations.apply_patch}" = "assume",
-    "%{r.operations.find_request_in_logs}" = "practise",
-    "%{r.operations.find_call}" = "practise",
-    "%{r.operations.execute_read_only_query}" = "practise",
-    "%{r.operations.inspect_at_breakpoint}" = "practise",
-    "%{r.operations.run_test}" = "practise",
-    "%{r.operations.deploy_to_staging}" = "practise",
-  },
   sections = [
     {
       heading = "Starting situation",

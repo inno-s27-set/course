@@ -8,6 +8,7 @@ Add a term here whenever readers need a shared meaning, even if it has no place 
 
 A unit of work that addresses one or more [learning outcomes](#learning-outcome) when scheduled.
 An activity can cover one step of an [exercise](#exercise) or stand alone.
+Its ordered [operations](#operation) describe one way the actor could complete the work.
 The exercise records estimated minutes, prompts, support and student choices for its activities.
 The plan records these for lecture and standalone work.
 Start a new activity when the decision, level of help, working state or evidence expected from students changes.
@@ -96,11 +97,12 @@ A [problem](#problem) gives students an engineering situation to investigate.
 
 ## Operation
 
-A reusable action with a result the student can show.
-See [what students practise](model.md#what-students-practise).
+An action within one activity, with an expected observable result.
+Its [learning requirements](operations/README.md) depend on the choices and help supplied.
+Its position describes the instructor’s expectation. Students may act differently.
 
-> **Example.**
-> Run a query and display the rows it returns.
+> **Example — Lecture Polls.**
+> Adapt the supplied lookup to show Ana’s choice in poll 17 before and after her switch.
 
 ## Prerequisite
 
@@ -161,7 +163,7 @@ See [what students practise](model.md#what-students-practise).
 
 A subject students study.
 Give it a [guide](topics/README.md#what-belongs-in-a-topic-guide) when it needs its own scope and worked example.
-Membership groups reusable concepts, principles and operations.
+Membership groups concepts and principles.
 The [problem plan](#problem-plan) records when and how students use them.
 
 > **Example.**

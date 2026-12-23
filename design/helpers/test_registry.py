@@ -49,6 +49,7 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("CONCEPT-999", self.output.read_text())
 
     def test_stack_and_client(self):
+        self.assertNotIn("operations", export(self.output))
         tools = export(self.output)["tools"]
         for key, kind in [("fastapi", "framework"), ("postgresql", "DBMS"), ("psql", "CLI")]:
             record = self.design / "tools/tool" / f"{tools[key]}.md"

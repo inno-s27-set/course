@@ -24,11 +24,18 @@ let Lab = import "../../../../labs/lab.ncl" in
       schedule = [
         {
           id = "orient",
+          operations = [
+            {
+              action = "Read the starting poll aloud.",
+              result = "The group identifies the seeded poll.",
+              role = "guided",
+              tools = [],
+            },
+          ],
           minutes = 5,
           task = "Read the seeded poll aloud.",
           support = "Display the starting page.",
           outcomes = ["baseline"],
-          no_operation = "Discuss the projected page.",
         },
         { exercise = "EX-01", minutes = 40 },
       ],

@@ -84,7 +84,7 @@ When the exercise is ready, replace its draft allocation with an individual allo
 2. Put each [exercise spec](design/helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
    Match its `EX-NN` ID to the directory and keep it through title or schedule changes.
    Use the [exercise contract](design/labs/exercise.ncl). Put publishable instructions in `student` and private evidence in `instructor`.
-3. List required concepts, principles and operations in the exercise’s `requires`.
+3. List prior concepts, principles and competencies in the exercise’s `requires`. Give each activity one ordered list of [expected operations](design/operations/README.md) with the learning needed, introduced or practised at each step.
    Give each activity local outcome IDs and record teaching roles, support and estimated minutes.
    Standalone activities use the lab’s outcomes.
    On activities and outcomes, `requires` names earlier entries of the same kind in the same scope.
@@ -93,7 +93,7 @@ When the exercise is ready, replace its draft allocation with an individual allo
 
 > **Example — Lecture Polls.**
 > The fixture runs FastAPI and PostgreSQL. Students need the composite key concept to predict the rows.
-> They use psql for the read-only query. Both `stack` and `operation_tools` use the same tool registry.
+> They use psql for the read-only query. Both `stack` and `operations[].tools` use the same tool registry.
 > Refer to the prediction as `LAB-07/EX-03/predict` outside the lab. Another lab can have its own `EX-03`.
 
 From the course root, validate the fixture and list its qualified IDs.

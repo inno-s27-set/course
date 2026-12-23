@@ -245,8 +245,8 @@ def validate(plans):
                 if "exercise" in entry and (not isinstance(entry["exercise"], str)
                                             or entry["exercise"] not in plan["exercises"]):
                     raise ValueError(f"Unscheduled exercise at {entry['id']}")
-        elif "operation_tools" in plan:
-            validate_tools(plan["operation_tools"], [])
+        if "operation_tools" in plan:
+            raise ValueError("Declare tools inside each operation")
 
 
 def catalogue_title(ref, folder, root=HELPERS.parent):
@@ -263,7 +263,7 @@ def catalogue_title(ref, folder, root=HELPERS.parent):
     return title
 
 
-ITEM_FOLDERS = {"CONCEPT": "concepts/concept", "PRIN": "principles/prin", "OP": "operations/op"}
+ITEM_FOLDERS = {"CONCEPT": "concepts/concept", "PRIN": "principles/prin", "CMP": "competencies/cmp"}
 
 
 ACTIVITY_ROLES = {
@@ -276,7 +276,7 @@ ACTIVITY_ROLES = {
 
 
 def activity_operations(step):
-    return step.get("operations", [ref for ref in step.get("teaching", {}) if ref.startswith("OP-")])
+    return step.get("operations", [])
 
 
 def scheduled(plan):
@@ -296,14 +296,50 @@ def validate_tool_list(record, field):
         catalogue_title(ref, "tools/tool")
 
 
-def validate_tools(mapping, operations):
-    if not isinstance(mapping, dict) or mapping.keys() - set(operations):
-        raise ValueError(f"Unused or invalid operation mappings: {mapping}")
-    for op, tool in mapping.items():
-        catalogue_title(tool, "tools/tool")
-        source = (HELPERS.parent / "operations/op" / f"{op}.md").read_text()
-        if tool not in re.findall(r"tools/tool/(TOOL-\d{3})\.md", source):
-            raise ValueError(f"Invalid tool for {op}: {tool}")
+def operation_learning(op):
+    """Keep assumed knowledge separate from the guidance for performing the action."""
+    for field, role in (("requires", "assume"), ("introduces", "introduce"),
+                        ("practises", op["role"])):
+        for ref in op.get(field, []):
+            yield ref, role
+
+
+def entry_requirements(activities):
+    """Find prior learning needed before an ordered activity or exercise begins."""
+    needed, prepared = set(), set()
+    for activity in activities:
+        teaching = activity.get("teaching", {})
+        needed.update(ref for ref, role in teaching.items() if role == "assume" and ref not in prepared)
+        for op in activity_operations(activity):
+            needed.update(set(op.get("requires", [])) - prepared)
+            prepared.update(op.get("introduces", []))
+            prepared.update(op.get("practises", []))
+        # A whole-activity link has no position within its sequence.
+        prepared.update(ref for ref, role in teaching.items() if role != "assume")
+    return sorted(needed)
+
+
+def validate_operation(op, actor, location):
+    learning = ("requires", "introduces", "practises")
+    if (not isinstance(op, dict) or op.keys() - {"action", "result", "role", "tools", *learning}
+            or any(not isinstance(op.get(k), str) or not op[k].strip() or "\n" in op[k]
+                   for k in ("action", "result"))):
+        raise ValueError(f"Invalid operation at {location}")
+    role = op.get("role")
+    if (not isinstance(role, str) or role not in ACTIVITY_ROLES
+            or actor == "staff" and role not in ("introduce", "assume")
+            or role in ("introduce", "assume") and op.get("practises")):
+        raise ValueError(f"Invalid operation role at {location}")
+    validate_tool_list(op, "tools")
+    if any(not distinct(op.get(field, [])) for field in learning):
+        raise ValueError(f"Invalid learning references at {location}")
+    seen = set()
+    for ref, _ in operation_learning(op):
+        folder = ITEM_FOLDERS.get(ref.partition("-")[0])
+        if not folder or ref in seen:
+            raise ValueError(f"Invalid or conflicting learning item {ref} at {location}")
+        catalogue_title(ref, folder)
+        seen.add(ref)
 
 
 def validate_activity(step, lecture):
@@ -323,7 +359,7 @@ def validate_activity(step, lecture):
         raise ValueError(f"Student decisions during demonstration at {ident}")
     if "teaching" in step:
         teaching = step["teaching"]
-        if not isinstance(teaching, dict) or not teaching or "operations" in step:
+        if not isinstance(teaching, dict):
             raise ValueError(f"Invalid teaching mapping for {ident}")
         for ref, role in teaching.items():
             folder = ITEM_FOLDERS.get(ref.partition("-")[0])
@@ -334,13 +370,10 @@ def validate_activity(step, lecture):
                     or actor == "staff" and role not in ("introduce", "assume")):
                 raise ValueError(f"Invalid teaching role at {ident}: {role}")
     ops = activity_operations(step)
-    reason = step.get("no_operation")
-    if (not distinct(ops) or (ops and "no_operation" in step)
-            or (not ops and (not isinstance(reason, str) or not reason.strip()))):
+    if not isinstance(ops, list) or not ops or {"no_operation", "operation_tools"} & step.keys():
         raise ValueError(f"Invalid operation mapping for {ident}")
-    for op in step.get("operations", []):
-        catalogue_title(op, "operations/op")
-    validate_tools(step.get("operation_tools", {}), ops)
+    for number, op in enumerate(ops, 1):
+        validate_operation(op, actor, f"{ident}/{number}")
 
 
 def validate_schedule(plan):
@@ -391,8 +424,6 @@ def validate_schedule(plan):
         earlier.add(step["id"])
         for ref in step["outcomes"]:
             first.setdefault(ref, position)
-    validate_tools(plan.get("operation_tools", {}),
-                   {op for step in steps_in_order for op in activity_operations(step)})
     if lecture_steps and sum(a["minutes"] for a in lecture_steps) != lecture.get("minutes"):
         raise ValueError(f"{key} activity minutes disagree with lecture budget")
 

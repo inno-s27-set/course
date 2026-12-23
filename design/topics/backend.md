@@ -1,11 +1,5 @@
 # Debugging the backend
 
-## Members
-
-- [OP-003 · Pause at a breakpoint and inspect a value](../operations/op/OP-003.md)
-- [OP-007 · Find a call in source code](../operations/op/OP-007.md)
-- [OP-010 · Apply a supplied patch](../operations/op/OP-010.md)
-
 ## Worked example
 
 For [EX-005](../exercises/ex/EX-005.md), start with Ana and Ben on A in open poll 17.

@@ -11,7 +11,7 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 Draft exercise. No implementation available.
 
 - EX-001/compare · 35 min — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. Compare the successful empty result with the supplied failed lookup.
-- EX-001/repair · 50 min — Apply the supplied patch mounting `records` at `/data` and check the Git diff. Save a fresh vote locally, replace only the database and verify the same record and volume. Predict the result with an empty volume, change the source and reattach the first one. Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote. Explain what automatic cleanup retains.
+- EX-001/repair · 50 min — Apply the supplied patch mounting `records` at `/data` and check the Git diff. Recreate only PostgreSQL, verify the mount and confirm the old vote is still absent. Save a fresh vote locally, replace only the database and verify the same record and volume. Predict the result with an empty volume, change the source and reattach the first one. Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote. Explain what automatic cleanup retains.
 
 **Required capabilities**
 

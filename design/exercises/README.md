@@ -49,10 +49,10 @@ Set `title` without the ID and write the introduction in `description`.
 Follow the [scheduling guide](../helpers/README.md#schedule-an-exercise) for outcomes and activities.
 The [Nickel contract](exercise.ncl) defines two forms of exercise.
 
-- A [proposal](ex/EX-003.ncl) keeps Markdown in an ordered `sections` array of records with `heading` and `text`. Declare teaching roles in the exercise’s `teaching` record.
+- A [proposal](ex/EX-003.ncl) keeps Markdown in an ordered `sections` array of records with `heading` and `text`. Optionally describe proposed learning in `teaching`.
 - A [lab exercise](ex/EX-014.ncl) declares `lab`, `implementation`, `capabilities` and an ordered `activities` array. Assign teaching roles per activity. Each local outcome lists its competency IDs in `targets`.
 
-Map concept, principle and operation IDs to `assume` for prerequisites, `introduce` for exposure, or `guided`, `independent` or `practise` for practice.
+Map concept, principle and competency IDs to `assume` for prerequisites, `introduce` for exposure, or `guided`, `independent` or `practise` for practice.
 Use `practise` when the amount of guidance is unknown.
 Outcome membership alone says nothing about the teaching role.
 
@@ -77,7 +77,7 @@ For another lab, create a separate EX even when both address the same problem.
 | Required capabilities | List only the actions or observations this exercise requires. State the conditions and expected behavior, including any intended fault. Repeat a requirement where needed without assigning a CAP ID. |
 | Activities | Give each a stable local ID, earlier prerequisites, estimated minutes, prompt, supplied choices, support, decisions left to students and expected evidence. |
 
-Link the [operations](../operations/README.md) students assume or practise and the [tools](../tools/README.md) they use.
+Give each activity one ordered list of [expected operations](../operations/README.md). Specify learning roles and [tools](../tools/README.md) for each action.
 Connect scheduled activities to outcomes and through them to [competencies](../competencies/README.md).
 Split activities when the decision, support, working state or expected evidence changes.
 Keep steps together when they serve one decision under the same conditions.

@@ -2,7 +2,7 @@
 import unittest
 
 from labs import load_lab
-from plans import HELPERS
+from plans import HELPERS, entry_requirements
 from render_prerequisites import render, trace
 
 
@@ -46,20 +46,41 @@ class PrerequisiteTests(unittest.TestCase):
         self.assertIn("earlier coverage unknown", self.entry()[2])
 
     def test_checks_sample_only_explicit_items_and_never_teach(self):
-        self.plan["outcomes"] = [{"id": "rows", "items": [ITEM, "OP-001"]}]
+        self.plan["outcomes"] = [{"id": "rows", "items": [ITEM, "CMP-012"]}]
         self.plan["checks"] = [
-            {"id": "query", "items": ["OP-001"], "outcomes": ["rows"]},
+            {"id": "query", "items": ["CMP-012"], "outcomes": ["rows"]},
             {"id": "key", "items": [ITEM], "outcomes": ["rows"], "guidance": "guided",
              "checkpoint": "EX-014/predict"},
         ]
         self.plan["exercises"] = {"EX-014": {"directory": "lab/exercises/exercise-03"}}
         _, _, status, events = self.entry()
         self.assertEqual(status, "Missing")
-        self.assertEqual(events[-1], (7, 3, "key", "assessment", "guided"))
+        self.assertEqual(events[-1], (7, 3, "key", "assessment", "guided", 0))
         self.assertNotIn("query", [e.source for e in events])
         self.plans[6]["lecture"] = {"activities": [{"id": "keys", "teaching": {ITEM: "introduce"}}]}
         self.assertEqual(self.entry()[2], "Covered")
         self.assertIn("W6 #1 · Lecture/keys", render(self.plans, self.labs))
+
+    def test_entry_learning_is_derived_in_order(self):
+        first = {"operations": [{"introduces": [ITEM]}, {"requires": [ITEM], "practises": ["CMP-012"]}]}
+        second = {"operations": [{"requires": ["CMP-012", "PRIN-004"]}]}
+        self.assertEqual(entry_requirements([first]), [])
+        self.assertEqual(entry_requirements([second]), ["CMP-012", "PRIN-004"])
+        self.assertEqual(entry_requirements([first, second]), ["PRIN-004"])
+        first["operations"].reverse()
+        self.assertEqual(entry_requirements([first, second]), [ITEM, "PRIN-004"])
+
+    def test_local_order_and_learning_roles(self):
+        step = self.labs[7]["LAB-07/EX-03/inspect"]
+        op = step["operations"][0]
+        step["operations"] = [dict(op, introduces=["CMP-012"]), dict(op, requires=["CMP-012"])]
+        def requirement():
+            return next(row for row in trace(self.plans, self.labs) if row[0] == "CMP-012")
+        self.assertEqual(requirement()[2], "Covered")
+        self.assertEqual(requirement()[1].operation, 2)
+        step["operations"].reverse()
+        self.assertTrue(requirement()[2].startswith("Late"))
+        self.assertIn("operation 1 · assume", render(self.plans, self.labs))
 
     def test_first_activity_cannot_supply_its_own_entry_requirement(self):
         self.labs[7]["LAB-07/EX-03/predict"]["teaching"][ITEM] = "practise"

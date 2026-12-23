@@ -4,7 +4,6 @@ let Coverage = {
   method | String,
   level | [| 'Remember, 'Understand, 'Apply, 'Analyze, 'Evaluate, 'Create |],
   teaching | { _ : String } | default = {},
-  operation_tools | { _ : String } | default = {},
   connection | String | optional,
   tradeoff | optional,
 } in
@@ -127,8 +126,7 @@ let switched = choices "A" "B" in
     accounts = {
       coverage | Coverage = {
         subject = "Account IDs, names and composite keys", method = "Demonstrate", level = 'Understand,
-        teaching = { "%{r.concepts.composite_key}" = "introduce", "%{r.operations.browse_stored_rows}" = "introduce" },
-        operation_tools = { "%{r.operations.browse_stored_rows}" = r.tools.pgadmin },
+        teaching = { "%{r.concepts.composite_key}" = "introduce" },
       },
       title = "Two voters share a name",
       columns = [
@@ -170,8 +168,6 @@ let switched = choices "A" "B" in
     filter = {
       coverage | Coverage = {
         subject = "Filter by poll and voter", method = "Run SQL", level = 'Apply,
-        teaching = { "%{r.operations.execute_read_only_query}" = "introduce" },
-        operation_tools = { "%{r.operations.execute_read_only_query}" = r.tools.pgadmin },
       },
       title = "Look up the choice before the switch",
       sql = "lookup.sql",
@@ -182,8 +178,6 @@ let switched = choices "A" "B" in
     join = {
       coverage | Coverage = {
         subject = "Join accounts by voter ID", method = "Run SQL", level = 'Apply,
-        teaching = { "%{r.operations.execute_read_only_query}" = "introduce" },
-        operation_tools = { "%{r.operations.execute_read_only_query}" = r.tools.pgadmin },
         connection = "The voter ID connects a choice to its account even when names repeat.",
       },
       title = "Attach the account name",
@@ -194,8 +188,6 @@ let switched = choices "A" "B" in
     refresh = {
       coverage | Coverage = {
         subject = "Visibility after commit", method = "Compare rows", level = 'Analyze,
-        teaching = { "%{r.operations.execute_read_only_query}" = "introduce" },
-        operation_tools = { "%{r.operations.execute_read_only_query}" = r.tools.pgadmin },
       },
       title = "Has the switch reached storage?",
       columns = [
@@ -257,8 +249,6 @@ let switched = choices "A" "B" in
     aggregate = {
       coverage | Coverage = {
         subject = "Count current choices by group", method = "Run SQL", level = 'Apply,
-        teaching = { "%{r.operations.execute_read_only_query}" = "introduce" },
-        operation_tools = { "%{r.operations.execute_read_only_query}" = r.tools.pgadmin },
       },
       title = "Group the current choices for poll 41",
       columns = [
@@ -274,8 +264,7 @@ let switched = choices "A" "B" in
     scope = {
       coverage | Coverage = {
         subject = "Switching votes vs. adding rows", method = "Vary filter", level = 'Analyze,
-        teaching = { "%{r.operations.execute_read_only_query}" = "introduce", "%{r.principles.moving_preserves_total}" = "introduce" },
-        operation_tools = { "%{r.operations.execute_read_only_query}" = r.tools.pgadmin },
+        teaching = { "%{r.principles.moving_preserves_total}" = "introduce" },
       },
       title = "Where did the extra A come from?",
       columns = [switched, {

@@ -1,9 +1,5 @@
 # Observability in a modular monolith
 
-## Members
-
-- [OP-004 · Find a request in the logs](../operations/op/OP-004.md)
-
 ## Worked example
 
 In [EX-003](../exercises/ex/EX-003.md), Ana and Ben both chose A in poll 17.

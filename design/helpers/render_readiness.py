@@ -75,8 +75,9 @@ def design_gaps(plan, profiles, root=DESIGN):
         activities.append("lab activities unknown")
     for step in scheduled(plan):
         missing = [field for field in ("supplied", "decisions", "results") if field not in step]
-        selected = plan.get("operation_tools", {}) | step.get("operation_tools", {})
-        missing.extend(f"tool for {op}" for op in activity_operations(step) if op not in selected)
+        for number, op in enumerate(activity_operations(step), 1):
+            if "tools" not in op:
+                missing.append(f"tools for operation {number}")
         if missing:
             activities.append(f"{step['id']} lacks {', '.join(missing)}")
     for check in plan.get("checks", []):

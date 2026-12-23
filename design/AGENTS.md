@@ -38,14 +38,14 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 | --- | --- | --- |
 | [`render_concept_records.py`](helpers/README.md#edit-a-concept) | `concepts/concept/CONCEPT-NNN.ncl` | `concepts/concept/CONCEPT-NNN.md` and the list in `concepts/README.md` |
 | [`render_competency_records.py`](helpers/README.md#edit-a-competency) | `competencies/cmp/CMP-NNN.ncl` | `competencies/cmp/CMP-NNN.md` and the table in `competencies/README.md` |
-| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Concept, principle, operation, tool and competency records and indexes | `registry.ncl` |
+| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Concept, principle, tool and competency records and indexes | `registry.ncl` |
 | [`render_lab_readmes.py`](../labs.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles | Adjacent exercise `README.md` files |
 | `render_exercises.py` | `exercises/ex/EX-NNN.ncl` | `exercises/ex/EX-NNN.md` and the list in `exercises/README.md` |
 | `render_scope.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and exercises | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
 | `render_prerequisites.py` | Weekly teaching and check links, lab schedules and exercise requirements | `curriculum/prerequisites.md` |
 | `render_readiness.py` | Plans, optional weekly `review.toml`, check classifications and software brief inputs | `plans/review.md` |
 | `render_briefs.py` | Weekly plans, scheduled exercises and their requirements | `plans/plan/PLAN-NNN/brief.md` |
-| `render_tools.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/competencies.toml`, OP tool links and TOOL records | `curriculum/tools.md` |
+| `render_tools.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/competencies.toml`, activity operations and TOOL records | `curriculum/tools.md` |
 | `render_competencies.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/competencies.toml`, `competencies/cmp/CMP-NNN.md`, `helpers/review.template.html` | `curriculum/competencies.html` |
 
 Keep each plan ID tied to its week. Change teaching order by editing the content of the affected plans. Each plan with a summary check needs a matching target in `competencies.toml`, such as `key = "count"` and `[targets.count]`.

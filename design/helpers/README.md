@@ -46,7 +46,7 @@ Use the course revision and its lab pin together to reproduce a build.
 Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
 
-[The registry](../registry.ncl) exposes `concepts`, `principles`, `operations`, `tools` and `competencies`.
+[The registry](../registry.ncl) exposes `concepts`, `principles`, `tools` and `competencies`.
 Assign each record a unique lower snake_case `key` within its catalog.
 Set it in the Nickel source for concepts and competencies and in YAML front matter for the other catalogs.
 Use the canonical ID in the filename and heading and link the file from the catalog README.
@@ -127,8 +127,7 @@ See the [counting plan](../plans/plan/PLAN-007/plan.ncl) for the instructor guid
 Give each outcome, activity and check a unique ID.
 List prerequisite outcomes first and reference outcome IDs from the activities and checks.
 Enter minutes once per activity, even when several outcomes share it.
-List each activity’s OP IDs in `operations` or explain the absence of a separate operation in `no_operation`.
-Use `operation_tools` for the TOOL ID used in this pilot for each operation with a known tool.
+Write one ordered [operation list](../operations/README.md) in each activity. Put selected tools on each action.
 Give each outcome CMP IDs in `targets` and a `rationale` explaining what guided practice leaves untested.
 The pilot review reads the linked catalogue titles, so regenerate it after renaming a record.
 Commit generated documents alongside their inputs.
@@ -149,13 +148,8 @@ Follow the [splitting guidance](../exercises/README.md#scheduling-and-review) wh
 Use arrays of short descriptions for `supplied` choices, `decisions` left to students and expected `results`.
 Omit an array for unknown detail. An empty array means the author reviewed the field and found none.
 Keep staff demonstrations to exposure and assumptions. Schedule student decisions in a separate student activity.
-For reasoning from existing evidence, explain why no operation is needed in `no_operation`.
-
-> **Example — Lecture Polls.**
-> A staff demonstration can use `teaching = { OP-001 = "introduce" }` and
-> `operation_tools = { OP-001 = "TOOL-001" }` to show a query in psql.
-> Students can then predict the count from the displayed rows with `supplied = ["Poll ID"]` and `decisions = ["Which rows count?"]`.
-> The lab can still use the weekly pgAdmin default for the same operation.
+For paper predictions, give the expected response and set `tools = []`.
+Keep the anticipated path in the instructor material. The student prompt determines which steps to supply.
 
 ### Schedule an exercise
 
@@ -195,12 +189,22 @@ For a draft exercise, `EX-NNN.ncl` could include this activity for an existing o
       supplied = ["Original case and two candidates"],
       decisions = ["Which input separates the candidates?"],
       results = ["A verdict for each candidate supported by predicted and observed counts"],
-      teaching = {
-        OP-002 = "guided",
-      },
-      operation_tools = {
-        OP-002 = "TOOL-024",
-      },
+      operations = [
+        {
+          action = "Predict both tallies for a matching pair.",
+          result = "The predicted counts differ.",
+          role = "independent",
+          tools = [],
+          requires = ["CONCEPT-007"],
+        },
+        {
+          action = "Run the supplied candidates on that pair.",
+          result = "Only one output agrees with the rule.",
+          role = "guided",
+          tools = ["TOOL-024"],
+          practises = ["CMP-004"],
+        },
+      ],
     },
   ],
 }
@@ -243,13 +247,13 @@ A verified directory establishes only that the path exists.
 ### Granular teaching links
 
 See the [persistence plan](../plans/plan/PLAN-003/plan.ncl) and its [generated table](../plans/plan/PLAN-003/README.md#teaching-links).
-Use CONCEPT, PRIN and OP IDs from the catalogues.
+Use CONCEPT, PRIN and CMP IDs from the catalogues.
 Membership and reading links never supply teaching roles.
 
 - List lecture exposure in `lecture.introduce`.
-- For an activity, use `teaching` in place of `operations`, for example `teaching = { PRIN-002 = "guided", OP-010 = "assume" }`.
-  Use `introduce` for exposure, `assume` for prior knowledge and `guided`, `independent` or `practise` for practice with known or unspecified help.
-  Explain support in the activity. Keep `no_operation` if there is no OP.
+- For learning across an activity, use `teaching`, for example `teaching = { PRIN-002 = "guided" }`.
+  Record narrower links on the [operation](../operations/README.md) where they apply.
+  Activity `requires` orders earlier activities. Operation `requires` names prior learning.
 - List items needed for an outcome in `items`. Keep prerequisite outcomes in `requires`.
 - On a check, use `items` only for the subset of the linked outcomes that the prompt can establish.
   Use `guidance` for `guided` or `independent` work. Omitted guidance stays unknown.
@@ -274,7 +278,7 @@ Inspect fixtures, reset steps and observable results in each [lab exercise direc
 The first four levels report fields independently. Broken references fail validation.
 An omitted list is unknown. Use an empty list only for a reviewed absence.
 The defense has no lecture, so lecture requirements are inapplicable there.
-Use `no_operation` and `no_software` for activities where the corresponding requirement does not apply.
+Use `no_software` to explain why an activity needs no software.
 
 ### Review the two pilots together
 
@@ -316,11 +320,11 @@ Items with teaching links but no recorded membership appear separately.
 The time total counts each activity with explicit exposure or practice once, even when several items or outcomes share it.
 
 By default, missing roles are unknown.
-After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed_items = ["OP-015"]` in the plan record.
+After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed_items = ["CONCEPT-002"]` in the plan record.
 The review then marks missing exposure, practice or assessment as **Gap** for that item in that week.
 A dash means no outcome or prerequisite link was found in the reviewed plan.
 Revisit the list when editing the plan.
-Neither topic readings nor legacy operation lists establish teaching roles.
+Topic readings alone establish no teaching roles.
 
 Regenerate after changing topic members, catalogue titles, teaching links or weekly plans.
 Run from the repository root and commit the review with its inputs.
@@ -342,7 +346,7 @@ python3 -B design/helpers/test_workload.py
   They inspect the [published port](../concepts/concept/CONCEPT-005.md), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
-- In the [vote count plan](../plans/plan/PLAN-007/plan.ncl), EX-006/join draws on Database (OP-001), Observability (OP-004) and Backend (OP-007).
+- In the [vote count plan](../plans/plan/PLAN-007/plan.ncl), EX-006/join draws on database inspection, log correlation and source navigation.
   Students match a local event to a request and locate the write.
   All three operations count as guided practice, but the tracing activity contributes its minutes only once.
   A passing API check cannot establish that the student found the code independently.
@@ -350,7 +354,9 @@ python3 -B design/helpers/test_workload.py
 ### Trace exercise prerequisites
 
 Open the [prerequisite review](../curriculum/prerequisites.md) to compare each scheduled exercise’s `requires` with earlier teaching.
-The report also shows each activity’s `assume` at the point of use.
+The exercise pages derive prior learning by walking operations in order, first within each activity and then across the exercise. Explicit lab entry requirements still apply independently.
+The report also shows activity assumptions and each operation’s `requires` at the point of use.
+Only earlier operations can prepare a later operation within the same activity. An unsequenced activity link cannot establish that order.
 It walks investigations and activities in schedule order and uses the weekly schedule for labs that still contain only draft groups.
 Unscheduled proposals, stack membership, outcomes and check prompts earn no teaching credit.
 Only a check’s explicit `items` appear in the last column. Follow its link for the prompt and limits.
@@ -370,11 +376,8 @@ python3 -B design/helpers/test_prerequisites.py
 > **Example — Lecture Polls.**
 > A student matches `POST /polls/17/vote` to the FastAPI route `POST /polls/{poll_id}/vote`, then follows the handler to the write.
 > FastAPI also manages application lifespan. Locating the write requires no decision about startup or shutdown.
-> The scheduled exercise `LAB-07/EX-01` already requires [OP-007](../operations/op/OP-007.md) for source navigation.
-> The [Week 6 focus](../plans/plan/PLAN-006/plan.ncl) mentions the handler but supplies no teaching link for OP-007.
-> In Week 7, `LAB-07/EX-01/inspect` assumes it and `LAB-07/EX-01/join` offers guided practice afterward.
-> The [filter demonstration](../plans/plan/PLAN-007/README.md#assessment-coverage) samples OP-001, so it cannot establish independent navigation.
-> Keep the requirement in the exercise. If students must also distinguish a route pattern from a concrete URL, review that distinction against the [concept criteria](../concepts/README.md) before adding it.
+> The fifth operation of `LAB-07/EX-01/inspect` assumes [source navigation](../competencies/cmp/CMP-015.md).
+> Guided practice in `LAB-07/EX-01/join` comes later. The filter demonstration samples stored state, leaving independent navigation untested.
 
 ## Review planned tool exposure
 
@@ -385,9 +388,8 @@ Keep tool IDs in the teaching records. Each category is independent.
 - Use the top-level `staff_tools` array for interfaces staff provision. Supply alone gives no student exposure or practice credit.
 - In `lecture`, use `mentioned_tools` and `demonstrated_tools` arrays of TOOL IDs.
   An omitted array means unknown. An empty array means reviewed with no tools in that category.
-- Select a tool for each known operation in `operation_tools`, for example `OP-001 = "TOOL-005"`.
-  An activity's inline `operation_tools` overrides individual weekly choices for that activity only.
-  The operation must list the selected tool. Staff demonstrations and assumed operations give no practice credit.
+- Select tools in each operation’s `tools` array. Use an empty list for paper work and omit the field for an unresolved choice.
+  Demonstrations and assumptions give no practice credit.
   An unmapped operation leaves the lab list incomplete. Other catalogue options receive no credit.
 - For checks classified as `Quiz` or `Sample` in [competencies.toml](../curriculum/competencies.toml), list `tested_tools` using the same array convention.
   Include only tools the question tests or the individual practical check requires students to use.
@@ -398,7 +400,7 @@ A question mark alongside named tools means the list may be incomplete.
 The report counts each newly encountered interface once per week, even when several operations use it.
 Incomplete earlier coverage leaves the introduction count unknown. Positive evidence still confirms reuse across gaps.
 Prerequisite warnings distinguish missing selections, unknown practice history and reviewed records without earlier practice.
-Assumptions are checked on entry to each activity. A check follows its named checkpoint.
+Tool assumptions are checked in operation order. A check follows its named checkpoint.
 Without a checkpoint, only previous weeks establish prior practice.
 Regenerate after changing the inputs, including operation links or tool titles, and commit the review with them.
 

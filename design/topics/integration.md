@@ -1,10 +1,5 @@
 # Continuous integration and staging deployment
 
-## Members
-
-- [OP-014 · Inspect a workflow run](../operations/op/OP-014.md)
-- [OP-009 · Deploy a revision to staging](../operations/op/OP-009.md)
-
 ## Worked example
 
 In the proposed [release comparison](../exercises/ex/EX-004.md), the intended commit is `b2` (IDs abbreviated).

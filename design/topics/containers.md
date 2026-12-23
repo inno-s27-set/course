@@ -12,7 +12,6 @@ Independent configuration authoring and unaided edits are outside the assessed s
 - [CONCEPT-005 · Published port](../concepts/concept/CONCEPT-005.md)
 - [PRIN-001 · A container keeps its writable layer across restarts](../principles/prin/PRIN-001.md)
 - [PRIN-002 · A replacement can reuse mounted data](../principles/prin/PRIN-002.md)
-- [OP-015 · Inspect a running container](../operations/op/OP-015.md)
 
 ## Scope
 
