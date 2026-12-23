@@ -117,6 +117,7 @@ An activity can draw on several topics at once.
 Count its duration once because the same minutes cover all those topics.
 A passing check alone cannot establish which steps students performed independently.
 See [how to trace coverage across plans](helpers/README.md#trace-coverage-across-plans).
+Compare [exercise prerequisites](curriculum/prerequisites.md) with earlier teaching and [trace a handler lookup](helpers/README.md#trace-exercise-prerequisites) from the lab schedule.
 
 ## How the parts fit together
 

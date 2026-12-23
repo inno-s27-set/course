@@ -1,0 +1,71 @@
+"""Exercise prerequisite evidence without a private checkout."""
+import unittest
+
+from labs import load_lab
+from plans import HELPERS
+from render_prerequisites import render, trace
+
+
+ITEM = "CONCEPT-009"
+
+
+class PrerequisiteTests(unittest.TestCase):
+    def setUp(self):
+        index = load_lab(HELPERS / "fixtures/lab-07")
+        self.labs = {7: index}
+        self.lab = index["LAB-07"]
+        self.plan = {"week": 7, "lab": {}, "reviewed_items": [ITEM]}
+        self.plans = {i: {"week": i, "reviewed_items": [ITEM]} for i in range(1, 7)}
+        self.plans[7] = self.plan
+
+    def entry(self):
+        return next(row for row in trace(self.plans, self.labs) if row[1].role == "entry")
+
+    def test_assumption_stack_and_unscheduled_proposal_give_no_credit(self):
+        self.labs[7]["LAB-07/EX-99"] = {"activities": [{"teaching": {ITEM: "guided"}}]}
+        self.plan["lecture"] = {"focus": "Composite keys", "mentioned_tools": ["TOOL-032"]}
+        item, use, status, events = self.entry()
+        self.assertEqual((item, use.source, use.order, status), (ITEM, "LAB-07/EX-03", 3, "Missing"))
+        self.assertEqual([e.role for e in events], ["assume"])
+        self.assertNotIn("TOOL-", render(self.plans, self.labs))
+        del self.plans[2]["reviewed_items"]
+        self.assertEqual(self.entry()[2], "Unknown")
+
+    def test_unavailable_earlier_lab_leaves_unknown(self):
+        self.plans[6]["lab"] = {}
+        self.assertEqual(self.entry()[2], "Unknown")
+
+    def test_lab_order_changes_status(self):
+        self.labs[7]["LAB-07/EX-01/trace"]["teaching"][ITEM] = "independent"
+        self.assertEqual(self.entry()[2], "Covered")
+        self.lab["investigations"].reverse()
+        _, use, status, events = self.entry()
+        self.assertEqual((use.order, status), (1, "Late"))
+        self.assertEqual(events[-1].guidance, "independent")
+        del self.plans[6]["reviewed_items"]
+        self.assertIn("earlier coverage unknown", self.entry()[2])
+
+    def test_checks_sample_only_explicit_items_and_never_teach(self):
+        self.plan["outcomes"] = [{"id": "rows", "items": [ITEM, "OP-001"]}]
+        self.plan["checks"] = [
+            {"id": "query", "items": ["OP-001"], "outcomes": ["rows"]},
+            {"id": "key", "items": [ITEM], "outcomes": ["rows"], "guidance": "guided",
+             "checkpoint": "EX-014/predict"},
+        ]
+        self.plan["exercises"] = {"EX-014": {"directory": "lab/exercises/exercise-03"}}
+        _, _, status, events = self.entry()
+        self.assertEqual(status, "Missing")
+        self.assertEqual(events[-1], (7, 3, "key", "assessment", "guided"))
+        self.assertNotIn("query", [e.source for e in events])
+        self.plans[6]["lecture"] = {"activities": [{"id": "keys", "teaching": {ITEM: "introduce"}}]}
+        self.assertEqual(self.entry()[2], "Covered")
+        self.assertIn("W6 #1 · Lecture/keys", render(self.plans, self.labs))
+
+    def test_first_activity_cannot_supply_its_own_entry_requirement(self):
+        self.labs[7]["LAB-07/EX-03/predict"]["teaching"][ITEM] = "practise"
+        self.assertEqual(self.entry()[2], "Late")
+        self.assertIn("guidance unknown", render(self.plans, self.labs))
+
+
+if __name__ == "__main__":
+    unittest.main()

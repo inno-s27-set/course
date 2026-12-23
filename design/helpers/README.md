@@ -347,6 +347,35 @@ python3 -B design/helpers/test_workload.py
   All three operations count as guided practice, but the tracing activity contributes its minutes only once.
   A passing API check cannot establish that the student found the code independently.
 
+### Trace exercise prerequisites
+
+Open the [prerequisite review](../curriculum/prerequisites.md) to compare each scheduled exercise’s `requires` with earlier teaching.
+The report also shows each activity’s `assume` at the point of use.
+It walks investigations and activities in schedule order and uses the weekly schedule for labs that still contain only draft groups.
+Unscheduled proposals, stack membership, outcomes and check prompts earn no teaching credit.
+Only a check’s explicit `items` appear in the last column. Follow its link for the prompt and limits.
+An unplaced check has unknown order. Guidance left unspecified stays unknown.
+
+Use `reviewed_items` only after reviewing that week’s mapping for the item.
+A missing role is a confirmed gap only if every week through use has been reviewed for it.
+A later role can still be visible when earlier coverage is unknown.
+Without the private checkout, coverage is unknown and generation stops to preserve the last review.
+
+```sh
+python3 -B design/helpers/render_prerequisites.py
+python3 -B design/helpers/render_prerequisites.py --check
+python3 -B design/helpers/test_prerequisites.py
+```
+
+> **Example — Lecture Polls.**
+> A student matches `POST /polls/17/vote` to the FastAPI route `POST /polls/{poll_id}/vote`, then follows the handler to the write.
+> FastAPI also manages application lifespan. Locating the write requires no decision about startup or shutdown.
+> The scheduled exercise `LAB-07/EX-01` already requires [OP-007](../operations/op/OP-007.md) for source navigation.
+> The [Week 6 focus](../plans/plan/PLAN-006/plan.ncl) mentions the handler but supplies no teaching link for OP-007.
+> In Week 7, `LAB-07/EX-01/inspect` assumes it and `LAB-07/EX-01/join` offers guided practice afterward.
+> The [filter demonstration](../plans/plan/PLAN-007/README.md#assessment-coverage) samples OP-001, so it cannot establish independent navigation.
+> Keep the requirement in the exercise. If students must also distinguish a route pattern from a concrete URL, review that distinction against the [concept criteria](../concepts/README.md) before adding it.
+
 ## Review planned tool exposure
 
 The [matrix and weekly summary](../curriculum/tools.md) cover all plans in week order.
