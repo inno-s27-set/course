@@ -140,7 +140,8 @@ class ReviewTests(unittest.TestCase):
 
     def test_unknown_support_and_invalid_review(self):
         del self.data["progression"]["setup"]
-        del self.pilot["checks"][0]["guidance"]
+        demo = next(c for c in self.pilot["checks"] if c["id"] == "filter-demo")
+        del demo["guidance"]
         db = self.build()
         self.assertEqual(db.execute("""
             SELECT stage FROM progression WHERE plan='setup' AND cmp='CMP-010'

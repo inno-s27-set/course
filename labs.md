@@ -6,7 +6,7 @@ The course pins [one private repository](design/course-decisions/cdr/CDR-010.md)
 Each `lab-NN/` directory owns every file it ships.
 Git skips the private checkout during a recursive clone or default submodule update.
 
-Each private lab has three exercise READMEs generated from Nickel.
+Each private lab has exercise READMEs generated from Nickel.
 Lab 07 contains the runnable pilot.
 Labs 01–06 and 08–10 contain draft prompts based on the weekly tasks.
 Their software and fixtures are still in development.
@@ -25,6 +25,8 @@ Use the two-digit week number in the source directory and [published repository 
 ## Exercise layout
 
 An exercise is a unit of practice. A task is an action within it.
+Use Exercise 1 to run and verify the lab environment. State what students should observe before continuing and include setup in the investigation budget.
+Students with a working environment can go straight to the check. In the supervised final lab, keep the quiz first and verify the workspace immediately afterwards.
 Give every exercise a directory named `lab/exercises/exercise-NN/`, where `NN` is its two-digit number within the lab.
 Edit the title and instructions in `exercise.ncl` and [generate the adjacent README](#generate-and-stage-student-instructions).
 Link to each exercise README from the lab's root README.

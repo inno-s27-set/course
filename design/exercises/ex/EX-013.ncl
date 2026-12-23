@@ -1,4 +1,4 @@
-let exercise = import "../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl" in
+let exercise = import "../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl" in
 {
   title = "Explain two wrong results",
   description = m%"
@@ -11,7 +11,7 @@ let exercise = import "../../../labs/lab-07/lab/exercises/exercise-02/exercise.n
   "%,
   lab = "lab-07",
   implementation = "implemented",
-  directory = "lab/exercises/exercise-02",
+  directory = "lab/exercises/exercise-03",
   capabilities = exercise.capabilities,
   activities = exercise.activities,
   outcomes = std.array.map (fun outcome =>

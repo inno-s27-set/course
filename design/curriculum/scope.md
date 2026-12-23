@@ -267,7 +267,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-007/brief.md)
 
-**Lab exercises** · [EX-006 · Explain both counts from stored choices](../exercises/ex/EX-006.md), [EX-013 · Explain two wrong results](../exercises/ex/EX-013.md), [EX-014 · Compare two repairs](../exercises/ex/EX-014.md)
+**Lab exercises** · [EX-015 · Run and verify the application](../exercises/ex/EX-015.md), [EX-006 · Explain both counts from stored choices](../exercises/ex/EX-006.md), [EX-013 · Explain two wrong results](../exercises/ex/EX-013.md), [EX-014 · Compare two repairs](../exercises/ex/EX-014.md)
 
 [Topic notes](../topics/database.md) · Changed acceptance criteria
 
@@ -283,7 +283,7 @@ Compare a history of accepted votes with a view of current choices. Predict both
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 45 min — Which choices count? Match Ana’s vote to the stored change and refreshed result
+- 45 min — Run and verify the application. Which choices count? Match Ana’s vote to the stored change and refreshed result
 - 55 min — Why can a correct total hide an error? Explain two wrong results and compare candidate repairs
 
 **Analyze** — Trace the switch by ID. Explain 3/0, 2/0 and 1/1 from the replay. Choose an input that separates the tally candidates and defend both verdicts.

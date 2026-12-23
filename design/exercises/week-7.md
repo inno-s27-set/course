@@ -1,6 +1,6 @@
 # Week 7 pilot decisions
 
-The [schedule](../plans/plan/PLAN-007/README.md) budgets 45 minutes for the working trace, 30 for explaining the two errors and 25 for comparing candidates.
+The [schedule](../plans/plan/PLAN-007/README.md) budgets 10 minutes for setup, 35 for the working trace, 30 for explaining the two errors and 25 for comparing candidates.
 The 80-minute routine is separate.
 These estimates await TASK-116.
 The [implementation brief](../plans/plan/PLAN-007/brief.md) lists requirements.
@@ -16,18 +16,19 @@ Never reuse an old ID for a different investigation.
 
 | Record | Decision and evidence |
 | --- | --- |
-| [EX-006](ex/EX-006.md) | Retained for exercise 1. Identify the changed row and account for both counts. The request and refreshed page extend that evidence. |
+| [EX-015](ex/EX-015.md) | Exercise 1 verifies the running revision, request log and two draft polls. |
+| [EX-006](ex/EX-006.md) | Retained for exercise 2. Identify the changed row and account for both counts. The request and refreshed page extend that evidence. |
 | [EX-007](ex/EX-007.md) | Absorbed into EX-006/page. The existing browser comparison adds no separate exercise budget or coverage. |
 | [EX-012](ex/EX-012.md) | Unscheduled draft. Testing and deploying successive repairs requires evidence beyond a read-only replay. |
-| [EX-013](ex/EX-013.md) | New for exercise 2. Predict competing causes and isolate selection from allocation using a working snapshot. |
-| [EX-014](ex/EX-014.md) | New for exercise 3. Choose a distinguishing pair and judge each visible function on equivalent independent inputs. |
+| [EX-013](ex/EX-013.md) | New for exercise 3. Predict competing causes and isolate selection from allocation using a working snapshot. |
+| [EX-014](ex/EX-014.md) | New for exercise 4. Choose a distinguishing pair and judge each visible function on equivalent independent inputs. |
 
 ## What the pilot leaves open
 
 The working application exposes the changed vote and a local request event.
 The replay models 3/0 across polls, 2/0 after restricting the input and 1/1 with the working tally.
 Only the last count is the working response for poll 17.
-Exercise 3 compares a working tally with an even split.
+Exercise 4 compares a working tally with an even split.
 Its supplied example can reveal a distinguishing case, so record who chose any new input.
 
 The [earlier sequential investigation](../curriculum/weeks.md#week-7-example-to-pilot) remains a proposal.

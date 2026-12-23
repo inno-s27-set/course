@@ -30,12 +30,14 @@ class ToolTests(unittest.TestCase):
         self.assertFalse(any(u.category == "Quiz" for u in uses))
         self.assertEqual([u.source for u in uses if u.category == "Demonstrated"],
                          ["lecture", "keys", "lookup", "lookup", "lookup", "group"])
+        self.assertIn(("EX-015/start", "TOOL-007"), {(u.source, u.tool) for u in uses if u.category == "Practised"})
         practice = {u.tool for u in uses if u.category == "Practised"}
         self.assertTrue({"TOOL-009", "TOOL-001", "TOOL-024"} <= practice)
-        self.assertTrue({"TOOL-027", "TOOL-007", "TOOL-003"}.isdisjoint(practice))
+        self.assertTrue({"TOOL-027", "TOOL-003"}.isdisjoint(practice))
 
     def test_missing_selection(self):
-        capture = next(op for op in self.pilot["activities"][0]["operations"]
+        inspect = next(a for a in self.pilot["activities"] if a["id"] == "EX-006/inspect")
+        capture = next(op for op in inspect["operations"]
                        if "TOOL-023" in op["tools"])
         del capture["tools"]
         uses, unknown = self.collect()

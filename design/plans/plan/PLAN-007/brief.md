@@ -6,13 +6,23 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · 45 min
+### [EX-015 · Run and verify the application](../../../exercises/ex/EX-015.md) · 10 min
 
 Directory in the pinned lab · `lab-07/lab/exercises/exercise-01`
 
+- EX-015/start · 10 min — Run Lecture Polls locally and verify the starting state.
+
+**Required capabilities**
+
+- EX-015/baseline — A clean local start provides Mira with two draft polls and emits a request ID and revision for a page load.
+
+### [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · 35 min
+
+Directory in the pinned lab · `lab-07/lab/exercises/exercise-02`
+
 - EX-006/inspect · 10 min — Predict the counts, save the starting rows, capture the switch and try to isolate the affected choice.
-- EX-006/join · 20 min — Complete the lookup and explain which accounts and rows contribute. Match the request to the event and locate the write.
-- EX-006/page · 15 min — Compare the refreshed counts with the results response and the earlier prediction.
+- EX-006/join · 15 min — Complete the lookup and explain which accounts and rows contribute. Match the request to the event and locate the write.
+- EX-006/page · 10 min — Compare the refreshed counts with the results response and the earlier prediction.
 
 **Required capabilities**
 
@@ -23,7 +33,7 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-01`
 
 ### [EX-013 · Explain two wrong results](../../../exercises/ex/EX-013.md) · 30 min
 
-Directory in the pinned lab · `lab-07/lab/exercises/exercise-02`
+Directory in the pinned lab · `lab-07/lab/exercises/exercise-03`
 
 - EX-013/predict · 8 min — Predict the stored choice under two explanations for 2/0.
 - EX-013/compare · 12 min — Compare grouped SQL with the inputs to both faulty counts.
@@ -36,7 +46,7 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-02`
 
 ### [EX-014 · Compare two repairs](../../../exercises/ex/EX-014.md) · 25 min
 
-Directory in the pinned lab · `lab-07/lab/exercises/exercise-03`
+Directory in the pinned lab · `lab-07/lab/exercises/exercise-04`
 
 - EX-014/choose · 7 min — Choose a pair that separates the candidates. Predict the rule and both outputs.
 - EX-014/judge · 10 min — Compare observed and expected counts for each function and rerun the selected candidate.
@@ -55,6 +65,7 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-03`
 - Lecture · lookup — Join accounts by voter ID. Change voter 8 to A in 41 and refresh in a separate session.
 - Lecture · group — Group current choices for 41 and across polls. Verify 1/1 versus 2/1, then switch voter 9 to A in 41 and verify 2/0.
 - Lecture · forecast-counts — Predict from supplied rows on paper.
+- Check · baseline-check — Serve two draft polls and log the request ID and revision on page load.
 - Check · filter-demo — Inspect the saved switch and stored choices in the working app.
 - Check · replay-demo — Use the read-only replay with the same recorded rows.
 - Check · repeat-demo — Run both functions with identical chosen votes.

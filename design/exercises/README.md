@@ -20,6 +20,7 @@ The [weekly briefs](../plans/README.md) collect scheduled requirements. The [ful
 - [EX-012 · Separate a poll filter fault from a tally fault](ex/EX-012.md)
 - [EX-013 · Explain two wrong results](ex/EX-013.md)
 - [EX-014 · Compare two repairs](ex/EX-014.md)
+- [EX-015 · Run and verify the application](ex/EX-015.md)
 
 <!-- End exercises -->
 
@@ -103,7 +104,7 @@ The proposed timings have not been rehearsed.
 
 - **EX-NNN, Lab 07.**
   Before a build exists, record `draft`.
-  The implemented version points to `lab/exercises/exercise-03/` in the [pinned lab](../../labs.md#instructor-checkout).
+  The implemented version points to `lab/exercises/exercise-04/` in the [pinned lab](../../labs.md#instructor-checkout).
 - **Situation and goal.**
   Ana switches to B while Ben keeps A.
   Both candidate functions return one vote per choice.

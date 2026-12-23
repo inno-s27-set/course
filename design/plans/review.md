@@ -23,7 +23,7 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 
 [Plan](plan/PLAN-001/plan.ncl) · draft · [Brief](plan/PLAN-001/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `8e3ca36d52354f5d332edbde0811d1664032a6a6497ec998d8e7f4e91489a84e`
+Input revision `7b46f3e9f411747c5c02bd4c533009c296db29e92568d6b12c3425b80c0f1052`
 
 - **Learning design** · [Plan](plan/PLAN-001/plan.ncl)
   - outcomes
@@ -46,7 +46,7 @@ Input revision `8e3ca36d52354f5d332edbde0811d1664032a6a6497ec998d8e7f4e91489a84e
 
 [Plan](plan/PLAN-002/plan.ncl) · draft · [Brief](plan/PLAN-002/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `5c2b204c4fca1f705366c8ec8916a8d46055ebc405b8e5b3d7c014e01a5c16f1`
+Input revision `e5054854ec012ca7a13fff9330304e5d6fa81c430ec615b37d6a3191fa8e479d`
 
 - **Learning design** · [Plan](plan/PLAN-002/plan.ncl)
   - outcomes
@@ -69,7 +69,7 @@ Input revision `5c2b204c4fca1f705366c8ec8916a8d46055ebc405b8e5b3d7c014e01a5c16f1
 
 [Plan](plan/PLAN-003/plan.ncl) · draft · [Brief](plan/PLAN-003/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `db1a68dc4f9e090048550398b16fe7c134f39d38b4d4a073eb35790627c168b4`
+Input revision `6e0a01c27895ca5191a6874bd4b38a937fc99329f7acee047fb4f5e79d13d0be`
 
 - **Implementation specification** · [Brief](plan/PLAN-003/brief.md)
   - EX-001 lacks a lab implementation.
@@ -82,7 +82,7 @@ Input revision `db1a68dc4f9e090048550398b16fe7c134f39d38b4d4a073eb35790627c168b4
 
 [Plan](plan/PLAN-004/plan.ncl) · draft · [Brief](plan/PLAN-004/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `a5e653fbe5eb7260edbdcb4c8dc67a014d1b68de748d1b8678031c92b0630686`
+Input revision `94adac9052407a27c1a1e5640ef429388c5652b8c133cd7518a19283cb3b0ba7`
 
 - **Activity design** · [Plan](plan/PLAN-004/plan.ncl)
   - staff_tools unknown
@@ -102,7 +102,7 @@ Input revision `a5e653fbe5eb7260edbdcb4c8dc67a014d1b68de748d1b8678031c92b0630686
 
 [Plan](plan/PLAN-005/plan.ncl) · draft · [Brief](plan/PLAN-005/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `153d7f72505c716881ae1fed133e0746467b5159ac73ddd6e94239f727979616`
+Input revision `8bdbc23a5ac35d2d5d817e2a3c2dc30767232ec0658a1083b3d0d47129575c95`
 
 - **Learning design** · [Plan](plan/PLAN-005/plan.ncl)
   - outcomes
@@ -125,7 +125,7 @@ Input revision `153d7f72505c716881ae1fed133e0746467b5159ac73ddd6e94239f727979616
 
 [Plan](plan/PLAN-006/plan.ncl) · draft · [Brief](plan/PLAN-006/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `6374adcd4257bf5514b3869a04c75eb94e95053b6b21e47be735b9aa2454d2c5`
+Input revision `e2d5c0f37e25643d055e08caa3d09969eea8a5fdf561531df6eacd22d03647fb`
 
 - **Learning design** · [Plan](plan/PLAN-006/plan.ncl)
   - outcomes
@@ -148,7 +148,7 @@ Input revision `6374adcd4257bf5514b3869a04c75eb94e95053b6b21e47be735b9aa2454d2c5
 
 [Plan](plan/PLAN-007/plan.ncl) · draft · [Brief](plan/PLAN-007/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `9347b9b0a5e271d9fa7ddeb16acf9d2518558ac34c0cab3a0995b0fd784eb2b1`
+Input revision `f3da75cfe265e2874ed8782d3040b3191a7f7c8b8b6fe1d8df9a5e34384d0daa`
 
 - **Activity design** · [Plan](plan/PLAN-007/plan.ncl)
   - staff_tools unknown
@@ -161,7 +161,7 @@ Input revision `9347b9b0a5e271d9fa7ddeb16acf9d2518558ac34c0cab3a0995b0fd784eb2b1
 
 [Plan](plan/PLAN-008/plan.ncl) · draft · [Brief](plan/PLAN-008/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `f912448727d1de2be0199297aabd4db2d38e2ec459bdea26b0b2aaa32cbde182`
+Input revision `ee76e21353da149ce8cf23f25c0226d2925eeeeae997e15e3e8333ca3e88bf48`
 
 - **Learning design** · [Plan](plan/PLAN-008/plan.ncl)
   - outcomes
@@ -184,7 +184,7 @@ Input revision `f912448727d1de2be0199297aabd4db2d38e2ec459bdea26b0b2aaa32cbde182
 
 [Plan](plan/PLAN-009/plan.ncl) · draft · [Brief](plan/PLAN-009/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `cab869b4a7375f4e3d37c903d1dffd509efbeaae57a68e9043aaee2da948c71b`
+Input revision `fc406f00746e6196e10dad4ddc52b376ab4b25c5de623c2610d9750c736a3419`
 
 - **Learning design** · [Plan](plan/PLAN-009/plan.ncl)
   - outcomes
@@ -207,7 +207,7 @@ Input revision `cab869b4a7375f4e3d37c903d1dffd509efbeaae57a68e9043aaee2da948c71b
 
 [Plan](plan/PLAN-010/plan.ncl) · draft · [Brief](plan/PLAN-010/brief.md) · [Exercises](../exercises/README.md) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `eb6c011182508fd3f8025dd9e7f29ebf8afa20e8520b09aa63aff6505a9982dc`
+Input revision `3cf5d3ef2ec5352dca75789a032c3622da6cfa10ff75683f14cf42b2ca7bbd4b`
 
 - **Learning design** · [Plan](plan/PLAN-010/plan.ncl)
   - outcomes

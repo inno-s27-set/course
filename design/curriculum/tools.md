@@ -18,7 +18,7 @@ Individual practical checks sample students. They do not establish use by everyo
 | [4](../plans/plan/PLAN-004/plan.ncl) | ? | OpenObserve, SSH, ? | Docker Compose, Git, curl, ? | ? | ? | ? | Git, OpenObserve, SSH, curl | Docker Compose, Git, SSH, curl | — | ? |
 | [5](../plans/plan/PLAN-005/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | [6](../plans/plan/PLAN-006/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| [7](../plans/plan/PLAN-007/plan.ncl) | ? | Browser, Browser DevTools, Python interpreter, Terminal and shell, VS Code, pgAdmin, psql, uv | ? | ? | — | pgAdmin | Browser, Browser DevTools, Python interpreter, Terminal and shell, VS Code, psql, uv | Browser, Browser DevTools, VS Code | — | Python interpreter, psql |
+| [7](../plans/plan/PLAN-007/plan.ncl) | ? | Browser, Browser DevTools, Python interpreter, Terminal and shell, VS Code, pgAdmin, pnpm, psql, uv | Docker Compose, Git, ? | ? | — | pgAdmin | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, VS Code, pnpm, psql, uv | Browser, Browser DevTools, VS Code | — | Python interpreter, psql |
 | [8](../plans/plan/PLAN-008/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | [9](../plans/plan/PLAN-009/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | [10](../plans/plan/PLAN-010/plan.ncl) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
@@ -33,10 +33,9 @@ Checks follow their named activity. For checks without a checkpoint, only prior 
 - [W3 · EX-001/repair](../exercises/ex/EX-001.md) — Course script (./lab) (Assumed). Prior practice unknown.
 - [W4 · build-demo](../plans/plan/PLAN-004/plan.ncl#L28) — Tested tools unknown (Individual practical).
 - [W4 · route-demo](../plans/plan/PLAN-004/plan.ncl#L39) — Tested tools unknown (Individual practical).
-- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L50) — psql (Individual practical). Prior practice unknown.
-- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L50) — Python interpreter (Individual practical). Prior practice unknown.
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L60) — psql (Individual practical). Prior practice unknown.
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L60) — Python interpreter (Individual practical). Prior practice unknown.
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Browser (Assumed). Prior practice unknown.
-- [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Browser DevTools (Assumed). Prior practice unknown.
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — VS Code (Assumed). Prior practice unknown.
 - [W7 · EX-006/page](../exercises/ex/EX-006.md) — Browser (Assumed). Prior practice unknown.
 - [W7 · EX-006/page](../exercises/ex/EX-006.md) — Browser (Assumed). Prior practice unknown.
@@ -53,12 +52,12 @@ One recorded week means a single known appearance. Further uses may be missing.
 | [OpenObserve](../tools/tool/TOOL-004.md) | [W4](#tool-004) | ? | 1 |
 | [pgAdmin](../tools/tool/TOOL-005.md) | [W7](#tool-005) | ? | 1 |
 | [Browser](../tools/tool/TOOL-006.md) | [W7](#tool-006) | ? | 1 |
-| [Git](../tools/tool/TOOL-007.md) | [W3](#tool-007) | [W4](#tool-007) | 2 |
+| [Git](../tools/tool/TOOL-007.md) | [W3](#tool-007) | [W4](#tool-007), [W7](#tool-007) | 3 |
 | [GitHub](../tools/tool/TOOL-008.md) | ? | ? | 0 |
 | [VS Code](../tools/tool/TOOL-009.md) | [W7](#tool-009) | ? | 1 |
 | [pytest](../tools/tool/TOOL-010.md) | ? | ? | 0 |
 | [Docker](../tools/tool/TOOL-011.md) | ? | ? | 0 |
-| [Docker Compose](../tools/tool/TOOL-012.md) | [W3](#tool-012) | [W4](#tool-012) | 2 |
+| [Docker Compose](../tools/tool/TOOL-012.md) | [W3](#tool-012) | [W4](#tool-012), [W7](#tool-012) | 3 |
 | [Nix](../tools/tool/TOOL-013.md) | ? | ? | 0 |
 | [SSH](../tools/tool/TOOL-014.md) | [W4](#tool-014) | ? | 1 |
 | [GitHub Actions](../tools/tool/TOOL-015.md) | ? | ? | 0 |
@@ -71,7 +70,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 | [direnv](../tools/tool/TOOL-022.md) | ? | ? | 0 |
 | [Browser DevTools](../tools/tool/TOOL-023.md) | [W7](#tool-023) | ? | 1 |
 | [Python interpreter](../tools/tool/TOOL-024.md) | [W7](#tool-024) | ? | 1 |
-| [pnpm](../tools/tool/TOOL-025.md) | ? | ? | 0 |
+| [pnpm](../tools/tool/TOOL-025.md) | [W7](#tool-025) | ? | 1 |
 | [Poe the Poet (poe)](../tools/tool/TOOL-026.md) | ? | ? | 0 |
 | [Course script (./lab)](../tools/tool/TOOL-027.md) | [W3](#tool-027) | ? | 1 |
 | [Terminal and shell](../tools/tool/TOOL-028.md) | [W7](#tool-028) | ? | 1 |
@@ -87,18 +86,19 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **psql**
 
-- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L50) — Individual practical · Proposed, guided
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L60) — Individual practical · Proposed, guided
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Practised · 2. Adapt the lookup to isolate Ana’s vote before the switch. · independent
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Practised · 3. Save the current choices for both polls before changing the vote. · independent
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Practised · 5. Repeat the lookup with the same filters. · independent
 - [W7 · EX-006/join](../exercises/ex/EX-006.md) — Practised · 1. Join the choices to accounts and compare with the saved rows from before the switch. · guided
-- [W7 · filter-demo](../plans/plan/PLAN-007/plan.ncl#L38) — Individual practical · Agreed, guided
+- [W7 · filter-demo](../plans/plan/PLAN-007/plan.ncl#L48) — Individual practical · Agreed, guided
 - [W7 · EX-013/compare](../exercises/ex/EX-013.md) — Practised · 1. Group the choices with and without the poll filter. · guided
 
 ### TOOL-002
 
 **uv**
 
+- [W7 · EX-015/start](../exercises/ex/EX-015.md) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
 - [W7 · EX-013/compare](../exercises/ex/EX-013.md) — Practised · 3. Run the supplied replay once and record the inputs and all three counts. · guided
 - [W7 · EX-014/judge](../exercises/ex/EX-014.md) — Practised · 1. Run both functions on identical inputs and compare totals and per-choice counts. · guided
 - [W7 · EX-014/judge](../exercises/ex/EX-014.md) — Practised · 2. Give a verdict for each function and rerun the chosen function on both cases. · guided
@@ -142,6 +142,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 - [W3 · EX-001/repair](../exercises/ex/EX-001.md) — Assumed · 1. Apply the supplied mount patch and inspect the diff.
 - [W4 · verify-build](../plans/plan/PLAN-004/README.md#instructor-guide) — Practised · 1. Connect to the assigned VM and compare the checkout with the requested commit. · guided
 - [W4 · EX-002/retest](../exercises/ex/EX-002.md) — Assumed · 1. Advance the VM checkout to the supplied binding patch and inspect the diff.
+- [W7 · EX-015/start](../exercises/ex/EX-015.md) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
 
 ### TOOL-009
 
@@ -169,6 +170,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 - [W3 · mount-demo](../plans/plan/PLAN-003/plan.ncl#L133) — Individual practical · Proposed, guided
 - [W4 · EX-002/probe](../exercises/ex/EX-002.md) — Assumed · 5. Inspect the running container’s publication and the Caddy route.
 - [W4 · EX-002/retest](../exercises/ex/EX-002.md) — Assumed · 3. Redeploy and compare the serving revision and routes.
+- [W7 · EX-015/start](../exercises/ex/EX-015.md) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
 
 ### TOOL-014
 
@@ -208,6 +210,7 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **Browser DevTools**
 
+- [W7 · EX-015/start](../exercises/ex/EX-015.md) — Practised · 2. Reload as Mira, check both polls and match the response ID to the logged request and revision. · guided
 - [W7 · EX-006/inspect](../exercises/ex/EX-006.md) — Assumed · 4. Preserve the Network log and capture Ana’s switch to B in poll 17.
 - [W7 · EX-006/join](../exercises/ex/EX-006.md) — Practised · 2. Match the vote response’s X-Request-ID to the server event. · guided
 - [W7 · EX-006/page](../exercises/ex/EX-006.md) — Practised · 4. Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
@@ -217,12 +220,18 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **Python interpreter**
 
-- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L50) — Individual practical · Proposed, guided
+- [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L60) — Individual practical · Proposed, guided
 - [W7 · EX-013/compare](../exercises/ex/EX-013.md) — Practised · 3. Run the supplied replay once and record the inputs and all three counts. · guided
 - [W7 · EX-014/judge](../exercises/ex/EX-014.md) — Practised · 1. Run both functions on identical inputs and compare totals and per-choice counts. · guided
 - [W7 · EX-014/judge](../exercises/ex/EX-014.md) — Practised · 2. Give a verdict for each function and rerun the chosen function on both cases. · guided
-- [W7 · repeat-demo](../plans/plan/PLAN-007/plan.ncl#L61) — Individual practical · Agreed, guided
+- [W7 · repeat-demo](../plans/plan/PLAN-007/plan.ncl#L71) — Individual practical · Agreed, guided
 - [W7 · EX-014/vary](../exercises/ex/EX-014.md) — Practised · 1. Restore both functions, predict their outputs for the partner’s input and run the revised check. · guided
+
+### TOOL-025
+
+**pnpm**
+
+- [W7 · EX-015/start](../exercises/ex/EX-015.md) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
 
 ### TOOL-027
 
@@ -235,4 +244,5 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 **Terminal and shell**
 
+- [W7 · EX-015/start](../exercises/ex/EX-015.md) — Practised · 2. Reload as Mira, check both polls and match the response ID to the logged request and revision. · guided
 - [W7 · EX-006/join](../exercises/ex/EX-006.md) — Practised · 2. Match the vote response’s X-Request-ID to the server event. · guided

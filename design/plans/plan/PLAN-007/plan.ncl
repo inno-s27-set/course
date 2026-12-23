@@ -23,7 +23,7 @@ let alignment = {
   problem = "Can the total be right when the choices are wrong?",
   help = "Start individually and log the first hint. Continue with the lab hints, a partner or TA.",
   materials = "Use the pinned local app, its SQL and Python replays and the exercise evidence prompts.",
-  context = "The app works. Exercise 2 models two faults without changing it. Exercise 3 compares functions on independent inputs. See the [pilot decisions and gaps](../../../exercises/week-7.md).",
+  context = "Exercises 1 and 2 verify the app and trace a vote. Exercise 3 models two faults without changing it. Exercise 4 compares functions on independent inputs. See the [pilot decisions and gaps](../../../exercises/week-7.md).",
   background = "Students have practised persistence, request correlation and source navigation.",
   instructions = "Confirm the starting fixture. Record unaided progress at ten minutes or the first request for help. Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
   support_notes = "Both investigation budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests.",
@@ -34,6 +34,16 @@ let alignment = {
       session.activities,
   },
   checks = [
+    {
+      id = "baseline-check",
+      items = [r.competencies.run_known_revision],
+      guidance = "guided",
+      kind = "Ungraded self-check",
+      outcomes = ["W7-06"],
+      evidence = "Show the two draft polls and match the page request to a log event for the recorded revision.",
+      limit = "The revision label is supplied at startup. Check the working copy separately.",
+      software_need = "Serve two draft polls and log the request ID and revision on page load.",
+    },
     {
       id = "filter-demo",
       items = [r.competencies.inspect_stored_state],

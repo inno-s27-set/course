@@ -43,7 +43,7 @@ class BriefTests(unittest.TestCase):
         self.plan["checks"][0]["exercise"] = "EX-004"
         self.plan["candidates"] = ["EX-001"]
         requirements = exercise_requirements(self.plan)
-        self.assertEqual(set(requirements), {"EX-006", "EX-013", "EX-014"})
+        self.assertEqual(set(requirements), {"EX-015", "EX-006", "EX-013", "EX-014"})
         self.assertEqual(requirements["EX-006"][0], ["EX-006/inspect", "EX-006/join", "EX-006/page"])
         page = render(self.plan)
         for excluded in ("CAP-", "SV-", "EX-007", "EX-012", "EX-004", "EX-001"):

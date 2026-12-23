@@ -79,7 +79,7 @@ class PlanTests(unittest.TestCase):
 
     def test_changed_vote_scenarios(self):
         plan = load_plans(self.root)["count"]
-        self.assertEqual(list(plan["exercises"]), ["EX-006", "EX-013", "EX-014"])
+        self.assertEqual(list(plan["exercises"]), ["EX-015", "EX-006", "EX-013", "EX-014"])
         self.assertEqual([a["id"] for a in plan["activities"] if any("TOOL-024" in op["tools"] for op in a["operations"])],
                          ["EX-013/compare", "EX-014/judge", "EX-014/vary"])
         steps = {a["id"]: a for a in plan["activities"]}

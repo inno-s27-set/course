@@ -1,4 +1,4 @@
-let exercise = import "../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl" in
+let exercise = import "../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl" in
 {
   title = "Explain both counts from stored choices",
   description = m%"
@@ -12,7 +12,7 @@ let exercise = import "../../../labs/lab-07/lab/exercises/exercise-01/exercise.n
   "%,
   lab = "lab-07",
   implementation = "implemented",
-  directory = "lab/exercises/exercise-01",
+  directory = "lab/exercises/exercise-02",
   capabilities = exercise.capabilities,
   activities = exercise.activities,
   outcomes = exercise.outcomes,

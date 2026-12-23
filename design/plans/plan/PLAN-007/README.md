@@ -6,6 +6,7 @@ requires:
 - PLAN-003
 quiz: QUIZ-07
 exercises:
+- EX-015
 - EX-006
 - EX-013
 - EX-014
@@ -23,14 +24,14 @@ Prerequisites — [PLAN-006](../PLAN-006/README.md), [PLAN-003](../PLAN-003/READ
 
 Quiz — QUIZ-07
 
-The app works. Exercise 2 models two faults without changing it. Exercise 3 compares functions on independent inputs. See the [pilot decisions and gaps](../../../exercises/week-7.md).
+Exercises 1 and 2 verify the app and trace a vote. Exercise 3 models two faults without changing it. Exercise 4 compares functions on independent inputs. See the [pilot decisions and gaps](../../../exercises/week-7.md).
 
 See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [competencies practised](#competencies-practised) and [assessment coverage](#assessment-coverage).
 
 ### Teaching materials
 
 - Implementation — [Instructor brief](../../../plans/plan/PLAN-007/brief.md)
-- Lab exercises — [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md), [EX-013 · Explain two wrong results](../../../exercises/ex/EX-013.md), [EX-014 · Compare two repairs](../../../exercises/ex/EX-014.md)
+- Lab exercises — [EX-015 · Run and verify the application](../../../exercises/ex/EX-015.md), [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md), [EX-013 · Explain two wrong results](../../../exercises/ex/EX-013.md), [EX-014 · Compare two repairs](../../../exercises/ex/EX-014.md)
 - [Topic notes](../../../topics/database.md) · Changed acceptance criteria
 - Problem — [PROB-003 · A changed vote leaves the tally unchanged](../../../problems/prob/PROB-003.md)
 
@@ -44,7 +45,7 @@ Compare a history of accepted votes with a view of current choices. Predict both
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 45 min — Which choices count? Match Ana’s vote to the stored change and refreshed result
+- 45 min — Run and verify the application. Which choices count? Match Ana’s vote to the stored change and refreshed result
 - 55 min — Why can a correct total hide an error? Explain two wrong results and compare candidate repairs
 
 ## Check · Analyze
@@ -64,6 +65,7 @@ Continue with the lab hints, a partner or TA.
 
 | Outcome | Bloom level | Requires | Student action | Satisfactory evidence | Depth limit |
 | --- | --- | --- | --- | --- | --- |
+| W7-06 | Apply | Lecture | Run the supplied revision and verify the starting state. | Match a browser request to a server event for the recorded revision and show both draft polls. | Use the supplied startup commands and existing logs. |
 | W7-01 | Apply | Lecture | Match the changed vote to a request, event and stored choice. Reconcile the refreshed page with both counts. | Show Ana moving from A to B in 17 while Ben and poll 18 stay unchanged. Justify 1/1 from the selected rows. | Adapt supplied SQL. No join authoring or repair is required. |
 | W7-02 | Analyze | W7-01 | Explain how restricting the input removes one extra vote. | Identify the row from 18 and predict 3/0 across polls versus 2/0 within 17 under the faulty tally. | The replay models a missing predicate. It does not establish the cause of a live incident. |
 | W7-03 | Analyze | W7-02 | Contrast a lost switch with a counting error and test both predictions against the same rows. | Show that B persists and that the faulty replay gives 2/0 where SQL and the working tally give 1/1. | No debugger stop or deployed repair is demonstrated. |
@@ -92,13 +94,15 @@ Serve due and overdue checks before early requests.
 | 15 | **Staff demonstration** · group — Show WHERE before GROUP BY choice and COUNT(*). Compare totals across polls and within 41. Explain why a switch preserves the total. Compare storing current choices with keeping a history.<br>After lookup<br>**Student decisions** · None<br>**Expected results** · Both polls together give 2/1. Filtering to 41 removes the unrelated A. | Keep the contributing IDs visible beside the aggregate. Ask which records would settle a dispute about an earlier vote.<br>**Supplied choices** · Grouped query and current rows | W7-02 |
 | 15 | **Student practice** · forecast-counts — Now voter 9 also switches to A in 41. Predict the groups before the reveal and judge a response of 1/1.<br>After group<br>**Student decisions** · What counts should the API return? Could checking only the total catch this error?<br>**Expected results** · SQL returns one A group of two, so A/B is 2/0. Compare the service input and output because both totals are two. | Ask pairs to name the next values to inspect if the total agrees.<br>**Supplied choices** · Same current view and query restricted to 41 | W7-03 |
 
-### Which choices count? · 45 minutes
+### Run and verify the application.
+Which choices count? · 45 minutes
 
 | Minutes | Action and expected observation | Support and pilot notes | Outcomes |
 | ---: | --- | --- | --- |
+| 10 | **Student practice** · [EX-015 · Run and verify the application](../../../exercises/ex/EX-015.md) · EX-015/start — Run Lecture Polls locally and verify the starting state.<br>**Student decisions** · Can the current run be used for the trace?<br>**Expected results** · Show both draft polls and a matching request ID and revision. | Supply startup and reset commands.<br>**Supplied choices** · Locked dependencies and a seeded database | W7-06 |
 | 10 | **Student practice** · [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · EX-006/inspect — Predict the counts, save the starting rows, capture the switch and try to isolate the affected choice.<br>**Student decisions** · Which filters identify the same choice across the switch?<br>**Expected results** · Record the prediction, filters, elapsed time and last unaided step, including any unfinished work. | Attempt individually. Record progress at ten minutes or the first hint.<br>**Supplied choices** · Lookup for a different voter and the working application | W7-01 |
-| 20 | **Student practice** · [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · EX-006/join — Complete the lookup and explain which accounts and rows contribute. Match the request to the event and locate the write.<br>After EX-006/inspect<br>**Student decisions** · Which IDs connect these observations? Which row is a control?<br>**Expected results** · Show Ana A then B in 17, Ben A and Ana A in 18 unchanged, and the event and handler for the switch. | Offer missing steps after recording the first attempt.<br>**Supplied choices** · Account join and trace hints | W7-01 |
-| 15 | **Eligible for a practical check** · [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · EX-006/page — Compare the refreshed counts with the results response and the earlier prediction.<br>After EX-006/join<br>**Student decisions** · Which request supplied this page? Why does the other poll contribute nothing?<br>**Expected results** · Match the fresh 1/1 result to the selected choices. Record any discrepancy before continuing. | Check the active account and closure state before interpreting the display.<br>**Supplied choices** · Owner and voter roles | W7-01 |
+| 15 | **Student practice** · [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · EX-006/join — Complete the lookup and explain which accounts and rows contribute. Match the request to the event and locate the write.<br>After EX-006/inspect<br>**Student decisions** · Which IDs connect these observations? Which row is a control?<br>**Expected results** · Show Ana A then B in 17, Ben A and Ana A in 18 unchanged, and the event and handler for the switch. | Offer missing steps after recording the first attempt.<br>**Supplied choices** · Account join and trace hints | W7-01 |
+| 10 | **Eligible for a practical check** · [EX-006 · Explain both counts from stored choices](../../../exercises/ex/EX-006.md) · EX-006/page — Compare the refreshed counts with the results response and the earlier prediction.<br>After EX-006/join<br>**Student decisions** · Which request supplied this page? Why does the other poll contribute nothing?<br>**Expected results** · Match the fresh 1/1 result to the selected choices. Record any discrepancy before continuing. | Check the active account and closure state before interpreting the display.<br>**Supplied choices** · Owner and voter roles | W7-01 |
 
 ### Why can a correct total hide an error? · 55 minutes
 
@@ -126,6 +130,8 @@ Unlisted items have unknown coverage.
 | lookup | 3. Exposure | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
 | group | Exposure | [CONCEPT-010 · Current state and event history](../../../concepts/concept/CONCEPT-010.md)<br>[PRIN-005 · Moving one item between groups preserves the total](../../../principles/prin/PRIN-005.md) |
 | forecast-counts | Guided practice | [CONCEPT-007 · Test oracle](../../../concepts/concept/CONCEPT-007.md)<br>[PRIN-005 · Moving one item between groups preserves the total](../../../principles/prin/PRIN-005.md) |
+| EX-015/start | 1. Guided practice | [CMP-007 · Run a known revision](../../../competencies/cmp/CMP-007.md) |
+| EX-015/start | 2. Guided practice | [CMP-007 · Run a known revision](../../../competencies/cmp/CMP-007.md) |
 | EX-006/inspect | 1. Independent practice | [PRIN-004 · The latest accepted update determines a replacement value](../../../principles/prin/PRIN-004.md) |
 | EX-006/inspect | 2. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
 | EX-006/inspect | 2. Independent practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
@@ -151,11 +157,13 @@ Unlisted items have unknown coverage.
 | EX-014/judge | 1. Guided practice | [CMP-004 · Evaluate competing repairs](../../../competencies/cmp/CMP-004.md) |
 | EX-014/judge | 2. Guided practice | [CMP-005 · Judge compliance with supplied quality criteria](../../../competencies/cmp/CMP-005.md) |
 | EX-014/vary | 1. Guided practice | [CMP-006 · Judge whether a check can detect a violation](../../../competencies/cmp/CMP-006.md) |
+| W7-06 | Required for outcome | [CMP-007 · Run a known revision](../../../competencies/cmp/CMP-007.md) |
 | W7-01 | Required for outcome | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
 | W7-02 | Required for outcome | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
 | W7-03 | Required for outcome | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
 | W7-04 | Required for outcome | [CMP-004 · Evaluate competing repairs](../../../competencies/cmp/CMP-004.md) |
 | W7-05 | Required for outcome | [CONCEPT-007 · Test oracle](../../../concepts/concept/CONCEPT-007.md) |
+| baseline-check | Demonstration (guided) | [CMP-007 · Run a known revision](../../../competencies/cmp/CMP-007.md) |
 | filter-demo | Demonstration (guided) | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
 | replay-demo | Demonstration (guided) | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
 | repeat-demo | Demonstration (guided) | [CMP-004 · Evaluate competing repairs](../../../competencies/cmp/CMP-004.md) |
@@ -175,6 +183,7 @@ Only tools identified in the pilot or its linked instructions are named.
 | lookup | 1. Filter the choices by poll and voter. The query returns B for voter 8 in poll 41. (Exposure · [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md))<br>2. Join accounts by voter ID. Each returned ID has a matching name. (Exposure · [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md))<br>3. After voter 8 switches to A in poll 41, rerun the lookup in a separate session. The committed choice is A. Voter 9’s choice and the row in poll 42 are unchanged. (Exposure · [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md)) |
 | group | 1. Group choices before and after filtering to poll 41. A/B changes from 2/1 across both polls to 1/1 in poll 41. (Exposure · [TOOL-005 · pgAdmin](../../../tools/tool/TOOL-005.md)) |
 | forecast-counts | 1. Predict the groups after voter 9 switches to A. A/B should be 2/0. The reported 1/1 has the right total but the wrong distribution. (Guided practice · No tools) |
+| EX-015/start | 1. Check the checkout, start the database, build the client and launch the server with the revision label. The local page loads from the labelled run. (Guided practice · [TOOL-007 · Git](../../../tools/tool/TOOL-007.md), [TOOL-012 · Docker Compose](../../../tools/tool/TOOL-012.md), [TOOL-002 · uv](../../../tools/tool/TOOL-002.md), [TOOL-025 · pnpm](../../../tools/tool/TOOL-025.md))<br>2. Reload as Mira, check both polls and match the response ID to the logged request and revision. Polls 17 and 18 are in draft and the event identifies the expected revision. (Guided practice · [TOOL-023 · Browser DevTools](../../../tools/tool/TOOL-023.md), [TOOL-028 · Terminal and shell](../../../tools/tool/TOOL-028.md)) |
 | EX-006/inspect | 1. Predict the counts after Ana’s switch in poll 17. The prediction assigns one vote to each choice. (Independent practice · No tools)<br>2. Adapt the lookup to isolate Ana’s vote before the switch. The selected row shows A in poll 17. (Independent practice · [TOOL-001 · psql](../../../tools/tool/TOOL-001.md))<br>3. Save the current choices for both polls before changing the vote. Poll 17 has two A votes and poll 18 has Ana’s A. (Independent practice · [TOOL-001 · psql](../../../tools/tool/TOOL-001.md))<br>4. Preserve the Network log and capture Ana’s switch to B in poll 17. The vote request carries B and the response includes a request ID. (Assumed prerequisite · [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md), [TOOL-023 · Browser DevTools](../../../tools/tool/TOOL-023.md))<br>5. Repeat the lookup with the same filters. The selected row now shows B. (Independent practice · [TOOL-001 · psql](../../../tools/tool/TOOL-001.md))<br>6. Locate the vote handler in source. The handler matches the captured request. (Assumed prerequisite · [TOOL-009 · VS Code](../../../tools/tool/TOOL-009.md)) |
 | EX-006/join | 1. Join the choices to accounts and compare with the saved rows from before the switch. Ben’s choice and Ana’s vote in poll 18 stay unchanged. (Guided practice · [TOOL-001 · psql](../../../tools/tool/TOOL-001.md))<br>2. Match the vote response’s X-Request-ID to the server event. The request ID links the event to the switch. The database lookup shows that Ana’s new choice was stored. (Guided practice · [TOOL-023 · Browser DevTools](../../../tools/tool/TOOL-023.md), [TOOL-028 · Terminal and shell](../../../tools/tool/TOOL-028.md))<br>3. Trace the event to the write in the handler. The write uses the matching poll and voter. (Guided practice · [TOOL-009 · VS Code](../../../tools/tool/TOOL-009.md)) |
 | EX-006/page | 1. Refresh as Ana before closure and check her personal choice. Ana sees B in poll 17. (Assumed prerequisite · [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md))<br>2. Close poll 17 as Mira and switch back to Ana. Poll 17 is closed and Ana can request results. (Assumed prerequisite · [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md))<br>3. Follow the results handler to the poll filter and tally. The query selects poll 17 and the tally counts each selected choice. (Guided practice · [TOOL-009 · VS Code](../../../tools/tool/TOOL-009.md))<br>4. Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. Both show 1/1 for the two current choices. (Guided practice · [TOOL-006 · Browser](../../../tools/tool/TOOL-006.md), [TOOL-023 · Browser DevTools](../../../tools/tool/TOOL-023.md)) |
@@ -192,6 +201,7 @@ They add no individual passing requirements.
 
 | Outcome | Targets | What the evidence can establish |
 | --- | --- | --- |
+| W7-06 | [CMP-007 · Run a known revision](../../../competencies/cmp/CMP-007.md) | Check the running revision and data before interpreting a vote. |
 | W7-01 | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md)<br>[CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md)<br>[CMP-015 · Locate code by responsibility](../../../competencies/cmp/CMP-015.md)<br>[CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) | A supplied lookup may reveal the filter. Save the attempt before offering the join or navigation hint. |
 | W7-02 | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md)<br>[CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md)<br>[CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) | A corrected total alone cannot distinguish a lost switch from a wrong allocation. |
 | W7-03 | [CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md)<br>[CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) | Students can read the faulty function. Ask what would contradict their explanation. |
@@ -206,6 +216,7 @@ No points follow from a replay alone.
 
 | Evidence type | Related outcomes | What to check | Limits of the evidence |
 | --- | --- | --- | --- |
+| Ungraded self-check · baseline-check | W7-06 | Show the two draft polls and match the page request to a log event for the recorded revision. | The revision label is supplied at startup. Check the working copy separately. |
 | Sampled demonstration · filter-demo | W7-01 | Ask the student to match the request, changed row and refreshed 1/1 result, explaining the control. | Record any supplied lookup. A guided trace cannot establish independent selection. |
 | Optional observation · replay-demo | W7-02, W7-03 | Explain the extra row and contrast the faulty allocation with the working tally. | A replay cannot demonstrate debugger use. |
 | Sampled demonstration · repeat-demo | W7-04 | Show a pair on which both totals pass and only one candidate gives the required counts. | The visible example can supply the input. |
