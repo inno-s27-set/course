@@ -2,21 +2,33 @@
 id: doc-2
 title: Course wiki implementation plan
 created_date: '2026-12-21T15:20:19Z'
+updated_date: '2026-12-24T11:51:46Z'
 ---
-## 1. Publish the shared reference
+## Current baseline
 
-Create or reuse the public Git repository `inno-s27-set/wiki`. Start with Markdown rendered on GitHub so setup help works before Nix or any local service starts. Review the SE Toolkit devShell and SSH examples referenced in `design/delivery/reference.md` and the course topic guides. Write student-facing examples using the supported environment. Keep instructor notes and lab solutions private.
+TASK-104 established the public student reference in `inno-s27-set/wiki`. TASK-105 pinned it at `wiki/` in the course checkout. Keep the concept and symptom indexes, relative links and compatibility guidance in `wiki/CONTRIBUTING.md`. Existing links into the public wiki must continue to resolve.
 
-Build a README with a concept index and a symptom index. Link devShell to shell sessions and PATH. Show how to compare command lookup inside and outside the shell. Add an entry for `Permission denied (publickey)` leading to a safe diagnostic check. Verify commands, links, assets and headings. Document how contributors preserve existing URLs when reorganizing content.
+## Who owns a term?
 
-## 2. Pin the instructor checkout
+The wiki owns the identity and meaning of each term. Give every term a stable ID, a readable Nickel key, a kind, a title and a definition. Preserve existing IDs and keys across title changes. Start with concepts, principles and tools. A principle can refer to the concepts it relates. Keep aliases searchable. An error message can lead to a term without becoming a term itself.
 
-Add the public HTTPS repository at `wiki/` in the course root. Document how to initialize only this submodule, propose edits in the wiki repository, then advance the course pin after review. Check that a fresh checkout resolves the recorded revision without private credentials and that an earlier course revision still resolves its original wiki commit after an update.
+Generate Markdown pages and an index from the same Nickel records that supply the registry. Keep longer guides and troubleshooting walkthroughs alongside them. For example, a student searching for `Permission denied (publickey)` should still reach SSH help. Exercise both existing wiki explanations such as PATH and existing design records such as CONCEPT-003 (bind mount). Rewrite links to course-only examples before publishing.
 
-## 3. Link and test the student experience
+This revises the catalog ownership described in doc-6. Keep `design/registry.ncl` as the interface for course authors. Existing expressions such as `r.concepts.composite_key` must still resolve to CONCEPT-009. The course owns competencies, outcomes and evidence of where terms are assumed, introduced, practised or assessed. Use the same IDs to trace coverage. A wiki entry alone provides no teaching evidence. The public wiki must build independently of private materials.
 
-Update `design/delivery/reference.md` and the release checklist in `design/delivery/lab-lifecycle.md`. Replace the proposed routine snapshot export with direct links to stable sections on the public default branch. The instructor pin records what was reviewed. Student links follow subsequent corrections. Keep exact setup commands, expected output, essential recovery steps and paths in each lab.
+## What ships with a lab?
 
-Use a representative lab guide to test links on GitHub and from an ordinary clone before running setup. Verify a correction is visible through an unchanged lab link. Check links from released guides when renaming pages or headings.
+Commit the complete student-facing wiki as ordinary files in every private `labs/lab-NN/wiki/`. Include generated pages, guides, indexes and assets. Publish that same tree at `wiki/` in each student repository. A relative link from the lab README works in both places. Keep exact commands, expected results and essential recovery steps in the lab.
 
-Ask a novice to open the devShell explanation, follow a related concept and return to the same step, then find SSH help using only the error text. Record lost positions, search time and requests for help. If connectivity or navigation prevents use, compare a pinned Markdown export with the same tasks before deciding whether to ship local copies. Defer export automation until that need is demonstrated.
+This replaces the earlier live-link pilot. Copies cost repository space and fixes need an explicit refresh. In return students can search locally before setup, and a released lab retains its reviewed explanations.
+
+## How corrections reach students
+
+1. Correct the canonical wiki, review the change and advance the course pin.
+2. Run one command against that pin to refresh every private lab. Record the source revision with each snapshot. Provide a check mode that lists missing, stale or locally changed copies without writing.
+3. Review and commit the lab changes together, then update the course labs pin. A second refresh should produce no diff. Reconcile unexpected local edits before replacing them.
+4. Publish from the recorded lab revision. Verify the exported wiki matches the reviewed copy. Corrections to released labs require a deliberate new release. Earlier releases remain reproducible.
+
+## Pilot
+
+Use a representative lab on GitHub and in a fresh offline clone. Have a novice follow a devShell link, explore a related term, return to the same step and find SSH help by error text. Record time, lost positions and requests for help. Rehearse a correction across private labs and compare old and new exports.
