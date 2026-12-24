@@ -1,0 +1,108 @@
+## Repo structure
+
+- syllabus.md
+- lectures
+- design
+- links to lab repos
+
+
+## TODO
+
+- [x] Software still in the model
+- [x] Early leave - oral spot check?
+  - Risk - contention
+- [x] don't mention debugging gym just for historical reason
+- [x] model doc - mark start of example
+- [x] Render exercises from toml
+  - We render them from nickel + typst
+- [x] Decide on the core
+  - We had software versions now
+  - Now we don't have them because exercises are ok
+- [x] Don't publish backlog in labs
+  - It's stored outside labs
+- [x] Render lecture from nickel
+- [ ] md-format-module.nix - refactor into several files
+- [ ] GitHub Actions - use repository variables to compose a .env for GitHub Actions
+- [ ] dev, build, staging - no prod because no users
+- [ ] consider dns for VM
+- [ ] lab 1 - pretest, check initial knowledge of students (placement test kinda)
+- [ ] think about security of our systems so that students don't hack them
+- [ ] and if they hack, we should be able to identify who did that
+- [ ] What to discuss with TAs weekly?
+- [ ] Some tasks about problems with students' submissions using Python's vulnerabilities? 
+- [ ] Or, getting root where you shouldn't using linux vulnerabilities?
+- [ ] Seems to do another course - oral spot check
+- [ ] oral spot check - reproduce or explain why this patch, not that
+- [ ] As much time as possible in a controlled environment (in the class)
+- [ ] Need not to vaste this time -> need to make exercises to the point and a reliable infrastructure
+- [ ] TAs are humans - hard to talk 6 hours in a row (2 labs per day) - need to decide how many spot checks to expect
+  - TA may withstand more but we shouldn't force
+- [ ] Introduce debugger earlier
+- [ ] Don't split into investigation and evidence and evaluation and repair. They repair in each lab
+- [ ] Choose when which competencies will be introduced and which tools
+- [ ] Identify things that we need to check
+- [ ] Revise which competencies the exam can check
+- [ ] Decompose topics
+- [ ] Acquaintance level with tools
+- [ ] Revise proposed vs existing
+- [ ] Exercise depends on the version of the software, and it depends on the week.
+  - Does exercise define the implementation or implementation decide the exercise?
+- [ ] Replace weeks with plans
+- [ ] We have repos and technologies in external. Maybe we could use this in justification for the choice of technologies for set. Then, we'll need to store info inside course repo.
+
+    Maybe we could clone repositories and study them more in-depth to see which are about fullstack and which tools they use
+
+    We have data from swp 26, maybe next year, we'll need to provide data about swp 27 in a similar manner
+
+    What could be layout that supports several years
+- [ ] Which other entities should software be related to
+- [ ] Class polls?
+- [ ] Justify with evidence from swp
+- [ ] remove references to local notes in PP
+- [ ] Decision
+  - [ ] reproducible Nix-based env on the VM
+  - [ ] Nix devshell not required in dev environment on the developer's machine - support both ways
+  - [ ] libpq if use psycopg - where to get?
+- [ ] Decision
+  - [ ] Svelte used for readability despite react the most popular choice
+- [ ] What should students know about Python and Typescript and Svelte and SQL and clean architecture by lab 7?
+- [ ] Diagram that explains the repository
+- [ ] Installation instructions (setup)
+- [ ] Introduce lab entity and provide nickel spec
+- [ ] Reconsider lecture approach
+- [ ] What is /predict in LAB-07/EX-03/predict
+- [ ] Markdown files should link to markdown files, not have to link to nickel files where possible
+- [ ] Use inline quotation in generated files so that it's visible in rendered markdown to readers?
+- [ ] What are paper-based predictions?
+- [ ] Which Nickel contracts have special cases?
+- [ ] How did design/helpers/README.md become an authoritative doc?
+- [ ] competencies.toml to nickel
+- [ ] Activities should be inside exercises, not lab plans
+- [ ] Use ex-based locators for exercises "LAB-03/investigation-2/compare"
+- [ ] Which coverage do we want to see?
+- [ ] Do we need briefs?
+- [ ] Store instructors' readmes in private labs?
+- [ ] Make wiki own concepts
+- [ ] Make temporary directory for slop (unformalized docs) inside design
+- [ ] TOS - 100% of Must concepts and principles are taught in lectures and labs
+
+## Important
+
+- [ ] What is outcome? Where could we define it? Should lecture and lab have separate outcomes?
+- [ ] Track early leaves to see how many finish the lab during the lab
+- [ ] Where can we spare time for investigation?
+  - [ ] Drop PR reviews
+
+## Ideas
+
+- Different sets of patches - both in lab and in the exam
+- Analyzability by first-year students with only C and Java experience
+- constraint - students fork to personal accounts
+- Tmate to connect to student's machine?
+- Check agents' logs - when they appeared?
+- [ ] Cap the complexity of codebase proportional to familiarity (for how many labs they work with the codebase)
+  
+  - Potential metrics:
+    - size
+    - number of frs
+- Add extra labs that use debugging gym because they're more realistic?
