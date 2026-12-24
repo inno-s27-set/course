@@ -172,7 +172,7 @@ Subsequent explanation.""")
                 self.assertIn(target, section)
         root = self.checkout()
         manifest = root / "wiki.ncl"
-        manifest.write_text(manifest.read_text().replace(f'"examples/{key}.ncl"', ''))
+        manifest.write_text(manifest.read_text().replace(f'"examples/{key}.ncl",', ''))
         self.assertEqual(build.load(root)["topics"], self.spec["topics"])
 
     def test_invalid_investigation_references(self):
@@ -203,8 +203,9 @@ Subsequent explanation.""")
         root = self.checkout()
         article = root / "database.ncl"
         article.write_text(article.read_text().replace(
-            'kind = "principle",', 'kind = "tool",'))
-        with self.assertRaisesRegex(ValueError, "TOOL/database/latest_accepted_update: expected a concept or principle"):
+            'sections = [', 'sections = [{key = "client", kind = "tool", course_term = true, '
+            'title = "Client", definition = "A database client."},'))
+        with self.assertRaisesRegex(ValueError, "TOOL/database/client: expected a concept or principle"):
             build.load(root)
 
     def test_server_namespaces(self):
@@ -262,6 +263,10 @@ Subsequent explanation.""")
         manifest = root / "wiki.ncl"
         manifest.write_text(manifest.read_text().replace(
             'articles = [', 'articles = ["networking/http.ncl",'))
+        # The parent topic becomes a record once the first child is registered.
+        for example in (root / "examples").glob("*.ncl"):
+            example.write_text(example.read_text().replace(
+                "r.topics.networking", "r.topics.networking._id"))
         (root / "networking").mkdir()
         (root / "networking/http.ncl").write_text('''
             fun r => {
@@ -345,7 +350,9 @@ Subsequent explanation.""")
                     "ssh.md", "containers/storage.md", "architecture.md",
                     "infrastructure.md", "python.md", "assets/example.png",
                     "networking.md", "access.md", "testing.md", "database.md",
-                    "examples/README.md", "examples/data_loss_after_redeployment.md"}
+                    "examples/README.md", "examples/data_loss_after_redeployment.md",
+                    "integration.md", "examples/unreachable_forecast.md",
+                    "examples/meal_counts.md", "examples/stale_release.md"}
         self.assertEqual({str(p.relative_to(output)) for p in output.rglob("*")
                           if p.is_file()}, expected)
         for name in expected:

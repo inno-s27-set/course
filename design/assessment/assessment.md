@@ -549,7 +549,7 @@ Avoid comparing secret values or requiring identical configuration text.
 If build identity is unavailable, report the checkout and observed behavior separately.
 
 Week 1 requires both passing [local readiness results](#local-readiness-in-week-1) and successful GitHub workflow checks for full technical credit.
-From week 2, use [staging checks](../topics/integration.md#early-staging-exercises-proposal) for observable results.
+From week 2, use [staging checks](../plans/integration.md#early-staging-exercises-proposal) for observable results.
 
 ### Checker transparency
 

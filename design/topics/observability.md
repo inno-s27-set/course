@@ -42,8 +42,8 @@ Introduce the purpose of alerts in lecture only.
   Students do not need to set up the viewer.
 - **Week 3** — Use `docker compose logs` for the application service during timeout recovery.
   Identify the process that wrote the message.
-- **Week 4** — Students first use OpenObserve through the [staging SSH tunnel](networking.md#staging-access-paths).
-  Use a prepared view to [compare VM and laptop requests](networking.md#worked-example) before and after the binding repair.
+- **Week 4** — Students first use OpenObserve through the [staging SSH tunnel](../plans/networking.md#staging-access-paths).
+  Use a prepared view to [compare VM and laptop requests](../plans/networking.md#worked-example) before and after the binding repair.
   Explain how the service’s messages reach the viewer.
   Time the tunnel and comparison within the 35-minute investigation and repeat the checks within the 30-minute repair period.
 - **Week 5** — Copy a request ID from the browser response and insert it into a supplied search.

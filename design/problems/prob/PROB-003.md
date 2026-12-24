@@ -17,4 +17,4 @@ A Software Project team reviewing a customer report needs to establish where the
 - [Compare two repairs](../../plans/plan/PLAN-007/brief.md#lab-07ex-04) — Which input separates two candidates that pass the same example?
 - [Compare two checks for an ignored change](../../topics/testing.md#proposal--compare-two-checks-for-an-ignored-change) — Could the total stay right when the switch is ignored?
 - [Locate the first wrong result on a request path](../../topics/architecture.md#proposal--locate-the-first-wrong-result-on-a-request-path) — Did the computed counts survive response encoding?
-- [Separate a poll filter fault from a tally fault](../../topics/database.md#proposal--separate-a-poll-filter-fault-from-a-tally-fault) — Why can the total be right while both choice counts are wrong?
+- [Separate a poll filter fault from a tally fault](../../plans/database.md#proposal--separate-a-poll-filter-fault-from-a-tally-fault) — Why can the total be right while both choice counts are wrong?

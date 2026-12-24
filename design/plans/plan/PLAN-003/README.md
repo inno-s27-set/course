@@ -24,7 +24,7 @@ Prerequisites — [PLAN-001](../PLAN-001/README.md), [PLAN-002](../PLAN-002/READ
 
 Quiz — QUIZ-03
 
-Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../../topics/containers.md#worked-example) students use.
+Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../../plans/containers.md#worked-example) students use.
 
 See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [competencies practised](#competencies-practised) and [assessment coverage](#assessment-coverage).
 
@@ -32,7 +32,7 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
 
 - Implementation — [Instructor brief](brief.md)
 - Lab exercises — [LAB-03/EX-01 · 1. Start the recovery environment](brief.md#lab-03ex-01), [LAB-03/EX-02 · 2. Recover a stalled save](brief.md#lab-03ex-02), [LAB-03/EX-03 · 3. Compare restart and replacement](brief.md#lab-03ex-03), [LAB-03/EX-04 · 4. Verify the storage repair](brief.md#lab-03ex-04)
-- [Topic notes](../../../topics/containers.md) · Reproducible configuration
+- [Topic notes](../../../plans/containers.md) · Reproducible configuration
 - Problem — [PROB-001 · A saved vote disappears after container replacement](../../../problems/prob/PROB-001.md)
 
 ## Lecture · 90 min

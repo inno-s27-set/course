@@ -5,6 +5,7 @@
   topics."ssh" = "TOPIC/ssh",
   topics."containers"."storage" = "TOPIC/containers/storage",
   topics."networking" = "TOPIC/networking",
+  topics."integration" = "TOPIC/integration",
   topics."access" = "TOPIC/access",
   topics."testing" = "TOPIC/testing",
   topics."database" = "TOPIC/database",
@@ -12,6 +13,9 @@
   topics."infrastructure" = "TOPIC/infrastructure",
   topics."python" = "TOPIC/python",
   examples."data_loss_after_redeployment" = "EXAMPLE/data_loss_after_redeployment",
+  examples."unreachable_forecast" = "EXAMPLE/unreachable_forecast",
+  examples."meal_counts" = "EXAMPLE/meal_counts",
+  examples."stale_release" = "EXAMPLE/stale_release",
   concepts = {
     authorization = "CONCEPT/access/authorization",
     bind_mount = "CONCEPT/containers/storage/bind_mount",

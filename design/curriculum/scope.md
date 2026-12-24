@@ -19,7 +19,7 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Students inspect a deployment in the staging lab and trace module calls in the handler lab.
   Staff supply infrastructure, diagrams and decision records.
 - **What gives way if labs run long?**
-  Measure both builds in [the revision lab](../topics/integration.md#early-staging-exercises-proposal), including SSH login and cloning the public fork over HTTPS on a basic VM.
+  Measure both builds in [the revision lab](../plans/integration.md#early-staging-exercises-proposal), including SSH login and cloning the public fork over HTTPS on a basic VM.
   Students use a [supplied command](../course-decisions/cdr/CDR-001.md) in the revision and persistence labs, deploy manually in the staging lab and resume the command in subsequent practice labs.
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
@@ -164,7 +164,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Lab exercises** · [LAB-03/EX-01 · 1. Start the recovery environment](../plans/plan/PLAN-003/brief.md#lab-03ex-01), [LAB-03/EX-02 · 2. Recover a stalled save](../plans/plan/PLAN-003/brief.md#lab-03ex-02), [LAB-03/EX-03 · 3. Compare restart and replacement](../plans/plan/PLAN-003/brief.md#lab-03ex-03), [LAB-03/EX-04 · 4. Verify the storage repair](../plans/plan/PLAN-003/brief.md#lab-03ex-04)
 
-[Topic notes](../topics/containers.md) · Reproducible configuration
+[Topic notes](../plans/containers.md) · Reproducible configuration
 
 [PROB-001 · A saved vote disappears after container replacement](../problems/prob/PROB-001.md)
 
@@ -193,7 +193,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Lab exercises** · [LAB-04/EX-01 · 1. Verify the running build](../plans/plan/PLAN-004/brief.md#lab-04ex-01), [LAB-04/EX-02 · 2. Trace the unreachable request](../plans/plan/PLAN-004/brief.md#lab-04ex-02), [LAB-04/EX-03 · 3. Retest the route](../plans/plan/PLAN-004/brief.md#lab-04ex-03)
 
-[Topic notes](../topics/networking.md) · Release verification
+[Topic notes](../plans/networking.md) · Release verification
 
 [PROB-002 · A staging service responds only on the VM](../problems/prob/PROB-002.md)
 
@@ -275,7 +275,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Lab exercises** · [LAB-07/EX-01 · 1. Run and verify the application](../plans/plan/PLAN-007/brief.md#lab-07ex-01), [LAB-07/EX-02 · 2. Change a vote](../plans/plan/PLAN-007/brief.md#lab-07ex-02), [LAB-07/EX-03 · 3. Explain two wrong results](../plans/plan/PLAN-007/brief.md#lab-07ex-03), [LAB-07/EX-04 · 4. Compare two repairs](../plans/plan/PLAN-007/brief.md#lab-07ex-04)
 
-[Topic notes](../topics/database.md) · Changed acceptance criteria
+[Topic notes](../plans/database.md) · Changed acceptance criteria
 
 [PROB-003 · A changed vote leaves the tally unchanged](../problems/prob/PROB-003.md)
 

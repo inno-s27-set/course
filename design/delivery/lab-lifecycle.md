@@ -78,7 +78,7 @@ Provide three operations in every staging lab.
   Report which observations were unavailable.
 - **Deploy** checks access, disk space, port ownership and local edits on the VM before making changes.
   Serialize deployments per VM.
-  Verify the [student checkout](../topics/integration.md#getting-the-script-onto-a-basic-vm) and build the requested commit, initialize missing data once, start or update all required services and wait a bounded time for readiness.
+  Verify the [student checkout](../plans/integration.md#getting-the-script-onto-a-basic-vm) and build the requested commit, initialize missing data once, start or update all required services and wait a bounded time for readiness.
   Report the staging URL for the laptop check and identify the first failed step, evidence and recovery action.
   Repeating the same command must preserve current lab data and converge on the same running services.
 - **Reset** explicitly recreates only the named lab's disposable data after showing what will be lost.
@@ -110,7 +110,7 @@ Check both the resulting state and what the student sees.
 For week 4 a successful VM-local check and failed laptop request are the intended initial observations.
 Show both results and distinguish a reproduced exercise from a completed repair.
 The [assessment checker](../assessment/assessment.md) independently tests the required end state.
-If build identity is unavailable, follow the [limits on revision claims](../topics/integration.md).
+If build identity is unavailable, follow the [limits on revision claims](../plans/integration.md).
 
 ## Scenario scripts (proposal)
 

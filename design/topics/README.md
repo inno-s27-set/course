@@ -8,10 +8,10 @@ The [topic review](../curriculum/topic-outcomes.md#boundaries-by-topic) also cov
 - [Architecture](architecture.md)
 - [Backend](backend.md)
 - [Browser](browser.md)
-- [Containers](containers.md)
-- [Database](database.md)
-- [Integration](integration.md)
-- [Networking](networking.md)
+- [Containers](../plans/containers.md)
+- [Database](../plans/database.md)
+- [Integration](../plans/integration.md)
+- [Networking](../plans/networking.md)
 - [Observability](observability.md)
 - [Quality](quality.md)
 - [Security](security.md)
@@ -27,7 +27,7 @@ Explain the problem students face, what they should learn and what falls outside
 Work through a case that connects the distinctions students make, the prediction they draw and the evidence they check.
 Change one condition to test whether students can use the reasoning again.
 
-The [Containers example](containers.md#worked-example) walks through the storage failure, the repair and a follow-up question.
+The [Containers example](../plans/containers.md#worked-example) walks through the storage failure, the repair and a follow-up question.
 Link [concepts](../../wiki/README.md#concepts) where students distinguish things and [principles](../../wiki/README.md#principles) where they explain a result.
 Keep definitions and rules in the wiki and [teaching examples](concept-examples.md) here. Describe the expected actions inside activities.
 Give enough context to follow the case without opening every link.

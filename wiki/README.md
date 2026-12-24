@@ -11,6 +11,7 @@ Open a link in a new tab to keep your place in the lab.
 - [SSH access to the lab VM](ssh.md)
 - [Where containers store data](containers/storage.md)
 - [Connecting to a container](networking.md)
+- [Continuous integration and deployment](integration.md)
 - [Who can change a resource?](access.md)
 - [Checking results and measuring time](testing.md)
 - [Identifying rows and tracking changes](database.md)

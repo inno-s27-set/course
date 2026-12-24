@@ -8,7 +8,7 @@ Follow the [rules for independent work](independent-work.md) when choosing refer
 
 ## Counting current votes
 
-Use the [current votes view](../topics/database.md#worked-example) with one row per poll and voter.
+Use the [current votes view](../plans/database.md#worked-example) with one row per poll and voter.
 Filter by poll before grouping by choice. Count an absent choice as zero.
 If the source stores every change, select the latest accepted choice for each voter in that poll first.
 

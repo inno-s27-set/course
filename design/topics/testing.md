@@ -23,7 +23,7 @@ Keep the actions and initial state identical. Record the revision, selected test
 If a test skips or setup fails, record that separately. Neither result shows that the assertion caught the defect.
 
 What if the implementation changes Ben’s vote instead of Ana’s? Both tests pass.
-Ask what a [lookup by poll and voter](database.md#worked-example) would need to show. Ana should have B and Ben should have A.
+Ask what a [lookup by poll and voter](../plans/database.md#worked-example) would need to show. Ana should have B and Ben should have A.
 Trying this extension requires [identifiable vote retrieval](../plans/plan/PLAN-007/brief.md#lab-07ex-02), which the [pilot](../delivery/full-pilot.md) still lacks.
 
 [Week 7](../plans/plan/PLAN-007/README.md#teaching-links) uses a local comparison of two tally functions.

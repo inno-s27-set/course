@@ -18,7 +18,7 @@ See also · [Named volume](storage.md#named_volume)
 A named volume is storage Docker manages under a name on a Docker host.
 The volume name identifies the storage and the mount destination identifies where the container sees it.
 
-> **Example.** In Compose, `records:/data` mounts the volume named `records` at `/data`.
+> **Example.** In Compose, `records:/data` mounts the volume named `records` at `/data`. A replacement can mount `scratch` at the same destination. Compare the actual volume names on the Docker host.
 
 Worked examples · [Data loss after redeployment](../examples/data_loss_after_redeployment.md)
 
@@ -28,7 +28,7 @@ Worked examples · [Data loss after redeployment](../examples/data_loss_after_re
 
 A bind mount makes a specific host file or directory accessible at a path inside a container.
 
-> **Example.** In Compose, `./records:/data` mounts a host directory. Compare the source with `records:/data`. Both use the same destination.
+> **Example.** In Compose, `./records:/data` mounts a host directory. Compare the source with `records:/data`. Both use the same destination. Check the mount type and resolved source. A different host directory can make retained files appear to vanish.
 
 See also · [Named volume](storage.md#named_volume)
 
@@ -55,6 +55,33 @@ A replacement container can read previously saved files if it mounts the same re
 See also · [Named volume](storage.md#named_volume) · [Bind mount](storage.md#bind_mount)
 
 Worked examples · [Data loss after redeployment](../examples/data_loss_after_redeployment.md)
+
+## Trace an image to a running container
+
+A native process uses the host environment. A virtual machine boots a guest operating system.
+A container packages user-space dependencies in an image and shares the host kernel with other containers.
+That saves setup work across machines, but host paths, networks and runtime settings can still differ.
+
+A Dockerfile describes how to build an image. The build context supplies the files available to copy.
+Docker can reuse a cached step when its instructions and inputs still match.
+A registry distributes images. A tag can move to another image, while a digest identifies particular content.
+Publishing another image leaves running containers alone. Compare the image ID on the running container with the local image selected for the [release](../integration.md).
+
+> **Example.** A build copies a dependency lockfile, installs packages, then copies the source. Editing only the source can reuse the installation. Editing the lockfile invalidates its copy and the following installation in that stage.
+
+## Check the running service
+
+Compose describes services, their environment, networks, ports and mounts together.
+On a single Docker host, compare the effective configuration with the running container.
+Check the actual data directory and the mount that covers it. A mount can also hide files already present beneath it.
+Pointing a new mount at the right directory protects future writes. It cannot restore a discarded writable layer.
+
+A running process can still fail its health check. Match the probe time to service logs and check the same endpoint from the same network.
+Compare CPU and memory use per container with free disk space on the host before attributing a slowdown to one resource.
+Inventory retained volumes and backups before cleanup. Removing a volume can destroy data even if every container is replaceable.
+
+For several hosts, Kubernetes can schedule replacement workloads across machines.
+The cluster needs additional configuration and maintenance, including a way to make persistent data available where the workload runs.
 
 Shared terms · [Published port](../networking.md#published_port)
 

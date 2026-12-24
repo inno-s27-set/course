@@ -33,7 +33,7 @@ The pilot specification supplies no executable handler or ID propagation. Rehear
 No runnable build exposes an embedded ID in the pilot specification. Rehearse the stale build comparison on the assigned VM.
 
 **Missing — inspect revision-specific check results for a changed vote.**
-The specification supplies no executable changed-vote test for the workflow. Supply contrasting runs before using [the release comparison](../topics/integration.md#proposal--compare-a-passing-run-with-a-running-build).
+The specification supplies no executable changed-vote test for the workflow. Supply contrasting runs before using [the release comparison](../plans/integration.md#proposal--compare-a-passing-run-with-a-running-build).
 
 **Missing — inspect a decision across a call boundary.**
 The specification has no executable voting rule or repair patch. Verify the proposed call boundary against the eventual source and supply a repeatable fixture.

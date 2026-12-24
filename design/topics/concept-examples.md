@@ -5,34 +5,34 @@ See the [wiki](../../wiki/README.md#concepts) for definitions and the [author gu
 ## [CONCEPT/containers/storage/container_writable_layer](../../wiki/containers/storage.md#container_writable_layer)
 
 > **Example.**
-> In the [storage investigation](containers.md#worked-example), the database writes to `/data`.
+> In the [storage investigation](../plans/containers.md#worked-example), the database writes to `/data`.
 > If the only [volume](../../wiki/containers/storage.md#named_volume) is mounted at `/backup`, writes to `/data` go to the writable layer.
 > The presence of a volume alone tells us little about a particular file.
 
 ## [CONCEPT/containers/storage/named_volume](../../wiki/containers/storage.md#named_volume)
 
 > **Example.**
-> In the [storage investigation](containers.md#worked-example), `records:/data` mounts the volume named `records` at `/data`.
+> In the [storage investigation](../plans/containers.md#worked-example), `records:/data` mounts the volume named `records` at `/data`.
 > Another volume named `scratch` can appear at the same destination in a replacement container.
 > The path alone cannot identify the volume.
 
 ## [CONCEPT/containers/storage/bind_mount](../../wiki/containers/storage.md#bind_mount)
 
 > **Example.**
-> In the [storage investigation](containers.md#worked-example), compare `./records:/data` with `records:/data` in Compose.
+> In the [storage investigation](../plans/containers.md#worked-example), compare `./records:/data` with `records:/data` in Compose.
 > The first uses a host directory and the second uses a [named volume](../../wiki/containers/storage.md#named_volume).
 > Both expose the same destination, so inspect the mount type and source to tell them apart.
 
 ## [CONCEPT/networking/loopback_address](../../wiki/networking.md#loopback_address)
 
 > **Example.**
-> In the [staging example](networking.md#worked-example), opening an SSH shell moves the command to the VM.
+> In the [staging example](../plans/networking.md#worked-example), opening an SSH shell moves the command to the VM.
 > The laptop browser still uses the laptop’s loopback unless a local listener forwards its request.
 
 ## [CONCEPT/networking/published_port](../../wiki/networking.md#published_port)
 
 > **Example.**
-> In the [staging example](networking.md#worked-example), `127.0.0.1:8080:80` publishes container port 80 on the VM’s [loopback](../../wiki/networking.md#loopback_address) port 8080.
+> In the [staging example](../plans/networking.md#worked-example), `127.0.0.1:8080:80` publishes container port 80 on the VM’s [loopback](../../wiki/networking.md#loopback_address) port 8080.
 > The laptop needs a mapping on the VM address it can reach, even if the server inside the container already listens on all interfaces.
 
 ## [CONCEPT/access/authorization](../../wiki/access.md#authorization)
@@ -53,11 +53,11 @@ See the [wiki](../../wiki/README.md#concepts) for definitions and the [author gu
 ## [CONCEPT/database/composite_key](../../wiki/database.md#composite_key)
 
 > **Example — Lecture Polls.**
-> In the [current choices view](database.md#worked-example), a voter can appear in several polls and a poll can have many voters.
+> In the [current choices view](../plans/database.md#worked-example), a voter can appear in several polls and a poll can have many voters.
 > The pair identifies one current choice. It can repeat in a history of changes.
 
 ## [CONCEPT/database/current_state_and_event_history](../../wiki/database.md#current_state_and_event_history)
 
 > **Example — Lecture Polls.**
-> In the [vote investigation](database.md#worked-example), a current B could follow an A or be the voter’s first choice.
+> In the [vote investigation](../plans/database.md#worked-example), a current B could follow an A or be the voter’s first choice.
 > To tell which happened, inspect the accepted events.

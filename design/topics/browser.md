@@ -14,7 +14,7 @@ Keep the same build and poll throughout.
 3. Suppose the response contains A = 1, B = 1 but the settled page shows A = 2, B = 0. The first observed disagreement is between received data and display. Record the response and screen together. Receiving the response does not prove that the page used it. These observations leave the faulty expression and stored choices unknown.
 
 What if the fresh response itself says A = 2, B = 0 and the page agrees?
-The discrepancy is already present in the response. Check [stored choices](database.md#worked-example) and the counting path before blaming rendering.
+The discrepancy is already present in the response. Check [stored choices](../plans/database.md#worked-example) and the counting path before blaming rendering.
 
 [Week 7](../plans/plan/PLAN-007/README.md#teaching-links) already guides page checks, including the sampled repeat demonstration.
 The walkthrough also compares the stored choices with the result returned after closing.

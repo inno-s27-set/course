@@ -9,7 +9,9 @@ A combination that happens to be unique in a sample needs a uniqueness guarantee
 
 > **Example.** In a table of current seat reservations, seat 12 can appear on many flights and one flight has many seats. A primary key on `(flight_id, seat_number)` allows only one reservation for each seat on each flight.
 
-Worked examples · [Data loss after redeployment](examples/data_loss_after_redeployment.md)
+> **Example — Lecture Polls.** In a view with one current choice per poll and voter, the pair identifies a row. A voter can appear in several polls. The same pair can recur in a history of changes.
+
+Worked examples · [Data loss after redeployment](examples/data_loss_after_redeployment.md) · [A meal change with the right total](examples/meal_counts.md)
 
 <a id="current_state_and_event_history"></a>
 
@@ -20,7 +22,11 @@ Several events can contribute to one current value, and different histories can 
 
 > **Example.** A seat is available now. It may have been free all day, or someone may have booked it and then cancelled. A log of bookings and cancellations distinguishes those cases.
 
+> **Example — Lecture Polls.** A current choice of B could be the first vote or a switch from A. The accepted events distinguish those histories.
+
 See also · [Composite key](database.md#composite_key)
+
+Worked examples · [A meal change with the right total](examples/meal_counts.md)
 
 <a id="latest_accepted_update"></a>
 
@@ -32,6 +38,8 @@ When each accepted update replaces a value, the last accepted update for each ke
 
 See also · [Composite key](database.md#composite_key) · [Current state and event history](database.md#current_state_and_event_history)
 
+Worked examples · [A meal change with the right total](examples/meal_counts.md)
+
 <a id="moving_preserves_total"></a>
 
 ## Moving one item between groups preserves the total
@@ -42,8 +50,29 @@ If each item belongs to exactly one group, moving an item subtracts one from one
 
 See also · [Test oracle](testing.md#test_oracle)
 
+Worked examples · [A meal change with the right total](examples/meal_counts.md)
+
+## Read a stored result
+
+PostgreSQL serves SQL queries from clients such as an application, pgAdmin or the psql terminal.
+Check the database and schema in each client. A table has named columns and rows.
+A primary key identifies a row. A foreign key requires a referenced value to exist when the referencing value is present.
+
+Use `WHERE` to restrict the rows, `SELECT` to choose the columns and `ORDER BY` for a predictable display.
+A `JOIN` matches rows across tables. Join on identifiers because two people can share a name.
+Check how many rows match each key before using `COUNT(*)` to count rows per group.
+A group with no rows can be absent from the result.
+
+A migration changes the schema or data. Seed data supplies known starting records.
+A transaction groups changes so they commit together or roll back together.
+After a commit, start a fresh read in a separate session to check what other clients can see.
+If a stored value is correct but the response is wrong, compare the query result, the calculation inputs and its output for the same request.
+
+> **Example.** A returned book must have a return date. An empty date violates that rule for a returned book, but is expected for a loan still in progress. The row reveals the inconsistency. To explain it, trace the write that set the status.
+
 ## Worked examples
 
 - [Data loss after redeployment](examples/data_loss_after_redeployment.md)
+- [A meal change with the right total](examples/meal_counts.md)
 
 [All concepts](README.md#concepts)

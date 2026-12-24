@@ -373,7 +373,7 @@ class PlanTests(unittest.TestCase):
 
     def test_reading_and_actions_alone_do_not_imply_roles(self):
         plans = load_plans(self.root)
-        plans["setup"]["notes"] = "../topics/containers"
+        plans["setup"]["notes"] = "../plans/containers"
         pages = views(plans, self.root)
         self.assertIn("| LAB-07/EX-03/compare | 2. Guided practice |", pages[self.records / "PLAN-007/README.md"])
         plans["count"]["lecture"].pop("activities")
@@ -399,7 +399,7 @@ class PlanTests(unittest.TestCase):
 
     def test_topic_evidence_and_gaps(self):
         plans = load_plans(self.root)
-        plans["setup"]["notes"] = "../topics/containers"
+        plans["setup"]["notes"] = "../plans/containers"
         plan = plans["persistence"]
         plan["reviewed_items"] = ["CONCEPT/containers/storage/container_writable_layer"]
         page = views(plans, self.root)[CURRICULUM / "topic-coverage.md"]

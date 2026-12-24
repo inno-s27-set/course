@@ -250,14 +250,14 @@ Treat the [conditional Git topics](../delivery/collaboration.md#conditional-git-
 Introduce users and permissions when needed and provide [early troubleshooting and a linked reference](../delivery/reference.md) from the first setup task.
 
 Staging uses the VM IP address and port without a course domain.
-See [networking outcomes and investigation](../topics/networking.md).
+See [networking outcomes and investigation](../plans/networking.md).
 
-See [Docker and containerization](../topics/containers.md) for supplied configurations, patch-based practice and checks.
+See [Docker and containerization](../plans/containers.md) for supplied configurations, patch-based practice and checks.
 
-[GitHub Actions builds and tests changes](../topics/integration.md).
+[GitHub Actions builds and tests changes](../plans/integration.md).
 Students deploy from their fork over SSH using Docker Compose on the staging VM.
 
-See [database inspection](../topics/database.md) for the introductory PostgreSQL and SQL scope.
+See [database inspection](../plans/database.md) for the introductory PostgreSQL and SQL scope.
 
 See [browser investigation](../topics/browser.md) for the scope of developer tools and browser automation.
 

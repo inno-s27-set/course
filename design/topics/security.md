@@ -94,7 +94,7 @@ See [Caddy automatic HTTPS](https://caddyserver.com/docs/automatic-https).
 Use Caddy to route frontend, API and Swagger requests over HTTP on the university network.
 This is a sandbox simplification.
 Revisit HTTPS before using real accounts or student data.
-See [staging access paths](networking.md#staging-access-paths).
+See [staging access paths](../plans/networking.md#staging-access-paths).
 
 ## Proposal — Verify who can close a poll
 

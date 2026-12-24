@@ -33,7 +33,7 @@ See the [week 7 pilot inventory](plans/plan/PLAN-007/README.md) before consideri
 
 ### Week 7 pilot
 
-Review the [paper walkthrough and draft outcomes](topics/database.md#week-7-paper-walkthrough) before expanding the inventory.
+Review the [paper walkthrough and draft outcomes](plans/database.md#week-7-paper-walkthrough) before expanding the inventory.
 Pilot the proposed 45 and 55 minutes, including the report and simulated claim review.
 
 ### Latest decisions
@@ -198,7 +198,7 @@ Question 52 assigned technical credit to verified behavior and configuration.
 TA spot checks are formative.
 Question 54 confirmed both student deployments in week 2 on a basic VM.
 Students clone their own fork and run the commands.
-Question 55 confirmed public lab forks and [HTTPS checkout on staging](topics/integration.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
+Question 55 confirmed public lab forks and [HTTPS checkout on staging](plans/integration.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
 The shared Thursday deadline clarified during question 177 supersedes the original next-session deadline.
 Question 56 requires [short reports](assessment/assessment.md#required-lab-reports) with automatic completeness checks and occasional TA feedback.
 Question 57 allocates 90% of each graded lab to technical results and 10% to report completeness.
@@ -322,7 +322,7 @@ Provide progressive hints for request inspection, log lookup and source navigati
 Question 129 introduces [hands-on OpenObserve use](topics/observability.md#introducing-openobserve) in week 4 over an SSH tunnel after a week 1 demonstration and week 3 Compose logs.
 Introduce request correlation in week 5 and reuse it in week 7.
 Keep dashboard evaluation, traces and load evidence in week 9.
-Question 130 adopts a [guided comparison](topics/networking.md#worked-example) of VM and laptop requests with application logs before and after repair.
+Question 130 adopts a [guided comparison](plans/networking.md#worked-example) of VM and laptop requests with application logs before and after repair.
 Use a successful request to check log visibility and inspect the published address to explain the failure.
 
 ### Week 7 verification · Questions 131–134
@@ -370,7 +370,7 @@ Student timings remain unverified.
 
 ### Live pilot readiness · Question 142
 
-Question 142 requires a fully working teaching application before the [live pilot](topics/database.md#week-7-live-pilot-prerequisites).
+Question 142 requires a fully working teaching application before the [live pilot](plans/database.md#week-7-live-pilot-prerequisites).
 The instructor will discuss requirements separately and then build the product.
 Verify the working revision before introducing the teaching faults in the week 7 lab copy.
 
@@ -407,7 +407,7 @@ Existing deadlines, quiz scoring and formative follow-up still apply.
 
 ### Week 7 outcome inventory · Question 154
 
-Question 154 formalizes [five provisional outcomes](topics/database.md#provisional-outcomes-after-the-walkthrough) before the live pilot.
+Question 154 formalizes [five provisional outcomes](plans/database.md#provisional-outcomes-after-the-walkthrough) before the live pilot.
 Each specifies prerequisites, practice, depth limits, satisfactory evidence and assessment coverage under shared rules for assistance.
 Keep the two investigation estimates provisional and count each activity once.
 

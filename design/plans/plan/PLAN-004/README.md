@@ -23,7 +23,7 @@ Prerequisites — [PLAN-002](../PLAN-002/README.md), [PLAN-003](../PLAN-003/READ
 
 Quiz — QUIZ-04
 
-Use the [Networking example](../../../topics/networking.md#worked-example) to separate the client location from the destination address.
+Use the [Networking example](../../../plans/networking.md#worked-example) to separate the client location from the destination address.
 
 See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [competencies practised](#competencies-practised) and [assessment coverage](#assessment-coverage).
 
@@ -31,7 +31,7 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
 
 - Implementation — [Instructor brief](brief.md)
 - Lab exercises — [LAB-04/EX-01 · 1. Verify the running build](brief.md#lab-04ex-01), [LAB-04/EX-02 · 2. Trace the unreachable request](brief.md#lab-04ex-02), [LAB-04/EX-03 · 3. Retest the route](brief.md#lab-04ex-03)
-- [Topic notes](../../../topics/networking.md) · Release verification
+- [Topic notes](../../../plans/networking.md) · Release verification
 - Problem — [PROB-002 · A staging service responds only on the VM](../../../problems/prob/PROB-002.md)
 
 ## Lecture · 90 min
@@ -71,7 +71,7 @@ Supply the expected poll ID.
 ## Instructor guide
 
 Start with Caddy published only on VM loopback at port 8080.
-Keep the [viewer tunnel](../../../topics/networking.md#staging-access-paths) separate from direct application requests.
+Keep the [viewer tunnel](../../../plans/networking.md#staging-access-paths) separate from direct application requests.
 The 180-minute lab includes 100 minutes for the 3 exercises and 80 minutes for the shared routine.
 Send one direct HTTP request at a time.
 Bypass client proxies and use the same method, path and port throughout.

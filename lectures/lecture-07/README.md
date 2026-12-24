@@ -33,7 +33,7 @@ The final prediction is guided practice. It adds no graded check.
 ## Rehearsal
 
 Print slides 4, 6 and 15 for the paper activities. Pause before each reveal.
-Use the [database guide](../../design/topics/database.md) for the corresponding lab example.
+Use the [database guide](../../design/plans/database.md) for the corresponding lab example.
 
 For a standalone SQL rehearsal, run [fixture.sql](fixture.sql) once in an empty
 disposable database. It models the current view with a table. It does not connect

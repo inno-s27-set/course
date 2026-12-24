@@ -13,7 +13,7 @@ Use the [glossary](glossary.md) to look up a term.
 Students distinguish [concepts](glossary.md#concept) and use [principles](glossary.md#principle) to make predictions.
 
 > **Example.**
-> In the [Containers guide](topics/containers.md#worked-example), students distinguish a named volume from a container’s writable layer.
+> In the [Containers guide](plans/containers.md#worked-example), students distinguish a named volume from a container’s writable layer.
 > Students use the lifetime of each kind of storage to predict which files survive container replacement.
 > They inspect the running container to check the assumptions behind their prediction.
 

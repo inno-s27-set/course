@@ -32,7 +32,7 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
 
 - Implementation — [Instructor brief](brief.md)
 - Lab exercises — [LAB-07/EX-01 · 1. Run and verify the application](brief.md#lab-07ex-01), [LAB-07/EX-02 · 2. Change a vote](brief.md#lab-07ex-02), [LAB-07/EX-03 · 3. Explain two wrong results](brief.md#lab-07ex-03), [LAB-07/EX-04 · 4. Compare two repairs](brief.md#lab-07ex-04)
-- [Topic notes](../../../topics/database.md) · Changed acceptance criteria
+- [Topic notes](../../../plans/database.md) · Changed acceptance criteria
 - Problem — [PROB-003 · A changed vote leaves the tally unchanged](../../../problems/prob/PROB-003.md)
 
 Can the total be right when the choices are wrong?
