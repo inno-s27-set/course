@@ -5,7 +5,7 @@ import re
 import sqlite3
 
 from render_scope import catalogue_title, render_pilot
-from plans import CURRICULUM, HELPERS, export_nickel, load_plans, scheduled, validate
+from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, scheduled, validate
 
 
 def load_competencies(curriculum=CURRICULUM):
@@ -390,7 +390,10 @@ def html(db, pilot):
                   for week, title, minutes in schedule)
     options = "".join(f'<option>{x}</option>' for x in sorted({r["evidence"] for r in rows} - {""}))
     number = db.execute("SELECT week FROM item WHERE id=?", (pilot["key"],)).fetchone()[0]
-    return ((HELPERS / "review.template.html").read_text().replace("@schedule@", nav)
+    notice = generated_notice("render_competencies.py", "design/curriculum/competencies.ncl",
+                              "Edit the mappings, weekly plans, competency records or design/helpers/review.template.html.")
+    return ((HELPERS / "review.template.html").read_text().replace("@notice@", notice)
+            .replace("@schedule@", nav)
             .replace("@pilot_week@", str(number)).replace("@options@", options)
             .replace("@help@", clean(pilot["help"]))
             .replace("@cards@", "\n".join(cards)))

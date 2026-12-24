@@ -62,7 +62,9 @@ def table(records):
                      f"{exam['coverage']} · {exam['summary']}"))
     widths = [max(map(len, column)) for column in zip(*rows)]
     rows.insert(1, ["-" * width for width in widths])
-    return "\n".join("| " + " | ".join(cell.ljust(w) for cell, w in zip(row, widths)) + " |"
+    notice = nickel_notice("render_competency_records.py", "design/competencies/cmp/CMP-*.ncl",
+                           scope=" to this table")
+    return notice + "\n\n" + "\n".join("| " + " | ".join(cell.ljust(w) for cell, w in zip(row, widths)) + " |"
                      for row in rows)
 
 
