@@ -1,0 +1,198 @@
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import build
+
+
+class WikiTest(unittest.TestCase):
+    def setUp(self):
+        self.spec = build.load()
+
+    def checkout(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        for name in ("build.py", "wiki.ncl", "README.ncl", "contracts.ncl", "catalog.ncl",
+                     "CONTRIBUTING.md", *(topic + ".ncl" for topic in self.spec["articles"])):
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(build.ROOT / name, root / name)
+        return root
+
+    def test_title_change_keeps_bindings_and_guide_heading(self):
+        _, original = build.render(self.spec)
+        root = self.checkout()
+        shell = root / "shell.ncl"
+        shell.write_text(shell.read_text().replace(
+            'title = "PATH", aliases = ["search path"]',
+            'title = "Command search", aliases = ["PATH", "search path"]'))
+        with patch.object(build, "ROOT", root):
+            pages, bindings = build.render(build.load())
+        self.assertEqual(original, bindings)
+        self.assertIn("[Command search](shell.md#path) (PATH, search path)", pages["README.md"])
+        self.assertIn("## PATH\n", pages["shell.md"])
+        self.assertIn("[Command search](shell.md#path)", pages["python.md"])
+        build.student_files(self.spec, pages)
+
+    def test_registry_and_examples(self):
+        pages, bindings = build.render(self.spec)
+        registry = json.loads(subprocess.check_output(["nickel", "export"],
+                                                      text=True, input=bindings))
+        self.assertEqual(registry, self.spec["registry"])
+        self.assertEqual(registry["concepts"]["containers"]["storage"]["bind_mount"],
+                         "CONCEPT/containers/storage/bind_mount")
+        self.assertEqual(registry["principles"]["containers"]["storage"]["replacement_reuses_mounted_data"],
+                         "PRIN/containers/storage/replacement_reuses_mounted_data")
+        self.assertEqual(registry["tools"]["python"]["uv"],
+                         "TOOL/python/uv")
+        self.assertIn("./records:/data", pages["containers/storage.md"])
+        self.assertIn("Mount an empty volume", pages["containers/storage.md"])
+        self.assertIn("uv --version", pages["python.md"])
+        self.assertIn("(../README.md#concepts)", pages["containers/storage.md"])
+        self.assertEqual(set(registry["concepts"]["ssh"]), {"ssh_keys"})
+        self.assertNotIn("permission_denied", bindings)
+
+    def test_server_namespaces(self):
+        pages, bindings = build.render(self.spec)
+        source = f"let r = {bindings} in [r.concepts.architecture.server, r.concepts.infrastructure.server]"
+        refs = json.loads(subprocess.check_output(["nickel", "export"], text=True, input=source))
+        self.assertEqual(refs, ["CONCEPT/architecture/server", "CONCEPT/infrastructure/server"])
+        for domain, other in (("architecture", "infrastructure"), ("infrastructure", "architecture")):
+            self.assertIn(f"{domain}.md#server", pages["README.md"])
+            self.assertIn(f"{domain}.md#server", pages[other + ".md"])
+            self.assertEqual(pages[domain + ".md"].count('id="server"'), 1)
+        for bad in ("server", "CONCEPT/shell/server"):
+            self.spec["articles"]["architecture"]["sections"][0]["related"] = [bad]
+            with self.assertRaisesRegex(ValueError, "unknown term"):
+                build.render(self.spec)
+
+    def test_nickel_contracts(self):
+        term = '{title="X", key="x", kind="concept", definition="Example"}'
+        for invalid in [
+            term.replace('key="x"', 'key="bad/key"'),
+            term.replace('"concept"', '"bad"'),
+            term.replace('"Example"', '" "'),
+            term.replace('"X"', '""'),
+            term.replace('key="x"', 'id="manual"'),
+            term.replace('key="x"', 'aliases="bad", key="x"'),
+            '{title="X", key="x"}',
+            '{title="X", body=42}',
+            '{title="X", typo=true}',
+            term + ", " + term,
+        ]:
+            with self.subTest(invalid=invalid):
+                expr = ('{title="Article", sections=[' + invalid +
+                        ']} | (import "contracts.ncl").Article')
+                result = subprocess.run(["nickel", "export"], cwd=build.ROOT,
+                                        input=expr, text=True, capture_output=True)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+
+    def test_manifest_contract(self):
+        root = self.checkout()
+        manifest = root / "wiki.ncl"
+        original = manifest.read_text()
+        for invalid in ('"../private.ncl"', '"shell.ncl"', '"bad-name.ncl"', '42'):
+            with self.subTest(invalid=invalid):
+                manifest.write_text(original.replace('"ssh.ncl"', invalid))
+                result = subprocess.run(["nickel", "export", "wiki.ncl"], cwd=root,
+                                        text=True, capture_output=True)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+
+    def test_path_and_section_determine_identity(self):
+        root = self.checkout()
+        manifest = root / "wiki.ncl"
+        manifest.write_text(manifest.read_text().replace(
+            'articles = [', 'articles = ["networking/http.ncl",'))
+        (root / "networking").mkdir()
+        (root / "networking/http.ncl").write_text('''
+            fun r => {
+              title = "HTTP",
+              sections = [
+                {title = "Server", kind = "concept", key = "server",
+                 definition = "An HTTP server responds to HTTP requests.",
+                 related = [r.concepts.architecture.server]},
+                {title = "Troubleshooting", body = "Check the status code."},
+              ],
+            }
+        ''')
+        with patch.object(build, "ROOT", root):
+            pages, bindings = build.render(build.load())
+        self.assertIn("CONCEPT/networking/http/server", bindings)
+        self.assertIn("(../architecture.md#server)", pages["networking/http.md"])
+        self.assertIn("## Troubleshooting", pages["networking/http.md"])
+        self.assertNotIn("Troubleshooting", pages["README.md"])
+        build.student_files(self.spec, pages)
+
+    def test_invalid_links(self):
+        pages, _ = build.render(self.spec)
+        for target in ("../private/example.md", "ssh.md#typo", "assets/missing.png"):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                build.student_files(self.spec, {**pages, "extra.md": f"[bad]({target})"})
+
+    def test_compatibility(self):
+        pages, _ = build.render(self.spec)
+        headings = {
+            "README.md": ["SET student reference", "Concepts", "Symptoms"],
+            "devshell.md": ["Nix devShell", "Compare command lookup",
+                            "Missing command", "Different versions"],
+            "shell.md": ["How a shell finds a command", "Shell sessions", "PATH"],
+            "ssh.md": ["SSH access to the lab VM", "SSH keys", "Permission denied (publickey)"],
+        }
+        for name, titles in headings.items():
+            for title in titles:
+                self.assertIn("# " + title + "\n", pages[name])
+        self.assertIn("[Permission denied (publickey)](ssh.md#permission-denied-publickey)",
+                      pages["README.md"])
+        build.student_files(self.spec, pages)
+
+    def test_missing_field_cannot_resolve_from_stale_registry(self):
+        root = self.checkout()
+        shutil.copy(build.ROOT / "registry.ncl", root)
+        registry = root / "registry.ncl"
+        previous = registry.read_bytes()
+        article = root / "infrastructure.ncl"
+        article.write_text(article.read_text().replace('key = "server"', 'key = "machine"'))
+        cmd = [sys.executable, "build.py"]
+        result = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing field", result.stderr)
+        self.assertIn("architecture.ncl", result.stderr)
+        self.assertEqual(registry.read_bytes(), previous)
+        other = root / "architecture.ncl"
+        other.write_text(other.read_text().replace("infrastructure.server", "infrastructure.machine"))
+        subprocess.run(cmd, cwd=root, check=True)
+        self.assertIn("CONCEPT/infrastructure/machine", registry.read_text())
+        self.assertIn("infrastructure.md#machine", (root / "architecture.md").read_text())
+
+    def test_standalone_build_and_export(self):
+        root = self.checkout()
+        (root / "private.ncl").write_text("unpublished notes")
+        (root / "assets").mkdir()
+        (root / "assets/example.png").write_bytes(b"image")
+        (root / "assets/private.txt").write_text("private")
+        (root / "notes.md").write_text("private")
+        manifest = root / "wiki.ncl"
+        manifest.write_text(manifest.read_text().replace("assets = []",
+                                                         'assets = ["assets/example.png"]'))
+        cmd = [sys.executable, "build.py"]
+        subprocess.run(cmd, cwd=root, check=True)
+        subprocess.run(cmd + ["--check"], cwd=root, check=True)
+        output = root / "student"
+        subprocess.run(cmd + ["--export", str(output)], cwd=root, check=True)
+        expected = {"README.md", "CONTRIBUTING.md", "devshell.md", "shell.md",
+                    "ssh.md", "containers/storage.md", "architecture.md",
+                    "infrastructure.md", "python.md", "assets/example.png"}
+        self.assertEqual({str(p.relative_to(output)) for p in output.rglob("*")
+                          if p.is_file()}, expected)
+        for name in expected:
+            self.assertEqual((output / name).read_bytes(), (root / name).read_bytes())
+        (root / "shell.md").write_text("stale")
+        result = subprocess.run(cmd + ["--check"], cwd=root, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b"shell.md", result.stderr)
+        self.assertEqual((root / "shell.md").read_text(), "stale")

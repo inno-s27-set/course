@@ -6,10 +6,22 @@ Open a link in a new tab to keep your place in the lab.
 
 ## Concepts
 
-- [Nix devShell](devshell.md#compare-command-lookup) — Which copy of a tool does the lab use?
+- [Nix devShell](devshell.md#compare-command-lookup) (development shell) — Which copy of a tool does the lab use?
 - [Shell sessions](shell.md#shell-sessions) — Why does a command work in only one terminal?
-- [PATH](shell.md#path) — How does the shell choose between two copies?
+- [PATH](shell.md#path) (search path) — How does the shell choose between two copies?
 - [SSH keys](ssh.md#ssh-keys) — Which key belongs on the VM?
+- [Named volume](containers/storage.md#named_volume)
+- [Bind mount](containers/storage.md#bind_mount)
+- [Server (client-server architecture)](architecture.md#server)
+- [Server (machine)](infrastructure.md#server)
+
+## Principles
+
+- [A replacement can reuse mounted data](containers/storage.md#replacement_reuses_mounted_data)
+
+## Tools
+
+- [uv](python.md#uv)
 
 ## Symptoms
 

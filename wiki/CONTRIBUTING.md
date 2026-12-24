@@ -14,3 +14,49 @@ Check the rendered heading links and images on GitHub and the relative paths in 
 Include any assets in the same change.
 Run examples on the stated host from the stated directory and check the failure advice too.
 Use fictional host details and keep credentials, instructor notes and lab solutions out of the student wiki.
+
+## Building the wiki
+
+Use Python 3.10 or newer and the Nickel CLI on your PATH.
+Run these commands from the wiki checkout.
+
+```sh
+python3 build.py
+python3 build.py --check
+python3 -m unittest
+python3 build.py --export ../student-wiki
+```
+
+Edit student content in Nickel. Keep CONTRIBUTING.md in Markdown. Commit the regenerated Markdown and `registry.ncl` together.
+The check compares generated files without writing them.
+Export builds a fresh student directory from source. Choose a new directory each time.
+List public images and downloads explicitly in `wiki.ncl` under `assets` using paths like `assets/example.png`.
+
+## Writing a topic article
+
+List the public article path in `wiki.ncl`. Each article generates Markdown beside its Nickel file.
+Use lowercase snake_case for directory names, file stems and local keys.
+Keep related explanations together. For example, [container storage](containers/storage.md) covers two concepts and a principle.
+
+Start each article with `fun r =>` and return a record with a title and an ordered array of sections.
+For an ordinary section, supply a title and body.
+To register a term, add a key, kind (`concept`, `principle` or `tool`) and definition to the section or the article itself.
+Each key must be unique within the article.
+Use `aliases` for other names students might search for.
+
+The builder derives each ID from the kind, article path and key.
+For example, the concept `bind_mount` in `containers/storage.ncl` becomes `CONCEPT/containers/storage/bind_mount` and is available as `r.concepts.containers.storage.bind_mount`.
+Use registry fields in `related`. For example, a section about a web service can link to both meanings of server.
+
+```nickel
+related = [r.concepts.architecture.server, r.concepts.infrastructure.server],
+```
+
+Use `r` only in `related`. The contracts in `contracts.ncl` check the manifest, articles, sections and terms.
+In `catalog.ncl`, Nickel builds the registry from article paths, kinds and keys before evaluating the related links.
+This lets articles refer to each other even on the first build. A misspelled field fails during Nickel evaluation.
+Course authors can import the generated `registry.ncl` to use the same paths.
+
+Changing a title preserves the ID. Moving an article or changing a key or kind changes the ID, so update references together.
+The index links to the key by default. Set `target` to link to an existing fragment such as `compare-command-lookup`.
+Use `heading` to preserve a published heading when changing the index title.

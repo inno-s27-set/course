@@ -1,0 +1,13 @@
+# Machines that host services
+
+<a id="server"></a>
+
+## Server (machine)
+
+A server is a physical or virtual machine that hosts services for other programs or users.
+
+One VM can host both a web server and a database server. Here one machine runs two services.
+
+See also · [Server (client-server architecture)](architecture.md#server)
+
+[All concepts](README.md#concepts)
