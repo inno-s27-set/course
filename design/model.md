@@ -108,7 +108,7 @@ Bloom level, grades and the presence of a check cannot establish independence.
 
 Group explicit item links by topic and week.
 Keep the item, role and source visible.
-Neither membership nor `notes` contributes coverage on its own.
+Membership, `notes` and wiki `readings` provide context only.
 Missing links in a partially mapped plan leave coverage unknown.
 
 An activity can draw on several topics at once.
@@ -194,7 +194,7 @@ Some relationships require judgment.
 
 ### Catalogue
 
-When recording explicit topic membership, maintain it only in the guide’s [Members list](topics/containers.md#members).
+Each [wiki article](../wiki/CONTRIBUTING.md#writing-a-topic-article) groups the terms it defines. Use its `members` field to include terms defined elsewhere.
 Catalogue backlinks, index entries and incidental mentions help readers navigate.
 
 ### Plans and assessment

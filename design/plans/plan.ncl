@@ -12,6 +12,7 @@ let Session = {
   quiz | optional | String,
   key | optional | String,
   title | String,
+  readings | optional | Array String,
   status | optional | String,
   requires | optional | Array String,
   lecture | optional | Session,

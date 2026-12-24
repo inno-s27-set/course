@@ -7,7 +7,7 @@ Set the key, title and definition there. Keep the example understandable without
 Set `course_term = true` when students need the distinction for an outcome and can reuse it in a changed case.
 Choose a key unique among course terms of the same kind. The flat course binding uses the same path-based ID as the wiki.
 Keep adoption status and [teaching examples](../topics/concept-examples.md) in the course.
-Update [topic membership links](../topics/README.md) when a title or anchor changes.
+Check [shared membership](../../wiki/CONTRIBUTING.md#writing-a-topic-article) when moving a term between articles.
 
 Run `python3 -B wiki/build.py` and `python3 -B wiki/build.py --check` before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 
@@ -72,8 +72,15 @@ Use the course revision and its lab pin together to reproduce a build.
 Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
 
-[The registry](../registry.ncl) exposes `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
-Assign each record a unique lower snake_case `key` within its catalog.
+[The registry](../registry.ncl) exposes `topics`, `examples`, `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
+Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
+List them in a plan’s optional `readings` array to link them from the weekly plan and scope review.
+Keep the plan’s `notes` path for the instructor guide.
+
+> **Example.**
+> With `r` bound to the registry, add `readings = [r.topics.containers.storage, r.examples.data_loss_after_redeployment]` to a plan.
+
+Assign each concept, principle, tool and competency a unique lower snake_case `key` within its catalog.
 Set it in the wiki article for concepts and principles and in the course Nickel source for competencies and tools.
 For course records outside the wiki, use the canonical ID in the filename and heading and link the file from the catalog README.
 Keep the key and ID when editing a display title.
@@ -384,8 +391,8 @@ A changed input makes prior evidence stale. Repeat the affected review or walkth
 ## Review topic coverage by week
 
 Open [topic coverage](../curriculum/topic-coverage.md) to follow an item across scheduled weeks.
-Each topic with a `## Members` list uses the [Containers format](../topics/containers.md#members).
-A shared item appears under each of its topics.
+The report groups course concepts and principles by the [wiki articles](../../wiki/CONTRIBUTING.md#writing-a-topic-article) that define or explicitly include them.
+It skips topics with no course terms. A shared item appears under each of its topics.
 Items with teaching links but no recorded membership appear separately.
 The time total counts each activity with explicit exposure or practice once, even when several items or outcomes share it.
 
@@ -394,7 +401,7 @@ After reviewing **all** lectures, activities, outcomes and checks for an item in
 The review then marks missing exposure, practice or assessment as **Gap** for that item in that week.
 A dash means no outcome or prerequisite link was found in the reviewed plan.
 Revisit the list when editing the plan.
-Topic readings alone establish no teaching roles.
+Topic and worked example readings alone establish no teaching roles.
 
 Regenerate after changing topic members, catalogue titles, teaching links or weekly plans.
 Run from the repository root and commit the review with its inputs.
@@ -405,6 +412,16 @@ python3 -B design/helpers/render_scope.py --check
 python3 -B design/helpers/test_plans.py
 python3 -B design/helpers/test_workload.py
 ```
+
+### Mapping changes from design guides
+
+The first wiki-based report kept all 84 item and week rows, including each source, role and guidance level.
+Weeks 3, 4 and 7 retained 170, 100 and 190 minutes respectively.
+The old Containers group maps to [container storage](../../wiki/containers/storage.md).
+Published port still appears there and in [networking](../../wiki/networking.md).
+The database and networking groups kept their members.
+Authorization moved from Security to [access](../../wiki/access.md).
+Quality’s measurement boundary and Testing’s test oracle now appear together because [one article](../../wiki/testing.md) defines both.
 
 ### Trace coverage across plans
 

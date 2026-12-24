@@ -352,7 +352,7 @@ class PlanTests(unittest.TestCase):
         plans = load_plans(self.root)
         pages = views(plans, self.root)
         page = pages[self.records / "PLAN-003/README.md"]
-        self.assertIn("CONCEPT/containers/storage/bind_mount", topic_memberships()["containers"])
+        self.assertIn("CONCEPT/containers/storage/bind_mount", topic_memberships()["TOPIC/containers/storage"])
         self.assertNotIn("CONCEPT/containers/storage/bind_mount", page)
         for source, role, ref in [
             ("Lecture", "Exposure", "CONCEPT/containers/storage/container_writable_layer"),
@@ -446,7 +446,7 @@ class PlanTests(unittest.TestCase):
 
     def test_networking_across_weeks(self):
         page = views(load_plans(self.root), self.root)[CURRICULUM / "topic-coverage.md"]
-        networking = page.split("## [Networking]", 1)[1].split("\n## ", 1)[0]
+        networking = page.split("](../../wiki/networking.md)", 1)[1].split("\n## ", 1)[0]
         requests = [line for line in networking.splitlines() if line.startswith("| [PRIN/networking/loopback_only_publication")]
         recovery = next(line for line in requests if "PLAN-003/" in line)
         staging = next(line for line in requests if "PLAN-004/" in line)
@@ -454,7 +454,7 @@ class PlanTests(unittest.TestCase):
         self.assertNotIn("[route-demo]", recovery)
         for label in ("[LAB-04/EX-02/probe]", "[LAB-04/EX-03/retest]", "[route-demo]", "[PLAN-004/OUT-02]"):
             self.assertIn(label, staging)
-        containers = page.split("## [Containers]", 1)[1].split("\n## ", 1)[0]
+        containers = page.split("](../../wiki/containers/storage.md)", 1)[1].split("\n## ", 1)[0]
         for section in (containers, networking):
             binding = next(line for line in section.splitlines()
                            if line.startswith("| [CONCEPT/networking/published_port") and "PLAN-004/" in line)
@@ -466,7 +466,7 @@ class PlanTests(unittest.TestCase):
         folder = self.records / self.draft_id
         with (folder / "plan.ncl").open("a") as source:
             source.write('& { lecture = { introduce = ["CONCEPT/containers/storage/named_volume"] } }\n')
-        members = {"containers": ["CONCEPT/containers/storage/named_volume", "CONCEPT/containers/storage/container_writable_layer"], "other": ["CONCEPT/containers/storage/named_volume", "CONCEPT/networking/published_port"]}
+        members = {"TOPIC/containers/storage": ["CONCEPT/containers/storage/named_volume", "CONCEPT/containers/storage/container_writable_layer"], "TOPIC/networking": ["CONCEPT/containers/storage/named_volume", "CONCEPT/networking/published_port"]}
         page = topic_coverage(load_plans(self.root), members)
         self.assertEqual(page.count("[Week 3](../plans/plan/PLAN-003/README.md) · 170 min"), 1)
         self.assertEqual(page.count("[LAB-03/EX-02/recover]"), 1)
@@ -487,17 +487,36 @@ class PlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Classify every check in persistence"):
             model(plans, plans["count"], data)
 
-    def test_invalid_members(self):
-        valid = "[CONCEPT/containers/storage/named_volume · Named volume](../../wiki/containers/storage.md#named_volume)"
-        guide = self.root / "guide.md"
-        guide.write_text(f"## Members\n\n- {valid}\n")
-        self.assertEqual(topic_memberships(self.root), {"guide": ["CONCEPT/containers/storage/named_volume"]})
-        for member in (valid, "CONCEPT/containers/storage/named_volume", valid.replace("CONCEPT/containers/storage/named_volume", "OP-999"),
-                       valid.replace("#named_volume", "#bind_mount"),
-                       "[TOOL-011 · Docker](../tools/tool/TOOL-011.md)"):
-            with self.subTest(member=member), self.assertRaises(ValueError):
-                guide.write_text(f"## Members\n\n- {valid}\n- {member}\n")
-                topic_memberships(self.root)
+    def test_wiki_membership_and_readings_are_context_only(self):
+        members = topic_memberships()
+        port = "CONCEPT/networking/published_port"
+        for topic in ("TOPIC/networking", "TOPIC/containers/storage"):
+            self.assertEqual(members[topic].count(port), 1)
+        plans = load_plans(self.root)
+        before = topic_coverage(plans, members)
+        path = self.records / "PLAN-001/plan.ncl"
+        path.write_text('let r = import "../../../registry.ncl" in ' + path.read_text()
+                        + '& {readings = [r.topics.containers.storage, r.examples.data_loss_after_redeployment]}')
+        pages = views(load_plans(self.root), self.root)
+        self.assertEqual(pages[CURRICULUM / "topic-coverage.md"], before)
+        for page, prefix in [(pages[CURRICULUM / "scope.md"], "../../"),
+                             (pages[path.with_name("README.md")], "../../../../")]:
+            self.assertIn(f"({prefix}wiki/containers/storage.md)", page)
+            self.assertIn(f"({prefix}wiki/examples/data_loss_after_redeployment.md)", page)
+        # Regrouping cannot change minutes or any distinct evidence row.
+        ungrouped = topic_coverage(plans, {})
+        def evidence(page):
+            return {line for line in page.splitlines() if line.startswith(("- [Week", "| ["))
+                    and not line.endswith("Unknown | Unknown | Unknown | Unknown | Unknown |")}
+
+        self.assertEqual(evidence(before), evidence(ungrouped))
+
+    def test_invalid_wiki_readings(self):
+        plans = load_plans(self.root)
+        for ref in ("TOPIC/missing", "EXAMPLE/missing", "CONCEPT/networking/published_port"):
+            plans["setup"]["readings"] = [ref]
+            with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "Invalid wiki readings"):
+                validate(plans)
 
     def test_invalid_teaching_links(self):
         for group, field, value, error in [

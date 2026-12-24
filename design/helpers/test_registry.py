@@ -71,6 +71,12 @@ class RegistryTests(unittest.TestCase):
             for key, ref in group.items():
                 self.assertEqual(principles[key], ref)
 
+    def test_reading_bindings_match_wiki_paths(self):
+        wiki = export(self.course / "wiki/registry.ncl")
+        registry = export(self.output)
+        for group in ("topics", "examples"):
+            self.assertEqual(registry[group], wiki[group])
+
     def test_stale_registry(self):
         self.output.write_text(self.output.read_text().replace("CONCEPT/database/composite_key", "CONCEPT/database/unknown"))
         with self.assertRaisesRegex(ValueError, "Stale"):

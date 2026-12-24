@@ -203,6 +203,9 @@ def validate(plans):
             raise ValueError(f"Invalid level for {key}")
         if "notes" in plan and not (CURRICULUM / (plan["notes"] + ".md")).is_file():
             raise ValueError(f"Invalid topic link for {key}")
+        readings = plan.get("readings", [])
+        if not distinct(readings) or any(ref not in wiki_readings() for ref in readings):
+            raise ValueError(f"Invalid wiki readings for {key}: {readings}")
         for kind in ("lecture", "lab"):
             session = plan.get(kind, {})
             tasks = session.get("tasks", [])
@@ -232,13 +235,19 @@ def validate(plans):
             raise ValueError("Declare tools inside each operation")
 
 
-def load_course_terms(design):
-    return build.load(design.parent / "wiki")["course_terms"]
+@cache
+def wiki_catalog():
+    return build.load(HELPERS.parents[1] / "wiki")
 
 
 @cache
+def wiki_readings():
+    catalog = wiki_catalog()
+    return {entry["id"]: entry for entry in catalog["topics"] + catalog["examples"]}
+
+
 def course_terms():
-    return load_course_terms(HELPERS.parent)
+    return wiki_catalog()["course_terms"]
 
 
 def wiki_term(ref):

@@ -32,10 +32,8 @@ Link [concepts](../../wiki/README.md#concepts) where students distinguish things
 Keep definitions and rules in the wiki and [teaching examples](concept-examples.md) here. Describe the expected actions inside activities.
 Give enough context to follow the case without opening every link.
 
-For [explicit membership](../model.md#catalogue), follow [Containers](containers.md#members).
-For concepts and principles, use one `## Members` section with one link per bullet.
-Link each wiki ID and title to its wiki section.
-An item can belong to several guides.
+Maintain [topic membership](../model.md#catalogue) in the wiki.
+The [coverage report](../helpers/README.md#review-topic-coverage-by-week) ignores legacy Members lists in these guides.
 The links in the index above help readers browse.
 Keep timed instructions, teaching roles, guidance, outcomes and checks in the [problem plan](../model.md#plans-and-assessment).
 Label unscheduled suggestions as proposals.

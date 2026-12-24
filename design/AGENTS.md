@@ -39,9 +39,9 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 | --- | --- | --- |
 | [`render_competency_records.py`](helpers/README.md#edit-a-competency) | `competencies/cmp/CMP-NNN.ncl` | `competencies/cmp/CMP-NNN.md` and the table in `competencies/README.md` |
 | [`render_tool_records.py`](helpers/README.md#edit-a-tool) | `tools/tool/TOOL-NNN.ncl` | `tools/tool/TOOL-NNN.md` and the grouped list in `tools/README.md` |
-| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Wiki concepts and principles marked for course use, tool and competency records and indexes, plus `plans/plan/PLAN-NNN/outcomes.ncl` | `registry.ncl` |
+| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Wiki topics, worked examples, concepts and principles marked for course use, tool and competency records and indexes, plus `plans/plan/PLAN-NNN/outcomes.ncl` | `registry.ncl` |
 | [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles | Adjacent exercise `README.md` files |
-| `render_scope.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and lab schedules | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
+| `render_scope.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/scope-intro.template.md`, wiki article membership and readings and linked catalogue titles including problems and lab schedules | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
 | `render_prerequisites.py` | Weekly teaching and check links, lab schedules and exercise requirements | `curriculum/prerequisites.md` |
 | `render_readiness.py` | Plans, optional weekly `review.toml`, check classifications and software brief inputs | `plans/review.md` |
 | `render_briefs.py` | Weekly plans, scheduled exercises and their requirements | `plans/plan/PLAN-NNN/brief.md` |

@@ -41,7 +41,7 @@ Describe supplied choices in the activity’s task or support text.
 | Check requires software | Keep grading cases with the assessment or checker. | `software_need` or `no_software` on the check | Checks affected by a change |
 | Rehearsal tests a capability | Evidence applies to the tested revision and environment. | `rehearsal.capabilities` in the plan’s review, keyed by exercise and local name | Requirements with missing or unverified support |
 | Tool enables operation | Students can perform the action with this tool. | Local `operations[].tools` | Operations available with a tool |
-| Topic groups concept or principle | The guide develops this distinction or prediction. An item may belong to several topics or none. | Optional [Members list](../topics/containers.md#members) in the guide, by record ID | Topics for an item |
+| Topic groups concept or principle | The article defines or explicitly includes the term. An item may belong to several topics. | [Wiki article](../../wiki/CONTRIBUTING.md#writing-a-topic-article) definitions and `members` references | Topics for an item |
 
 ## Course review
 
