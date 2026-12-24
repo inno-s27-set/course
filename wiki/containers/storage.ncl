@@ -1,5 +1,6 @@
 fun r => {
   title = "Where containers store data",
+  members = [r.concepts.networking.published_port],
   sections = [
     {
       key = "container_writable_layer", kind = "concept", course_term = true,

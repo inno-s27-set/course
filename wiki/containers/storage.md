@@ -50,4 +50,6 @@ Save a vote in a database that stores its files in a volume at `/data`. Compare 
 
 See also · [Named volume](storage.md#named_volume) · [Bind mount](storage.md#bind_mount)
 
+Shared terms · [Published port](../networking.md#published_port)
+
 [All concepts](../README.md#concepts)

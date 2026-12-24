@@ -29,6 +29,11 @@ def load(root=None):
         sources.append(f'{{topic = "{topic}", load = import "{source}"}}')
     model = nickel('(import "catalog.ncl") [' + ", ".join(sources) + "]", root)
     articles = {item["topic"]: item["article"] for item in model["articles"]}
+    known_terms = {entry["id"] for entry in model["entries"]}
+    for topic in model["topics"]:
+        for ref in topic["members"]:
+            if ref not in known_terms:
+                raise ValueError(f'{topic["id"]}: unknown member {ref}')
     terms = {}
     keys = set()
     for entry in model["entries"]:
@@ -68,8 +73,10 @@ def link(term, aliases=False, directory="."):
     return label
 
 
-def index_page(index, terms):
+def index_page(index, terms, topics):
     blocks = ["# " + index["title"], index["introduction"]]
+    blocks.extend(["## Topics", "\n".join(
+        f'- [{topic["title"]}]({topic["page"]})' for topic in topics)])
     for kind in index["groups"]:
         items = []
         for term in terms.values():
@@ -87,8 +94,10 @@ def index_page(index, terms):
 
 def render(spec):
     terms = {e["id"]: {**e["section"], "page": e["page"]} for e in spec["entries"]}
-    pages = {"README.md": index_page(spec["index"], terms)}
-    for topic, article in spec["articles"].items():
+    pages = {"README.md": index_page(spec["index"], terms, spec["topics"])}
+    for entry in spec["topics"]:
+        topic = entry["id"].removeprefix("TOPIC/")
+        article = spec["articles"][topic]
         directory = posixpath.dirname(topic) or "."
         blocks = []
         for level, section in enumerate([article, *article["sections"]]):
@@ -109,11 +118,17 @@ def render(spec):
                 related.append(link(terms[ref], directory=directory))
             if related:
                 blocks.append(spec["related"] + " · " + " · ".join(related))
+        shared = []
+        for ref in entry["members"]:
+            if terms[ref]["page"] != entry["page"]:
+                shared.append(link(terms[ref], directory=directory))
+        if shared:
+            blocks.append("Shared terms · " + " · ".join(shared))
         if article.get("footer", True):
             home = posixpath.relpath("README.md", directory)
             blocks.append(f'[{spec["footer"]}]({home}#concepts)')
         pages[topic + ".md"] = "\n\n".join(blocks) + "\n"
-    return pages, format_registry(spec["entries"])
+    return pages, format_registry(spec["entries"] + spec["topics"])
 
 
 def validate_links(pages, assets):

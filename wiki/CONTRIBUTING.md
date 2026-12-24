@@ -9,7 +9,7 @@ Keep that route available while released labs still use it.
 Search the wiki and released guides for the old path and fragment before merging.
 Open an existing lab URL on GitHub and confirm it still lands at the intended heading.
 
-For each change, follow both [indexes](README.md) to the affected pages.
+For each change, follow the [indexes](README.md) to the affected pages.
 Check the rendered heading links and images on GitHub and the relative paths in a fresh clone.
 Include any assets in the same change.
 Run examples on the stated host from the stated directory and check the failure advice too.
@@ -38,6 +38,14 @@ List the public article path in `wiki.ncl`. Each article generates Markdown besi
 Use lowercase snake_case for directory names, file stems and local keys.
 Keep related explanations together. For example, [container storage](containers/storage.md) covers three concepts and two principles.
 
+The [topic index](README.md#topics) lists each registered article once.
+The path determines its identity. For example, `devshell.ncl` supplies `r.topics.devshell` (`TOPIC/devshell`) alongside the term `CONCEPT/devshell/devshell`.
+The nested path `containers/storage.ncl` supplies `r.topics.containers.storage` (`TOPIC/containers/storage`).
+When a topic gains children, use `_id` for the parent reference. For example, adding `containers.ncl` alongside the storage article gives `r.topics.containers._id` the value `TOPIC/containers`.
+Update references to the parent when adding its first child or removing its last.
+Keep a parent term key distinct from a child file stem when both articles register terms of the same kind.
+For example, a concept keyed `storage` in `containers.ncl` would occupy the namespace used by concepts in `containers/storage.ncl`.
+
 Start each article with `fun r =>` and return a record with a title and an ordered array of sections.
 For an ordinary section, supply a title and body.
 To register a term, add a key, kind (`concept`, `principle` or `tool`) and definition to the section or the article itself.
@@ -54,7 +62,12 @@ Use registry fields in `related`. For example, a section about a web service can
 related = [r.concepts.architecture.server, r.concepts.infrastructure.server],
 ```
 
-Use `r` only in `related`. The contracts in `contracts.ncl` check the manifest, articles, sections and terms.
+Each topic includes the terms defined on its article and in its sections.
+To share a term defined elsewhere, add an article field such as `members = [r.concepts.networking.published_port],`.
+Each term counts once per topic. Ordinary links and `related` do not add members.
+The article links shared terms to their original definitions.
+
+Use `r` only in `related` and `members`. The contracts in `contracts.ncl` check the manifest, articles, sections and terms.
 In `catalog.ncl`, Nickel builds the registry from article paths, kinds and keys before evaluating the related links.
 This lets articles refer to each other even on the first build. A misspelled field fails during Nickel evaluation.
 Course authors can import the generated `registry.ncl` to use the same paths.

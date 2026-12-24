@@ -57,6 +57,38 @@ class WikiTest(unittest.TestCase):
         self.assertEqual(set(registry["concepts"]["ssh"]), {"ssh_keys"})
         self.assertNotIn("permission_denied", bindings)
 
+    def test_topic_membership(self):
+        pages, _ = build.render(self.spec)
+        topics = {t["id"]: t["members"] for t in self.spec["topics"]}
+        registry = self.spec["registry"]["topics"]
+        self.assertEqual(registry["devshell"], "TOPIC/devshell")
+        self.assertEqual(registry["containers"]["storage"], "TOPIC/containers/storage")
+        self.assertEqual(topics["TOPIC/devshell"], ["CONCEPT/devshell/devshell"])
+        self.assertEqual(topics["TOPIC/architecture"], ["CONCEPT/architecture/server"])
+        self.assertIn("[Nix devShell](devshell.md)", pages["README.md"])
+        self.assertIn("[Where containers store data](containers/storage.md)", pages["README.md"])
+        self.assertIn("[Published port](../networking.md#published_port)", pages["containers/storage.md"])
+        root = self.checkout()
+        storage = root / "containers/storage.ncl"
+        storage.write_text(storage.read_text().replace(
+            "members = [", "members = [r.concepts.containers.storage.bind_mount, "
+            "r.concepts.networking.published_port, "))
+        updated = build.load(root)["topics"]
+        members = next(t["members"] for t in updated if t["id"] == "TOPIC/containers/storage")
+        self.assertEqual(members, topics["TOPIC/containers/storage"])
+        self.assertEqual(members.count("CONCEPT/containers/storage/bind_mount"), 1)
+        self.assertEqual(members.count("CONCEPT/networking/published_port"), 1)
+        self.assertIn("PRIN/containers/storage/replacement_reuses_mounted_data", members)
+        self.assertNotIn("CONCEPT/networking/loopback_address", members)
+
+    def test_unknown_member(self):
+        root = self.checkout()
+        storage = root / "containers/storage.ncl"
+        storage.write_text(storage.read_text().replace(
+            "r.concepts.networking.published_port", '"CONCEPT/networking/unknown"'))
+        with self.assertRaisesRegex(ValueError, "unknown member CONCEPT/networking/unknown"):
+            build.load(root)
+
     def test_course_term_rejects_tools(self):
         root = self.checkout()
         article = root / "containers/storage.ncl"
@@ -130,6 +162,9 @@ class WikiTest(unittest.TestCase):
         ''')
         with patch.object(build, "ROOT", root):
             pages, bindings = build.render(build.load())
+        topics = build.nickel(bindings, root)["topics"]
+        self.assertEqual(topics["networking"]["_id"], "TOPIC/networking")
+        self.assertEqual(topics["networking"]["http"], "TOPIC/networking/http")
         self.assertIn("CONCEPT/networking/http/server", bindings)
         self.assertIn("(../architecture.md#server)", pages["networking/http.md"])
         self.assertIn("## Troubleshooting", pages["networking/http.md"])

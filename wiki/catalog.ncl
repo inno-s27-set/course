@@ -22,7 +22,21 @@ fun sources => {
     article = (source.load registry) | C.Article,
   }) sources,
   entries = std.array.flat_map entries_for articles,
+  topics = std.array.map (fun item =>
+    let name = item.topic in
+    let parent = std.array.any (fun s => std.string.is_match "^%{name}/" s.topic) sources in
+    let local = std.array.map (fun entry => entry.id) (entries_for item) in
+    let shared = if std.record.has_field "members" item.article then item.article.members else [] in
+    {
+      id = "TOPIC/%{name}",
+      # A parent needs a field for its own ID alongside its children.
+      path = ["topics"] @ (std.string.split "/" name) @ (if parent then ["_id"] else []),
+      page = "%{name}.md",
+      title = item.article.title,
+      members = std.array.dedup (local @ shared),
+    }
+  ) articles,
   registry = std.array.fold_left (fun acc entry =>
     acc & (std.array.fold_right (fun key value => {"%{key}" = value}) entry.id entry.path)
-  ) {} entries,
+  ) {} (entries @ topics),
 }

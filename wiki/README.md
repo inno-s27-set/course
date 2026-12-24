@@ -4,6 +4,20 @@ Start here even if you cannot connect to your VM or run the lab yet.
 Use **Find** in your browser to look up an error.
 Open a link in a new tab to keep your place in the lab.
 
+## Topics
+
+- [Nix devShell](devshell.md)
+- [How a shell finds a command](shell.md)
+- [SSH access to the lab VM](ssh.md)
+- [Where containers store data](containers/storage.md)
+- [Connecting to a container](networking.md)
+- [Who can change a resource?](access.md)
+- [Checking results and measuring time](testing.md)
+- [Identifying rows and tracking changes](database.md)
+- [Client-server architecture](architecture.md)
+- [Machines that host services](infrastructure.md)
+- [Python project tools](python.md)
+
 ## Concepts
 
 - [Nix devShell](devshell.md#compare-command-lookup) (development shell) — Which copy of a tool does the lab use?

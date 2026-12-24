@@ -24,6 +24,7 @@ let TermContract = Content & {
 } in
 let SectionContract = std.contract.any_of [Content, TermContract] in
 let Page = {
+  members | optional | Array Text,
   sections | Array SectionContract,
   footer | optional | Bool,
 } in
