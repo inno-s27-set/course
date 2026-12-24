@@ -2,7 +2,7 @@ fun r => {
   title = "Where containers store data",
   sections = [
     {
-      key = "container_writable_layer", kind = "concept",
+      key = "container_writable_layer", kind = "concept", course_id = "CONCEPT-001",
       title = "Container writable layer",
       definition = m%"
         The writable layer stores changes a container makes to its own filesystem outside mounted paths.
@@ -12,7 +12,7 @@ fun r => {
       related = [r.concepts.containers.storage.named_volume],
     },
     {
-      key = "named_volume", kind = "concept",
+      key = "named_volume", kind = "concept", course_id = "CONCEPT-002",
       title = "Named volume",
       definition = m%"
         A named volume is storage Docker manages under a name on a Docker host.
@@ -21,7 +21,7 @@ fun r => {
       example = "In Compose, `records:/data` mounts the volume named `records` at `/data`.",
     },
     {
-      key = "bind_mount", kind = "concept",
+      key = "bind_mount", kind = "concept", course_id = "CONCEPT-003",
       title = "Bind mount",
       definition = "A bind mount makes a specific host file or directory accessible at a path inside a container.",
       example = "In Compose, `./records:/data` mounts a host directory. Compare the source with `records:/data`. Both use the same destination.",

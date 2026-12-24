@@ -2,7 +2,7 @@
 
 ## Members
 
-- [CONCEPT-008 · Measurement boundary](../concepts/concept/CONCEPT-008.md)
+- [CONCEPT-008 · Measurement boundary](../../wiki/testing.md#measurement_boundary)
 
 ## Worked example
 
@@ -157,7 +157,7 @@ Proposed exercise. Compare the completed workload with the [proposed target](../
 
 ### Practise
 
-Run a supplied test and verify the [measurement boundary](../concepts/concept/CONCEPT-008.md), build, seed, rate, duration and failures in its report.
+Run a supplied test and verify the [measurement boundary](../../wiki/testing.md#measurement_boundary), build, seed, rate, duration and failures in its report.
 
 ### Required capabilities
 

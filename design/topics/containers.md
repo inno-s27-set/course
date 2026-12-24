@@ -6,10 +6,10 @@ Independent configuration authoring and unaided edits are outside the assessed s
 
 ## Members
 
-- [CONCEPT-001 · Container writable layer](../concepts/concept/CONCEPT-001.md)
-- [CONCEPT-002 · Named volume](../concepts/concept/CONCEPT-002.md)
-- [CONCEPT-003 · Bind mount](../concepts/concept/CONCEPT-003.md)
-- [CONCEPT-005 · Published port](../concepts/concept/CONCEPT-005.md)
+- [CONCEPT-001 · Container writable layer](../../wiki/containers/storage.md#container_writable_layer)
+- [CONCEPT-002 · Named volume](../../wiki/containers/storage.md#named_volume)
+- [CONCEPT-003 · Bind mount](../../wiki/containers/storage.md#bind_mount)
+- [CONCEPT-005 · Published port](../../wiki/networking.md#published_port)
 - [PRIN-001 · A container keeps its writable layer across restarts](../principles/prin/PRIN-001.md)
 - [PRIN-002 · A replacement can reuse mounted data](../principles/prin/PRIN-002.md)
 
@@ -29,8 +29,8 @@ A vote survives a database container restart but disappears when the container i
 Why did the restart give us false confidence?
 
 Inspecting the running container reveals a mismatch.
-The database writes to `/data`, but the only mount, `records:/backup`, puts the [named volume](../concepts/concept/CONCEPT-002.md) at `/backup`.
-The vote therefore lands in the [container’s writable layer](../concepts/concept/CONCEPT-001.md).
+The database writes to `/data`, but the only mount, `records:/backup`, puts the [named volume](../../wiki/containers/storage.md#named_volume) at `/backup`.
+The vote therefore lands in the [container’s writable layer](../../wiki/containers/storage.md#container_writable_layer).
 
 After a restart, the container ID stays the same and the vote is still readable.
 That result is consistent with either storage location because [a restart preserves the writable layer](../principles/prin/PRIN-001.md).
@@ -40,7 +40,7 @@ The supplied patch mounts `records` at `/data`.
 A fresh vote now survives replacement because the new container [reuses the same volume](../principles/prin/PRIN-002.md).
 The patch cannot recover the vote from the discarded layer.
 
-What if `/data` is a [bind mount](../concepts/concept/CONCEPT-003.md) and the replacement points to a different, empty host directory?
+What if `/data` is a [bind mount](../../wiki/containers/storage.md#bind_mount) and the replacement points to a different, empty host directory?
 Does a missing vote prove deletion? Which directory would you check first, and why?
 
 Practise the diagnosis in [Compare restart and replacement](../plans/plan/PLAN-003/brief.md#lab-03ex-03).

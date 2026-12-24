@@ -57,6 +57,14 @@ class WikiTest(unittest.TestCase):
         self.assertEqual(set(registry["concepts"]["ssh"]), {"ssh_keys"})
         self.assertNotIn("permission_denied", bindings)
 
+    def test_course_ids_are_for_concepts_only(self):
+        root = self.checkout()
+        article = root / "containers/storage.ncl"
+        article.write_text(article.read_text().replace(
+            'kind = "principle",', 'kind = "principle", course_id = "CONCEPT-099",'))
+        with self.assertRaisesRegex(ValueError, "CONCEPT-099: expected a concept"):
+            build.load(root)
+
     def test_server_namespaces(self):
         pages, bindings = build.render(self.spec)
         source = f"let r = {bindings} in [r.concepts.architecture.server, r.concepts.infrastructure.server]"

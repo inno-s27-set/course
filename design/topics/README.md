@@ -28,13 +28,13 @@ Work through a case that connects the distinctions students make, the prediction
 Change one condition to test whether students can use the reasoning again.
 
 The [Containers example](containers.md#worked-example) walks through the storage failure, the repair and a follow-up question.
-Link [concepts](../concepts/README.md) where students distinguish things and [principles](../principles/README.md) where they explain a result.
-Keep reusable definitions and rules in concept and principle records. Describe the expected actions inside activities.
+Link [concepts](../../wiki/README.md#concepts) where students distinguish things and [principles](../principles/README.md) where they explain a result.
+Keep definitions in the wiki, rules in principle records and [teaching examples](concept-examples.md) here. Describe the expected actions inside activities.
 Give enough context to follow the case without opening every link.
 
 For [explicit membership](../model.md#catalogue), follow [Containers](containers.md#members).
 For concepts and principles, use one `## Members` section with one link per bullet.
-Use the record’s full heading, including its ID, as the link text.
+For a concept, link its numbered ID and wiki title to the wiki section. For a principle, link the full record heading to its page.
 An item can belong to several guides.
 The links in the index above help readers browse.
 Keep timed instructions, teaching roles, guidance, outcomes and checks in the [problem plan](../model.md#plans-and-assessment).

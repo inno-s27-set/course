@@ -488,12 +488,12 @@ class PlanTests(unittest.TestCase):
             model(plans, plans["count"], data)
 
     def test_invalid_members(self):
-        valid = "[CONCEPT-002 · Named volume](../concepts/concept/CONCEPT-002.md)"
+        valid = "[CONCEPT-002 · Named volume](../../wiki/containers/storage.md#named_volume)"
         guide = self.root / "guide.md"
         guide.write_text(f"## Members\n\n- {valid}\n")
         self.assertEqual(topic_memberships(self.root), {"guide": ["CONCEPT-002"]})
         for member in (valid, "CONCEPT-002", valid.replace("CONCEPT-002", "OP-999"),
-                       valid.replace("CONCEPT-002.md", "CONCEPT-005.md"),
+                       valid.replace("#named_volume", "#bind_mount"),
                        "[TOOL-011 · Docker](../tools/tool/TOOL-011.md)"):
             with self.subTest(member=member), self.assertRaises(ValueError):
                 guide.write_text(f"## Members\n\n- {valid}\n- {member}\n")

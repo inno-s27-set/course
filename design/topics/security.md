@@ -2,7 +2,7 @@
 
 ## Members
 
-- [CONCEPT-006 · Authorization](../concepts/concept/CONCEPT-006.md)
+- [CONCEPT-006 · Authorization](../../wiki/access.md#authorization)
 
 ## Worked example
 
@@ -104,7 +104,7 @@ Proposed exercise. Compare two authenticated teachers on the same open poll and 
 
 ### Practise
 
-Use [authorization](../concepts/concept/CONCEPT-006.md) to predict each result. Send the supplied requests and show state before and after each action.
+Use [authorization](../../wiki/access.md#authorization) to predict each result. Send the supplied requests and show state before and after each action.
 
 ### Required capabilities
 

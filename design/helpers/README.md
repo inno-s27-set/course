@@ -4,22 +4,17 @@
 
 Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
 Set the key, title and definition there. Keep the example understandable without course files.
-In a [course source](../concepts/concept/CONCEPT-001.ncl), set `term` to the matching field of the generated wiki registry.
-The filename supplies the stable course ID. The [contract](../concepts/concept.ncl) also requires status and a course example.
-The renderer resolves the term against the current wiki and uses its local key for the flat course registry.
-Choose a key unique among course concepts.
-Write Markdown links relative to the generated page. Set `context` to name an application or pilot in the example label.
-The renderer adds the blockquote and updates the marked list in the [index](../concepts/README.md).
+Give a concept a stable `course_id` such as `"CONCEPT-009"` when students need the distinction for an outcome and can reuse it in a changed case.
+Choose a key unique among numbered concepts. The course registry reads both fields directly from wiki articles.
+Keep adoption status and [teaching examples](../topics/concept-examples.md) in the course.
+Update [topic membership links](../topics/README.md) when a title or anchor changes.
 
-From the course root in `nix develop`, run these commands before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
+Run `python3 -B wiki/build.py` and `python3 -B wiki/build.py --check` before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 
-```sh
-python3 -B wiki/build.py
-python3 -B wiki/build.py --check
-python3 -B design/helpers/render_concept_records.py
-python3 -B design/helpers/render_concept_records.py --check
-python3 -B design/helpers/test_concept_records.py
-```
+Trace the numbered ID through [topic coverage](../curriculum/topic-coverage.md) and [exercise prerequisites](../curriculum/prerequisites.md).
+Follow the activity to the lecture or lab and the check to its assessment.
+An entry requirement or an `assume` operation expects prior knowledge.
+Look for an earlier introduction or practice activity to see where students learn it.
 
 ## Edit a competency
 
@@ -70,7 +65,7 @@ Students can read generated instructions without Nickel or the course checkout.
 [The registry](../registry.ncl) exposes `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
 Assign each record a unique lower snake_case `key` within its catalog.
 Set it in the wiki article for concepts, in the course Nickel source for competencies and tools and in YAML front matter for principles.
-Use the canonical ID in the filename and heading and link the file from the catalog README.
+For course records outside the wiki, use the canonical ID in the filename and heading and link the file from the catalog README.
 Keep the key and ID when editing a display title.
 
 > **Example — Lecture Polls.**
@@ -408,7 +403,7 @@ python3 -B design/helpers/test_workload.py
   The summary check asks them to explain survival with a changed mount using [PRIN-002](../principles/prin/PRIN-002.md).
   The Containers reading gives no evidence of practice with build caching.
 - In the [staging plan](../plans/plan/PLAN-004/plan.ncl), students investigate a service reachable only from the VM.
-  They inspect the [published port](../concepts/concept/CONCEPT-005.md), which belongs to both Containers and Networking, and trace the proxy route.
+  They inspect the [published port](../../wiki/networking.md#published_port), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
 - In the [vote count plan](../plans/plan/PLAN-007/plan.ncl), LAB-07/EX-02/join draws on database inspection, log correlation and source navigation.

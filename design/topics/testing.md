@@ -2,13 +2,13 @@
 
 ## Members
 
-- [CONCEPT-007 · Test oracle](../concepts/concept/CONCEPT-007.md)
+- [CONCEPT-007 · Test oracle](../../wiki/testing.md#test_oracle)
 
 ## Worked example
 
 In [the assertion comparison](testing.md#proposal--compare-two-checks-for-an-ignored-change), start each run with only Ana and Ben on A.
 While voting is open Ana changes to B. Close voting and read the tally.
-Before running either supplied case, predict which faulty result can pass each [test oracle](../concepts/concept/CONCEPT-007.md).
+Before running either supplied case, predict which faulty result can pass each [test oracle](../../wiki/testing.md#test_oracle).
 Run each test on the latest-choice and ignored-change variants, for four runs in all.
 Use the appended-vote row as a prediction only.
 
@@ -117,7 +117,7 @@ Proposed exercise. Predict and demonstrate which supplied checks detect an ignor
 
 ### Practise
 
-Run the supplied tests on both correct and faulty variants and compare their [oracles](../concepts/concept/CONCEPT-007.md).
+Run the supplied tests on both correct and faulty variants and compare their [oracles](../../wiki/testing.md#test_oracle).
 
 ### Required capabilities
 

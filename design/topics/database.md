@@ -2,8 +2,8 @@
 
 ## Members
 
-- [CONCEPT-009 · Composite key](../concepts/concept/CONCEPT-009.md)
-- [CONCEPT-010 · Current state and event history](../concepts/concept/CONCEPT-010.md)
+- [CONCEPT-009 · Composite key](../../wiki/database.md#composite_key)
+- [CONCEPT-010 · Current state and event history](../../wiki/database.md#current_state_and_event_history)
 - [PRIN-004 · The latest accepted update determines a replacement value](../principles/prin/PRIN-004.md)
 - [PRIN-005 · Moving one item between groups preserves the total](../principles/prin/PRIN-005.md)
 

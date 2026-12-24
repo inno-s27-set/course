@@ -1,4 +1,5 @@
 """Read the ordered teaching plans shared by the design reviews."""
+from functools import cache
 import json
 from pathlib import Path
 import re
@@ -6,6 +7,9 @@ import subprocess
 import sys
 
 HELPERS = Path(__file__).resolve().parent
+sys.path.insert(0, str(HELPERS.parents[1]))
+from wiki import build
+
 PLANS = HELPERS.parent / "plans"
 CURRICULUM = HELPERS.parent / "curriculum"
 ROUTINE = [(15, "the quiz"), (20, "fork and setup"),
@@ -228,7 +232,29 @@ def validate(plans):
             raise ValueError("Declare tools inside each operation")
 
 
+def load_concepts(design):
+    return build.load(design.parent / "wiki")["course_concepts"]
+
+
+@cache
+def course_concepts():
+    return load_concepts(HELPERS.parent)
+
+
+def concept_term(ref):
+    if not isinstance(ref, str) or ref not in course_concepts():
+        raise ValueError(f"Invalid CONCEPT reference: {ref}")
+    return course_concepts()[ref]
+
+
+def concept_path(ref):
+    term = concept_term(ref)
+    return f"../wiki/{term['page']}#{term.get('target', term['key'])}"
+
+
 def catalogue_title(ref, folder, root=HELPERS.parent):
+    if folder == "wiki":
+        return f"{ref} · {concept_term(ref)['title']}"
     prefix = folder.split("/")[-1].upper()
     path = Path(folder) / f"{ref}.md"
     record = root / path
@@ -240,7 +266,7 @@ def catalogue_title(ref, folder, root=HELPERS.parent):
     return title
 
 
-ITEM_FOLDERS = {"CONCEPT": "concepts/concept", "PRIN": "principles/prin", "CMP": "competencies/cmp"}
+ITEM_FOLDERS = {"CONCEPT": "wiki", "PRIN": "principles/prin", "CMP": "competencies/cmp"}
 
 
 ACTIVITY_ROLES = {

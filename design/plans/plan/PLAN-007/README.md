@@ -136,22 +136,22 @@ Unlisted items have unknown coverage.
 
 | Source | Role | Item |
 | --- | --- | --- |
-| keys | Exposure | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
-| identify | Guided practice | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
-| history | Guided practice | [CONCEPT-010 · Current state and event history](../../../concepts/concept/CONCEPT-010.md)<br>[PRIN-004 · The latest accepted update determines a replacement value](../../../principles/prin/PRIN-004.md) |
-| lookup | 1. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
+| keys | Exposure | [CONCEPT-009 · Composite key](../../../../wiki/database.md#composite_key) |
+| identify | Guided practice | [CONCEPT-009 · Composite key](../../../../wiki/database.md#composite_key) |
+| history | Guided practice | [CONCEPT-010 · Current state and event history](../../../../wiki/database.md#current_state_and_event_history)<br>[PRIN-004 · The latest accepted update determines a replacement value](../../../principles/prin/PRIN-004.md) |
+| lookup | 1. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../../wiki/database.md#composite_key) |
 | lookup | 3. Exposure | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
-| group | Exposure | [CONCEPT-010 · Current state and event history](../../../concepts/concept/CONCEPT-010.md)<br>[PRIN-005 · Moving one item between groups preserves the total](../../../principles/prin/PRIN-005.md) |
-| forecast-counts | Guided practice | [CONCEPT-007 · Test oracle](../../../concepts/concept/CONCEPT-007.md)<br>[PRIN-005 · Moving one item between groups preserves the total](../../../principles/prin/PRIN-005.md) |
+| group | Exposure | [CONCEPT-010 · Current state and event history](../../../../wiki/database.md#current_state_and_event_history)<br>[PRIN-005 · Moving one item between groups preserves the total](../../../principles/prin/PRIN-005.md) |
+| forecast-counts | Guided practice | [CONCEPT-007 · Test oracle](../../../../wiki/testing.md#test_oracle)<br>[PRIN-005 · Moving one item between groups preserves the total](../../../principles/prin/PRIN-005.md) |
 | LAB-07/EX-01/start | 1. Guided practice | [CMP-007 · Run a known revision](../../../competencies/cmp/CMP-007.md) |
 | LAB-07/EX-01/start | 2. Guided practice | [CMP-007 · Run a known revision](../../../competencies/cmp/CMP-007.md) |
 | LAB-07/EX-02/inspect | 1. Independent practice | [PRIN-004 · The latest accepted update determines a replacement value](../../../principles/prin/PRIN-004.md) |
-| LAB-07/EX-02/inspect | 2. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
+| LAB-07/EX-02/inspect | 2. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../../wiki/database.md#composite_key) |
 | LAB-07/EX-02/inspect | 2. Independent practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
 | LAB-07/EX-02/inspect | 3. Independent practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
 | LAB-07/EX-02/inspect | 5. Independent practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
 | LAB-07/EX-02/inspect | 6. Assumed prerequisite | [CMP-015 · Locate code by responsibility](../../../competencies/cmp/CMP-015.md) |
-| LAB-07/EX-02/join | 1. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
+| LAB-07/EX-02/join | 1. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../../wiki/database.md#composite_key) |
 | LAB-07/EX-02/join | 1. Guided practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
 | LAB-07/EX-02/join | 2. Guided practice | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) |
 | LAB-07/EX-02/join | 3. Guided practice | [CMP-015 · Locate code by responsibility](../../../competencies/cmp/CMP-015.md) |
@@ -159,14 +159,14 @@ Unlisted items have unknown coverage.
 | LAB-07/EX-02/page | 4. Guided practice | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
 | LAB-07/EX-03/predict | 1. Assumed prerequisite | [PRIN-004 · The latest accepted update determines a replacement value](../../../principles/prin/PRIN-004.md) |
 | LAB-07/EX-03/predict | 1. Independent practice | [CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md) |
-| LAB-07/EX-03/compare | 1. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../concepts/concept/CONCEPT-009.md) |
+| LAB-07/EX-03/compare | 1. Assumed prerequisite | [CONCEPT-009 · Composite key](../../../../wiki/database.md#composite_key) |
 | LAB-07/EX-03/compare | 2. Guided practice | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
 | LAB-07/EX-03/compare | 3. Guided practice | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) |
 | LAB-07/EX-03/explain | 1. Guided practice | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
 | LAB-07/EX-03/explain | 2. Guided practice | [CMP-003 · Diagnose the cause of a discrepancy](../../../competencies/cmp/CMP-003.md) |
 | LAB-07/EX-04/choose | 1. Assumed prerequisite | [PRIN-005 · Moving one item between groups preserves the total](../../../principles/prin/PRIN-005.md) |
-| LAB-07/EX-04/choose | 1. Guided practice | [CONCEPT-007 · Test oracle](../../../concepts/concept/CONCEPT-007.md) |
-| LAB-07/EX-04/judge | 1. Assumed prerequisite | [CONCEPT-007 · Test oracle](../../../concepts/concept/CONCEPT-007.md) |
+| LAB-07/EX-04/choose | 1. Guided practice | [CONCEPT-007 · Test oracle](../../../../wiki/testing.md#test_oracle) |
+| LAB-07/EX-04/judge | 1. Assumed prerequisite | [CONCEPT-007 · Test oracle](../../../../wiki/testing.md#test_oracle) |
 | LAB-07/EX-04/judge | 1. Guided practice | [CMP-004 · Evaluate competing repairs](../../../competencies/cmp/CMP-004.md) |
 | LAB-07/EX-04/judge | 2. Guided practice | [CMP-005 · Judge compliance with supplied quality criteria](../../../competencies/cmp/CMP-005.md) |
 | LAB-07/EX-04/vary | 1. Guided practice | [CMP-006 · Judge whether a check can detect a violation](../../../competencies/cmp/CMP-006.md) |
@@ -175,7 +175,7 @@ Unlisted items have unknown coverage.
 | OUT-02 | Required for outcome | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
 | OUT-03 | Required for outcome | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |
 | OUT-04 | Required for outcome | [CMP-004 · Evaluate competing repairs](../../../competencies/cmp/CMP-004.md) |
-| OUT-05 | Required for outcome | [CONCEPT-007 · Test oracle](../../../concepts/concept/CONCEPT-007.md) |
+| OUT-05 | Required for outcome | [CONCEPT-007 · Test oracle](../../../../wiki/testing.md#test_oracle) |
 | baseline-check | Demonstration (guided) | [CMP-007 · Run a known revision](../../../competencies/cmp/CMP-007.md) |
 | filter-demo | Demonstration (guided) | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
 | replay-demo | Demonstration (guided) | [CMP-019 · Reconcile a metric with its source records](../../../competencies/cmp/CMP-019.md) |

@@ -24,7 +24,8 @@ class RegistryTests(unittest.TestCase):
         for folder in FOLDERS:
             namespace = Path(folder).parent
             copytree(HELPERS.parent / namespace, self.design / namespace)
-        self.concept = self.design / "concepts/concept/CONCEPT-009.md"
+        copytree(HELPERS.parents[1] / "wiki", self.course / "wiki")
+        self.concept = self.course / "wiki/database.ncl"
         self.output = self.design / "registry.ncl"
         generate(self.design, check=False)
 
@@ -53,9 +54,9 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate key bind_mount"):
             generate(self.design, check=False)
 
-    def test_dangling_catalog_entry(self):
-        self.concept.unlink()
-        with self.assertRaisesRegex(ValueError, "missing records.*CONCEPT-009"):
+    def test_duplicate_concept_id(self):
+        self.concept.write_text(self.concept.read_text().replace("CONCEPT-009", "CONCEPT-001"))
+        with self.assertRaisesRegex(ValueError, "duplicate course ID CONCEPT-001"):
             generate(self.design, check=False)
 
     def test_stale_registry(self):

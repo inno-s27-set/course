@@ -1,7 +1,9 @@
 """Generate instructor implementation briefs from weekly scope and scheduled work."""
 import argparse
 
-from plans import HELPERS, load_plans
+import re
+
+from plans import HELPERS, concept_path, load_plans
 
 DESIGN = HELPERS.parent
 
@@ -59,6 +61,9 @@ def render(plan):
                         lines.extend([text, ""])
             for section in record.get("instructor", []):
                 text = section["text"].replace("](../../../design/", "](../../../")
+                # Resolve links from pinned lab revisions that predate the wiki migration.
+                text = re.sub(r"\]\(\.\./\.\./\.\./concepts/concept/(CONCEPT-\d+)\.md\)",
+                              lambda m: f"](../../../{concept_path(m[1])})", text)
                 lines.extend([f"**{section['heading']}**", "", text, ""])
         else:
             lines.extend([f"Directory in the pinned lab · `{record['lab']}/{record['directory']}`", ""])

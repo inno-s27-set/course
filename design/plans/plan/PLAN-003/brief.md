@@ -57,7 +57,7 @@ Use container IDs and mount destinations to show that the original data director
 
 **Practise**
 
-Inspect the container to distinguish its [writable layer](../../../concepts/concept/CONCEPT-001.md) from a [named volume](../../../concepts/concept/CONCEPT-002.md).
+Inspect the container to distinguish its [writable layer](../../../../wiki/containers/storage.md#container_writable_layer) from a [named volume](../../../../wiki/containers/storage.md#named_volume).
 Predict what [restart preserves](../../../principles/prin/PRIN-001.md) and when [replacement can reuse mounted data](../../../principles/prin/PRIN-002.md).
 
 - LAB-03/EX-03/compare · 35 min — Predict what survives each test. Restart the database, then replace it. Compare IDs and look up the same vote after each step. Inspect the mounts and trace the write to `/data` outside the mount at `/backup`. Compare the successful empty result with the supplied failed lookup.

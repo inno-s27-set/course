@@ -7,8 +7,8 @@ Domain registration, DNS administration and certificate provisioning are outside
 
 ## Members
 
-- [CONCEPT-004 · Loopback address](../concepts/concept/CONCEPT-004.md)
-- [CONCEPT-005 · Published port](../concepts/concept/CONCEPT-005.md)
+- [CONCEPT-004 · Loopback address](../../wiki/networking.md#loopback_address)
+- [CONCEPT-005 · Published port](../../wiki/networking.md#published_port)
 - [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../principles/prin/PRIN-003.md)
 
 ## Scope
@@ -26,7 +26,7 @@ The laptop needs to reach the API directly at the staging VM’s assigned IP on 
 A teammate opens an SSH shell, gets a successful response from `127.0.0.1:8080` and declares the release ready.
 Which part of the route did that test cover?
 
-The [loopback address](../concepts/concept/CONCEPT-004.md) belongs to the VM in that shell.
+The [loopback address](../../wiki/networking.md#loopback_address) belongs to the VM in that shell.
 Caddy forwards the request to the application, where a matching event appears.
 Use a direct HTTP connection with no client proxy. Configure Caddy to route both host addresses to the same upstream.
 Keep the method, API path and port fixed and compare three requests.
@@ -38,7 +38,7 @@ Keep the method, API path and port fixed and compare three requests.
 | Laptop | Assigned VM IP | No connection | Expected response |
 
 The second request fails without crossing the laptop’s network path.
-The running [port mapping](../concepts/concept/CONCEPT-005.md) explains both failures.
+The running [port mapping](../../wiki/networking.md#published_port) explains both failures.
 Caddy’s only publication is `127.0.0.1:8080:80`, so [neither request to the assigned IP can use it](../principles/prin/PRIN-003.md).
 An empty log view alone would leave several explanations open, including a delayed event.
 

@@ -29,6 +29,7 @@ class BriefTests(unittest.TestCase):
         self.assertEqual(set(caps), {f"LAB-03/EX-03/{key}" for key in ("lookup", "restart", "replace")})
         self.assertIn("LAB-03/EX-04/retain", requirements["LAB-03/EX-04"][1])
         page = render(plan)
+        self.assertIn("(../../../../wiki/containers/storage.md#named_volume)", page)
         for cap in caps:
             self.assertEqual(page.count(cap), 1)
         for detail in ("one-shot", "(31, Ada)", "unavailable-storage", "poll 32", "empty spare", "staging"):

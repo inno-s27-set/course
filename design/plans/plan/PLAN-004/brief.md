@@ -34,8 +34,8 @@ Students can inspect the running container, apply a supplied patch and deploy th
 
 **Practise**
 
-Identify whose [loopback](../../../concepts/concept/CONCEPT-004.md) each client uses.
-Read the [published port](../../../concepts/concept/CONCEPT-005.md) and [predict which requests can use it](../../../principles/prin/PRIN-003.md).
+Identify whose [loopback](../../../../wiki/networking.md#loopback_address) each client uses.
+Read the [published port](../../../../wiki/networking.md#published_port) and [predict which requests can use it](../../../principles/prin/PRIN-003.md).
 Send each request and match successful requests to events.
 
 **Constraints**
@@ -69,8 +69,8 @@ Students can inspect the running container, apply a supplied patch and deploy th
 
 **Practise**
 
-Identify whose [loopback](../../../concepts/concept/CONCEPT-004.md) each client uses.
-Read the [published port](../../../concepts/concept/CONCEPT-005.md) and [predict which requests can use it](../../../principles/prin/PRIN-003.md).
+Identify whose [loopback](../../../../wiki/networking.md#loopback_address) each client uses.
+Read the [published port](../../../../wiki/networking.md#published_port) and [predict which requests can use it](../../../principles/prin/PRIN-003.md).
 Send each request and match successful requests to events.
 
 **Constraints**

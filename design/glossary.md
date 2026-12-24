@@ -41,7 +41,7 @@ See [what students practise](model.md#what-students-practise).
 ## Concept
 
 Something students need to recognize or distinguish.
-See the [concept records](concepts/README.md).
+See the [concept records](../wiki/README.md#concepts).
 
 > **Example.**
 > Students distinguish a named volume from a container’s writable layer.

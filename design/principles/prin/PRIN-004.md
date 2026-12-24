@@ -5,7 +5,7 @@ status: proposed
 
 # PRIN-004 · The latest accepted update determines a replacement value
 
-When each accepted update replaces a value, select the last accepted update for each [key](../../concepts/concept/CONCEPT-009.md) to reconstruct [current state](../../concepts/concept/CONCEPT-010.md).
+When each accepted update replaces a value, select the last accepted update for each [key](../../../wiki/database.md#composite_key) to reconstruct [current state](../../../wiki/database.md#current_state_and_event_history).
 Without a reliable order, conflicting updates leave the result ambiguous. This rule also cannot reconstruct a sum of increments.
 
 > **Example — Lecture Polls.**

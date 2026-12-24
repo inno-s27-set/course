@@ -13,7 +13,7 @@ A principle states a relationship students can use to explain, predict or justif
 Ask what students could predict if one condition changed.
 Add a record when the reasoning transfers to another case and matters to a course outcome.
 Keep the particular failure and its repair in the [topic guide](../topics/README.md).
-Use a [concept](../concepts/README.md) for a distinction and an [operation](../helpers/README.md#activity-operations) for an action students can show.
+Use a [concept](../../wiki/README.md#concepts) for a distinction and an [operation](../helpers/README.md#activity-operations) for an action students can show.
 
 ## What to record
 

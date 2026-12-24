@@ -5,7 +5,7 @@ status: proposed
 
 # PRIN-001 · A container keeps its writable layer across restarts
 
-Stopping and starting the same container preserves its [writable layer](../../concepts/concept/CONCEPT-001.md).
+Stopping and starting the same container preserves its [writable layer](../../../wiki/containers/storage.md#container_writable_layer).
 Removing the container discards that layer.
 
 A file saved only in that layer remains after a restart, assuming the application leaves it alone.
