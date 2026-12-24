@@ -10,5 +10,5 @@
   check = "For a passing CI run, select the strongest claim supported by the executed checks and name a concrete untested case.",
   limit = "Run and critique supplied tests. Defer building a test suite and designing CI from scratch.",
   lecture = import "../../../../lectures/lecture-08/session.ncl",
-  lab_id = "LAB-08",
+  lab = import "../../../../labs/lab-08/lab/lab.ncl",
 }

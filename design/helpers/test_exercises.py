@@ -19,7 +19,7 @@ PLAN = """{
   title = "Pilot",
   question = "Which input would distinguish the repairs?",
   candidates = ["LAB-01/EX-99"],
-  lab_id = "LAB-01",
+  lab = import "../../../../labs/lab-01/lab/lab.ncl",
   outcomes = [
     {
       id = "OUT-01",
@@ -224,9 +224,13 @@ class ExerciseTests(unittest.TestCase):
         minutes, = db.execute("SELECT minutes FROM item WHERE id='LAB-07/EX-01/start'").fetchone()
         self.assertEqual(minutes, step["minutes"])
 
+    def test_wrong_lab_week(self):
+        self.lab.write_text(LAB.replace("LAB-01", "LAB-02"))
+        with self.assertRaisesRegex(ValueError, "Expected LAB-01, found LAB-02"):
+            self.plan()
+
     def test_invalid_schedules(self):
         for old, new, message in (
-            ('"LAB-01"', '"LAB-02"', "single lab reference"),
             ('"LAB-01/EX-01/judge"', '"judge"', "checkpoint"),
             ('"LAB-01/EX-01/judge"', '"LAB-01/EX-01/missing"', "checkpoint"),
         ):

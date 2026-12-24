@@ -10,5 +10,5 @@
   check = "Pause a second request, show its input and caller and identify the value that selected the branch. A passing test leaves debugger use unobserved.",
   limit = "Navigate supplied code and make a small change. Defer designing a new architecture and writing ADRs.",
   lecture = import "../../../../lectures/lecture-06/session.ncl",
-  lab_id = "LAB-06",
+  lab = import "../../../../labs/lab-06/lab/lab.ncl",
 }

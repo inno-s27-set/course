@@ -121,6 +121,10 @@ class PlanTests(unittest.TestCase):
                 continue
             path = f"lectures/lecture-{week:02}/session.ncl"
             self.assertIn(path, (self.records / plan["id"] / "plan.ncl").read_text())
+            source = self.records / plan["id"] / "plan.ncl"
+            lab = f"labs/lab-{week:02}/lab/lab.ncl"
+            self.assertIn(f'lab = import "../../../../{lab}"', source.read_text())
+            self.assertEqual(export_nickel(source)["lab"], export_nickel(self.root.parents[1] / lab))
             session = export_nickel(self.root.parents[1] / path)
             self.assertEqual("activities" in session, week in (3, 7))
             for step in session.get("activities", []):

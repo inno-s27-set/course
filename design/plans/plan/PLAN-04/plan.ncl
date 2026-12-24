@@ -43,5 +43,5 @@ let r = import "../../../registry.ncl" in
       limit = "Provide the host diagram and prepared view. A working tunnel cannot establish direct access.",
     },
   ],
-  lab_id = "LAB-04",
+  lab = import "../../../../labs/lab-04/lab/lab.ncl",
 }

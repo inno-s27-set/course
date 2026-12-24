@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 
-from plans import HELPERS, export_nickel
+from plans import HELPERS, export_nickel, export_plan
 
 
 def problems(value, path=()):
@@ -39,7 +39,8 @@ def discover(course, extra=()):
         inputs.setdefault(source.resolve(), None)
     for source, contract in inputs.items():
         name = source.relative_to(course) if source.is_relative_to(course) else source
-        for path, case in problems(export_nickel(source, contract)):
+        data = export_plan(source) if contract == HELPERS.parent / "plans/plan.ncl" else export_nickel(source, contract)
+        for path, case in problems(data):
             key = json.dumps(case, sort_keys=True)
             entry = cases.setdefault(key, {"problem": case, "locations": []})
             entry["locations"].append({"source": str(name), "path": path})

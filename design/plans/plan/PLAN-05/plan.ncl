@@ -10,5 +10,5 @@
   check = "Use the API contract and a changed request to distinguish a missing session from an authenticated user lacking permission.",
   limit = "Inspect the browser and API with disposable accounts. Defer frontend development and implementing authentication.",
   lecture = import "../../../../lectures/lecture-05/session.ncl",
-  lab_id = "LAB-05",
+  lab = import "../../../../labs/lab-05/lab/lab.ncl",
 }

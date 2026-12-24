@@ -46,5 +46,5 @@ let r = import "../../../registry.ncl" in
       limit = "Supply the inspection command. Record predictions before hints. A supplied inspection command cannot establish independent probe selection. An absent vote cannot establish deletion of the original volume.",
     },
   ],
-  lab_id = "LAB-03",
+  lab = import "../../../../labs/lab-03/lab/lab.ncl",
 }

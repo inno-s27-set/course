@@ -3,7 +3,6 @@ import argparse
 from collections import defaultdict
 from typing import NamedTuple
 
-from labs import load_lab
 from plans import CURRICULUM, HELPERS, item_folder, load_plans
 from render_scope import catalogue_link, teaching_rows
 
@@ -131,8 +130,8 @@ if __name__ == "__main__":
     if not root.exists() or not any(root.iterdir()):
         parser.error("Private labs unavailable. Exercise prerequisite coverage is unknown.")
     plans = load_plans()
-    labs = {p["week"]: load_lab(root / f"lab-{p['week']:02}")
-            for p in plans.values() if p["week"] <= 10}
+    labs = {p["week"]: {p["lab"]["id"]: p["lab"], **p["exercises"]}
+            for p in plans.values() if "id" in p.get("lab", {})}
     result = render(plans, labs)
     path = CURRICULUM / "prerequisites.md"
     if args.check:

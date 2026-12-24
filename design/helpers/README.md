@@ -142,7 +142,7 @@ Pass additional exportable Nickel files as arguments to include standalone cases
 See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.
 
 Open the [register](../plans/README.md) and follow the source link for a plan.
-Weeks 1–10 use `lab_id` to select `labs/lab-NN/lab/lab.ncl`.
+Weeks 1–10 import `lab` from `labs/lab-NN/lab/lab.ncl`.
 Edit the recommended exercise order and shared software requirements there. Edit each budget in its exercise.
 Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
 For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.

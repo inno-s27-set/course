@@ -134,7 +134,7 @@ The [public fixture](../helpers/fixtures/lab-07/lab/lab.ncl) shows how to author
 For Labs 01–10, list local IDs in recommended order in `lab/lab.ncl`, for example `exercises = ["EX-01", "EX-02"]`.
 The lab owns its environment, software requirements, stack, total time and shared routine.
 Each `exercise.ncl` owns its minutes, student instructions and teaching material.
-Weekly plans reference the lab by `lab_id`. Reports and student pages read the same schedule.
+Weekly plans import the schedule as `lab`. Reports and student pages read the same schedule.
 
 For a draft, use the [draft contract](draft.ncl) and set `draft = true`.
 Drafts generate preview pages and cannot be staged for release.

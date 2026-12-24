@@ -29,6 +29,17 @@ class ProblemTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         export_nickel(source)
 
+    def test_public_plan_without_private_lab(self):
+        with TemporaryDirectory() as folder:
+            course = Path(folder)
+            plan = course / "design/plans/plan/PLAN-01/plan.ncl"
+            plan.parent.mkdir(parents=True)
+            plan.write_text('{ title = "Vote", problem = ' + CASE
+                            + ', lab = import "../../../../labs/lab-01/lab/lab.ncl" }')
+            entry, = discover(course)
+            self.assertEqual(entry["locations"], [
+                {"source": str(plan.relative_to(course)), "path": ("problem",)}])
+
     def test_unscheduled_draft_and_reused_case(self):
         with TemporaryDirectory() as folder:
             course = Path(folder)

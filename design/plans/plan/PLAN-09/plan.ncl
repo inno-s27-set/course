@@ -10,5 +10,5 @@
   check = "Show matching events for a fresh request, explain the deduplicated failure count and justify the performance verdict using the tested workload, timing boundary and all attempts, including failures.",
   limit = "Use staff instrumentation and seeded activity. Defer alert configuration, tracing setup and load generation.",
   lecture = import "../../../../lectures/lecture-09/session.ncl",
-  lab_id = "LAB-09",
+  lab = import "../../../../labs/lab-09/lab/lab.ncl",
 }

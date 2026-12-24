@@ -47,8 +47,14 @@ def read_exercise(root, ident, key, index):
 
 def load_lab(checkout):
     root = checkout / "lab"
+    lab = export_nickel(root / "lab.ncl", HELPERS.parent / "labs/lab.ncl")
+    return index_lab(checkout, lab)
+
+
+def index_lab(checkout, lab):
+    """Validate and index exercises against an already evaluated schedule."""
+    root = checkout / "lab"
     design = HELPERS.parent
-    lab = export_nickel(root / "lab.ncl", design / "labs/lab.ncl")
     registry = export_nickel(design / "registry.ncl")
     registry["items"] = {ref for group in ("concepts", "principles", "competencies")
                          for ref in registry[group].values()}

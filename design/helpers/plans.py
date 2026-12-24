@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 HELPERS = Path(__file__).resolve().parent
 sys.path.insert(0, str(HELPERS.parents[1]))
@@ -81,8 +82,10 @@ def check_directory(course, lab, pin, directory):
     return "verified"
 
 
-def export_nickel(path, contract=None):
+def export_nickel(path, contract=None, *, import_path=None):
     options = ["--apply-contract", contract] if contract else []
+    if import_path:
+        options.extend(["-I", import_path])
     try:
         result = subprocess.run(["nickel", "export", *options, path],
                                 capture_output=True, text=True)
@@ -91,6 +94,28 @@ def export_nickel(path, contract=None):
     if result.returncode:
         raise ValueError(f"{path}: {result.stderr.strip()}")
     return json.loads(result.stdout)
+
+
+def export_plan(path):
+    """Keep public outcomes and checks exportable without the private checkout."""
+    course = path.parents[4]
+    labs = course / "labs"
+    contract = PLANS / "plan.ncl"
+    if labs.exists() and any(labs.iterdir()):
+        return export_nickel(path, contract)
+    # Nickel resolves imports eagerly. Mirror the relative import in a fallback
+    # search directory only for the missing schedule of this week.
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        search = root / path.parent.relative_to(course)
+        search.mkdir(parents=True)
+        stub = root / "labs" / ("lab-" + path.parent.name[-2:]) / "lab/lab.ncl"
+        stub.parent.mkdir(parents=True)
+        stub.write_text("{}")
+        plan = export_nickel(path, contract, import_path=search)
+        if plan.get("lab") == {}:
+            del plan["lab"]
+        return plan
 
 
 def load_registry(design):
@@ -134,18 +159,18 @@ def prepare_plan(plan, registry):
 
 def resolve_exercises(plan, design):
     """Build the weekly view from the same validated exercises as the student pages."""
-    from labs import load_lab
+    from labs import index_lab
 
     exercises = plan["exercises"] = {}
-    if "lab_id" not in plan:
+    spec = plan.get("lab", {})
+    if "id" not in spec:
         return
     ident = f"LAB-{plan['week']:02}"
-    if plan["lab_id"] != ident or "lab" in plan:
-        raise ValueError(f"Expected a single lab reference to {ident}")
+    if spec["id"] != ident:
+        raise ValueError(f"Expected {ident}, found {spec['id']}")
     course = design.parent
     lab = ident.lower()
-    index = load_lab(course / "labs" / lab)
-    spec = index[ident]
+    index = index_lab(course / "labs" / lab, spec)
     tasks = []
     plan["lab"] = dict(spec, tasks=tasks, routine=bool(spec["routine_minutes"]))
     plan["software_requirements"] = spec.get("software_requirements", [])
@@ -518,7 +543,7 @@ def check_sources(root=PLANS):
     if not labs.exists() or not any(labs.iterdir()):
         registry = load_registry(root.parent)
         for path in sorted((root / "plan").glob("PLAN-*/plan.ncl")):
-            plan = export_nickel(path, PLANS / "plan.ncl")
+            plan = export_plan(path)
             plan["id"] = path.parent.name
             prepare_plan(plan, registry)
             validate_outcome_links(plan, plan.get("lecture", {}).get("activities", []), complete=False)

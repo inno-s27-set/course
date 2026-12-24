@@ -108,5 +108,5 @@ let r = import "../../../registry.ncl" in
       limit = "This probes individual reasoning but cannot demonstrate that the student ran the tests.",
     },
   ],
-  lab_id = "LAB-07",
+  lab = import "../../../../labs/lab-07/lab/lab.ncl",
 }
