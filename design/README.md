@@ -52,7 +52,7 @@ Its terms belong to the topic automatically. Use `members` to include a term def
 Put short illustrations in the section’s `examples` array. Give a [worked investigation](../wiki/CONTRIBUTING.md#writing-a-worked-investigation) its own page when readers should be able to find it independently.
 
 Describe scope, expected independence and the relevant competencies in the [topic outcomes](curriculum/topic-outcomes.md).
-Maintain weekly competency mappings and evidence gaps in [competencies.toml](curriculum/competencies.toml).
+Maintain weekly competency mappings and evidence gaps in [competencies.ncl](curriculum/competencies.ncl).
 Record guided cases and teaching proposals in the relevant [problem](problems/README.md) or teaching plan, such as the [storage plan](plans/containers.md).
 Label unscheduled proposals. Record activities and checks in [weekly plans](plans/README.md) and grading rules in [assessment](assessment/assessment.md).
 Only explicit teaching and check records establish [coverage](helpers/README.md#review-topic-coverage-by-week). Topic membership and reading links alone establish none.

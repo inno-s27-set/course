@@ -46,7 +46,8 @@ python3 -B design/helpers/test_competency_records.py
 
 The renderer updates each Markdown page and only the marked table in the [index](../competencies/README.md).
 Commit those outputs with the specs and regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
-Weekly mappings and evidence gaps remain in [competencies.toml](../curriculum/competencies.toml).
+Edit weekly mappings and evidence gaps in [competencies.ncl](../curriculum/competencies.ncl).
+The file imports the [registry](../registry.ncl) and binds `cmp` to the competencies and `pilot_outcomes` to the Week 7 outcomes.
 
 ## Edit a tool
 
@@ -334,8 +335,8 @@ Membership and reading links never supply teaching roles.
 - List items needed for an outcome in `items`. Keep prerequisite outcomes in `requires`.
 - On a check, use `items` only for the subset of the linked outcomes that the prompt can establish.
   Use `guidance` for `guided` or `independent` work. Omitted guidance stays unknown.
-  Classify checks in [competencies.toml](../curriculum/competencies.toml) under `[checks.<plan key>]`.
-  The counting pilot retains `[pilot]` and remains the detailed example in the HTML review.
+  Classify checks in [competencies.ncl](../curriculum/competencies.ncl) under `checks.<plan key>`.
+  The counting pilot retains `pilot` and remains the detailed example in the HTML review.
 
 ## Weekly planning review
 
@@ -479,7 +480,7 @@ Keep tool IDs in the teaching records. Each category is independent.
 - Select tools in each operation’s `tools` array. Use an empty list for paper work and omit the field for an unresolved choice.
   Demonstrations and assumptions give no practice credit.
   An unmapped operation leaves the lab list incomplete. Other catalogue options receive no credit.
-- For checks classified as `Quiz` or `Sample` in [competencies.toml](../curriculum/competencies.toml), list `tested_tools` using the same array convention.
+- For checks classified as `Quiz` or `Sample` in [competencies.ncl](../curriculum/competencies.ncl), list `tested_tools` using the same array convention.
   Include only tools the question tests or the individual practical check requires students to use.
   The [repair rubrics](../assessment/assessment.md#verify-the-first-repair) call for OpenObserve and pgAdmin at separate checkpoints.
   The optional debugger observation and the proposed quiz about test inputs each have `tested_tools = []`.
@@ -504,7 +505,7 @@ Open the generated [competency catalogue](../curriculum/competencies.html) local
 The file works offline with no server or database installation.
 Open **Progression by week** on a target for the initial review across all plans.
 The catalogue reads expected performance and dependencies from the CMP headings.
-In `[progression]`, give each plan key a list of rows with the stage, applicable CMP IDs from its `practice` list and a decision review.
+In `progression`, give each plan key a list of rows with the stage, applicable CMP IDs from its `practice` list and a decision review.
 Use `Modelling`, `Guided practice`, `Independent attempt`, `Independent assessment`, `Assumed` or `Unknown support`.
 Describe who selects the observation, predicts and explains it, the available help and what changes on the next attempt.
 Keep separate rows when help changes. Cite the prompt in the linked plan and record any actual hints during delivery.
@@ -530,12 +531,12 @@ Commit the regenerated HTML with its inputs.
 The generator builds an in-memory SQLite database, prints coverage by outcome and checks the saved page for drift with `--check`.
 The [template](review.template.html) contains the offline controls and course-wide grading explanation.
 
-- Keep the stable plan keys in [teaching plans](../plans/README.md) and [competencies.toml](../curriculum/competencies.toml) aligned.
+- Keep the stable plan keys in [teaching plans](../plans/README.md) and [competencies.ncl](../curriculum/competencies.ncl) aligned.
   Each plan supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
-  List the CMP IDs practised in each target’s `practice` array and map each check ID in `[check_targets]` to the narrower action or result it covers.
+  List registry references such as `cmp.trace_behavior` in each target’s `practice` array and map each check ID in `check_targets` to the narrower action or result it covers.
   Use the `targets` on each Week 7 plan outcome.
-  Describe the remaining limit for each CMP in `[gaps]`, including targets with no scheduled practice.
+  In `gaps`, use keys such as `"%{cmp.trace_behavior}"` to describe each competency’s remaining limit, including those with no scheduled practice.
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.

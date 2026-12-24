@@ -86,7 +86,7 @@ class ReadinessTests(unittest.TestCase):
         self.plan["outcomes"][0]["targets"] = ["CMP-999"]
         gaps = design_gaps(self.plan, {})[1]
         self.assertTrue(any("CMP-999" in gap for gap in gaps))
-        self.assertTrue(any("../curriculum/competencies.toml" in gap for gap in gaps))
+        self.assertTrue(any("../curriculum/competencies.ncl" in gap for gap in gaps))
 
     def test_input_revision_tracks_authored_sources(self):
         with TemporaryDirectory() as folder:

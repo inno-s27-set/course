@@ -3,14 +3,13 @@ import argparse
 from html import escape
 import re
 import sqlite3
-import tomllib
 
 from render_scope import catalogue_title, render_pilot
-from plans import CURRICULUM, HELPERS, load_plans, scheduled, validate
+from plans import CURRICULUM, HELPERS, export_nickel, load_plans, scheduled, validate
 
 
-def load_competencies():
-    return tomllib.loads((CURRICULUM / "competencies.toml").read_text())
+def load_competencies(curriculum=CURRICULUM):
+    return export_nickel(curriculum / "competencies.ncl")
 
 
 def model(plans, pilot, data):

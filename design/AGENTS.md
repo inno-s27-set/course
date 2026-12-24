@@ -45,13 +45,13 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 | `render_prerequisites.py` | Weekly teaching and check links, lab schedules and exercise requirements | `curriculum/prerequisites.md` |
 | `render_readiness.py` | Plans, optional weekly `review.toml`, check classifications and software brief inputs | `plans/review.md` |
 | `render_briefs.py` | Weekly plans, scheduled exercises and their requirements | `plans/plan/PLAN-NNN/brief.md` |
-| `render_tools.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/competencies.toml`, activity operations and TOOL records | `curriculum/tools.md` |
-| `render_competencies.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/competencies.toml`, `competencies/cmp/CMP-NNN.md`, `helpers/review.template.html` | `curriculum/competencies.html` |
+| `render_tools.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/competencies.ncl`, activity operations and TOOL records | `curriculum/tools.md` |
+| `render_competencies.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/competencies.ncl`, `competencies/cmp/CMP-NNN.md`, `helpers/review.template.html` | `curriculum/competencies.html` |
 
-Keep each plan ID tied to its week. Change teaching order by editing the content of the affected plans. Each plan with a summary check needs a matching target in `competencies.toml`, such as `key = "count"` and `[targets.count]`.
+Keep each plan ID tied to its week. Change teaching order by editing the content of the affected plans. Each plan with a summary check needs a matching target in `competencies.ncl`, such as `key = "count"` and `targets.count`.
 In both the weekly schedule and pilot outcome list, `requires` may reference only earlier entries. Schedule prerequisite activities first.
 
-Define outcomes in `outcomes.ncl` beside each detailed plan. Give each outcome, activity and check a unique ID within the plan. Use the generated outcome bindings in prerequisites, activities and checks, and classify each check by ID in `competencies.toml`.
+Define outcomes in `outcomes.ncl` beside each detailed plan. Give each outcome, activity and check a unique ID within the plan. Use the generated outcome bindings in prerequisites, activities and checks, and classify each check by ID in `competencies.ncl`.
 Use `extra_competencies` for additional skills practised without adding prerequisites.
 Count each activity's minutes once and keep pilot totals aligned with the weekly schedule.
 
