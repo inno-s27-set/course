@@ -29,10 +29,11 @@ def load(root=None):
                 raise ValueError(f"Invalid article path: {source}")
             name = source.removeprefix(prefix).removesuffix(".ncl")
             items.append(f'{{name = "{name}", load = import "{source}"}}')
-        return "[" + ", ".join(items) + "]"
+        return "[\n  " + ",\n  ".join(items) + ",\n]" if items else "[]"
 
-    model = nickel(f'(import "catalog.ncl") {sources(spec["articles"])} '
-                   f'{sources(spec["examples"], "examples/")}', root)
+    catalog = (f'(import "catalog.ncl") {sources(spec["articles"])} '
+               f'{sources(spec["examples"], "examples/")}')
+    model = nickel(catalog, root)
     articles = {item["topic"]: item["article"] for item in model["articles"]}
     known_terms = {entry["id"] for entry in model["entries"]}
     for topic in model["topics"]:
@@ -59,20 +60,11 @@ def load(root=None):
             raise ValueError(f"duplicate key {key} among course {kind}s")
         keys.add((kind, key))
         terms[ref] = {**term, "page": entry["page"]}
-    return {**spec, **model, "course_terms": terms, "articles": articles}
+    return {**spec, **model, "bindings": f"({catalog}).registry\n", "course_terms": terms, "articles": articles}
 
 
 def slug(heading):
     return re.sub(r"[^\w -]", "", heading.lower()).replace(" ", "-")
-
-
-def format_registry(entries):
-    lines = ["{"]
-    for entry in entries:
-        group, *fields = entry["path"]
-        path = ".".join(json.dumps(part) for part in fields)
-        lines.append(f'  {group}.{path} = "{entry["id"]}",')
-    return "\n".join(lines + ["}", ""])
 
 
 def link(term, aliases=False, directory="."):
@@ -182,7 +174,7 @@ def render(spec):
             home = posixpath.relpath("README.md", directory)
             blocks.append(f'[{spec["footer"]}]({home}#concepts)')
         pages[topic + ".md"] = "\n\n".join(blocks) + "\n"
-    return pages, format_registry(spec["entries"] + spec["topics"] + spec["examples"])
+    return pages, spec["bindings"]
 
 
 def validate_links(pages, assets):

@@ -41,6 +41,7 @@ class PlanTests(unittest.TestCase):
         (self.root.parent / "labs").symlink_to(PLANS.parent / "labs")
         (self.root.parent / "contracts.ncl").symlink_to(PLANS.parent / "contracts.ncl")
         (self.root.parents[1] / "lectures").symlink_to(PLANS.parents[1] / "lectures")
+        (self.root.parents[1] / "wiki").symlink_to(PLANS.parents[1] / "wiki")
         (self.root.parents[1] / "labs").symlink_to(PLANS.parents[1] / "labs")
         self.records = self.root / "plan"
         self.next_week = len(load_plans(self.root)) + 1
@@ -238,7 +239,7 @@ class PlanTests(unittest.TestCase):
         # Keep the lecture's relative imports intact when evaluating a modified session.
         text = (lecture / "session.ncl").read_text()
         text = text.replace(" tools = [],", ' tools = ["TOOL/database/psql"],', 1)
-        text = text.replace("tools = [r.tools.pgadmin],", "", 1)
+        text = text.replace("tools = [r.tools.pgadmin.id],", "", 1)
         source.write_text(text)
         session = export_nickel(source)
         self.assertNotIn("tools", session["activities"][0]["operations"][0])

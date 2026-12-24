@@ -1,7 +1,7 @@
 fun r => {
   title = "A fast download with the wrong file",
   topics = [r.topics.quality, r.topics.testing, r.topics.access],
-  terms = [r.concepts.testing.measurement_boundary, r.concepts.testing.test_oracle, r.concepts.access.authorization],
+  terms = [r.concepts.testing.measurement_boundary.id, r.concepts.testing.test_oracle.id, r.concepts.access.authorization.id],
   body = m%"
     A fictional photo archive reports that 39 of 40 downloads passed. On an isolated copy of build 8,
     two signed-in photographers use separate sessions and synthetic images. Each may download only their own files.

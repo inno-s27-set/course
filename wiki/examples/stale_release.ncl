@@ -1,7 +1,7 @@
 fun r => {
   title = "A passing test and an old download",
   topics = [r.topics.integration, r.topics.testing],
-  terms = [r.concepts.testing.test_oracle],
+  terms = [r.concepts.testing.test_oracle.id],
   body = m%"
     A museum’s catalog export should quote titles that contain commas.
     The branch is green, but a fresh download still splits `Blue, Winter` into two columns.

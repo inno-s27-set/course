@@ -41,11 +41,13 @@ fun r => {
       body = "A fresh transfer can still carry stale data from a proxy or the application. Compare the returned record version with the source.",
     },
     {
+      id = "TOOL/browser/browser",
       key = "browser", kind = "tool", course_term = true,
       title = "Browser",
       definition = "A web browser retrieves resources over HTTP, renders pages and runs JavaScript. It also manages session data such as cookies.",
     },
     {
+      id = "TOOL/browser/browser_devtools",
       key = "browser_devtools", kind = "tool", course_term = true,
       title = "Browser DevTools",
       definition = "Browser DevTools are built-in panels for inspecting a page’s live structure, styles, JavaScript execution, storage and network traffic.",

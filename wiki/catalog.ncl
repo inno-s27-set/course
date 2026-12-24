@@ -6,11 +6,15 @@ let entries_for = fun item =>
   let terms = std.array.filter (std.record.has_field "key") sections in
   std.array.map (fun term =>
     let prefix = C.Prefixes."%{term.kind}" in
+    let expected = "%{prefix}/%{topic}/%{term.key}" in
+    let checked = term | std.contract.custom (fun _ t =>
+      if t.id == expected then 'Ok t
+      else 'Error {message = "Expected term ID %{expected}, got %{t.id}"}) in
     {
-      id = "%{prefix}/%{topic}/%{term.key}",
+      id = checked.id,
       path = ["%{term.kind}s"] @ (std.string.split "/" topic) @ [term.key],
       page = "%{topic}.md",
-      section = std.record.filter (fun name _ => name != "sections") term,
+      section = std.record.filter (fun name _ => name != "sections") checked,
     }
   ) terms
 in
@@ -46,6 +50,7 @@ fun sources investigations => {
     }
   ) investigations,
   registry = std.array.fold_left (fun acc entry =>
-    acc & (std.array.fold_right (fun key value => {"%{key}" = value}) entry.id entry.path)
+    let binding = if std.record.has_field "section" entry then entry.section else entry.id in
+    acc & (std.array.fold_right (fun key value => {"%{key}" = value}) binding entry.path)
   ) {} (entries @ topics @ examples),
 }

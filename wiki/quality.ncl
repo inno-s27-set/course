@@ -1,6 +1,6 @@
 fun r => {
   title = "Evaluating quality claims",
-  members = [r.concepts.testing.measurement_boundary],
+  members = [r.concepts.testing.measurement_boundary.id],
   sections = [
     {
       title = "Find the applicable requirement",

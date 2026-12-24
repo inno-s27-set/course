@@ -1,7 +1,7 @@
 fun r => {
   title = "A greenhouse at 20 °F",
   topics = [r.topics.architecture, r.topics.browser, r.topics.backend, r.topics.observability],
-  terms = [r.concepts.architecture.server],
+  terms = [r.concepts.architecture.server.id],
   body = m%"
     A fictional greenhouse dashboard shows 20 °F for sensor 6. Its fixed sample is 20 °C.
     The API promises to return the requested unit. Selecting Fahrenheit should give

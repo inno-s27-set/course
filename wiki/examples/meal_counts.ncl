@@ -2,11 +2,11 @@ fun r => {
   title = "A meal change with the right total",
   topics = [r.topics.database, r.topics.testing],
   terms = [
-    r.concepts.database.composite_key,
-    r.concepts.database.current_state_and_event_history,
-    r.principles.database.latest_accepted_update,
-    r.principles.database.moving_preserves_total,
-    r.concepts.testing.test_oracle,
+    r.concepts.database.composite_key.id,
+    r.concepts.database.current_state_and_event_history.id,
+    r.principles.database.latest_accepted_update.id,
+    r.principles.database.moving_preserves_total.id,
+    r.concepts.testing.test_oracle.id,
   ],
   body = m%"
     On flight 42, two passengers ordered soup and one ordered rice.

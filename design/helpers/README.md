@@ -3,7 +3,7 @@
 ## Edit a concept
 
 Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
-Set the key, title and definition there. Keep the example understandable without course files.
+Set the ID, key, title and definition there. Keep the example understandable without course files.
 Set `course_term = true` when students need the distinction for an outcome and can reuse it in a changed case.
 Choose a key unique among course terms of the same kind. The flat course binding uses the same path-based ID as the wiki.
 Keep adoption status and [teaching decisions](../README.md#topics-and-teaching-plans) in the course.
@@ -24,7 +24,7 @@ Link the concepts it relies on through `related`. Publish reusable [worked inves
 
 Set `kind = "principle"` and `course_term = true` in the article.
 Choose a key unique among course principles and follow the [same generation steps as for concepts](#edit-a-concept).
-The course binding `r.principles.latest_accepted_update` resolves to `PRIN/database/latest_accepted_update`.
+The course binding `r.principles.latest_accepted_update.id` resolves to `PRIN/database/latest_accepted_update`.
 
 ## Edit a competency
 
@@ -52,7 +52,7 @@ The file imports the [registry](../registry.ncl) and binds `cmp` to the competen
 ## Edit a tool
 
 Define the tool or stack component in the relevant [wiki article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
-Set `kind = "tool"` and `course_term = true`. Give it a unique key, a title and a definition.
+Set `kind = "tool"` and `course_term = true`. Give it an explicit ID, a unique key, a title and a definition.
 Rebuild the wiki with `python3 -B wiki/build.py`, then regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 Use the same binding in a lab’s `stack` and in operations where students use that tool.
 Listing a component in the stack alone gives no practice credit.
@@ -67,6 +67,8 @@ Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
 
 [The registry](../registry.ncl) exposes `topics`, `examples`, `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
+Concept, principle and tool bindings point to the authored wiki records. Use `r.tools.docker_compose.title` for a label and `r.tools.docker_compose.id` for a string reference.
+Lab contracts also accept term records in tool and learning item lists and export their IDs.
 Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
 List them in a plan’s optional `readings` array to link them from the weekly plan and scope review.
 Keep the plan’s `notes` path for the instructor guide.
@@ -85,7 +87,7 @@ Keep the key and ID when editing a display title.
 >
 > ```nickel
 > let r = import "../../../design/registry.ncl" in
-> r.concepts.composite_key
+> r.concepts.composite_key.id
 > ```
 
 From the course root in `nix develop`, regenerate before building lectures or plans.
@@ -292,8 +294,8 @@ An operation has no shared ID. Refer to its activity and position when reviewing
 >   action = "Adapt the lookup to isolate Ana’s vote before the switch.",
 >   result = "The selected row shows A in poll 17.",
 >   role = "independent",
->   tools = [r.tools.psql],
->   requires = [r.concepts.composite_key],
+>   tools = [r.tools.psql.id],
+>   requires = [r.concepts.composite_key.id],
 >   practises = [r.competencies.inspect_stored_state],
 > }
 > ```
@@ -387,7 +389,7 @@ Use CONCEPT, PRIN and CMP IDs from the catalogues.
 Membership and reading links never supply teaching roles.
 
 - List lecture exposure in `lecture.introduce`.
-- For learning across an activity, use `teaching`, for example `teaching = { "%{r.principles.replacement_reuses_mounted_data}" = "guided" }`.
+- For learning across an activity, use `teaching`, for example `teaching = { "%{r.principles.replacement_reuses_mounted_data.id}" = "guided" }`.
   Record narrower links on the [operation](#activity-operations) where they apply.
   Activity `requires` orders earlier activities. Operation `requires` names prior learning.
 - List items needed for an outcome in `items`. Keep prerequisite outcomes in `requires`.

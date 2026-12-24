@@ -1,6 +1,6 @@
 let r = import "../../../../../../registry.ncl" in
 let Exercise = import "../../../../../../labs/exercise.ncl" in
-let key = r.concepts.composite_key in
+let key = r.concepts.composite_key.id in
 {
   id = "EX-03",
   minutes = 45,

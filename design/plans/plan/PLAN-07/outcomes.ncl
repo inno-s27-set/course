@@ -63,7 +63,7 @@ fun r =>
   {
     id = "OUT-05",
     key = "vary_case",
-    items = [r.concepts.test_oracle],
+    items = [r.concepts.test_oracle.id],
     targets = [r.competencies.evaluate_check],
     rationale = "The visible example supplies a distinguishing case. Separate copying it from selecting another input.",
     level = "Evaluate",

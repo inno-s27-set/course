@@ -2,6 +2,7 @@ fun r => {
   title = "Identifying rows and tracking changes",
   sections = [
     {
+      id = "CONCEPT/database/composite_key",
       key = "composite_key", kind = "concept", course_term = true,
       title = "Composite key",
       definition = m%"
@@ -14,6 +15,7 @@ fun r => {
       ],
     },
     {
+      id = "CONCEPT/database/current_state_and_event_history",
       key = "current_state_and_event_history", kind = "concept", course_term = true,
       title = "Current state and event history",
       definition = m%"
@@ -24,21 +26,23 @@ fun r => {
         {body = "A seat is available now. It may have been free all day, or someone may have booked it and then cancelled. A log of bookings and cancellations distinguishes those cases."},
         {context = "Lecture Polls", body = "A current choice of B could be the first vote or a switch from A. The accepted events distinguish those histories."},
       ],
-      related = [r.concepts.database.composite_key],
+      related = [r.concepts.database.composite_key.id],
     },
     {
+      id = "PRIN/database/latest_accepted_update",
       key = "latest_accepted_update", kind = "principle", course_term = true,
       title = "The latest accepted update determines a replacement value",
       definition = "When each accepted update replaces a value, the last accepted update for each key gives its current value. Conflicting updates need a reliable order. For increments, the last change alone cannot tell you the total.",
       examples = [{body = "A passenger reserves seat 12A and then switches to 14B. If both requests succeed in that order, the current seat is 14B. Reverse the order and it is 12A. Query the current reservation for that passenger and flight to check each prediction."}],
-      related = [r.concepts.database.composite_key, r.concepts.database.current_state_and_event_history],
+      related = [r.concepts.database.composite_key.id, r.concepts.database.current_state_and_event_history.id],
     },
     {
+      id = "PRIN/database/moving_preserves_total",
       key = "moving_preserves_total", kind = "principle", course_term = true,
       title = "Moving one item between groups preserves the total",
       definition = "If each item belongs to exactly one group, moving an item subtracts one from one count and adds one to another. Checking the total alone cannot detect a move to the wrong group.",
       examples = [{body = "Two passengers sit in different rows. Move the second passenger into the first row. Group the current reservations by row in a read-only query. The counts change from 1 and 1 to 2 and 0, with two passengers in either case. Count a missing row as zero. Adding a third passenger instead raises the total by one."}],
-      related = [r.concepts.testing.test_oracle],
+      related = [r.concepts.testing.test_oracle.id],
     },
     {
       title = "Read a stored result",
@@ -60,16 +64,19 @@ fun r => {
       examples = [{body = "A returned book must have a return date. An empty date violates that rule for a returned book, but is expected for a loan still in progress. The row reveals the inconsistency. To explain it, trace the write that set the status."}],
     },
     {
+      id = "TOOL/database/psql",
       key = "psql", kind = "tool", course_term = true,
       title = "psql",
       definition = "psql is a command-line client for PostgreSQL. It sends SQL statements to the server and displays results and error messages.",
     },
     {
+      id = "TOOL/database/pgadmin",
       key = "pgadmin", kind = "tool", course_term = true,
       title = "pgAdmin",
       definition = "pgAdmin is a graphical administration and query tool for PostgreSQL. It displays database objects and query results.",
     },
     {
+      id = "TOOL/database/postgresql",
       key = "postgresql", kind = "tool", course_term = true,
       title = "PostgreSQL",
       definition = "PostgreSQL is a relational database management system. Its server stores data in tables and executes SQL statements sent by clients such as psql and pgAdmin.",

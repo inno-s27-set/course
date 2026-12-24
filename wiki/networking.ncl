@@ -2,6 +2,7 @@ fun r => {
   title = "Connecting to a container",
   sections = [
     {
+      id = "CONCEPT/networking/loopback_address",
       key = "loopback_address", kind = "concept", course_term = true,
       title = "Loopback address",
       definition = m%"
@@ -11,6 +12,7 @@ fun r => {
       examples = [{body = "Run `curl http://127.0.0.1:8080` in an SSH session to reach a service on the VM. Run it in a local terminal and the request stays on your laptop."}],
     },
     {
+      id = "CONCEPT/networking/published_port",
       key = "published_port", kind = "concept", course_term = true,
       title = "Published port",
       definition = m%"
@@ -18,14 +20,15 @@ fun r => {
         A port number alone leaves out which host addresses accept traffic.
       "%,
       examples = [{body = "In Compose, `127.0.0.1:8080:80` sends traffic from port 8080 on the host’s loopback interface to port 80 in the container. A browser on another machine cannot use that mapping directly, even if the process inside the container listens on all interfaces."}],
-      related = [r.concepts.networking.loopback_address],
+      related = [r.concepts.networking.loopback_address.id],
     },
     {
+      id = "PRIN/networking/loopback_only_publication",
       key = "loopback_only_publication", kind = "principle", course_term = true,
       title = "A loopback-only publication excludes direct requests to the host IP",
       definition = "When a port is published only on loopback, a direct request to the host’s non-loopback address cannot use that mapping, even from the host itself.",
       examples = [{body = "Publish `127.0.0.1:8080:80` and send the same request to port 8080 on loopback and on the host’s assigned address. If both succeed, look for another mapping or route. An SSH tunnel changes the test because its remote end can connect over loopback."}],
-      related = [r.concepts.networking.published_port, r.concepts.networking.loopback_address],
+      related = [r.concepts.networking.published_port.id, r.concepts.networking.loopback_address.id],
     },
     {
       title = "Follow a request through a reverse proxy",
@@ -54,6 +57,7 @@ fun r => {
       body = "If the dashboard itself runs in a container, its own loopback reaches that container. It can reach a database by service name on a shared network without publishing the database port on the VM.",
     },
     {
+      id = "TOOL/networking/curl",
       key = "curl", kind = "tool", course_term = true,
       title = "curl",
       definition = "curl is a command-line client for transferring data over network protocols. For HTTP, it can send a request and display the response headers and body.",

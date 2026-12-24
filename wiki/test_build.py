@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -35,6 +34,9 @@ class WikiTest(unittest.TestCase):
         with patch.object(build, "ROOT", root):
             pages, bindings = build.render(build.load())
         self.assertEqual(original, bindings)
+        term = build.nickel(bindings, root)["concepts"]["shell"]["path"]
+        self.assertEqual(term["id"], "CONCEPT/shell/path")
+        self.assertEqual(term["title"], "Command search")
         self.assertIn("[Command search](shell.md#path) (PATH, search path)", pages["README.md"])
         self.assertIn("## PATH\n", pages["shell.md"])
         self.assertIn("[Command search](shell.md#path)", pages["python.md"])
@@ -42,21 +44,20 @@ class WikiTest(unittest.TestCase):
 
     def test_registry_and_examples(self):
         pages, bindings = build.render(self.spec)
-        registry = json.loads(subprocess.check_output(["nickel", "export"],
-                                                      text=True, input=bindings))
+        registry = build.nickel(bindings, build.ROOT)
         self.assertEqual(registry, self.spec["registry"])
-        self.assertEqual(registry["concepts"]["containers"]["storage"]["bind_mount"],
+        self.assertEqual(registry["concepts"]["containers"]["storage"]["bind_mount"]["id"],
                          "CONCEPT/containers/storage/bind_mount")
-        self.assertEqual(registry["principles"]["containers"]["storage"]["replacement_reuses_mounted_data"],
+        self.assertEqual(registry["principles"]["containers"]["storage"]["replacement_reuses_mounted_data"]["id"],
                          "PRIN/containers/storage/replacement_reuses_mounted_data")
-        self.assertEqual(registry["tools"]["python"]["uv"],
+        self.assertEqual(registry["tools"]["python"]["uv"]["id"],
                          "TOOL/python/uv")
         self.assertIn("./records:/data", pages["containers/storage.md"])
         self.assertIn("Mount an empty volume", pages["containers/storage.md"])
         self.assertIn("uv --version", pages["python.md"])
         self.assertIn("(../README.md#concepts)", pages["containers/storage.md"])
         self.assertEqual(set(registry["concepts"]["ssh"]), {"ssh_keys"})
-        self.assertNotIn("permission_denied", bindings)
+        self.assertNotIn("permission_denied", registry["concepts"]["ssh"])
 
     def test_inline_examples(self):
         root = self.checkout()
@@ -66,7 +67,7 @@ class WikiTest(unittest.TestCase):
               title = "Architecture",
               sections = [
                 {title = "Client"},
-                {title = "Web server", key = "server", kind = "concept",
+                {title = "Web server", id = "CONCEPT/architecture/server", key = "server", kind = "concept",
                  definition = "A server responds to requests.",
                  continue_paragraph = true,
                  body = "Subsequent explanation."},
@@ -140,8 +141,8 @@ Subsequent explanation.""")
         root = self.checkout()
         storage = root / "containers/storage.ncl"
         storage.write_text(storage.read_text().replace(
-            "members = [", "members = [r.concepts.containers.storage.bind_mount, "
-            "r.concepts.networking.published_port, "))
+            "members = [", "members = [r.concepts.containers.storage.bind_mount.id, "
+            "r.concepts.networking.published_port.id, "))
         updated = build.load(root)["topics"]
         members = next(t["members"] for t in updated if t["id"] == "TOPIC/containers/storage")
         self.assertEqual(members, topics["TOPIC/containers/storage"])
@@ -182,11 +183,11 @@ Subsequent explanation.""")
         source = path.read_text()
         for old, new, error in [
             ("r.topics.database", '"TOPIC/missing"', "unknown topic"),
-            ("r.topics.database", "r.concepts.database.composite_key", "unknown topic"),
-            ("r.concepts.database.composite_key", '"CONCEPT/database/missing"', "concept or principle"),
-            ("r.principles.containers.storage.restart_preserves_writable_layer",
+            ("r.topics.database", "r.concepts.database.composite_key.id", "unknown topic"),
+            ("r.concepts.database.composite_key.id", '"CONCEPT/database/missing"', "concept or principle"),
+            ("r.principles.containers.storage.restart_preserves_writable_layer.id",
              '"PRIN/containers/storage/missing"', "concept or principle"),
-            ("r.concepts.database.composite_key", "r.tools.python.uv", "concept or principle"),
+            ("r.concepts.database.composite_key.id", "r.tools.python.uv.id", "concept or principle"),
         ]:
             with self.subTest(new=new), self.assertRaisesRegex(ValueError, error):
                 path.write_text(source.replace(old, new))
@@ -196,7 +197,7 @@ Subsequent explanation.""")
         root = self.checkout()
         storage = root / "containers/storage.ncl"
         storage.write_text(storage.read_text().replace(
-            "r.concepts.networking.published_port", '"CONCEPT/networking/unknown"'))
+            "r.concepts.networking.published_port.id", '"CONCEPT/networking/unknown"'))
         with self.assertRaisesRegex(ValueError, "unknown member CONCEPT/networking/unknown"):
             build.load(root)
 
@@ -204,14 +205,14 @@ Subsequent explanation.""")
         root = self.checkout()
         article = root / "database.ncl"
         article.write_text(article.read_text().replace(
-            'sections = [', 'sections = [{key = "client", kind = "tool", course_term = true, '
+            'sections = [', 'sections = [{id = "TOOL/database/client", key = "client", kind = "tool", course_term = true, '
             'title = "Client", definition = "A database client."},'))
         self.assertEqual(build.load(root)["course_terms"]["TOOL/database/client"]["kind"], "tool")
 
     def test_server_namespaces(self):
         pages, bindings = build.render(self.spec)
-        source = f"let r = {bindings} in [r.concepts.architecture.server, r.concepts.infrastructure.server]"
-        refs = json.loads(subprocess.check_output(["nickel", "export"], text=True, input=source))
+        source = f"let r = {bindings} in [r.concepts.architecture.server.id, r.concepts.infrastructure.server.id]"
+        refs = build.nickel(source, build.ROOT)
         self.assertEqual(refs, ["CONCEPT/architecture/server", "CONCEPT/infrastructure/server"])
         for domain, other in (("architecture", "infrastructure"), ("infrastructure", "architecture")):
             self.assertIn(f"{domain}.md#server", pages["README.md"])
@@ -223,13 +224,13 @@ Subsequent explanation.""")
                 build.render(self.spec)
 
     def test_nickel_contracts(self):
-        term = '{title="X", key="x", kind="concept", definition="Example"}'
+        term = '{title="X", id="CONCEPT/article/x", key="x", kind="concept", definition="Example"}'
         for invalid in [
             term.replace('key="x"', 'key="bad/key"'),
             term.replace('"concept"', '"bad"'),
             term.replace('"Example"', '" "'),
             term.replace('"X"', '""'),
-            term.replace('key="x"', 'id="manual"'),
+            term.replace('id="CONCEPT/article/x", ', ""),
             term.replace('key="x"', 'aliases="bad", key="x"'),
             '{title="X", key="x"}',
             '{title="X", body=42}',
@@ -246,6 +247,19 @@ Subsequent explanation.""")
                 result = subprocess.run(["nickel", "export"], cwd=build.ROOT,
                                         input=expr, text=True, capture_output=True)
                 self.assertNotEqual(result.returncode, 0, result.stdout)
+
+    def test_term_id_matches_kind_topic_and_key(self):
+        root = self.checkout()
+        article = root / "containers/storage.ncl"
+        source = article.read_text()
+        for invalid in ("PRIN/containers/storage/docker_compose", "TOOL/storage/docker_compose",
+                        "TOOL/containers/storage/docker"):
+            with self.subTest(invalid=invalid):
+                article.write_text(source.replace("TOOL/containers/storage/docker_compose", invalid))
+                result = subprocess.run(["nickel", "export"], cwd=root, text=True,
+                                        input=self.spec["bindings"], capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Expected term ID TOOL/containers/storage/docker_compose", result.stderr)
 
     def test_manifest_contract(self):
         root = self.checkout()
@@ -272,9 +286,9 @@ Subsequent explanation.""")
             fun r => {
               title = "HTTP",
               sections = [
-                {title = "Server", kind = "concept", key = "server",
+                {title = "Server", id = "CONCEPT/networking/http/server", kind = "concept", key = "server",
                  definition = "An HTTP server responds to HTTP requests.",
-                 related = [r.concepts.architecture.server]},
+                 related = [r.concepts.architecture.server.id]},
                 {title = "Troubleshooting", body = "Check the status code."},
               ],
             }
@@ -284,7 +298,8 @@ Subsequent explanation.""")
         topics = build.nickel(bindings, root)["topics"]
         self.assertEqual(topics["networking"]["_id"], "TOPIC/networking")
         self.assertEqual(topics["networking"]["http"], "TOPIC/networking/http")
-        self.assertIn("CONCEPT/networking/http/server", bindings)
+        self.assertEqual(build.nickel(bindings, root)["concepts"]["networking"]["http"]["server"]["id"],
+                         "CONCEPT/networking/http/server")
         self.assertIn("(../architecture.md#server)", pages["networking/http.md"])
         self.assertIn("## Troubleshooting", pages["networking/http.md"])
         self.assertNotIn("Troubleshooting", pages["README.md"])
@@ -318,7 +333,9 @@ Subsequent explanation.""")
         registry = root / "registry.ncl"
         previous = registry.read_bytes()
         article = root / "infrastructure.ncl"
-        article.write_text(article.read_text().replace('key = "server"', 'key = "machine"'))
+        article.write_text(article.read_text()
+                           .replace("infrastructure/server", "infrastructure/machine")
+                           .replace('key = "server"', 'key = "machine"'))
         cmd = [sys.executable, "build.py"]
         result = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
@@ -328,7 +345,8 @@ Subsequent explanation.""")
         other = root / "architecture.ncl"
         other.write_text(other.read_text().replace("infrastructure.server", "infrastructure.machine"))
         subprocess.run(cmd, cwd=root, check=True)
-        self.assertIn("CONCEPT/infrastructure/machine", registry.read_text())
+        self.assertEqual(build.nickel(registry.read_text(), root)["concepts"]["infrastructure"]["machine"]["id"],
+                         "CONCEPT/infrastructure/machine")
         self.assertIn("infrastructure.md#machine", (root / "architecture.md").read_text())
 
     def test_standalone_build_and_export(self):

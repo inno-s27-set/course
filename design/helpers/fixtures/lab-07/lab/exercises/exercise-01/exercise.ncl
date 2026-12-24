@@ -1,6 +1,6 @@
 let r = import "../../../../../../registry.ncl" in
 let Exercise = import "../../../../../../labs/exercise.ncl" in
-let state = r.concepts.current_state_and_event_history in
+let state = r.concepts.current_state_and_event_history.id in
 {
   id = "EX-01",
   minutes = 45,

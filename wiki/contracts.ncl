@@ -15,6 +15,7 @@ let Content = {
   related | optional | Array Text | Unique,
 } in
 let TermContract = Content & {
+  id | Text,
   key | Name,
   course_term | optional | Bool,
   kind | String | Kind,

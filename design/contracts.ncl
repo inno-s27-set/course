@@ -5,9 +5,13 @@ let Unique = std.contract.from_predicate (fun xs => xs == std.array.dedup xs) in
 let Strings = std.contract.Sequence [Array Text, Unique] in
 let Segment = "[a-z][a-z0-9]*(_[a-z0-9]+)*" in
 let ItemPattern = "^((CONCEPT|PRIN)(/%{Segment}){2,}|CMP-[0-9]{3})$" in
-let ItemId = std.string.Matches ItemPattern in
+# Registry terms carry metadata. Keep references as IDs in exported plans and labs.
+let Reference = fun pattern => std.contract.custom (fun label value =>
+  let id = if std.is_record value then value.id else value in
+  std.contract.check (std.string.Matches pattern) label id) in
+let ItemId = Reference ItemPattern in
 let CompetencyId = std.string.Matches "^CMP-[0-9]{3}$" in
-let ToolId = std.string.Matches "^TOOL(/%{Segment}){2,}$" in
+let ToolId = Reference "^TOOL(/%{Segment}){2,}$" in
 let LocalId = std.string.Matches "^[a-zA-Z0-9_-]+$" in
 let Role = Choice ["assume", "introduce", "guided", "independent", "practise"] in
 let Teaching = std.contract.Sequence [

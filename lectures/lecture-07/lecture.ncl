@@ -126,7 +126,7 @@ let switched = choices "A" "B" in
     accounts = {
       coverage | Coverage = {
         subject = "Account IDs, names and composite keys", method = "Demonstrate", level = 'Understand,
-        teaching = { "%{r.concepts.composite_key}" = "introduce" },
+        teaching = { "%{r.concepts.composite_key.id}" = "introduce" },
       },
       title = "Two voters share a name",
       columns = [
@@ -139,7 +139,7 @@ let switched = choices "A" "B" in
     mark = {
       coverage | Coverage = {
         subject = "Identify the changed row", method = "Mark rows", level = 'Apply,
-        teaching = { "%{r.concepts.composite_key}" = "guided" },
+        teaching = { "%{r.concepts.composite_key.id}" = "guided" },
       },
       title = "Which row will change?",
       columns = [initial, {
@@ -153,7 +153,7 @@ let switched = choices "A" "B" in
     key = {
       coverage | Coverage = {
         subject = "Why both IDs are necessary", method = "Explain exclusions", level = 'Analyze,
-        teaching = { "%{r.concepts.composite_key}" = "guided" },
+        teaching = { "%{r.concepts.composite_key.id}" = "guided" },
       },
       title = "The pair identifies one current choice",
       columns = [initial, {
@@ -199,7 +199,7 @@ let switched = choices "A" "B" in
     events = {
       coverage | Coverage = {
         subject = "Accepted events and current choices", method = "Predict counts", level = 'Apply,
-        teaching = { "%{r.concepts.current_state_and_event_history}" = "guided", "%{r.principles.latest_accepted_update}" = "guided" },
+        teaching = { "%{r.concepts.current_state_and_event_history.id}" = "guided", "%{r.principles.latest_accepted_update.id}" = "guided" },
       },
       title = "Count the same history two ways",
       columns = [
@@ -218,7 +218,7 @@ let switched = choices "A" "B" in
     latest = {
       coverage | Coverage = {
         subject = "Which vote was replaced", method = "Compare tallies", level = 'Analyze,
-        teaching = { "%{r.concepts.current_state_and_event_history}" = "guided", "%{r.principles.latest_accepted_update}" = "guided" },
+        teaching = { "%{r.concepts.current_state_and_event_history.id}" = "guided", "%{r.principles.latest_accepted_update.id}" = "guided" },
       },
       title = "Three events, two current choices",
       columns = [
@@ -236,7 +236,7 @@ let switched = choices "A" "B" in
     order = {
       coverage | Coverage = {
         subject = "Ambiguous history without order", method = "Reverse events", level = 'Analyze,
-        teaching = { "%{r.principles.latest_accepted_update}" = "guided" },
+        teaching = { "%{r.principles.latest_accepted_update.id}" = "guided" },
       },
       title = "What if we lose the order?",
       columns = [
@@ -264,7 +264,7 @@ let switched = choices "A" "B" in
     scope = {
       coverage | Coverage = {
         subject = "Switching votes vs. adding rows", method = "Vary filter", level = 'Analyze,
-        teaching = { "%{r.principles.moving_preserves_total}" = "introduce" },
+        teaching = { "%{r.principles.moving_preserves_total.id}" = "introduce" },
       },
       title = "Where did the extra A come from?",
       columns = [switched, {
@@ -278,7 +278,7 @@ let switched = choices "A" "B" in
     storage = {
       coverage | Coverage = {
         subject = "Current rows or ordered history", method = "Weigh tradeoffs", level = 'Evaluate,
-        teaching = { "%{r.concepts.current_state_and_event_history}" = "introduce" },
+        teaching = { "%{r.concepts.current_state_and_event_history.id}" = "introduce" },
         tradeoff = {
           question = "What should we keep after a switch?",
           current = "Keep one row per voter and poll. Counting is simple, but the previous choice disappears.",
@@ -295,7 +295,7 @@ let switched = choices "A" "B" in
     predict = {
       coverage | Coverage = {
         subject = "Total and per-choice test oracles", method = "Predict and judge", level = 'Evaluate,
-        teaching = { "%{r.concepts.test_oracle}" = "guided", "%{r.principles.moving_preserves_total}" = "guided" },
+        teaching = { "%{r.concepts.test_oracle.id}" = "guided", "%{r.principles.moving_preserves_total.id}" = "guided" },
       },
       title = "Now voter 9 switches to A",
       columns = [choices "A" "A", {
@@ -311,7 +311,7 @@ let switched = choices "A" "B" in
     zero = {
       coverage | Coverage = {
         subject = "Absent group and zero count", method = "Compare outputs", level = 'Analyze,
-        teaching = { "%{r.concepts.test_oracle}" = "guided" },
+        teaching = { "%{r.concepts.test_oracle.id}" = "guided" },
         connection = "The API must report zero even when SQL returns no group for a choice.",
       },
       title = "One SQL group, two API counts",
@@ -348,7 +348,7 @@ let switched = choices "A" "B" in
     transfer = {
       coverage | Coverage = {
         subject = "Lost write or counting error", method = "Choose evidence", level = 'Analyze,
-        teaching = { "%{r.concepts.test_oracle}" = "guided" },
+        teaching = { "%{r.concepts.test_oracle.id}" = "guided" },
       },
       title = "What would you check in the lab?",
       paragraphs = ["A voter changes their choice. The total stays the same."],

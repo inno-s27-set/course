@@ -47,21 +47,25 @@ fun r => {
       "%,
     },
     {
+      id = "TOOL/integration/git",
       key = "git", kind = "tool", course_term = true,
       title = "Git",
       definition = "Git is a distributed version control system. It records snapshots of files in commits and tracks how branches of history diverge and merge.",
     },
     {
+      id = "TOOL/integration/github",
       key = "github", kind = "tool", course_term = true,
       title = "GitHub",
       definition = "GitHub hosts Git repositories and supports collaboration through issues, pull requests and code reviews.",
     },
     {
+      id = "TOOL/integration/github_actions",
       key = "github_actions", kind = "tool", course_term = true,
       title = "GitHub Actions",
       definition = "GitHub Actions runs automated workflows in response to repository events or manual requests. Each workflow defines jobs that run on machines called runners.",
     },
     {
+      id = "TOOL/integration/lab_script",
       key = "lab_script", kind = "tool", course_term = true,
       title = "Course script (./lab)",
       definition = "The course script (`./lab`) groups lab commands in one place. Its proposed deploy command checks the repository and working tree before updating the staging instance from the student’s fork.",

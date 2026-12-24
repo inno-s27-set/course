@@ -46,9 +46,12 @@ class RegistryTests(unittest.TestCase):
     def test_title_change_preserves_bindings(self):
         self.concept.write_text(self.concept.read_text().replace("Composite key", "Compound key"))
         generate(self.design, check=True)
+        term = export(self.output)["concepts"]["composite_key"]
+        self.assertEqual(term["title"], "Compound key")
+        self.assertEqual(term["id"], "CONCEPT/database/composite_key")
 
     def test_duplicate_key(self):
-        duplicate = """{key = "bind_mount", kind = "concept", course_term = true,
+        duplicate = """{id = "CONCEPT/database/bind_mount", key = "bind_mount", kind = "concept", course_term = true,
                         title = "Bind mount", definition = "Duplicate course key."},"""
         self.concept.write_text(self.concept.read_text().replace(
             "sections = [", "sections = [" + duplicate, 1))
@@ -76,15 +79,21 @@ class RegistryTests(unittest.TestCase):
             self.assertEqual(registry[group], wiki[group])
 
     def test_stale_registry(self):
-        self.output.write_text(self.output.read_text().replace("CONCEPT/database/composite_key", "CONCEPT/database/unknown"))
+        self.output.write_text(self.output.read_text().replace("wiki.concepts.database.composite_key", "wiki.concepts.database.unknown"))
         with self.assertRaisesRegex(ValueError, "Stale"):
             generate(self.design, check=True)
-        self.assertIn("CONCEPT/database/unknown", self.output.read_text())
+        self.assertIn("wiki.concepts.database.unknown", self.output.read_text())
 
     def test_stack_and_client(self):
         self.assertNotIn("operations", export(self.output))
         tools = export(self.output)["tools"]
         wiki = export(self.course / "wiki/registry.ncl")["tools"]
+        compose = tools["docker_compose"]
+        self.assertEqual(compose, wiki["containers"]["storage"]["docker_compose"])
+        self.assertEqual(compose["id"], "TOOL/containers/storage/docker_compose")
+        self.assertEqual(compose["key"], "docker_compose")
+        self.assertEqual(compose["kind"], "tool")
+        self.assertEqual(compose["title"], "Docker Compose")
         self.assertEqual(tools["fastapi"], wiki["backend"]["fastapi"])
         self.assertEqual(tools["postgresql"], wiki["database"]["postgresql"])
         self.assertEqual(tools["psql"], wiki["database"]["psql"])
@@ -94,7 +103,7 @@ class RegistryTests(unittest.TestCase):
         lecture = export(HELPERS.parents[1] / "lectures/lecture-07/session.ncl")
         lab = self.course / "labs/lab-07/lab/lab.ncl"
         lab.parent.mkdir(parents=True)
-        lab.write_text('let r = import "../../../design/registry.ncl" in r.concepts.composite_key\n')
+        lab.write_text('let r = import "../../../design/registry.ncl" in r.concepts.composite_key.id\n')
         ref = export(lab)
         self.assertEqual(ref, "CONCEPT/database/composite_key")
         self.assertTrue(any(ref in activity["teaching"] for activity in lecture["activities"]))

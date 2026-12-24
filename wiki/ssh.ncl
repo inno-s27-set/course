@@ -3,6 +3,7 @@ fun r => {
   footer = false,
   sections = [
     {
+      id = "CONCEPT/ssh/ssh_keys",
       key = "ssh_keys", kind = "concept",
       target = "ssh-keys",
       title = "SSH keys",
@@ -53,6 +54,7 @@ fun r => {
       "%,
     },
     {
+      id = "TOOL/ssh/ssh",
       key = "ssh", kind = "tool", course_term = true,
       title = "SSH",
       definition = "Secure Shell (SSH) is a protocol for authenticated, encrypted connections to remote machines. The ssh client can open a remote shell or run a single command.",

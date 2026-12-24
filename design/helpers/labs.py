@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from plans import HELPERS, ROUTINE, export_nickel, localize_outcomes, operation_learning, validate_activity
+from plans import HELPERS, ROUTINE, export_nickel, load_registry, localize_outcomes, operation_learning, validate_activity
 
 
 def check_refs(owner, refs, known):
@@ -42,7 +42,7 @@ def load_lab(checkout):
 def index_lab(checkout, lab):
     """Validate and index exercises against an already evaluated schedule."""
     design = HELPERS.parent
-    registry = export_nickel(design / "registry.ncl")
+    registry = load_registry(design)
     registry["items"] = {ref for group in ("concepts", "principles", "competencies")
                          for ref in registry[group].values()}
     ident = lab["id"]

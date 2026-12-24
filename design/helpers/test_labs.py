@@ -20,6 +20,7 @@ class LabTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.course = Path(directory.name)
         (self.course / "design").symlink_to(HELPERS.parent, target_is_directory=True)
+        (self.course / "wiki").symlink_to(HELPERS.parents[1] / "wiki")
         self.lab = self.course / "labs/lab-07"
         self.fixture = HELPERS / "fixtures/lab-07"
         copytree(self.fixture, self.lab)
@@ -45,6 +46,7 @@ class LabTests(unittest.TestCase):
             with self.subTest(lab=name), TemporaryDirectory() as directory:
                 root = Path(directory)
                 (root / "design").symlink_to(HELPERS.parent, target_is_directory=True)
+                (root / "wiki").symlink_to(HELPERS.parents[1] / "wiki")
                 isolated = root / "labs" / name
                 copytree(labs / name / "lab", isolated / "lab", symlinks=True)
                 for path in isolated.rglob("*"):

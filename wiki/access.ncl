@@ -2,6 +2,7 @@ fun r => {
   title = "Who can change a resource?",
   sections = [
     {
+      id = "CONCEPT/access/authorization",
       key = "authorization", kind = "concept", course_term = true,
       title = "Authorization",
       definition = m%"

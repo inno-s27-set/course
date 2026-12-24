@@ -3,6 +3,7 @@ fun r => {
   footer = false,
   sections = [
     {
+      id = "CONCEPT/shell/shell_session",
       key = "shell_session", kind = "concept",
       target = "shell-sessions",
       title = "Shell sessions",
@@ -21,6 +22,7 @@ fun r => {
       "%,
     },
     {
+      id = "CONCEPT/shell/path",
       key = "path", kind = "concept",
       title = "PATH", aliases = ["search path"],
       question = "How does the shell choose between two copies?",
@@ -48,16 +50,19 @@ fun r => {
       "%,
     },
     {
+      id = "TOOL/shell/ripgrep",
       key = "ripgrep", kind = "tool", course_term = true,
       title = "ripgrep",
       definition = "ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories. By default it respects Git ignore rules.",
     },
     {
+      id = "TOOL/shell/terminal_and_shell",
       key = "terminal_and_shell", kind = "tool", course_term = true,
       title = "Terminal and shell",
       definition = "A terminal displays text and passes keyboard input to a running program. A shell interprets commands, starts programs and connects their input and output.",
     },
     {
+      id = "TOOL/shell/jq",
       key = "jq", kind = "tool", course_term = true,
       title = "jq",
       definition = "jq is a command-line processor for JSON. Its filters select, transform and combine values from JSON input.",

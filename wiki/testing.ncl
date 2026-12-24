@@ -2,6 +2,7 @@ fun r => {
   title = "Checking results and measuring time",
   sections = [
     {
+      id = "CONCEPT/testing/test_oracle",
       key = "test_oracle", kind = "concept", course_term = true,
       title = "Test oracle",
       definition = m%"
@@ -10,6 +11,7 @@ fun r => {
       examples = [{body = "A basket should contain two apples and one pear. A test that checks only the total of three items also accepts three pears. Checking each quantity catches the error."}],
     },
     {
+      id = "CONCEPT/testing/measurement_boundary",
       key = "measurement_boundary", kind = "concept", course_term = true,
       title = "Measurement boundary",
       definition = m%"
@@ -58,11 +60,13 @@ fun r => {
       "%,
     },
     {
+      id = "TOOL/testing/pytest",
       key = "pytest", kind = "tool", course_term = true,
       title = "pytest",
       definition = "pytest is a Python testing framework. It discovers and runs tests, provides reusable test data through fixtures and reports how assertions failed.",
     },
     {
+      id = "TOOL/testing/playwright",
       key = "playwright", kind = "tool", course_term = true,
       title = "Playwright",
       definition = "Playwright is a browser automation library for testing web applications. It controls browser interactions and can record a trace of page state and network activity.",

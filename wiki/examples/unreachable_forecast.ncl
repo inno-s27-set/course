@@ -2,9 +2,9 @@ fun r => {
   title = "A forecast only the VM can reach",
   topics = [r.topics.networking, r.topics.integration],
   terms = [
-    r.concepts.networking.loopback_address,
-    r.concepts.networking.published_port,
-    r.principles.networking.loopback_only_publication,
+    r.concepts.networking.loopback_address.id,
+    r.concepts.networking.published_port.id,
+    r.principles.networking.loopback_only_publication.id,
   ],
   body = m%"
     After a staging deployment, the weather station’s smoke test passes on the VM.

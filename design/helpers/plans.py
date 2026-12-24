@@ -97,7 +97,10 @@ def export_nickel(path, contract=None):
 
 def load_registry(design):
     path = design / "registry.ncl"
-    return export_nickel(path if path.is_file() else HELPERS.parent / "registry.ncl")
+    registry = export_nickel(path if path.is_file() else HELPERS.parent / "registry.ncl")
+    for group in ("concepts", "principles", "tools"):
+        registry[group] = {key: term["id"] for key, term in registry[group].items()}
+    return registry
 
 
 def localize_outcomes(record, plan_id, field="outcomes"):

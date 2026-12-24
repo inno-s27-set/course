@@ -35,6 +35,7 @@ fun r => {
       "%,
     },
     {
+      id = "TOOL/observability/openobserve",
       key = "openobserve", kind = "tool", course_term = true,
       title = "OpenObserve",
       definition = "OpenObserve is an observability platform that collects and searches logs, metrics and traces. A request ID can connect log entries from several services.",

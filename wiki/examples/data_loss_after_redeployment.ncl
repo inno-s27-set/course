@@ -2,10 +2,10 @@ fun r => {
   title = "Data loss after redeployment",
   topics = [r.topics.containers.storage, r.topics.database],
   terms = [
-    r.concepts.containers.storage.named_volume,
-    r.principles.containers.storage.restart_preserves_writable_layer,
-    r.principles.containers.storage.replacement_reuses_mounted_data,
-    r.concepts.database.composite_key,
+    r.concepts.containers.storage.named_volume.id,
+    r.principles.containers.storage.restart_preserves_writable_layer.id,
+    r.principles.containers.storage.replacement_reuses_mounted_data.id,
+    r.concepts.database.composite_key.id,
   ],
   body = m%"
     A fictional greenhouse keeps a SQLite database at `/data/plants.db`.

@@ -87,6 +87,7 @@ class BriefTests(unittest.TestCase):
             (root / "registry.ncl").symlink_to(HELPERS.parent / "registry.ncl")
             (root / "contracts.ncl").symlink_to(HELPERS.parent / "contracts.ncl")
             (root.parent / "lectures").symlink_to(HELPERS.parents[1] / "lectures")
+            (root.parent / "wiki").symlink_to(HELPERS.parents[1] / "wiki")
             (root.parent / "labs").symlink_to(HELPERS.parents[1] / "labs")
             for path in HELPERS.parent.iterdir():
                 if path.name != "plans" and path.is_dir():

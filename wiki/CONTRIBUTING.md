@@ -52,7 +52,7 @@ For example, a concept keyed `storage` in `containers.ncl` would occupy the name
 
 Start each article with `fun r =>` and return a record with a title and an ordered array of sections.
 For an ordinary section, supply a title and body.
-To register a term, add a key, kind (`concept`, `principle` or `tool`) and definition to the section or the article itself.
+To register a term, add an explicit `id`, `key`, `kind` (`concept`, `principle` or `tool`) and definition to the section or the article itself.
 Each key must be unique within the article.
 Set `course_term = true` to expose a concept, principle or tool in the flat course registry under its local key.
 These keys must be unique within each selected kind. Both registries use the same path-based ID.
@@ -70,16 +70,17 @@ examples = [
 ],
 ```
 
-The builder derives each ID from the kind, article path and key.
-For example, the concept `bind_mount` in `containers/storage.ncl` becomes `CONCEPT/containers/storage/bind_mount` and is available as `r.concepts.containers.storage.bind_mount`.
+Write each ID as `PREFIX/article_path/key`. The catalog checks the prefix (`CONCEPT`, `PRIN` or `TOOL`), article path and key.
+For example, set `id = "CONCEPT/containers/storage/bind_mount"` for the concept keyed `bind_mount` in `containers/storage.ncl`.
+The binding `r.concepts.containers.storage.bind_mount` returns the term record. Use `.id` for links and `.title` for its display name.
 Use registry fields in `related`. For example, a section about a web service can link to both meanings of server.
 
 ```nickel
-related = [r.concepts.architecture.server, r.concepts.infrastructure.server],
+related = [r.concepts.architecture.server.id, r.concepts.infrastructure.server.id],
 ```
 
 Each topic includes the terms defined on its article and in its sections.
-To share a term defined elsewhere, add an article field such as `members = [r.concepts.networking.published_port],`.
+To share a term defined elsewhere, add an article field such as `members = [r.concepts.networking.published_port.id],`.
 Each term counts once per topic. Ordinary links and `related` do not add members.
 The article links shared terms to their original definitions.
 
@@ -88,7 +89,7 @@ In `catalog.ncl`, Nickel builds the registry from article paths, kinds and keys 
 This lets articles refer to each other even on the first build. A misspelled field fails during Nickel evaluation.
 Course authors can import the generated `registry.ncl` to use the same paths.
 
-Changing a title preserves the ID. Moving an article or changing a key or kind changes the ID, so update references together.
+Changing a title preserves the ID. Moving an article or changing a key or kind requires updating its ID and references together.
 The index links to the key by default. Set `target` to link to an existing fragment such as `compare-command-lookup`.
 Use `heading` to preserve a published heading when changing the index title.
 
@@ -112,8 +113,8 @@ For example, these fields connect a storage investigation to the terms behind it
 ```nickel
 topics = [r.topics.containers.storage, r.topics.database],
 terms = [
-  r.concepts.containers.storage.named_volume,
-  r.principles.containers.storage.replacement_reuses_mounted_data,
-  r.concepts.database.composite_key,
+  r.concepts.containers.storage.named_volume.id,
+  r.principles.containers.storage.replacement_reuses_mounted_data.id,
+  r.concepts.database.composite_key.id,
 ],
 ```
