@@ -34,6 +34,10 @@ Use the [instructor checkout](../../labs.md#instructor-checkout) to prepare each
    For exercises that require Git history, construct the commits students need to inspect.
    Include the working source, deliberate fault changes and every candidate repair together. Students may inspect all diffs from the start, including during supervised work.
    Exclude private development history, staff verdicts and marking notes from every published revision.
+   Before publishing, run the [patch sequence](../../labs.md#switching-candidates) from the staged student repository root for each exercise that supplies patches.
+   Verify that the change applies to the working baseline and reproduces the intended fault.
+   Apply each candidate separately and confirm that reversing it restores the exact changed files.
+   Finally, reverse the change and verify that the original files and baseline behavior are restored.
 5. Keep a private release record with the lab ID, course revision, private repository, directory and exact commit, destination repository and published commit.
    Preserve the source revisions so another instructor can reproduce the export.
    Release tags are optional. If used, name them `lab-NN/v1`, `lab-NN/v2` and so on.
@@ -47,7 +51,8 @@ Use the [instructor checkout](../../labs.md#instructor-checkout) to prepare each
   A shared mutable image tag could otherwise change several labs at once.
 - Check the complete baseline against the supplied regression suite.
   For a deliberately broken lab, confirm the intended symptom, check unaffected journeys and verify that the supplied repair restores expected behavior.
-  For each candidate, start a separate clean copy at the same named faulty revision with the same configuration and fresh seed.
+  Start each candidate from the same faulty code, configuration and seed data.
+  Reuse the checkout only if you can verify that all three have been restored. Otherwise use a fresh copy with a fresh seed.
   Verify the active faults, initial records and target before replaying identical inputs. Record actual results against each requirement, even for a patch that simply undoes a change.
   Test reset with a modified student checkout. Restore only disposable scenario data and use a fresh copy if switching code could overwrite edits. Confirm the original edits and saved evidence survive.
 - Test each release from a fresh fork and on a VM previously used for another lab.

@@ -58,12 +58,45 @@ Keep lecture-only fixtures with the demonstration and grading cases with the ass
 
 Each exercise starts from the lab's working baseline without requiring patches from another exercise.
 In its README, describe the starting data and how to reproduce it.
-When an exercise uses patches, link to them and explain how to apply, verify and reset them from the lab root while preserving student edits.
+Provide deliberate faults and candidate repairs as patch files beside the exercise README. Keep replacement implementations out of the instructions.
+Link each patch and explain how to apply, verify and reverse it from the lab root while preserving student edits.
 
 - `change.patch` applies to the working baseline. It may introduce a regression or add new functionality that contains a bug.
   State the intended behavior, including any new requirements.
-- `candidate-a.patch`, `candidate-b.patch` and subsequent candidates each apply to a fresh copy of the same changed state with identical data.
+- `candidate-a.patch`, `candidate-b.patch` and subsequent candidates each apply to the same changed state with identical data.
   Test each candidate separately. A repair must preserve all required behavior, so reverting the change only works if it also preserves any required new functionality.
+
+### Switching candidates
+
+Reverse the active candidate before applying another. This leaves `change.patch` in effect.
+Reversing a patch only changes files. Explain how to restore any data the checks modify and when to rebuild or restart the application.
+If a patch fails or student edits could be lost, stop and use a separate clean checkout. Keep the original checkout and saved evidence.
+
+### Worked example — Compare two candidates
+
+Run each group separately from the student repository root. Start with a clean checkout and the exercise’s starting data.
+The commands use Lab 07, Exercise 4. Substitute the directory for your exercise.
+
+```sh
+ex=lab/exercises/exercise-04
+git apply "$ex/change.patch"
+# Reproduce the fault.
+
+git apply "$ex/candidate-a.patch"
+# Run the checks and record the results.
+git apply -R "$ex/candidate-a.patch"
+
+# Verify the same faulty state and starting data before trying B.
+git apply "$ex/candidate-b.patch"
+# Repeat the checks and record the results.
+git apply -R "$ex/candidate-b.patch"
+
+git apply -R "$ex/change.patch"
+git status --short
+```
+
+Check that the working tree is clean and repeat the baseline check.
+Before publication, [verify every patch in the student release](design/delivery/lab-lifecycle.md#prepare-and-publish-a-lab).
 
 ## Lab-owned Nickel specifications
 
