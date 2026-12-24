@@ -25,14 +25,15 @@ Which part of the route did that test cover?
 
 The [loopback address](../../wiki/networking.md#loopback_address) belongs to the VM in that shell.
 Caddy forwards the request to the application, where a matching event appears.
-Use a direct HTTP connection with no client proxy. Configure Caddy to route both host addresses to the same upstream.
+Use a direct HTTP connection with no client proxy.
+Configure Caddy to route both host addresses to the same upstream.
 Keep the method, API path and port fixed and compare three requests.
 
-| Client | Destination on port 8080 | Before the patch | After the patch |
-| --- | --- | --- | --- |
-| VM | VM loopback | Expected response | Expected response |
-| VM | Assigned VM IP | No connection | Expected response |
-| Laptop | Assigned VM IP | No connection | Expected response |
+| Client | Destination on port 8080 | Before the patch  | After the patch   |
+| ------ | ------------------------ | ----------------- | ----------------- |
+| VM     | VM loopback              | Expected response | Expected response |
+| VM     | Assigned VM IP           | No connection     | Expected response |
+| Laptop | Assigned VM IP           | No connection     | Expected response |
 
 The second request fails without crossing the laptop’s network path.
 The running [port mapping](../../wiki/networking.md#published_port) explains both failures.
@@ -52,15 +53,15 @@ See the [Week 4 instructor guide](plan/PLAN-04/README.md#instructor-guide) for t
 
 ## Proposed individual checks
 
-| Outcome | Revised Bloom level | Practice and evidence |
-| --- | --- | --- |
-| Identify client, server, IP address, port and the meaning of localhost | Understand | Label the request path orally with a partner. On a quiz, move the client into a container and select which destination changes. |
-| Use SSH to inspect the VM | Apply | Connect and run a provided check. Show the TA which host produced the result. |
-| Diagnose an unreachable service or a port conflict | Analyze | Compare local and remote checks with listening sockets. Given changed evidence, select which cause it supports. |
-| Interpret HTTP requests and responses | Analyze | Inspect the method, headers, body and status in browser tools. Distinguish a refused connection from an HTTP error in supplied output. |
-| Explain DNS and container service discovery | Understand | Compare a Compose service name with the VM address used by the laptop. Identify where a failed lookup occurs. |
-| Trace published ports and reverse proxy routing | Analyze | Match an example proxy route to an upstream service and its internal port. Use a supplied configuration excerpt if the deployment has no proxy. |
-| Explain VPN access, firewall restrictions and HTTPS guarantees | Understand | Compare reachability, access rules and certificate validation in short scenarios. Identify which claim the supplied evidence supports. |
+| Outcome                                                                | Revised Bloom level | Practice and evidence                                                                                                                           |
+| ---------------------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identify client, server, IP address, port and the meaning of localhost | Understand          | Label the request path orally with a partner. On a quiz, move the client into a container and select which destination changes.                 |
+| Use SSH to inspect the VM                                              | Apply               | Connect and run a provided check. Show the TA which host produced the result.                                                                   |
+| Diagnose an unreachable service or a port conflict                     | Analyze             | Compare local and remote checks with listening sockets. Given changed evidence, select which cause it supports.                                 |
+| Interpret HTTP requests and responses                                  | Analyze             | Inspect the method, headers, body and status in browser tools. Distinguish a refused connection from an HTTP error in supplied output.          |
+| Explain DNS and container service discovery                            | Understand          | Compare a Compose service name with the VM address used by the laptop. Identify where a failed lookup occurs.                                   |
+| Trace published ports and reverse proxy routing                        | Analyze             | Match an example proxy route to an upstream service and its internal port. Use a supplied configuration excerpt if the deployment has no proxy. |
+| Explain VPN access, firewall restrictions and HTTPS guarantees         | Understand          | Compare reachability, access rules and certificate validation in short scenarios. Identify which claim the supplied evidence supports.          |
 
 ## Staging access paths
 

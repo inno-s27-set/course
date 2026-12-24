@@ -16,7 +16,8 @@ git submodule status -- labs
 ```
 
 The explicit `--checkout` overrides `update = none` and checks out the recorded commit with a detached HEAD.
-A leading space confirms the pin. A `+` means the checkout differs from the course revision.
+A leading space confirms the pin.
+A `+` means the checkout differs from the course revision.
 Create a branch in `labs/` before editing.
 Push the private commit before staging the new course pin with `git add labs`.
 Keep extra checkouts and published clones under the course’s ignored `.scratch/` directory.
@@ -111,7 +112,8 @@ Use the [instructor checkout](#instructor-checkout) to prepare each lab.
    When publishing, export only student materials into a standalone repository with one initial commit.
    For labs with Nickel specs, [stage the generated instructions and reviewed files](#generate-and-stage-student-instructions) in a fresh directory.
    For exercises that require Git history, construct the commits students need to inspect.
-   Include the working source, deliberate fault changes and every candidate repair together. Students may inspect all diffs from the start, including during supervised work.
+   Include the working source, deliberate fault changes and every candidate repair together.
+   Students may inspect all diffs from the start, including during supervised work.
    Exclude private development history, staff verdicts and marking notes from every published revision.
    Before publishing, run the [patch sequence](README.md#switching-candidates) from the staged student repository root for each exercise that supplies patches.
    Verify that the change applies to the working baseline and reproduces the intended fault.
@@ -119,7 +121,8 @@ Use the [instructor checkout](#instructor-checkout) to prepare each lab.
    Finally, reverse the change and verify that the original files and baseline behavior are restored.
 5. Keep a private release record with the lab ID, course revision, private repository, directory and exact commit, destination repository and published commit.
    Preserve the source revisions so another instructor can reproduce the export.
-   Release tags are optional. If used, name them `lab-NN/v1`, `lab-NN/v2` and so on.
+   Release tags are optional.
+   If used, name them `lab-NN/v1`, `lab-NN/v2` and so on.
    Publish corrections as new commits and record each new source and published revision, preserving the original starting point for existing forks.
 
 ## Proposed instructor procedure
@@ -131,9 +134,13 @@ Use the [instructor checkout](#instructor-checkout) to prepare each lab.
 - Check the complete baseline against the supplied regression suite.
   For a deliberately broken lab, confirm the intended symptom, check unaffected journeys and verify that the supplied repair restores expected behavior.
   Start each candidate from the same faulty code, configuration and seed data.
-  Reuse the checkout only if you can verify that all three have been restored. Otherwise use a fresh copy with a fresh seed.
-  Verify the active faults, initial records and target before replaying identical inputs. Record actual results against each requirement, even for a patch that simply undoes a change.
-  Test reset with a modified student checkout. Restore only disposable scenario data and use a fresh copy if switching code could overwrite edits. Confirm the original edits and saved evidence survive.
+  Reuse the checkout only if you can verify that all three have been restored.
+  Otherwise use a fresh copy with a fresh seed.
+  Verify the active faults, initial records and target before replaying identical inputs.
+  Record actual results against each requirement, even for a patch that simply undoes a change.
+  Test reset with a modified student checkout.
+  Restore only disposable scenario data and use a fresh copy if switching code could overwrite edits.
+  Confirm the original edits and saved evidence survive.
 - Test each release from a fresh fork and on a VM previously used for another lab.
   Confirm that the checker selects the intended lab and can distinguish a stale deployment.
 - For a correction, identify the affected lab and starting revision.

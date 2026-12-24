@@ -6,7 +6,9 @@
 
 A server is a physical or virtual machine that hosts services for other programs or users.
 
-> **Example.** One VM can host both a web server and a database server. Here one machine runs two services.
+> **Example.**
+> One VM can host both a web server and a database server.
+> Here one machine runs two services.
 
 See also · [Server (client-server architecture)](architecture.md#server)
 

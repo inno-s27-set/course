@@ -18,21 +18,31 @@ Quiz — QUIZ-05
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-05/EX-01 · 1. Start the local teacher session](brief.md#lab-05ex-01), [LAB-05/EX-02 · 2. Trace a teacher session](brief.md#lab-05ex-02), [LAB-05/EX-03 · 3. Inspect the ownership check](brief.md#lab-05ex-03), [LAB-05/EX-04 · 4. Check both teachers](brief.md#lab-05ex-04)
+- Lab exercises — [LAB-05/EX-01 · 1.
+  Start the local teacher session](brief.md#lab-05ex-01), [LAB-05/EX-02 · 2.
+  Trace a teacher session](brief.md#lab-05ex-02), [LAB-05/EX-03 · 3.
+  Inspect the ownership check](brief.md#lab-05ex-03), [LAB-05/EX-04 · 4.
+  Check both teachers](brief.md#lab-05ex-04)
 - [Topic notes](../../../plans/browser.md) · Customer access
 
 ## Lecture · 90 min
 
-Demonstrate a breakpoint, caller inspection and resume in the session lookup. Server sessions allow central revocation but require a lookup. Compare a self-contained signed token before expiry.
+Demonstrate a breakpoint, caller inspection and resume in the session lookup.
+Server sessions allow central revocation but require a lookup.
+Compare a self-contained signed token before expiry.
 
 ## Lab · 180 min
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 10 min — 1. Start the local teacher session
-- 20 min — 2. Trace a teacher session
-- 30 min — 3. Inspect the ownership check
-- 40 min — 4. Check both teachers
+- 10 min — 1.
+  Start the local teacher session
+- 20 min — 2.
+  Trace a teacher session
+- 30 min — 3.
+  Inspect the ownership check
+- 40 min — 4.
+  Check both teachers
 
 ## Check · Analyze
 
@@ -40,4 +50,5 @@ Use the API contract and a changed request to distinguish a missing session from
 
 ## Depth limit
 
-Inspect the browser and API with disposable accounts. Defer frontend development and implementing authentication.
+Inspect the browser and API with disposable accounts.
+Defer frontend development and implementing authentication.

@@ -25,20 +25,23 @@ The same checklist continues in class so students who finish early can proceed w
 ### Lecture 1 opening demonstration (proposed 15 minutes)
 
 Run a supplied Python function that replaces the previous choice for each voter in a dictionary.
-Ana and Ben choose A. Ask students to predict the dictionary and both counts after Ana switches to B.
-Step through the update. Ben still contributes A and Ana now contributes B.
-Compare 1/1 with a faulty 2/0. Ask which assertion distinguishes them and why a total of two cannot.
+Ana and Ben choose A.
+Ask students to predict the dictionary and both counts after Ana switches to B.
+Step through the update.
+Ben still contributes A and Ana now contributes B.
+Compare 1/1 with a faulty 2/0.
+Ask which assertion distinguishes them and why a total of two cannot.
 Return to the same switch once students have practised HTTP and SQL.
 
 ### Week 1 instructor procedure
 
-| Lab minutes | Activity |
-| --- | --- |
-| 0–15 | Group students by the first failing check. Demonstrate how to report the host, command and observed result. |
-| 15–110 | Resolve installation and access problems. Students ready early can start the next steps in pairs. |
-| 110–135 | Follow the guided fork and checkout, enter the project shell and run the Python vote counter locally. |
-| 135–165 | Apply the supplied setup patch and follow the illustrated PR and approval steps. Teach the Git model in week 2. |
-| 165–180 | Repeat the smoke check in a fresh terminal and record unresolved blockers for follow-up. |
+| Lab minutes | Activity                                                                                                        |
+| ----------- | --------------------------------------------------------------------------------------------------------------- |
+| 0–15        | Group students by the first failing check. Demonstrate how to report the host, command and observed result.     |
+| 15–110      | Resolve installation and access problems. Students ready early can start the next steps in pairs.               |
+| 110–135     | Follow the guided fork and checkout, enter the project shell and run the Python vote counter locally.           |
+| 135–165     | Apply the supplied setup patch and follow the illustrated PR and approval steps. Teach the Git model in week 2. |
+| 165–180     | Repeat the smoke check in a fresh terminal and record unresolved blockers for follow-up.                        |
 
 The proposed minimum readiness check is a local checkout with a working development shell and a passing local smoke check.
 Require passing local readiness results and GitHub workflow checks for full technical credit.
@@ -66,19 +69,19 @@ Each [graded lab](../assessment/assessment.md#evidence-for-each-component) alloc
 Use the following week's quiz for conceptual variants and observe practical work during the lab.
 A passing automated check only establishes the behavior it tests.
 
-| Week | Lecture question and decision | Lab starting problem and investigation | Individual evidence |
-| --- | --- | --- | --- |
-| 1 | Which choice counts after a switch? Trace the Python dictionary. Compare project-local tooling with host installations. | [Setup](../delivery/lab-lifecycle.md) — Complete machine setup. Use a tool missing in a new terminal to demonstrate PATH and the project shell. Run the tally test and practice the guided PR. | Apply — From a fresh terminal show where the tool comes from and run the local smoke check. |
-| 2 | How does a change become a reviewed revision? Compare direct pushes and protected branches. Explain what a CI run can establish. | [Collaboration](../delivery/collaboration.md) — A teacher still sees the wrong poll results after a merge. Inspect the diff, PR and CI run, then deploy the merged revision and verify both links. | Apply — Identify the commit containing the fix and demonstrate the partner approval and resulting merge. |
-| 3 | What survives replacing a container? Compare native processes, containers and VMs. | [Containers](../plans/containers.md) — A vote survives restart but disappears on replacement. Read Docker Compose logs, inspect mounts, patch the configuration and repeat with fresh data on staging. | Analyze — Predict which records will persist under a different mount configuration and verify the prediction. |
-| 4 | How does a revision reach staging? Compare source deployment with distributing an image. Draw the network path through Caddy. | [Deployment](../plans/networking.md) — The VM responds on loopback but the laptop cannot reach it. Deploy over SSH, inspect the published address and verify the correction from both hosts. Use an SSH tunnel to compare OpenObserve events with each request before and after repair. | Analyze — Match the checkout to the intended revision and explain which connection the failed check tested. |
-| 5 | What can the browser establish about an access failure? Compare session state with signed tokens. | [Web investigation](../plans/browser.md) — A teacher cannot close their own poll. Rehearse the debugger on a local session lookup before any visit. Inspect the page, request, session and response. Match the response ID to an OpenObserve event. Repeat via the documented API with the same identity. Run the supplied authorization tests. | Analyze — Distinguish missing authentication from denied access using a changed request and the API contract. |
-| 6 | What happens after a request reaches FastAPI? Compare a single handler with separated responsibilities. | [Backend](../plans/backend.md) — A valid vote change receives the wrong status. Trace a request through the handler and service, compare a branch with its staging log and run the supplied unit and regression tests. | Apply — Pause a second request and show its input and caller. Explain which value led to the observed result. |
-| 7 | How do stored records become a displayed count? Explain schema, query and aggregation using a tiny dataset. Show [how the counting requirement changed](../plans/quality.md#instructor-example--a-requirement-changes). | [Database](../plans/database.md) — Trace the incorrect vote tally from screen to API, OpenObserve and stored rows. Run the integration test. Use the [patch review](../plans/quality.md#proposed-patch-review-exercise) to distinguish evidence from an overstated claim. | Analyze — Predict the result for another poll, query it and identify what the first test left unverified. |
-| 8 | What justifies a quality claim? Contrast static and dynamic evidence, coverage and requirements. | [Quality](../plans/testing.md) — CI passes despite a failed user journey. Inspect the workflow and test report, compare the browser failure with staging logs and check a corrected workflow. Test competing repairs on a reverse switch. | Evaluate — Choose the strongest justified claim for a passing CI run and identify a missing case. |
-| 9 | How can we investigate a running system without pausing it? Compare logs, aggregate measurements and traces. | [Observability](../plans/observability.md) — Poll results time out. Match request IDs in OpenObserve and inspect dashboard filters. Interpret the supplied load test against its requirement. | Evaluate — Distinguish failed requests from duplicate log entries and judge whether the load report supports the stated claim. |
-| 10 | Which engineering decisions would still make sense under changed constraints? Revisit one incident from the user's report to release evidence. | [Supervised investigation](../assessment/exam.md#lab-10) — Take the final quiz, diagnose the supplied incident and compare candidate patches. | Evaluate — Justify the choice and submit the report and verified repair before leaving. |
-| 11 | No lecture. | [Individual defense](../assessment/exam.md#individual-defense) — Reproduce decisive evidence with tools of your choice. | Analyze — Predict how two repairs respond to a changed case and choose a discriminating check. |
+| Week | Lecture question and decision                                                                                                                                                                                           | Lab starting problem and investigation                                                                                                                                                                                                                                                                                                          | Individual evidence                                                                                                            |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1    | Which choice counts after a switch? Trace the Python dictionary. Compare project-local tooling with host installations.                                                                                                 | [Setup](../delivery/lab-lifecycle.md) — Complete machine setup. Use a tool missing in a new terminal to demonstrate PATH and the project shell. Run the tally test and practice the guided PR.                                                                                                                                                  | Apply — From a fresh terminal show where the tool comes from and run the local smoke check.                                    |
+| 2    | How does a change become a reviewed revision? Compare direct pushes and protected branches. Explain what a CI run can establish.                                                                                        | [Collaboration](../delivery/collaboration.md) — A teacher still sees the wrong poll results after a merge. Inspect the diff, PR and CI run, then deploy the merged revision and verify both links.                                                                                                                                              | Apply — Identify the commit containing the fix and demonstrate the partner approval and resulting merge.                       |
+| 3    | What survives replacing a container? Compare native processes, containers and VMs.                                                                                                                                      | [Containers](../plans/containers.md) — A vote survives restart but disappears on replacement. Read Docker Compose logs, inspect mounts, patch the configuration and repeat with fresh data on staging.                                                                                                                                          | Analyze — Predict which records will persist under a different mount configuration and verify the prediction.                  |
+| 4    | How does a revision reach staging? Compare source deployment with distributing an image. Draw the network path through Caddy.                                                                                           | [Deployment](../plans/networking.md) — The VM responds on loopback but the laptop cannot reach it. Deploy over SSH, inspect the published address and verify the correction from both hosts. Use an SSH tunnel to compare OpenObserve events with each request before and after repair.                                                         | Analyze — Match the checkout to the intended revision and explain which connection the failed check tested.                    |
+| 5    | What can the browser establish about an access failure? Compare session state with signed tokens.                                                                                                                       | [Web investigation](../plans/browser.md) — A teacher cannot close their own poll. Rehearse the debugger on a local session lookup before any visit. Inspect the page, request, session and response. Match the response ID to an OpenObserve event. Repeat via the documented API with the same identity. Run the supplied authorization tests. | Analyze — Distinguish missing authentication from denied access using a changed request and the API contract.                  |
+| 6    | What happens after a request reaches FastAPI? Compare a single handler with separated responsibilities.                                                                                                                 | [Backend](../plans/backend.md) — A valid vote change receives the wrong status. Trace a request through the handler and service, compare a branch with its staging log and run the supplied unit and regression tests.                                                                                                                          | Apply — Pause a second request and show its input and caller. Explain which value led to the observed result.                  |
+| 7    | How do stored records become a displayed count? Explain schema, query and aggregation using a tiny dataset. Show [how the counting requirement changed](../plans/quality.md#instructor-example--a-requirement-changes). | [Database](../plans/database.md) — Trace the incorrect vote tally from screen to API, OpenObserve and stored rows. Run the integration test. Use the [patch review](../plans/quality.md#proposed-patch-review-exercise) to distinguish evidence from an overstated claim.                                                                       | Analyze — Predict the result for another poll, query it and identify what the first test left unverified.                      |
+| 8    | What justifies a quality claim? Contrast static and dynamic evidence, coverage and requirements.                                                                                                                        | [Quality](../plans/testing.md) — CI passes despite a failed user journey. Inspect the workflow and test report, compare the browser failure with staging logs and check a corrected workflow. Test competing repairs on a reverse switch.                                                                                                       | Evaluate — Choose the strongest justified claim for a passing CI run and identify a missing case.                              |
+| 9    | How can we investigate a running system without pausing it? Compare logs, aggregate measurements and traces.                                                                                                            | [Observability](../plans/observability.md) — Poll results time out. Match request IDs in OpenObserve and inspect dashboard filters. Interpret the supplied load test against its requirement.                                                                                                                                                   | Evaluate — Distinguish failed requests from duplicate log entries and judge whether the load report supports the stated claim. |
+| 10   | Which engineering decisions would still make sense under changed constraints? Revisit one incident from the user's report to release evidence.                                                                          | [Supervised investigation](../assessment/exam.md#lab-10) — Take the final quiz, diagnose the supplied incident and compare candidate patches.                                                                                                                                                                                                   | Evaluate — Justify the choice and submit the report and verified repair before leaving.                                        |
+| 11   | No lecture.                                                                                                                                                                                                             | [Individual defense](../assessment/exam.md#individual-defense) — Reproduce decisive evidence with tools of your choice.                                                                                                                                                                                                                         | Analyze — Predict how two repairs respond to a changed case and choose a discriminating check.                                 |
 
 ## Investigation structure
 
@@ -109,51 +112,60 @@ When a common delay is avoidable, fix the workflow before cutting a learning act
 ## Practice budget
 
 Each row splits the 100 investigation minutes in the [weekly plans](../plans/README.md).
-Adaptation includes changing a supplied input, filter or check. Investigation includes reading, diagnosis and repair.
-Count waits, report entries and scheduled visits within the relevant activity. Keep routine setup, quiz, review and debrief in the other 80 minutes.
-These estimates replace the earlier project timings for planning. The [topic exercise estimates](topic-outcomes.md#can-the-practice-fit) are a separate grouping of practice and do not add hours.
+Adaptation includes changing a supplied input, filter or check.
+Investigation includes reading, diagnosis and repair.
+Count waits, report entries and scheduled visits within the relevant activity.
+Keep routine setup, quiz, review and debrief in the other 80 minutes.
+These estimates replace the earlier project timings for planning.
+The [topic exercise estimates](topic-outcomes.md#can-the-practice-fit) are a separate grouping of practice and do not add hours.
 
-| Lab | Adapt | Investigate | Reset | Verify | First cut if over time |
-| --- | ---: | ---: | ---: | ---: | --- |
-| 2 · Python and release | 20 | 45 | 5 | 30 | Supply the branch history |
-| 3 · Persistence | 10 | 50 | 15 | 25 | Supply the mount inspection output |
-| 4 · Reachability | 10 | 50 | 10 | 30 | Defer a second log search |
-| 5 · Ownership | 15 | 45 | 10 | 30 | Supply pre-authenticated profiles |
-| 6 · Vote handler | 15 | 50 | 10 | 25 | Load the second defect from a prepared snapshot |
-| 7 · Stored choices | 10 | 50 | 10 | 30 | Supply the joined rows for interpretation |
-| 8 · Test adequacy | 20 | 40 | 10 | 30 | Defer static report review |
-| 9 · Service evidence | 15 | 50 | 10 | 25 | Supply the dashboard filters |
-| **800 minutes** | **115** | **380** | **80** | **225** | |
+| Lab                    |   Adapt | Investigate |  Reset |  Verify | First cut if over time                          |
+| ---------------------- | ------: | ----------: | -----: | ------: | ----------------------------------------------- |
+| 2 · Python and release |      20 |          45 |      5 |      30 | Supply the branch history                       |
+| 3 · Persistence        |      10 |          50 |     15 |      25 | Supply the mount inspection output              |
+| 4 · Reachability       |      10 |          50 |     10 |      30 | Defer a second log search                       |
+| 5 · Ownership          |      15 |          45 |     10 |      30 | Supply pre-authenticated profiles               |
+| 6 · Vote handler       |      15 |          50 |     10 |      25 | Load the second defect from a prepared snapshot |
+| 7 · Stored choices     |      10 |          50 |     10 |      30 | Supply the joined rows for interpretation       |
+| 8 · Test adequacy      |      20 |          40 |     10 |      30 | Defer static report review                      |
+| 9 · Service evidence   |      15 |          50 |     10 |      25 | Supply the dashboard filters                    |
+| **800 minutes**        | **115** |     **380** | **80** | **225** |                                                 |
 
 Time cold starts, deployments, resets, debugger startup, checker retries and TA waits separately.
-Preserve predictions, an independent changed case and verification. Retest after each cut.
+Preserve predictions, an independent changed case and verification.
+Retest after each cut.
 The [TA workload study](../studies/ta-workload/README.md) cannot validate these estimates or TA capacity.
 
 ### Proposed three-period pilot
 
 Keep the [two-check baseline](../assessment/assessment.md#frequency) until the staffing trial is complete.
 For the three-period trial, schedule one investigation visit in labs 2–4, one debugger visit in 5–6 and one evaluation visit in 7–9.
-In lecture 5, demonstrate a breakpoint, caller inspection and resume. Everyone rehearses on a local session lookup before the first lab 5 visit.
+In lecture 5, demonstrate a breakpoint, caller inspection and resume.
+Everyone rehearses on a local session lookup before the first lab 5 visit.
 In labs 5 and 6, give the student a changed request on a private local instance.
 Ask them to choose a breakpoint, run to it, show the relevant value and caller, predict the response and resume to check it.
-Reset the fixture before replaying a state-changing request. Keep session secrets out of the evidence.
-Time the first setup separately from each demonstration. Guided participation earns no points and counts as a visit.
+Reset the fixture before replaying a state-changing request.
+Keep session secrets out of the evidence.
+Time the first setup separately from each demonstration.
+Guided participation earns no points and counts as a visit.
 
 #### Check your understanding
 
-Each row is **Eligible for a practical check** after the named milestone. Publish the question with the lab task.
-Students show the action live and explain the result. Staff use the last two columns for follow-up and help.
+Each row is **Eligible for a practical check** after the named milestone.
+Publish the question with the lab task.
+Students show the action live and explain the result.
+Staff use the last two columns for follow-up and help.
 
-| Lab and milestone | Published question | Expected evidence and follow-up | Hint |
-| --- | --- | --- | --- |
-| 2 · Merge | Which build serves this results link? | Compare merged and running IDs. What changes after deployment? | Read the revision beside the URL. |
-| 3 · Replacement | Did the same vote survive? | Compare voter, poll and choice across container IDs. Would restart suffice? | Inspect the data mount. |
-| 4 · External probe | Where does the request stop? | Compare both hosts. What does a working tunnel leave untested? | Check the published address. |
-| 5 · Close request | Where would you pause to see whether another teacher can close this poll? | Compare the signed-in ID with the owner ID in the called function and show its caller. Did the denied request leave voting open? | Break before the comparison. |
-| 6 · Vote change | Where would you pause to explain the status of a switch after closure? | Show the caller and the open flag at the decision. What should happen to the stored choice? | Inspect the argument before stepping. |
-| 7 · Candidate comparison | Which candidate fails on your chosen pair? | Show the expected and observed counts. Why does a total check miss the error? | Group choices by hand. |
-| 8 · Test replay | Which incorrect result passes the original check? | Run both assertions on 2/0. Does the stronger check accept 1/1? | Inspect each choice separately. |
-| 9 · Load report | Does this run meet the threshold? | Count timely successes over all starts. What if timeouts were omitted? | Check the denominator. |
+| Lab and milestone        | Published question                                                        | Expected evidence and follow-up                                                                                                  | Hint                                  |
+| ------------------------ | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| 2 · Merge                | Which build serves this results link?                                     | Compare merged and running IDs. What changes after deployment?                                                                   | Read the revision beside the URL.     |
+| 3 · Replacement          | Did the same vote survive?                                                | Compare voter, poll and choice across container IDs. Would restart suffice?                                                      | Inspect the data mount.               |
+| 4 · External probe       | Where does the request stop?                                              | Compare both hosts. What does a working tunnel leave untested?                                                                   | Check the published address.          |
+| 5 · Close request        | Where would you pause to see whether another teacher can close this poll? | Compare the signed-in ID with the owner ID in the called function and show its caller. Did the denied request leave voting open? | Break before the comparison.          |
+| 6 · Vote change          | Where would you pause to explain the status of a switch after closure?    | Show the caller and the open flag at the decision. What should happen to the stored choice?                                      | Inspect the argument before stepping. |
+| 7 · Candidate comparison | Which candidate fails on your chosen pair?                                | Show the expected and observed counts. Why does a total check miss the error?                                                    | Group choices by hand.                |
+| 8 · Test replay          | Which incorrect result passes the original check?                         | Run both assertions on 2/0. Does the stronger check accept 1/1?                                                                  | Inspect each choice separately.       |
+| 9 · Load report          | Does this run meet the threshold?                                         | Count timely successes over all starts. What if timeouts were omitted?                                                           | Check the denominator.                |
 
 ### Week 7 example to pilot
 
@@ -161,35 +173,52 @@ This earlier sequential repair proposal remains unscheduled.
 Use the [current pilot](../curriculum/week-7.md) for the working app and local replays.
 
 Use the [paper walkthrough](../plans/database.md#week-7-paper-walkthrough) and [timed guide](../plans/plan/PLAN-07/README.md#instructor-guide).
-Teach the SQL lookup on a different voter first. Provide the working source, fault changes, repairs and reference lookup together. Students may read every diff before the opening prompt.
-Invite an individual trace. Record the revision, time, prediction and steps completed, including which choices the materials, hints or a partner supplied.
-Use the remaining steps as staff guidance. Ask students to justify each observation even if they know the expected result.
+Teach the SQL lookup on a different voter first.
+Provide the working source, fault changes, repairs and reference lookup together.
+Students may read every diff before the opening prompt.
+Invite an individual trace.
+Record the revision, time, prediction and steps completed, including which choices the materials, hints or a partner supplied.
+Use the remaining steps as staff guidance.
+Ask students to justify each observation even if they know the expected result.
 Stop and fix any unexpected fault in the working version before using the teaching defects.
 
 #### Student opening prompt
 
-Ana and Ben chose A in open poll 17. Predict both counts if Ana switches to B.
-Record the current choices in poll 17 and Ana’s choice in closed poll 18. Make the switch and repeat your lookup.
+Ana and Ben chose A in open poll 17.
+Predict both counts if Ana switches to B.
+Record the current choices in poll 17 and Ana’s choice in closed poll 18.
+Make the switch and repeat your lookup.
 Show how the application decides which choice counts.
 Follow the request to the stored choice for this voter and poll, then close as owner and check the refreshed result.
 
 #### Inspect the votes
 
-On the working build, inspect both current choices in pgAdmin. Check Ana’s A in closed poll 18 as a control.
+On the working build, inspect both current choices in pgAdmin.
+Check Ana’s A in closed poll 18 as a control.
 Capture Ana’s switch in the browser, match the request to its handler and adapt the [SQL lookup](../plans/database.md#worked-example).
-Compare the same poll and voter before and after the write. Identify the code that replaces the old choice. Verify that poll 18 did not change.
-Run the supplied join to match voter IDs to names. Close as owner and refresh. Expect A=1 and B=1.
+Compare the same poll and voter before and after the write.
+Identify the code that replaces the old choice.
+Verify that poll 18 did not change.
+Run the supplied join to match voter IDs to names.
+Close as owner and refresh.
+Expect A=1 and B=1.
 
 #### Trace the first discrepancy
 
 Load the faulty copy with Ana on B and Ben on A in closed poll 17 and one A from Ana in closed poll 18.
-Poll 17 now shows 3/0. Match the results request ID to the repository event in OpenObserve.
-Explain how the missing filter admits Ana’s A from 18 and why the tally counts her B as A. Check that the stored control is still A even though requesting 18 also returns 3/0. Test the filter repair.
+Poll 17 now shows 3/0.
+Match the results request ID to the repository event in OpenObserve.
+Explain how the missing filter admits Ana’s A from 18 and why the tally counts her B as A.
+Check that the stored control is still A even though requesting 18 also returns 3/0.
+Test the filter repair.
 
 #### Verify the first repair
 
-Deploy the tested revision. Repeat the request and verify that the event contains only Ana’s B and Ben’s A for 17.
-Poll 17 still shows 2/0. Request poll 18 again and record 1/0 instead of 3/0. The filter selects only Ana’s unchanged A, so the tally has no B to miscount.
+Deploy the tested revision.
+Repeat the request and verify that the event contains only Ana’s B and Ben’s A for 17.
+Poll 17 still shows 2/0.
+Request poll 18 again and record 1/0 instead of 3/0.
+The filter selects only Ana’s unchanged A, so the tally has no B to miscount.
 Complete the [report entry](../assessment/assessment.md#week-7-report-after-the-first-repair).
 
 **Eligible for a practical check** · **Check your understanding**
@@ -198,18 +227,29 @@ What does the passing repository test establish, and what remains wrong?
 
 #### Test the hypothesis about the remaining discrepancy
 
-Considering 2/0 alone, predict Ana’s stored choice under a lost switch and under a tally error. Which lookup distinguishes them? Why does the total fail to do so?
-Group the filtered rows by choice. Compare the SQL result with the local service input on the same fixture.
-Step through Ana’s B and locate the update that increments A. Check the returned counts before inspecting the page.
+Considering 2/0 alone, predict Ana’s stored choice under a lost switch and under a tally error.
+Which lookup distinguishes them?
+Why does the total fail to do so?
+Group the filtered rows by choice.
+Compare the SQL result with the local service input on the same fixture.
+Step through Ana’s B and locate the update that increments A.
+Check the returned counts before inspecting the page.
 
 #### Verify the second repair
 
-Compare the tally patch alone with both patches in separate local copies of the same faulty revision. Reset to the same seed for each run.
-Why can both pass the [single-poll test](../plans/quality.md#proposed-patch-review-exercise)? Predict and test what adding Ana’s A in poll 18 does to poll 17.
-Both give 1/1 with one poll. With two polls the tally patch alone gives 2/1 and both repairs give 1/1. Explain which result respects poll boundaries.
-Deploy both repairs and verify the revision and closed counts. Reset poll 17 to open with both voters on A.
-Replay Ana’s switch, inspect the stored B, close and refresh. Verify 1/1 for 17 and 1/0 for 18.
-Save observations before resetting. Evaluate the simulated claim against the two runs.
+Compare the tally patch alone with both patches in separate local copies of the same faulty revision.
+Reset to the same seed for each run.
+Why can both pass the [single-poll test](../plans/quality.md#proposed-patch-review-exercise)?
+Predict and test what adding Ana’s A in poll 18 does to poll 17.
+Both give 1/1 with one poll.
+With two polls the tally patch alone gives 2/1 and both repairs give 1/1.
+Explain which result respects poll boundaries.
+Deploy both repairs and verify the revision and closed counts.
+Reset poll 17 to open with both voters on A.
+Replay Ana’s switch, inspect the stored B, close and refresh.
+Verify 1/1 for 17 and 1/0 for 18.
+Save observations before resetting.
+Evaluate the simulated claim against the two runs.
 
 **Eligible for a practical check** · **Check your understanding**
 
@@ -240,7 +280,8 @@ Use the documented order of accepted changes to select the latest per poll and v
 ## Dependencies to check
 
 - Test a cold start of the Python exercise on supported laptops.
-  Run the tally check from a fresh terminal. Test the web application separately before week 2.
+  Run the tally check from a fresh terminal.
+  Test the web application separately before week 2.
   Measure first-time installation separately, including downloads and platform-specific failures.
 - Revisit CI in stages.
   Read a run and compare the deployed revision in week 2, trace the manual deployment in week 4 and analyze a misleading result in week 8.

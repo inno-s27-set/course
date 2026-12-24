@@ -6,31 +6,40 @@ Worked investigation in [A fast download with the wrong file](../../wiki/example
 ## Worked example
 
 In [the assertion comparison](#proposal--compare-two-checks-for-an-ignored-change), start each run with only Ana and Ben on A.
-While voting is open Ana changes to B. Close voting and read the tally.
+While voting is open Ana changes to B.
+Close voting and read the tally.
 Before running either supplied case, predict which faulty result can pass each [test oracle](../../wiki/testing.md#test_oracle).
 Run each test on the latest-choice and ignored-change variants, for four runs in all.
 Use the appended-vote row as a prediction only.
 
-| Implementation | Final (A, B) | A + B equals 2 | (A, B) equals (1, 1) |
-| --- | --- | --- | --- |
-| Latest choice counts | (1, 1) | Pass | Pass |
-| Change ignored | (2, 0) | Pass | Fail |
-| New vote appended and both counted | (2, 1) | Fail | Fail |
+| Implementation                     | Final (A, B) | A + B equals 2 | (A, B) equals (1, 1) |
+| ---------------------------------- | ------------ | -------------- | -------------------- |
+| Latest choice counts               | (1, 1)       | Pass           | Pass                 |
+| Change ignored                     | (2, 0)       | Pass           | Fail                 |
+| New vote appended and both counted | (2, 1)       | Fail           | Fail                 |
 
-The total stays at two even when the change is ignored. The pair checks both the loss from A and the gain for B.
-Keep the actions and initial state identical. Record the revision, selected test, expected value (total or pair) and observed value for each run.
-If a test skips or setup fails, record that separately. Neither result shows that the assertion caught the defect.
+The total stays at two even when the change is ignored.
+The pair checks both the loss from A and the gain for B.
+Keep the actions and initial state identical.
+Record the revision, selected test, expected value (total or pair) and observed value for each run.
+If a test skips or setup fails, record that separately.
+Neither result shows that the assertion caught the defect.
 
-What if the implementation changes Ben’s vote instead of Ana’s? Both tests pass.
-Ask what a [lookup by poll and voter](database.md#worked-example) would need to show. Ana should have B and Ben should have A.
+What if the implementation changes Ben’s vote instead of Ana’s?
+Both tests pass.
+Ask what a [lookup by poll and voter](database.md#worked-example) would need to show.
+Ana should have B and Ben should have A.
 Trying this extension requires [identifiable vote retrieval](plan/PLAN-07/brief.md#lab-07ex-02), which the [pilot](../delivery/full-pilot.md) still lacks.
 
 [Week 7](plan/PLAN-07/README.md#teaching-links) uses a local comparison of two tally functions.
 [`PLAN-07/OUT-05`](plan/PLAN-07/outcomes.ncl) asks which pair exposes an incorrect even split and why checking only the total misses it.
-[Week 8](plan/PLAN-08/README.md) asks what a green workflow establishes. Use the [public practice repairs](../assessment/grading.md#lecture-polls-practice-example) in the 70-minute investigation.
+[Week 8](plan/PLAN-08/README.md) asks what a green workflow establishes.
+Use the [public practice repairs](../assessment/grading.md#lecture-polls-practice-example) in the 70-minute investigation.
 Budget 40 minutes for the assertion, browser replay and workflow check and 30 for a local comparison.
-Give students the two patches without the answer table. Have them predict a case that separates the patches before running each from the same clean starting revision.
-Keep Ben on A and reset before each sequence. Verify the selected repair on the reported switch and a no-switch control.
+Give students the two patches without the answer table.
+Have them predict a case that separates the patches before running each from the same clean starting revision.
+Keep Ben on A and reset before each sequence.
+Verify the selected repair on the reported switch and a no-switch control.
 If time runs short, supply the browser trace and CI reports and retain the independent comparison.
 
 ## Teaching notes
@@ -44,15 +53,15 @@ Students explain the purpose and limits of each check (Understand), locate and r
 Course staff supply the tests and tool configurations.
 Distribute the checks across relevant labs.
 
-| Check | Proposed practice in Lecture Polls | Limit to identify |
-| --- | --- | --- |
-| Unit | Run a counting rule on supplied in-memory records. | The database query may return different records. |
-| Integration | Run the repository against a seeded database. | The service may request the wrong poll. |
-| API | Request the count for one poll and compare the response with the fixture. | The page may render another field. |
-| End-to-end | Change a vote, close voting and inspect both counts through the browser. | Other workflows remain untested. |
-| Regression | Run a supplied changed-vote case before and after the patch. | A different counting defect can still pass. |
-| Load | Run the [results check](quality.md) under the specified workload. | Higher loads remain untested. |
-| Smoke | Check that the deployed version starts and serves a known page. | The voting workflow may still fail. |
+| Check       | Proposed practice in Lecture Polls                                        | Limit to identify                                |
+| ----------- | ------------------------------------------------------------------------- | ------------------------------------------------ |
+| Unit        | Run a counting rule on supplied in-memory records.                        | The database query may return different records. |
+| Integration | Run the repository against a seeded database.                             | The service may request the wrong poll.          |
+| API         | Request the count for one poll and compare the response with the fixture. | The page may render another field.               |
+| End-to-end  | Change a vote, close voting and inspect both counts through the browser.  | Other workflows remain untested.                 |
+| Regression  | Run a supplied changed-vote case before and after the patch.              | A different counting defect can still pass.      |
+| Load        | Run the [results check](quality.md) under the specified workload.         | Higher loads remain untested.                    |
+| Smoke       | Check that the deployed version starts and serves a known page.           | The voting workflow may still fail.              |
 
 Teach these as overlapping descriptions.
 One API test can exercise real component integration and guard against a regression.
@@ -110,9 +119,12 @@ No proof writing or verifier setup is proposed.
 
 ## Proposal — Compare two checks for an ignored change
 
-Retain the four-run [assertion comparison](../competencies/cmp/CMP-006.md) for Week 8 review. It leaves workflow and browser coverage open.
+Retain the four-run [assertion comparison](../competencies/cmp/CMP-006.md) for Week 8 review.
+It leaves workflow and browser coverage open.
 
-Proposed exercise. Predict and demonstrate which supplied checks detect an ignored switch. Explain a remaining blind spot.
+Proposed exercise.
+Predict and demonstrate which supplied checks detect an ignored switch.
+Explain a remaining blind spot.
 
 ### Practise
 
@@ -120,7 +132,10 @@ Run the supplied tests on both correct and faulty variants and compare their [or
 
 ### Required capabilities
 
-Reset two voters between runs. Run total and per-choice assertions separately on correct and ignored-switch implementations. Report expected and actual values for all four combinations and distinguish failure from skipped execution. Check [local test execution](../delivery/full-pilot.md#test-execution).
+Reset two voters between runs.
+Run total and per-choice assertions separately on correct and ignored-switch implementations.
+Report expected and actual values for all four combinations and distinguish failure from skipped execution.
+Check [local test execution](../delivery/full-pilot.md#test-execution).
 See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints

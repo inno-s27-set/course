@@ -21,7 +21,8 @@ ssh -G lab-vm
 
 This prints the effective client settings without logging in.
 
-> **Example.** Look for lines like these.
+> **Example.**
+> Look for lines like these.
 >
 > ```text
 > user student
@@ -43,4 +44,5 @@ This prints the effective client settings without logging in.
 
 ## SSH
 
-Secure Shell (SSH) is a protocol for authenticated, encrypted connections to remote machines. The ssh client can open a remote shell or run a single command.
+Secure Shell (SSH) is a protocol for authenticated, encrypted connections to remote machines.
+The ssh client can open a remote shell or run a single command.

@@ -18,24 +18,36 @@ Quiz — QUIZ-10
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-10/EX-01 · 1. Complete the final quiz](brief.md#lab-10ex-01), [LAB-10/EX-02 · 2. Verify the exam workspace](brief.md#lab-10ex-02), [LAB-10/EX-03 · 3. Investigate the failure](brief.md#lab-10ex-03), [LAB-10/EX-04 · 4. Justify and submit a repair](brief.md#lab-10ex-04)
+- Lab exercises — [LAB-10/EX-01 · 1.
+  Complete the final quiz](brief.md#lab-10ex-01), [LAB-10/EX-02 · 2.
+  Verify the exam workspace](brief.md#lab-10ex-02), [LAB-10/EX-03 · 3.
+  Investigate the failure](brief.md#lab-10ex-03), [LAB-10/EX-04 · 4.
+  Justify and submit a repair](brief.md#lab-10ex-04)
 - [Topic notes](../../../assessment/exam.md) · Reproducible bug reports
 
 ## Lecture · 90 min
 
-Revisit one incident and compare two earlier choices under changed constraints. Explain which benefit is lost and which cost remains.
+Revisit one incident and compare two earlier choices under changed constraints.
+Explain which benefit is lost and which cost remains.
 
 ## Lab · 180 min
 
-- 15 min — 1. Complete the final quiz
-- 15 min — 2. Verify the exam workspace
-- 75 min — 3. Investigate the failure
-- 75 min — 4. Justify and submit a repair
+- 15 min — 1.
+  Complete the final quiz
+- 15 min — 2.
+  Verify the exam workspace
+- 75 min — 3.
+  Investigate the failure
+- 75 min — 4.
+  Justify and submit a repair
 
 ## Check · Evaluate
 
-Match observations across a boundary and explain the fault. Test two patches separately from the same starting state on an input that distinguishes them. Verify the chosen repair on the original and comparison cases.
+Match observations across a boundary and explain the fault.
+Test two patches separately from the same starting state on an input that distinguishes them.
+Verify the chosen repair on the original and comparison cases.
 
 ## Depth limit
 
-Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools. No AI assistance, peer help or sharing exam work.
+Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools.
+No AI assistance, peer help or sharing exam work.

@@ -18,26 +18,37 @@ Quiz — QUIZ-06
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-06/EX-01 · 1. Prepare the vote change](brief.md#lab-06ex-01), [LAB-06/EX-02 · 2. Trace a vote change](brief.md#lab-06ex-02), [LAB-06/EX-03 · 3. Check the status repair](brief.md#lab-06ex-03), [LAB-06/EX-04 · 4. Test a switch after closure](brief.md#lab-06ex-04)
+- Lab exercises — [LAB-06/EX-01 · 1.
+  Prepare the vote change](brief.md#lab-06ex-01), [LAB-06/EX-02 · 2.
+  Trace a vote change](brief.md#lab-06ex-02), [LAB-06/EX-03 · 3.
+  Check the status repair](brief.md#lab-06ex-03), [LAB-06/EX-04 · 4.
+  Test a switch after closure](brief.md#lab-06ex-04)
 - [Topic notes](../../../plans/backend.md) · Maintenance and architecture
 
 ## Lecture · 90 min
 
-Separating the FastAPI handler and service makes a rule easier to test in isolation but adds a call to trace. Compare an inline rule.
+Separating the FastAPI handler and service makes a rule easier to test in isolation but adds a call to trace.
+Compare an inline rule.
 
 ## Lab · 180 min
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 10 min — 1. Prepare the vote change
-- 25 min — 2. Trace a vote change
-- 30 min — 3. Check the status repair
-- 35 min — 4. Test a switch after closure
+- 10 min — 1.
+  Prepare the vote change
+- 25 min — 2.
+  Trace a vote change
+- 30 min — 3.
+  Check the status repair
+- 35 min — 4.
+  Test a switch after closure
 
 ## Check · Apply
 
-Pause a second request, show its input and caller and identify the value that selected the branch. A passing test leaves debugger use unobserved.
+Pause a second request, show its input and caller and identify the value that selected the branch.
+A passing test leaves debugger use unobserved.
 
 ## Depth limit
 
-Navigate supplied code and make a small change. Defer designing a new architecture and writing ADRs.
+Navigate supplied code and make a small change.
+Defer designing a new architecture and writing ADRs.

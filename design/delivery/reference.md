@@ -9,12 +9,15 @@ Follow the [rules for independent work](independent-work.md) when choosing refer
 ## Counting current votes
 
 Use the [current votes view](../plans/database.md#worked-example) with one row per poll and voter.
-Filter by poll before grouping by choice. Count an absent choice as zero.
+Filter by poll before grouping by choice.
+Count an absent choice as zero.
 If the source stores every change, select the latest accepted choice for each voter in that poll first.
 
 > **Example — Lecture Polls.**
-> Ana and Ben choose A. Ana switches to B.
-> A falls from two to one and B rises from zero to one. The total stays at two.
+> Ana and Ben choose A.
+> Ana switches to B.
+> A falls from two to one and B rises from zero to one.
+> The total stays at two.
 
 ## Commands in lab guides
 
@@ -113,7 +116,8 @@ Which of the three rows belongs to poll 18?
 
 In the released lab, follow these hints with the tested query and the full repair sequence.
 The [counting investigation](../curriculum/weeks.md#week-7-example-to-pilot) specifies the intermediate checks.
-After filtering, 2/0 is the right total but the wrong tally. Verify the returned rows before investigating the calculation.
+After filtering, 2/0 is the right total but the wrong tally.
+Verify the returned rows before investigating the calculation.
 
 ## Proposed reference structure
 
@@ -154,11 +158,11 @@ Retain a direct Markdown route to setup help.
 
 ## Example day-one index
 
-| Symptom | First observation | Follow-up |
-| --- | --- | --- |
-| `pnpm: command not found` | Check the host and working directory, then run `command -v pnpm` before and after entering the supplied devShell. | If it appears only inside the shell, explain how the shell finds executables through PATH. |
-| SSH reports `Permission denied (publickey)` | Check the target host, remote username and selected identity against the VM instructions. | Follow the SSH authentication guide. File permissions on the destination directory are checked only after login. |
-| A local command cannot write a file | Run `whoami`, `pwd` and `ls -ld .` in the affected directory. Inspect the file itself if it exists. | Compare the acting identity with ownership and permissions. A service may run as a different user. |
+| Symptom                                     | First observation                                                                                                 | Follow-up                                                                                                        |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `pnpm: command not found`                   | Check the host and working directory, then run `command -v pnpm` before and after entering the supplied devShell. | If it appears only inside the shell, explain how the shell finds executables through PATH.                       |
+| SSH reports `Permission denied (publickey)` | Check the target host, remote username and selected identity against the VM instructions.                         | Follow the SSH authentication guide. File permissions on the destination directory are checked only after login. |
+| A local command cannot write a file         | Run `whoami`, `pwd` and `ls -ld .` in the affected directory. Inspect the file itself if it exists.               | Compare the acting identity with ownership and permissions. A service may run as a different user.               |
 
 If unresolved, give the TA the command, host, directory, relevant error and checks already attempted.
 Keep secrets and private keys out of screenshots and shared output.

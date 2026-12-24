@@ -6,7 +6,8 @@ The findings below apply to the linked specification revision.
 See the [Week 7 pilot decisions](../curriculum/week-7.md) for the working trace, isolated replays and remaining gaps in the pinned lab.
 
 This unscheduled reference scope follows a changed vote through the browser, HTTP handler and SQL store.
-It excludes registration and live updates. The supplied accounts hide provisioning.
+It excludes registration and live updates.
+The supplied accounts hide provisioning.
 To follow the trace in QR-001, students must already be able to send a request, find a call in Python source and run a read-only query.
 Review each proposed exercise separately and narrow the scope where possible.
 
@@ -27,38 +28,51 @@ The same specification has no running API or request events for [the staging inv
 On a working build, select a read-only poll path, verify a known poll identifier and match two successive requests to distinct application events in the lab viewer.
 
 **Missing — distinguish concurrent requests by identifier.**
-The pilot specification supplies no executable handler or ID propagation. Rehearse overlapping votes with response IDs and independently read back the committed choice. An isolated request matched by time and path cannot verify this.
+The pilot specification supplies no executable handler or ID propagation.
+Rehearse overlapping votes with response IDs and independently read back the committed choice.
+An isolated request matched by time and path cannot verify this.
 
 **Missing — identify the running build independently of the checkout.**
-No runnable build exposes an embedded ID in the pilot specification. Rehearse the stale build comparison on the assigned VM.
+No runnable build exposes an embedded ID in the pilot specification.
+Rehearse the stale build comparison on the assigned VM.
 
 **Missing — inspect revision-specific check results for a changed vote.**
-The specification supplies no executable changed-vote test for the workflow. Supply contrasting runs before using [the release comparison](../plans/integration.md#proposal--compare-a-passing-run-with-a-running-build).
+The specification supplies no executable changed-vote test for the workflow.
+Supply contrasting runs before using [the release comparison](../plans/integration.md#proposal--compare-a-passing-run-with-a-running-build).
 
 **Missing — inspect a decision across a call boundary.**
-The specification has no executable voting rule or repair patch. Verify the proposed call boundary against the eventual source and supply a repeatable fixture.
+The specification has no executable voting rule or repair patch.
+Verify the proposed call boundary against the eventual source and supply a repeatable fixture.
 
 **Missing — read current choices for one poll.**
-QR-001 proposes SQL access but supplies no schema, current-choice view or fixtures. Validate the query against a real build and check the second poll independently.
+QR-001 proposes SQL access but supplies no schema, current-choice view or fixtures.
+Validate the query against a real build and check the second poll independently.
 
 **Missing — inspect a vote acknowledgement and a results response.**
-The specification describes refresh and visibility after closure. It provides neither runnable pages nor response schemas. Verify the acknowledgement fields and results format before preparing captures.
+The specification describes refresh and visibility after closure.
+It provides neither runnable pages nor response schemas.
+Verify the acknowledgement fields and results format before preparing captures.
 
 **Missing — compare owner and non-owner actions on an open resource.**
-The poll rules specify owner-only management, but the pilot has no running sessions, close action or state lookup. Supply a resettable open poll and check both decision and resulting state.
+The poll rules specify owner-only management, but the pilot has no running sessions, close action or state lookup.
+Supply a resettable open poll and check both decision and resulting state.
 
 **Missing — replay the same actions with different assertions.**
-The pilot describes the change but has no executable variants or assertions. Verify the four outcomes against the same seed before using the exercise.
+The pilot describes the change but has no executable variants or assertions.
+Verify the four outcomes against the same seed before using the exercise.
 
 **Missing — trace one result across component boundaries.**
-No teacher results route, source layout or runnable trace is supplied. Confirm the proposed diagram against the implementation, including teacher access after closure and the point where the body is encoded.
+No teacher results route, source layout or runnable trace is supplied.
+Confirm the proposed diagram against the implementation, including teacher access after closure and the point where the body is encoded.
 
 **Missing — account for every scheduled request in a timed run.**
-The pilot lacks an executable results endpoint, seeded workload and test. Verify the closed poll tally and check every response against it before evaluating timing.
+The pilot lacks an executable results endpoint, seeded workload and test.
+Verify the closed poll tally and check every response against it before evaluating timing.
 
 ## Environment checks
 
-These checks cover the student setup for proposed exercises. Record results for scheduled exercises in the [rehearsal record](../helpers/README.md#record-a-judgment-or-rehearsal).
+These checks cover the student setup for proposed exercises.
+Record results for scheduled exercises in the [rehearsal record](../helpers/README.md#record-a-judgment-or-rehearsal).
 
 ### Shared lab environment
 
@@ -80,17 +94,20 @@ It should still report the original revision until redeployment, then report the
 The [submission check](../assessment/assessment.md#matching-a-deployment-to-a-submission) requires redeployment for configuration changes.
 
 **Unverified — inspect revision-specific check results.**
-VM smoke tests leave workflow access untested. Use a student fork and verify read access to both run logs, including exact test selection and revisions.
+VM smoke tests leave workflow access untested.
+Use a student fork and verify read access to both run logs, including exact test selection and revisions.
 
 ### Local debugging
 
 **Unverified — inspect a decision across a call boundary.**
-On a student laptop, launch one worker without reload and confirm that a browser request pauses in that process. Inspect the stack and result, resume and verify that the browser receives the response.
+On a student laptop, launch one worker without reload and confirm that a browser request pauses in that process.
+Inspect the stack and result, resume and verify that the browser receives the response.
 
 ### Database access
 
 **Unverified — read current choices for one poll.**
-With student permissions, open the practice data in pgAdmin and run the filtered query. Check the database identity and refresh after a separate writer commits.
+With student permissions, open the practice data in pgAdmin and run the filtered query.
+Check the database identity and refresh after a separate writer commits.
 
 ### Browser investigation
 
@@ -101,12 +118,14 @@ Use the voter’s Network panel to read the vote acknowledgement and, after the 
 ### Account separation
 
 **Unverified — compare owner and non-owner actions on an open resource.**
-On a student laptop, rehearse with isolated browser profiles for the two teachers and voter. Verify each active identity after switching profiles and reset the fixture before repeating.
+On a student laptop, rehearse with isolated browser profiles for the two teachers and voter.
+Verify each active identity after switching profiles and reset the fixture before repeating.
 
 ### Test execution
 
 **Unverified — replay the same actions with different assertions.**
-On a student laptop run both named cases in either order. Confirm fixture reset, revision and test selection, and distinguish a failed assertion from a setup error.
+On a student laptop run both named cases in either order.
+Confirm fixture reset, revision and test selection, and distinguish a failed assertion from a setup error.
 
 ### Results trace
 
@@ -121,4 +140,6 @@ Verify that the encoded body, HTTP response and page all change from A = 1, B = 
 ### Timed results
 
 **Unverified — account for every scheduled request in a timed run.**
-Rehearse with a separate client and the assigned VM. Verify ten sessions, actual start spacing, warm-up exclusion and all 1,000 outcomes including timeouts. Confirm the client measures through body receipt and can keep pace under delays.
+Rehearse with a separate client and the assigned VM.
+Verify ten sessions, actual start spacing, warm-up exclusion and all 1,000 outcomes including timeouts.
+Confirm the client measures through body receipt and can keep pace under delays.

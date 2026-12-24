@@ -15,7 +15,8 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 1. Complete the final quiz · 15 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
 Answer four questions on Week 9 and one on Weeks 1–8 individually under supervision.
 Do not use AI assistance, consult peers or share exam work.
@@ -30,11 +31,14 @@ Not specified yet.
 
 2. Verify the exam workspace · 15 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-After submitting the quiz, work individually under supervision. Check the supplied revision and seed in your own working copy.
+After submitting the quiz, work individually under supervision.
+Check the supplied revision and seed in your own working copy.
 
-Confirm that you can start the application and have separate copies for both repairs. Preserve the starting state for comparison.
+Confirm that you can start the application and have separate copies for both repairs.
+Preserve the starting state for comparison.
 
 **Required capabilities**
 
@@ -44,7 +48,8 @@ Not specified yet.
 
 3. Investigate the failure · 75 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
 Use a clean copy of the assigned faulty revision with its seed and the two supplied cases.
 
@@ -63,9 +68,11 @@ Not specified yet.
 
 4. Justify and submit a repair · 75 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Use the assigned faulty revision, seed, failure and comparison cases, and both supplied patches. Record a fresh baseline for each case.
+Use the assigned faulty revision, seed, failure and comparison cases, and both supplied patches.
+Record a fresh baseline for each case.
 
 Work individually under supervision without AI assistance, peer help or sharing exam work.
 Test both candidates in separate copies of the same faulty revision with identical starting data.
@@ -80,8 +87,11 @@ Not specified yet.
 
 ## Other requirements
 
-- Supply working source, fault changes, both candidate repairs and a comparison input. Support matching observations across a boundary for the same request.
-- Restore the same faulty revision and seed in separate copies for each candidate. Students justify a distinguishing input and verify the chosen repair on the failure and comparison cases. Preserve their edits and evidence.
+- Supply working source, fault changes, both candidate repairs and a comparison input.
+  Support matching observations across a boundary for the same request.
+- Restore the same faulty revision and seed in separate copies for each candidate.
+  Students justify a distinguishing input and verify the chosen repair on the failure and comparison cases.
+  Preserve their edits and evidence.
 
 ## Gaps and verification
 
@@ -92,4 +102,5 @@ Not specified yet.
 - LAB-10/EX-02 lacks a lab implementation.
 - LAB-10/EX-03 lacks a lab implementation.
 - LAB-10/EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief. Check behavior on the pinned build.
+- Capability support remains unverified in this brief.
+  Check behavior on the pinned build.

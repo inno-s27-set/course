@@ -20,10 +20,10 @@ The two scenarios use the same help requests, optional checks and departure revi
 Only the timing of required checks changes.
 Each array entry represents one arrival in minutes after the named event.
 
-| Event | When it occurs |
-| --- | --- |
-| `support` | After the quiz and TA briefing |
-| `first`, `last` | At the first or last eligible checkpoint |
+| Event             | When it occurs                           |
+| ----------------- | ---------------------------------------- |
+| `support`         | After the quiz and TA briefing           |
+| `first`, `last`   | At the first or last eligible checkpoint |
 | `peer_review_end` | After the investigations and peer review |
 
 Applying the same offsets to other plans lets you compare schedules under the same assumptions.
@@ -34,4 +34,5 @@ Help and required checks take priority in arrival order, with required checks wi
 Departure reviews come next, then optional checks.
 A visit that would overlap the closing block stays unserved, and a shorter visit may still fit.
 The output gives minutes used and requested, counts served and the longest wait among served students.
-Use these estimates to plan observations. They cannot establish staffing adequacy.
+Use these estimates to plan observations.
+They cannot establish staffing adequacy.

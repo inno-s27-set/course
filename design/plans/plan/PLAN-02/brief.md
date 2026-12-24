@@ -15,11 +15,14 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 1. Run the local app · 10 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Check out the supplied revision and start the local app. Open the poll list and locate both results links.
+Check out the supplied revision and start the local app.
+Open the poll list and locate both results links.
 
-Record the revision and the two poll IDs. Leave the links unchanged for the trace.
+Record the revision and the two poll IDs.
+Leave the links unchanged for the trace.
 
 **Required capabilities**
 
@@ -29,7 +32,8 @@ Not specified yet.
 
 2. Trace the wrong results link · 25 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
 Start the supplied faulty revision with both polls and the full branch history.
 
@@ -46,7 +50,8 @@ Not specified yet.
 
 3. Review the link correction · 35 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
 Start from the supplied branch with the wrong results link and the two expected poll destinations.
 
@@ -65,7 +70,8 @@ Not specified yet.
 
 4. Verify the deployed revision · 30 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
 Use the prepared repository with the fix merged into main and the old build still on staging.
 
@@ -81,7 +87,8 @@ Not specified yet.
 
 ## Other requirements
 
-- Supply two results links, a small Python tally test and a branch history that reveals the wrong destination. Make the deployed revision visible so students can distinguish a merged fix from a deployed fix without tracing the backend.
+- Supply two results links, a small Python tally test and a branch history that reveals the wrong destination.
+  Make the deployed revision visible so students can distinguish a merged fix from a deployed fix without tracing the backend.
 
 ## Gaps and verification
 
@@ -92,4 +99,5 @@ Not specified yet.
 - LAB-02/EX-02 lacks a lab implementation.
 - LAB-02/EX-03 lacks a lab implementation.
 - LAB-02/EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief. Check behavior on the pinned build.
+- Capability support remains unverified in this brief.
+  Check behavior on the pinned build.

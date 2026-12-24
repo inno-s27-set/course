@@ -3,9 +3,11 @@
 ## Edit a concept
 
 Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
-Set the ID, key, title and definition there. Keep the example understandable without course files.
+Set the ID, key, title and definition there.
+Keep the example understandable without course files.
 Set `course_term = true` when students need the distinction for an outcome and can reuse it in a changed case.
-Choose a key unique among course terms of the same kind. The flat course binding uses the same path-based ID as the wiki.
+Choose a key unique among course terms of the same kind.
+The flat course binding uses the same path-based ID as the wiki.
 Keep adoption status and [teaching decisions](../README.md#topics-and-teaching-plans) in the course.
 Check [shared membership](../../wiki/CONTRIBUTING.md#writing-a-topic-article) when moving a term between articles.
 
@@ -20,7 +22,8 @@ Look for an earlier introduction or practice activity to see where students lear
 
 Use a [wiki principle](../../wiki/README.md#principles) for a rule students can use to predict a result in a new case.
 State the conditions, give a prediction and change one condition to show where the rule stops applying.
-Link the concepts it relies on through `related`. Publish reusable [worked investigations](../../wiki/CONTRIBUTING.md#writing-a-worked-investigation) in the wiki.
+Link the concepts it relies on through `related`.
+Publish reusable [worked investigations](../../wiki/CONTRIBUTING.md#writing-a-worked-investigation) in the wiki.
 
 Set `kind = "principle"` and `course_term = true` in the article.
 Choose a key unique among course principles and follow the [same generation steps as for concepts](#edit-a-concept).
@@ -52,7 +55,8 @@ The file imports the [registry](../registry.ncl) and binds `cmp` to the competen
 ## Edit a tool
 
 Define the tool or stack component in the relevant [wiki article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
-Set `kind = "tool"` and `course_term = true`. Give it an explicit ID, a unique key, a title and a definition.
+Set `kind = "tool"` and `course_term = true`.
+Give it an explicit ID, a unique key, a title and a definition.
 Rebuild the wiki with `python3 -B wiki/build.py`, then regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 Use the same binding in a lab’s `stack` and in operations where students use that tool.
 Listing a component in the stack alone gives no practice credit.
@@ -67,7 +71,8 @@ Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
 
 [The registry](../registry.ncl) exposes `topics`, `examples`, `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
-Concept, principle and tool bindings point to the authored wiki records. Use `r.tools.docker_compose.title` for a label and `r.tools.docker_compose.id` for a string reference.
+Concept, principle and tool bindings point to the authored wiki records.
+Use `r.tools.docker_compose.title` for a label and `r.tools.docker_compose.id` for a string reference.
 Lab contracts also accept term records in tool and learning item lists and export their IDs.
 Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
 List them in a plan’s optional `readings` array to link them from the weekly plan and scope review.
@@ -104,7 +109,8 @@ python3 -B design/helpers/test_registry.py
 
 Describe the situation where it motivates a decision, explanation or investigation.
 Use the narrowest scope that fits, from an activity or exercise to a session or weekly plan.
-Keep the task, hints and solution outside the problem. Leave the cause open when several explanations fit.
+Keep the task, hints and solution outside the problem.
+Leave the cause open when several explanations fit.
 Use a Nickel import if two activities need exactly the same observations.
 
 > **Example — Lecture Polls.**
@@ -128,9 +134,12 @@ For a different field in an open record, apply `contracts.problem` explicitly.
 
 Run `python3 -B design/helpers/problems.py` from the course root to list cases as JSON.
 It walks weekly plans, lecture sessions and materials, lab schedules and every exercise file, including unscheduled drafts.
-It groups identical records and lists every source and field path, including uses through imports. Array indices start at zero.
-The command reads the working tree. Initialize the [labs checkout](../labs/lifecycle.md#instructor-checkout) before running this command.
-Pass additional exportable Nickel files as arguments to include standalone cases. Only values present in evaluated data are visible.
+It groups identical records and lists every source and field path, including uses through imports.
+Array indices start at zero.
+The command reads the working tree.
+Initialize the [labs checkout](../labs/lifecycle.md#instructor-checkout) before running this command.
+Pass additional exportable Nickel files as arguments to include standalone cases.
+Only values present in evaluated data are visible.
 
 ## Edit a teaching plan
 
@@ -140,13 +149,17 @@ Instructors author plans with the [private labs checkout](../labs/lifecycle.md#i
 Import the lab once and read its exercise records by ID, as in [PLAN-07](../plans/plan/PLAN-07/plan.ncl).
 Open the [register](../plans/README.md) and follow the source link for a plan.
 Weeks 1–10 import `lab` from `labs/lab-NN/lab/lab.ncl`.
-Edit exercise imports and shared software requirements there. The recommended order follows ascending exercise IDs. Edit each budget in its exercise.
+Edit exercise imports and shared software requirements there.
+The recommended order follows ascending exercise IDs.
+Edit each budget in its exercise.
 Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
 For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.
 Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectures/lecture-03/session.ncl) and [Week 7](../../lectures/lecture-07/session.ncl) sessions.
 Use the plan’s registry bindings for outcomes on each lecture activity in `session.ncl`.
-Write exercise checks in `exercise.ncl` and submission checks in `lab/lab.ncl`. Keep quiz prompts in the weekly plan.
-The loader collects exercise checks in schedule order, then lab checks, then weekly checks. Check IDs must be unique across the week.
+Write exercise checks in `exercise.ncl` and submission checks in `lab/lab.ncl`.
+Keep quiz prompts in the weekly plan.
+The loader collects exercise checks in schedule order, then lab checks, then weekly checks.
+Check IDs must be unique across the week.
 Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
 Run `python3 -B design/helpers/plans.py` to check lecture sessions, the labs pin, Nickel sources and all weekly plans.
@@ -163,7 +176,8 @@ Keep directory names, plan keys and evidence IDs stable.
 }
 ```
 
-Each file evaluates to a record. The [plan contract](../plans/plan.ncl) checks its structure before Python resolves exercises and validates the schedule.
+Each file evaluates to a record.
+The [plan contract](../plans/plan.ncl) checks its structure before Python resolves exercises and validates the schedule.
 To check one source, run `nickel export --apply-contract design/plans/plan.ncl design/plans/plan/PLAN-01/plan.ncl` from the repository root.
 
 Use [exercise links](#schedule-an-exercise) for lab exercises.
@@ -177,7 +191,8 @@ The directory ID doubles as the plan key until you set `key` in the plan.
 List earlier plan keys in `requires`.
 Use [the setup plan](../plans/plan/PLAN-01/plan.ncl) as a complete example.
 Lecture summaries and the defense session accept a `focus`, a budget in `minutes` and a `tasks` list of pairs such as `[[15, "Predict the result"], [75, "Compare implementations"]]`.
-Timed tasks must fill the budget. Labs 02–09 reserve 80 minutes for the shared routine.
+Timed tasks must fill the budget.
+Labs 02–09 reserve 80 minutes for the shared routine.
 A draft without a summary `check` needs no competency target.
 The [earlier teaching notes](../curriculum/weeks.md) preserve the original examples and numbering.
 
@@ -190,7 +205,8 @@ Run `python3 -B design/helpers/test_plans.py` and the [full design checks](../AG
 
 See the [counting plan](../plans/plan/PLAN-07/plan.ncl) for the instructor guide and assessment coverage.
 The [outcomes.ncl](../plans/plan/PLAN-07/outcomes.ncl) file beside each detailed plan is the single source of truth for the outcomes shared by the plan, lectures and labs.
-Edit the action and success criterion there. The generated registry provides qualified IDs for linking to those definitions.
+Edit the action and success criterion there.
+The generated registry provides qualified IDs for linking to those definitions.
 Keep exercise-specific evidence prompts and assessment decisions with the exercise or check that uses them.
 Add `outcomes = (import "outcomes.ncl") r,` to `plan.ncl`.
 Write `outcomes.ncl` as a function `fun r => [...]` that receives the registry.
@@ -201,13 +217,15 @@ Use named bindings for lecture activities, lab activities, checks and outcome pr
 A single outcome can span several exercises or appear in just one session.
 
 > **Example — Lecture Polls.**
-> `r.outcomes.plan_07.trace_vote` exports `PLAN-07/OUT-01`. The loader checks the plan prefix before using `OUT-01` locally.
+> `r.outcomes.plan_07.trace_vote` exports `PLAN-07/OUT-01`.
+> The loader checks the plan prefix before using `OUT-01` locally.
 
 Use [teaching.ncl](../plans/teaching.ncl) to look up a full definition by key from a plan, lecture or exercise.
 Import the definitions directly so the exercise never imports the plan that schedules it.
 Keep the original array in the plan for prerequisite order.
 
-> **Example — Exercise 7.2.** With the pinned checkout at `labs/`, these bindings in `exercise.ncl` supply the instructor criterion and the activity link.
+> **Example — Exercise 7.2.**
+> With the pinned checkout at `labs/`, these bindings in `exercise.ncl` supply the instructor criterion and the activity link.
 >
 > ```nickel
 > let r = import "../../../../../design/registry.ncl" in
@@ -223,18 +241,22 @@ The lecture session and its materials own demonstrations, prompts and timing.
 The lab owns the environment, stack, shared requirements, schedule and routine minutes.
 Each exercise owns its budget, prerequisites, tasks, supplied resources, support, results, capabilities and distinct evidence prompts.
 Select an activity by ID with `(teaching.activities source).inspect` and join its supplied resources with `teaching.resources`.
-Keep weekly context and sequencing in the plan. Record tested tools and evidence limits on each check.
+Keep weekly context and sequencing in the plan.
+Record tested tools and evidence limits on each check.
 
-> **Example.** In [Week 7](../plans/plan/PLAN-07/README.md#assessment-coverage), the first exercise’s self-check uses `capabilities.baseline` for its software requirement.
+> **Example.**
+> In [Week 7](../plans/plan/PLAN-07/README.md#assessment-coverage), the first exercise’s self-check uses `capabilities.baseline` for its software requirement.
 > The filter demonstration tests psql even though the instructor samples it at the later page activity.
 
-Keep instructor criteria out of `student` sections. Students only need the generated pages.
+Keep instructor criteria out of `student` sections.
+Students only need the generated pages.
 
 Use `PLAN-NN/OUT-NN` in cross-plan references, including `extra_competencies` in the competency review.
 Give each activity and check a unique ID.
 List prerequisite outcomes first.
 Enter minutes once per activity, even when several outcomes share it.
-Write one ordered [operation list](#activity-operations) in each activity. Put selected tools on each action.
+Write one ordered [operation list](#activity-operations) in each activity.
+Put selected tools on each action.
 Give each outcome CMP IDs in `targets` and a `rationale` explaining what guided practice leaves untested.
 The pilot review reads the linked catalogue titles, so regenerate it after renaming a record.
 Commit generated documents alongside their inputs.
@@ -242,51 +264,65 @@ Use `python3 design/helpers/render_scope.py --check` to detect stale output.
 
 ### Scheduling activities
 
-List timed lecture work in `lecture.activities`. Define lab activities in each exercise’s `exercise.ncl`.
+List timed lecture work in `lecture.activities`.
+Define lab activities in each exercise’s `exercise.ncl`.
 The loader expands the lab’s ordered `exercises` list and qualifies local activity IDs for reports.
-Omit the lecture list when the breakdown is unknown. Use `activities = []` under `lecture` for a reviewed lecture with no individually scheduled activities.
-A nonempty list must fill the lecture budget. Lab activities must fill their own exercise budget.
-Only student lab activities can be practical checkpoints. Set an exercise check’s `checkpoint` to a local activity ID.
-The loader adds the lab and exercise IDs for reports. Omit `checkpoint` for checks outside practical sampling.
+Omit the lecture list when the breakdown is unknown.
+Use `activities = []` under `lecture` for a reviewed lecture with no individually scheduled activities.
+A nonempty list must fill the lecture budget.
+Lab activities must fill their own exercise budget.
+Only student lab activities can be practical checkpoints.
+Set an exercise check’s `checkpoint` to a local activity ID.
+The loader adds the lab and exercise IDs for reports.
+Omit `checkpoint` for checks outside practical sampling.
 
 Give each activity an `id`, positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
-Set `actor` to `"staff"` or `"student"` in lectures. Existing lab entries default to students.
+Set `actor` to `"staff"` or `"student"` in lectures.
+Existing lab entries default to students.
 Optional `requires` lists earlier activity IDs within the same lecture or exercise.
 Follow the [splitting guidance](#schedule-an-exercise) when the decision or support changes.
 
 Use arrays of short descriptions for `supplied` choices, `decisions` left to students and expected `results`.
-Omit an array for unknown detail. An empty array means the author reviewed the field and found none.
-Keep staff demonstrations to exposure and assumptions. Schedule student decisions in a separate student activity.
+Omit an array for unknown detail.
+An empty array means the author reviewed the field and found none.
+Keep staff demonstrations to exposure and assumptions.
+Schedule student decisions in a separate student activity.
 For paper predictions, give the expected response and set `tools = []`.
-Keep the anticipated path in the instructor material. The student prompt determines which steps to supply.
+Keep the anticipated path in the instructor material.
+The student prompt determines which steps to supply.
 
 ### Activity operations
 
 An [activity](../glossary.md#activity) defines one expected sequence of actions in its own context.
 Each operation states what the actor does and the result an instructor could look for.
-An instructor can use this path to check feasibility and preparation. Students may choose a different path or stop early.
+An instructor can use this path to check feasibility and preparation.
+Students may choose a different path or stop early.
 Only a check or observation can establish what actually happened.
 
 Write a nonempty `operations` array in the [activity source](#scheduling-activities).
-Use the array order. The activity supplies the actor, task, time budget, support and outcomes.
+Use the array order.
+The activity supplies the actor, task, time budget, support and outcomes.
 Keep an action separate when its result, required knowledge, tools or guidance matter for review.
 Include predictions and explanations that can be shown on paper.
 
-| Field | What to record |
-| --- | --- |
-| `action`, `result` | A specific action and its expected observable result |
-| `role` | `assume` for a familiar action, `introduce` for a demonstration, `guided` or `independent` for practice, `practise` if guidance is unknown |
-| `tools` | Selected tool references in this setting. Use `[]` for an action without a tool. Omit when undecided. |
-| `requires` | Concepts, principles or competencies needed before this action with the stated support |
-| `introduces` | Learning the instruction makes available during this action |
-| `practises` | Learning students exercise with the indicated level of help |
+| Field              | What to record                                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `action`, `result` | A specific action and its expected observable result                                                                                       |
+| `role`             | `assume` for a familiar action, `introduce` for a demonstration, `guided` or `independent` for practice, `practise` if guidance is unknown |
+| `tools`            | Selected tool references in this setting. Use `[]` for an action without a tool. Omit when undecided.                                      |
+| `requires`         | Concepts, principles or competencies needed before this action with the stated support                                                     |
+| `introduces`       | Learning the instruction makes available during this action                                                                                |
+| `practises`        | Learning students exercise with the indicated level of help                                                                                |
 
-The last three lists are optional. Give an item one role per operation.
+The last three lists are optional.
+Give an item one role per operation.
 Use the [registry](../registry.ncl) for these learning references and tools.
-An operation has no shared ID. Refer to its activity and position when reviewing a particular plan revision.
+An operation has no shared ID.
+Refer to its activity and position when reviewing a particular plan revision.
 
 > **Example — Lecture Polls.**
-> Students receive a lookup for a different voter. They must choose both filters themselves.
+> Students receive a lookup for a different voter.
+> They must choose both filters themselves.
 > The second action in [LAB-07/EX-02/inspect](../plans/plan/PLAN-07/brief.md#lab-07ex-02) uses a composite key and practises inspecting stored state.
 >
 > ```nickel
@@ -300,7 +336,8 @@ An operation has no shared ID. Refer to its activity and position when reviewing
 > }
 > ```
 >
-> Supplying both filters would remove the need to choose the key. Seeing the same row would then tell us less about independent selection.
+> Supplying both filters would remove the need to choose the key.
+> Seeing the same row would then tell us less about independent selection.
 
 ### Schedule an exercise
 
@@ -308,7 +345,8 @@ Edit [student instructions](../labs/README.md#lab-owned-nickel-specifications) i
 Import the spec under its local `EX-NN` key in the `exercises` record of `lab/lab.ncl`.
 Give the exercise its own problem, starting state, time budget and observable result.
 Share setup instructions and provide a fresh fixture when another exercise could have changed the state.
-An exercise can require prior learning. It must work without completing another exercise.
+An exercise can require prior learning.
+It must work without completing another exercise.
 Keep instructor notes and required capabilities with the exercise, including detailed drafts.
 Split activities when the decision, support, working state or expected evidence changes.
 Use one local key per required behavior in the `capabilities` record.
@@ -316,7 +354,8 @@ An empty record means the exercise requires no software.
 Give each `activities` entry a local ID.
 Use letters, digits, underscores and hyphens for the ID, with lowercase letters for capability keys.
 Keep `requires` inside the exercise local and in teaching order.
-List registry bindings in each activity’s `outcomes`. Standalone lab validation checks the format and plan prefix.
+List registry bindings in each activity’s `outcomes`.
+Standalone lab validation checks the format and plan prefix.
 The weekly loader resolves them against the scheduling plan and checks activity and assessment coverage.
 
 #### Worked example — Compare two repairs
@@ -391,10 +430,13 @@ Membership and reading links never supply teaching roles.
 - List lecture exposure in `lecture.introduce`.
 - For learning across an activity, use `teaching`, for example `teaching = { "%{r.principles.replacement_reuses_mounted_data.id}" = "guided" }`.
   Record narrower links on the [operation](#activity-operations) where they apply.
-  Activity `requires` orders earlier activities. Operation `requires` names prior learning.
-- List items needed for an outcome in `items`. Keep prerequisite outcomes in `requires`.
+  Activity `requires` orders earlier activities.
+  Operation `requires` names prior learning.
+- List items needed for an outcome in `items`.
+  Keep prerequisite outcomes in `requires`.
 - On a check, use `items` only for the subset of the linked outcomes that the prompt can establish.
-  Use `guidance` for `guided` or `independent` work. Omitted guidance stays unknown.
+  Use `guidance` for `guided` or `independent` work.
+  Omitted guidance stays unknown.
   Classify checks in [competencies.ncl](../curriculum/competencies.ncl) under `checks.<plan key>`.
   The counting pilot retains `pilot` and remains the detailed example in the HTML review.
 
@@ -402,29 +444,32 @@ Membership and reading links never supply teaching roles.
 
 Open the [weekly review](../plans/review.md) before scheduling a new pilot.
 Run `python3 -B design/helpers/render_readiness.py` after changing the sources.
-Use `--check` to detect drift. Keep editorial status, build availability and observed support separate.
+Use `--check` to detect drift.
+Keep editorial status, build availability and observed support separate.
 
-| Level | Evidence to inspect |
-| --- | --- |
-| Outline | Teaching problem or performance check, depth limit, level and time budgets |
-| Learning design | Outcomes with actions, criteria, limits, competency targets and reasons. Each check has evidence, limits and a classification. |
-| Activity design | Scheduled work with support, supplied choices, decisions, results and tools for operations and sampled checks |
-| Implementation specification | Scheduled exercise implementations and direct software needs for lectures, draft exercises and checks |
-| Rehearsal | Instructor acceptance and a timed walkthrough on the matching build and environment with all observations and capability verdicts |
+| Level                        | Evidence to inspect                                                                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Outline                      | Teaching problem or performance check, depth limit, level and time budgets                                                        |
+| Learning design              | Outcomes with actions, criteria, limits, competency targets and reasons. Each check has evidence, limits and a classification.    |
+| Activity design              | Scheduled work with support, supplied choices, decisions, results and tools for operations and sampled checks                     |
+| Implementation specification | Scheduled exercise implementations and direct software needs for lectures, draft exercises and checks                             |
+| Rehearsal                    | Instructor acceptance and a timed walkthrough on the matching build and environment with all observations and capability verdicts |
 
 Inspect fixtures, reset steps and observable results in each [lab exercise directory](../labs/README.md#exercise-layout).
-The first four levels report fields independently. Broken references fail validation.
-An omitted list is unknown. Use an empty list only for a reviewed absence.
+The first four levels report fields independently.
+Broken references fail validation.
+An omitted list is unknown.
+Use an empty list only for a reviewed absence.
 The defense has no lecture, so lecture requirements are inapplicable there.
 Use `no_software` to explain why an activity needs no software.
 
 ### Review the two pilots together
 
-| Question | [Week 3](../plans/review.md#week-3) | [Week 7](../plans/review.md#week-7) |
-| --- | --- | --- |
-| What did the student decide? | Predict which vote survives a storage change before revealing the result. A supplied lookup leaves probe selection untested. | Select poll and voter filters before hints. Record which decisions a hint supplied. |
-| What would discriminate between explanations? | Compare absence with failed access and reattach the original volume. | Check voter identity and the control poll even when the total agrees. |
-| What still needs evidence? | The pilot lacks an executable lookup. Verify laptop and staging separately. | Staff tool supply is unknown. Time the local trace, reset and both replays at the pin. |
+| Question                                      | [Week 3](../plans/review.md#week-3)                                                                                          | [Week 7](../plans/review.md#week-7)                                                    |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| What did the student decide?                  | Predict which vote survives a storage change before revealing the result. A supplied lookup leaves probe selection untested. | Select poll and voter filters before hints. Record which decisions a hint supplied.    |
+| What would discriminate between explanations? | Compare absence with failed access and reattach the original volume.                                                         | Check voter identity and the control poll even when the total agrees.                  |
+| What still needs evidence?                    | The pilot lacks an executable lookup. Verify laptop and staging separately.                                                  | Staff tool supply is unknown. Time the local trace, reset and both replays at the pin. |
 
 For other weeks, identify a changed case and record which decisions remain independent.
 Schedule each exercise once and identify the software required for each decision.
@@ -436,24 +481,29 @@ Store optional evidence in `plans/plan/PLAN-NN/review.toml` beside the plan.
 Copy the current input revision printed in the generated weekly review only after inspecting those inputs.
 It covers the plan, lecture material, session, slide coverage, outcome competencies, weekly target, check classifications and scheduled catalog records.
 It also includes the private lab’s top-level Nickel files and exercise specs, including draft prompts.
-A changed input makes prior evidence stale. Repeat the affected review or walkthrough before updating the revision.
+A changed input makes prior evidence stale.
+Repeat the affected review or walkthrough before updating the revision.
 
-- In `[review]`, record `revision`, `reviewer`, the judgment of decision quality in `decisions`,
-  and the judgment of evidence sufficiency in `evidence`. Use `verdict = "accepted"` or `"revise"`.
+- In `[review]`, record `revision`, `reviewer`, the judgment of decision quality in `decisions`, and the judgment of evidence sufficiency in `evidence`.
+  Use `verdict = "accepted"` or `"revise"`.
 - For an exercise schedule, use the lab commit pinned in the course and set `environment` under `lab` to the exact tested configuration.
   Report each activity’s observed `result` in a table such as `[rehearsal.observations."LAB-07/EX-04/compare"]`.
   Include draft activities by their report ID and qualify capability keys as `"LAB-07/EX-04/replay"`.
-- In `[rehearsal]`, record `revision`, `observer`, matching `build` and `environment`, measured `minutes`
-  and unresolved `deviations`. The budget covers the scheduled investigation or defense work excluding the shared routine.
-  Use `deviations = []` only after checking for discrepancies. Record a successful run as `verdict = "passed"`.
+- In `[rehearsal]`, record `revision`, `observer`, matching `build` and `environment`, measured `minutes` and unresolved `deviations`.
+  The budget covers the scheduled investigation or defense work excluding the shared routine.
+  Use `deviations = []` only after checking for discrepancies.
+  Record a successful run as `verdict = "passed"`.
 - In `[rehearsal.capabilities]`, record each scheduled capability as `"provided"`, `"missing"` or `"unverified"`.
-  If there are no required capabilities, include the empty table to record that review. Only a complete run within budget with all capabilities provided can pass. Retain sensitive traces in the private repository.
+  If there are no required capabilities, include the empty table to record that review.
+  Only a complete run within budget with all capabilities provided can pass.
+  Retain sensitive traces in the private repository.
 
 ## Review topic coverage by week
 
 Open [topic coverage](../curriculum/topic-coverage.md) to follow an item across scheduled weeks.
 The report groups course concepts and principles by the [wiki articles](../../wiki/CONTRIBUTING.md#writing-a-topic-article) that define or explicitly include them.
-It skips topics with no course terms. A shared item appears under each of its topics.
+It skips topics with no course terms.
+A shared item appears under each of its topics.
 Items with teaching links but no recorded membership appear separately.
 The time total counts each activity with explicit exposure or practice once, even when several items or outcomes share it.
 
@@ -483,7 +533,8 @@ Published port still appears there and in [networking](../../wiki/networking.md)
 The database and networking groups kept their members.
 Authorization moved from Security to [access](../../wiki/access.md).
 Quality’s measurement boundary and Testing’s test oracle now appear together because [one article](../../wiki/testing.md) defines both.
-[Quality](../../wiki/quality.md) also includes measurement boundary. The additional rows in weeks 3, 4 and 7 record unknown roles and add no teaching time.
+[Quality](../../wiki/quality.md) also includes measurement boundary.
+The additional rows in weeks 3, 4 and 7 record unknown roles and add no teaching time.
 
 ### Trace coverage across plans
 
@@ -503,13 +554,18 @@ Quality’s measurement boundary and Testing’s test oracle now appear together
 ### Trace exercise prerequisites
 
 Open the [prerequisite review](../curriculum/prerequisites.md) to compare each scheduled exercise’s `requires` with earlier teaching.
-The exercise pages derive prior learning by walking operations in order, first within each activity and then across the exercise. Explicit lab entry requirements still apply independently.
+The exercise pages derive prior learning by walking operations in order, first within each activity and then across the exercise.
+Explicit lab entry requirements still apply independently.
 The report also shows activity assumptions and each operation’s `requires` at the point of use.
-Only earlier operations can prepare a later operation within the same activity. An unsequenced activity link cannot establish that order.
-The report shows other exercises in the same lab for context. They cannot satisfy an exercise’s prerequisites.
+Only earlier operations can prepare a later operation within the same activity.
+An unsequenced activity link cannot establish that order.
+The report shows other exercises in the same lab for context.
+They cannot satisfy an exercise’s prerequisites.
 Unscheduled proposals, stack membership, outcomes and check prompts earn no teaching credit.
-Only a check’s explicit `items` appear in the last column. Follow its link for the prompt and limits.
-An unplaced check has unknown order. Guidance left unspecified stays unknown.
+Only a check’s explicit `items` appear in the last column.
+Follow its link for the prompt and limits.
+An unplaced check has unknown order.
+Guidance left unspecified stays unknown.
 
 Use `reviewed_items` only after reviewing that week’s mapping for the item.
 A missing role is a confirmed gap only if every week through use has been reviewed for it.
@@ -524,22 +580,29 @@ python3 -B design/helpers/test_prerequisites.py
 
 > **Example — Lecture Polls.**
 > A student matches `POST /polls/17/vote` to the FastAPI route `POST /polls/{poll_id}/vote`, then follows the handler to the write.
-> FastAPI also manages application lifespan. Locating the write requires no decision about startup or shutdown.
+> FastAPI also manages application lifespan.
+> Locating the write requires no decision about startup or shutdown.
 > The fifth operation of `LAB-07/EX-02/inspect` assumes [source navigation](../competencies/cmp/CMP-015.md).
-> Guided practice in `LAB-07/EX-02/join` comes later. The filter demonstration samples stored state, leaving independent navigation untested.
+> Guided practice in `LAB-07/EX-02/join` comes later.
+> The filter demonstration samples stored state, leaving independent navigation untested.
 
 ## Review planned tool exposure
 
 The [matrix and weekly summary](../curriculum/tools.md) cover all plans in week order.
 Keep `lecture`, `staff_tools` and each literal `id` assignment on separate lines so evidence links can point to the corresponding source lines.
-Keep tool IDs in the teaching records. Each category is independent.
+Keep tool IDs in the teaching records.
+Each category is independent.
 
-- Use the top-level `staff_tools` array for interfaces staff provision. Supply alone gives no student exposure or practice credit.
+- Use the top-level `staff_tools` array for interfaces staff provision.
+  Supply alone gives no student exposure or practice credit.
 - In `lecture`, use `mentioned_tools` and `demonstrated_tools` arrays of TOOL IDs.
-  An omitted array means unknown. An empty array means reviewed with no tools in that category.
-- Select tools in each operation’s `tools` array. Use an empty list for paper work and omit the field for an unresolved choice.
+  An omitted array means unknown.
+  An empty array means reviewed with no tools in that category.
+- Select tools in each operation’s `tools` array.
+  Use an empty list for paper work and omit the field for an unresolved choice.
   Demonstrations and assumptions give no practice credit.
-  An unmapped operation leaves the lab list incomplete. Other catalogue options receive no credit.
+  An unmapped operation leaves the lab list incomplete.
+  Other catalogue options receive no credit.
 - For checks classified as `Quiz` or `Sample` in [competencies.ncl](../curriculum/competencies.ncl), list `tested_tools` using the same array convention.
   Include only tools the question tests or the individual practical check requires students to use.
   The [repair rubrics](../assessment/assessment.md#verify-the-first-repair) call for OpenObserve and pgAdmin at separate checkpoints.
@@ -547,9 +610,11 @@ Keep tool IDs in the teaching records. Each category is independent.
 
 A question mark alongside named tools means the list may be incomplete.
 The report counts each newly encountered interface once per week, even when several operations use it.
-Incomplete earlier coverage leaves the introduction count unknown. Positive evidence still confirms reuse across gaps.
+Incomplete earlier coverage leaves the introduction count unknown.
+Positive evidence still confirms reuse across gaps.
 Prerequisite warnings distinguish missing selections, unknown practice history and reviewed records without earlier practice.
-Tool assumptions are checked in operation order. A check follows its named checkpoint.
+Tool assumptions are checked in operation order.
+A check follows its named checkpoint.
 Without a checkpoint, only previous weeks establish prior practice.
 Regenerate after changing the inputs, including operation links or tool titles, and commit the review with them.
 
@@ -568,9 +633,13 @@ The catalogue reads expected performance and dependencies from the CMP headings.
 In `progression`, give each plan key a list of rows with the stage, applicable CMP IDs from its `practice` list and a decision review.
 Use `Modelling`, `Guided practice`, `Independent attempt`, `Independent assessment`, `Assumed` or `Unknown support`.
 Describe who selects the observation, predicts and explains it, the available help and what changes on the next attempt.
-Keep separate rows when help changes. Cite the prompt in the linked plan and record any actual hints during delivery.
-Missing reviews retain unknown support. Outcome and activity IDs come from the plans. Check links determine eligible weeks, so one shared check can appear twice.
-A result measures behavior only. Review these judgments after changing a prompt or its support.
+Keep separate rows when help changes.
+Cite the prompt in the linked plan and record any actual hints during delivery.
+Missing reviews retain unknown support.
+Outcome and activity IDs come from the plans.
+Check links determine eligible weeks, so one shared check can appear twice.
+A result measures behavior only.
+Review these judgments after changing a prompt or its support.
 
 Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
 Use **Weekly problems** to review each session’s professional task and limits.
@@ -617,7 +686,8 @@ The [template](review.template.html) contains the offline controls and course-wi
 - Review the period prompts and final criteria against the assessment documents whenever rules change.
   A sampled checkpoint can satisfy a participation requirement even with help.
   Only agreed required minima count toward guaranteed proficiency in the coverage query.
-  The exam criteria are proposed rubric rows. None establishes an agreed minimum.
+  The exam criteria are proposed rubric rows.
+  None establishes an agreed minimum.
   The gap explanations are instructor judgments, not automatic deductions from scores.
   Revisit them, the template and regression expectations if a rule changes.
 

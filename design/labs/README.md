@@ -8,14 +8,14 @@ Use the [instructor lifecycle](lifecycle.md) to check out sources, prepare a rel
 
 ## Ownership
 
-| Owner | What it maintains |
-| --- | --- |
-| Course | The [syllabus](../../syllabus.md), course-wide policies and links to published labs |
-| Weekly plan | Learning outcomes, quiz prompts and coordination of lectures and labs |
-| Lab | Its student README, environment, runnable software, dependencies, software tests, shared setup, exercise order, submission checks and total time |
-| Exercise | Its instructions, activities, minutes, prerequisites, practical checks, evidence requirements, fixtures, patches and reset steps |
-| Course design | Shared [lab](lab.ncl) and [exercise](exercise.ncl) contracts, authoring conventions and instructor procedures |
-| Course tooling | Validation, rendering, release staging and [tests of those operations](../helpers/test_labs.py), including the public fixture |
+| Owner          | What it maintains                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Course         | The [syllabus](../../syllabus.md), course-wide policies and links to published labs                                                              |
+| Weekly plan    | Learning outcomes, quiz prompts and coordination of lectures and labs                                                                            |
+| Lab            | Its student README, environment, runnable software, dependencies, software tests, shared setup, exercise order, submission checks and total time |
+| Exercise       | Its instructions, activities, minutes, prerequisites, practical checks, evidence requirements, fixtures, patches and reset steps                 |
+| Course design  | Shared [lab](lab.ncl) and [exercise](exercise.ncl) contracts, authoring conventions and instructor procedures                                    |
+| Course tooling | Validation, rendering, release staging and [tests of those operations](../helpers/test_labs.py), including the public fixture                    |
 
 Students start at the root README of the published lab repository.
 Explain the purpose, prerequisites, setup and verification there.
@@ -46,20 +46,23 @@ Their software and fixtures are still in development.
 
 Use the two-digit week number in the source directory and [published repository name](lifecycle.md#repository-isolation).
 
-| Role | Week 7 |
-| --- | --- |
-| Private instructor repository | `inno-s27-set/labs` |
-| Source directory | `lab-07/` |
-| Published repository | `inno-s27-set/inno-s27-set-lab-07` |
-| Student fork | `<username>/inno-s27-set-lab-07` |
+| Role                          | Week 7                             |
+| ----------------------------- | ---------------------------------- |
+| Private instructor repository | `inno-s27-set/labs`                |
+| Source directory              | `lab-07/`                          |
+| Published repository          | `inno-s27-set/inno-s27-set-lab-07` |
+| Student fork                  | `<username>/inno-s27-set-lab-07`   |
 
 ## Exercise layout
 
-An exercise is a unit of practice. A task is an action within it.
+An exercise is a unit of practice.
+A task is an action within it.
 Give each exercise a problem, a reproducible starting state and an evidence check.
 Students can start any exercise without a solution, patch or saved data from another exercise.
-Link shared setup and reset instructions wherever they are needed. A setup exercise can ask students to verify the environment independently.
-Students with a working environment can go straight to the check. In the supervised final lab, keep the quiz first and verify the workspace immediately afterwards.
+Link shared setup and reset instructions wherever they are needed.
+A setup exercise can ask students to verify the environment independently.
+Students with a working environment can go straight to the check.
+In the supervised final lab, keep the quiz first and verify the workspace immediately afterwards.
 Give every exercise a directory named `lab/exercises/exercise-NN/`, where `NN` is its two-digit number within the lab.
 Edit the title and instructions in `exercise.ncl` and [generate the adjacent README](lifecycle.md#generate-and-stage-student-instructions).
 Link to each exercise README from the lab's root README.
@@ -84,29 +87,38 @@ lab/exercises/
 
 The [weekly plan](../helpers/README.md#schedule-an-exercise) resolves the lab-local ID to this directory at the pinned lab revision.
 In its README, identify the software version students run and explain how to reproduce each state.
-Link shared code and setup where useful. Specify any extra fixtures, patches or local replay, what to observe and how to reset and verify the starting state.
+Link shared code and setup where useful.
+Specify any extra fixtures, patches or local replay, what to observe and how to reset and verify the starting state.
 Keep lecture-only fixtures with the demonstration and grading cases with the assessment or checker.
 
 Each exercise starts from the lab's working baseline without requiring patches from another exercise.
 In its README, describe the starting data and how to reproduce it.
-Provide deliberate faults and candidate repairs as patch files beside the exercise README. Keep replacement implementations out of the instructions.
+Provide deliberate faults and candidate repairs as patch files beside the exercise README.
+Keep replacement implementations out of the instructions.
 Link each patch and explain how to apply, verify and reverse it from the lab root while preserving student edits.
 
-- `change.patch` applies to the working baseline. It may introduce a regression or add new functionality that contains a bug.
+- `change.patch` applies to the working baseline.
+  It may introduce a regression or add new functionality that contains a bug.
   State the intended behavior, including any new requirements.
 - `candidate-a.patch`, `candidate-b.patch` and subsequent candidates each apply to the same changed state with identical data.
-  Test each candidate separately. A repair must preserve all required behavior, so reverting the change only works if it also preserves any required new functionality.
+  Test each candidate separately.
+  A repair must preserve all required behavior, so reverting the change only works if it also preserves any required new functionality.
 
 ### Switching candidates
 
-Reverse the active candidate before applying another. This leaves `change.patch` in effect.
-Reversing a patch only changes files. Explain how to restore any data the checks modify and when to rebuild or restart the application.
-If a patch fails or student edits could be lost, stop and use a separate clean checkout. Keep the original checkout and saved evidence.
+Reverse the active candidate before applying another.
+This leaves `change.patch` in effect.
+Reversing a patch only changes files.
+Explain how to restore any data the checks modify and when to rebuild or restart the application.
+If a patch fails or student edits could be lost, stop and use a separate clean checkout.
+Keep the original checkout and saved evidence.
 
 ### Worked example — Compare two candidates
 
-Run each group separately from the student repository root. Start with a clean checkout and the exercise’s starting data.
-The commands use Lab 07, Exercise 4. Substitute the directory for your exercise.
+Run each group separately from the student repository root.
+Start with a clean checkout and the exercise’s starting data.
+The commands use Lab 07, Exercise 4.
+Substitute the directory for your exercise.
 
 ```sh
 ex=lab/exercises/exercise-04
@@ -132,12 +144,15 @@ Before publication, [verify every patch in the student release](lifecycle.md#pre
 ## Lab-owned Nickel specifications
 
 The [public fixture](../helpers/fixtures/lab-07/lab/lab.ncl) shows how to author a lab in the course checkout.
-For Labs 01–10, the `exercises` record in `lab/lab.ncl` maps local IDs to imported specs. The recommended order follows ascending IDs regardless of field order.
+For Labs 01–10, the `exercises` record in `lab/lab.ncl` maps local IDs to imported specs.
+The recommended order follows ascending IDs regardless of field order.
 The lab owns its environment, software requirements, stack, total time and shared routine.
 Each `exercise.ncl` owns its minutes, student instructions, teaching material and `checks`.
 For a sampled demonstration, set `checkpoint` to the local ID of a student activity in the same exercise.
-Put checks of the submitted work as a whole in `lab/lab.ncl`. Keep quiz prompts in the weekly plan.
-Weekly plans import the schedule as `lab`. Reports and student pages read the same schedule.
+Put checks of the submitted work as a whole in `lab/lab.ncl`.
+Keep quiz prompts in the weekly plan.
+Weekly plans import the schedule as `lab`.
+Reports and student pages read the same schedule.
 
 For a draft, use the [draft contract](draft.ncl) and set `draft = true`.
 Drafts generate preview pages and cannot be staged for release.
@@ -150,18 +165,25 @@ When the exercise is ready, remove the draft field and complete the full contrac
    Import each spec under its matching ID, as in `"EX-01" = import "exercises/exercise-01/exercise.ncl"`.
 2. Put each [exercise spec](../helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
    Match its `EX-NN` ID to the directory and keep it through title or schedule changes.
-   Use the [exercise contract](exercise.ncl). Put publishable instructions in `student` and private evidence in `instructor`.
-3. List prior concepts, principles and competencies in the exercise’s `requires`. Give each activity one ordered list of [expected operations](../helpers/README.md#activity-operations) with the learning needed, introduced or practised at each step.
-   List named outcome bindings from the [weekly plan](../helpers/README.md#detailed-lab-plans) in each activity’s `outcomes`. The course loader resolves these references when it assembles the plan.
-   Record teaching roles, support and estimated minutes. An activity’s `requires` names earlier activities in the same exercise.
+   Use the [exercise contract](exercise.ncl).
+   Put publishable instructions in `student` and private evidence in `instructor`.
+3. List prior concepts, principles and competencies in the exercise’s `requires`.
+   Give each activity one ordered list of [expected operations](../helpers/README.md#activity-operations) with the learning needed, introduced or practised at each step.
+   List named outcome bindings from the [weekly plan](../helpers/README.md#detailed-lab-plans) in each activity’s `outcomes`.
+   The course loader resolves these references when it assembles the plan.
+   Record teaching roles, support and estimated minutes.
+   An activity’s `requires` names earlier activities in the same exercise.
 4. When activities are defined, their minutes must add up to the exercise budget.
    Add all exercise budgets and `routine_minutes` to get the lab total.
    Reserve 80 minutes for the shared routine or use zero when the exercises cover the full session.
 
 > **Example — Lecture Polls.**
-> The fixture runs FastAPI and PostgreSQL. Students need the composite key concept to predict the rows.
-> They use psql for the read-only query. Both `stack` and `operations[].tools` use the same tool registry.
-> Refer to the prediction as `LAB-07/EX-03/predict` outside the lab. Another lab can have its own `EX-03`.
+> The fixture runs FastAPI and PostgreSQL.
+> Students need the composite key concept to predict the rows.
+> They use psql for the read-only query.
+> Both `stack` and `operations[].tools` use the same tool registry.
+> Refer to the prediction as `LAB-07/EX-03/predict` outside the lab.
+> Another lab can have its own `EX-03`.
 
 From the course root, validate the fixture and list its qualified IDs.
 Replace `design/helpers/fixtures/lab-07` with a lab checkout that uses these contracts to validate its scheduled exercises.

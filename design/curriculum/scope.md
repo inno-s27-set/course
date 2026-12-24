@@ -49,7 +49,8 @@ They establish neither the 2027 requirements nor how often students struggled wi
 Each plan lists the time budget for each scheduled session.
 Labs marked for the shared routine reserve 80 minutes (15 for the quiz, 20 for fork and setup, 25 for peer review, 20 for recovery and debrief).
 Each bullet in those labs represents an exercise, including its evidence, report work and verification.
-The exercises share 100 minutes. Each has its own starting state and can be attempted independently.
+The exercises share 100 minutes.
+Each has its own starting state and can be attempted independently.
 Setup, investigation workshop and defense plans show the full session.
 These are planning estimates awaiting timing data from first-year students.
 
@@ -116,23 +117,33 @@ Keep exam minimums provisional pending [timing, TA agreement and institutional r
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-01/brief.md)
 
-**Lab exercises** · [LAB-01/EX-01 · 1. Check your development environment](../plans/plan/PLAN-01/brief.md#lab-01ex-01), [LAB-01/EX-02 · 2. Run the vote counter](../plans/plan/PLAN-01/brief.md#lab-01ex-02), [LAB-01/EX-03 · 3. Review a patch and repeat the check](../plans/plan/PLAN-01/brief.md#lab-01ex-03)
+**Lab exercises** · [LAB-01/EX-01 · 1.
+Check your development environment](../plans/plan/PLAN-01/brief.md#lab-01ex-01), [LAB-01/EX-02 · 2.
+Run the vote counter](../plans/plan/PLAN-01/brief.md#lab-01ex-02), [LAB-01/EX-03 · 3.
+Review a patch and repeat the check](../plans/plan/PLAN-01/brief.md#lab-01ex-03)
 
 [Topic notes](../delivery/lab-lifecycle.md) · Runnable foundation
 
 **Lecture · 90 min**
 
-Predict the latest choice for each voter in a Python dictionary. A Nix shell pins project tools but requires activation in each new terminal. Compare what a host installation makes available.
+Predict the latest choice for each voter in a Python dictionary.
+A Nix shell pins project tools but requires activation in each new terminal.
+Compare what a host installation makes available.
 
 **Lab · 180 min**
 
-- 110 min — 1. Check your development environment
-- 25 min — 2. Run the vote counter
-- 45 min — 3. Review a patch and repeat the check
+- 110 min — 1.
+  Check your development environment
+- 25 min — 2.
+  Run the vote counter
+- 45 min — 3.
+  Review a patch and repeat the check
 
-**Apply** — Locate a tool inside the shell and run the Python tally check for a switch from A to B from a fresh checkout. Record any step completed only on a partner’s machine.
+**Apply** — Locate a tool inside the shell and run the Python tally check for a switch from A to B from a fresh checkout.
+Record any step completed only on a partner’s machine.
 
-**Depth limit** — Use the platform guide. Defer Nix authoring and independent Git recovery.
+**Depth limit** — Use the platform guide.
+Defer Nix authoring and independent Git recovery.
 
 ## Week 2 — The teacher still sees the wrong poll results after a merge
 
@@ -140,26 +151,37 @@ Predict the latest choice for each voter in a Python dictionary. A Nix shell pin
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-02/brief.md)
 
-**Lab exercises** · [LAB-02/EX-01 · 1. Run the local app](../plans/plan/PLAN-02/brief.md#lab-02ex-01), [LAB-02/EX-02 · 2. Trace the wrong results link](../plans/plan/PLAN-02/brief.md#lab-02ex-02), [LAB-02/EX-03 · 3. Review the link correction](../plans/plan/PLAN-02/brief.md#lab-02ex-03), [LAB-02/EX-04 · 4. Verify the deployed revision](../plans/plan/PLAN-02/brief.md#lab-02ex-04)
+**Lab exercises** · [LAB-02/EX-01 · 1.
+Run the local app](../plans/plan/PLAN-02/brief.md#lab-02ex-01), [LAB-02/EX-02 · 2.
+Trace the wrong results link](../plans/plan/PLAN-02/brief.md#lab-02ex-02), [LAB-02/EX-03 · 3.
+Review the link correction](../plans/plan/PLAN-02/brief.md#lab-02ex-03), [LAB-02/EX-04 · 4.
+Verify the deployed revision](../plans/plan/PLAN-02/brief.md#lab-02ex-04)
 
 [Topic notes](../delivery/collaboration.md) · Individual contributions
 
 **Lecture · 90 min**
 
-Protected branches make review visible but add a dependency on a partner. Compare a direct push using the same change.
+Protected branches make review visible but add a dependency on a partner.
+Compare a direct push using the same change.
 
 **Lab · 180 min**
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 10 min — 1. Run the local app
-- 25 min — 2. Trace the wrong results link
-- 35 min — 3. Review the link correction
-- 30 min — 4. Verify the deployed revision
+- 10 min — 1.
+  Run the local app
+- 25 min — 2.
+  Trace the wrong results link
+- 35 min — 3.
+  Review the link correction
+- 30 min — 4.
+  Verify the deployed revision
 
-**Apply** — Show the merged change and verify both poll links on staging. Explain why the page was still wrong after the merge.
+**Apply** — Show the merged change and verify both poll links on staging.
+Explain why the page was still wrong after the merge.
 
-**Depth limit** — Read a supplied workflow. Defer advanced history repair and grading written reviews.
+**Depth limit** — Read a supplied workflow.
+Defer advanced history repair and grading written reviews.
 
 ## Week 3 — Votes disappear when a container is replaced
 
@@ -167,29 +189,45 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-03/brief.md)
 
-**Lab exercises** · [LAB-03/EX-01 · 1. Start the recovery environment](../plans/plan/PLAN-03/brief.md#lab-03ex-01), [LAB-03/EX-02 · 2. Recover a stalled save](../plans/plan/PLAN-03/brief.md#lab-03ex-02), [LAB-03/EX-03 · 3. Compare restart and replacement](../plans/plan/PLAN-03/brief.md#lab-03ex-03), [LAB-03/EX-04 · 4. Verify the storage repair](../plans/plan/PLAN-03/brief.md#lab-03ex-04)
+**Lab exercises** · [LAB-03/EX-01 · 1.
+Start the recovery environment](../plans/plan/PLAN-03/brief.md#lab-03ex-01), [LAB-03/EX-02 · 2.
+Recover a stalled save](../plans/plan/PLAN-03/brief.md#lab-03ex-02), [LAB-03/EX-03 · 3.
+Compare restart and replacement](../plans/plan/PLAN-03/brief.md#lab-03ex-03), [LAB-03/EX-04 · 4.
+Verify the storage repair](../plans/plan/PLAN-03/brief.md#lab-03ex-04)
 
 [Topic notes](../plans/containers.md) · Reproducible configuration
 
 **Lecture · 90 min**
 
-> **Problem.** A student saves a vote. The team restarts the database container, then replaces it with the same configuration. The vote is still there after the restart. After replacement, a lookup for the same poll and voter returns no choice.
-> The student should be able to retrieve the vote after either operation. A deployment can erase customer work even when every service starts.
+> **Problem.**
+> A student saves a vote.
+> The team restarts the database container, then replaces it with the same configuration.
+> The vote is still there after the restart.
+> After replacement, a lookup for the same poll and voter returns no choice.
+> The student should be able to retrieve the vote after either operation.
+> A deployment can erase customer work even when every service starts.
 
-A volume preserves PostgreSQL data across replacement but complicates clean resets. Compare the container’s writable layer.
+A volume preserves PostgreSQL data across replacement but complicates clean resets.
+Compare the container’s writable layer.
 
 **Lab · 180 min**
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 5 min — 1. Start the recovery environment
-- 10 min — 2. Recover a stalled save
-- 35 min — 3. Compare restart and replacement
-- 50 min — 4. Verify the storage repair
+- 5 min — 1.
+  Start the recovery environment
+- 10 min — 2.
+  Recover a stalled save
+- 35 min — 3.
+  Compare restart and replacement
+- 50 min — 4.
+  Verify the storage repair
 
 **Analyze** — Given a changed mount, predict which record survives replacement and use the observed storage path to explain the result.
 
-**Depth limit** — Inspect supplied images and mounts. Explain automatic cleanup. Defer full manual teardown, orchestration and backup administration.
+**Depth limit** — Inspect supplied images and mounts.
+Explain automatic cleanup.
+Defer full manual teardown, orchestration and backup administration.
 
 ## Week 4 — The service responds on the VM but the laptop cannot reach it
 
@@ -197,28 +235,46 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-04/brief.md)
 
-**Lab exercises** · [LAB-04/EX-01 · 1. Verify the running build](../plans/plan/PLAN-04/brief.md#lab-04ex-01), [LAB-04/EX-02 · 2. Trace the unreachable request](../plans/plan/PLAN-04/brief.md#lab-04ex-02), [LAB-04/EX-03 · 3. Retest the route](../plans/plan/PLAN-04/brief.md#lab-04ex-03)
+**Lab exercises** · [LAB-04/EX-01 · 1.
+Verify the running build](../plans/plan/PLAN-04/brief.md#lab-04ex-01), [LAB-04/EX-02 · 2.
+Trace the unreachable request](../plans/plan/PLAN-04/brief.md#lab-04ex-02), [LAB-04/EX-03 · 3.
+Retest the route](../plans/plan/PLAN-04/brief.md#lab-04ex-03)
 
 [Topic notes](../plans/networking.md) · Release verification
 
 **Lecture · 90 min**
 
-> **Problem.** A developer tests the staging API on the VM. A teammate tries it from a laptop on the lab network. The API answers on VM loopback. The laptop cannot connect at the assigned VM address and port.
-> Both hosts should reach the API while the administrative viewer stays private. The team needs to let a customer try the release without exposing administrative data.
+> **Problem.**
+> A developer tests the staging API on the VM.
+> A teammate tries it from a laptop on the lab network.
+> The API answers on VM loopback.
+> The laptop cannot connect at the assigned VM address and port.
+> Both hosts should reach the API while the administrative viewer stays private.
+> The team needs to let a customer try the release without exposing administrative data.
 
-Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Trace a laptop request through a published VM port to Caddy and the application. Predict which destinations a loopback-only mapping accepts. Introduce the exam format.
+Building from source makes the checkout visible but takes time and can diverge from CI.
+Compare pulling a pinned image.
+Trace a laptop request through a published VM port to Caddy and the application.
+Predict which destinations a loopback-only mapping accepts.
+Introduce the exam format.
 
 **Lab · 180 min**
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 35 min — 1. Verify the running build
-- 35 min — 2. Trace the unreachable request
-- 30 min — 3. Retest the route
+- 35 min — 1.
+  Verify the running build
+- 35 min — 2.
+  Trace the unreachable request
+- 30 min — 3.
+  Retest the route
 
-**Analyze** — Identify the failed hop and show that the declared route and external HTTP response meet the requirement. Report checkout and running build separately. Leave identity unresolved if the build identifier is missing.
+**Analyze** — Identify the failed hop and show that the declared route and external HTTP response meet the requirement.
+Report checkout and running build separately.
+Leave identity unresolved if the build identifier is missing.
 
-**Depth limit** — Use the assigned IP and port. Defer DNS administration, TLS provisioning and production operations.
+**Depth limit** — Use the assigned IP and port.
+Defer DNS administration, TLS provisioning and production operations.
 
 ## Week 5 — A teacher cannot close their own poll
 
@@ -226,26 +282,37 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-05/brief.md)
 
-**Lab exercises** · [LAB-05/EX-01 · 1. Start the local teacher session](../plans/plan/PLAN-05/brief.md#lab-05ex-01), [LAB-05/EX-02 · 2. Trace a teacher session](../plans/plan/PLAN-05/brief.md#lab-05ex-02), [LAB-05/EX-03 · 3. Inspect the ownership check](../plans/plan/PLAN-05/brief.md#lab-05ex-03), [LAB-05/EX-04 · 4. Check both teachers](../plans/plan/PLAN-05/brief.md#lab-05ex-04)
+**Lab exercises** · [LAB-05/EX-01 · 1.
+Start the local teacher session](../plans/plan/PLAN-05/brief.md#lab-05ex-01), [LAB-05/EX-02 · 2.
+Trace a teacher session](../plans/plan/PLAN-05/brief.md#lab-05ex-02), [LAB-05/EX-03 · 3.
+Inspect the ownership check](../plans/plan/PLAN-05/brief.md#lab-05ex-03), [LAB-05/EX-04 · 4.
+Check both teachers](../plans/plan/PLAN-05/brief.md#lab-05ex-04)
 
 [Topic notes](../plans/browser.md) · Customer access
 
 **Lecture · 90 min**
 
-Demonstrate a breakpoint, caller inspection and resume in the session lookup. Server sessions allow central revocation but require a lookup. Compare a self-contained signed token before expiry.
+Demonstrate a breakpoint, caller inspection and resume in the session lookup.
+Server sessions allow central revocation but require a lookup.
+Compare a self-contained signed token before expiry.
 
 **Lab · 180 min**
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 10 min — 1. Start the local teacher session
-- 20 min — 2. Trace a teacher session
-- 30 min — 3. Inspect the ownership check
-- 40 min — 4. Check both teachers
+- 10 min — 1.
+  Start the local teacher session
+- 20 min — 2.
+  Trace a teacher session
+- 30 min — 3.
+  Inspect the ownership check
+- 40 min — 4.
+  Check both teachers
 
 **Analyze** — Use the API contract and a changed request to distinguish a missing session from an authenticated user lacking permission.
 
-**Depth limit** — Inspect the browser and API with disposable accounts. Defer frontend development and implementing authentication.
+**Depth limit** — Inspect the browser and API with disposable accounts.
+Defer frontend development and implementing authentication.
 
 ## Week 6 — A valid vote change gets the wrong status
 
@@ -253,26 +320,37 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-06/brief.md)
 
-**Lab exercises** · [LAB-06/EX-01 · 1. Prepare the vote change](../plans/plan/PLAN-06/brief.md#lab-06ex-01), [LAB-06/EX-02 · 2. Trace a vote change](../plans/plan/PLAN-06/brief.md#lab-06ex-02), [LAB-06/EX-03 · 3. Check the status repair](../plans/plan/PLAN-06/brief.md#lab-06ex-03), [LAB-06/EX-04 · 4. Test a switch after closure](../plans/plan/PLAN-06/brief.md#lab-06ex-04)
+**Lab exercises** · [LAB-06/EX-01 · 1.
+Prepare the vote change](../plans/plan/PLAN-06/brief.md#lab-06ex-01), [LAB-06/EX-02 · 2.
+Trace a vote change](../plans/plan/PLAN-06/brief.md#lab-06ex-02), [LAB-06/EX-03 · 3.
+Check the status repair](../plans/plan/PLAN-06/brief.md#lab-06ex-03), [LAB-06/EX-04 · 4.
+Test a switch after closure](../plans/plan/PLAN-06/brief.md#lab-06ex-04)
 
 [Topic notes](../plans/backend.md) · Maintenance and architecture
 
 **Lecture · 90 min**
 
-Separating the FastAPI handler and service makes a rule easier to test in isolation but adds a call to trace. Compare an inline rule.
+Separating the FastAPI handler and service makes a rule easier to test in isolation but adds a call to trace.
+Compare an inline rule.
 
 **Lab · 180 min**
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 10 min — 1. Prepare the vote change
-- 25 min — 2. Trace a vote change
-- 30 min — 3. Check the status repair
-- 35 min — 4. Test a switch after closure
+- 10 min — 1.
+  Prepare the vote change
+- 25 min — 2.
+  Trace a vote change
+- 30 min — 3.
+  Check the status repair
+- 35 min — 4.
+  Test a switch after closure
 
-**Apply** — Pause a second request, show its input and caller and identify the value that selected the branch. A passing test leaves debugger use unobserved.
+**Apply** — Pause a second request, show its input and caller and identify the value that selected the branch.
+A passing test leaves debugger use unobserved.
 
-**Depth limit** — Navigate supplied code and make a small change. Defer designing a new architecture and writing ADRs.
+**Depth limit** — Navigate supplied code and make a small change.
+Defer designing a new architecture and writing ADRs.
 
 ## Week 7 — Why does Ana’s vote still count for A after the total is fixed?
 
@@ -280,7 +358,11 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-07/brief.md)
 
-**Lab exercises** · [LAB-07/EX-01 · 1. Run and verify the application](../plans/plan/PLAN-07/brief.md#lab-07ex-01), [LAB-07/EX-02 · 2. Change a vote](../plans/plan/PLAN-07/brief.md#lab-07ex-02), [LAB-07/EX-03 · 3. Explain two wrong results](../plans/plan/PLAN-07/brief.md#lab-07ex-03), [LAB-07/EX-04 · 4. Compare two repairs](../plans/plan/PLAN-07/brief.md#lab-07ex-04)
+**Lab exercises** · [LAB-07/EX-01 · 1.
+Run and verify the application](../plans/plan/PLAN-07/brief.md#lab-07ex-01), [LAB-07/EX-02 · 2.
+Change a vote](../plans/plan/PLAN-07/brief.md#lab-07ex-02), [LAB-07/EX-03 · 3.
+Explain two wrong results](../plans/plan/PLAN-07/brief.md#lab-07ex-03), [LAB-07/EX-04 · 4.
+Compare two repairs](../plans/plan/PLAN-07/brief.md#lab-07ex-04)
 
 [Topic notes](../plans/database.md) · Changed acceptance criteria
 
@@ -288,23 +370,37 @@ Can the total be right when the choices are wrong?
 
 **Lecture · 90 min**
 
-> **Problem.** In poll 41, voter 8 chose A and voter 9 chose B. Voter 9 switches to A and receives confirmation. The results still show one vote for A and one for B.
-> Only the latest choice counts, so A should have two votes and B none. The teacher sees a tie instead of a unanimous result. Checking the total alone would miss the error.
+> **Problem.**
+> In poll 41, voter 8 chose A and voter 9 chose B.
+> Voter 9 switches to A and receives confirmation.
+> The results still show one vote for A and one for B.
+> Only the latest choice counts, so A should have two votes and B none.
+> The teacher sees a tie instead of a unanimous result.
+> Checking the total alone would miss the error.
 
-Compare a history of accepted votes with a view of current choices. Predict both counts before grouping by choice within one poll.
+Compare a history of accepted votes with a view of current choices.
+Predict both counts before grouping by choice within one poll.
 
 **Lab · 180 min**
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 10 min — 1. Run and verify the application
-- 35 min — 2. Change a vote
-- 30 min — 3. Explain two wrong results
-- 25 min — 4. Compare two repairs
+- 10 min — 1.
+  Run and verify the application
+- 35 min — 2.
+  Change a vote
+- 30 min — 3.
+  Explain two wrong results
+- 25 min — 4.
+  Compare two repairs
 
-**Analyze** — Trace the switch by ID. Explain 3/0, 2/0 and 1/1 from the replay. Choose an input that separates the tally candidates and defend both verdicts.
+**Analyze** — Trace the switch by ID.
+Explain 3/0, 2/0 and 1/1 from the replay.
+Choose an input that separates the tally candidates and defend both verdicts.
 
-**Depth limit** — Adapt supplied filters and interpret a supplied join. Keep the replay local. No patch deployment, debugger inspection or schema design is scheduled.
+**Depth limit** — Adapt supplied filters and interpret a supplied join.
+Keep the replay local.
+No patch deployment, debugger inspection or schema design is scheduled.
 
 ## Week 8 — CI passes while a changed vote counts for the wrong choice
 
@@ -312,26 +408,37 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-08/brief.md)
 
-**Lab exercises** · [LAB-08/EX-01 · 1. Run the baseline tests](../plans/plan/PLAN-08/brief.md#lab-08ex-01), [LAB-08/EX-02 · 2. Read the passing workflow](../plans/plan/PLAN-08/brief.md#lab-08ex-02), [LAB-08/EX-03 · 3. Test each choice](../plans/plan/PLAN-08/brief.md#lab-08ex-03), [LAB-08/EX-04 · 4. Compare the candidate repairs](../plans/plan/PLAN-08/brief.md#lab-08ex-04)
+**Lab exercises** · [LAB-08/EX-01 · 1.
+Run the baseline tests](../plans/plan/PLAN-08/brief.md#lab-08ex-01), [LAB-08/EX-02 · 2.
+Read the passing workflow](../plans/plan/PLAN-08/brief.md#lab-08ex-02), [LAB-08/EX-03 · 3.
+Test each choice](../plans/plan/PLAN-08/brief.md#lab-08ex-03), [LAB-08/EX-04 · 4.
+Compare the candidate repairs](../plans/plan/PLAN-08/brief.md#lab-08ex-04)
 
 [Topic notes](../plans/testing.md) · Release acceptance
 
 **Lecture · 90 min**
 
-A unit check gives quick feedback on the rule. A slower browser check also exercises integration and rendering. Compare which failures each could reveal.
+A unit check gives quick feedback on the rule.
+A slower browser check also exercises integration and rendering.
+Compare which failures each could reveal.
 
 **Lab · 180 min**
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 10 min — 1. Run the baseline tests
-- 20 min — 2. Read the passing workflow
-- 35 min — 3. Test each choice
-- 35 min — 4. Compare the candidate repairs
+- 10 min — 1.
+  Run the baseline tests
+- 20 min — 2.
+  Read the passing workflow
+- 35 min — 3.
+  Test each choice
+- 35 min — 4.
+  Compare the candidate repairs
 
 **Evaluate** — For a passing CI run, select the strongest claim supported by the executed checks and name a concrete untested case.
 
-**Depth limit** — Run and critique supplied tests. Defer building a test suite and designing CI from scratch.
+**Depth limit** — Run and critique supplied tests.
+Defer building a test suite and designing CI from scratch.
 
 ## Week 9 — Poll results time out on staging
 
@@ -339,26 +446,36 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-09/brief.md)
 
-**Lab exercises** · [LAB-09/EX-01 · 1. Check the staging client](../plans/plan/PLAN-09/brief.md#lab-09ex-01), [LAB-09/EX-02 · 2. Trace two requests](../plans/plan/PLAN-09/brief.md#lab-09ex-02), [LAB-09/EX-03 · 3. Count failed requests](../plans/plan/PLAN-09/brief.md#lab-09ex-03), [LAB-09/EX-04 · 4. Evaluate the results report](../plans/plan/PLAN-09/brief.md#lab-09ex-04)
+**Lab exercises** · [LAB-09/EX-01 · 1.
+Check the staging client](../plans/plan/PLAN-09/brief.md#lab-09ex-01), [LAB-09/EX-02 · 2.
+Trace two requests](../plans/plan/PLAN-09/brief.md#lab-09ex-02), [LAB-09/EX-03 · 3.
+Count failed requests](../plans/plan/PLAN-09/brief.md#lab-09ex-03), [LAB-09/EX-04 · 4.
+Evaluate the results report](../plans/plan/PLAN-09/brief.md#lab-09ex-04)
 
 [Topic notes](../plans/observability.md) · Customer trial support
 
 **Lecture · 90 min**
 
-A dashboard summarizes frequency but can obscure repeated events for one request. Compare the underlying logs and a trace of one attempt.
+A dashboard summarizes frequency but can obscure repeated events for one request.
+Compare the underlying logs and a trace of one attempt.
 
 **Lab · 180 min**
 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
-- 10 min — 1. Check the staging client
-- 25 min — 2. Trace two requests
-- 40 min — 3. Count failed requests
-- 25 min — 4. Evaluate the results report
+- 10 min — 1.
+  Check the staging client
+- 25 min — 2.
+  Trace two requests
+- 40 min — 3.
+  Count failed requests
+- 25 min — 4.
+  Evaluate the results report
 
 **Evaluate** — Show matching events for a fresh request, explain the deduplicated failure count and justify the performance verdict using the tested workload, timing boundary and all attempts, including failures.
 
-**Depth limit** — Use staff instrumentation and seeded activity. Defer alert configuration, tracing setup and load generation.
+**Depth limit** — Use staff instrumentation and seeded activity.
+Defer alert configuration, tracing setup and load generation.
 
 ## Week 10 — Investigate a fault and justify a repair
 
@@ -366,24 +483,36 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-10/brief.md)
 
-**Lab exercises** · [LAB-10/EX-01 · 1. Complete the final quiz](../plans/plan/PLAN-10/brief.md#lab-10ex-01), [LAB-10/EX-02 · 2. Verify the exam workspace](../plans/plan/PLAN-10/brief.md#lab-10ex-02), [LAB-10/EX-03 · 3. Investigate the failure](../plans/plan/PLAN-10/brief.md#lab-10ex-03), [LAB-10/EX-04 · 4. Justify and submit a repair](../plans/plan/PLAN-10/brief.md#lab-10ex-04)
+**Lab exercises** · [LAB-10/EX-01 · 1.
+Complete the final quiz](../plans/plan/PLAN-10/brief.md#lab-10ex-01), [LAB-10/EX-02 · 2.
+Verify the exam workspace](../plans/plan/PLAN-10/brief.md#lab-10ex-02), [LAB-10/EX-03 · 3.
+Investigate the failure](../plans/plan/PLAN-10/brief.md#lab-10ex-03), [LAB-10/EX-04 · 4.
+Justify and submit a repair](../plans/plan/PLAN-10/brief.md#lab-10ex-04)
 
 [Topic notes](../assessment/exam.md) · Reproducible bug reports
 
 **Lecture · 90 min**
 
-Revisit one incident and compare two earlier choices under changed constraints. Explain which benefit is lost and which cost remains.
+Revisit one incident and compare two earlier choices under changed constraints.
+Explain which benefit is lost and which cost remains.
 
 **Lab · 180 min**
 
-- 15 min — 1. Complete the final quiz
-- 15 min — 2. Verify the exam workspace
-- 75 min — 3. Investigate the failure
-- 75 min — 4. Justify and submit a repair
+- 15 min — 1.
+  Complete the final quiz
+- 15 min — 2.
+  Verify the exam workspace
+- 75 min — 3.
+  Investigate the failure
+- 75 min — 4.
+  Justify and submit a repair
 
-**Evaluate** — Match observations across a boundary and explain the fault. Test two patches separately from the same starting state on an input that distinguishes them. Verify the chosen repair on the original and comparison cases.
+**Evaluate** — Match observations across a boundary and explain the fault.
+Test two patches separately from the same starting state on an input that distinguishes them.
+Verify the chosen repair on the original and comparison cases.
 
-**Depth limit** — Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools. No AI assistance, peer help or sharing exam work.
+**Depth limit** — Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools.
+No AI assistance, peer help or sharing exam work.
 
 ## Week 11 — A maintainer challenges the explanation for a defect
 
@@ -397,11 +526,15 @@ Revisit one incident and compare two earlier choices under changed constraints. 
 
 **Defense · 180 min**
 
-Reproduce decisive evidence from the frozen submission. Respond to a changed input, requirement or observation under the same independence rules as lab 10.
+Reproduce decisive evidence from the frozen submission.
+Respond to a changed input, requirement or observation under the same independence rules as lab 10.
 
 - 150 min — Time 25 individual slots of six minutes each, including scoring and transitions
 - 30 min — Allow for delays and overruns
 
-**Analyze** — Justify predictions for both repairs aloud before running the changed case. Independently choose, run and interpret a check and explain what the possible results of the next check would mean.
+**Analyze** — Justify predictions for both repairs aloud before running the changed case.
+Independently choose, run and interpret a check and explain what the possible results of the next check would mean.
 
-**Depth limit** — Students may consult all diffs and choose their tools. Students who pass early in lab 10 are excused. Slot length remains provisional.
+**Depth limit** — Students may consult all diffs and choose their tools.
+Students who pass early in lab 10 are excused.
+Slot length remains provisional.

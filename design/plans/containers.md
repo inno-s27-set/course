@@ -35,7 +35,8 @@ A fresh vote now survives replacement because the new container [reuses the same
 The patch cannot recover the vote from the discarded layer.
 
 What if `/data` is a [bind mount](../../wiki/containers/storage.md#bind_mount) and the replacement points to a different, empty host directory?
-Does a missing vote prove deletion? Which directory would you check first, and why?
+Does a missing vote prove deletion?
+Which directory would you check first, and why?
 
 Practise the diagnosis in [Compare restart and replacement](plan/PLAN-03/brief.md#lab-03ex-03).
 
@@ -45,12 +46,12 @@ Consider these ideas for setup, networking, integration, staging and cleanup.
 Use quizzes for predictions and explanations.
 Check tool operation during labs using a live demonstration or an observable result.
 
-| Outcome | Bloom level | Lab task | Individual check |
-| --- | --- | --- | --- |
-| Explain images, containers, registries, tags and pinned versions | Understand | Match a running container to its image and the supplied configuration. | Given a newly published image, predict what happens to an already running container. |
-| Explain the supplied Dockerfile, build context and layer caching | Understand | Compare two builds after changing an input via a patch. | Given the copied paths and build order, identify the first affected step and explain why. |
-| Trace Compose services, environment variables, networks and ports | Analyze | Match a configured value to the running service and investigate the [staging connection failure](networking.md). | Given a changed mapping, select the endpoint for each client and justify the choice using supplied options. |
-| Distinguish a bind mount, named volume and container writable layer | Analyze | Predict which seeded files survive container replacement, then check. | Given another mount configuration, identify what survives replacement and what is lost when a volume is removed. |
-| Inspect health, logs and process state | Apply | Run the supplied health check, find a matching log entry and execute a diagnostic inside a container that includes a shell. | Show the selected service and the observation that explains its status. |
-| Inspect CPU, memory and disk use | Apply | Inspect the staging workload and disk usage on the VM. | Locate the largest consumer of a specified resource in the running example. |
-| Explain automated cleanup | Understand | Inspect the [deployment script’s cleanup report](../delivery/lab-lifecycle.md#vm-lifecycle). | Predict which resources remain when a previous grade cannot be confirmed. |
+| Outcome                                                             | Bloom level | Lab task                                                                                                                    | Individual check                                                                                                 |
+| ------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Explain images, containers, registries, tags and pinned versions    | Understand  | Match a running container to its image and the supplied configuration.                                                      | Given a newly published image, predict what happens to an already running container.                             |
+| Explain the supplied Dockerfile, build context and layer caching    | Understand  | Compare two builds after changing an input via a patch.                                                                     | Given the copied paths and build order, identify the first affected step and explain why.                        |
+| Trace Compose services, environment variables, networks and ports   | Analyze     | Match a configured value to the running service and investigate the [staging connection failure](networking.md).            | Given a changed mapping, select the endpoint for each client and justify the choice using supplied options.      |
+| Distinguish a bind mount, named volume and container writable layer | Analyze     | Predict which seeded files survive container replacement, then check.                                                       | Given another mount configuration, identify what survives replacement and what is lost when a volume is removed. |
+| Inspect health, logs and process state                              | Apply       | Run the supplied health check, find a matching log entry and execute a diagnostic inside a container that includes a shell. | Show the selected service and the observation that explains its status.                                          |
+| Inspect CPU, memory and disk use                                    | Apply       | Inspect the staging workload and disk usage on the VM.                                                                      | Locate the largest consumer of a specified resource in the running example.                                      |
+| Explain automated cleanup                                           | Understand  | Inspect the [deployment script’s cleanup report](../delivery/lab-lifecycle.md#vm-lifecycle).                                | Predict which resources remain when a previous grade cannot be confirmed.                                        |

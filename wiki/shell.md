@@ -25,7 +25,8 @@ command -v uv
 
 Colons separate the directories.
 
-> **Example.** If `/home/student/.local/bin` comes before `/usr/bin` and both contain an executable named `uv`, the first one wins.
+> **Example.**
+> If `/home/student/.local/bin` comes before `/usr/bin` and both contain an executable named `uv`, the first one wins.
 
 A directory alone does not tell you whether it contains the program.
 Use the lookup result to check your prediction.
@@ -35,14 +36,17 @@ If it describes an alias or function, the shell has a definition for that name t
 
 ## ripgrep
 
-ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories. By default it respects Git ignore rules.
+ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories.
+By default it respects Git ignore rules.
 
 <a id="terminal_and_shell"></a>
 
 ## Terminal and shell
 
-A terminal displays text and passes keyboard input to a running program. A shell interprets commands, starts programs and connects their input and output.
+A terminal displays text and passes keyboard input to a running program.
+A shell interprets commands, starts programs and connects their input and output.
 
 ## jq
 
-jq is a command-line processor for JSON. Its filters select, transform and combine values from JSON input.
+jq is a command-line processor for JSON.
+Its filters select, transform and combine values from JSON input.

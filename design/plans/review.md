@@ -7,22 +7,24 @@ Direct edits will be overwritten.
 
 # Weekly planning review
 
-The first four columns after the week check authored fields independently. Instructor review and rehearsal require separate records. No column grants release approval.
+The first four columns after the week check authored fields independently.
+Instructor review and rehearsal require separate records.
+No column grants release approval.
 See the [review guide](../helpers/README.md#weekly-planning-review) for evidence and revision rules.
 
-| Week | Outline | Learning design | Activity design | Implementation specification | Instructor review | Rehearsal | Build |
-| ---: | --- | --- | --- | --- | --- | --- | --- |
-| [1](#week-1) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
-| [2](#week-2) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
-| [3](#week-3) | Complete | Complete | Complete | Gaps | Unknown | Unknown | unavailable |
-| [4](#week-4) | Complete | Complete | Gaps | Gaps | Unknown | Unknown | unavailable |
-| [5](#week-5) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
-| [6](#week-6) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
-| [7](#week-7) | Complete | Complete | Gaps | Complete | Unknown | Unknown | pinned |
-| [8](#week-8) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
-| [9](#week-9) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
-| [10](#week-10) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unavailable |
-| [11](#week-11) | Complete | Gaps | Gaps | Gaps | Unknown | Unknown | unverified |
+|           Week | Outline  | Learning design | Activity design | Implementation specification | Instructor review | Rehearsal | Build       |
+| -------------: | -------- | --------------- | --------------- | ---------------------------- | ----------------- | --------- | ----------- |
+|   [1](#week-1) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [2](#week-2) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [3](#week-3) | Complete | Complete        | Complete        | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [4](#week-4) | Complete | Complete        | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [5](#week-5) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [6](#week-6) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [7](#week-7) | Complete | Complete        | Gaps            | Complete                     | Unknown           | Unknown   | pinned      |
+|   [8](#week-8) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [9](#week-9) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
+| [10](#week-10) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
+| [11](#week-11) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unverified  |
 
 ## Week 1
 

@@ -99,7 +99,8 @@ A [problem](#problem) gives students an engineering situation to investigate.
 
 An action within one activity, with an expected observable result.
 Its [learning requirements](helpers/README.md#activity-operations) depend on the choices and help supplied.
-Its position describes the instructor’s expectation. Students may act differently.
+Its position describes the instructor’s expectation.
+Students may act differently.
 
 > **Example — Lecture Polls.**
 > Adapt the supplied lookup to show Ana’s choice in poll 17 before and after her switch.

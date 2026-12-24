@@ -17,14 +17,19 @@ Students distinguish [concepts](glossary.md#concept) and use [principles](glossa
 > Students use the lifetime of each kind of storage to predict which files survive container replacement.
 > They inspect the running container to check the assumptions behind their prediction.
 
-An [activity](glossary.md#activity) organizes a stage of work. Its [operations](helpers/README.md#activity-operations) describe one expected path through that work.
-The activity supplies the situation, actor, support and outcomes. Each operation describes an action, its expected result and any [tools](glossary.md#tool) used.
-Students can take another path. A successful result alone cannot establish which path they took.
+An [activity](glossary.md#activity) organizes a stage of work.
+Its [operations](helpers/README.md#activity-operations) describe one expected path through that work.
+The activity supplies the situation, actor, support and outcomes.
+Each operation describes an action, its expected result and any [tools](glossary.md#tool) used.
+Students can take another path.
+A successful result alone cannot establish which path they took.
 
 For each operation, distinguish what students already need from what instruction introduces and what they practise.
 All three roles can apply to concepts, principles and [competencies](glossary.md#competency).
-Read the actions in order. An earlier introduction or practice can provide planned preparation for a later action.
-A requirement that precedes all such preparation remains a prerequisite on entry. An explicit exercise entry requirement always applies before the first activity.
+Read the actions in order.
+An earlier introduction or practice can provide planned preparation for a later action.
+A requirement that precedes all such preparation remains a prerequisite on entry.
+An explicit exercise entry requirement always applies before the first activity.
 Teaching coverage leaves individual readiness open.
 
 Competencies can draw on other competencies.
@@ -48,8 +53,11 @@ The plan schedules the exercises students will work on.
 
 A plan breaks a problem down into [learning outcomes](glossary.md#learning-outcome).
 Each outcome states an action, a [criterion](glossary.md#criterion) and a limit on what is expected.
-Each plan owns its [outcome definitions](helpers/README.md#detailed-lab-plans). An outcome can depend on earlier outcomes in the plan and name the concepts, principles and competencies students need.
-Lecture activities, lab activities and checks use [registry bindings](helpers/README.md#shared-nickel-registry). The loader checks the owning plan before resolving a local ID (`OUT-NN`). References outside the plan include the plan ID (`PLAN-NN/OUT-NN`).
+Each plan owns its [outcome definitions](helpers/README.md#detailed-lab-plans).
+An outcome can depend on earlier outcomes in the plan and name the concepts, principles and competencies students need.
+Lecture activities, lab activities and checks use [registry bindings](helpers/README.md#shared-nickel-registry).
+The loader checks the owning plan before resolving a local ID (`OUT-NN`).
+References outside the plan include the plan ID (`PLAN-NN/OUT-NN`).
 
 An [activity](glossary.md#activity) can give students practice.
 A [check](glossary.md#check) gives someone a chance to observe what they achieved.
@@ -60,7 +68,8 @@ The plan specifies what a check samples.
 > **Example — Lecture Polls, week 7 pilot.**
 > Each voter contributes only their latest choice in a poll.
 > The [pilot’s `api-count` check](plans/plan/PLAN-07/plan.ncl) samples the result associated with [`PLAN-07/OUT-03`](plans/plan/PLAN-07/outcomes.ncl).
-> Students explain the erroneous allocation in a local replay. The deployed API check is a separate grading requirement.
+> Students explain the erroneous allocation in a local replay.
+> The deployed API check is a separate grading requirement.
 > Running the check shows which counts the API actually returns.
 > The result leaves open whether the student used a debugger or inspected a stored choice.
 
@@ -195,7 +204,8 @@ Some relationships require judgment.
 
 ### Catalogue
 
-Each [wiki article](../wiki/CONTRIBUTING.md#writing-a-topic-article) groups the terms it defines. Use its `members` field to include terms defined elsewhere.
+Each [wiki article](../wiki/CONTRIBUTING.md#writing-a-topic-article) groups the terms it defines.
+Use its `members` field to include terms defined elsewhere.
 Catalogue backlinks, index entries and incidental mentions help readers navigate.
 
 ### Plans and assessment
@@ -215,13 +225,18 @@ A summary plan can omit the lists of activities, outcomes and checks.
 ### Exercises and lab implementations
 
 An [exercise](glossary.md#exercise) belongs to one lab and keeps its lab-local ID through renames.
-Another lab can reuse the problem, tools and competencies in a separate exercise. A draft explicitly lacks an implementation.
+Another lab can reuse the problem, tools and competencies in a separate exercise.
+A draft explicitly lacks an implementation.
 An implemented exercise identifies its directory in the lab revision pinned by the course.
 
 The [lab exercise specification](helpers/README.md#schedule-an-exercise) owns the goal, prerequisites and locally identified activities.
 Each activity gives a duration estimate, prompt, support, decisions, expected evidence and an ordered list of operations.
 Distinguish choices supplied by the instructor from those students make, including who selects the evidence.
-The lab maps exercise IDs to specs. Ascending IDs give the recommended order. Each exercise owns its time budget and supplies a starting state that students can reproduce independently. The weekly plan combines the lecture and lab schedules. It collects checks from each exercise, then submission checks from the lab, then any weekly quiz prompts.
+The lab maps exercise IDs to specs.
+Ascending IDs give the recommended order.
+Each exercise owns its time budget and supplies a starting state that students can reproduce independently.
+The weekly plan combines the lecture and lab schedules.
+It collects checks from each exercise, then submission checks from the lab, then any weekly quiz prompts.
 Only scheduled activities contribute to planned coverage.
 Follow their outcomes to find the relevant checks.
 

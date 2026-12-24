@@ -116,7 +116,8 @@ Confirm the archive owner, staff access and institutional retention period befor
 - **Exam (provisional 30%)** — Assess [investigation, explanation, patch comparison and verification](grading.md#mark-the-submitted-work), then assess independent reasoning on a changed case using tools the student chooses.
 
 > **Example — Lecture Polls, week 7 pilot.**
-> Ana and Ben vote A and Ana switches to B. The total stays at two.
+> Ana and Ben vote A and Ana switches to B.
+> The total stays at two.
 > The lab checks both counts after closing and verifies that another poll is unaffected.
 > The week 8 quiz can show a different dataset and ask which counting error a passing test would miss.
 
@@ -128,14 +129,14 @@ Lab results and selected quiz answers cannot replace it.
 Students may already know the cause and consult all diffs throughout the supervised exam.
 Assess how they support their explanation, regardless of when they learned it.
 
-| Target                                    | Example lab practice (Lecture Polls) | Possible quiz item                      | Required individual evidence                                                                                    |
-| ----------------------------------------- | ------------------------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [CMP-001](../competencies/cmp/CMP-001.md) | Replay a changed vote                | Which nearby case works?                | Report the starting state, failure and working comparison against the rule.                                     |
-| [CMP-002](../competencies/cmp/CMP-002.md) | Follow a vote into storage           | Which row matches the request?          | Match both sides of one relevant boundary in the report.                                                        |
+| Target                                    | Example lab practice (Lecture Polls) | Possible quiz item                      | Required individual evidence                                                                                     |
+| ----------------------------------------- | ------------------------------------ | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [CMP-001](../competencies/cmp/CMP-001.md) | Replay a changed vote                | Which nearby case works?                | Report the starting state, failure and working comparison against the rule.                                      |
+| [CMP-002](../competencies/cmp/CMP-002.md) | Follow a vote into storage           | Which row matches the request?          | Match both sides of one relevant boundary in the report.                                                         |
 | [CMP-003](../competencies/cmp/CMP-003.md) | Contrast lost writes and stale reads | Which observation separates them?       | Predict how two causes fitting the symptom alone differ. Explain both cases and what could refute the diagnosis. |
-| [CMP-004](../competencies/cmp/CMP-004.md) | Compare repairs after a reset        | Which patch violates a requirement?     | Test competing repairs, justify the choice and submit the verified repair. Predict both live on a changed case. |
-| [CMP-005](../competencies/cmp/CMP-005.md) | Check counts and response time       | What remains unknown from timing alone? | Report expected and observed values, verdicts and limits for supplied criteria.                                 |
-| [CMP-006](../competencies/cmp/CMP-006.md) | Strengthen a total-only test         | Which wrong result passes?              | Show a missed violation and run an adapted check on wrong and compliant results.                                |
+| [CMP-004](../competencies/cmp/CMP-004.md) | Compare repairs after a reset        | Which patch violates a requirement?     | Test competing repairs, justify the choice and submit the verified repair. Predict both live on a changed case.  |
+| [CMP-005](../competencies/cmp/CMP-005.md) | Check counts and response time       | What remains unknown from timing alone? | Report expected and observed values, verdicts and limits for supplied criteria.                                  |
+| [CMP-006](../competencies/cmp/CMP-006.md) | Strengthen a total-only test         | Which wrong result passes?              | Show a missed violation and run an adapted check on wrong and compliant results.                                 |
 
 Use matched observations for the same input to explain which prediction fits.
 In the [defense](exam.md#individual-defense), every student justifies both predictions before running the changed case and independently chooses and interprets a check.
@@ -274,7 +275,8 @@ Keep the preparation set within the planned 30 minutes, including review of earl
 
 Review [counting current votes](../delivery/reference.md#counting-current-votes).
 In poll 17, Ana chooses A, Ben chooses B, then Ana switches to B.
-Ana also votes A in poll 18. Both polls close.
+Ana also votes A in poll 18.
+Both polls close.
 Which test would detect a tally that keeps Ana’s first choice for poll 17?
 
 1. Check that the total for poll 17 is two.
@@ -285,7 +287,8 @@ Which test would detect a tally that keeps Ana’s first choice for poll 17?
 <details>
 <summary>Check your reasoning</summary>
 
-Option 3 checks the distribution. Keeping Ana’s first choice gives 1/1 and still passes the total check.
+Option 3 checks the distribution.
+Keeping Ana’s first choice gives 1/1 and still passes the total check.
 A successful request and an unchanged control poll can both accompany this error.
 
 </details>
@@ -603,17 +606,20 @@ The two replay scripts alone cannot earn these points.
 
 Grade the deployed Lecture Polls API on fresh fixtures for the same submitted revision.
 Run each sequence while voting is open, close each seeded poll as its owner and compare both counts after refresh.
-The tally columns give A/B. A dash means the poll is absent.
+The tally columns give A/B.
+A dash means the poll is absent.
 
-| Requirement | Poll 17 in order | Poll 18 | Expected 17 | Expected 18 | Points |
-| --- | --- | --- | --- | --- | ---: |
-| Poll filter | Ana A, Ben A | Ana A | 2/0 | 1/0 | 40 |
-| Latest choice, forward switch | Ana A, Ben A, Ana B | — | 1/1 | — | 40 for both directions |
-| Latest choice, reverse switch | Ana B, Ben A, Ana A | — | 2/0 | — | Included above |
-| Both together | Ana A, Ben A, Ana B | Ana A | 1/1 | 1/0 | 10 |
+| Requirement                   | Poll 17 in order    | Poll 18 | Expected 17 | Expected 18 |                 Points |
+| ----------------------------- | ------------------- | ------- | ----------- | ----------- | ---------------------: |
+| Poll filter                   | Ana A, Ben A        | Ana A   | 2/0         | 1/0         |                     40 |
+| Latest choice, forward switch | Ana A, Ben A, Ana B | —       | 1/1         | —           | 40 for both directions |
+| Latest choice, reverse switch | Ana B, Ben A, Ana A | —       | 2/0         | —           |         Included above |
+| Both together                 | Ana A, Ben A, Ana B | Ana A   | 1/1         | 1/0         |                     10 |
 
-Run all cases independently. The first uses only A so the faulty assignment of B to A cannot mask a correct filter.
-Run the two single-poll sequences on separate resets. Award the 40 counting points only if both pass.
+Run all cases independently.
+The first uses only A so the faulty assignment of B to A cannot mask a correct filter.
+Run the two single-poll sequences on separate resets.
+Award the 40 counting points only if both pass.
 Keeping the alphabetically greatest choice passes the forward switch but returns 1/1 on the reverse switch.
 These API results cannot establish which voter’s row changed.
 
@@ -695,15 +701,23 @@ A student repairs the results links for two closed polls in Lecture Polls.
 
 ### Week 7 report after the first repair
 
-Ana and Ben voted A in poll 17. Ana then switched to B. Poll 18 has one A.
+Ana and Ben voted A in poll 17.
+Ana then switched to B.
+Poll 18 has one A.
 Complete this entry in `REPORT.md` after [verifying the first repair](../curriculum/weeks.md#verify-the-first-repair) and before investigating the remaining discrepancy.
-Keep each answer brief. You may use the diffs and state a cause you already know.
+Keep each answer brief.
+You may use the diffs and state a cause you already know.
 
 1. What counts did you expect and see for poll 17 and the working comparison, poll 18?
-2. Which two causes fit the displayed symptom alone? What different rows would each predict?
-3. Match the results request to the repository event by ID. Which poll, voter and choice values came back?
-4. Which prediction fits? Why can the repository test pass while the tally is wrong? Why does poll 18 work?
-5. What would you inspect next? Which result would contradict your explanation?
+2. Which two causes fit the displayed symptom alone?
+   What different rows would each predict?
+3. Match the results request to the repository event by ID.
+   Which poll, voter and choice values came back?
+4. Which prediction fits?
+   Why can the repository test pass while the tally is wrong?
+   Why does poll 18 work?
+5. What would you inspect next?
+   Which result would contradict your explanation?
 
 The checker verifies completeness only.
 When sampling entries, TAs can ask how a different observation would change the student’s hypothesis.
@@ -883,11 +897,12 @@ These two repair checkpoints apply to the proposed deployment sequence only.
 
 Use the [week 7 checkpoint](../curriculum/weeks.md#verify-the-first-repair) before inspecting the service calculation.
 
-| Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
-| --- | --- | --- | --- |
+| Completed milestone      | Demonstration request                                                    | Satisfactory response                                                                                                          | Suggested hint                                              |
+| ------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
 | Verified the poll filter | What does the passing repository test establish, and what remains wrong? | Match the fresh request to its OpenObserve event. Only poll 17 remains, with Ana on B and Ben on A. The API still returns 2/0. | Compare the poll IDs first, then group the choices by hand. |
 
-Ask which runtime value would test the student’s explanation. Accept a hypothesis until the debugger confirms it.
+Ask which runtime value would test the student’s explanation.
+Accept a hypothesis until the debugger confirms it.
 
 #### Verify the second repair
 
@@ -895,9 +910,9 @@ Ask which runtime value would test the student’s explanation. Accept a hypothe
 
 Use the [fresh switch checkpoint](../curriculum/weeks.md#verify-the-second-repair) before reset.
 
-| Completed milestone | Demonstration request | Satisfactory response | Suggested hint |
-| --- | --- | --- | --- |
-| Verified a switch | How do you know the accepted change counted only in the intended poll? | Show Ana’s A becoming B in pgAdmin, Ben’s unchanged A and the closed results of 1/1 for 17 and 1/0 for 18. | Which voter and poll identify the changed row? |
+| Completed milestone | Demonstration request                                                  | Satisfactory response                                                                                      | Suggested hint                                 |
+| ------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Verified a switch   | How do you know the accepted change counted only in the intended poll? | Show Ana’s A becoming B in pgAdmin, Ben’s unchanged A and the closed results of 1/1 for 17 and 1/0 for 18. | Which voter and poll identify the changed row? |
 
 Ask which incorrect tally a total-only test would accept.
 After reset, repeat the switch if time permits or use another completed eligible checkpoint.

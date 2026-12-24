@@ -46,11 +46,11 @@ Once you approve a classmate’s PR, your review still counts if the author late
 
 ## Outcomes and evidence
 
-| Individual outcome | Revised Bloom level | Evidence |
-| --- | --- | --- |
-| Explain the role and cost of mandatory review | Understand | Quiz on what a blocked merge protects and how reviewer absence affects delivery. |
-| Configure and use a protected fork | Apply | Inspect the rule, PR base, author, approval and merged commit in that student's fork. |
-| Participate as author and reviewer | Apply | Observe both partners opening and approving PRs during setup or inspect authorship and approval metadata. |
+| Individual outcome                            | Revised Bloom level | Evidence                                                                                                  |
+| --------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------- |
+| Explain the role and cost of mandatory review | Understand          | Quiz on what a blocked merge protects and how reviewer absence affects delivery.                          |
+| Configure and use a protected fork            | Apply               | Inspect the rule, PR base, author, approval and merged commit in that student's fork.                     |
+| Participate as author and reviewer            | Apply               | Observe both partners opening and approving PRs during setup or inspect authorship and approval metadata. |
 
 Peer explanations are formative practice.
 PR descriptions and review prose carry no marks.
@@ -95,11 +95,11 @@ A TA can model this exchange when helping a pair.
 These are candidate activities to revisit when designing individual labs.
 They carry no assessment commitment yet.
 
-| Situation | Useful operation | Scope proposal |
-| --- | --- | --- |
-| A teammate has updated the shared code while a fix is in progress. | Update the topic branch and resolve a conflict if edits overlap. | Practice if the lab includes concurrent changes to a shared base. |
-| A merged change breaks a working demo. | Revert the commit and retest. | Candidate for a release recovery lab. |
-| An experiment changes a tracked file and the student wants the original back. | Inspect the diff and restore the selected file. | Teach at the first disposable experiment. |
-| A student must switch tasks with unfinished work. | Save and recover work with stash. | Troubleshooting reference. |
-| A workflow requires replaying private commits on an updated base. | Rebase a local branch. | Defer unless the workflow requires it. |
-| A checkout pins another repository to a specific commit. | Initialize submodules and inspect the pinned revision. | Decide after choosing the repository layout. |
+| Situation                                                                     | Useful operation                                                 | Scope proposal                                                    |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------- |
+| A teammate has updated the shared code while a fix is in progress.            | Update the topic branch and resolve a conflict if edits overlap. | Practice if the lab includes concurrent changes to a shared base. |
+| A merged change breaks a working demo.                                        | Revert the commit and retest.                                    | Candidate for a release recovery lab.                             |
+| An experiment changes a tracked file and the student wants the original back. | Inspect the diff and restore the selected file.                  | Teach at the first disposable experiment.                         |
+| A student must switch tasks with unfinished work.                             | Save and recover work with stash.                                | Troubleshooting reference.                                        |
+| A workflow requires replaying private commits on an updated base.             | Rebase a local branch.                                           | Defer unless the workflow requires it.                            |
+| A checkout pins another repository to a specific commit.                      | Initialize submodules and inspect the pinned revision.           | Decide after choosing the repository layout.                      |

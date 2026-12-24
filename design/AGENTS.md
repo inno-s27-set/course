@@ -1,20 +1,33 @@
 # Editing course design
 
-Use the [design index](README.md) to find existing material. Keep the index current when adding or moving guides.
+Use the [design index](README.md) to find existing material.
+Keep the index current when adding or moving guides.
 Use the [target competencies](competencies/README.md) and [decision on diagnosis and repair evaluation](course-decisions/cdr/CDR-003.md) for curriculum priorities and the [earlier handoff](handoff.md) for open assessment questions.
 
 ## Where to add material
 
-- Edit topic membership, concept and principle keys, titles, definitions and short examples in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article). Put reusable [worked investigations](../wiki/CONTRIBUTING.md#writing-a-worked-investigation) there too. Keep [teaching decisions](README.md#topics-and-teaching-plans) in the course. Follow the [concept](helpers/README.md#edit-a-concept) or [principle](helpers/README.md#edit-a-principle) guide before regenerating the registry and reviews.
-- Edit target competencies in `competencies/cmp/CMP-NNN.ncl`. Regenerate the Markdown records and [index table](competencies/README.md) before the registry and reviews.
-- Edit course plans in `plans/plan/PLAN-NN/plan.ncl`, imported lecture schedules in `../lectures/lecture-NN/session.ncl` and lab schedules in `../labs/lab-NN/lab/lab.ncl` and individual budgets in the corresponding `exercise.ncl`. Use the two-digit week number for `NN`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
-- Follow the [lab ownership rules](labs/README.md#ownership). Keep student guidance in each lab, shared contracts and instructor procedures in `design/labs/`, and renderers and their tests in `design/helpers/`.
-- Put VM operations and environment requirements in `delivery/` and studies in `studies/<study-name>/`. Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
-- Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md). Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
+- Edit topic membership, concept and principle keys, titles, definitions and short examples in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article).
+  Put reusable [worked investigations](../wiki/CONTRIBUTING.md#writing-a-worked-investigation) there too.
+  Keep [teaching decisions](README.md#topics-and-teaching-plans) in the course.
+  Follow the [concept](helpers/README.md#edit-a-concept) or [principle](helpers/README.md#edit-a-principle) guide before regenerating the registry and reviews.
+- Edit target competencies in `competencies/cmp/CMP-NNN.ncl`.
+  Regenerate the Markdown records and [index table](competencies/README.md) before the registry and reviews.
+- Edit course plans in `plans/plan/PLAN-NN/plan.ncl`, imported lecture schedules in `../lectures/lecture-NN/session.ncl` and lab schedules in `../labs/lab-NN/lab/lab.ncl` and individual budgets in the corresponding `exercise.ncl`.
+  Use the two-digit week number for `NN`.
+  Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`.
+  Keep grading rules and the individual exam in `assessment/`.
+- Follow the [lab ownership rules](labs/README.md#ownership).
+  Keep student guidance in each lab, shared contracts and instructor procedures in `design/labs/`, and renderers and their tests in `design/helpers/`.
+- Put VM operations and environment requirements in `delivery/` and studies in `studies/<study-name>/`.
+  Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
+- Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md).
+  Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
-- Edit tools and stack components in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article). Follow the [tool guide](helpers/README.md#edit-a-tool) to update the registry and reviews.
+- Edit tools and stack components in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article).
+  Follow the [tool guide](helpers/README.md#edit-a-tool) to update the registry and reviews.
 - Follow the guides for [problems](helpers/README.md#define-a-problem) and [exercises](helpers/README.md#schedule-an-exercise).
-- Keep shared renderers, templates and tests in `helpers/`. See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
+- Keep shared renderers, templates and tests in `helpers/`.
+  See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
 
 ## Mark examples
 
@@ -25,7 +38,8 @@ Return to ordinary prose when the general explanation resumes.
 If the meaning depends on an application or pilot, name it in the label and explain unfamiliar terms on first use.
 
 > **Example — Lecture Polls.**
-> Ana and Ben vote A. Ana changes to B.
+> Ana and Ben vote A.
+> Ana changes to B.
 > Each voter’s latest choice counts, so A and B finish with one vote each.
 
 Use a “Worked example” heading for longer walkthroughs.
@@ -33,24 +47,31 @@ An existing example heading is enough for the material it covers.
 
 ## Edit the sources
 
-Edit authored Markdown directly. The reviews below are generated. Regenerate and commit every changed output alongside its inputs.
+Edit authored Markdown directly.
+The reviews below are generated.
+Regenerate and commit every changed output alongside its inputs.
 
-| Renderer | Editable inputs relative to this directory | Generated outputs |
-| --- | --- | --- |
-| [`render_competency_records.py`](helpers/README.md#edit-a-competency) | `competencies/cmp/CMP-NNN.ncl` | `competencies/cmp/CMP-NNN.md` and the table in `competencies/README.md` |
-| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Wiki topics, worked examples, concepts, principles and tools marked for course use, competency records and indexes, plus `plans/plan/PLAN-NN/outcomes.ncl` | `registry.ncl` |
-| [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles | Adjacent exercise `README.md` files |
-| `render_scope.py` | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/scope-intro.template.md`, wiki article membership and readings and linked catalogue titles, local problems and lab schedules | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NN/README.md` |
-| `render_prerequisites.py` | Weekly teaching and check links, lab schedules and exercise requirements | `curriculum/prerequisites.md` |
-| `render_readiness.py` | Plans, optional weekly `review.toml`, check classifications and software brief inputs | `plans/review.md` |
-| `render_briefs.py` | Weekly plans, scheduled exercises and their requirements | `plans/plan/PLAN-NN/brief.md` |
-| `render_tools.py` | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, activity operations and wiki tools | `curriculum/tools.md` |
-| `render_competencies.py` | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, `competencies/cmp/CMP-NNN.md`, `helpers/review.template.html` | `curriculum/competencies.html` |
+| Renderer                                                                             | Editable inputs relative to this directory                                                                                                                              | Generated outputs                                                                                        |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| [`render_competency_records.py`](helpers/README.md#edit-a-competency)                | `competencies/cmp/CMP-NNN.ncl`                                                                                                                                          | `competencies/cmp/CMP-NNN.md` and the table in `competencies/README.md`                                  |
+| [`render_registry.py`](helpers/README.md#shared-nickel-registry)                     | Wiki topics, worked examples, concepts, principles and tools marked for course use, competency records and indexes, plus `plans/plan/PLAN-NN/outcomes.ncl`              | `registry.ncl`                                                                                           |
+| [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles                                                                                                                    | Adjacent exercise `README.md` files                                                                      |
+| `render_scope.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/scope-intro.template.md`, wiki article membership and readings and linked catalogue titles, local problems and lab schedules | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NN/README.md` |
+| `render_prerequisites.py`                                                            | Weekly teaching and check links, lab schedules and exercise requirements                                                                                                | `curriculum/prerequisites.md`                                                                            |
+| `render_readiness.py`                                                                | Plans, optional weekly `review.toml`, check classifications and software brief inputs                                                                                   | `plans/review.md`                                                                                        |
+| `render_briefs.py`                                                                   | Weekly plans, scheduled exercises and their requirements                                                                                                                | `plans/plan/PLAN-NN/brief.md`                                                                            |
+| `render_tools.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, activity operations and wiki tools                                                                        | `curriculum/tools.md`                                                                                    |
+| `render_competencies.py`                                                             | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, `competencies/cmp/CMP-NNN.md`, `helpers/review.template.html`                                             | `curriculum/competencies.html`                                                                           |
 
-Keep each plan ID tied to its week. Change teaching order by editing the content of the affected plans. Each plan with a summary check needs a matching target in `competencies.ncl`, such as `key = "count"` and `targets.count`.
-In both the weekly schedule and pilot outcome list, `requires` may reference only earlier entries. Schedule prerequisite activities first.
+Keep each plan ID tied to its week.
+Change teaching order by editing the content of the affected plans.
+Each plan with a summary check needs a matching target in `competencies.ncl`, such as `key = "count"` and `targets.count`.
+In both the weekly schedule and pilot outcome list, `requires` may reference only earlier entries.
+Schedule prerequisite activities first.
 
-Define outcomes in `outcomes.ncl` beside each detailed plan. Give each outcome, activity and check a unique ID within the plan. Use the generated outcome bindings in prerequisites, activities and checks, and classify each check by ID in `competencies.ncl`.
+Define outcomes in `outcomes.ncl` beside each detailed plan.
+Give each outcome, activity and check a unique ID within the plan.
+Use the generated outcome bindings in prerequisites, activities and checks, and classify each check by ID in `competencies.ncl`.
 Use `extra_competencies` for additional skills practised without adding prerequisites.
 Count each activity's minutes once and keep pilot totals aligned with the weekly schedule.
 
@@ -58,9 +79,13 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 
 ## Validate from the repository root
 
-Instructors author and validate weekly plans with the [private labs checkout](labs/lifecycle.md#instructor-checkout) at the revision pinned by the course. Plan records may import lab and exercise definitions directly. Students read the generated pages without that checkout.
+Instructors author and validate weekly plans with the [private labs checkout](labs/lifecycle.md#instructor-checkout) at the revision pinned by the course.
+Plan records may import lab and exercise definitions directly.
+Students read the generated pages without that checkout.
 
-Use Python 3.11 or later with Nickel (included in `nix develop`). Run all renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
+Use Python 3.11 or later with Nickel (included in `nix develop`).
+Run all renderers after changing shared inputs.
+Review the generated diffs, then run the drift checks and tests.
 
 ```sh
 python3 -B wiki/build.py --check
@@ -98,6 +123,8 @@ python3 -B design/helpers/test_exercises.py
 python3 -B design/helpers/test_workload.py
 ```
 
-After a move, search the repository for the old path and filename. Check incoming links and resolve outgoing links and heading anchors from each document's new location, including generated Markdown and HTML.
+After a move, search the repository for the old path and filename.
+Check incoming links and resolve outgoing links and heading anchors from each document's new location, including generated Markdown and HTML.
 In `plan.ncl`, write `notes` relative to `curriculum/scope.md` and omit the `.md` suffix.
-Resolve links embedded in pilot data or renderer text relative to the plan’s generated README. Fix links at the source and regenerate.
+Resolve links embedded in pilot data or renderer text relative to the plan’s generated README.
+Fix links at the source and regenerate.

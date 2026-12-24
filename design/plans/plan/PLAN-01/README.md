@@ -16,23 +16,33 @@ Prerequisites — none
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-01/EX-01 · 1. Check your development environment](brief.md#lab-01ex-01), [LAB-01/EX-02 · 2. Run the vote counter](brief.md#lab-01ex-02), [LAB-01/EX-03 · 3. Review a patch and repeat the check](brief.md#lab-01ex-03)
+- Lab exercises — [LAB-01/EX-01 · 1.
+  Check your development environment](brief.md#lab-01ex-01), [LAB-01/EX-02 · 2.
+  Run the vote counter](brief.md#lab-01ex-02), [LAB-01/EX-03 · 3.
+  Review a patch and repeat the check](brief.md#lab-01ex-03)
 - [Topic notes](../../../delivery/lab-lifecycle.md) · Runnable foundation
 
 ## Lecture · 90 min
 
-Predict the latest choice for each voter in a Python dictionary. A Nix shell pins project tools but requires activation in each new terminal. Compare what a host installation makes available.
+Predict the latest choice for each voter in a Python dictionary.
+A Nix shell pins project tools but requires activation in each new terminal.
+Compare what a host installation makes available.
 
 ## Lab · 180 min
 
-- 110 min — 1. Check your development environment
-- 25 min — 2. Run the vote counter
-- 45 min — 3. Review a patch and repeat the check
+- 110 min — 1.
+  Check your development environment
+- 25 min — 2.
+  Run the vote counter
+- 45 min — 3.
+  Review a patch and repeat the check
 
 ## Check · Apply
 
-Locate a tool inside the shell and run the Python tally check for a switch from A to B from a fresh checkout. Record any step completed only on a partner’s machine.
+Locate a tool inside the shell and run the Python tally check for a switch from A to B from a fresh checkout.
+Record any step completed only on a partner’s machine.
 
 ## Depth limit
 
-Use the platform guide. Defer Nix authoring and independent Git recovery.
+Use the platform guide.
+Defer Nix authoring and independent Git recovery.

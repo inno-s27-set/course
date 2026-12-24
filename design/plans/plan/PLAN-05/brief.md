@@ -15,11 +15,14 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 1. Start the local teacher session · 10 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Start the local app under the debugger. Select the supplied owner account and open the practice poll.
+Start the local app under the debugger.
+Select the supplied owner account and open the practice poll.
 
-Verify that voting is open and you can view local events in OpenObserve. Keep the poll open and credentials private.
+Verify that voting is open and you can view local events in OpenObserve.
+Keep the poll open and credentials private.
 
 **Required capabilities**
 
@@ -29,7 +32,8 @@ Not specified yet.
 
 2. Trace a teacher session · 20 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
 Start the debugger on the supplied local revision with the owner signed in and the practice poll open.
 
@@ -48,7 +52,8 @@ Not specified yet.
 
 3. Inspect the ownership check · 30 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
 Load a fresh open poll on the faulty revision and sign in as its owner.
 
@@ -65,9 +70,11 @@ Not specified yet.
 
 4. Check both teachers · 40 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Start the supplied corrected revision with an open poll and two teacher accounts. Identify its owner.
+Start the supplied corrected revision with an open poll and two teacher accounts.
+Identify its owner.
 
 Choose a breakpoint in the ownership check.
 Replay as another teacher locally, inspect the caller and both IDs, then resume.
@@ -83,7 +90,9 @@ Not specified yet.
 
 ## Other requirements
 
-- Expose session lookup and the ownership check in a local debugger. Supply owner and non-owner sessions, request IDs, matching events and a resettable open poll. Keep account provisioning outside the investigation.
+- Expose session lookup and the ownership check in a local debugger.
+  Supply owner and non-owner sessions, request IDs, matching events and a resettable open poll.
+  Keep account provisioning outside the investigation.
 
 ## Gaps and verification
 
@@ -94,4 +103,5 @@ Not specified yet.
 - LAB-05/EX-02 lacks a lab implementation.
 - LAB-05/EX-03 lacks a lab implementation.
 - LAB-05/EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief. Check behavior on the pinned build.
+- Capability support remains unverified in this brief.
+  Check behavior on the pinned build.

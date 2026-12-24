@@ -1,91 +1,339 @@
 <!doctype html>
 @notice@
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SET · Exit competencies</title>
-<style>
-*{box-sizing:border-box}body{background:#f4f5ef;color:#183832;font:16px/1.5 system-ui;margin:auto;max-width:1120px;padding:3vw}
-h1{font:normal clamp(36px,6vw,68px)/1.08 Georgia;margin:12px 0}h2{font-size:1.22rem;line-height:1.35}
-p{max-width:80ch;margin:10px 0}small,summary{font-weight:650;color:#35695c}summary,button,select{cursor:pointer}
-nav,section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
-nav{margin:16px 0;gap:4px}nav button{text-align:left}
-button,select,input{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid #b9cec5;border-radius:6px;padding:9px;max-width:100%}
-button:hover,button[aria-pressed=true]{background:#164c43;color:white}
-form{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 10px}
-article{background:white;padding:22px;border:1px solid #d4ddd6;border-radius:10px;overflow-wrap:anywhere}
-article:target{outline:3px solid #308374}strong{display:block;color:#96451f;margin:14px 0}
-footer{border-top:1px solid #dae4df;padding-top:8px;margin-top:8px;font-size:14px}a{color:#146457;display:inline-block;padding:2px 4px}
-output{display:block;margin-bottom:12px}aside{border-left:4px solid #be6b36;padding-left:16px;margin:18px 0}
-</style>
-<header><small>SET / CURRICULUM REVIEW</small><h1>Exit competencies</h1>
-<p>This catalogue pairs the Lecture Polls lab plan with the proposed individual exam. See the <a href="../competencies/README.md">current targets</a> and <a href="../course-decisions/cdr/CDR-002.md">Lecture Polls project</a>.</p>
-<p>Each target links to planned practice and checks. A link can cover one part of a skill. The <a href="../assessment/assessment.md#individual-evidence-in-the-exam-pilot">exam pilot</a> asks every student for CMP-001 through CMP-006 on one incident and samples part of CMP-011. No CMP has an agreed individual minimum.</p>
-<p>Open <b>Progression by week</b> for the initial review before rollout. Each week links to its plan. Outcome IDs list the associated activities. Unspecified decisions and support remain unknown. A shared sample such as <a href="#debug-visit">debug-visit</a> appears in each eligible week and counts once.</p>
-<p>Modelling shows a staff decision. Guided practice permits help. An independent attempt reserves the first choice for students before hints. Assumed skills receive no credit for practice from that assumption alone. Record actual hints during delivery. See <a href="#CMP-012">CMP-012</a> and the <a href="weeks.md#student-opening-prompt">Week 7 opening prompt</a>.</p>
-<details><summary>Historical sources and planned checks</summary>
-<p>The <a href="swp-evidence.md">2026 Software Project assignments</a> motivate the professional tasks. The 2027 requirements remain unconfirmed. The earlier counting pilot specified checks for exercise filtering and distinct students across repeated submissions. Those checks provide no evidence about changes of vote.</p>
-<p>The Lecture Polls checks below describe planned opportunities. Agreed marks a documented check. Proposed marks a trial. Neither records an observed student result. Automatic checks establish behavior on tested inputs. A complete report can still contain faulty reasoning.</p></details>
-<aside><b>Week @pilot_week@ · A passing API can hide a missing skill</b>
-<p>The local replays supply no graded API submission. With a separate deployed build, the API can pass without a debugger. Filtering can earn 40 points, choice counting 40 and the combined case 10. Report completeness can add 10. Even 100/100 leaves the breakpoint and runtime comparison unobserved. <a href="#PLAN-07/OUT-03">Trace PLAN-07/OUT-03 →</a></p></aside>
-<details><summary>Passing rules and limits of the evidence</summary>
-<p>The provisional weights are 30% labs, 40% quizzes and 30% exam. The lab minimum is 80% and the quiz minimum is 50% across the best eight. The overall 60% mark is provisional.</p>
-<p>Every student participates in one practical check in weeks 2–5 and one in weeks 6–9. Guided work counts. A specific checkpoint samples only some students. @help@ These practice conditions differ from the exit targets.</p>
-<p>The <a href="weeks.md#proposed-three-period-pilot">formative pilot</a> adds a <a href="#debug-visit">live debugger visit in labs 5–6</a> between investigation and evaluation visits. Record guided participation separately from independent decisions. The <a href="#replay-demo">Week 7 replay</a> compares stored inputs and outputs without a debugger. Students choose their tools in the defense.</p>
-<p>Students may know the fault and inspect <a href="../course-decisions/cdr/CDR-006.md">all changes</a> throughout. The report and applied repair show what was submitted. The live defense tests decisions observed on a changed case and cannot establish authorship or unaided discovery. The <a href="../assessment/grading.md#proposed-minimums">three proposed minimums</a> await validation. A gap identifies a skill the passing rules do not guarantee. It says nothing about actual attainment.</p>
-<p>See the <a href="swp-evidence.md">assignment evidence</a>, <a href="../assessment/assessment.md#passing-criteria">passing rules</a>, <a href="../assessment/exam.md">exam</a> and <a href="../assessment/grading.md">TA grading guide</a>.</p></details>
-<details><summary>Weekly schedule · select a session</summary>
-<p>Each button shows the full lab or defense time. Lab time includes investigations and any shared routine. Lectures are separate. Defense time covers the group. Six-minute slots are an estimate to verify.</p>
-<nav>@schedule@</nav></details></header>
-<form>
-<button type="button" id="catalogue">CMP targets</button><button type="button" id="problems">Weekly problems</button><button type="button" id="pilot">Week @pilot_week@</button>
-<button type="button" id="gaps">Evidence gaps</button><button type="reset">All records</button>
-<select aria-label="Evidence" id="evidence"><option value="">All evidence</option>@options@</select>
-<select aria-label="Agreement" id="statusFilter"><option value="">All statuses</option><option>Agreed</option><option>Proposed</option></select>
-<input id="query" type="search" placeholder="Search records" aria-label="Search records">
-</form>
-<output aria-live="polite"></output><section>@cards@</section>
-<script>
-const form=document.querySelector('form'), cards=[...document.querySelectorAll('article')]
-const field=id=>document.getElementById(id)
-let mode='catalogue'
-function show(){
-  const evidence=field('evidence').value,status=field('statusFilter').value
-  let count=0
-  for(const card of cards){
-    const d=card.dataset
-    const inView=mode==='all'||mode===d.week||(mode==='catalogue'&&d.kind==='CMP')||(mode==='problems'&&d.kind==='Competency')||
-      (mode==='gaps'&&card.querySelector('strong'))
-    card.hidden=!(inView&&(!evidence||evidence===d.evidence)&&(!status||status===d.status)
-      &&card.textContent.toLowerCase().includes(field('query').value.toLowerCase().trim()))
-    if(!card.hidden)count++
-  }
-  for(const b of document.querySelectorAll('button'))
-    b.setAttribute('aria-pressed',String((b.value||({pilot:'@pilot_week@',catalogue:'catalogue',problems:'problems',gaps:'gaps'}[b.id]||'all'))===mode))
-  document.querySelector('output').textContent=(/^\d+$/.test(mode)?'Week '+mode:mode)+' · '+count+' records'
-}
-function select(view){
-  mode=view
-  form.reset()
-  show()
-}
-for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{select(b.value);form.scrollIntoView()}
-field('catalogue').onclick=()=>select('catalogue')
-field('problems').onclick=()=>select('problems')
-field('pilot').onclick=()=>select('@pilot_week@')
-field('gaps').onclick=()=>select('gaps')
-form.querySelector('[type=reset]').onclick=e=>{e.preventDefault();select('all')}
-form.oninput=e=>{
-  if(e.target.tagName==='SELECT'&&['catalogue','problems','gaps'].includes(mode))mode='all'
-  show()
-}
-form.onsubmit=e=>e.preventDefault()
-function jump(hash){
-  const target=field(hash.slice(1))
-  if(!target||target.tagName!=='ARTICLE')return
-  select(target.dataset.week||'catalogue')
-  target.scrollIntoView({block:'center'})
-}
-document.addEventListener('click',e=>{if(e.target.hash)jump(e.target.hash)})
-window.onhashchange=()=>jump(location.hash)
-show()
-jump(location.hash)
-</script></html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>SET · Exit competencies</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f4f5ef;
+      color: #183832;
+      font: 16px/1.5 system-ui;
+      margin: auto;
+      max-width: 1120px;
+      padding: 3vw;
+    }
+    h1 {
+      font: normal clamp(36px, 6vw, 68px)/1.08 Georgia;
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 1.22rem;
+      line-height: 1.35;
+    }
+    p {
+      max-width: 80ch;
+      margin: 10px 0;
+    }
+    small,
+    summary {
+      font-weight: 650;
+      color: #35695c;
+    }
+    summary,
+    button,
+    select {
+      cursor: pointer;
+    }
+    nav,
+    section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+      gap: 12px;
+    }
+    nav {
+      margin: 16px 0;
+      gap: 4px;
+    }
+    nav button {
+      text-align: left;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      font-size: 14px;
+      color: inherit;
+      background: white;
+      border: 1px solid #b9cec5;
+      border-radius: 6px;
+      padding: 9px;
+      max-width: 100%;
+    }
+    button:hover,
+    button[aria-pressed="true"] {
+      background: #164c43;
+      color: white;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 20px 0 10px;
+    }
+    article {
+      background: white;
+      padding: 22px;
+      border: 1px solid #d4ddd6;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+    article:target {
+      outline: 3px solid #308374;
+    }
+    strong {
+      display: block;
+      color: #96451f;
+      margin: 14px 0;
+    }
+    footer {
+      border-top: 1px solid #dae4df;
+      padding-top: 8px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    a {
+      color: #146457;
+      display: inline-block;
+      padding: 2px 4px;
+    }
+    output {
+      display: block;
+      margin-bottom: 12px;
+    }
+    aside {
+      border-left: 4px solid #be6b36;
+      padding-left: 16px;
+      margin: 18px 0;
+    }
+  </style>
+  <header>
+    <small>SET / CURRICULUM REVIEW</small>
+    <h1>Exit competencies</h1>
+    <p>
+      This catalogue pairs the Lecture Polls lab plan with the proposed
+      individual exam. See the
+      <a href="../competencies/README.md">current targets</a> and
+      <a href="../course-decisions/cdr/CDR-002.md">Lecture Polls project</a>.
+    </p>
+    <p>
+      Each target links to planned practice and checks. A link can cover one
+      part of a skill. The
+      <a
+        href="../assessment/assessment.md#individual-evidence-in-the-exam-pilot"
+        >exam pilot</a
+      >
+      asks every student for CMP-001 through CMP-006 on one incident and samples
+      part of CMP-011. No CMP has an agreed individual minimum.
+    </p>
+    <p>
+      Open <b>Progression by week</b> for the initial review before rollout.
+      Each week links to its plan. Outcome IDs list the associated activities.
+      Unspecified decisions and support remain unknown. A shared sample such as
+      <a href="#debug-visit">debug-visit</a> appears in each eligible week and
+      counts once.
+    </p>
+    <p>
+      Modelling shows a staff decision. Guided practice permits help. An
+      independent attempt reserves the first choice for students before hints.
+      Assumed skills receive no credit for practice from that assumption alone.
+      Record actual hints during delivery. See
+      <a href="#CMP-012">CMP-012</a> and the
+      <a href="weeks.md#student-opening-prompt">Week 7 opening prompt</a>.
+    </p>
+    <details>
+      <summary>Historical sources and planned checks</summary>
+      <p>
+        The
+        <a href="swp-evidence.md">2026 Software Project assignments</a> motivate
+        the professional tasks. The 2027 requirements remain unconfirmed. The
+        earlier counting pilot specified checks for exercise filtering and
+        distinct students across repeated submissions. Those checks provide no
+        evidence about changes of vote.
+      </p>
+      <p>
+        The Lecture Polls checks below describe planned opportunities. Agreed
+        marks a documented check. Proposed marks a trial. Neither records an
+        observed student result. Automatic checks establish behavior on tested
+        inputs. A complete report can still contain faulty reasoning.
+      </p>
+    </details>
+    <aside>
+      <b>Week @pilot_week@ · A passing API can hide a missing skill</b>
+      <p>
+        The local replays supply no graded API submission. With a separate
+        deployed build, the API can pass without a debugger. Filtering can earn
+        40 points, choice counting 40 and the combined case 10. Report
+        completeness can add 10. Even 100/100 leaves the breakpoint and runtime
+        comparison unobserved.
+        <a href="#PLAN-07/OUT-03">Trace PLAN-07/OUT-03 →</a>
+      </p>
+    </aside>
+    <details>
+      <summary>Passing rules and limits of the evidence</summary>
+      <p>
+        The provisional weights are 30% labs, 40% quizzes and 30% exam. The lab
+        minimum is 80% and the quiz minimum is 50% across the best eight. The
+        overall 60% mark is provisional.
+      </p>
+      <p>
+        Every student participates in one practical check in weeks 2–5 and one
+        in weeks 6–9. Guided work counts. A specific checkpoint samples only
+        some students. @help@ These practice conditions differ from the exit
+        targets.
+      </p>
+      <p>
+        The
+        <a href="weeks.md#proposed-three-period-pilot">formative pilot</a> adds
+        a <a href="#debug-visit">live debugger visit in labs 5–6</a> between
+        investigation and evaluation visits. Record guided participation
+        separately from independent decisions. The
+        <a href="#replay-demo">Week 7 replay</a> compares stored inputs and
+        outputs without a debugger. Students choose their tools in the defense.
+      </p>
+      <p>
+        Students may know the fault and inspect
+        <a href="../course-decisions/cdr/CDR-006.md">all changes</a> throughout.
+        The report and applied repair show what was submitted. The live defense
+        tests decisions observed on a changed case and cannot establish
+        authorship or unaided discovery. The
+        <a href="../assessment/grading.md#proposed-minimums"
+          >three proposed minimums</a
+        >
+        await validation. A gap identifies a skill the passing rules do not
+        guarantee. It says nothing about actual attainment.
+      </p>
+      <p>
+        See the <a href="swp-evidence.md">assignment evidence</a>,
+        <a href="../assessment/assessment.md#passing-criteria">passing rules</a
+        >, <a href="../assessment/exam.md">exam</a> and
+        <a href="../assessment/grading.md">TA grading guide</a>.
+      </p>
+    </details>
+    <details>
+      <summary>Weekly schedule · select a session</summary>
+      <p>
+        Each button shows the full lab or defense time. Lab time includes
+        investigations and any shared routine. Lectures are separate. Defense
+        time covers the group. Six-minute slots are an estimate to verify.
+      </p>
+      <nav>@schedule@</nav>
+    </details>
+  </header>
+  <form>
+    <button type="button" id="catalogue">CMP targets</button
+    ><button type="button" id="problems">Weekly problems</button
+    ><button type="button" id="pilot">Week @pilot_week@</button>
+    <button type="button" id="gaps">Evidence gaps</button
+    ><button type="reset">All records</button>
+    <select aria-label="Evidence" id="evidence">
+      <option value="">All evidence</option>
+      @options@
+    </select>
+    <select aria-label="Agreement" id="statusFilter">
+      <option value="">All statuses</option>
+      <option>Agreed</option>
+      <option>Proposed</option>
+    </select>
+    <input
+      id="query"
+      type="search"
+      placeholder="Search records"
+      aria-label="Search records"
+    />
+  </form>
+  <output aria-live="polite"></output>
+  <section>@cards@</section>
+  <script>
+    const form = document.querySelector("form"),
+      cards = [...document.querySelectorAll("article")];
+    const field = (id) => document.getElementById(id);
+    let mode = "catalogue";
+    function show() {
+      const evidence = field("evidence").value,
+        status = field("statusFilter").value;
+      let count = 0;
+      for (const card of cards) {
+        const d = card.dataset;
+        const inView =
+          mode === "all" ||
+          mode === d.week ||
+          (mode === "catalogue" && d.kind === "CMP") ||
+          (mode === "problems" && d.kind === "Competency") ||
+          (mode === "gaps" && card.querySelector("strong"));
+        card.hidden = !(
+          inView &&
+          (!evidence || evidence === d.evidence) &&
+          (!status || status === d.status) &&
+          card.textContent
+            .toLowerCase()
+            .includes(field("query").value.toLowerCase().trim())
+        );
+        if (!card.hidden) count++;
+      }
+      for (const b of document.querySelectorAll("button"))
+        b.setAttribute(
+          "aria-pressed",
+          String(
+            (b.value ||
+              {
+                pilot: "@pilot_week@",
+                catalogue: "catalogue",
+                problems: "problems",
+                gaps: "gaps",
+              }[b.id] ||
+              "all") === mode,
+          ),
+        );
+      document.querySelector("output").textContent =
+        (/^\d+$/.test(mode) ? "Week " + mode : mode) +
+        " · " +
+        count +
+        " records";
+    }
+    function select(view) {
+      mode = view;
+      form.reset();
+      show();
+    }
+    for (const b of document.querySelectorAll("nav button"))
+      b.onclick = () => {
+        select(b.value);
+        form.scrollIntoView();
+      };
+    field("catalogue").onclick = () => select("catalogue");
+    field("problems").onclick = () => select("problems");
+    field("pilot").onclick = () => select("@pilot_week@");
+    field("gaps").onclick = () => select("gaps");
+    form.querySelector("[type=reset]").onclick = (e) => {
+      e.preventDefault();
+      select("all");
+    };
+    form.oninput = (e) => {
+      if (
+        e.target.tagName === "SELECT" &&
+        ["catalogue", "problems", "gaps"].includes(mode)
+      )
+        mode = "all";
+      show();
+    };
+    form.onsubmit = (e) => e.preventDefault();
+    function jump(hash) {
+      const target = field(hash.slice(1));
+      if (!target || target.tagName !== "ARTICLE") return;
+      select(target.dataset.week || "catalogue");
+      target.scrollIntoView({ block: "center" });
+    }
+    document.addEventListener("click", (e) => {
+      if (e.target.hash) jump(e.target.hash);
+    });
+    window.onhashchange = () => jump(location.hash);
+    show();
+    jump(location.hash);
+  </script>
+</html>

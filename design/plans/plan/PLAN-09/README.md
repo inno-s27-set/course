@@ -18,21 +18,30 @@ Quiz — QUIZ-09
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-09/EX-01 · 1. Check the staging client](brief.md#lab-09ex-01), [LAB-09/EX-02 · 2. Trace two requests](brief.md#lab-09ex-02), [LAB-09/EX-03 · 3. Count failed requests](brief.md#lab-09ex-03), [LAB-09/EX-04 · 4. Evaluate the results report](brief.md#lab-09ex-04)
+- Lab exercises — [LAB-09/EX-01 · 1.
+  Check the staging client](brief.md#lab-09ex-01), [LAB-09/EX-02 · 2.
+  Trace two requests](brief.md#lab-09ex-02), [LAB-09/EX-03 · 3.
+  Count failed requests](brief.md#lab-09ex-03), [LAB-09/EX-04 · 4.
+  Evaluate the results report](brief.md#lab-09ex-04)
 - [Topic notes](../../../plans/observability.md) · Customer trial support
 
 ## Lecture · 90 min
 
-A dashboard summarizes frequency but can obscure repeated events for one request. Compare the underlying logs and a trace of one attempt.
+A dashboard summarizes frequency but can obscure repeated events for one request.
+Compare the underlying logs and a trace of one attempt.
 
 ## Lab · 180 min
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 10 min — 1. Check the staging client
-- 25 min — 2. Trace two requests
-- 40 min — 3. Count failed requests
-- 25 min — 4. Evaluate the results report
+- 10 min — 1.
+  Check the staging client
+- 25 min — 2.
+  Trace two requests
+- 40 min — 3.
+  Count failed requests
+- 25 min — 4.
+  Evaluate the results report
 
 ## Check · Evaluate
 
@@ -40,4 +49,5 @@ Show matching events for a fresh request, explain the deduplicated failure count
 
 ## Depth limit
 
-Use staff instrumentation and seeded activity. Defer alert configuration, tracing setup and load generation.
+Use staff instrumentation and seeded activity.
+Defer alert configuration, tracing setup and load generation.

@@ -48,14 +48,18 @@ The TA workload study cannot establish timings for Lecture Polls.
 ### Topics and teaching plans
 
 Write reusable explanations in a [wiki topic article](../wiki/CONTRIBUTING.md#writing-a-topic-article).
-Its terms belong to the topic automatically. Use `members` to include a term defined elsewhere.
-Put short illustrations in the section’s `examples` array. Give a [worked investigation](../wiki/CONTRIBUTING.md#writing-a-worked-investigation) its own page when readers should be able to find it independently.
+Its terms belong to the topic automatically.
+Use `members` to include a term defined elsewhere.
+Put short illustrations in the section’s `examples` array.
+Give a [worked investigation](../wiki/CONTRIBUTING.md#writing-a-worked-investigation) its own page when readers should be able to find it independently.
 
 Describe scope, expected independence and the relevant competencies in the [topic outcomes](curriculum/topic-outcomes.md).
 Maintain weekly competency mappings and evidence gaps in [competencies.ncl](curriculum/competencies.ncl).
 Record guided cases and teaching proposals in the relevant teaching plan, such as the [storage plan](plans/containers.md).
-Label unscheduled proposals. Record lab activities and checks in [lab specifications](labs/README.md#lab-owned-nickel-specifications) and grading rules in [assessment](assessment/assessment.md).
-Only explicit teaching and check records establish [coverage](helpers/README.md#review-topic-coverage-by-week). Topic membership and reading links alone establish none.
+Label unscheduled proposals.
+Record lab activities and checks in [lab specifications](labs/README.md#lab-owned-nickel-specifications) and grading rules in [assessment](assessment/assessment.md).
+Only explicit teaching and check records establish [coverage](helpers/README.md#review-topic-coverage-by-week).
+Topic membership and reading links alone establish none.
 
 ## Maintaining the design
 
@@ -68,12 +72,12 @@ Only explicit teaching and check records establish [coverage](helpers/README.md#
 
 ### Where to record a change
 
-| What changed? | Where to record it |
-| --- | --- |
-| A term or abbreviation needs clarification | Update the [glossary](glossary.md). Update the [model](model.md) when relationships change. |
-| A subject needs its own scope and worked example | Follow the [topic and teaching plan guidance](#topics-and-teaching-plans). |
-| Students use another client for the same action | Follow the [tool rules](helpers/README.md#edit-a-tool) and list the client in the activity operation’s `tools` array. |
-| Students perform an action within an activity | Follow the [operation rules](helpers/README.md#activity-operations). Keep session instructions with the [activity](helpers/README.md#schedule-an-exercise). |
-| A student task has a distinct goal and observable result | [Write an exercise for its lab](helpers/README.md#schedule-an-exercise) and schedule it in the lab plan. |
-| Students make a distinct decision independently | Apply the [competency inclusion rules](competencies/README.md#when-to-add-a-competency) before creating a CMP record. |
-| A lab implementation changes | [Review each affected exercise](helpers/README.md#schedule-an-exercise) and trace any gaps to the affected outcomes. |
+| What changed?                                            | Where to record it                                                                                                                                          |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A term or abbreviation needs clarification               | Update the [glossary](glossary.md). Update the [model](model.md) when relationships change.                                                                 |
+| A subject needs its own scope and worked example         | Follow the [topic and teaching plan guidance](#topics-and-teaching-plans).                                                                                  |
+| Students use another client for the same action          | Follow the [tool rules](helpers/README.md#edit-a-tool) and list the client in the activity operation’s `tools` array.                                       |
+| Students perform an action within an activity            | Follow the [operation rules](helpers/README.md#activity-operations). Keep session instructions with the [activity](helpers/README.md#schedule-an-exercise). |
+| A student task has a distinct goal and observable result | [Write an exercise for its lab](helpers/README.md#schedule-an-exercise) and schedule it in the lab plan.                                                    |
+| Students make a distinct decision independently          | Apply the [competency inclusion rules](competencies/README.md#when-to-add-a-competency) before creating a CMP record.                                       |
+| A lab implementation changes                             | [Review each affected exercise](helpers/README.md#schedule-an-exercise) and trace any gaps to the affected outcomes.                                        |

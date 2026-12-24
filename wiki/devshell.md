@@ -22,7 +22,8 @@ The other two lines run in your original shell.
 If Nix reports an error, the middle lookup may never have run.
 Resolve that setup error first.
 
-> **Example.** On a machine with a user-installed copy, the paths might look like this (shortened).
+> **Example.**
+> On a machine with a user-installed copy, the paths might look like this (shortened).
 >
 > ```text
 > /home/student/.local/bin/uv
@@ -70,7 +71,8 @@ direnv is a shell extension that loads environment variables from an authorized 
 
 ## pnpm
 
-pnpm is a JavaScript package manager. It installs project dependencies from a shared package store and runs scripts defined in `package.json`.
+pnpm is a JavaScript package manager.
+It installs project dependencies from a shared package store and runs scripts defined in `package.json`.
 
 ## GitLens
 

@@ -6,22 +6,29 @@ Worked investigation in [A greenhouse at 20 °F](../../wiki/examples/wrong_tempe
 ## Worked example
 
 In [the request trace](#proposal--correlate-a-changed-vote-with-a-handler-event), Ana and Ben both chose A in poll 17.
-Predict the result when Ana switches to B. Each choice should now have one vote.
+Predict the result when Ana switches to B.
+Each choice should now have one vote.
 Suppose two successful vote requests reach the same path in the same second.
 Ana’s browser shows poll 17, choice B and response request ID `r8`.
-The application records handler entry for `r7` and `r8`. Which event belongs to her change?
+The application records handler entry for `r7` and `r8`.
+Which event belongs to her change?
 
-Match `r8` in the same deployment. The handler saw that request.
-It could still roll back. With other writes paused, compare committed reads from a separate database session before and after the request.
+Match `r8` in the same deployment.
+The handler saw that request.
+It could still roll back.
+With other writes paused, compare committed reads from a separate database session before and after the request.
 For poll 17, Ana’s current choice should move from A to B while Ben’s stays A.
-This establishes the stored change at read time. Survival across replacement needs a [separate test](plan/PLAN-03/brief.md#lab-03ex-03).
+This establishes the stored change at read time.
+Survival across replacement needs a [separate test](plan/PLAN-03/brief.md#lab-03ex-03).
 
-What if neither response carries an ID? Time, path and status leave the two events ambiguous.
+What if neither response carries an ID?
+Time, path and status leave the two events ambiguous.
 Repeat in isolation or obtain a shared identifier before attributing either event.
 
 [Week 4](plan/PLAN-04/README.md#instructor-guide) practises only the isolated, read-only version in [the staging investigation](plan/PLAN-04/brief.md#lab-04ex-02).
 The guided probe and retest share [`PLAN-04/OUT-02`](plan/PLAN-04/outcomes.ncl) and its route demonstration with Networking.
-They establish application reachability. The vote investigation remains a proposal.
+They establish application reachability.
+The vote investigation remains a proposal.
 
 ## Teaching notes
 
@@ -78,17 +85,18 @@ Leave trace propagation and instrumentation setup outside the proposed practical
 Prerequisite for the example — provide a request ID visible in the response and structured logs, plus seeded activity and a known failing case.
 Verify that the staging clock, query time window and ingestion delay permit a repeatable check.
 
-| Outcome | Bloom level | Practice | Individual check |
-| --- | --- | --- | --- |
-| Interpret structured fields, severity and request identifiers | Understand | Relate an event to the logging statement in the supplied backend. | Identify what the event establishes and which fact is missing. |
-| Retrieve events for one request | Apply | Trigger the symptom, find its ID and adapt a supplied OpenObserve query to isolate matching records. | Show the matching response and log record for a fresh request. |
-| Explain an observed failure using recorded evidence | Analyze | Compare a successful and failed attempt within the same interval. | Given interleaved events, select the earliest supported discrepancy and a useful next check. |
-| Interpret a dashboard | Analyze | Compare the displayed failure count with underlying records for the same filters and period. | Given two error records for one request, explain why counting error records may overstate failed requests. |
+| Outcome                                                       | Bloom level | Practice                                                                                             | Individual check                                                                                           |
+| ------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Interpret structured fields, severity and request identifiers | Understand  | Relate an event to the logging statement in the supplied backend.                                    | Identify what the event establishes and which fact is missing.                                             |
+| Retrieve events for one request                               | Apply       | Trigger the symptom, find its ID and adapt a supplied OpenObserve query to isolate matching records. | Show the matching response and log record for a fresh request.                                             |
+| Explain an observed failure using recorded evidence           | Analyze     | Compare a successful and failed attempt within the same interval.                                    | Given interleaved events, select the earliest supported discrepancy and a useful next check.               |
+| Interpret a dashboard                                         | Analyze     | Compare the displayed failure count with underlying records for the same filters and period.         | Given two error records for one request, explain why counting error records may overstate failed requests. |
 
 ### Guidance in week 9
 
 Use the [closed-poll workload and report](../plans/quality.md#worked-example) for the final 25 minutes.
-Supply the dispatch log with the report. Editing a setting alone cannot establish the load that ran.
+Supply the dispatch log with the report.
+Editing a setting alone cannot establish the load that ran.
 
 In the first request comparison, guide students through selecting the staging stream, setting the time range and filtering by the successful request’s ID.
 Include the query in the guide and show how to match the result to the response.
@@ -96,7 +104,8 @@ Include the query in the guide and show how to match the result to the response.
 For the second request, give only the symptom and the question.
 The results request times out.
 Use a client that records a distinct ID before each attempt and a service that logs that same ID on receipt.
-A timeout can leave the client without response headers. A receipt event establishes arrival but leaves completion unresolved.
+A timeout can leave the client without response headers.
+A receipt event establishes arrival but leaves completion unresolved.
 Which observation first distinguishes this attempt from the successful one, and what would you check next?
 
 If the evidence suggests a stale deployment or stopped service, expect students to choose and perform the relevant Git or Docker checks using earlier practice.
@@ -109,7 +118,8 @@ Ask students to check the environment, filters, time range and whether the appli
 
 Retain for [request tracing](../competencies/cmp/CMP-002.md) when overlapping requests have distinct IDs and independent commit evidence.
 
-Proposed exercise. Identify which of two events belongs to Ana’s change and show separately whether the change committed.
+Proposed exercise.
+Identify which of two events belongs to Ana’s change and show separately whether the change committed.
 
 ### Assume
 
@@ -121,7 +131,10 @@ Find the matching event and justify the match when timestamps coincide.
 
 ### Required capabilities
 
-Send two requests to the same path within one second. Match each distinct response ID to exactly one handler entry in the isolated stream. Independently read the latest choice by poll and voter before and after the switch. Distinguish absence from failed access.
+Send two requests to the same path within one second.
+Match each distinct response ID to exactly one handler entry in the isolated stream.
+Independently read the latest choice by poll and voter before and after the switch.
+Distinguish absence from failed access.
 See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints

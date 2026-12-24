@@ -27,25 +27,33 @@ python3 -m unittest
 python3 build.py --export ../student-wiki
 ```
 
-Edit student content in Nickel. Keep CONTRIBUTING.md in Markdown. Commit the regenerated Markdown and `registry.ncl` together.
+Edit student content in Nickel.
+Keep CONTRIBUTING.md in Markdown.
+Commit the regenerated Markdown and `registry.ncl` together.
 The check compares generated files without writing them.
-Export builds a fresh student directory from source. Choose a new directory each time.
+Export builds a fresh student directory from source.
+Choose a new directory each time.
 List public images and downloads explicitly in `wiki.ncl` under `assets` using paths like `assets/example.png`.
 
 ## Writing a topic article
 
-Keep the article useful outside a particular course. Put teaching scope, expected independence and competency mappings in the course curriculum.
+Keep the article useful outside a particular course.
+Put teaching scope, expected independence and competency mappings in the course curriculum.
 Record instructor prompts, activities and checks in course plans and grading rules in assessment materials.
 Membership and reading links alone say nothing about what students practised or what an instructor assessed.
 
-List the public article path in `wiki.ncl`. Each article generates Markdown beside its Nickel file.
+List the public article path in `wiki.ncl`.
+Each article generates Markdown beside its Nickel file.
 Use lowercase snake_case for directory names, file stems and local keys.
-Keep related explanations together. For example, [container storage](containers/storage.md) covers three concepts and two principles.
+Keep related explanations together.
+For example, [container storage](containers/storage.md) covers three concepts and two principles.
 
 The [topic index](README.md#topics) lists each registered article once.
-The path determines its identity. For example, `devshell.ncl` supplies `r.topics.devshell` (`TOPIC/devshell`) alongside the term `CONCEPT/devshell/devshell`.
+The path determines its identity.
+For example, `devshell.ncl` supplies `r.topics.devshell` (`TOPIC/devshell`) alongside the term `CONCEPT/devshell/devshell`.
 The nested path `containers/storage.ncl` supplies `r.topics.containers.storage` (`TOPIC/containers/storage`).
-When a topic gains children, use `_id` for the parent reference. For example, adding `containers.ncl` alongside the storage article gives `r.topics.containers._id` the value `TOPIC/containers`.
+When a topic gains children, use `_id` for the parent reference.
+For example, adding `containers.ncl` alongside the storage article gives `r.topics.containers._id` the value `TOPIC/containers`.
 Update references to the parent when adding its first child or removing its last.
 Keep a parent term key distinct from a child file stem when both articles register terms of the same kind.
 For example, a concept keyed `storage` in `containers.ncl` would occupy the namespace used by concepts in `containers/storage.ncl`.
@@ -55,12 +63,15 @@ For an ordinary section, supply a title and body.
 To register a term, add an explicit `id`, `key`, `kind` (`concept`, `principle` or `tool`) and definition to the section or the article itself.
 Each key must be unique within the article.
 Set `course_term = true` to expose a concept, principle or tool in the flat course registry under its local key.
-These keys must be unique within each selected kind. Both registries use the same path-based ID.
+These keys must be unique within each selected kind.
+Both registries use the same path-based ID.
 Use `aliases` for other names students might search for.
 
 For short illustrations, add an ordered `examples` array to a section.
-Give each entry a Markdown `body` and an optional short `context`. The builder adds the label and quotes every paragraph.
-The definition and optional `introduction` appear before the examples. The section’s `body` follows them.
+Give each entry a Markdown `body` and an optional short `context`.
+The builder adds the label and quotes every paragraph.
+The definition and optional `introduction` appear before the examples.
+The section’s `body` follows them.
 Inline examples have no IDs.
 
 ```nickel
@@ -70,10 +81,13 @@ examples = [
 ],
 ```
 
-Write each ID as `PREFIX/article_path/key`. The catalog checks the prefix (`CONCEPT`, `PRIN` or `TOOL`), article path and key.
+Write each ID as `PREFIX/article_path/key`.
+The catalog checks the prefix (`CONCEPT`, `PRIN` or `TOOL`), article path and key.
 For example, set `id = "CONCEPT/containers/storage/bind_mount"` for the concept keyed `bind_mount` in `containers/storage.ncl`.
-The binding `r.concepts.containers.storage.bind_mount` returns the term record. Use `.id` for links and `.title` for its display name.
-Use registry fields in `related`. For example, a section about a web service can link to both meanings of server.
+The binding `r.concepts.containers.storage.bind_mount` returns the term record.
+Use `.id` for links and `.title` for its display name.
+Use registry fields in `related`.
+For example, a section about a web service can link to both meanings of server.
 
 ```nickel
 related = [r.concepts.architecture.server.id, r.concepts.infrastructure.server.id],
@@ -81,31 +95,36 @@ related = [r.concepts.architecture.server.id, r.concepts.infrastructure.server.i
 
 Each topic includes the terms defined on its article and in its sections.
 To share a term defined elsewhere, add an article field such as `members = [r.concepts.networking.published_port.id],`.
-Each term counts once per topic. Ordinary links and `related` do not add members.
+Each term counts once per topic.
+Ordinary links and `related` do not add members.
 The article links shared terms to their original definitions.
 
-In topic articles, use `r` only in `related` and `members`. The contracts in `contracts.ncl` check the manifest, articles, sections and terms.
+In topic articles, use `r` only in `related` and `members`.
+The contracts in `contracts.ncl` check the manifest, articles, sections and terms.
 In `catalog.ncl`, Nickel builds the registry from article paths, kinds and keys before evaluating the related links.
-This lets articles refer to each other even on the first build. A misspelled field fails during Nickel evaluation.
+This lets articles refer to each other even on the first build.
+A misspelled field fails during Nickel evaluation.
 Course authors can import the generated `registry.ncl` to use the same paths.
 
-Changing a title preserves the ID. Moving an article or changing a key or kind requires updating its ID and references together.
-The index links to the key by default. Set `target` to link to an existing fragment such as `compare-command-lookup`.
+Changing a title preserves the ID.
+Moving an article or changing a key or kind requires updating its ID and references together.
+The index links to the key by default.
+Set `target` to link to an existing fragment such as `compare-command-lookup`.
 Use `heading` to preserve a published heading when changing the index title.
 
 ## Writing a worked investigation
 
 Use a separate page when readers need to follow evidence across topics.
-List `examples/data_loss_after_redeployment.ncl` under `examples` in `wiki.ncl` to register
-[Data loss after redeployment](examples/data_loss_after_redeployment.md) as
-`r.examples.data_loss_after_redeployment` (`EXAMPLE/data_loss_after_redeployment`).
-Use one snake_case filename directly under `examples/`. The builder adds the page to the
-[worked example index](examples/README.md) and links back from each listed topic and term.
+List `examples/data_loss_after_redeployment.ncl` under `examples` in `wiki.ncl` to register [Data loss after redeployment](examples/data_loss_after_redeployment.md) as `r.examples.data_loss_after_redeployment` (`EXAMPLE/data_loss_after_redeployment`).
+Use one snake_case filename directly under `examples/`.
+The builder adds the page to the [worked example index](examples/README.md) and links back from each listed topic and term.
 An investigation leaves topic membership unchanged.
 
 Start with a fictional symptom and make a prediction before revealing observations.
-Explain what the evidence leaves uncertain. Change one condition and check the prediction again.
-Use disposable data and a different scenario from assessed work. Omit lab answers and instructor prompts.
+Explain what the evidence leaves uncertain.
+Change one condition and check the prediction again.
+Use disposable data and a different scenario from assessed work.
+Omit lab answers and instructor prompts.
 
 Supply a title, a Markdown body, one or more topics and the specific concepts and principles used.
 For example, these fields connect a storage investigation to the terms behind its checks.

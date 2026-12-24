@@ -4,18 +4,18 @@ Record uncertain premises and how to check them in [SET assumptions](../assumpti
 Record given limits and link derived constraints to their premises in [SET constraints](../constraints/README.md).
 Use a course decision record (CDR) to explain which option we chose, what it costs and when to reconsider it.
 
-| Course decision | Status |
-| --- | --- |
-| [CDR-001 — Deploy to staging from source over SSH](cdr/CDR-001.md) | Accepted for practice labs |
-| [CDR-002 — Evaluate Lecture Polls](cdr/CDR-002.md)                            | Application suitability under evaluation    |
-| [CDR-003 — Evaluate supplied repairs](cdr/CDR-003.md) | Current exam direction |
-| [CDR-004 — Allocate lab time](cdr/CDR-004.md) | Provisional schedule |
-| [CDR-005 — Use a staff-prepared incident even when the cause is known](cdr/CDR-005.md) | Revised exam direction |
-| [CDR-006 — Make working source, fault changes and repairs available together](cdr/CDR-006.md) | Labs and exam |
-| [CDR-007 — Check individual reasoning in a live defense](cdr/CDR-007.md) | Current exam direction, capacity unverified |
-| [CDR-008 — Conduct the investigation during a supervised lab](cdr/CDR-008.md) | Current exam direction, timing unverified |
-| [CDR-009 — Prepare labs with independent histories](cdr/CDR-009.md) | Superseded by CDR-010 |
-| [CDR-010 — Keep self-contained labs in one private repository](cdr/CDR-010.md) | Accepted |
+| Course decision                                                                               | Status                                      |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| [CDR-001 — Deploy to staging from source over SSH](cdr/CDR-001.md)                            | Accepted for practice labs                  |
+| [CDR-002 — Evaluate Lecture Polls](cdr/CDR-002.md)                                            | Application suitability under evaluation    |
+| [CDR-003 — Evaluate supplied repairs](cdr/CDR-003.md)                                         | Current exam direction                      |
+| [CDR-004 — Allocate lab time](cdr/CDR-004.md)                                                 | Provisional schedule                        |
+| [CDR-005 — Use a staff-prepared incident even when the cause is known](cdr/CDR-005.md)        | Revised exam direction                      |
+| [CDR-006 — Make working source, fault changes and repairs available together](cdr/CDR-006.md) | Labs and exam                               |
+| [CDR-007 — Check individual reasoning in a live defense](cdr/CDR-007.md)                      | Current exam direction, capacity unverified |
+| [CDR-008 — Conduct the investigation during a supervised lab](cdr/CDR-008.md)                 | Current exam direction, timing unverified   |
+| [CDR-009 — Prepare labs with independent histories](cdr/CDR-009.md)                           | Superseded by CDR-010                       |
+| [CDR-010 — Keep self-contained labs in one private repository](cdr/CDR-010.md)                | Accepted                                    |
 
 ## When to write or split a record
 
@@ -41,13 +41,13 @@ Use the chosen action as the title.
 State the status and give the decision or review date when known.
 Combine sections when a short paragraph answers several questions.
 
-| Section | What should a reader be able to explain? |
-| --- | --- |
-| Context | What problem needs a decision? Which linked constraints, assumptions or observations matter? |
-| Alternatives | How do credible options compare against the same criteria? |
-| Decision | Which criterion tipped the balance and why? |
+| Section      | What should a reader be able to explain?                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------ |
+| Context      | What problem needs a decision? Which linked constraints, assumptions or observations matter?     |
+| Alternatives | How do credible options compare against the same criteria?                                       |
+| Decision     | Which criterion tipped the balance and why?                                                      |
 | Consequences | Who benefits, what does it cost and what remains uncertain? Which course materials depend on it? |
-| Revisit when | What observable result would change the choice? Where will we check it? |
+| Revisit when | What observable result would change the choice? Where will we check it?                          |
 
 Link the [pain points](../pain-points/README.md) that motivated the choice, the [goals](../threshold-of-success/README.md) it advances and the [risks](../risks/README.md) it addresses where applicable.
 Identify the affected plans, delivery procedures and assessment rules.

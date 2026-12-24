@@ -15,9 +15,11 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 1. Check the staging client · 10 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Point the supplied client at staging and select the closed poll. Open the staging event stream in OpenObserve.
+Point the supplied client at staging and select the closed poll.
+Open the staging event stream in OpenObserve.
 
 Check the target host, poll ID and event time range before sending the two measured requests.
 
@@ -29,7 +31,8 @@ Not specified yet.
 
 2. Trace two requests · 25 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
 Use the supplied staging client, closed poll ID and event view with the success and timeout cases enabled.
 
@@ -48,7 +51,8 @@ Not specified yet.
 
 3. Count failed requests · 40 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
 Use the supplied client trace and matching dashboard and event snapshots for the recorded closed-poll run.
 
@@ -66,7 +70,8 @@ Not specified yet.
 
 4. Evaluate the results report · 25 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
 Set the supplied client interval to 100 ms and compare it with recorded dispatch times.
 Identify where timing starts and ends, then evaluate the closed-poll report against the 99% target.
@@ -80,7 +85,9 @@ Not specified yet.
 
 ## Other requirements
 
-- Serve a known closed poll under a repeatable workload. Record request IDs before dispatch and expose events, dashboard filters and dispatch times. Include timeouts in the report so students can evaluate the target without building a load generator.
+- Serve a known closed poll under a repeatable workload.
+  Record request IDs before dispatch and expose events, dashboard filters and dispatch times.
+  Include timeouts in the report so students can evaluate the target without building a load generator.
 
 ## Gaps and verification
 
@@ -91,4 +98,5 @@ Not specified yet.
 - LAB-09/EX-02 lacks a lab implementation.
 - LAB-09/EX-03 lacks a lab implementation.
 - LAB-09/EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief. Check behavior on the pinned build.
+- Capability support remains unverified in this brief.
+  Check behavior on the pinned build.

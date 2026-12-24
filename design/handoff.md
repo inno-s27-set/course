@@ -204,6 +204,7 @@ Question 56 requires [short reports](assessment/assessment.md#required-lab-repor
 Question 57 allocates 90% of each graded lab to technical results and 10% to report completeness.
 Question 58 requires both passing local readiness results and GitHub workflow checks for full week 1 technical credit.
 The nine graded labs close by session 10.
+
 ### Project and defense · Questions 59–71
 
 Question 59 confirmed an individual recorded demo assessed in advance by the TA and a short live defense.
@@ -224,6 +225,7 @@ Question 68 assigns the recording and repository link to Moodle and technical do
 Question 69 adopted the [10-point rubric](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#final-grading-rubric) with whole points for design (2), investigation (3), explanation (2), repair (1) and defense (2).
 Question 70 requires 5/10 overall, 2/3 for investigation and 1/2 for defense to pass the final.
 Question 71 adopted [targeted final reassessment](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#targeted-reassessment) subject to university rules.
+
 ### Checker and lab weights · Questions 72–79
 
 Question 72 keeps the highest total from one completed lab attempt, including the report.
@@ -235,6 +237,7 @@ Question 76 makes the server receipt time decisive for deadline eligibility and 
 Question 77 requires the running revision to match the submitted commit and reports mismatches.
 Question 78 allows different revisions when all differences are confined to designated report paths.
 Question 79 gives lab 1 a 2% course weight and each of labs 2–9 a 3.5% weight.
+
 ### Quiz design · Questions 80–91
 
 Question 80 counts the best eight of nine quiz percentages at 5% each, with missed quizzes entered as zero.
@@ -248,6 +251,7 @@ Question 88 replaced question 87’s peer marking proposal with TA grading after
 Question 89 releases answers and explanations for each used variant after all groups finish the quiz.
 Question 90 assigns response entry to TAs and automatic scoring by variant to the web interface.
 Question 91 adds individual scores, aggregate, released answers and explanations, and revision suggestions by learning outcome.
+
 ### Grade records and thresholds · Questions 92–109
 
 Question 92 limits the custom interface to lab and quiz assessment with grade export to Moodle.

@@ -15,7 +15,8 @@ Use the supplied requirements, course references and conventional development to
 Do not use [AI assistance](../delivery/independent-work.md), seek help from other students or share examination work.
 The same independence rules apply during the defense.
 You may consult the working source, fault changes and candidate repairs throughout both sessions.
-If you already know the cause, say so. You need only explain how the evidence tests it.
+If you already know the cause, say so.
+You need only explain how the evidence tests it.
 Trying the investigation before reading the diffs is optional.
 
 1. Read the customer report and requirements for a small change to the application.
@@ -45,17 +46,17 @@ Use a short Markdown file so a TA can find technical evidence quickly and read i
 Capture the report and repair together in one submission.
 Verify that staff can retrieve the submitted revision and its receipt time after later pushes.
 
-| Part      | Prompt                                                                                                  |
-| --------- | ------------------------------------------------------------------------------------------------------- |
-| Diagnosis | What input produced the symptom? What did you expect and observe?                                       |
-| Diagnosis | Which two causes fit the symptom alone? What different values would each predict?                                                          |
+| Part      | Prompt                                                                                                |
+| --------- | ----------------------------------------------------------------------------------------------------- |
+| Diagnosis | What input produced the symptom? What did you expect and observe?                                     |
+| Diagnosis | Which two causes fit the symptom alone? What different values would each predict?                     |
 | Diagnosis | What did each side of the boundary show for the same input? Which prediction do they support and why? |
-| Diagnosis | How does the fault explain the failure and working comparison? What result would rule it out?             |
-| Repair    | How does each patch meet or violate the requirements? Which did you choose and why?                     |
-| Repair    | Which input exposed a faulty patch? What did you predict and observe for both patches?                  |
-| Repair    | Which violation escaped the supplied check? What did the revised check accept and reject?               |
-| Repair    | For each criterion, what did you expect and measure under which conditions? What can you conclude?      |
-| Repair    | What happened before and after repair for each case? What remains unverified?                           |
+| Diagnosis | How does the fault explain the failure and working comparison? What result would rule it out?         |
+| Repair    | How does each patch meet or violate the requirements? Which did you choose and why?                   |
+| Repair    | Which input exposed a faulty patch? What did you predict and observe for both patches?                |
+| Repair    | Which violation escaped the supplied check? What did the revised check accept and reject?             |
+| Repair    | For each criterion, what did you expect and measure under which conditions? What can you conclude?    |
+| Repair    | What happened before and after repair for each case? What remains unverified?                         |
 
 ## Individual defense
 
@@ -66,7 +67,8 @@ The submitted work stays frozen.
 
 - Reproduce the decisive part of the investigation live and explain what the observations establish.
 - When the TA changes an input, requirement or observation, explain aloud what each of two repairs would do and why before running either.
-  Choose and run a check yourself. Interpret its result against your predictions.
+  Choose and run a check yourself.
+  Interpret its result against your predictions.
   Choose a next check and explain what its possible results would mean.
 
 Choose your own tools for both sessions.

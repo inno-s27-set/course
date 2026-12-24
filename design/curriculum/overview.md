@@ -38,11 +38,11 @@ Students use logs and dashboards and encounter alerting conceptually.
 
 For each major decision taught in SET, students should be able to do three things.
 
-| Outcome | Revised Bloom level | Evidence |
-| --- | --- | --- |
-| A. Explain the problem the chosen approach addresses. | Understand | Connect a project need to a capability of the approach. |
-| B. Explain why Lecture Polls uses it and identify a downside. | Understand | Relate a benefit and a cost to actual project constraints. |
-| C. Compare the chosen approach with a supplied alternative using given criteria. | Analyze | Use the same criteria for both options and trace a difference in consequences to the design choice that causes it. |
+| Outcome                                                                          | Revised Bloom level | Evidence                                                                                                           |
+| -------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| A. Explain the problem the chosen approach addresses.                            | Understand          | Connect a project need to a capability of the approach.                                                            |
+| B. Explain why Lecture Polls uses it and identify a downside.                    | Understand          | Relate a benefit and a cost to actual project constraints.                                                         |
+| C. Compare the chosen approach with a supplied alternative using given criteria. | Analyze             | Use the same criteria for both options and trace a difference in consequences to the design choice that causes it. |
 
 SET does not require students to recommend a solution for a new project, discover alternatives independently or define evaluation criteria.
 An instructor supplies the alternatives, relevant facts and criteria.
@@ -99,14 +99,14 @@ The approved three credits provide 108 academic hours, or 81 clock hours at 45 m
 The following schedule is provisional.
 Time the investigation and submission within the 165 minutes after the quiz and [check defense capacity](../assessment/exam.md#defense-capacity).
 
-| Student activity | Allocation | Total clock hours |
-| --- | --- | ---: |
-| Lectures | 10 × 90 min | 15 |
-| Labs including quizzes and defense | 11 × 180 min | 33 |
-| Lab 0, catch-up and extra practice | Up to 2 hours per week | 20 |
-| Review for quizzes | 9 × 30 min | 4.5 |
-| Unallocated time | | 8.5 |
-| Total | | 81 |
+| Student activity                   | Allocation             | Total clock hours |
+| ---------------------------------- | ---------------------- | ----------------: |
+| Lectures                           | 10 × 90 min            |                15 |
+| Labs including quizzes and defense | 11 × 180 min           |                33 |
+| Lab 0, catch-up and extra practice | Up to 2 hours per week |                20 |
+| Review for quizzes                 | 9 × 30 min             |               4.5 |
+| Unallocated time                   |                        |               8.5 |
+| Total                              |                        |                81 |
 
 Design each lab for a typical prepared student to finish in class.
 The two clock hours per week are an allowance for preparation, delays or additional practice.

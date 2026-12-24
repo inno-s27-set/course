@@ -8,12 +8,12 @@ Use the directories in the brief at the [course pin](../labs/lifecycle.md#instru
 
 ## Scheduled work
 
-| Lab exercise | Decision and evidence |
-| --- | --- |
-| [LAB-07/EX-01](../plans/plan/PLAN-07/brief.md#lab-07ex-01) | Verify the running revision, request log and two draft polls. |
+| Lab exercise                                               | Decision and evidence                                                                                                                                                                                                       |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [LAB-07/EX-01](../plans/plan/PLAN-07/brief.md#lab-07ex-01) | Verify the running revision, request log and two draft polls.                                                                                                                                                               |
 | [LAB-07/EX-02](../plans/plan/PLAN-07/brief.md#lab-07ex-02) | Identify the changed row and account for both counts. Vary the voter to check filter selection. The [browser comparison](../plans/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) shares this budget. |
-| [LAB-07/EX-03](../plans/plan/PLAN-07/brief.md#lab-07ex-03) | Predict competing causes and isolate selection from allocation using a working snapshot. Ask which result changes without the unrelated choice. |
-| [LAB-07/EX-04](../plans/plan/PLAN-07/brief.md#lab-07ex-04) | Choose a distinguishing pair and judge each visible function on equivalent independent inputs. Vary the input after the first verdict. |
+| [LAB-07/EX-03](../plans/plan/PLAN-07/brief.md#lab-07ex-03) | Predict competing causes and isolate selection from allocation using a working snapshot. Ask which result changes without the unrelated choice.                                                                             |
+| [LAB-07/EX-04](../plans/plan/PLAN-07/brief.md#lab-07ex-04) | Choose a distinguishing pair and judge each visible function on equivalent independent inputs. Vary the input after the first verdict.                                                                                      |
 
 ## Finding the vote handler
 
@@ -27,7 +27,8 @@ None shows how students learn to match a concrete request to a parameterized rou
 > Match the response’s `X-Request-ID` to the log event, then match its `POST /polls/17/vote` to `@app.post("/polls/{poll_id}/vote")` in `backend/presentation/http.py`.
 > The method and path identify the handler, with 17 bound to `poll_id`.
 > Follow `Polls.vote` in `backend/application/use_cases.py` to `save_vote` in `backend/infrastructure/postgres.py`.
-> The poll and voter identify the stored choice. The request ID identifies one exchange.
+> The poll and voter identify the stored choice.
+> The request ID identifies one exchange.
 
 The [prerequisite report](prerequisites.md) therefore leaves earlier coverage unknown.
 The [first attempt](../plans/plan/PLAN-07/README.md#operations-and-tools) assumes CMP-015 in `inspect` before guided practice in `join` and `page`.

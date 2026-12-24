@@ -18,21 +18,31 @@ Quiz — QUIZ-08
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-08/EX-01 · 1. Run the baseline tests](brief.md#lab-08ex-01), [LAB-08/EX-02 · 2. Read the passing workflow](brief.md#lab-08ex-02), [LAB-08/EX-03 · 3. Test each choice](brief.md#lab-08ex-03), [LAB-08/EX-04 · 4. Compare the candidate repairs](brief.md#lab-08ex-04)
+- Lab exercises — [LAB-08/EX-01 · 1.
+  Run the baseline tests](brief.md#lab-08ex-01), [LAB-08/EX-02 · 2.
+  Read the passing workflow](brief.md#lab-08ex-02), [LAB-08/EX-03 · 3.
+  Test each choice](brief.md#lab-08ex-03), [LAB-08/EX-04 · 4.
+  Compare the candidate repairs](brief.md#lab-08ex-04)
 - [Topic notes](../../../plans/testing.md) · Release acceptance
 
 ## Lecture · 90 min
 
-A unit check gives quick feedback on the rule. A slower browser check also exercises integration and rendering. Compare which failures each could reveal.
+A unit check gives quick feedback on the rule.
+A slower browser check also exercises integration and rendering.
+Compare which failures each could reveal.
 
 ## Lab · 180 min
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 10 min — 1. Run the baseline tests
-- 20 min — 2. Read the passing workflow
-- 35 min — 3. Test each choice
-- 35 min — 4. Compare the candidate repairs
+- 10 min — 1.
+  Run the baseline tests
+- 20 min — 2.
+  Read the passing workflow
+- 35 min — 3.
+  Test each choice
+- 35 min — 4.
+  Compare the candidate repairs
 
 ## Check · Evaluate
 
@@ -40,4 +50,5 @@ For a passing CI run, select the strongest claim supported by the executed check
 
 ## Depth limit
 
-Run and critique supplied tests. Defer building a test suite and designing CI from scratch.
+Run and critique supplied tests.
+Defer building a test suite and designing CI from scratch.

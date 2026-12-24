@@ -7,11 +7,11 @@ For repository isolation, release checks and corrections, see the [instructor li
 Activate the project environment with the supplied Nix shell.
 Set up [direnv](../../wiki/devshell.md#direnv) once per shell and review each checkout’s environment file before allowing it.
 
-| Environment | Purpose | Course provision and student activity |
-| --- | --- | --- |
+| Environment           | Purpose     | Course provision and student activity                                                                                                                                                                                          |
+| --------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Linux or macOS laptop | Development | Students follow project instructions to install host prerequisites such as Docker, activate the project tools and run the development instance. The provided Nix devShell supplies package managers including `uv` and `pnpm`. |
-| GitHub Actions | Integration | Build and test the change. |
-| University VM | Staging | The course provides NixOS. Students use the VM for staging and automated assessment. |
+| GitHub Actions        | Integration | Build and test the change.                                                                                                                                                                                                     |
+| University VM         | Staging     | The course provides NixOS. Students use the VM for staging and automated assessment.                                                                                                                                           |
 
 SET has no production environment.
 Development instructions assume Linux or macOS.
@@ -25,12 +25,12 @@ See [Microsoft's WSL filesystem guidance](https://learn.microsoft.com/en-us/wind
 Students set up a project from its instructions using the supplied configuration.
 They need no experience authoring Nix expressions.
 
-| Outcome | Revised Bloom level | Lab and individual check |
-| --- | --- | --- |
-| Explain the roles of host tools, the devShell and project dependencies. | Understand | Trace Docker, a package manager and a library to their respective setup steps. Given a missing tool, identify which step supplies it. |
-| Explain the purpose of manifests, lockfiles and version pinning. | Understand | Locate a declared dependency and its resolved version. In a quiz, explain which file answers each question. |
-| Activate the devShell and install project dependencies. | Apply | Enter the supplied shell, check tool versions and use `uv` and `pnpm` with the supplied project files. Demonstrate setup from a fresh terminal. |
-| Compare a supplied shell with installing the tools directly on the host. | Analyze | Given two projects needing different tool versions, compare setup effort and version isolation. Include the cost of installing and learning Nix. |
+| Outcome                                                                  | Revised Bloom level | Lab and individual check                                                                                                                         |
+| ------------------------------------------------------------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Explain the roles of host tools, the devShell and project dependencies.  | Understand          | Trace Docker, a package manager and a library to their respective setup steps. Given a missing tool, identify which step supplies it.            |
+| Explain the purpose of manifests, lockfiles and version pinning.         | Understand          | Locate a declared dependency and its resolved version. In a quiz, explain which file answers each question.                                      |
+| Activate the devShell and install project dependencies.                  | Apply               | Enter the supplied shell, check tool versions and use `uv` and `pnpm` with the supplied project files. Demonstrate setup from a fresh terminal.  |
+| Compare a supplied shell with installing the tools directly on the host. | Analyze             | Given two projects needing different tool versions, compare setup effort and version isolation. Include the cost of installing and learning Nix. |
 
 ## Proposed setup exercise and individual check
 
@@ -90,22 +90,22 @@ Provide three operations in every staging lab.
 Run each case on the two-CPU, 4 GB VM using the same command students receive.
 Check both the resulting state and what the student sees.
 
-| Starting state | Expected result |
-| --- | --- |
-| Basic VM with no checkout | Follow the student clone instructions, start the requested lab, seed once and pass its readiness check. |
-| Stale or modified checkout | Explain the mismatch before affecting running services. Preserve local changes. |
-| Previous lab still running | Stop the identified course project automatically. Switch labs without reusing its data. |
-| Previous assessment pending or unreachable | Retain the old project and data. If disk space is insufficient, report the blocker without deleting them. |
-| Previous assessment confirmed | Remove only obsolete resources owned by the assessed lab. Verify the active lab and unrelated resources remain intact. |
-| Wrong project owns the port or disk space is insufficient | Identify the blocker and stop before changing unrelated resources. |
-| Checkout updated but containers absent, stopped or stale | Start or replace the affected services and check the running version. |
-| Connection lost during deployment | Inspect status on reconnect. Retry after the active deployment finishes or exits. |
-| Seed interrupted halfway | Roll back or resume a verified seed step. If state is ambiguous, stop and explain the explicit reset option. |
-| Correct lab already running | Repeat deployment twice and verify unchanged records, one service set and the same response. |
-| Deploy A, then submit B with only designated report changes | Accept the deployment and grade the report at B. |
-| Submit a report and a Compose change together | Block dependent checks until redeployed, even if the old build responds successfully. |
-| Submit A, then deploy a different application revision B before the checker starts | Show expected A and observed B. Block dependent staging checks and inspect the report at A. |
-| Deliberately broken exercise | Verify the documented starting symptom separately from general service readiness. Leave the repair to the student. |
+| Starting state                                                                     | Expected result                                                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Basic VM with no checkout                                                          | Follow the student clone instructions, start the requested lab, seed once and pass its readiness check.                |
+| Stale or modified checkout                                                         | Explain the mismatch before affecting running services. Preserve local changes.                                        |
+| Previous lab still running                                                         | Stop the identified course project automatically. Switch labs without reusing its data.                                |
+| Previous assessment pending or unreachable                                         | Retain the old project and data. If disk space is insufficient, report the blocker without deleting them.              |
+| Previous assessment confirmed                                                      | Remove only obsolete resources owned by the assessed lab. Verify the active lab and unrelated resources remain intact. |
+| Wrong project owns the port or disk space is insufficient                          | Identify the blocker and stop before changing unrelated resources.                                                     |
+| Checkout updated but containers absent, stopped or stale                           | Start or replace the affected services and check the running version.                                                  |
+| Connection lost during deployment                                                  | Inspect status on reconnect. Retry after the active deployment finishes or exits.                                      |
+| Seed interrupted halfway                                                           | Roll back or resume a verified seed step. If state is ambiguous, stop and explain the explicit reset option.           |
+| Correct lab already running                                                        | Repeat deployment twice and verify unchanged records, one service set and the same response.                           |
+| Deploy A, then submit B with only designated report changes                        | Accept the deployment and grade the report at B.                                                                       |
+| Submit a report and a Compose change together                                      | Block dependent checks until redeployed, even if the old build responds successfully.                                  |
+| Submit A, then deploy a different application revision B before the checker starts | Show expected A and observed B. Block dependent staging checks and inspect the report at A.                            |
+| Deliberately broken exercise                                                       | Verify the documented starting symptom separately from general service readiness. Leave the repair to the student.     |
 
 For week 4 a successful VM-local check and failed laptop request are the intended initial observations.
 Show both results and distinguish a reproduced exercise from a completed repair.

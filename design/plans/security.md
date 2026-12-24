@@ -5,17 +5,30 @@ Worked investigation in [A fast download with the wrong file](../../wiki/example
 
 ## Worked example
 
-In [the ownership check](#proposal--verify-who-can-close-a-poll), Jo owns open poll 17. Kim also teaches but does not own it.
-Use only the supplied practice instance and disposable accounts. In separate browser profiles, confirm the active identities of Jo, Kim and Ana.
+In [the ownership check](#proposal--verify-who-can-close-a-poll), Jo owns open poll 17.
+Kim also teaches but does not own it.
+Use only the supplied practice instance and disposable accounts.
+In separate browser profiles, confirm the active identities of Jo, Kim and Ana.
 Before either teacher acts, check that poll 17 is open, that Jo owns it and that Ana’s saved choice for this poll is A.
-Predict the outcome before each action. Record the method, target, status and relevant response fields without credentials. Interpret responses using the supplied contract.
+Predict the outcome before each action.
+Record the method, target, status and relevant response fields without credentials.
+Interpret responses using the supplied contract.
 
-1. Kim asks to close poll 17. Expect a permission denial. Refresh the authoritative poll state in Jo’s session and verify it is still open.
-2. Have Ana change A to B. Confirm acceptance and read back B for Ana and poll 17. A denial message alone could hide a state change.
-3. With the poll still open, Jo sends the same close action. Expect success and a fresh closed state. Ana’s attempt to switch back must now fail. Verify B remains her latest choice.
+1. Kim asks to close poll 17.
+   Expect a permission denial.
+   Refresh the authoritative poll state in Jo’s session and verify it is still open.
+2. Have Ana change A to B.
+   Confirm acceptance and read back B for Ana and poll 17.
+   A denial message alone could hide a state change.
+3. With the poll still open, Jo sends the same close action.
+   Expect success and a fresh closed state.
+   Ana’s attempt to switch back must now fail.
+   Verify B remains her latest choice.
 
-What if Kim’s session expired? A missing-session response leaves the ownership rule untested.
-Restore Kim’s session and recheck the starting state before repeating. If the poll closed despite the missing session, record that failure before resetting the fixture.
+What if Kim’s session expired?
+A missing-session response leaves the ownership rule untested.
+Restore Kim’s session and recheck the starting state before repeating.
+If the poll closed despite the missing session, record that failure before resetting the fixture.
 A hidden close button alone tells us nothing about enforcement by the server.
 
 [Week 5](plan/PLAN-05/README.md) distinguishes a missing session from denial of permission to close a poll.
@@ -46,7 +59,8 @@ Students should explain the exposure and recognize when a credential must be rep
 
 ## Individual quiz
 
-Ana’s account sends a change at 10:00. The service stops responding at 10:01.
+Ana’s account sends a change at 10:00.
+The service stops responding at 10:01.
 The logs contain no completion event for that request.
 Which claims does the evidence support?
 
@@ -60,12 +74,12 @@ The proposed lab uses cookie-based sessions.
 The proposed implementation keeps session state on the server and sends the browser an opaque session ID.
 Students inspect synthetic examples without sharing cookie values.
 
-| Outcome | Bloom level | Practice and individual check |
-| --- | --- | --- |
-| Distinguish authentication from authorization | Understand | Explain why a signed-in teacher may still lack permission to close another teacher's poll. |
-| Explain session continuity and HTTP 401 and 403 responses | Understand | Trace login, session lookup and the access decision. Given the API contract, distinguish missing valid credentials from denied access. |
-| Inspect requests and run supplied authorization tests | Apply | Show the relevant request and status, then run the owner and non-owner cases. |
-| Identify a violation of an access rule | Analyze | Compare the stated ownership rule with the API response. Explain why hiding a UI control cannot enforce the rule on the server. |
+| Outcome                                                   | Bloom level | Practice and individual check                                                                                                          |
+| --------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Distinguish authentication from authorization             | Understand  | Explain why a signed-in teacher may still lack permission to close another teacher's poll.                                             |
+| Explain session continuity and HTTP 401 and 403 responses | Understand  | Trace login, session lookup and the access decision. Given the API contract, distinguish missing valid credentials from denied access. |
+| Inspect requests and run supplied authorization tests     | Apply       | Show the relevant request and status, then run the owner and non-owner cases.                                                          |
+| Identify a violation of an access rule                    | Analyze     | Compare the stated ownership rule with the API response. Explain why hiding a UI control cannot enforce the rule on the server.        |
 
 Lecture comparison — a cookie transports a value and a JWT represents claims.
 A cookie can carry either a session identifier or a JWT.
@@ -97,17 +111,24 @@ See [staging access paths](networking.md#staging-access-paths).
 
 ## Proposal — Verify who can close a poll
 
-Retain for [access verification](../competencies/cmp/CMP-014.md). Two signed-in teachers leave the missing-session case open.
+Retain for [access verification](../competencies/cmp/CMP-014.md).
+Two signed-in teachers leave the missing-session case open.
 
-Proposed exercise. Compare two authenticated teachers on the same open poll and demonstrate what a voter can do after each attempt.
+Proposed exercise.
+Compare two authenticated teachers on the same open poll and demonstrate what a voter can do after each attempt.
 
 ### Practise
 
-Use [authorization](../../wiki/access.md#authorization) to predict each result. Send the supplied requests and show state before and after each action.
+Use [authorization](../../wiki/access.md#authorization) to predict each result.
+Send the supplied requests and show state before and after each action.
 
 ### Required capabilities
 
-Verify two teachers’ identities and poll ownership. After the non-owner’s denied close, accept a separate voter’s change. After the owner closes, reject another change. Read back poll state and the voter’s latest choice after each step, distinguishing absence from failed access. Verify [session isolation](../delivery/full-pilot.md#account-separation).
+Verify two teachers’ identities and poll ownership.
+After the non-owner’s denied close, accept a separate voter’s change.
+After the owner closes, reject another change.
+Read back poll state and the voter’s latest choice after each step, distinguishing absence from failed access.
+Verify [session isolation](../delivery/full-pilot.md#account-separation).
 See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints

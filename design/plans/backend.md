@@ -6,24 +6,29 @@ Worked investigation in [A greenhouse at 20 °F](../../wiki/examples/wrong_tempe
 ## Worked example
 
 For [the branch diagnosis](#proposal--locate-a-wrong-choice-in-the-voting-rule), start with Ana and Ben on A in open poll 17.
-Ana selects B. Before stepping into the voting rule, predict its inputs and return value.
+Ana selects B.
+Before stepping into the voting rule, predict its inputs and return value.
 In this proposed implementation the rule takes the current choice and returns the replacement.
 
-| Stop | Expected observation |
-| --- | --- |
-| Handler after decoding | Poll 17, authenticated Ana, requested B |
-| Rule entry | Same poll and voter, current A, requested B, handler in the call stack |
-| Rule exit | Return B for Ana. |
+| Stop                   | Expected observation                                                   |
+| ---------------------- | ---------------------------------------------------------------------- |
+| Handler after decoding | Poll 17, authenticated Ana, requested B                                |
+| Rule entry             | Same poll and voter, current A, requested B, handler in the call stack |
+| Rule exit              | Return B for Ana.                                                      |
 
-Suppose the rule returns A. If all inputs match and the branch keeps the old choice whenever a vote exists, the branch violates the latest-choice rule.
+Suppose the rule returns A.
+If all inputs match and the branch keeps the old choice whenever a vote exists, the branch violates the latest-choice rule.
 If the handler sees B but passes A, inspect the caller’s argument instead.
-What if the handler already sees A? Compare the captured request with the decoded value before changing the rule.
+What if the handler already sees A?
+Compare the captured request with the decoded value before changing the rule.
 A return value alone leaves the committed write unresolved.
-To verify the stored result separately, [look up both votes](plan/PLAN-07/brief.md#lab-07ex-02) for poll 17 after the request completes. Expect B for Ana and A for Ben.
+To verify the stored result separately, [look up both votes](plan/PLAN-07/brief.md#lab-07ex-02) for poll 17 after the request completes.
+Expect B for Ana and A for Ben.
 
 [Week 6](plan/PLAN-06/README.md) checks a second vote request at a breakpoint.
 [Week 7](../curriculum/week-7.md#finding-the-vote-handler) asks students to locate the write before offering trace hints.
-The pilot uses the working application and local replays. It provides no evidence of debugger use or patch application.
+The pilot uses the working application and local replays.
+It provides no evidence of debugger use or patch application.
 
 ## Teaching notes
 
@@ -63,7 +68,9 @@ Instructor references include [FastAPI debugging](https://fastapi.tiangolo.com/t
 
 Retain the wrong-choice [branch diagnosis](../competencies/cmp/CMP-008.md) separately from Week 6’s status decision.
 
-Proposed exercise. Predict the new choice and locate the first incorrect value for Ana. Apply the supplied rule repair only if the branch explains the defect, then repeat from the same seed.
+Proposed exercise.
+Predict the new choice and locate the first incorrect value for Ana.
+Apply the supplied rule repair only if the branch explains the defect, then repeat from the same seed.
 
 ### Assume
 
@@ -75,7 +82,10 @@ Find the caller and inspect the arguments and return for one request.
 
 ### Required capabilities
 
-Pause one repeatable request in caller and callee. Inspect the frame, arguments, selected branch and result. Reset the seed and repeat at the same stops after the supplied change. The [local debugger setup](../delivery/full-pilot.md#local-debugging) also needs rehearsal.
+Pause one repeatable request in caller and callee.
+Inspect the frame, arguments, selected branch and result.
+Reset the seed and repeat at the same stops after the supplied change.
+The [local debugger setup](../delivery/full-pilot.md#local-debugging) also needs rehearsal.
 See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints

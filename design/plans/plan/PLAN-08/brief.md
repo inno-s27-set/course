@@ -15,9 +15,11 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 1. Run the baseline tests · 10 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Check out the revision from the supplied passing workflow. Run its Python tests locally with the original fixture.
+Check out the revision from the supplied passing workflow.
+Run its Python tests locally with the original fixture.
 
 Match the local revision to the workflow commit and record the voting test result before editing any assertions.
 
@@ -29,7 +31,8 @@ Not specified yet.
 
 2. Read the passing workflow · 20 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
 Use the supplied green workflow run, its reports and the matching source revision.
 
@@ -46,9 +49,11 @@ Not specified yet.
 
 3. Test each choice · 35 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Check out the faulty revision with its total-only test. Start with two A votes in an open poll and switch one to B.
+Check out the faulty revision with its total-only test.
+Start with two A votes in an open poll and switch one to B.
 
 Adapt the Python assertion to check both choices.
 Replay the switch through closure and match the failure to staging logs.
@@ -65,9 +70,11 @@ Not specified yet.
 
 4. Compare the candidate repairs · 35 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Use the supplied faulty revision, two patches and a two-voter fixture. Derive the expected count for each choice before testing.
+Use the supplied faulty revision, two patches and a two-voter fixture.
+Derive the expected count for each choice before testing.
 
 Run each supplied repair on fresh fixtures with switches in both directions.
 Use the same per-choice checks for both candidates.
@@ -81,7 +88,9 @@ Not specified yet.
 
 ## Other requirements
 
-- Run a total-only check and a per-choice assertion against repeatable switches in both directions. Include the workflow, browser replay through closure, staging events and two candidate repairs. Supply the fixtures so students can focus on what each check detects.
+- Run a total-only check and a per-choice assertion against repeatable switches in both directions.
+  Include the workflow, browser replay through closure, staging events and two candidate repairs.
+  Supply the fixtures so students can focus on what each check detects.
 
 ## Gaps and verification
 
@@ -92,4 +101,5 @@ Not specified yet.
 - LAB-08/EX-02 lacks a lab implementation.
 - LAB-08/EX-03 lacks a lab implementation.
 - LAB-08/EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief. Check behavior on the pinned build.
+- Capability support remains unverified in this brief.
+  Check behavior on the pinned build.

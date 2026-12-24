@@ -15,9 +15,11 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 1. Prepare the vote change · 10 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Start the local API under the debugger and load the supplied open poll. Locate the corresponding staging logs.
+Start the local API under the debugger and load the supplied open poll.
+Locate the corresponding staging logs.
 
 Check that Ana has an existing vote and record the poll ID and choice before switching.
 
@@ -29,9 +31,11 @@ Not specified yet.
 
 2. Trace a vote change · 25 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Run the faulty API under the debugger with Ana’s A in the open poll. Use the matching staging fixture to switch to B.
+Run the faulty API under the debugger with Ana’s A in the open poll.
+Use the matching staging fixture to switch to B.
 
 Match Ana’s switch to the HTTP handler.
 Pause locally and inspect the input, caller and service branch.
@@ -47,9 +51,11 @@ Not specified yet.
 
 3. Check the status repair · 30 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Start the faulty revision with an open poll and Ana’s A. Record the response to a switch to B, then restore the seed.
+Start the faulty revision with an open poll and Ana’s A.
+Record the response to a switch to B, then restore the seed.
 
 Patch the service branch and run the unit and regression checks.
 Replay the valid switch, then pause a second request.
@@ -65,9 +71,11 @@ Not specified yet.
 
 4. Test a switch after closure · 35 min
 
-Draft exercise. No implementation available.
+Draft exercise.
+No implementation available.
 
-Use the supplied working revision with Ana’s A in a closed poll. The test request changes A to B.
+Use the supplied working revision with Ana’s A in a closed poll.
+The test request changes A to B.
 
 In a reset local copy, introduce a small defect that permits a vote after closure.
 Choose a breakpoint and replay the switch.
@@ -82,7 +90,8 @@ Not specified yet.
 
 ## Other requirements
 
-- Expose the FastAPI handler, service branch and poll state for the same switch before and after closure. Supply staging events and resettable local tests so students can compare the HTTP status with the stored choice without implementing a client.
+- Expose the FastAPI handler, service branch and poll state for the same switch before and after closure.
+  Supply staging events and resettable local tests so students can compare the HTTP status with the stored choice without implementing a client.
 
 ## Gaps and verification
 
@@ -93,4 +102,5 @@ Not specified yet.
 - LAB-06/EX-02 lacks a lab implementation.
 - LAB-06/EX-03 lacks a lab implementation.
 - LAB-06/EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief. Check behavior on the pinned build.
+- Capability support remains unverified in this brief.
+  Check behavior on the pinned build.

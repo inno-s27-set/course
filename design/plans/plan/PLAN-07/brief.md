@@ -30,15 +30,18 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-01`
 Directory in the pinned lab · `lab-07/lab/exercises/exercise-02`
 
 - LAB-07/EX-02/inspect · 10 min — Predict the counts, save the starting rows, capture the switch and try to isolate the affected choice.
-- LAB-07/EX-02/join · 15 min — Complete the lookup and explain which accounts and rows contribute. Match the request to the event and locate the write.
+- LAB-07/EX-02/join · 15 min — Complete the lookup and explain which accounts and rows contribute.
+  Match the request to the event and locate the write.
 - LAB-07/EX-02/page · 10 min — Compare the refreshed counts with the results response and the earlier prediction.
 
 **Required capabilities**
 
 - LAB-07/EX-02/display — After owner closure, the voter can compare both counts in a fresh results response and the rendered page.
 - LAB-07/EX-02/rows — A separate SQL session can inspect poll, voter and choice before and after the switch, join by account ID and distinguish an empty result from a query failure.
-- LAB-07/EX-02/trace — The vote response and a local server event share a request ID. Source identifies the handler and write.
-- LAB-07/EX-02/write — A voter can replace A with B in an open poll without changing another voter or poll. Refresh shows the saved choice.
+- LAB-07/EX-02/trace — The vote response and a local server event share a request ID.
+  Source identifies the handler and write.
+- LAB-07/EX-02/write — A voter can replace A with B in an open poll without changing another voter or poll.
+  Refresh shows the saved choice.
 
 ### LAB-07/EX-03
 
@@ -52,7 +55,8 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-03`
 
 **Required capabilities**
 
-- LAB-07/EX-03/replay — From the same rows, show all choices credited to A first across polls and then within poll 17. Run the working tally on the filtered pair without mutating storage.
+- LAB-07/EX-03/replay — From the same rows, show all choices credited to A first across polls and then within poll 17.
+  Run the working tally on the filtered pair without mutating storage.
 - LAB-07/EX-03/snapshot — Students can group current choices by poll and choice and compare the target rows with the full three-row snapshot.
 
 ### LAB-07/EX-04
@@ -61,33 +65,48 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-03`
 
 Directory in the pinned lab · `lab-07/lab/exercises/exercise-04`
 
-- LAB-07/EX-04/choose · 7 min — Choose a pair that separates the candidates. Predict the rule and both outputs.
+- LAB-07/EX-04/choose · 7 min — Choose a pair that separates the candidates.
+  Predict the rule and both outputs.
 - LAB-07/EX-04/judge · 10 min — Compare observed and expected counts for each function and rerun the selected candidate.
 - LAB-07/EX-04/vary · 8 min — Predict both outputs for a partner’s changed input and justify a check.
 
 **Required capabilities**
 
-- LAB-07/EX-04/pair — Each candidate receives a fresh copy of the same chosen pair of current choices. Both return 1/1 for B and A.
-- LAB-07/EX-04/verdict — For two matching votes, the working function credits both to that choice while the alternative still splits them evenly. Report total and per-choice checks separately.
+- LAB-07/EX-04/pair — Each candidate receives a fresh copy of the same chosen pair of current choices.
+  Both return 1/1 for B and A.
+- LAB-07/EX-04/verdict — For two matching votes, the working function credits both to that choice while the alternative still splits them evenly.
+  Report total and per-choice checks separately.
 
 ## Other requirements
 
-- Lecture · keys — Project read-only pgAdmin on a separate database. Reset to voters 8 and 9 with the same name and B in 41, plus voter 8 with A in 42.
+- Lecture · keys — Project read-only pgAdmin on a separate database.
+  Reset to voters 8 and 9 with the same name and B in 41, plus voter 8 with A in 42.
 - Lecture · identify — Printed rows only.
 - Lecture · history — Paper history only.
-- Lecture · lookup — Join accounts by voter ID. Change voter 8 to A in 41 and refresh in a separate session.
-- Lecture · group — Group current choices for 41 and across polls. Verify 1/1 versus 2/1, then switch voter 9 to A in 41 and verify 2/0.
+- Lecture · lookup — Join accounts by voter ID.
+  Change voter 8 to A in 41 and refresh in a separate session.
+- Lecture · group — Group current choices for 41 and across polls.
+  Verify 1/1 versus 2/1, then switch voter 9 to A in 41 and verify 2/0.
 - Lecture · forecast-counts — Predict from supplied rows on paper.
 - Check · baseline-check — A clean local start provides Mira with two draft polls and emits a request ID and revision for a page load.
-- Check · filter-demo — A voter can replace A with B in an open poll without changing another voter or poll. Refresh shows the saved choice. A separate SQL session can inspect poll, voter and choice before and after the switch, join by account ID and distinguish an empty result from a query failure.
-- Check · replay-demo — From the same rows, show all choices credited to A first across polls and then within poll 17. Run the working tally on the filtered pair without mutating storage.
-- Check · repeat-demo — Each candidate receives a fresh copy of the same chosen pair of current choices. Both return 1/1 for B and A.
+- Check · filter-demo — A voter can replace A with B in an open poll without changing another voter or poll.
+  Refresh shows the saved choice.
+  A separate SQL session can inspect poll, voter and choice before and after the switch, join by account ID and distinguish an empty result from a query failure.
+- Check · replay-demo — From the same rows, show all choices credited to A first across polls and then within poll 17.
+  Run the working tally on the filtered pair without mutating storage.
+- Check · repeat-demo — Each candidate receives a fresh copy of the same chosen pair of current choices.
+  Both return 1/1 for B and A.
 - Check · claim — Review the saved explanation and test inputs.
-- Check · api-filter — Separate grading requirement. Independently reset open polls, cast two A votes in 17 and one A in 18, close both as owner and compare the deployed API counts.
-- Check · api-count — Separate grading requirement. Use a fresh fixture per forward, reverse and combined sequence. Close as owner and compare both counts per poll on the submitted revision.
-- Check · report — Separate grading requirement. Reject missing entries in the five prompts and accept complete entries without scoring reasoning.
+- Check · api-filter — Separate grading requirement.
+  Independently reset open polls, cast two A votes in 17 and one A in 18, close both as owner and compare the deployed API counts.
+- Check · api-count — Separate grading requirement.
+  Use a fresh fixture per forward, reverse and combined sequence.
+  Close as owner and compare both counts per poll on the submitted revision.
+- Check · report — Separate grading requirement.
+  Reject missing entries in the five prompts and accept complete entries without scoring reasoning.
 - Check · quiz — Use supplied test inputs on paper.
 
 ## Gaps and verification
 
-- Capability support remains unverified in this brief. Check behavior on the pinned build.
+- Capability support remains unverified in this brief.
+  Check behavior on the pinned build.

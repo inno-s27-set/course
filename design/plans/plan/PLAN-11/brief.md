@@ -15,10 +15,14 @@ No exercises scheduled.
 
 ## Other requirements
 
-- Reproduce the student’s frozen Week 10 submission with its original inputs and repairs. Keep the working source, fault changes and both repairs available. Support a changed input, requirement or observation so students can justify predictions for both repairs before running their chosen check. Preserve the submitted revision and keep any replay changes separate.
+- Reproduce the student’s frozen Week 10 submission with its original inputs and repairs.
+  Keep the working source, fault changes and both repairs available.
+  Support a changed input, requirement or observation so students can justify predictions for both repairs before running their chosen check.
+  Preserve the submitted revision and keep any replay changes separate.
 
 ## Gaps and verification
 
 - Schedule the exercises and define their activities.
 - Identify the checks and their evidence.
-- Capability support remains unverified in this brief. Check behavior on the pinned build.
+- Capability support remains unverified in this brief.
+  Check behavior on the pinned build.

@@ -28,12 +28,14 @@ Flag any minimum awarded for replay alone or a choice supplied by a hint.
 
 ### Prevention
 
-Keep the working source and all diffs available. Require competing predictions from the symptom, matched observations, a working comparison and a possible falsifier.
+Keep the working source and all diffs available.
+Require competing predictions from the symptom, matched observations, a working comparison and a possible falsifier.
 Change one condition live and observe the student justify both repair predictions before execution, then choose and interpret a check.
 
 ### If triggered
 
-Identify the unsupported judgment. Revise the prompt or scoring example and repeat calibration with the same access to patches.
+Identify the unsupported judgment.
+Revise the prompt or scoring example and repeat calibration with the same access to patches.
 
 ### Verification
 

@@ -6,21 +6,29 @@ Worked investigation in [A passing test and an old download](../../wiki/examples
 ## Worked example
 
 In the proposed [release comparison](#proposal--compare-a-passing-run-with-a-running-build), the intended commit is `b2` (IDs abbreviated).
-The run for `b2` is green. Its test report names the changed-vote case and shows that it passed.
-The VM checkout also reads `b2`. If the release succeeded, what should the application report?
+The run for `b2` is green.
+Its test report names the changed-vote case and shows that it passed.
+The VM checkout also reads `b2`.
+If the release succeeded, what should the application report?
 
 Probe the running service on VM loopback before testing the external route.
-Expect `b2`. Suppose the probe returns `a1`, the previous release. The checkout advanced while the service continued to serve the old build.
+Expect `b2`.
+Suppose the probe returns `a1`, the previous release.
+The checkout advanced while the service continued to serve the old build.
 Deploy the clean `b2` checkout and confirm that the probe now returns `b2`.
 To check behavior separately, change the same voter’s choice on the same poll and verify that the new choice replaces the old one.
-Matching revisions establish which source was built. They leave differences in configuration and data open.
+Matching revisions establish which source was built.
+They leave differences in configuration and data open.
 
-What if the probe returns no revision? Record identity as unresolved and obtain a build identifier before blaming the tested change.
+What if the probe returns no revision?
+Record identity as unresolved and obtain a build identifier before blaming the tested change.
 If the green run only checked formatting, even a matching build leaves vote behavior untested.
 
 [Week 4](plan/PLAN-04/README.md#instructor-guide) guides deployment in [`PLAN-04/OUT-01`](plan/PLAN-04/outcomes.ncl) and samples it in the build demonstration.
-[The staging investigation](plan/PLAN-04/brief.md#lab-04ex-03) assumes deployment during the route retest. Check the intended revision again after the patch.
-The workflow comparison is an extension. [Week 2](plan/PLAN-02/README.md) uses a results link repair.
+[The staging investigation](plan/PLAN-04/brief.md#lab-04ex-03) assumes deployment during the route retest.
+Check the intended revision again after the patch.
+The workflow comparison is an extension.
+[Week 2](plan/PLAN-02/README.md) uses a results link repair.
 
 ## Teaching notes
 
@@ -125,15 +133,15 @@ Students read and troubleshoot the configuration.
 
 ## Proposed practice and checks
 
-| Outcome | Bloom level | Lab practice | Individual evidence |
-| --- | --- | --- | --- |
-| Explain workflow structure and triggers | Understand | Map a YAML excerpt to the event, runner, jobs and steps in a run. | Given a branch filter and two events, predict which starts a run. |
-| Trace job dependencies and failures | Analyze | Locate the first failed step and identify skipped jobs. | Interpret a changed log and distinguish failure from a job that never ran. |
-| Explain environment variables and secrets | Understand | Compare a local configuration with names available to CI without displaying secret values. | Identify which missing setting explains a supplied diagnostic and how to check its presence safely. |
-| Run builds and tests and retrieve artifacts | Apply | Trigger a supplied workflow with inputs and inspect its test report. | Show the run, selected input, revision and matching report. |
-| Explain cache behavior | Understand | Compare a cache hit and miss in supplied logs. | Predict the effect of a cache key that omits a changed dependency lockfile. |
-| Require CI checks on a protected branch | Apply | Add a known check to the fork's rules and inspect a blocked PR. | Show that a peer approval alone cannot satisfy a failing required check. |
-| Deploy and verify a revision | Apply | Pull the selected revision on staging, build and start services with the supplied Compose instructions and run a smoke check. | Compare the expected revision with the running application's version and demonstrate the expected behavior. |
+| Outcome                                     | Bloom level | Lab practice                                                                                                                  | Individual evidence                                                                                         |
+| ------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Explain workflow structure and triggers     | Understand  | Map a YAML excerpt to the event, runner, jobs and steps in a run.                                                             | Given a branch filter and two events, predict which starts a run.                                           |
+| Trace job dependencies and failures         | Analyze     | Locate the first failed step and identify skipped jobs.                                                                       | Interpret a changed log and distinguish failure from a job that never ran.                                  |
+| Explain environment variables and secrets   | Understand  | Compare a local configuration with names available to CI without displaying secret values.                                    | Identify which missing setting explains a supplied diagnostic and how to check its presence safely.         |
+| Run builds and tests and retrieve artifacts | Apply       | Trigger a supplied workflow with inputs and inspect its test report.                                                          | Show the run, selected input, revision and matching report.                                                 |
+| Explain cache behavior                      | Understand  | Compare a cache hit and miss in supplied logs.                                                                                | Predict the effect of a cache key that omits a changed dependency lockfile.                                 |
+| Require CI checks on a protected branch     | Apply       | Add a known check to the fork's rules and inspect a blocked PR.                                                               | Show that a peer approval alone cannot satisfy a failing required check.                                    |
+| Deploy and verify a revision                | Apply       | Pull the selected revision on staging, build and start services with the supplied Compose instructions and run a smoke check. | Compare the expected revision with the running application's version and demonstrate the expected behavior. |
 
 ## Proposed investigation — CI passes but staging still shows the bug
 
@@ -153,9 +161,12 @@ Test the workflow in a student fork, including required check names, triggers an
 
 ## Proposal — Compare a passing run with a running build
 
-Retain for [CI interpretation](../competencies/cmp/CMP-016.md) and [runtime verification](../competencies/cmp/CMP-009.md). A merge alone leaves both the executed test and running revision unknown.
+Retain for [CI interpretation](../competencies/cmp/CMP-016.md) and [runtime verification](../competencies/cmp/CMP-009.md).
+A merge alone leaves both the executed test and running revision unknown.
 
-Proposed exercise. Decide whether staging serves the revision whose vote test passed. Report the run, checkout and runtime IDs separately.
+Proposed exercise.
+Decide whether staging serves the revision whose vote test passed.
+Report the run, checkout and runtime IDs separately.
 
 ### Practise
 
@@ -163,11 +174,14 @@ Inspect the run for the exact test and commit, then deploy and verify the select
 
 ### Required capabilities
 
-Compare two successful runs on a student fork. Expose each commit and executed steps so a named test can run in one and be skipped in the other. Advance only the checkout and confirm the service still reports the old build until redeployment, then the new one.
+Compare two successful runs on a student fork.
+Expose each commit and executed steps so a named test can run in one and be skipped in the other.
+Advance only the checkout and confirm the service still reports the old build until redeployment, then the new one.
 The [pilot application](../delivery/full-pilot.md) lacks a running build and vote test.
 Verify the [VM identity probe and fork log access](../delivery/full-pilot.md#release-comparison) before scheduling.
 
 ### Constraints
 
 Use the [investigation budget](../constraints/con/CON-007.md) to limit the case to one poll.
-Deploy from the assigned VM on the [university network](../constraints/con/CON-012.md). Keep the workflow independent of VM access.
+Deploy from the assigned VM on the [university network](../constraints/con/CON-012.md).
+Keep the workflow independent of VM access.
