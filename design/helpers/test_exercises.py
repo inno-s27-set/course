@@ -32,26 +32,6 @@ PLAN = """{
       rationale = "A worked case supplies the choice.",
     },
   ],
-  checks = [
-    {
-      id = "prediction",
-      checkpoint = "LAB-01/EX-01/run",
-      outcomes = ["OUT-01"],
-      kind = "Sample",
-      evidence = "Prediction",
-      limit = "On paper",
-      no_software = "Read the prediction.",
-    },
-    {
-      id = "verdict",
-      checkpoint = "LAB-01/EX-01/judge",
-      outcomes = ["OUT-01"],
-      kind = "Sample",
-      evidence = "Counts",
-      limit = "One input",
-      software_need = "Supply two independent replay inputs.",
-    },
-  ],
 }
 """
 
@@ -74,6 +54,26 @@ EX = """{
   capabilities = {
     replay = "Run each candidate on a fresh pair.",
   },
+  checks = [
+    {
+      id = "prediction",
+      checkpoint = "run",
+      outcomes = ["OUT-01"],
+      kind = "Sample",
+      evidence = "Prediction",
+      limit = "On paper",
+      no_software = "Read the prediction.",
+    },
+    {
+      id = "verdict",
+      checkpoint = "judge",
+      outcomes = ["OUT-01"],
+      kind = "Sample",
+      evidence = "Counts",
+      limit = "One input",
+      software_need = "Supply two independent replay inputs.",
+    },
+  ],
   activities = [
     {
       id = "run",
@@ -139,23 +139,20 @@ class ExerciseTests(unittest.TestCase):
                 self.plan()
 
     def test_unknown_outcome_references(self):
-        for source in [
-            PLAN.replace('outcomes = ["OUT-01"]', 'outcomes = ["OUT-99"]', 1),
-            PLAN + '& { lecture.activities = [{ id = "poll", outcomes = ["OUT-99"] }] }',
-        ]:
-            self.source.write_text(source)
-            with self.assertRaisesRegex(ValueError, "Invalid outcome references.*OUT-99"):
-                check_sources(self.plans)
+        for ref, error in [("OUT-99", "Invalid outcome references.*OUT-99"),
+                           ("PLAN-02/OUT-01", "PLAN-01.*PLAN-02/OUT-01")]:
+            lecture = PLAN + '& { lecture.activities = [{ id = "poll", outcomes = ["' + ref + '"] }] }'
+            check = EX.replace('outcomes = ["OUT-01"]', f'outcomes = ["{ref}"]', 1)
+            for plan, exercise in [(lecture, EX), (PLAN, check)]:
+                self.source.write_text(plan)
+                self.exercise.write_text(exercise)
+                with self.assertRaisesRegex(ValueError, error):
+                    check_sources(self.plans)
 
     def test_foreign_plan_with_same_local_number(self):
-        for source in [
-            PLAN.replace('outcomes = ["OUT-01"]', 'outcomes = ["PLAN-02/OUT-01"]', 1),
-            PLAN + '& { lecture.activities = [{ id = "poll", outcomes = ["PLAN-02/OUT-01"] }] }',
-            PLAN.replace('requires = []', 'requires = ["PLAN-02/OUT-01"]'),
-        ]:
-            self.source.write_text(source)
-            with self.assertRaisesRegex(ValueError, "PLAN-01.*PLAN-02/OUT-01"):
-                check_sources(self.plans)
+        self.source.write_text(PLAN.replace('requires = []', 'requires = ["PLAN-02/OUT-01"]'))
+        with self.assertRaisesRegex(ValueError, "PLAN-01.*PLAN-02/OUT-01"):
+            check_sources(self.plans)
 
     def test_duplicate_outcome_definition(self):
         plan = self.plan()
@@ -229,14 +226,8 @@ class ExerciseTests(unittest.TestCase):
 
     def test_invalid_schedules(self):
         for old, new, message in (
-            ('"LAB-01/EX-01/judge"', '"judge"', "checkpoint"),
-            ('"LAB-01/EX-01/judge"', '"LAB-01/EX-01/missing"', "checkpoint"),
-        ):
-            with self.subTest(new=new), self.assertRaisesRegex(ValueError, message):
-                self.source.write_text(PLAN.replace(old, new))
-                self.plan()
-        self.source.write_text(PLAN)
-        for old, new, message in (
+            ('checkpoint = "judge"', 'checkpoint = "LAB-01/EX-01/judge"', "contract"),
+            ('checkpoint = "judge"', 'checkpoint = "missing"', "missing"),
             ("minutes = 100", "minutes = 101", "exercise budget"),
             ('["run"]', '["EX-02/run"]', "out-of-order"),
             ('id = "EX-01"', 'id = "EX-02"', "expected EX-01"),

@@ -90,4 +90,17 @@ let Activity = {
   outcome = Outcome,
   problem = Problem,
   activity = Activity,
+  check = {
+    id | LocalId,
+    kind | Text,
+    outcomes | Array OutcomeRef | Unique | std.array.NonEmpty,
+    evidence | Text,
+    limit | Text,
+    checkpoint | optional | LocalId,
+    items | optional | Array ItemId | Unique,
+    guidance | optional | Text,
+    tested_tools | optional | Array ToolId | Unique,
+    software_need | optional | Text,
+    no_software | optional | Text,
+  },
 }

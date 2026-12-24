@@ -135,6 +135,8 @@ def render(plans, data, root=None):
             link = f"[W{number} · {use.source}](../plans/{path}{anchor})"
             if use.source.rpartition("/")[0] in plan.get("exercises", {}):
                 link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#operations-and-tools)"
+            elif root and not anchor and any(c["id"] == use.source for c in plan.get("checks", [])):
+                link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#assessment-coverage)"
             elif use.source in lecture_lines and not anchor:
                 link = f"[W{number} · {use.source}](../../{session}#L{lecture_lines[use.source]})"
             elif root and not anchor and any(a["id"] == use.source for a in plan.get("activities", [])):

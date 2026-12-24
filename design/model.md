@@ -209,7 +209,7 @@ Keep the directory IDs fixed.
 A summary plan can omit the lists of activities, outcomes and checks.
 
 > **Example — Lecture Polls.**
-> In the [week 7 plan](plans/plan/PLAN-07/plan.ncl), every detailed outcome has at least one activity and one check.
+> In the [week 7 plan](plans/plan/PLAN-07/README.md#assessment-coverage), every detailed outcome has at least one activity and one check.
 > Each activity and check names at least one outcome in that plan.
 
 ### Exercises and lab implementations
@@ -221,7 +221,7 @@ An implemented exercise identifies its directory in the lab revision pinned by t
 The [lab exercise specification](helpers/README.md#schedule-an-exercise) owns the goal, prerequisites and locally identified activities.
 Each activity gives a duration estimate, prompt, support, decisions, expected evidence and an ordered list of operations.
 Distinguish choices supplied by the instructor from those students make, including who selects the evidence.
-The lab maps exercise IDs to specs. Ascending IDs give the recommended order. Each exercise owns its time budget and supplies a starting state that students can reproduce independently. The weekly plan combines the lab schedule with the lecture and checks.
+The lab maps exercise IDs to specs. Ascending IDs give the recommended order. Each exercise owns its time budget and supplies a starting state that students can reproduce independently. The weekly plan combines the lecture and lab schedules. It collects checks from each exercise, then submission checks from the lab, then any weekly quiz prompts.
 Only scheduled activities contribute to planned coverage.
 Follow their outcomes to find the relevant checks.
 

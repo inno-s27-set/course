@@ -54,7 +54,7 @@ Put short illustrations in the section’s `examples` array. Give a [worked inve
 Describe scope, expected independence and the relevant competencies in the [topic outcomes](curriculum/topic-outcomes.md).
 Maintain weekly competency mappings and evidence gaps in [competencies.ncl](curriculum/competencies.ncl).
 Record guided cases and teaching proposals in the relevant teaching plan, such as the [storage plan](plans/containers.md).
-Label unscheduled proposals. Record activities and checks in [weekly plans](plans/README.md) and grading rules in [assessment](assessment/assessment.md).
+Label unscheduled proposals. Record lab activities and checks in [lab specifications](labs/README.md#lab-owned-nickel-specifications) and grading rules in [assessment](assessment/assessment.md).
 Only explicit teaching and check records establish [coverage](helpers/README.md#review-topic-coverage-by-week). Topic membership and reading links alone establish none.
 
 ## Maintaining the design

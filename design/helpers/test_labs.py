@@ -51,6 +51,16 @@ class LabTests(unittest.TestCase):
                     self.assertFalse(path.is_symlink(), path)
                 generate(isolated, check=True)
 
+    def test_checkpoint_must_belong_to_its_exercise(self):
+        self.replace(self.exercise, 'id = "EX-03",', """
+          id = "EX-03",
+          checks = [{
+            id = "observe", kind = "Practice", checkpoint = "missing",
+            outcomes = ["OUT-01"], evidence = "Show the row.", limit = "Guided.",
+          }],""")
+        with self.assertRaisesRegex(ValueError, "LAB-07/EX-03.*missing"):
+            load_lab(self.lab)
+
     def test_fixture_matches_checkout(self):
         self.assertEqual(load_lab(self.fixture), load_lab(self.lab))
 

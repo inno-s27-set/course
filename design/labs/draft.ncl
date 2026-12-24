@@ -2,6 +2,7 @@ let contracts = import "../contracts.ncl" in
 {
   problem | optional | contracts.problem,
   id | contracts.lab_exercise_id,
+  checks | optional | Array contracts.check,
   minutes | std.number.PosNat,
   draft | contracts.choice [true],
   instructor | optional | contracts.sections,

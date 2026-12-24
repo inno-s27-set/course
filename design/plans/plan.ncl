@@ -6,7 +6,6 @@ let Defense = {
   focus | String,
   tasks | Array (Array Dyn),
 } in
-let Record = { .. } in
 let Session = import "session.ncl" in
 {
   question | optional | contracts.text,
@@ -20,6 +19,6 @@ let Session = import "session.ncl" in
   lecture | optional | Session,
   lab | optional | std.contract.any_of [Lab, Defense],
   outcomes | optional | Array contracts.outcome | std.array.NonEmpty,
-  checks | optional | Array Record,
+  checks | optional | Array contracts.check,
   ..
 }

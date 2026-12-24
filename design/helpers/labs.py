@@ -51,6 +51,11 @@ def index_lab(checkout, lab):
         raise ValueError(f"{checkout}: unexpected lab ID {ident}")
     check_refs(ident, lab["stack"], registry["tools"].values())
     index = {ident: lab}
+    plan_id = f"PLAN-{ident[4:]}"
+    for check in lab.get("checks", []):
+        if "checkpoint" in check:
+            raise ValueError(f"{ident}: put practical checkpoints in the owning exercise")
+        localize_outcomes(check, plan_id)
     total = lab["routine_minutes"]
     shared = sum(minutes for minutes, _ in ROUTINE)
     if total not in (0, shared):
@@ -67,8 +72,12 @@ def index_lab(checkout, lab):
         if steps and sum(step["minutes"] for step in steps) != exercise["minutes"]:
             raise ValueError(f"{ref}: activity minutes disagree with exercise budget")
         for step in steps:
-            localize_outcomes(step, f"PLAN-{int(ident[4:]):02}")
+            localize_outcomes(step, plan_id)
         index_activities(ref, steps, registry, index)
+        for check in exercise.get("checks", []):
+            localize_outcomes(check, plan_id)
+            if "checkpoint" in check:
+                check_refs(ref, [check["checkpoint"]], {step["id"] for step in steps})
 
     if total != lab["minutes"]:
         raise ValueError(f"{ident}: allocated {total} of {lab['minutes']} minutes")

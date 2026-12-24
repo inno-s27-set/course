@@ -152,6 +152,7 @@ def resolve_exercises(plan, design):
     plan["lab"] = dict(spec, tasks=tasks, routine=bool(spec["routine_minutes"]))
     plan["software_requirements"] = spec.get("software_requirements", [])
     expanded = []
+    checks = []
     for key in spec["exercises"]:
         ref = f"{ident}/{key}"
         record = index[ref]
@@ -166,9 +167,17 @@ def resolve_exercises(plan, design):
                 plan["lab_pin"] = lab_pin(course, lab)
             status = check_directory(course, lab, plan["lab_pin"], directory)
             print(f"{ref} {lab}/{directory} — directory {status}", file=sys.stderr)
+        for source in record.get("checks", []):
+            check = source.copy()
+            if "checkpoint" in check:
+                check["checkpoint"] = f"{ref}/{check['checkpoint']}"
+            checks.append(check)
         for step in record.get("activities", []):
             needs = [f"{ref}/{local}" for local in step.get("requires", [])]
             expanded.append(dict(step, id=f"{ref}/{step['id']}", requires=needs, exercise=ref))
+    checks.extend(spec.get("checks", []))
+    if checks:
+        plan["checks"] = checks + plan.get("checks", [])
     if expanded:
         plan["activities"] = expanded
 

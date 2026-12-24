@@ -117,8 +117,20 @@ class PlanTests(unittest.TestCase):
         plan = export_nickel(self.records / "PLAN-07/plan.ncl")
         self.assertIn("New materials.", plan["materials"])
         self.assertIn("New hint.", plan["instructions"])
-        self.assertIn("New seed.", plan["checks"][0]["software_need"])
-        self.assertNotIn("New seed.", plan["checks"][0]["evidence"])
+        baseline = plan["lab"]["exercises"]["EX-01"]["checks"][0]
+        self.assertIn("New seed.", baseline["software_need"])
+        self.assertNotIn("New seed.", baseline["evidence"])
+
+    def test_checks_follow_exercises_then_submission_then_quiz(self):
+        source = export_nickel(self.records / "PLAN-07/plan.ncl")
+        self.assertEqual([c["id"] for c in source["checks"]], ["quiz"])
+        trace = source["lab"]["exercises"]["EX-02"]["checks"][0]
+        self.assertEqual(trace["checkpoint"], "page")
+        checks = load_plans(self.root)["count"]["checks"]
+        self.assertEqual([c["id"] for c in checks], [
+            "baseline-check", "filter-demo", "replay-demo", "repeat-demo", "claim",
+            "api-filter", "api-count", "report", "quiz"])
+        self.assertEqual(checks[1]["checkpoint"], "LAB-07/EX-02/page")
 
     def test_shared_instructor_text_follows_outcome_edits(self):
         labs = self.copy_lab_sources("04", "07")

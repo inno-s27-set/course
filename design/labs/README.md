@@ -11,9 +11,9 @@ Use the [instructor lifecycle](lifecycle.md) to check out sources, prepare a rel
 | Owner | What it maintains |
 | --- | --- |
 | Course | The [syllabus](../../syllabus.md), course-wide policies and links to published labs |
-| Weekly plan | Learning outcomes and the coordination of lectures, labs and assessment checks |
-| Lab | Its student README, environment, runnable software, dependencies, software tests, shared setup, exercise order and total time |
-| Exercise | Its instructions, activities, minutes, prerequisites, evidence requirements, fixtures, patches and reset steps |
+| Weekly plan | Learning outcomes, quiz prompts and coordination of lectures and labs |
+| Lab | Its student README, environment, runnable software, dependencies, software tests, shared setup, exercise order, submission checks and total time |
+| Exercise | Its instructions, activities, minutes, prerequisites, practical checks, evidence requirements, fixtures, patches and reset steps |
 | Course design | Shared [lab](lab.ncl) and [exercise](exercise.ncl) contracts, authoring conventions and instructor procedures |
 | Course tooling | Validation, rendering, release staging and [tests of those operations](../helpers/test_labs.py), including the public fixture |
 
@@ -134,7 +134,9 @@ Before publication, [verify every patch in the student release](lifecycle.md#pre
 The [public fixture](../helpers/fixtures/lab-07/lab/lab.ncl) shows how to author a lab in the course checkout.
 For Labs 01–10, the `exercises` record in `lab/lab.ncl` maps local IDs to imported specs. The recommended order follows ascending IDs regardless of field order.
 The lab owns its environment, software requirements, stack, total time and shared routine.
-Each `exercise.ncl` owns its minutes, student instructions and teaching material.
+Each `exercise.ncl` owns its minutes, student instructions, teaching material and `checks`.
+For a sampled demonstration, set `checkpoint` to the local ID of a student activity in the same exercise.
+Put checks of the submitted work as a whole in `lab/lab.ncl`. Keep quiz prompts in the weekly plan.
 Weekly plans import the schedule as `lab`. Reports and student pages read the same schedule.
 
 For a draft, use the [draft contract](draft.ncl) and set `draft = true`.

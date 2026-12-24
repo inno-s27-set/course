@@ -129,6 +129,7 @@ class ToolTests(unittest.TestCase):
             self.assertEqual(result.count(f"../tools/tool/{ref}.md"), 1)
         self.assertIn("[W7](#tool-005)", result)
         self.assertIn("### TOOL-005", result)
+        self.assertIn("[W4 · build-demo](../plans/plan/PLAN-04/README.md#assessment-coverage)", result)
         self.assertRegex(result, r"W7 · lookup\]\(../../lectures/lecture-07/session.ncl#L[0-9]+\)")
         self.assertRegex(result, r"W3 · LAB-03/EX-02/recover\]\(../plans/plan/PLAN-03/README.md#operations-and-tools\) — Practised · 2. Submit the prepared save for Bo. · guided")
         self.assertRegex(result, r"W7 · LAB-07/EX-02/join\]\(../plans/plan/PLAN-07/README.md#operations-and-tools\) — Practised · 1. Join the choices .* · guided")

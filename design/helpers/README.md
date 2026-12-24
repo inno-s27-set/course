@@ -150,7 +150,9 @@ Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
 For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.
 Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectures/lecture-03/session.ncl) and [Week 7](../../lectures/lecture-07/session.ncl) sessions.
 Use the plan’s registry bindings for outcomes on each lecture activity in `session.ncl`.
-Keep assessment checks in the weekly plans and the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
+Write exercise checks in `exercise.ncl` and submission checks in `lab/lab.ncl`. Keep quiz prompts in the weekly plan.
+The loader collects exercise checks in schedule order, then lab checks, then weekly checks. Check IDs must be unique across the week.
+Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
 Run `python3 -B design/helpers/plans.py` to check lecture sessions, the labs pin, Nickel sources and all weekly plans.
 Validation requires the pinned labs checkout and reports the number of weekly plans validated.
@@ -226,9 +228,11 @@ The lecture session and its materials own demonstrations, prompts and timing.
 The lab owns the environment, stack, shared requirements, schedule and routine minutes.
 Each exercise owns its budget, prerequisites, tasks, supplied resources, support, results, capabilities and distinct evidence prompts.
 Select an activity by ID with `(teaching.activities source).inspect` and join its supplied resources with `teaching.resources`.
-In the [Week 7 plan](../plans/plan/PLAN-07/plan.ncl), the first check uses `setup.capabilities.baseline` for its software requirement.
-Keep weekly context, sequencing, assessment decisions, tested tools and limits in the plan.
-The filter demonstration tests psql even though the instructor samples it at the later page activity.
+Keep weekly context and sequencing in the plan. Record tested tools and evidence limits on each check.
+
+> **Example.** In [Week 7](../plans/plan/PLAN-07/README.md#assessment-coverage), the first exercise’s self-check uses `capabilities.baseline` for its software requirement.
+> The filter demonstration tests psql even though the instructor samples it at the later page activity.
+
 Keep instructor criteria out of `student` sections. Students only need the generated pages.
 
 Use `PLAN-NN/OUT-NN` in cross-plan references, including `extra_competencies` in the competency review.
@@ -247,7 +251,8 @@ List timed lecture work in `lecture.activities`. Define lab activities in each e
 The loader expands the lab’s ordered `exercises` list and qualifies local activity IDs for reports.
 Omit the lecture list when the breakdown is unknown. Use `activities = []` under `lecture` for a reviewed lecture with no individually scheduled activities.
 A nonempty list must fill the lecture budget. Lab activities must fill their own exercise budget.
-Only student lab activities can be practical checkpoints.
+Only student lab activities can be practical checkpoints. Set an exercise check’s `checkpoint` to a local activity ID.
+The loader adds the lab and exercise IDs for reports. Omit `checkpoint` for checks outside practical sampling.
 
 Give each activity an `id`, positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
 Set `actor` to `"staff"` or `"student"` in lectures. Existing lab entries default to students.
@@ -360,8 +365,8 @@ let r = import "../../../../../design/registry.ncl" in
 }
 ```
 
-In `lab/lab.ncl`, include `"EX-04"` in the `exercises` array.
-A practical check can set `checkpoint = "LAB-07/EX-04/compare"`.
+In `lab/lab.ncl`, import the exercise under `"EX-04"` in the `exercises` record.
+A practical check in that exercise can set `checkpoint = "compare"` to reference the activity above.
 
 #### Check a schedule
 
@@ -600,7 +605,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
-- Edit local actions and prerequisites in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications), then edit checkpoints and evidence limits in [plan.ncl](../plans/plan/PLAN-07/plan.ncl).
+- Edit local actions, prerequisites, checkpoints and evidence limits in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).
   Classify each check in the competency file by agreement and evidence type.
   The pilot inherits the counting plan’s prerequisites at entry.
   Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.

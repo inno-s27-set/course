@@ -108,7 +108,7 @@ def views(plans, root=PLANS):
              "See [Lecture Polls](../course-decisions/cdr/CDR-002.md) for the proposed teaching application.", "",
              "Review [planning completeness and rehearsal evidence](review.md) by week.",
              "Follow each instructor brief for exercise, setup and assessment requirements.",
-             "Edit lecture sessions and lab schedules at their source. Define outcomes and checks in the weekly plans. Link outcomes from activities.",
+             "Define outcomes in weekly plans. Edit lectures in their sessions and lab activities and checks in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).",
              "See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).", "",
              "| Week | Record | Title | Status | Lecture (min) | Lab or defense (min) | Implementation | Source |",
              "| ---: | --- | --- | --- | ---: | ---: | --- | --- |"]
