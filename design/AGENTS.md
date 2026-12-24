@@ -5,11 +5,11 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 
 ## Where to add material
 
-- Edit concept and principle keys, titles and definitions in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article). Keep [teaching examples](topics/concept-examples.md) here. Follow the [concept](helpers/README.md#edit-a-concept) or [principle](helpers/README.md#edit-a-principle) guide before regenerating the registry and reviews.
+- Edit topic membership, concept and principle keys, titles, definitions and short examples in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article). Put reusable [worked investigations](../wiki/CONTRIBUTING.md#writing-a-worked-investigation) there too. Keep [teaching decisions](README.md#topics-and-teaching-plans) in the course. Follow the [concept](helpers/README.md#edit-a-concept) or [principle](helpers/README.md#edit-a-principle) guide before regenerating the registry and reviews.
 - Edit target competencies in `competencies/cmp/CMP-NNN.ncl`. Regenerate the Markdown records and [index table](competencies/README.md) before the registry and reviews.
 - Edit course plans in `plans/plan/PLAN-NNN/plan.ncl`, imported lecture schedules in `../lectures/lecture-NN/session.ncl` and lab schedules in `../labs/lab-NN/lab/lab.ncl` and individual budgets in the corresponding `exercise.ncl`. Use the three-digit week number for `NNN`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
 - Follow the [lab ownership rules](labs/README.md#ownership). Keep student guidance in each lab, shared contracts and instructor procedures in `design/labs/`, and renderers and their tests in `design/helpers/`.
-- Put VM operations and environment requirements in `delivery/`, engineering explanations and worked examples in `topics/`, and studies in `studies/<study-name>/`. Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
+- Put VM operations and environment requirements in `delivery/` and studies in `studies/<study-name>/`. Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
 - Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md). Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Edit tools and stack components in `tools/tool/TOOL-NNN.ncl`. Regenerate the Markdown records and [tool index](tools/README.md) before the registry and reviews.

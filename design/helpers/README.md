@@ -6,7 +6,7 @@ Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](..
 Set the key, title and definition there. Keep the example understandable without course files.
 Set `course_term = true` when students need the distinction for an outcome and can reuse it in a changed case.
 Choose a key unique among course terms of the same kind. The flat course binding uses the same path-based ID as the wiki.
-Keep adoption status and [teaching examples](../topics/concept-examples.md) in the course.
+Keep adoption status and [teaching decisions](../README.md#topics-and-teaching-plans) in the course.
 Check [shared membership](../../wiki/CONTRIBUTING.md#writing-a-topic-article) when moving a term between articles.
 
 Run `python3 -B wiki/build.py` and `python3 -B wiki/build.py --check` before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
@@ -20,7 +20,7 @@ Look for an earlier introduction or practice activity to see where students lear
 
 Use a [wiki principle](../../wiki/README.md#principles) for a rule students can use to predict a result in a new case.
 State the conditions, give a prediction and change one condition to show where the rule stops applying.
-Link the concepts it relies on through `related`. Keep course-specific investigations in the [topic guide](../topics/README.md).
+Link the concepts it relies on through `related`. Publish reusable [worked investigations](../../wiki/CONTRIBUTING.md#writing-a-worked-investigation) in the wiki.
 
 Set `kind = "principle"` and `course_term = true` in the article.
 Choose a key unique among course principles and follow the [same generation steps as for concepts](#edit-a-concept).
@@ -422,6 +422,7 @@ Published port still appears there and in [networking](../../wiki/networking.md)
 The database and networking groups kept their members.
 Authorization moved from Security to [access](../../wiki/access.md).
 Quality’s measurement boundary and Testing’s test oracle now appear together because [one article](../../wiki/testing.md) defines both.
+[Quality](../../wiki/quality.md) also includes measurement boundary. The additional rows in weeks 3, 4 and 7 record unknown roles and add no teaching time.
 
 ### Trace coverage across plans
 

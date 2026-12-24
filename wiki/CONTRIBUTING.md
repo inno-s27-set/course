@@ -34,6 +34,10 @@ List public images and downloads explicitly in `wiki.ncl` under `assets` using p
 
 ## Writing a topic article
 
+Keep the article useful outside a particular course. Put teaching scope, expected independence and competency mappings in the course curriculum.
+Record instructor prompts, activities and checks in course plans and grading rules in assessment materials.
+Membership and reading links alone say nothing about what students practised or what an instructor assessed.
+
 List the public article path in `wiki.ncl`. Each article generates Markdown beside its Nickel file.
 Use lowercase snake_case for directory names, file stems and local keys.
 Keep related explanations together. For example, [container storage](containers/storage.md) covers three concepts and two principles.

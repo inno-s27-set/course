@@ -11,7 +11,7 @@ Check [exercise prerequisites](curriculum/prerequisites.md) against earlier teac
 Use the [shared Nickel registry](helpers/README.md#shared-nickel-registry) to reference catalog records from lectures and labs.
 Review [planned tool exposure](curriculum/tools.md) across all weeks.
 See how [data loss after redeployment](../wiki/examples/data_loss_after_redeployment.md) connects [concepts](../wiki/README.md#concepts) and [principles](../wiki/README.md#principles).
-Browse the [topics](topics/README.md) and [tools](tools/README.md) used in practice.
+Browse the [topics](../wiki/README.md#topics) and [tools](tools/README.md) used in practice.
 Compare the [storage exercise requirements](plans/plan/PLAN-003/brief.md#lab-03ex-03) with the [full pilot assessment](delivery/full-pilot.md).
 See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.
 The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints/README.md) and [assumptions to verify](assumptions/README.md).
@@ -37,12 +37,25 @@ The TA workload study cannot establish timings for Lecture Polls.
 
 - Find teaching scope, guided cases and proposed checks for [containers](plans/containers.md), [networking](plans/networking.md), [database inspection](plans/database.md) and [integration](plans/integration.md).
 - Follow a request through the [browser](plans/browser.md), [architecture](plans/architecture.md), [backend](plans/backend.md) and [observability](plans/observability.md) teaching plans.
+- Compare the proposed cases and checks for [quality](plans/quality.md), [security](plans/security.md) and [testing](plans/testing.md).
 - Review [which topic outcomes students should perform independently](curriculum/topic-outcomes.md) and the estimated practice time.
 - Compare the [teaching notes](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
 - Check the [assumptions about incoming students](assumptions/asm/ASM-001.md) when sizing [independent work](delivery/independent-work.md#what-students-change).
 - Consult the [assessment handoff](handoff.md) for open assessment questions.
 - Review the [grading baseline](assessment/assessment.md), [TA grading guide](assessment/grading.md) and [comparison of exam formats](course-decisions/cdr/CDR-008.md).
-- See [delivery](delivery/) for lab operations, [topics](topics/) for worked examples and the [TA workload study](studies/ta-workload/README.md) for workload estimates.
+- See [delivery](delivery/) for lab operations, [worked examples](../wiki/examples/README.md) for investigations and the [TA workload study](studies/ta-workload/README.md) for workload estimates.
+
+### Topics and teaching plans
+
+Write reusable explanations in a [wiki topic article](../wiki/CONTRIBUTING.md#writing-a-topic-article).
+Its terms belong to the topic automatically. Use `members` to include a term defined elsewhere.
+Put short illustrations in the section’s `examples` array. Give a [worked investigation](../wiki/CONTRIBUTING.md#writing-a-worked-investigation) its own page when readers should be able to find it independently.
+
+Describe scope, expected independence and the relevant competencies in the [topic outcomes](curriculum/topic-outcomes.md).
+Maintain weekly competency mappings and evidence gaps in [competencies.toml](curriculum/competencies.toml).
+Record guided cases and teaching proposals in the relevant [problem](problems/README.md) or teaching plan, such as the [storage plan](plans/containers.md).
+Label unscheduled proposals. Record activities and checks in [weekly plans](plans/README.md) and grading rules in [assessment](assessment/assessment.md).
+Only explicit teaching and check records establish [coverage](helpers/README.md#review-topic-coverage-by-week). Topic membership and reading links alone establish none.
 
 ## Maintaining the design
 
@@ -58,7 +71,7 @@ The TA workload study cannot establish timings for Lecture Polls.
 | What changed? | Where to record it |
 | --- | --- |
 | A term or abbreviation needs clarification | Update the [glossary](glossary.md). Update the [model](model.md) when relationships change. |
-| A subject needs its own scope and worked example | Add a [topic guide](topics/README.md#what-belongs-in-a-topic-guide). |
+| A subject needs its own scope and worked example | Follow the [topic and teaching plan guidance](#topics-and-teaching-plans). |
 | Students use another client for the same action | Follow the [tool rules](tools/README.md#adding-a-record) and list the client in the activity operation’s `tools` array. |
 | Students perform an action within an activity | Follow the [operation rules](helpers/README.md#activity-operations). Keep session instructions with the [activity](helpers/README.md#schedule-an-exercise). |
 | A student task has a distinct goal and observable result | [Write an exercise for its lab](helpers/README.md#schedule-an-exercise) and schedule it in the lab plan. |

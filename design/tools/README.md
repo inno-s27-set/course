@@ -90,7 +90,7 @@ Record its [stable key](../helpers/README.md#shared-nickel-registry) and technol
 Reuse the same ID in both roles. Listing a stack component alone implies no student practice or teaching coverage.
 Use `description` to define what the tool is and what it does. Keep setup instructions in the [lab guide](../delivery/lab-lifecycle.md).
 Link to the tool from the [operations](../helpers/README.md#activity-operations) that use it.
-Keep languages and formats such as SQL, Python, Bash syntax and YAML in the relevant topic guides.
+Keep languages and formats such as SQL, Python, Bash syntax and YAML in the relevant [wiki articles](../../wiki/README.md#topics).
 
 Copy an existing `tool/TOOL-NNN.ncl` record and assign the next unused number above the highest issued ID.
 Keep IDs stable and never reuse retired numbers.

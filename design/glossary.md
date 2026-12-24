@@ -162,8 +162,7 @@ See [what students practise](model.md#what-students-practise).
 ## Topic
 
 A subject students study.
-Give it a [guide](topics/README.md#what-belongs-in-a-topic-guide) when it needs its own scope and worked example.
-Membership groups concepts and principles.
+A [wiki article](../wiki/README.md#topics) groups the concepts and principles it defines or explicitly includes.
 The [problem plan](#problem-plan) records when and how students use them.
 
 > **Example.**
