@@ -20,7 +20,9 @@ class PublicSessionTests(unittest.TestCase):
             source.parent.mkdir(parents=True)
             root = course / "design/plans"
             source.write_text('{ minutes = 90, focus = "Predict the result" }')
-            self.assertIn("unavailable", check_sources(root))
+            root.joinpath("plan/PLAN-01").mkdir(parents=True)
+            with self.assertRaisesRegex(ValueError, "Missing labs checkout"):
+                check_sources(root)
             for record, error in (('{ minutes = 90 }', "focus"),
                                   ('{ minutes = 0, focus = "Predict" }', "budget"),
                                   ('{ minutes = 90, focus = "Predict", activities = [] }', "activity minutes")):
@@ -207,8 +209,11 @@ class PlanTests(unittest.TestCase):
     def test_public_session_and_missing_private_schedule(self):
         labs = self.root.parents[1] / "labs"
         labs.unlink()  # Remove only the temporary symlink.
-        self.assertIn("unavailable", check_sources(self.root))
+        with self.assertRaisesRegex(ValueError, "Missing labs checkout"):
+            check_sources(self.root)
         labs.mkdir()
+        with self.assertRaisesRegex(ValueError, "Missing labs checkout"):
+            load_plans(self.root)
         (labs / "lab-01").mkdir()
         with self.assertRaisesRegex(ValueError, "lab-01/lab/lab.ncl"):
             check_sources(self.root)

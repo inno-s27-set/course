@@ -35,6 +35,7 @@ A regular course clone needs no instructor credentials.
 The course pins [one private repository](../course-decisions/cdr/CDR-010.md) at `labs/`.
 Each `lab-NN/` directory owns every file it ships.
 Git skips the private checkout during a recursive clone or default submodule update.
+Instructors must [initialize the pinned checkout](lifecycle.md#instructor-checkout) before working on weekly plans.
 
 Each private lab has exercise READMEs generated from Nickel.
 Lab 07 contains the runnable pilot.

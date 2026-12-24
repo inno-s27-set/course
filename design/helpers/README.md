@@ -134,7 +134,7 @@ For a different field in an open record, apply `contracts.problem` explicitly.
 Run `python3 -B design/helpers/problems.py` from the course root to list cases as JSON.
 It walks weekly plans, lecture sessions and materials, lab schedules and every exercise file, including unscheduled drafts.
 It groups identical records and lists every source and field path, including uses through imports. Array indices start at zero.
-The command reads the working tree. Initialize the [labs checkout](../labs/lifecycle.md#instructor-checkout) before evaluating plans that import lab records.
+The command reads the working tree. Initialize the [labs checkout](../labs/lifecycle.md#instructor-checkout) before running this command.
 Pass additional exportable Nickel files as arguments to include standalone cases. Only values present in evaluated data are visible.
 
 ## Edit a teaching plan
@@ -153,7 +153,7 @@ Use the plan’s registry bindings for outcomes on each lecture activity in `ses
 Keep assessment checks in the weekly plans and the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
 Run `python3 -B design/helpers/plans.py` to check lecture sessions, the labs pin, Nickel sources and all weekly plans.
-Confirm that the command reports the number of weekly plans validated. If it reports unavailable lab evidence, initialize the checkout and rerun the check.
+Validation requires the pinned labs checkout and reports the number of weekly plans validated.
 Weekly report generation checks the same pin and rejects modified or untracked lab Nickel sources before writing reports.
 To add a draft, create `design/plans/plan/PLAN-NN/plan.ncl` using the next two-digit week number, starting at `01` without gaps.
 To change the teaching order, move content within or between weekly plans and review prerequisites and time budgets.
@@ -514,7 +514,7 @@ An unplaced check has unknown order. Guidance left unspecified stays unknown.
 Use `reviewed_items` only after reviewing that week’s mapping for the item.
 A missing role is a confirmed gap only if every week through use has been reviewed for it.
 A later role can still be visible when earlier coverage is unknown.
-Without the private checkout, coverage is unknown and generation stops to preserve the last review.
+Generating the prerequisite review requires the same pinned labs checkout as weekly plan validation.
 
 ```sh
 python3 -B design/helpers/render_prerequisites.py

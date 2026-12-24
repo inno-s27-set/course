@@ -72,8 +72,10 @@ def lab_pin(course, lab):
 def check_directory(course, lab, pin, directory):
     """Inspect the pinned tree, never a different revision or untracked files."""
     checkout = course / "labs"
-    if not pin or not (checkout / ".git").exists():
+    if not pin:
         return "unchecked"
+    if not (checkout / ".git").exists():
+        raise ValueError(f"Expected labs checkout at {pin}")
     if git_output(checkout, "cat-file", "-t", pin) != "commit":
         raise ValueError(f"Missing labs commit {pin}")
     if git_output(checkout, "cat-file", "-t", f"{pin}:{lab}/{directory}") != "tree":
@@ -481,8 +483,8 @@ def validate_schedule(plan):
 def verify_checkout(course):
     """Check the same lab inputs for validation and every weekly renderer."""
     labs = course / "labs"
-    if not labs.exists() or not any(labs.iterdir()):
-        return
+    if not labs.is_dir() or not any(labs.iterdir()):
+        raise ValueError("Missing labs checkout. Run git submodule update --init --checkout -- labs")
     pin = lab_pin(course, "labs")
     if pin:
         if not (labs / ".git").exists() or git_output(labs, "rev-parse", "HEAD") != pin:
@@ -495,7 +497,7 @@ def verify_checkout(course):
 
 
 def check_sources(root=PLANS):
-    """Check public sessions even when the private schedules cannot be evaluated."""
+    """Validate lecture sessions and weekly plans with the pinned labs checkout."""
     course = root.parents[1]
     for source in sorted((course / "lectures").glob("lecture-*/session.ncl")):
         session = export_nickel(source)
@@ -514,9 +516,6 @@ def check_sources(root=PLANS):
         if sum(step["minutes"] for step in session["activities"]) != session["minutes"]:
             raise ValueError(f"{source}: activity minutes disagree with lecture budget")
 
-    labs = course / "labs"
-    if not labs.exists() or not any(labs.iterdir()):
-        return "Private lab evidence unavailable. Full weekly plans were not checked."
     plans = load_plans(root)
     return f"Validated {len(plans)} weekly plans."
 

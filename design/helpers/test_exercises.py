@@ -295,7 +295,8 @@ class ExerciseTests(unittest.TestCase):
         changed.unlink()
         hidden = self.course / "private"
         lab.parent.rename(hidden)
-        self.assertIn("unavailable", check_sources(self.plans))
+        with self.assertRaisesRegex(ValueError, "Missing labs checkout"):
+            check_sources(self.plans)
         hidden.rename(lab.parent)
         missing = "1" * 40
         git(self.course, "update-index", "--cacheinfo", f"160000,{missing},labs")

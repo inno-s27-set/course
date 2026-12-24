@@ -39,8 +39,7 @@ class LabTests(unittest.TestCase):
 
     def test_private_instructions_render_without_sibling_labs(self):
         labs = HELPERS.parents[1] / "labs"
-        if not (labs / ".git").exists():
-            self.skipTest("Private labs checkout unavailable")
+        self.assertTrue((labs / ".git").exists(), "Missing labs checkout")
         for week in range(1, 11):
             name = f"lab-{week:02}"
             with self.subTest(lab=name), TemporaryDirectory() as directory:

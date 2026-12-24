@@ -3,7 +3,7 @@ import argparse
 from collections import defaultdict
 from typing import NamedTuple
 
-from plans import CURRICULUM, HELPERS, item_folder, load_plans
+from plans import CURRICULUM, item_folder, load_plans
 from render_scope import catalogue_link, teaching_rows
 
 
@@ -126,10 +126,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail if the review is stale")
     args = parser.parse_args()
-    root = HELPERS.parents[1] / "labs"
-    if not root.exists() or not any(root.iterdir()):
-        parser.error("Private labs unavailable. Exercise prerequisite coverage is unknown.")
-    plans = load_plans()
+    try:
+        plans = load_plans()
+    except ValueError as error:
+        parser.error(str(error))
     labs = {p["week"]: {p["lab"]["id"]: p["lab"], **p["exercises"]}
             for p in plans.values() if "id" in p.get("lab", {})}
     result = render(plans, labs)

@@ -7,6 +7,7 @@ Several groups can use the same release in separate teaching sessions.
 
 ## Instructor checkout
 
+Weekly plan validation and report generation require the pinned labs checkout.
 With read access to [the private labs repository](https://github.com/inno-s27-set/labs), run these commands from the course root after cloning or changing course revisions.
 
 ```sh

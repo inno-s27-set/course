@@ -18,8 +18,7 @@ let Session = import "session.ncl" in
   status | optional | String,
   requires | optional | Array String,
   lecture | optional | Session,
-  # Public checks supply an empty record when the private checkout is absent.
-  lab | optional | std.contract.any_of [{}, Lab, Defense],
+  lab | optional | std.contract.any_of [Lab, Defense],
   outcomes | optional | Array contracts.outcome | std.array.NonEmpty,
   checks | optional | Array Record,
   ..
