@@ -13,6 +13,7 @@
     "infrastructure.ncl",
     "python.ncl",
   ],
+  examples = ["examples/data_loss_after_redeployment.ncl"],
   related = "See also",
   footer = "All concepts",
   assets = [],

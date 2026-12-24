@@ -19,7 +19,8 @@ class WikiTest(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
         for name in ("build.py", "wiki.ncl", "README.ncl", "contracts.ncl", "catalog.ncl",
-                     "CONTRIBUTING.md", *(topic + ".ncl" for topic in self.spec["articles"])):
+                     "CONTRIBUTING.md", *(e["page"].replace(".md", ".ncl") for e in self.spec["examples"]),
+                     *(topic + ".ncl" for topic in self.spec["articles"])):
             (root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(build.ROOT / name, root / name)
         return root
@@ -148,6 +149,48 @@ Subsequent explanation.""")
         self.assertIn("PRIN/containers/storage/replacement_reuses_mounted_data", members)
         self.assertNotIn("CONCEPT/networking/loopback_address", members)
 
+    def test_investigation_links(self):
+        pages, bindings = build.render(self.spec)
+        key = "data_loss_after_redeployment"
+        ref = build.nickel(f"let r = {bindings} in r.examples.{key}", build.ROOT)
+        self.assertEqual(ref, "EXAMPLE/" + key)
+        self.assertNotIn("examples", self.spec["registry"]["topics"])
+        self.assertIn("(examples/README.md)", pages["README.md"])
+        self.assertIn(f"({key}.md)", pages["examples/README.md"])
+        investigation = pages[f"examples/{key}.md"]
+        for page, prefix, keys in [
+            ("containers/storage.md", "../", ["named_volume", "restart_preserves_writable_layer",
+                                              "replacement_reuses_mounted_data"]),
+            ("database.md", "", ["composite_key"]),
+        ]:
+            self.assertIn(f"(../{page})", investigation)
+            target = f"({prefix}examples/{key}.md)"
+            self.assertIn(target, pages[page].split("## Worked examples")[1])
+            for term in keys:
+                self.assertIn(f"(../{page}#{term})", investigation)
+                section = pages[page].split(f'id="{term}"')[1].split("\n<a id=")[0]
+                self.assertIn(target, section)
+        root = self.checkout()
+        manifest = root / "wiki.ncl"
+        manifest.write_text(manifest.read_text().replace(f'"examples/{key}.ncl"', ''))
+        self.assertEqual(build.load(root)["topics"], self.spec["topics"])
+
+    def test_invalid_investigation_references(self):
+        root = self.checkout()
+        path = root / "examples/data_loss_after_redeployment.ncl"
+        source = path.read_text()
+        for old, new, error in [
+            ("r.topics.database", '"TOPIC/missing"', "unknown topic"),
+            ("r.topics.database", "r.concepts.database.composite_key", "unknown topic"),
+            ("r.concepts.database.composite_key", '"CONCEPT/database/missing"', "concept or principle"),
+            ("r.principles.containers.storage.restart_preserves_writable_layer",
+             '"PRIN/containers/storage/missing"', "concept or principle"),
+            ("r.concepts.database.composite_key", "r.tools.python.uv", "concept or principle"),
+        ]:
+            with self.subTest(new=new), self.assertRaisesRegex(ValueError, error):
+                path.write_text(source.replace(old, new))
+                build.load(root)
+
     def test_unknown_member(self):
         root = self.checkout()
         storage = root / "containers/storage.ncl"
@@ -158,10 +201,10 @@ Subsequent explanation.""")
 
     def test_course_term_rejects_tools(self):
         root = self.checkout()
-        article = root / "containers/storage.ncl"
+        article = root / "database.ncl"
         article.write_text(article.read_text().replace(
             'kind = "principle",', 'kind = "tool",'))
-        with self.assertRaisesRegex(ValueError, "TOOL/containers/storage/restart_preserves_writable_layer: expected a concept or principle"):
+        with self.assertRaisesRegex(ValueError, "TOOL/database/latest_accepted_update: expected a concept or principle"):
             build.load(root)
 
     def test_server_namespaces(self):
@@ -207,7 +250,7 @@ Subsequent explanation.""")
         root = self.checkout()
         manifest = root / "wiki.ncl"
         original = manifest.read_text()
-        for invalid in ('"../private.ncl"', '"shell.ncl"', '"bad-name.ncl"', '42'):
+        for invalid in ('"../private.ncl"', '"shell.ncl"', '"bad-name.ncl"', '"examples/extra.ncl"', '42'):
             with self.subTest(invalid=invalid):
                 manifest.write_text(original.replace('"ssh.ncl"', invalid))
                 result = subprocess.run(["nickel", "export", "wiki.ncl"], cwd=root,
@@ -301,7 +344,8 @@ Subsequent explanation.""")
         expected = {"README.md", "CONTRIBUTING.md", "devshell.md", "shell.md",
                     "ssh.md", "containers/storage.md", "architecture.md",
                     "infrastructure.md", "python.md", "assets/example.png",
-                    "networking.md", "access.md", "testing.md", "database.md"}
+                    "networking.md", "access.md", "testing.md", "database.md",
+                    "examples/README.md", "examples/data_loss_after_redeployment.md"}
         self.assertEqual({str(p.relative_to(output)) for p in output.rglob("*")
                           if p.is_file()}, expected)
         for name in expected:

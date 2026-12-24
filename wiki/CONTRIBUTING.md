@@ -79,7 +79,7 @@ To share a term defined elsewhere, add an article field such as `members = [r.co
 Each term counts once per topic. Ordinary links and `related` do not add members.
 The article links shared terms to their original definitions.
 
-Use `r` only in `related` and `members`. The contracts in `contracts.ncl` check the manifest, articles, sections and terms.
+In topic articles, use `r` only in `related` and `members`. The contracts in `contracts.ncl` check the manifest, articles, sections and terms.
 In `catalog.ncl`, Nickel builds the registry from article paths, kinds and keys before evaluating the related links.
 This lets articles refer to each other even on the first build. A misspelled field fails during Nickel evaluation.
 Course authors can import the generated `registry.ncl` to use the same paths.
@@ -87,3 +87,29 @@ Course authors can import the generated `registry.ncl` to use the same paths.
 Changing a title preserves the ID. Moving an article or changing a key or kind changes the ID, so update references together.
 The index links to the key by default. Set `target` to link to an existing fragment such as `compare-command-lookup`.
 Use `heading` to preserve a published heading when changing the index title.
+
+## Writing a worked investigation
+
+Use a separate page when readers need to follow evidence across topics.
+List `examples/data_loss_after_redeployment.ncl` under `examples` in `wiki.ncl` to register
+[Data loss after redeployment](examples/data_loss_after_redeployment.md) as
+`r.examples.data_loss_after_redeployment` (`EXAMPLE/data_loss_after_redeployment`).
+Use one snake_case filename directly under `examples/`. The builder adds the page to the
+[worked example index](examples/README.md) and links back from each listed topic and term.
+An investigation leaves topic membership unchanged.
+
+Start with a fictional symptom and make a prediction before revealing observations.
+Explain what the evidence leaves uncertain. Change one condition and check the prediction again.
+Use disposable data and a different scenario from assessed work. Omit lab answers and instructor prompts.
+
+Supply a title, a Markdown body, one or more topics and the specific concepts and principles used.
+For example, these fields connect a storage investigation to the terms behind its checks.
+
+```nickel
+topics = [r.topics.containers.storage, r.topics.database],
+terms = [
+  r.concepts.containers.storage.named_volume,
+  r.principles.containers.storage.replacement_reuses_mounted_data,
+  r.concepts.database.composite_key,
+],
+```

@@ -16,15 +16,15 @@ let entries_for = fun item =>
 in
 # These fields are recursive. Building the registry forces only the identity
 # fields, so related links may refer back to the article being evaluated.
-fun sources => {
+fun sources investigations => {
   articles = std.array.map (fun source => {
-    topic = source.topic,
+    topic = source.name,
     article = (source.load registry) | C.Article,
   }) sources,
   entries = std.array.flat_map entries_for articles,
   topics = std.array.map (fun item =>
     let name = item.topic in
-    let parent = std.array.any (fun s => std.string.is_match "^%{name}/" s.topic) sources in
+    let parent = std.array.any (fun s => std.string.is_match "^%{name}/" s.name) sources in
     let local = std.array.map (fun entry => entry.id) (entries_for item) in
     let shared = if std.record.has_field "members" item.article then item.article.members else [] in
     {
@@ -36,7 +36,16 @@ fun sources => {
       members = std.array.dedup (local @ shared),
     }
   ) articles,
+  examples = std.array.map (fun source =>
+    let name = source.name in
+    let example = (source.load registry) | C.Example in
+    example & {
+      id = "EXAMPLE/%{name}",
+      path = ["examples", name],
+      page = "examples/%{name}.md",
+    }
+  ) investigations,
   registry = std.array.fold_left (fun acc entry =>
     acc & (std.array.fold_right (fun key value => {"%{key}" = value}) entry.id entry.path)
-  ) {} (entries @ topics),
+  ) {} (entries @ topics @ examples),
 }

@@ -18,6 +18,8 @@ Open a link in a new tab to keep your place in the lab.
 - [Machines that host services](infrastructure.md)
 - [Python project tools](python.md)
 
+[Worked examples](examples/README.md)
+
 ## Concepts
 
 - [Nix devShell](devshell.md#compare-command-lookup) (development shell) — Which copy of a tool does the lab use?

@@ -50,7 +50,10 @@ class RegistryTests(unittest.TestCase):
         generate(self.design, check=True)
 
     def test_duplicate_key(self):
-        self.concept.write_text(self.concept.read_text().replace("composite_key", "bind_mount"))
+        duplicate = """{key = "bind_mount", kind = "concept", course_term = true,
+                        title = "Bind mount", definition = "Duplicate course key."},"""
+        self.concept.write_text(self.concept.read_text().replace(
+            "sections = [", "sections = [" + duplicate, 1))
         with self.assertRaisesRegex(ValueError, "duplicate key bind_mount"):
             generate(self.design, check=False)
 

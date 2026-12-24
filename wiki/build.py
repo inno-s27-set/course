@@ -20,20 +20,33 @@ def nickel(expression, root):
 def load(root=None):
     root = ROOT if root is None else root
     spec = nickel('import "wiki.ncl"', root)
-    sources = []
-    for source in spec["articles"]:
-        path = root / source
-        if path.resolve() != path:
-            raise ValueError(f"Invalid article path: {source}")
-        topic = source.removesuffix(".ncl")
-        sources.append(f'{{topic = "{topic}", load = import "{source}"}}')
-    model = nickel('(import "catalog.ncl") [' + ", ".join(sources) + "]", root)
+
+    def sources(paths, prefix=""):
+        items = []
+        for source in paths:
+            path = root / source
+            if path.resolve() != path:
+                raise ValueError(f"Invalid article path: {source}")
+            name = source.removeprefix(prefix).removesuffix(".ncl")
+            items.append(f'{{name = "{name}", load = import "{source}"}}')
+        return "[" + ", ".join(items) + "]"
+
+    model = nickel(f'(import "catalog.ncl") {sources(spec["articles"])} '
+                   f'{sources(spec["examples"], "examples/")}', root)
     articles = {item["topic"]: item["article"] for item in model["articles"]}
     known_terms = {entry["id"] for entry in model["entries"]}
     for topic in model["topics"]:
         for ref in topic["members"]:
             if ref not in known_terms:
                 raise ValueError(f'{topic["id"]}: unknown member {ref}')
+    known_topics = {topic["id"] for topic in model["topics"]}
+    for example in model["examples"]:
+        for ref in example["topics"]:
+            if ref not in known_topics:
+                raise ValueError(f'{example["id"]}: unknown topic {ref}')
+        for ref in example["terms"]:
+            if ref not in known_terms or not ref.startswith(("CONCEPT/", "PRIN/")):
+                raise ValueError(f'{example["id"]}: expected a concept or principle, got {ref}')
     terms = {}
     keys = set()
     for entry in model["entries"]:
@@ -77,6 +90,7 @@ def index_page(index, terms, topics):
     blocks = ["# " + index["title"], index["introduction"]]
     blocks.extend(["## Topics", "\n".join(
         f'- [{topic["title"]}]({topic["page"]})' for topic in topics)])
+    blocks.append("[Worked examples](examples/README.md)")
     for kind in index["groups"]:
         items = []
         for term in terms.values():
@@ -102,9 +116,28 @@ def inline_example(example):
     return "\n".join("> " + line if line else ">" for line in text.splitlines())
 
 
+def page_link(entry, directory):
+    return f'[{entry["title"]}]({posixpath.relpath(entry["page"], directory)})'
+
+
 def render(spec):
     terms = {e["id"]: {**e["section"], "page": e["page"]} for e in spec["entries"]}
     pages = {"README.md": index_page(spec["index"], terms, spec["topics"])}
+    topics = {t["id"]: t for t in spec["topics"]}
+    backlinks = {}
+    items = []
+    for example in spec["examples"]:
+        items.append("- " + page_link(example, "examples"))
+        for ref in example["topics"] + example["terms"]:
+            backlinks.setdefault(ref, []).append(example)
+        blocks = ["# " + example["title"], example["body"],
+                  "Topics · " + " · ".join(page_link(topics[r], "examples") for r in example["topics"]),
+                  "Terms · " + " · ".join(link(terms[r], directory="examples") for r in example["terms"]),
+                  "[All worked examples](README.md)"]
+        pages[example["page"]] = "\n\n".join(blocks) + "\n"
+    pages["examples/README.md"] = ("# Worked examples\n\n" + "\n".join(items)
+                                   + "\n\n[All topics](../README.md#topics)\n")
+    term_ids = {(term["page"], term["key"]): ref for ref, term in terms.items()}
     for entry in spec["topics"]:
         topic = entry["id"].removeprefix("TOPIC/")
         article = spec["articles"][topic]
@@ -133,17 +166,25 @@ def render(spec):
                 related.append(link(terms[ref], directory=directory))
             if related:
                 blocks.append(spec["related"] + " · " + " · ".join(related))
+            if "key" in section:
+                ref = term_ids[entry["page"], section["key"]]
+                if ref in backlinks:
+                    blocks.append("Worked examples · " + " · ".join(
+                        page_link(e, directory) for e in backlinks[ref]))
         shared = []
         for ref in entry["members"]:
             if terms[ref]["page"] != entry["page"]:
                 shared.append(link(terms[ref], directory=directory))
         if shared:
             blocks.append("Shared terms · " + " · ".join(shared))
+        if entry["id"] in backlinks:
+            blocks.extend(["## Worked examples", "\n".join(
+                "- " + page_link(e, directory) for e in backlinks[entry["id"]])])
         if article.get("footer", True):
             home = posixpath.relpath("README.md", directory)
             blocks.append(f'[{spec["footer"]}]({home}#concepts)')
         pages[topic + ".md"] = "\n\n".join(blocks) + "\n"
-    return pages, format_registry(spec["entries"] + spec["topics"])
+    return pages, format_registry(spec["entries"] + spec["topics"] + spec["examples"])
 
 
 def validate_links(pages, assets):
@@ -197,6 +238,7 @@ def main():
             if not path.is_file() or path.read_bytes() != text.encode():
                 stale.append(name)
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(text.encode())
     if stale:
         parser.error("Stale generated files: " + ", ".join(stale))

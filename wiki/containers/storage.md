@@ -20,6 +20,8 @@ The volume name identifies the storage and the mount destination identifies wher
 
 > **Example.** In Compose, `records:/data` mounts the volume named `records` at `/data`.
 
+Worked examples · [Data loss after redeployment](../examples/data_loss_after_redeployment.md)
+
 <a id="bind_mount"></a>
 
 ## Bind mount
@@ -40,6 +42,8 @@ Stopping and starting the same container preserves its writable layer. Removing 
 
 See also · [Container writable layer](storage.md#container_writable_layer)
 
+Worked examples · [Data loss after redeployment](../examples/data_loss_after_redeployment.md)
+
 <a id="replacement_reuses_mounted_data"></a>
 
 ## A replacement can reuse mounted data
@@ -50,6 +54,12 @@ A replacement container can read previously saved files if it mounts the same re
 
 See also · [Named volume](storage.md#named_volume) · [Bind mount](storage.md#bind_mount)
 
+Worked examples · [Data loss after redeployment](../examples/data_loss_after_redeployment.md)
+
 Shared terms · [Published port](../networking.md#published_port)
+
+## Worked examples
+
+- [Data loss after redeployment](../examples/data_loss_after_redeployment.md)
 
 [All concepts](../README.md#concepts)

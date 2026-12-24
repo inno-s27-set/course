@@ -32,4 +32,5 @@
   topics."architecture" = "TOPIC/architecture",
   topics."infrastructure" = "TOPIC/infrastructure",
   topics."python" = "TOPIC/python",
+  examples."data_loss_after_redeployment" = "EXAMPLE/data_loss_after_redeployment",
 }

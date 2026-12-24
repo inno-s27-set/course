@@ -39,6 +39,9 @@ let ArticleContract = std.contract.Sequence [
   std.contract.any_of [Content & Page, TermContract & Page],
   UniqueKeys,
 ] in
+let References = std.contract.Sequence [
+  Array Text, Unique, std.contract.from_predicate (fun refs => std.array.length refs > 0),
+] in
 let WikiContract = {
   index | {
     title | Text,
@@ -48,7 +51,9 @@ let WikiContract = {
     problems | Array {label | Text, target | Text, detail | Text},
     footer | Text,
   },
-  articles | Array Source | Unique,
+  articles | Array Source | Unique
+    | std.contract.from_predicate (std.array.all (fun s => !(std.string.is_match "^examples/" s))),
+  examples | Array (std.string.Matches "^examples/%{segment}\\.ncl$") | Unique,
   related | Text,
   footer | Text,
   assets | Array Text | Unique,
@@ -57,6 +62,7 @@ let WikiContract = {
   Term = TermContract,
   Section = SectionContract,
   Article = ArticleContract,
+  Example = {title | Text, body | Text, topics | References, terms | References},
   Wiki = WikiContract,
   Prefixes = prefixes,
 }

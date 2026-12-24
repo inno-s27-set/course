@@ -9,6 +9,8 @@ A combination that happens to be unique in a sample needs a uniqueness guarantee
 
 > **Example.** In a table of current seat reservations, seat 12 can appear on many flights and one flight has many seats. A primary key on `(flight_id, seat_number)` allows only one reservation for each seat on each flight.
 
+Worked examples · [Data loss after redeployment](examples/data_loss_after_redeployment.md)
+
 <a id="current_state_and_event_history"></a>
 
 ## Current state and event history
@@ -39,5 +41,9 @@ If each item belongs to exactly one group, moving an item subtracts one from one
 > **Example.** Two passengers sit in different rows. Move the second passenger into the first row. Group the current reservations by row in a read-only query. The counts change from 1 and 1 to 2 and 0, with two passengers in either case. Count a missing row as zero. Adding a third passenger instead raises the total by one.
 
 See also · [Test oracle](testing.md#test_oracle)
+
+## Worked examples
+
+- [Data loss after redeployment](examples/data_loss_after_redeployment.md)
 
 [All concepts](README.md#concepts)
