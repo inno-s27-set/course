@@ -37,6 +37,6 @@
   "%,
   rationale = m%"
     A reviewer can run a precise test against an obsolete rule or approve a change by silently choosing between incompatible requirements.
-    See the [quality example](../../topics/quality.md#instructor-example--a-requirement-changes).
+    See the [quality example](../../plans/quality.md#instructor-example--a-requirement-changes).
   "%,
 }

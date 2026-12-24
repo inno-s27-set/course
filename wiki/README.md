@@ -14,6 +14,7 @@ Open a link in a new tab to keep your place in the lab.
 - [Continuous integration and deployment](integration.md)
 - [Who can change a resource?](access.md)
 - [Checking results and measuring time](testing.md)
+- [Evaluating quality claims](quality.md)
 - [Identifying rows and tracking changes](database.md)
 - [Client-server architecture](architecture.md)
 - [Inspecting a web page](browser.md)

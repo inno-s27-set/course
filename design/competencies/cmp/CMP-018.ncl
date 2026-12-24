@@ -32,6 +32,6 @@
   rationale = m%"
     A perfectly reproducible bug report can give readers access to the reporter’s session.
     Editing the report cannot invalidate copies already seen.
-    See the [security example](../../topics/security.md#deployment-and-secrets).
+    See the [security example](../../plans/security.md#deployment-and-secrets).
   "%,
 }

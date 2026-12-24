@@ -87,7 +87,7 @@ Verify that the staging clock, query time window and ingestion delay permit a re
 
 ### Guidance in week 9
 
-Use the [closed-poll workload and report](../topics/quality.md#worked-example) for the final 25 minutes.
+Use the [closed-poll workload and report](../plans/quality.md#worked-example) for the final 25 minutes.
 Supply the dispatch log with the report. Editing a setting alone cannot establish the load that ran.
 
 In the first request comparison, guide students through selecting the staging stream, setting the time range and filtering by the successful request’s ID.

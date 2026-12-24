@@ -181,7 +181,7 @@ Input revision `92e7fff1c0aa257f7936da24e713d759f4826b867401d74b6b80520a51f5cf8e
 
 [Plan](plan/PLAN-008/plan.ncl) · draft · [Brief](plan/PLAN-008/brief.md) · [Exercises](plan/PLAN-008/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `869b622748ff701af933c32b356659536c620ba2bd8b5c086febe048f7451928`
+Input revision `189f96e095b609cd08bdd294781254f63e7b98d67c132cbd349d42f5d063f933`
 
 - **Learning design** · [Plan](plan/PLAN-008/plan.ncl)
   - outcomes

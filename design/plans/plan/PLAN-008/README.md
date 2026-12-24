@@ -28,7 +28,7 @@ Quiz — QUIZ-08
 
 - Implementation — [Instructor brief](brief.md)
 - Lab exercises — [LAB-08/EX-01 · 1. Run the baseline tests](brief.md#lab-08ex-01), [LAB-08/EX-02 · 2. Read the passing workflow](brief.md#lab-08ex-02), [LAB-08/EX-03 · 3. Test each choice](brief.md#lab-08ex-03), [LAB-08/EX-04 · 4. Compare the candidate repairs](brief.md#lab-08ex-04)
-- [Topic notes](../../../topics/testing.md) · Release acceptance
+- [Topic notes](../../../plans/testing.md) · Release acceptance
 
 ## Lecture · 90 min
 

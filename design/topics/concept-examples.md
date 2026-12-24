@@ -38,17 +38,17 @@ See the [wiki](../../wiki/README.md#concepts) for definitions and the [author gu
 ## [CONCEPT/access/authorization](../../wiki/access.md#authorization)
 
 > **Example.**
-> In the [poll example](security.md#worked-example), both teachers have valid sessions but only the owner may close that poll.
+> In the [poll example](../plans/security.md#worked-example), both teachers have valid sessions but only the owner may close that poll.
 
 ## [CONCEPT/testing/test_oracle](../../wiki/testing.md#test_oracle)
 
 > **Example.**
-> In the [vote example](testing.md#worked-example), the expected total accepts two different distributions.
+> In the [vote example](../plans/testing.md#worked-example), the expected total accepts two different distributions.
 
 ## [CONCEPT/testing/measurement_boundary](../../wiki/testing.md#measurement_boundary)
 
 > **Example.**
-> In the [results example](quality.md#worked-example), the client waits for the response body after handler work has finished.
+> In the [results example](../plans/quality.md#worked-example), the client waits for the response body after handler work has finished.
 
 ## [CONCEPT/database/composite_key](../../wiki/database.md#composite_key)
 

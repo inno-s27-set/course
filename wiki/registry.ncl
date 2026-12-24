@@ -29,6 +29,7 @@
   topics."integration" = "TOPIC/integration",
   topics."access" = "TOPIC/access",
   topics."testing" = "TOPIC/testing",
+  topics."quality" = "TOPIC/quality",
   topics."database" = "TOPIC/database",
   topics."architecture" = "TOPIC/architecture",
   topics."browser" = "TOPIC/browser",
@@ -41,4 +42,5 @@
   examples."meal_counts" = "EXAMPLE/meal_counts",
   examples."stale_release" = "EXAMPLE/stale_release",
   examples."wrong_temperature" = "EXAMPLE/wrong_temperature",
+  examples."wrong_file" = "EXAMPLE/wrong_file",
 }

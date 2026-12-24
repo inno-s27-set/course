@@ -13,9 +13,9 @@ The [topic review](../curriculum/topic-outcomes.md#boundaries-by-topic) also cov
 - [Integration](../plans/integration.md)
 - [Networking](../plans/networking.md)
 - [Observability](../plans/observability.md)
-- [Quality](quality.md)
-- [Security](security.md)
-- [Testing](testing.md)
+- [Quality](../plans/quality.md)
+- [Security](../plans/security.md)
+- [Testing](../plans/testing.md)
 
 ## What belongs in a topic guide
 

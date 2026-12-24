@@ -79,6 +79,14 @@ Weeks omitted below have unknown coverage for every item.
 | [PRIN/networking/loopback_only_publication · A loopback-only publication excludes direct requests to the host IP](../../wiki/networking.md#loopback_only_publication) | [Week 4](../plans/plan/PLAN-004/README.md) | [Lecture](../plans/plan/PLAN-004/README.md#teaching-links) | [LAB-04/EX-02/probe](../plans/plan/PLAN-004/README.md#operations-and-tools) · operation 6 (guided)<br>[LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) · operation 4 (guided) | [route-demo](../plans/plan/PLAN-004/README.md#assessment-coverage) (guided) | [PLAN-004/OUT-02](../plans/plan/PLAN-004/README.md#curriculum-inventory)<br>[PLAN-004/OUT-03](../plans/plan/PLAN-004/README.md#curriculum-inventory) | Unknown |
 | [PRIN/networking/loopback_only_publication · A loopback-only publication excludes direct requests to the host IP](../../wiki/networking.md#loopback_only_publication) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
 
+## [Evaluating quality claims](../../wiki/quality.md)
+
+| Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |
+| --- | --- | --- | --- | --- | --- | --- |
+| [CONCEPT/testing/measurement_boundary · Measurement boundary](../../wiki/testing.md#measurement_boundary) | [Week 3](../plans/plan/PLAN-003/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT/testing/measurement_boundary · Measurement boundary](../../wiki/testing.md#measurement_boundary) | [Week 4](../plans/plan/PLAN-004/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+| [CONCEPT/testing/measurement_boundary · Measurement boundary](../../wiki/testing.md#measurement_boundary) | [Week 7](../plans/plan/PLAN-007/README.md) | Unknown | Unknown | Unknown | Unknown | Unknown |
+
 ## [Checking results and measuring time](../../wiki/testing.md)
 
 | Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |

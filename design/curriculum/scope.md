@@ -306,7 +306,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Lab exercises** · [LAB-08/EX-01 · 1. Run the baseline tests](../plans/plan/PLAN-008/brief.md#lab-08ex-01), [LAB-08/EX-02 · 2. Read the passing workflow](../plans/plan/PLAN-008/brief.md#lab-08ex-02), [LAB-08/EX-03 · 3. Test each choice](../plans/plan/PLAN-008/brief.md#lab-08ex-03), [LAB-08/EX-04 · 4. Compare the candidate repairs](../plans/plan/PLAN-008/brief.md#lab-08ex-04)
 
-[Topic notes](../topics/testing.md) · Release acceptance
+[Topic notes](../plans/testing.md) · Release acceptance
 
 **Lecture · 90 min**
 
