@@ -36,7 +36,7 @@ Across labs, give fewer diagnostic hints and expect students to choose previousl
 Keep routine setup instructions and wiki access available throughout.
 
 For each investigation, identify the new operation, the earlier practice students can draw on and the decision they must make unaided.
-See the [week 9 example](../topics/observability.md#guidance-in-week-9).
+See the [week 9 example](../plans/observability.md#guidance-in-week-9).
 
 ### Example from container recovery
 

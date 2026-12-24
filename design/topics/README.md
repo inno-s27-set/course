@@ -5,14 +5,14 @@ The [topic review](../curriculum/topic-outcomes.md#boundaries-by-topic) also cov
 
 ## Topic guides
 
-- [Architecture](architecture.md)
-- [Backend](backend.md)
-- [Browser](browser.md)
+- [Architecture](../plans/architecture.md)
+- [Backend](../plans/backend.md)
+- [Browser](../plans/browser.md)
 - [Containers](../plans/containers.md)
 - [Database](../plans/database.md)
 - [Integration](../plans/integration.md)
 - [Networking](../plans/networking.md)
-- [Observability](observability.md)
+- [Observability](../plans/observability.md)
 - [Quality](quality.md)
 - [Security](security.md)
 - [Testing](testing.md)

@@ -29,7 +29,7 @@ Quiz — QUIZ-09
 
 - Implementation — [Instructor brief](brief.md)
 - Lab exercises — [LAB-09/EX-01 · 1. Check the staging client](brief.md#lab-09ex-01), [LAB-09/EX-02 · 2. Trace two requests](brief.md#lab-09ex-02), [LAB-09/EX-03 · 3. Count failed requests](brief.md#lab-09ex-03), [LAB-09/EX-04 · 4. Evaluate the results report](brief.md#lab-09ex-04)
-- [Topic notes](../../../topics/observability.md) · Customer trial support
+- [Topic notes](../../../plans/observability.md) · Customer trial support
 
 ## Lecture · 90 min
 

@@ -53,7 +53,7 @@ Pilot the proposed 45 and 55 minutes, including the report and simulated claim r
   No live trial has taken place.
 - Questions 125–140 developed the [paired counting investigations](curriculum/weeks.md#week-7-example-to-pilot), [scoring](assessment/assessment.md#week-7-counting-checks) and formative prompts.
   Labs 2–9 now schedule independent exercises within the 100-minute work budget.
-  Introduce [OpenObserve](topics/observability.md#introducing-openobserve) hands-on in week 4.
+  Introduce [OpenObserve](plans/observability.md#introducing-openobserve) hands-on in week 4.
 - Questions 96–109 set [passing and reassessment rules](assessment/assessment.md#passing-criteria).
   All component minimums together yield 59/100, one point below the provisional course pass mark.
   Distinguish reassessment of a failed component from recovery of an overall shortfall.
@@ -319,7 +319,7 @@ Provide progressive hints for request inspection, log lookup and source navigati
 
 ### Earlier observability practice · Questions 129–130
 
-Question 129 introduces [hands-on OpenObserve use](topics/observability.md#introducing-openobserve) in week 4 over an SSH tunnel after a week 1 demonstration and week 3 Compose logs.
+Question 129 introduces [hands-on OpenObserve use](plans/observability.md#introducing-openobserve) in week 4 over an SSH tunnel after a week 1 demonstration and week 3 Compose logs.
 Introduce request correlation in week 5 and reuse it in week 7.
 Keep dashboard evaluation, traces and load evidence in week 9.
 Question 130 adopts a [guided comparison](plans/networking.md#worked-example) of VM and laptop requests with application logs before and after repair.

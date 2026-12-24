@@ -3,7 +3,7 @@
   key = "access",
   status = "draft",
   title = "A teacher cannot close their own poll",
-  notes = "../topics/browser",
+  notes = "../plans/browser",
   swp = "Customer access",
   requires = ["staging"],
   level = "Analyze",

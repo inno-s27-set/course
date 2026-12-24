@@ -23,7 +23,7 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Students use a [supplied command](../course-decisions/cdr/CDR-001.md) in the revision and persistence labs, deploy manually in the staging lab and resume the command in subsequent practice labs.
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
-  In the staging lab, time the first [OpenObserve lookup](../topics/observability.md#introducing-openobserve) alongside the network checks.
+  In the staging lab, time the first [OpenObserve lookup](../plans/observability.md#introducing-openobserve) alongside the network checks.
   See the [counting plan](../plans/plan/PLAN-007/README.md) for the timed steps and assessment coverage.
   See the [800-minute budget and pilot checkpoints](weeks.md#practice-budget) for proposed cuts and timing risks.
   In the telemetry lab, supply the dashboard filters if setup runs long.
@@ -221,7 +221,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Lab exercises** · [LAB-05/EX-01 · 1. Start the local teacher session](../plans/plan/PLAN-005/brief.md#lab-05ex-01), [LAB-05/EX-02 · 2. Trace a teacher session](../plans/plan/PLAN-005/brief.md#lab-05ex-02), [LAB-05/EX-03 · 3. Inspect the ownership check](../plans/plan/PLAN-005/brief.md#lab-05ex-03), [LAB-05/EX-04 · 4. Check both teachers](../plans/plan/PLAN-005/brief.md#lab-05ex-04)
 
-[Topic notes](../topics/browser.md) · Customer access
+[Topic notes](../plans/browser.md) · Customer access
 
 **Lecture · 90 min**
 
@@ -248,7 +248,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Lab exercises** · [LAB-06/EX-01 · 1. Prepare the vote change](../plans/plan/PLAN-006/brief.md#lab-06ex-01), [LAB-06/EX-02 · 2. Trace a vote change](../plans/plan/PLAN-006/brief.md#lab-06ex-02), [LAB-06/EX-03 · 3. Check the status repair](../plans/plan/PLAN-006/brief.md#lab-06ex-03), [LAB-06/EX-04 · 4. Test a switch after closure](../plans/plan/PLAN-006/brief.md#lab-06ex-04)
 
-[Topic notes](../topics/backend.md) · Maintenance and architecture
+[Topic notes](../plans/backend.md) · Maintenance and architecture
 
 **Lecture · 90 min**
 
@@ -333,7 +333,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 **Lab exercises** · [LAB-09/EX-01 · 1. Check the staging client](../plans/plan/PLAN-009/brief.md#lab-09ex-01), [LAB-09/EX-02 · 2. Trace two requests](../plans/plan/PLAN-009/brief.md#lab-09ex-02), [LAB-09/EX-03 · 3. Count failed requests](../plans/plan/PLAN-009/brief.md#lab-09ex-03), [LAB-09/EX-04 · 4. Evaluate the results report](../plans/plan/PLAN-009/brief.md#lab-09ex-04)
 
-[Topic notes](../topics/observability.md) · Customer trial support
+[Topic notes](../plans/observability.md) · Customer trial support
 
 **Lecture · 90 min**
 

@@ -74,13 +74,13 @@ Staff can introduce these names where they appear. Students need no separate ins
 
 | Name | Where it appears |
 | --- | --- |
-| Uvicorn | The [debug launch configuration](../topics/backend.md#proposed-local-workflow) starts this server to receive HTTP requests for the Python application. |
+| Uvicorn | The [debug launch configuration](../plans/backend.md#proposed-local-workflow) starts this server to receive HTTP requests for the Python application. |
 | Caddy | The [reverse proxy](../plans/networking.md) routes a request from a published port to the application. |
-| OpenTelemetry | Staff set up [instrumentation](../topics/observability.md). Students may see its name when following a request across trace spans. |
+| OpenTelemetry | Staff set up [instrumentation](../plans/observability.md). Students may see its name when following a request across trace spans. |
 | NixOS | The [staging VM](../delivery/lab-lifecycle.md) runs this operating system. |
 | WSL | Some Windows users run the [development environment](../delivery/lab-lifecycle.md) in a Linux distribution through WSL. |
-| Node.js and React | In a React frontend, students may see Node.js in build output and React in [browser](../topics/browser.md) errors. |
-| Selenium WebDriver | An alternative example of [browser automation](../topics/browser.md). Use one browser runner in practice. |
+| Node.js and React | In a React frontend, students may see Node.js in build output and React in [browser](../plans/browser.md) errors. |
+| Selenium WebDriver | An alternative example of [browser automation](../plans/browser.md). Use one browser runner in practice. |
 
 ## Adding a record
 

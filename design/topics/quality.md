@@ -75,7 +75,7 @@ Test the load and thresholds on the course VM before adopting these numbers.
 | A. Explain how stakeholder expectations shape quality | Understand | Link the teacher's concern to delayed results. | Select why API latency alone leaves part of the concern unresolved. |
 | B. Recognize quality characteristics | Understand | Classify examples of slow responses, failed recovery and costly code changes. | Match new scenarios to performance, reliability and maintainability. |
 | C. Distinguish testable requirements from ambiguous ones | Analyze | Compare “fast” with Q1. | Identify which missing condition prevents a verdict. |
-| D. Recognize contradictory requirements | Analyze | Apply two access rules to the same teacher and poll. | Use the [poll ownership question](architecture.md#quiz-variant-on-conflicting-requirements) with changed roles. |
+| D. Recognize contradictory requirements | Analyze | Apply two access rules to the same teacher and poll. | Use the [poll ownership question](../plans/architecture.md#quiz-variant-on-conflicting-requirements) with changed roles. |
 | E. Trace a test to a requirement | Analyze | Map Q1 clauses to test configuration, measurements and assertions. | Select which clause a supplied test excerpt leaves unchecked. |
 | F. Run supplied tests and interpret results | Apply | Run the functional and load checks against the specified instance. | Proposed checker validates the target, configuration, completed run and submitted verdict. Check whether the runner exposes these records. |
 | G. Identify limits of passing tests | Analyze | Explain why the functional check can pass despite slow responses. | Select the plausible failure that a green test would miss. |

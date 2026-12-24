@@ -158,7 +158,7 @@ Students may already know which component causes the failure.
 If tests or patches are themselves under investigation, say so in the brief.
 Verification remains useful even with a trusted patch because students must establish what changed in their running instance.
 
-See [architecture outcomes and quiz examples](../topics/architecture.md) for the scope of documentation use and conflict recognition.
+See [architecture outcomes and quiz examples](../plans/architecture.md) for the scope of documentation use and conflict recognition.
 
 ## Software quality
 
@@ -259,12 +259,12 @@ Students deploy from their fork over SSH using Docker Compose on the staging VM.
 
 See [database inspection](../plans/database.md) for the introductory PostgreSQL and SQL scope.
 
-See [browser investigation](../topics/browser.md) for the scope of developer tools and browser automation.
+See [browser investigation](../plans/browser.md) for the scope of developer tools and browser automation.
 
-See [FastAPI debugging](../topics/backend.md) for a proposed local workflow and its connection to observability.
+See [FastAPI debugging](../plans/backend.md) for a proposed local workflow and its connection to observability.
 
 Use a modular monolith for the proposed lab walkthrough.
-See [observability](../topics/observability.md) for the proposed OpenObserve investigation and lecture scope.
+See [observability](../plans/observability.md) for the proposed OpenObserve investigation and lecture scope.
 
 See [security cases](../topics/security.md) for the proposed deployment and access control examples.
 

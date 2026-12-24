@@ -6,6 +6,6 @@
   group = "stack",
   order = 1,
   description = m%"
-    FastAPI is a Python framework for building web APIs. It maps HTTP requests to [backend](../../topics/backend.md) functions and uses type annotations to validate input.
+    FastAPI is a Python framework for building web APIs. It maps HTTP requests to [backend](../../plans/backend.md) functions and uses type annotations to validate input.
   "%,
 }

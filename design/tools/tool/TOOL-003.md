@@ -8,4 +8,4 @@ status: proposed
 
 <!-- Generated from TOOL-003.ncl by render_tool_records.py -->
 
-A Python debugger pauses a [running program](../../topics/backend.md#proposed-local-workflow) at breakpoints and lets the programmer step through code and inspect variables in each stack frame.
+A Python debugger pauses a [running program](../../plans/backend.md#proposed-local-workflow) at breakpoints and lets the programmer step through code and inspect variables in each stack frame.

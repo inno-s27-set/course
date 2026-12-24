@@ -16,6 +16,9 @@ Open a link in a new tab to keep your place in the lab.
 - [Checking results and measuring time](testing.md)
 - [Identifying rows and tracking changes](database.md)
 - [Client-server architecture](architecture.md)
+- [Inspecting a web page](browser.md)
+- [Debugging a backend request](backend.md)
+- [Following requests through telemetry](observability.md)
 - [Machines that host services](infrastructure.md)
 - [Python project tools](python.md)
 

@@ -36,6 +36,7 @@ See the [lab authoring guide](labs/README.md) for ownership and specifications a
 The TA workload study cannot establish timings for Lecture Polls.
 
 - Find teaching scope, guided cases and proposed checks for [containers](plans/containers.md), [networking](plans/networking.md), [database inspection](plans/database.md) and [integration](plans/integration.md).
+- Follow a request through the [browser](plans/browser.md), [architecture](plans/architecture.md), [backend](plans/backend.md) and [observability](plans/observability.md) teaching plans.
 - Review [which topic outcomes students should perform independently](curriculum/topic-outcomes.md) and the estimated practice time.
 - Compare the [teaching notes](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
 - Check the [assumptions about incoming students](assumptions/asm/ASM-001.md) when sizing [independent work](delivery/independent-work.md#what-students-change).

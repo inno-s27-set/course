@@ -95,7 +95,7 @@ With student permissions, open the practice data in pgAdmin and run the filtered
 ### Browser investigation
 
 **Unverified — inspect a vote acknowledgement and a results response.**
-On a student laptop, keep the owner and voter signed in separately for [the browser comparison](../topics/browser.md#proposal--compare-the-vote-exchange-with-the-results-page).
+On a student laptop, keep the owner and voter signed in separately for [the browser comparison](../plans/browser.md#proposal--compare-the-vote-exchange-with-the-results-page).
 Use the voter’s Network panel to read the vote acknowledgement and, after the owner closes voting, match a fresh results response to the poll on the refreshed page.
 
 ### Account separation
@@ -111,7 +111,7 @@ On a student laptop run both named cases in either order. Confirm fixture reset,
 ### Results trace
 
 **Unverified — trace one result across component boundaries.**
-On a student laptop, disable automatic retries and trace one owner request for [poll 17](../topics/architecture.md#worked-example) per run.
+On a student laptop, disable automatic retries and trace one owner request for [poll 17](../plans/architecture.md#worked-example) per run.
 Use the [local debugger](#local-debugging) to show the handler frame, service arguments, branch taken for each choice and returned counts.
 Inspect the encoded body, resume before timeout and match the fresh HTTP response to the settled page.
 Start with a correct build, restore the same closed poll and repeat at the same breakpoints with only the supplied response mapping defect enabled.

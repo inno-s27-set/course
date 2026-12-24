@@ -29,6 +29,6 @@
   "%,
   rationale = m%"
     A team can apply a threshold correctly and still overstate customer impact by counting several messages for one failure.
-    See the [observability example](../../topics/observability.md#proposed-lab-and-individual-evidence).
+    See the [observability example](../../plans/observability.md#proposed-lab-and-individual-evidence).
   "%,
 }

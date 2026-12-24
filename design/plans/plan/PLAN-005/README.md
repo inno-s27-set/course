@@ -27,7 +27,7 @@ Quiz — QUIZ-05
 
 - Implementation — [Instructor brief](brief.md)
 - Lab exercises — [LAB-05/EX-01 · 1. Start the local teacher session](brief.md#lab-05ex-01), [LAB-05/EX-02 · 2. Trace a teacher session](brief.md#lab-05ex-02), [LAB-05/EX-03 · 3. Inspect the ownership check](brief.md#lab-05ex-03), [LAB-05/EX-04 · 4. Check both teachers](brief.md#lab-05ex-04)
-- [Topic notes](../../../topics/browser.md) · Customer access
+- [Topic notes](../../../plans/browser.md) · Customer access
 
 ## Lecture · 90 min
 

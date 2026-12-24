@@ -38,7 +38,7 @@ The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary
 
 > **Example — Lecture Polls.**
 > [A changed vote leaves the tally unchanged](problems/prob/PROB-003.md).
-> The [browser comparison](topics/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) asks whether the page agrees with the server.
+> The [browser comparison](plans/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) asks whether the page agrees with the server.
 > The [stored vote investigation](plans/plan/PLAN-007/brief.md#lab-07ex-02) asks what the stored choices imply.
 > Either question could also help investigate a different problem.
 

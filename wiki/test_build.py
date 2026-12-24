@@ -352,6 +352,8 @@ Subsequent explanation.""")
                     "networking.md", "access.md", "testing.md", "database.md",
                     "examples/README.md", "examples/data_loss_after_redeployment.md",
                     "integration.md", "examples/unreachable_forecast.md",
+                    "browser.md", "backend.md", "observability.md",
+                    "examples/wrong_temperature.md",
                     "examples/meal_counts.md", "examples/stale_release.md"}
         self.assertEqual({str(p.relative_to(output)) for p in output.rglob("*")
                           if p.is_file()}, expected)

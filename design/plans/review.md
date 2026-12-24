@@ -114,7 +114,7 @@ Input revision `a31cd6a9dbdace5e3e3eef7acd94fc19f376f5fdfe90b1d6898b5c20649babbb
 
 [Plan](plan/PLAN-005/plan.ncl) · draft · [Brief](plan/PLAN-005/brief.md) · [Exercises](plan/PLAN-005/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `bcace0877b91b88b2b2856526f82d310e895b250edcd88edde6ceccd4cce281a`
+Input revision `aa031a4d739915658f400228438deb1c685695493702e41f3a07094a8952eb0f`
 
 - **Learning design** · [Plan](plan/PLAN-005/plan.ncl)
   - outcomes
@@ -141,7 +141,7 @@ Input revision `bcace0877b91b88b2b2856526f82d310e895b250edcd88edde6ceccd4cce281a
 
 [Plan](plan/PLAN-006/plan.ncl) · draft · [Brief](plan/PLAN-006/brief.md) · [Exercises](plan/PLAN-006/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `61193fe7ce29e25756eac4c5e5569e25ef79f59a732be036a55d8aa59ef275da`
+Input revision `4f9b6f83de10ed024b462d5b74f8e791f98087b4e52628bd8fc54076fee6a345`
 
 - **Learning design** · [Plan](plan/PLAN-006/plan.ncl)
   - outcomes
@@ -168,7 +168,7 @@ Input revision `61193fe7ce29e25756eac4c5e5569e25ef79f59a732be036a55d8aa59ef275da
 
 [Plan](plan/PLAN-007/plan.ncl) · draft · [Brief](plan/PLAN-007/brief.md) · [Exercises](plan/PLAN-007/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `33c3668b15823aec77d3384ddbb818f6ec1e8a5ab4b294aeb66fd3d429579a4e`
+Input revision `92e7fff1c0aa257f7936da24e713d759f4826b867401d74b6b80520a51f5cf8e`
 
 - **Activity design** · [Plan](plan/PLAN-007/plan.ncl)
   - staff_tools unknown
@@ -208,7 +208,7 @@ Input revision `869b622748ff701af933c32b356659536c620ba2bd8b5c086febe048f7451928
 
 [Plan](plan/PLAN-009/plan.ncl) · draft · [Brief](plan/PLAN-009/brief.md) · [Exercises](plan/PLAN-009/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `5a57a2a96e7bbf5e4047e3088cf712268dbbea338e636f4de0501d6f9754b3f4`
+Input revision `a7e75d0d92a05a7b1de41b4679483a1a64b3363505da9d806de38bb965977d9a`
 
 - **Learning design** · [Plan](plan/PLAN-009/plan.ncl)
   - outcomes

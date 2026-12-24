@@ -3,7 +3,7 @@
   key = "handler",
   status = "draft",
   title = "A valid vote change gets the wrong status",
-  notes = "../topics/backend",
+  notes = "../plans/backend",
   swp = "Maintenance and architecture",
   requires = ["access"],
   level = "Apply",

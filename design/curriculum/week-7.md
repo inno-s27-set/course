@@ -11,7 +11,7 @@ Use the directories in the brief at the [course pin](../labs/lifecycle.md#instru
 | Lab exercise | Decision and evidence |
 | --- | --- |
 | [LAB-07/EX-01](../plans/plan/PLAN-007/brief.md#lab-07ex-01) | Verify the running revision, request log and two draft polls. |
-| [LAB-07/EX-02](../plans/plan/PLAN-007/brief.md#lab-07ex-02) | Identify the changed row and account for both counts. Vary the voter to check filter selection. The [browser comparison](../topics/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) shares this budget. |
+| [LAB-07/EX-02](../plans/plan/PLAN-007/brief.md#lab-07ex-02) | Identify the changed row and account for both counts. Vary the voter to check filter selection. The [browser comparison](../plans/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) shares this budget. |
 | [LAB-07/EX-03](../plans/plan/PLAN-007/brief.md#lab-07ex-03) | Predict competing causes and isolate selection from allocation using a working snapshot. Ask which result changes without the unrelated choice. |
 | [LAB-07/EX-04](../plans/plan/PLAN-007/brief.md#lab-07ex-04) | Choose a distinguishing pair and judge each visible function on equivalent independent inputs. Vary the input after the first verdict. |
 
@@ -20,7 +20,7 @@ Use the directories in the brief at the [course pin](../labs/lifecycle.md#instru
 [Locate code by responsibility](../competencies/cmp/CMP-015.md) already covers matching a route to a handler and following the calls to the decision.
 The [Week 6 lab](../plans/plan/PLAN-006/README.md#lab--180-min) asks students to match the switch to a handler in its first investigation (draft `LAB-06/EX-02`).
 The lecture compares an inline rule with a service call.
-The [worked example](../topics/backend.md#worked-example) starts after decoding, and the [check](../plans/plan/PLAN-006/README.md#check--apply) samples the input, caller and branch at a breakpoint.
+The [worked example](../plans/backend.md#worked-example) starts after decoding, and the [check](../plans/plan/PLAN-006/README.md#check--apply) samples the input, caller and branch at a breakpoint.
 None shows how students learn to match a concrete request to a parameterized route or whether they can find it unaided.
 
 > **Example — Lecture Polls.**
