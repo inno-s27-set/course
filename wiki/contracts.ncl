@@ -8,6 +8,8 @@ let Kind = std.contract.from_predicate (fun k => std.record.has_field k prefixes
 let Content = {
   title | Text,
   heading | optional | Text,
+  introduction | optional | Text,
+  examples | optional | Array {body | Text, context | optional | Text},
   body | optional | Text,
   continue_paragraph | optional | Bool,
   related | optional | Array Text | Unique,
@@ -19,7 +21,6 @@ let TermContract = Content & {
   definition | Text,
   aliases | optional | Array Text | Unique,
   question | optional | Text,
-  example | optional | Text,
   target | optional | Text,
 } in
 let SectionContract = std.contract.any_of [Content, TermContract] in

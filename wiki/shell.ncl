@@ -26,8 +26,7 @@ fun r => {
       question = "How does the shell choose between two copies?",
       definition = "For an external command like `uv`, the shell searches the directories in `PATH` from left to right.",
       heading = "PATH",
-      continue_paragraph = true,
-      body = m%"
+      introduction = m%"
         In a VM terminal, run these commands from any directory.
 
         ```sh
@@ -36,7 +35,11 @@ fun r => {
         ```
 
         Colons separate the directories.
+      "%,
+      examples = [{body = m%"
         If `/home/student/.local/bin` comes before `/usr/bin` and both contain an executable named `uv`, the first one wins.
+      "%}],
+      body = m%"
         A directory alone does not tell you whether it contains the program.
         Use the lookup result to check your prediction.
         If it describes an alias or function, the shell has a definition for that name that can take precedence over the search.

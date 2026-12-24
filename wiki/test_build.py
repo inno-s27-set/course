@@ -57,6 +57,73 @@ class WikiTest(unittest.TestCase):
         self.assertEqual(set(registry["concepts"]["ssh"]), {"ssh_keys"})
         self.assertNotIn("permission_denied", bindings)
 
+    def test_inline_examples(self):
+        root = self.checkout()
+        article = root / "architecture.ncl"
+        source = """
+            fun r => {
+              title = "Architecture",
+              sections = [
+                {title = "Client"},
+                {title = "Web server", key = "server", kind = "concept",
+                 definition = "A server responds to requests.",
+                 continue_paragraph = true,
+                 body = "Subsequent explanation."},
+              ],
+            }
+        """
+        article.write_text(source)
+        before, registry = build.render(build.load(root))
+        self.assertIn("## Client\n\n", before["architecture.md"])
+        self.assertIn("requests.\nSubsequent explanation.", before["architecture.md"])
+        article.write_text(source.replace("continue_paragraph", """
+      examples = [
+        {body = m%"
+          First paragraph.
+          Another line.
+
+          - One
+          - Two
+
+          ```text
+          output
+          ```
+        "%},
+        {context = "Lecture Polls", body = "Ana votes."},
+      ],
+      continue_paragraph"""))
+        pages, updated = build.render(build.load(root))
+        self.assertEqual(updated, registry)
+        expected = before["architecture.md"].replace("\nSubsequent explanation.", """
+
+> **Example.** First paragraph.
+> Another line.
+>
+> - One
+> - Two
+>
+> ```text
+> output
+> ```
+
+> **Example — Lecture Polls.** Ana votes.
+
+Subsequent explanation.""")
+        self.assertEqual(pages, {**before, "architecture.md": expected})
+        self.assertIn('id="server"', expected)
+        self.assertIn("> **Example.** Look for lines like these.", pages["ssh.md"])
+        self.assertIn("> ```\n\n1. Compare", pages["ssh.md"])
+
+    def test_inline_example_starting_with_markdown_block(self):
+        for body in ("```sh\npwd\n```", "~~~text\noutput\n~~~", "- One\n- Two",
+                     "1. First\n2. Second", "  * Indented", "    code", "> Quote"):
+            with self.subTest(body=body):
+                quoted = "\n".join("> " + line for line in body.splitlines())
+                self.assertEqual(build.inline_example({"body": body}),
+                                 "> **Example.**\n>\n" + quoted)
+        self.assertEqual(build.inline_example({"body": "`pwd` prints the directory."}),
+                         "> **Example.** `pwd` prints the directory.")
+
     def test_topic_membership(self):
         pages, _ = build.render(self.spec)
         topics = {t["id"]: t["members"] for t in self.spec["topics"]}
@@ -123,6 +190,10 @@ class WikiTest(unittest.TestCase):
             '{title="X", key="x"}',
             '{title="X", body=42}',
             '{title="X", typo=true}',
+            '{title="X", examples=[{context="Lecture Polls"}]}',
+            '{title="X", examples=[{body=" "}]}',
+            '{title="X", examples=[{body="Text", context=""}]}',
+            '{title="X", examples=[{body="Text", id="manual"}]}',
             term + ", " + term,
         ]:
             with self.subTest(invalid=invalid):

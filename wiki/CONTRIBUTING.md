@@ -54,6 +54,18 @@ Set `course_term = true` to expose a concept or principle in the flat course reg
 These keys must be unique within each selected kind. Both registries use the same path-based ID.
 Use `aliases` for other names students might search for.
 
+For short illustrations, add an ordered `examples` array to a section.
+Give each entry a Markdown `body` and an optional short `context`. The builder adds the label and quotes every paragraph.
+The definition and optional `introduction` appear before the examples. The section’s `body` follows them.
+Inline examples have no IDs.
+
+```nickel
+examples = [
+  {body = "Two containers start from one image. Each has its own writable layer."},
+  {context = "Lecture Polls", body = "Ana votes A and switches to B. Only B remains current."},
+],
+```
+
 The builder derives each ID from the kind, article path and key.
 For example, the concept `bind_mount` in `containers/storage.ncl` becomes `CONCEPT/containers/storage/bind_mount` and is available as `r.concepts.containers.storage.bind_mount`.
 Use registry fields in `related`. For example, a section about a web service can link to both meanings of server.

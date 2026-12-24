@@ -16,7 +16,7 @@ fun r => {
     },
     {
       title = "Permission denied (publickey)",
-      body = m%"
+      introduction = m%"
         The SSH server did not accept a key for the requested account.
         This happens before you can access files in the lab directory.
 
@@ -28,7 +28,9 @@ fun r => {
         ```
 
         This prints the effective client settings without logging in.
-        Look for these lines (example values).
+      "%,
+      examples = [{body = m%"
+        Look for lines like these.
 
         ```text
         user student
@@ -36,7 +38,8 @@ fun r => {
         port 2222
         identityfile ~/.ssh/lab_key
         ```
-
+      "%}],
+      body = m%"
         1. Compare `hostname`, `port` and `user` with your VM instructions.
            If you see your laptop username instead of `student`, check the alias and which SSH configuration file you used.
         2. Look through all `identityfile` entries for the private key matching the public key used to prepare this VM.

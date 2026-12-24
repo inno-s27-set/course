@@ -15,6 +15,7 @@ Running `exit` again could close your VM connection.
 ## PATH
 
 For an external command like `uv`, the shell searches the directories in `PATH` from left to right.
+
 In a VM terminal, run these commands from any directory.
 
 ```sh
@@ -23,7 +24,9 @@ command -v uv
 ```
 
 Colons separate the directories.
-If `/home/student/.local/bin` comes before `/usr/bin` and both contain an executable named `uv`, the first one wins.
+
+> **Example.** If `/home/student/.local/bin` comes before `/usr/bin` and both contain an executable named `uv`, the first one wins.
+
 A directory alone does not tell you whether it contains the program.
 Use the lookup result to check your prediction.
 If it describes an alias or function, the shell has a definition for that name that can take precedence over the search.

@@ -92,6 +92,16 @@ def index_page(index, terms, topics):
     return "\n\n".join(blocks + [index["footer"]]) + "\n"
 
 
+def inline_example(example):
+    context = " — " + example["context"] if "context" in example else ""
+    body = example["body"]
+    # Keep block markers at the beginning of their own quoted line.
+    block = re.match(r" {0,3}(?:`{3,}|~{3,}|>|#{1,6}\s|(?:[-+*]|\d{1,9}[.)])\s|    |\t)", body)
+    separator = "\n\n" if block else " "
+    text = f"**Example{context}.**{separator}{body}"
+    return "\n".join("> " + line if line else ">" for line in text.splitlines())
+
+
 def render(spec):
     terms = {e["id"]: {**e["section"], "page": e["page"]} for e in spec["entries"]}
     pages = {"README.md": index_page(spec["index"], terms, spec["topics"])}
@@ -105,12 +115,17 @@ def render(spec):
             if "key" in section and "target" not in section and section["key"] != slug(heading):
                 blocks.append(f'<a id="{section["key"]}"></a>')
             blocks.append(("## " if level else "# ") + heading)
-            for field in ("definition", "example", "body"):
-                if field in section:
-                    if field == "body" and section.get("continue_paragraph"):
-                        blocks[-1] += "\n" + section[field]
-                    else:
-                        blocks.append(section[field])
+            if "definition" in section:
+                blocks.append(section["definition"])
+            examples = section.get("examples", [])
+            if "introduction" in section:
+                blocks.append(section["introduction"])
+            blocks.extend(inline_example(example) for example in examples)
+            if "body" in section:
+                if section.get("continue_paragraph") and not examples:
+                    blocks[-1] += "\n" + section["body"]
+                else:
+                    blocks.append(section["body"])
             related = []
             for ref in section.get("related", []):
                 if ref not in terms:

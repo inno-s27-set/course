@@ -5,7 +5,7 @@ fun r => {
       key = "uv", kind = "tool",
       title = "uv",
       definition = "uv is a Python package and project manager. It resolves dependencies, creates virtual environments and runs commands in a project’s environment.",
-      example = "Run `uv --version` to check the version selected by your shell.",
+      examples = [{body = "Run `uv --version` to check the version selected by your shell."}],
       related = [r.concepts.shell.path, r.concepts.devshell.devshell],
     },
   ],

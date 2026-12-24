@@ -22,16 +22,17 @@ The other two lines run in your original shell.
 If Nix reports an error, the middle lookup may never have run.
 Resolve that setup error first.
 
-For example, on a machine with a user-installed copy, the paths might look like this (shortened).
+> **Example.** On a machine with a user-installed copy, the paths might look like this (shortened).
+>
+> ```text
+> /home/student/.local/bin/uv
+> /nix/store/…-uv-…/bin/uv
+> /home/student/.local/bin/uv
+> ```
+>
+> The middle lookup found the lab copy earlier on [PATH](shell.md#path).
+> The last lookup shows that the original shell still selects the user copy.
 
-```text
-/home/student/.local/bin/uv
-/nix/store/…-uv-…/bin/uv
-/home/student/.local/bin/uv
-```
-
-The middle lookup found the lab copy earlier on [PATH](shell.md#path).
-The last lookup shows that the original shell still selects the user copy.
 The course VM already includes `uv`, so finding it outside the devShell is normal.
 If all three paths match, you have no evidence that the selected executable changed.
 Other environment settings can still differ.

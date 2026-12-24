@@ -13,7 +13,7 @@ fun r => {
   sections = [
     {
       title = "Compare command lookup",
-      body = m%"
+      introduction = m%"
         In the **VM**, open a fresh terminal in the observability lab checkout beside `flake.nix`.
         Before entering the devShell, predict whether the VM already has `uv`.
         Run these three lines in order.
@@ -28,8 +28,9 @@ fun r => {
         The other two lines run in your original shell.
         If Nix reports an error, the middle lookup may never have run.
         Resolve that setup error first.
-
-        For example, on a machine with a user-installed copy, the paths might look like this (shortened).
+      "%,
+      examples = [{body = m%"
+        On a machine with a user-installed copy, the paths might look like this (shortened).
 
         ```text
         /home/student/.local/bin/uv
@@ -39,6 +40,8 @@ fun r => {
 
         The middle lookup found the lab copy earlier on [PATH](shell.md#path).
         The last lookup shows that the original shell still selects the user copy.
+      "%}],
+      body = m%"
         The course VM already includes `uv`, so finding it outside the devShell is normal.
         If all three paths match, you have no evidence that the selected executable changed.
         Other environment settings can still differ.
