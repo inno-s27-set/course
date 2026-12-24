@@ -38,7 +38,7 @@ fun r => {
       key = "replacement_reuses_mounted_data", kind = "principle", course_term = true,
       title = "A replacement can reuse mounted data",
       definition = "A replacement container can read previously saved files if it mounts the same retained named volume or host directory and has permission to read them.",
-      example = "Compare the mount source and destination before and after replacement. Mount an empty volume at the same path and the files disappear from view even if the original volume still holds them.",
+      example = "Save a vote in a database that stores its files in a volume at `/data`. Compare the mount source and destination before and after replacement. Reuse the same volume at `/data` and the vote remains visible. Mount an empty volume there and the original volume still holds the vote, but the database can no longer see it.",
       related = [r.concepts.containers.storage.named_volume, r.concepts.containers.storage.bind_mount],
     },
   ],

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-24T11:52:10Z'
-updated_date: '2026-12-24T14:25:44Z'
+updated_date: '2026-12-24T14:58:25Z'
 labels:
   - wiki
 dependencies:
@@ -45,6 +45,8 @@ Concept migration first. Reuse existing storage terms and add the remaining defi
 Route course links to wiki anchors and derive numbered concept bindings from wiki terms. Consolidate private teaching notes and remove duplicate pages. Verify unchanged IDs and coverage.
 
 Use canonical CONCEPT/... IDs in place of numeric concept IDs per user request. Preserve flat Nickel keys and pinned lab link resolution. Compare regenerated coverage and verify invalid references.
+
+Finish principle migration by removing numbered notes, using direct wiki links in lab instructor text and verifying unchanged briefs and coverage.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -55,4 +57,6 @@ Migrated CONCEPT-001 through CONCEPT-010 to wiki terms. Reused named volume and 
 Moved all ten numbered IDs onto wiki concepts. Course registry, topic memberships, coverage and briefs now resolve wiki terms directly. Retained proposed teaching examples in design/topics/concept-examples.md and translated legacy instructor links from pinned labs. Wiki, registry, plan, prerequisite and brief suites passed. Verified 147 wiki links. Isolated scope builds agree after link normalization. Existing Week 7 lab wording drift remains outside this change. Principles and tools remain open.
 
 Replaced all ten numeric course concept IDs with wiki IDs. The course_concept flag selects flat bindings without assigning a second identity. Four old filenames remain in the brief renderer for the pinned labs. Compared scope and prerequisites from both revisions with identical lab inputs. Only the IDs changed. Verified 148 wiki links. Preserved the existing Week 7 wording drift.
+
+Removed numbered principle notes and brief link translation. Labs commit 712b808 uses wiki anchors directly. Updated public examples and regenerated Week 3 and 4 review fingerprints. Briefs, registry and coverage remain unchanged. All 11 wiki and 118 design tests passed, along with renderer checks, student export and 242 anchor checks. Labs commit remains local. Tool migration remains separate.
 <!-- SECTION:NOTES:END -->

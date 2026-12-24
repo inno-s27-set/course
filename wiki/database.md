@@ -26,7 +26,7 @@ See also · [Composite key](database.md#composite_key)
 
 When each accepted update replaces a value, the last accepted update for each key gives its current value. Conflicting updates need a reliable order. For increments, the last change alone cannot tell you the total.
 
-A passenger reserves seat 12A and then switches to 14B. If both requests succeed in that order, the current seat is 14B. Reverse the order and it is 12A.
+A passenger reserves seat 12A and then switches to 14B. If both requests succeed in that order, the current seat is 14B. Reverse the order and it is 12A. Query the current reservation for that passenger and flight to check each prediction.
 
 See also · [Composite key](database.md#composite_key) · [Current state and event history](database.md#current_state_and_event_history)
 
@@ -36,7 +36,7 @@ See also · [Composite key](database.md#composite_key) · [Current state and eve
 
 If each item belongs to exactly one group, moving an item subtracts one from one count and adds one to another. Checking the total alone cannot detect a move to the wrong group.
 
-Two passengers sit in different rows. Move one into the other row and the counts change from 1 and 1 to 2 and 0. Adding a third passenger instead raises the total by one.
+Two passengers sit in different rows. Move the second passenger into the first row. Group the current reservations by row in a read-only query. The counts change from 1 and 1 to 2 and 0, with two passengers in either case. Count a missing row as zero. Adding a third passenger instead raises the total by one.
 
 See also · [Test oracle](testing.md#test_oracle)
 

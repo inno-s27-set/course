@@ -30,6 +30,8 @@ class BriefTests(unittest.TestCase):
         self.assertIn("LAB-03/EX-04/retain", requirements["LAB-03/EX-04"][1])
         page = render(plan)
         self.assertIn("(../../../../wiki/containers/storage.md#named_volume)", page)
+        for key in ("restart_preserves_writable_layer", "replacement_reuses_mounted_data"):
+            self.assertIn(f"(../../../../wiki/containers/storage.md#{key})", page)
         for cap in caps:
             self.assertEqual(page.count(cap), 1)
         for detail in ("one-shot", "(31, Ada)", "unavailable-storage", "poll 32", "empty spare", "staging"):
@@ -62,6 +64,7 @@ class BriefTests(unittest.TestCase):
     def test_staging_controls_and_draft_gaps(self):
         plan = self.plans["staging"]
         page = render(plan)
+        self.assertEqual(page.count("(../../../../wiki/networking.md#loopback_only_publication)"), 2)
         for detail in ("loopback", "missing-ID", "assigned IP", "distinct events", "upstream", "tunnel"):
             self.assertIn(detail, page)
         gaps = specification_gaps(plan)
