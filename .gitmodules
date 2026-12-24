@@ -13,6 +13,3 @@
 	path = labs
 	url = https://github.com/inno-s27-set/labs.git
 	update = none
-[submodule "wiki"]
-	path = wiki
-	url = https://github.com/inno-s27-set/wiki.git

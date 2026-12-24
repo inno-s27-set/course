@@ -2,11 +2,11 @@
 id: doc-2
 title: Course wiki implementation plan
 created_date: '2026-12-21T15:20:19Z'
-updated_date: '2026-12-24T11:51:46Z'
+updated_date: '2026-12-24T12:44:45Z'
 ---
 ## Current baseline
 
-TASK-104 established the public student reference in `inno-s27-set/wiki`. TASK-105 pinned it at `wiki/` in the course checkout. Keep the concept and symptom indexes, relative links and compatibility guidance in `wiki/CONTRIBUTING.md`. Existing links into the public wiki must continue to resolve.
+TASK-104 established the public student reference in `inno-s27-set/wiki`. The course now tracks the canonical files directly in `wiki/`, replacing the submodule from TASK-105. Keep the concept and symptom indexes, relative links and compatibility guidance in `wiki/CONTRIBUTING.md`. Existing links into the public wiki must continue to resolve.
 
 ## Who owns a term?
 
@@ -24,8 +24,8 @@ This replaces the earlier live-link pilot. Copies cost repository space and fixe
 
 ## How corrections reach students
 
-1. Correct the canonical wiki, review the change and advance the course pin.
-2. Run one command against that pin to refresh every private lab. Record the source revision with each snapshot. Provide a check mode that lists missing, stale or locally changed copies without writing.
+1. Review and commit corrections to `wiki/` in the course repository.
+2. Run one command against that course revision to refresh every private lab. Record the source revision with each snapshot. Provide a check mode that lists missing, stale or locally changed copies without writing.
 3. Review and commit the lab changes together, then update the course labs pin. A second refresh should produce no diff. Reconcile unexpected local edits before replacing them.
 4. Publish from the recorded lab revision. Verify the exported wiki matches the reviewed copy. Corrections to released labs require a deliberate new release. Earlier releases remain reproducible.
 

@@ -1,0 +1,20 @@
+# SET student reference
+
+Start here even if you cannot connect to your VM or run the lab yet.
+Use **Find** in your browser to look up an error.
+Open a link in a new tab to keep your place in the lab.
+
+## Concepts
+
+- [Nix devShell](devshell.md#compare-command-lookup) — Which copy of a tool does the lab use?
+- [Shell sessions](shell.md#shell-sessions) — Why does a command work in only one terminal?
+- [PATH](shell.md#path) — How does the shell choose between two copies?
+- [SSH keys](ssh.md#ssh-keys) — Which key belongs on the VM?
+
+## Symptoms
+
+- [Permission denied (publickey)](ssh.md#permission-denied-publickey) when connecting to the VM
+- [uv: command not found](devshell.md#missing-command) or `zsh: command not found: uv`
+- [The wrong version of uv runs](devshell.md#different-versions) after entering the lab shell
+
+[Contributing and keeping links working](CONTRIBUTING.md)

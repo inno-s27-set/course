@@ -4,6 +4,7 @@ title: Synchronize full wiki snapshots across private labs
 status: To Do
 assignee: []
 created_date: '2026-12-24T11:51:47Z'
+updated_date: '2026-12-24T12:44:45Z'
 labels:
   - wiki
 dependencies: []
@@ -15,7 +16,7 @@ ordinal: 92000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Every private lab needs a complete local reference. Manual copying risks divergent fixes. Use the reviewed course wiki pin so a refresh can be reproduced even after upstream changes.
+Every private lab needs a complete local reference. Manual copying risks divergent fixes. Use wiki/ from a reviewed course commit so a refresh can be reproduced after later edits.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
