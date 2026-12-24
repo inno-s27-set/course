@@ -4,8 +4,7 @@ import re
 from plans import export_nickel
 
 
-def generate_records(folder, check, *, kind, prefix, render, index):
-    catalog = folder.parent.name
+def load_records(folder, *, kind, prefix):
     records = {}
     keys = set()
     for path in sorted(folder.glob("*.ncl")):
@@ -18,6 +17,12 @@ def generate_records(folder, check, *, kind, prefix, render, index):
         records[path.stem] = record
     if not records:
         raise ValueError(f"No {kind} sources in {folder}")
+    return records
+
+
+def generate_records(folder, check, *, kind, prefix, render, index):
+    catalog = folder.parent.name
+    records = load_records(folder, kind=kind, prefix=prefix)
     pages = {folder / f"{ref}.md": render(ref, record) for ref, record in records.items()}
     if orphans := set(folder.glob(f"{prefix}-*.md")) - pages.keys():
         raise ValueError(f"Missing {kind} sources for {sorted(orphans)}")

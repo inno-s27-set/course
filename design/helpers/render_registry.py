@@ -4,8 +4,7 @@ import json
 import re
 import subprocess
 
-import yaml
-
+from catalog_records import load_records
 from plans import HELPERS, ITEM_FOLDERS, catalogue_title
 from wiki import build
 
@@ -22,20 +21,13 @@ def bindings(design, folder):
         raise ValueError(f"{namespace}: missing records {sorted(indexed - records.keys())}, "
                          f"unindexed records {sorted(records.keys() - indexed)}")
 
-    result = {}
-    for ref, path in sorted(records.items()):
+    sources = load_records(design / folder, kind="competency", prefix="CMP")
+    if sources.keys() != records.keys():
+        raise ValueError(f"{namespace}: missing sources {sorted(records.keys() - sources.keys())}, "
+                         f"missing pages {sorted(sources.keys() - records.keys())}")
+    for ref in sources:
         catalogue_title(ref, folder, design)
-        parts = path.read_text().split("---\n", 2)
-        if len(parts) != 3 or parts[0]:
-            raise ValueError(f"{path}: expected YAML front matter")
-        metadata = yaml.safe_load(parts[1])
-        key = metadata.get("key") if isinstance(metadata, dict) else None
-        if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:_[a-z0-9]+)*", key):
-            raise ValueError(f"{path}: expected a snake_case key")
-        if key in result:
-            raise ValueError(f"{namespace}: duplicate key {key} in {result[key]} and {ref}")
-        result[key] = ref
-    return result
+    return {record["key"]: ref for ref, record in sources.items()}
 
 
 def outcome_bindings(design):
@@ -105,5 +97,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         generate(HELPERS.parent, args.check)
-    except (ValueError, yaml.YAMLError) as error:
+    except ValueError as error:
         parser.error(str(error))

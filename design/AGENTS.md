@@ -60,7 +60,7 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 
 Instructors author and validate weekly plans with the [private labs checkout](labs/lifecycle.md#instructor-checkout) at the revision pinned by the course. Plan records may import lab and exercise definitions directly. Students read the generated pages without that checkout.
 
-Use Python 3.11 or later with PyYAML and Nickel (included in `nix develop`). Run all renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
+Use Python 3.11 or later with Nickel (included in `nix develop`). Run all renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
 
 ```sh
 python3 -B wiki/build.py --check

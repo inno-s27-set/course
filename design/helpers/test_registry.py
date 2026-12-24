@@ -1,7 +1,7 @@
 """Verify the shared catalog and imports in a course checkout."""
 import json
 from pathlib import Path
-from shutil import copytree
+from shutil import copy, copytree
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
@@ -22,6 +22,7 @@ class RegistryTests(unittest.TestCase):
         for folder in FOLDERS:
             namespace = Path(folder).parent
             copytree(HELPERS.parent / namespace, self.design / namespace)
+        copy(HELPERS.parent / "contracts.ncl", self.design)
         copytree(HELPERS.parents[1] / "wiki", self.course / "wiki")
         self.concept = self.course / "wiki/database.ncl"
         self.output = self.design / "registry.ncl"
@@ -42,6 +43,12 @@ class RegistryTests(unittest.TestCase):
                             f'{{key = "{key}", id = "{ident}"}}]')
             with self.assertRaisesRegex(ValueError, "duplicate outcome"):
                 generate(self.design, check=False)
+
+    def test_competency_key_comes_from_nickel(self):
+        source = self.design / "competencies/cmp/CMP-001.ncl"
+        source.write_text(source.read_text().replace("reproduce_discrepancy", "replay_case"))
+        generate(self.design, check=False)
+        self.assertEqual(export(self.output)["competencies"]["replay_case"], "CMP-001")
 
     def test_title_change_preserves_bindings(self):
         self.concept.write_text(self.concept.read_text().replace("Composite key", "Compound key"))

@@ -3,7 +3,7 @@ import argparse
 from textwrap import indent
 
 from catalog_records import generate_records
-from plans import HELPERS
+from plans import HELPERS, nickel_notice
 
 
 def render(ref, record):
@@ -16,14 +16,10 @@ def render(ref, record):
     evidence = "\n".join("- " + item.replace("\n", "\n  ") for item in record["observable_evidence"])
     if "evidence_notes" in record:
         evidence += "\n\n" + record["evidence_notes"]
-    return f"""---
-key: {record['key']}
-status: {record['status']}
----
+    notice = nickel_notice("render_competency_records.py", f"design/competencies/cmp/{ref}.ncl")
+    return f"""{notice}
 
 # {ref} · {record['title']}
-
-<!-- Generated from {ref}.ncl by render_competency_records.py -->
 
 ## Expected performance
 
