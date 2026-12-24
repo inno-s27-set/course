@@ -8,7 +8,7 @@ import yaml
 
 from plans import HELPERS, ITEM_FOLDERS, catalogue_title, load_concepts
 
-FOLDERS = (ITEM_FOLDERS["PRIN"], ITEM_FOLDERS["CMP"], "tools/tool")
+FOLDERS = (ITEM_FOLDERS["PRIN-"], ITEM_FOLDERS["CMP-"], "tools/tool")
 
 
 def bindings(design, folder):

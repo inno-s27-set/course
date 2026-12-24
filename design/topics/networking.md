@@ -7,8 +7,8 @@ Domain registration, DNS administration and certificate provisioning are outside
 
 ## Members
 
-- [CONCEPT-004 · Loopback address](../../wiki/networking.md#loopback_address)
-- [CONCEPT-005 · Published port](../../wiki/networking.md#published_port)
+- [CONCEPT/networking/loopback_address · Loopback address](../../wiki/networking.md#loopback_address)
+- [CONCEPT/networking/published_port · Published port](../../wiki/networking.md#published_port)
 - [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../principles/prin/PRIN-003.md)
 
 ## Scope

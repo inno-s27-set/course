@@ -81,7 +81,7 @@ class LabTests(unittest.TestCase):
         lab = index["LAB-07"]
         exercise = index["LAB-07/EX-03"]
         self.assertEqual(lab["stack"], ["TOOL-032", "TOOL-033"])
-        self.assertEqual(exercise["requires"], ["CONCEPT-009"])
+        self.assertEqual(exercise["requires"], ["CONCEPT/database/composite_key"])
         self.assertEqual(index["LAB-07/EX-03/inspect"]["operations"][0]["tools"], ["TOOL-001"])
         self.assertEqual(index["LAB-07/EX-01/orient"]["minutes"], 5)
         self.assertEqual(sum(a["minutes"] for a in exercise["activities"]), 45)
@@ -170,7 +170,7 @@ class LabTests(unittest.TestCase):
         self.assertCountEqual(database.execute(sql), [("Ana", "B"), ("Ben", "A")])
 
         for private in ("Ana has only B", "Identify the row replaced", "Discuss the overwritten",
-                        "Supply a read-only connection", "CONCEPT-009", "exercise.ncl"):
+                        "Supply a read-only connection", "CONCEPT/database/composite_key", "exercise.ncl"):
             self.assertNotIn(private, page)
 
     def test_release_rejects_private_paths(self):
@@ -196,7 +196,8 @@ class LabTests(unittest.TestCase):
             (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
             (self.exercise, 'outcomes = [r.outcomes.plan_007.distinguish_faults]', 'outcomes = ["absent"]', "contract"),
-            (self.exercise, "requires = [key]", 'requires = ["CONCEPT-999"]', "CONCEPT-999"),
+            (self.exercise, "requires = [key]", 'requires = ["CONCEPT/composite_key"]', "contract"),
+            (self.exercise, "requires = [key]", 'requires = ["CONCEPT/database/unknown"]', "CONCEPT/database/unknown"),
             (self.exercise, "requires = [key]", "requires = [r.tools.fastapi]", "contract"),
             (self.exercise, "r.tools.psql", '"TOOL-999"', "TOOL-999"),
             (self.exercise, "r.tools.psql", "key", "contract"),

@@ -2,7 +2,7 @@
 
 ## Members
 
-- [CONCEPT-007 · Test oracle](../../wiki/testing.md#test_oracle)
+- [CONCEPT/testing/test_oracle · Test oracle](../../wiki/testing.md#test_oracle)
 
 ## Worked example
 

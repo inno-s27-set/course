@@ -4,7 +4,7 @@ from collections import defaultdict
 from typing import NamedTuple
 
 from labs import load_lab
-from plans import CURRICULUM, HELPERS, ITEM_FOLDERS, load_plans
+from plans import CURRICULUM, HELPERS, item_folder, load_plans
 from render_scope import catalogue_link, teaching_rows
 
 
@@ -116,7 +116,7 @@ def render(plans, labs):
         "| --- | --- | --- | --- | --- |",
     ]
     for item, use, status, events in trace(plans, labs):
-        link = catalogue_link(item, ITEM_FOLDERS[item.split("-")[0]], "../")
+        link = catalogue_link(item, item_folder(item), "../")
         teaching = [e.describe() for e in events if e.role in ("introduce", "practice")]
         checks = [e.describe() for e in events if e.role == "assessment"]
         lines.append(f"| {link} | {use.describe()} | {status} | {'<br>'.join(teaching) or '—'} | {'<br>'.join(checks) or '—'} |")

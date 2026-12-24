@@ -179,7 +179,7 @@ class PlanTests(unittest.TestCase):
         self.assertEqual([e["slide_id"] for e in steps[3]["coverage"]], ["filter", "join", "refresh"])
         self.assertEqual([op["role"] for op in steps[3]["operations"]], ["introduce"] * 3)
         self.assertIn("tradeoff", steps[4]["coverage"][-1])
-        self.assertEqual(steps[-1]["teaching"]["CONCEPT-007"], "guided")
+        self.assertEqual(steps[-1]["teaching"]["CONCEPT/testing/test_oracle"], "guided")
 
     def test_direct_software_needs(self):
         plans = load_plans(self.root)
@@ -201,7 +201,7 @@ class PlanTests(unittest.TestCase):
                 "task": "Show the stored choices.",
                 "support": "Project the query.",
                 "outcomes": ["OUT-01"],
-                "teaching": {"CONCEPT-009": "introduce"},
+                "teaching": {"CONCEPT/database/composite_key": "introduce"},
                 "operations": [dict(action="Query.", result="Rows.", role="introduce", tools=["TOOL-005"])],
                 "supplied": ["Poll ID"],
             },
@@ -214,7 +214,7 @@ class PlanTests(unittest.TestCase):
                 "support": "Leave the rows visible.",
                 "requires": ["model"],
                 "outcomes": ["OUT-01", "OUT-02"],
-                "teaching": {"CONCEPT-001": "guided", "PRIN-001": "independent"},
+                "teaching": {"CONCEPT/containers/storage/container_writable_layer": "guided", "PRIN-001": "independent"},
                 "operations": [dict(action="Predict.", result="One vote per voter.", role="guided", tools=[])],
                 "decisions": ["Which rows count?"],
                 "supplied": [],
@@ -273,7 +273,7 @@ class PlanTests(unittest.TestCase):
             (staff, {"id": "LAB-07/EX-02/inspect"}, "duplicate ID"),
             (staff, {"actor": None}, "actor"),
             (staff, {"support": " "}, "support"),
-            (staff, {"teaching": {"CONCEPT-009": "guided"}}, "teaching role"),
+            (staff, {"teaching": {"CONCEPT/database/composite_key": "guided"}}, "teaching role"),
             (staff, {"decisions": ["Choose"]}, "Student decisions"),
             (staff, {"requires": ["forecast"]}, "earlier activities"),
             (staff, {"outcomes": ["OUT-03"]}, "precedes prerequisite"),
@@ -304,7 +304,7 @@ class PlanTests(unittest.TestCase):
             self.assertEqual(len(rows), 2)
             self.assertIn("Lab exercises", rows[0])
             self.assertIn(step["id"], rows[1])
-        for invalid in ("LAB-07/EX-99", "CONCEPT-002", ["LAB-03/EX-03"], None):
+        for invalid in ("LAB-07/EX-99", "CONCEPT/containers/storage/named_volume", ["LAB-03/EX-03"], None):
             steps[0]["exercise"] = invalid
             with self.assertRaisesRegex(ValueError, "exercise order"):
                 views(plans, self.root)
@@ -352,12 +352,12 @@ class PlanTests(unittest.TestCase):
         plans = load_plans(self.root)
         pages = views(plans, self.root)
         page = pages[self.records / "PLAN-003/README.md"]
-        self.assertIn("CONCEPT-003", topic_memberships()["containers"])
-        self.assertNotIn("CONCEPT-003", page)
+        self.assertIn("CONCEPT/containers/storage/bind_mount", topic_memberships()["containers"])
+        self.assertNotIn("CONCEPT/containers/storage/bind_mount", page)
         for source, role, ref in [
-            ("Lecture", "Exposure", "CONCEPT-001"),
-            ("LAB-03/EX-03/compare", "3. Guided practice", "CONCEPT-001"),
-            ("LAB-03/EX-04/repair", "3. Assumed prerequisite", "CONCEPT-002"),
+            ("Lecture", "Exposure", "CONCEPT/containers/storage/container_writable_layer"),
+            ("LAB-03/EX-03/compare", "3. Guided practice", "CONCEPT/containers/storage/container_writable_layer"),
+            ("LAB-03/EX-04/repair", "3. Assumed prerequisite", "CONCEPT/containers/storage/named_volume"),
             ("OUT-02", "Required for outcome", "PRIN-001"),
             ("mount-demo", "Demonstration (guided)", "PRIN-002"),
         ]:
@@ -401,23 +401,23 @@ class PlanTests(unittest.TestCase):
         plans = load_plans(self.root)
         plans["setup"]["notes"] = "../topics/containers"
         plan = plans["persistence"]
-        plan["reviewed_items"] = ["CONCEPT-001"]
+        plan["reviewed_items"] = ["CONCEPT/containers/storage/container_writable_layer"]
         page = views(plans, self.root)[CURRICULUM / "topic-coverage.md"]
         self.assertNotIn("PLAN-001", page)
         rows = {
             line[3:line.index(" · ")]: line for line in page.splitlines()
             if line.startswith("| [") and "PLAN-003/" in line
         }
-        self.assertIn("(guided) | Gap | [PLAN-003/OUT-02]", rows["CONCEPT-001"])
+        self.assertIn("(guided) | Gap | [PLAN-003/OUT-02]", rows["CONCEPT/containers/storage/container_writable_layer"])
         self.assertNotIn("mount-demo", rows["PRIN-001"])
         self.assertIn("[mount-demo]", rows["PRIN-002"])
-        self.assertIn("Unknown | Unknown | Unknown | Unknown | Unknown", rows["CONCEPT-003"])
-        self.assertIn("[LAB-03/EX-04/repair]", rows["CONCEPT-002"])
+        self.assertIn("Unknown | Unknown | Unknown | Unknown | Unknown", rows["CONCEPT/containers/storage/bind_mount"])
+        self.assertIn("[LAB-03/EX-04/repair]", rows["CONCEPT/containers/storage/named_volume"])
         inspection = next(line for line in page.splitlines() if line.startswith("| [CMP-012") and "PLAN-007/" in line)
         for number in (2, 3, 5):
             self.assertIn(f"[LAB-07/EX-02/inspect](../plans/plan/PLAN-007/README.md#operations-and-tools) · operation {number}", inspection)
         self.assertIn("[lookup]", inspection)
-        plan["reviewed_items"] = ["CONCEPT-999"]
+        plan["reviewed_items"] = ["CONCEPT/database/unknown"]
         with self.assertRaisesRegex(ValueError, "CONCEPT reference"):
             views(plans, self.root)
 
@@ -457,7 +457,7 @@ class PlanTests(unittest.TestCase):
         containers = page.split("## [Containers]", 1)[1].split("\n## ", 1)[0]
         for section in (containers, networking):
             binding = next(line for line in section.splitlines()
-                           if line.startswith("| [CONCEPT-005") and "PLAN-004/" in line)
+                           if line.startswith("| [CONCEPT/networking/published_port") and "PLAN-004/" in line)
             self.assertIn("[route-demo]", binding)
         self.assertEqual(page.count("[Week 4](../plans/plan/PLAN-004/README.md) · 100 min"), 1)
 
@@ -465,13 +465,13 @@ class PlanTests(unittest.TestCase):
         self.draft()
         folder = self.records / self.draft_id
         with (folder / "plan.ncl").open("a") as source:
-            source.write('& { lecture = { introduce = ["CONCEPT-002"] } }\n')
-        members = {"containers": ["CONCEPT-002", "CONCEPT-001"], "other": ["CONCEPT-002", "CONCEPT-005"]}
+            source.write('& { lecture = { introduce = ["CONCEPT/containers/storage/named_volume"] } }\n')
+        members = {"containers": ["CONCEPT/containers/storage/named_volume", "CONCEPT/containers/storage/container_writable_layer"], "other": ["CONCEPT/containers/storage/named_volume", "CONCEPT/networking/published_port"]}
         page = topic_coverage(load_plans(self.root), members)
         self.assertEqual(page.count("[Week 3](../plans/plan/PLAN-003/README.md) · 170 min"), 1)
         self.assertEqual(page.count("[LAB-03/EX-02/recover]"), 1)
         rows = [
-            line for line in page.splitlines() if line.startswith("| [CONCEPT-002")
+            line for line in page.splitlines() if line.startswith("| [CONCEPT/containers/storage/named_volume")
             and ("PLAN-003/" in line or f"{self.draft_id}/" in line)
         ]
         self.assertEqual(len(rows), 4)
@@ -488,11 +488,11 @@ class PlanTests(unittest.TestCase):
             model(plans, plans["count"], data)
 
     def test_invalid_members(self):
-        valid = "[CONCEPT-002 · Named volume](../../wiki/containers/storage.md#named_volume)"
+        valid = "[CONCEPT/containers/storage/named_volume · Named volume](../../wiki/containers/storage.md#named_volume)"
         guide = self.root / "guide.md"
         guide.write_text(f"## Members\n\n- {valid}\n")
-        self.assertEqual(topic_memberships(self.root), {"guide": ["CONCEPT-002"]})
-        for member in (valid, "CONCEPT-002", valid.replace("CONCEPT-002", "OP-999"),
+        self.assertEqual(topic_memberships(self.root), {"guide": ["CONCEPT/containers/storage/named_volume"]})
+        for member in (valid, "CONCEPT/containers/storage/named_volume", valid.replace("CONCEPT/containers/storage/named_volume", "OP-999"),
                        valid.replace("#named_volume", "#bind_mount"),
                        "[TOOL-011 · Docker](../tools/tool/TOOL-011.md)"):
             with self.subTest(member=member), self.assertRaises(ValueError):
@@ -501,12 +501,12 @@ class PlanTests(unittest.TestCase):
 
     def test_invalid_teaching_links(self):
         for group, field, value, error in [
-            ("lecture", "introduce", ["CONCEPT-999"], "CONCEPT reference"),
+            ("lecture", "introduce", ["CONCEPT/database/unknown"], "CONCEPT reference"),
             ("activities", "teaching", {"PRIN-999": "guided"}, "PRIN reference"),
-            ("activities", "teaching", {"CONCEPT-002": "graded"}, "teaching role"),
+            ("activities", "teaching", {"CONCEPT/containers/storage/named_volume": "graded"}, "teaching role"),
             ("activities", "teaching", {"OP-999": "guided"}, "teaching item"),
             ("outcomes", "items", ["CMP-999"], "CMP reference"),
-            ("outcomes", "items", ["CONCEPT-002", "CONCEPT-002"], "distinct"),
+            ("outcomes", "items", ["CONCEPT/containers/storage/named_volume", "CONCEPT/containers/storage/named_volume"], "distinct"),
             ("checks", "items", ["PRIN-002"], "exceeds linked outcomes"),
             ("checks", "outcomes", ["OUT-06"], "outcome references"),
             ("checks", "outcomes", ["PLAN-007/OUT-01"], "outcome references"),

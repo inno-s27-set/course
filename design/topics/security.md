@@ -2,7 +2,7 @@
 
 ## Members
 
-- [CONCEPT-006 · Authorization](../../wiki/access.md#authorization)
+- [CONCEPT/access/authorization · Authorization](../../wiki/access.md#authorization)
 
 ## Worked example
 

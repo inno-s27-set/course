@@ -2,7 +2,7 @@
 
 ## Members
 
-- [CONCEPT-008 · Measurement boundary](../../wiki/testing.md#measurement_boundary)
+- [CONCEPT/testing/measurement_boundary · Measurement boundary](../../wiki/testing.md#measurement_boundary)
 
 ## Worked example
 

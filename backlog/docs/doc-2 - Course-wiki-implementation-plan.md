@@ -2,7 +2,7 @@
 id: doc-2
 title: Course wiki implementation plan
 created_date: '2026-12-21T15:20:19Z'
-updated_date: '2026-12-24T12:44:45Z'
+updated_date: '2026-12-24T14:23:47Z'
 ---
 ## Current baseline
 
@@ -12,9 +12,9 @@ TASK-104 established the public student reference in `inno-s27-set/wiki`. The co
 
 The wiki owns the identity and meaning of each term. Give every term a stable ID, a readable Nickel key, a kind, a title and a definition. Preserve existing IDs and keys across title changes. Start with concepts, principles and tools. A principle can refer to the concepts it relates. Keep aliases searchable. An error message can lead to a term without becoming a term itself.
 
-Generate Markdown pages and an index from the same Nickel records that supply the registry. Keep longer guides and troubleshooting walkthroughs alongside them. For example, a student searching for `Permission denied (publickey)` should still reach SSH help. Exercise both existing wiki explanations such as PATH and existing design records such as CONCEPT-003 (bind mount). Rewrite links to course-only examples before publishing.
+Generate Markdown pages and an index from the same Nickel records that supply the registry. Keep longer guides and troubleshooting walkthroughs alongside them. For example, a student searching for `Permission denied (publickey)` should still reach SSH help. Exercise both existing wiki explanations such as PATH and course concepts such as CONCEPT/containers/storage/bind_mount (bind mount). Rewrite links to course-only examples before publishing.
 
-This revises the catalog ownership described in doc-6. Keep `design/registry.ncl` as the interface for course authors. Existing expressions such as `r.concepts.composite_key` must still resolve to CONCEPT-009. The course owns competencies, outcomes and evidence of where terms are assumed, introduced, practised or assessed. Use the same IDs to trace coverage. A wiki entry alone provides no teaching evidence. The public wiki must build independently of private materials.
+This revises the catalog ownership described in doc-6. Keep `design/registry.ncl` as the interface for course authors. Existing expressions such as `r.concepts.composite_key` must still resolve to CONCEPT/database/composite_key. The course owns competencies, outcomes and evidence of where terms are assumed, introduced, practised or assessed. Use the same IDs to trace coverage. A wiki entry alone provides no teaching evidence. The public wiki must build independently of private materials.
 
 ## What ships with a lab?
 

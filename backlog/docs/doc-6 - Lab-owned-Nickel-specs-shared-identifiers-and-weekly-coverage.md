@@ -2,7 +2,7 @@
 id: doc-6
 title: Lab-owned Nickel specs, shared identifiers and weekly coverage
 created_date: '2026-12-22T21:49:38Z'
-updated_date: '2026-12-22T21:56:05Z'
+updated_date: '2026-12-24T14:23:48Z'
 labels:
   - curriculum
   - nickel
@@ -28,7 +28,7 @@ Keep the distinction between an exercise estimate and the time a lab allocates. 
 
 Use EX-03 inside LAB-07 and LAB-07/EX-03 elsewhere. A second lab can have its own EX-03. Keep IDs stable through title and schedule changes. A local activity can be addressed as LAB-07/EX-03/predict. Preserve proposal history separately from scheduled coverage.
 
-Course-wide identifiers remain numeric. For example, r.concepts.composite_key resolves to CONCEPT-009. A title edit should leave both references intact. Instructors evaluate Nickel in the course checkout with private labs at their pinned paths. Relative imports give lectures and labs access to the same registry and contracts. Reproducing a build requires the course revision and its lab pin. Students need neither the course checkout nor Nickel to read the instructions or run the application.
+Course concepts use wiki IDs. For example, r.concepts.composite_key resolves to CONCEPT/database/composite_key. A title edit should leave both references intact. Instructors evaluate Nickel in the course checkout with private labs at their pinned paths. Relative imports give lectures and labs access to the same registry and contracts. Reproducing a build requires the course revision and its lab pin. Students need neither the course checkout nor Nickel to read the instructions or run the application.
 
 ## One TOOL catalog for the application and the learner
 

@@ -3,7 +3,8 @@ let Title = std.contract.Sequence [Text, std.string.Matches "^[^\\r\\n]+$"] in
 let Choice = fun choices => std.contract.from_predicate (fun x => std.array.elem x choices) in
 let Unique = std.contract.from_predicate (fun xs => xs == std.array.dedup xs) in
 let Strings = std.contract.Sequence [Array Text, Unique] in
-let ItemPattern = "^(CONCEPT|PRIN|CMP)-[0-9]{3}$" in
+let Segment = "[a-z][a-z0-9]*(_[a-z0-9]+)*" in
+let ItemPattern = "^(CONCEPT(/%{Segment}){2,}|(PRIN|CMP)-[0-9]{3})$" in
 let ItemId = std.string.Matches ItemPattern in
 let CompetencyId = std.string.Matches "^CMP-[0-9]{3}$" in
 let ToolId = std.string.Matches "^TOOL-[0-9]{3}$" in

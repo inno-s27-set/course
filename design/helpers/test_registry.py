@@ -54,16 +54,18 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate key bind_mount"):
             generate(self.design, check=False)
 
-    def test_duplicate_concept_id(self):
-        self.concept.write_text(self.concept.read_text().replace("CONCEPT-009", "CONCEPT-001"))
-        with self.assertRaisesRegex(ValueError, "duplicate course ID CONCEPT-001"):
-            generate(self.design, check=False)
+    def test_course_bindings_match_wiki_ids(self):
+        wiki = export(self.course / "wiki/registry.ncl")["concepts"]
+        concepts = export(self.output)["concepts"]
+        self.assertEqual(concepts["bind_mount"], wiki["containers"]["storage"]["bind_mount"])
+        self.assertEqual(concepts["composite_key"], wiki["database"]["composite_key"])
+        self.assertNotIn("server", concepts)
 
     def test_stale_registry(self):
-        self.output.write_text(self.output.read_text().replace("CONCEPT-009", "CONCEPT-999"))
+        self.output.write_text(self.output.read_text().replace("CONCEPT/database/composite_key", "CONCEPT/database/unknown"))
         with self.assertRaisesRegex(ValueError, "Stale"):
             generate(self.design, check=True)
-        self.assertIn("CONCEPT-999", self.output.read_text())
+        self.assertIn("CONCEPT/database/unknown", self.output.read_text())
 
     def test_stack_and_client(self):
         self.assertNotIn("operations", export(self.output))
@@ -79,7 +81,7 @@ class RegistryTests(unittest.TestCase):
         lab.parent.mkdir(parents=True)
         lab.write_text('let r = import "../../../design/registry.ncl" in r.concepts.composite_key\n')
         ref = export(lab)
-        self.assertEqual(ref, "CONCEPT-009")
+        self.assertEqual(ref, "CONCEPT/database/composite_key")
         self.assertTrue(any(ref in activity["teaching"] for activity in lecture["activities"]))
 
 

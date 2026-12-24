@@ -6,10 +6,10 @@ Independent configuration authoring and unaided edits are outside the assessed s
 
 ## Members
 
-- [CONCEPT-001 · Container writable layer](../../wiki/containers/storage.md#container_writable_layer)
-- [CONCEPT-002 · Named volume](../../wiki/containers/storage.md#named_volume)
-- [CONCEPT-003 · Bind mount](../../wiki/containers/storage.md#bind_mount)
-- [CONCEPT-005 · Published port](../../wiki/networking.md#published_port)
+- [CONCEPT/containers/storage/container_writable_layer · Container writable layer](../../wiki/containers/storage.md#container_writable_layer)
+- [CONCEPT/containers/storage/named_volume · Named volume](../../wiki/containers/storage.md#named_volume)
+- [CONCEPT/containers/storage/bind_mount · Bind mount](../../wiki/containers/storage.md#bind_mount)
+- [CONCEPT/networking/published_port · Published port](../../wiki/networking.md#published_port)
 - [PRIN-001 · A container keeps its writable layer across restarts](../principles/prin/PRIN-001.md)
 - [PRIN-002 · A replacement can reuse mounted data](../principles/prin/PRIN-002.md)
 

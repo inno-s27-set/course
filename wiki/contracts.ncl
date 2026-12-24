@@ -14,7 +14,7 @@ let Content = {
 } in
 let TermContract = Content & {
   key | Name,
-  course_id | optional | std.string.Matches "^CONCEPT-[0-9]{3}$",
+  course_concept | optional | Bool,
   kind | String | Kind,
   definition | Text,
   aliases | optional | Array Text | Unique,

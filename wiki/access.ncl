@@ -2,7 +2,7 @@ fun r => {
   title = "Who can change a resource?",
   sections = [
     {
-      key = "authorization", kind = "concept", course_id = "CONCEPT-006",
+      key = "authorization", kind = "concept", course_concept = true,
       title = "Authorization",
       definition = m%"
         Authorization determines whether an actor may perform an action on a particular resource. Authentication establishes identity.

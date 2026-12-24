@@ -2,7 +2,7 @@ fun r => {
   title = "Identifying rows and tracking changes",
   sections = [
     {
-      key = "composite_key", kind = "concept", course_id = "CONCEPT-009",
+      key = "composite_key", kind = "concept", course_concept = true,
       title = "Composite key",
       definition = m%"
         A composite key is a minimal set of two or more columns whose values together identify one row.
@@ -11,7 +11,7 @@ fun r => {
       example = "In a table of current seat reservations, seat 12 can appear on many flights and one flight has many seats. A primary key on `(flight_id, seat_number)` allows only one reservation for each seat on each flight.",
     },
     {
-      key = "current_state_and_event_history", kind = "concept", course_id = "CONCEPT-010",
+      key = "current_state_and_event_history", kind = "concept", course_concept = true,
       title = "Current state and event history",
       definition = m%"
         Current state describes what holds now. An event history records changes over time.

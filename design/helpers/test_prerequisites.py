@@ -6,7 +6,7 @@ from plans import HELPERS, entry_requirements
 from render_prerequisites import render, trace
 
 
-ITEM = "CONCEPT-009"
+ITEM = "CONCEPT/database/composite_key"
 
 
 class PrerequisiteTests(unittest.TestCase):

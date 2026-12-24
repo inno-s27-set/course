@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-24T11:52:10Z'
-updated_date: '2026-12-24T14:13:37Z'
+updated_date: '2026-12-24T14:25:44Z'
 labels:
   - wiki
 dependencies:
@@ -25,7 +25,7 @@ Parallel definitions in design and the wiki can drift. Move shared vocabulary in
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Existing concept, principle and tool identities and definitions have one canonical owner. Course-only context stays private and wiki links resolve independently.
-- [ ] #2 Existing registry keys and IDs remain compatible. Course checks report unresolved references and a before-and-after comparison preserves lecture and lab coverage for migrated IDs.
+- [ ] #2 Existing registry keys remain compatible. Concepts use canonical wiki IDs. Course checks report unresolved references and a before-and-after comparison preserves lecture and lab coverage for migrated IDs.
 - [ ] #3 Author guidance explains where to add a term and how to trace its teaching roles from course materials, distinguishing assumed knowledge from instruction.
 <!-- AC:END -->
 
@@ -43,6 +43,8 @@ Parallel definitions in design and the wiki can drift. Move shared vocabulary in
 Concept migration first. Reuse existing storage terms and add the remaining definitions and standalone examples to wiki articles. Resolve private course examples against the wiki catalog, retain numbered IDs and flat keys, and verify registry and coverage drift, export, and failure cases. Leave principles and tools for subsequent work.
 
 Route course links to wiki anchors and derive numbered concept bindings from wiki terms. Consolidate private teaching notes and remove duplicate pages. Verify unchanged IDs and coverage.
+
+Use canonical CONCEPT/... IDs in place of numeric concept IDs per user request. Preserve flat Nickel keys and pinned lab link resolution. Compare regenerated coverage and verify invalid references.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -51,4 +53,6 @@ Route course links to wiki anchors and derive numbered concept bindings from wik
 Migrated CONCEPT-001 through CONCEPT-010 to wiki terms. Reused named volume and bind mount. The course renderer resolves registry references against current articles and keeps numbered IDs, status, context and private examples. Updated author guidance. All 10 wiki tests, six concept tests and ten course-to-wiki anchor checks passed. Isolated pre/post renders with the same labs produced identical design registry, curriculum and plans. Both builds reproduce pre-existing drift in PLAN-007/README.md, curriculum/tools.md and plans/review.md. Principles and tools remain open.
 
 Moved all ten numbered IDs onto wiki concepts. Course registry, topic memberships, coverage and briefs now resolve wiki terms directly. Retained proposed teaching examples in design/topics/concept-examples.md and translated legacy instructor links from pinned labs. Wiki, registry, plan, prerequisite and brief suites passed. Verified 147 wiki links. Isolated scope builds agree after link normalization. Existing Week 7 lab wording drift remains outside this change. Principles and tools remain open.
+
+Replaced all ten numeric course concept IDs with wiki IDs. The course_concept flag selects flat bindings without assigning a second identity. Four old filenames remain in the brief renderer for the pinned labs. Compared scope and prerequisites from both revisions with identical lab inputs. Only the IDs changed. Verified 148 wiki links. Preserved the existing Week 7 wording drift.
 <!-- SECTION:NOTES:END -->

@@ -34,7 +34,7 @@ Give enough context to follow the case without opening every link.
 
 For [explicit membership](../model.md#catalogue), follow [Containers](containers.md#members).
 For concepts and principles, use one `## Members` section with one link per bullet.
-For a concept, link its numbered ID and wiki title to the wiki section. For a principle, link the full record heading to its page.
+For a concept, link its wiki ID and wiki title to the wiki section. For a principle, link the full record heading to its page.
 An item can belong to several guides.
 The links in the index above help readers browse.
 Keep timed instructions, teaching roles, guidance, outcomes and checks in the [problem plan](../model.md#plans-and-assessment).

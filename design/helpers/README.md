@@ -4,14 +4,14 @@
 
 Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
 Set the key, title and definition there. Keep the example understandable without course files.
-Give a concept a stable `course_id` such as `"CONCEPT-009"` when students need the distinction for an outcome and can reuse it in a changed case.
-Choose a key unique among numbered concepts. The course registry reads both fields directly from wiki articles.
+Set `course_concept = true` when students need the distinction for an outcome and can reuse it in a changed case.
+Choose a key unique among course concepts. The flat course binding uses the same path-based ID as the wiki.
 Keep adoption status and [teaching examples](../topics/concept-examples.md) in the course.
 Update [topic membership links](../topics/README.md) when a title or anchor changes.
 
 Run `python3 -B wiki/build.py` and `python3 -B wiki/build.py --check` before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 
-Trace the numbered ID through [topic coverage](../curriculum/topic-coverage.md) and [exercise prerequisites](../curriculum/prerequisites.md).
+Trace the wiki ID through [topic coverage](../curriculum/topic-coverage.md) and [exercise prerequisites](../curriculum/prerequisites.md).
 Follow the activity to the lecture or lab and the check to its assessment.
 An entry requirement or an `assume` operation expects prior knowledge.
 Look for an earlier introduction or practice activity to see where students learn it.
@@ -70,7 +70,7 @@ Keep the key and ID when editing a display title.
 
 > **Example — Lecture Polls.**
 > [Lecture 7](../../lectures/lecture-07/lecture.ncl) imports `../../design/registry.ncl`.
-> A lab at `labs/lab-07/lab/lab.ncl` gets the same `CONCEPT-009` with this expression.
+> A lab at `labs/lab-07/lab/lab.ncl` gets the same `CONCEPT/database/composite_key` with this expression.
 >
 > ```nickel
 > let r = import "../../../design/registry.ncl" in
@@ -267,7 +267,7 @@ let r = import "../../../../../design/registry.ncl" in
           result = "The predicted counts differ.",
           role = "independent",
           tools = [],
-          requires = ["CONCEPT-007"],
+          requires = ["CONCEPT/testing/test_oracle"],
         },
         {
           action = "Run the supplied candidates on that pair.",
@@ -380,7 +380,7 @@ Items with teaching links but no recorded membership appear separately.
 The time total counts each activity with explicit exposure or practice once, even when several items or outcomes share it.
 
 By default, missing roles are unknown.
-After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed_items = ["CONCEPT-002"]` in the plan record.
+After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed_items = ["CONCEPT/containers/storage/named_volume"]` in the plan record.
 The review then marks missing exposure, practice or assessment as **Gap** for that item in that week.
 A dash means no outcome or prerequisite link was found in the reviewed plan.
 Revisit the list when editing the plan.

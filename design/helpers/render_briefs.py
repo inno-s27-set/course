@@ -7,6 +7,14 @@ from plans import HELPERS, concept_path, load_plans
 
 DESIGN = HELPERS.parent
 
+# Old instructor filenames still present in the pinned Lab 3 and Lab 4 sources.
+LEGACY_CONCEPTS = {
+    "CONCEPT-001": "CONCEPT/containers/storage/container_writable_layer",
+    "CONCEPT-002": "CONCEPT/containers/storage/named_volume",
+    "CONCEPT-004": "CONCEPT/networking/loopback_address",
+    "CONCEPT-005": "CONCEPT/networking/published_port",
+}
+
 
 def exercise_requirements(plan):
     """Read each scheduled lab exercise once. Candidate exercises have no effect."""
@@ -63,7 +71,7 @@ def render(plan):
                 text = section["text"].replace("](../../../design/", "](../../../")
                 # Resolve links from pinned lab revisions that predate the wiki migration.
                 text = re.sub(r"\]\(\.\./\.\./\.\./concepts/concept/(CONCEPT-\d+)\.md\)",
-                              lambda m: f"](../../../{concept_path(m[1])})", text)
+                              lambda m: f"](../../../{concept_path(LEGACY_CONCEPTS[m[1]])})", text)
                 lines.extend([f"**{section['heading']}**", "", text, ""])
         else:
             lines.extend([f"Directory in the pinned lab · `{record['lab']}/{record['directory']}`", ""])

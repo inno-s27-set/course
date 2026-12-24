@@ -103,24 +103,24 @@ Unlisted items have unknown coverage.
 
 | Source | Role | Item |
 | --- | --- | --- |
-| Lecture | Exposure | [CONCEPT-004 · Loopback address](../../../../wiki/networking.md#loopback_address)<br>[CONCEPT-005 · Published port](../../../../wiki/networking.md#published_port)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
+| Lecture | Exposure | [CONCEPT/networking/loopback_address · Loopback address](../../../../wiki/networking.md#loopback_address)<br>[CONCEPT/networking/published_port · Published port](../../../../wiki/networking.md#published_port)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
 | LAB-04/EX-01/verify-build | 2. Guided practice | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
-| LAB-04/EX-02/probe | 2. Guided practice | [CONCEPT-004 · Loopback address](../../../../wiki/networking.md#loopback_address) |
+| LAB-04/EX-02/probe | 2. Guided practice | [CONCEPT/networking/loopback_address · Loopback address](../../../../wiki/networking.md#loopback_address) |
 | LAB-04/EX-02/probe | 4. Guided practice | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) |
-| LAB-04/EX-02/probe | 6. Assumed prerequisite | [CONCEPT-004 · Loopback address](../../../../wiki/networking.md#loopback_address) |
-| LAB-04/EX-02/probe | 6. Guided practice | [CONCEPT-005 · Published port](../../../../wiki/networking.md#published_port) |
+| LAB-04/EX-02/probe | 6. Assumed prerequisite | [CONCEPT/networking/loopback_address · Loopback address](../../../../wiki/networking.md#loopback_address) |
+| LAB-04/EX-02/probe | 6. Guided practice | [CONCEPT/networking/published_port · Published port](../../../../wiki/networking.md#published_port) |
 | LAB-04/EX-02/probe | 6. Guided practice | [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
 | LAB-04/EX-02/probe | 6. Guided practice | [CMP-013 · Localize a service reachability failure](../../../competencies/cmp/CMP-013.md) |
 | LAB-04/EX-03/retest | 2. Guided practice | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
 | LAB-04/EX-03/retest | 3. Assumed prerequisite | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
-| LAB-04/EX-03/retest | 4. Assumed prerequisite | [CONCEPT-005 · Published port](../../../../wiki/networking.md#published_port) |
+| LAB-04/EX-03/retest | 4. Assumed prerequisite | [CONCEPT/networking/published_port · Published port](../../../../wiki/networking.md#published_port) |
 | LAB-04/EX-03/retest | 4. Guided practice | [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
 | LAB-04/EX-03/retest | 5. Guided practice | [CMP-002 · Trace system behavior](../../../competencies/cmp/CMP-002.md) |
 | OUT-01 | Required for outcome | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
-| OUT-02 | Required for outcome | [CONCEPT-004 · Loopback address](../../../../wiki/networking.md#loopback_address)<br>[CONCEPT-005 · Published port](../../../../wiki/networking.md#published_port)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
-| OUT-03 | Required for outcome | [CONCEPT-004 · Loopback address](../../../../wiki/networking.md#loopback_address)<br>[CONCEPT-005 · Published port](../../../../wiki/networking.md#published_port)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
+| OUT-02 | Required for outcome | [CONCEPT/networking/loopback_address · Loopback address](../../../../wiki/networking.md#loopback_address)<br>[CONCEPT/networking/published_port · Published port](../../../../wiki/networking.md#published_port)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
+| OUT-03 | Required for outcome | [CONCEPT/networking/loopback_address · Loopback address](../../../../wiki/networking.md#loopback_address)<br>[CONCEPT/networking/published_port · Published port](../../../../wiki/networking.md#published_port)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
 | build-demo | Demonstration (guided) | [CMP-009 · Verify a deployed revision](../../../competencies/cmp/CMP-009.md) |
-| route-demo | Demonstration (guided) | [CONCEPT-004 · Loopback address](../../../../wiki/networking.md#loopback_address)<br>[CONCEPT-005 · Published port](../../../../wiki/networking.md#published_port)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
+| route-demo | Demonstration (guided) | [CONCEPT/networking/loopback_address · Loopback address](../../../../wiki/networking.md#loopback_address)<br>[CONCEPT/networking/published_port · Published port](../../../../wiki/networking.md#published_port)<br>[PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../../../principles/prin/PRIN-003.md) |
 
 ## Operations and tools
 

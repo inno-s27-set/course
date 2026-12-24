@@ -117,30 +117,30 @@ Unlisted items have unknown coverage.
 
 | Source | Role | Item |
 | --- | --- | --- |
-| Lecture | Exposure | [CONCEPT-001 · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer)<br>[CONCEPT-002 · Named volume](../../../../wiki/containers/storage.md#named_volume)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
-| layers | 1. Exposure | [CONCEPT-001 · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer) |
-| layers | 1. Exposure | [CONCEPT-002 · Named volume](../../../../wiki/containers/storage.md#named_volume) |
-| predict-storage | 1. Assumed prerequisite | [CONCEPT-001 · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer) |
-| predict-storage | 1. Assumed prerequisite | [CONCEPT-002 · Named volume](../../../../wiki/containers/storage.md#named_volume) |
+| Lecture | Exposure | [CONCEPT/containers/storage/container_writable_layer · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer)<br>[CONCEPT/containers/storage/named_volume · Named volume](../../../../wiki/containers/storage.md#named_volume)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
+| layers | 1. Exposure | [CONCEPT/containers/storage/container_writable_layer · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer) |
+| layers | 1. Exposure | [CONCEPT/containers/storage/named_volume · Named volume](../../../../wiki/containers/storage.md#named_volume) |
+| predict-storage | 1. Assumed prerequisite | [CONCEPT/containers/storage/container_writable_layer · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer) |
+| predict-storage | 1. Assumed prerequisite | [CONCEPT/containers/storage/named_volume · Named volume](../../../../wiki/containers/storage.md#named_volume) |
 | predict-storage | 1. Guided practice | [PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md) |
-| predict-source | 1. Assumed prerequisite | [CONCEPT-002 · Named volume](../../../../wiki/containers/storage.md#named_volume) |
+| predict-source | 1. Assumed prerequisite | [CONCEPT/containers/storage/named_volume · Named volume](../../../../wiki/containers/storage.md#named_volume) |
 | predict-source | 1. Guided practice | [PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
 | LAB-03/EX-02/recover | 3. Guided practice | [CMP-017 · Recover one service without losing state](../../../competencies/cmp/CMP-017.md) |
-| LAB-03/EX-03/compare | 1. Guided practice | [CONCEPT-001 · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer) |
+| LAB-03/EX-03/compare | 1. Guided practice | [CONCEPT/containers/storage/container_writable_layer · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer) |
 | LAB-03/EX-03/compare | 2. Guided practice | [PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md) |
-| LAB-03/EX-03/compare | 3. Guided practice | [CONCEPT-001 · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer) |
+| LAB-03/EX-03/compare | 3. Guided practice | [CONCEPT/containers/storage/container_writable_layer · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer) |
 | LAB-03/EX-03/compare | 4. Guided practice | [CMP-012 · Inspect stored state for a specific case](../../../competencies/cmp/CMP-012.md) |
-| LAB-03/EX-03/compare | 5. Guided practice | [CONCEPT-002 · Named volume](../../../../wiki/containers/storage.md#named_volume) |
-| LAB-03/EX-04/repair | 2. Guided practice | [CONCEPT-002 · Named volume](../../../../wiki/containers/storage.md#named_volume) |
-| LAB-03/EX-04/repair | 3. Assumed prerequisite | [CONCEPT-002 · Named volume](../../../../wiki/containers/storage.md#named_volume) |
+| LAB-03/EX-03/compare | 5. Guided practice | [CONCEPT/containers/storage/named_volume · Named volume](../../../../wiki/containers/storage.md#named_volume) |
+| LAB-03/EX-04/repair | 2. Guided practice | [CONCEPT/containers/storage/named_volume · Named volume](../../../../wiki/containers/storage.md#named_volume) |
+| LAB-03/EX-04/repair | 3. Assumed prerequisite | [CONCEPT/containers/storage/named_volume · Named volume](../../../../wiki/containers/storage.md#named_volume) |
 | LAB-03/EX-04/repair | 3. Guided practice | [PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
 | LAB-03/EX-04/repair | 5. Guided practice | [PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
-| LAB-03/EX-04/repair | 6. Guided practice | [CONCEPT-002 · Named volume](../../../../wiki/containers/storage.md#named_volume) |
+| LAB-03/EX-04/repair | 6. Guided practice | [CONCEPT/containers/storage/named_volume · Named volume](../../../../wiki/containers/storage.md#named_volume) |
 | OUT-01 | Required for outcome | [CMP-017 · Recover one service without losing state](../../../competencies/cmp/CMP-017.md) |
-| OUT-02 | Required for outcome | [CONCEPT-001 · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer)<br>[CONCEPT-002 · Named volume](../../../../wiki/containers/storage.md#named_volume)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
-| OUT-03 | Required for outcome | [CONCEPT-001 · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer)<br>[CONCEPT-002 · Named volume](../../../../wiki/containers/storage.md#named_volume)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
+| OUT-02 | Required for outcome | [CONCEPT/containers/storage/container_writable_layer · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer)<br>[CONCEPT/containers/storage/named_volume · Named volume](../../../../wiki/containers/storage.md#named_volume)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
+| OUT-03 | Required for outcome | [CONCEPT/containers/storage/container_writable_layer · Container writable layer](../../../../wiki/containers/storage.md#container_writable_layer)<br>[CONCEPT/containers/storage/named_volume · Named volume](../../../../wiki/containers/storage.md#named_volume)<br>[PRIN-001 · A container keeps its writable layer across restarts](../../../principles/prin/PRIN-001.md)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
 | recovery-demo | Demonstration (guided) | [CMP-017 · Recover one service without losing state](../../../competencies/cmp/CMP-017.md) |
-| mount-demo | Demonstration (guided) | [CONCEPT-002 · Named volume](../../../../wiki/containers/storage.md#named_volume)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
+| mount-demo | Demonstration (guided) | [CONCEPT/containers/storage/named_volume · Named volume](../../../../wiki/containers/storage.md#named_volume)<br>[PRIN-002 · A replacement can reuse mounted data](../../../principles/prin/PRIN-002.md) |
 
 ## Operations and tools
 

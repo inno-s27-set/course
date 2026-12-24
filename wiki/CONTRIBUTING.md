@@ -42,9 +42,8 @@ Start each article with `fun r =>` and return a record with a title and an order
 For an ordinary section, supply a title and body.
 To register a term, add a key, kind (`concept`, `principle` or `tool`) and definition to the section or the article itself.
 Each key must be unique within the article.
-For a concept referenced by numbered course materials, set `course_id` on the term, for example `course_id = "CONCEPT-009"`.
-Keep this ID stable and unique. Numbered concepts also need distinct local keys because the course registry exposes them in one namespace.
-Leave the field out for other terms. The student pages and wiki registry keep their existing links and path-based IDs.
+Set `course_concept = true` to expose a concept in the flat course registry under its local key.
+These keys must be unique across selected concepts. Both registries use the same path-based ID.
 Use `aliases` for other names students might search for.
 
 The builder derives each ID from the kind, article path and key.

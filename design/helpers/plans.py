@@ -266,7 +266,11 @@ def catalogue_title(ref, folder, root=HELPERS.parent):
     return title
 
 
-ITEM_FOLDERS = {"CONCEPT": "wiki", "PRIN": "principles/prin", "CMP": "competencies/cmp"}
+ITEM_FOLDERS = {"CONCEPT/": "wiki", "PRIN-": "principles/prin", "CMP-": "competencies/cmp"}
+
+
+def item_folder(ref):
+    return next((folder for prefix, folder in ITEM_FOLDERS.items() if ref.startswith(prefix)), None)
 
 
 ACTIVITY_ROLES = {
@@ -338,7 +342,7 @@ def validate_operation(op, actor, location):
         raise ValueError(f"Invalid learning references at {location}")
     seen = set()
     for ref, _ in operation_learning(op):
-        folder = ITEM_FOLDERS.get(ref.partition("-")[0])
+        folder = item_folder(ref)
         if not folder or ref in seen:
             raise ValueError(f"Invalid or conflicting learning item {ref} at {location}")
         catalogue_title(ref, folder)
@@ -365,7 +369,7 @@ def validate_activity(step, lecture):
         if not isinstance(teaching, dict):
             raise ValueError(f"Invalid teaching mapping for {ident}")
         for ref, role in teaching.items():
-            folder = ITEM_FOLDERS.get(ref.partition("-")[0])
+            folder = item_folder(ref)
             if not folder:
                 raise ValueError(f"Invalid teaching item: {ref}")
             catalogue_title(ref, folder)
