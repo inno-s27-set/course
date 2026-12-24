@@ -83,7 +83,7 @@
     if notes {
       set text(size: 16pt)
       set par(spacing: .7em)
-      label[#a.stage · #data.plan_id · #data.problem_id · #a.id · #a.outcomes.join(", ") · #a.actor]
+      label[#a.stage · #data.plan_id · #a.id · #a.outcomes.join(", ") · #a.actor]
       parbreak()
       strong[Setup ] + a.at("software_need", default: a.at("no_software", default: ""))
       parbreak()

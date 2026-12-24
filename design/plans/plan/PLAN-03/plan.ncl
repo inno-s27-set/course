@@ -3,7 +3,6 @@ let r = import "../../../registry.ncl" in
   quiz = "QUIZ-03",
   key = "persistence",
   status = "draft",
-  problem_id = "PROB-001",
   title = "Votes disappear when a container is replaced",
   notes = "../plans/containers",
   swp = "Reproducible configuration",

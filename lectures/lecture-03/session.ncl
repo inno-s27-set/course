@@ -1,3 +1,4 @@
+let contracts = import "../../design/contracts.ncl" in
 let r = import "../../design/registry.ncl" in
 {
   minutes = 90,
@@ -28,6 +29,12 @@ let r = import "../../design/registry.ncl" in
     },
     {
       id = "layers",
+      problem | contracts.problem = {
+        context = "A student saves a vote. The team restarts the database container, then replaces it with the same configuration.",
+        observed = "The vote is still there after the restart. After replacement, a lookup for the same poll and voter returns no choice.",
+        expected = "The student should be able to retrieve the vote after either operation.",
+        stakes = "A deployment can erase customer work even when every service starts.",
+      },
       outcomes = [r.outcomes.plan_03.diagnose_storage],
       operations = [
         {

@@ -3,7 +3,7 @@
 [Lecture Polls](course-decisions/cdr/CDR-002.md#teaching-project) is the proposed teaching application for SET.
 See [what still needs checking](checks.md) before scheduling student sessions.
 Start with the [target competencies](competencies/README.md) and [individual exam](assessment/exam.md).
-Browse [engineering problems](problems/README.md) to see which exercises can help investigate each situation.
+[Define and find engineering problems](helpers/README.md#define-a-problem) in the teaching materials that use them.
 Browse the [teaching plans](plans/README.md) for lecture and lab activities in the proposed sequence.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
 See the [Week 7 pilot decisions](curriculum/week-7.md) for the scheduled exercises and remaining gaps.
@@ -53,7 +53,7 @@ Put short illustrations in the section’s `examples` array. Give a [worked inve
 
 Describe scope, expected independence and the relevant competencies in the [topic outcomes](curriculum/topic-outcomes.md).
 Maintain weekly competency mappings and evidence gaps in [competencies.ncl](curriculum/competencies.ncl).
-Record guided cases and teaching proposals in the relevant [problem](problems/README.md) or teaching plan, such as the [storage plan](plans/containers.md).
+Record guided cases and teaching proposals in the relevant teaching plan, such as the [storage plan](plans/containers.md).
 Label unscheduled proposals. Record activities and checks in [weekly plans](plans/README.md) and grading rules in [assessment](assessment/assessment.md).
 Only explicit teaching and check records establish [coverage](helpers/README.md#review-topic-coverage-by-week). Topic membership and reading links alone establish none.
 

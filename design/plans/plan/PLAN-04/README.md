@@ -32,9 +32,11 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
 - Implementation — [Instructor brief](brief.md)
 - Lab exercises — [LAB-04/EX-01 · 1. Verify the running build](brief.md#lab-04ex-01), [LAB-04/EX-02 · 2. Trace the unreachable request](brief.md#lab-04ex-02), [LAB-04/EX-03 · 3. Retest the route](brief.md#lab-04ex-03)
 - [Topic notes](../../../plans/networking.md) · Release verification
-- Problem — [PROB-002 · A staging service responds only on the VM](../../../problems/prob/PROB-002.md)
 
 ## Lecture · 90 min
+
+> **Problem.** A developer tests the staging API on the VM. A teammate tries it from a laptop on the lab network. The API answers on VM loopback. The laptop cannot connect at the assigned VM address and port.
+> Both hosts should reach the API while the administrative viewer stays private. The team needs to let a customer try the release without exposing administrative data.
 
 Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Trace a laptop request through a published VM port to Caddy and the application. Predict which destinations a loopback-only mapping accepts. Introduce the exam format.
 

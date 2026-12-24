@@ -166,9 +166,10 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [Topic notes](../plans/containers.md) · Reproducible configuration
 
-[PROB-001 · A saved vote disappears after container replacement](../problems/prob/PROB-001.md)
-
 **Lecture · 90 min**
+
+> **Problem.** A student saves a vote. The team restarts the database container, then replaces it with the same configuration. The vote is still there after the restart. After replacement, a lookup for the same poll and voter returns no choice.
+> The student should be able to retrieve the vote after either operation. A deployment can erase customer work even when every service starts.
 
 A volume preserves PostgreSQL data across replacement but complicates clean resets. Compare the container’s writable layer.
 
@@ -195,9 +196,10 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [Topic notes](../plans/networking.md) · Release verification
 
-[PROB-002 · A staging service responds only on the VM](../problems/prob/PROB-002.md)
-
 **Lecture · 90 min**
+
+> **Problem.** A developer tests the staging API on the VM. A teammate tries it from a laptop on the lab network. The API answers on VM loopback. The laptop cannot connect at the assigned VM address and port.
+> Both hosts should reach the API while the administrative viewer stays private. The team needs to let a customer try the release without exposing administrative data.
 
 Building from source makes the checkout visible but takes time and can diverge from CI. Compare pulling a pinned image. Trace a laptop request through a published VM port to Caddy and the application. Predict which destinations a loopback-only mapping accepts. Introduce the exam format.
 
@@ -277,11 +279,12 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 [Topic notes](../plans/database.md) · Changed acceptance criteria
 
-[PROB-003 · A changed vote leaves the tally unchanged](../problems/prob/PROB-003.md)
-
 Can the total be right when the choices are wrong?
 
 **Lecture · 90 min**
+
+> **Problem.** In poll 41, voter 8 chose A and voter 9 chose B. Voter 9 switches to A and receives confirmation. The results still show one vote for A and one for B.
+> Only the latest choice counts, so A should have two votes and B none. The teacher sees a tie instead of a unanimous result. Checking the total alone would miss the error.
 
 Compare a history of accepted votes with a view of current choices. Predict both counts before grouping by choice within one poll.
 

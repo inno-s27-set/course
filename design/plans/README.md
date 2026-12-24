@@ -10,7 +10,7 @@ Follow each instructor brief for exercise, setup and assessment requirements.
 Edit lecture sessions and lab schedules at their source. Define outcomes and checks in the weekly plans. Link outcomes from activities.
 See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).
 
-| Week | Record | Problem | Status | Lecture (min) | Lab or defense (min) | Implementation | Source |
+| Week | Record | Title | Status | Lecture (min) | Lab or defense (min) | Implementation | Source |
 | ---: | --- | --- | --- | ---: | ---: | --- | --- |
 | 1 | [PLAN-01](plan/PLAN-01/README.md) | A teammate cannot start the application | draft | [90](../../lectures/lecture-01/session.ncl) | 180 | [Brief](plan/PLAN-01/brief.md) | [Edit](plan/PLAN-01/plan.ncl) |
 | 2 | [PLAN-02](plan/PLAN-02/README.md) | The teacher still sees the wrong poll results after a merge | draft | [90](../../lectures/lecture-02/session.ncl) | 180 | [Brief](plan/PLAN-02/brief.md) | [Edit](plan/PLAN-02/plan.ncl) |

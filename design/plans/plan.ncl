@@ -1,14 +1,10 @@
 # Check the record shapes used before Python resolves exercises and validates the schedule.
 let contracts = import "../contracts.ncl" in
 let Record = { .. } in
-let Session = {
-  minutes | optional | std.number.PosNat,
-  focus | optional | String,
-  tasks | optional | Array (Array Dyn),
-  activities | optional | Array Record,
-  ..
-} in
+let Session = import "session.ncl" in
 {
+  question | optional | contracts.text,
+  problem | optional | contracts.problem,
   quiz | optional | String,
   key | optional | String,
   title | String,

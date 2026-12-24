@@ -192,8 +192,8 @@ def validate(plans):
         if missing:
             raise ValueError(f"{key} needs earlier plans for {sorted(missing)}")
         seen.add(key)
-        if not plan.get("title") or not (plan.get("problem") or plan.get("check")):
-            raise ValueError(f"{key} needs a title and problem or performance check")
+        if not plan.get("title") or not (plan.get("question") or plan.get("problem") or plan.get("check")):
+            raise ValueError(f"{key} needs a title and a question, problem or performance check")
         if "check" in plan:
             required = ("notes", "swp", "level", "limit", "check")
             focus = (plan.get("lecture") or plan.get("lab", {})).get("focus")

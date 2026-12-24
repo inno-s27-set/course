@@ -33,11 +33,13 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
 - Implementation — [Instructor brief](brief.md)
 - Lab exercises — [LAB-07/EX-01 · 1. Run and verify the application](brief.md#lab-07ex-01), [LAB-07/EX-02 · 2. Change a vote](brief.md#lab-07ex-02), [LAB-07/EX-03 · 3. Explain two wrong results](brief.md#lab-07ex-03), [LAB-07/EX-04 · 4. Compare two repairs](brief.md#lab-07ex-04)
 - [Topic notes](../../../plans/database.md) · Changed acceptance criteria
-- Problem — [PROB-003 · A changed vote leaves the tally unchanged](../../../problems/prob/PROB-003.md)
 
 Can the total be right when the choices are wrong?
 
 ## Lecture · 90 min
+
+> **Problem.** In poll 41, voter 8 chose A and voter 9 chose B. Voter 9 switches to A and receives confirmation. The results still show one vote for A and one for B.
+> Only the latest choice counts, so A should have two votes and B none. The teacher sees a tie instead of a unanimous result. Checking the total alone would miss the error.
 
 Compare a history of accepted votes with a view of current choices. Predict both counts before grouping by choice within one poll.
 

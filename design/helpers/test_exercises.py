@@ -17,7 +17,7 @@ from simulate_workload import schedule
 
 PLAN = """{
   title = "Pilot",
-  problem = "Which input would distinguish the repairs?",
+  question = "Which input would distinguish the repairs?",
   candidates = ["LAB-01/EX-99"],
   lab_id = "LAB-01",
   outcomes = [
@@ -114,6 +114,15 @@ class ExerciseTests(unittest.TestCase):
 
     def plan(self):
         return load_plans(self.plans)["PLAN-01"]
+
+    def test_exercise_and_activity_problems_render_once(self):
+        case = 'problem = { context = "Poll", observed = "%s", expected = "Tie", stakes = "Vote" },'
+        self.exercise.write_text(EX.replace("minutes = 100,", "minutes = 100," + case % "Wrong split")
+                                 .replace("minutes = 70,", "minutes = 70," + case % "Wrong total"))
+        plans = load_plans(self.plans)
+        page = views(plans, self.plans)[self.source.with_name("README.md")]
+        for observation in ("Wrong split", "Wrong total"):
+            self.assertEqual(page.count(observation), 1)
 
     def test_outcomes_resolve_only_in_the_owning_plan(self):
         self.exercise.write_text(EX.replace("OUT-01", "OUT-99"))
@@ -250,7 +259,7 @@ class ExerciseTests(unittest.TestCase):
                 self.plan()
 
     def test_standalone_outline_without_catalogues(self):
-        self.source.write_text('{ title = "Standalone", problem = "What happened?" }\n')
+        self.source.write_text('{ title = "Standalone", question = "What happened?" }\n')
         self.assertIn("No exercises scheduled", render(self.plan()))
         self.assertNotIn("SV-", views(load_plans(self.plans), self.plans)[self.plans / "README.md"])
 

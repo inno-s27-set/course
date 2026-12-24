@@ -55,23 +55,22 @@ class PlanTests(unittest.TestCase):
     def draft(self):
         folder = self.records / self.draft_id
         folder.mkdir()
-        (folder / "plan.ncl").write_text('{ title = "Voting", problem = "Which vote counts?" }\n')
+        (folder / "plan.ncl").write_text('{ title = "Voting", question = "Which vote counts?" }\n')
         return load_plans(self.root)
 
-    def test_problem_links_are_independent_of_prompts_and_plan_keys(self):
+    def test_weekly_question_and_local_problems(self):
         plans = self.draft()
-        plan = plans[self.draft_id]
-        page = self.records / self.draft_id / "README.md"
-        self.assertNotIn("PROB-", views(plans, self.root)[page])
-        plan["problem_id"] = plans["persistence"]["problem_id"]
         pages = views(plans, self.root)
-        self.assertIn("Which vote counts?", pages[page])
-        self.assertIn("(../../../problems/prob/PROB-001.md)", pages[page])
-        self.assertIn("(../problems/prob/PROB-001.md)", pages[CURRICULUM / "scope.md"])
-        for invalid in ("PROB-999", "LAB-03/EX-03", ["PROB-001"]):
-            plan["problem_id"] = invalid
-            with self.assertRaisesRegex(ValueError, "Invalid PROB reference"):
-                views(plans, self.root)
+        self.assertIn("Which vote counts?", pages[self.records / self.draft_id / "README.md"])
+        for week in ("03", "04", "07"):
+            page = pages[self.records / f"PLAN-{week}/README.md"]
+            plan = next(p for p in plans.values() if p["week"] == int(week))
+            session = plan["lecture"]
+            case = session.get("problem") or next(
+                a["problem"] for a in session["activities"] if "problem" in a)
+            self.assertEqual(case["kind"], "Problem")
+            for view in (page, pages[CURRICULUM / "scope.md"]):
+                self.assertIn(case["observed"], view)
 
     def test_weekly_sections_and_metadata(self):
         plans = load_plans(self.root)
@@ -581,7 +580,7 @@ class PlanTests(unittest.TestCase):
 
     def test_plan_contract_reports_source_for_invalid_session(self):
         path = self.records / "PLAN-01/plan.ncl"
-        path.write_text('{ title = "Draft", problem = "Which vote counts?", lecture = 90 }')
+        path.write_text('{ title = "Draft", question = "Which vote counts?", lecture = 90 }')
         with self.assertRaisesRegex(ValueError, r"PLAN-01/plan\.ncl:"):
             load_plans(self.root)
 

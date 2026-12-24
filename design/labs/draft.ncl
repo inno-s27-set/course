@@ -1,5 +1,6 @@
 let contracts = import "../contracts.ncl" in
 {
+  problem | optional | contracts.problem,
   id | contracts.lab_exercise_id,
   minutes | std.number.PosNat,
   draft | contracts.choice [true],

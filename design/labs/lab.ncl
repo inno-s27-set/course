@@ -1,5 +1,6 @@
 let contracts = import "../contracts.ncl" in
 {
+  problem | optional | contracts.problem,
   id | contracts.lab_id,
   environment | contracts.text,
   stack | Array contracts.tool_id | contracts.unique,

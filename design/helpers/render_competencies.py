@@ -90,7 +90,7 @@ def populate(db, plans, pilot, data, targets):
         number = plan["week"]
         db.execute("INSERT INTO session VALUES(?,?)", (number, plan.get("lab", {}).get("minutes")))
         if key not in targets:
-            add(key, "Draft", plan["title"], plan["problem"])
+            add(key, "Draft", plan["title"], plan.get("question") or plan["problem"]["observed"])
             continue
         t = targets[key]
         focus = (plan.get("lecture") or plan["lab"])["focus"]

@@ -105,6 +105,38 @@ python3 -B design/helpers/render_registry.py --check
 python3 -B design/helpers/test_registry.py
 ```
 
+## Define a problem
+
+Describe the situation where it motivates a decision, explanation or investigation.
+Use the narrowest scope that fits, from an activity or exercise to a session or weekly plan.
+Keep the task, hints and solution outside the problem. Leave the cause open when several explanations fit.
+Use a Nickel import if two activities need exactly the same observations.
+
+> **Example — Lecture Polls.**
+> The [storage demonstration](../../lectures/lecture-03/session.ncl) introduces the distinction between restart and replacement.
+>
+> ```nickel
+> let contracts = import "../../design/contracts.ncl" in
+> {
+>   problem | contracts.problem = {
+>     context = "A student saves a vote before a deployment.",
+>     observed = "The vote survives a restart but disappears after container replacement.",
+>     expected = "The student should still be able to retrieve the vote.",
+>     stakes = "A routine deployment can erase customer work.",
+>   },
+> }
+> ```
+
+The [contract](../contracts.ncl) adds `kind = 'Problem` on export.
+The lab exercise and activity contracts apply it to the optional `problem` field automatically.
+For a different field in an open record, apply `contracts.problem` explicitly.
+
+Run `python3 -B design/helpers/problems.py` from the course root to list cases as JSON.
+It walks weekly plans, lecture sessions and materials, lab schedules and every exercise file, including unscheduled drafts.
+It groups identical records and lists every source and field path, including uses through imports. Array indices start at zero.
+The command reads the working tree. Initialize the [labs checkout](../labs/lifecycle.md#instructor-checkout) for private exercise coverage.
+Pass additional exportable Nickel files as arguments to include standalone cases. Only values present in evaluated data are visible.
+
 ## Edit a teaching plan
 
 See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.
@@ -129,8 +161,7 @@ Keep directory names, plan keys and evidence IDs stable.
 ```nickel
 {
   title = "Count votes",
-  problem_id = "PROB-003",
-  problem = "What happens when a student changes their vote?",
+  question = "What happens when a student changes their vote?",
 }
 ```
 
@@ -140,8 +171,8 @@ To check one source, run `nickel export --apply-contract design/plans/plan.ncl d
 Use [exercise links](#schedule-an-exercise) for lab exercises.
 Check assumed operations against earlier practice in the [tool review](../curriculum/tools.md).
 
-Use `problem_id` to link an existing [engineering problem](../problems/README.md).
-The optional `problem` text is a prompt for this plan. Either field can appear on its own.
+Use `question` for a prompt and [`problem`](#define-a-problem) for the situation students investigate.
+A draft without a performance check needs at least one of these fields.
 
 The default status is `draft`.
 The directory ID doubles as the plan key until you set `key` in the plan.

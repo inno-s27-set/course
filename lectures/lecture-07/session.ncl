@@ -1,3 +1,4 @@
+let contracts = import "../../design/contracts.ncl" in
 let r = import "../../design/registry.ncl" in
 let summarize = import "coverage.ncl" in
 let material = import "lecture.ncl" in
@@ -100,6 +101,12 @@ let material = import "lecture.ncl" in
     },
     {
       id = "forecast-counts",
+      problem | contracts.problem = {
+        context = "In poll 41, voter 8 chose A and voter 9 chose B. Voter 9 switches to A and receives confirmation.",
+        observed = "The results still show one vote for A and one for B.",
+        expected = "Only the latest choice counts, so A should have two votes and B none.",
+        stakes = "The teacher sees a tie instead of a unanimous result. Checking the total alone would miss the error.",
+      },
       outcomes = [r.outcomes.plan_07.distinguish_faults],
       operations = [
         {

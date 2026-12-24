@@ -44,7 +44,15 @@ let Operation = {
   introduces | optional | Array ItemId | Unique,
   practises | optional | Array ItemId | Unique,
 } in
+let Problem = {
+  kind | [| 'Problem |] | default = 'Problem,
+  context | Text,
+  observed | Text,
+  expected | Text,
+  stakes | Text,
+} in
 let Activity = {
+  problem | optional | Problem,
   id | LocalId,
   actor | optional | Choice ["student", "staff"],
   minutes | std.number.PosNat,
@@ -80,5 +88,6 @@ let Activity = {
   teaching = Teaching,
   sections = Sections,
   outcome = Outcome,
+  problem = Problem,
   activity = Activity,
 }

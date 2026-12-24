@@ -3,7 +3,6 @@ let r = import "../../../registry.ncl" in
   quiz = "QUIZ-04",
   key = "staging",
   status = "draft",
-  problem_id = "PROB-002",
   title = "The service responds on the VM but the laptop cannot reach it",
   notes = "../plans/networking",
   swp = "Release verification",

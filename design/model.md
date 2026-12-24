@@ -37,13 +37,13 @@ Competencies can draw on other competencies.
 The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary.md#problem).
 
 > **Example — Lecture Polls.**
-> [A changed vote leaves the tally unchanged](problems/prob/PROB-003.md).
+> [A changed vote leaves the tally unchanged](../lectures/lecture-07/session.ncl).
 > The [browser comparison](plans/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) asks whether the page agrees with the server.
 > The [stored vote investigation](plans/plan/PLAN-07/brief.md#lab-07ex-02) asks what the stored choices imply.
 > Either question could also help investigate a different problem.
 
-A [problem record](problems/README.md) lists possible exercises.
-Several plans can use the same problem with different selections, timing or support.
+Describe the [problem](helpers/README.md#define-a-problem) where students encounter it.
+Each activity can ask a different question about the same observations.
 The plan schedules the exercises students will work on.
 
 A plan breaks a problem down into [learning outcomes](glossary.md#learning-outcome).
@@ -120,7 +120,7 @@ Compare [exercise prerequisites](curriculum/prerequisites.md) with earlier teach
 ## How the parts fit together
 
 A topic groups material.
-To find when students use it, start with the activity or outcome in a problem plan and read the week number from its [plan ID](plans/README.md).
+To find when students use it, start with the activity or outcome in a weekly plan and read the week number from its [plan ID](plans/README.md).
 A link to a guide tells readers where to look.
 It says nothing about which parts students encounter.
 
@@ -147,8 +147,9 @@ erDiagram
     OPERATION }o--o{ COMPETENCY : requires
     OPERATION }o--o{ COMPETENCY : introduces
     OPERATION }o--o{ COMPETENCY : practises
-    PROBLEM }o--o{ EXERCISE : motivates
-    PROBLEM |o--o{ PLAN : anchors
+    ACTIVITY }o--o| PROBLEM : investigates
+    EXERCISE }o--o| PROBLEM : investigates
+    PLAN }o--o| PROBLEM : investigates
     PLAN }o--o| READING : recommends
     PLAN |o--o{ ACTIVITY : defines
     LAB ||--o{ EXERCISE : schedules
@@ -199,8 +200,8 @@ Catalogue backlinks, index entries and incidental mentions help readers navigate
 
 ### Plans and assessment
 
-A plan can name one central problem through `problem_id`.
-Plans without a catalogue link can still describe their situation in the title or pose a question in `problem`.
+A plan can pose a `question` and describe a `problem` shared across the week.
+Keep cases specific to a session, activity or exercise with that material.
 The directory ID (`PLAN-NN`) gives the teaching week as a two-digit number.
 Prerequisites and competency targets use the plan’s `key`, which defaults to the directory ID.
 To change the teaching order, move content within or between weekly plans.
@@ -253,7 +254,7 @@ When a capability is missing, students may complete the task yet lack the eviden
 ## How the course team judges an iteration
 
 A [pain point](pain-points/README.md) (`PP-NNN`) records who experienced a difficulty and what happened as a result.
-An engineering problem (PROB) describes what students investigate.
+An engineering problem describes what students investigate.
 A [risk](risks/README.md) (`RISK-NNN`) describes an uncertain event that could disrupt delivery, breach a binding limit (CON) or prevent success.
 An assumption (ASM) states a premise the team can check.
 

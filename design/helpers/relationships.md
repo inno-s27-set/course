@@ -35,8 +35,7 @@ Describe supplied choices in the activity’s task or support text.
 | Plan recommends reading | A page supplies background. | Existing `notes` path, required with a summary `check` | Plans pointing to a page |
 | Week identifies plan | Each teaching week has one plan. | `PLAN-NN` uses the two-digit week number. | Weekly plan |
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
-| Problem anchors plan | A plan can select one central problem. Several plans can select the same problem. | Optional `problem_id` in `plan.ncl` | Plans for a problem |
-| Problem motivates exercise | A problem can motivate several exercises and an exercise can serve several problems. | **Exercises** links in the [problem record](../problems/README.md) | Problems an exercise helps investigate |
+| Problem motivates teaching | Use the observations available to students at this point. | [Local problem](README.md#define-a-problem) in a plan, session, exercise or activity | Evaluated occurrences and their locations |
 | Lecture activity or check requires software | State what the activity needs or why it needs none. | `software_need` or `no_software` on the activity | Demonstrations and draft exercises to rehearse |
 | Check requires software | Keep grading cases with the assessment or checker. | `software_need` or `no_software` on the check | Checks affected by a change |
 | Rehearsal tests a capability | Evidence applies to the tested revision and environment. | `rehearsal.capabilities` in the plan’s review, keyed by exercise and local name | Requirements with missing or unverified support |

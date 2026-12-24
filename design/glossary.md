@@ -117,12 +117,12 @@ See the [wiki principles](../wiki/README.md#principles).
 ## Problem
 
 An engineering situation that gives students a reason to investigate or change something.
-A [problem record](problems/README.md) describes the symptoms, expected behavior and consequences.
-It can motivate several [exercises](#exercise) and anchor several [plans](#problem-plan).
+A [problem record](helpers/README.md#define-a-problem) describes the symptoms, expected behavior and consequences.
+Describe it where it motivates a lecture activity, [exercise](#exercise) or [weekly plan](#weekly-plan).
 
-## Problem plan
+## Weekly plan
 
-The teaching record for a [problem](#problem), including time, tasks and expected performance.
+The teaching record for one week, including time, tasks and expected performance.
 The number in the [plan ID](plans/README.md) gives the teaching week.
 Prerequisites and competency targets refer to the plan by its key.
 
@@ -163,7 +163,7 @@ See [what students practise](model.md#what-students-practise).
 
 A subject students study.
 A [wiki article](../wiki/README.md#topics) groups the concepts and principles it defines or explicitly includes.
-The [problem plan](#problem-plan) records when and how students use them.
+The [weekly plan](#weekly-plan) records when and how students use them.
 
 > **Example.**
 > Databases and observability are two topics.

@@ -33,9 +33,11 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
 - Implementation — [Instructor brief](brief.md)
 - Lab exercises — [LAB-03/EX-01 · 1. Start the recovery environment](brief.md#lab-03ex-01), [LAB-03/EX-02 · 2. Recover a stalled save](brief.md#lab-03ex-02), [LAB-03/EX-03 · 3. Compare restart and replacement](brief.md#lab-03ex-03), [LAB-03/EX-04 · 4. Verify the storage repair](brief.md#lab-03ex-04)
 - [Topic notes](../../../plans/containers.md) · Reproducible configuration
-- Problem — [PROB-001 · A saved vote disappears after container replacement](../../../problems/prob/PROB-001.md)
 
 ## Lecture · 90 min
+
+> **Problem.** A student saves a vote. The team restarts the database container, then replaces it with the same configuration. The vote is still there after the restart. After replacement, a lookup for the same poll and voter returns no choice.
+> The student should be able to retrieve the vote after either operation. A deployment can erase customer work even when every service starts.
 
 A volume preserves PostgreSQL data across replacement but complicates clean resets. Compare the container’s writable layer.
 
