@@ -10,7 +10,7 @@ See the [Week 7 pilot decisions](curriculum/week-7.md) for the scheduled exercis
 Check [exercise prerequisites](curriculum/prerequisites.md) against earlier teaching and sampled checks.
 Use the [shared Nickel registry](helpers/README.md#shared-nickel-registry) to reference catalog records from lectures and labs.
 Review [planned tool exposure](curriculum/tools.md) across all weeks.
-See how the [worked example in Containers](topics/containers.md#worked-example) connects [concepts](../wiki/README.md#concepts) and [principles](principles/README.md).
+See how the [worked example in Containers](topics/containers.md#worked-example) connects [concepts](../wiki/README.md#concepts) and [principles](../wiki/README.md#principles).
 Browse the [topics](topics/README.md) and [tools](tools/README.md) used in practice.
 Compare the [storage exercise requirements](plans/plan/PLAN-003/brief.md#lab-03ex-03) with the [full pilot assessment](delivery/full-pilot.md).
 See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.

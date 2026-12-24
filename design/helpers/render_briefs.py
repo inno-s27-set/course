@@ -3,12 +3,15 @@ import argparse
 
 import re
 
-from plans import HELPERS, concept_path, load_plans
+from plans import HELPERS, wiki_path, load_plans
 
 DESIGN = HELPERS.parent
 
 # Old instructor filenames still present in the pinned Lab 3 and Lab 4 sources.
-LEGACY_CONCEPTS = {
+LEGACY_TERMS = {
+    "PRIN-001": "PRIN/containers/storage/restart_preserves_writable_layer",
+    "PRIN-002": "PRIN/containers/storage/replacement_reuses_mounted_data",
+    "PRIN-003": "PRIN/networking/loopback_only_publication",
     "CONCEPT-001": "CONCEPT/containers/storage/container_writable_layer",
     "CONCEPT-002": "CONCEPT/containers/storage/named_volume",
     "CONCEPT-004": "CONCEPT/networking/loopback_address",
@@ -70,8 +73,8 @@ def render(plan):
             for section in record.get("instructor", []):
                 text = section["text"].replace("](../../../design/", "](../../../")
                 # Resolve links from pinned lab revisions that predate the wiki migration.
-                text = re.sub(r"\]\(\.\./\.\./\.\./concepts/concept/(CONCEPT-\d+)\.md\)",
-                              lambda m: f"](../../../{concept_path(LEGACY_CONCEPTS[m[1]])})", text)
+                text = re.sub(r"\]\(\.\./\.\./\.\./(?:concepts/concept|principles/prin)/((?:CONCEPT|PRIN)-\d+)\.md\)",
+                              lambda m: f"](../../../{wiki_path(LEGACY_TERMS[m[1]])})", text)
                 lines.extend([f"**{section['heading']}**", "", text, ""])
         else:
             lines.extend([f"Directory in the pinned lab · `{record['lab']}/{record['directory']}`", ""])

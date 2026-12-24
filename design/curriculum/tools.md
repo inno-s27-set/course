@@ -99,10 +99,10 @@ One recorded week means a single known appearance. Further uses may be missing.
 **uv**
 
 - [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
-- [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 3. Run the supplied replay once and record the inputs and all three counts. · guided
+- [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 3. Record the inputs and counts for the change, candidate A and the restored baseline. · guided
 - [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Run both functions on identical inputs and compare totals and per-choice counts. · guided
 - [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 2. Give a verdict for each function and rerun the chosen function on both cases. · guided
-- [W7 · LAB-07/EX-04/vary](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Restore both functions, predict their outputs for the partner’s input and run the revised check. · guided
+- [W7 · LAB-07/EX-04/vary](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Predict their outputs for the partner’s input and run the revised check. · guided
 
 ### TOOL-004
 
@@ -143,6 +143,10 @@ One recorded week means a single known appearance. Further uses may be missing.
 - [W4 · LAB-04/EX-01/verify-build](../plans/plan/PLAN-004/README.md#operations-and-tools) — Practised · 1. Connect to the assigned VM and compare the checkout with the requested commit. · guided
 - [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-004/README.md#operations-and-tools) — Assumed · 1. Advance the VM checkout to the supplied binding patch and inspect the diff.
 - [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
+- [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 3. Record the inputs and counts for the change, candidate A and the restored baseline. · guided
+- [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Run both functions on identical inputs and compare totals and per-choice counts. · guided
+- [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 2. Give a verdict for each function and rerun the chosen function on both cases. · guided
+- [W7 · LAB-07/EX-04/vary](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Predict their outputs for the partner’s input and run the revised check. · guided
 
 ### TOOL-009
 
@@ -223,11 +227,11 @@ One recorded week means a single known appearance. Further uses may be missing.
 **Python interpreter**
 
 - [W7 · replay-demo](../plans/plan/PLAN-007/plan.ncl#L48) — Individual practical · Proposed, guided
-- [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 3. Run the supplied replay once and record the inputs and all three counts. · guided
+- [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 3. Record the inputs and counts for the change, candidate A and the restored baseline. · guided
 - [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Run both functions on identical inputs and compare totals and per-choice counts. · guided
 - [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 2. Give a verdict for each function and rerun the chosen function on both cases. · guided
 - [W7 · repeat-demo](../plans/plan/PLAN-007/plan.ncl#L59) — Individual practical · Agreed, guided
-- [W7 · LAB-07/EX-04/vary](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Restore both functions, predict their outputs for the partner’s input and run the revised check. · guided
+- [W7 · LAB-07/EX-04/vary](../plans/plan/PLAN-007/README.md#operations-and-tools) — Practised · 1. Predict their outputs for the partner’s input and run the revised check. · guided
 
 ### TOOL-025
 

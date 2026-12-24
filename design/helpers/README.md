@@ -4,8 +4,8 @@
 
 Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
 Set the key, title and definition there. Keep the example understandable without course files.
-Set `course_concept = true` when students need the distinction for an outcome and can reuse it in a changed case.
-Choose a key unique among course concepts. The flat course binding uses the same path-based ID as the wiki.
+Set `course_term = true` when students need the distinction for an outcome and can reuse it in a changed case.
+Choose a key unique among course terms of the same kind. The flat course binding uses the same path-based ID as the wiki.
 Keep adoption status and [teaching examples](../topics/concept-examples.md) in the course.
 Update [topic membership links](../topics/README.md) when a title or anchor changes.
 
@@ -15,6 +15,16 @@ Trace the wiki ID through [topic coverage](../curriculum/topic-coverage.md) and 
 Follow the activity to the lecture or lab and the check to its assessment.
 An entry requirement or an `assume` operation expects prior knowledge.
 Look for an earlier introduction or practice activity to see where students learn it.
+
+## Edit a principle
+
+Use a [wiki principle](../../wiki/README.md#principles) for a rule students can use to predict a result in a new case.
+State the conditions, give a prediction and change one condition to show where the rule stops applying.
+Link the concepts it relies on through `related`. Keep course-specific investigations in the [topic guide](../topics/README.md).
+
+Set `kind = "principle"` and `course_term = true` in the article.
+Choose a key unique among course principles and follow the [same generation steps as for concepts](#edit-a-concept).
+The course binding `r.principles.latest_accepted_update` resolves to `PRIN/database/latest_accepted_update`.
 
 ## Edit a competency
 
@@ -64,7 +74,7 @@ Students can read generated instructions without Nickel or the course checkout.
 
 [The registry](../registry.ncl) exposes `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
 Assign each record a unique lower snake_case `key` within its catalog.
-Set it in the wiki article for concepts, in the course Nickel source for competencies and tools and in YAML front matter for principles.
+Set it in the wiki article for concepts and principles and in the course Nickel source for competencies and tools.
 For course records outside the wiki, use the canonical ID in the filename and heading and link the file from the catalog README.
 Keep the key and ID when editing a display title.
 
@@ -311,7 +321,7 @@ Use CONCEPT, PRIN and CMP IDs from the catalogues.
 Membership and reading links never supply teaching roles.
 
 - List lecture exposure in `lecture.introduce`.
-- For learning across an activity, use `teaching`, for example `teaching = { PRIN-002 = "guided" }`.
+- For learning across an activity, use `teaching`, for example `teaching = { "%{r.principles.replacement_reuses_mounted_data}" = "guided" }`.
   Record narrower links on the [operation](#activity-operations) where they apply.
   Activity `requires` orders earlier activities. Operation `requires` names prior learning.
 - List items needed for an outcome in `items`. Keep prerequisite outcomes in `requires`.
@@ -400,7 +410,7 @@ python3 -B design/helpers/test_workload.py
 
 - In the [persistence plan](../plans/plan/PLAN-003/plan.ncl), the instructor introduces the writable layer and named volume.
   Students practise inspecting mounts and compare their prediction with what survives replacement.
-  The summary check asks them to explain survival with a changed mount using [PRIN-002](../principles/prin/PRIN-002.md).
+  The summary check asks them to explain survival with a changed mount using [PRIN/containers/storage/replacement_reuses_mounted_data](../../wiki/containers/storage.md#replacement_reuses_mounted_data).
   The Containers reading gives no evidence of practice with build caching.
 - In the [staging plan](../plans/plan/PLAN-004/plan.ncl), students investigate a service reachable only from the VM.
   They inspect the [published port](../../wiki/networking.md#published_port), which belongs to both Containers and Networking, and trace the proxy route.

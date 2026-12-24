@@ -30,13 +30,23 @@ In Compose, `./records:/data` mounts a host directory. Compare the source with `
 
 See also · [Named volume](storage.md#named_volume)
 
+<a id="restart_preserves_writable_layer"></a>
+
+## A container keeps its writable layer across restarts
+
+Stopping and starting the same container preserves its writable layer. Removing the container discards that layer.
+
+Write a file outside any mount. If the application leaves it alone, the file survives a restart. A new container from the same image has its own layer and lacks that file. Compare container IDs to check whether a replacement occurred.
+
+See also · [Container writable layer](storage.md#container_writable_layer)
+
 <a id="replacement_reuses_mounted_data"></a>
 
 ## A replacement can reuse mounted data
 
 A replacement container can read previously saved files if it mounts the same retained named volume or host directory and has permission to read them.
 
-Mount an empty volume at the same path and the files disappear from view even if the original volume still holds them.
+Compare the mount source and destination before and after replacement. Mount an empty volume at the same path and the files disappear from view even if the original volume still holds them.
 
 See also · [Named volume](storage.md#named_volume) · [Bind mount](storage.md#bind_mount)
 

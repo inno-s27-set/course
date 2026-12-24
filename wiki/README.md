@@ -25,7 +25,11 @@ Open a link in a new tab to keep your place in the lab.
 
 ## Principles
 
+- [A container keeps its writable layer across restarts](containers/storage.md#restart_preserves_writable_layer)
 - [A replacement can reuse mounted data](containers/storage.md#replacement_reuses_mounted_data)
+- [A loopback-only publication excludes direct requests to the host IP](networking.md#loopback_only_publication)
+- [The latest accepted update determines a replacement value](database.md#latest_accepted_update)
+- [Moving one item between groups preserves the total](database.md#moving_preserves_total)
 
 ## Tools
 

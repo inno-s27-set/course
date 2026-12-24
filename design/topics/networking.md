@@ -9,7 +9,7 @@ Domain registration, DNS administration and certificate provisioning are outside
 
 - [CONCEPT/networking/loopback_address · Loopback address](../../wiki/networking.md#loopback_address)
 - [CONCEPT/networking/published_port · Published port](../../wiki/networking.md#published_port)
-- [PRIN-003 · A loopback-only publication excludes direct requests to the host IP](../principles/prin/PRIN-003.md)
+- [PRIN/networking/loopback_only_publication · A loopback-only publication excludes direct requests to the host IP](../../wiki/networking.md#loopback_only_publication)
 
 ## Scope
 
@@ -39,7 +39,7 @@ Keep the method, API path and port fixed and compare three requests.
 
 The second request fails without crossing the laptop’s network path.
 The running [port mapping](../../wiki/networking.md#published_port) explains both failures.
-Caddy’s only publication is `127.0.0.1:8080:80`, so [neither request to the assigned IP can use it](../principles/prin/PRIN-003.md).
+Caddy’s only publication is `127.0.0.1:8080:80`, so [neither request to the assigned IP can use it](../../wiki/networking.md#loopback_only_publication).
 An empty log view alone would leave several explanations open, including a delayed event.
 
 The patch adds a publication on the assigned VM IP while retaining the loopback mapping.

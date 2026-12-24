@@ -214,7 +214,7 @@ class PlanTests(unittest.TestCase):
                 "support": "Leave the rows visible.",
                 "requires": ["model"],
                 "outcomes": ["OUT-01", "OUT-02"],
-                "teaching": {"CONCEPT/containers/storage/container_writable_layer": "guided", "PRIN-001": "independent"},
+                "teaching": {"CONCEPT/containers/storage/container_writable_layer": "guided", "PRIN/containers/storage/restart_preserves_writable_layer": "independent"},
                 "operations": [dict(action="Predict.", result="One vote per voter.", role="guided", tools=[])],
                 "decisions": ["Which rows count?"],
                 "supplied": [],
@@ -286,8 +286,8 @@ class PlanTests(unittest.TestCase):
             (staff, {"operations": [dict(staff["operations"][0], role="guided")]}, "operation role"),
             (staff, {"operations": [dict(staff["operations"][0], result="")]}, "Invalid operation"),
             (staff, {"operations": [dict(staff["operations"][0], requires=["CMP-999"])]}, "CMP reference"),
-            (staff, {"operations": [dict(staff["operations"][0], requires=["PRIN-001"],
-                                         introduces=["PRIN-001"])]}, "conflicting"),
+            (staff, {"operations": [dict(staff["operations"][0], requires=["PRIN/containers/storage/restart_preserves_writable_layer"],
+                                         introduces=["PRIN/containers/storage/restart_preserves_writable_layer"])]}, "conflicting"),
         ]:
             with self.subTest(changes=changes), patch.dict(step, changes):
                 with self.assertRaisesRegex(ValueError, error):
@@ -358,13 +358,13 @@ class PlanTests(unittest.TestCase):
             ("Lecture", "Exposure", "CONCEPT/containers/storage/container_writable_layer"),
             ("LAB-03/EX-03/compare", "3. Guided practice", "CONCEPT/containers/storage/container_writable_layer"),
             ("LAB-03/EX-04/repair", "3. Assumed prerequisite", "CONCEPT/containers/storage/named_volume"),
-            ("OUT-02", "Required for outcome", "PRIN-001"),
-            ("mount-demo", "Demonstration (guided)", "PRIN-002"),
+            ("OUT-02", "Required for outcome", "PRIN/containers/storage/restart_preserves_writable_layer"),
+            ("mount-demo", "Demonstration (guided)", "PRIN/containers/storage/replacement_reuses_mounted_data"),
         ]:
             row = next(line for line in page.splitlines() if line.startswith(f"| {source} | {role} |"))
             self.assertIn(ref, row)
             if source == "mount-demo":
-                self.assertNotIn("PRIN-001", row)
+                self.assertNotIn("PRIN/containers/storage/restart_preserves_writable_layer", row)
         self.assertIn("Lecture · 90 min", page)
         self.assertIn("Lab · 180 min", page)
         self.assertEqual([m for m, _ in plans["persistence"]["lab"]["tasks"]], [5, 10, 35, 50])
@@ -409,8 +409,8 @@ class PlanTests(unittest.TestCase):
             if line.startswith("| [") and "PLAN-003/" in line
         }
         self.assertIn("(guided) | Gap | [PLAN-003/OUT-02]", rows["CONCEPT/containers/storage/container_writable_layer"])
-        self.assertNotIn("mount-demo", rows["PRIN-001"])
-        self.assertIn("[mount-demo]", rows["PRIN-002"])
+        self.assertNotIn("mount-demo", rows["PRIN/containers/storage/restart_preserves_writable_layer"])
+        self.assertIn("[mount-demo]", rows["PRIN/containers/storage/replacement_reuses_mounted_data"])
         self.assertIn("Unknown | Unknown | Unknown | Unknown | Unknown", rows["CONCEPT/containers/storage/bind_mount"])
         self.assertIn("[LAB-03/EX-04/repair]", rows["CONCEPT/containers/storage/named_volume"])
         inspection = next(line for line in page.splitlines() if line.startswith("| [CMP-012") and "PLAN-007/" in line)
@@ -447,7 +447,7 @@ class PlanTests(unittest.TestCase):
     def test_networking_across_weeks(self):
         page = views(load_plans(self.root), self.root)[CURRICULUM / "topic-coverage.md"]
         networking = page.split("## [Networking]", 1)[1].split("\n## ", 1)[0]
-        requests = [line for line in networking.splitlines() if line.startswith("| [PRIN-003")]
+        requests = [line for line in networking.splitlines() if line.startswith("| [PRIN/networking/loopback_only_publication")]
         recovery = next(line for line in requests if "PLAN-003/" in line)
         staging = next(line for line in requests if "PLAN-004/" in line)
         self.assertNotIn("[recovery-demo]", recovery)
@@ -502,12 +502,12 @@ class PlanTests(unittest.TestCase):
     def test_invalid_teaching_links(self):
         for group, field, value, error in [
             ("lecture", "introduce", ["CONCEPT/database/unknown"], "CONCEPT reference"),
-            ("activities", "teaching", {"PRIN-999": "guided"}, "PRIN reference"),
+            ("activities", "teaching", {"PRIN/database/unknown": "guided"}, "PRIN reference"),
             ("activities", "teaching", {"CONCEPT/containers/storage/named_volume": "graded"}, "teaching role"),
             ("activities", "teaching", {"OP-999": "guided"}, "teaching item"),
             ("outcomes", "items", ["CMP-999"], "CMP reference"),
             ("outcomes", "items", ["CONCEPT/containers/storage/named_volume", "CONCEPT/containers/storage/named_volume"], "distinct"),
-            ("checks", "items", ["PRIN-002"], "exceeds linked outcomes"),
+            ("checks", "items", ["PRIN/containers/storage/replacement_reuses_mounted_data"], "exceeds linked outcomes"),
             ("checks", "outcomes", ["OUT-06"], "outcome references"),
             ("checks", "outcomes", ["PLAN-007/OUT-01"], "outcome references"),
             ("checks", "guidance", "graded", "guidance"),

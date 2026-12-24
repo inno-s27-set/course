@@ -29,20 +29,21 @@ def load(root=None):
         sources.append(f'{{topic = "{topic}", load = import "{source}"}}')
     model = nickel('(import "catalog.ncl") [' + ", ".join(sources) + "]", root)
     articles = {item["topic"]: item["article"] for item in model["articles"]}
-    concepts = {}
+    terms = {}
     keys = set()
     for entry in model["entries"]:
         term = entry["section"]
-        if not term.get("course_concept"):
+        if not term.get("course_term"):
             continue
         ref = entry["id"]
-        if term["kind"] != "concept":
-            raise ValueError(f"{ref}: expected a concept")
-        if term["key"] in keys:
-            raise ValueError(f"duplicate key {term['key']} among course concepts")
-        keys.add(term["key"])
-        concepts[ref] = {**term, "page": entry["page"]}
-    return {**spec, **model, "course_concepts": concepts, "articles": articles}
+        kind, key = term["kind"], term["key"]
+        if kind not in ("concept", "principle"):
+            raise ValueError(f"{ref}: expected a concept or principle")
+        if (kind, key) in keys:
+            raise ValueError(f"duplicate key {key} among course {kind}s")
+        keys.add((kind, key))
+        terms[ref] = {**term, "page": entry["page"]}
+    return {**spec, **model, "course_terms": terms, "articles": articles}
 
 
 def slug(heading):

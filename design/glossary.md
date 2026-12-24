@@ -112,7 +112,7 @@ Distinguish items the exercise assumes from those students [develop through prac
 ## Principle
 
 A relationship students use to explain or predict what happens under stated conditions.
-See the [principle records](principles/README.md).
+See the [wiki principles](../wiki/README.md#principles).
 
 ## Problem
 

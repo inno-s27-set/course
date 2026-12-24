@@ -14,7 +14,7 @@ let Content = {
 } in
 let TermContract = Content & {
   key | Name,
-  course_concept | optional | Bool,
+  course_term | optional | Bool,
   kind | String | Kind,
   definition | Text,
   aliases | optional | Array Text | Unique,

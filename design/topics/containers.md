@@ -10,8 +10,8 @@ Independent configuration authoring and unaided edits are outside the assessed s
 - [CONCEPT/containers/storage/named_volume · Named volume](../../wiki/containers/storage.md#named_volume)
 - [CONCEPT/containers/storage/bind_mount · Bind mount](../../wiki/containers/storage.md#bind_mount)
 - [CONCEPT/networking/published_port · Published port](../../wiki/networking.md#published_port)
-- [PRIN-001 · A container keeps its writable layer across restarts](../principles/prin/PRIN-001.md)
-- [PRIN-002 · A replacement can reuse mounted data](../principles/prin/PRIN-002.md)
+- [PRIN/containers/storage/restart_preserves_writable_layer · A container keeps its writable layer across restarts](../../wiki/containers/storage.md#restart_preserves_writable_layer)
+- [PRIN/containers/storage/replacement_reuses_mounted_data · A replacement can reuse mounted data](../../wiki/containers/storage.md#replacement_reuses_mounted_data)
 
 ## Scope
 
@@ -33,11 +33,11 @@ The database writes to `/data`, but the only mount, `records:/backup`, puts the 
 The vote therefore lands in the [container’s writable layer](../../wiki/containers/storage.md#container_writable_layer).
 
 After a restart, the container ID stays the same and the vote is still readable.
-That result is consistent with either storage location because [a restart preserves the writable layer](../principles/prin/PRIN-001.md).
+That result is consistent with either storage location because [a restart preserves the writable layer](../../wiki/containers/storage.md#restart_preserves_writable_layer).
 A replacement has a new ID and a fresh writable layer, so the vote is gone.
 
 The supplied patch mounts `records` at `/data`.
-A fresh vote now survives replacement because the new container [reuses the same volume](../principles/prin/PRIN-002.md).
+A fresh vote now survives replacement because the new container [reuses the same volume](../../wiki/containers/storage.md#replacement_reuses_mounted_data).
 The patch cannot recover the vote from the discarded layer.
 
 What if `/data` is a [bind mount](../../wiki/containers/storage.md#bind_mount) and the replacement points to a different, empty host directory?

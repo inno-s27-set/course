@@ -36,14 +36,14 @@ List public images and downloads explicitly in `wiki.ncl` under `assets` using p
 
 List the public article path in `wiki.ncl`. Each article generates Markdown beside its Nickel file.
 Use lowercase snake_case for directory names, file stems and local keys.
-Keep related explanations together. For example, [container storage](containers/storage.md) covers two concepts and a principle.
+Keep related explanations together. For example, [container storage](containers/storage.md) covers three concepts and two principles.
 
 Start each article with `fun r =>` and return a record with a title and an ordered array of sections.
 For an ordinary section, supply a title and body.
 To register a term, add a key, kind (`concept`, `principle` or `tool`) and definition to the section or the article itself.
 Each key must be unique within the article.
-Set `course_concept = true` to expose a concept in the flat course registry under its local key.
-These keys must be unique across selected concepts. Both registries use the same path-based ID.
+Set `course_term = true` to expose a concept or principle in the flat course registry under its local key.
+These keys must be unique within each selected kind. Both registries use the same path-based ID.
 Use `aliases` for other names students might search for.
 
 The builder derives each ID from the kind, article path and key.

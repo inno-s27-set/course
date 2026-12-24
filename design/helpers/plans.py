@@ -232,29 +232,29 @@ def validate(plans):
             raise ValueError("Declare tools inside each operation")
 
 
-def load_concepts(design):
-    return build.load(design.parent / "wiki")["course_concepts"]
+def load_course_terms(design):
+    return build.load(design.parent / "wiki")["course_terms"]
 
 
 @cache
-def course_concepts():
-    return load_concepts(HELPERS.parent)
+def course_terms():
+    return load_course_terms(HELPERS.parent)
 
 
-def concept_term(ref):
-    if not isinstance(ref, str) or ref not in course_concepts():
-        raise ValueError(f"Invalid CONCEPT reference: {ref}")
-    return course_concepts()[ref]
+def wiki_term(ref):
+    if not isinstance(ref, str) or ref not in course_terms():
+        raise ValueError(f"Invalid {str(ref).partition('/')[0]} reference: {ref}")
+    return course_terms()[ref]
 
 
-def concept_path(ref):
-    term = concept_term(ref)
+def wiki_path(ref):
+    term = wiki_term(ref)
     return f"../wiki/{term['page']}#{term.get('target', term['key'])}"
 
 
 def catalogue_title(ref, folder, root=HELPERS.parent):
     if folder == "wiki":
-        return f"{ref} · {concept_term(ref)['title']}"
+        return f"{ref} · {wiki_term(ref)['title']}"
     prefix = folder.split("/")[-1].upper()
     path = Path(folder) / f"{ref}.md"
     record = root / path
@@ -266,7 +266,7 @@ def catalogue_title(ref, folder, root=HELPERS.parent):
     return title
 
 
-ITEM_FOLDERS = {"CONCEPT/": "wiki", "PRIN-": "principles/prin", "CMP-": "competencies/cmp"}
+ITEM_FOLDERS = {"CONCEPT/": "wiki", "PRIN/": "wiki", "CMP-": "competencies/cmp"}
 
 
 def item_folder(ref):

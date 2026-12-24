@@ -71,12 +71,12 @@ class PrerequisiteTests(unittest.TestCase):
 
     def test_entry_learning_is_derived_in_order(self):
         first = {"operations": [{"introduces": [ITEM]}, {"requires": [ITEM], "practises": ["CMP-012"]}]}
-        second = {"operations": [{"requires": ["CMP-012", "PRIN-004"]}]}
+        second = {"operations": [{"requires": ["CMP-012", "PRIN/database/latest_accepted_update"]}]}
         self.assertEqual(entry_requirements([first]), [])
-        self.assertEqual(entry_requirements([second]), ["CMP-012", "PRIN-004"])
-        self.assertEqual(entry_requirements([first, second]), ["PRIN-004"])
+        self.assertEqual(entry_requirements([second]), ["CMP-012", "PRIN/database/latest_accepted_update"])
+        self.assertEqual(entry_requirements([first, second]), ["PRIN/database/latest_accepted_update"])
         first["operations"].reverse()
-        self.assertEqual(entry_requirements([first, second]), [ITEM, "PRIN-004"])
+        self.assertEqual(entry_requirements([first, second]), [ITEM, "PRIN/database/latest_accepted_update"])
 
     def test_local_order_and_learning_roles(self):
         step = self.labs[7]["LAB-07/EX-03/inspect"]

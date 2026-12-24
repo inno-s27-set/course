@@ -1,13 +1,4 @@
----
-key: moving_preserves_total
-status: proposed
----
-
-# PRIN-005 · Moving one item between groups preserves the total
-
-If each item belongs to exactly one group, moving an item between groups subtracts one from one count and adds one to another.
-A total alone is therefore an incomplete [test oracle](../../../wiki/testing.md#test_oracle) for the distribution.
-Adding a new item instead increases the total by one.
+# [Moving one item between groups preserves the total](../../../wiki/database.md#moving_preserves_total)
 
 > **Example — Lecture Polls.**
 > [Group the current votes](../../topics/database.md#worked-example) with a read-only query.

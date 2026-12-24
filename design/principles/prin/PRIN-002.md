@@ -1,11 +1,4 @@
----
-key: replacement_reuses_mounted_data
-status: proposed
----
-
-# PRIN-002 · A replacement can reuse mounted data
-
-A replacement container can read previously saved files if it mounts the same retained [named volume](../../../wiki/containers/storage.md#named_volume) or [host directory](../../../wiki/containers/storage.md#bind_mount) and has permission to read them.
+# [A replacement can reuse mounted data](../../../wiki/containers/storage.md#replacement_reuses_mounted_data)
 
 With the same source mounted at the database's data directory, expect the saved vote to remain visible.
 Switch to an empty volume at that destination and the vote will be absent even if the original volume still holds it.

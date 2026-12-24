@@ -57,12 +57,12 @@ class WikiTest(unittest.TestCase):
         self.assertEqual(set(registry["concepts"]["ssh"]), {"ssh_keys"})
         self.assertNotIn("permission_denied", bindings)
 
-    def test_course_concept_requires_concept_kind(self):
+    def test_course_term_rejects_tools(self):
         root = self.checkout()
         article = root / "containers/storage.ncl"
         article.write_text(article.read_text().replace(
-            'kind = "principle",', 'kind = "principle", course_concept = true,'))
-        with self.assertRaisesRegex(ValueError, "PRIN/containers/storage/replacement_reuses_mounted_data: expected a concept"):
+            'kind = "principle",', 'kind = "tool",'))
+        with self.assertRaisesRegex(ValueError, "TOOL/containers/storage/restart_preserves_writable_layer: expected a concept or principle"):
             build.load(root)
 
     def test_server_namespaces(self):

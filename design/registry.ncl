@@ -13,11 +13,11 @@
     test_oracle = "CONCEPT/testing/test_oracle",
   },
   principles = {
-    restart_preserves_writable_layer = "PRIN-001",
-    replacement_reuses_mounted_data = "PRIN-002",
-    loopback_only_publication = "PRIN-003",
-    latest_accepted_update = "PRIN-004",
-    moving_preserves_total = "PRIN-005",
+    replacement_reuses_mounted_data = "PRIN/containers/storage/replacement_reuses_mounted_data",
+    restart_preserves_writable_layer = "PRIN/containers/storage/restart_preserves_writable_layer",
+    latest_accepted_update = "PRIN/database/latest_accepted_update",
+    moving_preserves_total = "PRIN/database/moving_preserves_total",
+    loopback_only_publication = "PRIN/networking/loopback_only_publication",
   },
   competencies = {
     reproduce_discrepancy = "CMP-001",

@@ -5,7 +5,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 
 ## Where to add material
 
-- Edit concept keys, titles and definitions in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article). Keep [teaching examples](topics/concept-examples.md) here. Follow the [concept guide](helpers/README.md#edit-a-concept) before regenerating the registry and reviews.
+- Edit concept and principle keys, titles and definitions in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article). Keep [teaching examples](topics/concept-examples.md) here. Follow the [concept](helpers/README.md#edit-a-concept) or [principle](helpers/README.md#edit-a-principle) guide before regenerating the registry and reviews.
 - Edit target competencies in `competencies/cmp/CMP-NNN.ncl`. Regenerate the Markdown records and [index table](competencies/README.md) before the registry and reviews.
 - Edit course plans in `plans/plan/PLAN-NNN/plan.ncl`, imported lecture schedules in `../lectures/lecture-NN/session.ncl` and lab schedules in `../labs/lab-NN/lab/lab.ncl` and individual budgets in the corresponding `exercise.ncl`. Use the three-digit week number for `NNN`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
 - Follow the [lab ownership rules](labs/README.md#ownership). Keep student guidance in each lab, shared contracts and instructor procedures in `design/labs/`, and renderers and their tests in `design/helpers/`.
@@ -39,7 +39,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 | --- | --- | --- |
 | [`render_competency_records.py`](helpers/README.md#edit-a-competency) | `competencies/cmp/CMP-NNN.ncl` | `competencies/cmp/CMP-NNN.md` and the table in `competencies/README.md` |
 | [`render_tool_records.py`](helpers/README.md#edit-a-tool) | `tools/tool/TOOL-NNN.ncl` | `tools/tool/TOOL-NNN.md` and the grouped list in `tools/README.md` |
-| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Wiki concepts marked for course use, principle, tool and competency records and indexes, plus `plans/plan/PLAN-NNN/outcomes.ncl` | `registry.ncl` |
+| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Wiki concepts and principles marked for course use, tool and competency records and indexes, plus `plans/plan/PLAN-NNN/outcomes.ncl` | `registry.ncl` |
 | [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles | Adjacent exercise `README.md` files |
 | `render_scope.py` | `plans/plan/PLAN-NNN/plan.ncl`, `curriculum/scope-intro.template.md`, topic membership lists and linked catalogue titles including problems and lab schedules | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NNN/README.md` |
 | `render_prerequisites.py` | Weekly teaching and check links, lab schedules and exercise requirements | `curriculum/prerequisites.md` |

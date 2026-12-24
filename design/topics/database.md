@@ -4,8 +4,8 @@
 
 - [CONCEPT/database/composite_key · Composite key](../../wiki/database.md#composite_key)
 - [CONCEPT/database/current_state_and_event_history · Current state and event history](../../wiki/database.md#current_state_and_event_history)
-- [PRIN-004 · The latest accepted update determines a replacement value](../principles/prin/PRIN-004.md)
-- [PRIN-005 · Moving one item between groups preserves the total](../principles/prin/PRIN-005.md)
+- [PRIN/database/latest_accepted_update · The latest accepted update determines a replacement value](../../wiki/database.md#latest_accepted_update)
+- [PRIN/database/moving_preserves_total · Moving one item between groups preserves the total](../../wiki/database.md#moving_preserves_total)
 
 ## Worked example
 
