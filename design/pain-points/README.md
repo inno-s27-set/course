@@ -106,7 +106,7 @@ The retrospective supplies no baseline for setting cutoffs.
 The targets elsewhere in the planning notes are proposals.
 Review the following gaps when deciding what to measure.
 
-- The [lab lifecycle](../delivery/lab-lifecycle.md#repository-isolation) repeats setup for each fork.
+- The [lab lifecycle](../labs/lifecycle.md#repository-isolation) repeats setup for each fork.
   Time first use and later starts separately.
   A working runtime alone says little about how easily students find commands or follow instructions.
   The notes explicitly reject a Windows and WSL ban at line 590.

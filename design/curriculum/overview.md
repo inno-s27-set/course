@@ -244,7 +244,7 @@ See [SWP evidence and candidate checks](swp-evidence.md) for the link between th
 Students sit together in [pairs](../delivery/collaboration.md) in labs 1–9, explain observations to each other and practice opening and approving PRs in their own forks.
 Keep written PR descriptions optional and ungraded.
 
-Use [one repository per lab](../delivery/lab-lifecycle.md) with a fresh fork and reproducible VM state.
+Use [one repository per lab](../labs/lifecycle.md#repository-isolation) with a fresh fork and reproducible VM state.
 Treat the [conditional Git topics](../delivery/collaboration.md#conditional-git-topics) as ideas to revisit during lab design.
 
 Introduce users and permissions when needed and provide [early troubleshooting and a linked reference](../delivery/reference.md) from the first setup task.

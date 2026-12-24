@@ -12,7 +12,7 @@ Independent branches can miss a shared fix or export private history, so student
 
 ## Likelihood
 
-The [release trial](../../delivery/lab-lifecycle.md#prepare-and-publish-a-lab) requires selective updates and fresh exports.
+The [release trial](../../labs/lifecycle.md#prepare-and-publish-a-lab) requires selective updates and fresh exports.
 Reproduction has yet to be demonstrated.
 
 ## Impact

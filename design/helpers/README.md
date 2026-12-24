@@ -56,7 +56,7 @@ python3 -B design/helpers/test_tool_records.py
 
 Instructors need the course checkout and the private repository pinned at `labs/`.
 For a fresh instructor checkout, run `git submodule update --init --checkout -- labs` from the course root before generating weekly reports.
-For a single lab’s [student instructions](../../labs.md#generate-and-stage-student-instructions), pass its directory under `labs/`.
+For a single lab’s [student instructions](../labs/lifecycle.md#generate-and-stage-student-instructions), pass its directory under `labs/`.
 Use the course revision and its lab pin together to reproduce a build.
 Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
@@ -225,7 +225,7 @@ An operation has no shared ID. Refer to its activity and position when reviewing
 
 ### Schedule an exercise
 
-Edit [student instructions](../../labs.md#lab-owned-nickel-specifications) in the private lab.
+Edit [student instructions](../labs/README.md#lab-owned-nickel-specifications) in the private lab.
 List the local `EX-NN` ID once in `lab/lab.ncl`.
 Give the exercise its own problem, starting state, time budget and observable result.
 Share setup instructions and provide a fresh fixture when another exercise could have changed the state.
@@ -333,7 +333,7 @@ Use `--check` to detect drift. Keep editorial status, build availability and obs
 | Implementation specification | Scheduled exercise implementations and direct software needs for lectures, draft exercises and checks |
 | Rehearsal | Instructor acceptance and a timed walkthrough on the matching build and environment with all observations and capability verdicts |
 
-Inspect fixtures, reset steps and observable results in each [lab exercise directory](../../labs.md#exercise-layout).
+Inspect fixtures, reset steps and observable results in each [lab exercise directory](../labs/README.md#exercise-layout).
 The first four levels report fields independently. Broken references fail validation.
 An omitted list is unknown. Use an empty list only for a reviewed absence.
 The defense has no lecture, so lecture requirements are inapplicable there.
@@ -510,7 +510,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
-- Edit local actions and prerequisites in the [lab specifications](../../labs.md#lab-owned-nickel-specifications), then edit checkpoints and evidence limits in [plan.ncl](../plans/plan/PLAN-007/plan.ncl).
+- Edit local actions and prerequisites in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications), then edit checkpoints and evidence limits in [plan.ncl](../plans/plan/PLAN-007/plan.ncl).
   Classify each check in the competency file by agreement and evidence type.
   The pilot inherits the counting plan’s prerequisites at entry.
   Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.

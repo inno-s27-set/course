@@ -1,8 +1,38 @@
-# Lecture Polls labs
+# Lab authoring guide
+
+A lab is a unit of practical teaching built around independently reproducible exercises.
+The lab sets a recommended order and a time budget.
+Each exercise starts from a known state and asks students to demonstrate what they observed or changed.
+
+Use the [instructor lifecycle](lifecycle.md) to check out sources, prepare a release, run a session and issue corrections.
+
+## Ownership
+
+| Owner | What it maintains |
+| --- | --- |
+| Course | The [syllabus](../../syllabus.md), course-wide policies and links to published labs |
+| Weekly plan | Learning outcomes and the coordination of lectures, labs and assessment checks |
+| Lab | Its student README, environment, runnable software, dependencies, software tests, shared setup, exercise order and total time |
+| Exercise | Its instructions, activities, minutes, prerequisites, evidence requirements, fixtures, patches and reset steps |
+| Course design | Shared [lab](lab.ncl) and [exercise](exercise.ncl) contracts, authoring conventions and instructor procedures |
+| Course tooling | Validation, rendering, release staging and [tests of those operations](../helpers/test_labs.py), including the public fixture |
+
+Students start at the root README of the published lab repository.
+Explain the purpose, prerequisites, setup and verification there.
+Link each exercise and show how to reset the environment, submit evidence and get help.
+Link to course-wide policies where relevant.
+A student must be able to complete the lab without a course checkout, a previous lab or access to instructor material.
+
+Copy guidance between labs when useful.
+Adapt each copy to the software and the support students need that week.
+Compare copies with Git and [apply corrections selectively](lifecycle.md#selective-corrections).
+Keep teaching notes, answers and staff verdicts in the private sources and exclude them from every student release.
+
+## Lecture Polls sources
 
 Students fork the published repository for each lab.
 A regular course clone needs no instructor credentials.
-The course pins [one private repository](design/course-decisions/cdr/CDR-010.md) at `labs/`.
+The course pins [one private repository](../course-decisions/cdr/CDR-010.md) at `labs/`.
 Each `lab-NN/` directory owns every file it ships.
 Git skips the private checkout during a recursive clone or default submodule update.
 
@@ -13,7 +43,7 @@ Their software and fixtures are still in development.
 
 ## Repository names
 
-Use the two-digit week number in the source directory and [published repository name](design/delivery/lab-lifecycle.md#repository-isolation).
+Use the two-digit week number in the source directory and [published repository name](lifecycle.md#repository-isolation).
 
 | Role | Week 7 |
 | --- | --- |
@@ -30,7 +60,7 @@ Students can start any exercise without a solution, patch or saved data from ano
 Link shared setup and reset instructions wherever they are needed. A setup exercise can ask students to verify the environment independently.
 Students with a working environment can go straight to the check. In the supervised final lab, keep the quiz first and verify the workspace immediately afterwards.
 Give every exercise a directory named `lab/exercises/exercise-NN/`, where `NN` is its two-digit number within the lab.
-Edit the title and instructions in `exercise.ncl` and [generate the adjacent README](#generate-and-stage-student-instructions).
+Edit the title and instructions in `exercise.ncl` and [generate the adjacent README](lifecycle.md#generate-and-stage-student-instructions).
 Link to each exercise README from the lab's root README.
 Keep exercise-specific patches, fixtures and scripts beside the instructions.
 
@@ -51,7 +81,7 @@ lab/exercises/
     └── candidate-b.patch
 ```
 
-The [weekly plan](design/helpers/README.md#schedule-an-exercise) resolves the lab-local ID to this directory at the pinned lab revision.
+The [weekly plan](../helpers/README.md#schedule-an-exercise) resolves the lab-local ID to this directory at the pinned lab revision.
 In its README, identify the software version students run and explain how to reproduce each state.
 Link shared code and setup where useful. Specify any extra fixtures, patches or local replay, what to observe and how to reset and verify the starting state.
 Keep lecture-only fixtures with the demonstration and grading cases with the assessment or checker.
@@ -96,30 +126,30 @@ git status --short
 ```
 
 Check that the working tree is clean and repeat the baseline check.
-Before publication, [verify every patch in the student release](design/delivery/lab-lifecycle.md#prepare-and-publish-a-lab).
+Before publication, [verify every patch in the student release](lifecycle.md#prepare-and-publish-a-lab).
 
 ## Lab-owned Nickel specifications
 
-The [public fixture](design/helpers/fixtures/lab-07/lab/lab.ncl) shows how to author a lab in the course checkout.
+The [public fixture](../helpers/fixtures/lab-07/lab/lab.ncl) shows how to author a lab in the course checkout.
 For Labs 01–10, list local IDs in recommended order in `lab/lab.ncl`, for example `exercises = ["EX-01", "EX-02"]`.
 The lab owns its environment, software requirements, stack, total time and shared routine.
 Each `exercise.ncl` owns its minutes, student instructions and teaching material.
 Weekly plans reference the lab by `lab_id`. Reports and student pages read the same schedule.
 
-For a draft, use the [draft contract](design/labs/draft.ncl) and set `draft = true`.
+For a draft, use the [draft contract](draft.ncl) and set `draft = true`.
 Drafts generate preview pages and cannot be staged for release.
 When the exercise is ready, remove the draft field and complete the full contract below.
 
-1. Import the [lab contract](design/labs/lab.ncl) and [registry](design/registry.ncl) in `lab/lab.ncl`.
+1. Import the [lab contract](lab.ncl) and [registry](../registry.ncl) in `lab/lab.ncl`.
    In a pinned checkout, use `../../../design/labs/lab.ncl` and `../../../design/registry.ncl` from `lab/lab.ncl`.
    Exercise specs need two more `../` segments.
    Give the lab a stable `LAB-NN` ID, describe its environment and list its stack.
    List each exercise ID once.
-2. Put each [exercise spec](design/helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
+2. Put each [exercise spec](../helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
    Match its `EX-NN` ID to the directory and keep it through title or schedule changes.
-   Use the [exercise contract](design/labs/exercise.ncl). Put publishable instructions in `student` and private evidence in `instructor`.
-3. List prior concepts, principles and competencies in the exercise’s `requires`. Give each activity one ordered list of [expected operations](design/helpers/README.md#activity-operations) with the learning needed, introduced or practised at each step.
-   List named outcome bindings from the [weekly plan](design/helpers/README.md#detailed-lab-plans) in each activity’s `outcomes`. The course loader resolves these references when it assembles the plan.
+   Use the [exercise contract](exercise.ncl). Put publishable instructions in `student` and private evidence in `instructor`.
+3. List prior concepts, principles and competencies in the exercise’s `requires`. Give each activity one ordered list of [expected operations](../helpers/README.md#activity-operations) with the learning needed, introduced or practised at each step.
+   List named outcome bindings from the [weekly plan](../helpers/README.md#detailed-lab-plans) in each activity’s `outcomes`. The course loader resolves these references when it assembles the plan.
    Record teaching roles, support and estimated minutes. An activity’s `requires` names earlier activities in the same exercise.
 4. When activities are defined, their minutes must add up to the exercise budget.
    Add all exercise budgets and `routine_minutes` to get the lab total.
@@ -137,86 +167,3 @@ Replace `design/helpers/fixtures/lab-07` with a lab checkout that uses these con
 python3 -B design/helpers/labs.py design/helpers/fixtures/lab-07
 python3 -B design/helpers/test_labs.py
 ```
-
-## Generate and stage student instructions
-
-Edit `student.title` and the ordered `student.sections` in each scheduled `exercise.ncl`.
-Write the prompts, commands and requests for evidence as Markdown in each section’s `text`.
-Resolve links from the exercise directory.
-Keep answers, grading criteria and teaching notes outside `student`.
-Review the rendered text for accidental disclosures before publishing.
-
-For all ten [lab directories](#instructor-checkout), run these commands from the course root with Nickel available.
-
-```sh
-for lab in labs/lab-??; do
-  python3 -B design/helpers/render_lab_readmes.py "$lab" || break
-  python3 -B design/helpers/render_lab_readmes.py "$lab" --check || break
-done
-```
-
-For one lab, set `lab` to its checkout or the public fixture.
-Generate and commit the READMEs alongside the specs in that repository.
-Run the second command before publication to detect missing or changed output without rewriting it.
-
-```sh
-lab=design/helpers/fixtures/lab-07
-python3 -B design/helpers/render_lab_readmes.py "$lab"
-python3 -B design/helpers/render_lab_readmes.py "$lab" --check
-```
-
-To prepare a [student release](design/delivery/lab-lifecycle.md#prepare-and-publish-a-lab), choose a new directory outside the private checkout.
-The renderer checks the READMEs and copies them with their original paths.
-Repeat `--include` for each reviewed file students need, including the root README, application, scripts, patches and fixtures.
-Directories, symlinks and Nickel sources are rejected.
-Review every included file for staff material.
-
-### Worked example — Trace a changed choice
-
-Stage the fixture and run the first exercise from the student directory.
-
-```sh
-release="$(mktemp -d)/lab-07"
-python3 -B design/helpers/render_lab_readmes.py "$lab" --release "$release" \
-  --include lab/exercises/exercise-01/events.csv
-(cd "$release/lab/exercises/exercise-01" && cat README.md && cat events.csv)
-```
-
-Students need only the published files and the tools listed in their lab instructions.
-The fixture illustrates publication and assumes a separate seeded PostgreSQL database for the second exercise.
-
-## Instructor checkout
-
-With read access to [the private labs repository](https://github.com/inno-s27-set/labs), run these commands from the course root after cloning or changing course revisions.
-
-```sh
-git submodule update --init --checkout -- labs
-git submodule status -- labs
-```
-
-The explicit `--checkout` overrides `update = none` and checks out the recorded commit with a detached HEAD.
-A leading space confirms the pin. A `+` means the checkout differs from the course revision.
-Create a branch in `labs/` before editing.
-Push the private commit before staging the new course pin with `git add labs`.
-Keep extra checkouts and published clones under the course’s ignored `.scratch/` directory.
-
-When switching from the old ten-submodule layout, use a fresh course clone.
-Keep the old checkout until you have accounted for local branches, edits and untracked files.
-
-## Selective corrections
-
-Each lab owns its copy.
-Review the correction in the source directory and decide which other labs need it.
-From the private repository root, set `source_lab` and `target_lab` to the two directory names, `record` to the lab-relative file and `old` and `new` to the source revisions.
-
-```sh
-git status --short
-patch=$(mktemp)
-git diff "$old" "$new" -- "$source_lab/$record" > "$patch"
-cat "$patch"
-git apply --check -p2 --directory="$target_lab" "$patch"
-```
-
-For a clean target and a relevant correction, run `git apply -p2 --directory="$target_lab" "$patch"`.
-Review the result with `git diff -- "$target_lab/$record"`.
-Preserve deliberate differences and test each affected lab before publication.

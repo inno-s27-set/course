@@ -1,66 +1,6 @@
-# Lab repositories and VM state
+# Lab environments and VM state
 
-## Repository isolation
-
-Use `lab-NN` for the lab ID and private source directory, where `NN` is the two-digit [week number](../constraints/con/CON-006.md).
-When publishing a lab, use a separate repository named `inno-s27-set/inno-s27-set-lab-NN` so student forks retain the course and semester.
-Each student forks that lab's repository and works in their own fork.
-Each lab ships a runnable version of the code needed for that investigation.
-Record each [exercise ID](../helpers/README.md#schedule-an-exercise) and directory alongside the release revisions.
-Identify the baseline and any patches needed to reproduce each exercise in that directory.
-Include only the layers the investigation needs.
-Start from a tested baseline and allow fixes between lab releases.
-Record any deliberate fault and its expected symptom separately from baseline behavior.
-Previous forks retain student work and review history.
-A student can start any lab without completing the preceding one.
-
-Separate published repositories let instructors fix a published lab while preparing a later one.
-The tradeoff is repeated setup for students and potential drift across copies for instructors.
-A shared student repository with branches would require students to select the correct starting branch and manage earlier changes on a protected main branch.
-
-## Prepare and publish a lab
-
-Follow [CDR-010](../course-decisions/cdr/CDR-010.md).
-Use the [instructor checkout](../../labs.md#instructor-checkout) to prepare each lab.
-
-1. Keep every file the investigation needs inside its lab directory.
-   Follow the [exercise layout](../../labs.md#exercise-layout) for exercise instructions and optional patches.
-2. Prepare the files in that directory and verify working behavior before introducing faults.
-3. If a correction also applies elsewhere, [copy it selectively](../../labs.md#selective-corrections) into each affected lab.
-   Recheck each affected exercise against its own requirements and expected symptoms.
-4. Verify that the private directory and published destination follow the [repository naming convention](#repository-isolation) for the same week.
-   When publishing, export only student materials into a standalone repository with one initial commit.
-   For labs with Nickel specs, [stage the generated instructions and reviewed files](../../labs.md#generate-and-stage-student-instructions) in a fresh directory.
-   For exercises that require Git history, construct the commits students need to inspect.
-   Include the working source, deliberate fault changes and every candidate repair together. Students may inspect all diffs from the start, including during supervised work.
-   Exclude private development history, staff verdicts and marking notes from every published revision.
-   Before publishing, run the [patch sequence](../../labs.md#switching-candidates) from the staged student repository root for each exercise that supplies patches.
-   Verify that the change applies to the working baseline and reproduces the intended fault.
-   Apply each candidate separately and confirm that reversing it restores the exact changed files.
-   Finally, reverse the change and verify that the original files and baseline behavior are restored.
-5. Keep a private release record with the lab ID, course revision, private repository, directory and exact commit, destination repository and published commit.
-   Preserve the source revisions so another instructor can reproduce the export.
-   Release tags are optional. If used, name them `lab-NN/v1`, `lab-NN/v2` and so on.
-   Publish corrections as new commits and record each new source and published revision, preserving the original starting point for existing forks.
-
-## Proposed instructor procedure
-
-- Give each lab its own starting revision, patches, checks, configuration examples, seed data and setup instructions.
-  Publish the [complete checks and scoring rules](../assessment/assessment.md#checker-transparency) and verify that the official run uses the same version.
-  Pin images and dependencies for each lab.
-  A shared mutable image tag could otherwise change several labs at once.
-- Check the complete baseline against the supplied regression suite.
-  For a deliberately broken lab, confirm the intended symptom, check unaffected journeys and verify that the supplied repair restores expected behavior.
-  Start each candidate from the same faulty code, configuration and seed data.
-  Reuse the checkout only if you can verify that all three have been restored. Otherwise use a fresh copy with a fresh seed.
-  Verify the active faults, initial records and target before replaying identical inputs. Record actual results against each requirement, even for a patch that simply undoes a change.
-  Test reset with a modified student checkout. Restore only disposable scenario data and use a fresh copy if switching code could overwrite edits. Confirm the original edits and saved evidence survive.
-- Test each release from a fresh fork and on a VM previously used for another lab.
-  Confirm that the checker selects the intended lab and can distinguish a stale deployment.
-- For a correction, identify the affected lab and starting revision.
-  Test the correction against both a fresh checkout and an existing student branch.
-  Publish instructions for existing forks, which do not receive updates automatically.
-  Apply corrections to other labs only after checking their relevance separately.
+For repository isolation, release checks and corrections, see the [instructor lifecycle](../labs/lifecycle.md).
 
 ## Environment responsibilities
 

@@ -8,7 +8,8 @@ See [`syllabus.md`](./syllabus.md)
 
 ## Labs
 
-See the [Lecture Polls instructor checkout](labs.md) for the pinned lab sources.
+Students fork the published repository for each lab and start with its README.
+Instructors can follow the [lab authoring guide](design/labs/README.md).
 
 ## Formatting
 
