@@ -21,6 +21,17 @@
 - [x] Don't publish backlog in labs
   - It's stored outside labs
 - [x] Render lecture from nickel
+- [x] Make wiki own concepts
+- [x] Move topics to wiki
+- [x] Use ex-based locators for exercises "LAB-03/investigation-2/compare"
+- [x] competencies.toml to nickel
+- [x] provide nickel spec for lab
+- [x] Which other entities should software be related to
+  - dropped SW
+- [x] Exercise depends on the version of the software, and it depends on the week.
+  - Does exercise define the implementation or implementation decide the exercise?
+  - Answer: they define each other
+- [x] Introduce lab entity in the model
 - [ ] md-format-module.nix - refactor into several files
 - [ ] GitHub Actions - use repository variables to compose a .env for GitHub Actions
 - [ ] dev, build, staging - no prod because no users
@@ -45,8 +56,6 @@
 - [ ] Decompose topics
 - [ ] Acquaintance level with tools
 - [ ] Revise proposed vs existing
-- [ ] Exercise depends on the version of the software, and it depends on the week.
-  - Does exercise define the implementation or implementation decide the exercise?
 - [ ] Replace weeks with plans
 - [ ] We have repos and technologies in external. Maybe we could use this in justification for the choice of technologies for set. Then, we'll need to store info inside course repo.
 
@@ -55,7 +64,6 @@
     We have data from swp 26, maybe next year, we'll need to provide data about swp 27 in a similar manner
 
     What could be layout that supports several years
-- [ ] Which other entities should software be related to
 - [ ] Class polls?
 - [ ] Justify with evidence from swp
 - [ ] remove references to local notes in PP
@@ -68,23 +76,35 @@
 - [ ] What should students know about Python and Typescript and Svelte and SQL and clean architecture by lab 7?
 - [ ] Diagram that explains the repository
 - [ ] Installation instructions (setup)
-- [ ] Introduce lab entity and provide nickel spec
 - [ ] Reconsider lecture approach
-- [ ] What is /predict in LAB-07/EX-03/predict
-- [ ] Markdown files should link to markdown files, not have to link to nickel files where possible
-- [ ] Use inline quotation in generated files so that it's visible in rendered markdown to readers?
+- [ ] What is /predict in LAB-07/EX-03/predict?
+- [x] Markdown files should link to markdown files, not have to link to nickel files where possible
+  - It was just in review
+- [x] Use inline quotation in generated files so that it's visible in rendered markdown to readers?
+  - No, looks ugly
 - [ ] What are paper-based predictions?
 - [ ] Which Nickel contracts have special cases?
 - [ ] How did design/helpers/README.md become an authoritative doc?
-- [ ] competencies.toml to nickel
 - [ ] Activities should be inside exercises, not lab plans
-- [ ] Use ex-based locators for exercises "LAB-03/investigation-2/compare"
 - [ ] Which coverage do we want to see?
 - [ ] Do we need briefs?
 - [ ] Store instructors' readmes in private labs?
-- [ ] Make wiki own concepts
 - [ ] Make temporary directory for slop (unformalized docs) inside design
 - [ ] TOS - 100% of Must concepts and principles are taught in lectures and labs
+- [ ] Redistribute handoff
+- [ ] Move tools to wiki
+- [ ] Provide troubleshooting in wiki
+- [ ] Add identity discriminators like for problem to all important entities
+- [ ] Remove plan adapters from registry
+- [ ] Add Nickel to tools
+- [ ] Improve example in LAB-07/EX-03 to avoid connotations
+      
+      ```
+      ex=lab/exercises/exercise-03
+      git apply "$ex/change.patch"
+      ```
+- [ ] In some places, we access id of something although we could use the typed record itself. For example, in lab-07, exercise 03, requires is for composite_key id
+- [ ] Simplify catalog.ncl to make records clickable and findable
 
 ## Important
 
