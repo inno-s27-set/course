@@ -1,11 +1,9 @@
 let r = import "../../../registry.ncl" in
 let { activities, resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-03/session.ncl" in
-let schedule = import "../../../../labs/lab-03/lab/lab.ncl" in
-let setup = schedule.exercises."EX-01" in
-let recovery = schedule.exercises."EX-02" in
-let repair = schedule.exercises."EX-04" in
-let baseline = (activities setup).baseline in
+let LAB = import "../../../../labs/lab-03/lab/lab.ncl" in
+let { EX-01, EX-02, EX-04, .. } = LAB.exercises in
+let baseline = (activities EX-01).baseline in
 let isolate = (activities session).isolate in
 {
   quiz = "QUIZ-03",
@@ -20,7 +18,7 @@ let isolate = (activities session).isolate in
   limit = "Inspect supplied images and mounts. Explain automatic cleanup. Defer full manual teardown, orchestration and backup administration.",
   context = "Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../../plans/containers.md#worked-example) students use.",
   background = "Students have already applied a patch and deployed a revision to staging.",
-  materials = "%{lab.environment}. %{resources (activities recovery).recover}. %{resources (activities repair).repair}.",
+  materials = "%{lab.environment}. %{resources (activities EX-02).recover}. %{resources (activities EX-04).repair}.",
   help = "%{baseline.support} Each student operates their own instance with wiki syntax and TA help available.",
   instructions = "Lecture — %{isolate.support} Lab — %{baseline.task} Record PostgreSQL uptime before intervention.",
   support_notes = "Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback. The default signal leaves no opportunity for application cleanup.",
@@ -32,7 +30,7 @@ let isolate = (activities session).isolate in
     {
       id = "recovery-demo",
       items = [r.competencies.recover_service],
-      software_need = recovery.capabilities.baseline,
+      software_need = EX-02.capabilities.baseline,
       tested_tools = [r.tools.docker_compose, r.tools.curl],
       kind = "Proposed demonstration",
       checkpoint = "LAB-03/EX-02/recover",
@@ -43,7 +41,7 @@ let isolate = (activities session).isolate in
     },
     {
       id = "mount-demo",
-      software_need = repair.capabilities.retain,
+      software_need = EX-04.capabilities.retain,
       tested_tools = [r.tools.docker_compose],
       kind = "Proposed demonstration",
       checkpoint = "LAB-03/EX-04/repair",
@@ -54,5 +52,5 @@ let isolate = (activities session).isolate in
       limit = "Supply the inspection command. Record predictions before hints. A supplied inspection command cannot establish independent probe selection. An absent vote cannot establish deletion of the original volume.",
     },
   ],
-  lab = schedule,
+  lab = LAB,
 }

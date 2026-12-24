@@ -1,12 +1,9 @@
 let r = import "../../../registry.ncl" in
 let { activities, resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-07/session.ncl" in
-let schedule = import "../../../../labs/lab-07/lab/lab.ncl" in
-let setup = schedule.exercises."EX-01" in
-let trace = schedule.exercises."EX-02" in
-let replay = schedule.exercises."EX-03" in
-let candidates = schedule.exercises."EX-04" in
-let inspect = (activities trace).inspect in
+let LAB = import "../../../../labs/lab-07/lab/lab.ncl" in
+let { EX-01, EX-02, EX-03, EX-04, .. } = LAB.exercises in
+let inspect = (activities EX-02).inspect in
 let lookup = (activities session).lookup in
 {
   quiz = "QUIZ-07",
@@ -21,10 +18,10 @@ let lookup = (activities session).lookup in
   limit = "Adapt supplied filters and interpret a supplied join. Keep the replay local. No patch deployment, debugger inspection or schema design is scheduled.",
   question = "Can the total be right when the choices are wrong?",
   help = "%{lookup.support} After the first attempt, offer lab hints, a partner or TA help.",
-  materials = "%{lab.environment}. %{resources (activities setup).start}. %{resources lookup}. %{resources (activities replay).compare}. %{resources (activities candidates).choose}.",
+  materials = "%{lab.environment}. %{resources (activities EX-01).start}. %{resources lookup}. %{resources (activities EX-03).compare}. %{resources (activities EX-04).choose}.",
   context = "Exercises 1 and 2 verify the app and trace a vote. Exercise 3 models two faults without changing it. Exercise 4 compares functions on independent inputs. See the [pilot decisions and gaps](../../../curriculum/week-7.md).",
   background = "Assume prior practice with persistence and request correlation. [Finding the vote handler](../../../curriculum/week-7.md#finding-the-vote-handler) is required on the first attempt. Earlier practice remains unverified.",
-  instructions = "%{(activities setup).start.task} %{inspect.support} Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
+  instructions = "%{(activities EX-01).start.task} %{inspect.support} Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
   support_notes = "Exercise budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests.",
   assessment_notes = "Sample the working trace and the candidate verdicts. The [grading cases](../../../assessment/assessment.md#week-7-counting-checks) require a separate submitted build and checker. No points follow from a replay alone.",
   outcomes = (import "outcomes.ncl") r,
@@ -38,7 +35,7 @@ let lookup = (activities session).lookup in
       outcomes = [r.outcomes.plan_07.verify_baseline],
       evidence = "Show the two draft polls and match the page request to a log event for the recorded revision.",
       limit = "The revision label is supplied at startup. Check the working copy separately.",
-      software_need = setup.capabilities.baseline,
+      software_need = EX-01.capabilities.baseline,
     },
     {
       id = "filter-demo",
@@ -50,7 +47,7 @@ let lookup = (activities session).lookup in
       outcomes = [r.outcomes.plan_07.trace_vote],
       evidence = "Ask the student to match the request, changed row and refreshed 1/1 result, explaining the control.",
       limit = "Record any supplied lookup. A guided trace cannot establish independent selection.",
-      software_need = "%{trace.capabilities.write} %{trace.capabilities.rows}",
+      software_need = "%{EX-02.capabilities.write} %{EX-02.capabilities.rows}",
     },
     {
       id = "replay-demo",
@@ -61,7 +58,7 @@ let lookup = (activities session).lookup in
       outcomes = [r.outcomes.plan_07.explain_count, r.outcomes.plan_07.distinguish_faults],
       evidence = "Explain the extra row and contrast the faulty allocation with the working tally.",
       limit = "A replay cannot demonstrate debugger use.",
-      software_need = replay.capabilities.replay,
+      software_need = EX-03.capabilities.replay,
     },
     {
       id = "repeat-demo",
@@ -73,7 +70,7 @@ let lookup = (activities session).lookup in
       outcomes = [r.outcomes.plan_07.evaluate_candidates],
       evidence = "Show a pair on which both totals pass and only one candidate gives the required counts.",
       limit = "The visible example can supply the input.",
-      software_need = candidates.capabilities.pair,
+      software_need = EX-04.capabilities.pair,
     },
     {
       id = "claim",
@@ -117,5 +114,5 @@ let lookup = (activities session).lookup in
       limit = "This probes individual reasoning but cannot demonstrate that the student ran the tests.",
     },
   ],
-  lab = schedule,
+  lab = LAB,
 }

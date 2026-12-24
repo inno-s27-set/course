@@ -1,12 +1,10 @@
 let r = import "../../../registry.ncl" in
 let { activities, resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-04/session.ncl" in
-let schedule = import "../../../../labs/lab-04/lab/lab.ncl" in
-let build = schedule.exercises."EX-01" in
-let diagnosis = schedule.exercises."EX-02" in
-let repair = schedule.exercises."EX-03" in
-let verify = (activities build)."verify-build" in
-let probe = (activities diagnosis).probe in
+let LAB = import "../../../../labs/lab-04/lab/lab.ncl" in
+let { EX-01, EX-02, EX-03, .. } = LAB.exercises in
+let verify = (activities EX-01)."verify-build" in
+let probe = (activities EX-02).probe in
 {
   quiz = "QUIZ-04",
   key = "staging",
@@ -20,10 +18,10 @@ let probe = (activities diagnosis).probe in
   limit = "Use the assigned IP and port. Defer DNS administration, TLS provisioning and production operations.",
   context = "Use the [Networking example](../../../plans/networking.md#worked-example) to separate the client location from the destination address.",
   background = "Students have applied a patch and used staging in the persistence investigation.",
-  materials = "%{lab.environment}. %{resources verify}. %{resources probe}. %{resources (activities repair).retest}.",
-  help = "%{verify.support} %{diagnosis.capabilities.response}",
-  instructions = "%{session.problem.expected} %{diagnosis.capabilities.binding} Keep the [viewer tunnel](../../../plans/networking.md#staging-access-paths) separate from direct application requests.",
-  support_notes = "Send one direct HTTP request at a time. %{diagnosis.capabilities.requests} %{diagnosis.capabilities.events}",
+  materials = "%{lab.environment}. %{resources verify}. %{resources probe}. %{resources (activities EX-03).retest}.",
+  help = "%{verify.support} %{EX-02.capabilities.response}",
+  instructions = "%{session.problem.expected} %{EX-02.capabilities.binding} Keep the [viewer tunnel](../../../plans/networking.md#staging-access-paths) separate from direct application requests.",
+  support_notes = "Send one direct HTTP request at a time. %{EX-02.capabilities.requests} %{EX-02.capabilities.events}",
   assessment_notes = "Use these as [sampled practical checks](../../../assessment/assessment.md#frequency). Record hints given. Neither adds points or a passing requirement.",
   outcomes = (import "outcomes.ncl") r,
   lecture = session,
@@ -31,7 +29,7 @@ let probe = (activities diagnosis).probe in
     {
       id = "build-demo",
       items = [r.competencies.verify_deployment],
-      software_need = "%{build.capabilities.baseline} Include a missing-ID control.",
+      software_need = "%{EX-01.capabilities.baseline} Include a missing-ID control.",
       kind = "Proposed demonstration",
       checkpoint = "LAB-04/EX-01/verify-build",
       outcomes = [r.outcomes.plan_04.verify_build],
@@ -41,7 +39,7 @@ let probe = (activities diagnosis).probe in
     },
     {
       id = "route-demo",
-      software_need = "%{repair.capabilities.binding} %{repair.capabilities.requests} Match the fresh laptop response to its application event.",
+      software_need = "%{EX-03.capabilities.binding} %{EX-03.capabilities.requests} Match the fresh laptop response to its application event.",
       kind = "Proposed demonstration",
       checkpoint = "LAB-04/EX-03/retest",
       outcomes = [r.outcomes.plan_04.locate_failed_hop, r.outcomes.plan_04.verify_publication],
@@ -51,5 +49,5 @@ let probe = (activities diagnosis).probe in
       limit = "Provide the host diagram and prepared view. A working tunnel cannot establish direct access.",
     },
   ],
-  lab = schedule,
+  lab = LAB,
 }
