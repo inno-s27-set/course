@@ -5,7 +5,6 @@
 - design
 - links to lab repos
 
-
 ## TODO
 
 - [x] Software still in the model
@@ -40,7 +39,7 @@
 - [ ] think about security of our systems so that students don't hack them
 - [ ] and if they hack, we should be able to identify who did that
 - [ ] What to discuss with TAs weekly?
-- [ ] Some tasks about problems with students' submissions using Python's vulnerabilities? 
+- [ ] Some tasks about problems with students' submissions using Python's vulnerabilities?
 - [ ] Or, getting root where you shouldn't using linux vulnerabilities?
 - [ ] Seems to do another course - oral spot check
 - [ ] oral spot check - reproduce or explain why this patch, not that
@@ -49,7 +48,8 @@
 - [ ] TAs are humans - hard to talk 6 hours in a row (2 labs per day) - need to decide how many spot checks to expect
   - TA may withstand more but we shouldn't force
 - [ ] Introduce debugger earlier
-- [ ] Don't split into investigation and evidence and evaluation and repair. They repair in each lab
+- [ ] Don't split into investigation and evidence and evaluation and repair.
+      They repair in each lab
 - [ ] Choose when which competencies will be introduced and which tools
 - [ ] Identify things that we need to check
 - [ ] Revise which competencies the exam can check
@@ -57,13 +57,16 @@
 - [ ] Acquaintance level with tools
 - [ ] Revise proposed vs existing
 - [ ] Replace weeks with plans
-- [ ] We have repos and technologies in external. Maybe we could use this in justification for the choice of technologies for set. Then, we'll need to store info inside course repo.
+- [ ] We have repos and technologies in external.
+      Maybe we could use this in justification for the choice of technologies for set.
+      Then, we'll need to store info inside course repo.
 
-    Maybe we could clone repositories and study them more in-depth to see which are about fullstack and which tools they use
+  Maybe we could clone repositories and study them more in-depth to see which are about fullstack and which tools they use
 
-    We have data from swp 26, maybe next year, we'll need to provide data about swp 27 in a similar manner
+  We have data from swp 26, maybe next year, we'll need to provide data about swp 27 in a similar manner
 
-    What could be layout that supports several years
+  What could be layout that supports several years
+
 - [ ] Class polls?
 - [ ] Justify with evidence from swp
 - [ ] remove references to local notes in PP
@@ -98,17 +101,22 @@
 - [ ] Remove plan adapters from registry
 - [ ] Add Nickel to tools
 - [ ] Improve example in LAB-07/EX-03 to avoid connotations
-      
+
       ```
       ex=lab/exercises/exercise-03
       git apply "$ex/change.patch"
       ```
-- [ ] In some places, we access id of something although we could use the typed record itself. For example, in lab-07, exercise 03, requires is for composite_key id
+
+- [ ] In some places, we access id of something although we could use the typed record itself.
+      For example, in lab-07, exercise 03, requires is for composite_key id
 - [ ] Simplify catalog.ncl to make records clickable and findable
+- [ ] Review assessment, delivery, helpers readme, curriculum, plans articles, checks.md, handoff.md
 
 ## Important
 
-- [ ] What is outcome? Where could we define it? Should lecture and lab have separate outcomes?
+- [ ] What is outcome?
+      Where could we define it?
+      Should lecture and lab have separate outcomes?
 - [ ] Track early leaves to see how many finish the lab during the lab
 - [ ] Where can we spare time for investigation?
   - [ ] Drop PR reviews
@@ -121,8 +129,9 @@
 - Tmate to connect to student's machine?
 - Check agents' logs - when they appeared?
 - [ ] Cap the complexity of codebase proportional to familiarity (for how many labs they work with the codebase)
-  
+
   - Potential metrics:
     - size
     - number of frs
+
 - Add extra labs that use debugging gym because they're more realistic?
