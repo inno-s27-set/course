@@ -61,6 +61,7 @@
       mdFormat = {
         enable = true;
         excludes = [
+          "backlog/**"
           "lab-vms/**"
           "meetings/**"
           "private/**"
