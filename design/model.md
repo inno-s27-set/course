@@ -221,7 +221,7 @@ An implemented exercise identifies its directory in the lab revision pinned by t
 The [lab exercise specification](helpers/README.md#schedule-an-exercise) owns the goal, prerequisites and locally identified activities.
 Each activity gives a duration estimate, prompt, support, decisions, expected evidence and an ordered list of operations.
 Distinguish choices supplied by the instructor from those students make, including who selects the evidence.
-The lab lists exercises in recommended order. Each exercise owns its time budget and supplies a starting state that students can reproduce independently. The weekly plan combines the lab schedule with the lecture and checks.
+The lab maps exercise IDs to specs. Ascending IDs give the recommended order. Each exercise owns its time budget and supplies a starting state that students can reproduce independently. The weekly plan combines the lab schedule with the lecture and checks.
 Only scheduled activities contribute to planned coverage.
 Follow their outcomes to find the relevant checks.
 

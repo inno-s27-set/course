@@ -68,9 +68,10 @@ class LabTests(unittest.TestCase):
         before = resolve(self.course, ref)
         self.assertEqual(before["task"], "Sketch the final rows.")
         self.assertEqual(resolve(self.course, "LAB-08/EX-03/predict")["task"], "Draw the final rows.")
-        self.replace(self.schedule, "EX-01", "EX-02")
-        self.replace(self.schedule, "EX-03", "EX-01")
-        self.replace(self.schedule, "EX-02", "EX-03")
+        lines = self.schedule.read_text().splitlines(keepends=True)
+        entries = [line for line in lines if '"EX-' in line]
+        self.replace(self.schedule, "".join(entries), "".join(reversed(entries)))
+        self.assertEqual(list(load_lab(self.lab)["LAB-07"]["exercises"]), ["EX-01", "EX-03"])
         self.replace(self.exercise, "Check the stored votes", "Read the rows")
         self.assertEqual(resolve(self.course, ref), before)
         with self.assertRaisesRegex(ValueError, "Unknown lab reference"):
@@ -90,7 +91,8 @@ class LabTests(unittest.TestCase):
         self.assertTrue(exercise["instructor"]["evidence"])
 
     def test_draft_has_own_budget_and_cannot_be_released(self):
-        self.replace(self.schedule, '"EX-03"', '"EX-02", "EX-03"')
+        entry = '"EX-02" = import "exercises/exercise-02/exercise.ncl", '
+        self.replace(self.schedule, '"EX-03"', entry + '"EX-03"')
         for number in ("02", "03"):
             spec = self.exercise.parent.parent / f"exercise-{number}/exercise.ncl"
             spec.parent.mkdir(exist_ok=True)
@@ -105,7 +107,7 @@ class LabTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Cannot release draft"):
             generate(self.lab, release=release)
         self.assertFalse(release.exists())
-        self.replace(self.schedule, '"EX-02", ', "")
+        self.replace(self.schedule, entry, "")
         self.replace(self.exercise, "minutes = 25", "minutes = 45")
         with self.assertRaisesRegex(ValueError, "Unscheduled exercise"):
             generate(self.lab)
@@ -184,9 +186,9 @@ class LabTests(unittest.TestCase):
     def test_invalid_sources(self):
         for path, old, new, error in [
             (self.schedule, "LAB-07", "LAB-08", "unexpected lab ID"),
-            (self.schedule, "EX-01", "EX-03", "contract"),
-            (self.schedule, "EX-01", "EX-02", "Missing LAB-07/EX-02"),
-            (self.schedule, '"EX-01"', '{ id = "orient" }', "contract"),
+            (self.schedule, "exercise-01", "exercise-02", "exercise-02"),
+            (self.schedule, "EX-01", "EX-02", "expected EX-02, found EX-01"),
+            (self.schedule, "EX-01", "orient", "expected orient"),
             (self.schedule, "170", "169", "allocated 170 of 169"),
             (self.exercise, "minutes = 45", "minutes = 46", "exercise budget"),
             (self.exercise, "minutes = 45", "minutes = 0", "contract"),

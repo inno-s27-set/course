@@ -33,18 +33,6 @@ def index_activities(scope, activities, registry, index):
         earlier.add(step["id"])
 
 
-def read_exercise(root, ident, key, index):
-    ref = f"{ident}/{key}"
-    path = root / "exercises" / f"exercise-{key[3:]}" / "exercise.ncl"
-    if not path.is_file():
-        raise ValueError(f"Missing {ref} at {path}")
-    exercise = export_nickel(path, HELPERS.parent / "labs/spec.ncl")
-    if exercise["id"] != key:
-        raise ValueError(f"{path}: expected {key}, found {exercise['id']}")
-    add(index, ref, exercise)
-    return exercise
-
-
 def load_lab(checkout):
     root = checkout / "lab"
     lab = export_nickel(root / "lab.ncl", HELPERS.parent / "labs/lab.ncl")
@@ -53,7 +41,6 @@ def load_lab(checkout):
 
 def index_lab(checkout, lab):
     """Validate and index exercises against an already evaluated schedule."""
-    root = checkout / "lab"
     design = HELPERS.parent
     registry = export_nickel(design / "registry.ncl")
     registry["items"] = {ref for group in ("concepts", "principles", "competencies")
@@ -68,9 +55,12 @@ def index_lab(checkout, lab):
     shared = sum(minutes for minutes, _ in ROUTINE)
     if total not in (0, shared):
         raise ValueError(f"{ident}: shared routine must be 0 or {shared} minutes")
-    for key in lab["exercises"]:
-        exercise = read_exercise(root, ident, key, index)
+    lab["exercises"] = dict(sorted(lab["exercises"].items()))
+    for key, exercise in lab["exercises"].items():
         ref = f"{ident}/{key}"
+        if exercise["id"] != key:
+            raise ValueError(f"{ident}: expected {key}, found {exercise['id']}")
+        add(index, ref, exercise)
         total += exercise["minutes"]
         check_refs(ref, exercise.get("requires", []), registry["items"])
         steps = exercise.get("activities", [])

@@ -31,7 +31,7 @@ def lab_steps(plan, index):
     lab = f"LAB-{plan['week']:02}"
     steps = []
     entries = []
-    for key in index[lab]["exercises"]:
+    for key in sorted(index[lab]["exercises"]):
         scope = f"{lab}/{key}"
         exercise = index[scope]
         entries.append((len(steps), scope, exercise.get("requires", [])))

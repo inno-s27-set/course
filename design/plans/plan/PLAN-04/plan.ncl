@@ -1,9 +1,10 @@
 let r = import "../../../registry.ncl" in
 let { activities, resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-04/session.ncl" in
-let build = import "../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl" in
-let diagnosis = import "../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl" in
-let repair = import "../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl" in
+let schedule = import "../../../../labs/lab-04/lab/lab.ncl" in
+let build = schedule.exercises."EX-01" in
+let diagnosis = schedule.exercises."EX-02" in
+let repair = schedule.exercises."EX-03" in
 let verify = (activities build)."verify-build" in
 let probe = (activities diagnosis).probe in
 {
@@ -50,5 +51,5 @@ let probe = (activities diagnosis).probe in
       limit = "Provide the host diagram and prepared view. A working tunnel cannot establish direct access.",
     },
   ],
-  lab = import "../../../../labs/lab-04/lab/lab.ncl",
+  lab = schedule,
 }

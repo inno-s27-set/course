@@ -61,7 +61,7 @@ LAB = """{
   routine_minutes = 80,
   environment = "Local replay",
   stack = ["TOOL-024"],
-  exercises = ["EX-01"],
+  exercises = { "EX-01" = import "exercises/exercise-01/exercise.ncl" },
 }
 """
 
@@ -191,7 +191,8 @@ class ExerciseTests(unittest.TestCase):
         self.assertIn("[W1 · LAB-01/EX-01/run](../plans/plan/PLAN-01/README.md#operations-and-tools)", tools)
 
     def test_mixed_schedule_retains_draft_budget_and_capabilities(self):
-        self.lab.write_text(LAB.replace("180", "190").replace('"EX-01"', '"EX-01", "EX-02"'))
+        self.lab.write_text(LAB.replace("180", "190").replace(
+            'exercises = {', 'exercises = { "EX-02" = import "exercises/exercise-02/exercise.ncl",'))
         draft = self.exercise.parent.parent / "exercise-02/exercise.ncl"
         draft.parent.mkdir()
         draft.write_text("""{
@@ -308,7 +309,7 @@ class ExerciseTests(unittest.TestCase):
         other.write_text(EX.replace("EX-01", "EX-02"))
         with self.assertRaisesRegex(ValueError, "Missing directory"):
             check_directory(self.course, lab.name, pin, "lab/exercises/exercise-02")
-        self.lab.write_text(LAB.replace("EX-01", "EX-02"))
+        self.lab.write_text(LAB.replace("EX-01", "EX-02").replace("exercise-01", "exercise-02"))
         with self.assertRaisesRegex(ValueError, "sources differ"):
             self.plan()
 

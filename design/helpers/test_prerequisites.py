@@ -47,10 +47,10 @@ class PrerequisiteTests(unittest.TestCase):
     def test_sibling_exercise_cannot_supply_required_learning(self):
         self.labs[7]["LAB-07/EX-01/trace"]["teaching"][ITEM] = "independent"
         self.assertEqual(self.entry()[2], "Missing")
-        self.lab["exercises"].reverse()
+        self.lab["exercises"] = dict(reversed(self.lab["exercises"].items()))
         _, use, status, events = self.entry()
-        self.assertEqual((use.order, status), (1, "Missing"))
-        self.assertEqual(events[-1].guidance, "independent")
+        self.assertEqual((use.order, status), (3, "Missing"))
+        self.assertIn(("LAB-07/EX-01/trace", "independent"), [(e.source, e.guidance) for e in events])
         del self.plans[6]["reviewed_items"]
         self.assertEqual(self.entry()[2], "Unknown")
 

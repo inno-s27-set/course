@@ -6,5 +6,8 @@ let Lab = import "../../../../labs/lab.ncl" in
   stack = [r.tools.fastapi, r.tools.postgresql],
   minutes = 170,
   routine_minutes = 80,
-  exercises = ["EX-01", "EX-03"],
+  exercises = {
+    "EX-01" = import "exercises/exercise-01/exercise.ncl",
+    "EX-03" = import "exercises/exercise-03/exercise.ncl",
+  },
 } | Lab

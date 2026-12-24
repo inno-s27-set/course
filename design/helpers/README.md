@@ -142,10 +142,10 @@ Pass additional exportable Nickel files as arguments to include standalone cases
 See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.
 
 Instructors author plans with the [private labs checkout](../labs/lifecycle.md#instructor-checkout) at the revision pinned by the course.
-Plans may import lab and exercise definitions directly. Reuse those definitions when a plan needs information the lab already owns.
+Import the lab once and read its exercise records by ID, as in [PLAN-07](../plans/plan/PLAN-07/plan.ncl).
 Open the [register](../plans/README.md) and follow the source link for a plan.
 Weeks 1–10 import `lab` from `labs/lab-NN/lab/lab.ncl`.
-Edit the recommended exercise order and shared software requirements there. Edit each budget in its exercise.
+Edit exercise imports and shared software requirements there. The recommended order follows ascending exercise IDs. Edit each budget in its exercise.
 Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
 For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.
 Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectures/lecture-03/session.ncl) and [Week 7](../../lectures/lecture-07/session.ncl) sessions.
@@ -305,7 +305,7 @@ An operation has no shared ID. Refer to its activity and position when reviewing
 ### Schedule an exercise
 
 Edit [student instructions](../labs/README.md#lab-owned-nickel-specifications) in the private lab.
-List the local `EX-NN` ID once in `lab/lab.ncl`.
+Import the spec under its local `EX-NN` key in the `exercises` record of `lab/lab.ncl`.
 Give the exercise its own problem, starting state, time budget and observable result.
 Share setup instructions and provide a fresh fixture when another exercise could have changed the state.
 An exercise can require prior learning. It must work without completing another exercise.

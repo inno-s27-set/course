@@ -1,10 +1,11 @@
 let r = import "../../../registry.ncl" in
 let { activities, resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-07/session.ncl" in
-let setup = import "../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl" in
-let trace = import "../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl" in
-let replay = import "../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl" in
-let candidates = import "../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl" in
+let schedule = import "../../../../labs/lab-07/lab/lab.ncl" in
+let setup = schedule.exercises."EX-01" in
+let trace = schedule.exercises."EX-02" in
+let replay = schedule.exercises."EX-03" in
+let candidates = schedule.exercises."EX-04" in
 let inspect = (activities trace).inspect in
 let lookup = (activities session).lookup in
 {
@@ -116,5 +117,5 @@ let lookup = (activities session).lookup in
       limit = "This probes individual reasoning but cannot demonstrate that the student ran the tests.",
     },
   ],
-  lab = import "../../../../labs/lab-07/lab/lab.ncl",
+  lab = schedule,
 }

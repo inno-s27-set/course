@@ -194,7 +194,8 @@ class PlanTests(unittest.TestCase):
             self.assertIn(path, (self.records / plan["id"] / "plan.ncl").read_text())
             source = self.records / plan["id"] / "plan.ncl"
             lab = f"labs/lab-{week:02}/lab/lab.ncl"
-            self.assertIn(f'lab = import "../../../../{lab}"', source.read_text())
+            self.assertEqual(source.read_text().count(f'import "../../../../{lab}"'), 1)
+            self.assertNotIn("/exercise.ncl", source.read_text())
             self.assertEqual(export_nickel(source)["lab"], export_nickel(self.root.parents[1] / lab))
             session = export_nickel(self.root.parents[1] / path)
             self.assertEqual("activities" in session, week in (3, 7))

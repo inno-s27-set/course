@@ -1,9 +1,10 @@
 let r = import "../../../registry.ncl" in
 let { activities, resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-03/session.ncl" in
-let setup = import "../../../../labs/lab-03/lab/exercises/exercise-01/exercise.ncl" in
-let recovery = import "../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl" in
-let repair = import "../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl" in
+let schedule = import "../../../../labs/lab-03/lab/lab.ncl" in
+let setup = schedule.exercises."EX-01" in
+let recovery = schedule.exercises."EX-02" in
+let repair = schedule.exercises."EX-04" in
 let baseline = (activities setup).baseline in
 let isolate = (activities session).isolate in
 {
@@ -53,5 +54,5 @@ let isolate = (activities session).isolate in
       limit = "Supply the inspection command. Record predictions before hints. A supplied inspection command cannot establish independent probe selection. An absent vote cannot establish deletion of the original volume.",
     },
   ],
-  lab = import "../../../../labs/lab-03/lab/lab.ncl",
+  lab = schedule,
 }

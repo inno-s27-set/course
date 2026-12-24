@@ -1,4 +1,5 @@
 let contracts = import "../contracts.ncl" in
+let Spec = import "spec.ncl" in
 {
   problem | optional | contracts.problem,
   id | contracts.lab_id,
@@ -7,5 +8,6 @@ let contracts = import "../contracts.ncl" in
   software_requirements | optional | contracts.strings,
   minutes | std.number.PosNat,
   routine_minutes | std.number.Nat | default = 0,
-  exercises | Array contracts.lab_exercise_id | std.array.NonEmpty | contracts.unique,
+  exercises | { _ : Spec }
+    | std.contract.from_predicate (fun specs => std.record.fields specs != []),
 }

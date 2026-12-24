@@ -131,7 +131,7 @@ Before publication, [verify every patch in the student release](lifecycle.md#pre
 ## Lab-owned Nickel specifications
 
 The [public fixture](../helpers/fixtures/lab-07/lab/lab.ncl) shows how to author a lab in the course checkout.
-For Labs 01–10, list local IDs in recommended order in `lab/lab.ncl`, for example `exercises = ["EX-01", "EX-02"]`.
+For Labs 01–10, the `exercises` record in `lab/lab.ncl` maps local IDs to imported specs. The recommended order follows ascending IDs regardless of field order.
 The lab owns its environment, software requirements, stack, total time and shared routine.
 Each `exercise.ncl` owns its minutes, student instructions and teaching material.
 Weekly plans import the schedule as `lab`. Reports and student pages read the same schedule.
@@ -144,7 +144,7 @@ When the exercise is ready, remove the draft field and complete the full contrac
    In a pinned checkout, use `../../../design/labs/lab.ncl` and `../../../design/registry.ncl` from `lab/lab.ncl`.
    Exercise specs need two more `../` segments.
    Give the lab a stable `LAB-NN` ID, describe its environment and list its stack.
-   List each exercise ID once.
+   Import each spec under its matching ID, as in `"EX-01" = import "exercises/exercise-01/exercise.ncl"`.
 2. Put each [exercise spec](../helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
    Match its `EX-NN` ID to the directory and keep it through title or schedule changes.
    Use the [exercise contract](exercise.ncl). Put publishable instructions in `student` and private evidence in `instructor`.
