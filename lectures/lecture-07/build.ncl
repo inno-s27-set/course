@@ -1,9 +1,9 @@
-let plan = import "../../design/plans/plan/PLAN-007/plan.ncl" in
+let plan = import "../../design/plans/plan/PLAN-07/plan.ncl" in
 let material = import "lecture.ncl" in
 {
   document_title = material.document_title,
   slides = material.slides,
-  plan_id = "PLAN-007",
+  plan_id = "PLAN-07",
   problem_id = plan.problem_id,
   question = plan.problem,
   topic = plan.notes,

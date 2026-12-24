@@ -99,24 +99,27 @@
     postgresql = "TOOL-033",
   },
   outcomes = {
-    plan_003 = {
-      service_baseline = "PLAN-003/OUT-00",
-      restart_service = "PLAN-003/OUT-01",
-      diagnose_storage = "PLAN-003/OUT-02",
-      repair_mount = "PLAN-003/OUT-03",
+    plan_03 = {
+      service_baseline = "PLAN-03/OUT-00",
+      restart_service = "PLAN-03/OUT-01",
+      diagnose_storage = "PLAN-03/OUT-02",
+      repair_mount = "PLAN-03/OUT-03",
     },
-    plan_004 = {
-      verify_build = "PLAN-004/OUT-01",
-      locate_failed_hop = "PLAN-004/OUT-02",
-      verify_publication = "PLAN-004/OUT-03",
+    plan_003 = plan_03,
+    plan_04 = {
+      verify_build = "PLAN-04/OUT-01",
+      locate_failed_hop = "PLAN-04/OUT-02",
+      verify_publication = "PLAN-04/OUT-03",
     },
-    plan_007 = {
-      verify_baseline = "PLAN-007/OUT-06",
-      trace_vote = "PLAN-007/OUT-01",
-      explain_count = "PLAN-007/OUT-02",
-      distinguish_faults = "PLAN-007/OUT-03",
-      evaluate_candidates = "PLAN-007/OUT-04",
-      vary_case = "PLAN-007/OUT-05",
+    plan_004 = plan_04,
+    plan_07 = {
+      verify_baseline = "PLAN-07/OUT-06",
+      trace_vote = "PLAN-07/OUT-01",
+      explain_count = "PLAN-07/OUT-02",
+      distinguish_faults = "PLAN-07/OUT-03",
+      evaluate_candidates = "PLAN-07/OUT-04",
+      vary_case = "PLAN-07/OUT-05",
     },
+    plan_007 = plan_07,
   },
 }

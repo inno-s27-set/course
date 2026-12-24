@@ -24,7 +24,7 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
   In the staging lab, time the first [OpenObserve lookup](../plans/observability.md#introducing-openobserve) alongside the network checks.
-  See the [counting plan](../plans/plan/PLAN-007/README.md) for the timed steps and assessment coverage.
+  See the [counting plan](../plans/plan/PLAN-07/README.md) for the timed steps and assessment coverage.
   See the [800-minute budget and pilot checkpoints](weeks.md#practice-budget) for proposed cuts and timing risks.
   In the telemetry lab, supply the dashboard filters if setup runs long.
 - **How much can we verify individually?**
@@ -107,11 +107,11 @@ Keep exam minimums provisional pending [timing, TA agreement and institutional r
 
 ## Week 1 — A teammate cannot start the application
 
-[PLAN-001](../plans/plan/PLAN-001/README.md) · draft · Prerequisite weeks — none
+[PLAN-01](../plans/plan/PLAN-01/README.md) · draft · Prerequisite weeks — none
 
-**Implementation** · [Instructor brief](../plans/plan/PLAN-001/brief.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-01/brief.md)
 
-**Lab exercises** · [LAB-01/EX-01 · 1. Check your development environment](../plans/plan/PLAN-001/brief.md#lab-01ex-01), [LAB-01/EX-02 · 2. Run the vote counter](../plans/plan/PLAN-001/brief.md#lab-01ex-02), [LAB-01/EX-03 · 3. Review a patch and repeat the check](../plans/plan/PLAN-001/brief.md#lab-01ex-03)
+**Lab exercises** · [LAB-01/EX-01 · 1. Check your development environment](../plans/plan/PLAN-01/brief.md#lab-01ex-01), [LAB-01/EX-02 · 2. Run the vote counter](../plans/plan/PLAN-01/brief.md#lab-01ex-02), [LAB-01/EX-03 · 3. Review a patch and repeat the check](../plans/plan/PLAN-01/brief.md#lab-01ex-03)
 
 [Topic notes](../delivery/lab-lifecycle.md) · Runnable foundation
 
@@ -131,11 +131,11 @@ Predict the latest choice for each voter in a Python dictionary. A Nix shell pin
 
 ## Week 2 — The teacher still sees the wrong poll results after a merge
 
-[PLAN-002](../plans/plan/PLAN-002/README.md) · draft · Prerequisite weeks — 1
+[PLAN-02](../plans/plan/PLAN-02/README.md) · draft · Prerequisite weeks — 1
 
-**Implementation** · [Instructor brief](../plans/plan/PLAN-002/brief.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-02/brief.md)
 
-**Lab exercises** · [LAB-02/EX-01 · 1. Run the local app](../plans/plan/PLAN-002/brief.md#lab-02ex-01), [LAB-02/EX-02 · 2. Trace the wrong results link](../plans/plan/PLAN-002/brief.md#lab-02ex-02), [LAB-02/EX-03 · 3. Review the link correction](../plans/plan/PLAN-002/brief.md#lab-02ex-03), [LAB-02/EX-04 · 4. Verify the deployed revision](../plans/plan/PLAN-002/brief.md#lab-02ex-04)
+**Lab exercises** · [LAB-02/EX-01 · 1. Run the local app](../plans/plan/PLAN-02/brief.md#lab-02ex-01), [LAB-02/EX-02 · 2. Trace the wrong results link](../plans/plan/PLAN-02/brief.md#lab-02ex-02), [LAB-02/EX-03 · 3. Review the link correction](../plans/plan/PLAN-02/brief.md#lab-02ex-03), [LAB-02/EX-04 · 4. Verify the deployed revision](../plans/plan/PLAN-02/brief.md#lab-02ex-04)
 
 [Topic notes](../delivery/collaboration.md) · Individual contributions
 
@@ -158,11 +158,11 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 3 — Votes disappear when a container is replaced
 
-[PLAN-003](../plans/plan/PLAN-003/README.md) · draft · Prerequisite weeks — 1, 2
+[PLAN-03](../plans/plan/PLAN-03/README.md) · draft · Prerequisite weeks — 1, 2
 
-**Implementation** · [Instructor brief](../plans/plan/PLAN-003/brief.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-03/brief.md)
 
-**Lab exercises** · [LAB-03/EX-01 · 1. Start the recovery environment](../plans/plan/PLAN-003/brief.md#lab-03ex-01), [LAB-03/EX-02 · 2. Recover a stalled save](../plans/plan/PLAN-003/brief.md#lab-03ex-02), [LAB-03/EX-03 · 3. Compare restart and replacement](../plans/plan/PLAN-003/brief.md#lab-03ex-03), [LAB-03/EX-04 · 4. Verify the storage repair](../plans/plan/PLAN-003/brief.md#lab-03ex-04)
+**Lab exercises** · [LAB-03/EX-01 · 1. Start the recovery environment](../plans/plan/PLAN-03/brief.md#lab-03ex-01), [LAB-03/EX-02 · 2. Recover a stalled save](../plans/plan/PLAN-03/brief.md#lab-03ex-02), [LAB-03/EX-03 · 3. Compare restart and replacement](../plans/plan/PLAN-03/brief.md#lab-03ex-03), [LAB-03/EX-04 · 4. Verify the storage repair](../plans/plan/PLAN-03/brief.md#lab-03ex-04)
 
 [Topic notes](../plans/containers.md) · Reproducible configuration
 
@@ -187,11 +187,11 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 4 — The service responds on the VM but the laptop cannot reach it
 
-[PLAN-004](../plans/plan/PLAN-004/README.md) · draft · Prerequisite weeks — 2, 3
+[PLAN-04](../plans/plan/PLAN-04/README.md) · draft · Prerequisite weeks — 2, 3
 
-**Implementation** · [Instructor brief](../plans/plan/PLAN-004/brief.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-04/brief.md)
 
-**Lab exercises** · [LAB-04/EX-01 · 1. Verify the running build](../plans/plan/PLAN-004/brief.md#lab-04ex-01), [LAB-04/EX-02 · 2. Trace the unreachable request](../plans/plan/PLAN-004/brief.md#lab-04ex-02), [LAB-04/EX-03 · 3. Retest the route](../plans/plan/PLAN-004/brief.md#lab-04ex-03)
+**Lab exercises** · [LAB-04/EX-01 · 1. Verify the running build](../plans/plan/PLAN-04/brief.md#lab-04ex-01), [LAB-04/EX-02 · 2. Trace the unreachable request](../plans/plan/PLAN-04/brief.md#lab-04ex-02), [LAB-04/EX-03 · 3. Retest the route](../plans/plan/PLAN-04/brief.md#lab-04ex-03)
 
 [Topic notes](../plans/networking.md) · Release verification
 
@@ -215,11 +215,11 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 5 — A teacher cannot close their own poll
 
-[PLAN-005](../plans/plan/PLAN-005/README.md) · draft · Prerequisite weeks — 4
+[PLAN-05](../plans/plan/PLAN-05/README.md) · draft · Prerequisite weeks — 4
 
-**Implementation** · [Instructor brief](../plans/plan/PLAN-005/brief.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-05/brief.md)
 
-**Lab exercises** · [LAB-05/EX-01 · 1. Start the local teacher session](../plans/plan/PLAN-005/brief.md#lab-05ex-01), [LAB-05/EX-02 · 2. Trace a teacher session](../plans/plan/PLAN-005/brief.md#lab-05ex-02), [LAB-05/EX-03 · 3. Inspect the ownership check](../plans/plan/PLAN-005/brief.md#lab-05ex-03), [LAB-05/EX-04 · 4. Check both teachers](../plans/plan/PLAN-005/brief.md#lab-05ex-04)
+**Lab exercises** · [LAB-05/EX-01 · 1. Start the local teacher session](../plans/plan/PLAN-05/brief.md#lab-05ex-01), [LAB-05/EX-02 · 2. Trace a teacher session](../plans/plan/PLAN-05/brief.md#lab-05ex-02), [LAB-05/EX-03 · 3. Inspect the ownership check](../plans/plan/PLAN-05/brief.md#lab-05ex-03), [LAB-05/EX-04 · 4. Check both teachers](../plans/plan/PLAN-05/brief.md#lab-05ex-04)
 
 [Topic notes](../plans/browser.md) · Customer access
 
@@ -242,11 +242,11 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 6 — A valid vote change gets the wrong status
 
-[PLAN-006](../plans/plan/PLAN-006/README.md) · draft · Prerequisite weeks — 5
+[PLAN-06](../plans/plan/PLAN-06/README.md) · draft · Prerequisite weeks — 5
 
-**Implementation** · [Instructor brief](../plans/plan/PLAN-006/brief.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-06/brief.md)
 
-**Lab exercises** · [LAB-06/EX-01 · 1. Prepare the vote change](../plans/plan/PLAN-006/brief.md#lab-06ex-01), [LAB-06/EX-02 · 2. Trace a vote change](../plans/plan/PLAN-006/brief.md#lab-06ex-02), [LAB-06/EX-03 · 3. Check the status repair](../plans/plan/PLAN-006/brief.md#lab-06ex-03), [LAB-06/EX-04 · 4. Test a switch after closure](../plans/plan/PLAN-006/brief.md#lab-06ex-04)
+**Lab exercises** · [LAB-06/EX-01 · 1. Prepare the vote change](../plans/plan/PLAN-06/brief.md#lab-06ex-01), [LAB-06/EX-02 · 2. Trace a vote change](../plans/plan/PLAN-06/brief.md#lab-06ex-02), [LAB-06/EX-03 · 3. Check the status repair](../plans/plan/PLAN-06/brief.md#lab-06ex-03), [LAB-06/EX-04 · 4. Test a switch after closure](../plans/plan/PLAN-06/brief.md#lab-06ex-04)
 
 [Topic notes](../plans/backend.md) · Maintenance and architecture
 
@@ -269,11 +269,11 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 7 — Why does Ana’s vote still count for A after the total is fixed?
 
-[PLAN-007](../plans/plan/PLAN-007/README.md) · draft · Prerequisite weeks — 6, 3
+[PLAN-07](../plans/plan/PLAN-07/README.md) · draft · Prerequisite weeks — 6, 3
 
-**Implementation** · [Instructor brief](../plans/plan/PLAN-007/brief.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-07/brief.md)
 
-**Lab exercises** · [LAB-07/EX-01 · 1. Run and verify the application](../plans/plan/PLAN-007/brief.md#lab-07ex-01), [LAB-07/EX-02 · 2. Change a vote](../plans/plan/PLAN-007/brief.md#lab-07ex-02), [LAB-07/EX-03 · 3. Explain two wrong results](../plans/plan/PLAN-007/brief.md#lab-07ex-03), [LAB-07/EX-04 · 4. Compare two repairs](../plans/plan/PLAN-007/brief.md#lab-07ex-04)
+**Lab exercises** · [LAB-07/EX-01 · 1. Run and verify the application](../plans/plan/PLAN-07/brief.md#lab-07ex-01), [LAB-07/EX-02 · 2. Change a vote](../plans/plan/PLAN-07/brief.md#lab-07ex-02), [LAB-07/EX-03 · 3. Explain two wrong results](../plans/plan/PLAN-07/brief.md#lab-07ex-03), [LAB-07/EX-04 · 4. Compare two repairs](../plans/plan/PLAN-07/brief.md#lab-07ex-04)
 
 [Topic notes](../plans/database.md) · Changed acceptance criteria
 
@@ -300,11 +300,11 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 8 — CI passes while a changed vote counts for the wrong choice
 
-[PLAN-008](../plans/plan/PLAN-008/README.md) · draft · Prerequisite weeks — 2, 7
+[PLAN-08](../plans/plan/PLAN-08/README.md) · draft · Prerequisite weeks — 2, 7
 
-**Implementation** · [Instructor brief](../plans/plan/PLAN-008/brief.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-08/brief.md)
 
-**Lab exercises** · [LAB-08/EX-01 · 1. Run the baseline tests](../plans/plan/PLAN-008/brief.md#lab-08ex-01), [LAB-08/EX-02 · 2. Read the passing workflow](../plans/plan/PLAN-008/brief.md#lab-08ex-02), [LAB-08/EX-03 · 3. Test each choice](../plans/plan/PLAN-008/brief.md#lab-08ex-03), [LAB-08/EX-04 · 4. Compare the candidate repairs](../plans/plan/PLAN-008/brief.md#lab-08ex-04)
+**Lab exercises** · [LAB-08/EX-01 · 1. Run the baseline tests](../plans/plan/PLAN-08/brief.md#lab-08ex-01), [LAB-08/EX-02 · 2. Read the passing workflow](../plans/plan/PLAN-08/brief.md#lab-08ex-02), [LAB-08/EX-03 · 3. Test each choice](../plans/plan/PLAN-08/brief.md#lab-08ex-03), [LAB-08/EX-04 · 4. Compare the candidate repairs](../plans/plan/PLAN-08/brief.md#lab-08ex-04)
 
 [Topic notes](../plans/testing.md) · Release acceptance
 
@@ -327,11 +327,11 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 9 — Poll results time out on staging
 
-[PLAN-009](../plans/plan/PLAN-009/README.md) · draft · Prerequisite weeks — 4, 6, 8
+[PLAN-09](../plans/plan/PLAN-09/README.md) · draft · Prerequisite weeks — 4, 6, 8
 
-**Implementation** · [Instructor brief](../plans/plan/PLAN-009/brief.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-09/brief.md)
 
-**Lab exercises** · [LAB-09/EX-01 · 1. Check the staging client](../plans/plan/PLAN-009/brief.md#lab-09ex-01), [LAB-09/EX-02 · 2. Trace two requests](../plans/plan/PLAN-009/brief.md#lab-09ex-02), [LAB-09/EX-03 · 3. Count failed requests](../plans/plan/PLAN-009/brief.md#lab-09ex-03), [LAB-09/EX-04 · 4. Evaluate the results report](../plans/plan/PLAN-009/brief.md#lab-09ex-04)
+**Lab exercises** · [LAB-09/EX-01 · 1. Check the staging client](../plans/plan/PLAN-09/brief.md#lab-09ex-01), [LAB-09/EX-02 · 2. Trace two requests](../plans/plan/PLAN-09/brief.md#lab-09ex-02), [LAB-09/EX-03 · 3. Count failed requests](../plans/plan/PLAN-09/brief.md#lab-09ex-03), [LAB-09/EX-04 · 4. Evaluate the results report](../plans/plan/PLAN-09/brief.md#lab-09ex-04)
 
 [Topic notes](../plans/observability.md) · Customer trial support
 
@@ -354,11 +354,11 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 ## Week 10 — Investigate a fault and justify a repair
 
-[PLAN-010](../plans/plan/PLAN-010/README.md) · draft · Prerequisite weeks — 6, 7, 8
+[PLAN-10](../plans/plan/PLAN-10/README.md) · draft · Prerequisite weeks — 6, 7, 8
 
-**Implementation** · [Instructor brief](../plans/plan/PLAN-010/brief.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-10/brief.md)
 
-**Lab exercises** · [LAB-10/EX-01 · 1. Complete the final quiz](../plans/plan/PLAN-010/brief.md#lab-10ex-01), [LAB-10/EX-02 · 2. Verify the exam workspace](../plans/plan/PLAN-010/brief.md#lab-10ex-02), [LAB-10/EX-03 · 3. Investigate the failure](../plans/plan/PLAN-010/brief.md#lab-10ex-03), [LAB-10/EX-04 · 4. Justify and submit a repair](../plans/plan/PLAN-010/brief.md#lab-10ex-04)
+**Lab exercises** · [LAB-10/EX-01 · 1. Complete the final quiz](../plans/plan/PLAN-10/brief.md#lab-10ex-01), [LAB-10/EX-02 · 2. Verify the exam workspace](../plans/plan/PLAN-10/brief.md#lab-10ex-02), [LAB-10/EX-03 · 3. Investigate the failure](../plans/plan/PLAN-10/brief.md#lab-10ex-03), [LAB-10/EX-04 · 4. Justify and submit a repair](../plans/plan/PLAN-10/brief.md#lab-10ex-04)
 
 [Topic notes](../assessment/exam.md) · Reproducible bug reports
 
@@ -379,9 +379,9 @@ Revisit one incident and compare two earlier choices under changed constraints. 
 
 ## Week 11 — A maintainer challenges the explanation for a defect
 
-[PLAN-011](../plans/plan/PLAN-011/README.md) · draft · Prerequisite weeks — 10
+[PLAN-11](../plans/plan/PLAN-11/README.md) · draft · Prerequisite weeks — 10
 
-**Implementation** · [Instructor brief](../plans/plan/PLAN-011/brief.md)
+**Implementation** · [Instructor brief](../plans/plan/PLAN-11/brief.md)
 
 **Lab exercises** · No exercises linked yet
 

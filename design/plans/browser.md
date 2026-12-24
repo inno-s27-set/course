@@ -19,7 +19,7 @@ Keep the same build and poll throughout.
 What if the fresh response itself says A = 2, B = 0 and the page agrees?
 The discrepancy is already present in the response. Check [stored choices](database.md#worked-example) and the counting path before blaming rendering.
 
-[Week 7](plan/PLAN-007/README.md#teaching-links) already guides page checks, including the sampled repeat demonstration.
+[Week 7](plan/PLAN-07/README.md#teaching-links) already guides page checks, including the sampled repeat demonstration.
 The walkthrough also compares the stored choices with the result returned after closing.
 
 ## Teaching notes
@@ -58,7 +58,7 @@ Instructor references include the [Playwright trace viewer](https://playwright.d
 
 The browser comparison is part of the scheduled trace. Count its minutes only once.
 
-Unscheduled. [LAB-07/EX-02/page](plan/PLAN-007/README.md#instructor-guide) now covers this comparison in Lab 07.
+Unscheduled. [LAB-07/EX-02/page](plan/PLAN-07/README.md#instructor-guide) now covers this comparison in Lab 07.
 The original proposal follows. Record Ana’s change while voting is open and compare the fresh results response with the page after closure. Identify the first observed discrepancy.
 
 ### Practise

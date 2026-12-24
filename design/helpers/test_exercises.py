@@ -104,7 +104,7 @@ class ExerciseTests(unittest.TestCase):
         self.course = Path(folder.name)
         self.design = self.course / "design"
         self.plans = self.design / "plans"
-        self.source = self.plans / "plan/PLAN-001/plan.ncl"
+        self.source = self.plans / "plan/PLAN-01/plan.ncl"
         self.exercise = self.course / "labs/lab-01/lab/exercises/exercise-01/exercise.ncl"
         for path, text in ((self.source, PLAN), (self.exercise, EX)):
             path.parent.mkdir(parents=True)
@@ -113,7 +113,7 @@ class ExerciseTests(unittest.TestCase):
         self.lab.write_text(LAB)
 
     def plan(self):
-        return load_plans(self.plans)["PLAN-001"]
+        return load_plans(self.plans)["PLAN-01"]
 
     def test_outcomes_resolve_only_in_the_owning_plan(self):
         self.exercise.write_text(EX.replace("OUT-01", "OUT-99"))
@@ -123,7 +123,7 @@ class ExerciseTests(unittest.TestCase):
         for source, error in [
             (PLAN.replace("requires = []", 'requires = ["OUT-01"]'), "prerequisite"),
             (PLAN.replace("CMP-004", "CMP-999"), "unknown catalogue"),
-            (PLAN.replace("OUT-01", "PLAN-001/OUT-01"), "contract"),
+            (PLAN.replace("OUT-01", "PLAN-01/OUT-01"), "contract"),
         ]:
             self.source.write_text(source)
             with self.assertRaisesRegex(ValueError, error):
@@ -143,23 +143,23 @@ class ExerciseTests(unittest.TestCase):
     def test_foreign_plan_with_same_local_number(self):
         (self.course / "labs").rename(self.course / "private")
         for source in [
-            PLAN.replace('outcomes = ["OUT-01"]', 'outcomes = ["PLAN-002/OUT-01"]', 1),
-            PLAN + '& { lecture.activities = [{ id = "poll", outcomes = ["PLAN-002/OUT-01"] }] }',
-            PLAN.replace('requires = []', 'requires = ["PLAN-002/OUT-01"]'),
+            PLAN.replace('outcomes = ["OUT-01"]', 'outcomes = ["PLAN-02/OUT-01"]', 1),
+            PLAN + '& { lecture.activities = [{ id = "poll", outcomes = ["PLAN-02/OUT-01"] }] }',
+            PLAN.replace('requires = []', 'requires = ["PLAN-02/OUT-01"]'),
         ]:
             self.source.write_text(source)
-            with self.assertRaisesRegex(ValueError, "PLAN-001.*PLAN-002/OUT-01"):
+            with self.assertRaisesRegex(ValueError, "PLAN-01.*PLAN-02/OUT-01"):
                 check_sources(self.plans)
 
     def test_duplicate_outcome_definition(self):
         plan = self.plan()
         plan["outcomes"].append(plan["outcomes"][0])
         with self.assertRaisesRegex(ValueError, "duplicate ID"):
-            validate({"PLAN-001": plan})
+            validate({"PLAN-01": plan})
 
     def test_shared_schedule(self):
         plans = load_plans(self.plans)
-        plan = plans["PLAN-001"]
+        plan = plans["PLAN-01"]
         self.assertEqual([a["id"] for a in plan["activities"]], ["LAB-01/EX-01/run", "LAB-01/EX-01/judge"])
         self.assertEqual([a.get("requires") for a in plan["activities"]], [[], ["LAB-01/EX-01/run"]])
         self.assertEqual(schedule(plan, 5, 10)["last"], 135)
@@ -181,8 +181,8 @@ class ExerciseTests(unittest.TestCase):
         self.exercise.write_text(EX.replace("fresh pair", "new input"))
         self.assertNotEqual(revision, input_revision(plan, {}, {}, self.design))
         profiles = {"prediction": ["Proposed", "Sample"], "verdict": ["Proposed", "Sample"]}
-        tools = tool_review(plans, {"checks": {"PLAN-001": profiles}}, self.plans)
-        self.assertIn("[W1 · LAB-01/EX-01/run](../plans/plan/PLAN-001/README.md#operations-and-tools)", tools)
+        tools = tool_review(plans, {"checks": {"PLAN-01": profiles}}, self.plans)
+        self.assertIn("[W1 · LAB-01/EX-01/run](../plans/plan/PLAN-01/README.md#operations-and-tools)", tools)
 
     def test_mixed_schedule_retains_draft_budget_and_capabilities(self):
         self.lab.write_text(LAB.replace("180", "190").replace('"EX-01"', '"EX-01", "EX-02"'))

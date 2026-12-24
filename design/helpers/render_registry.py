@@ -41,7 +41,7 @@ def bindings(design, folder):
 def outcome_bindings(design):
     for path in sorted((design / "plans/plan").glob("PLAN-*/outcomes.ncl")):
         plan = path.parent.name
-        if not re.fullmatch(r"PLAN-[0-9]{3}", plan):
+        if not re.fullmatch(r"PLAN-[0-9]{2}", plan):
             raise ValueError(f"Invalid plan ID {plan}")
         # Project only the keys and IDs so generation needs no existing registry.
         source = ('std.array.map (fun o => { key = o.key, id = o.id }) '
@@ -89,6 +89,9 @@ def generate(design, check):
         for key, ident in entries.items():
             lines.append(f'      {key} = "{plan}/{ident}",')
         lines.append("    },")
+        # The pinned private lab exercises still import these registry keys.
+        if plan in {"PLAN-03", "PLAN-04", "PLAN-07"}:
+            lines.append(f"    plan_0{plan[5:]} = plan_{plan[5:]},")
     result = "\n".join([*lines, "  },", "}", ""])
     output = design / "registry.ncl"
     if check:

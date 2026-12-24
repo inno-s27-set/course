@@ -5,7 +5,7 @@ Worked investigation in [A meal change with the right total](../../wiki/examples
 
 ## Worked example
 
-Before [Lab 07 exercise 2](plan/PLAN-007/brief.md#lab-07ex-02), predict both counts for poll 17.
+Before [Lab 07 exercise 2](plan/PLAN-07/brief.md#lab-07ex-02), predict both counts for poll 17.
 Ana and Ben start on A. When Ana changes to B, A should fall from two to one and B should rise from zero to one.
 
 Use a proposed read-only view with one current choice per poll and voter.
@@ -29,7 +29,7 @@ Ben accounts for the remaining A. Ana contributes only B. Omitting the poll filt
 What if the table retains every change? Use the documented latest accepted version per poll and voter before grouping.
 Without a reliable order, ask for a current-state view. Counting distinct voters within each historical choice would count Ana twice.
 
-See the [Week 7 walkthrough](plan/PLAN-007/README.md#teaching-links) for the corresponding activities.
+See the [Week 7 walkthrough](plan/PLAN-07/README.md#teaching-links) for the corresponding activities.
 
 ## What does running a SQL script demonstrate?
 
@@ -84,7 +84,7 @@ Writing a join independently and repairing an incorrect join are outside the req
 ## Week 7 paper walkthrough
 
 These are planning estimates for a prepared first-year student, with no measured timings yet.
-Follow the [instructor guide](plan/PLAN-007/README.md#instructor-guide) for nine timed activities.
+Follow the [instructor guide](plan/PLAN-07/README.md#instructor-guide) for nine timed activities.
 The working trace uses 45 minutes.
 The read-only replay and candidate comparison use 30 and 25 minutes respectively.
 Record setup time separately, then measure each reset and the help needed to complete each activity.
@@ -92,15 +92,15 @@ Save the unaided prediction, filters and last step before giving a hint.
 
 ### Provisional outcomes after the walkthrough
 
-Use the [five provisional outcomes](plan/PLAN-007/README.md#curriculum-inventory) to plan the pilot.
+Use the [five provisional outcomes](plan/PLAN-07/README.md#curriculum-inventory) to plan the pilot.
 The broader topic list above includes ideas outside the required pilot.
-Review [assessment coverage](plan/PLAN-007/README.md#assessment-coverage) before drawing conclusions from a passing API case.
+Review [assessment coverage](plan/PLAN-07/README.md#assessment-coverage) before drawing conclusions from a passing API case.
 Record any guidance during the pilot and measure TA observation time separately.
 Revisit the criteria and timing after observing a first-year student.
 
 ### Week 7 live pilot prerequisites
 
-Use the [Lab 07 brief](plan/PLAN-007/brief.md) to check the working trace and both local replays.
+Use the [Lab 07 brief](plan/PLAN-07/brief.md) to check the working trace and both local replays.
 Record any mismatch against the pinned exercise and repeat with a fresh fixture.
 
 The following prerequisites belong to the [unscheduled sequential repair proposal](#proposal--separate-a-poll-filter-fault-from-a-tally-fault).

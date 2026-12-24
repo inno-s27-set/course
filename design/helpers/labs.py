@@ -71,7 +71,7 @@ def load_lab(checkout):
         if steps and sum(step["minutes"] for step in steps) != exercise["minutes"]:
             raise ValueError(f"{ref}: activity minutes disagree with exercise budget")
         for step in steps:
-            localize_outcomes(step, f"PLAN-{int(ident[4:]):03}")
+            localize_outcomes(step, f"PLAN-{int(ident[4:]):02}")
         index_activities(ref, steps, registry, index)
 
     if total != lab["minutes"]:

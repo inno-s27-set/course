@@ -33,7 +33,7 @@ Describe supplied choices in the activity’s task or support text.
 | Outcome targets competency | The performance contributes to a broader ability. | Existing `outcomes[].targets` and `rationale` | Outcomes targeting a CMP |
 | Plan contains activities, defines outcomes and specifies checks | The plan defines the outcomes shared by lecture and lab activities. | Plan `outcomes.ncl`, lecture and exercise activities, and plan checks | Owning plan for each record |
 | Plan recommends reading | A page supplies background. | Existing `notes` path, required with a summary `check` | Plans pointing to a page |
-| Week identifies plan | Each teaching week has one plan. | `PLAN-NNN` uses the three-digit week number. | Weekly plan |
+| Week identifies plan | Each teaching week has one plan. | `PLAN-NN` uses the two-digit week number. | Weekly plan |
 | Principle relates concepts | The rule depends on these distinctions. | Existing concept links in the principle statement | Principles using a concept |
 | Problem anchors plan | A plan can select one central problem. Several plans can select the same problem. | Optional `problem_id` in `plan.ncl` | Plans for a problem |
 | Problem motivates exercise | A problem can motivate several exercises and an exercise can serve several problems. | **Exercises** links in the [problem record](../problems/README.md) | Problems an exercise helps investigate |

@@ -116,13 +116,13 @@ Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
 For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.
 Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectures/lecture-03/session.ncl) and [Week 7](../../lectures/lecture-07/session.ncl) sessions.
 Use the plan’s registry bindings for outcomes on each lecture activity in `session.ncl`.
-Keep assessment checks in the weekly plans and the defense schedule in [PLAN-011](../plans/plan/PLAN-011/plan.ncl).
+Keep assessment checks in the weekly plans and the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
 Run `python3 -B design/helpers/plans.py` to check lecture sessions.
 With an empty or absent `labs/`, the command still validates outcome definitions, lecture references and check coverage. It reports private evidence as unavailable.
 With the checkout present, it checks the course pin and Nickel sources before validating all weekly plans.
 Weekly report generation checks the same pin and rejects modified or untracked lab Nickel sources before writing reports.
-To add a draft, create `design/plans/plan/PLAN-NNN/plan.ncl` using the next three-digit week number, starting at `001` without gaps.
+To add a draft, create `design/plans/plan/PLAN-NN/plan.ncl` using the next two-digit week number, starting at `01` without gaps.
 To change the teaching order, move content within or between weekly plans and review prerequisites and time budgets.
 Keep directory names, plan keys and evidence IDs stable.
 
@@ -135,7 +135,7 @@ Keep directory names, plan keys and evidence IDs stable.
 ```
 
 Each file evaluates to a record. The [plan contract](../plans/plan.ncl) checks its structure before Python resolves exercises and validates the schedule.
-To check one source, run `nickel export --apply-contract design/plans/plan.ncl design/plans/plan/PLAN-001/plan.ncl` from the repository root.
+To check one source, run `nickel export --apply-contract design/plans/plan.ncl design/plans/plan/PLAN-01/plan.ncl` from the repository root.
 
 Use [exercise links](#schedule-an-exercise) for lab exercises.
 Check assumed operations against earlier practice in the [tool review](../curriculum/tools.md).
@@ -146,7 +146,7 @@ The optional `problem` text is a prompt for this plan. Either field can appear o
 The default status is `draft`.
 The directory ID doubles as the plan key until you set `key` in the plan.
 List earlier plan keys in `requires`.
-Use [the setup plan](../plans/plan/PLAN-001/plan.ncl) as a complete example.
+Use [the setup plan](../plans/plan/PLAN-01/plan.ncl) as a complete example.
 Lecture summaries and the defense session accept a `focus`, a budget in `minutes` and a `tasks` list of pairs such as `[[15, "Predict the result"], [75, "Compare implementations"]]`.
 Timed tasks must fill the budget. Labs 02–09 reserve 80 minutes for the shared routine.
 A draft without a summary `check` needs no competency target.
@@ -159,8 +159,8 @@ Run `python3 -B design/helpers/test_plans.py` and the [full design checks](../AG
 
 ### Detailed lab plans
 
-See the [counting plan](../plans/plan/PLAN-007/plan.ncl) for the instructor guide and assessment coverage.
-Define each outcome once in [outcomes.ncl](../plans/plan/PLAN-007/outcomes.ncl) beside the plan and add `outcomes = (import "outcomes.ncl") r,` to `plan.ncl`.
+See the [counting plan](../plans/plan/PLAN-07/plan.ncl) for the instructor guide and assessment coverage.
+Define each outcome once in [outcomes.ncl](../plans/plan/PLAN-07/outcomes.ncl) beside the plan and add `outcomes = (import "outcomes.ncl") r,` to `plan.ncl`.
 Write `outcomes.ncl` as a function `fun r => [...]` that receives the registry.
 Give each definition a stable `OUT-NN` ID and a unique snake_case `key` within its plan.
 Keep both literal so the [registry generator](#shared-nickel-registry) can read them before the registry exists.
@@ -169,9 +169,9 @@ Use named bindings for lecture activities, lab activities, checks and outcome pr
 A single outcome can span several exercises or appear in just one session.
 
 > **Example — Lecture Polls.**
-> `r.outcomes.plan_007.trace_vote` exports `PLAN-007/OUT-01`. The loader checks the plan prefix before using `OUT-01` locally.
+> `r.outcomes.plan_07.trace_vote` exports `PLAN-07/OUT-01`. The loader checks the plan prefix before using `OUT-01` locally.
 
-Use `PLAN-NNN/OUT-NN` in cross-plan references, including `extra_competencies` in the competency review.
+Use `PLAN-NN/OUT-NN` in cross-plan references, including `extra_competencies` in the competency review.
 Give each activity and check a unique ID.
 List prerequisite outcomes first.
 Enter minutes once per activity, even when several outcomes share it.
@@ -227,7 +227,7 @@ An operation has no shared ID. Refer to its activity and position when reviewing
 
 > **Example — Lecture Polls.**
 > Students receive a lookup for a different voter. They must choose both filters themselves.
-> The second action in [LAB-07/EX-02/inspect](../plans/plan/PLAN-007/brief.md#lab-07ex-02) uses a composite key and practises inspecting stored state.
+> The second action in [LAB-07/EX-02/inspect](../plans/plan/PLAN-07/brief.md#lab-07ex-02) uses a composite key and practises inspecting stored state.
 >
 > ```nickel
 > {
@@ -273,7 +273,7 @@ let r = import "../../../../../design/registry.ncl" in
     {
       id = "compare",
       minutes = 15,
-      outcomes = [r.outcomes.plan_007.evaluate_candidates],
+      outcomes = [r.outcomes.plan_07.evaluate_candidates],
       task = "Choose a pair that distinguishes the candidates and compare their results.",
       support = "Supply a runner.",
       supplied = ["Original case and two candidates"],
@@ -324,7 +324,7 @@ A verified directory establishes only that the path exists.
 
 ### Granular teaching links
 
-See the [persistence plan](../plans/plan/PLAN-003/plan.ncl) and its [generated table](../plans/plan/PLAN-003/README.md#teaching-links).
+See the [persistence plan](../plans/plan/PLAN-03/plan.ncl) and its [generated table](../plans/plan/PLAN-03/README.md#teaching-links).
 Use CONCEPT, PRIN and CMP IDs from the catalogues.
 Membership and reading links never supply teaching roles.
 
@@ -372,7 +372,7 @@ Keep the two pilots' interface choices local to them.
 
 ### Record a judgment or rehearsal
 
-Store optional evidence in `plans/plan/PLAN-NNN/review.toml` beside the plan.
+Store optional evidence in `plans/plan/PLAN-NN/review.toml` beside the plan.
 Copy the current input revision printed in the generated weekly review only after inspecting those inputs.
 It covers the plan, lecture material, session, slide coverage, outcome competencies, weekly target, check classifications and scheduled catalog records.
 It also includes the private lab’s top-level Nickel files and exercise specs, including draft prompts.
@@ -427,15 +427,15 @@ Quality’s measurement boundary and Testing’s test oracle now appear together
 
 ### Trace coverage across plans
 
-- In the [persistence plan](../plans/plan/PLAN-003/plan.ncl), the instructor introduces the writable layer and named volume.
+- In the [persistence plan](../plans/plan/PLAN-03/plan.ncl), the instructor introduces the writable layer and named volume.
   Students practise inspecting mounts and compare their prediction with what survives replacement.
   The summary check asks them to explain survival with a changed mount using [PRIN/containers/storage/replacement_reuses_mounted_data](../../wiki/containers/storage.md#replacement_reuses_mounted_data).
   The Containers reading gives no evidence of practice with build caching.
-- In the [staging plan](../plans/plan/PLAN-004/plan.ncl), students investigate a service reachable only from the VM.
+- In the [staging plan](../plans/plan/PLAN-04/plan.ncl), students investigate a service reachable only from the VM.
   They inspect the [published port](../../wiki/networking.md#published_port), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
-- In the [vote count plan](../plans/plan/PLAN-007/plan.ncl), LAB-07/EX-02/join draws on database inspection, log correlation and source navigation.
+- In the [vote count plan](../plans/plan/PLAN-07/plan.ncl), LAB-07/EX-02/join draws on database inspection, log correlation and source navigation.
   Students match a local event to a request and locate the write.
   All three operations count as guided practice, but the tracing activity contributes its minutes only once.
   A passing API check cannot establish that the student found the code independently.
@@ -514,7 +514,7 @@ A result measures behavior only. Review these judgments after changing a prompt 
 
 Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
 Use **Weekly problems** to review each session’s professional task and limits.
-Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `PLAN-007/OUT-03` and follow `replay-demo` to see what an observer could establish.
+Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `PLAN-07/OUT-03` and follow `replay-demo` to see what an observer could establish.
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 
@@ -540,7 +540,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
-- Edit local actions and prerequisites in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications), then edit checkpoints and evidence limits in [plan.ncl](../plans/plan/PLAN-007/plan.ncl).
+- Edit local actions and prerequisites in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications), then edit checkpoints and evidence limits in [plan.ncl](../plans/plan/PLAN-07/plan.ncl).
   Classify each check in the competency file by agreement and evidence type.
   The pilot inherits the counting plan’s prerequisites at entry.
   Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.

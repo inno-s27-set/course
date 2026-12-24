@@ -8,5 +8,5 @@ A Software Project team needs that distinction when giving a customer access to 
 
 ## Exercises
 
-- [Trace the unreachable request](../../plans/plan/PLAN-004/brief.md#lab-04ex-02) — Which addresses accept requests, and which service answers them?
-- [Retest the route](../../plans/plan/PLAN-004/brief.md#lab-04ex-03) — Can both hosts reach the poll while the viewer stays private?
+- [Trace the unreachable request](../../plans/plan/PLAN-04/brief.md#lab-04ex-02) — Which addresses accept requests, and which service answers them?
+- [Retest the route](../../plans/plan/PLAN-04/brief.md#lab-04ex-03) — Can both hosts reach the poll while the viewer stays private?

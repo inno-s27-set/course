@@ -12,7 +12,7 @@ let material = import "lecture.ncl" in
   activities = std.array.map (fun a => a & material.prompts."%{a.id}" & summarize material a.id) [
     {
       id = "keys",
-      outcomes = [r.outcomes.plan_007.trace_vote],
+      outcomes = [r.outcomes.plan_07.trace_vote],
       operations = [
         {
           action = "Browse the choices and match a voter to an account.",
@@ -26,7 +26,7 @@ let material = import "lecture.ncl" in
     },
     {
       id = "identify",
-      outcomes = [r.outcomes.plan_007.trace_vote],
+      outcomes = [r.outcomes.plan_07.trace_vote],
       operations = [
         {
           action = "Mark the row affected by the switch.",
@@ -41,7 +41,7 @@ let material = import "lecture.ncl" in
     },
     {
       id = "history",
-      outcomes = [r.outcomes.plan_007.trace_vote],
+      outcomes = [r.outcomes.plan_07.trace_vote],
       operations = [
         {
           action = "Tally the ordered updates and the current rows separately.",
@@ -56,7 +56,7 @@ let material = import "lecture.ncl" in
     },
     {
       id = "lookup",
-      outcomes = [r.outcomes.plan_007.trace_vote],
+      outcomes = [r.outcomes.plan_07.trace_vote],
       operations = [
         {
           action = "Filter the choices by poll and voter.",
@@ -85,7 +85,7 @@ let material = import "lecture.ncl" in
     },
     {
       id = "group",
-      outcomes = [r.outcomes.plan_007.explain_count],
+      outcomes = [r.outcomes.plan_07.explain_count],
       operations = [
         {
           action = "Group choices before and after filtering to poll 41.",
@@ -100,7 +100,7 @@ let material = import "lecture.ncl" in
     },
     {
       id = "forecast-counts",
-      outcomes = [r.outcomes.plan_007.distinguish_faults],
+      outcomes = [r.outcomes.plan_07.distinguish_faults],
       operations = [
         {
           action = "Predict the groups after voter 9 switches to A.",

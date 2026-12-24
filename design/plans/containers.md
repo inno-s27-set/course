@@ -15,7 +15,7 @@ Compare native deployment, virtual machines and containers using environment con
 Compare Compose on one host with Kubernetes using multi-host scheduling and operational complexity.
 Leave kernel namespaces, cgroups, storage drivers, detailed image optimization and orchestration internals outside SET.
 
-See the [persistence plan](plan/PLAN-003/README.md#instructor-guide) for targeted recovery and the storage lab.
+See the [persistence plan](plan/PLAN-03/README.md#instructor-guide) for targeted recovery and the storage lab.
 
 ## Worked example
 
@@ -37,7 +37,7 @@ The patch cannot recover the vote from the discarded layer.
 What if `/data` is a [bind mount](../../wiki/containers/storage.md#bind_mount) and the replacement points to a different, empty host directory?
 Does a missing vote prove deletion? Which directory would you check first, and why?
 
-Practise the diagnosis in [Compare restart and replacement](plan/PLAN-003/brief.md#lab-03ex-03).
+Practise the diagnosis in [Compare restart and replacement](plan/PLAN-03/brief.md#lab-03ex-03).
 
 ## Unscheduled proposals
 

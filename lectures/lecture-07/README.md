@@ -8,7 +8,7 @@ Edit [lecture.ncl](lecture.ncl) for slide content, examples, instructor prompts,
 and slide order within each activity. Edit [session.ncl](session.ncl) for the
 activity order, timing, roles and prerequisites. Run `nickel export session.ncl`
 in this directory to inspect the lecture without the private labs.
-Each activity uses named registry bindings for its [weekly outcomes](../../design/plans/plan/PLAN-007/outcomes.ncl). [build.ncl](build.ncl) reads the exercise IDs from the lab and adds slide sections
+Each activity uses named registry bindings for its [weekly outcomes](../../design/plans/plan/PLAN-07/outcomes.ncl). [build.ncl](build.ncl) reads the exercise IDs from the lab and adds slide sections
 to the aligned activities for the deck.
 [Typst](main.typ) renders the slides and notes from the resulting JSON.
 The build checks that each slide appears once and that activity minutes add up.

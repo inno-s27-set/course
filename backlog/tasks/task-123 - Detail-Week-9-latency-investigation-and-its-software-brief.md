@@ -4,13 +4,13 @@ title: Detail Week 9 latency investigation and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:56Z'
-updated_date: '2026-12-22T17:28:36Z'
+updated_date: '2026-12-24T19:23:51Z'
 labels:
   - curriculum
 dependencies:
   - TASK-115
 references:
-  - design/plans/plan/PLAN-009/plan.ncl
+  - design/plans/plan/PLAN-09/plan.ncl
 documentation:
   - doc-3
 ordinal: 84000

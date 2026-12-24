@@ -4,7 +4,7 @@ How many students can one TA visit before the lab closes if six required checks 
 Run the [simulator](../../helpers/simulate_workload.py) from the repository root with Python 3.11 or later.
 
 ```sh
-python3 design/helpers/simulate_workload.py --plan PLAN-007
+python3 design/helpers/simulate_workload.py --plan PLAN-07
 python3 design/helpers/simulate_workload.py --all
 ```
 

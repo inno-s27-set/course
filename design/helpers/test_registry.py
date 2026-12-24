@@ -31,14 +31,14 @@ class RegistryTests(unittest.TestCase):
 
     def test_plan_scoped_outcomes_bootstrap_and_duplicates(self):
         self.output.unlink()
-        for week in ("003", "007"):
+        for week in ("03", "07"):
             path = self.design / f"plans/plan/PLAN-{week}/outcomes.ncl"
             path.parent.mkdir(parents=True)
             path.write_text('fun r => [{key = "start", id = "OUT-01", targets = [r.competencies.x]}]')
         generate(self.design, check=False)
         outcomes = export(self.output)["outcomes"]
-        self.assertEqual(outcomes["plan_003"]["start"], "PLAN-003/OUT-01")
-        self.assertEqual(outcomes["plan_007"]["start"], "PLAN-007/OUT-01")
+        self.assertEqual(outcomes["plan_03"]["start"], "PLAN-03/OUT-01")
+        self.assertEqual(outcomes["plan_07"]["start"], "PLAN-07/OUT-01")
         for key, ident in [("start", "OUT-02"), ("other", "OUT-01")]:
             path.write_text('fun r => [{key = "start", id = "OUT-01"}, '
                             f'{{key = "{key}", id = "{ident}"}}]')

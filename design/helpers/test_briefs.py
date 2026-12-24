@@ -100,7 +100,7 @@ class BriefTests(unittest.TestCase):
             generate(root)
             self.assertEqual(pages, {p: p.read_bytes() for p in pages})
             generate(root, check=True)
-            page = root / "plans/plan/PLAN-007/brief.md"
+            page = root / "plans/plan/PLAN-07/brief.md"
             page.write_text("stale")
             with self.assertRaisesRegex(SystemExit, "brief.md"):
                 generate(root, check=True)

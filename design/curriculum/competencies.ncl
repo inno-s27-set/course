@@ -1,6 +1,6 @@
 let r = import "../registry.ncl" in
 let cmp = r.competencies in
-let pilot_outcomes = r.outcomes.plan_007 in
+let pilot_outcomes = r.outcomes.plan_07 in
 {
   # Each target key identifies a teaching plan. Sources refer to swp-evidence.md.
   targets = {

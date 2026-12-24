@@ -22,7 +22,7 @@ let Sections = std.contract.Sequence [
     names == std.array.dedup names),
 ] in
 let OutcomeId = std.string.Matches "^OUT-[0-9]{2}$" in
-let OutcomeRef = std.string.Matches "^(PLAN-[0-9]{3}/)?OUT-[0-9]{2}$" in
+let OutcomeRef = std.string.Matches "^(PLAN-[0-9]{2}/)?OUT-[0-9]{2}$" in
 let Outcome = {
   key | optional | std.string.Matches "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
   id | OutcomeId,

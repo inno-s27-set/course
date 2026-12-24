@@ -44,7 +44,7 @@ let key = r.concepts.composite_key in
       minutes = 15,
       task = "Sketch the final rows.",
       support = "Supply the column names.",
-      outcomes = [r.outcomes.plan_007.distinguish_faults],
+      outcomes = [r.outcomes.plan_07.distinguish_faults],
       teaching = { "%{key}" = "assume" },
     },
     {
@@ -61,7 +61,7 @@ let key = r.concepts.composite_key in
       requires = ["predict"],
       task = "Run the query and explain the rows.",
       support = "Supply a read-only connection and the query.",
-      outcomes = [r.outcomes.plan_007.distinguish_faults],
+      outcomes = [r.outcomes.plan_07.distinguish_faults],
     },
   ],
   capabilities = { seed = "Replay the three votes for poll 7." },

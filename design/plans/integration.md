@@ -18,9 +18,9 @@ Matching revisions establish which source was built. They leave differences in c
 What if the probe returns no revision? Record identity as unresolved and obtain a build identifier before blaming the tested change.
 If the green run only checked formatting, even a matching build leaves vote behavior untested.
 
-[Week 4](plan/PLAN-004/README.md#instructor-guide) guides deployment in [`PLAN-004/OUT-01`](plan/PLAN-004/outcomes.ncl) and samples it in the build demonstration.
-[The staging investigation](plan/PLAN-004/brief.md#lab-04ex-03) assumes deployment during the route retest. Check the intended revision again after the patch.
-The workflow comparison is an extension. [Week 2](plan/PLAN-002/README.md) uses a results link repair.
+[Week 4](plan/PLAN-04/README.md#instructor-guide) guides deployment in [`PLAN-04/OUT-01`](plan/PLAN-04/outcomes.ncl) and samples it in the build demonstration.
+[The staging investigation](plan/PLAN-04/brief.md#lab-04ex-03) assumes deployment during the route retest. Check the intended revision again after the patch.
+The workflow comparison is an extension. [Week 2](plan/PLAN-02/README.md) uses a results link repair.
 
 ## Teaching notes
 
@@ -103,7 +103,7 @@ If setup overruns, reduce build time or simplify the exercise while retaining bo
 
 ### Week 3 — Will a vote survive replacement?
 
-Use the [local recovery and persistence exercise](plan/PLAN-003/README.md#instructor-guide) to diagnose the mount and test the patch.
+Use the [local recovery and persistence exercise](plan/PLAN-03/README.md#instructor-guide) to diagnose the mount and test the patch.
 Deploy the merged fix and check it against a fresh record on staging.
 Use a supplied operation to replace just the disposable database container while preserving named volumes.
 Check that its container ID changed and retrieve the same vote by poll, voter and choice.

@@ -30,7 +30,7 @@ Inspect the response mapping. The trace narrows the search without identifying a
 What if the handler receives A = 2, B = 0 despite correct repository rows?
 Follow the service calculation from those rows to its return value.
 
-[Week 7](plan/PLAN-007/README.md#teaching-links) shares page inspection, source navigation and debugger practice across topics.
+[Week 7](plan/PLAN-07/README.md#teaching-links) shares page inspection, source navigation and debugger practice across topics.
 Its voting walkthrough leaves the proposed diagram interpretation unassessed.
 
 ## Teaching notes

@@ -160,7 +160,7 @@ Students show the action live and explain the result. Staff use the last two col
 This earlier sequential repair proposal remains unscheduled.
 Use the [current pilot](../curriculum/week-7.md) for the working app and local replays.
 
-Use the [paper walkthrough](../plans/database.md#week-7-paper-walkthrough) and [timed guide](../plans/plan/PLAN-007/README.md#instructor-guide).
+Use the [paper walkthrough](../plans/database.md#week-7-paper-walkthrough) and [timed guide](../plans/plan/PLAN-07/README.md#instructor-guide).
 Teach the SQL lookup on a different voter first. Provide the working source, fault changes, repairs and reference lookup together. Students may read every diff before the opening prompt.
 Invite an individual trace. Record the revision, time, prediction and steps completed, including which choices the materials, hints or a partner supplied.
 Use the remaining steps as staff guidance. Ask students to justify each observation even if they know the expected result.

@@ -39,7 +39,7 @@ The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary
 > **Example — Lecture Polls.**
 > [A changed vote leaves the tally unchanged](problems/prob/PROB-003.md).
 > The [browser comparison](plans/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) asks whether the page agrees with the server.
-> The [stored vote investigation](plans/plan/PLAN-007/brief.md#lab-07ex-02) asks what the stored choices imply.
+> The [stored vote investigation](plans/plan/PLAN-07/brief.md#lab-07ex-02) asks what the stored choices imply.
 > Either question could also help investigate a different problem.
 
 A [problem record](problems/README.md) lists possible exercises.
@@ -49,7 +49,7 @@ The plan schedules the exercises students will work on.
 A plan breaks a problem down into [learning outcomes](glossary.md#learning-outcome).
 Each outcome states an action, a [criterion](glossary.md#criterion) and a limit on what is expected.
 Each plan owns its [outcome definitions](helpers/README.md#detailed-lab-plans). An outcome can depend on earlier outcomes in the plan and name the concepts, principles and competencies students need.
-Lecture activities, lab activities and checks use [registry bindings](helpers/README.md#shared-nickel-registry). The loader checks the owning plan before resolving a local ID (`OUT-NN`). References outside the plan include the plan ID (`PLAN-NNN/OUT-NN`).
+Lecture activities, lab activities and checks use [registry bindings](helpers/README.md#shared-nickel-registry). The loader checks the owning plan before resolving a local ID (`OUT-NN`). References outside the plan include the plan ID (`PLAN-NN/OUT-NN`).
 
 An [activity](glossary.md#activity) can give students practice.
 A [check](glossary.md#check) gives someone a chance to observe what they achieved.
@@ -59,7 +59,7 @@ The plan specifies what a check samples.
 
 > **Example — Lecture Polls, week 7 pilot.**
 > Each voter contributes only their latest choice in a poll.
-> The [pilot’s `api-count` check](plans/plan/PLAN-007/plan.ncl) samples the result associated with [`PLAN-007/OUT-03`](plans/plan/PLAN-007/outcomes.ncl).
+> The [pilot’s `api-count` check](plans/plan/PLAN-07/plan.ncl) samples the result associated with [`PLAN-07/OUT-03`](plans/plan/PLAN-07/outcomes.ncl).
 > Students explain the erroneous allocation in a local replay. The deployed API check is a separate grading requirement.
 > Running the check shows which counts the API actually returns.
 > The result leaves open whether the student used a debugger or inspected a stored choice.
@@ -201,14 +201,14 @@ Catalogue backlinks, index entries and incidental mentions help readers navigate
 
 A plan can name one central problem through `problem_id`.
 Plans without a catalogue link can still describe their situation in the title or pose a question in `problem`.
-The directory ID (`PLAN-NNN`) gives the teaching week as a three-digit number.
+The directory ID (`PLAN-NN`) gives the teaching week as a two-digit number.
 Prerequisites and competency targets use the plan’s `key`, which defaults to the directory ID.
 To change the teaching order, move content within or between weekly plans.
 Keep the directory IDs fixed.
 A summary plan can omit the lists of activities, outcomes and checks.
 
 > **Example — Lecture Polls.**
-> In the [week 7 plan](plans/plan/PLAN-007/plan.ncl), every detailed outcome has at least one activity and one check.
+> In the [week 7 plan](plans/plan/PLAN-07/plan.ncl), every detailed outcome has at least one activity and one check.
 > Each activity and check names at least one outcome in that plan.
 
 ### Exercises and lab implementations
@@ -247,7 +247,7 @@ Treat unverified support as an open question.
 When a capability is missing, students may complete the task yet lack the evidence needed to demonstrate the outcome.
 
 > **Example.**
-> In the [persistence exercise](plans/plan/PLAN-003/brief.md#lab-03ex-03), a record can survive a database restart and still disappear when the container is replaced.
+> In the [persistence exercise](plans/plan/PLAN-03/brief.md#lab-03ex-03), a record can survive a database restart and still disappear when the container is replaced.
 > A restart alone cannot verify the repair.
 
 ## How the course team judges an iteration

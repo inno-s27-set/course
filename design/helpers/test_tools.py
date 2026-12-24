@@ -57,7 +57,7 @@ class ToolTests(unittest.TestCase):
 
     def week(self, number, roles=(), kind=None):
         key = f"week{number}"
-        plan = dict(week=number, key=key, id=f"PLAN-{number:03}", staff_tools=["TOOL-006"],
+        plan = dict(week=number, key=key, id=f"PLAN-{number:02}", staff_tools=["TOOL-006"],
                     lecture=dict(mentioned_tools=[], demonstrated_tools=[]),
                     activities=[], checks=[])
         for i, role in enumerate(roles):
@@ -78,14 +78,14 @@ class ToolTests(unittest.TestCase):
         last = self.week(4, ["assume", "independent"], "Quiz")
         last["lecture"]["mentioned_tools"] = ["TOOL-006"]
         result = render({p["key"]: p for p in (last, second, first, third)}, self.data)
-        self.assertIn("PLAN-001/plan.ncl) | 2 | pgAdmin, psql | — | Browser", result)
-        self.assertIn("PLAN-002/plan.ncl) | 0 | — | pgAdmin |", result)
-        self.assertIn("PLAN-004/plan.ncl) | ? | Browser | pgAdmin, ? |", result)
-        self.assertIn("W1 · verify](../plans/plan/PLAN-001/plan.ncl) — pgAdmin (Quiz). No prior practice", result)
+        self.assertIn("PLAN-01/plan.ncl) | 2 | pgAdmin, psql | — | Browser", result)
+        self.assertIn("PLAN-02/plan.ncl) | 0 | — | pgAdmin |", result)
+        self.assertIn("PLAN-04/plan.ncl) | ? | Browser | pgAdmin, ? |", result)
+        self.assertIn("W1 · verify](../plans/plan/PLAN-01/plan.ncl) — pgAdmin (Quiz). No prior practice", result)
         self.assertIn("pgAdmin (Assumed). No prior practice", result)
         self.assertEqual(result.count("No prior practice"), 2)
         self.assertNotIn("Prior practice unknown", result)
-        self.assertIn("W2 · verify](../plans/plan/PLAN-002/plan.ncl) — Individual practical", result)
+        self.assertIn("W2 · verify](../plans/plan/PLAN-02/plan.ncl) — Individual practical", result)
         self.assertIn("[W2](#tool-005), [W4](#tool-005) | 3 |", result)
         self.assertIn("[W1](#tool-001) | ? | 1 |", result)
         self.assertIn("W1 · staff_tools", result)
@@ -114,11 +114,11 @@ class ToolTests(unittest.TestCase):
         second = self.week(2)
         result = render({"week1": first, "week2": second}, self.data)
         self.assertIn("pgAdmin (Quiz). No prior practice", result)
-        self.assertIn("PLAN-002/plan.ncl) | 0 | — | — | Browser | — | — | — | — | — | — |", result)
+        self.assertIn("PLAN-02/plan.ncl) | 0 | — | — | Browser | — | — | — | — | — | — |", result)
         del first["checks"][0]["tested_tools"]
         result = render({"week1": first}, self.data)
         self.assertIn("Tested tools unknown (Quiz)", result)
-        self.assertIn("PLAN-001/plan.ncl) | 1 + ? |", result)
+        self.assertIn("PLAN-01/plan.ncl) | 1 + ? |", result)
 
     def test_schedule_and_links(self):
         plans = load_plans()
@@ -130,8 +130,8 @@ class ToolTests(unittest.TestCase):
         self.assertIn("[W7](#tool-005)", result)
         self.assertIn("### TOOL-005", result)
         self.assertRegex(result, r"W7 · lookup\]\(../../lectures/lecture-07/session.ncl#L[0-9]+\)")
-        self.assertRegex(result, r"W3 · LAB-03/EX-02/recover\]\(../plans/plan/PLAN-003/README.md#operations-and-tools\) — Practised · 2. Submit the prepared save for Bo. · guided")
-        self.assertRegex(result, r"W7 · LAB-07/EX-02/join\]\(../plans/plan/PLAN-007/README.md#operations-and-tools\) — Practised · 1. Join the choices .* · guided")
+        self.assertRegex(result, r"W3 · LAB-03/EX-02/recover\]\(../plans/plan/PLAN-03/README.md#operations-and-tools\) — Practised · 2. Submit the prepared save for Bo. · guided")
+        self.assertRegex(result, r"W7 · LAB-07/EX-02/join\]\(../plans/plan/PLAN-07/README.md#operations-and-tools\) — Practised · 1. Join the choices .* · guided")
 
     def test_invalid_references(self):
         for tools in (["TOOL-999"], ["TOOL-006", "TOOL-006"], ["OP-001"]):

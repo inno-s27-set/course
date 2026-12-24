@@ -32,8 +32,8 @@ Count each attempt once. A timeout, error, wrong body or late completion earns n
 The run misses the required 990 by one. Dropping timeouts would give 989/998, a misleading pass.
 What if the same report timed only the handler? Even 1,000 fast handler calls would leave client latency unresolved.
 
-[Week 9](plan/PLAN-009/README.md) provides a report for interpretation. Running the poll test remains a proposal.
-The [Week 7 test runs](plan/PLAN-007/README.md#teaching-links) practise test execution on functional cases only.
+[Week 9](plan/PLAN-09/README.md) provides a report for interpretation. Running the poll test remains a proposal.
+The [Week 7 test runs](plan/PLAN-07/README.md#teaching-links) practise test execution on functional cases only.
 
 ## Teaching notes
 

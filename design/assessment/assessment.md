@@ -784,7 +784,7 @@ Label each checkpoint **Practice** or **Eligible for a practical check** in the 
   Guide students who are struggling through the eligible demonstration and record it as guided.
 
 In week 7, opening psql and running the supplied query alone are practice.
-For the [local pilot](../plans/plan/PLAN-007/README.md#instructor-guide), sample the working switch or the candidate verdicts.
+For the [local pilot](../plans/plan/PLAN-07/README.md#instructor-guide), sample the working switch or the candidate verdicts.
 The earlier deployment proposal instead samples [the filter repair](#verify-the-first-repair) or [a fresh switch](#verify-the-second-repair).
 One demonstration completes the check for the period.
 

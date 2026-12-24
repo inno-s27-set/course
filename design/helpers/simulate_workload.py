@@ -82,7 +82,7 @@ def requests(events, *sources):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--plan", metavar="PLAN-NNN")
+    mode.add_argument("--plan", metavar="PLAN-NN")
     mode.add_argument("--all", action="store_true", help="review every teaching plan")
     args = parser.parse_args()
     plans = {p["id"]: p for p in load_plans().values()}

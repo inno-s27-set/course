@@ -74,7 +74,7 @@ Each exercise owns its time budget and can be started without completing another
 Students may need several [activities](#activity) to complete it.
 
 > **Example.**
-> Students can [diagnose a lost vote](plans/plan/PLAN-003/brief.md#lab-03ex-03) or [verify a mount repair](plans/plan/PLAN-003/brief.md#lab-03ex-04) from a supplied snapshot.
+> Students can [diagnose a lost vote](plans/plan/PLAN-03/brief.md#lab-03ex-03) or [verify a mount repair](plans/plan/PLAN-03/brief.md#lab-03ex-04) from a supplied snapshot.
 
 ## Guided practice
 

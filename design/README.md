@@ -12,7 +12,7 @@ Use the [shared Nickel registry](helpers/README.md#shared-nickel-registry) to re
 Review [planned tool exposure](curriculum/tools.md) across all weeks.
 See how [data loss after redeployment](../wiki/examples/data_loss_after_redeployment.md) connects [concepts](../wiki/README.md#concepts) and [principles](../wiki/README.md#principles).
 Browse the [topics](../wiki/README.md#topics) and [tools](tools/README.md) used in practice.
-Compare the [storage exercise requirements](plans/plan/PLAN-003/brief.md#lab-03ex-03) with the [full pilot assessment](delivery/full-pilot.md).
+Compare the [storage exercise requirements](plans/plan/PLAN-03/brief.md#lab-03ex-03) with the [full pilot assessment](delivery/full-pilot.md).
 See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.
 The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints/README.md) and [assumptions to verify](assumptions/README.md).
 

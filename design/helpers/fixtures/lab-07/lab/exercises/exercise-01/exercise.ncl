@@ -31,7 +31,7 @@ let state = r.concepts.current_state_and_event_history in
     minutes = 5,
     task = "Read the seeded poll aloud.",
     support = "Display the starting page.",
-    outcomes = [r.outcomes.plan_007.trace_vote],
+    outcomes = [r.outcomes.plan_07.trace_vote],
   }, {
     id = "trace",
     operations = [
@@ -43,7 +43,7 @@ let state = r.concepts.current_state_and_event_history in
       },
     ],
     minutes = 40,
-    outcomes = [r.outcomes.plan_007.explain_count],
+    outcomes = [r.outcomes.plan_07.explain_count],
     task = "Annotate each event.",
     support = "Model the first change.",
     teaching = { "%{state}" = "guided" },

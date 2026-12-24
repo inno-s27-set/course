@@ -23,7 +23,7 @@ Check that the lookup reports a missing vote separately from an unavailable data
 A total alone could hide a different choice.
 
 **Missing — serve a recognizable application response and match a request to an application event.**
-The same specification has no running API or request events for [the staging investigation](../plans/plan/PLAN-004/brief.md#lab-04ex-02).
+The same specification has no running API or request events for [the staging investigation](../plans/plan/PLAN-04/brief.md#lab-04ex-02).
 On a working build, select a read-only poll path, verify a known poll identifier and match two successive requests to distinct application events in the lab viewer.
 
 **Missing — distinguish concurrent requests by identifier.**
@@ -68,8 +68,8 @@ The [QEMU test](https://github.com/inno-s27-set/lab-vms/blob/5625ab5c65f34e9d090
 See the [lab lifecycle](../delivery/lab-lifecycle.md#environment-responsibilities) for laptop, CI and staging responsibilities.
 Verify exercise-specific behavior on the exact release and platform used by students.
 
-For [vote storage](../plans/plan/PLAN-003/brief.md#lab-03ex-03), check restart, replacement, mount coverage and volume reattachment separately on the [student laptop](../constraints/con/CON-010.md) and [staging VM](../constraints/con/CON-011.md).
-For [staging reachability](../plans/plan/PLAN-004/brief.md#lab-04ex-02), verify the binding change, direct requests from both hosts, distinct events and the private log tunnel on the [university network](../constraints/con/CON-012.md).
+For [vote storage](../plans/plan/PLAN-03/brief.md#lab-03ex-03), check restart, replacement, mount coverage and volume reattachment separately on the [student laptop](../constraints/con/CON-010.md) and [staging VM](../constraints/con/CON-011.md).
+For [staging reachability](../plans/plan/PLAN-04/brief.md#lab-04ex-02), verify the binding change, direct requests from both hosts, distinct events and the private log tunnel on the [university network](../constraints/con/CON-012.md).
 These controls remain unverified.
 
 ### Release comparison

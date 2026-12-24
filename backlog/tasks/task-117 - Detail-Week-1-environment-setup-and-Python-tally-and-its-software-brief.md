@@ -4,13 +4,13 @@ title: Detail Week 1 environment setup and Python tally and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:50Z'
-updated_date: '2026-12-22T17:28:28Z'
+updated_date: '2026-12-24T19:23:49Z'
 labels:
   - curriculum
 dependencies:
   - TASK-115
 references:
-  - design/plans/plan/PLAN-001/plan.ncl
+  - design/plans/plan/PLAN-01/plan.ncl
 documentation:
   - doc-3
 ordinal: 78000

@@ -23,7 +23,7 @@ def load_plans(root=PLANS):
     if not folders:
         raise ValueError("Expected at least one weekly plan")
     for folder in folders:
-        if not re.fullmatch(r"PLAN-[0-9]{3}", folder.name):
+        if not re.fullmatch(r"PLAN-[0-9]{2}", folder.name):
             raise ValueError(f"Invalid plan ID {folder.name}")
     design = root.parent
     verify_checkout(design.parent)
@@ -31,8 +31,8 @@ def load_plans(root=PLANS):
     registry = load_registry(root.parent)
     for week, folder in enumerate(folders, 1):
         ident = folder.name
-        if ident != f"PLAN-{week:03}":
-            raise ValueError(f"Expected PLAN-{week:03} for week {week}, found {ident}")
+        if ident != f"PLAN-{week:02}":
+            raise ValueError(f"Expected PLAN-{week:02} for week {week}, found {ident}")
         path = folder / "plan.ncl"
         if not path.is_file():
             raise ValueError(f"Missing {ident}/plan.ncl")

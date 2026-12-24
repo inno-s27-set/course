@@ -4,13 +4,13 @@ title: Detail Week 10 supervised fault investigation and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:57Z'
-updated_date: '2026-12-22T17:28:37Z'
+updated_date: '2026-12-24T19:23:51Z'
 labels:
   - curriculum
 dependencies:
   - TASK-115
 references:
-  - design/plans/plan/PLAN-010/plan.ncl
+  - design/plans/plan/PLAN-10/plan.ncl
 documentation:
   - doc-3
   - doc-4

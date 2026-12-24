@@ -4,13 +4,13 @@ title: Detail Week 6 handler debugging and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:54Z'
-updated_date: '2026-12-22T17:28:34Z'
+updated_date: '2026-12-24T19:23:50Z'
 labels:
   - curriculum
 dependencies:
   - TASK-115
 references:
-  - design/plans/plan/PLAN-006/plan.ncl
+  - design/plans/plan/PLAN-06/plan.ncl
 documentation:
   - doc-3
 ordinal: 82000

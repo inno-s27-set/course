@@ -91,7 +91,7 @@ class ReadinessTests(unittest.TestCase):
     def test_input_revision_tracks_authored_sources(self):
         with TemporaryDirectory() as folder:
             root = Path(folder) / "design"
-            paths = ["plans/plan/PLAN-003/plan.ncl", "plans/plan/PLAN-003/outcomes.ncl", "competencies/cmp/CMP-012.md"]
+            paths = ["plans/plan/PLAN-03/plan.ncl", "plans/plan/PLAN-03/outcomes.ncl", "competencies/cmp/CMP-012.md"]
             paths.extend(["../labs/lab-03/lab/lab.ncl",
                           "../labs/lab-03/lab/exercises/exercise-02/exercise.ncl"])
             for path in paths:

@@ -23,7 +23,7 @@ class Event(NamedTuple):
         if self.operation:
             source += f" · operation {self.operation}"
         if self.role == "assessment":
-            source = f"[{source}](../plans/plan/PLAN-{self.week:03}/README.md#assessment-coverage)"
+            source = f"[{source}](../plans/plan/PLAN-{self.week:02}/README.md#assessment-coverage)"
         return f"W{self.week} {position} · {source} · {self.role}{detail}"
 
 

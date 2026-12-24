@@ -75,7 +75,7 @@ def populate(db, plans, pilot, data, targets):
         return f"{pilot['id']}/{local}"
 
     def add(key, kind, title, *paragraphs, level="", minutes=0, status="", evidence=""):
-        if not re.fullmatch(r"(?:[A-Za-z0-9_-]+|PLAN-[0-9]{3}/OUT-[0-9]{2}|LAB-[0-9]{2}/EX-[0-9]{2}(?:/[A-Za-z0-9_-]+)?)", key) or not all(
+        if not re.fullmatch(r"(?:[A-Za-z0-9_-]+|PLAN-[0-9]{2}/OUT-[0-9]{2}|LAB-[0-9]{2}/EX-[0-9]{2}(?:/[A-Za-z0-9_-]+)?)", key) or not all(
                 s.strip() for s in (title, *paragraphs)):
             raise ValueError(f"Invalid ID or blank content in {key}")
         db.execute("INSERT INTO item VALUES(?,?,?,?,?,?,?,?,?)",
@@ -333,7 +333,7 @@ def html(db, pilot):
                 label += f' <a href="#{source}">{source}</a>'
             entries.setdefault(key, []).append(f'<li>{label} · {clean(detail)}</li>')
         for week, key in weeks:
-            path = f"../plans/plan/PLAN-{week:03}/README.md"
+            path = f"../plans/plan/PLAN-{week:02}/README.md"
             body += f'\n<footer><a href="{path}">Week {week}</a>'
             if key in entries:
                 body += f' · <a href="#{key}">{key}</a>'
