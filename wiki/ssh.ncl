@@ -52,5 +52,10 @@ fun r => {
         [Back to symptoms](README.md#symptoms)
       "%,
     },
+    {
+      key = "ssh", kind = "tool", course_term = true,
+      title = "SSH",
+      definition = "Secure Shell (SSH) is a protocol for authenticated, encrypted connections to remote machines. The ssh client can open a remote shell or run a single command.",
+    },
   ],
 }

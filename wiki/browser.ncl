@@ -40,5 +40,15 @@ fun r => {
       examples = [{body = "A saved unit preference survives reload. The Network panel shows a fresh response in the old unit because the request still asks for it. Disabling the HTTP cache leaves the saved preference intact."}],
       body = "A fresh transfer can still carry stale data from a proxy or the application. Compare the returned record version with the source.",
     },
+    {
+      key = "browser", kind = "tool", course_term = true,
+      title = "Browser",
+      definition = "A web browser retrieves resources over HTTP, renders pages and runs JavaScript. It also manages session data such as cookies.",
+    },
+    {
+      key = "browser_devtools", kind = "tool", course_term = true,
+      title = "Browser DevTools",
+      definition = "Browser DevTools are built-in panels for inspecting a page’s live structure, styles, JavaScript execution, storage and network traffic.",
+    },
   ],
 }

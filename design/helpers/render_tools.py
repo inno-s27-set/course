@@ -4,9 +4,9 @@ from collections import defaultdict
 from dataclasses import dataclass
 import re
 
-from plans import PLANS, activity_operations, load_plans, scheduled, validate_operation
+from plans import (CURRICULUM, PLANS, activity_operations, course_terms, load_plans,
+                   scheduled, validate_operation, wiki_path)
 from render_competencies import load_competencies
-from render_scope import CURRICULUM, HELPERS, catalogue_title
 
 OUTPUT = CURRICULUM / "tools.md"
 CATEGORIES = ("Staff supply", "Mentioned", "Demonstrated", "Practised", "Assumed",
@@ -24,8 +24,8 @@ class Use:
 
 
 def inventory():
-    return {path.stem: catalogue_title(path.stem, "tools/tool").split(" · ", 1)[1]
-            for path in sorted((HELPERS.parent / "tools/tool").glob("TOOL-*.md"))}
+    return {ref: term["title"] for ref, term in sorted(course_terms().items())
+            if term["kind"] == "tool"}
 
 
 def coverage(plan, profiles, tools):
@@ -193,16 +193,17 @@ def render(plans, data, root=None):
         "| Tool | First recorded | Later weeks | Recorded weeks |",
         "| --- | --- | --- | --- |",
     ]
+    anchors = {ref: "tool-" + ref.rsplit("/", 1)[1] for ref in tools}
     for ref, name in tools.items():
         weeks = appearances[ref]
-        links = [f"[W{n}](#{ref.lower()})" for n in weeks]
+        links = [f"[W{n}](#{anchors[ref]})" for n in weeks]
         missing = "?" if incomplete - {"Staff supply"} else "—"
         first = links[0] if links else missing
         later = ", ".join(links[1:]) or missing
-        lines.append(f"| [{name}](../tools/tool/{ref}.md) | {first} | {later} | {len(weeks)} |")
+        lines.append(f"| [{name}](../{wiki_path(ref)}) | {first} | {later} | {len(weeks)} |")
     lines += ["", "## Evidence"]
     for ref in sorted(evidence):
-        lines += ["", f"### {ref}", "", f"**{tools[ref]}**", "", *evidence[ref]]
+        lines += ["", f'<a id="{anchors[ref]}"></a>', "", f"### {tools[ref]}", "", *evidence[ref]]
     return "\n".join(lines) + "\n"
 
 

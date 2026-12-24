@@ -186,7 +186,7 @@ def topic_memberships():
     catalog = wiki_catalog()
     members = {}
     for topic in catalog["topics"]:
-        refs = [ref for ref in topic["members"] if ref in catalog["course_terms"]]
+        refs = [ref for ref in topic["members"] if ref in catalog["course_terms"] and item_folder(ref)]
         if refs:
             members[topic["id"]] = refs
     return members
@@ -330,7 +330,7 @@ def pilot_mappings(outcomes, activities):
     for step in activities:
         links = []
         for number, op in enumerate(activity_operations(step), 1):
-            tools = ", ".join(catalogue_link(ref, "tools/tool") for ref in op.get("tools", []))
+            tools = ", ".join(catalogue_link(ref, "wiki") for ref in op.get("tools", []))
             if not tools:
                 tools = "No tools" if "tools" in op else "Tools unknown"
             label = ACTIVITY_ROLES[op["role"]][0]

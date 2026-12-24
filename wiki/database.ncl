@@ -59,5 +59,20 @@ fun r => {
       "%,
       examples = [{body = "A returned book must have a return date. An empty date violates that rule for a returned book, but is expected for a loan still in progress. The row reveals the inconsistency. To explain it, trace the write that set the status."}],
     },
+    {
+      key = "psql", kind = "tool", course_term = true,
+      title = "psql",
+      definition = "psql is a command-line client for PostgreSQL. It sends SQL statements to the server and displays results and error messages.",
+    },
+    {
+      key = "pgadmin", kind = "tool", course_term = true,
+      title = "pgAdmin",
+      definition = "pgAdmin is a graphical administration and query tool for PostgreSQL. It displays database objects and query results.",
+    },
+    {
+      key = "postgresql", kind = "tool", course_term = true,
+      title = "PostgreSQL",
+      definition = "PostgreSQL is a relational database management system. Its server stores data in tables and executes SQL statements sent by clients such as psql and pgAdmin.",
+    },
   ],
 }

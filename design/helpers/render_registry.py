@@ -9,7 +9,7 @@ import yaml
 from plans import HELPERS, ITEM_FOLDERS, catalogue_title
 from wiki import build
 
-FOLDERS = (ITEM_FOLDERS["CMP-"], "tools/tool")
+FOLDERS = (ITEM_FOLDERS["CMP-"],)
 
 
 def bindings(design, folder):
@@ -71,7 +71,7 @@ def generate(design, check):
         group, *fields = entry["path"]
         path = ".".join(json.dumps(field) for field in fields)
         lines.append(f'  {group}.{path} = "{entry["id"]}",')
-    for kind in ("concept", "principle"):
+    for kind in ("concept", "principle", "tool"):
         lines.append(f"  {kind}s = {{")
         for ref, term in sorted(terms.items()):
             if term["kind"] == kind:

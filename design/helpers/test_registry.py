@@ -6,8 +6,6 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-import yaml
-
 from render_registry import FOLDERS, HELPERS, generate
 
 
@@ -86,9 +84,10 @@ class RegistryTests(unittest.TestCase):
     def test_stack_and_client(self):
         self.assertNotIn("operations", export(self.output))
         tools = export(self.output)["tools"]
-        for key, kind in [("fastapi", "framework"), ("postgresql", "DBMS"), ("psql", "CLI")]:
-            record = self.design / "tools/tool" / f"{tools[key]}.md"
-            self.assertEqual(yaml.safe_load(record.read_text().split("---")[1])["kind"], kind)
+        wiki = export(self.course / "wiki/registry.ncl")["tools"]
+        self.assertEqual(tools["fastapi"], wiki["backend"]["fastapi"])
+        self.assertEqual(tools["postgresql"], wiki["database"]["postgresql"])
+        self.assertEqual(tools["psql"], wiki["database"]["psql"])
 
     def test_lecture_and_nested_lab(self):
         generate(HELPERS.parent, check=True)

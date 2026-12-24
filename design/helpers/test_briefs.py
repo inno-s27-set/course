@@ -41,10 +41,10 @@ class BriefTests(unittest.TestCase):
         data = load_competencies()
         uses, unknown = coverage(plan, data["checks"]["persistence"], inventory())
         self.assertFalse(unknown)
-        self.assertEqual({u.tool for u in uses if u.category == "Practised"}, {"TOOL-012", "TOOL-016"})
-        self.assertFalse(any(u.tool in ("TOOL-001", "TOOL-005") for u in uses))
+        self.assertEqual({u.tool for u in uses if u.category == "Practised"}, {"TOOL/containers/storage/docker_compose", "TOOL/networking/curl"})
+        self.assertFalse(any(u.tool in ("TOOL/database/psql", "TOOL/database/pgadmin") for u in uses))
         counts, _ = coverage(self.plan, data["pilot"], inventory())
-        self.assertTrue(any(u.tool == "TOOL-001" and u.category == "Practised" for u in counts))
+        self.assertTrue(any(u.tool == "TOOL/database/psql" and u.category == "Practised" for u in counts))
 
     def test_scheduled_lab_only(self):
         self.plan["lecture"]["activities"][0]["exercise"] = "LAB-04/EX-02"

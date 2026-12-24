@@ -68,5 +68,30 @@ fun r => {
         [Back to symptoms](README.md#symptoms)
       "%,
     },
+    {
+      key = "vs_code", kind = "tool", course_term = true,
+      title = "VS Code",
+      definition = "Visual Studio Code (VS Code) is a source code editor with an integrated terminal, debugging tools and extensions for individual languages.",
+    },
+    {
+      key = "nix", kind = "tool", course_term = true,
+      title = "Nix",
+      definition = "Nix is a package manager and build system that can provide a project-specific development shell with a defined set of tools and dependencies.",
+    },
+    {
+      key = "direnv", kind = "tool", course_term = true,
+      title = "direnv",
+      definition = "direnv is a shell extension that loads environment variables from an authorized `.envrc` file on entering a directory and restores the previous environment on leaving it.",
+    },
+    {
+      key = "pnpm", kind = "tool", course_term = true,
+      title = "pnpm",
+      definition = "pnpm is a JavaScript package manager. It installs project dependencies from a shared package store and runs scripts defined in `package.json`.",
+    },
+    {
+      key = "gitlens", kind = "tool", course_term = true,
+      title = "GitLens",
+      definition = "GitLens is a VS Code extension that displays Git history alongside source code, including the commit that last changed a line.",
+    },
   ],
 }

@@ -40,3 +40,7 @@ This prints the effective client settings without logging in.
    Share the error and the checks you tried, keeping private keys, passphrases and full configuration output out of messages.
 
 [Back to symptoms](README.md#symptoms)
+
+## SSH
+
+Secure Shell (SSH) is a protocol for authenticated, encrypted connections to remote machines. The ssh client can open a remote shell or run a single command.

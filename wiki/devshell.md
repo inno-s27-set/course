@@ -53,3 +53,25 @@ Shell startup files can put a personal installation first even after Nix starts 
 If the versions disagree, show the TA the paths and versions before changing your shell settings.
 
 [Back to symptoms](README.md#symptoms)
+
+<a id="vs_code"></a>
+
+## VS Code
+
+Visual Studio Code (VS Code) is a source code editor with an integrated terminal, debugging tools and extensions for individual languages.
+
+## Nix
+
+Nix is a package manager and build system that can provide a project-specific development shell with a defined set of tools and dependencies.
+
+## direnv
+
+direnv is a shell extension that loads environment variables from an authorized `.envrc` file on entering a directory and restores the previous environment on leaving it.
+
+## pnpm
+
+pnpm is a JavaScript package manager. It installs project dependencies from a shared package store and runs scripts defined in `package.json`.
+
+## GitLens
+
+GitLens is a VS Code extension that displays Git history alongside source code, including the commit that last changed a line.

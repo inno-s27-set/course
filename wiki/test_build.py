@@ -131,7 +131,8 @@ Subsequent explanation.""")
         registry = self.spec["registry"]["topics"]
         self.assertEqual(registry["devshell"], "TOPIC/devshell")
         self.assertEqual(registry["containers"]["storage"], "TOPIC/containers/storage")
-        self.assertEqual(topics["TOPIC/devshell"], ["CONCEPT/devshell/devshell"])
+        self.assertIn("CONCEPT/devshell/devshell", topics["TOPIC/devshell"])
+        self.assertIn("TOOL/devshell/nix", topics["TOPIC/devshell"])
         self.assertEqual(topics["TOPIC/architecture"], ["CONCEPT/architecture/server"])
         self.assertIn("[Nix devShell](devshell.md)", pages["README.md"])
         self.assertIn("[Where containers store data](containers/storage.md)", pages["README.md"])
@@ -199,14 +200,13 @@ Subsequent explanation.""")
         with self.assertRaisesRegex(ValueError, "unknown member CONCEPT/networking/unknown"):
             build.load(root)
 
-    def test_course_term_rejects_tools(self):
+    def test_course_term_includes_tools(self):
         root = self.checkout()
         article = root / "database.ncl"
         article.write_text(article.read_text().replace(
             'sections = [', 'sections = [{key = "client", kind = "tool", course_term = true, '
             'title = "Client", definition = "A database client."},'))
-        with self.assertRaisesRegex(ValueError, "TOOL/database/client: expected a concept or principle"):
-            build.load(root)
+        self.assertEqual(build.load(root)["course_terms"]["TOOL/database/client"]["kind"], "tool")
 
     def test_server_namespaces(self):
         pages, bindings = build.render(self.spec)

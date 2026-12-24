@@ -181,7 +181,7 @@ class PlanTests(unittest.TestCase):
     def test_changed_vote_scenarios(self):
         plan = load_plans(self.root)["count"]
         self.assertEqual(list(plan["exercises"]), ["LAB-07/EX-01", "LAB-07/EX-02", "LAB-07/EX-03", "LAB-07/EX-04"])
-        self.assertEqual([a["id"] for a in plan["activities"] if any("TOOL-024" in op["tools"] for op in a["operations"])],
+        self.assertEqual([a["id"] for a in plan["activities"] if any("TOOL/python/python_interpreter" in op["tools"] for op in a["operations"])],
                          ["LAB-07/EX-03/compare", "LAB-07/EX-04/judge", "LAB-07/EX-04/vary"])
         dependencies = {o["id"]: o["requires"] for o in plan["outcomes"]}
         self.assertEqual(dependencies["OUT-02"], [])
@@ -190,9 +190,9 @@ class PlanTests(unittest.TestCase):
             self.assertEqual(dependencies[key], [])
         steps = {a["id"]: a for a in plan["activities"]}
         self.assertEqual(steps["LAB-07/EX-04/choose"]["requires"], [])
-        self.assertIn("TOOL-023", steps["LAB-07/EX-03/explain"]["operations"][-1]["tools"])
+        self.assertIn("TOOL/browser/browser_devtools", steps["LAB-07/EX-03/explain"]["operations"][-1]["tools"])
         self.assertEqual(steps["LAB-07/EX-04/choose"]["operations"][0]["role"], "guided")
-        self.assertFalse(any(any("TOOL-027" in op["tools"] for op in a["operations"]) for a in plan["activities"]))
+        self.assertFalse(any(any("TOOL/integration/lab_script" in op["tools"] for op in a["operations"]) for a in plan["activities"]))
         self.assertEqual([c["checkpoint"] for c in plan["checks"] if "checkpoint" in c],
                          ["LAB-07/EX-02/page", "LAB-07/EX-04/judge"])
 
@@ -237,13 +237,13 @@ class PlanTests(unittest.TestCase):
             (self.root / name).symlink_to(lecture / name)
         # Keep the lecture's relative imports intact when evaluating a modified session.
         text = (lecture / "session.ncl").read_text()
-        text = text.replace(" tools = [],", ' tools = ["TOOL-001"],', 1)
+        text = text.replace(" tools = [],", ' tools = ["TOOL/database/psql"],', 1)
         text = text.replace("tools = [r.tools.pgadmin],", "", 1)
         source.write_text(text)
         session = export_nickel(source)
         self.assertNotIn("tools", session["activities"][0]["operations"][0])
-        self.assertEqual(session["activities"][1]["operations"][0]["tools"], ["TOOL-001"])
-        self.assertEqual(session["demonstrated_tools"], ["TOOL-005"])
+        self.assertEqual(session["activities"][1]["operations"][0]["tools"], ["TOOL/database/psql"])
+        self.assertEqual(session["demonstrated_tools"], ["TOOL/database/pgadmin"])
 
     def test_lecture_slide_coverage(self):
         lecture = load_plans(self.root)["count"]["lecture"]
@@ -258,7 +258,7 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(sum(step["minutes"] for step in steps), session["minutes"])
         self.assertEqual([step["stage"] for step in steps], [
             "Motivate", "Explain", "Derive", "Demonstrate", "Compare", "Check understanding"])
-        self.assertEqual(lecture["demonstrated_tools"], ["TOOL-005"])
+        self.assertEqual(lecture["demonstrated_tools"], ["TOOL/database/pgadmin"])
         for step in steps:
             entries = step["coverage"]
             for field in ("teaching",):
@@ -292,7 +292,7 @@ class PlanTests(unittest.TestCase):
                 "support": "Project the query.",
                 "outcomes": ["OUT-01"],
                 "teaching": {"CONCEPT/database/composite_key": "introduce"},
-                "operations": [dict(action="Query.", result="Rows.", role="introduce", tools=["TOOL-005"])],
+                "operations": [dict(action="Query.", result="Rows.", role="introduce", tools=["TOOL/database/pgadmin"])],
                 "supplied": ["Poll ID"],
             },
             {
@@ -336,15 +336,15 @@ class PlanTests(unittest.TestCase):
         self.assertIn("One vote per voter.", guide)
         self.assertIn("1. Predict. One vote per voter.", page)
         self.assertIn("| model | Exposure |", page)
-        self.assertIn("TOOL-005", next(r for r in page.splitlines() if r.startswith("| model | 1. ")))
-        self.assertIn("TOOL-001", next(r for r in page.splitlines() if r.startswith("| LAB-07/EX-02/inspect | 1. Predict")))
+        self.assertIn("TOOL/database/pgadmin", next(r for r in page.splitlines() if r.startswith("| model | 1. ")))
+        self.assertIn("TOOL/database/psql", next(r for r in page.splitlines() if r.startswith("| LAB-07/EX-02/inspect | 1. Predict")))
         self.assertIn("PLAN-07/README.md) · 190 min", pages[CURRICULUM / "topic-coverage.md"])
         self.assertEqual(schedule(plan, 5, 10), schedule(load_plans()["count"], 5, 10))
         db = model(plans, plan, load_competencies())
         self.addCleanup(db.close)
         self.assertEqual(db.execute("SELECT sum(minutes) FROM item WHERE week=7").fetchone()[0], 100)
         uses, _ = coverage(plan, load_competencies()["pilot"], inventory())
-        self.assertEqual([(u.category, u.source) for u in uses if u.tool == "TOOL-005"],
+        self.assertEqual([(u.category, u.source) for u in uses if u.tool == "TOOL/database/pgadmin"],
                          [("Demonstrated", "lecture"), ("Demonstrated", "model")])
 
     def test_empty_and_omitted_lecture(self):
@@ -426,15 +426,15 @@ class PlanTests(unittest.TestCase):
     def test_container_inspection_precedes_staging(self):
         plans = load_plans(self.root)
         repair = plans["persistence"]["activities"][-1]["operations"]
-        self.assertEqual(repair[0]["tools"], ["TOOL-007"])
+        self.assertEqual(repair[0]["tools"], ["TOOL/integration/git"])
         self.assertIn("Recreate", repair[1]["action"])
         self.assertEqual(repair[1]["role"], "guided")
-        self.assertIn("TOOL-012", repair[1]["tools"])
+        self.assertIn("TOOL/containers/storage/docker_compose", repair[1]["tools"])
         probe, retest = plans["staging"]["activities"][1:]
-        inspection = next(op for op in probe["operations"] if "TOOL-012" in op["tools"])
+        inspection = next(op for op in probe["operations"] if "TOOL/containers/storage/docker_compose" in op["tools"])
         self.assertEqual(inspection["role"], "assume")
         patch, stale, deploy = retest["operations"][:3]
-        self.assertIn("TOOL-007", patch["tools"])
+        self.assertIn("TOOL/integration/git", patch["tools"])
         self.assertIn("old build", stale["result"])
         self.assertIn("patched commit", deploy["result"])
 
@@ -655,7 +655,7 @@ class PlanTests(unittest.TestCase):
         self.assertIn(f"field('pilot').onclick=()=>select('{number}')", page)
         self.assertIn(f'id="PLAN-07/OUT-03" data-week="{number}"', page)
         tools = render_tools(plans, data)
-        self.assertIn(f"[W{number}](#tool-005)", tools)
+        self.assertIn(f"[W{number}](#tool-pgadmin)", tools)
 
     def test_invalid_week_directories(self):
         folder = self.records / "PLAN-03"

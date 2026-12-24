@@ -37,6 +37,16 @@ Repeat with the browser cache disabled and check the transfer source and respons
 
 A fresh transfer can still carry stale data from a proxy or the application. Compare the returned record version with the source.
 
+## Browser
+
+A web browser retrieves resources over HTTP, renders pages and runs JavaScript. It also manages session data such as cookies.
+
+<a id="browser_devtools"></a>
+
+## Browser DevTools
+
+Browser DevTools are built-in panels for inspecting a page’s live structure, styles, JavaScript execution, storage and network traffic.
+
 ## Worked examples
 
 - [A greenhouse at 20 °F](examples/wrong_temperature.md)

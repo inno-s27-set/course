@@ -54,7 +54,7 @@ Start each article with `fun r =>` and return a record with a title and an order
 For an ordinary section, supply a title and body.
 To register a term, add a key, kind (`concept`, `principle` or `tool`) and definition to the section or the article itself.
 Each key must be unique within the article.
-Set `course_term = true` to expose a concept or principle in the flat course registry under its local key.
+Set `course_term = true` to expose a concept, principle or tool in the flat course registry under its local key.
 These keys must be unique within each selected kind. Both registries use the same path-based ID.
 Use `aliases` for other names students might search for.
 

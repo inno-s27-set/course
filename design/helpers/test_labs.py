@@ -90,9 +90,9 @@ class LabTests(unittest.TestCase):
         index = load_lab(self.lab)
         lab = index["LAB-07"]
         exercise = index["LAB-07/EX-03"]
-        self.assertEqual(lab["stack"], ["TOOL-032", "TOOL-033"])
+        self.assertEqual(lab["stack"], ["TOOL/backend/fastapi", "TOOL/database/postgresql"])
         self.assertEqual(exercise["requires"], ["CONCEPT/database/composite_key"])
-        self.assertEqual(index["LAB-07/EX-03/inspect"]["operations"][0]["tools"], ["TOOL-001"])
+        self.assertEqual(index["LAB-07/EX-03/inspect"]["operations"][0]["tools"], ["TOOL/database/psql"])
         self.assertEqual(index["LAB-07/EX-01/orient"]["minutes"], 5)
         self.assertEqual(sum(a["minutes"] for a in exercise["activities"]), 45)
         self.assertEqual(exercise["minutes"], 45)
@@ -202,7 +202,7 @@ class LabTests(unittest.TestCase):
             (self.exercise, "minutes = 45", "minutes = 46", "exercise budget"),
             (self.exercise, "minutes = 45", "minutes = 0", "contract"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["EX-01/trace"]', "out-of-order"),
-            (self.schedule, "r.tools.fastapi", '"TOOL-999"', "TOOL-999"),
+            (self.schedule, "r.tools.fastapi", '"TOOL/database/unknown"', "TOOL/database/unknown"),
             (self.exercise, "EX-03", "EX-04", "expected EX-03"),
             (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
@@ -210,7 +210,7 @@ class LabTests(unittest.TestCase):
             (self.exercise, "requires = [key]", 'requires = ["CONCEPT/composite_key"]', "contract"),
             (self.exercise, "requires = [key]", 'requires = ["CONCEPT/database/unknown"]', "CONCEPT/database/unknown"),
             (self.exercise, "requires = [key]", "requires = [r.tools.fastapi]", "contract"),
-            (self.exercise, "r.tools.psql", '"TOOL-999"', "TOOL-999"),
+            (self.exercise, "r.tools.psql", '"TOOL/database/unknown"', "TOOL/database/unknown"),
             (self.exercise, "r.tools.psql", "key", "contract"),
             (self.exercise, 'role = "guided"', 'role = "guided", requires = ["OP-001"]', "contract"),
             (self.exercise, 'role = "guided"', 'role = "guided", requires = ["CMP-999"]', "CMP-999"),

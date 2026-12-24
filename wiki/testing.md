@@ -56,6 +56,14 @@ Formal verification proves a stated property under assumptions. A shipping rule 
 free shipping satisfies “international parcels never ship free.” Granting the benefit to every
 eligible local parcel needs a separate property.
 
+## pytest
+
+pytest is a Python testing framework. It discovers and runs tests, provides reusable test data through fixtures and reports how assertions failed.
+
+## Playwright
+
+Playwright is a browser automation library for testing web applications. It controls browser interactions and can record a trace of page state and network activity.
+
 ## Worked examples
 
 - [A meal change with the right total](examples/meal_counts.md)

@@ -46,88 +46,45 @@ One recorded week means a single known appearance. Further uses may be missing.
 
 | Tool | First recorded | Later weeks | Recorded weeks |
 | --- | --- | --- | --- |
-| [psql](../tools/tool/TOOL-001.md) | [W7](#tool-001) | ? | 1 |
-| [uv](../tools/tool/TOOL-002.md) | [W7](#tool-002) | ? | 1 |
-| [Python debugger](../tools/tool/TOOL-003.md) | ? | ? | 0 |
-| [OpenObserve](../tools/tool/TOOL-004.md) | [W4](#tool-004) | ? | 1 |
-| [pgAdmin](../tools/tool/TOOL-005.md) | [W7](#tool-005) | ? | 1 |
-| [Browser](../tools/tool/TOOL-006.md) | [W7](#tool-006) | ? | 1 |
-| [Git](../tools/tool/TOOL-007.md) | [W3](#tool-007) | [W4](#tool-007), [W7](#tool-007) | 3 |
-| [GitHub](../tools/tool/TOOL-008.md) | ? | ? | 0 |
-| [VS Code](../tools/tool/TOOL-009.md) | [W7](#tool-009) | ? | 1 |
-| [pytest](../tools/tool/TOOL-010.md) | ? | ? | 0 |
-| [Docker](../tools/tool/TOOL-011.md) | ? | ? | 0 |
-| [Docker Compose](../tools/tool/TOOL-012.md) | [W3](#tool-012) | [W4](#tool-012), [W7](#tool-012) | 3 |
-| [Nix](../tools/tool/TOOL-013.md) | ? | ? | 0 |
-| [SSH](../tools/tool/TOOL-014.md) | [W4](#tool-014) | ? | 1 |
-| [GitHub Actions](../tools/tool/TOOL-015.md) | ? | ? | 0 |
-| [curl](../tools/tool/TOOL-016.md) | [W3](#tool-016) | [W4](#tool-016) | 2 |
-| [Swagger UI](../tools/tool/TOOL-017.md) | ? | ? | 0 |
-| [Ruff](../tools/tool/TOOL-018.md) | ? | ? | 0 |
-| [Pyright](../tools/tool/TOOL-019.md) | ? | ? | 0 |
-| [Playwright](../tools/tool/TOOL-020.md) | ? | ? | 0 |
-| [ripgrep](../tools/tool/TOOL-021.md) | ? | ? | 0 |
-| [direnv](../tools/tool/TOOL-022.md) | ? | ? | 0 |
-| [Browser DevTools](../tools/tool/TOOL-023.md) | [W7](#tool-023) | ? | 1 |
-| [Python interpreter](../tools/tool/TOOL-024.md) | [W7](#tool-024) | ? | 1 |
-| [pnpm](../tools/tool/TOOL-025.md) | [W7](#tool-025) | ? | 1 |
-| [Poe the Poet (poe)](../tools/tool/TOOL-026.md) | ? | ? | 0 |
-| [Course script (./lab)](../tools/tool/TOOL-027.md) | [W3](#tool-027) | ? | 1 |
-| [Terminal and shell](../tools/tool/TOOL-028.md) | [W7](#tool-028) | ? | 1 |
-| [jq](../tools/tool/TOOL-029.md) | ? | ? | 0 |
-| [GitLens](../tools/tool/TOOL-030.md) | ? | ? | 0 |
-| [ty](../tools/tool/TOOL-031.md) | ? | ? | 0 |
-| [FastAPI](../tools/tool/TOOL-032.md) | ? | ? | 0 |
-| [PostgreSQL](../tools/tool/TOOL-033.md) | ? | ? | 0 |
+| [FastAPI](../../wiki/backend.md#fastapi) | ? | ? | 0 |
+| [Python debugger](../../wiki/backend.md#python_debugger) | ? | ? | 0 |
+| [Swagger UI](../../wiki/backend.md#swagger_ui) | ? | ? | 0 |
+| [Browser](../../wiki/browser.md#browser) | [W7](#tool-browser) | ? | 1 |
+| [Browser DevTools](../../wiki/browser.md#browser_devtools) | [W7](#tool-browser_devtools) | ? | 1 |
+| [Docker](../../wiki/containers/storage.md#docker) | ? | ? | 0 |
+| [Docker Compose](../../wiki/containers/storage.md#docker_compose) | [W3](#tool-docker_compose) | [W4](#tool-docker_compose), [W7](#tool-docker_compose) | 3 |
+| [pgAdmin](../../wiki/database.md#pgadmin) | [W7](#tool-pgadmin) | ? | 1 |
+| [PostgreSQL](../../wiki/database.md#postgresql) | ? | ? | 0 |
+| [psql](../../wiki/database.md#psql) | [W7](#tool-psql) | ? | 1 |
+| [direnv](../../wiki/devshell.md#direnv) | ? | ? | 0 |
+| [GitLens](../../wiki/devshell.md#gitlens) | ? | ? | 0 |
+| [Nix](../../wiki/devshell.md#nix) | ? | ? | 0 |
+| [pnpm](../../wiki/devshell.md#pnpm) | [W7](#tool-pnpm) | ? | 1 |
+| [VS Code](../../wiki/devshell.md#vs_code) | [W7](#tool-vs_code) | ? | 1 |
+| [Git](../../wiki/integration.md#git) | [W3](#tool-git) | [W4](#tool-git), [W7](#tool-git) | 3 |
+| [GitHub](../../wiki/integration.md#github) | ? | ? | 0 |
+| [GitHub Actions](../../wiki/integration.md#github_actions) | ? | ? | 0 |
+| [Course script (./lab)](../../wiki/integration.md#lab_script) | [W3](#tool-lab_script) | ? | 1 |
+| [curl](../../wiki/networking.md#curl) | [W3](#tool-curl) | [W4](#tool-curl) | 2 |
+| [OpenObserve](../../wiki/observability.md#openobserve) | [W4](#tool-openobserve) | ? | 1 |
+| [Poe the Poet (poe)](../../wiki/python.md#poe) | ? | ? | 0 |
+| [Pyright](../../wiki/python.md#pyright) | ? | ? | 0 |
+| [Python interpreter](../../wiki/python.md#python_interpreter) | [W7](#tool-python_interpreter) | ? | 1 |
+| [Ruff](../../wiki/python.md#ruff) | ? | ? | 0 |
+| [ty](../../wiki/python.md#ty) | ? | ? | 0 |
+| [uv](../../wiki/python.md#uv) | [W7](#tool-uv) | ? | 1 |
+| [jq](../../wiki/shell.md#jq) | ? | ? | 0 |
+| [ripgrep](../../wiki/shell.md#ripgrep) | ? | ? | 0 |
+| [Terminal and shell](../../wiki/shell.md#terminal_and_shell) | [W7](#tool-terminal_and_shell) | ? | 1 |
+| [SSH](../../wiki/ssh.md#ssh) | [W4](#tool-ssh) | ? | 1 |
+| [Playwright](../../wiki/testing.md#playwright) | ? | ? | 0 |
+| [pytest](../../wiki/testing.md#pytest) | ? | ? | 0 |
 
 ## Evidence
 
-### TOOL-001
+<a id="tool-browser"></a>
 
-**psql**
-
-- [W7 · replay-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Proposed, guided
-- [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Adapt the lookup to isolate Ana’s vote before the switch. · independent
-- [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 3. Save the current choices for both polls before changing the vote. · independent
-- [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 5. Repeat the lookup with the same filters. · independent
-- [W7 · LAB-07/EX-02/join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Join the choices to accounts and compare with the saved rows from before the switch. · guided
-- [W7 · filter-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Agreed, guided
-- [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Group the choices with and without the poll filter. · guided
-
-### TOOL-002
-
-**uv**
-
-- [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
-- [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 3. Record the inputs and counts for the change, candidate A and the restored baseline. · guided
-- [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Run both functions on identical inputs and compare totals and per-choice counts. · guided
-- [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Give a verdict for each function and rerun the chosen function on both cases. · guided
-- [W7 · LAB-07/EX-04/vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Predict their outputs for the partner’s input and run the revised check. · guided
-
-### TOOL-004
-
-**OpenObserve**
-
-- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 1. Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. · guided
-- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 3. Match the control to a fresh event by time, path and status. · guided
-- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 4. Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt. · guided
-- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 5. Match the responses to fresh application events. · guided
-- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 6. Recheck the viewer publication and refresh it through SSH. · guided
-
-### TOOL-005
-
-**pgAdmin**
-
-- [W7 · lecture](../plans/plan/PLAN-07/plan.ncl#L28) — Demonstrated
-- [W7 · keys](../../lectures/lecture-07/session.ncl#L15) — Demonstrated · 1. Browse the choices and match a voter to an account.
-- [W7 · lookup](../../lectures/lecture-07/session.ncl#L59) — Demonstrated · 1. Filter the choices by poll and voter.
-- [W7 · lookup](../../lectures/lecture-07/session.ncl#L59) — Demonstrated · 2. Join accounts by voter ID.
-- [W7 · lookup](../../lectures/lecture-07/session.ncl#L59) — Demonstrated · 3. After voter 8 switches to A in poll 41, rerun the lookup in a separate session.
-- [W7 · group](../../lectures/lecture-07/session.ncl#L88) — Demonstrated · 1. Group choices before and after filtering to poll 41.
-
-### TOOL-006
-
-**Browser**
+### Browser
 
 - [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · 4. Preserve the Network log and capture Ana’s switch to B in poll 17.
 - [W7 · LAB-07/EX-02/page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · 1. Refresh as Ana before closure and check her personal choice.
@@ -135,30 +92,19 @@ One recorded week means a single known appearance. Further uses may be missing.
 - [W7 · LAB-07/EX-02/page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 4. Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
 - [W7 · LAB-07/EX-03/explain](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Refresh as Ana and compare the live results response with the replay. · guided
 
-### TOOL-007
+<a id="tool-browser_devtools"></a>
 
-**Git**
+### Browser DevTools
 
-- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Assumed · 1. Apply the supplied mount patch and inspect the diff.
-- [W4 · LAB-04/EX-01/verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 1. Connect to the assigned VM and compare the checkout with the requested commit. · guided
-- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · 1. Advance the VM checkout to the supplied binding patch and inspect the diff.
-- [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
-- [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 3. Record the inputs and counts for the change, candidate A and the restored baseline. · guided
-- [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Run both functions on identical inputs and compare totals and per-choice counts. · guided
-- [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Give a verdict for each function and rerun the chosen function on both cases. · guided
-- [W7 · LAB-07/EX-04/vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Predict their outputs for the partner’s input and run the revised check. · guided
+- [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Reload as Mira, check both polls and match the response ID to the logged request and revision. · guided
+- [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · 4. Preserve the Network log and capture Ana’s switch to B in poll 17.
+- [W7 · LAB-07/EX-02/join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Match the vote response’s X-Request-ID to the server event. · guided
+- [W7 · LAB-07/EX-02/page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 4. Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
+- [W7 · LAB-07/EX-03/explain](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Refresh as Ana and compare the live results response with the replay. · guided
 
-### TOOL-009
+<a id="tool-docker_compose"></a>
 
-**VS Code**
-
-- [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · 6. Locate the vote handler in source.
-- [W7 · LAB-07/EX-02/join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 3. Trace the event to the write in the handler. · guided
-- [W7 · LAB-07/EX-02/page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 3. Follow the results handler to the poll filter and tally. · guided
-
-### TOOL-012
-
-**Docker Compose**
+### Docker Compose
 
 - [W3 · staff_tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
 - [W3 · LAB-03/EX-01/baseline](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · 1. Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
@@ -177,21 +123,66 @@ One recorded week means a single known appearance. Further uses may be missing.
 - [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · 3. Redeploy and compare the serving revision and routes.
 - [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
 
-### TOOL-014
+<a id="tool-pgadmin"></a>
 
-**SSH**
+### pgAdmin
 
+- [W7 · lecture](../plans/plan/PLAN-07/plan.ncl#L28) — Demonstrated
+- [W7 · keys](../../lectures/lecture-07/session.ncl#L15) — Demonstrated · 1. Browse the choices and match a voter to an account.
+- [W7 · lookup](../../lectures/lecture-07/session.ncl#L59) — Demonstrated · 1. Filter the choices by poll and voter.
+- [W7 · lookup](../../lectures/lecture-07/session.ncl#L59) — Demonstrated · 2. Join accounts by voter ID.
+- [W7 · lookup](../../lectures/lecture-07/session.ncl#L59) — Demonstrated · 3. After voter 8 switches to A in poll 41, rerun the lookup in a separate session.
+- [W7 · group](../../lectures/lecture-07/session.ncl#L88) — Demonstrated · 1. Group choices before and after filtering to poll 41.
+
+<a id="tool-psql"></a>
+
+### psql
+
+- [W7 · replay-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Proposed, guided
+- [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Adapt the lookup to isolate Ana’s vote before the switch. · independent
+- [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 3. Save the current choices for both polls before changing the vote. · independent
+- [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 5. Repeat the lookup with the same filters. · independent
+- [W7 · LAB-07/EX-02/join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Join the choices to accounts and compare with the saved rows from before the switch. · guided
+- [W7 · filter-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Agreed, guided
+- [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Group the choices with and without the poll filter. · guided
+
+<a id="tool-pnpm"></a>
+
+### pnpm
+
+- [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
+
+<a id="tool-vs_code"></a>
+
+### VS Code
+
+- [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · 6. Locate the vote handler in source.
+- [W7 · LAB-07/EX-02/join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 3. Trace the event to the write in the handler. · guided
+- [W7 · LAB-07/EX-02/page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 3. Follow the results handler to the poll filter and tally. · guided
+
+<a id="tool-git"></a>
+
+### Git
+
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Assumed · 1. Apply the supplied mount patch and inspect the diff.
 - [W4 · LAB-04/EX-01/verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 1. Connect to the assigned VM and compare the checkout with the requested commit. · guided
-- [W4 · LAB-04/EX-01/verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 2. Build and deploy the checkout. Probe the embedded revision over VM loopback. · guided
-- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 1. Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. · guided
 - [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · 1. Advance the VM checkout to the supplied binding patch and inspect the diff.
-- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 2. Probe the running revision over VM loopback before redeploying. · guided
-- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · 3. Redeploy and compare the serving revision and routes.
-- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 6. Recheck the viewer publication and refresh it through SSH. · guided
+- [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
+- [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 3. Record the inputs and counts for the change, candidate A and the restored baseline. · guided
+- [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Run both functions on identical inputs and compare totals and per-choice counts. · guided
+- [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Give a verdict for each function and rerun the chosen function on both cases. · guided
+- [W7 · LAB-07/EX-04/vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Predict their outputs for the partner’s input and run the revised check. · guided
 
-### TOOL-016
+<a id="tool-lab_script"></a>
 
-**curl**
+### Course script (./lab)
+
+- [W3 · staff_tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
+- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Assumed · 4. Deploy the patched revision and verify its identity.
+
+<a id="tool-curl"></a>
+
+### curl
 
 - [W3 · staff_tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
 - [W3 · LAB-03/EX-01/baseline](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · 1. Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
@@ -212,19 +203,19 @@ One recorded week means a single known appearance. Further uses may be missing.
 - [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · 3. Redeploy and compare the serving revision and routes.
 - [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 4. Repeat all three requests one at a time. · guided
 
-### TOOL-023
+<a id="tool-openobserve"></a>
 
-**Browser DevTools**
+### OpenObserve
 
-- [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Reload as Mira, check both polls and match the response ID to the logged request and revision. · guided
-- [W7 · LAB-07/EX-02/inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · 4. Preserve the Network log and capture Ana’s switch to B in poll 17.
-- [W7 · LAB-07/EX-02/join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Match the vote response’s X-Request-ID to the server event. · guided
-- [W7 · LAB-07/EX-02/page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 4. Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
-- [W7 · LAB-07/EX-03/explain](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Refresh as Ana and compare the live results response with the replay. · guided
+- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 1. Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. · guided
+- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 3. Match the control to a fresh event by time, path and status. · guided
+- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 4. Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt. · guided
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 5. Match the responses to fresh application events. · guided
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 6. Recheck the viewer publication and refresh it through SSH. · guided
 
-### TOOL-024
+<a id="tool-python_interpreter"></a>
 
-**Python interpreter**
+### Python interpreter
 
 - [W7 · replay-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Proposed, guided
 - [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 3. Record the inputs and counts for the change, candidate A and the restored baseline. · guided
@@ -233,22 +224,31 @@ One recorded week means a single known appearance. Further uses may be missing.
 - [W7 · repeat-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Agreed, guided
 - [W7 · LAB-07/EX-04/vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Predict their outputs for the partner’s input and run the revised check. · guided
 
-### TOOL-025
+<a id="tool-uv"></a>
 
-**pnpm**
+### uv
 
 - [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Check the checkout, start the database, build the client and launch the server with the revision label. · guided
+- [W7 · LAB-07/EX-03/compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 3. Record the inputs and counts for the change, candidate A and the restored baseline. · guided
+- [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Run both functions on identical inputs and compare totals and per-choice counts. · guided
+- [W7 · LAB-07/EX-04/judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Give a verdict for each function and rerun the chosen function on both cases. · guided
+- [W7 · LAB-07/EX-04/vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 1. Predict their outputs for the partner’s input and run the revised check. · guided
 
-### TOOL-027
+<a id="tool-terminal_and_shell"></a>
 
-**Course script (./lab)**
-
-- [W3 · staff_tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
-- [W3 · LAB-03/EX-04/repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Assumed · 4. Deploy the patched revision and verify its identity.
-
-### TOOL-028
-
-**Terminal and shell**
+### Terminal and shell
 
 - [W7 · LAB-07/EX-01/start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Reload as Mira, check both polls and match the response ID to the logged request and revision. · guided
 - [W7 · LAB-07/EX-02/join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · 2. Match the vote response’s X-Request-ID to the server event. · guided
+
+<a id="tool-ssh"></a>
+
+### SSH
+
+- [W4 · LAB-04/EX-01/verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 1. Connect to the assigned VM and compare the checkout with the requested commit. · guided
+- [W4 · LAB-04/EX-01/verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 2. Build and deploy the checkout. Probe the embedded revision over VM loopback. · guided
+- [W4 · LAB-04/EX-02/probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 1. Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. · guided
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · 1. Advance the VM checkout to the supplied binding patch and inspect the diff.
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 2. Probe the running revision over VM loopback before redeploying. · guided
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · 3. Redeploy and compare the serving revision and routes.
+- [W4 · LAB-04/EX-03/retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · 6. Recheck the viewer publication and refresh it through SSH. · guided

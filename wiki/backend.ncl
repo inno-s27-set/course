@@ -33,5 +33,20 @@ fun r => {
         and use [events from a fresh attempt](observability.md) instead of pausing the process.
       "%,
     },
+    {
+      key = "python_debugger", kind = "tool", course_term = true,
+      title = "Python debugger",
+      definition = "A Python debugger pauses a running program at breakpoints and lets the programmer step through code and inspect variables in each stack frame.",
+    },
+    {
+      key = "swagger_ui", kind = "tool", course_term = true,
+      title = "Swagger UI",
+      definition = "Swagger UI turns an OpenAPI description into interactive API documentation. It displays endpoints, parameters and response formats and can send requests to the API.",
+    },
+    {
+      key = "fastapi", kind = "tool", course_term = true,
+      title = "FastAPI",
+      definition = "FastAPI is a Python framework for building web APIs. It maps HTTP requests to backend functions and uses type annotations to validate input.",
+    },
   ],
 }

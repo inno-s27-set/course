@@ -40,7 +40,7 @@ LAB = """{
   minutes = 180,
   routine_minutes = 80,
   environment = "Local replay",
-  stack = ["TOOL-024"],
+  stack = ["TOOL/python/python_interpreter"],
   exercises = { "EX-01" = import "exercises/exercise-01/exercise.ncl" },
 }
 """
@@ -81,7 +81,7 @@ EX = """{
       task = "Run the two candidates.",
       support = "Show the runner.",
       outcomes = ["OUT-01"],
-      operations = [{action = "Run both.", result = "Two counts.", role = "guided", tools = ["TOOL-024"]}],
+      operations = [{action = "Run both.", result = "Two counts.", role = "guided", tools = ["TOOL/python/python_interpreter"]}],
     },
     {
       id = "judge",

@@ -3,7 +3,7 @@ import re
 import unittest
 
 from render_scope import HELPERS, activity_operations, render_pilot
-from plans import load_plans
+from plans import load_plans, wiki_path
 from render_competencies import html, load_competencies, model
 
 
@@ -26,7 +26,7 @@ class ReviewTests(unittest.TestCase):
             for number, op in enumerate(activity_operations(step), 1):
                 self.assertIn(f"{number}. {op['action']} {op['result']}", row)
                 for tool in op["tools"]:
-                    self.assertIn(f"tools/tool/{tool}.md", row)
+                    self.assertIn(wiki_path(tool), row)
         for outcome in self.pilot["outcomes"]:
             row = next(line for line in guide.splitlines() if outcome["rationale"] in line)
             self.assertTrue(row.startswith(f"| {outcome['id']} |"))

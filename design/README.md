@@ -11,7 +11,7 @@ Check [exercise prerequisites](curriculum/prerequisites.md) against earlier teac
 Use the [shared Nickel registry](helpers/README.md#shared-nickel-registry) to reference catalog records from lectures and labs.
 Review [planned tool exposure](curriculum/tools.md) across all weeks.
 See how [data loss after redeployment](../wiki/examples/data_loss_after_redeployment.md) connects [concepts](../wiki/README.md#concepts) and [principles](../wiki/README.md#principles).
-Browse the [topics](../wiki/README.md#topics) and [tools](tools/README.md) used in practice.
+Browse the [topics](../wiki/README.md#topics) and [tools](../wiki/README.md#tools) used in practice.
 Compare the [storage exercise requirements](plans/plan/PLAN-03/brief.md#lab-03ex-03) with the [full pilot assessment](delivery/full-pilot.md).
 See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.
 The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints/README.md) and [assumptions to verify](assumptions/README.md).
@@ -72,7 +72,7 @@ Only explicit teaching and check records establish [coverage](helpers/README.md#
 | --- | --- |
 | A term or abbreviation needs clarification | Update the [glossary](glossary.md). Update the [model](model.md) when relationships change. |
 | A subject needs its own scope and worked example | Follow the [topic and teaching plan guidance](#topics-and-teaching-plans). |
-| Students use another client for the same action | Follow the [tool rules](tools/README.md#adding-a-record) and list the client in the activity operation’s `tools` array. |
+| Students use another client for the same action | Follow the [tool rules](helpers/README.md#edit-a-tool) and list the client in the activity operation’s `tools` array. |
 | Students perform an action within an activity | Follow the [operation rules](helpers/README.md#activity-operations). Keep session instructions with the [activity](helpers/README.md#schedule-an-exercise). |
 | A student task has a distinct goal and observable result | [Write an exercise for its lab](helpers/README.md#schedule-an-exercise) and schedule it in the lab plan. |
 | Students make a distinct decision independently | Apply the [competency inclusion rules](competencies/README.md#when-to-add-a-competency) before creating a CMP record. |

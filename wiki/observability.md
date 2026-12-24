@@ -29,6 +29,10 @@ A handler span can contain a database call in the same request. Adding their dur
 A distributed trace follows work across service processes. Compare the [timing boundaries](testing.md#measurement_boundary)
 before attributing a gap between client and server times to any one component.
 
+## OpenObserve
+
+OpenObserve is an observability platform that collects and searches logs, metrics and traces. A request ID can connect log entries from several services.
+
 ## Worked examples
 
 - [A greenhouse at 20 °F](examples/wrong_temperature.md)

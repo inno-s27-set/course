@@ -12,7 +12,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 - Put VM operations and environment requirements in `delivery/` and studies in `studies/<study-name>/`. Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
 - Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md). Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
-- Edit tools and stack components in `tools/tool/TOOL-NNN.ncl`. Regenerate the Markdown records and [tool index](tools/README.md) before the registry and reviews.
+- Edit tools and stack components in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article). Follow the [tool guide](helpers/README.md#edit-a-tool) to update the registry and reviews.
 - Follow the guides for [problems](helpers/README.md#define-a-problem) and [exercises](helpers/README.md#schedule-an-exercise).
 - Keep shared renderers, templates and tests in `helpers/`. See the [helpers guide](helpers/README.md) for evidence classifications, catalogue review and workload simulation.
 
@@ -38,14 +38,13 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
 | [`render_competency_records.py`](helpers/README.md#edit-a-competency) | `competencies/cmp/CMP-NNN.ncl` | `competencies/cmp/CMP-NNN.md` and the table in `competencies/README.md` |
-| [`render_tool_records.py`](helpers/README.md#edit-a-tool) | `tools/tool/TOOL-NNN.ncl` | `tools/tool/TOOL-NNN.md` and the grouped list in `tools/README.md` |
-| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Wiki topics, worked examples, concepts and principles marked for course use, tool and competency records and indexes, plus `plans/plan/PLAN-NN/outcomes.ncl` | `registry.ncl` |
+| [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Wiki topics, worked examples, concepts, principles and tools marked for course use, competency records and indexes, plus `plans/plan/PLAN-NN/outcomes.ncl` | `registry.ncl` |
 | [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles | Adjacent exercise `README.md` files |
 | `render_scope.py` | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/scope-intro.template.md`, wiki article membership and readings and linked catalogue titles, local problems and lab schedules | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NN/README.md` |
 | `render_prerequisites.py` | Weekly teaching and check links, lab schedules and exercise requirements | `curriculum/prerequisites.md` |
 | `render_readiness.py` | Plans, optional weekly `review.toml`, check classifications and software brief inputs | `plans/review.md` |
 | `render_briefs.py` | Weekly plans, scheduled exercises and their requirements | `plans/plan/PLAN-NN/brief.md` |
-| `render_tools.py` | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, activity operations and TOOL records | `curriculum/tools.md` |
+| `render_tools.py` | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, activity operations and wiki tools | `curriculum/tools.md` |
 | `render_competencies.py` | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, `competencies/cmp/CMP-NNN.md`, `helpers/review.template.html` | `curriculum/competencies.html` |
 
 Keep each plan ID tied to its week. Change teaching order by editing the content of the affected plans. Each plan with a summary check needs a matching target in `competencies.ncl`, such as `key = "count"` and `targets.count`.
@@ -67,7 +66,6 @@ Use Python 3.11 or later with PyYAML and Nickel (included in `nix develop`). Run
 python3 -B wiki/build.py --check
 python3 -B design/helpers/plans.py
 python3 -B design/helpers/render_competency_records.py
-python3 -B design/helpers/render_tool_records.py
 python3 -B design/helpers/render_registry.py
 python3 -B design/helpers/render_scope.py
 python3 -B design/helpers/render_prerequisites.py
@@ -76,7 +74,6 @@ python3 -B design/helpers/render_tools.py
 python3 -B design/helpers/render_briefs.py
 python3 -B design/helpers/render_readiness.py
 python3 -B design/helpers/render_competency_records.py --check
-python3 -B design/helpers/render_tool_records.py --check
 python3 -B design/helpers/render_registry.py --check
 python3 -B design/helpers/render_scope.py --check
 python3 -B design/helpers/render_prerequisites.py --check
@@ -85,7 +82,6 @@ python3 -B design/helpers/render_tools.py --check
 python3 -B design/helpers/render_briefs.py --check
 python3 -B design/helpers/render_readiness.py --check
 python3 -B design/helpers/test_competency_records.py
-python3 -B design/helpers/test_tool_records.py
 python3 -B design/helpers/test_registry.py
 for lab in labs/lab-?? design/helpers/fixtures/lab-07; do
   python3 -B design/helpers/render_lab_readmes.py "$lab" --check || break

@@ -55,8 +55,6 @@ def load(root=None):
             continue
         ref = entry["id"]
         kind, key = term["kind"], term["key"]
-        if kind not in ("concept", "principle"):
-            raise ValueError(f"{ref}: expected a concept or principle")
         if (kind, key) in keys:
             raise ValueError(f"duplicate key {key} among course {kind}s")
         keys.add((kind, key))

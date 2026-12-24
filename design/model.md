@@ -73,7 +73,7 @@ In Lecture Polls, Ana switches her vote from A to B, but the screen still shows 
 Did the application store her new choice?
 
 1. **Guided practice.**
-   Give students a query for Ben's vote and ask them to show the row in [psql](tools/tool/TOOL-001.md).
+   Give students a query for Ben's vote and ask them to show the row in [psql](../wiki/database.md#psql).
    Running the same query in a graphical SQL client changes the tool.
    The supplied filters let students retrieve the row without choosing the key.
 2. **Changed case.**

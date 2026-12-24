@@ -39,6 +39,26 @@ Use metadata embedded during the build. Without that evidence, leave the running
 Even identical builds may have different settings and data.
 Run a small behavior check on the host, then repeat it from the intended [client](networking.md).
 
+## Git
+
+Git is a distributed version control system. It records snapshots of files in commits and tracks how branches of history diverge and merge.
+
+## GitHub
+
+GitHub hosts Git repositories and supports collaboration through issues, pull requests and code reviews.
+
+<a id="github_actions"></a>
+
+## GitHub Actions
+
+GitHub Actions runs automated workflows in response to repository events or manual requests. Each workflow defines jobs that run on machines called runners.
+
+<a id="lab_script"></a>
+
+## Course script (./lab)
+
+The course script (`./lab`) groups lab commands in one place. Its proposed deploy command checks the repository and working tree before updating the staging instance from the student’s fork.
+
 ## Worked examples
 
 - [A forecast only the VM can reach](examples/unreachable_forecast.md)

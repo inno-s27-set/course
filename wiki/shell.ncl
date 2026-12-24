@@ -47,5 +47,20 @@ fun r => {
         [Missing command](devshell.md#missing-command) · [Unexpected version](devshell.md#different-versions) · [All concepts](README.md#concepts)
       "%,
     },
+    {
+      key = "ripgrep", kind = "tool", course_term = true,
+      title = "ripgrep",
+      definition = "ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories. By default it respects Git ignore rules.",
+    },
+    {
+      key = "terminal_and_shell", kind = "tool", course_term = true,
+      title = "Terminal and shell",
+      definition = "A terminal displays text and passes keyboard input to a running program. A shell interprets commands, starts programs and connects their input and output.",
+    },
+    {
+      key = "jq", kind = "tool", course_term = true,
+      title = "jq",
+      definition = "jq is a command-line processor for JSON. Its filters select, transform and combine values from JSON input.",
+    },
   ],
 }

@@ -70,6 +70,18 @@ If a stored value is correct but the response is wrong, compare the query result
 
 > **Example.** A returned book must have a return date. An empty date violates that rule for a returned book, but is expected for a loan still in progress. The row reveals the inconsistency. To explain it, trace the write that set the status.
 
+## psql
+
+psql is a command-line client for PostgreSQL. It sends SQL statements to the server and displays results and error messages.
+
+## pgAdmin
+
+pgAdmin is a graphical administration and query tool for PostgreSQL. It displays database objects and query results.
+
+## PostgreSQL
+
+PostgreSQL is a relational database management system. Its server stores data in tables and executes SQL statements sent by clients such as psql and pgAdmin.
+
 ## Worked examples
 
 - [Data loss after redeployment](examples/data_loss_after_redeployment.md)

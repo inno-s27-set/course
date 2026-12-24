@@ -51,18 +51,11 @@ The file imports the [registry](../registry.ncl) and binds `cmp` to the competen
 
 ## Edit a tool
 
-Edit one source in `tools/tool/TOOL-NNN.ncl`. The filename supplies the stable ID.
-The [contract](../tools/tool.ncl) requires a nonempty `description` defining what the [tool](../tools/tool/TOOL-001.ncl) or [stack component](../tools/tool/TOOL-033.ncl) does.
-Set `group` to `lab`, `environment`, `supplied`, `candidate` or `stack`. Choose a unique positive `order` within that group.
-Write links in the description relative to the generated tool page.
-
-Run these commands before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
-
-```sh
-python3 -B design/helpers/render_tool_records.py
-python3 -B design/helpers/render_tool_records.py --check
-python3 -B design/helpers/test_tool_records.py
-```
+Define the tool or stack component in the relevant [wiki article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
+Set `kind = "tool"` and `course_term = true`. Give it a unique key, a title and a definition.
+Rebuild the wiki with `python3 -B wiki/build.py`, then regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
+Use the same binding in a lab’s `stack` and in operations where students use that tool.
+Listing a component in the stack alone gives no practice credit.
 
 ## Shared Nickel registry
 
@@ -82,7 +75,7 @@ Keep the plan’s `notes` path for the instructor guide.
 > With `r` bound to the registry, add `readings = [r.topics.containers.storage, r.examples.data_loss_after_redeployment]` to a plan.
 
 Assign each concept, principle, tool and competency a unique lower snake_case `key` within its catalog.
-Set it in the wiki article for concepts and principles and in the course Nickel source for competencies and tools.
+Set it in the wiki article for concepts, principles and tools and in the course Nickel source for competencies.
 For course records outside the wiki, use the canonical ID in the filename and heading and link the file from the catalog README.
 Keep the key and ID when editing a display title.
 
@@ -356,7 +349,7 @@ let r = import "../../../../../design/registry.ncl" in
           action = "Run the supplied candidates on that pair.",
           result = "Only one output agrees with the rule.",
           role = "guided",
-          tools = ["TOOL-024"],
+          tools = ["TOOL/python/python_interpreter"],
           practises = ["CMP-004"],
         },
       ],

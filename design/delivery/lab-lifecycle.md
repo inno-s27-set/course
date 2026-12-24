@@ -5,7 +5,7 @@ For repository isolation, release checks and corrections, see the [instructor li
 ## Environment responsibilities
 
 Activate the project environment with the supplied Nix shell.
-Set up [direnv](../tools/tool/TOOL-022.md) once per shell and review each checkout’s environment file before allowing it.
+Set up [direnv](../../wiki/devshell.md#direnv) once per shell and review each checkout’s environment file before allowing it.
 
 | Environment | Purpose | Course provision and student activity |
 | --- | --- | --- |

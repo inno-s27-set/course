@@ -83,6 +83,16 @@ Inventory retained volumes and backups before cleanup. Removing a volume can des
 For several hosts, Kubernetes can schedule replacement workloads across machines.
 The cluster needs additional configuration and maintenance, including a way to make persistent data available where the workload runs.
 
+## Docker
+
+Docker builds images and runs applications in containers. An image packages the application and its dependencies, and a container is an instance of that image.
+
+<a id="docker_compose"></a>
+
+## Docker Compose
+
+Docker Compose defines and runs multi-container applications. A Compose file describes services, the networks they share and the volumes they use for storage.
+
 Shared terms · [Published port](../networking.md#published_port)
 
 ## Worked examples

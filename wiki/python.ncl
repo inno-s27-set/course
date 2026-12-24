@@ -2,11 +2,36 @@ fun r => {
   title = "Python project tools",
   sections = [
     {
-      key = "uv", kind = "tool",
+      key = "uv", kind = "tool", course_term = true,
       title = "uv",
       definition = "uv is a Python package and project manager. It resolves dependencies, creates virtual environments and runs commands in a project’s environment.",
       examples = [{body = "Run `uv --version` to check the version selected by your shell."}],
       related = [r.concepts.shell.path, r.concepts.devshell.devshell],
+    },
+    {
+      key = "ruff", kind = "tool", course_term = true,
+      title = "Ruff",
+      definition = "Ruff is a Python linter and formatter. The linter flags potential problems in source code, and the formatter applies a consistent layout.",
+    },
+    {
+      key = "pyright", kind = "tool", course_term = true,
+      title = "Pyright",
+      definition = "Pyright is a static type checker for Python. It uses annotations and inferred types to detect incompatible uses of values without running the program.",
+    },
+    {
+      key = "python_interpreter", kind = "tool", course_term = true,
+      title = "Python interpreter",
+      definition = "A Python interpreter executes Python code from scripts, modules or an interactive prompt. It resolves imports using the active Python environment.",
+    },
+    {
+      key = "poe", kind = "tool", course_term = true,
+      title = "Poe the Poet (poe)",
+      definition = "Poe the Poet (`poe`) is a task runner for Python projects. It maps task names to commands, Python functions or sequences of other tasks.",
+    },
+    {
+      key = "ty", kind = "tool", course_term = true,
+      title = "ty",
+      definition = "ty is a static type checker and language server for Python. It reports type errors and provides editors with type information about the code.",
     },
   ],
 }

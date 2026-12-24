@@ -23,11 +23,11 @@ class PrerequisiteTests(unittest.TestCase):
 
     def test_assumption_stack_and_unscheduled_proposal_give_no_credit(self):
         self.labs[7]["LAB-07/EX-99"] = {"activities": [{"teaching": {ITEM: "guided"}}]}
-        self.plan["lecture"] = {"focus": "Composite keys", "mentioned_tools": ["TOOL-032"]}
+        self.plan["lecture"] = {"focus": "Composite keys", "mentioned_tools": ["TOOL/backend/fastapi"]}
         item, use, status, events = self.entry()
         self.assertEqual((item, use.source, use.order, status), (ITEM, "LAB-07/EX-03", 3, "Missing"))
         self.assertEqual([e.role for e in events], ["assume"])
-        self.assertNotIn("TOOL-", render(self.plans, self.labs))
+        self.assertNotIn("TOOL/", render(self.plans, self.labs))
         del self.plans[2]["reviewed_items"]
         self.assertEqual(self.entry()[2], "Unknown")
 

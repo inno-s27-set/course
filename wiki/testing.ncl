@@ -57,5 +57,15 @@ fun r => {
         eligible local parcel needs a separate property.
       "%,
     },
+    {
+      key = "pytest", kind = "tool", course_term = true,
+      title = "pytest",
+      definition = "pytest is a Python testing framework. It discovers and runs tests, provides reusable test data through fixtures and reports how assertions failed.",
+    },
+    {
+      key = "playwright", kind = "tool", course_term = true,
+      title = "Playwright",
+      definition = "Playwright is a browser automation library for testing web applications. It controls browser interactions and can record a trace of page state and network activity.",
+    },
   ],
 }

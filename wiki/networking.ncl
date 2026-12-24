@@ -53,5 +53,10 @@ fun r => {
       "%}],
       body = "If the dashboard itself runs in a container, its own loopback reaches that container. It can reach a database by service name on a shared network without publishing the database port on the VM.",
     },
+    {
+      key = "curl", kind = "tool", course_term = true,
+      title = "curl",
+      definition = "curl is a command-line client for transferring data over network protocols. For HTTP, it can send a request and display the response headers and body.",
+    },
   ],
 }

@@ -320,7 +320,8 @@ def validate_tool_list(record, field):
     if not distinct(refs):
         raise ValueError(f"Invalid {field}: {refs}")
     for ref in refs:
-        catalogue_title(ref, "tools/tool")
+        if wiki_term(ref)["kind"] != "tool":
+            raise ValueError(f"Invalid tool reference: {ref}")
 
 
 def operation_learning(op):

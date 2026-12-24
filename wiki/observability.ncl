@@ -34,5 +34,10 @@ fun r => {
         before attributing a gap between client and server times to any one component.
       "%,
     },
+    {
+      key = "openobserve", kind = "tool", course_term = true,
+      title = "OpenObserve",
+      definition = "OpenObserve is an observability platform that collects and searches logs, metrics and traces. A request ID can connect log entries from several services.",
+    },
   ],
 }
