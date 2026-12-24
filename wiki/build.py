@@ -9,24 +9,25 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 
 
-def nickel(expression):
-    result = subprocess.run(["nickel", "export"], input=expression, cwd=ROOT,
+def nickel(expression, root):
+    result = subprocess.run(["nickel", "export"], input=expression, cwd=root,
                             text=True, stdout=subprocess.PIPE)
     if result.returncode:
         raise SystemExit(result.returncode)
     return json.loads(result.stdout)
 
 
-def load():
-    spec = nickel('import "wiki.ncl"')
+def load(root=None):
+    root = ROOT if root is None else root
+    spec = nickel('import "wiki.ncl"', root)
     sources = []
     for source in spec["articles"]:
-        path = ROOT / source
+        path = root / source
         if path.resolve() != path:
             raise ValueError(f"Invalid article path: {source}")
         topic = source.removesuffix(".ncl")
         sources.append(f'{{topic = "{topic}", load = import "{source}"}}')
-    model = nickel('(import "catalog.ncl") [' + ", ".join(sources) + "]")
+    model = nickel('(import "catalog.ncl") [' + ", ".join(sources) + "]", root)
     articles = {item["topic"]: item["article"] for item in model["articles"]}
     return {**spec, **model, "articles": articles}
 

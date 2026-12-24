@@ -4,7 +4,7 @@ import re
 from plans import export_nickel
 
 
-def generate_records(folder, check, *, kind, prefix, render, index):
+def generate_records(folder, check, *, kind, prefix, render, index, resolve=None):
     catalog = folder.parent.name
     records = {}
     keys = set()
@@ -12,6 +12,8 @@ def generate_records(folder, check, *, kind, prefix, render, index):
         if not re.fullmatch(rf"{prefix}-[0-9]{{3}}", path.stem):
             raise ValueError(f"Invalid {kind} ID in {path}")
         record = export_nickel(path, folder.parent / f"{kind}.ncl")
+        if resolve:
+            record = resolve(path, record)
         if record["key"] in keys:
             raise ValueError(f"{path}: duplicate key {record['key']}")
         keys.add(record["key"])

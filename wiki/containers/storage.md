@@ -1,5 +1,16 @@
 # Where containers store data
 
+<a id="container_writable_layer"></a>
+
+## Container writable layer
+
+The writable layer stores changes a container makes to its own filesystem outside mounted paths.
+Each container has its own layer, even when two containers use the same image.
+
+Mount a volume at `/backup` and write a file to an unmounted `/data` directory. Removing the container deletes that file even if you keep the volume.
+
+See also · [Named volume](storage.md#named_volume)
+
 <a id="named_volume"></a>
 
 ## Named volume

@@ -1,9 +1,11 @@
 ---
 id: TASK-165
 title: Use canonical wiki terms throughout course design and coverage
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-24T11:52:10Z'
+updated_date: '2026-12-24T13:55:40Z'
 labels:
   - wiki
 dependencies:
@@ -34,3 +36,15 @@ Parallel definitions in design and the wiki can drift. Move shared vocabulary in
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Concept migration first. Reuse existing storage terms and add the remaining definitions and standalone examples to wiki articles. Resolve private course examples against the wiki catalog, retain numbered IDs and flat keys, and verify registry and coverage drift, export, and failure cases. Leave principles and tools for subsequent work.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Migrated CONCEPT-001 through CONCEPT-010 to wiki terms. Reused named volume and bind mount. The course renderer resolves registry references against current articles and keeps numbered IDs, status, context and private examples. Updated author guidance. All 10 wiki tests, six concept tests and ten course-to-wiki anchor checks passed. Isolated pre/post renders with the same labs produced identical design registry, curriculum and plans. Both builds reproduce pre-existing drift in PLAN-007/README.md, curriculum/tools.md and plans/review.md. Principles and tools remain open.
+<!-- SECTION:NOTES:END -->

@@ -10,8 +10,16 @@ Open a link in a new tab to keep your place in the lab.
 - [Shell sessions](shell.md#shell-sessions) — Why does a command work in only one terminal?
 - [PATH](shell.md#path) (search path) — How does the shell choose between two copies?
 - [SSH keys](ssh.md#ssh-keys) — Which key belongs on the VM?
+- [Container writable layer](containers/storage.md#container_writable_layer)
 - [Named volume](containers/storage.md#named_volume)
 - [Bind mount](containers/storage.md#bind_mount)
+- [Loopback address](networking.md#loopback_address)
+- [Published port](networking.md#published_port)
+- [Authorization](access.md#authorization)
+- [Test oracle](testing.md#test_oracle)
+- [Measurement boundary](testing.md#measurement_boundary)
+- [Composite key](database.md#composite_key)
+- [Current state and event history](database.md#current_state_and_event_history)
 - [Server (client-server architecture)](architecture.md#server)
 - [Server (machine)](infrastructure.md#server)
 

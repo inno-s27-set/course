@@ -27,8 +27,16 @@ For a prediction about how things behave, write a [principle](../principles/READ
 
 ## What to record
 
-Create one [Nickel source](concept/CONCEPT-001.ncl) per idea in `concept/CONCEPT-NNN.ncl`.
+Find the term in the [student wiki](../../wiki/README.md#concepts) or [add it to a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
+The wiki owns the key, title, definition and standalone example.
+Use a [course record](concept/CONCEPT-001.ncl) to associate the wiki term with a stable numbered ID, adoption status and a teaching example.
+Link the example to the topic where students use the distinction.
 [Regenerate the pages and this list](../helpers/README.md#edit-a-concept) after editing.
-Give the term a short definition, contrast it with a plausible misconception and show how to recognize it in an example.
-Link prerequisite concepts when needed and point to a topic where students use the distinction.
-Reuse the same record across topics.
+
+## Trace a concept
+
+Look up the numbered ID in [topic coverage](../curriculum/topic-coverage.md) and [exercise prerequisites](../curriculum/prerequisites.md).
+Follow the week and activity to the lecture or lab and the check link to its assessment.
+An entry requirement or an `assume` operation expects prior knowledge.
+Look for an earlier introduction or practice activity to see where students learn it.
+A wiki entry alone supplies no teaching or assessment evidence.

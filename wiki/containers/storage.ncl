@@ -2,6 +2,16 @@ fun r => {
   title = "Where containers store data",
   sections = [
     {
+      key = "container_writable_layer", kind = "concept",
+      title = "Container writable layer",
+      definition = m%"
+        The writable layer stores changes a container makes to its own filesystem outside mounted paths.
+        Each container has its own layer, even when two containers use the same image.
+      "%,
+      example = "Mount a volume at `/backup` and write a file to an unmounted `/data` directory. Removing the container deletes that file even if you keep the volume.",
+      related = [r.concepts.containers.storage.named_volume],
+    },
+    {
       key = "named_volume", kind = "concept",
       title = "Named volume",
       definition = m%"

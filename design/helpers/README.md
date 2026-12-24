@@ -2,14 +2,20 @@
 
 ## Edit a concept
 
-Edit one [Nickel source](../concepts/concept/CONCEPT-001.ncl) per concept in `concepts/concept/CONCEPT-NNN.ncl`.
-The filename supplies the ID. The [contract](../concepts/concept.ncl) checks the key, title, status, definition and example.
+Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
+Set the key, title and definition there. Keep the example understandable without course files.
+In a [course source](../concepts/concept/CONCEPT-001.ncl), set `term` to the matching field of the generated wiki registry.
+The filename supplies the stable course ID. The [contract](../concepts/concept.ncl) also requires status and a course example.
+The renderer resolves the term against the current wiki and uses its local key for the flat course registry.
+Choose a key unique among course concepts.
 Write Markdown links relative to the generated page. Set `context` to name an application or pilot in the example label.
 The renderer adds the blockquote and updates the marked list in the [index](../concepts/README.md).
 
 From the course root in `nix develop`, run these commands before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 
 ```sh
+python3 -B wiki/build.py
+python3 -B wiki/build.py --check
 python3 -B design/helpers/render_concept_records.py
 python3 -B design/helpers/render_concept_records.py --check
 python3 -B design/helpers/test_concept_records.py
@@ -63,7 +69,7 @@ Students can read generated instructions without Nickel or the course checkout.
 
 [The registry](../registry.ncl) exposes `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
 Assign each record a unique lower snake_case `key` within its catalog.
-Set it in the Nickel source for concepts, competencies and tools and in YAML front matter for principles.
+Set it in the wiki article for concepts, in the course Nickel source for competencies and tools and in YAML front matter for principles.
 Use the canonical ID in the filename and heading and link the file from the catalog README.
 Keep the key and ID when editing a display title.
 

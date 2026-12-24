@@ -5,7 +5,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 
 ## Where to add material
 
-- Edit concepts in `concepts/concept/CONCEPT-NNN.ncl`. Regenerate the Markdown records and [index list](concepts/README.md) before the registry and reviews.
+- Edit concept keys, titles and definitions in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article). Rebuild the wiki before editing course status and examples in `concepts/concept/CONCEPT-NNN.ncl`. Regenerate the Markdown records and [index list](concepts/README.md) before the registry and reviews.
 - Edit target competencies in `competencies/cmp/CMP-NNN.ncl`. Regenerate the Markdown records and [index table](competencies/README.md) before the registry and reviews.
 - Edit course plans in `plans/plan/PLAN-NNN/plan.ncl`, imported lecture schedules in `../lectures/lecture-NN/session.ncl` and lab schedules in `../labs/lab-NN/lab/lab.ncl` and individual budgets in the corresponding `exercise.ncl`. Use the three-digit week number for `NNN`. Keep course-wide reviews, outcomes and Software Project evidence in `curriculum/`. Keep grading rules and the individual exam in `assessment/`.
 - Follow the [lab ownership rules](labs/README.md#ownership). Keep student guidance in each lab, shared contracts and instructor procedures in `design/labs/`, and renderers and their tests in `design/helpers/`.
@@ -37,7 +37,7 @@ Edit authored Markdown directly. The reviews below are generated. Regenerate and
 
 | Renderer | Editable inputs relative to this directory | Generated outputs |
 | --- | --- | --- |
-| [`render_concept_records.py`](helpers/README.md#edit-a-concept) | `concepts/concept/CONCEPT-NNN.ncl` | `concepts/concept/CONCEPT-NNN.md` and the list in `concepts/README.md` |
+| [`render_concept_records.py`](helpers/README.md#edit-a-concept) | Wiki articles and registry, `concepts/concept/CONCEPT-NNN.ncl` | `concepts/concept/CONCEPT-NNN.md` and the list in `concepts/README.md` |
 | [`render_competency_records.py`](helpers/README.md#edit-a-competency) | `competencies/cmp/CMP-NNN.ncl` | `competencies/cmp/CMP-NNN.md` and the table in `competencies/README.md` |
 | [`render_tool_records.py`](helpers/README.md#edit-a-tool) | `tools/tool/TOOL-NNN.ncl` | `tools/tool/TOOL-NNN.md` and the grouped list in `tools/README.md` |
 | [`render_registry.py`](helpers/README.md#shared-nickel-registry) | Concept, principle, tool and competency records and indexes, plus `plans/plan/PLAN-NNN/outcomes.ncl` | `registry.ncl` |
@@ -63,6 +63,7 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 Initialize the [private labs checkout](labs/lifecycle.md#instructor-checkout) for instructor generation. Use Python 3.11 or later with PyYAML and Nickel (included in `nix develop`). Run all renderers after changing shared inputs. Review the generated diffs, then run the drift checks and tests.
 
 ```sh
+python3 -B wiki/build.py --check
 python3 -B design/helpers/plans.py
 python3 -B design/helpers/render_concept_records.py
 python3 -B design/helpers/render_competency_records.py

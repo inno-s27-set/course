@@ -186,7 +186,8 @@ class WikiTest(unittest.TestCase):
         subprocess.run(cmd + ["--export", str(output)], cwd=root, check=True)
         expected = {"README.md", "CONTRIBUTING.md", "devshell.md", "shell.md",
                     "ssh.md", "containers/storage.md", "architecture.md",
-                    "infrastructure.md", "python.md", "assets/example.png"}
+                    "infrastructure.md", "python.md", "assets/example.png",
+                    "networking.md", "access.md", "testing.md", "database.md"}
         self.assertEqual({str(p.relative_to(output)) for p in output.rglob("*")
                           if p.is_file()}, expected)
         for name in expected:

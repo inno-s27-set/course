@@ -12,7 +12,9 @@ class ConceptTests(unittest.TestCase):
     def setUp(self):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.design = Path(directory.name)
+        self.design = Path(directory.name) / "design"
+        self.design.mkdir()
+        self.wiki = copytree(HELPERS.parents[1] / "wiki", self.design.parent / "wiki")
         copy(HELPERS.parent / "contracts.ncl", self.design)
         folder = copytree(HELPERS.parent / "concepts", self.design / "concepts")
         self.source = folder / "concept/CONCEPT-001.ncl"
@@ -22,7 +24,8 @@ class ConceptTests(unittest.TestCase):
     def test_regenerate_and_check(self):
         generate(self.design, check=True)
         original = self.page.read_text()
-        self.source.write_text(self.source.read_text().replace("Container writable layer", "Writable layer"))
+        article = self.wiki / "containers/storage.ncl"
+        article.write_text(article.read_text().replace("Container writable layer", "Writable layer"))
         with self.assertRaisesRegex(ValueError, "Stale .*CONCEPT-001.md"):
             generate(self.design, check=True)
         self.assertEqual(self.page.read_text(), original)
@@ -35,14 +38,37 @@ class ConceptTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Stale .*README.md"):
             generate(self.design, check=True)
 
+    def test_definition_and_link_follow_wiki(self):
+        article = self.wiki / "containers/storage.ncl"
+        article.write_text(article.read_text().replace("The writable layer stores", "This layer stores"))
+        generate(self.design)
+        page = self.page.read_text()
+        self.assertIn("This layer stores", page)
+        self.assertIn("(../../../wiki/containers/storage.md#container_writable_layer)", page)
+        self.assertIn("../../topics/containers.md#worked-example", page)
+
     def test_contract(self):
         original = self.source.read_text()
-        for field in ("definition", "example", "title", "status", "key"):
+        for field in ("term", "example", "status"):
             with self.subTest(field=field):
-                pattern = rf'  {field} = (?:m%".*?"%|"[^"]*"),'
+                pattern = rf'  {field} = (?:m%".*?"%|[^\n]+),'
                 self.source.write_text(re.sub(pattern, f'  {field} = " ",', original, flags=re.S))
                 with self.assertRaisesRegex(ValueError, "CONCEPT-001.ncl"):
                     generate(self.design)
+
+    def test_missing_or_wrong_kind(self):
+        original = self.source.read_text()
+        for term in ("concepts.database.missing", "tools.python.uv"):
+            with self.subTest(term=term):
+                self.source.write_text(original.replace("concepts.containers.storage.container_writable_layer", term))
+                with self.assertRaisesRegex(ValueError, "CONCEPT-001.ncl"):
+                    generate(self.design)
+
+    def test_stale_wiki_registry(self):
+        article = self.wiki / "containers/storage.ncl"
+        article.write_text(article.read_text().replace("container_writable_layer", "layer"))
+        with self.assertRaisesRegex(ValueError, "unknown wiki concept CONCEPT/containers/storage/container_writable_layer"):
+            generate(self.design, check=True)
 
     def test_unknown_reference(self):
         self.source.write_text(self.source.read_text().replace("CONCEPT-002.md", "CONCEPT-999.md"))
