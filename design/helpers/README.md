@@ -67,7 +67,7 @@ python3 -B design/helpers/test_tool_records.py
 ## Shared Nickel registry
 
 Instructors need the course checkout and the private repository pinned at `labs/`.
-For a fresh instructor checkout, run `git submodule update --init --checkout -- labs` from the course root before generating weekly reports.
+For a fresh instructor checkout, run `git submodule update --init --checkout -- labs` from the course root before editing or validating plans or generating weekly reports.
 For a single lab’s [student instructions](../labs/lifecycle.md#generate-and-stage-student-instructions), pass its directory under `labs/`.
 Use the course revision and its lab pin together to reproduce a build.
 Relative imports need no reverse submodule or separate registry release.
@@ -134,13 +134,15 @@ For a different field in an open record, apply `contracts.problem` explicitly.
 Run `python3 -B design/helpers/problems.py` from the course root to list cases as JSON.
 It walks weekly plans, lecture sessions and materials, lab schedules and every exercise file, including unscheduled drafts.
 It groups identical records and lists every source and field path, including uses through imports. Array indices start at zero.
-The command reads the working tree. Initialize the [labs checkout](../labs/lifecycle.md#instructor-checkout) for private exercise coverage.
+The command reads the working tree. Initialize the [labs checkout](../labs/lifecycle.md#instructor-checkout) before evaluating plans that import lab records.
 Pass additional exportable Nickel files as arguments to include standalone cases. Only values present in evaluated data are visible.
 
 ## Edit a teaching plan
 
 See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.
 
+Instructors author plans with the [private labs checkout](../labs/lifecycle.md#instructor-checkout) at the revision pinned by the course.
+Plans may import lab and exercise definitions directly. Reuse those definitions when a plan needs information the lab already owns.
 Open the [register](../plans/README.md) and follow the source link for a plan.
 Weeks 1–10 import `lab` from `labs/lab-NN/lab/lab.ncl`.
 Edit the recommended exercise order and shared software requirements there. Edit each budget in its exercise.
@@ -150,9 +152,8 @@ Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectu
 Use the plan’s registry bindings for outcomes on each lecture activity in `session.ncl`.
 Keep assessment checks in the weekly plans and the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
-Run `python3 -B design/helpers/plans.py` to check lecture sessions.
-With an empty or absent `labs/`, the command still validates outcome definitions, lecture references and check coverage. It reports private evidence as unavailable.
-With the checkout present, it checks the course pin and Nickel sources before validating all weekly plans.
+Run `python3 -B design/helpers/plans.py` to check lecture sessions, the labs pin, Nickel sources and all weekly plans.
+Confirm that the command reports the number of weekly plans validated. If it reports unavailable lab evidence, initialize the checkout and rerun the check.
 Weekly report generation checks the same pin and rejects modified or untracked lab Nickel sources before writing reports.
 To add a draft, create `design/plans/plan/PLAN-NN/plan.ncl` using the next two-digit week number, starting at `01` without gaps.
 To change the teaching order, move content within or between weekly plans and review prerequisites and time budgets.
@@ -191,7 +192,10 @@ Run `python3 -B design/helpers/test_plans.py` and the [full design checks](../AG
 ### Detailed lab plans
 
 See the [counting plan](../plans/plan/PLAN-07/plan.ncl) for the instructor guide and assessment coverage.
-Define each outcome once in [outcomes.ncl](../plans/plan/PLAN-07/outcomes.ncl) beside the plan and add `outcomes = (import "outcomes.ncl") r,` to `plan.ncl`.
+The [outcomes.ncl](../plans/plan/PLAN-07/outcomes.ncl) file beside each detailed plan is the single source of truth for the outcomes shared by the plan, lectures and labs.
+Edit the action and success criterion there. The generated registry provides qualified IDs for linking to those definitions.
+Keep exercise-specific evidence prompts and assessment decisions with the exercise or check that uses them.
+Add `outcomes = (import "outcomes.ncl") r,` to `plan.ncl`.
 Write `outcomes.ncl` as a function `fun r => [...]` that receives the registry.
 Give each definition a stable `OUT-NN` ID and a unique snake_case `key` within its plan.
 Keep both literal so the [registry generator](#shared-nickel-registry) can read them before the registry exists.
@@ -201,6 +205,31 @@ A single outcome can span several exercises or appear in just one session.
 
 > **Example — Lecture Polls.**
 > `r.outcomes.plan_07.trace_vote` exports `PLAN-07/OUT-01`. The loader checks the plan prefix before using `OUT-01` locally.
+
+Use [teaching.ncl](../plans/teaching.ncl) to look up a full definition by key from a plan, lecture or exercise.
+Import the definitions directly so the exercise never imports the plan that schedules it.
+Keep the original array in the plan for prerequisite order.
+
+> **Example — Exercise 7.2.** With the pinned checkout at `labs/`, these bindings in `exercise.ncl` supply the instructor criterion and the activity link.
+>
+> ```nickel
+> let r = import "../../../../../design/registry.ncl" in
+> let teaching = import "../../../../../design/plans/teaching.ncl" in
+> let outcomes = teaching.outcomes (import "../../../../../design/plans/plan/PLAN-07/outcomes.ncl") in
+> {
+>   instructor.evidence = [outcomes.trace_vote.criterion],
+>   activities = [{ outcomes = [r.outcomes.plan_07.trace_vote] }],
+> }
+> ```
+
+The lecture session and its materials own demonstrations, prompts and timing.
+The lab owns the environment, stack, shared requirements, schedule and routine minutes.
+Each exercise owns its budget, prerequisites, tasks, supplied resources, support, results, capabilities and distinct evidence prompts.
+Select an activity by ID with `(teaching.activities source).inspect` and join its supplied resources with `teaching.resources`.
+In the [Week 7 plan](../plans/plan/PLAN-07/plan.ncl), the first check uses `setup.capabilities.baseline` for its software requirement.
+Keep weekly context, sequencing, assessment decisions, tested tools and limits in the plan.
+The filter demonstration tests psql even though the instructor samples it at the later page activity.
+Keep instructor criteria out of `student` sections. Students only need the generated pages.
 
 Use `PLAN-NN/OUT-NN` in cross-plan references, including `extra_competencies` in the competency review.
 Give each activity and check a unique ID.
@@ -346,9 +375,9 @@ Move outline requirements to the relevant exercise, activity or check as the pla
 Run the renderers below.
 The implementation brief is `brief.md` beside `plan.ncl`.
 Check the terminal for directory results.
-The loader reads the gitlink from the course index and checks that commit’s tree when available in the private lab.
+The loader reads the gitlink from the course index and checks that commit’s tree in the private labs checkout.
 Stage a changed pin before checking it.
-A course-only checkout can validate public sessions and the lab fixture. A missing commit in an initialized checkout fails validation.
+A missing commit in the labs checkout fails validation.
 Missing imported lab sources prevent regeneration.
 Students can read the generated pages without those sources.
 A verified directory establishes only that the path exists.

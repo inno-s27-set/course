@@ -93,8 +93,8 @@ Supply host-labelled commands and a prepared log view to fit the [exercise budge
 
 - Restore the original release and loopback-only publication with the same poll before each comparison. Save evidence and student edits first.
 - The pilot lacks a running API, application events and embedded build ID. Rehearse the stale build, bindings, direct requests and tunnel with a student account and laptop on the university network. VM smoke checks leave these controls unverified.
-- Check · build-demo — Show the VM identity and independent checkout and running IDs. Include a missing-ID control.
-- Check · route-demo — Use the before and after binding inspections, three direct probes and the fresh laptop response with its application event.
+- Check · build-demo — Use SSH to inspect the assigned VM, requested commit and checkout. Build and deploy there. Probe the embedded running revision over VM loopback before any binding repair. Include a missing-ID control.
+- Check · route-demo — Inspect the running loopback-only publication on VM port 8080. Add the assigned IP and redeploy, preserving loopback, upstream route, application code and poll data. Bypass proxies and forwarding. Keep method, path and port fixed. VM loopback succeeds. VM and laptop requests to the assigned IP fail to connect before repair. All three return the poll after repair. Separate connection failure from HTTP status. Match the fresh laptop response to its application event.
 
 ## Gaps and verification
 

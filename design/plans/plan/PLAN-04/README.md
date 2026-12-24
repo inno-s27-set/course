@@ -51,10 +51,17 @@ Use the assigned IP and port. Defer DNS administration, TLS provisioning and pro
 ## Curriculum inventory
 
 Students have applied a patch and used staging in the persistence investigation.
-Provide the assigned VM IP, intended access rule, host diagram, release identifiers, a Caddy route to a recognizable API response and a patch that adds the assigned IP while preserving loopback.
-Label each supplied command with its host.
-Prepare an OpenObserve view scoped to this student’s application and a read-only poll path.
-Supply the expected poll ID.
+Assigned staging VM and laptop.
+Host, requested commit, SSH, build and identity commands.
+Host-labelled curl commands, known poll ID, diagram and filtered viewer.
+Binding patch, deployment and identity probes.
+Run the identity probe on the VM so it works before the repair.
+Missing build metadata blocks verification.
+A checkout alone cannot identify the running build.
+Serve a known poll ID on one read-only path through Caddy.
+A fixed body suffices.
+Exclude writes, database access and login.
+A default proxy page must fail the check.
 
 | Outcome | Bloom level | Requires | Student action | Satisfactory evidence | Depth limit |
 | --- | --- | --- | --- | --- | --- |
@@ -64,12 +71,20 @@ Supply the expected poll ID.
 
 ## Instructor guide
 
-Start with Caddy published only on VM loopback at port 8080.
+Both hosts should reach the API while the administrative viewer stays private.
+Inspect the running loopback-only publication on VM port 8080.
+Compare it with the Caddy upstream route.
 Keep the [viewer tunnel](../../../plans/networking.md#staging-access-paths) separate from direct application requests.
 The 180-minute lab includes 100 minutes for the 3 exercises and 80 minutes for the shared routine.
 Send one direct HTTP request at a time.
-Bypass client proxies and use the same method, path and port throughout.
-Record whether each attempt connected before interpreting an HTTP status.
+Bypass proxies and forwarding.
+Keep method, path and port fixed.
+VM loopback succeeds.
+VM and laptop requests to the assigned IP fail to connect before repair.
+Separate connection failure from HTTP status.
+Isolate the student’s application and path in OpenObserve.
+Match successive successful requests to distinct events by time, path and status.
+Allow for ingestion delay and repeat a successful control before interpreting silence.
 
 ### 1. Verify the running build · 35 minutes
 

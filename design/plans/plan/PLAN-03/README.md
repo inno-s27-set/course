@@ -52,7 +52,10 @@ Inspect supplied images and mounts. Explain automatic cleanup. Defer full manual
 ## Curriculum inventory
 
 Students have already applied a patch and deployed a revision to staging.
-Supply one disposable application container with a transient hang, a healthy database with a known vote, a lookup and a mount patch.
+Disposable local Compose project and staging database.
+Compose project and logs, timed curl save, keyed lookup and database uptime probe.
+Git patch, staging procedure, replacement and volume controls.
+Supply a keyed lookup and uptime probe.
 Each student operates their own instance with wiki syntax and TA help available.
 
 | Outcome | Bloom level | Requires | Student action | Satisfactory evidence | Depth limit |
@@ -64,7 +67,10 @@ Each student operates their own instance with wiki syntax and TA help available.
 
 ## Instructor guide
 
-Record the original poll, voter and choice and PostgreSQL uptime before intervention.
+Lecture — Use a different project and vote from the lab.
+Mark each service start time.
+Lab — Start the project and verify Ada’s A in poll 31.
+Record PostgreSQL uptime before intervention.
 The 180-minute lab includes 100 minutes for the 4 exercises and 80 minutes for the shared routine.
 Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback.
 The default signal leaves no opportunity for application cleanup.

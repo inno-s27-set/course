@@ -93,6 +93,77 @@ class PlanTests(unittest.TestCase):
             if "limit" in plan:
                 self.assertIn("## Depth limit\n", page)
 
+    def copy_lab_sources(self, *weeks):
+        labs = self.root.parents[1] / "labs"
+        original = labs.resolve()
+        labs.unlink()  # Edit only temporary copies of the teaching records.
+        for week in weeks:
+            folder = f"lab-{week}/lab"
+            for source in (original / folder).rglob("*.ncl"):
+                target = labs / source.relative_to(original)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(source.read_bytes())
+        return labs
+
+    def test_plan_uses_current_teaching_records(self):
+        labs = self.copy_lab_sources("07")
+        setup = labs / "lab-07/lab/exercises/exercise-01/exercise.ncl"
+        trace = labs / "lab-07/lab/exercises/exercise-02/exercise.ncl"
+        setup.write_text(setup.read_text().replace('baseline = "', 'baseline = "New seed. ', 1)
+                         .replace('supplied = ["', 'supplied = ["New materials. ', 1))
+        trace.write_text(trace.read_text().replace('support = "', 'support = "New hint. ', 1))
+        plan = export_nickel(self.records / "PLAN-07/plan.ncl")
+        self.assertIn("New materials.", plan["materials"])
+        self.assertIn("New hint.", plan["instructions"])
+        self.assertIn("New seed.", plan["checks"][0]["software_need"])
+        self.assertNotIn("New seed.", plan["checks"][0]["evidence"])
+
+    def test_shared_instructor_text_follows_outcome_edits(self):
+        labs = self.copy_lab_sources("04", "07")
+        for week, matches in {
+            "04": {2: ["locate_failed_hop"], 3: ["verify_publication"]},
+            "07": {2: ["trace_vote"], 3: ["explain_count", "distinguish_faults"],
+                   4: ["evaluate_candidates", "vary_case"]},
+        }.items():
+            folder = f"lab-{week}/lab"
+            plan = self.records / f"PLAN-{week}/plan.ncl"
+            definitions = plan.with_name("outcomes.ncl")
+            records = {o["key"]: o for o in export_nickel(plan)["outcomes"]}
+            for number, keys in matches.items():
+                exercise = labs / folder / f"exercises/exercise-{number:02}/exercise.ncl"
+                before = export_nickel(exercise)
+                for key in keys:
+                    outcome = records[key]
+                    marker = f"Revised criterion for {key}."
+                    definitions.write_text(definitions.read_text().replace(outcome["criterion"], marker))
+                    outcome["criterion"] = marker
+                    after = export_nickel(exercise)
+                    self.assertEqual(after["student"], before["student"])
+                    self.assertEqual(after["activities"], before["activities"])
+                    ref = f'PLAN-{week}/{outcome["id"]}'
+                    self.assertTrue(any(ref in a["outcomes"] for a in after["activities"]))
+                    if week == "04":
+                        goal = next(s for s in after["instructor"] if s["heading"] == "Goal")
+                        self.assertEqual(goal["text"], outcome["action"] + " " + marker)
+                    else:
+                        self.assertEqual(after["instructor"]["evidence"],
+                                         [records[k]["criterion"] for k in keys])
+            self.assertEqual(export_nickel(plan)["outcomes"], list(records.values()))
+
+    def test_missing_outcome_key_fails_in_lecture(self):
+        source = self.root.parents[1] / "lectures"
+        source.unlink()
+        session = source / "lecture-07/session.ncl"
+        session.parent.mkdir(parents=True)
+        session.write_text(
+            'let teaching = import "../../design/plans/teaching.ncl" in '
+            'let outcomes = teaching.outcomes (import "../../design/plans/plan/PLAN-07/outcomes.ncl") in '
+            'outcomes.trace_vote.criterion')
+        self.assertTrue(export_nickel(session))
+        session.write_text(session.read_text().replace("trace_vote", "unknown_key"))
+        with self.assertRaisesRegex(ValueError, "unknown_key"):
+            export_nickel(session)
+
     def test_changed_vote_scenarios(self):
         plan = load_plans(self.root)["count"]
         self.assertEqual(list(plan["exercises"]), ["LAB-07/EX-01", "LAB-07/EX-02", "LAB-07/EX-03", "LAB-07/EX-04"])

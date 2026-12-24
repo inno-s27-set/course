@@ -120,8 +120,8 @@ Predict the lookup result and use the volume source to explain why an absent vot
 - Lecture · layers — Use annotated diagrams of two containers and a named volume.
 - Lecture · predict-storage — Use paper diagrams and lookup transcripts.
 - Lecture · predict-source — Use printed mount sources and lookup results.
-- Check · recovery-demo — Show Bo’s successful retry alongside Ada’s original choice, service IDs and uptime before and after recovery.
-- Check · mount-demo — Compare the same fresh vote with records, spare and records reattached at /data after separate database replacements.
+- Check · recovery-demo — In a disposable local Compose project start with empty records at /backup and no mount covering /data. Seed poll 31 with Ada’s A. Capture IDs, uptimes and a successful lookup. Inject a one-shot application hang on Bo’s B save. Log the timeout. Normal application stop and start resets its uptime. Retry must save B while PostgreSQL keeps its ID, uninterrupted uptime and Ada’s A.
+- Check · mount-demo — Save B for Ada in poll 32 locally, then repeat the full repaired comparison on independent staging. After database replacement with records at /data, verify B and the same source. With empty spare at /data verify absence, then reattach records and retrieve B. Each replacement changes the database ID and resets its uptime while application ID and uptime continue.
 
 ## Gaps and verification
 

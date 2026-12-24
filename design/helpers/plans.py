@@ -5,7 +5,6 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 
 HELPERS = Path(__file__).resolve().parent
 sys.path.insert(0, str(HELPERS.parents[1]))
@@ -82,10 +81,8 @@ def check_directory(course, lab, pin, directory):
     return "verified"
 
 
-def export_nickel(path, contract=None, *, import_path=None):
+def export_nickel(path, contract=None):
     options = ["--apply-contract", contract] if contract else []
-    if import_path:
-        options.extend(["-I", import_path])
     try:
         result = subprocess.run(["nickel", "export", *options, path],
                                 capture_output=True, text=True)
@@ -94,28 +91,6 @@ def export_nickel(path, contract=None, *, import_path=None):
     if result.returncode:
         raise ValueError(f"{path}: {result.stderr.strip()}")
     return json.loads(result.stdout)
-
-
-def export_plan(path):
-    """Keep public outcomes and checks exportable without the private checkout."""
-    course = path.parents[4]
-    labs = course / "labs"
-    contract = PLANS / "plan.ncl"
-    if labs.exists() and any(labs.iterdir()):
-        return export_nickel(path, contract)
-    # Nickel resolves imports eagerly. Mirror the relative import in a fallback
-    # search directory only for the missing schedule of this week.
-    with TemporaryDirectory() as directory:
-        root = Path(directory)
-        search = root / path.parent.relative_to(course)
-        search.mkdir(parents=True)
-        stub = root / "labs" / ("lab-" + path.parent.name[-2:]) / "lab/lab.ncl"
-        stub.parent.mkdir(parents=True)
-        stub.write_text("{}")
-        plan = export_nickel(path, contract, import_path=search)
-        if plan.get("lab") == {}:
-            del plan["lab"]
-        return plan
 
 
 def load_registry(design):
@@ -417,7 +392,7 @@ def validate_activity(step, lecture):
         validate_operation(op, actor, f"{ident}/{number}")
 
 
-def validate_outcome_links(plan, steps_in_order, *, complete=True):
+def validate_outcome_links(plan, steps_in_order):
     """Only a complete schedule can establish activity coverage."""
     key = plan["id"]
     outcomes, checks = plan.get("outcomes", []), plan.get("checks", [])
@@ -446,7 +421,7 @@ def validate_outcome_links(plan, steps_in_order, *, complete=True):
             if not refs or refs - known:
                 raise ValueError(f"Invalid outcome references in {key}/{item['id']}: {sorted(refs - known)}")
             covered.update(refs)
-        if covered != known and (label == "checks" or complete):
+        if covered != known:
             raise ValueError(f"Missing {label} for {known - covered}")
 
 
@@ -541,12 +516,6 @@ def check_sources(root=PLANS):
 
     labs = course / "labs"
     if not labs.exists() or not any(labs.iterdir()):
-        registry = load_registry(root.parent)
-        for path in sorted((root / "plan").glob("PLAN-*/plan.ncl")):
-            plan = export_plan(path)
-            plan["id"] = path.parent.name
-            prepare_plan(plan, registry)
-            validate_outcome_links(plan, plan.get("lecture", {}).get("activities", []), complete=False)
         return "Private lab evidence unavailable. Full weekly plans were not checked."
     plans = load_plans(root)
     return f"Validated {len(plans)} weekly plans."

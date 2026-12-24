@@ -73,10 +73,10 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-04`
 - Lecture · lookup — Join accounts by voter ID. Change voter 8 to A in 41 and refresh in a separate session.
 - Lecture · group — Group current choices for 41 and across polls. Verify 1/1 versus 2/1, then switch voter 9 to A in 41 and verify 2/0.
 - Lecture · forecast-counts — Predict from supplied rows on paper.
-- Check · baseline-check — Serve two draft polls and log the request ID and revision on page load.
-- Check · filter-demo — Inspect the saved switch and stored choices in the working app.
-- Check · replay-demo — Use the read-only replay with the same recorded rows.
-- Check · repeat-demo — Run both functions with identical chosen votes.
+- Check · baseline-check — A clean local start provides Mira with two draft polls and emits a request ID and revision for a page load.
+- Check · filter-demo — A voter can replace A with B in an open poll without changing another voter or poll. Refresh shows the saved choice. A separate SQL session can inspect poll, voter and choice before and after the switch, join by account ID and distinguish an empty result from a query failure.
+- Check · replay-demo — From the same rows, show all choices credited to A first across polls and then within poll 17. Run the working tally on the filtered pair without mutating storage.
+- Check · repeat-demo — Each candidate receives a fresh copy of the same chosen pair of current choices. Both return 1/1 for B and A.
 - Check · claim — Review the saved explanation and test inputs.
 - Check · api-filter — Separate grading requirement. Independently reset open polls, cast two A votes in 17 and one A in 18, close both as owner and compare the deployed API counts.
 - Check · api-count — Separate grading requirement. Use a fresh fixture per forward, reverse and combined sequence. Close as owner and compare both counts per poll on the submitted revision.

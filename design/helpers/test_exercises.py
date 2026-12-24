@@ -1,4 +1,4 @@
-"""Check the course-only migration path and the optional pinned lab checkout."""
+"""Check weekly plans and the pinned lab checkout."""
 from contextlib import redirect_stderr
 from io import StringIO
 from pathlib import Path
@@ -138,9 +138,7 @@ class ExerciseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, error):
                 self.plan()
 
-    def test_public_outcome_references_without_labs(self):
-        (self.course / "labs").rename(self.course / "private")
-        self.assertIn("unavailable", check_sources(self.plans))
+    def test_unknown_outcome_references(self):
         for source in [
             PLAN.replace('outcomes = ["OUT-01"]', 'outcomes = ["OUT-99"]', 1),
             PLAN + '& { lecture.activities = [{ id = "poll", outcomes = ["OUT-99"] }] }',
@@ -150,7 +148,6 @@ class ExerciseTests(unittest.TestCase):
                 check_sources(self.plans)
 
     def test_foreign_plan_with_same_local_number(self):
-        (self.course / "labs").rename(self.course / "private")
         for source in [
             PLAN.replace('outcomes = ["OUT-01"]', 'outcomes = ["PLAN-02/OUT-01"]', 1),
             PLAN + '& { lecture.activities = [{ id = "poll", outcomes = ["PLAN-02/OUT-01"] }] }',

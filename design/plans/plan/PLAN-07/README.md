@@ -56,9 +56,14 @@ Adapt supplied filters and interpret a supplied join. Keep the replay local. No 
 Assume prior practice with persistence and request correlation.
 [Finding the vote handler](../../../curriculum/week-7.md#finding-the-vote-handler) is required on the first attempt.
 Earlier practice remains unverified.
-Use the pinned local app, its SQL and Python replays and the exercise evidence prompts.
-Start individually and log the first hint.
-Continue with the lab hints, a partner or TA.
+Local Lecture Polls, PostgreSQL, browser, psql and locked Python environment.
+Locked dependencies and a seeded database.
+Read-only SQL and the account join.
+Grouping query, two patches and a read-only Python replay.
+Faulty tally, two candidate patches, the original 1/1 result and a worked two-B case.
+Leave a copy of this lookup available for the lab.
+Show how to refresh after a committed change.
+After the first attempt, offer lab hints, a partner or TA help.
 
 | Outcome | Bloom level | Requires | Student action | Satisfactory evidence | Depth limit |
 | --- | --- | --- | --- | --- | --- |
@@ -71,8 +76,9 @@ Continue with the lab hints, a partner or TA.
 
 ## Instructor guide
 
-Confirm the starting fixture.
-Record unaided progress at ten minutes or the first request for help.
+Run Lecture Polls locally and verify the starting state.
+Attempt individually.
+Record progress at ten minutes or the first hint.
 Stop if the working comparison fails.
 Separate observations from predictions and supplied decisions.
 The 180-minute lab includes 100 minutes for the 4 exercises and 80 minutes for the shared routine.

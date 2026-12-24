@@ -1,4 +1,11 @@
 let r = import "../../../registry.ncl" in
+let { activities, resources, .. } = import "../../teaching.ncl" in
+let session = import "../../../../lectures/lecture-03/session.ncl" in
+let setup = import "../../../../labs/lab-03/lab/exercises/exercise-01/exercise.ncl" in
+let recovery = import "../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl" in
+let repair = import "../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl" in
+let baseline = (activities setup).baseline in
+let isolate = (activities session).isolate in
 {
   quiz = "QUIZ-03",
   key = "persistence",
@@ -12,19 +19,19 @@ let r = import "../../../registry.ncl" in
   limit = "Inspect supplied images and mounts. Explain automatic cleanup. Defer full manual teardown, orchestration and backup administration.",
   context = "Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../../plans/containers.md#worked-example) students use.",
   background = "Students have already applied a patch and deployed a revision to staging.",
-  materials = "Supply one disposable application container with a transient hang, a healthy database with a known vote, a lookup and a mount patch.",
-  help = "Each student operates their own instance with wiki syntax and TA help available.",
-  instructions = "Record the original poll, voter and choice and PostgreSQL uptime before intervention.",
+  materials = "%{lab.environment}. %{resources (activities recovery).recover}. %{resources (activities repair).repair}.",
+  help = "%{baseline.support} Each student operates their own instance with wiki syntax and TA help available.",
+  instructions = "Lecture — %{isolate.support} Lab — %{baseline.task} Record PostgreSQL uptime before intervention.",
   support_notes = "Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback. The default signal leaves no opportunity for application cleanup.",
   assessment_notes = "These proposed prompts fit the [sampled practical checks](../../../assessment/assessment.md#frequency). Record the prediction before hints and note who chose the probe. A supplied command leaves independent probe selection untested. Neither prompt adds points or an individual passing requirement.",
   staff_tools = [r.tools.docker_compose, r.tools.curl, r.tools.lab_script],
   outcomes = (import "outcomes.ncl") r,
-  lecture = import "../../../../lectures/lecture-03/session.ncl",
+  lecture = session,
   checks = [
     {
       id = "recovery-demo",
       items = [r.competencies.recover_service],
-      software_need = "Show Bo’s successful retry alongside Ada’s original choice, service IDs and uptime before and after recovery.",
+      software_need = recovery.capabilities.baseline,
       tested_tools = [r.tools.docker_compose, r.tools.curl],
       kind = "Proposed demonstration",
       checkpoint = "LAB-03/EX-02/recover",
@@ -35,7 +42,7 @@ let r = import "../../../registry.ncl" in
     },
     {
       id = "mount-demo",
-      software_need = "Compare the same fresh vote with records, spare and records reattached at /data after separate database replacements.",
+      software_need = repair.capabilities.retain,
       tested_tools = [r.tools.docker_compose],
       kind = "Proposed demonstration",
       checkpoint = "LAB-03/EX-04/repair",

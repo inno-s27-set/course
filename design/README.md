@@ -26,7 +26,7 @@ Keep staff verdicts, marking notes, unreleased exam and reassessment prompts, va
 Keep student records in approved assessment systems.
 Check public tasks, commits, generated files and archives for accidental disclosure.
 Students can read the generated materials without private checkouts.
-Instructors need the private labs to regenerate weekly reviews and exercise instructions.
+Instructors need the [private labs checkout](labs/lifecycle.md#instructor-checkout) to author and validate weekly plans and regenerate weekly reviews and exercise instructions.
 Authorized staff can run `git submodule update --init --checkout private` when needed.
 For private meeting notes, run `git submodule update --init --checkout -- meetings`.
 See the [lab authoring guide](labs/README.md) for ownership and specifications and the [lab lifecycle](labs/lifecycle.md) for checkout, publication and teaching.

@@ -1,4 +1,11 @@
 let r = import "../../../registry.ncl" in
+let { activities, resources, .. } = import "../../teaching.ncl" in
+let session = import "../../../../lectures/lecture-04/session.ncl" in
+let build = import "../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl" in
+let diagnosis = import "../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl" in
+let repair = import "../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl" in
+let verify = (activities build)."verify-build" in
+let probe = (activities diagnosis).probe in
 {
   quiz = "QUIZ-04",
   key = "staging",
@@ -12,18 +19,18 @@ let r = import "../../../registry.ncl" in
   limit = "Use the assigned IP and port. Defer DNS administration, TLS provisioning and production operations.",
   context = "Use the [Networking example](../../../plans/networking.md#worked-example) to separate the client location from the destination address.",
   background = "Students have applied a patch and used staging in the persistence investigation.",
-  materials = "Provide the assigned VM IP, intended access rule, host diagram, release identifiers, a Caddy route to a recognizable API response and a patch that adds the assigned IP while preserving loopback.",
-  help = "Label each supplied command with its host. Prepare an OpenObserve view scoped to this student’s application and a read-only poll path. Supply the expected poll ID.",
-  instructions = "Start with Caddy published only on VM loopback at port 8080. Keep the [viewer tunnel](../../../plans/networking.md#staging-access-paths) separate from direct application requests.",
-  support_notes = "Send one direct HTTP request at a time. Bypass client proxies and use the same method, path and port throughout. Record whether each attempt connected before interpreting an HTTP status.",
+  materials = "%{lab.environment}. %{resources verify}. %{resources probe}. %{resources (activities repair).retest}.",
+  help = "%{verify.support} %{diagnosis.capabilities.response}",
+  instructions = "%{session.problem.expected} %{diagnosis.capabilities.binding} Keep the [viewer tunnel](../../../plans/networking.md#staging-access-paths) separate from direct application requests.",
+  support_notes = "Send one direct HTTP request at a time. %{diagnosis.capabilities.requests} %{diagnosis.capabilities.events}",
   assessment_notes = "Use these as [sampled practical checks](../../../assessment/assessment.md#frequency). Record hints given. Neither adds points or a passing requirement.",
   outcomes = (import "outcomes.ncl") r,
-  lecture = import "../../../../lectures/lecture-04/session.ncl",
+  lecture = session,
   checks = [
     {
       id = "build-demo",
       items = [r.competencies.verify_deployment],
-      software_need = "Show the VM identity and independent checkout and running IDs. Include a missing-ID control.",
+      software_need = "%{build.capabilities.baseline} Include a missing-ID control.",
       kind = "Proposed demonstration",
       checkpoint = "LAB-04/EX-01/verify-build",
       outcomes = [r.outcomes.plan_04.verify_build],
@@ -33,7 +40,7 @@ let r = import "../../../registry.ncl" in
     },
     {
       id = "route-demo",
-      software_need = "Use the before and after binding inspections, three direct probes and the fresh laptop response with its application event.",
+      software_need = "%{repair.capabilities.binding} %{repair.capabilities.requests} Match the fresh laptop response to its application event.",
       kind = "Proposed demonstration",
       checkpoint = "LAB-04/EX-03/retest",
       outcomes = [r.outcomes.plan_04.locate_failed_hop, r.outcomes.plan_04.verify_publication],

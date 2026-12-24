@@ -1,4 +1,12 @@
 let r = import "../../../registry.ncl" in
+let { activities, resources, .. } = import "../../teaching.ncl" in
+let session = import "../../../../lectures/lecture-07/session.ncl" in
+let setup = import "../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl" in
+let trace = import "../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl" in
+let replay = import "../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl" in
+let candidates = import "../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl" in
+let inspect = (activities trace).inspect in
+let lookup = (activities session).lookup in
 {
   quiz = "QUIZ-07",
   key = "count",
@@ -11,15 +19,15 @@ let r = import "../../../registry.ncl" in
   check = "Trace the switch by ID. Explain 3/0, 2/0 and 1/1 from the replay. Choose an input that separates the tally candidates and defend both verdicts.",
   limit = "Adapt supplied filters and interpret a supplied join. Keep the replay local. No patch deployment, debugger inspection or schema design is scheduled.",
   question = "Can the total be right when the choices are wrong?",
-  help = "Start individually and log the first hint. Continue with the lab hints, a partner or TA.",
-  materials = "Use the pinned local app, its SQL and Python replays and the exercise evidence prompts.",
+  help = "%{lookup.support} After the first attempt, offer lab hints, a partner or TA help.",
+  materials = "%{lab.environment}. %{resources (activities setup).start}. %{resources lookup}. %{resources (activities replay).compare}. %{resources (activities candidates).choose}.",
   context = "Exercises 1 and 2 verify the app and trace a vote. Exercise 3 models two faults without changing it. Exercise 4 compares functions on independent inputs. See the [pilot decisions and gaps](../../../curriculum/week-7.md).",
   background = "Assume prior practice with persistence and request correlation. [Finding the vote handler](../../../curriculum/week-7.md#finding-the-vote-handler) is required on the first attempt. Earlier practice remains unverified.",
-  instructions = "Confirm the starting fixture. Record unaided progress at ten minutes or the first request for help. Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
+  instructions = "%{(activities setup).start.task} %{inspect.support} Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
   support_notes = "Exercise budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests.",
   assessment_notes = "Sample the working trace and the candidate verdicts. The [grading cases](../../../assessment/assessment.md#week-7-counting-checks) require a separate submitted build and checker. No points follow from a replay alone.",
   outcomes = (import "outcomes.ncl") r,
-  lecture = import "../../../../lectures/lecture-07/session.ncl",
+  lecture = session,
   checks = [
     {
       id = "baseline-check",
@@ -29,7 +37,7 @@ let r = import "../../../registry.ncl" in
       outcomes = [r.outcomes.plan_07.verify_baseline],
       evidence = "Show the two draft polls and match the page request to a log event for the recorded revision.",
       limit = "The revision label is supplied at startup. Check the working copy separately.",
-      software_need = "Serve two draft polls and log the request ID and revision on page load.",
+      software_need = setup.capabilities.baseline,
     },
     {
       id = "filter-demo",
@@ -41,7 +49,7 @@ let r = import "../../../registry.ncl" in
       outcomes = [r.outcomes.plan_07.trace_vote],
       evidence = "Ask the student to match the request, changed row and refreshed 1/1 result, explaining the control.",
       limit = "Record any supplied lookup. A guided trace cannot establish independent selection.",
-      software_need = "Inspect the saved switch and stored choices in the working app.",
+      software_need = "%{trace.capabilities.write} %{trace.capabilities.rows}",
     },
     {
       id = "replay-demo",
@@ -52,7 +60,7 @@ let r = import "../../../registry.ncl" in
       outcomes = [r.outcomes.plan_07.explain_count, r.outcomes.plan_07.distinguish_faults],
       evidence = "Explain the extra row and contrast the faulty allocation with the working tally.",
       limit = "A replay cannot demonstrate debugger use.",
-      software_need = "Use the read-only replay with the same recorded rows.",
+      software_need = replay.capabilities.replay,
     },
     {
       id = "repeat-demo",
@@ -64,7 +72,7 @@ let r = import "../../../registry.ncl" in
       outcomes = [r.outcomes.plan_07.evaluate_candidates],
       evidence = "Show a pair on which both totals pass and only one candidate gives the required counts.",
       limit = "The visible example can supply the input.",
-      software_need = "Run both functions with identical chosen votes.",
+      software_need = candidates.capabilities.pair,
     },
     {
       id = "claim",

@@ -2,9 +2,8 @@
 import argparse
 import json
 from pathlib import Path
-import sys
 
-from plans import HELPERS, export_nickel, export_plan
+from plans import HELPERS, export_nickel
 
 
 def problems(value, path=()):
@@ -39,7 +38,7 @@ def discover(course, extra=()):
         inputs.setdefault(source.resolve(), None)
     for source, contract in inputs.items():
         name = source.relative_to(course) if source.is_relative_to(course) else source
-        data = export_plan(source) if contract == HELPERS.parent / "plans/plan.ncl" else export_nickel(source, contract)
+        data = export_nickel(source, contract)
         for path, case in problems(data):
             key = json.dumps(case, sort_keys=True)
             entry = cases.setdefault(key, {"problem": case, "locations": []})
@@ -52,8 +51,6 @@ if __name__ == "__main__":
     parser.add_argument("extra", nargs="*", type=Path, help="additional exportable Nickel sources")
     args = parser.parse_args()
     course = HELPERS.parents[1]
-    if not any(course.glob("labs/lab-*/lab/lab.ncl")):
-        print("Labs unavailable. Only public sources and explicit inputs are included.", file=sys.stderr)
     try:
         print(json.dumps(discover(course, args.extra), ensure_ascii=False, indent=2))
     except ValueError as error:
