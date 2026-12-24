@@ -89,9 +89,6 @@ def generate(design, check):
         for key, ident in entries.items():
             lines.append(f'      {key} = "{plan}/{ident}",')
         lines.append("    },")
-        # The pinned private lab exercises still import these registry keys.
-        if plan in {"PLAN-03", "PLAN-04", "PLAN-07"}:
-            lines.append(f"    plan_0{plan[5:]} = plan_{plan[5:]},")
     result = "\n".join([*lines, "  },", "}", ""])
     output = design / "registry.ncl"
     if check:
