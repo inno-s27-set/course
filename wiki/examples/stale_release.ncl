@@ -1,4 +1,5 @@
-fun r => {
+let r = import "../registry.ncl" in
+{
   title = "A passing test and an old download",
   topics = [r.topics.integration, r.topics.testing],
   terms = [r.concepts.testing.test_oracle.id],

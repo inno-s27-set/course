@@ -1,4 +1,5 @@
-fun r => {
+let r = import "../registry.ncl" in
+{
   title = "Data loss after redeployment",
   topics = [r.topics.containers.storage, r.topics.database],
   terms = [

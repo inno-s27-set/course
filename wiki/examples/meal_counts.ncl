@@ -1,4 +1,5 @@
-fun r => {
+let r = import "../registry.ncl" in
+{
   title = "A meal change with the right total",
   topics = [r.topics.database, r.topics.testing],
   terms = [

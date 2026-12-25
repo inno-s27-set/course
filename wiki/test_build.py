@@ -34,6 +34,7 @@ class WikiTest(unittest.TestCase):
         with patch.object(build, "ROOT", root):
             pages, bindings = build.render(build.load())
         self.assertEqual(original, bindings)
+        (root / "registry.ncl").write_text(bindings)
         term = build.nickel(bindings, root)["concepts"]["shell"]["path"]
         self.assertEqual(term["id"], "CONCEPT/shell/path")
         self.assertEqual(term["title"], "Command search")
@@ -63,15 +64,12 @@ class WikiTest(unittest.TestCase):
         root = self.checkout()
         article = root / "architecture.ncl"
         source = """
-            fun r => {
-              title = "Architecture",
-              sections = [
-                {title = "Client"},
-                {title = "Web server", id = "CONCEPT/architecture/server", key = "server", kind = "concept",
+            {
+              concepts.server = {title = "Web server", id = "CONCEPT/architecture/server", key = "server", kind = "concept",
                  definition = "A server responds to requests.",
                  continue_paragraph = true,
                  body = "Subsequent explanation."},
-              ],
+              article = {title = "Architecture", sections = [{title = "Client"}, concepts.server]},
             }
         """
         article.write_text(source)
@@ -205,9 +203,20 @@ Subsequent explanation.""")
         root = self.checkout()
         article = root / "database.ncl"
         article.write_text(article.read_text().replace(
-            'sections = [', 'sections = [{id = "TOOL/database/client", key = "client", kind = "tool", course_term = true, '
-            'title = "Client", definition = "A database client."},'))
+            'tools = {', 'tools = {client = {id = "TOOL/database/client", key = "client", kind = "tool", '
+            'course_term = true, title = "Client", definition = "A database client."},'
+        ).replace('sections = [', 'sections = [tools.client,'))
         self.assertEqual(build.load(root)["course_terms"]["TOOL/database/client"]["kind"], "tool")
+
+    def test_named_terms_match_published_sections(self):
+        root = self.checkout()
+        path = root / "architecture.ncl"
+        original = path.read_text()
+        for source in (original.replace("concepts.server,", ""),
+                       original.replace("server = {", "extra = server, server = {")):
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, r"r\.concepts\.architecture"):
+                path.write_text(source)
+                build.load(root)
 
     def test_server_namespaces(self):
         pages, bindings = build.render(self.spec)
@@ -256,8 +265,8 @@ Subsequent explanation.""")
                         "TOOL/containers/storage/docker"):
             with self.subTest(invalid=invalid):
                 article.write_text(source.replace("TOOL/containers/storage/docker_compose", invalid))
-                result = subprocess.run(["nickel", "export"], cwd=root, text=True,
-                                        input=self.spec["bindings"], capture_output=True)
+                result = subprocess.run([sys.executable, "build.py"], cwd=root, text=True,
+                                        capture_output=True)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("Expected term ID TOOL/containers/storage/docker_compose", result.stderr)
 
@@ -283,18 +292,19 @@ Subsequent explanation.""")
                 "r.topics.networking", "r.topics.networking._id"))
         (root / "networking").mkdir()
         (root / "networking/http.ncl").write_text('''
-            fun r => {
-              title = "HTTP",
-              sections = [
-                {title = "Server", id = "CONCEPT/networking/http/server", kind = "concept", key = "server",
+            let r = import "../registry.ncl" in {
+              concepts.server = {title = "Server", id = "CONCEPT/networking/http/server", kind = "concept", key = "server",
                  definition = "An HTTP server responds to HTTP requests.",
                  related = [r.concepts.architecture.server.id]},
+              article = {title = "HTTP", sections = [
+                concepts.server,
                 {title = "Troubleshooting", body = "Check the status code."},
-              ],
+              ]},
             }
         ''')
         with patch.object(build, "ROOT", root):
             pages, bindings = build.render(build.load())
+        (root / "registry.ncl").write_text(bindings)
         topics = build.nickel(bindings, root)["topics"]
         self.assertEqual(topics["networking"]["_id"], "TOPIC/networking")
         self.assertEqual(topics["networking"]["http"], "TOPIC/networking/http")
@@ -334,6 +344,8 @@ Subsequent explanation.""")
         previous = registry.read_bytes()
         article = root / "infrastructure.ncl"
         article.write_text(article.read_text()
+                           .replace("server = {", "machine = {")
+                           .replace("concepts.server,", "concepts.machine,")
                            .replace("infrastructure/server", "infrastructure/machine")
                            .replace('key = "server"', 'key = "machine"'))
         cmd = [sys.executable, "build.py"]

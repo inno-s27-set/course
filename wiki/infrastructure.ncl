@@ -1,7 +1,7 @@
-fun r => {
-  title = "Machines that host services",
-  sections = [
-    {
+let r = import "registry.ncl" in
+{
+  concepts = {
+    server = {
       id = "CONCEPT/infrastructure/server",
       key = "server", kind = "concept",
       title = "Server (machine)",
@@ -9,5 +9,12 @@ fun r => {
       examples = [{body = "One VM can host both a web server and a database server. Here one machine runs two services."}],
       related = [r.concepts.architecture.server.id],
     },
-  ],
+  },
+
+  article = {
+    title = "Machines that host services",
+    sections = [
+      concepts.server,
+    ],
+  },
 }

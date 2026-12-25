@@ -58,9 +58,32 @@ Update references to the parent when adding its first child or removing its last
 Keep a parent term key distinct from a child file stem when both articles register terms of the same kind.
 For example, a concept keyed `storage` in `containers.ncl` would occupy the namespace used by concepts in `containers/storage.ncl`.
 
-Start each article with `fun r =>` and return a record with a title and an ordered array of sections.
+Import the registry directly so Nickel’s Go to Definition can follow references to the original fields.
+Use `../registry.ncl` from a subdirectory such as `containers` or `examples`.
+Declare each term under `concepts`, `principles` or `tools` with a field name matching its key.
+List the terms in reading order in `article.sections` alongside ordinary sections.
+
+```nickel
+let r = import "registry.ncl" in
+{
+  concepts = {
+    server = {
+      id = "CONCEPT/architecture/server",
+      key = "server", kind = "concept",
+      title = "Server",
+      definition = "A server responds to client requests.",
+      related = [r.concepts.infrastructure.server.id],
+    },
+  },
+  article = {
+    title = "Client-server architecture",
+    sections = [concepts.server],
+  },
+}
+```
+
 For an ordinary section, supply a title and body.
-To register a term, add an explicit `id`, `key`, `kind` (`concept`, `principle` or `tool`) and definition to the section or the article itself.
+If the article itself defines a term, merge the term with the page fields as in `devshell.ncl`.
 Each key must be unique within the article.
 Set `course_term = true` to expose a concept, principle or tool in the flat course registry under its local key.
 These keys must be unique within each selected kind.
@@ -101,8 +124,9 @@ The article links shared terms to their original definitions.
 
 In topic articles, use `r` only in `related` and `members`.
 The contracts in `contracts.ncl` check the manifest, articles, sections and terms.
-In `catalog.ncl`, Nickel builds the registry from article paths, kinds and keys before evaluating the related links.
-This lets articles refer to each other even on the first build.
+Run `python3 build.py` after adding a topic or the first term of a kind in an article to refresh editor navigation.
+The builder generates fresh bindings in a temporary directory and compares them with the terms that `catalog.ncl` finds in the published articles.
+This catches omitted terms and mismatched names even if the checked-in registry is stale.
 A misspelled field fails during Nickel evaluation.
 Course authors can import the generated `registry.ncl` to use the same paths.
 

@@ -18,12 +18,11 @@ let entries_for = fun item =>
     }
   ) terms
 in
-# These fields are recursive. Building the registry forces only the identity
-# fields, so related links may refer back to the article being evaluated.
+# Derive the expected registry independently from the published sections.
 fun sources investigations => {
   articles = std.array.map (fun source => {
     topic = source.name,
-    article = (source.load registry) | C.Article,
+    article = source.load.article | C.Article,
   }) sources,
   entries = std.array.flat_map entries_for articles,
   topics = std.array.map (fun item =>
@@ -42,7 +41,7 @@ fun sources investigations => {
   ) articles,
   examples = std.array.map (fun source =>
     let name = source.name in
-    let example = (source.load registry) | C.Example in
+    let example = source.load | C.Example in
     example & {
       id = "EXAMPLE/%{name}",
       path = ["examples", name],

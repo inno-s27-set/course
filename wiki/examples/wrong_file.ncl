@@ -1,4 +1,5 @@
-fun r => {
+let r = import "../registry.ncl" in
+{
   title = "A fast download with the wrong file",
   topics = [r.topics.quality, r.topics.testing, r.topics.access],
   terms = [r.concepts.testing.measurement_boundary.id, r.concepts.testing.test_oracle.id, r.concepts.access.authorization.id],

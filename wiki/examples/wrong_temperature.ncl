@@ -1,4 +1,5 @@
-fun r => {
+let r = import "../registry.ncl" in
+{
   title = "A greenhouse at 20 °F",
   topics = [r.topics.architecture, r.topics.browser, r.topics.backend, r.topics.observability],
   terms = [r.concepts.architecture.server.id],

@@ -1,4 +1,5 @@
-fun r => {
+let r = import "../registry.ncl" in
+{
   title = "A forecast only the VM can reach",
   topics = [r.topics.networking, r.topics.integration],
   terms = [

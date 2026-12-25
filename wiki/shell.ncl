@@ -1,8 +1,7 @@
-fun r => {
-  title = "How a shell finds a command",
-  footer = false,
-  sections = [
-    {
+let r = import "registry.ncl" in
+{
+  concepts = {
+    shell_session = {
       id = "CONCEPT/shell/shell_session",
       key = "shell_session", kind = "concept",
       target = "shell-sessions",
@@ -21,7 +20,7 @@ fun r => {
         Running `exit` again could close your VM connection.
       "%,
     },
-    {
+    path = {
       id = "CONCEPT/shell/path",
       key = "path", kind = "concept",
       title = "PATH", aliases = ["search path"],
@@ -49,23 +48,38 @@ fun r => {
         [Missing command](devshell.md#missing-command) · [Unexpected version](devshell.md#different-versions) · [All concepts](README.md#concepts)
       "%,
     },
-    {
+  },
+
+  tools = {
+    ripgrep = {
       id = "TOOL/shell/ripgrep",
       key = "ripgrep", kind = "tool", course_term = true,
       title = "ripgrep",
       definition = "ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories. By default it respects Git ignore rules.",
     },
-    {
+    terminal_and_shell = {
       id = "TOOL/shell/terminal_and_shell",
       key = "terminal_and_shell", kind = "tool", course_term = true,
       title = "Terminal and shell",
       definition = "A terminal displays text and passes keyboard input to a running program. A shell interprets commands, starts programs and connects their input and output.",
     },
-    {
+    jq = {
       id = "TOOL/shell/jq",
       key = "jq", kind = "tool", course_term = true,
       title = "jq",
       definition = "jq is a command-line processor for JSON. Its filters select, transform and combine values from JSON input.",
     },
-  ],
+  },
+
+  article = {
+    title = "How a shell finds a command",
+    footer = false,
+    sections = [
+      concepts.shell_session,
+      concepts.path,
+      tools.ripgrep,
+      tools.terminal_and_shell,
+      tools.jq,
+    ],
+  },
 }
