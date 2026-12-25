@@ -4,6 +4,32 @@ Use this page for the meanings of terms in the course design.
 The [course design model](model.md) explains how the concepts fit together.
 Add a term here whenever readers need a shared meaning, even if it has no place in the diagram.
 
+- [Activity](#activity)
+- [Capability](#capability)
+- [Check](#check)
+- [Competency](#competency)
+- [Concept](#concept)
+- [Constraint](#constraint)
+- [Criterion](#criterion)
+- [Evidence](#evidence)
+- [Exercise](#exercise)
+- [Guided practice](#guided-practice)
+- [Independent work](#independent-work)
+- [Learning outcome](#learning-outcome)
+- [Operation](#operation)
+- [Pain point](#pain-point)
+- [Prerequisite](#prerequisite)
+- [Principle](#principle)
+- [Problem](#problem)
+- [Risk](#risk)
+- [SWP](#swp)
+- [Teaching coverage](#teaching-coverage)
+- [Threshold of success](#threshold-of-success)
+- [Tool](#tool)
+- [Topic](#topic)
+- [Weekly plan](#weekly-plan)
+
+
 ## Activity
 
 A unit of work that addresses one or more [learning outcomes](#learning-outcome) when scheduled.
@@ -90,11 +116,6 @@ Work in which the student chooses what to inspect, predicts the result and expla
 A statement of what a student should be able to do in a particular learning context and how well they should do it.
 See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).
 
-## Pain point
-
-A [pain point](pain-points/README.md) (`PP-NNN`) records a difficulty experienced during a course iteration and its consequences.
-A [problem](#problem) gives students an engineering situation to investigate.
-
 ## Operation
 
 An action within one activity, with an expected observable result.
@@ -104,6 +125,12 @@ Students may act differently.
 
 > **Example — Lecture Polls.**
 > Adapt the supplied lookup to show Ana’s choice in poll 17 before and after her switch.
+
+
+## Pain point
+
+A [pain point](pain-points/README.md) (`PP-NNN`) records a difficulty experienced during a course iteration and its consequences.
+A [problem](#problem) gives students an engineering situation to investigate.
 
 ## Prerequisite
 
@@ -120,12 +147,6 @@ See the [wiki principles](../wiki/README.md#principles).
 An engineering situation that gives students a reason to investigate or change something.
 A [problem record](helpers/README.md#define-a-problem) describes the symptoms, expected behavior and consequences.
 Describe it where it motivates a lecture activity, [exercise](#exercise) or [weekly plan](#weekly-plan).
-
-## Weekly plan
-
-The teaching record for one week, including time, tasks and expected performance.
-The number in the [plan ID](plans/README.md) gives the teaching week.
-Prerequisites and competency targets refer to the plan by its key.
 
 ## Risk
 
@@ -168,3 +189,9 @@ The [weekly plan](#weekly-plan) records when and how students use them.
 
 > **Example.**
 > Databases and observability are two topics.
+
+## Weekly plan
+
+The teaching record for one week, including time, tasks and expected performance.
+The number in the [plan ID](plans/README.md) gives the teaching week.
+Prerequisites and competency targets refer to the plan by its key.
