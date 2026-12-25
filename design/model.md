@@ -171,6 +171,35 @@ Flag cycles and uncatalogued items for review.
 > Choosing the destination also requires students to identify the host and published port.
 > Trace these requirements to the choice, since the tool name alone cannot establish them.
 
+### Recording prerequisite evidence in Nickel
+
+Apply the [coverage contract](curriculum/coverage.ncl) to a course review.
+Use [registry](registry.ncl) IDs for concepts, principles and tools (select `.id`) and the competency binding itself.
+Keep all seven arrays present, using empty arrays where nothing has been recorded.
+Only a scoped, complete review supports a claim of absence.
+
+- In `intrinsic`, list what understanding the item itself requires.
+  In `operations`, cite the plan, location, activity and one-based operation number in the scheduled activity.
+  Include the exercise ID for lab exercises and identify the relevant passage or step in `anchor`.
+  Describe the supplied help and classify guidance by who makes the decision.
+  Split records if guidance differs between decisions.
+  Each requirement names the prerequisite, performance, source and reason.
+  Use `{ unresolved = "description" }` for an uncatalogued prerequisite and keep its path open for review.
+- In `entry`, justify each expectation within its stated scope.
+  Put unsupported predictions in `assumptions`.
+  In `diagnostics`, identify the sampled learners and action in `scope` and record only the observed result.
+- In `readings`, cite the assignment and exact passage, schedule completion and list both teaching and prerequisites.
+  In `reviews`, identify the source, scope, limits and last point examined in `through`.
+  Use separate records for planned and authored evidence.
+  A partial or unavailable source leaves the affected judgement open.
+  Check schedule references against the plan before inferring order.
+
+> **Example.**
+> Run `nickel export design/helpers/fixtures/coverage.ncl` from the repository root to inspect a [hypothetical review](helpers/fixtures/coverage.ncl).
+> The first command needs shell use. The second asks students to choose a port and leaves name resolution unresolved.
+> A planned reading explains port publication, but the handout review covers only part of the authored material.
+> The prior project justifies expecting shell use. Observing one partner run a command verifies only that action for that partner.
+
 ### Was the item introduced and was preparation sufficient?
 
 Judge each demand separately, including later demands after a covered first use.
