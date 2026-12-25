@@ -29,7 +29,6 @@ Add a term here whenever readers need a shared meaning, even if it has no place 
 - [Topic](#topic)
 - [Weekly plan](#weekly-plan)
 
-
 ## Activity
 
 A unit of work that addresses one or more [learning outcomes](#learning-outcome) when scheduled.
@@ -125,7 +124,6 @@ Students may act differently.
 
 > **Example — Lecture Polls.**
 > Adapt the supplied lookup to show Ana’s choice in poll 17 before and after her switch.
-
 
 ## Pain point
 

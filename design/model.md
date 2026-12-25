@@ -196,9 +196,11 @@ Only a scoped, complete review supports a claim of absence.
 
 > **Example.**
 > Run `nickel export design/helpers/fixtures/coverage.ncl` from the repository root to inspect a [hypothetical review](helpers/fixtures/coverage.ncl).
-> The first command needs shell use. The second asks students to choose a port and leaves name resolution unresolved.
+> The first command needs shell use.
+> The second asks students to choose a port and leaves name resolution unresolved.
 > A planned reading explains port publication, but the handout review covers only part of the authored material.
-> The prior project justifies expecting shell use. Observing one partner run a command verifies only that action for that partner.
+> The prior project justifies expecting shell use.
+> Observing one partner run a command verifies only that action for that partner.
 
 ### Was the item introduced and was preparation sufficient?
 

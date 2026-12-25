@@ -14,7 +14,8 @@ Only observing students can tell us whether they recognize it or how long they n
 
 Run the [coverage tests and both report checks](helpers/README.md#review-preparation-before-use).
 Review [preparation gaps](coverage.md) against the cited evidence and check the [revision tables](revision.md) against quiz scope.
-Passing the checks establishes that the pages are current. It does not establish student mastery.
+Passing the checks establishes that the pages are current.
+It does not establish student mastery.
 
 ## Before involving students
 

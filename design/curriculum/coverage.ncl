@@ -35,64 +35,74 @@ let Operation = {
 }
 in
 {
-  events | optional | Array {
-    at | Point,
-    evidence | Evidence,
-    item | Target,
-    role | c.choice ["mention", "introduce", "demonstrate", "practise", "assume", "check"],
-    source | c.text,
-    performance | optional | Performance,
-    guidance | optional | Guidance,
-    scope | optional | c.text,
-    support | optional | c.text,
-  },
-  intrinsic | Array {
-    item | Item,
-    requires | Array Requirement | std.array.NonEmpty,
-  },
-  operations | Array {
-    at | Point | Operation,
-    evidence | Evidence,
-    support | c.text,
-    guidance | Guidance,
-    requires | Array Requirement | std.array.NonEmpty,
-  },
-  entry | Array {
-    item | Item,
-    scope | c.text,
-    source | c.text,
-    justification | c.text,
-  },
-  diagnostics | Array {
-    item | Item,
-    scope | c.text,
-    source | c.text,
-    observed | c.text,
-  },
-  assumptions | Array {
-    item | Target,
-    scope | c.text,
-    source | c.text,
-  },
-  readings | Array {
-    assignment | c.text,
-    passage | c.text,
-    completion | Point,
-    evidence | Evidence,
-    teaches | Array {
+  events
+    | optional
+    | Array {
+      at | Point,
+      evidence | Evidence,
       item | Target,
-      role | c.choice ["introduce", "demonstrate"],
+      role | c.choice ["mention", "introduce", "demonstrate", "practise", "assume", "check"],
+      source | c.text,
+      performance | optional | Performance,
+      guidance | optional | Guidance,
+      scope | optional | c.text,
+      support | optional | c.text,
     },
-    requires | Array Requirement,
-  },
-  reviews | Array {
-    source | c.text,
-    evidence | Evidence,
-    # Explicit cumulative coverage from course start through this boundary.
-    items | optional | Array Item,
-    through | Point,
-    scope | c.text,
-    status | c.choice ["complete", "partial", "unavailable"],
-    limits | c.text,
-  },
+  intrinsic
+    | Array {
+      item | Item,
+      requires | Array Requirement | std.array.NonEmpty,
+    },
+  operations
+    | Array {
+      at | Point | Operation,
+      evidence | Evidence,
+      support | c.text,
+      guidance | Guidance,
+      requires | Array Requirement | std.array.NonEmpty,
+    },
+  entry
+    | Array {
+      item | Item,
+      scope | c.text,
+      source | c.text,
+      justification | c.text,
+    },
+  diagnostics
+    | Array {
+      item | Item,
+      scope | c.text,
+      source | c.text,
+      observed | c.text,
+    },
+  assumptions
+    | Array {
+      item | Target,
+      scope | c.text,
+      source | c.text,
+    },
+  readings
+    | Array {
+      assignment | c.text,
+      passage | c.text,
+      completion | Point,
+      evidence | Evidence,
+      teaches
+        | Array {
+          item | Target,
+          role | c.choice ["introduce", "demonstrate"],
+        },
+      requires | Array Requirement,
+    },
+  reviews
+    | Array {
+      source | c.text,
+      evidence | Evidence,
+      # Explicit cumulative coverage from course start through this boundary.
+      items | optional | Array Item,
+      through | Point,
+      scope | c.text,
+      status | c.choice ["complete", "partial", "unavailable"],
+      limits | c.text,
+    },
 }

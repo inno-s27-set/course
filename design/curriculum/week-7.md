@@ -8,8 +8,8 @@ Use the directories in the brief at the [course pin](../labs/lifecycle.md#instru
 
 ## Scheduled work
 
-| Lab exercise                                               | Decision and evidence                                                                                                                                                                                                       |
-| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lab exercise                                                     | Decision and evidence                                                                                                                                                                                                       |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [EX@LAB-07//EX-01](../plans/plan/PLAN-07/brief.md#exlab-07ex-01) | Verify the running revision, request log and two draft polls.                                                                                                                                                               |
 | [EX@LAB-07//EX-02](../plans/plan/PLAN-07/brief.md#exlab-07ex-02) | Identify the changed row and account for both counts. Vary the voter to check filter selection. The [browser comparison](../plans/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) shares this budget. |
 | [EX@LAB-07//EX-03](../plans/plan/PLAN-07/brief.md#exlab-07ex-03) | Predict competing causes and isolate selection from allocation using a working snapshot. Ask which result changes without the unrelated choice.                                                                             |

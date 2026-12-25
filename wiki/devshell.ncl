@@ -29,10 +29,14 @@ let r = import "registry.ncl" in
         Nickel is a configuration language for defining, combining and validating structured data.
         We generate almost all the documentation in the course repository from Nickel files.
       "%,
-      examples = [{ body = m%"
+      examples = [
+        {
+          body = m%"
         This entry lives in `devshell.ncl`.
         The wiki build uses its title to create both the heading on this page and the link in the tool index.
-      "% }],
+      "%
+        }
+      ],
     },
     direnv = {
       id = "TOOL@TOPIC:devshell//direnv",
