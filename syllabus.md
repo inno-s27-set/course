@@ -1,11 +1,16 @@
 # Syllabus
 
+<!-- TODO TL;DR -->
+<!-- Understand the system to be able to control it, communicate about it with colleagues, and develop it in a desired way. -->
+
+<!-- TODO check whether another teacher can teach this subject -->
+
 ## Software engineering is making tradeoffs
 
 - Projects exist to achieve goals of particular stakeholders in a finite amount of time.
 - Stakeholders are all people affected by a project (project goal setters, sponsors, managers, developers, users, etc.).
 - Software engineering exists to achieve project goals and address needs of stakeholders by creating software systems.
-- Software engineers first learn about project goals, requirements (what can be negotiated), and constraints (what can't be negotiated).
+- Software engineers first learn about project goals, requirements (what restricts the acceptable system behavior), and constraints (what restricts the ways to implement the system, usually non-negotiable).
 - They check that requirements and constraints are formulated correctly (verification) and represent what stakeholders want (validation).
 - Based on prioritized requirements and constraints, they formulate problems, decompose problems into sub-problems, and solve them.
 - Not all problems are solvable under given requirements and constraints.
@@ -151,15 +156,16 @@ Why CS:
 ### Development
 
 P: Where to develop the system (change code, test changes, run and inspect the development version)?
-  - CS: On your laptop
-    - W1: Can run the development version without affecting the production version
-    - W2: Can use a more powerful machine (laptop) for testing
-    - L1: Need to set up development environment on the laptop (Linux, development tooling)
-  - AS1: On the VM
-    - W1: Can use the modified code to immediately deploy a new app version or restore a previous version
-    - W2: Don't need to set up development environment on the laptop
-    - L1: May not be able to run a development version in parallel with the production version without degrading the performance of the production version because the VM has limited RAM and CPU
-    - L2: Can't retrieve the latest changes from the VM if it gets inaccessible
+
+- CS: On your laptop
+  - W1: Can run the development version without affecting the production version
+  - W2: Can use a more powerful machine (laptop) for testing
+  - L1: Need to set up development environment on the laptop (Linux, development tooling)
+- AS1: On the VM
+  - W1: Can use the modified code to immediately deploy a new app version or restore a previous version
+  - W2: Don't need to set up development environment on the laptop
+  - L1: May not be able to run a development version in parallel with the production version without degrading the performance of the production version because the VM has limited RAM and CPU
+  - L2: Can't retrieve the latest changes from the VM if it gets inaccessible
 
 Why CS:
 
@@ -192,6 +198,15 @@ Why CS:
   - CS: [Lecture Polls](design/course-decisions/cdr/CDR-002.md) for the pilot
     - W1: Students can predict a tally in Python and trace a changed vote through HTTP and SQL.
     - L1: The application still needs implementation and a first-year trial.
+
+### Labs
+
+<!-- TODO students compose reports with screenshots -->
+
+- P: Not all students have access to agents.
+  How to make labs doable without relying on agents?
+  - CS: Explain theory and make all exercises deterministic and doable by hand.
+    - W1:
 
 ## Skills
 
@@ -309,7 +324,7 @@ Skills:
   - Can view logs from a particular service
   - Can run queries on logs
   - Set up alerts
-- Testing 
+- Testing
   - Understands the purpose of testing
   - Understands the limitations of testing
   - Understands alternatives to testing
@@ -320,7 +335,7 @@ Skills:
   - Can trace a test to a requirement
   - Can use unkernel to log in to a site using different browsers
 - Codebase
-  - Can find the code having the given responsibilities: 
+  - Can find the code having the given responsibilities:
     - repository
     - handlers
     - services
