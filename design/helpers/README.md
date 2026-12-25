@@ -5,6 +5,34 @@ Use a multiline string when a field contains several sentences.
 The weekly review, brief and curriculum renderers use Nix to run the same pinned formatters as `nix fmt`.
 They format temporary copies before writing or checking the results, so `--check` leaves the checkout untouched.
 
+<h2>Table of contents</h2>
+
+- [Edit a concept](#edit-a-concept)
+- [Edit a principle](#edit-a-principle)
+- [Edit a competency](#edit-a-competency)
+- [Edit a tool](#edit-a-tool)
+- [Shared Nickel registry](#shared-nickel-registry)
+- [Define a problem](#define-a-problem)
+- [Edit a teaching plan](#edit-a-teaching-plan)
+  - [Detailed lab plans](#detailed-lab-plans)
+  - [Scheduling activities](#scheduling-activities)
+  - [Activity operations](#activity-operations)
+  - [Schedule an exercise](#schedule-an-exercise)
+    - [Worked example — Compare two repairs](#worked-example--compare-two-repairs)
+    - [Check a schedule](#check-a-schedule)
+  - [Granular teaching links](#granular-teaching-links)
+- [Weekly planning review](#weekly-planning-review)
+  - [Review the two pilots together](#review-the-two-pilots-together)
+  - [Record a judgment or rehearsal](#record-a-judgment-or-rehearsal)
+- [Review topic coverage by week](#review-topic-coverage-by-week)
+  - [Mapping changes from design guides](#mapping-changes-from-design-guides)
+  - [Trace coverage across plans](#trace-coverage-across-plans)
+  - [Trace exercise prerequisites](#trace-exercise-prerequisites)
+- [Review planned tool exposure](#review-planned-tool-exposure)
+- [Review exit competencies](#review-exit-competencies)
+- [TA workload](#ta-workload)
+
+
 ## Edit a concept
 
 Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
