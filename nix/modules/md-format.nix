@@ -1,7 +1,7 @@
 # Reusable treefmt/ESLint/Prettier Markdown module for inno-s27-set repos.
 #
 # This file is a flake-parts module *factory*: course's flake.nix calls
-# it with course's flake inputs (`import ./md-format-module.nix inputs`)
+# it with course's flake inputs (`import ./md-format.nix inputs`)
 # and re-exports the result as `flakeModules.default`. The closure over
 # course's inputs is what lets consumers pin everything (nixpkgs tools,
 # the sentences-per-line fork, treefmt-nix itself) from course's
@@ -14,7 +14,7 @@
 #     excludes = [ "backlog/**" "fixtures/**" ];
 #   };
 #
-# The same derivation (./md-tools/default.nix) backs course's own packages and
+# The same derivation (../md-tools/default.nix) backs course's own packages and
 # every consumer, so `nix fmt`, `nix flake check`, the devShell and
 # VS Code always run identical versions.
 #
@@ -133,7 +133,7 @@ in
         cfg = config.mdFormat;
         allExcludes = defaultExcludes ++ cfg.excludes;
 
-        mdTools = import ./md-tools/default.nix {
+        mdTools = import ../md-tools/default.nix {
           inherit pkgs;
           sentencesSrc = sentencesSrc;
         };

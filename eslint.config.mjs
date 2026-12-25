@@ -4,6 +4,6 @@
 // VS Code normally bypasses this file via
 // eslint.options.overrideConfigFile (see .vscode/settings.json);
 // this shim serves ESLint runs from the repo root. CLI/treefmt
-// runs use the generated config from nix/md-format-module.nix
+// runs use the generated config from nix/modules/md-format.nix
 // directly.
 export { default } from "./.vscode/eslint/eslint.config.mjs";

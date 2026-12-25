@@ -1,9 +1,9 @@
 # Hermetic ESLint + Prettier + sentences-per-line derivation.
 #
-# Called by ../../flake.nix (course's own packages and dogfooding) and by
-# ../md-format-module.nix (consumer flakes), always with the same
-# arguments, so every consumer shares one store path. Nothing here
-# touches a consumer checkout: dependencies come from the pinned
+# Called by ../modules/course-format.nix (course's own packages and
+# dogfooding) and by ../modules/md-format.nix (consumer flakes),
+# always with the same arguments, so every consumer shares one store
+# path. Nothing here touches a consumer checkout: dependencies come from the pinned
 # pnpm-lock.yaml next to this file via fetchPnpmDeps, and the
 # sentences-per-line fork comes from the flake input pinned in
 # course's flake.lock.
@@ -93,7 +93,7 @@ pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
     # Virtual package so a consumer eslint.config.mjs can do
     #   import mdFormat from "inno-md-format/eslint";
     # resolved through the devShell node_modules symlink (see
-    # md-format-module.nix). Bare imports inside the copied configs
+    # modules/md-format.nix). Bare imports inside the copied configs
     # resolve against $out/node_modules, their ancestor.
     cp -a $out/config/eslint.config.mjs $out/node_modules/inno-md-format/eslint.config.mjs
     cp -a $out/config/prettier.config.mjs $out/node_modules/inno-md-format/prettier.config.mjs
