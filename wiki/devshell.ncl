@@ -25,7 +25,10 @@ let r = import "registry.ncl" in
       id = "TOOL/devshell/pnpm",
       key = "pnpm", kind = "tool", course_term = true,
       title = "pnpm",
-      definition = "pnpm is a JavaScript package manager. It installs project dependencies from a shared package store and runs scripts defined in `package.json`.",
+      definition = m%"
+        pnpm is a JavaScript package manager.
+        It installs project dependencies from a shared package store and runs scripts defined in `package.json`.
+      "%,
     },
     gitlens = {
       id = "TOOL/devshell/gitlens",

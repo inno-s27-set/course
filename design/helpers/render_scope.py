@@ -3,6 +3,7 @@ import argparse
 from posixpath import normpath
 from typing import NamedTuple
 
+from format_views import format_pages
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, item_folder, ROUTINE, PLANS,
                    activity_operations, operation_learning, generated_notice, load_plans, nickel_notice, scheduled, validate, validate_schedule)
@@ -436,14 +437,14 @@ def render_pilot(pilot):
     for c in checks:
         label = c["kind"] + (f" · {c['id']}" if "items" in c else "")
         lines.append(f"| {label} | {', '.join(c['outcomes'])} | {c['evidence']} | {c['limit']} |")
-    return "\n".join(line if line.startswith(("|", "<!--", "#")) else line.replace(". ", ".\n") for line in lines) + "\n"
+    return "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail if the view is stale")
     args = parser.parse_args()
-    for view, result in views(load_plans()).items():
+    for view, result in format_pages(views(load_plans())).items():
         if args.check:
             if not view.exists() or view.read_text() != result:
                 parser.error(f"Stale {view}. Regenerate with python3 design/helpers/render_scope.py")

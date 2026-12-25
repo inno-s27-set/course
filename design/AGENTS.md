@@ -106,6 +106,7 @@ python3 -B design/helpers/render_competencies.py --check
 python3 -B design/helpers/render_tools.py --check
 python3 -B design/helpers/render_briefs.py --check
 python3 -B design/helpers/render_readiness.py --check
+python3 -B design/helpers/test_format_views.py
 python3 -B design/helpers/test_competency_records.py
 python3 -B design/helpers/test_registry.py
 for lab in labs/lab-?? design/helpers/fixtures/lab-07; do

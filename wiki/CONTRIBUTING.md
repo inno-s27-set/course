@@ -84,6 +84,9 @@ let r = import "registry.ncl" in
 }
 ```
 
+Write each complete sentence on its own line in Nickel strings that contain Markdown prose.
+Use a multiline string for several sentences and keep blank lines between paragraphs.
+
 For an ordinary section, supply a title and body.
 If the article itself defines a term, merge the term with the page fields as in `devshell.ncl`.
 Each key must be unique within the article.
@@ -101,8 +104,14 @@ Inline examples have no IDs.
 
 ```nickel
 examples = [
-  {body = "Two containers start from one image. Each has its own writable layer."},
-  {context = "Lecture Polls", body = "Ana votes A and switches to B. Only B remains current."},
+  {body = m%"
+    Two containers start from one image.
+    Each has its own writable layer.
+  "%},
+  {context = "Lecture Polls", body = m%"
+    Ana votes A and switches to B.
+    Only B remains current.
+  "%},
 ],
 ```
 

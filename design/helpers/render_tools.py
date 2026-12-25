@@ -4,6 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 import re
 
+from format_views import format_page
 from plans import (CURRICULUM, PLANS, activity_operations, course_terms, generated_notice, load_plans,
                    scheduled, validate_operation, wiki_path)
 from render_competencies import load_competencies
@@ -211,7 +212,7 @@ def render(plans, data, root=None):
 
 def generate(output, check):
     plans = load_plans()
-    result = render(plans, load_competencies(), PLANS)
+    result = format_page(output, render(plans, load_competencies(), PLANS))
     if check:
         if not output.exists() or output.read_text() != result:
             raise ValueError("Stale tools.md. Regenerate with python3 design/helpers/render_tools.py")

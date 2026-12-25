@@ -23,7 +23,10 @@ let r = import "registry.ncl" in
       id = "TOOL/ssh/ssh",
       key = "ssh", kind = "tool", course_term = true,
       title = "SSH",
-      definition = "Secure Shell (SSH) is a protocol for authenticated, encrypted connections to remote machines. The ssh client can open a remote shell or run a single command.",
+      definition = m%"
+        Secure Shell (SSH) is a protocol for authenticated, encrypted connections to remote machines.
+        The ssh client can open a remote shell or run a single command.
+      "%,
     },
   },
 

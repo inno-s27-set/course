@@ -1,5 +1,10 @@
 # Generate and check design reviews
 
+Write each complete sentence on its own line in Markdown prose, including prose in Nickel strings.
+Use a multiline string when a field contains several sentences.
+The weekly review, brief and curriculum renderers use Nix to run the same pinned formatters as `nix fmt`.
+They format temporary copies before writing or checking the results, so `--check` leaves the checkout untouched.
+
 ## Edit a concept
 
 Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).

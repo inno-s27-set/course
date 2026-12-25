@@ -97,7 +97,8 @@ class WikiTest(unittest.TestCase):
         self.assertEqual(updated, registry)
         expected = before["architecture.md"].replace("\nSubsequent explanation.", """
 
-> **Example.** First paragraph.
+> **Example.**
+> First paragraph.
 > Another line.
 >
 > - One
@@ -107,12 +108,13 @@ class WikiTest(unittest.TestCase):
 > output
 > ```
 
-> **Example — Lecture Polls.** Ana votes.
+> **Example — Lecture Polls.**
+> Ana votes.
 
 Subsequent explanation.""")
         self.assertEqual(pages, {**before, "architecture.md": expected})
         self.assertIn('id="server"', expected)
-        self.assertIn("> **Example.** Look for lines like these.", pages["ssh.md"])
+        self.assertIn("> **Example.**\n> Look for lines like these.", pages["ssh.md"])
         self.assertIn("> ```\n\n1. Compare", pages["ssh.md"])
 
     def test_inline_example_starting_with_markdown_block(self):
@@ -123,7 +125,7 @@ Subsequent explanation.""")
                 self.assertEqual(build.inline_example({"body": body}),
                                  "> **Example.**\n>\n" + quoted)
         self.assertEqual(build.inline_example({"body": "`pwd` prints the directory."}),
-                         "> **Example.** `pwd` prints the directory.")
+                         "> **Example.**\n> `pwd` prints the directory.")
 
     def test_topic_membership(self):
         pages, _ = build.render(self.spec)

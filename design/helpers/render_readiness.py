@@ -5,6 +5,7 @@ import json
 import re
 import tomllib
 
+from format_views import format_page
 from plans import HELPERS, activity_operations, catalogue_title, generated_notice, load_plans, scheduled
 from render_briefs import exercise_requirements, specification_gaps
 from render_competencies import load_competencies
@@ -225,7 +226,7 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     output = DESIGN / "plans/review.md"
-    page = render()
+    page = format_page(output, render())
     if args.check:
         if not output.is_file() or output.read_text() != page:
             parser.error("Stale plans/review.md. Run render_readiness.py")

@@ -1,6 +1,7 @@
 """Generate instructor implementation briefs from weekly scope and scheduled work."""
 import argparse
 
+from format_views import format_pages
 from plans import HELPERS, load_plans, nickel_notice
 
 DESIGN = HELPERS.parent
@@ -102,7 +103,7 @@ def generate(root=DESIGN, check=False):
         pages[path] = render(plan)
     existing = set((root / "plans/plan").glob("PLAN-*/brief.md"))
     stale = existing - pages.keys()
-    for path, content in pages.items():
+    for path, content in format_pages(pages).items():
         if check:
             if not path.is_file() or path.read_text() != content:
                 stale.add(path)

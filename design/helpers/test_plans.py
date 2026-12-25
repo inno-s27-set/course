@@ -653,7 +653,7 @@ class PlanTests(unittest.TestCase):
         db = model(plans, plans["count"], data)
         self.addCleanup(db.close)
         page = html(db, plans["count"])
-        self.assertIn(f"field('pilot').onclick=()=>select('{number}')", page)
+        self.assertRegex(page, rf"""field\(["']pilot["']\)\.onclick\s*=\s*\(\)\s*=>\s*select\(["']{number}["']\)""")
         self.assertIn(f'id="PLAN-07/OUT-03" data-week="{number}"', page)
         tools = render_tools(plans, data)
         self.assertIn(f"[W{number}](#tool-pgadmin)", tools)

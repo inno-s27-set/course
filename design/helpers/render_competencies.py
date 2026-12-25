@@ -4,6 +4,7 @@ from html import escape
 import re
 import sqlite3
 
+from format_views import format_page
 from render_scope import catalogue_title, render_pilot
 from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, scheduled, validate
 
@@ -406,8 +407,8 @@ if __name__ == "__main__":
     plans = load_plans()
     pilot = plans["count"]
     db = model(plans, pilot, load_competencies())
-    output = html(db, pilot)
     path = CURRICULUM / "competencies.html"
+    output = format_page(path, html(db, pilot))
     coverage = list(db.execute("SELECT * FROM coverage ORDER BY week,id"))
     db.close()
     if args.check:

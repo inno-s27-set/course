@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 from typing import NamedTuple
 
+from format_views import format_page
 from plans import CURRICULUM, item_folder, generated_notice, load_plans
 from render_scope import catalogue_link, teaching_rows
 
@@ -133,8 +134,8 @@ if __name__ == "__main__":
         parser.error(str(error))
     labs = {p["week"]: {p["lab"]["id"]: p["lab"], **p["exercises"]}
             for p in plans.values() if "id" in p.get("lab", {})}
-    result = render(plans, labs)
     path = CURRICULUM / "prerequisites.md"
+    result = format_page(path, render(plans, labs))
     if args.check:
         if not path.exists() or path.read_text() != result:
             parser.error(f"Stale {path}. Run render_prerequisites.py")

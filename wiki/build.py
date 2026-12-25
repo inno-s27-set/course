@@ -159,7 +159,7 @@ def inline_example(example):
     body = example["body"]
     # Keep block markers at the beginning of their own quoted line.
     block = re.match(r" {0,3}(?:`{3,}|~{3,}|>|#{1,6}\s|(?:[-+*]|\d{1,9}[.)])\s|    |\t)", body)
-    separator = "\n\n" if block else " "
+    separator = "\n\n" if block else "\n"
     text = f"**Example{context}.**{separator}{body}"
     return "\n".join("> " + line if line else ">" for line in text.splitlines())
 

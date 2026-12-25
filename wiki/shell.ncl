@@ -57,19 +57,28 @@ let r = import "registry.ncl" in
       id = "TOOL/shell/ripgrep",
       key = "ripgrep", kind = "tool", course_term = true,
       title = "ripgrep",
-      definition = "ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories. By default it respects Git ignore rules.",
+      definition = m%"
+        ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories.
+        By default it respects Git ignore rules.
+      "%,
     },
     terminal_and_shell = {
       id = "TOOL/shell/terminal_and_shell",
       key = "terminal_and_shell", kind = "tool", course_term = true,
       title = "Terminal and shell",
-      definition = "A terminal displays text and passes keyboard input to a running program. A shell interprets commands, starts programs and connects their input and output.",
+      definition = m%"
+        A terminal displays text and passes keyboard input to a running program.
+        A shell interprets commands, starts programs and connects their input and output.
+      "%,
     },
     jq = {
       id = "TOOL/shell/jq",
       key = "jq", kind = "tool", course_term = true,
       title = "jq",
-      definition = "jq is a command-line processor for JSON. Its filters select, transform and combine values from JSON input.",
+      definition = m%"
+        jq is a command-line processor for JSON.
+        Its filters select, transform and combine values from JSON input.
+      "%,
     },
   },
 
