@@ -31,7 +31,7 @@
   - Does exercise define the implementation or implementation decide the exercise?
   - Answer: they define each other
 - [x] Introduce lab entity in the model
-- [ ] md-format-module.nix - refactor into several files
+- [x] nix/modules/md-format.nix - refactor into several files
 - [ ] GitHub Actions - use repository variables to compose a .env for GitHub Actions
 - [ ] dev, build, staging - no prod because no users
 - [ ] consider dns for VM
@@ -112,6 +112,9 @@
 - [ ] Simplify catalog.ncl to make records clickable and findable
 - [ ] Review assessment, delivery, helpers readme, curriculum, plans articles, checks.md, handoff.md
 - [ ] Import competencies in design/registry
+- [ ] Decision - why labs are exercises?
+      
+      To spare time - students know the routine from previous labs.
 
 ## Important
 
