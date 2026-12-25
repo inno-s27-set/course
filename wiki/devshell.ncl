@@ -19,6 +19,21 @@ let r = import "registry.ncl" in
       title = "Nix",
       definition = "Nix is a package manager and build system that can provide a project-specific development shell with a defined set of tools and dependencies.",
     },
+    nickel = {
+      id = "TOOL/devshell/nickel",
+      key = "nickel",
+      kind = "tool",
+      course_term = true,
+      title = "Nickel",
+      definition = m%"
+        Nickel is a configuration language for defining, combining and validating structured data.
+        We generate almost all the documentation in the course repository from Nickel files.
+      "%,
+      examples = [{ body = m%"
+        This entry lives in `devshell.ncl`.
+        The wiki build uses its title to create both the heading on this page and the link in the tool index.
+      "% }],
+    },
     direnv = {
       id = "TOOL/devshell/direnv",
       key = "direnv",
@@ -134,6 +149,7 @@ let r = import "registry.ncl" in
         },
         tools.vs_code,
         tools.nix,
+        tools.nickel,
         tools.direnv,
         tools.pnpm,
         tools.gitlens,

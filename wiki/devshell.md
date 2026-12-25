@@ -65,6 +65,15 @@ Visual Studio Code (VS Code) is a source code editor with an integrated terminal
 
 Nix is a package manager and build system that can provide a project-specific development shell with a defined set of tools and dependencies.
 
+## Nickel
+
+Nickel is a configuration language for defining, combining and validating structured data.
+We generate almost all the documentation in the course repository from Nickel files.
+
+> **Example.**
+> This entry lives in `devshell.ncl`.
+> The wiki build uses its title to create both the heading on this page and the link in the tool index.
+
 ## direnv
 
 direnv is a shell extension that loads environment variables from an authorized `.envrc` file on entering a directory and restores the previous environment on leaving it.

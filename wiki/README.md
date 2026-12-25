@@ -88,6 +88,7 @@ Open a link in a new tab to keep your place in the lab.
 
 - [VS Code](devshell.md#vs_code)
 - [Nix](devshell.md#nix)
+- [Nickel](devshell.md#nickel)
 - [direnv](devshell.md#direnv)
 - [pnpm](devshell.md#pnpm)
 - [GitLens](devshell.md#gitlens)
