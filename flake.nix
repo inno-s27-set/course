@@ -86,7 +86,22 @@
           # Consumers enable their own additional formatters (lab-vms
           # adds ruff/shfmt/taplo) alongside the shared module.
           treefmt.programs.nixfmt.enable = true;
-          treefmt.programs.nickel.enable = true;
+          # Nickel rewrites even clean files, which treefmt counts as changes.
+          treefmt.settings.formatter.nickel = {
+            includes = [
+              "*.ncl"
+              "*.nickel"
+            ];
+            command = pkgs.writeShellApplication {
+              name = "format-nickel";
+              runtimeInputs = [ pkgs.nickel ];
+              text = ''
+                for file in "$@"; do
+                  nickel format --check -- "$file" 2>/dev/null || nickel format -- "$file"
+                done
+              '';
+            };
+          };
 
           # treefmt wrapper (for `nix fmt` parity and the
           # vscode-treefmt-nix editor extension, which expects a
