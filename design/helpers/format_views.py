@@ -1,17 +1,23 @@
 """Apply the course's nix fmt pipeline before writing or checking views."""
+from functools import cache
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
 
-def format_pages(pages, *, mode="markdown"):
-    """Format a batch in isolation so even a failed check leaves the checkout alone."""
+@cache
+def _formatter():
     root = Path(__file__).resolve().parents[2]
     package = subprocess.check_output(
         ["nix", "build", "--no-link", "--print-out-paths", ".#md-format"],
         cwd=root, text=True,
     ).strip()
-    formatter = Path(package) / "bin/inno-md-format-treefmt"
+    return Path(package) / "bin/inno-md-format-treefmt"
+
+
+def format_pages(pages, *, mode="markdown"):
+    """Format a batch in isolation so even a failed check leaves the checkout alone."""
+    formatter = _formatter()
     with TemporaryDirectory() as directory:
         files = {path: Path(directory) / f"{i}-{path.name}" for i, path in enumerate(pages)}
         for path, temp in files.items():
