@@ -93,7 +93,7 @@
 - [ ] Do we need briefs?
 - [ ] Store instructors' readmes in private labs?
 - [ ] Make temporary directory for slop (unformalized docs) inside design
-- [ ] TOS - 100% of Must concepts and principles are taught in lectures and labs
+- [ ] TOS - 100% of Must concepts and principles are taught in lectures and labs before being practiced
 - [ ] Redistribute handoff
 - [ ] Move tools to wiki
 - [ ] Provide troubleshooting in wiki
@@ -111,6 +111,7 @@
       For example, in lab-07, exercise 03, requires is for composite_key id
 - [ ] Simplify catalog.ncl to make records clickable and findable
 - [ ] Review assessment, delivery, helpers readme, curriculum, plans articles, checks.md, handoff.md
+- [ ] Import competencies in design/registry
 
 ## Important
 
