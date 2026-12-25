@@ -4,7 +4,7 @@ title: Review progression and software scope after all eleven plans are detailed
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:37:07Z'
-updated_date: '2026-12-22T17:28:40Z'
+updated_date: '2026-12-25T10:12:49Z'
 labels:
   - curriculum
 dependencies:
@@ -19,6 +19,7 @@ dependencies:
   - TASK-125
 references:
   - design/curriculum/scope.md
+  - design/curriculum/reviews/findings.md
 documentation:
   - doc-3
 ordinal: 87000
@@ -44,3 +45,9 @@ Individual weeks can look complete while relying on untaught skills or introduci
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-191.18 progression handoff: design/curriculum/reviews/findings.md reconciles all 11 weeks. No confirmed gap. All assessment paths remain unknown. Check independent evidence selection and repair justification before defense. TASK-192 tracks item-level review and the Week 7 and 9 warnings.
+<!-- SECTION:NOTES:END -->
