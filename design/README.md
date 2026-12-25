@@ -6,6 +6,7 @@ Start with the [target competencies](competencies/README.md) and [individual exa
 [Define and find engineering problems](helpers/README.md#define-a-problem) in the teaching materials that use them.
 Browse the [teaching plans](plans/README.md) for lecture and lab activities in the proposed sequence.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
+Review [preparation before use](coverage.md) against [weekly plans](plans/README.md) and [weekly evidence](curriculum/reviews/README.md).
 See the [Week 7 pilot decisions](curriculum/week-7.md) for the scheduled exercises and remaining gaps.
 Check [exercise prerequisites](curriculum/prerequisites.md) against earlier teaching and sampled checks.
 Use the [shared Nickel registry](helpers/README.md#shared-nickel-registry) to reference catalog records from lectures and labs.

@@ -58,6 +58,7 @@ Regenerate and commit every changed output alongside its inputs.
 | [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles                                                                                                                    | Adjacent exercise `README.md` files                                                                      |
 | `render_scope.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/scope-intro.template.md`, wiki article membership and readings and linked catalogue titles, local problems and lab schedules | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NN/README.md` |
 | `render_prerequisites.py`                                                            | Weekly teaching and check links, lab schedules and exercise requirements                                                                                                | `curriculum/prerequisites.md`                                                                            |
+| [`render_coverage.py`](helpers/README.md#review-preparation-before-use)              | Weekly plans, catalogue records and `curriculum/reviews/PLAN-NN.ncl`                                                                                                    | `coverage.md`                                                                                            |
 | `render_readiness.py`                                                                | Plans, optional weekly `review.toml`, check classifications and software brief inputs                                                                                   | `plans/review.md`                                                                                        |
 | `render_briefs.py`                                                                   | Weekly plans, scheduled exercises and their requirements                                                                                                                | `plans/plan/PLAN-NN/brief.md`                                                                            |
 | `render_tools.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, activity operations and wiki tools                                                                        | `curriculum/tools.md`                                                                                    |
@@ -94,6 +95,7 @@ python3 -B design/helpers/render_competency_records.py
 python3 -B design/helpers/render_registry.py
 python3 -B design/helpers/render_scope.py
 python3 -B design/helpers/render_prerequisites.py
+python3 -B design/helpers/render_coverage.py
 python3 -B design/helpers/render_competencies.py
 python3 -B design/helpers/render_tools.py
 python3 -B design/helpers/render_briefs.py
@@ -102,6 +104,7 @@ python3 -B design/helpers/render_competency_records.py --check
 python3 -B design/helpers/render_registry.py --check
 python3 -B design/helpers/render_scope.py --check
 python3 -B design/helpers/render_prerequisites.py --check
+python3 -B design/helpers/render_coverage.py --check
 python3 -B design/helpers/render_competencies.py --check
 python3 -B design/helpers/render_tools.py --check
 python3 -B design/helpers/render_briefs.py --check

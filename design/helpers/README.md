@@ -24,6 +24,7 @@ They format temporary copies before writing or checking the results, so `--check
 - [Weekly planning review](#weekly-planning-review)
   - [Review the two pilots together](#review-the-two-pilots-together)
   - [Record a judgment or rehearsal](#record-a-judgment-or-rehearsal)
+- [Review preparation before use](#review-preparation-before-use)
 - [Review topic coverage by week](#review-topic-coverage-by-week)
   - [Mapping changes from design guides](#mapping-changes-from-design-guides)
   - [Trace coverage across plans](#trace-coverage-across-plans)
@@ -31,7 +32,6 @@ They format temporary copies before writing or checking the results, so `--check
 - [Review planned tool exposure](#review-planned-tool-exposure)
 - [Review exit competencies](#review-exit-competencies)
 - [TA workload](#ta-workload)
-
 
 ## Edit a concept
 
@@ -530,6 +530,23 @@ Repeat the affected review or walkthrough before updating the revision.
   If there are no required capabilities, include the empty table to record that review.
   Only a complete run within budget with all capabilities provided can pass.
   Retain sensitive traces in the private repository.
+
+## Review preparation before use
+
+Use the [instructor report](../coverage.md) to trace introductions and practice before each direct or indirect demand.
+The [renderer](render_coverage.py) uses the [course analysis](course_coverage.py), [weekly plans](../plans/README.md) and [weekly reviews](../curriculum/reviews/README.md) governed by the [coverage contract](../curriculum/coverage.ncl).
+Maintain [wiki terms](../../wiki/README.md) and [competencies](../competencies/README.md) through the [shared registry](#shared-nickel-registry).
+Follow the [teaching model](../model.md) when recording support, evidence and review limits.
+
+With the [instructor checkout](../labs/lifecycle.md#instructor-checkout), run these commands from the repository root in `nix develop`.
+
+```sh
+python3 -B design/helpers/render_coverage.py
+python3 -B design/helpers/render_coverage.py --check
+```
+
+The check detects report drift.
+Curriculum findings remain advisory.
 
 ## Review topic coverage by week
 
