@@ -117,10 +117,10 @@ Keep exam minimums provisional pending [timing, TA agreement and institutional r
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-01/brief.md)
 
-**Lab exercises** · [LAB-01/EX-01 · 1.
-Check your development environment](../plans/plan/PLAN-01/brief.md#lab-01ex-01), [LAB-01/EX-02 · 2.
-Run the vote counter](../plans/plan/PLAN-01/brief.md#lab-01ex-02), [LAB-01/EX-03 · 3.
-Review a patch and repeat the check](../plans/plan/PLAN-01/brief.md#lab-01ex-03)
+**Lab exercises** · [EX@LAB-01//EX-01 · 1.
+Check your development environment](../plans/plan/PLAN-01/brief.md#exlab-01ex-01), [EX@LAB-01//EX-02 · 2.
+Run the vote counter](../plans/plan/PLAN-01/brief.md#exlab-01ex-02), [EX@LAB-01//EX-03 · 3.
+Review a patch and repeat the check](../plans/plan/PLAN-01/brief.md#exlab-01ex-03)
 
 [Topic notes](../delivery/lab-lifecycle.md) · Runnable foundation
 
@@ -151,11 +151,11 @@ Defer Nix authoring and independent Git recovery.
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-02/brief.md)
 
-**Lab exercises** · [LAB-02/EX-01 · 1.
-Run the local app](../plans/plan/PLAN-02/brief.md#lab-02ex-01), [LAB-02/EX-02 · 2.
-Trace the wrong results link](../plans/plan/PLAN-02/brief.md#lab-02ex-02), [LAB-02/EX-03 · 3.
-Review the link correction](../plans/plan/PLAN-02/brief.md#lab-02ex-03), [LAB-02/EX-04 · 4.
-Verify the deployed revision](../plans/plan/PLAN-02/brief.md#lab-02ex-04)
+**Lab exercises** · [EX@LAB-02//EX-01 · 1.
+Run the local app](../plans/plan/PLAN-02/brief.md#exlab-02ex-01), [EX@LAB-02//EX-02 · 2.
+Trace the wrong results link](../plans/plan/PLAN-02/brief.md#exlab-02ex-02), [EX@LAB-02//EX-03 · 3.
+Review the link correction](../plans/plan/PLAN-02/brief.md#exlab-02ex-03), [EX@LAB-02//EX-04 · 4.
+Verify the deployed revision](../plans/plan/PLAN-02/brief.md#exlab-02ex-04)
 
 [Topic notes](../delivery/collaboration.md) · Individual contributions
 
@@ -189,11 +189,11 @@ Defer advanced history repair and grading written reviews.
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-03/brief.md)
 
-**Lab exercises** · [LAB-03/EX-01 · 1.
-Start the recovery environment](../plans/plan/PLAN-03/brief.md#lab-03ex-01), [LAB-03/EX-02 · 2.
-Recover a stalled save](../plans/plan/PLAN-03/brief.md#lab-03ex-02), [LAB-03/EX-03 · 3.
-Compare restart and replacement](../plans/plan/PLAN-03/brief.md#lab-03ex-03), [LAB-03/EX-04 · 4.
-Verify the storage repair](../plans/plan/PLAN-03/brief.md#lab-03ex-04)
+**Lab exercises** · [EX@LAB-03//EX-01 · 1.
+Start the recovery environment](../plans/plan/PLAN-03/brief.md#exlab-03ex-01), [EX@LAB-03//EX-02 · 2.
+Recover a stalled save](../plans/plan/PLAN-03/brief.md#exlab-03ex-02), [EX@LAB-03//EX-03 · 3.
+Compare restart and replacement](../plans/plan/PLAN-03/brief.md#exlab-03ex-03), [EX@LAB-03//EX-04 · 4.
+Verify the storage repair](../plans/plan/PLAN-03/brief.md#exlab-03ex-04)
 
 [Topic notes](../plans/containers.md) · Reproducible configuration
 
@@ -235,10 +235,10 @@ Defer full manual teardown, orchestration and backup administration.
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-04/brief.md)
 
-**Lab exercises** · [LAB-04/EX-01 · 1.
-Verify the running build](../plans/plan/PLAN-04/brief.md#lab-04ex-01), [LAB-04/EX-02 · 2.
-Trace the unreachable request](../plans/plan/PLAN-04/brief.md#lab-04ex-02), [LAB-04/EX-03 · 3.
-Retest the route](../plans/plan/PLAN-04/brief.md#lab-04ex-03)
+**Lab exercises** · [EX@LAB-04//EX-01 · 1.
+Verify the running build](../plans/plan/PLAN-04/brief.md#exlab-04ex-01), [EX@LAB-04//EX-02 · 2.
+Trace the unreachable request](../plans/plan/PLAN-04/brief.md#exlab-04ex-02), [EX@LAB-04//EX-03 · 3.
+Retest the route](../plans/plan/PLAN-04/brief.md#exlab-04ex-03)
 
 [Topic notes](../plans/networking.md) · Release verification
 
@@ -282,11 +282,11 @@ Defer DNS administration, TLS provisioning and production operations.
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-05/brief.md)
 
-**Lab exercises** · [LAB-05/EX-01 · 1.
-Start the local teacher session](../plans/plan/PLAN-05/brief.md#lab-05ex-01), [LAB-05/EX-02 · 2.
-Trace a teacher session](../plans/plan/PLAN-05/brief.md#lab-05ex-02), [LAB-05/EX-03 · 3.
-Inspect the ownership check](../plans/plan/PLAN-05/brief.md#lab-05ex-03), [LAB-05/EX-04 · 4.
-Check both teachers](../plans/plan/PLAN-05/brief.md#lab-05ex-04)
+**Lab exercises** · [EX@LAB-05//EX-01 · 1.
+Start the local teacher session](../plans/plan/PLAN-05/brief.md#exlab-05ex-01), [EX@LAB-05//EX-02 · 2.
+Trace a teacher session](../plans/plan/PLAN-05/brief.md#exlab-05ex-02), [EX@LAB-05//EX-03 · 3.
+Inspect the ownership check](../plans/plan/PLAN-05/brief.md#exlab-05ex-03), [EX@LAB-05//EX-04 · 4.
+Check both teachers](../plans/plan/PLAN-05/brief.md#exlab-05ex-04)
 
 [Topic notes](../plans/browser.md) · Customer access
 
@@ -320,11 +320,11 @@ Defer frontend development and implementing authentication.
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-06/brief.md)
 
-**Lab exercises** · [LAB-06/EX-01 · 1.
-Prepare the vote change](../plans/plan/PLAN-06/brief.md#lab-06ex-01), [LAB-06/EX-02 · 2.
-Trace a vote change](../plans/plan/PLAN-06/brief.md#lab-06ex-02), [LAB-06/EX-03 · 3.
-Check the status repair](../plans/plan/PLAN-06/brief.md#lab-06ex-03), [LAB-06/EX-04 · 4.
-Test a switch after closure](../plans/plan/PLAN-06/brief.md#lab-06ex-04)
+**Lab exercises** · [EX@LAB-06//EX-01 · 1.
+Prepare the vote change](../plans/plan/PLAN-06/brief.md#exlab-06ex-01), [EX@LAB-06//EX-02 · 2.
+Trace a vote change](../plans/plan/PLAN-06/brief.md#exlab-06ex-02), [EX@LAB-06//EX-03 · 3.
+Check the status repair](../plans/plan/PLAN-06/brief.md#exlab-06ex-03), [EX@LAB-06//EX-04 · 4.
+Test a switch after closure](../plans/plan/PLAN-06/brief.md#exlab-06ex-04)
 
 [Topic notes](../plans/backend.md) · Maintenance and architecture
 
@@ -358,11 +358,11 @@ Defer designing a new architecture and writing ADRs.
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-07/brief.md)
 
-**Lab exercises** · [LAB-07/EX-01 · 1.
-Run and verify the application](../plans/plan/PLAN-07/brief.md#lab-07ex-01), [LAB-07/EX-02 · 2.
-Change a vote](../plans/plan/PLAN-07/brief.md#lab-07ex-02), [LAB-07/EX-03 · 3.
-Explain two wrong results](../plans/plan/PLAN-07/brief.md#lab-07ex-03), [LAB-07/EX-04 · 4.
-Compare two repairs](../plans/plan/PLAN-07/brief.md#lab-07ex-04)
+**Lab exercises** · [EX@LAB-07//EX-01 · 1.
+Run and verify the application](../plans/plan/PLAN-07/brief.md#exlab-07ex-01), [EX@LAB-07//EX-02 · 2.
+Change a vote](../plans/plan/PLAN-07/brief.md#exlab-07ex-02), [EX@LAB-07//EX-03 · 3.
+Explain two wrong results](../plans/plan/PLAN-07/brief.md#exlab-07ex-03), [EX@LAB-07//EX-04 · 4.
+Compare two repairs](../plans/plan/PLAN-07/brief.md#exlab-07ex-04)
 
 [Topic notes](../plans/database.md) · Changed acceptance criteria
 
@@ -408,11 +408,11 @@ No patch deployment, debugger inspection or schema design is scheduled.
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-08/brief.md)
 
-**Lab exercises** · [LAB-08/EX-01 · 1.
-Run the baseline tests](../plans/plan/PLAN-08/brief.md#lab-08ex-01), [LAB-08/EX-02 · 2.
-Read the passing workflow](../plans/plan/PLAN-08/brief.md#lab-08ex-02), [LAB-08/EX-03 · 3.
-Test each choice](../plans/plan/PLAN-08/brief.md#lab-08ex-03), [LAB-08/EX-04 · 4.
-Compare the candidate repairs](../plans/plan/PLAN-08/brief.md#lab-08ex-04)
+**Lab exercises** · [EX@LAB-08//EX-01 · 1.
+Run the baseline tests](../plans/plan/PLAN-08/brief.md#exlab-08ex-01), [EX@LAB-08//EX-02 · 2.
+Read the passing workflow](../plans/plan/PLAN-08/brief.md#exlab-08ex-02), [EX@LAB-08//EX-03 · 3.
+Test each choice](../plans/plan/PLAN-08/brief.md#exlab-08ex-03), [EX@LAB-08//EX-04 · 4.
+Compare the candidate repairs](../plans/plan/PLAN-08/brief.md#exlab-08ex-04)
 
 [Topic notes](../plans/testing.md) · Release acceptance
 
@@ -446,11 +446,11 @@ Defer building a test suite and designing CI from scratch.
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-09/brief.md)
 
-**Lab exercises** · [LAB-09/EX-01 · 1.
-Check the staging client](../plans/plan/PLAN-09/brief.md#lab-09ex-01), [LAB-09/EX-02 · 2.
-Trace two requests](../plans/plan/PLAN-09/brief.md#lab-09ex-02), [LAB-09/EX-03 · 3.
-Count failed requests](../plans/plan/PLAN-09/brief.md#lab-09ex-03), [LAB-09/EX-04 · 4.
-Evaluate the results report](../plans/plan/PLAN-09/brief.md#lab-09ex-04)
+**Lab exercises** · [EX@LAB-09//EX-01 · 1.
+Check the staging client](../plans/plan/PLAN-09/brief.md#exlab-09ex-01), [EX@LAB-09//EX-02 · 2.
+Trace two requests](../plans/plan/PLAN-09/brief.md#exlab-09ex-02), [EX@LAB-09//EX-03 · 3.
+Count failed requests](../plans/plan/PLAN-09/brief.md#exlab-09ex-03), [EX@LAB-09//EX-04 · 4.
+Evaluate the results report](../plans/plan/PLAN-09/brief.md#exlab-09ex-04)
 
 [Topic notes](../plans/observability.md) · Customer trial support
 
@@ -483,11 +483,11 @@ Defer alert configuration, tracing setup and load generation.
 
 **Implementation** · [Instructor brief](../plans/plan/PLAN-10/brief.md)
 
-**Lab exercises** · [LAB-10/EX-01 · 1.
-Complete the final quiz](../plans/plan/PLAN-10/brief.md#lab-10ex-01), [LAB-10/EX-02 · 2.
-Verify the exam workspace](../plans/plan/PLAN-10/brief.md#lab-10ex-02), [LAB-10/EX-03 · 3.
-Investigate the failure](../plans/plan/PLAN-10/brief.md#lab-10ex-03), [LAB-10/EX-04 · 4.
-Justify and submit a repair](../plans/plan/PLAN-10/brief.md#lab-10ex-04)
+**Lab exercises** · [EX@LAB-10//EX-01 · 1.
+Complete the final quiz](../plans/plan/PLAN-10/brief.md#exlab-10ex-01), [EX@LAB-10//EX-02 · 2.
+Verify the exam workspace](../plans/plan/PLAN-10/brief.md#exlab-10ex-02), [EX@LAB-10//EX-03 · 3.
+Investigate the failure](../plans/plan/PLAN-10/brief.md#exlab-10ex-03), [EX@LAB-10//EX-04 · 4.
+Justify and submit a repair](../plans/plan/PLAN-10/brief.md#exlab-10ex-04)
 
 [Topic notes](../assessment/exam.md) · Reproducible bug reports
 

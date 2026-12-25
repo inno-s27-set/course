@@ -5,7 +5,7 @@ import re
 import subprocess
 
 from catalog_records import load_records
-from plans import HELPERS, ITEM_FOLDERS, catalogue_title
+from plans import HELPERS, ITEM_FOLDERS, catalogue_title, outcome_ref
 from wiki import build
 
 FOLDERS = (ITEM_FOLDERS["CMP-"],)
@@ -90,7 +90,7 @@ def generate(design, check):
     for plan, entries in outcome_bindings(design):
         lines.append(f"    plan_{plan[5:]} = {{")
         for key, ident in entries.items():
-            lines.append(f'      {key} = "{plan}/{ident}",')
+            lines.append(f'      {key} = "{outcome_ref(plan, ident)}",')
         lines.append("    },")
     result = "\n".join([*lines, "  },", "}", ""])
     output = design / "registry.ncl"

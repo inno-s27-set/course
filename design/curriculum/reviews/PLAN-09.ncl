@@ -115,7 +115,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
       "Timely status alone misses incorrect bodies. The download example has a different workload.",
     review end (quality ++ "#L12-L47") "planned" "partial" load "Closed-poll report"
       "Illustration only. Ten sessions, 100 ms spacing and 1,000 measured starts. Correct complete bodies within 500 ms qualify. 989 falls short of 990. Omitting two timeouts reverses the verdict.",
-    review end "design/plans/plan/PLAN-09/brief.md · LAB-09/EX-01–04" "authored" "partial" (trace @ load)
+    review end "design/plans/plan/PLAN-09/brief.md · EX@LAB-09//EX-01–04" "authored" "partial" (trace @ load)
       "Draft prompts" "No implementation, query, client invocation, dashboard snapshots or dispatch log. Within-exercise order unresolved.",
     review end "labs/lab-09/lab/lab.ncl · software_requirements" "planned" "partial" trace "Starter requirements"
       "Shared identifiers, events, filters and dispatch times requested. No student instrumentation or load generator required.",

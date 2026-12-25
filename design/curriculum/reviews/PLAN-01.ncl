@@ -106,7 +106,7 @@ let tools = [t.terminal_and_shell.id, t.nix.id, t.git.id, t.github.id, t.docker.
       "Only a focus statement. No walkthrough or assigned passage with a completion deadline. The proposed platform checklist does not establish reading completion.",
     boundary "Lab prompts" "labs/lab-01/README.md · exercises 1–3" "authored" "partial" (tools @ tally @ [c.communicate_evidence])
       "Draft instructions and evidence prompts exist. No operation IDs establish within-exercise order.",
-    boundary "Starter and commands" "design/plans/plan/PLAN-01/brief.md · LAB-01/EX-01–03" "authored" "unavailable" (tools @ tally)
+    boundary "Starter and commands" "design/plans/plan/PLAN-01/brief.md · EX@LAB-01//EX-01–03" "authored" "unavailable" (tools @ tally)
       "No implementation, platform commands, counter, smoke assertions, readiness script or review patch to inspect.",
     boundary "Individual setup" setup "planned" "partial" tools
       "Proposed tool lookup and shell versus daemon diagnosis. No scheduled changed-case check or proof of individual success from a partner run.",

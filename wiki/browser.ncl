@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/browser",
+  id = "TOPIC:browser",
 
   tools = {
     browser = {
-      id = "TOOL/browser/browser",
+      id = "TOOL@TOPIC:browser//browser",
       key = "browser",
       kind = "tool",
       course_term = true,
@@ -15,7 +15,7 @@ let r = import "registry.ncl" in
       "%,
     },
     browser_devtools = {
-      id = "TOOL/browser/browser_devtools",
+      id = "TOOL@TOPIC:browser//browser_devtools",
       key = "browser_devtools",
       kind = "tool",
       course_term = true,

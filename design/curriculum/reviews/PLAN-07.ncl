@@ -5,7 +5,7 @@ let plan = "design/plans/plan/PLAN-07/plan.ncl" in
 let lecture = "lectures/lecture-07/lecture.ncl" in
 let ex = fun n => "labs/lab-07/lab/exercises/exercise-0%{n}/README.md" in
 let point = fun loc label => { plan = "PLAN-07", location = loc, anchor = label } in
-let step = fun n name num => point "lab" name & { exercise = "EX-0%{n}", activity = name, operation = num } in
+let step = fun n name slug => point "lab" name & { exercise = "EX-0%{n}", activity = name, operation = slug } in
 let start = point "quiz" "QUIZ-07" & { timing = "quiz_start" } in
 let end = point "lab" "Week 7 boundary" & { timing = "week_end" } in
 let event = fun pos src target role_ level aid task help =>
@@ -21,7 +21,7 @@ let op = fun pos aid help edges =>
 let review = fun pos src kind extent targets topic note =>
   { through = pos, source = src, evidence = kind, status = extent,
     items = targets, scope = topic, limits = note } in
-let talk = fun name num => point "lecture" name & { activity = name, operation = num } in
+let talk = fun name slug => point "lecture" name & { activity = name, operation = "OP@PLAN-07//ACT:%{name}//%{slug}" } in
 let authored = fun pos src target action level aid task help =>
   event pos src target action level aid task help & { evidence | force = "authored" } in
 let check = fun name => point "lab" name & { check = name } in
@@ -59,57 +59,57 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     ],
   }],
   operations = [
-    op (talk "lookup" 2) "guided" "Supplied join with two matching display names." [
+    op (talk "lookup" "join-accounts") "guided" "Supplied join with two matching display names." [
       need "lectures/lecture-07/join.sql#L1-L5" { unresolved = "Join on account identity rather than display name" } "recognize"
         "Map voter_id to accounts.id to avoid confusing the two Sams.",
     ],
-    op (talk "lookup" 3) "guided" "Separate writer and reader sessions." [
+    op (talk "lookup" "rerun-after-switch") "guided" "Separate writer and reader sessions." [
       need "lectures/lecture-07/README.md#L40-L48" { unresolved = "Committed changes visible to a fresh read" } "explain"
         "Refresh after the writer commits to distinguish a stale read from a lost update.",
     ],
-    op (step "1" "start" 1) "guided" "Supplied shell commands with locked dependencies." [
+    op (step "1" "start" "start-and-launch") "guided" "Supplied shell commands with locked dependencies." [
       need "labs/lab-07/lab/setup.md#L18-L26" t.terminal_and_shell.id "procedure"
         "Export the checkout revision before Compose, uv, pnpm and Uvicorn startup.",
     ],
-    op (step "1" "start" 2) "guided" "Response header and log fields named." [
+    op (step "1" "start" "reload-and-match") "guided" "Response header and log fields named." [
       need (ex "1" ++ "#evidence-check") correlate "procedure" "Verify the event belongs to the reload before comparing revision labels.",
     ],
-    op (inspect 1) "independent" "Two polls, one switch. Record help after the first attempt." [
+    op (inspect "predict-switch-counts") "independent" "Two polls, one switch. Record help after the first attempt." [
       need (ex "2" ++ "#starting-case") latest "apply" "Replace Ana’s choice only in poll 17.",
     ],
-    op (inspect 2) "independent" "Ben’s lookup supplied. Student chooses the changed filter." [
+    op (inspect "adapt-lookup") "independent" "Ben’s lookup supplied. Student chooses the changed filter." [
       need (ex "2" ++ "#try-the-trace-yourself") filter "apply" "Select Ana in 17 without including her unchanged vote in 18.",
       need "labs/lab-07/backend/infrastructure/postgres.py#L64-L73" key "apply" "The pair identifies the row updated on conflict.",
     ],
-    op (inspect 4) "unknown" "Preservation requested before the switch." [
+    op (inspect "capture-switch") "unknown" "Preservation requested before the switch." [
       need (ex "2" ++ "#try-the-trace-yourself") t.browser_devtools.id "procedure" "Retain the vote exchange across navigation.",
     ],
-    op (inspect 6) "independent" "Before help. Record the last step completed alone." [
+    op (inspect "locate-handler") "independent" "Before help. Record the last step completed alone." [
       need "labs/lab-07/backend/presentation/http.py#L115-L123" c.locate_code "apply"
         "Match the POST and concrete poll path to the parameterized vote handler.",
     ],
-    op (join 2) "guided" "Optional header lookup hint." [
+    op (join "match-request-id") "guided" "Optional header lookup hint." [
       need (hints ++ "#match-one-request") correlate "apply" "The request ID identifies the exchange. Poll and voter identify storage.",
     ],
-    op (page 2) "unknown" "Mira closes the poll. Switch back to Ana." [
+    op (page "close-and-switch-user") "unknown" "Mira closes the poll. Switch back to Ana." [
       need (ex "2" ++ "#try-the-trace-yourself") r.concepts.authorization.id "procedure" "Use the owner account to close before viewing totals.",
     ],
-    op (page 3) "guided" "Trace the results call with hints available." [
+    op (page "follow-results-handler") "guided" "Trace the results call with hints available." [
       need "labs/lab-07/backend/application/use_cases.py#L51-L53" c.locate_code "apply" "Separate repository selection from tally allocation.",
     ],
-    op (step "3" "predict" 1) "independent" "Ben provides a comparison." [
+    op (step "3" "predict" "predict-stored-choice") "independent" "Ben provides a comparison." [
       need (ex "3" ++ "#make-competing-predictions") state "apply" "Predict different stored rows for a lost update and an allocation error.",
     ],
-    op (compare 1) "guided" "Supplied query and filter." [
+    op (compare "group-filtered-choices") "guided" "Supplied query and filter." [
       need (ex "3" ++ "#replay-the-counts") group "apply" "Identify the extra row from poll 18.",
     ],
-    op (compare 3) "guided" "Ordered apply and reverse commands." [
+    op (compare "record-replay-inputs") "guided" "Ordered apply and reverse commands." [
       need (ex "3" ++ "#version-and-reset") t.git.id "procedure" "Restore the baseline without mixing candidate changes or reloading the live server.",
     ],
-    op (step "4" "choose" 1) "guided" "Two B votes visible in the example." [
+    op (step "4" "choose" "choose-pair-predict") "guided" "Two B votes visible in the example." [
       need (ex "4" ++ "#design-a-check") oracle "apply" "Choose a pair where totals agree but allocations differ.",
     ],
-    op (step "4" "judge" 1) "guided" "Check both candidates separately." [
+    op (step "4" "judge" "run-both-functions") "guided" "Check both candidates separately." [
       need (ex "4" ++ "#design-a-check") { unresolved = "Reset to identical faulty code between candidates" } "procedure"
         "Reverse each candidate before trying the other on the same inputs.",
     ],
@@ -121,29 +121,29 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     quiz "4" c.diagnose_discrepancy "apply" "Identify the incorrect decision in a breakpoint trace",
     quiz "5" c.verify_access_rule "apply" "Apply an ownership rule",
 
-    authored (talk "identify" 1) (lecture ++ " · mark") key "practise" "apply" "guided"
+    authored (talk "identify" "mark-affected-row") (lecture ++ " · mark") key "practise" "apply" "guided"
       "Select the changed row" "Poll and account IDs distinguish repeated names.",
-    authored (talk "identify" 1) (lecture ++ " · key") key "introduce" "explain" "guided"
+    authored (talk "identify" "mark-affected-row") (lecture ++ " · key") key "introduce" "explain" "guided"
       "Explain why both IDs matter" "Same activity as the initial prediction. No earlier credit within the operation.",
-    authored (talk "history" 1) (lecture ++ " · latest, order") latest "introduce" "explain" "guided"
+    authored (talk "history" "tally-updates-separately") (lecture ++ " · latest, order") latest "introduce" "explain" "guided"
       "Separate accepted updates from current rows" "Compare histories with and without reliable ordering.",
-    authored (talk "lookup" 1) "lectures/lecture-07/lookup.sql#L1-L3" filter "demonstrate" "procedure" "guided"
+    authored (talk "lookup" "filter-choices") "lectures/lecture-07/lookup.sql#L1-L3" filter "demonstrate" "procedure" "guided"
       "Filter by both IDs" "Example uses poll 41 and voter 8. Adapting the predicate is a later decision.",
-    authored (talk "group" 1) "lectures/lecture-07/count.sql#L1-L6" group "demonstrate" "procedure" "guided"
+    authored (talk "group" "group-before-after") "lectures/lecture-07/count.sql#L1-L6" group "demonstrate" "procedure" "guided"
       "Count current choices within a poll" "Filtered SQL grouped by choice.",
-    authored (talk "forecast-counts" 1) (lecture ++ "#L340-L383") oracle "practise" "apply" "guided"
+    authored (talk "forecast-counts" "predict-groups") (lecture ++ "#L340-L383") oracle "practise" "apply" "guided"
       "Compare totals and per-choice counts" "A missing SQL group maps to an API zero.",
-    authored (inspect 2) (ex "2" ++ "#try-the-trace-yourself") c.inspect_stored_state "practise" "apply" "independent"
+    authored (inspect "adapt-lookup") (ex "2" ++ "#try-the-trace-yourself") c.inspect_stored_state "practise" "apply" "independent"
       "Adapt the lookup to Ana" "Initial attempt only. Record hints and elapsed time.",
-    authored (join 1) (hints ++ "#compare-rows") key "practise" "apply" "guided"
+    authored (join "join-accounts") (hints ++ "#compare-rows") key "practise" "apply" "guided"
       "Compare both polls and voters" "Supplied join available on request.",
-    authored (join 3) (hints ++ "#trace-the-code") c.locate_code "practise" "apply" "guided"
+    authored (join "trace-handler-write") (hints ++ "#trace-the-code") c.locate_code "practise" "apply" "guided"
       "Find the vote write" "Optional route through Polls.vote to save_vote.",
-    authored (step "3" "explain" 2) (ex "3" ++ "#evidence-check") c.diagnose_discrepancy "check" "explain" "guided"
+    authored (step "3" "explain" "compare-live-with-replay") (ex "3" ++ "#evidence-check") c.diagnose_discrepancy "check" "explain" "guided"
       "Explain 3/0, 2/0 and 1/1" "Only the final result is the working API response.",
-    authored (step "4" "judge" 2) (ex "4" ++ "#evidence-check") c.evaluate_repairs "check" "apply" "guided"
+    authored (step "4" "judge" "verdict-and-rerun") (ex "4" ++ "#evidence-check") c.evaluate_repairs "check" "apply" "guided"
       "Defend both verdicts" "The provided example can supply the separating input.",
-    authored (step "4" "vary" 1) (ex "4" ++ "#evidence-check") c.evaluate_check "practise" "changed_case" "guided"
+    authored (step "4" "vary" "predict-partner-output") (ex "4" ++ "#evidence-check") c.evaluate_check "practise" "changed_case" "guided"
       "Predict both outputs on a changed input" "Partner changes the case. Record help.",
 
     event (check "baseline-check") (ex "1" ++ "#evidence-check") correlate "check" "procedure" "guided"

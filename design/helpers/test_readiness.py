@@ -46,8 +46,8 @@ class ReadinessTests(unittest.TestCase):
         del self.plan["activities"][0]["operations"][0]["tools"]
         self.plan["activities"][0].pop("exercise")
         _, _, activities, software = design_gaps(self.plan, self.profiles)
-        self.assertIn("LAB-03/EX-01/baseline lacks tools for operation 1", activities)
-        self.assertIn("Specify software needs for lab LAB-03/EX-01/baseline.", software)
+        self.assertIn("ACT@LAB-03//EX-01//baseline lacks tools for OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup", activities)
+        self.assertIn("Specify software needs for lab ACT@LAB-03//EX-01//baseline.", software)
 
     def test_build_never_implies_review_or_rehearsal(self):
         self.assertEqual(self.evaluate({})[:2], ("Unknown", "Unknown"))
@@ -67,14 +67,14 @@ class ReadinessTests(unittest.TestCase):
             run = deepcopy(self.record)
             run["rehearsal"][key] = value
             self.assertEqual(self.evaluate(run)[1], "Incomplete")
-        self.record["rehearsal"]["capabilities"]["LAB-03/EX-03/lookup"] = "missing"
+        self.record["rehearsal"]["capabilities"]["CAP@LAB-03//EX-03//lookup"] = "missing"
         self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
 
     def test_repeated_observations_and_absent_capabilities(self):
         run = self.record["rehearsal"]
         self.plan["activities"].append({"id": "repeat"})
         self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
-        run["observations"]["repeat"] = run["observations"]["LAB-03/EX-04/repair"]
+        run["observations"]["repeat"] = run["observations"]["ACT@LAB-03//EX-04//repair"]
         self.assertEqual(self.evaluate(self.record)[1], "Passed in 97 min")
         self.requirements.clear()
         del run["capabilities"]

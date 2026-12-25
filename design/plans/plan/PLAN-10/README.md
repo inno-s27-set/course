@@ -18,11 +18,11 @@ Quiz — QUIZ-10
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-10/EX-01 · 1.
-  Complete the final quiz](brief.md#lab-10ex-01), [LAB-10/EX-02 · 2.
-  Verify the exam workspace](brief.md#lab-10ex-02), [LAB-10/EX-03 · 3.
-  Investigate the failure](brief.md#lab-10ex-03), [LAB-10/EX-04 · 4.
-  Justify and submit a repair](brief.md#lab-10ex-04)
+- Lab exercises — [EX@LAB-10//EX-01 · 1.
+  Complete the final quiz](brief.md#exlab-10ex-01), [EX@LAB-10//EX-02 · 2.
+  Verify the exam workspace](brief.md#exlab-10ex-02), [EX@LAB-10//EX-03 · 3.
+  Investigate the failure](brief.md#exlab-10ex-03), [EX@LAB-10//EX-04 · 4.
+  Justify and submit a repair](brief.md#exlab-10ex-04)
 - [Topic notes](../../../assessment/exam.md) · Reproducible bug reports
 
 ## Lecture · 90 min

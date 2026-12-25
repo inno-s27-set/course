@@ -11,7 +11,7 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### LAB-09/EX-01
+### EX@LAB-09//EX-01
 
 1. Check the staging client · 10 min
 
@@ -27,7 +27,7 @@ Check the target host, poll ID and event time range before sending the two measu
 
 Not specified yet.
 
-### LAB-09/EX-02
+### EX@LAB-09//EX-02
 
 2. Trace two requests · 25 min
 
@@ -47,7 +47,7 @@ What can you conclude if a request has no matching event?
 
 Not specified yet.
 
-### LAB-09/EX-03
+### EX@LAB-09//EX-03
 
 3. Count failed requests · 40 min
 
@@ -66,7 +66,7 @@ Explain any difference.
 
 Not specified yet.
 
-### LAB-09/EX-04
+### EX@LAB-09//EX-04
 
 4. Evaluate the results report · 25 min
 
@@ -94,9 +94,9 @@ Not specified yet.
 - Define activities for the scheduled exercises.
 - Specify the lecture activities and their software needs.
 - Identify the checks and their evidence.
-- LAB-09/EX-01 lacks a lab implementation.
-- LAB-09/EX-02 lacks a lab implementation.
-- LAB-09/EX-03 lacks a lab implementation.
-- LAB-09/EX-04 lacks a lab implementation.
+- EX@LAB-09//EX-01 lacks a lab implementation.
+- EX@LAB-09//EX-02 lacks a lab implementation.
+- EX@LAB-09//EX-03 lacks a lab implementation.
+- EX@LAB-09//EX-04 lacks a lab implementation.
 - Capability support remains unverified in this brief.
   Check behavior on the pinned build.

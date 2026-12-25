@@ -6,7 +6,7 @@ from plans import HELPERS, entry_requirements
 from render_prerequisites import render, trace
 
 
-ITEM = "CONCEPT/database/composite_key"
+ITEM = "CONCEPT@TOPIC:database//composite_key"
 
 
 class PrerequisiteTests(unittest.TestCase):
@@ -22,12 +22,12 @@ class PrerequisiteTests(unittest.TestCase):
         return next(row for row in trace(self.plans, self.labs) if row[1].role == "entry")
 
     def test_assumption_stack_and_unscheduled_proposal_give_no_credit(self):
-        self.labs[7]["LAB-07/EX-99"] = {"activities": [{"teaching": {ITEM: "guided"}}]}
-        self.plan["lecture"] = {"focus": "Composite keys", "mentioned_tools": ["TOOL/backend/fastapi"]}
+        self.labs[7]["EX@LAB-07//EX-99"] = {"activities": [{"teaching": {ITEM: "guided"}}]}
+        self.plan["lecture"] = {"focus": "Composite keys", "mentioned_tools": ["TOOL@TOPIC:backend//fastapi"]}
         item, use, status, events = self.entry()
-        self.assertEqual((item, use.source, use.order, status), (ITEM, "LAB-07/EX-03", 3, "Missing"))
+        self.assertEqual((item, use.source, use.order, status), (ITEM, "EX@LAB-07//EX-03", 3, "Missing"))
         self.assertEqual([e.role for e in events], ["assume"])
-        self.assertNotIn("TOOL/", render(self.plans, self.labs))
+        self.assertNotIn("TOOL@", render(self.plans, self.labs))
         del self.plans[2]["reviewed_items"]
         self.assertEqual(self.entry()[2], "Unknown")
 
@@ -36,21 +36,21 @@ class PrerequisiteTests(unittest.TestCase):
         self.assertEqual(self.entry()[2], "Unknown")
 
     def test_draft_before_implemented_exercise(self):
-        self.labs[7]["LAB-07/EX-01"] = {
+        self.labs[7]["EX@LAB-07//EX-01"] = {
             "draft": True,
             "activities": [{"id": "demo", "teaching": {ITEM: "introduce"}}],
         }
         _, use, status, events = self.entry()
         self.assertEqual((use.order, status), (2, "Missing"))
-        self.assertEqual(events[0].source, "LAB-07/EX-01/demo")
+        self.assertEqual(events[0].source, "ACT@LAB-07//EX-01//demo")
 
     def test_sibling_exercise_cannot_supply_required_learning(self):
-        self.labs[7]["LAB-07/EX-01/trace"]["teaching"][ITEM] = "independent"
+        self.labs[7]["ACT@LAB-07//EX-01//trace"]["teaching"][ITEM] = "independent"
         self.assertEqual(self.entry()[2], "Missing")
         self.lab["exercises"] = dict(reversed(self.lab["exercises"].items()))
         _, use, status, events = self.entry()
         self.assertEqual((use.order, status), (3, "Missing"))
-        self.assertIn(("LAB-07/EX-01/trace", "independent"), [(e.source, e.guidance) for e in events])
+        self.assertIn(("ACT@LAB-07//EX-01//trace", "independent"), [(e.source, e.guidance) for e in events])
         del self.plans[6]["reviewed_items"]
         self.assertEqual(self.entry()[2], "Unknown")
 
@@ -59,39 +59,40 @@ class PrerequisiteTests(unittest.TestCase):
         self.plan["checks"] = [
             {"id": "query", "items": ["CMP-012"], "outcomes": ["rows"]},
             {"id": "key", "items": [ITEM], "outcomes": ["rows"], "guidance": "guided",
-             "checkpoint": "LAB-07/EX-03/predict"},
+             "checkpoint": "ACT@LAB-07//EX-03//predict"},
         ]
         _, _, status, events = self.entry()
         self.assertEqual(status, "Missing")
-        self.assertEqual(events[-1], (7, 3, "key", "assessment", "guided", 0))
+        self.assertEqual(events[-1], (7, 3, "key", "assessment", "guided", "", 0))
         self.assertNotIn("query", [e.source for e in events])
         self.plans[6]["lecture"] = {"activities": [{"id": "keys", "teaching": {ITEM: "introduce"}}]}
         self.assertEqual(self.entry()[2], "Covered")
-        self.assertIn("W6 #1 · Lecture/keys", render(self.plans, self.labs))
+        self.assertIn("W6 #1 · ACT@PLAN-06//keys", render(self.plans, self.labs))
 
     def test_entry_learning_is_derived_in_order(self):
         first = {"operations": [{"introduces": [ITEM]}, {"requires": [ITEM], "practises": ["CMP-012"]}]}
-        second = {"operations": [{"requires": ["CMP-012", "PRIN/database/latest_accepted_update"]}]}
+        second = {"operations": [{"requires": ["CMP-012", "PRIN@TOPIC:database//latest_accepted_update"]}]}
         self.assertEqual(entry_requirements([first]), [])
-        self.assertEqual(entry_requirements([second]), ["CMP-012", "PRIN/database/latest_accepted_update"])
-        self.assertEqual(entry_requirements([first, second]), ["PRIN/database/latest_accepted_update"])
+        self.assertEqual(entry_requirements([second]), ["CMP-012", "PRIN@TOPIC:database//latest_accepted_update"])
+        self.assertEqual(entry_requirements([first, second]), ["PRIN@TOPIC:database//latest_accepted_update"])
         first["operations"].reverse()
-        self.assertEqual(entry_requirements([first, second]), [ITEM, "PRIN/database/latest_accepted_update"])
+        self.assertEqual(entry_requirements([first, second]), [ITEM, "PRIN@TOPIC:database//latest_accepted_update"])
 
     def test_local_order_and_learning_roles(self):
-        step = self.labs[7]["LAB-07/EX-03/inspect"]
+        step = self.labs[7]["ACT@LAB-07//EX-03//inspect"]
         op = step["operations"][0]
         step["operations"] = [dict(op, introduces=["CMP-012"]), dict(op, requires=["CMP-012"])]
         def requirement():
             return next(row for row in trace(self.plans, self.labs) if row[0] == "CMP-012")
         self.assertEqual(requirement()[2], "Covered")
-        self.assertEqual(requirement()[1].operation, 2)
+        self.assertEqual(requirement()[1].operation, "OP@LAB-07//EX-03//ACT:inspect//run-poll-query")
+        self.assertEqual(requirement()[1].operation_index, 2)
         step["operations"].reverse()
         self.assertTrue(requirement()[2].startswith("Late"))
-        self.assertIn("operation 1 · assume", render(self.plans, self.labs))
+        self.assertIn("OP@LAB-07//EX-03//ACT:inspect//run-poll-query · assume", render(self.plans, self.labs))
 
     def test_first_activity_cannot_supply_its_own_entry_requirement(self):
-        self.labs[7]["LAB-07/EX-03/predict"]["teaching"][ITEM] = "practise"
+        self.labs[7]["ACT@LAB-07//EX-03//predict"]["teaching"][ITEM] = "practise"
         self.assertEqual(self.entry()[2], "Late")
         self.assertIn("guidance unknown", render(self.plans, self.labs))
 

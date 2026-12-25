@@ -11,7 +11,7 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### LAB-08/EX-01
+### EX@LAB-08//EX-01
 
 1. Run the baseline tests · 10 min
 
@@ -27,7 +27,7 @@ Match the local revision to the workflow commit and record the voting test resul
 
 Not specified yet.
 
-### LAB-08/EX-02
+### EX@LAB-08//EX-02
 
 2. Read the passing workflow · 20 min
 
@@ -45,7 +45,7 @@ Explain what the green run establishes and give a case it leaves untested.
 
 Not specified yet.
 
-### LAB-08/EX-03
+### EX@LAB-08//EX-03
 
 3. Test each choice · 35 min
 
@@ -66,7 +66,7 @@ Which difference was invisible to the original check?
 
 Not specified yet.
 
-### LAB-08/EX-04
+### EX@LAB-08//EX-04
 
 4. Compare the candidate repairs · 35 min
 
@@ -97,9 +97,9 @@ Not specified yet.
 - Define activities for the scheduled exercises.
 - Specify the lecture activities and their software needs.
 - Identify the checks and their evidence.
-- LAB-08/EX-01 lacks a lab implementation.
-- LAB-08/EX-02 lacks a lab implementation.
-- LAB-08/EX-03 lacks a lab implementation.
-- LAB-08/EX-04 lacks a lab implementation.
+- EX@LAB-08//EX-01 lacks a lab implementation.
+- EX@LAB-08//EX-02 lacks a lab implementation.
+- EX@LAB-08//EX-03 lacks a lab implementation.
+- EX@LAB-08//EX-04 lacks a lab implementation.
 - Capability support remains unverified in this brief.
   Check behavior on the pinned build.

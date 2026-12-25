@@ -60,7 +60,7 @@ class LabTests(unittest.TestCase):
             id = "observe", kind = "Practice", checkpoint = "missing",
             outcomes = ["OUT-01"], evidence = "Show the row.", limit = "Guided.",
           }],""")
-        with self.assertRaisesRegex(ValueError, "LAB-07/EX-03.*missing"):
+        with self.assertRaisesRegex(ValueError, "EX@LAB-07//EX-03.*missing"):
             load_lab(self.lab)
 
     def test_fixture_matches_checkout(self):
@@ -75,10 +75,10 @@ class LabTests(unittest.TestCase):
         for path in other.rglob("exercise.ncl"):
             path.write_text(re.sub(r"r\.outcomes\.plan_07\.[a-z_]+", '"OUT-01"', path.read_text()))
         self.replace(other / self.exercise.relative_to(self.lab), "Sketch the final", "Draw the final")
-        ref = "LAB-07/EX-03/predict"
+        ref = "ACT@LAB-07//EX-03//predict"
         before = resolve(self.course, ref)
         self.assertEqual(before["task"], "Sketch the final rows.")
-        self.assertEqual(resolve(self.course, "LAB-08/EX-03/predict")["task"], "Draw the final rows.")
+        self.assertEqual(resolve(self.course, "ACT@LAB-08//EX-03//predict")["task"], "Draw the final rows.")
         lines = self.schedule.read_text().splitlines(keepends=True)
         entries = [line for line in lines if '"EX-' in line]
         self.replace(self.schedule, "".join(entries), "".join(reversed(entries)))
@@ -86,16 +86,16 @@ class LabTests(unittest.TestCase):
         self.replace(self.exercise, "Check the stored votes", "Read the rows")
         self.assertEqual(resolve(self.course, ref), before)
         with self.assertRaisesRegex(ValueError, "Unknown lab reference"):
-            resolve(self.course, "LAB-07/EX-03/missing")
+            resolve(self.course, "ACT@LAB-07//EX-03//missing")
 
     def test_separate_tools_requirements_and_estimates(self):
         index = load_lab(self.lab)
         lab = index["LAB-07"]
-        exercise = index["LAB-07/EX-03"]
-        self.assertEqual(lab["stack"], ["TOOL/backend/fastapi", "TOOL/database/postgresql"])
-        self.assertEqual(exercise["requires"], ["CONCEPT/database/composite_key"])
-        self.assertEqual(index["LAB-07/EX-03/inspect"]["operations"][0]["tools"], ["TOOL/database/psql"])
-        self.assertEqual(index["LAB-07/EX-01/orient"]["minutes"], 5)
+        exercise = index["EX@LAB-07//EX-03"]
+        self.assertEqual(lab["stack"], ["TOOL@TOPIC:backend//fastapi", "TOOL@TOPIC:database//postgresql"])
+        self.assertEqual(exercise["requires"], ["CONCEPT@TOPIC:database//composite_key"])
+        self.assertEqual(index["ACT@LAB-07//EX-03//inspect"]["operations"][0]["tools"], ["TOOL@TOPIC:database//psql"])
+        self.assertEqual(index["ACT@LAB-07//EX-01//orient"]["minutes"], 5)
         self.assertEqual(sum(a["minutes"] for a in exercise["activities"]), 45)
         self.assertEqual(exercise["minutes"], 45)
         self.assertEqual(set(exercise["student"]), {"title", "sections"})
@@ -183,7 +183,7 @@ class LabTests(unittest.TestCase):
         self.assertCountEqual(database.execute(sql), [("Ana", "B"), ("Ben", "A")])
 
         for private in ("Ana has only B", "Identify the row replaced", "Discuss the overwritten",
-                        "Supply a read-only connection", "CONCEPT/database/composite_key", "exercise.ncl"):
+                        "Supply a read-only connection", "CONCEPT@TOPIC:database//composite_key", "exercise.ncl"):
             self.assertNotIn(private, page)
 
     def test_release_rejects_private_paths(self):
@@ -203,18 +203,18 @@ class LabTests(unittest.TestCase):
             (self.schedule, "170", "169", "allocated 170 of 169"),
             (self.exercise, "minutes = 45", "minutes = 46", "exercise budget"),
             (self.exercise, "minutes = 45", "minutes = 0", "contract"),
-            (self.exercise, 'requires = ["predict"]', 'requires = ["EX-01/trace"]', "out-of-order"),
-            (self.schedule, "r.tools.fastapi", '"TOOL/database/unknown"', "TOOL/database/unknown"),
+            (self.exercise, 'requires = ["predict"]', 'requires = ["ACT@LAB-07//EX-01//trace"]', "out-of-order"),
+            (self.schedule, "r.tools.fastapi", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),
             (self.exercise, "EX-03", "EX-04", "expected EX-03"),
             (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
             (self.exercise, 'outcomes = [r.outcomes.plan_07.distinguish_faults]', 'outcomes = ["absent"]', "contract"),
-            (self.exercise, "requires = [key]", 'requires = ["CONCEPT/composite_key"]', "contract"),
-            (self.exercise, "requires = [key]", 'requires = ["CONCEPT/database/unknown"]', "CONCEPT/database/unknown"),
+            (self.exercise, "requires = [key]", 'requires = ["CONCEPT@database//composite_key"]', "contract"),
+            (self.exercise, "requires = [key]", 'requires = ["CONCEPT@TOPIC:database//unknown"]', "CONCEPT@TOPIC:database//unknown"),
             (self.exercise, "requires = [key]", "requires = [r.tools.fastapi]", "contract"),
-            (self.exercise, "r.tools.psql", '"TOOL/database/unknown"', "TOOL/database/unknown"),
+            (self.exercise, "r.tools.psql", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),
             (self.exercise, "r.tools.psql", "key", "contract"),
-            (self.exercise, 'role = "guided"', 'role = "guided", requires = ["OP-001"]', "contract"),
+            (self.exercise, 'role = "guided"', 'role = "guided", requires = ["OP@LAB-07//EX-03//ACT:inspect//missing"]', "contract"),
             (self.exercise, 'role = "guided"', 'role = "guided", requires = ["CMP-999"]', "CMP-999"),
             (self.exercise, 'role = "guided"', 'role = "guided", practises = [key, key]', "contract"),
             (self.exercise, "minutes = 15", "minutes = -1", "contract"),

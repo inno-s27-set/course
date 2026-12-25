@@ -11,70 +11,70 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### LAB-07/EX-01
+### EX@LAB-07//EX-01
 
 1. Run and verify the application · 10 min
 
 Directory in the pinned lab · `lab-07/lab/exercises/exercise-01`
 
-- LAB-07/EX-01/start · 10 min — Run Lecture Polls locally and verify the starting state.
+- ACT@LAB-07//EX-01//start · 10 min — Run Lecture Polls locally and verify the starting state.
 
 **Required capabilities**
 
-- LAB-07/EX-01/baseline — A clean local start provides Mira with two draft polls and emits a request ID and revision for a page load.
+- CAP@LAB-07//EX-01//baseline — A clean local start provides Mira with two draft polls and emits a request ID and revision for a page load.
 
-### LAB-07/EX-02
+### EX@LAB-07//EX-02
 
 2. Change a vote · 35 min
 
 Directory in the pinned lab · `lab-07/lab/exercises/exercise-02`
 
-- LAB-07/EX-02/inspect · 10 min — Predict the counts, save the starting rows, capture the switch and try to isolate the affected choice.
-- LAB-07/EX-02/join · 15 min — Complete the lookup and explain which accounts and rows contribute.
+- ACT@LAB-07//EX-02//inspect · 10 min — Predict the counts, save the starting rows, capture the switch and try to isolate the affected choice.
+- ACT@LAB-07//EX-02//join · 15 min — Complete the lookup and explain which accounts and rows contribute.
   Match the request to the event and locate the write.
-- LAB-07/EX-02/page · 10 min — Compare the refreshed counts with the results response and the earlier prediction.
+- ACT@LAB-07//EX-02//page · 10 min — Compare the refreshed counts with the results response and the earlier prediction.
 
 **Required capabilities**
 
-- LAB-07/EX-02/display — After owner closure, the voter can compare both counts in a fresh results response and the rendered page.
-- LAB-07/EX-02/rows — A separate SQL session can inspect poll, voter and choice before and after the switch, join by account ID and distinguish an empty result from a query failure.
-- LAB-07/EX-02/trace — The vote response and a local server event share a request ID.
+- CAP@LAB-07//EX-02//display — After owner closure, the voter can compare both counts in a fresh results response and the rendered page.
+- CAP@LAB-07//EX-02//rows — A separate SQL session can inspect poll, voter and choice before and after the switch, join by account ID and distinguish an empty result from a query failure.
+- CAP@LAB-07//EX-02//trace — The vote response and a local server event share a request ID.
   Source identifies the handler and write.
-- LAB-07/EX-02/write — A voter can replace A with B in an open poll without changing another voter or poll.
+- CAP@LAB-07//EX-02//write — A voter can replace A with B in an open poll without changing another voter or poll.
   Refresh shows the saved choice.
 
-### LAB-07/EX-03
+### EX@LAB-07//EX-03
 
 3. Explain two wrong results · 30 min
 
 Directory in the pinned lab · `lab-07/lab/exercises/exercise-03`
 
-- LAB-07/EX-03/predict · 8 min — Predict the stored choice under two explanations for 2/0.
-- LAB-07/EX-03/compare · 12 min — Compare grouped SQL with the inputs to both faulty counts.
-- LAB-07/EX-03/explain · 10 min — Reconcile the working result and the faulty output on identical choices.
+- ACT@LAB-07//EX-03//predict · 8 min — Predict the stored choice under two explanations for 2/0.
+- ACT@LAB-07//EX-03//compare · 12 min — Compare grouped SQL with the inputs to both faulty counts.
+- ACT@LAB-07//EX-03//explain · 10 min — Reconcile the working result and the faulty output on identical choices.
 
 **Required capabilities**
 
-- LAB-07/EX-03/replay — From the same rows, show all choices credited to A first across polls and then within poll 17.
+- CAP@LAB-07//EX-03//replay — From the same rows, show all choices credited to A first across polls and then within poll 17.
   Run the working tally on the filtered pair without mutating storage.
-- LAB-07/EX-03/snapshot — Students can group current choices by poll and choice and compare the target rows with the full three-row snapshot.
+- CAP@LAB-07//EX-03//snapshot — Students can group current choices by poll and choice and compare the target rows with the full three-row snapshot.
 
-### LAB-07/EX-04
+### EX@LAB-07//EX-04
 
 4. Compare two repairs · 25 min
 
 Directory in the pinned lab · `lab-07/lab/exercises/exercise-04`
 
-- LAB-07/EX-04/choose · 7 min — Choose a pair that separates the candidates.
+- ACT@LAB-07//EX-04//choose · 7 min — Choose a pair that separates the candidates.
   Predict the rule and both outputs.
-- LAB-07/EX-04/judge · 10 min — Compare observed and expected counts for each function and rerun the selected candidate.
-- LAB-07/EX-04/vary · 8 min — Predict both outputs for a partner’s changed input and justify a check.
+- ACT@LAB-07//EX-04//judge · 10 min — Compare observed and expected counts for each function and rerun the selected candidate.
+- ACT@LAB-07//EX-04//vary · 8 min — Predict both outputs for a partner’s changed input and justify a check.
 
 **Required capabilities**
 
-- LAB-07/EX-04/pair — Each candidate receives a fresh copy of the same chosen pair of current choices.
+- CAP@LAB-07//EX-04//pair — Each candidate receives a fresh copy of the same chosen pair of current choices.
   Both return 1/1 for B and A.
-- LAB-07/EX-04/verdict — For two matching votes, the working function credits both to that choice while the alternative still splits them evenly.
+- CAP@LAB-07//EX-04//verdict — For two matching votes, the working function credits both to that choice while the alternative still splits them evenly.
   Report total and per-choice checks separately.
 
 ## Other requirements

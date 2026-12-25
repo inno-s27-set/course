@@ -18,11 +18,11 @@ let terminal = {
   }],
   operations = [
     {
-      at = point & { operation = 1 }, evidence = "authored",
+      at = point & { operation = "check-viewer-binding" }, evidence = "authored",
       guidance = "guided", support = "Copy the entire curl command.", requires = [terminal],
     },
     {
-      at = point & { operation = 2 }, evidence = "authored",
+      at = point & { operation = "request-loopback" }, evidence = "authored",
       guidance = "independent", support = "Only the command name is supplied.",
       requires = [
         terminal,

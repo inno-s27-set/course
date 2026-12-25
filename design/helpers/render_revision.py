@@ -5,7 +5,7 @@ from html import escape
 
 from course_coverage import load_course
 from format_views import format_page
-from plans import CURRICULUM, generated_notice
+from plans import CURRICULUM, generated_notice, operation_slug, qualify_activity
 from render_scope import catalogue_link
 
 OUTPUT = CURRICULUM.parent / "revision.md"
@@ -26,7 +26,7 @@ def material(item):
 
 
 def teaching_rows(plan, events):
-    activities = {plan["id"] + "/" + a["id"]: a for a in
+    activities = {qualify_activity(plan, a): a for a in
                   plan.get("lecture", {}).get("activities", []) + plan.get("activities", [])}
     groups = defaultdict(dict)
     for event in events:
@@ -38,8 +38,14 @@ def teaching_rows(plan, events):
         action = event.scope
         if not action and at["anchor"] in activities:
             activity = activities[at["anchor"]]
-            action = (activity["operations"][at["operation"] - 1]["action"]
-                      if "operation" in at else activity["task"])
+            if "operation" in at:
+                slug = at["operation"]
+                op = next((o for o in activity["operations"]
+                           if slug in (o.get("id"), o.get("key"), operation_slug(o))), None) \
+                    if isinstance(slug, str) else activity["operations"][slug - 1]
+                action = op["action"] if op else ""
+            else:
+                action = activity["task"]
         groups[location, action or ROLES[event.role]][event.item] = None
     for (where, action), items in groups.items():
         links = ", ".join(map(material, items))

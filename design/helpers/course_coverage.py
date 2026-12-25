@@ -2,7 +2,7 @@
 from collections import defaultdict
 from dataclasses import dataclass, replace
 
-from plans import CURRICULUM, export_nickel, load_plans, operation_learning
+from plans import CURRICULUM, activity_local, activity_ref, exercise_part, exercise_ref, export_nickel, load_plans, operation_learning, operation_ref_for_step, operation_slug, qualify_activity
 
 
 @dataclass
@@ -76,16 +76,16 @@ def scheduled_events(plan):
         yield emit(base, item, "demonstrate")
     for ref, exercise in plan.get("exercises", {}).items():
         for item in exercise.get("requires", []):
-            yield emit(dict(base, location="lab", exercise=ref.split("/")[-1],
+            yield emit(dict(base, location="lab", exercise=ref.split("//")[-1],
                             timing="entry", anchor=ref), item, "assume")
     for step in lecture.get("activities", []) + plan.get("activities", []):
-        parts = step["id"].split("/")
-        point = dict(base, activity=parts[-1], anchor=plan["id"] + "/" + step["id"])
-        if len(parts) == 3:
-            point.update(location="lab", exercise=parts[1])
+        anchor = qualify_activity(plan, step)
+        point = dict(base, activity=activity_local(anchor), anchor=anchor)
+        if "exercise" in step:
+            point.update(location="lab", exercise=step["exercise"].split("//")[-1])
         for item, role in step.get("teaching", {}).items():
             yield emit(point, item, role)
-        for number, op in enumerate(step.get("operations", []), 1):
+        for op in step.get("operations", []):
             learning = dict(operation_learning(op))
             role = op["role"]
             if role == "introduce" or (step.get("actor") == "staff" and role != "assume"):
@@ -93,12 +93,12 @@ def scheduled_events(plan):
             for tool in op.get("tools", []):
                 learning.setdefault(tool, role)
             for item, role in learning.items():
-                yield emit(dict(point, operation=number), item, role)
+                yield emit(dict(point, operation=op.get("id", "")), item, role)
     for check in plan.get("checks", []):
         point = dict(plan=plan["id"], check=check["id"], anchor=check["id"],
                      location="assessment")
         for item in dict.fromkeys(check.get("items", []) + check.get("tested_tools", [])):
-            yield Event(item, "check", point, plan["id"] + "/" + check["id"],
+            yield Event(item, "check", point, check["id"],
                         guidance=check.get("guidance", "unknown"))
 
 
@@ -123,12 +123,12 @@ def position(plan, point):
     lecture = plan.get("lecture", {}).get("activities", [])
     lab = plan.get("activities", [])
     exercise = point.get("exercise")
-    prefix = f"LAB-{plan['week']:02}/{exercise}" if exercise else ""
+    prefix = exercise_ref(f"LAB-{plan['week']:02}", exercise) if exercise else ""
     if prefix and prefix not in plan.get("exercises", {}):
         raise ValueError(f"Unknown exercise at {point}")
     activity = point.get("activity")
     if activity and prefix:
-        activity = prefix + "/" + activity
+        activity = activity_ref(prefix, activity)
     if "check" in point:
         checks = {c["id"]: c for c in plan.get("checks", [])}
         if point["check"] not in checks:
@@ -136,7 +136,7 @@ def position(plan, point):
         checkpoint = checks[point["check"]].get("checkpoint")
         if checkpoint and activity and checkpoint != activity:
             raise ValueError(f"Conflicting checkpoint at {point}")
-        if checkpoint and prefix and not checkpoint.startswith(prefix + "/"):
+        if checkpoint and prefix and exercise_part(checkpoint) != prefix:
             raise ValueError(f"Wrong exercise at {point}")
         activity = activity or checkpoint
     if "outcome" in point and not any(
@@ -152,9 +152,26 @@ def position(plan, point):
                     if point["location"] in ("lecture", "lab") and (
                             (phase == 2) != (point["location"] == "lecture")):
                         raise ValueError(f"Wrong location at {point}")
-                    op = point.get("operation", 0)
-                    if op > len(step.get("operations", [])):
-                        raise ValueError(f"Unknown operation at {point}")
+                    slug = point.get("operation")
+                    ops = step.get("operations", [])
+                    if slug is None:
+                        op = 0
+                    elif isinstance(slug, int):
+                        op = slug
+                        if op > len(ops):
+                            raise ValueError(f"Unknown operation at {point}")
+                    else:
+                        def matches(o):
+                            if slug in (o.get("id"), o.get("key"), operation_slug(o)):
+                                return True
+                            try:
+                                return operation_ref_for_step(plan, step, o) == slug
+                            except ValueError:
+                                return False
+                        positions = [i for i, o in enumerate(ops, 1) if matches(o)]
+                        if not positions:
+                            raise ValueError(f"Unknown operation at {point}")
+                        op = positions[0]
                     if timing == "unknown":
                         return None
                     return phase, index, op, step.get("exercise", prefix)

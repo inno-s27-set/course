@@ -35,6 +35,7 @@ let key = r.concepts.composite_key.id in
       id = "predict",
       operations = [
         {
+          id = "sketch-current-rows",
           action = "Sketch the current rows.",
           result = "Ana has B and Ben has A.",
           role = "guided",
@@ -51,6 +52,7 @@ let key = r.concepts.composite_key.id in
       id = "inspect",
       operations = [
         {
+          id = "run-poll-query",
           action = "Run the poll 7 query.",
           result = "The stored votes match the sketch.",
           role = "guided",

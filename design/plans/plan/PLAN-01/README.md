@@ -16,10 +16,10 @@ Prerequisites — none
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-01/EX-01 · 1.
-  Check your development environment](brief.md#lab-01ex-01), [LAB-01/EX-02 · 2.
-  Run the vote counter](brief.md#lab-01ex-02), [LAB-01/EX-03 · 3.
-  Review a patch and repeat the check](brief.md#lab-01ex-03)
+- Lab exercises — [EX@LAB-01//EX-01 · 1.
+  Check your development environment](brief.md#exlab-01ex-01), [EX@LAB-01//EX-02 · 2.
+  Run the vote counter](brief.md#exlab-01ex-02), [EX@LAB-01//EX-03 · 3.
+  Review a patch and repeat the check](brief.md#exlab-01ex-03)
 - [Topic notes](../../../delivery/lab-lifecycle.md) · Runnable foundation
 
 ## Lecture · 90 min

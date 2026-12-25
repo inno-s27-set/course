@@ -18,11 +18,11 @@ Quiz — QUIZ-05
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-05/EX-01 · 1.
-  Start the local teacher session](brief.md#lab-05ex-01), [LAB-05/EX-02 · 2.
-  Trace a teacher session](brief.md#lab-05ex-02), [LAB-05/EX-03 · 3.
-  Inspect the ownership check](brief.md#lab-05ex-03), [LAB-05/EX-04 · 4.
-  Check both teachers](brief.md#lab-05ex-04)
+- Lab exercises — [EX@LAB-05//EX-01 · 1.
+  Start the local teacher session](brief.md#exlab-05ex-01), [EX@LAB-05//EX-02 · 2.
+  Trace a teacher session](brief.md#exlab-05ex-02), [EX@LAB-05//EX-03 · 3.
+  Inspect the ownership check](brief.md#exlab-05ex-03), [EX@LAB-05//EX-04 · 4.
+  Check both teachers](brief.md#exlab-05ex-04)
 - [Topic notes](../../../plans/browser.md) · Customer access
 
 ## Lecture · 90 min

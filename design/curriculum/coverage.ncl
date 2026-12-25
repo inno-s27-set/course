@@ -15,12 +15,13 @@ let Requirement = {
   scope | optional | c.text,
 }
 in
+let OperationRef = "^([a-z][a-z0-9]*(-[a-z0-9]+)*|OP@(PLAN|LAB)-[0-9]{2}//(EX-[0-9]{2}//)?ACT:[a-z][a-z0-9_-]*//[a-z][a-z0-9]*(-[a-z0-9]+)*)$" in
 let Point = {
   plan | std.string.Matches "^PLAN-[0-9]{2}$",
   location | c.choice ["lecture", "lab", "quiz", "exam", "software_project", "reading"],
   exercise | optional | c.lab_exercise_id,
   activity | optional | c.local_id,
-  operation | optional | std.number.PosNat,
+  operation | optional | std.string.Matches OperationRef,
   check | optional | c.local_id,
   outcome | optional | std.string.Matches "^OUT-[0-9]{2}$",
   timing | optional | c.choice ["before_session", "before_lecture", "quiz_start", "before_lab", "entry", "week_end", "unknown"],
@@ -29,7 +30,7 @@ let Point = {
 in
 let Operation = {
   activity | c.local_id,
-  operation | std.number.PosNat,
+  operation | std.string.Matches OperationRef,
   ..
 }
 in

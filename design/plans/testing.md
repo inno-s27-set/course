@@ -29,10 +29,10 @@ What if the implementation changes Ben’s vote instead of Ana’s?
 Both tests pass.
 Ask what a [lookup by poll and voter](database.md#worked-example) would need to show.
 Ana should have B and Ben should have A.
-Trying this extension requires [identifiable vote retrieval](plan/PLAN-07/brief.md#lab-07ex-02), which the [pilot](../delivery/full-pilot.md) still lacks.
+Trying this extension requires [identifiable vote retrieval](plan/PLAN-07/brief.md#exlab-07ex-02), which the [pilot](../delivery/full-pilot.md) still lacks.
 
 [Week 7](plan/PLAN-07/README.md#teaching-links) uses a local comparison of two tally functions.
-[`PLAN-07/OUT-05`](plan/PLAN-07/outcomes.ncl) asks which pair exposes an incorrect even split and why checking only the total misses it.
+[`OUT@PLAN-07//OUT-05`](plan/PLAN-07/outcomes.ncl) asks which pair exposes an incorrect even split and why checking only the total misses it.
 [Week 8](plan/PLAN-08/README.md) asks what a green workflow establishes.
 Use the [public practice repairs](../assessment/grading.md#lecture-polls-practice-example) in the 70-minute investigation.
 Budget 40 minutes for the assertion, browser replay and workflow check and 30 for a local comparison.

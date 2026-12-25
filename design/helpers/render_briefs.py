@@ -2,7 +2,7 @@
 import argparse
 
 from format_views import format_pages
-from plans import HELPERS, load_plans, nickel_notice
+from plans import HELPERS, capability_ref, load_plans, nickel_notice
 
 DESIGN = HELPERS.parent
 
@@ -16,7 +16,7 @@ def exercise_requirements(plan):
     requirements = {}
     for ref, ids in activities.items():
         caps = plan["exercises"][ref].get("capabilities", {})
-        requirements[ref] = (ids, [f"{ref}/{key}" for key in caps])
+        requirements[ref] = (ids, [capability_ref(ref, key) for key in caps])
     return requirements
 
 
@@ -69,7 +69,7 @@ def render(plan):
             lines.append("")
         lines.extend(["**Required capabilities**", ""])
         for key, value in record.get("capabilities", {}).items():
-            lines.append(f"- {ref}/{key} — {value}")
+            lines.append(f"- {capability_ref(ref, key)} — {value}")
         if "capabilities" not in record:
             lines.append("Not specified yet.")
         elif not record["capabilities"]:

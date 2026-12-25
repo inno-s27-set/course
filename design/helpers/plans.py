@@ -15,6 +15,93 @@ CURRICULUM = HELPERS.parent / "curriculum"
 ROUTINE = [(15, "the quiz"), (20, "fork and setup"),
            (25, "peer review"), (20, "recovery and debrief")]
 LEVELS = {"Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"}
+OPERATION_SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+OPERATION_REF = re.compile(
+    r"OP@(?:PLAN|LAB)-[0-9]{2}//(?:EX-[0-9]{2}//)?ACT:[a-z][a-z0-9_-]*//"
+    r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+
+
+def outcome_ref(plan_id, local):
+    return f"OUT@{plan_id}//{local}"
+
+
+def exercise_ref(lab_id, key):
+    return f"EX@{lab_id}//{key}"
+
+
+def activity_ref(exercise, activity):
+    """Qualify a local lab activity under its EX@ exercise reference."""
+    if not exercise.startswith("EX@"):
+        raise ValueError(f"Invalid exercise reference: {exercise}")
+    return f"ACT@{exercise[3:]}//{activity}"
+
+
+def lecture_activity_ref(plan_id, activity):
+    return f"ACT@{plan_id}//{activity}"
+
+
+def capability_ref(exercise, key):
+    if not exercise.startswith("EX@"):
+        raise ValueError(f"Invalid exercise reference: {exercise}")
+    return f"CAP@{exercise[3:]}//{key}"
+
+
+def operation_slug(operation):
+    """Local key of an operation: its `key`, else the last segment of its `id`."""
+    if not isinstance(operation, dict):
+        return operation
+    if operation.get("key"):
+        return operation["key"]
+    ident = operation.get("id", "")
+    return ident.split("//")[-1] if isinstance(ident, str) else ident
+
+
+def operation_ref(activity, operation):
+    slug = operation_slug(operation)
+    parts = activity.split("//")
+    if len(parts) == 3 and parts[0].startswith("ACT@"):
+        return f"OP@{parts[0][4:]}//{parts[1]}//ACT:{parts[2]}//{slug}"
+    if len(parts) == 2 and parts[0].startswith("ACT@"):
+        return f"OP@{parts[0][4:]}//ACT:{parts[1]}//{slug}"
+    raise ValueError(f"Invalid activity reference: {activity}")
+
+
+def qualify_activity(plan, step):
+    """Return the ACT@ reference for a scheduled step in a plan."""
+    if step["id"].startswith("ACT@"):
+        return step["id"]
+    if "exercise" in step:
+        return activity_ref(step["exercise"], step["id"])
+    return lecture_activity_ref(plan["id"], step["id"])
+
+
+def operation_ref_for_step(plan, step, operation):
+    return operation_ref(qualify_activity(plan, step), operation)
+
+
+def exercise_part(ref):
+    """Return the EX@ reference carried by an exercise/activity/capability/operation ref."""
+    if not isinstance(ref, str):
+        return None
+    if ref.startswith("EX@"):
+        return ref
+    parts = ref.split("//")
+    if len(parts) >= 3 and parts[0].startswith(("ACT@", "CAP@", "OP@")) \
+            and parts[0].split("@", 1)[1].startswith("LAB-"):
+        return f"EX@{parts[0].split('@', 1)[1]}//{parts[1]}"
+    return None
+
+
+def activity_local(ref):
+    parts = ref.split("//")
+    if ref.startswith("OP@"):
+        return parts[-2].removeprefix("ACT:")
+    return parts[-1]
+
+
+def heading_anchor(ref):
+    """GitHub-style anchor for a heading consisting of a single reference."""
+    return re.sub(r"[^a-z0-9 -]", "", ref.lower()).replace(" ", "-")
 
 
 def load_plans(root=PLANS):
@@ -118,13 +205,14 @@ def load_registry(design):
 
 
 def localize_outcomes(record, plan_id, field="outcomes"):
-    """Strip only the owning plan's prefix, before checking uniqueness and coverage."""
+    """Strip only the owning plan's OUT@ prefix, before checking uniqueness and coverage."""
     refs = record.get(field)
     if not distinct(refs):
-        raise ValueError(f"Invalid outcome references in {plan_id}/{record.get('id')}")
-    local = [ref.removeprefix(plan_id + "/") for ref in refs]
+        raise ValueError(f"Invalid outcome references in {outcome_ref(plan_id, record.get('id'))}")
+    prefix = f"OUT@{plan_id}//"
+    local = [ref.removeprefix(prefix) for ref in refs]
     if not distinct(local) or any(not re.fullmatch(r"OUT-[0-9]{2}", ref) for ref in local):
-        raise ValueError(f"Invalid outcome references in {plan_id}/{record.get('id')}: {refs}")
+        raise ValueError(f"Invalid outcome references in {outcome_ref(plan_id, record.get('id'))}: {refs}")
     record[field] = local
 
 
@@ -133,7 +221,7 @@ def prepare_plan(plan, registry):
     if plan.keys() & {"lab_pin", "exercises", "activities"}:
         raise ValueError("lab_pin, exercises and lab activities are derived fields")
     for entry in scheduled(plan):
-        if isinstance(entry, dict) and re.match(r"LAB-[0-9]{2}/", str(entry.get("id", ""))):
+        if isinstance(entry, dict) and re.match(r"(?:EX@LAB-[0-9]{2}//|ACT@LAB-[0-9]{2}//)", str(entry.get("id", ""))):
             raise ValueError("Qualified exercise IDs are reserved for resolved activities")
     for item in scheduled(plan) + plan.get("checks", []):
         localize_outcomes(item, plan["id"])
@@ -144,11 +232,11 @@ def prepare_plan(plan, registry):
         if "key" in outcome:
             namespace = "plan_" + plan["id"][5:]
             binding = registry["outcomes"].get(namespace, {}).get(outcome["key"])
-            if binding != f"{plan['id']}/{outcome['id']}":
+            if binding != outcome_ref(plan["id"], outcome["id"]):
                 raise ValueError(f"Stale outcome registry for {plan['id']}/{outcome['key']}")
         missing = (set(outcome["targets"]) - competencies) | (set(outcome.get("items", [])) - items)
         if missing:
-            raise ValueError(f"{plan['id']}/{outcome['id']}: unknown catalogue references {sorted(missing)}")
+            raise ValueError(f"{outcome_ref(plan['id'], outcome['id'])}: unknown catalogue references {sorted(missing)}")
 
 
 def resolve_exercises(plan, design):
@@ -171,7 +259,7 @@ def resolve_exercises(plan, design):
     expanded = []
     checks = []
     for key in spec["exercises"]:
-        ref = f"{ident}/{key}"
+        ref = exercise_ref(ident, key)
         record = index[ref]
         directory = f"lab/exercises/exercise-{key[3:]}"
         draft = record.get("draft", False)
@@ -187,11 +275,11 @@ def resolve_exercises(plan, design):
         for source in record.get("checks", []):
             check = source.copy()
             if "checkpoint" in check:
-                check["checkpoint"] = f"{ref}/{check['checkpoint']}"
+                check["checkpoint"] = activity_ref(ref, check["checkpoint"])
             checks.append(check)
         for step in record.get("activities", []):
-            needs = [f"{ref}/{local}" for local in step.get("requires", [])]
-            expanded.append(dict(step, id=f"{ref}/{step['id']}", requires=needs, exercise=ref))
+            needs = [activity_ref(ref, local) for local in step.get("requires", [])]
+            expanded.append(dict(step, id=activity_ref(ref, step["id"]), requires=needs, exercise=ref))
     checks.extend(spec.get("checks", []))
     if checks:
         plan["checks"] = checks + plan.get("checks", [])
@@ -303,7 +391,7 @@ def catalogue_title(ref, folder, root=HELPERS.parent):
     return title
 
 
-ITEM_FOLDERS = {"CONCEPT/": "wiki", "PRIN/": "wiki", "CMP-": "competencies/cmp"}
+ITEM_FOLDERS = {"CONCEPT@": "wiki", "PRIN@": "wiki", "CMP-": "competencies/cmp"}
 
 
 def item_folder(ref):
@@ -366,7 +454,13 @@ def entry_requirements(activities):
 
 def validate_operation(op, actor, location):
     learning = ("requires", "introduces", "practises")
-    if (not isinstance(op, dict) or op.keys() - {"action", "result", "role", "tools", *learning}
+    ident = op.get("id") if isinstance(op, dict) else None
+    slug = ident.split("//")[-1] if isinstance(ident, str) else ""
+    if (not isinstance(op, dict) or op.keys() - {"id", "key", "action", "result", "role", "tools", *learning}
+            or not isinstance(ident, str)
+            or not (OPERATION_SLUG.fullmatch(ident) or OPERATION_REF.fullmatch(ident))
+            or not OPERATION_SLUG.fullmatch(slug)
+            or op.get("key", slug) != slug
             or any(not isinstance(op.get(k), str) or not op[k].strip() or "\n" in op[k]
                    for k in ("action", "result"))):
         raise ValueError(f"Invalid operation at {location}")
@@ -417,8 +511,13 @@ def validate_activity(step, lecture):
     ops = activity_operations(step)
     if not isinstance(ops, list) or not ops or {"no_operation", "operation_tools"} & step.keys():
         raise ValueError(f"Invalid operation mapping for {ident}")
-    for number, op in enumerate(ops, 1):
-        validate_operation(op, actor, f"{ident}/{number}")
+    slugs = [operation_slug(op) for op in ops if isinstance(op, dict)]
+    if len(slugs) != len(set(slugs)):
+        raise ValueError(f"Duplicate operation slug at {ident}")
+    for op in ops:
+        slug = operation_slug(op) if isinstance(op, dict) else None
+        location = f"{ident}//{slug}" if slug else ident
+        validate_operation(op, actor, location)
 
 
 def validate_outcome_links(plan, steps_in_order):
@@ -474,7 +573,7 @@ def validate_schedule(plan):
             raise ValueError(f"Unscheduled exercise on lecture activity at {step['id']}")
         needs = step.get("requires", [])
         if not in_lecture and needs and any(
-                not ref.startswith(f"{step.get('exercise')}/") for ref in needs):
+                exercise_part(ref) != step.get("exercise") for ref in needs):
             raise ValueError(f"Expected local prerequisites for {step['id']}")
         if not distinct(needs) or set(needs) - earlier:
             raise ValueError(f"Expected earlier activities for {step['id']}")

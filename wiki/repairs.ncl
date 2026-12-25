@@ -1,8 +1,8 @@
 {
-  id = "TOPIC/repairs",
+  id = "TOPIC:repairs",
   concepts = {
     distinguishing_case = {
-      id = "CONCEPT/repairs/distinguishing_case",
+      id = "CONCEPT@TOPIC:repairs//distinguishing_case",
       key = "distinguishing_case",
       kind = "concept",
       title = "Distinguishing test case",
@@ -15,7 +15,7 @@
       "%,
     },
     counterexample = {
-      id = "CONCEPT/repairs/counterexample",
+      id = "CONCEPT@TOPIC:repairs//counterexample",
       key = "counterexample",
       kind = "concept",
       title = "Counterexample",
@@ -27,7 +27,7 @@
       "%,
     },
     regression = {
-      id = "CONCEPT/repairs/regression",
+      id = "CONCEPT@TOPIC:repairs//regression",
       key = "regression",
       kind = "concept",
       title = "Regression",
@@ -46,7 +46,7 @@
   },
   principles = {
     passing_examples = {
-      id = "PRIN/repairs/passing_examples",
+      id = "PRIN@TOPIC:repairs//passing_examples",
       key = "passing_examples",
       kind = "principle",
       title = "Passing examples leave untested behavior open",

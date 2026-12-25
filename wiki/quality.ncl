@@ -1,6 +1,6 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/quality",
+  id = "TOPIC:quality",
 
   article = {
     title = "Evaluating quality claims",

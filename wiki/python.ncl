@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/python",
+  id = "TOPIC:python",
 
   tools = {
     uv = {
-      id = "TOOL/python/uv",
+      id = "TOOL@TOPIC:python//uv",
       key = "uv",
       kind = "tool",
       course_term = true,
@@ -17,7 +17,7 @@ let r = import "registry.ncl" in
       related = [r.concepts.shell.path.id, r.concepts.devshell.devshell.id],
     },
     ruff = {
-      id = "TOOL/python/ruff",
+      id = "TOOL@TOPIC:python//ruff",
       key = "ruff",
       kind = "tool",
       course_term = true,
@@ -28,7 +28,7 @@ let r = import "registry.ncl" in
       "%,
     },
     pyright = {
-      id = "TOOL/python/pyright",
+      id = "TOOL@TOPIC:python//pyright",
       key = "pyright",
       kind = "tool",
       course_term = true,
@@ -39,7 +39,7 @@ let r = import "registry.ncl" in
       "%,
     },
     python_interpreter = {
-      id = "TOOL/python/python_interpreter",
+      id = "TOOL@TOPIC:python//python_interpreter",
       key = "python_interpreter",
       kind = "tool",
       course_term = true,
@@ -50,7 +50,7 @@ let r = import "registry.ncl" in
       "%,
     },
     poe = {
-      id = "TOOL/python/poe",
+      id = "TOOL@TOPIC:python//poe",
       key = "poe",
       kind = "tool",
       course_term = true,
@@ -61,7 +61,7 @@ let r = import "registry.ncl" in
       "%,
     },
     ty = {
-      id = "TOOL/python/ty",
+      id = "TOOL@TOPIC:python//ty",
       key = "ty",
       kind = "tool",
       course_term = true,

@@ -5,8 +5,8 @@ from dataclasses import dataclass
 import re
 
 from format_views import format_page
-from plans import (CURRICULUM, PLANS, activity_operations, course_terms, generated_notice, load_plans,
-                   scheduled, validate_operation, wiki_path)
+from plans import (CURRICULUM, PLANS, activity_operations, course_terms, exercise_part, generated_notice, load_plans,
+                   operation_ref_for_step, scheduled, validate_operation, wiki_path)
 from render_competencies import load_competencies
 
 OUTPUT = CURRICULUM / "tools.md"
@@ -72,7 +72,7 @@ def coverage(plan, profiles, tools):
     assess(None)  # Without a checkpoint, only prior weeks establish practice.
     for activity in scheduled(plan):
         operations = activity_operations(activity)
-        for number, op in enumerate(operations, 1):
+        for op in operations:
             validate_operation(op, activity.get("actor", "student"), activity["id"])
             role = op["role"]
             if role == "assume":
@@ -85,7 +85,8 @@ def coverage(plan, profiles, tools):
             if "tools" not in op:
                 unknown.add(category)
             for tool in op.get("tools", [None]):
-                uses.append(Use(category, tool, activity["id"], detail, f"{number}. {op['action']}"))
+                uses.append(Use(category, tool, activity["id"], detail,
+                                f"{operation_ref_for_step(plan, activity, op)} · {op['action']}"))
         assess(activity["id"])
     if checks:
         raise ValueError(f"Unknown checkpoints in {plan['key']}")
@@ -134,7 +135,7 @@ def render(plans, data, root=None):
         for use in uses:
             anchor = f"#L{anchors[use.source]}" if use.source in anchors else ""
             link = f"[W{number} · {use.source}](../plans/{path}{anchor})"
-            if use.source.rpartition("/")[0] in plan.get("exercises", {}):
+            if exercise_part(use.source) in plan.get("exercises", {}):
                 link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#operations-and-tools)"
             elif root and not anchor and any(c["id"] == use.source for c in plan.get("checks", [])):
                 link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#assessment-coverage)"
@@ -196,7 +197,7 @@ def render(plans, data, root=None):
         "| Tool | First recorded | Later weeks | Recorded weeks |",
         "| --- | --- | --- | --- |",
     ]
-    anchors = {ref: "tool-" + ref.rsplit("/", 1)[1] for ref in tools}
+    anchors = {ref: "tool-" + ref.rsplit("//", 1)[-1] for ref in tools}
     for ref, name in tools.items():
         weeks = appearances[ref]
         links = [f"[W{n}](#{anchors[ref]})" for n in weeks]

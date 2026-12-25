@@ -182,7 +182,7 @@ When the exercise is ready, remove the draft field and complete the full contrac
 > Students need the composite key concept to predict the rows.
 > They use psql for the read-only query.
 > Both `stack` and `operations[].tools` use the same tool registry.
-> Refer to the prediction as `LAB-07/EX-03/predict` outside the lab.
+> Refer to the prediction as `ACT@LAB-07//EX-03//predict` outside the lab.
 > Another lab can have its own `EX-03`.
 
 From the course root, validate the fixture and list its qualified IDs.

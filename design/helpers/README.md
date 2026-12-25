@@ -60,7 +60,7 @@ Publish reusable [worked investigations](../../wiki/CONTRIBUTING.md#writing-a-wo
 
 Set `kind = "principle"` and `course_term = true` in the article.
 Choose a key unique among course principles and follow the [same generation steps as for concepts](#edit-a-concept).
-The course binding `r.principles.latest_accepted_update.id` resolves to `PRIN/database/latest_accepted_update`.
+The course binding `r.principles.latest_accepted_update.id` resolves to `PRIN@TOPIC:database//latest_accepted_update`.
 
 ## Edit a competency
 
@@ -121,7 +121,7 @@ Keep the key and ID when editing a display title.
 
 > **Example — Lecture Polls.**
 > [Lecture 7](../../lectures/lecture-07/lecture.ncl) imports `../../design/registry.ncl`.
-> A lab at `labs/lab-07/lab/lab.ncl` gets the same `CONCEPT/database/composite_key` with this expression.
+> A lab at `labs/lab-07/lab/lab.ncl` gets the same `CONCEPT@TOPIC:database//composite_key` with this expression.
 >
 > ```nickel
 > let r = import "../../../design/registry.ncl" in
@@ -268,7 +268,7 @@ Use named bindings for lecture activities, lab activities, checks and outcome pr
 A single outcome can span several exercises or appear in just one session.
 
 > **Example — Lecture Polls.**
-> `r.outcomes.plan_07.trace_vote` exports `PLAN-07/OUT-01`.
+> `r.outcomes.plan_07.trace_vote` exports `OUT@PLAN-07//OUT-01`.
 > The loader checks the plan prefix before using `OUT-01` locally.
 
 Use [teaching.ncl](../plans/teaching.ncl) to look up a full definition by key from a plan, lecture or exercise.
@@ -368,16 +368,18 @@ Include predictions and explanations that can be shown on paper.
 The last three lists are optional.
 Give an item one role per operation.
 Use the [registry](../registry.ncl) for these learning references and tools.
-An operation has no shared ID.
-Refer to its activity and position when reviewing a particular plan revision.
+Give each operation a local `key` slug, unique within its activity, and set `id` to its full identity: `OP@LAB-NN//EX-NN//ACT:<activity>//<key>` in a lab exercise or `OP@PLAN-NN//ACT:<activity>//<key>` in a lecture session.
+Reviews and generated views reference operations by that full `OP@…` identity.
 
 > **Example — Lecture Polls.**
 > Students receive a lookup for a different voter.
 > They must choose both filters themselves.
-> The second action in [LAB-07/EX-02/inspect](../plans/plan/PLAN-07/brief.md#lab-07ex-02) uses a composite key and practises inspecting stored state.
+> The `adapt-lookup` operation in [ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/brief.md#exlab-07ex-02) uses a composite key and practises inspecting stored state.
 >
 > ```nickel
 > {
+>   key = "adapt-lookup",
+>   id = "OP@LAB-07//EX-02//ACT:inspect//adapt-lookup",
 >   action = "Adapt the lookup to isolate Ana’s vote before the switch.",
 >   result = "The selected row shows A in poll 17.",
 >   role = "independent",
@@ -431,17 +433,19 @@ let r = import "../../../../../design/registry.ncl" in
       results = ["A verdict for each candidate supported by predicted and observed counts"],
       operations = [
         {
+          key = "predict-tallies",
           action = "Predict both tallies for a matching pair.",
           result = "The predicted counts differ.",
           role = "independent",
           tools = [],
-          requires = ["CONCEPT/testing/test_oracle"],
+          requires = ["CONCEPT@TOPIC:testing//test_oracle"],
         },
         {
+          key = "run-candidates",
           action = "Run the supplied candidates on that pair.",
           result = "Only one output agrees with the rule.",
           role = "guided",
-          tools = ["TOOL/python/python_interpreter"],
+          tools = ["TOOL@TOPIC:python//python_interpreter"],
           practises = ["CMP-004"],
         },
       ],
@@ -538,8 +542,8 @@ Repeat the affected review or walkthrough before updating the revision.
 - In `[review]`, record `revision`, `reviewer`, the judgment of decision quality in `decisions`, and the judgment of evidence sufficiency in `evidence`.
   Use `verdict = "accepted"` or `"revise"`.
 - For an exercise schedule, use the lab commit pinned in the course and set `environment` under `lab` to the exact tested configuration.
-  Report each activity’s observed `result` in a table such as `[rehearsal.observations."LAB-07/EX-04/compare"]`.
-  Include draft activities by their report ID and qualify capability keys as `"LAB-07/EX-04/replay"`.
+  Report each activity’s observed `result` in a table such as `[rehearsal.observations."ACT@LAB-07//EX-04//compare"]`.
+  Include draft activities by their report ID and qualify capability keys as `"CAP@LAB-07//EX-04//replay"`.
 - In `[rehearsal]`, record `revision`, `observer`, matching `build` and `environment`, measured `minutes` and unresolved `deviations`.
   The budget covers the scheduled investigation or defense work excluding the shared routine.
   Use `deviations = []` only after checking for discrepancies.
@@ -586,7 +590,7 @@ Items with teaching links but no recorded membership appear separately.
 The time total counts each activity with explicit exposure or practice once, even when several items or outcomes share it.
 
 By default, missing roles are unknown.
-After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed_items = ["CONCEPT/containers/storage/named_volume"]` in the plan record.
+After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed_items = ["CONCEPT@TOPIC:containers/storage//named_volume"]` in the plan record.
 The review then marks missing exposure, practice or assessment as **Gap** for that item in that week.
 A dash means no outcome or prerequisite link was found in the reviewed plan.
 Revisit the list when editing the plan.
@@ -618,13 +622,13 @@ The additional rows in weeks 3, 4 and 7 record unknown roles and add no teaching
 
 - In the [persistence plan](../plans/plan/PLAN-03/plan.ncl), the instructor introduces the writable layer and named volume.
   Students practise inspecting mounts and compare their prediction with what survives replacement.
-  The summary check asks them to explain survival with a changed mount using [PRIN/containers/storage/replacement_reuses_mounted_data](../../wiki/containers/storage.md#replacement_reuses_mounted_data).
+  The summary check asks them to explain survival with a changed mount using [PRIN@TOPIC:containers/storage//replacement_reuses_mounted_data](../../wiki/containers/storage.md#replacement_reuses_mounted_data).
   The Containers reading gives no evidence of practice with build caching.
 - In the [staging plan](../plans/plan/PLAN-04/plan.ncl), students investigate a service reachable only from the VM.
   They inspect the [published port](../../wiki/networking.md#published_port), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
-- In the [vote count plan](../plans/plan/PLAN-07/plan.ncl), LAB-07/EX-02/join draws on database inspection, log correlation and source navigation.
+- In the [vote count plan](../plans/plan/PLAN-07/plan.ncl), ACT@LAB-07//EX-02//join draws on database inspection, log correlation and source navigation.
   Students match a local event to a request and locate the write.
   All three operations count as guided practice, but the tracing activity contributes its minutes only once.
   A passing API check cannot establish that the student found the code independently.
@@ -660,8 +664,8 @@ python3 -B design/helpers/test_prerequisites.py
 > A student matches `POST /polls/17/vote` to the FastAPI route `POST /polls/{poll_id}/vote`, then follows the handler to the write.
 > FastAPI also manages application lifespan.
 > Locating the write requires no decision about startup or shutdown.
-> The fifth operation of `LAB-07/EX-02/inspect` assumes [source navigation](../competencies/cmp/CMP-015.md).
-> Guided practice in `LAB-07/EX-02/join` comes later.
+> The `repeat-lookup` operation of `ACT@LAB-07//EX-02//inspect` assumes [source navigation](../competencies/cmp/CMP-015.md).
+> Guided practice in `ACT@LAB-07//EX-02//join` comes later.
 > The filter demonstration samples stored state, leaving independent navigation untested.
 
 ## Review planned tool exposure
@@ -721,7 +725,7 @@ Review these judgments after changing a prompt or its support.
 
 Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
 Use **Weekly problems** to review each session’s professional task and limits.
-Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `PLAN-07/OUT-03` and follow `replay-demo` to see what an observer could establish.
+Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `OUT@PLAN-07//OUT-03` and follow `replay-demo` to see what an observer could establish.
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 

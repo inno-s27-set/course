@@ -5,7 +5,7 @@ let plan = "design/plans/plan/PLAN-04/plan.ncl" in
 let lecture = "lectures/lecture-04/session.ncl" in
 let ex = fun n => "labs/lab-04/lab/exercises/exercise-0%{n}/exercise.ncl" in
 let point = fun loc label => { plan = "PLAN-04", location = loc, anchor = label } in
-let step = fun n name num => point "lab" name & { exercise = "EX-0%{n}", activity = name, operation = num } in
+let step = fun n name slug => point "lab" name & { exercise = "EX-0%{n}", activity = name, operation = slug } in
 let start = point "quiz" "QUIZ-04" & { timing = "quiz_start" } in
 let end = point "lab" "Week 4 boundary" & { timing = "week_end" } in
 let event = fun pos src target role_ level aid task help =>
@@ -56,43 +56,43 @@ let retest = step "3" "retest" in
     ],
   }],
   operations = [
-    op (step "1" "verify-build" 1) "guided" "Host, commit and SSH commands supplied." [
-      need (ex "1" ++ " · verify-build.operations 1") t.terminal_and_shell.id "procedure" "Execute the checkout check on the assigned VM.",
+    op (step "1" "verify-build" "connect-and-compare-checkout") "guided" "Host, commit and SSH commands supplied." [
+      need (ex "1" ++ " · verify-build.operations connect-and-compare-checkout") t.terminal_and_shell.id "procedure" "Execute the checkout check on the assigned VM.",
     ],
-    op (step "1" "verify-build" 2) "guided" "Supplied identity probe runs on the VM." [
+    op (step "1" "verify-build" "build-deploy-and-probe") "guided" "Supplied identity probe runs on the VM." [
       need (ex "1" ++ " · verify-build.support") build "explain" "A matching checkout cannot identify the serving process when build metadata is absent.",
     ],
-    op (probe 1) "guided" "Prepared filtered viewer and tunnel." [
-      need (ex "2" ++ " · probe.operations 1") tunnel "procedure" "Reach the private viewer through SSH without forwarding the application test.",
+    op (probe "check-viewer-binding") "guided" "Prepared filtered viewer and tunnel." [
+      need (ex "2" ++ " · probe.operations check-viewer-binding") tunnel "procedure" "Reach the private viewer through SSH without forwarding the application test.",
     ],
-    op (probe 2) "guided" "Host-labelled command and known poll ID." [
+    op (probe "request-loopback") "guided" "Host-labelled command and known poll ID." [
       need (ex "2" ++ " · capabilities.response") r.concepts.test_oracle.id "apply" "Check the poll ID because a default proxy response can also succeed.",
     ],
-    op (probe 3) "guided" "Filtered stream and successful control." [
+    op (probe "match-control-event") "guided" "Filtered stream and successful control." [
       need (ex "2" ++ " · capabilities.events") match_event "apply" "Compare time, path and status before using missing events as evidence.",
     ],
-    op (probe 4) "guided" "Direct requests with method, path and port fixed." [
+    op (probe "predict-and-try-assigned-ip") "guided" "Direct requests with method, path and port fixed." [
       need (ex "2" ++ " · capabilities.requests") response "recognize" "Record a failed connection separately from an HTTP error.",
-      need (ex "2" ++ " · probe.operations 4") rule "apply" "Predict access to the assigned IP from both clients.",
+      need (ex "2" ++ " · probe.operations predict-and-try-assigned-ip") rule "apply" "Predict access to the assigned IP from both clients.",
     ],
-    op (probe 5) "unknown" "Inspection assumed. The diagram is supplied." [
+    op (probe "inspect-publication-route") "unknown" "Inspection assumed. The diagram is supplied." [
       need (ex "2" ++ " · capabilities.binding") port "apply" "Read the running host binding on port 8080.",
-      need (ex "2" ++ " · probe.operations 5") route "explain" "Separate Caddy forwarding from the publication that admits a connection.",
+      need (ex "2" ++ " · probe.operations inspect-publication-route") route "explain" "Separate Caddy forwarding from the publication that admits a connection.",
     ],
-    op (retest 1) "unknown" "Binding patch supplied." [
-      need (ex "3" ++ " · retest.operations 1") t.git.id "procedure" "Advance the checkout and inspect the binding diff.",
+    op (retest "advance-checkout") "unknown" "Binding patch supplied." [
+      need (ex "3" ++ " · retest.operations advance-checkout") t.git.id "procedure" "Advance the checkout and inspect the binding diff.",
     ],
-    op (retest 2) "guided" "Identity probe before redeployment." [
-      need (ex "3" ++ " · retest.operations 2") build "apply" "Compare the old serving revision with the updated checkout.",
+    op (retest "probe-before-redeploy") "guided" "Identity probe before redeployment." [
+      need (ex "3" ++ " · retest.operations probe-before-redeploy") build "apply" "Compare the old serving revision with the updated checkout.",
     ],
-    op (retest 4) "guided" "Repeat the same three requests individually." [
+    op (retest "repeat-requests") "guided" "Repeat the same three requests individually." [
       need (ex "3" ++ " · Draft exercise") loop "apply" "Keep VM loopback distinct from the assigned IP on both clients.",
     ],
-    op (retest 5) "guided" "One request at a time." [
+    op (retest "match-events") "guided" "One request at a time." [
       need (ex "3" ++ " · Evidence check") match_event "apply" "Associate each expected poll response with a distinct fresh event.",
     ],
-    op (retest 6) "guided" "Refresh the viewer through SSH." [
-      need (ex "3" ++ " · retest.operations 6") rule "apply" "Check the viewer binding separately because tunnel access does not establish direct exposure.",
+    op (retest "recheck-publication") "guided" "Refresh the viewer through SSH." [
+      need (ex "3" ++ " · retest.operations recheck-publication") rule "apply" "Check the viewer binding separately because tunnel access does not establish direct exposure.",
     ],
   ],
   events = [
@@ -109,9 +109,9 @@ let retest = step "3" "retest" in
       "Trace the request through Caddy" "No ordered lecture activities.",
     event (point "lecture" "Destination prediction") (lecture ++ " · focus") rule "practise" "apply" "unknown"
       "Predict accepted destinations" "Order relative to the summary introduction is unknown.",
-    event (probe 1) (guide ++ "#L66-L76") t.ssh.id "practise" "procedure" "guided"
+    event (probe "check-viewer-binding") (guide ++ "#L66-L76") t.ssh.id "practise" "procedure" "guided"
       "Open the private viewer" "Proposed ssh -N -L example needs release-specific ports and account.",
-    event (probe 3) (ex "2" ++ " · probe.support") match_event "practise" "apply" "guided"
+    event (probe "match-control-event") (ex "2" ++ " · probe.support") match_event "practise" "apply" "guided"
       "Match a fresh event" "Repeat the successful control after checking filters and ingestion delay.",
     prompt "1" "verify-build" build "Identify the first revision mismatch" "Address missing build identity explicitly.",
     prompt "2" "probe" c.localize_reachability_failure "Identify the failed hop" "Record client, address, status and matching event.",

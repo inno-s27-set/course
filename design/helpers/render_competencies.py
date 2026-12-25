@@ -6,7 +6,7 @@ import sqlite3
 
 from format_views import format_page
 from render_scope import catalogue_title, render_pilot
-from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, scheduled, validate
+from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, outcome_ref, scheduled, validate
 
 
 def load_competencies(curriculum=CURRICULUM):
@@ -73,10 +73,10 @@ def populate(db, plans, pilot, data, targets):
     links = []
 
     def pilot_ref(local):
-        return f"{pilot['id']}/{local}"
+        return outcome_ref(pilot["id"], local)
 
     def add(key, kind, title, *paragraphs, level="", minutes=0, status="", evidence=""):
-        if not re.fullmatch(r"(?:[A-Za-z0-9_-]+|PLAN-[0-9]{2}/OUT-[0-9]{2}|LAB-[0-9]{2}/EX-[0-9]{2}(?:/[A-Za-z0-9_-]+)?)", key) or not all(
+        if not re.fullmatch(r"(?:[A-Za-z0-9_-]+|OUT@PLAN-[0-9]{2}//OUT-[0-9]{2}|EX@LAB-[0-9]{2}//EX-[0-9]{2}(?://[A-Za-z0-9_-]+)?|ACT@(?:LAB-[0-9]{2}//EX-[0-9]{2}//[A-Za-z0-9_-]+|PLAN-[0-9]{2}//[A-Za-z0-9_-]+)|OP@(?:LAB-[0-9]{2}//EX-[0-9]{2}//ACT:[A-Za-z0-9_-]+//[A-Za-z0-9_-]+|PLAN-[0-9]{2}//ACT:[A-Za-z0-9_-]+//[A-Za-z0-9_-]+))", key) or not all(
                 s.strip() for s in (title, *paragraphs)):
             raise ValueError(f"Invalid ID or blank content in {key}")
         db.execute("INSERT INTO item VALUES(?,?,?,?,?,?,?,?,?)",
@@ -258,7 +258,7 @@ def add_progression(db, plans, data):
             activities = [a["id"] for a in scheduled(plan)
                           if oid in a["outcomes"] and a.get("actor") != "staff"]
             for ref in outcome["targets"]:
-                add(ref, key, f"{plan['id']}/{oid}", ", ".join(activities) or "No mapped activity")
+                add(ref, key, outcome_ref(plan["id"], oid), ", ".join(activities) or "No mapped activity")
         for check in plan.get("checks", []):
             guidance[check["id"]] = check.get("guidance", "support unknown")
 

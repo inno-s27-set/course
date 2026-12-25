@@ -6,7 +6,7 @@ import re
 import tomllib
 
 from format_views import format_page
-from plans import HELPERS, activity_operations, catalogue_title, generated_notice, load_plans, scheduled
+from plans import HELPERS, activity_operations, catalogue_title, generated_notice, load_plans, operation_ref_for_step, scheduled
 from render_briefs import exercise_requirements, specification_gaps
 from render_competencies import load_competencies
 
@@ -81,9 +81,9 @@ def design_gaps(plan, profiles, root=DESIGN):
                 activities.append(f"{ref} activities unknown")
     for step in scheduled(plan):
         missing = [field for field in ("supplied", "decisions", "results") if field not in step]
-        for number, op in enumerate(activity_operations(step), 1):
+        for op in activity_operations(step):
             if "tools" not in op:
-                missing.append(f"tools for operation {number}")
+                missing.append(f"tools for {operation_ref_for_step(plan, step, op)}")
         if missing:
             activities.append(f"{step['id']} lacks {', '.join(missing)}")
     for check in plan.get("checks", []):

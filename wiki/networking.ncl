@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/networking",
+  id = "TOPIC:networking",
 
   concepts = {
     loopback_address = {
-      id = "CONCEPT/networking/loopback_address",
+      id = "CONCEPT@TOPIC:networking//loopback_address",
       key = "loopback_address",
       kind = "concept",
       course_term = true,
@@ -23,7 +23,7 @@ let r = import "registry.ncl" in
       ],
     },
     published_port = {
-      id = "CONCEPT/networking/published_port",
+      id = "CONCEPT@TOPIC:networking//published_port",
       key = "published_port",
       kind = "concept",
       course_term = true,
@@ -46,7 +46,7 @@ let r = import "registry.ncl" in
 
   principles = {
     loopback_only_publication = {
-      id = "PRIN/networking/loopback_only_publication",
+      id = "PRIN@TOPIC:networking//loopback_only_publication",
       key = "loopback_only_publication",
       kind = "principle",
       course_term = true,
@@ -67,7 +67,7 @@ let r = import "registry.ncl" in
 
   tools = {
     curl = {
-      id = "TOOL/networking/curl",
+      id = "TOOL@TOPIC:networking//curl",
       key = "curl",
       kind = "tool",
       course_term = true,

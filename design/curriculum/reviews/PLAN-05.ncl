@@ -113,7 +113,7 @@ let project = point "software_project" "2026 customer access" & { timing = "unkn
       "Separate signed-in clients and expected file contents matter even when status indicates success.",
     review end (security ++ "#L8-L34") "planned" "partial" access "Worked comparison"
       "Expired session and voter readback extend the draft. No scheduled order or guaranteed rehearsal.",
-    review end "design/plans/plan/PLAN-05/brief.md · LAB-05/EX-01–04" "authored" "partial" (access @ tools)
+    review end "design/plans/plan/PLAN-05/brief.md · EX@LAB-05//EX-01–04" "authored" "partial" (access @ tools)
       "Draft prompts" "No activity IDs, API contract, runnable patch, debugger launch or authorization test command. The stack alone cannot establish pytest practice.",
     review end "design/delivery/full-pilot.md#L56-L58" "authored" "unavailable" (access @ tools)
       "Starter" "Running sessions, close action and state lookup missing. Cannot verify the comparison.",

@@ -1,8 +1,8 @@
 {
-  id = "TOPIC/experiments",
+  id = "TOPIC:experiments",
   concepts = {
     test_fixture = {
-      id = "CONCEPT/experiments/test_fixture",
+      id = "CONCEPT@TOPIC:experiments//test_fixture",
       key = "test_fixture",
       kind = "concept",
       title = "Test fixture",
@@ -13,7 +13,7 @@
       "%,
     },
     baseline = {
-      id = "CONCEPT/experiments/baseline",
+      id = "CONCEPT@TOPIC:experiments//baseline",
       key = "baseline",
       kind = "concept",
       title = "Baseline",
@@ -24,7 +24,7 @@
       "%,
     },
     controlled_experiment = {
-      id = "CONCEPT/experiments/controlled_experiment",
+      id = "CONCEPT@TOPIC:experiments//controlled_experiment",
       key = "controlled_experiment",
       kind = "concept",
       title = "Controlled experiment",
@@ -40,7 +40,7 @@
       "%,
     },
     repeatability = {
-      id = "CONCEPT/experiments/repeatability",
+      id = "CONCEPT@TOPIC:experiments//repeatability",
       key = "repeatability",
       kind = "concept",
       title = "Repeatability and reproducibility",
@@ -54,7 +54,7 @@
   },
   principles = {
     isolate_runs = {
-      id = "PRIN/experiments/isolate_runs",
+      id = "PRIN@TOPIC:experiments//isolate_runs",
       key = "isolate_runs",
       kind = "principle",
       title = "State left by one run can change the next result",

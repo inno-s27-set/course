@@ -12,6 +12,8 @@ let r = import "../../design/registry.ncl" in
       outcomes = [r.outcomes.plan_03.restart_service],
       operations = [
         {
+          key = "mark-stalled-service",
+          id = "OP@PLAN-03//ACT:isolate//mark-stalled-service",
           action = "Mark the stalled service on the timeline.",
           result = "The database continues running.",
           role = "introduce",
@@ -38,6 +40,8 @@ let r = import "../../design/registry.ncl" in
       outcomes = [r.outcomes.plan_03.diagnose_storage],
       operations = [
         {
+          key = "trace-writes",
+          id = "OP@PLAN-03//ACT:layers//trace-writes",
           action = "Trace both writes on the diagram.",
           result = "Only the mounted write reaches the volume.",
           role = "introduce",
@@ -60,6 +64,8 @@ let r = import "../../design/registry.ncl" in
       outcomes = [r.outcomes.plan_03.diagnose_storage],
       operations = [
         {
+          key = "mark-surviving-records",
+          id = "OP@PLAN-03//ACT:predict-storage//mark-surviving-records",
           action = "Mark surviving records after each intervention.",
           result = "Both survive restart. Only mounted data survives replacement.",
           role = "guided",
@@ -83,6 +89,8 @@ let r = import "../../design/registry.ncl" in
       outcomes = [r.outcomes.plan_03.diagnose_storage],
       operations = [
         {
+          key = "compare-lookups",
+          id = "OP@PLAN-03//ACT:predict-source//compare-lookups",
           action = "Compare the two supplied lookup results.",
           result = "An empty volume gives a successful empty result. An unreachable service gives no answer.",
           role = "guided",

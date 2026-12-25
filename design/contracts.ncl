@@ -4,7 +4,8 @@ let Choice = fun choices => std.contract.from_predicate (fun x => std.array.elem
 let Unique = std.contract.from_predicate (fun xs => xs == std.array.dedup xs) in
 let Strings = std.contract.Sequence [ Array Text, Unique] in
 let Segment = "[a-z][a-z0-9]*(_[a-z0-9]+)*" in
-let ItemPattern = "^((CONCEPT|PRIN)(/%{Segment}){2,}|CMP-[0-9]{3})$" in
+let TopicPath = "%{Segment}(/%{Segment})*" in
+let ItemPattern = "^(((CONCEPT|PRIN)@TOPIC:%{TopicPath}//%{Segment})|CMP-[0-9]{3})$" in
 # Registry terms carry metadata. Keep references as IDs in exported plans and labs.
 let Reference = fun pattern =>
   std.contract.custom (fun label value =>
@@ -14,7 +15,7 @@ let Reference = fun pattern =>
 in
 let ItemId = Reference ItemPattern in
 let CompetencyId = std.string.Matches "^CMP-[0-9]{3}$" in
-let ToolId = Reference "^TOOL(/%{Segment}){2,}$" in
+let ToolId = Reference "^TOOL@TOPIC:%{TopicPath}//%{Segment}$" in
 let LocalId = std.string.Matches "^[a-zA-Z0-9_-]+$" in
 let Role = Choice ["assume", "introduce", "guided", "independent", "practise"] in
 let Teaching =
@@ -34,7 +35,7 @@ let Sections =
   ]
 in
 let OutcomeId = std.string.Matches "^OUT-[0-9]{2}$" in
-let OutcomeRef = std.string.Matches "^(PLAN-[0-9]{2}/)?OUT-[0-9]{2}$" in
+let OutcomeRef = std.string.Matches "^(OUT@PLAN-[0-9]{2}//)?OUT-[0-9]{2}$" in
 let Outcome = {
   key | optional | std.string.Matches "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
   id | OutcomeId,
@@ -49,6 +50,10 @@ let Outcome = {
 }
 in
 let Operation = {
+  # `key` is the local slug; `id` is that slug or the full OP@ identity.
+  key | optional | std.string.Matches "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+  id
+    | std.string.Matches "^([a-z][a-z0-9]*(-[a-z0-9]+)*|OP@(PLAN|LAB)-[0-9]{2}//(EX-[0-9]{2}//)?ACT:[a-z][a-z0-9_-]*//[a-z][a-z0-9]*(-[a-z0-9]+)*)$",
   action | Title,
   result | Title,
   role | Role,

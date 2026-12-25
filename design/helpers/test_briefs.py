@@ -19,15 +19,15 @@ class BriefTests(unittest.TestCase):
         plan = self.plans["persistence"]
         self.assertEqual([(step["id"], step["minutes"], step.get("exercise"))
                           for step in plan["activities"]], [
-            ("LAB-03/EX-01/baseline", 5, "LAB-03/EX-01"),
-            ("LAB-03/EX-02/recover", 10, "LAB-03/EX-02"),
-            ("LAB-03/EX-03/compare", 35, "LAB-03/EX-03"),
-            ("LAB-03/EX-04/repair", 50, "LAB-03/EX-04")])
+            ("ACT@LAB-03//EX-01//baseline", 5, "EX@LAB-03//EX-01"),
+            ("ACT@LAB-03//EX-02//recover", 10, "EX@LAB-03//EX-02"),
+            ("ACT@LAB-03//EX-03//compare", 35, "EX@LAB-03//EX-03"),
+            ("ACT@LAB-03//EX-04//repair", 50, "EX@LAB-03//EX-04")])
         requirements = exercise_requirements(plan)
-        steps, caps = requirements["LAB-03/EX-03"]
-        self.assertEqual(steps, ["LAB-03/EX-03/compare"])
-        self.assertEqual(set(caps), {f"LAB-03/EX-03/{key}" for key in ("lookup", "restart", "replace")})
-        self.assertIn("LAB-03/EX-04/retain", requirements["LAB-03/EX-04"][1])
+        steps, caps = requirements["EX@LAB-03//EX-03"]
+        self.assertEqual(steps, ["ACT@LAB-03//EX-03//compare"])
+        self.assertEqual(set(caps), {f"CAP@LAB-03//EX-03//{key}" for key in ("lookup", "restart", "replace")})
+        self.assertIn("CAP@LAB-03//EX-04//retain", requirements["EX@LAB-03//EX-04"][1])
         page = render(plan)
         self.assertIn("(../../../../wiki/containers/storage.md#named_volume)", page)
         for key in ("restart_preserves_writable_layer", "replacement_reuses_mounted_data"):
@@ -37,27 +37,27 @@ class BriefTests(unittest.TestCase):
         for detail in ("one-shot", "(31, Ada)", "unavailable-storage", "poll 32", "empty spare", "staging"):
             self.assertIn(detail, page)
         self.assertIn("lacks an executable keyed lookup", page)
-        self.assertIn("LAB-07/EX-02/rows", render(self.plan))
+        self.assertIn("CAP@LAB-07//EX-02//rows", render(self.plan))
         data = load_competencies()
         uses, unknown = coverage(plan, data["checks"]["persistence"], inventory())
         self.assertFalse(unknown)
-        self.assertEqual({u.tool for u in uses if u.category == "Practised"}, {"TOOL/containers/storage/docker_compose", "TOOL/networking/curl"})
-        self.assertFalse(any(u.tool in ("TOOL/database/psql", "TOOL/database/pgadmin") for u in uses))
+        self.assertEqual({u.tool for u in uses if u.category == "Practised"}, {"TOOL@TOPIC:containers/storage//docker_compose", "TOOL@TOPIC:networking//curl"})
+        self.assertFalse(any(u.tool in ("TOOL@TOPIC:database//psql", "TOOL@TOPIC:database//pgadmin") for u in uses))
         counts, _ = coverage(self.plan, data["pilot"], inventory())
-        self.assertTrue(any(u.tool == "TOOL/database/psql" and u.category == "Practised" for u in counts))
+        self.assertTrue(any(u.tool == "TOOL@TOPIC:database//psql" and u.category == "Practised" for u in counts))
 
     def test_scheduled_lab_only(self):
-        self.plan["lecture"]["activities"][0]["exercise"] = "LAB-04/EX-02"
-        self.plan["checks"][0]["exercise"] = "LAB-07/EX-96"
-        self.plan["candidates"] = ["LAB-03/EX-03"]
+        self.plan["lecture"]["activities"][0]["exercise"] = "EX@LAB-04//EX-02"
+        self.plan["checks"][0]["exercise"] = "EX@LAB-07//EX-96"
+        self.plan["candidates"] = ["EX@LAB-03//EX-03"]
         requirements = exercise_requirements(self.plan)
-        self.assertEqual(set(requirements), {"LAB-07/EX-01", "LAB-07/EX-02", "LAB-07/EX-03", "LAB-07/EX-04"})
-        self.assertEqual(requirements["LAB-07/EX-02"][0], ["LAB-07/EX-02/inspect", "LAB-07/EX-02/join", "LAB-07/EX-02/page"])
+        self.assertEqual(set(requirements), {"EX@LAB-07//EX-01", "EX@LAB-07//EX-02", "EX@LAB-07//EX-03", "EX@LAB-07//EX-04"})
+        self.assertEqual(requirements["EX@LAB-07//EX-02"][0], ["ACT@LAB-07//EX-02//inspect", "ACT@LAB-07//EX-02//join", "ACT@LAB-07//EX-02//page"])
         page = render(self.plan)
-        for excluded in ("CAP-", "SV-", "LAB-07/EX-97", "LAB-07/EX-98", "LAB-07/EX-96", "LAB-03/EX-03"):
+        for excluded in ("CAP-", "SV-", "EX@LAB-07//EX-97", "EX@LAB-07//EX-98", "EX@LAB-07//EX-96", "EX@LAB-03//EX-03"):
             self.assertNotIn(excluded, page)
-        self.assertEqual(page.count("LAB-07/EX-02/rows"), 1)
-        for ident in ("keys", "LAB-07/EX-03/predict", "api-filter", "report"):
+        self.assertEqual(page.count("CAP@LAB-07//EX-02//rows"), 1)
+        for ident in ("keys", "ACT@LAB-07//EX-03//predict", "api-filter", "report"):
             self.assertIn(ident, page)
         self.assertIn("Capability support remains unverified", page)
 
@@ -68,7 +68,7 @@ class BriefTests(unittest.TestCase):
         for detail in ("loopback", "missing-ID", "assigned IP", "distinct events", "upstream", "tunnel"):
             self.assertIn(detail, page)
         gaps = specification_gaps(plan)
-        self.assertIn("LAB-04/EX-02 lacks a lab implementation.", gaps)
+        self.assertIn("EX@LAB-04//EX-02 lacks a lab implementation.", gaps)
         self.assertIn("Specify the lecture activities and their software needs.", gaps)
 
     def test_partial_week(self):
@@ -77,7 +77,7 @@ class BriefTests(unittest.TestCase):
         plan.pop("checks", None)
         page = render(plan)
         self.assertIn("Define activities for the scheduled exercises.", page)
-        self.assertIn("LAB-01/EX-01", page)
+        self.assertIn("EX@LAB-01//EX-01", page)
         self.assertIn("pinned shell", page)
 
     def test_determinism_and_drift(self):

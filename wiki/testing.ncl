@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/testing",
+  id = "TOPIC:testing",
 
   concepts = {
     test_oracle = {
-      id = "CONCEPT/testing/test_oracle",
+      id = "CONCEPT@TOPIC:testing//test_oracle",
       key = "test_oracle",
       kind = "concept",
       course_term = true,
@@ -24,7 +24,7 @@ let r = import "registry.ncl" in
       ],
     },
     equivalence_partitioning = {
-      id = "CONCEPT/testing/equivalence_partitioning",
+      id = "CONCEPT@TOPIC:testing//equivalence_partitioning",
       key = "equivalence_partitioning",
       kind = "concept",
       title = "Equivalence partitioning",
@@ -36,7 +36,7 @@ let r = import "registry.ncl" in
       "%,
     },
     boundary_value_analysis = {
-      id = "CONCEPT/testing/boundary_value_analysis",
+      id = "CONCEPT@TOPIC:testing//boundary_value_analysis",
       key = "boundary_value_analysis",
       kind = "concept",
       title = "Boundary value analysis",
@@ -49,7 +49,7 @@ let r = import "registry.ncl" in
       "%,
     },
     measurement_boundary = {
-      id = "CONCEPT/testing/measurement_boundary",
+      id = "CONCEPT@TOPIC:testing//measurement_boundary",
       key = "measurement_boundary",
       kind = "concept",
       course_term = true,
@@ -72,7 +72,7 @@ let r = import "registry.ncl" in
 
   tools = {
     pytest = {
-      id = "TOOL/testing/pytest",
+      id = "TOOL@TOPIC:testing//pytest",
       key = "pytest",
       kind = "tool",
       course_term = true,
@@ -83,7 +83,7 @@ let r = import "registry.ncl" in
       "%,
     },
     playwright = {
-      id = "TOOL/testing/playwright",
+      id = "TOOL@TOPIC:testing//playwright",
       key = "playwright",
       kind = "tool",
       course_term = true,

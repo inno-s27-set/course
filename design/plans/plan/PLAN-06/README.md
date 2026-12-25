@@ -18,11 +18,11 @@ Quiz — QUIZ-06
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-06/EX-01 · 1.
-  Prepare the vote change](brief.md#lab-06ex-01), [LAB-06/EX-02 · 2.
-  Trace a vote change](brief.md#lab-06ex-02), [LAB-06/EX-03 · 3.
-  Check the status repair](brief.md#lab-06ex-03), [LAB-06/EX-04 · 4.
-  Test a switch after closure](brief.md#lab-06ex-04)
+- Lab exercises — [EX@LAB-06//EX-01 · 1.
+  Prepare the vote change](brief.md#exlab-06ex-01), [EX@LAB-06//EX-02 · 2.
+  Trace a vote change](brief.md#exlab-06ex-02), [EX@LAB-06//EX-03 · 3.
+  Check the status repair](brief.md#exlab-06ex-03), [EX@LAB-06//EX-04 · 4.
+  Test a switch after closure](brief.md#exlab-06ex-04)
 - [Topic notes](../../../plans/backend.md) · Maintenance and architecture
 
 ## Lecture · 90 min

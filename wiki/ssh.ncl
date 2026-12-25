@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/ssh",
+  id = "TOPIC:ssh",
 
   concepts = {
     ssh_keys = {
-      id = "CONCEPT/ssh/ssh_keys",
+      id = "CONCEPT@TOPIC:ssh//ssh_keys",
       key = "ssh_keys",
       kind = "concept",
       target = "ssh-keys",
@@ -21,7 +21,7 @@ let r = import "registry.ncl" in
 
   tools = {
     ssh = {
-      id = "TOOL/ssh/ssh",
+      id = "TOOL@TOPIC:ssh//ssh",
       key = "ssh",
       kind = "tool",
       course_term = true,

@@ -11,23 +11,23 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### LAB-04/EX-01
+### EX@LAB-04//EX-01
 
 1. Verify the running build · 35 min
 
 Draft exercise.
 No implementation available.
 
-- LAB-04/EX-01/verify-build · 35 min — Connect to the assigned VM over SSH.
+- ACT@LAB-04//EX-01//verify-build · 35 min — Connect to the assigned VM over SSH.
   Check the host and checkout, build and deploy, then compare the running revision with the requested one.
 
 **Required capabilities**
 
-- LAB-04/EX-01/baseline — Use SSH to inspect the assigned VM, requested commit and checkout.
+- CAP@LAB-04//EX-01//baseline — Use SSH to inspect the assigned VM, requested commit and checkout.
   Build and deploy there.
   Probe the embedded running revision over VM loopback before any binding repair.
 
-### LAB-04/EX-02
+### EX@LAB-04//EX-02
 
 2. Trace the unreachable request · 35 min
 
@@ -54,7 +54,7 @@ Send each request and match successful requests to events.
 Use the assigned VM from [inside the university network](../../../constraints/con/CON-012.md).
 Supply host-labelled commands and a prepared log view to fit the [exercise budget](../../../constraints/con/CON-007.md).
 
-- LAB-04/EX-02/probe · 35 min — Open OpenObserve through the SSH tunnel.
+- ACT@LAB-04//EX-02//probe · 35 min — Open OpenObserve through the SSH tunnel.
   From the VM, use curl against loopback.
   Verify the poll ID and match the response to a new event by time, path and status.
   Predict and try the assigned VM IP from the VM, then the laptop.
@@ -63,24 +63,24 @@ Supply host-labelled commands and a prepared log view to fit the [exercise budge
 
 **Required capabilities**
 
-- LAB-04/EX-02/binding — Inspect the running loopback-only publication on VM port 8080.
+- CAP@LAB-04//EX-02//binding — Inspect the running loopback-only publication on VM port 8080.
   Compare it with the Caddy upstream route.
-- LAB-04/EX-02/events — Isolate the student’s application and path in OpenObserve.
+- CAP@LAB-04//EX-02//events — Isolate the student’s application and path in OpenObserve.
   Match successive successful requests to distinct events by time, path and status.
   Allow for ingestion delay and repeat a successful control before interpreting silence.
-- LAB-04/EX-02/requests — Bypass proxies and forwarding.
+- CAP@LAB-04//EX-02//requests — Bypass proxies and forwarding.
   Keep method, path and port fixed.
   VM loopback succeeds.
   VM and laptop requests to the assigned IP fail to connect before repair.
   Separate connection failure from HTTP status.
-- LAB-04/EX-02/response — Serve a known poll ID on one read-only path through Caddy.
+- CAP@LAB-04//EX-02//response — Serve a known poll ID on one read-only path through Caddy.
   A fixed body suffices.
   Exclude writes, database access and login.
   A default proxy page must fail the check.
-- LAB-04/EX-02/viewer — Refresh the viewer through SSH while probing the application directly.
+- CAP@LAB-04//EX-02//viewer — Refresh the viewer through SSH while probing the application directly.
   Verify the viewer binds only to VM loopback.
 
-### LAB-04/EX-03
+### EX@LAB-04//EX-03
 
 3. Retest the route · 30 min
 
@@ -107,7 +107,7 @@ Send each request and match successful requests to events.
 Use the assigned VM from [inside the university network](../../../constraints/con/CON-012.md).
 Supply host-labelled commands and a prepared log view to fit the [exercise budget](../../../constraints/con/CON-007.md).
 
-- LAB-04/EX-03/retest · 30 min — Advance the checkout to the patch and verify that loopback still reports the old build.
+- ACT@LAB-04//EX-03//retest · 30 min — Advance the checkout to the patch and verify that loopback still reports the old build.
   Redeploy.
   Compare the running revision with the intended release again.
   Verify both publications and the unchanged upstream.
@@ -117,25 +117,25 @@ Supply host-labelled commands and a prepared log view to fit the [exercise budge
 
 **Required capabilities**
 
-- LAB-04/EX-03/binding — Inspect the running loopback-only publication on VM port 8080.
+- CAP@LAB-04//EX-03//binding — Inspect the running loopback-only publication on VM port 8080.
   Add the assigned IP and redeploy, preserving loopback, upstream route, application code and poll data.
-- LAB-04/EX-03/events — Isolate the student’s application and path in OpenObserve.
+- CAP@LAB-04//EX-03//events — Isolate the student’s application and path in OpenObserve.
   Match successive successful requests to distinct events by time, path and status.
   Allow for ingestion delay and repeat a successful control before interpreting silence.
-- LAB-04/EX-03/requests — Bypass proxies and forwarding.
+- CAP@LAB-04//EX-03//requests — Bypass proxies and forwarding.
   Keep method, path and port fixed.
   VM loopback succeeds.
   VM and laptop requests to the assigned IP fail to connect before repair.
   All three return the poll after repair.
   Separate connection failure from HTTP status.
-- LAB-04/EX-03/response — Serve a known poll ID on one read-only path through Caddy.
+- CAP@LAB-04//EX-03//response — Serve a known poll ID on one read-only path through Caddy.
   A fixed body suffices.
   Exclude writes, database access and login.
   A default proxy page must fail the check.
-- LAB-04/EX-03/revision — Advance only the checkout to the binding patch.
+- CAP@LAB-04//EX-03//revision — Advance only the checkout to the binding patch.
   The loopback probe must still identify the old build until redeployment, then the patched commit.
   A missing embedded ID leaves identity unresolved.
-- LAB-04/EX-03/viewer — Refresh the viewer through SSH while probing the application directly.
+- CAP@LAB-04//EX-03//viewer — Refresh the viewer through SSH while probing the application directly.
   Verify the viewer binds only to VM loopback before and after redeployment.
 
 ## Other requirements
@@ -162,8 +162,8 @@ Supply host-labelled commands and a prepared log view to fit the [exercise budge
 ## Gaps and verification
 
 - Specify the lecture activities and their software needs.
-- LAB-04/EX-01 lacks a lab implementation.
-- LAB-04/EX-02 lacks a lab implementation.
-- LAB-04/EX-03 lacks a lab implementation.
+- EX@LAB-04//EX-01 lacks a lab implementation.
+- EX@LAB-04//EX-02 lacks a lab implementation.
+- EX@LAB-04//EX-03 lacks a lab implementation.
 - Capability support remains unverified in this brief.
   Check behavior on the pinned build.

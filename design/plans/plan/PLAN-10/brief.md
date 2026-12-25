@@ -11,7 +11,7 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### LAB-10/EX-01
+### EX@LAB-10//EX-01
 
 1. Complete the final quiz · 15 min
 
@@ -27,12 +27,14 @@ Submit your answers before starting the investigation.
 
 Not specified yet.
 
-### LAB-10/EX-02
+### EX@LAB-10//EX-02
 
 2. Verify the exam workspace · 15 min
 
 Draft exercise.
 No implementation available.
+
+Follow the [workspace setup](../../setup.md#prepare-the-copies) to prepare the faulty copy and both repair copies.
 
 After submitting the quiz, work individually under supervision.
 Check the supplied revision and seed in your own working copy.
@@ -44,12 +46,14 @@ Preserve the starting state for comparison.
 
 Not specified yet.
 
-### LAB-10/EX-03
+### EX@LAB-10//EX-03
 
 3. Investigate the failure · 75 min
 
 Draft exercise.
 No implementation available.
+
+Run the [two cases](../../setup.md#run-the-cases) and [match a request](../../setup.md#match-a-request) in OpenObserve.
 
 Use a clean copy of the assigned faulty revision with its seed and the two supplied cases.
 
@@ -64,12 +68,14 @@ Explain which evidence distinguishes the causes.
 
 Not specified yet.
 
-### LAB-10/EX-04
+### EX@LAB-10//EX-04
 
 4. Justify and submit a repair · 75 min
 
 Draft exercise.
 No implementation available.
+
+Follow the [repair procedure](../../setup.md#compare-repairs) to apply the patches and preserve the evidence.
 
 Use the assigned faulty revision, seed, failure and comparison cases, and both supplied patches.
 Record a fresh baseline for each case.
@@ -98,9 +104,9 @@ Not specified yet.
 - Define activities for the scheduled exercises.
 - Specify the lecture activities and their software needs.
 - Identify the checks and their evidence.
-- LAB-10/EX-01 lacks a lab implementation.
-- LAB-10/EX-02 lacks a lab implementation.
-- LAB-10/EX-03 lacks a lab implementation.
-- LAB-10/EX-04 lacks a lab implementation.
+- EX@LAB-10//EX-01 lacks a lab implementation.
+- EX@LAB-10//EX-02 lacks a lab implementation.
+- EX@LAB-10//EX-03 lacks a lab implementation.
+- EX@LAB-10//EX-04 lacks a lab implementation.
 - Capability support remains unverified in this brief.
   Check behavior on the pinned build.

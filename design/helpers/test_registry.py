@@ -36,8 +36,8 @@ class RegistryTests(unittest.TestCase):
             path.write_text('fun r => [{key = "start", id = "OUT-01", targets = [r.competencies.x]}]')
         generate(self.design, check=False)
         outcomes = export(self.output)["outcomes"]
-        self.assertEqual(outcomes["plan_03"]["start"], "PLAN-03/OUT-01")
-        self.assertEqual(outcomes["plan_07"]["start"], "PLAN-07/OUT-01")
+        self.assertEqual(outcomes["plan_03"]["start"], "OUT@PLAN-03//OUT-01")
+        self.assertEqual(outcomes["plan_07"]["start"], "OUT@PLAN-07//OUT-01")
         for key, ident in [("start", "OUT-02"), ("other", "OUT-01")]:
             path.write_text('fun r => [{key = "start", id = "OUT-01"}, '
                             f'{{key = "{key}", id = "{ident}"}}]')
@@ -55,10 +55,10 @@ class RegistryTests(unittest.TestCase):
         generate(self.design, check=True)
         term = export(self.output)["concepts"]["composite_key"]
         self.assertEqual(term["title"], "Compound key")
-        self.assertEqual(term["id"], "CONCEPT/database/composite_key")
+        self.assertEqual(term["id"], "CONCEPT@TOPIC:database//composite_key")
 
     def test_duplicate_key(self):
-        duplicate = """{id = "CONCEPT/database/bind_mount", key = "bind_mount", kind = "concept", course_term = true,
+        duplicate = """{id = "CONCEPT@TOPIC:database//bind_mount", key = "bind_mount", kind = "concept", course_term = true,
                         title = "Bind mount", definition = "Duplicate course key."},"""
         self.concept.write_text(self.concept.read_text().replace(
             "concepts = {", "concepts = {bind_mount = " + duplicate, 1
@@ -83,8 +83,8 @@ class RegistryTests(unittest.TestCase):
     def test_reading_bindings_match_wiki_paths(self):
         wiki = export(self.course / "wiki/registry.ncl")
         registry = export(self.output)
-        for group in ("topics", "examples"):
-            self.assertEqual(registry[group], wiki[group])
+        self.assertEqual(registry["topics"], wiki["topics"])
+        self.assertEqual(registry["examples"], {name: f"EXAMPLE:{name}" for name in wiki["examples"]})
 
     def test_stale_registry(self):
         self.output.write_text(self.output.read_text().replace("wiki.concepts.database.composite_key", "wiki.concepts.database.unknown"))
@@ -98,7 +98,7 @@ class RegistryTests(unittest.TestCase):
         wiki = export(self.course / "wiki/registry.ncl")["tools"]
         compose = tools["docker_compose"]
         self.assertEqual(compose, wiki["containers/storage"]["docker_compose"])
-        self.assertEqual(compose["id"], "TOOL/containers/storage/docker_compose")
+        self.assertEqual(compose["id"], "TOOL@TOPIC:containers/storage//docker_compose")
         self.assertEqual(compose["key"], "docker_compose")
         self.assertEqual(compose["kind"], "tool")
         self.assertEqual(compose["title"], "Docker Compose")
@@ -113,7 +113,7 @@ class RegistryTests(unittest.TestCase):
         lab.parent.mkdir(parents=True)
         lab.write_text('let r = import "../../../design/registry.ncl" in r.concepts.composite_key.id\n')
         ref = export(lab)
-        self.assertEqual(ref, "CONCEPT/database/composite_key")
+        self.assertEqual(ref, "CONCEPT@TOPIC:database//composite_key")
         self.assertTrue(any(ref in activity["teaching"] for activity in lecture["activities"]))
 
 

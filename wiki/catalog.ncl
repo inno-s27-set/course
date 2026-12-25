@@ -7,7 +7,7 @@ let entries_for = fun item =>
   std.array.map
     (fun term =>
       let prefix = C.Prefixes."%{term.kind}" in
-      let expected = "%{prefix}/%{topic}/%{term.key}" in
+      let expected = "%{prefix}@TOPIC:%{topic}//%{term.key}" in
       let checked =
         term
           | std.contract.custom (fun _ t =>
@@ -37,10 +37,10 @@ fun sources investigations =>
             id =
               source.load.id
                 | std.contract.custom (fun _ id =>
-                  if id == "TOPIC/%{source.name}" then
+                  if id == "TOPIC:%{source.name}" then
                     'Ok id
                   else
-                    'Error { message = "Expected topic ID TOPIC/%{source.name}" }
+                    'Error { message = "Expected topic ID TOPIC:%{source.name}" }
                 ),
             article = source.load.article | C.Article,
           }
@@ -69,7 +69,7 @@ fun sources investigations =>
           let example = source.load | C.Example in
           example
           & {
-            id = "EXAMPLE/%{name}",
+            id = "EXAMPLE:%{name}",
             path = ["examples", name],
             page = "examples/%{name}.md",
           }

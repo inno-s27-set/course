@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/architecture",
+  id = "TOPIC:architecture",
 
   concepts = {
     server = {
-      id = "CONCEPT/architecture/server",
+      id = "CONCEPT@TOPIC:architecture//server",
       key = "server",
       kind = "concept",
       title = "Server (client-server architecture)",

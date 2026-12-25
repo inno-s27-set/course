@@ -11,7 +11,7 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### LAB-01/EX-01
+### EX@LAB-01//EX-01
 
 1. Check your development environment · 110 min
 
@@ -29,7 +29,7 @@ Note any step you could complete only on a partner’s machine.
 
 Not specified yet.
 
-### LAB-01/EX-02
+### EX@LAB-01//EX-02
 
 2. Run the vote counter · 25 min
 
@@ -46,7 +46,7 @@ Compare your prediction with the output and identify the dictionary entry that c
 
 Not specified yet.
 
-### LAB-01/EX-03
+### EX@LAB-01//EX-03
 
 3. Review a patch and repeat the check · 45 min
 
@@ -77,8 +77,8 @@ Not specified yet.
 - Define activities for the scheduled exercises.
 - Specify the lecture activities and their software needs.
 - Identify the checks and their evidence.
-- LAB-01/EX-01 lacks a lab implementation.
-- LAB-01/EX-02 lacks a lab implementation.
-- LAB-01/EX-03 lacks a lab implementation.
+- EX@LAB-01//EX-01 lacks a lab implementation.
+- EX@LAB-01//EX-02 lacks a lab implementation.
+- EX@LAB-01//EX-03 lacks a lab implementation.
 - Capability support remains unverified in this brief.
   Check behavior on the pinned build.

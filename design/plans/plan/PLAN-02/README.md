@@ -18,11 +18,11 @@ Quiz — QUIZ-02
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
-- Lab exercises — [LAB-02/EX-01 · 1.
-  Run the local app](brief.md#lab-02ex-01), [LAB-02/EX-02 · 2.
-  Trace the wrong results link](brief.md#lab-02ex-02), [LAB-02/EX-03 · 3.
-  Review the link correction](brief.md#lab-02ex-03), [LAB-02/EX-04 · 4.
-  Verify the deployed revision](brief.md#lab-02ex-04)
+- Lab exercises — [EX@LAB-02//EX-01 · 1.
+  Run the local app](brief.md#exlab-02ex-01), [EX@LAB-02//EX-02 · 2.
+  Trace the wrong results link](brief.md#exlab-02ex-02), [EX@LAB-02//EX-03 · 3.
+  Review the link correction](brief.md#exlab-02ex-03), [EX@LAB-02//EX-04 · 4.
+  Verify the deployed revision](brief.md#exlab-02ex-04)
 - [Topic notes](../../../delivery/collaboration.md) · Individual contributions
 
 ## Lecture · 90 min

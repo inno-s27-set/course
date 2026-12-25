@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/database",
+  id = "TOPIC:database",
 
   concepts = {
     composite_key = {
-      id = "CONCEPT/database/composite_key",
+      id = "CONCEPT@TOPIC:database//composite_key",
       key = "composite_key",
       kind = "concept",
       course_term = true,
@@ -31,7 +31,7 @@ let r = import "registry.ncl" in
       ],
     },
     current_state_and_event_history = {
-      id = "CONCEPT/database/current_state_and_event_history",
+      id = "CONCEPT@TOPIC:database//current_state_and_event_history",
       key = "current_state_and_event_history",
       kind = "concept",
       course_term = true,
@@ -63,7 +63,7 @@ let r = import "registry.ncl" in
 
   principles = {
     latest_accepted_update = {
-      id = "PRIN/database/latest_accepted_update",
+      id = "PRIN@TOPIC:database//latest_accepted_update",
       key = "latest_accepted_update",
       kind = "principle",
       course_term = true,
@@ -86,7 +86,7 @@ let r = import "registry.ncl" in
       related = [r.concepts.database.composite_key.id, r.concepts.database.current_state_and_event_history.id],
     },
     moving_preserves_total = {
-      id = "PRIN/database/moving_preserves_total",
+      id = "PRIN@TOPIC:database//moving_preserves_total",
       key = "moving_preserves_total",
       kind = "principle",
       course_term = true,
@@ -113,7 +113,7 @@ let r = import "registry.ncl" in
 
   tools = {
     psql = {
-      id = "TOOL/database/psql",
+      id = "TOOL@TOPIC:database//psql",
       key = "psql",
       kind = "tool",
       course_term = true,
@@ -124,7 +124,7 @@ let r = import "registry.ncl" in
       "%,
     },
     pgadmin = {
-      id = "TOOL/database/pgadmin",
+      id = "TOOL@TOPIC:database//pgadmin",
       key = "pgadmin",
       kind = "tool",
       course_term = true,
@@ -135,7 +135,7 @@ let r = import "registry.ncl" in
       "%,
     },
     postgresql = {
-      id = "TOOL/database/postgresql",
+      id = "TOOL@TOPIC:database//postgresql",
       key = "postgresql",
       kind = "tool",
       course_term = true,

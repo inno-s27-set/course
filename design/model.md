@@ -44,7 +44,7 @@ The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary
 > **Example — Lecture Polls.**
 > [A changed vote leaves the tally unchanged](../lectures/lecture-07/session.ncl).
 > The [browser comparison](plans/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) asks whether the page agrees with the server.
-> The [stored vote investigation](plans/plan/PLAN-07/brief.md#lab-07ex-02) asks what the stored choices imply.
+> The [stored vote investigation](plans/plan/PLAN-07/brief.md#exlab-07ex-02) asks what the stored choices imply.
 > Either question could also help investigate a different problem.
 
 Describe the [problem](helpers/README.md#define-a-problem) where students encounter it.
@@ -67,7 +67,7 @@ The plan specifies what a check samples.
 
 > **Example — Lecture Polls, week 7 pilot.**
 > Each voter contributes only their latest choice in a poll.
-> The [pilot’s `api-count` check](plans/plan/PLAN-07/plan.ncl) samples the result associated with [`PLAN-07/OUT-03`](plans/plan/PLAN-07/outcomes.ncl).
+> The [pilot’s `api-count` check](plans/plan/PLAN-07/plan.ncl) samples the result associated with [`OUT@PLAN-07//OUT-03`](plans/plan/PLAN-07/outcomes.ncl).
 > Students explain the erroneous allocation in a local replay.
 > The deployed API check is a separate grading requirement.
 > Running the check shows which counts the API actually returns.
@@ -365,7 +365,7 @@ Treat unverified support as an open question.
 When a capability is missing, students may complete the task yet lack the evidence needed to demonstrate the outcome.
 
 > **Example.**
-> In the [persistence exercise](plans/plan/PLAN-03/brief.md#lab-03ex-03), a record can survive a database restart and still disappear when the container is replaced.
+> In the [persistence exercise](plans/plan/PLAN-03/brief.md#exlab-03ex-03), a record can survive a database restart and still disappear when the container is replaced.
 > A restart alone cannot verify the repair.
 
 ## How the course team judges an iteration

@@ -4,7 +4,7 @@ from collections import defaultdict
 from typing import NamedTuple
 
 from format_views import format_page
-from plans import CURRICULUM, item_folder, generated_notice, load_plans
+from plans import CURRICULUM, activity_ref, exercise_part, exercise_ref, item_folder, generated_notice, lecture_activity_ref, load_plans
 from render_scope import catalogue_link, teaching_rows
 
 
@@ -14,14 +14,15 @@ class Event(NamedTuple):
     source: str
     role: str
     guidance: str = ""
-    operation: int = 0
+    operation: str = ""
+    operation_index: int = 0
 
     def describe(self):
         position = f"#{self.order}" if self.order is not None else "order unknown"
         detail = f" ({self.guidance})" if self.guidance else ""
         source = self.source
         if self.operation:
-            source += f" · operation {self.operation}"
+            source += f" · {self.operation}"
         if self.role == "assessment":
             source = f"[{source}](../plans/plan/PLAN-{self.week:02}/README.md#assessment-coverage)"
         return f"W{self.week} {position} · {source} · {self.role}{detail}"
@@ -33,11 +34,11 @@ def lab_steps(plan, index):
     steps = []
     entries = []
     for key in sorted(index[lab]["exercises"]):
-        scope = f"{lab}/{key}"
+        scope = exercise_ref(lab, key)
         exercise = index[scope]
         entries.append((len(steps), scope, exercise.get("requires", [])))
         for step in exercise.get("activities", []):
-            steps.append(dict(step, id=f"{scope}/{step['id']}"))
+            steps.append(dict(step, id=activity_ref(scope, step["id"])))
     return steps, entries
 
 
@@ -74,8 +75,8 @@ def trace(plans, labs):
             else:
                 position = 0 if source == "Lecture" else order[source]
                 if source in lecture_ids:
-                    source = f"Lecture/{source}"
-            event = Event(week, position, source, row.column, row.guidance, row.operation)
+                    source = lecture_activity_ref(plan.get("id", f"PLAN-{week:02}"), source)
+            event = Event(week, position, source, row.column, row.guidance, row.operation, row.operation_index)
             for item in row.refs:
                 evidence[item].append(event)
                 if row.column == "assume":
@@ -84,17 +85,17 @@ def trace(plans, labs):
     for (item, use), complete in sorted(needs.items(), key=lambda pair: pair[0][1]):
         events = evidence[item]
         # A sibling exercise may be skipped even when it appears earlier in the lab.
-        scope = "/".join(use.source.split("/")[:2])
+        scope = exercise_part(use.source)
         teaching = [e for e in events if e.role in ("introduce", "practice")
-                    and (e.week != use.week or not e.source.startswith("LAB-")
-                         or e.source.startswith(scope + "/"))]
+                    and (e.week != use.week or exercise_part(e.source) is None
+                         or (scope is not None and exercise_part(e.source) == scope))]
         if any(e.week < use.week or (
                 e.week == use.week and (e.order < use.order or (
-                    e.order == use.order and 0 < e.operation < use.operation))
-                and not (e.order == 0 and use.source.startswith("Lecture/"))
+                    e.order == use.order and 0 < e.operation_index < use.operation_index))
+                and not (e.order == 0 and use.source.startswith("ACT@"))
         ) for e in teaching):
             status = "Covered"
-        elif any((e.week, e.order, e.operation) >= (use.week, use.order, use.operation) for e in teaching):
+        elif any((e.week, e.order, e.operation_index) >= (use.week, use.order, use.operation_index) for e in teaching):
             status = "Late" if complete else "Late in mapped activities (earlier coverage unknown)"
         else:
             status = "Missing" if complete and not teaching else "Unknown"

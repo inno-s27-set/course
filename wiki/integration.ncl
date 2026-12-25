@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/integration",
+  id = "TOPIC:integration",
 
   tools = {
     git = {
-      id = "TOOL/integration/git",
+      id = "TOOL@TOPIC:integration//git",
       key = "git",
       kind = "tool",
       course_term = true,
@@ -15,7 +15,7 @@ let r = import "registry.ncl" in
       "%,
     },
     github = {
-      id = "TOOL/integration/github",
+      id = "TOOL@TOPIC:integration//github",
       key = "github",
       kind = "tool",
       course_term = true,
@@ -23,7 +23,7 @@ let r = import "registry.ncl" in
       definition = "GitHub hosts Git repositories and supports collaboration through issues, pull requests and code reviews.",
     },
     github_actions = {
-      id = "TOOL/integration/github_actions",
+      id = "TOOL@TOPIC:integration//github_actions",
       key = "github_actions",
       kind = "tool",
       course_term = true,
@@ -34,7 +34,7 @@ let r = import "registry.ncl" in
       "%,
     },
     lab_script = {
-      id = "TOOL/integration/lab_script",
+      id = "TOOL@TOPIC:integration//lab_script",
       key = "lab_script",
       kind = "tool",
       course_term = true,

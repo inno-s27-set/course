@@ -13,8 +13,8 @@ let plan = "design/plans/plan/PLAN-03/plan.ncl" in
 let lecture = "lectures/lecture-03/session.ncl" in
 let ex = fun n => "labs/lab-03/lab/exercises/exercise-0%{n}/exercise.ncl" in
 let point = fun loc label => { plan = "PLAN-03", location = loc, anchor = label } in
-let talk = fun name => point "lecture" name & { activity = name, operation = 1 } in
-let step = fun n name num => point "lab" name & { exercise = "EX-0%{n}", activity = name, operation = num } in
+let talk = fun name slug => point "lecture" name & { activity = name, operation = "OP@PLAN-03//ACT:%{name}//%{slug}" } in
+let step = fun n name slug => point "lab" name & { exercise = "EX-0%{n}", activity = name, operation = slug } in
 let start = point "quiz" "QUIZ-03" & { timing = "quiz_start" } in
 let end = point "lab" "Week 3 boundary" & { timing = "week_end" } in
 let event = fun pos src target role_ level aid task help =>
@@ -55,47 +55,47 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
     ] },
   ],
   operations = [
-    op (talk "isolate") "guided" "Staff mark service start times on the supplied timeline." [
+    op (talk "isolate" "mark-stalled-service") "guided" "Staff mark service start times on the supplied timeline." [
       need (lecture ++ " · isolate.results") identity "recognize" "A stable ID alone cannot exclude a restart.",
     ],
-    op (talk "layers") "guided" "Labelled diagram with two writes." [
+    op (talk "layers" "trace-writes") "guided" "Labelled diagram with two writes." [
       need (lecture ++ " · layers.task") { unresolved = "Directory path containment" } "apply"
         "Determine whether each write is inside the mounted directory.",
     ],
-    op (talk "predict-storage") "guided" "Two paths, one volume and a replacement." [
+    op (talk "predict-storage" "mark-surviving-records") "guided" "Two paths, one volume and a replacement." [
       need (lecture ++ " · predict-storage.results") reuse "apply" "Predict the mounted write separately from the discarded layer.",
     ],
-    op (step "1" "baseline" 1) "guided" "Seeded project, uptime probe and keyed lookup promised." [
+    op (step "1" "baseline" "start-inspect-lookup") "guided" "Seeded project, uptime probe and keyed lookup promised." [
       need (ex "1" ++ " · Draft exercise") t.terminal_and_shell.id "procedure" "Run the supplied docker compose ps command.",
       need (ex "1" ++ " · baseline.task") key "recognize" "Establish Ada’s A in poll 31 as the baseline.",
     ],
-    op (step "2" "recover" 3) "guided" "Project listing and logs supplied. Students choose the service." [
+    op (step "2" "recover" "restart-hung-app") "guided" "Project listing and logs supplied. Students choose the service." [
       need (ex "2" ++ " · recover.decisions") { unresolved = "Map service logs to the stalled component" } "apply"
         "Target only the application because the timeout alone does not locate the failure.",
     ],
-    op (step "2" "recover" 4) "guided" "Compare the retry with the initial probes." [
-      need (ex "2" ++ " · recover.operations 4") identity "apply" "Exclude a database restart using both ID and uptime.",
+    op (step "2" "recover" "retry-and-verify") "guided" "Compare the retry with the initial probes." [
+      need (ex "2" ++ " · recover.operations retry-and-verify") identity "apply" "Exclude a database restart using both ID and uptime.",
     ],
-    op (step "3" "compare" 3) "guided" "Replacement command supplied after evidence capture." [
-      need (ex "3" ++ " · compare.operations 3") key "procedure" "Repeat the same lookup after readiness to isolate the effect of replacement.",
+    op (step "3" "compare" "replace-postgresql") "guided" "Replacement command supplied after evidence capture." [
+      need (ex "3" ++ " · compare.operations replace-postgresql") key "procedure" "Repeat the same lookup after readiness to isolate the effect of replacement.",
     ],
-    op (step "3" "compare" 4) "guided" "Unavailable-storage control for the same key." [
-      need (ex "3" ++ " · compare.operations 4") status "apply" "A failed query cannot establish absence.",
+    op (step "3" "compare" "run-unavailable-control") "guided" "Unavailable-storage control for the same key." [
+      need (ex "3" ++ " · compare.operations run-unavailable-control") status "apply" "A failed query cannot establish absence.",
     ],
-    op (step "3" "compare" 5) "guided" "Compare the mount and data directory." [
-      need (ex "3" ++ " · compare.operations 5") mount "apply" "Explain why a mount at /backup misses writes under /data.",
+    op (step "3" "compare" "compare-mount") "guided" "Compare the mount and data directory." [
+      need (ex "3" ++ " · compare.operations compare-mount") mount "apply" "Explain why a mount at /backup misses writes under /data.",
     ],
-    op (step "4" "repair" 1) "unknown" "Patch supplied, prior application assumed." [
-      need (ex "4" ++ " · repair.operations 1") t.git.id "procedure" "Apply and inspect the mount diff.",
+    op (step "4" "repair" "apply-mount-patch") "unknown" "Patch supplied, prior application assumed." [
+      need (ex "4" ++ " · repair.operations apply-mount-patch") t.git.id "procedure" "Apply and inspect the mount diff.",
     ],
-    op (step "4" "repair" 4) "unknown" "Staging procedure provided." [
-      need (ex "4" ++ " · repair.operations 4") c.verify_deployment "apply" "Verify the serving revision before attributing persistence to the patch.",
+    op (step "4" "repair" "deploy-patch") "unknown" "Staging procedure provided." [
+      need (ex "4" ++ " · repair.operations deploy-patch") c.verify_deployment "apply" "Verify the serving revision before attributing persistence to the patch.",
     ],
-    op (step "4" "repair" 5) "guided" "Repeat the source changes on staging with a fresh vote." [
-      need (ex "4" ++ " · repair.operations 5") key "apply" "Use poll 32 consistently on staging rather than comparing against the local poll 31 fixture.",
+    op (step "4" "repair" "save-and-replace-in-staging") "guided" "Repeat the source changes on staging with a fresh vote." [
+      need (ex "4" ++ " · repair.operations save-and-replace-in-staging") key "apply" "Use poll 32 consistently on staging rather than comparing against the local poll 31 fixture.",
     ],
-    op (step "4" "repair" 6) "guided" "Explain automatic cleanup only." [
-      need (ex "4" ++ " · repair.operations 6") { unresolved = "Lab-specific resource retention policy" } "explain"
+    op (step "4" "repair" "explain-retained-state") "guided" "Explain automatic cleanup only." [
+      need (ex "4" ++ " · repair.operations explain-retained-state") { unresolved = "Lab-specific resource retention policy" } "explain"
         "Volume persistence alone cannot predict what the deployment script removes.",
     ],
   ],
@@ -106,13 +106,13 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
     quiz "4" c.verify_deployment "apply" "Select a check covering both deployed links",
     quiz "5" c.run_known_revision "recognize" "Identify the requested revision in a checkout log",
 
-    event (talk "layers") (lecture ++ " · layers.task") mount "demonstrate" "apply" "guided"
+    event (talk "layers" "trace-writes") (lecture ++ " · layers.task") mount "demonstrate" "apply" "guided"
       "Trace writes on either side of a mount" "Labelled paths and destinations.",
-    event (talk "predict-source") (lecture ++ " · predict-source.task") status "practise" "apply" "guided"
+    event (talk "predict-source" "compare-lookups") (lecture ++ " · predict-source.task") status "practise" "apply" "guided"
       "Separate an empty result from service failure" "Printed lookup outcomes.",
-    event (step "4" "repair" 3) (ex "4" ++ " · repair.operations 3") mount "practise" "apply" "guided"
+    event (step "4" "repair" "save-locally-and-replace") (ex "4" ++ " · repair.operations save-locally-and-replace") mount "practise" "apply" "guided"
       "Compare original and empty volumes" "Reattach the original and check each replacement.",
-    event (step "1" "baseline" 1) (ex "1" ++ " · Draft exercise") t.docker_compose.id "practise" "procedure" "guided"
+    event (step "1" "baseline" "start-inspect-lookup") (ex "1" ++ " · Draft exercise") t.docker_compose.id "practise" "procedure" "guided"
       "Identify application and database services" "docker compose ps supplied." & { evidence | force = "authored" },
     prompt "1" "baseline" c.inspect_stored_state "Confirm the initial vote" "Record service IDs and database uptime.",
     prompt "2" "recover" identity "Rule out a database restart" "Show the retry, original vote and uptime.",

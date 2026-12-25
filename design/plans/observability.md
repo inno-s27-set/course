@@ -19,14 +19,14 @@ It could still roll back.
 With other writes paused, compare committed reads from a separate database session before and after the request.
 For poll 17, Ana’s current choice should move from A to B while Ben’s stays A.
 This establishes the stored change at read time.
-Survival across replacement needs a [separate test](plan/PLAN-03/brief.md#lab-03ex-03).
+Survival across replacement needs a [separate test](plan/PLAN-03/brief.md#exlab-03ex-03).
 
 What if neither response carries an ID?
 Time, path and status leave the two events ambiguous.
 Repeat in isolation or obtain a shared identifier before attributing either event.
 
-[Week 4](plan/PLAN-04/README.md#instructor-guide) practises only the isolated, read-only version in [the staging investigation](plan/PLAN-04/brief.md#lab-04ex-02).
-The guided probe and retest share [`PLAN-04/OUT-02`](plan/PLAN-04/outcomes.ncl) and its route demonstration with Networking.
+[Week 4](plan/PLAN-04/README.md#instructor-guide) practises only the isolated, read-only version in [the staging investigation](plan/PLAN-04/brief.md#exlab-04ex-02).
+The guided probe and retest share [`OUT@PLAN-04//OUT-02`](plan/PLAN-04/outcomes.ncl) and its route demonstration with Networking.
 They establish application reachability.
 The vote investigation remains a proposal.
 

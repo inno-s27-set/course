@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/shell",
+  id = "TOPIC:shell",
 
   concepts = {
     shell_session = {
-      id = "CONCEPT/shell/shell_session",
+      id = "CONCEPT@TOPIC:shell//shell_session",
       key = "shell_session",
       kind = "concept",
       target = "shell-sessions",
@@ -24,7 +24,7 @@ let r = import "registry.ncl" in
       "%,
     },
     path = {
-      id = "CONCEPT/shell/path",
+      id = "CONCEPT@TOPIC:shell//path",
       key = "path",
       kind = "concept",
       title = "PATH",
@@ -61,7 +61,7 @@ let r = import "registry.ncl" in
 
   tools = {
     ripgrep = {
-      id = "TOOL/shell/ripgrep",
+      id = "TOOL@TOPIC:shell//ripgrep",
       key = "ripgrep",
       kind = "tool",
       course_term = true,
@@ -72,7 +72,7 @@ let r = import "registry.ncl" in
       "%,
     },
     terminal_and_shell = {
-      id = "TOOL/shell/terminal_and_shell",
+      id = "TOOL@TOPIC:shell//terminal_and_shell",
       key = "terminal_and_shell",
       kind = "tool",
       course_term = true,
@@ -83,7 +83,7 @@ let r = import "registry.ncl" in
       "%,
     },
     jq = {
-      id = "TOOL/shell/jq",
+      id = "TOOL@TOPIC:shell//jq",
       key = "jq",
       kind = "tool",
       course_term = true,

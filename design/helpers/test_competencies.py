@@ -3,7 +3,7 @@ import re
 import unittest
 
 from render_scope import HELPERS, activity_operations, render_pilot
-from plans import load_plans, wiki_path
+from plans import load_plans, operation_ref, wiki_path
 from render_competencies import html, load_competencies, model
 
 
@@ -23,8 +23,8 @@ class ReviewTests(unittest.TestCase):
         guide = guide.split("## Operations and tools", 1)[1]
         for step in self.pilot["activities"]:
             row = next(line for line in guide.splitlines() if line.startswith(f"| {step['id']} |"))
-            for number, op in enumerate(activity_operations(step), 1):
-                self.assertIn(f"{number}. {op['action']} {op['result']}", row)
+            for op in activity_operations(step):
+                self.assertIn(f"{operation_ref(step['id'], op)} · {op['action']} {op['result']}", row)
                 for tool in op["tools"]:
                     self.assertIn(wiki_path(tool), row)
         for outcome in self.pilot["outcomes"]:
@@ -37,7 +37,7 @@ class ReviewTests(unittest.TestCase):
         for group, field, value, error in [
             ("activities", "operations", [], "operation mapping"),
             ("activities", "no_operation", "Conflicting explanation", "operation mapping"),
-            ("activities", "operations", ["OP-999"], "Invalid operation"),
+            ("activities", "operations", ["OP@LAB-07//EX-01//ACT:start//missing"], "Invalid operation"),
             ("outcomes", "targets", ["CMP-999"], "CMP reference"),
             ("outcomes", "rationale", " ", "competency mapping"),
         ]:
@@ -49,7 +49,7 @@ class ReviewTests(unittest.TestCase):
                     render_pilot(pilot)
 
     def test_draft_without_activities_counts_once_in_a_mixed_lab(self):
-        ref = "LAB-07/EX-05"
+        ref = "EX@LAB-07//EX-05"
         self.pilot["exercises"][ref] = dict(title="Compare", minutes=10, implementation="draft")
         self.pilot["lab"]["tasks"].append([10, "Compare"])
         self.pilot["lab"]["minutes"] += 10
@@ -91,7 +91,7 @@ class ReviewTests(unittest.TestCase):
              ("defense", "response", "Proposed", "Rubric")})
         self.assertEqual(dict(db.execute("""
             SELECT dst,evidence FROM link JOIN item ON item.id=dst
-            WHERE src='PLAN-07/OUT-03' AND relation='check'""")),
+            WHERE src='OUT@PLAN-07//OUT-03' AND relation='check'""")),
             {"api-count": "Result", "replay-demo": "Sample", "report": "Completeness"})
         self.assertFalse(db.execute(
             "SELECT id FROM coverage WHERE NOT activities OR NOT checks").fetchall())
@@ -129,11 +129,11 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(gap.count("No mapping"), 11)
         lookup = page.split('<article id="CMP-012"')[1].split("</details>")[0]
         self.assertIn("Guided practice · Staff supply the lookup", lookup)
-        self.assertIn("PLAN-03/OUT-02 · predict-storage, predict-source, LAB-03/EX-03/compare", lookup)
-        self.assertIn("PLAN-03/OUT-03 · LAB-03/EX-04/repair", lookup)
+        self.assertIn("OUT@PLAN-03//OUT-02 · predict-storage, predict-source, ACT@LAB-03//EX-03//compare", lookup)
+        self.assertIn("OUT@PLAN-03//OUT-03 · ACT@LAB-03//EX-04//repair", lookup)
         self.assertIn("Independent attempt · Before hints", lookup)
         self.assertIn("select poll and voter filters", lookup)
-        self.assertIn("PLAN-07/OUT-01 · identify, history, LAB-07/EX-02/inspect, LAB-07/EX-02/join, LAB-07/EX-02/page", lookup)
+        self.assertIn("OUT@PLAN-07//OUT-01 · identify, history, ACT@LAB-07//EX-02//inspect, ACT@LAB-07//EX-02//join, ACT@LAB-07//EX-02//page", lookup)
         self.assertIn("local server event", lookup)
         self.assertEqual(lookup.split("Week 8</a>")[1].count("No mapping"), 4)
 
@@ -208,7 +208,7 @@ class ReviewTests(unittest.TestCase):
             self.build()
 
     def test_unknown_reference(self):
-        self.data["extra_competencies"]["PLAN-07/OUT-03"] = ["missing"]
+        self.data["extra_competencies"]["OUT@PLAN-07//OUT-03"] = ["missing"]
         with self.assertRaisesRegex(ValueError, "Unknown competency"):
             self.build()
 

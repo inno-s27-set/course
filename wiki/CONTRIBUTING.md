@@ -50,12 +50,12 @@ For example, [container storage](containers/storage.md) covers three concepts an
 
 The [topic index](README.md#topics) lists each registered article once.
 Declare the topic ID at the top level of the document.
-The builder checks that it matches `TOPIC/` followed by the source path without `.ncl`.
-For example, `devshell.ncl` declares `TOPIC/devshell` alongside the term `CONCEPT/devshell/devshell`.
+The builder checks that it matches `TOPIC:` followed by the source path without `.ncl`.
+For example, `devshell.ncl` declares `TOPIC:devshell` alongside the term `CONCEPT@TOPIC:devshell//devshell`.
 The registry exposes the whole document, including `r.topics.devshell.id` and `r.topics.devshell.article.title`.
 Use the full article path without `.ncl` as one registry key.
 Quote keys that contain a slash.
-For example, `r.topics."containers/storage".id` is `TOPIC/containers/storage`.
+For example, `r.topics."containers/storage".id` is `TOPIC:containers/storage`.
 If you add `containers.ncl`, its ID is available as `r.topics.containers.id`.
 
 Import the registry directly so Nickel’s Go to Definition can follow references to the original fields.
@@ -66,11 +66,11 @@ List the terms in reading order in `article.sections` alongside ordinary section
 ```nickel
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/architecture",
+  id = "TOPIC:architecture",
 
   concepts = {
     server = {
-      id = "CONCEPT/architecture/server",
+      id = "CONCEPT@TOPIC:architecture//server",
       key = "server", kind = "concept",
       title = "Server",
       definition = "A server responds to client requests.",
@@ -115,9 +115,9 @@ examples = [
 ],
 ```
 
-Write each ID as `PREFIX/article_path/key`.
+Write each ID as `PREFIX@TOPIC:article_path//key`.
 The catalog checks the prefix (`CONCEPT`, `PRIN` or `TOOL`), article path and key.
-For example, set `id = "CONCEPT/containers/storage/bind_mount"` for the concept keyed `bind_mount` in `containers/storage.ncl`.
+For example, set `id = "CONCEPT@TOPIC:containers/storage//bind_mount"` for the concept keyed `bind_mount` in `containers/storage.ncl`.
 The binding `r.concepts."containers/storage".bind_mount` returns the term record.
 Use `.id` for links and `.title` for its display name.
 Use registry fields in `related`.
@@ -151,7 +151,7 @@ Use `heading` to preserve a published heading when changing the index title.
 
 Use a separate page when readers need to follow evidence across topics.
 List `examples/data_loss_after_redeployment.ncl` under `examples` in `wiki.ncl` to register [Data loss after redeployment](examples/data_loss_after_redeployment.md) as `r.examples.data_loss_after_redeployment`.
-This field imports the example record. The catalog assigns it the ID `EXAMPLE/data_loss_after_redeployment`.
+This field imports the example record. The catalog assigns it the ID `EXAMPLE:data_loss_after_redeployment`.
 Use one snake_case filename directly under `examples/`.
 The builder adds the page to the [worked example index](examples/README.md) and links back from each listed topic and term.
 An investigation leaves topic membership unchanged.

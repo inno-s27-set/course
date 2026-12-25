@@ -104,7 +104,7 @@ def load(root=None):
             if ref not in known_topics:
                 raise ValueError(f'{example["id"]}: unknown topic {ref}')
         for ref in example["terms"]:
-            if ref not in known_terms or not ref.startswith(("CONCEPT/", "PRIN/")):
+            if ref not in known_terms or not ref.startswith(("CONCEPT@", "PRIN@")):
                 raise ValueError(f'{example["id"]}: expected a concept or principle, got {ref}')
     terms = {}
     keys = set()
@@ -187,7 +187,7 @@ def render(spec):
                                    + "\n\n[All topics](../README.md#topics)\n")
     term_ids = {(term["page"], term["key"]): ref for ref, term in terms.items()}
     for entry in spec["topics"]:
-        topic = entry["id"].removeprefix("TOPIC/")
+        topic = entry["id"].removeprefix("TOPIC:")
         article = spec["articles"][topic]
         directory = posixpath.dirname(topic) or "."
         blocks = []

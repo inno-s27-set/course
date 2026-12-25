@@ -1,8 +1,8 @@
 {
-  id = "TOPIC/evidence",
+  id = "TOPIC:evidence",
   concepts = {
     prediction = {
-      id = "CONCEPT/evidence/prediction",
+      id = "CONCEPT@TOPIC:evidence//prediction",
       key = "prediction",
       kind = "concept",
       title = "Prediction",
@@ -13,7 +13,7 @@
       "%,
     },
     observation = {
-      id = "CONCEPT/evidence/observation",
+      id = "CONCEPT@TOPIC:evidence//observation",
       key = "observation",
       kind = "concept",
       title = "Observation",
@@ -25,7 +25,7 @@
       "%,
     },
     run_record = {
-      id = "CONCEPT/evidence/run_record",
+      id = "CONCEPT@TOPIC:evidence//run_record",
       key = "run_record",
       kind = "concept",
       title = "Investigation record",
@@ -51,7 +51,7 @@
   },
   principles = {
     scope_of_evidence = {
-      id = "PRIN/evidence/scope_of_evidence",
+      id = "PRIN@TOPIC:evidence//scope_of_evidence",
       key = "scope_of_evidence",
       kind = "principle",
       title = "Evidence supports a claim only under the observed conditions",

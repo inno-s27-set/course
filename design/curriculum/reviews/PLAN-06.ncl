@@ -108,7 +108,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "Proposed single-worker launch and staging log comparison use a count example. No confirmed Week 6 launch configuration.",
     review end (backend ++ "#L63-L72") "planned" "partial" trace "Transfer limit"
       "Wrong-choice diagnosis is separate from the status decision. Its proposed branch cannot identify the Week 6 defect.",
-    review end "design/plans/plan/PLAN-06/brief.md · LAB-06/EX-01–04" "authored" "partial" (trace @ stack)
+    review end "design/plans/plan/PLAN-06/brief.md · EX@LAB-06//EX-01–04" "authored" "partial" (trace @ stack)
       "Draft prompts" "No implementation, API contract, patch, seed reset, test command or assertions. Exercise sections do not establish operation order.",
     review end "labs/lab-06/lab/lab.ncl · software_requirements" "planned" "partial" stack "Starter requirements"
       "Handler, staging events and resettable tests requested. Tool listing alone cannot establish pytest practice.",

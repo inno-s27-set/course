@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/access",
+  id = "TOPIC:access",
 
   concepts = {
     authorization = {
-      id = "CONCEPT/access/authorization",
+      id = "CONCEPT@TOPIC:access//authorization",
       key = "authorization",
       kind = "concept",
       course_term = true,

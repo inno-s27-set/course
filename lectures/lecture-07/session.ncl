@@ -23,6 +23,8 @@ let material = import "lecture.ncl" in
           outcomes = [r.outcomes.plan_07.trace_vote],
           operations = [
             {
+              key = "match-voter-account",
+              id = "OP@PLAN-07//ACT:keys//match-voter-account",
               action = "Browse the choices and match a voter to an account.",
               result = "The poll and voter together identify a choice.",
               role = "introduce",
@@ -37,6 +39,8 @@ let material = import "lecture.ncl" in
           outcomes = [r.outcomes.plan_07.trace_vote],
           operations = [
             {
+              key = "mark-affected-row",
+              id = "OP@PLAN-07//ACT:identify//mark-affected-row",
               action = "Mark the row affected by the switch.",
               result = "The marked row belongs to voter 8 in poll 41.",
               role = "guided",
@@ -52,6 +56,8 @@ let material = import "lecture.ncl" in
           outcomes = [r.outcomes.plan_07.trace_vote],
           operations = [
             {
+              key = "tally-updates-separately",
+              id = "OP@PLAN-07//ACT:history//tally-updates-separately",
               action = "Tally the ordered updates and the current rows separately.",
               result = "Poll 41 has A/B counts of 1/2 for events and 1/1 for current choices.",
               role = "guided",
@@ -67,6 +73,8 @@ let material = import "lecture.ncl" in
           outcomes = [r.outcomes.plan_07.trace_vote],
           operations = [
             {
+              key = "filter-choices",
+              id = "OP@PLAN-07//ACT:lookup//filter-choices",
               action = "Filter the choices by poll and voter.",
               result = "The query returns B for voter 8 in poll 41.",
               role = "introduce",
@@ -74,12 +82,16 @@ let material = import "lecture.ncl" in
               requires = [r.concepts.composite_key.id],
             },
             {
+              key = "join-accounts",
+              id = "OP@PLAN-07//ACT:lookup//join-accounts",
               action = "Join accounts by voter ID.",
               result = "Each returned ID has a matching name.",
               role = "introduce",
               tools = [r.tools.pgadmin.id],
             },
             {
+              key = "rerun-after-switch",
+              id = "OP@PLAN-07//ACT:lookup//rerun-after-switch",
               action = "After voter 8 switches to A in poll 41, rerun the lookup in a separate session.",
               result = "The committed choice is A. Voter 9’s choice and the row in poll 42 are unchanged.",
               role = "introduce",
@@ -96,6 +108,8 @@ let material = import "lecture.ncl" in
           outcomes = [r.outcomes.plan_07.explain_count],
           operations = [
             {
+              key = "group-before-after",
+              id = "OP@PLAN-07//ACT:group//group-before-after",
               action = "Group choices before and after filtering to poll 41.",
               result = "A/B changes from 2/1 across both polls to 1/1 in poll 41.",
               role = "introduce",
@@ -117,6 +131,8 @@ let material = import "lecture.ncl" in
           outcomes = [r.outcomes.plan_07.distinguish_faults],
           operations = [
             {
+              key = "predict-groups",
+              id = "OP@PLAN-07//ACT:forecast-counts//predict-groups",
               action = "Predict the groups after voter 9 switches to A.",
               result = "A/B should be 2/0. The reported 1/1 has the right total but the wrong distribution.",
               role = "guided",

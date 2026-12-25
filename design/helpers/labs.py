@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from plans import HELPERS, ROUTINE, export_nickel, load_registry, localize_outcomes, operation_learning, validate_activity
+from plans import HELPERS, ROUTINE, activity_ref, exercise_ref, export_nickel, load_registry, localize_outcomes, operation_learning, operation_ref, validate_activity
 
 
 def check_refs(owner, refs, known):
@@ -22,13 +22,14 @@ def index_activities(scope, activities, registry, index):
     """Resolve activity prerequisites here. The weekly plan resolves outcomes."""
     earlier = set()
     for step in activities:
-        ref = f"{scope}/{step['id']}"
+        ref = activity_ref(scope, step["id"])
         check_refs(ref, step.get("requires", []), earlier)
         check_refs(ref, step.get("teaching", {}), registry["items"])
         validate_activity(step, lecture=False)
         for op in step["operations"]:
             check_refs(ref, (item for item, _ in operation_learning(op)), registry["items"])
             check_refs(ref, op.get("tools", []), registry["tools"].values())
+            add(index, operation_ref(ref, op), op)
         add(index, ref, step)
         earlier.add(step["id"])
 
@@ -62,7 +63,7 @@ def index_lab(checkout, lab):
         raise ValueError(f"{ident}: shared routine must be 0 or {shared} minutes")
     lab["exercises"] = dict(sorted(lab["exercises"].items()))
     for key, exercise in lab["exercises"].items():
-        ref = f"{ident}/{key}"
+        ref = exercise_ref(ident, key)
         if exercise["id"] != key:
             raise ValueError(f"{ident}: expected {key}, found {exercise['id']}")
         add(index, ref, exercise)
@@ -85,8 +86,9 @@ def index_lab(checkout, lab):
 
 
 def resolve(course, ref):
-    lab = ref.split("/")[0]
-    if not re.fullmatch(r"LAB-[0-9]{2}", lab):
+    match = re.match(r"(?:(?:EX|ACT|CAP|OP)@)?(LAB-[0-9]{2})(?://|$)", ref)
+    lab = match.group(1) if match else ref.split("/")[0].split("//")[0]
+    if not match:
         raise ValueError(f"Invalid lab ID {lab}")
     index = load_lab(course / "labs" / lab.lower())
     if ref not in index:

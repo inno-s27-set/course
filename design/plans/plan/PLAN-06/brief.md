@@ -11,7 +11,7 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### LAB-06/EX-01
+### EX@LAB-06//EX-01
 
 1. Prepare the vote change · 10 min
 
@@ -27,7 +27,7 @@ Check that Ana has an existing vote and record the poll ID and choice before swi
 
 Not specified yet.
 
-### LAB-06/EX-02
+### EX@LAB-06//EX-02
 
 2. Trace a vote change · 25 min
 
@@ -47,7 +47,7 @@ Identify the value that selected the branch and compare the returned status with
 
 Not specified yet.
 
-### LAB-06/EX-03
+### EX@LAB-06//EX-03
 
 3. Check the status repair · 30 min
 
@@ -67,7 +67,7 @@ Explain what the second request reveals about the caller and input.
 
 Not specified yet.
 
-### LAB-06/EX-04
+### EX@LAB-06//EX-04
 
 4. Test a switch after closure · 35 min
 
@@ -98,9 +98,9 @@ Not specified yet.
 - Define activities for the scheduled exercises.
 - Specify the lecture activities and their software needs.
 - Identify the checks and their evidence.
-- LAB-06/EX-01 lacks a lab implementation.
-- LAB-06/EX-02 lacks a lab implementation.
-- LAB-06/EX-03 lacks a lab implementation.
-- LAB-06/EX-04 lacks a lab implementation.
+- EX@LAB-06//EX-01 lacks a lab implementation.
+- EX@LAB-06//EX-02 lacks a lab implementation.
+- EX@LAB-06//EX-03 lacks a lab implementation.
+- EX@LAB-06//EX-04 lacks a lab implementation.
 - Capability support remains unverified in this brief.
   Check behavior on the pinned build.

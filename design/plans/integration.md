@@ -24,8 +24,8 @@ What if the probe returns no revision?
 Record identity as unresolved and obtain a build identifier before blaming the tested change.
 If the green run only checked formatting, even a matching build leaves vote behavior untested.
 
-[Week 4](plan/PLAN-04/README.md#instructor-guide) guides deployment in [`PLAN-04/OUT-01`](plan/PLAN-04/outcomes.ncl) and samples it in the build demonstration.
-[The staging investigation](plan/PLAN-04/brief.md#lab-04ex-03) assumes deployment during the route retest.
+[Week 4](plan/PLAN-04/README.md#instructor-guide) guides deployment in [`OUT@PLAN-04//OUT-01`](plan/PLAN-04/outcomes.ncl) and samples it in the build demonstration.
+[The staging investigation](plan/PLAN-04/brief.md#exlab-04ex-03) assumes deployment during the route retest.
 Check the intended revision again after the patch.
 The workflow comparison is an extension.
 [Week 2](plan/PLAN-02/README.md) uses a results link repair.

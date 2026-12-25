@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/observability",
+  id = "TOPIC:observability",
 
   tools = {
     openobserve = {
-      id = "TOOL/observability/openobserve",
+      id = "TOOL@TOPIC:observability//openobserve",
       key = "openobserve",
       kind = "tool",
       course_term = true,

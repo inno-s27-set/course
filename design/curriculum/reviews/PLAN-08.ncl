@@ -113,7 +113,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
       "Reverse order separates greatest from latest. Expected counts are calibration evidence. No student execution established.",
     review end (testing ++ "#L36-L43") "planned" "partial" checks "Support and order"
       "Proposal asks for independent prediction and a no-switch control. Draft EX-04 supplies directions and omits that control.",
-    review end "design/plans/plan/PLAN-08/brief.md · LAB-08/EX-01–04" "authored" "partial" (ci @ checks)
+    review end "design/plans/plan/PLAN-08/brief.md · EX@LAB-08//EX-01–04" "authored" "partial" (ci @ checks)
       "Draft prompts" "No implementation, commands, actual workflow, reports, patches or reset instructions. Within-exercise timing unresolved.",
     review end "labs/lab-08/lab/lab.ncl · software_requirements" "planned" "partial" [t.pytest.id, t.browser.id, t.openobserve.id]
       "Starter" "Browser journey, staging events and two repairs requested. Stack names alone cannot establish tool practice.",

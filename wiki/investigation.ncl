@@ -1,8 +1,8 @@
 {
-  id = "TOPIC/investigation",
+  id = "TOPIC:investigation",
   concepts = {
     failure = {
-      id = "CONCEPT/investigation/failure",
+      id = "CONCEPT@TOPIC:investigation//failure",
       key = "failure",
       kind = "concept",
       title = "Failure",
@@ -19,7 +19,7 @@
       "%,
     },
     hypothesis = {
-      id = "CONCEPT/investigation/hypothesis",
+      id = "CONCEPT@TOPIC:investigation//hypothesis",
       key = "hypothesis",
       kind = "concept",
       title = "Hypothesis",
@@ -34,7 +34,7 @@
       "%,
     },
     fault_localization = {
-      id = "CONCEPT/investigation/fault_localization",
+      id = "CONCEPT@TOPIC:investigation//fault_localization",
       key = "fault_localization",
       kind = "concept",
       title = "Fault localization",
@@ -54,7 +54,7 @@
   },
   principles = {
     shared_prediction = {
-      id = "PRIN/investigation/shared_prediction",
+      id = "PRIN@TOPIC:investigation//shared_prediction",
       key = "shared_prediction",
       kind = "principle",
       title = "A shared prediction cannot distinguish two explanations",

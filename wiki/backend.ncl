@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/backend",
+  id = "TOPIC:backend",
 
   tools = {
     python_debugger = {
-      id = "TOOL/backend/python_debugger",
+      id = "TOOL@TOPIC:backend//python_debugger",
       key = "python_debugger",
       kind = "tool",
       course_term = true,
@@ -12,7 +12,7 @@ let r = import "registry.ncl" in
       definition = "A Python debugger pauses a running program at breakpoints and lets the programmer step through code and inspect variables in each stack frame.",
     },
     swagger_ui = {
-      id = "TOOL/backend/swagger_ui",
+      id = "TOOL@TOPIC:backend//swagger_ui",
       key = "swagger_ui",
       kind = "tool",
       course_term = true,
@@ -23,7 +23,7 @@ let r = import "registry.ncl" in
       "%,
     },
     fastapi = {
-      id = "TOOL/backend/fastapi",
+      id = "TOOL@TOPIC:backend//fastapi",
       key = "fastapi",
       kind = "tool",
       course_term = true,

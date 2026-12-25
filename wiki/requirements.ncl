@@ -1,8 +1,8 @@
 {
-  id = "TOPIC/requirements",
+  id = "TOPIC:requirements",
   concepts = {
     functional_requirement = {
-      id = "CONCEPT/requirements/functional_requirement",
+      id = "CONCEPT@TOPIC:requirements//functional_requirement",
       key = "functional_requirement",
       kind = "concept",
       title = "Functional requirement",
@@ -17,7 +17,7 @@
       "%,
     },
     acceptance_criterion = {
-      id = "CONCEPT/requirements/acceptance_criterion",
+      id = "CONCEPT@TOPIC:requirements//acceptance_criterion",
       key = "acceptance_criterion",
       kind = "concept",
       title = "Acceptance criterion",
@@ -31,7 +31,7 @@
       "%,
     },
     state_transition = {
-      id = "CONCEPT/requirements/state_transition",
+      id = "CONCEPT@TOPIC:requirements//state_transition",
       key = "state_transition",
       kind = "concept",
       title = "State transition",
@@ -53,7 +53,7 @@
   },
   principles = {
     independent_expectation = {
-      id = "PRIN/requirements/independent_expectation",
+      id = "PRIN@TOPIC:requirements//independent_expectation",
       key = "independent_expectation",
       kind = "principle",
       title = "Derive the expected result independently of the implementation",

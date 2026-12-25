@@ -1,8 +1,8 @@
 {
-  id = "TOPIC/patches",
+  id = "TOPIC:patches",
   concepts = {
     working_tree = {
-      id = "CONCEPT/patches/working_tree",
+      id = "CONCEPT@TOPIC:patches//working_tree",
       key = "working_tree",
       kind = "concept",
       title = "Working tree",
@@ -16,7 +16,7 @@
       "%,
     },
     unified_diff = {
-      id = "CONCEPT/patches/unified_diff",
+      id = "CONCEPT@TOPIC:patches//unified_diff",
       key = "unified_diff",
       kind = "concept",
       title = "Unified diff",
@@ -40,7 +40,7 @@
       "%,
     },
     patch = {
-      id = "CONCEPT/patches/patch",
+      id = "CONCEPT@TOPIC:patches//patch",
       key = "patch",
       kind = "concept",
       title = "Applying a patch with GNU patch",

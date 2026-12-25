@@ -23,6 +23,7 @@ let state = r.concepts.current_state_and_event_history.id in
       id = "orient",
       operations = [
         {
+          id = "read-starting-poll",
           action = "Read the starting poll aloud.",
           result = "The group identifies the seeded poll.",
           role = "guided",
@@ -38,6 +39,7 @@ let state = r.concepts.current_state_and_event_history.id in
       id = "trace",
       operations = [
         {
+          id = "annotate-events",
           action = "Annotate the printed events.",
           result = "The trace shows the order of changes.",
           role = "guided",

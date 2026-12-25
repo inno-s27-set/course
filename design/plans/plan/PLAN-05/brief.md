@@ -11,7 +11,7 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### LAB-05/EX-01
+### EX@LAB-05//EX-01
 
 1. Start the local teacher session · 10 min
 
@@ -28,7 +28,7 @@ Keep the poll open and credentials private.
 
 Not specified yet.
 
-### LAB-05/EX-02
+### EX@LAB-05//EX-02
 
 2. Trace a teacher session · 20 min
 
@@ -48,7 +48,7 @@ Keep session credentials out of your notes.
 
 Not specified yet.
 
-### LAB-05/EX-03
+### EX@LAB-05//EX-03
 
 3. Inspect the ownership check · 30 min
 
@@ -66,7 +66,7 @@ Show which IDs were compared and explain how the comparison affected the respons
 
 Not specified yet.
 
-### LAB-05/EX-04
+### EX@LAB-05//EX-04
 
 4. Check both teachers · 40 min
 
@@ -99,9 +99,9 @@ Not specified yet.
 - Define activities for the scheduled exercises.
 - Specify the lecture activities and their software needs.
 - Identify the checks and their evidence.
-- LAB-05/EX-01 lacks a lab implementation.
-- LAB-05/EX-02 lacks a lab implementation.
-- LAB-05/EX-03 lacks a lab implementation.
-- LAB-05/EX-04 lacks a lab implementation.
+- EX@LAB-05//EX-01 lacks a lab implementation.
+- EX@LAB-05//EX-02 lacks a lab implementation.
+- EX@LAB-05//EX-03 lacks a lab implementation.
+- EX@LAB-05//EX-04 lacks a lab implementation.
 - Capability support remains unverified in this brief.
   Check behavior on the pinned build.

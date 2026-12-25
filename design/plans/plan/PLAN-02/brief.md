@@ -11,7 +11,7 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ## Scheduled lab exercises
 
-### LAB-02/EX-01
+### EX@LAB-02//EX-01
 
 1. Run the local app · 10 min
 
@@ -28,7 +28,7 @@ Leave the links unchanged for the trace.
 
 Not specified yet.
 
-### LAB-02/EX-02
+### EX@LAB-02//EX-02
 
 2. Trace the wrong results link · 25 min
 
@@ -46,7 +46,7 @@ Identify a revision where both links worked and show the change that affected th
 
 Not specified yet.
 
-### LAB-02/EX-03
+### EX@LAB-02//EX-03
 
 3. Review the link correction · 35 min
 
@@ -66,7 +66,7 @@ Which behavior did the workflow check?
 
 Not specified yet.
 
-### LAB-02/EX-04
+### EX@LAB-02//EX-04
 
 4. Verify the deployed revision · 30 min
 
@@ -95,9 +95,9 @@ Not specified yet.
 - Define activities for the scheduled exercises.
 - Specify the lecture activities and their software needs.
 - Identify the checks and their evidence.
-- LAB-02/EX-01 lacks a lab implementation.
-- LAB-02/EX-02 lacks a lab implementation.
-- LAB-02/EX-03 lacks a lab implementation.
-- LAB-02/EX-04 lacks a lab implementation.
+- EX@LAB-02//EX-01 lacks a lab implementation.
+- EX@LAB-02//EX-02 lacks a lab implementation.
+- EX@LAB-02//EX-03 lacks a lab implementation.
+- EX@LAB-02//EX-04 lacks a lab implementation.
 - Capability support remains unverified in this brief.
   Check behavior on the pinned build.

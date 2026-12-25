@@ -5,7 +5,7 @@ from typing import NamedTuple
 
 from format_views import format_pages
 from plans import catalogue_title as read_title
-from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, item_folder, ROUTINE, PLANS,
+from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, outcome_ref, ROUTINE, PLANS,
                    activity_operations, operation_learning, generated_notice, load_plans, nickel_notice, scheduled, validate, validate_schedule)
 
 HEADER = generated_notice("render_scope.py", "design/plans/plan/PLAN-*/plan.ncl",
@@ -21,7 +21,7 @@ def problem_lines(owner):
 
 
 def exercise_link(ref, record, brief="brief.md"):
-    anchor = ref.lower().replace("/", "")
+    anchor = heading_anchor(ref)
     return f"[{ref} · {record['title']}]({brief}#{anchor})"
 
 
@@ -198,15 +198,16 @@ class TeachingRow(NamedTuple):
     label: str
     column: str
     guidance: str
-    operation: int = 0
+    operation: str = ""
+    operation_index: int = 0
 
 
 def teaching_rows(plan):
     rows = []
 
-    def row(source, refs, anchor, label, column, guidance="", operation=0):
+    def row(source, refs, anchor, label, column, guidance="", operation="", operation_index=0):
         item_links(refs)
-        rows.append(TeachingRow(source, refs, anchor, label, column, guidance, operation))
+        rows.append(TeachingRow(source, refs, anchor, label, column, guidance, operation, operation_index))
 
     lecture = plan.get("lecture", {})
     if "introduce" in lecture:
@@ -223,7 +224,7 @@ def teaching_rows(plan):
             for ref, role in operation_learning(op):
                 label, column, guidance = ACTIVITY_ROLES[role]
                 row(step["id"], [ref], "operations-and-tools", f"{number}. {label}",
-                    column, guidance, number)
+                    column, guidance, operation_ref_for_step(plan, step, op), number)
     required = {}
     for outcome in plan.get("outcomes", []):
         if "items" in outcome:
@@ -278,10 +279,10 @@ def topic_coverage(plans, members):
             if row.column in ("introduce", "practice") and row.anchor != "teaching-links":
                 timed_sources.add(row.source)
             destination = f"{path}#{row.anchor}" if "outcomes" in plan else f"../plans/plan/{plan['id']}/plan.ncl"
-            source = f"{plan['id']}/{row.source}" if row.column == "required" else row.source
+            source = outcome_ref(plan["id"], row.source) if row.column == "required" else row.source
             link = f"[{source}]({destination})"
             if row.operation:
-                link += f" · operation {row.operation}"
+                link += f" · {row.operation}"
             if row.guidance:
                 link += f" ({row.guidance})"
             for ref in row.refs:
@@ -319,7 +320,7 @@ def topic_coverage(plans, members):
     return "\n".join(lines)
 
 
-def pilot_mappings(outcomes, activities):
+def pilot_mappings(outcomes, activities, plan=None):
     lines = [
         "## Operations and tools", "",
         "Each row shows one expected path. Students may take another path. Results describe what to look for.",
@@ -329,12 +330,13 @@ def pilot_mappings(outcomes, activities):
     ]
     for step in activities:
         links = []
-        for number, op in enumerate(activity_operations(step), 1):
+        for op in activity_operations(step):
             tools = ", ".join(catalogue_link(ref, "wiki") for ref in op.get("tools", []))
             if not tools:
                 tools = "No tools" if "tools" in op else "Tools unknown"
             label = ACTIVITY_ROLES[op["role"]][0]
-            links.append(f"{number}. {op['action']} {op['result']} ({label} · {tools})")
+            ref = operation_ref_for_step(plan, step, op) if plan else op.get("id", "")
+            links.append(f"{ref} · {op['action']} {op['result']} ({label} · {tools})")
         detail = "<br>".join(links)
         lines.append(f"| {step['id']} | {detail} |")
     lines.extend([
@@ -428,7 +430,7 @@ def render_pilot(pilot):
             lines.extend(["Draft exercise. Activities have yet to be defined.", ""])
     lines.extend([
         *teaching_links(pilot),
-        *pilot_mappings(outcomes, scheduled(pilot)), "",
+        *pilot_mappings(outcomes, scheduled(pilot), pilot), "",
         "## Assessment coverage", "",
         pilot.get("assessment_notes", ""), "",
         "| Evidence type | Related outcomes | What to check | Limits of the evidence |",

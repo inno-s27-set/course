@@ -70,7 +70,7 @@ The browser comparison is part of the scheduled trace.
 Count its minutes only once.
 
 Unscheduled.
-[LAB-07/EX-02/page](plan/PLAN-07/README.md#instructor-guide) now covers this comparison in Lab 07.
+[ACT@LAB-07//EX-02//page](plan/PLAN-07/README.md#instructor-guide) now covers this comparison in Lab 07.
 The original proposal follows.
 Record Ana’s change while voting is open and compare the fresh results response with the page after closure.
 Identify the first observed discrepancy.

@@ -1,10 +1,10 @@
 let r = import "registry.ncl" in
 {
-  id = "TOPIC/devshell",
+  id = "TOPIC:devshell",
 
   tools = {
     vs_code = {
-      id = "TOOL/devshell/vs_code",
+      id = "TOOL@TOPIC:devshell//vs_code",
       key = "vs_code",
       kind = "tool",
       course_term = true,
@@ -12,7 +12,7 @@ let r = import "registry.ncl" in
       definition = "Visual Studio Code (VS Code) is a source code editor with an integrated terminal, debugging tools and extensions for individual languages.",
     },
     nix = {
-      id = "TOOL/devshell/nix",
+      id = "TOOL@TOPIC:devshell//nix",
       key = "nix",
       kind = "tool",
       course_term = true,
@@ -20,7 +20,7 @@ let r = import "registry.ncl" in
       definition = "Nix is a package manager and build system that can provide a project-specific development shell with a defined set of tools and dependencies.",
     },
     nickel = {
-      id = "TOOL/devshell/nickel",
+      id = "TOOL@TOPIC:devshell//nickel",
       key = "nickel",
       kind = "tool",
       course_term = true,
@@ -35,7 +35,7 @@ let r = import "registry.ncl" in
       "% }],
     },
     direnv = {
-      id = "TOOL/devshell/direnv",
+      id = "TOOL@TOPIC:devshell//direnv",
       key = "direnv",
       kind = "tool",
       course_term = true,
@@ -43,7 +43,7 @@ let r = import "registry.ncl" in
       definition = "direnv is a shell extension that loads environment variables from an authorized `.envrc` file on entering a directory and restores the previous environment on leaving it.",
     },
     pnpm = {
-      id = "TOOL/devshell/pnpm",
+      id = "TOOL@TOPIC:devshell//pnpm",
       key = "pnpm",
       kind = "tool",
       course_term = true,
@@ -54,7 +54,7 @@ let r = import "registry.ncl" in
       "%,
     },
     gitlens = {
-      id = "TOOL/devshell/gitlens",
+      id = "TOOL@TOPIC:devshell//gitlens",
       key = "gitlens",
       kind = "tool",
       course_term = true,
@@ -65,7 +65,7 @@ let r = import "registry.ncl" in
 
   concepts = {
     devshell = {
-      id = "CONCEPT/devshell/devshell",
+      id = "CONCEPT@TOPIC:devshell//devshell",
       key = "devshell",
       kind = "concept",
       title = "Nix devShell",

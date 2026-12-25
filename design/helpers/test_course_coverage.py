@@ -12,7 +12,7 @@ from course_coverage import analyze, load_course
 
 PLAN = "PLAN-01"
 ITEM = "CMP-007"
-EX = "LAB-01/EX-01"
+EX = "EX@LAB-01//EX-01"
 
 
 def point(**kw):
@@ -30,9 +30,9 @@ def edge(item):
 class CoverageTests(unittest.TestCase):
     def setUp(self):
         self.plan = dict(id=PLAN, week=1, exercises={EX: {}}, activities=[
-            dict(id=EX + "/run", exercise=EX, operations=[dict(role="guided")] * 4)])
-        self.first = point(activity="run", operation=1)
-        self.second = point(activity="run", operation=2)
+            dict(id="ACT@LAB-01//EX-01//run", exercise=EX, operations=[dict(id=f"op-{name}", role="guided") for name in ("one", "two", "three", "four")])])
+        self.first = point(activity="run", operation="op-one")
+        self.second = point(activity="run", operation="op-two")
         self.end = point(timing="week_end")
         self.review = dict(reviews=[dict(items=[ITEM], through=self.end,
                                          evidence="planned", status="complete")])
@@ -62,13 +62,13 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(len(entry.later), 1)
 
     def test_checks_and_unordered_links(self):
-        self.plan["checks"] = [dict(id="test", checkpoint=EX + "/run", tested_tools=[ITEM]),
+        self.plan["checks"] = [dict(id="test", checkpoint="ACT@LAB-01//EX-01//run", tested_tools=[ITEM]),
                                dict(id="oral", items=[ITEM])]
         for d in self.run_events(event("introduce", self.first)):
             self.assertEqual(d.introduction, "unknown")
             self.assertEqual(len(d.uncertain), 1)
         with self.assertRaisesRegex(ValueError, "operation"):
-            self.run_events(event("check", dict(self.first, operation=5)))
+            self.run_events(event("check", dict(self.first, operation="op-nine")))
 
     def test_paths_from_teaching_cycle_diamond_and_unresolved(self):
         self.review["intrinsic"] = [
@@ -115,9 +115,9 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(reading.path[0].item, "B")
 
     def test_sibling_exercise_and_unknown_timing(self):
-        other = "LAB-01/EX-02"
+        other = "EX@LAB-01//EX-02"
         self.plan["exercises"][other] = {}
-        self.plan["activities"].append(dict(id=other + "/next", exercise=other))
+        self.plan["activities"].append(dict(id="ACT@LAB-01//EX-02//next", exercise=other))
         sibling = point(activity="next")
         sibling["exercise"] = "EX-02"
         use, = self.run_events(event("introduce", self.first), event("assume", sibling))
@@ -133,7 +133,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(direct.path[0].support, "copy")
         self.assertEqual(indirect.path[0], direct.path[0])
         self.assertEqual(indirect.path[1].source, "article")
-        self.assertEqual(indirect.path[1].at["operation"], 2)
+        self.assertEqual(indirect.path[1].at["operation"], "op-two")
 
     def test_curl_requirements_depend_on_the_operation(self):
         curl = dict(edge("curl"), performance="procedure")
@@ -147,7 +147,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(
             [(d.path[0].at["operation"], d.path[0].item, d.path[0].performance)
              for d in self.run_events()],
-            [(1, "curl", "procedure"), (2, "curl", "apply"), (2, "published_port", "changed_case")])
+            [("op-one", "curl", "procedure"), ("op-two", "curl", "apply"), ("op-two", "published_port", "changed_case")])
 
     def test_report_checks_are_read_only_and_findings_are_advisory(self):
         check = event("check", self.first, performance="apply", guidance="independent")
@@ -198,7 +198,7 @@ class CoverageTests(unittest.TestCase):
                             for d in course.demands))
         self.assertTrue(any(e.source == "sample" for e in course.events))
         scheduled = [e for e in course.events if e.at.get("check") == "recovery-demo"]
-        self.assertTrue(any(e.item.startswith("TOOL/") for e in scheduled))
+        self.assertTrue(any(e.item.startswith("TOOL@") for e in scheduled))
         self.assertTrue(all(e.at["_position"] for e in scheduled))
 
 
