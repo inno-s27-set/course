@@ -29,7 +29,7 @@ class WikiTest(unittest.TestCase):
         root = self.checkout()
         shell = root / "shell.ncl"
         shell.write_text(shell.read_text().replace(
-            'title = "PATH", aliases = ["search path"]',
+            'title = "PATH",\n      aliases = ["search path"]',
             'title = "Command search", aliases = ["PATH", "search path"]'))
         with patch.object(build, "ROOT", root):
             pages, bindings = build.render(build.load())
@@ -156,7 +156,8 @@ Subsequent explanation.""")
         pages, bindings = build.render(self.spec)
         key = "data_loss_after_redeployment"
         ref = build.nickel(f"let r = {bindings} in r.examples.{key}", build.ROOT)
-        self.assertEqual(ref, "EXAMPLE/" + key)
+        self.assertEqual(ref, build.nickel(f'import "examples/{key}.ncl"', build.ROOT))
+        self.assertEqual(ref["title"], "Data loss after redeployment")
         self.assertNotIn("examples", self.spec["registry"]["topics"])
         self.assertIn("(examples/README.md)", pages["README.md"])
         self.assertIn(f"({key}.md)", pages["examples/README.md"])

@@ -50,11 +50,11 @@
     "database" = topics."database".principles,
   },
   examples = {
-    "data_loss_after_redeployment" = "EXAMPLE/data_loss_after_redeployment",
-    "unreachable_forecast" = "EXAMPLE/unreachable_forecast",
-    "meal_counts" = "EXAMPLE/meal_counts",
-    "stale_release" = "EXAMPLE/stale_release",
-    "wrong_temperature" = "EXAMPLE/wrong_temperature",
-    "wrong_file" = "EXAMPLE/wrong_file",
+    "data_loss_after_redeployment" = import "examples/data_loss_after_redeployment.ncl",
+    "unreachable_forecast" = import "examples/unreachable_forecast.ncl",
+    "meal_counts" = import "examples/meal_counts.ncl",
+    "stale_release" = import "examples/stale_release.ncl",
+    "wrong_temperature" = import "examples/wrong_temperature.ncl",
+    "wrong_file" = import "examples/wrong_file.ncl",
   },
 }

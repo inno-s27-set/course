@@ -150,7 +150,8 @@ Use `heading` to preserve a published heading when changing the index title.
 ## Writing a worked investigation
 
 Use a separate page when readers need to follow evidence across topics.
-List `examples/data_loss_after_redeployment.ncl` under `examples` in `wiki.ncl` to register [Data loss after redeployment](examples/data_loss_after_redeployment.md) as `r.examples.data_loss_after_redeployment` (`EXAMPLE/data_loss_after_redeployment`).
+List `examples/data_loss_after_redeployment.ncl` under `examples` in `wiki.ncl` to register [Data loss after redeployment](examples/data_loss_after_redeployment.md) as `r.examples.data_loss_after_redeployment`.
+This field imports the example record. The catalog assigns it the ID `EXAMPLE/data_loss_after_redeployment`.
 Use one snake_case filename directly under `examples/`.
 The builder adds the page to the [worked example index](examples/README.md) and links back from each listed topic and term.
 An investigation leaves topic membership unchanged.

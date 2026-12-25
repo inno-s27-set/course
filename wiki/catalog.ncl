@@ -84,6 +84,6 @@ fun sources investigations =>
         (
           std.array.map (fun e => { path = e.path, value = e.section }) entries
           @ std.array.map (fun s => { path = ["topics", s.name], value = s.load }) sources
-          @ std.array.map (fun e => { path = e.path, value = e.id }) examples
+          @ std.array.map (fun s => { path = ["examples", s.name], value = s.load }) investigations
         ),
   }
