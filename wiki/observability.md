@@ -50,5 +50,6 @@ A request ID can connect log entries from several services.
 ## Worked examples
 
 - [A greenhouse at 20 °F](examples/wrong_temperature.md)
+- [Three explanations for a shortened journey](examples/missing_minutes.md)
 
 [All concepts](README.md#concepts)

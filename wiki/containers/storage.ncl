@@ -189,6 +189,24 @@ let r = import "../registry.ncl" in
           The cluster needs additional configuration and maintenance, including a way to make persistent data available where the workload runs.
         "%,
       },
+      {
+        title = "Keep comparison runs separate",
+        body = m%"
+          Compose normally uses the project directory name for the project name.
+          An explicit project name can override it.
+          From each disposable project directory, run `docker compose --env-file .env.dev config` with that project’s own environment file in place of `.env.dev`.
+          Inspect the resolved project name, published ports and mounts locally because the output can contain secrets.
+          Different project names separate default project volumes.
+          A shared bind path, external volume or explicitly named volume can still connect the copies to the same data.
+
+          Use the same environment file and project selection for every command.
+          With that selection, `up --build --wait` builds images and waits for services to be running or healthy.
+          Use `exec` to run a check inside a running service and `logs` to inspect its output.
+          Run `down` before starting another copy on the same host ports.
+          This removes the project’s containers and networks while retaining named volumes.
+          Verify the [starting data](../experiments.md) separately before each case.
+        "%,
+      },
       tools.docker,
       tools.docker_compose,
     ],

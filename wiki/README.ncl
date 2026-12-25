@@ -9,6 +9,21 @@
   symptoms = "Symptoms",
   problems = [
     {
+      label = "Both repairs pass",
+      target = "examples/shipping_fee.md",
+      detail = "on the reported inputs",
+    },
+    {
+      label = "The second run succeeds",
+      target = "examples/second_run.md",
+      detail = "with the same command",
+    },
+    {
+      label = "The displayed value is wrong",
+      target = "examples/missing_minutes.md",
+      detail = "despite a successful request",
+    },
+    {
       label = "Permission denied (publickey)",
       target = "ssh.md#permission-denied-publickey",
       detail = "when connecting to the VM",

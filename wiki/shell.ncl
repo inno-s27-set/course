@@ -101,6 +101,33 @@ let r = import "registry.ncl" in
     sections = [
       concepts.shell_session,
       concepts.path,
+      {
+        title = "Read a command that copies a workspace",
+        body = m%"
+          Read this illustration from the source directory in a Linux shell.
+          Each destination must be a new sibling directory outside the source.
+
+          ```sh
+          for copy in trial_one trial_two; do
+              mkdir "../$copy" && tar -cf - . | tar -xf - -C "../$copy"
+          done
+          ```
+
+          The loop assigns each name to `copy` in turn.
+          The pipeline runs only if directory creation succeeds.
+          The first tar writes an archive of the current directory to standard output.
+          The pipe feeds it to the second tar, which extracts into the destination.
+          This copies hidden files too.
+          Use disposable input without credentials and verify each destination before editing.
+          In `patch -p1 < change.patch`, the shell instead connects a file to [the command’s input](patches.md).
+
+          The expression `$(basename "$PWD")` captures the current directory name.
+          In `export REVISION=$(basename "$PWD")`, later child processes inherit that label.
+          In `REVISION=trial_one printenv REVISION`, only that command receives the override.
+          A label identifies a run by convention.
+          Check the actual source and running build separately.
+        "%,
+      },
       tools.ripgrep,
       tools.terminal_and_shell,
       tools.jq,

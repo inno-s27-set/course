@@ -34,6 +34,31 @@ If it describes an alias or function, the shell has a definition for that name t
 
 [Missing command](devshell.md#missing-command) · [Unexpected version](devshell.md#different-versions) · [All concepts](README.md#concepts)
 
+## Read a command that copies a workspace
+
+Read this illustration from the source directory in a Linux shell.
+Each destination must be a new sibling directory outside the source.
+
+```sh
+for copy in trial_one trial_two; do
+    mkdir "../$copy" && tar -cf - . | tar -xf - -C "../$copy"
+done
+```
+
+The loop assigns each name to `copy` in turn.
+The pipeline runs only if directory creation succeeds.
+The first tar writes an archive of the current directory to standard output.
+The pipe feeds it to the second tar, which extracts into the destination.
+This copies hidden files too.
+Use disposable input without credentials and verify each destination before editing.
+In `patch -p1 < change.patch`, the shell instead connects a file to [the command’s input](patches.md).
+
+The expression `$(basename "$PWD")` captures the current directory name.
+In `export REVISION=$(basename "$PWD")`, later child processes inherit that label.
+In `REVISION=trial_one printenv REVISION`, only that command receives the override.
+A label identifies a run by convention.
+Check the actual source and running build separately.
+
 ## ripgrep
 
 ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories.

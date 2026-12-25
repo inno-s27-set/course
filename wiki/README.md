@@ -14,6 +14,12 @@ Open a link in a new tab to keep your place in the lab.
 - [Continuous integration and deployment](integration.md)
 - [Who can change a resource?](access.md)
 - [Checking results and measuring time](testing.md)
+- [Deriving expected behavior](requirements.md)
+- [Investigating a failure](investigation.md)
+- [Designing a controlled comparison](experiments.md)
+- [Comparing proposed repairs](repairs.md)
+- [Recording and justifying conclusions](evidence.md)
+- [Inspecting and applying source changes](patches.md)
 - [Evaluating quality claims](quality.md)
 - [Identifying rows and tracking changes](database.md)
 - [Client-server architecture](architecture.md)
@@ -38,7 +44,28 @@ Open a link in a new tab to keep your place in the lab.
 - [Published port](networking.md#published_port)
 - [Authorization](access.md#authorization)
 - [Test oracle](testing.md#test_oracle)
+- [Equivalence partitioning](testing.md#equivalence_partitioning)
+- [Boundary value analysis](testing.md#boundary_value_analysis)
 - [Measurement boundary](testing.md#measurement_boundary)
+- [Functional requirement](requirements.md#functional_requirement)
+- [Acceptance criterion](requirements.md#acceptance_criterion)
+- [State transition](requirements.md#state_transition)
+- [Failure](investigation.md#failure)
+- [Hypothesis](investigation.md#hypothesis)
+- [Fault localization](investigation.md#fault_localization)
+- [Test fixture](experiments.md#test_fixture)
+- [Baseline](experiments.md#baseline)
+- [Controlled experiment](experiments.md#controlled_experiment)
+- [Repeatability and reproducibility](experiments.md#repeatability)
+- [Distinguishing test case](repairs.md#distinguishing_case)
+- [Counterexample](repairs.md#counterexample)
+- [Regression](repairs.md#regression)
+- [Prediction](evidence.md#prediction)
+- [Observation](evidence.md#observation)
+- [Investigation record](evidence.md#run_record)
+- [Working tree](patches.md#working_tree)
+- [Unified diff](patches.md#unified_diff)
+- [Applying a patch with GNU patch](patches.md#patch)
 - [Composite key](database.md#composite_key)
 - [Current state and event history](database.md#current_state_and_event_history)
 - [Server (client-server architecture)](architecture.md#server)
@@ -49,6 +76,11 @@ Open a link in a new tab to keep your place in the lab.
 - [A container keeps its writable layer across restarts](containers/storage.md#restart_preserves_writable_layer)
 - [A replacement can reuse mounted data](containers/storage.md#replacement_reuses_mounted_data)
 - [A loopback-only publication excludes direct requests to the host IP](networking.md#loopback_only_publication)
+- [Derive the expected result independently of the implementation](requirements.md#independent_expectation)
+- [A shared prediction cannot distinguish two explanations](investigation.md#shared_prediction)
+- [State left by one run can change the next result](experiments.md#isolate_runs)
+- [Passing examples leave untested behavior open](repairs.md#passing_examples)
+- [Evidence supports a claim only under the observed conditions](evidence.md#scope_of_evidence)
 - [The latest accepted update determines a replacement value](database.md#latest_accepted_update)
 - [Moving one item between groups preserves the total](database.md#moving_preserves_total)
 
@@ -90,6 +122,9 @@ Open a link in a new tab to keep your place in the lab.
 
 ## Symptoms
 
+- [Both repairs pass](examples/shipping_fee.md) on the reported inputs
+- [The second run succeeds](examples/second_run.md) with the same command
+- [The displayed value is wrong](examples/missing_minutes.md) despite a successful request
 - [Permission denied (publickey)](ssh.md#permission-denied-publickey) when connecting to the VM
 - [uv: command not found](devshell.md#missing-command) or `zsh: command not found: uv`
 - [The wrong version of uv runs](devshell.md#different-versions) after entering the lab shell

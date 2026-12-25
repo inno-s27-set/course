@@ -23,6 +23,31 @@ let r = import "registry.ncl" in
         }
       ],
     },
+    equivalence_partitioning = {
+      id = "CONCEPT/testing/equivalence_partitioning",
+      key = "equivalence_partitioning",
+      kind = "concept",
+      title = "Equivalence partitioning",
+      definition = m%"
+        Group inputs that the specification treats alike, then pick a representative from each group.
+        For a locker accepting whole parcel weights from 1 through 20 kg, try a weight below the range, one inside and one above.
+        A single ordinary parcel exercises only acceptance.
+        Check the refusal reason too, so an unrelated error cannot pass as the expected rejection.
+      "%,
+    },
+    boundary_value_analysis = {
+      id = "CONCEPT/testing/boundary_value_analysis",
+      key = "boundary_value_analysis",
+      kind = "concept",
+      title = "Boundary value analysis",
+      definition = m%"
+        Test the values at a transition and their nearest neighbors.
+        For the locker, try 0, 1, 2, 19, 20 and 21 kg.
+        A comparison using less than instead of less than or equal can reject 20 while accepting 19.
+        These cases come from the specification (black-box testing).
+        Reading a candidate’s branches to find another [distinguishing case](repairs.md) adds white-box testing.
+      "%,
+    },
     measurement_boundary = {
       id = "CONCEPT/testing/measurement_boundary",
       key = "measurement_boundary",
@@ -74,6 +99,8 @@ let r = import "registry.ncl" in
     title = "Checking results and measuring time",
     sections = [
       concepts.test_oracle,
+      concepts.equivalence_partitioning,
+      concepts.boundary_value_analysis,
       concepts.measurement_boundary,
       {
         title = "Choose a check for the claim",

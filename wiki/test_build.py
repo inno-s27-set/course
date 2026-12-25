@@ -401,6 +401,10 @@ Subsequent explanation.""")
                     "integration.md", "examples/unreachable_forecast.md",
                     "browser.md", "backend.md", "observability.md",
                     "examples/wrong_temperature.md", "quality.md", "examples/wrong_file.md",
+                    "requirements.md", "investigation.md", "experiments.md",
+                    "repairs.md", "evidence.md", "patches.md",
+                    "examples/missing_minutes.md", "examples/second_run.md",
+                    "examples/shipping_fee.md",
                     "examples/meal_counts.md", "examples/stale_release.md"}
         self.assertEqual({str(p.relative_to(output)) for p in output.rglob("*")
                           if p.is_file()}, expected)

@@ -14,6 +14,27 @@ The same input can expose different defects depending on what the check compares
 
 Worked examples · [A meal change with the right total](examples/meal_counts.md) · [A passing test and an old download](examples/stale_release.md) · [A fast download with the wrong file](examples/wrong_file.md)
 
+<a id="equivalence_partitioning"></a>
+
+## Equivalence partitioning
+
+Group inputs that the specification treats alike, then pick a representative from each group.
+For a locker accepting whole parcel weights from 1 through 20 kg, try a weight below the range, one inside and one above.
+A single ordinary parcel exercises only acceptance.
+Check the refusal reason too, so an unrelated error cannot pass as the expected rejection.
+
+<a id="boundary_value_analysis"></a>
+
+## Boundary value analysis
+
+Test the values at a transition and their nearest neighbors.
+For the locker, try 0, 1, 2, 19, 20 and 21 kg.
+A comparison using less than instead of less than or equal can reject 20 while accepting 19.
+These cases come from the specification (black-box testing).
+Reading a candidate’s branches to find another [distinguishing case](repairs.md) adds white-box testing.
+
+Worked examples · [Two shipping repairs pass the original checks](examples/shipping_fee.md)
+
 <a id="measurement_boundary"></a>
 
 ## Measurement boundary
@@ -92,5 +113,6 @@ It controls browser interactions and can record a trace of page state and networ
 - [A meal change with the right total](examples/meal_counts.md)
 - [A passing test and an old download](examples/stale_release.md)
 - [A fast download with the wrong file](examples/wrong_file.md)
+- [Two shipping repairs pass the original checks](examples/shipping_fee.md)
 
 [All concepts](README.md#concepts)
