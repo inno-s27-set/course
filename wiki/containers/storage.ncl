@@ -1,5 +1,7 @@
 let r = import "../registry.ncl" in
 {
+  id = "TOPIC/containers/storage",
+
   concepts = {
     container_writable_layer = {
       id = "CONCEPT/containers/storage/container_writable_layer",

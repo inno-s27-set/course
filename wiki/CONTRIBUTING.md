@@ -49,12 +49,14 @@ Keep related explanations together.
 For example, [container storage](containers/storage.md) covers three concepts and two principles.
 
 The [topic index](README.md#topics) lists each registered article once.
-The path determines its identity.
-For example, `devshell.ncl` supplies `r.topics.devshell` (`TOPIC/devshell`) alongside the term `CONCEPT/devshell/devshell`.
-The nested path `containers/storage.ncl` supplies `r.topics.containers.storage` (`TOPIC/containers/storage`).
-When a topic gains children, use `_id` for the parent reference.
-For example, adding `containers.ncl` alongside the storage article gives `r.topics.containers._id` the value `TOPIC/containers`.
-Update references to the parent when adding its first child or removing its last.
+Declare the topic ID at the top level of the document.
+The builder checks that it matches `TOPIC/` followed by the source path without `.ncl`.
+For example, `devshell.ncl` declares `TOPIC/devshell` alongside the term `CONCEPT/devshell/devshell`.
+The registry exposes the whole document, including `r.topics.devshell.id` and `r.topics.devshell.article.title`.
+Nested topics follow the directory structure.
+For example, `r.topics.containers.storage.id` is `TOPIC/containers/storage`.
+If you add `containers.ncl`, its ID is available as `r.topics.containers.id`.
+Keep child file stems distinct from parent fields such as `id`, `article`, `concepts`, `principles` and `tools`.
 Keep a parent term key distinct from a child file stem when both articles register terms of the same kind.
 For example, a concept keyed `storage` in `containers.ncl` would occupy the namespace used by concepts in `containers/storage.ncl`.
 
@@ -66,6 +68,8 @@ List the terms in reading order in `article.sections` alongside ordinary section
 ```nickel
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/architecture",
+
   concepts = {
     server = {
       id = "CONCEPT/architecture/server",
@@ -154,7 +158,7 @@ Supply a title, a Markdown body, one or more topics and the specific concepts an
 For example, these fields connect a storage investigation to the terms behind its checks.
 
 ```nickel
-topics = [r.topics.containers.storage, r.topics.database],
+topics = [r.topics.containers.storage.id, r.topics.database.id],
 terms = [
   r.concepts.containers.storage.named_volume.id,
   r.principles.containers.storage.replacement_reuses_mounted_data.id,

@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/testing",
+
   concepts = {
     test_oracle = {
       id = "CONCEPT/testing/test_oracle",

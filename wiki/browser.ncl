@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/browser",
+
   tools = {
     browser = {
       id = "TOOL/browser/browser",

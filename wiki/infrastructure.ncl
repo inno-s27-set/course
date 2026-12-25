@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/infrastructure",
+
   concepts = {
     server = {
       id = "CONCEPT/infrastructure/server",

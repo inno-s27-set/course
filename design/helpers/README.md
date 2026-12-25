@@ -79,7 +79,7 @@ List them in a plan’s optional `readings` array to link them from the weekly p
 Keep the plan’s `notes` path for the instructor guide.
 
 > **Example.**
-> With `r` bound to the registry, add `readings = [r.topics.containers.storage, r.examples.data_loss_after_redeployment]` to a plan.
+> With `r` bound to the registry, add `readings = [r.topics.containers.storage.id, r.examples.data_loss_after_redeployment]` to a plan.
 
 Assign each concept, principle, tool and competency a unique lower snake_case `key` within its catalog.
 Set it in the wiki article for concepts, principles and tools and in the course Nickel source for competencies.

@@ -64,7 +64,8 @@ def generate(design, check):
     wiki = build.load(design.parent / "wiki")
     terms = wiki["course_terms"]
     paths = {entry["id"]: ".".join(entry["path"]) for entry in wiki["entries"]}
-    for entry in wiki["topics"] + wiki["examples"]:
+    lines.append("  topics = wiki.topics,")
+    for entry in wiki["examples"]:
         group, *fields = entry["path"]
         path = ".".join(json.dumps(field) for field in fields)
         lines.append(f'  {group}.{path} = "{entry["id"]}",')

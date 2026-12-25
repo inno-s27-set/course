@@ -4,22 +4,7 @@
 # Direct edits will be overwritten.
 let wiki = import "../wiki/registry.ncl" in
 {
-  topics."devshell" = "TOPIC/devshell",
-  topics."shell" = "TOPIC/shell",
-  topics."ssh" = "TOPIC/ssh",
-  topics."containers"."storage" = "TOPIC/containers/storage",
-  topics."networking" = "TOPIC/networking",
-  topics."integration" = "TOPIC/integration",
-  topics."access" = "TOPIC/access",
-  topics."testing" = "TOPIC/testing",
-  topics."quality" = "TOPIC/quality",
-  topics."database" = "TOPIC/database",
-  topics."architecture" = "TOPIC/architecture",
-  topics."browser" = "TOPIC/browser",
-  topics."backend" = "TOPIC/backend",
-  topics."observability" = "TOPIC/observability",
-  topics."infrastructure" = "TOPIC/infrastructure",
-  topics."python" = "TOPIC/python",
+  topics = wiki.topics,
   examples."data_loss_after_redeployment" = "EXAMPLE/data_loss_after_redeployment",
   examples."unreachable_forecast" = "EXAMPLE/unreachable_forecast",
   examples."meal_counts" = "EXAMPLE/meal_counts",

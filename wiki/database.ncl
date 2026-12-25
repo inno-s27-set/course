@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/database",
+
   concepts = {
     composite_key = {
       id = "CONCEPT/database/composite_key",

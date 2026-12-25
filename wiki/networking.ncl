@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/networking",
+
   concepts = {
     loopback_address = {
       id = "CONCEPT/networking/loopback_address",

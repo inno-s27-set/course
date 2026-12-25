@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/devshell",
+
   tools = {
     vs_code = {
       id = "TOOL/devshell/vs_code",

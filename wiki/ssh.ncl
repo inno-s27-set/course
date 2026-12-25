@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/ssh",
+
   concepts = {
     ssh_keys = {
       id = "CONCEPT/ssh/ssh_keys",

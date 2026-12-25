@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/access",
+
   concepts = {
     authorization = {
       id = "CONCEPT/access/authorization",

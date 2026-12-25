@@ -65,6 +65,7 @@ class WikiTest(unittest.TestCase):
         article = root / "architecture.ncl"
         source = """
             {
+              id = "TOPIC/architecture",
               concepts.server = {title = "Web server", id = "CONCEPT/architecture/server", key = "server", kind = "concept",
                  definition = "A server responds to requests.",
                  continue_paragraph = true,
@@ -128,8 +129,8 @@ Subsequent explanation.""")
         pages, _ = build.render(self.spec)
         topics = {t["id"]: t["members"] for t in self.spec["topics"]}
         registry = self.spec["registry"]["topics"]
-        self.assertEqual(registry["devshell"], "TOPIC/devshell")
-        self.assertEqual(registry["containers"]["storage"], "TOPIC/containers/storage")
+        self.assertEqual(registry["devshell"]["id"], "TOPIC/devshell")
+        self.assertEqual(registry["containers"]["storage"]["id"], "TOPIC/containers/storage")
         self.assertIn("CONCEPT/devshell/devshell", topics["TOPIC/devshell"])
         self.assertIn("TOOL/devshell/nix", topics["TOPIC/devshell"])
         self.assertEqual(topics["TOPIC/architecture"], ["CONCEPT/architecture/server"])
@@ -180,8 +181,8 @@ Subsequent explanation.""")
         path = root / "examples/data_loss_after_redeployment.ncl"
         source = path.read_text()
         for old, new, error in [
-            ("r.topics.database", '"TOPIC/missing"', "unknown topic"),
-            ("r.topics.database", "r.concepts.database.composite_key.id", "unknown topic"),
+            ("r.topics.database.id", '"TOPIC/missing"', "unknown topic"),
+            ("r.topics.database.id", "r.concepts.database.composite_key.id", "unknown topic"),
             ("r.concepts.database.composite_key.id", '"CONCEPT/database/missing"', "concept or principle"),
             ("r.principles.containers.storage.restart_preserves_writable_layer.id",
              '"PRIN/containers/storage/missing"', "concept or principle"),
@@ -281,18 +282,32 @@ Subsequent explanation.""")
                                         text=True, capture_output=True)
                 self.assertNotEqual(result.returncode, 0, result.stdout)
 
+    def test_topic_documents(self):
+        for name, article in self.spec["articles"].items():
+            self.assertEqual(self.spec["bindings"].count(f'import "{name}.ncl"'), 1)
+            topic = self.spec["registry"]["topics"]
+            for part in name.split("/"):
+                topic = topic[part]
+            self.assertEqual(topic["article"], article)
+            self.assertEqual(topic["id"], f"TOPIC/{name}")
+
+        root = self.checkout()
+        path = root / "networking.ncl"
+        path.write_text(path.read_text().replace("TOPIC/networking", "TOPIC/wrong"))
+        result = subprocess.run([sys.executable, "build.py"], cwd=root, text=True,
+                                capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Expected topic ID TOPIC/networking", result.stderr)
+
     def test_path_and_section_determine_identity(self):
         root = self.checkout()
         manifest = root / "wiki.ncl"
         manifest.write_text(manifest.read_text().replace(
             'articles = [', 'articles = ["networking/http.ncl",'))
-        # The parent topic becomes a record once the first child is registered.
-        for example in (root / "examples").glob("*.ncl"):
-            example.write_text(example.read_text().replace(
-                "r.topics.networking", "r.topics.networking._id"))
         (root / "networking").mkdir()
         (root / "networking/http.ncl").write_text('''
             let r = import "../registry.ncl" in {
+              id = "TOPIC/networking/http",
               concepts.server = {title = "Server", id = "CONCEPT/networking/http/server", kind = "concept", key = "server",
                  definition = "An HTTP server responds to HTTP requests.",
                  related = [r.concepts.architecture.server.id]},
@@ -306,8 +321,8 @@ Subsequent explanation.""")
             pages, bindings = build.render(build.load())
         (root / "registry.ncl").write_text(bindings)
         topics = build.nickel(bindings, root)["topics"]
-        self.assertEqual(topics["networking"]["_id"], "TOPIC/networking")
-        self.assertEqual(topics["networking"]["http"], "TOPIC/networking/http")
+        self.assertEqual(topics["networking"]["id"], "TOPIC/networking")
+        self.assertEqual(topics["networking"]["http"]["id"], "TOPIC/networking/http")
         self.assertEqual(build.nickel(bindings, root)["concepts"]["networking"]["http"]["server"]["id"],
                          "CONCEPT/networking/http/server")
         self.assertIn("(../architecture.md#server)", pages["networking/http.md"])

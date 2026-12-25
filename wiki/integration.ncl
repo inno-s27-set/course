@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/integration",
+
   tools = {
     git = {
       id = "TOOL/integration/git",

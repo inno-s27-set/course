@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/backend",
+
   tools = {
     python_debugger = {
       id = "TOOL/backend/python_debugger",

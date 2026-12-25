@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/python",
+
   tools = {
     uv = {
       id = "TOOL/python/uv",

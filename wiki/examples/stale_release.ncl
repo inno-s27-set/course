@@ -1,7 +1,7 @@
 let r = import "../registry.ncl" in
 {
   title = "A passing test and an old download",
-  topics = [r.topics.integration, r.topics.testing],
+  topics = [r.topics.integration.id, r.topics.testing.id],
   terms = [r.concepts.testing.test_oracle.id],
   body = m%"
     A museum’s catalog export should quote titles that contain commas.

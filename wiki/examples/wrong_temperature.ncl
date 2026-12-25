@@ -1,7 +1,7 @@
 let r = import "../registry.ncl" in
 {
   title = "A greenhouse at 20 °F",
-  topics = [r.topics.architecture, r.topics.browser, r.topics.backend, r.topics.observability],
+  topics = [r.topics.architecture.id, r.topics.browser.id, r.topics.backend.id, r.topics.observability.id],
   terms = [r.concepts.architecture.server.id],
   body = m%"
     A fictional greenhouse dashboard shows 20 °F for sensor 6. Its fixed sample is 20 °C.

@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/observability",
+
   tools = {
     openobserve = {
       id = "TOOL/observability/openobserve",

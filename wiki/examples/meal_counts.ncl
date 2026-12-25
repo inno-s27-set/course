@@ -1,7 +1,7 @@
 let r = import "../registry.ncl" in
 {
   title = "A meal change with the right total",
-  topics = [r.topics.database, r.topics.testing],
+  topics = [r.topics.database.id, r.topics.testing.id],
   terms = [
     r.concepts.database.composite_key.id,
     r.concepts.database.current_state_and_event_history.id,

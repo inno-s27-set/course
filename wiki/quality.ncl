@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/quality",
+
   article = {
     title = "Evaluating quality claims",
     members = [r.concepts.testing.measurement_boundary.id],

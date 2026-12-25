@@ -1,7 +1,7 @@
 let r = import "../registry.ncl" in
 {
   title = "A forecast only the VM can reach",
-  topics = [r.topics.networking, r.topics.integration],
+  topics = [r.topics.networking.id, r.topics.integration.id],
   terms = [
     r.concepts.networking.loopback_address.id,
     r.concepts.networking.published_port.id,

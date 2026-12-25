@@ -1,5 +1,7 @@
 let r = import "registry.ncl" in
 {
+  id = "TOPIC/shell",
+
   concepts = {
     shell_session = {
       id = "CONCEPT/shell/shell_session",

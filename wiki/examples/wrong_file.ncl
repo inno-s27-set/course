@@ -1,7 +1,7 @@
 let r = import "../registry.ncl" in
 {
   title = "A fast download with the wrong file",
-  topics = [r.topics.quality, r.topics.testing, r.topics.access],
+  topics = [r.topics.quality.id, r.topics.testing.id, r.topics.access.id],
   terms = [r.concepts.testing.measurement_boundary.id, r.concepts.testing.test_oracle.id, r.concepts.access.authorization.id],
   body = m%"
     A fictional photo archive reports that 39 of 40 downloads passed. On an isolated copy of build 8,

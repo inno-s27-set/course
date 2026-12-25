@@ -22,18 +22,19 @@ in
 fun sources investigations => {
   articles = std.array.map (fun source => {
     topic = source.name,
+    id = source.load.id | std.contract.custom (fun _ id =>
+      if id == "TOPIC/%{source.name}" then 'Ok id
+      else 'Error {message = "Expected topic ID TOPIC/%{source.name}"}),
     article = source.load.article | C.Article,
   }) sources,
   entries = std.array.flat_map entries_for articles,
   topics = std.array.map (fun item =>
     let name = item.topic in
-    let parent = std.array.any (fun s => std.string.is_match "^%{name}/" s.name) sources in
     let local = std.array.map (fun entry => entry.id) (entries_for item) in
     let shared = if std.record.has_field "members" item.article then item.article.members else [] in
     {
-      id = "TOPIC/%{name}",
-      # A parent needs a field for its own ID alongside its children.
-      path = ["topics"] @ (std.string.split "/" name) @ (if parent then ["_id"] else []),
+      id = item.id,
+      path = ["topics"] @ (std.string.split "/" name),
       page = "%{name}.md",
       title = item.article.title,
       members = std.array.dedup (local @ shared),
@@ -49,7 +50,10 @@ fun sources investigations => {
     }
   ) investigations,
   registry = std.array.fold_left (fun acc entry =>
-    let binding = if std.record.has_field "section" entry then entry.section else entry.id in
-    acc & (std.array.fold_right (fun key value => {"%{key}" = value}) binding entry.path)
-  ) {} (entries @ topics @ examples),
+    acc & (std.array.fold_right (fun key value => {"%{key}" = value}) entry.value entry.path)
+  ) {} (
+    std.array.map (fun e => {path = e.path, value = e.section}) entries
+    @ std.array.map (fun s => {path = ["topics"] @ (std.string.split "/" s.name), value = s.load}) sources
+    @ std.array.map (fun e => {path = e.path, value = e.id}) examples
+  ),
 }
