@@ -14,7 +14,7 @@
 #     excludes = [ "backlog/**" "fixtures/**" ];
 #   };
 #
-# The same derivation (../md-tools/default.nix) backs course's own packages and
+# The same derivation (./md-tools/default.nix) backs course's own packages and
 # every consumer, so `nix fmt`, `nix flake check`, the devShell and
 # VS Code always run identical versions.
 #
@@ -133,7 +133,7 @@ in
         cfg = config.mdFormat;
         allExcludes = defaultExcludes ++ cfg.excludes;
 
-        mdTools = import ../md-tools/default.nix {
+        mdTools = import ./md-tools/default.nix {
           inherit pkgs;
           sentencesSrc = sentencesSrc;
         };

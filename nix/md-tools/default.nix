@@ -1,7 +1,7 @@
 # Hermetic ESLint + Prettier + sentences-per-line derivation.
 #
-# Called by ../flake.nix (course's own packages and dogfooding) and by
-# ../nix/md-format-module.nix (consumer flakes), always with the same
+# Called by ../../flake.nix (course's own packages and dogfooding) and by
+# ../md-format-module.nix (consumer flakes), always with the same
 # arguments, so every consumer shares one store path. Nothing here
 # touches a consumer checkout: dependencies come from the pinned
 # pnpm-lock.yaml next to this file via fetchPnpmDeps, and the
@@ -12,14 +12,14 @@
   sentencesSrc,
 }:
 let
-  # This file lives inside the workspace it builds (md-tools/), so
+  # This file lives inside the workspace it builds (nix/md-tools/), so
   # the derivation's own source directory is the workspace root. The
   # assembled source below copies only the named files, never this
   # derivation itself.
   mdToolsSrc = ./.;
 
   # Assemble the pnpm workspace layout the lockfile expects:
-  #   .                                        (md-tools/package.json)
+  #   .                                        (nix/md-tools/package.json)
   #   sentences-per-line/packages/...          (flake input checkout)
   # plus the fork's root tsconfigs, which the package tsconfig.build.json
   # files extend via "../../tsconfig.base.build.json".
@@ -42,7 +42,7 @@ let
     chmod -R +w $out
   '';
 
-  # Regenerate after any md-tools/pnpm-lock.yaml change:
+  # Regenerate after any nix/md-tools/pnpm-lock.yaml change:
   #   nix build .#md-tools-fetcher  (the mismatch error prints the hash)
   pnpmDeps = pkgs.fetchPnpmDeps {
     pname = "inno-md-format";

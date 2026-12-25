@@ -1,7 +1,7 @@
 import markdown from "@eslint/markdown";
 import sentencesPerLine from "eslint-plugin-sentences-per-line";
 
-// Shared organisation Markdown linting (see ../flake.nix). Consumer
+// Shared organisation Markdown linting (see ../../flake.nix). Consumer
 // ignores (backlog/, fixtures/, …) are prepended by each repo's own
 // eslint.config.mjs or by the generated config the treefmt wrapper
 // uses; this file intentionally carries no per-repo paths.

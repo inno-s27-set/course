@@ -1,4 +1,4 @@
-# Workspace layout assembled by the Nix derivation in ../md-tools.nix:
+# Workspace layout assembled by the Nix derivation in ./default.nix:
 # the two sentences-per-line packages are copied in from the pinned
 # inno-s27-set/sentences-per-line flake input. Only those packages are
 # members; upstream prettier is the root devDependency above, and the

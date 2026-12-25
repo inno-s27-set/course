@@ -25,7 +25,7 @@
     };
     # The ESLint plugin is a local fork (list/blockquote prefix fixes,
     # no-split-sentence) that is not published to npm; it is built
-    # hermetically by ./md-tools/default.nix from this pin. Bump with
+    # hermetically by ./nix/md-tools/default.nix from this pin. Bump with
     # `nix flake update sentences-per-line` in this repo. The fork repo
     # has no flake.nix of its own, hence `flake = false`: the input is
     # a plain source tree, and this flake's lock pins its revision.
@@ -75,7 +75,7 @@
       perSystem =
         { config, pkgs, ... }:
         let
-          mdTools = import ./md-tools/default.nix {
+          mdTools = import ./nix/md-tools/default.nix {
             inherit pkgs;
             sentencesSrc = inputs.sentences-per-line;
           };
