@@ -1,9 +1,11 @@
 ---
 id: TASK-191
 title: Audit concept introduction and preparation before direct and indirect use
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-25T09:01:06Z'
+updated_date: '2026-12-25T09:14:49Z'
 labels:
   - curriculum
 dependencies: []
@@ -34,3 +36,9 @@ Instructors need to see which demands precede teaching, including implicit requi
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Follow doc-9 in subtask order. Review evidence and checks and commit each completed subtask individually. Verify the combined reports and follow-ups before closing the audit.
+<!-- SECTION:PLAN:END -->

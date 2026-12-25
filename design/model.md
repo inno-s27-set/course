@@ -28,7 +28,7 @@ For each operation, distinguish what students already need from what instruction
 All three roles can apply to concepts, principles and [competencies](glossary.md#competency).
 Read the actions in order.
 An earlier introduction or practice can provide planned preparation for a later action.
-A requirement that precedes all such preparation remains a prerequisite on entry.
+A requirement without apparent preparation calls for review before treating it as expected entry knowledge.
 An explicit exercise entry requirement always applies before the first activity.
 Teaching coverage leaves individual readiness open.
 
@@ -97,17 +97,28 @@ Did the application store her new choice?
 
 ## Reading teaching coverage
 
-Record the role for each item separately.
-A student can practise one action while assuming another in the same activity.
+### Roles and first use
 
-- **Introduce** when the instructor explains or models the item.
-  This establishes planned exposure.
-- **Practise** when students use the item themselves.
-  Describe which choices the instructions supply.
-- **Assume** when the task relies on prior learning without teaching or rehearsing it.
-  Count this as a prerequisite only.
-- **Check** when a prompt asks students to demonstrate a particular part of an outcome.
-  Follow the check to its outcome and count only items the requested evidence can establish.
+Read each item in context, even when an operation has a single overall role.
+
+- **Mention** when a term appears without requiring understanding.
+  Give no teaching credit.
+- **Introduce** when instruction explains what the item means and why it matters.
+- **Demonstrate** when someone models an application.
+  Existing `introduce` and `introduces` records can cover either explanation or demonstration.
+  Preserve both when evidenced and leave the form unspecified when the source cannot distinguish them.
+- **Practise** when students apply the item (`practise` or `practises`).
+  In `guided` practice, instruction supplies the relevant decisions or helps students make them.
+  In `independent` practice, students make those decisions themselves.
+- **Assume** when students need prior knowledge (`assume` or an operation’s `requires`).
+  This gives no teaching credit.
+- **Check** when a prompt elicits evidence.
+  Follow the check to its outcome and count only what the prompt samples.
+
+Record the first student use, including practice and checks, separately from the first demand for prior knowledge.
+Explanation, demonstration and supported practice can teach.
+A first guided attempt can teach one item while assuming another.
+Even an explanation can require prior knowledge.
 
 For practice and checks, distinguish [guided practice](glossary.md#guided-practice) from [independent work](glossary.md#independent-work).
 Use the activity's `support` and the check's limits to describe planned help.
@@ -125,6 +136,68 @@ Count its duration once because the same minutes cover all those topics.
 A passing check alone cannot establish which steps students performed independently.
 See [how to trace coverage across plans](helpers/README.md#trace-coverage-across-plans).
 Compare [exercise prerequisites](curriculum/prerequisites.md) with earlier teaching and [trace a handler lookup](helpers/README.md#trace-exercise-prerequisites) from the lab schedule.
+
+### Where and when teaching counts
+
+- **Wiki and readings.**
+  A wiki page makes material available.
+  For an explicitly assigned passage, count its explanation or demonstration at scheduled completion and review what readers must already understand.
+- **Lectures and labs.**
+  Both can explain, demonstrate, offer practice, assume knowledge and check learning.
+  Lab instructions can teach a procedure immediately before students perform it.
+- **Outside class.**
+  Finishing a lab continues the same exercise.
+  Quiz revision revisits material already encountered.
+  Neither creates a separate homework event.
+- **Quizzes and exams.**
+  At each check, identify the reasoning, decisions and tools the question actually requires.
+  Follow the [assessment plan](assessment/assessment.md) for quiz scope.
+- **Software Project.**
+  Identify when the course relies on prior experience and cite evidence for its scope.
+  Record justified entry expectations separately from what a diagnostic actually verifies.
+
+Keep planned opportunities separate from evidence in authored materials.
+Compare each demand with strictly earlier opportunities, respecting exercise entry and the order of operations.
+Unordered links within an activity cannot prove that teaching came first.
+
+Trace direct and indirect requirements through concepts, principles, competencies and tools using canonical identities.
+Cite the source and reason for each dependency.
+Distinguish what the item itself requires from what the operation requires given the help supplied.
+Activity order alone establishes no knowledge dependency.
+Flag cycles and uncatalogued items for review.
+
+> **Example.**
+> Running a supplied `curl` command may require only terminal use.
+> Choosing the destination also requires students to identify the host and published port.
+> Trace these requirements to the choice, since the tool name alone cannot establish them.
+
+### Was the item introduced and was preparation sufficient?
+
+Judge each demand separately, including later demands after a covered first use.
+Planned opportunities cannot establish mastery.
+
+1. **Introduction.**
+   Report **earlier** for prior introductory teaching or **assumed on entry** for a justified entry expectation.
+   Practice alone cannot establish an introduction.
+   Confirm absence only after reviewing sources through the demand.
+   Then report **late** if teaching first comes after the demand or **missing** if no introduction is mapped.
+   If evidence is inconclusive, report **unknown** and show any later teaching found.
+   List introduced items without use separately from other unused items.
+2. **Preparation.**
+   Compare earlier opportunities with the performance required, including the support available during assessment.
+   Recognition needs meaningful exposure and explanation needs an account of how or why something works.
+   A supplied procedure can suffice for immediate execution.
+   Independent application needs relevant practice.
+   For a changed case, look for earlier opportunities to make the relevant decisions.
+   Record whether preparation was sufficient, insufficient or unknown and cite the evidence.
+
+Keep curriculum findings advisory pending review of mapping completeness.
+
+> **Example.**
+> An **error** arises when a task or assessment requires a concept before introduction without justified entry knowledge, or independently assesses a decision students never practised.
+> A **warning** applies when independent practice comes before guided practice or an introduction has no subsequent use.
+> Record **unknown** when incomplete review, an unresolved dependency, unclear support or uncertain timing prevents judgement.
+> If the quiz prompt is unavailable, record that limit and avoid inferring a gap from the topic list.
 
 ## How the parts fit together
 
