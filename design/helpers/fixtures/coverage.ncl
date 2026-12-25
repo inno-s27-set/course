@@ -3,9 +3,9 @@ let Review = import "../../curriculum/coverage.ncl" in
 let r = import "../../registry.ncl" in
 let port = r.concepts.published_port.id in
 let shell = r.tools.terminal_and_shell.id in
-let point = { plan = "PLAN-04", location = "lab", exercise = "EX-01", activity = "probe", anchor = "Try both requests" } in
+let point = { plan = "PLAN-04", location = "lab", exercise = "EX-02", activity = "probe", anchor = "Try both requests" } in
 let terminal = {
-  item = shell, source = "Probe instructions, command block",
+  item = shell, scope = "Run supplied commands", source = "Probe instructions, command block",
   reason = "Run the supplied command.", performance = "procedure",
 } in
 {
@@ -45,7 +45,7 @@ let terminal = {
   }],
   readings = [{
     assignment = "Week 4 preparation notice", passage = "Networking article, published port diagram",
-    completion = { plan = "PLAN-04", location = "reading", anchor = "Before lecture" },
+    completion = { plan = "PLAN-04", location = "reading", timing = "before_lecture", anchor = "Before lecture" },
     evidence = "planned", teaches = [{ item = port, role = "introduce" }],
     requires = [{
       item = r.concepts.loopback_address.id, source = "Diagram caption",

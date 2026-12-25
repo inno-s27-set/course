@@ -5,11 +5,14 @@ let ids = fun terms => std.array.map (fun term => term.id) (std.record.values te
 let Item = c.choice (ids r.concepts @ ids r.principles @ ids r.tools @ std.record.values r.competencies) in
 let Target = std.contract.any_of [Item, { unresolved | c.text }] in
 let Evidence = c.choice ["planned", "authored"] in
+let Performance = c.choice ["recognize", "explain", "procedure", "apply", "changed_case", "unknown"] in
+let Guidance = c.choice ["guided", "independent", "unknown"] in
 let Requirement = {
   item | Target,
   source | c.text,
   reason | c.text,
-  performance | c.choice ["recognize", "explain", "procedure", "apply", "changed_case", "unknown"],
+  performance | Performance,
+  scope | optional | c.text,
 }
 in
 let Point = {
@@ -20,6 +23,7 @@ let Point = {
   operation | optional | std.number.PosNat,
   check | optional | c.local_id,
   outcome | optional | std.string.Matches "^OUT-[0-9]{2}$",
+  timing | optional | c.choice ["before_session", "before_lecture", "quiz_start", "before_lab", "entry", "week_end", "unknown"],
   anchor | c.text,
 }
 in
@@ -30,6 +34,17 @@ let Operation = {
 }
 in
 {
+  events | optional | Array {
+    at | Point,
+    evidence | Evidence,
+    item | Target,
+    role | c.choice ["mention", "introduce", "demonstrate", "practise", "assume", "check"],
+    source | c.text,
+    performance | optional | Performance,
+    guidance | optional | Guidance,
+    scope | optional | c.text,
+    support | optional | c.text,
+  },
   intrinsic | Array {
     item | Item,
     requires | Array Requirement | std.array.NonEmpty,
@@ -38,7 +53,7 @@ in
     at | Point | Operation,
     evidence | Evidence,
     support | c.text,
-    guidance | c.choice ["guided", "independent", "unknown"],
+    guidance | Guidance,
     requires | Array Requirement | std.array.NonEmpty,
   },
   entry | Array {
@@ -72,6 +87,8 @@ in
   reviews | Array {
     source | c.text,
     evidence | Evidence,
+    # Explicit cumulative coverage from course start through this boundary.
+    items | optional | Array Item,
     through | Point,
     scope | c.text,
     status | c.choice ["complete", "partial", "unavailable"],
