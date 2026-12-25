@@ -1,9 +1,11 @@
 ---
 id: TASK-206
 title: Speed up the pytest suite (Nickel reloads and formatter rebuilds)
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-25T21:12:16Z'
+updated_date: '2026-12-25T21:19:51Z'
 labels: []
 dependencies: []
 references:
@@ -36,3 +38,19 @@ The 162-test suite takes 233-268s (measured with --durations=0: test_plans.py 10
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. TASK-206.1: cache Nickel exports and load registry once per load_plans (deep-copy on return)
+2. TASK-206.2: stop reloading all plans in test setUp and loop tests
+3. TASK-206.3: build markdown formatter once per process in format_views
+4. Measure full suite vs ~233s baseline, report slowest tests, finalize parent
+Sequential: one sub-agent per subtask, coordinator verifies and commits after each.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-206.1 done and committed separately; full suite 122.31s after 206.1 alone (baseline ~233s). Starting 206.2 next.
+<!-- SECTION:NOTES:END -->

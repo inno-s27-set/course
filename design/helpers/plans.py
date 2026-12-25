@@ -1,5 +1,7 @@
 """Read the ordered teaching plans shared by the design reviews."""
+import copy
 from functools import cache
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -221,20 +223,80 @@ def nickel_error_text(error):
     return ANSI_ESCAPE.sub("", str(error)).strip()
 
 
+NICKEL_IMPORT = re.compile(r'import\s+"([^"\n]+)"')
+EXPORT_CACHE = {}
+SOURCE_CACHE = {}
+
+
+def source_fingerprint(paths):
+    """Stat/hash the export and its transitive static imports.
+
+    Callers (and tests) rewrite .ncl files in place, including imported
+    files, so the resolved path alone would serve stale results. Changed
+    files are re-read and re-parsed; unchanged ones reuse the cached hash.
+    Returns None when a source cannot be read, disabling the cache.
+    """
+    seen = {}
+    pending = list(paths)
+    while pending:
+        path = pending.pop()
+        if path in seen:
+            continue
+        try:
+            stat = path.stat()
+        except OSError:
+            seen[path] = (None, None, None)
+            continue
+        cached = SOURCE_CACHE.get(str(path))
+        if cached and cached[:2] == (stat.st_mtime_ns, stat.st_size):
+            digest, imports = cached[2], cached[3]
+        else:
+            try:
+                data = path.read_bytes()
+                text = data.decode()
+            except (OSError, UnicodeDecodeError):
+                return None
+            digest = hashlib.sha256(data).digest()
+            imports = tuple(NICKEL_IMPORT.findall(text))
+            SOURCE_CACHE[str(path)] = (stat.st_mtime_ns, stat.st_size, digest, imports)
+        seen[path] = (stat.st_mtime_ns, stat.st_size, digest)
+        for reference in imports:
+            dependency = Path(reference)
+            if not dependency.is_absolute():
+                dependency = path.parent / dependency
+            pending.append(dependency.resolve())
+    return tuple(sorted((str(path), *marker) for path, marker in seen.items()))
+
+
 def export_nickel(path, contract=None):
-    expression = f"import {json.dumps(str(Path(path).resolve()))}"
+    # Callers mutate results (load_plans, index_lab, tests), so the cached
+    # pristine value is never handed out: every return is a deep copy.
+    resolved = Path(path).resolve()
+    resolved_contract = Path(contract).resolve() if contract else None
+    sources = [resolved] + ([resolved_contract] if resolved_contract else [])
+    fingerprint = source_fingerprint(sources)
+    key = None
+    if fingerprint is not None:
+        key = (str(resolved), str(resolved_contract) if resolved_contract else None, fingerprint)
+        if key in EXPORT_CACHE:
+            return copy.deepcopy(EXPORT_CACHE[key])
+    expression = f"import {json.dumps(str(resolved))}"
     if contract:
-        expression = f"({expression}) | (import {json.dumps(str(Path(contract).resolve()))})"
+        expression = f"({expression}) | (import {json.dumps(str(resolved_contract))})"
     # py-nickel searches the process cwd before nested relative imports;
     # run from the file's directory so same-directory imports win.
     cwd = Path.cwd()
     try:
-        os.chdir(Path(path).resolve().parent)
-        return json.loads(nickel_run(expression))
+        os.chdir(resolved.parent)
+        result = json.loads(nickel_run(expression))
     except NickelException as error:
         raise ValueError(f"{path}: {nickel_error_text(error)}") from error
     finally:
         os.chdir(cwd)
+    if key is not None:
+        EXPORT_CACHE[key] = result
+        return copy.deepcopy(result)
+    return result
 
 
 def load_registry(design):
