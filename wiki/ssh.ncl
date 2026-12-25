@@ -5,7 +5,8 @@ let r = import "registry.ncl" in
   concepts = {
     ssh_keys = {
       id = "CONCEPT/ssh/ssh_keys",
-      key = "ssh_keys", kind = "concept",
+      key = "ssh_keys",
+      kind = "concept",
       target = "ssh-keys",
       title = "SSH keys",
       question = "Which key belongs on the VM?",
@@ -21,7 +22,9 @@ let r = import "registry.ncl" in
   tools = {
     ssh = {
       id = "TOOL/ssh/ssh",
-      key = "ssh", kind = "tool", course_term = true,
+      key = "ssh",
+      kind = "tool",
+      course_term = true,
       title = "SSH",
       definition = m%"
         Secure Shell (SSH) is a protocol for authenticated, encrypted connections to remote machines.
@@ -50,7 +53,9 @@ let r = import "registry.ncl" in
 
           This prints the effective client settings without logging in.
         "%,
-        examples = [{body = m%"
+        examples = [
+          {
+            body = m%"
           Look for lines like these.
 
           ```text
@@ -59,7 +64,9 @@ let r = import "registry.ncl" in
           port 2222
           identityfile ~/.ssh/lab_key
           ```
-        "%}],
+        "%
+          }
+        ],
         body = m%"
           1. Compare `hostname`, `port` and `user` with your VM instructions.
              If you see your laptop username instead of `student`, check the alias and which SSH configuration file you used.

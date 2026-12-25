@@ -5,27 +5,36 @@ let r = import "registry.ncl" in
   concepts = {
     composite_key = {
       id = "CONCEPT/database/composite_key",
-      key = "composite_key", kind = "concept", course_term = true,
+      key = "composite_key",
+      kind = "concept",
+      course_term = true,
       title = "Composite key",
       definition = m%"
         A composite key is a minimal set of two or more columns whose values together identify one row.
         A combination that happens to be unique in a sample needs a uniqueness guarantee to serve as a key.
       "%,
       examples = [
-        {body = m%"
+        {
+          body = m%"
           In a table of current seat reservations, seat 12 can appear on many flights and one flight has many seats.
           A primary key on `(flight_id, seat_number)` allows only one reservation for each seat on each flight.
-        "%},
-        {context = "Lecture Polls", body = m%"
+        "%
+        },
+        {
+          context = "Lecture Polls",
+          body = m%"
           In a view with one current choice per poll and voter, the pair identifies a row.
           A voter can appear in several polls.
           The same pair can recur in a history of changes.
-        "%},
+        "%
+        },
       ],
     },
     current_state_and_event_history = {
       id = "CONCEPT/database/current_state_and_event_history",
-      key = "current_state_and_event_history", kind = "concept", course_term = true,
+      key = "current_state_and_event_history",
+      kind = "concept",
+      course_term = true,
       title = "Current state and event history",
       definition = m%"
         Current state describes what holds now.
@@ -33,15 +42,20 @@ let r = import "registry.ncl" in
         Several events can contribute to one current value, and different histories can end in the same state.
       "%,
       examples = [
-        {body = m%"
+        {
+          body = m%"
           A seat is available now.
           It may have been free all day, or someone may have booked it and then cancelled.
           A log of bookings and cancellations distinguishes those cases.
-        "%},
-        {context = "Lecture Polls", body = m%"
+        "%
+        },
+        {
+          context = "Lecture Polls",
+          body = m%"
           A current choice of B could be the first vote or a switch from A.
           The accepted events distinguish those histories.
-        "%},
+        "%
+        },
       ],
       related = [r.concepts.database.composite_key.id],
     },
@@ -50,37 +64,49 @@ let r = import "registry.ncl" in
   principles = {
     latest_accepted_update = {
       id = "PRIN/database/latest_accepted_update",
-      key = "latest_accepted_update", kind = "principle", course_term = true,
+      key = "latest_accepted_update",
+      kind = "principle",
+      course_term = true,
       title = "The latest accepted update determines a replacement value",
       definition = m%"
         When each accepted update replaces a value, the last accepted update for each key gives its current value.
         Conflicting updates need a reliable order.
         For increments, the last change alone cannot tell you the total.
       "%,
-      examples = [{body = m%"
+      examples = [
+        {
+          body = m%"
         A passenger reserves seat 12A and then switches to 14B.
         If both requests succeed in that order, the current seat is 14B.
         Reverse the order and it is 12A.
         Query the current reservation for that passenger and flight to check each prediction.
-      "%}],
+      "%
+        }
+      ],
       related = [r.concepts.database.composite_key.id, r.concepts.database.current_state_and_event_history.id],
     },
     moving_preserves_total = {
       id = "PRIN/database/moving_preserves_total",
-      key = "moving_preserves_total", kind = "principle", course_term = true,
+      key = "moving_preserves_total",
+      kind = "principle",
+      course_term = true,
       title = "Moving one item between groups preserves the total",
       definition = m%"
         If each item belongs to exactly one group, moving an item subtracts one from one count and adds one to another.
         Checking the total alone cannot detect a move to the wrong group.
       "%,
-      examples = [{body = m%"
+      examples = [
+        {
+          body = m%"
         Two passengers sit in different rows.
         Move the second passenger into the first row.
         Group the current reservations by row in a read-only query.
         The counts change from 1 and 1 to 2 and 0, with two passengers in either case.
         Count a missing row as zero.
         Adding a third passenger instead raises the total by one.
-      "%}],
+      "%
+        }
+      ],
       related = [r.concepts.testing.test_oracle.id],
     },
   },
@@ -88,7 +114,9 @@ let r = import "registry.ncl" in
   tools = {
     psql = {
       id = "TOOL/database/psql",
-      key = "psql", kind = "tool", course_term = true,
+      key = "psql",
+      kind = "tool",
+      course_term = true,
       title = "psql",
       definition = m%"
         psql is a command-line client for PostgreSQL.
@@ -97,7 +125,9 @@ let r = import "registry.ncl" in
     },
     pgadmin = {
       id = "TOOL/database/pgadmin",
-      key = "pgadmin", kind = "tool", course_term = true,
+      key = "pgadmin",
+      kind = "tool",
+      course_term = true,
       title = "pgAdmin",
       definition = m%"
         pgAdmin is a graphical administration and query tool for PostgreSQL.
@@ -106,7 +136,9 @@ let r = import "registry.ncl" in
     },
     postgresql = {
       id = "TOOL/database/postgresql",
-      key = "postgresql", kind = "tool", course_term = true,
+      key = "postgresql",
+      kind = "tool",
+      course_term = true,
       title = "PostgreSQL",
       definition = m%"
         PostgreSQL is a relational database management system.
@@ -143,12 +175,16 @@ let r = import "registry.ncl" in
           After a commit, start a fresh read in a separate session to check what other clients can see.
           If a stored value is correct but the response is wrong, compare the query result, the calculation inputs and its output for the same request.
         "%,
-        examples = [{body = m%"
+        examples = [
+          {
+            body = m%"
           A returned book must have a return date.
           An empty date violates that rule for a returned book, but is expected for a loan still in progress.
           The row reveals the inconsistency.
           To explain it, trace the write that set the status.
-        "%}],
+        "%
+          }
+        ],
       },
       tools.psql,
       tools.pgadmin,

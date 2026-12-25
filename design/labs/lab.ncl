@@ -9,6 +9,7 @@ let Spec = import "spec.ncl" in
   checks | optional | Array contracts.check,
   minutes | std.number.PosNat,
   routine_minutes | std.number.Nat | default = 0,
-  exercises | { _ : Spec }
+  exercises
+    | { _ : Spec }
     | std.contract.from_predicate (fun specs => std.record.fields specs != []),
 }

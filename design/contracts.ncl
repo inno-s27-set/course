@@ -2,29 +2,37 @@ let Text = std.string.Matches "\\S" in
 let Title = std.contract.Sequence [Text, std.string.Matches "^[^\\r\\n]+$"] in
 let Choice = fun choices => std.contract.from_predicate (fun x => std.array.elem x choices) in
 let Unique = std.contract.from_predicate (fun xs => xs == std.array.dedup xs) in
-let Strings = std.contract.Sequence [Array Text, Unique] in
+let Strings = std.contract.Sequence [ Array Text, Unique] in
 let Segment = "[a-z][a-z0-9]*(_[a-z0-9]+)*" in
 let ItemPattern = "^((CONCEPT|PRIN)(/%{Segment}){2,}|CMP-[0-9]{3})$" in
 # Registry terms carry metadata. Keep references as IDs in exported plans and labs.
-let Reference = fun pattern => std.contract.custom (fun label value =>
-  let id = if std.is_record value then value.id else value in
-  std.contract.check (std.string.Matches pattern) label id) in
+let Reference = fun pattern =>
+  std.contract.custom (fun label value =>
+    let id = if std.is_record value then value.id else value in
+    std.contract.check (std.string.Matches pattern) label id
+  )
+in
 let ItemId = Reference ItemPattern in
 let CompetencyId = std.string.Matches "^CMP-[0-9]{3}$" in
 let ToolId = Reference "^TOOL(/%{Segment}){2,}$" in
 let LocalId = std.string.Matches "^[a-zA-Z0-9_-]+$" in
 let Role = Choice ["assume", "introduce", "guided", "independent", "practise"] in
-let Teaching = std.contract.Sequence [
-  { _ : Role },
-  std.record.FieldsMatch ItemPattern,
-] in
-let Sections = std.contract.Sequence [
-  Array {heading | Title, text | Text},
-  std.array.NonEmpty,
-  std.contract.from_predicate (fun xs =>
-    let names = std.array.map (fun s => s.heading) xs in
-    names == std.array.dedup names),
-] in
+let Teaching =
+  std.contract.Sequence [
+    { _ : Role },
+    std.record.FieldsMatch ItemPattern,
+  ]
+in
+let Sections =
+  std.contract.Sequence [
+    Array { heading | Title, text | Text },
+    std.array.NonEmpty,
+    std.contract.from_predicate (fun xs =>
+      let names = std.array.map (fun s => s.heading) xs in
+      names == std.array.dedup names
+    ),
+  ]
+in
 let OutcomeId = std.string.Matches "^OUT-[0-9]{2}$" in
 let OutcomeRef = std.string.Matches "^(PLAN-[0-9]{2}/)?OUT-[0-9]{2}$" in
 let Outcome = {
@@ -38,7 +46,8 @@ let Outcome = {
   criterion | Text,
   limit | Text,
   rationale | Text,
-} in
+}
+in
 let Operation = {
   action | Title,
   result | Title,
@@ -47,14 +56,16 @@ let Operation = {
   requires | optional | Array ItemId | Unique,
   introduces | optional | Array ItemId | Unique,
   practises | optional | Array ItemId | Unique,
-} in
+}
+in
 let Problem = {
   kind | [| 'Problem |] | default = 'Problem,
   context | Text,
   observed | Text,
   expected | Text,
   stakes | Text,
-} in
+}
+in
 let Activity = {
   problem | optional | Problem,
   id | LocalId,
@@ -69,7 +80,8 @@ let Activity = {
   results | optional | Strings,
   teaching | optional | Teaching,
   operations | Array Operation | std.array.NonEmpty,
-} in
+}
+in
 {
   text = Text,
   title = Title,
@@ -85,10 +97,11 @@ let Activity = {
   operation = Operation,
   competency_id = CompetencyId,
   tool_id = ToolId,
-  capabilities = std.contract.Sequence [
-    std.record.FieldsMatch "^[a-z0-9_-]+$",
-    { _ : Text },
-  ],
+  capabilities =
+    std.contract.Sequence [
+      std.record.FieldsMatch "^[a-z0-9_-]+$",
+      { _ : Text },
+    ],
   teaching = Teaching,
   sections = Sections,
   outcome = Outcome,

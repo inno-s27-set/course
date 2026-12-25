@@ -5,7 +5,9 @@ let r = import "registry.ncl" in
   tools = {
     openobserve = {
       id = "TOOL/observability/openobserve",
-      key = "openobserve", kind = "tool", course_term = true,
+      key = "openobserve",
+      kind = "tool",
+      course_term = true,
       title = "OpenObserve",
       definition = m%"
         OpenObserve is an observability platform that collects and searches logs, metrics and traces.
@@ -29,12 +31,16 @@ let r = import "registry.ncl" in
           Filter by a request ID shared by the client and server.
           Compare a successful attempt with a failing one on the same build and find the earliest event where they differ.
         "%,
-        examples = [{body = m%"
+        examples = [
+          {
+            body = m%"
           Two requests hit the same route in one second.
           Only one has ID `p9`.
           Its handler entry establishes arrival.
           A later rollback could still prevent a stored change.
-        "%}],
+        "%
+          }
+        ],
         body = m%"
           A timeout can leave the client without response headers.
           If supported, record a distinct ID before sending each attempt and have the service log it on receipt.
@@ -51,11 +57,15 @@ let r = import "registry.ncl" in
           Check the filters, period and unit being counted before interpreting a spike.
           An alert draws attention to a condition that warrants investigation.
         "%,
-        examples = [{body = m%"
+        examples = [
+          {
+            body = m%"
           One failed attempt logs an error in a repository and another in its handler.
           Counting error records yields two.
           Count distinct attempt IDs with a failed final outcome to measure failed attempts.
-        "%}],
+        "%
+          }
+        ],
         body = m%"
           For one slow operation, inspect a trace.
           Its spans record timed operations and their relationships.

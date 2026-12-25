@@ -5,13 +5,17 @@ let r = import "registry.ncl" in
   tools = {
     python_debugger = {
       id = "TOOL/backend/python_debugger",
-      key = "python_debugger", kind = "tool", course_term = true,
+      key = "python_debugger",
+      kind = "tool",
+      course_term = true,
       title = "Python debugger",
       definition = "A Python debugger pauses a running program at breakpoints and lets the programmer step through code and inspect variables in each stack frame.",
     },
     swagger_ui = {
       id = "TOOL/backend/swagger_ui",
-      key = "swagger_ui", kind = "tool", course_term = true,
+      key = "swagger_ui",
+      kind = "tool",
+      course_term = true,
       title = "Swagger UI",
       definition = m%"
         Swagger UI turns an OpenAPI description into interactive API documentation.
@@ -20,7 +24,9 @@ let r = import "registry.ncl" in
     },
     fastapi = {
       id = "TOOL/backend/fastapi",
-      key = "fastapi", kind = "tool", course_term = true,
+      key = "fastapi",
+      kind = "tool",
+      course_term = true,
       title = "FastAPI",
       definition = m%"
         FastAPI is a Python framework for building web APIs.
@@ -54,11 +60,15 @@ let r = import "registry.ncl" in
           Select the caller’s frame in the call stack to inspect its local variables.
           Compare them with the callee’s arguments, then follow the selected branch and inspect the return value.
         "%,
-        examples = [{body = m%"
+        examples = [
+          {
+            body = m%"
           A shipping rule receives weight 2 where the caller holds 2,000 grams.
           Check the expected unit before treating the change as a defect.
           A conditional breakpoint on the parcel ID skips unrelated loop iterations.
-        "%}],
+        "%
+          }
+        ],
         body = m%"
           If the decoded value is wrong, compare it with the wire request.
           If the arguments differ from the prediction, inspect the call site.

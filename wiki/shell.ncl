@@ -5,7 +5,8 @@ let r = import "registry.ncl" in
   concepts = {
     shell_session = {
       id = "CONCEPT/shell/shell_session",
-      key = "shell_session", kind = "concept",
+      key = "shell_session",
+      kind = "concept",
       target = "shell-sessions",
       title = "Shell sessions",
       question = "Why does a command work in only one terminal?",
@@ -24,8 +25,10 @@ let r = import "registry.ncl" in
     },
     path = {
       id = "CONCEPT/shell/path",
-      key = "path", kind = "concept",
-      title = "PATH", aliases = ["search path"],
+      key = "path",
+      kind = "concept",
+      title = "PATH",
+      aliases = ["search path"],
       question = "How does the shell choose between two copies?",
       definition = "For an external command like `uv`, the shell searches the directories in `PATH` from left to right.",
       heading = "PATH",
@@ -39,9 +42,13 @@ let r = import "registry.ncl" in
 
         Colons separate the directories.
       "%,
-      examples = [{body = m%"
+      examples = [
+        {
+          body = m%"
         If `/home/student/.local/bin` comes before `/usr/bin` and both contain an executable named `uv`, the first one wins.
-      "%}],
+      "%
+        }
+      ],
       body = m%"
         A directory alone does not tell you whether it contains the program.
         Use the lookup result to check your prediction.
@@ -55,7 +62,9 @@ let r = import "registry.ncl" in
   tools = {
     ripgrep = {
       id = "TOOL/shell/ripgrep",
-      key = "ripgrep", kind = "tool", course_term = true,
+      key = "ripgrep",
+      kind = "tool",
+      course_term = true,
       title = "ripgrep",
       definition = m%"
         ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories.
@@ -64,7 +73,9 @@ let r = import "registry.ncl" in
     },
     terminal_and_shell = {
       id = "TOOL/shell/terminal_and_shell",
-      key = "terminal_and_shell", kind = "tool", course_term = true,
+      key = "terminal_and_shell",
+      kind = "tool",
+      course_term = true,
       title = "Terminal and shell",
       definition = m%"
         A terminal displays text and passes keyboard input to a running program.
@@ -73,7 +84,9 @@ let r = import "registry.ncl" in
     },
     jq = {
       id = "TOOL/shell/jq",
-      key = "jq", kind = "tool", course_term = true,
+      key = "jq",
+      kind = "tool",
+      course_term = true,
       title = "jq",
       definition = m%"
         jq is a command-line processor for JSON.

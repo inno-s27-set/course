@@ -4,7 +4,7 @@ let contracts = import "../contracts.ncl" in
   id | contracts.lab_exercise_id,
   checks | optional | Array contracts.check,
   minutes | std.number.PosNat,
-  draft | contracts.choice [true],
+  draft | contracts.choice [ true ],
   instructor | optional | contracts.sections,
   capabilities | optional | contracts.capabilities,
   requires | optional | Array contracts.item_id | contracts.unique,

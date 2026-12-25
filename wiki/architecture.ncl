@@ -5,13 +5,18 @@ let r = import "registry.ncl" in
   concepts = {
     server = {
       id = "CONCEPT/architecture/server",
-      key = "server", kind = "concept",
+      key = "server",
+      kind = "concept",
       title = "Server (client-server architecture)",
       definition = "A server is the component that receives requests from a client and provides a service in response.",
-      examples = [{body = m%"
+      examples = [
+        {
+          body = m%"
         A browser can send a request to a web server running on the same laptop.
         The browser and web server play different roles even though they share a machine.
-      "%}],
+      "%
+        }
+      ],
       related = [r.concepts.infrastructure.server.id],
     },
   },
@@ -28,7 +33,9 @@ let r = import "registry.ncl" in
           Mark the process boundaries before deciding which calls need a network connection.
           In a modular monolith several modules run in the same application process.
         "%,
-        examples = [{body = m%"
+        examples = [
+          {
+            body = m%"
           Here arrows show calls.
           The handler, service and repository share one process.
 
@@ -40,7 +47,9 @@ let r = import "registry.ncl" in
           The service converts it using a domain rule.
           The handler encodes the result for the browser, which displays it.
           The displayed value can differ from the stored number even when every step works.
-        "%}],
+        "%
+          }
+        ],
         body = m%"
           Locate the handler by matching the HTTP method and route.
           Follow the calls that carry the value of interest.

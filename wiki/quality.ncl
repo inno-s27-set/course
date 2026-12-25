@@ -22,13 +22,17 @@ let r = import "registry.ncl" in
           A deprecated rule can still apply during a transition.
           A test for a superseded rule can reject a correct change.
         "%,
-        examples = [{body = m%"
+        examples = [
+          {
+            body = m%"
           Release 1 makes all previews public.
           Release 2 restricts new previews to members.
           A guest opening a new preview distinguishes the rules.
           If both apply to that request, one requires access and the other forbids it.
           Resolve the conflict before scoring a test.
-        "%}],
+        "%
+          }
+        ],
       },
       {
         title = "Check the workload before the score",
@@ -38,12 +42,16 @@ let r = import "registry.ncl" in
           Check warm-up, retries, timeouts and the [measurement boundary](testing.md#measurement_boundary).
           A single functional run can establish the expected content while leaving performance under concurrent use unknown.
         "%,
-        examples = [{body = m%"
+        examples = [
+          {
+            body = m%"
           Five clients each start one request per second.
           Starting all five together creates a burst.
           Spacing starts 200 ms apart gives the same total but can produce shorter queues.
           Compare dispatch times and client IDs with the intended schedule.
-        "%}],
+        "%
+          }
+        ],
         body = m%"
           Check for missed starts and duplicate records.
           Exclude warm-up and wait for outstanding attempts to complete or time out.

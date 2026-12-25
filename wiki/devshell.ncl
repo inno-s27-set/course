@@ -5,25 +5,33 @@ let r = import "registry.ncl" in
   tools = {
     vs_code = {
       id = "TOOL/devshell/vs_code",
-      key = "vs_code", kind = "tool", course_term = true,
+      key = "vs_code",
+      kind = "tool",
+      course_term = true,
       title = "VS Code",
       definition = "Visual Studio Code (VS Code) is a source code editor with an integrated terminal, debugging tools and extensions for individual languages.",
     },
     nix = {
       id = "TOOL/devshell/nix",
-      key = "nix", kind = "tool", course_term = true,
+      key = "nix",
+      kind = "tool",
+      course_term = true,
       title = "Nix",
       definition = "Nix is a package manager and build system that can provide a project-specific development shell with a defined set of tools and dependencies.",
     },
     direnv = {
       id = "TOOL/devshell/direnv",
-      key = "direnv", kind = "tool", course_term = true,
+      key = "direnv",
+      kind = "tool",
+      course_term = true,
       title = "direnv",
       definition = "direnv is a shell extension that loads environment variables from an authorized `.envrc` file on entering a directory and restores the previous environment on leaving it.",
     },
     pnpm = {
       id = "TOOL/devshell/pnpm",
-      key = "pnpm", kind = "tool", course_term = true,
+      key = "pnpm",
+      kind = "tool",
+      course_term = true,
       title = "pnpm",
       definition = m%"
         pnpm is a JavaScript package manager.
@@ -32,7 +40,9 @@ let r = import "registry.ncl" in
     },
     gitlens = {
       id = "TOOL/devshell/gitlens",
-      key = "gitlens", kind = "tool", course_term = true,
+      key = "gitlens",
+      kind = "tool",
+      course_term = true,
       title = "GitLens",
       definition = "GitLens is a VS Code extension that displays Git history alongside source code, including the commit that last changed a line.",
     },
@@ -41,8 +51,10 @@ let r = import "registry.ncl" in
   concepts = {
     devshell = {
       id = "CONCEPT/devshell/devshell",
-      key = "devshell", kind = "concept",
-      title = "Nix devShell", aliases = ["development shell"],
+      key = "devshell",
+      kind = "concept",
+      title = "Nix devShell",
+      aliases = ["development shell"],
       question = "Which copy of a tool does the lab use?",
       definition = m%"
         A devShell gives a project a set of tools and environment variables.
@@ -55,11 +67,13 @@ let r = import "registry.ncl" in
     },
   },
 
-  article = concepts.devshell & {
-    sections = [
-      {
-        title = "Compare command lookup",
-        introduction = m%"
+  article =
+    concepts.devshell
+    & {
+      sections = [
+        {
+          title = "Compare command lookup",
+          introduction = m%"
           In the **VM**, open a fresh terminal in the observability lab checkout beside `flake.nix`.
           Before entering the devShell, predict whether the VM already has `uv`.
           Run these three lines in order.
@@ -75,7 +89,9 @@ let r = import "registry.ncl" in
           If Nix reports an error, the middle lookup may never have run.
           Resolve that setup error first.
         "%,
-        examples = [{body = m%"
+          examples = [
+            {
+              body = m%"
           On a machine with a user-installed copy, the paths might look like this (shortened).
 
           ```text
@@ -86,26 +102,28 @@ let r = import "registry.ncl" in
 
           The middle lookup found the lab copy earlier on [PATH](shell.md#path).
           The last lookup shows that the original shell still selects the user copy.
-        "%}],
-        body = m%"
+        "%
+            }
+          ],
+          body = m%"
           The course VM already includes `uv`, so finding it outside the devShell is normal.
           If all three paths match, you have no evidence that the selected executable changed.
           Other environment settings can still differ.
         "%,
-      },
-      {
-        title = "Missing command",
-        body = m%"
+        },
+        {
+          title = "Missing command",
+          body = m%"
           If only the middle lookup finds `uv`, run `nix develop` in the lab directory.
           Wait for the prompt, then run `command -v uv` again in that terminal.
           Continue the lab there once it prints a path.
           If the middle lookup also says `uv not found`, check that you opened the correct VM and the lab directory whose flake supplies `uv`.
           Repeat the comparison there before installing anything.
         "%,
-      },
-      {
-        title = "Different versions",
-        body = m%"
+        },
+        {
+          title = "Different versions",
+          body = m%"
           In the interactive devShell, run `command -v uv` and `uv --version`.
           Compare the path with the middle result and the version with the lab requirement.
           Shell startup files can put a personal installation first even after Nix starts Bash.
@@ -113,12 +131,12 @@ let r = import "registry.ncl" in
 
           [Back to symptoms](README.md#symptoms)
         "%,
-      },
-      tools.vs_code,
-      tools.nix,
-      tools.direnv,
-      tools.pnpm,
-      tools.gitlens,
-    ],
-  },
+        },
+        tools.vs_code,
+        tools.nix,
+        tools.direnv,
+        tools.pnpm,
+        tools.gitlens,
+      ],
+    },
 }

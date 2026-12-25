@@ -5,23 +5,30 @@ let r = import "registry.ncl" in
   concepts = {
     authorization = {
       id = "CONCEPT/access/authorization",
-      key = "authorization", kind = "concept", course_term = true,
+      key = "authorization",
+      kind = "concept",
+      course_term = true,
       title = "Authorization",
       definition = m%"
         Authorization determines whether an actor may perform an action on a particular resource.
         Authentication establishes identity.
       "%,
       examples = [
-        {body = m%"
+        {
+          body = m%"
           Two users sign in and open a shared document.
           The owner can delete it.
           The reader can view it but receives an error when trying to delete it.
-        "%},
-        {context = "Lecture Polls", body = m%"
+        "%
+        },
+        {
+          context = "Lecture Polls",
+          body = m%"
           Suppose only a poll’s owner may close it.
           Two teachers have valid sessions and the same role.
           Ownership distinguishes which teacher can close this particular poll.
-        "%},
+        "%
+        },
       ],
     },
   },
@@ -39,11 +46,15 @@ let r = import "registry.ncl" in
           The cookie transports the value.
           The token represents claims that services can validate locally.
         "%,
-        examples = [{body = m%"
+        examples = [
+          {
+            body = m%"
           An editor loses editing rights.
           Invalidating a central session can take effect on the next lookup.
           A service relying only on a previously issued token may still accept the old role until expiry.
-        "%}],
+        "%
+          }
+        ],
         body = m%"
           Read the API contract.
           A 401 response usually points to missing or invalid credentials.
@@ -75,12 +86,16 @@ let r = import "registry.ncl" in
           A Git ignore rule does nothing to restrict access to the file on a machine.
           Omit cookie values and secrets from screenshots, commits and logs.
         "%,
-        examples = [{body = m%"
+        examples = [
+          {
+            body = m%"
           A shared screenshot contains a live session cookie.
           Removing the image leaves any downloaded copies intact.
           Invalidate the session.
           If a password was exposed, replace it and review where it was used.
-        "%}],
+        "%
+          }
+        ],
         body = m%"
           A private network alone cannot keep plain HTTP traffic confidential.
           Use synthetic data and unique, disposable credentials on an HTTP sandbox.

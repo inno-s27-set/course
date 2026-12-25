@@ -5,29 +5,41 @@ let r = import "registry.ncl" in
   concepts = {
     loopback_address = {
       id = "CONCEPT/networking/loopback_address",
-      key = "loopback_address", kind = "concept", course_term = true,
+      key = "loopback_address",
+      kind = "concept",
+      course_term = true,
       title = "Loopback address",
       definition = m%"
         A loopback address such as `127.0.0.1` points back into the network environment where the client runs.
         The same address in a laptop browser and in a shell on a VM reaches two different places.
       "%,
-      examples = [{body = m%"
+      examples = [
+        {
+          body = m%"
         Run `curl http://127.0.0.1:8080` in an SSH session to reach a service on the VM.
         Run it in a local terminal and the request stays on your laptop.
-      "%}],
+      "%
+        }
+      ],
     },
     published_port = {
       id = "CONCEPT/networking/published_port",
-      key = "published_port", kind = "concept", course_term = true,
+      key = "published_port",
+      kind = "concept",
+      course_term = true,
       title = "Published port",
       definition = m%"
         A published port maps a host address and port to a port in a container.
         A port number alone leaves out which host addresses accept traffic.
       "%,
-      examples = [{body = m%"
+      examples = [
+        {
+          body = m%"
         In Compose, `127.0.0.1:8080:80` sends traffic from port 8080 on the host’s loopback interface to port 80 in the container.
         A browser on another machine cannot use that mapping directly, even if the process inside the container listens on all interfaces.
-      "%}],
+      "%
+        }
+      ],
       related = [r.concepts.networking.loopback_address.id],
     },
   },
@@ -35,14 +47,20 @@ let r = import "registry.ncl" in
   principles = {
     loopback_only_publication = {
       id = "PRIN/networking/loopback_only_publication",
-      key = "loopback_only_publication", kind = "principle", course_term = true,
+      key = "loopback_only_publication",
+      kind = "principle",
+      course_term = true,
       title = "A loopback-only publication excludes direct requests to the host IP",
       definition = "When a port is published only on loopback, a direct request to the host’s non-loopback address cannot use that mapping, even from the host itself.",
-      examples = [{body = m%"
+      examples = [
+        {
+          body = m%"
         Publish `127.0.0.1:8080:80` and send the same request to port 8080 on loopback and on the host’s assigned address.
         If both succeed, look for another mapping or route.
         An SSH tunnel changes the test because its remote end can connect over loopback.
-      "%}],
+      "%
+        }
+      ],
       related = [r.concepts.networking.published_port.id, r.concepts.networking.loopback_address.id],
     },
   },
@@ -50,7 +68,9 @@ let r = import "registry.ncl" in
   tools = {
     curl = {
       id = "TOOL/networking/curl",
-      key = "curl", kind = "tool", course_term = true,
+      key = "curl",
+      kind = "tool",
+      course_term = true,
       title = "curl",
       definition = m%"
         curl is a command-line client for transferring data over network protocols.
@@ -94,14 +114,18 @@ let r = import "registry.ncl" in
           A local forward opens a listener on your laptop.
           SSH carries each connection to the VM, which connects to the destination from there.
         "%,
-        examples = [{body = m%"
+        examples = [
+          {
+            body = m%"
           A dashboard listens on VM loopback port 5050.
           From any laptop directory, with a configured [SSH alias](ssh.md) called `lab-vm`, run `ssh -N -L 127.0.0.1:15050:127.0.0.1:5050 lab-vm`.
           While SSH stays connected, open `http://127.0.0.1:15050` on the laptop.
           The first address belongs to the laptop and the second to the VM.
           If the laptop port is busy, choose another free local port and change the browser URL to match.
           If the remote connection is refused, check the listener on the VM.
-        "%}],
+        "%
+          }
+        ],
         body = m%"
           If the dashboard itself runs in a container, its own loopback reaches that container.
           It can reach a database by service name on a shared network without publishing the database port on the VM.

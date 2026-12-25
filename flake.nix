@@ -82,10 +82,11 @@
         {
           packages.md-tools = mdTools;
 
-          # Course-local: also format this flake's own Nix files.
+          # Course-local: also format Nix and Nickel files.
           # Consumers enable their own additional formatters (lab-vms
           # adds ruff/shfmt/taplo) alongside the shared module.
           treefmt.programs.nixfmt.enable = true;
+          treefmt.programs.nickel.enable = true;
 
           # treefmt wrapper (for `nix fmt` parity and the
           # vscode-treefmt-nix editor extension, which expects a

@@ -5,7 +5,8 @@ let Defense = {
   minutes | std.number.PosNat,
   focus | String,
   tasks | Array (Array Dyn),
-} in
+}
+in
 let Session = import "session.ncl" in
 {
   question | optional | contracts.text,

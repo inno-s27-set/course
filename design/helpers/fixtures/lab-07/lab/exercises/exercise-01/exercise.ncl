@@ -18,36 +18,39 @@ let state = r.concepts.current_state_and_event_history.id in
     ],
   },
   requires = [],
-  activities = [{
-    id = "orient",
-    operations = [
-      {
-        action = "Read the starting poll aloud.",
-        result = "The group identifies the seeded poll.",
-        role = "guided",
-        tools = [],
-      },
-    ],
-    minutes = 5,
-    task = "Read the seeded poll aloud.",
-    support = "Display the starting page.",
-    outcomes = [r.outcomes.plan_07.trace_vote],
-  }, {
-    id = "trace",
-    operations = [
-      {
-        action = "Annotate the printed events.",
-        result = "The trace shows the order of changes.",
-        role = "guided",
-        tools = [],
-      },
-    ],
-    minutes = 40,
-    outcomes = [r.outcomes.plan_07.explain_count],
-    task = "Annotate each event.",
-    support = "Model the first change.",
-    teaching = { "%{state}" = "guided" },
-  }],
+  activities = [
+    {
+      id = "orient",
+      operations = [
+        {
+          action = "Read the starting poll aloud.",
+          result = "The group identifies the seeded poll.",
+          role = "guided",
+          tools = [],
+        },
+      ],
+      minutes = 5,
+      task = "Read the seeded poll aloud.",
+      support = "Display the starting page.",
+      outcomes = [r.outcomes.plan_07.trace_vote],
+    },
+    {
+      id = "trace",
+      operations = [
+        {
+          action = "Annotate the printed events.",
+          result = "The trace shows the order of changes.",
+          role = "guided",
+          tools = [],
+        },
+      ],
+      minutes = 40,
+      outcomes = [r.outcomes.plan_07.explain_count],
+      task = "Annotate each event.",
+      support = "Model the first change.",
+      teaching = { "%{state}" = "guided" },
+    }
+  ],
   capabilities = { trace = "Provide an ordered list of vote events." },
   instructor = { evidence = ["Check that the student crosses out the superseded choice."] },
 } | Exercise
