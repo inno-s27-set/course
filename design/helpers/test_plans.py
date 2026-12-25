@@ -1,4 +1,5 @@
 """Exercise the register from editable Nickel through the generated reviews."""
+from copy import deepcopy
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
@@ -44,7 +45,8 @@ class PlanTests(unittest.TestCase):
         (self.root.parents[1] / "wiki").symlink_to(PLANS.parents[1] / "wiki")
         (self.root.parents[1] / "labs").symlink_to(PLANS.parents[1] / "labs")
         self.records = self.root / "plan"
-        self.next_week = len(load_plans(self.root)) + 1
+        self.next_week = len([folder for folder in self.records.iterdir()
+                              if folder.is_dir() and folder.name.startswith("PLAN-")]) + 1
         self.draft_id = f"PLAN-{self.next_week:02}"
 
     def test_quiz_matches_administration_week(self):
@@ -615,6 +617,7 @@ class PlanTests(unittest.TestCase):
                 validate(plans)
 
     def test_invalid_teaching_links(self):
+        loaded = load_plans(self.root)
         for group, field, value, error in [
             ("lecture", "introduce", ["CONCEPT@TOPIC:database//unknown"], "CONCEPT@TOPIC:database reference"),
             ("activities", "teaching", {"PRIN@TOPIC:database//unknown": "guided"}, "PRIN@TOPIC:database reference"),
@@ -629,7 +632,7 @@ class PlanTests(unittest.TestCase):
             ("activities", "minutes", 16, "activity minutes"),
         ]:
             with self.subTest(group=group, value=value):
-                plans = load_plans(self.root)
+                plans = deepcopy(loaded)
                 records = plans["persistence"][group]
                 record = records if group == "lecture" else records[0]
                 record[field] = value
@@ -688,9 +691,9 @@ class PlanTests(unittest.TestCase):
             load_plans(self.root)
 
     def test_session_budgets(self):
-        self.draft()
+        loaded = self.draft()
         for kind in ("lecture", "lab"):
-            plans = load_plans(self.root)
+            plans = deepcopy(loaded)
             session = plans[self.draft_id][kind] = {"minutes": 20, "tasks": [[20, "Predict"]]}
             page = views(plans, self.root)[self.records / self.draft_id / "README.md"]
             self.assertIn("20 min — Predict", page)

@@ -1,4 +1,5 @@
 """Check weekly implementation handoffs and the boundary between scope and evidence."""
+from copy import deepcopy
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
@@ -11,8 +12,12 @@ from render_tools import coverage, inventory
 
 
 class BriefTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._plans = load_plans()
+
     def setUp(self):
-        self.plans = load_plans()
+        self.plans = deepcopy(self._plans)
         self.plan = self.plans["count"]
 
     def test_persistence_and_counting_pilots(self):

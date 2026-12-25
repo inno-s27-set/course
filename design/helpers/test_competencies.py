@@ -1,4 +1,5 @@
 """Regression checks for the curriculum review."""
+from copy import deepcopy
 import re
 import unittest
 
@@ -8,10 +9,15 @@ from render_competencies import html, load_competencies, model
 
 
 class ReviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._plans = load_plans()
+        cls._data = load_competencies()
+
     def setUp(self):
-        self.plans = load_plans()
+        self.plans = deepcopy(self._plans)
         self.pilot = self.plans["count"]
-        self.data = load_competencies()
+        self.data = deepcopy(self._data)
 
     def build(self):
         db = model(self.plans, self.pilot, self.data)
@@ -42,7 +48,7 @@ class ReviewTests(unittest.TestCase):
             ("outcomes", "rationale", " ", "competency mapping"),
         ]:
             with self.subTest(group=group, field=field):
-                pilot = load_plans()["count"]
+                pilot = deepcopy(self.pilot)
                 item = pilot[group][0]
                 item[field] = value
                 with self.assertRaisesRegex(ValueError, error):

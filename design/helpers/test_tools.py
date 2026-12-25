@@ -1,4 +1,5 @@
 """Regression checks for the tool exposure review."""
+from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -9,11 +10,17 @@ from render_tools import coverage, generate, Use, inventory, render
 
 
 class ToolTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._pilot = load_plans()["count"]
+        cls._data = load_competencies()
+        cls._tools = inventory()
+
     def setUp(self):
-        self.pilot = load_plans()["count"]
-        self.data = load_competencies()
+        self.pilot = deepcopy(self._pilot)
+        self.data = deepcopy(self._data)
         self.profiles = self.data["pilot"]
-        self.tools = inventory()
+        self.tools = deepcopy(self._tools)
         self.quiz = next(c for c in self.pilot["checks"] if c["id"] == "quiz")
 
     def collect(self):
@@ -138,7 +145,7 @@ class ToolTests(unittest.TestCase):
     def test_invalid_references(self):
         for tools in (["TOOL@TOPIC:database//unknown"], ["TOOL@TOPIC:browser//browser", "TOOL@TOPIC:browser//browser"], ["OP@LAB-07//EX-02//ACT:join//missing"]):
             with self.subTest(tools=tools), self.assertRaises(ValueError):
-                pilot = load_plans()["count"]
+                pilot = deepcopy(self.pilot)
                 pilot["activities"][0]["operations"][0]["tools"] = tools
                 coverage(pilot, self.profiles, self.tools)
         self.quiz["tested_tools"] = ["TOOL@TOPIC:database//unknown"]

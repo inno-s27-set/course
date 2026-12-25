@@ -11,10 +11,16 @@ from render_readiness import design_gaps, evidence, input_revision, render
 
 
 class ReadinessTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._plan = load_plans()["persistence"]
+        cls._profiles = load_competencies()["checks"]["persistence"]
+        cls._requirements = exercise_requirements(cls._plan)
+
     def setUp(self):
-        self.plan = load_plans()["persistence"]
-        self.profiles = load_competencies()["checks"]["persistence"]
-        self.requirements = exercise_requirements(self.plan)
+        self.plan = deepcopy(self._plan)
+        self.profiles = deepcopy(self._profiles)
+        self.requirements = deepcopy(self._requirements)
         for exercise in self.plan["exercises"].values():
             exercise["implementation"] = "implemented"
         self.plan["lab_pin"] = "a" * 40
