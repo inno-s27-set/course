@@ -2512,9 +2512,13 @@ Direct edits will be overwritten.
       <p>SWP 2026 · Week 2, part 4</p>
       <p>A teammate cannot start the application</p>
       <p>
-        Session focus · Predict the latest choice for each voter in a Python
-        dictionary. A Nix shell pins project tools but requires activation in
-        each new terminal. Compare what a host installation makes available.
+        Session focus · Start the running poll-17 example in its smallest form:
+        Ana votes A, then switches to B, and a Python dictionary keyed by voter
+        predicts her latest choice. Predict the latest choice for each voter in
+        a Python dictionary. A Nix shell pins project tools but requires
+        activation in each new terminal. Compare what a host installation makes
+        available. Finish by running a known revision from a fresh checkout and
+        recording any step done only on a partner machine.
       </p>
       <p>
         In a familiar application with changed inputs, choose the operation,
@@ -2617,8 +2621,12 @@ Direct edits will be overwritten.
       <p>SWP 2026 · Week 3, part 2 and week 4, parts 3–10</p>
       <p>The teacher still sees the wrong poll results after a merge</p>
       <p>
-        Session focus · Protected branches make review visible but add a
-        dependency on a partner. Compare a direct push using the same change.
+        Session focus · Return to poll 17 with Ana switched from A to B and poll
+        18 as the untouched control. Trace the wrong results link to the change
+        that altered its destination, then verify the merged revision on
+        staging. Protected branches make review visible but add a dependency on
+        a partner. Compare a direct push using the same change. Close by naming
+        the running revision separately from the checkout that produced it.
       </p>
       <p>
         In a familiar application with changed inputs, choose the operation,
@@ -3182,9 +3190,13 @@ Direct edits will be overwritten.
       <p>SWP 2026 · Weeks 6–7, parts 2–8 · assumed trial incident</p>
       <p>A teacher cannot close their own poll</p>
       <p>
-        Session focus · Demonstrate a breakpoint, caller inspection and resume
-        in the session lookup. Server sessions allow central revocation but
-        require a lookup. Compare a self-contained signed token before expiry.
+        Session focus · Follow the Mira teacher session through one closing
+        request for poll 17, with poll 18 owned by someone else as the control.
+        Demonstrate a breakpoint, caller inspection and resume in the session
+        lookup. Server sessions allow central revocation but require a lookup.
+        Compare a self-contained signed token before expiry. Finish by changing
+        one thing at a time -- no session, wrong teacher, right owner -- and
+        predicting where the request stops.
       </p>
       <p>
         In a familiar application with changed inputs, choose the operation,
@@ -3346,9 +3358,12 @@ Direct edits will be overwritten.
       <p>SWP 2026 · Week 5, parts 3–5 and weeks 6–7, parts 2–8</p>
       <p>A valid vote change gets the wrong status</p>
       <p>
-        Session focus · Separating the FastAPI handler and service makes a rule
-        easier to test in isolation but adds a call to trace. Compare an inline
-        rule.
+        Session focus · Pause a second request for the switch of Ana in poll 17
+        and show its input and caller, keeping the unchanged vote of Ben as the
+        control. Separating the FastAPI handler and service makes a rule easier
+        to test in isolation but adds a call to trace. Compare an inline rule.
+        Finish by naming the value that selected the branch and predicting the
+        status for a switch after Mira closes the poll.
       </p>
       <p>
         In a familiar application with changed inputs, choose the operation,
@@ -4274,9 +4289,12 @@ Direct edits will be overwritten.
       <p>SWP 2026 · Week 4, parts 3–10</p>
       <p>CI passes while a changed vote counts for the wrong choice</p>
       <p>
-        Session focus · A unit check gives quick feedback on the rule. A slower
-        browser check also exercises integration and rendering. Compare which
-        failures each could reveal.
+        Session focus · Replay the poll-17 switch in both directions, Ana A to B
+        and back, with the total fixed at two. A unit check gives quick feedback
+        on the rule. A slower browser check also exercises integration and
+        rendering. Compare which failures each could reveal. Use CI to name the
+        strongest claim a green run supports and one concrete case it leaves
+        untested, such as a single A vote counted as 1/1.
       </p>
       <p>
         In a familiar application with changed inputs, choose the operation,
@@ -4422,9 +4440,12 @@ Direct edits will be overwritten.
       <p>SWP 2026 · Weeks 6–7, parts 2–8 · assumed support task</p>
       <p>Poll results time out on staging</p>
       <p>
-        Session focus · A dashboard summarizes frequency but can obscure
-        repeated events for one request. Compare the underlying logs and a trace
-        of one attempt.
+        Session focus · Trace two requests for the same closed poll 17 result,
+        one successful and one timed out, recording the ID the client saw before
+        dispatch. A dashboard summarizes frequency but can obscure repeated
+        events for one request. Compare the underlying logs and a trace of one
+        attempt. Reconcile the dashboard count with distinct failed requests
+        grouped by ID, and state what a missing event can and cannot prove.
       </p>
       <p>
         In a familiar application with changed inputs, choose the operation,
@@ -4571,7 +4592,13 @@ Direct edits will be overwritten.
       <p>
         Session focus · Revisit one incident and compare two earlier choices
         under changed constraints. Explain which benefit is lost and which cost
-        remains.
+        remains. Reproduce the failure and the single-A comparison case from the
+        same faulty revision and seed, match the response to its log event by
+        request ID, and predict what each candidate repair returns before
+        running it. Choose an input that distinguishes the candidates -- a lone
+        A vote separates the correct tally from a repair that special-cases two
+        votes -- then verify the chosen repair against FR-005 on both original
+        cases and report predictions, observations and limits.
       </p>
       <p>
         Investigate individually under supervision with supplied references and

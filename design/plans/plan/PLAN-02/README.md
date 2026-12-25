@@ -27,8 +27,19 @@ Quiz — QUIZ-02
 
 ## Lecture · 90 min
 
+> **Problem.**
+> In poll 17 Ana switches from A to B.
+> A partner merges a results-link correction and the class still sees the wrong poll results.
+> The merged change is on the branch, but the deployed page still does not show the corrected destination.
+> Both poll links work on staging for the merged revision, and the change that broke them is identifiable.
+> A correct change that never reaches deployment looks like a counting fault.
+> Revision identity separates the two.
+
+Return to poll 17 with Ana switched from A to B and poll 18 as the untouched control.
+Trace the wrong results link to the change that altered its destination, then verify the merged revision on staging.
 Protected branches make review visible but add a dependency on a partner.
 Compare a direct push using the same change.
+Close by naming the running revision separately from the checkout that produced it.
 
 ## Lab · 180 min
 

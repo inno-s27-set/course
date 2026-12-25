@@ -27,8 +27,16 @@ Quiz — QUIZ-09
 
 ## Lecture · 90 min
 
+> **Problem.**
+> On staging, requesting the closed poll 17 result succeeds once and times out on a later attempt.
+> The dashboard counts failures, but repeated events for one timed-out request make the count hard to read.
+> Each attempt is matched by request ID to its events, and failed requests are counted distinctly from log events.
+> A verdict about the poll 17 result needs every attempt, including failures, inside a stated timing boundary.
+
+Trace two requests for the same closed poll 17 result, one successful and one timed out, recording the ID the client saw before dispatch.
 A dashboard summarizes frequency but can obscure repeated events for one request.
 Compare the underlying logs and a trace of one attempt.
+Reconcile the dashboard count with distinct failed requests grouped by ID, and state what a missing event can and cannot prove.
 
 ## Lab · 180 min
 

@@ -30,7 +30,7 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 
 [Plan](plan/PLAN-01/plan.ncl) · draft · [Brief](plan/PLAN-01/brief.md) · [Exercises](plan/PLAN-01/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `d73727111ff6d48f1937e9e564b434eb4fe25ae3405b5efe1bb7ba055f54dbc8`
+Input revision `1dc48240c3e728cfd0ff791d28161c0f10b883eb6154a53821f51e9bfc61a236`
 
 - **Learning design** · [Plan](plan/PLAN-01/plan.ncl)
   - outcomes
@@ -38,8 +38,6 @@ Input revision `d73727111ff6d48f1937e9e564b434eb4fe25ae3405b5efe1bb7ba055f54dbc8
 - **Activity design** · [Plan](plan/PLAN-01/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
-  - lecture mentioned_tools unknown
-  - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-01/brief.md)
   - Define activities for the scheduled exercises.
@@ -56,7 +54,7 @@ Input revision `d73727111ff6d48f1937e9e564b434eb4fe25ae3405b5efe1bb7ba055f54dbc8
 
 [Plan](plan/PLAN-02/plan.ncl) · draft · [Brief](plan/PLAN-02/brief.md) · [Exercises](plan/PLAN-02/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `0c13d75d0f7c6a19eacf95fe67775330ed64ee62472e1a7e06db8a8d69e10479`
+Input revision `5c2f5d95d4e191c7bd66ad206d34057415345a4d44243a127ed331969219d355`
 
 - **Learning design** · [Plan](plan/PLAN-02/plan.ncl)
   - outcomes
@@ -64,8 +62,6 @@ Input revision `0c13d75d0f7c6a19eacf95fe67775330ed64ee62472e1a7e06db8a8d69e10479
 - **Activity design** · [Plan](plan/PLAN-02/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
-  - lecture mentioned_tools unknown
-  - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-02/brief.md)
   - Define activities for the scheduled exercises.
@@ -121,7 +117,7 @@ Input revision `432ebe7180b1f6170426227f00544ee94f27ce9c70892f08b2ca9acac8eeb5b2
 
 [Plan](plan/PLAN-05/plan.ncl) · draft · [Brief](plan/PLAN-05/brief.md) · [Exercises](plan/PLAN-05/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `dfce99c314a5f2bffa7b2df17fbcc603f3a37172513c6fec1eca92501058a409`
+Input revision `11cc197f3a45aff5b17d82e872e354b870fd6b03c2185b8f9ef9f2bf4902c80a`
 
 - **Learning design** · [Plan](plan/PLAN-05/plan.ncl)
   - outcomes
@@ -129,8 +125,6 @@ Input revision `dfce99c314a5f2bffa7b2df17fbcc603f3a37172513c6fec1eca92501058a409
 - **Activity design** · [Plan](plan/PLAN-05/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
-  - lecture mentioned_tools unknown
-  - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-05/brief.md)
   - Define activities for the scheduled exercises.
@@ -148,7 +142,7 @@ Input revision `dfce99c314a5f2bffa7b2df17fbcc603f3a37172513c6fec1eca92501058a409
 
 [Plan](plan/PLAN-06/plan.ncl) · draft · [Brief](plan/PLAN-06/brief.md) · [Exercises](plan/PLAN-06/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `74ad08457a3ba72e76fb430086f96a9d3fde3c2f03dfd311542b717ff56369cf`
+Input revision `94547ac75996b28daca4b948029f6f51c82b1cdc8524f3f6d93cbccf5007d08d`
 
 - **Learning design** · [Plan](plan/PLAN-06/plan.ncl)
   - outcomes
@@ -156,8 +150,6 @@ Input revision `74ad08457a3ba72e76fb430086f96a9d3fde3c2f03dfd311542b717ff56369cf
 - **Activity design** · [Plan](plan/PLAN-06/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
-  - lecture mentioned_tools unknown
-  - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-06/brief.md)
   - Define activities for the scheduled exercises.
@@ -188,7 +180,7 @@ Input revision `b3ba9d43b73bfc8ac51fdf6312b5a970790d898bae6ddf857a58ce16b5895b7f
 
 [Plan](plan/PLAN-08/plan.ncl) · draft · [Brief](plan/PLAN-08/brief.md) · [Exercises](plan/PLAN-08/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `907e24870ddd2007ef93e1beb6dc93b5533054306648de40fdfd6eeee978f0e3`
+Input revision `7d0063b929d8ab733f4309dd5cee71f68825abc16360ef0ef0b3f2130db63f23`
 
 - **Learning design** · [Plan](plan/PLAN-08/plan.ncl)
   - outcomes
@@ -196,8 +188,6 @@ Input revision `907e24870ddd2007ef93e1beb6dc93b5533054306648de40fdfd6eeee978f0e3
 - **Activity design** · [Plan](plan/PLAN-08/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
-  - lecture mentioned_tools unknown
-  - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-08/brief.md)
   - Define activities for the scheduled exercises.
@@ -215,7 +205,7 @@ Input revision `907e24870ddd2007ef93e1beb6dc93b5533054306648de40fdfd6eeee978f0e3
 
 [Plan](plan/PLAN-09/plan.ncl) · draft · [Brief](plan/PLAN-09/brief.md) · [Exercises](plan/PLAN-09/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `0dadef7ad8e7902d4f43641953ff16e57e02883cfeb230d2c6fda08a2d9159b5`
+Input revision `4da537cc8ce9131105d5932bb3771a4508df634c87d9d364cd3229dea672e6a4`
 
 - **Learning design** · [Plan](plan/PLAN-09/plan.ncl)
   - outcomes
@@ -223,8 +213,6 @@ Input revision `0dadef7ad8e7902d4f43641953ff16e57e02883cfeb230d2c6fda08a2d9159b5
 - **Activity design** · [Plan](plan/PLAN-09/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
-  - lecture mentioned_tools unknown
-  - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-09/brief.md)
   - Define activities for the scheduled exercises.
@@ -242,7 +230,7 @@ Input revision `0dadef7ad8e7902d4f43641953ff16e57e02883cfeb230d2c6fda08a2d9159b5
 
 [Plan](plan/PLAN-10/plan.ncl) · draft · [Brief](plan/PLAN-10/brief.md) · [Exercises](plan/PLAN-10/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `b31756e58a199959c3b9e848173f9b4eb2ffd1a122d577ea0d0ca4d531faa59b`
+Input revision `a214028be324f426bcb39b0f7c2411539e4e33b50f5ef107809807f8461650b2`
 
 - **Learning design** · [Plan](plan/PLAN-10/plan.ncl)
   - outcomes
@@ -250,8 +238,6 @@ Input revision `b31756e58a199959c3b9e848173f9b4eb2ffd1a122d577ea0d0ca4d531faa59b
 - **Activity design** · [Plan](plan/PLAN-10/plan.ncl)
   - staff_tools unknown
   - lecture activities unknown
-  - lecture mentioned_tools unknown
-  - lecture demonstrated_tools unknown
   - lab activities unknown
 - **Implementation specification** · [Brief](plan/PLAN-10/brief.md)
   - Define activities for the scheduled exercises.
@@ -261,6 +247,7 @@ Input revision `b31756e58a199959c3b9e848173f9b4eb2ffd1a122d577ea0d0ca4d531faa59b
   - EX@LAB-10//EX-02 lacks a lab implementation.
   - EX@LAB-10//EX-03 lacks a lab implementation.
   - EX@LAB-10//EX-04 lacks a lab implementation.
+- Lecture · Reviewed absence of demonstrated_tools.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.

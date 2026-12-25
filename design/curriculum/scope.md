@@ -126,9 +126,18 @@ Review a patch and repeat the check](../plans/plan/PLAN-01/brief.md#exlab-01ex-0
 
 **Lecture · 90 min**
 
+> **Problem.**
+> A teammate clones Lecture Polls and tries to run the vote counter for one voter who switches from A to B.
+> The counter is not available in a new terminal, or a host Python with different packages runs instead.
+> The same pinned tools run the counter and predict that only the latest choice counts.
+> Every later week builds on this checkout.
+> An unreproducible start makes later faults impossible to compare.
+
+Start the running poll-17 example in its smallest form: Ana votes A, then switches to B, and a Python dictionary keyed by voter predicts her latest choice.
 Predict the latest choice for each voter in a Python dictionary.
 A Nix shell pins project tools but requires activation in each new terminal.
 Compare what a host installation makes available.
+Finish by running a known revision from a fresh checkout and recording any step done only on a partner machine.
 
 **Lab · 180 min**
 
@@ -161,8 +170,19 @@ Verify the deployed revision](../plans/plan/PLAN-02/brief.md#exlab-02ex-04)
 
 **Lecture · 90 min**
 
+> **Problem.**
+> In poll 17 Ana switches from A to B.
+> A partner merges a results-link correction and the class still sees the wrong poll results.
+> The merged change is on the branch, but the deployed page still does not show the corrected destination.
+> Both poll links work on staging for the merged revision, and the change that broke them is identifiable.
+> A correct change that never reaches deployment looks like a counting fault.
+> Revision identity separates the two.
+
+Return to poll 17 with Ana switched from A to B and poll 18 as the untouched control.
+Trace the wrong results link to the change that altered its destination, then verify the merged revision on staging.
 Protected branches make review visible but add a dependency on a partner.
 Compare a direct push using the same change.
+Close by naming the running revision separately from the checkout that produced it.
 
 **Lab · 180 min**
 
@@ -292,9 +312,18 @@ Check both teachers](../plans/plan/PLAN-05/brief.md#exlab-05ex-04)
 
 **Lecture · 90 min**
 
+> **Problem.**
+> Mira owns poll 17.
+> Ana and Ben vote A, Ana switches to B, and Mira tries to close the poll so the class can see the result.
+> Mira is refused when closing her own poll, although she signed in as a teacher.
+> The owner can close poll 17, another teacher cannot, and a signed-out request is refused for a different reason.
+> If authentication and ownership are conflated, the result in poll 17 is never revealed and every count is disputed.
+
+Follow the Mira teacher session through one closing request for poll 17, with poll 18 owned by someone else as the control.
 Demonstrate a breakpoint, caller inspection and resume in the session lookup.
 Server sessions allow central revocation but require a lookup.
 Compare a self-contained signed token before expiry.
+Finish by changing one thing at a time -- no session, wrong teacher, right owner -- and predicting where the request stops.
 
 **Lab · 180 min**
 
@@ -330,8 +359,16 @@ Test a switch after closure](../plans/plan/PLAN-06/brief.md#exlab-06ex-04)
 
 **Lecture · 90 min**
 
+> **Problem.**
+> Poll 17 is open and the switch of Ana from A to B is a valid vote change.
+> The API returns the wrong HTTP status for the valid switch, although the stored choice changes.
+> A valid switch returns success, and a switch after closure is rejected, with the branch value visible at the decision point.
+> A wrong status makes clients and logs disagree about an accepted vote, which later investigations must disentangle.
+
+Pause a second request for the switch of Ana in poll 17 and show its input and caller, keeping the unchanged vote of Ben as the control.
 Separating the FastAPI handler and service makes a rule easier to test in isolation but adds a call to trace.
 Compare an inline rule.
+Finish by naming the value that selected the branch and predicting the status for a switch after Mira closes the poll.
 
 **Lab · 180 min**
 
@@ -418,9 +455,18 @@ Compare the candidate repairs](../plans/plan/PLAN-08/brief.md#exlab-08ex-04)
 
 **Lecture · 90 min**
 
+> **Problem.**
+> Poll 17 ends with Ana switched from A to B and Ben on A, so the expected result is one vote each.
+> CI is green while a changed vote counts for the wrong choice, because the check compares only the total.
+> A check that separates A and B fails on the faulty tally and passes on a correct one, including a zero count.
+> A passing pipeline is evidence only for the journeys it ran.
+> The class result needs a check that can see a wrong split.
+
+Replay the poll-17 switch in both directions, Ana A to B and back, with the total fixed at two.
 A unit check gives quick feedback on the rule.
 A slower browser check also exercises integration and rendering.
 Compare which failures each could reveal.
+Use CI to name the strongest claim a green run supports and one concrete case it leaves untested, such as a single A vote counted as 1/1.
 
 **Lab · 180 min**
 
@@ -456,8 +502,16 @@ Evaluate the results report](../plans/plan/PLAN-09/brief.md#exlab-09ex-04)
 
 **Lecture · 90 min**
 
+> **Problem.**
+> On staging, requesting the closed poll 17 result succeeds once and times out on a later attempt.
+> The dashboard counts failures, but repeated events for one timed-out request make the count hard to read.
+> Each attempt is matched by request ID to its events, and failed requests are counted distinctly from log events.
+> A verdict about the poll 17 result needs every attempt, including failures, inside a stated timing boundary.
+
+Trace two requests for the same closed poll 17 result, one successful and one timed out, recording the ID the client saw before dispatch.
 A dashboard summarizes frequency but can obscure repeated events for one request.
 Compare the underlying logs and a trace of one attempt.
+Reconcile the dashboard count with distinct failed requests grouped by ID, and state what a missing event can and cannot prove.
 
 **Lab · 180 min**
 
@@ -493,8 +547,16 @@ Justify and submit a repair](../plans/plan/PLAN-10/brief.md#exlab-10ex-04)
 
 **Lecture · 90 min**
 
+> **Problem.**
+> The familiar poll 17 case returns: Ana votes A, Ben votes A, Ana changes to B, Mira closes the poll, and poll 18 stays untouched.
+> The result reports two A and zero B instead of one each, although the stored choices show the latest choice of Ana as B.
+> Only the latest accepted choice per voter in poll 17 counts, so the result is one A and one B, zeros included.
+> This is the Lab 10 investigation: separate a faulty tally from a lost switch, test both candidate repairs, and justify the choice.
+
 Revisit one incident and compare two earlier choices under changed constraints.
 Explain which benefit is lost and which cost remains.
+Reproduce the failure and the single-A comparison case from the same faulty revision and seed, match the response to its log event by request ID, and predict what each candidate repair returns before running it.
+Choose an input that distinguishes the candidates -- a lone A vote separates the correct tally from a repair that special-cases two votes -- then verify the chosen repair against FR-005 on both original cases and report predictions, observations and limits.
 
 **Lab · 180 min**
 

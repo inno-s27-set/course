@@ -494,7 +494,7 @@ class PlanTests(unittest.TestCase):
         plan = plans["persistence"]
         plan["reviewed_items"] = ["CONCEPT@TOPIC:containers/storage//container_writable_layer"]
         page = views(plans, self.root)[CURRICULUM / "topic-coverage.md"]
-        self.assertNotIn("PLAN-01", page)
+        self.assertIn("[Lecture](../plans/plan/PLAN-01/plan.ncl)", page)
         rows = {
             line[3:line.index(" · ")]: line for line in page.splitlines()
             if line.startswith("| [") and "PLAN-03/" in line

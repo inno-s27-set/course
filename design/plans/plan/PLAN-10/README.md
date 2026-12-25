@@ -27,8 +27,16 @@ Quiz — QUIZ-10
 
 ## Lecture · 90 min
 
+> **Problem.**
+> The familiar poll 17 case returns: Ana votes A, Ben votes A, Ana changes to B, Mira closes the poll, and poll 18 stays untouched.
+> The result reports two A and zero B instead of one each, although the stored choices show the latest choice of Ana as B.
+> Only the latest accepted choice per voter in poll 17 counts, so the result is one A and one B, zeros included.
+> This is the Lab 10 investigation: separate a faulty tally from a lost switch, test both candidate repairs, and justify the choice.
+
 Revisit one incident and compare two earlier choices under changed constraints.
 Explain which benefit is lost and which cost remains.
+Reproduce the failure and the single-A comparison case from the same faulty revision and seed, match the response to its log event by request ID, and predict what each candidate repair returns before running it.
+Choose an input that distinguishes the candidates -- a lone A vote separates the correct tally from a repair that special-cases two votes -- then verify the chosen repair against FR-005 on both original cases and report predictions, observations and limits.
 
 ## Lab · 180 min
 

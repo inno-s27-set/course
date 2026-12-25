@@ -27,8 +27,16 @@ Quiz — QUIZ-06
 
 ## Lecture · 90 min
 
+> **Problem.**
+> Poll 17 is open and the switch of Ana from A to B is a valid vote change.
+> The API returns the wrong HTTP status for the valid switch, although the stored choice changes.
+> A valid switch returns success, and a switch after closure is rejected, with the branch value visible at the decision point.
+> A wrong status makes clients and logs disagree about an accepted vote, which later investigations must disentangle.
+
+Pause a second request for the switch of Ana in poll 17 and show its input and caller, keeping the unchanged vote of Ben as the control.
 Separating the FastAPI handler and service makes a rule easier to test in isolation but adds a call to trace.
 Compare an inline rule.
+Finish by naming the value that selected the branch and predicting the status for a switch after Mira closes the poll.
 
 ## Lab · 180 min
 

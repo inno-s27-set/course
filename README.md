@@ -6,6 +6,8 @@ See [`syllabus.md`](./syllabus.md)
 
 ## Lectures
 
+See [lecture prototypes](lectures/README.md), which introduce Lab 10 concepts through one poll-17 vote-switch incident.
+
 ## Labs
 
 Students fork the published repository for each lab and start with its README.

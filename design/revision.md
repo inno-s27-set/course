@@ -22,21 +22,23 @@ A teammate cannot start the application
 
 Quiz 1 in session 2 covers week 1 only.
 
-| Where   | Material to revisit                                                                                     | Action to review           |
-| ------- | ------------------------------------------------------------------------------------------------------- | -------------------------- |
-| Lecture | [The latest accepted update determines a replacement value](../wiki/database.md#latest_accepted_update) | Predict the current choice |
-| Lecture | [Nix](../wiki/devshell.md#nix)                                                                          | Compare tool availability  |
-| Lab     | [Communicate evidence for a decision](competencies/cmp/CMP-011.md)                                      | Report a failing check     |
-| Lab     | [GitHub](../wiki/integration.md#github)                                                                 | Verify repository access   |
-| Lab     | [Nix](../wiki/devshell.md#nix)                                                                          | Activate the shell         |
-| Lab     | [Docker](../wiki/containers/storage.md#docker)                                                          | Reach the daemon           |
-| Lab     | [Git](../wiki/integration.md#git)                                                                       | Obtain a fresh checkout    |
-| Lab     | [GitHub](../wiki/integration.md#github)                                                                 | Fork the repository        |
-| Lab     | [Python interpreter](../wiki/python.md#python_interpreter)                                              | Run the counter            |
-| Lab     | [The latest accepted update determines a replacement value](../wiki/database.md#latest_accepted_update) | Predict the current choice |
-| Lab     | [GitHub](../wiki/integration.md#github)                                                                 | Review a pull request      |
-| Lab     | [Git](../wiki/integration.md#git)                                                                       | Apply the patch            |
-| Lab     | [GitHub](../wiki/integration.md#github)                                                                 | Submit readiness evidence  |
+| Where   | Material to revisit                                                                                                      | Action to review               |
+| ------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------ |
+| Lecture | [Run a known revision](competencies/cmp/CMP-007.md), [Explain how code transforms an input](competencies/cmp/CMP-008.md) | Recall the meaning and purpose |
+| Lecture | [Nix](../wiki/devshell.md#nix), [Python interpreter](../wiki/python.md#python_interpreter)                               | Trace the demonstrated steps   |
+| Lecture | [The latest accepted update determines a replacement value](../wiki/database.md#latest_accepted_update)                  | Predict the current choice     |
+| Lecture | [Nix](../wiki/devshell.md#nix)                                                                                           | Compare tool availability      |
+| Lab     | [Communicate evidence for a decision](competencies/cmp/CMP-011.md)                                                       | Report a failing check         |
+| Lab     | [GitHub](../wiki/integration.md#github)                                                                                  | Verify repository access       |
+| Lab     | [Nix](../wiki/devshell.md#nix)                                                                                           | Activate the shell             |
+| Lab     | [Docker](../wiki/containers/storage.md#docker)                                                                           | Reach the daemon               |
+| Lab     | [Git](../wiki/integration.md#git)                                                                                        | Obtain a fresh checkout        |
+| Lab     | [GitHub](../wiki/integration.md#github)                                                                                  | Fork the repository            |
+| Lab     | [Python interpreter](../wiki/python.md#python_interpreter)                                                               | Run the counter                |
+| Lab     | [The latest accepted update determines a replacement value](../wiki/database.md#latest_accepted_update)                  | Predict the current choice     |
+| Lab     | [GitHub](../wiki/integration.md#github)                                                                                  | Review a pull request          |
+| Lab     | [Git](../wiki/integration.md#git)                                                                                        | Apply the patch                |
+| Lab     | [GitHub](../wiki/integration.md#github)                                                                                  | Submit readiness evidence      |
 
 ## Week 2
 
@@ -44,22 +46,24 @@ The teacher still sees the wrong poll results after a merge
 
 Quiz 2 in session 3 draws four questions from week 2’s lecture and lab and one from any earlier week ([week 1](#week-1)).
 
-| Where   | Material to revisit                                                                                     | Action to review                                       |
-| ------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Lecture | [Interpret a CI run](competencies/cmp/CMP-016.md)                                                       | Explain what a CI run establishes                      |
-| Lab     | [Communicate evidence for a decision](competencies/cmp/CMP-011.md)                                      | Distinguish prediction, observation and interpretation |
-| Lab     | [GitHub](../wiki/integration.md#github)                                                                 | Grant partner access and require approval on main      |
-| Lab     | [Git](../wiki/integration.md#git)                                                                       | Check out the requested revision                       |
-| Lab     | [Run a known revision](competencies/cmp/CMP-007.md)                                                     | Start the local app                                    |
-| Lab     | [Browser](../wiki/browser.md#browser)                                                                   | Locate both results links                              |
-| Lab     | [The latest accepted update determines a replacement value](../wiki/database.md#latest_accepted_update) | Predict the current choice                             |
-| Lab     | [Python interpreter](../wiki/python.md#python_interpreter)                                              | Run the tally test                                     |
-| Lab     | [Git](../wiki/integration.md#git)                                                                       | Trace a destination through branch history             |
-| Lab     | [Prepare a focused change for review](competencies/cmp/CMP-010.md)                                      | Correct the link and inspect the PR diff               |
-| Lab     | [GitHub](../wiki/integration.md#github)                                                                 | Merge after review                                     |
-| Lab     | [SSH](../wiki/ssh.md#ssh)                                                                               | Connect to staging                                     |
-| Lab     | [Course script (./lab)](../wiki/integration.md#lab_script)                                              | Deploy main after updating the VM checkout             |
-| Lab     | [Verify a deployed revision](competencies/cmp/CMP-009.md)                                               | Compare staging with main and replay both links        |
+| Where   | Material to revisit                                                                                                                                                                 | Action to review                                       |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Lecture | [Prepare a focused change for review](competencies/cmp/CMP-010.md), [Verify a deployed revision](competencies/cmp/CMP-009.md), [Trace system behavior](competencies/cmp/CMP-002.md) | Recall the meaning and purpose                         |
+| Lecture | [Git](../wiki/integration.md#git), [GitHub](../wiki/integration.md#github)                                                                                                          | Trace the demonstrated steps                           |
+| Lecture | [Interpret a CI run](competencies/cmp/CMP-016.md)                                                                                                                                   | Explain what a CI run establishes                      |
+| Lab     | [Communicate evidence for a decision](competencies/cmp/CMP-011.md)                                                                                                                  | Distinguish prediction, observation and interpretation |
+| Lab     | [GitHub](../wiki/integration.md#github)                                                                                                                                             | Grant partner access and require approval on main      |
+| Lab     | [Git](../wiki/integration.md#git)                                                                                                                                                   | Check out the requested revision                       |
+| Lab     | [Run a known revision](competencies/cmp/CMP-007.md)                                                                                                                                 | Start the local app                                    |
+| Lab     | [Browser](../wiki/browser.md#browser)                                                                                                                                               | Locate both results links                              |
+| Lab     | [The latest accepted update determines a replacement value](../wiki/database.md#latest_accepted_update)                                                                             | Predict the current choice                             |
+| Lab     | [Python interpreter](../wiki/python.md#python_interpreter)                                                                                                                          | Run the tally test                                     |
+| Lab     | [Git](../wiki/integration.md#git)                                                                                                                                                   | Trace a destination through branch history             |
+| Lab     | [Prepare a focused change for review](competencies/cmp/CMP-010.md)                                                                                                                  | Correct the link and inspect the PR diff               |
+| Lab     | [GitHub](../wiki/integration.md#github)                                                                                                                                             | Merge after review                                     |
+| Lab     | [SSH](../wiki/ssh.md#ssh)                                                                                                                                                           | Connect to staging                                     |
+| Lab     | [Course script (./lab)](../wiki/integration.md#lab_script)                                                                                                                          | Deploy main after updating the VM checkout             |
+| Lab     | [Verify a deployed revision](competencies/cmp/CMP-009.md)                                                                                                                           | Compare staging with main and replay both links        |
 
 ## Week 3
 
@@ -118,17 +122,19 @@ A teacher cannot close their own poll
 
 Quiz 5 in session 6 draws four questions from week 5’s lecture and lab and one from any earlier week ([week 1](#week-1), [week 2](#week-2), [week 3](#week-3), [week 4](#week-4)).
 
-| Where   | Material to revisit                                          | Action to review                            |
-| ------- | ------------------------------------------------------------ | ------------------------------------------- |
-| Lecture | [Python debugger](../wiki/backend.md#python_debugger)        | Pause, inspect the caller and resume        |
-| Lab     | [Python debugger](../wiki/backend.md#python_debugger)        | Launch the local app under the debugger     |
-| Lab     | [Browser](../wiki/browser.md#browser)                        | Select the owner and open the poll          |
-| Lab     | [Python debugger](../wiki/backend.md#python_debugger)        | Step through session lookup                 |
-| Lab     | [Trace system behavior](competencies/cmp/CMP-002.md)         | Trace the session through the request       |
-| Lab     | [Reproduce a discrepancy](competencies/cmp/CMP-001.md)       | Reproduce the owner failure through the API |
-| Lab     | [Locate code by responsibility](competencies/cmp/CMP-015.md) | Locate the ownership comparison             |
-| Lab     | [Python debugger](../wiki/backend.md#python_debugger)        | Choose a breakpoint in the ownership check  |
-| Lab     | [Verify an access rule](competencies/cmp/CMP-014.md)         | Compare teachers on the same open poll      |
+| Where   | Material to revisit                                                                                                                                                                                                        | Action to review                            |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Lecture | [Authorization](../wiki/access.md#authorization), [Verify an access rule](competencies/cmp/CMP-014.md), [Trace system behavior](competencies/cmp/CMP-002.md), [Locate code by responsibility](competencies/cmp/CMP-015.md) | Recall the meaning and purpose              |
+| Lecture | [Python debugger](../wiki/backend.md#python_debugger)                                                                                                                                                                      | Trace the demonstrated steps                |
+| Lecture | [Python debugger](../wiki/backend.md#python_debugger)                                                                                                                                                                      | Pause, inspect the caller and resume        |
+| Lab     | [Python debugger](../wiki/backend.md#python_debugger)                                                                                                                                                                      | Launch the local app under the debugger     |
+| Lab     | [Browser](../wiki/browser.md#browser)                                                                                                                                                                                      | Select the owner and open the poll          |
+| Lab     | [Python debugger](../wiki/backend.md#python_debugger)                                                                                                                                                                      | Step through session lookup                 |
+| Lab     | [Trace system behavior](competencies/cmp/CMP-002.md)                                                                                                                                                                       | Trace the session through the request       |
+| Lab     | [Reproduce a discrepancy](competencies/cmp/CMP-001.md)                                                                                                                                                                     | Reproduce the owner failure through the API |
+| Lab     | [Locate code by responsibility](competencies/cmp/CMP-015.md)                                                                                                                                                               | Locate the ownership comparison             |
+| Lab     | [Python debugger](../wiki/backend.md#python_debugger)                                                                                                                                                                      | Choose a breakpoint in the ownership check  |
+| Lab     | [Verify an access rule](competencies/cmp/CMP-014.md)                                                                                                                                                                       | Compare teachers on the same open poll      |
 
 ## Week 6
 
@@ -136,14 +142,16 @@ A valid vote change gets the wrong status
 
 Quiz 6 in session 7 draws four questions from week 6’s lecture and lab and one from any earlier week ([week 1](#week-1), [week 2](#week-2), [week 3](#week-3), [week 4](#week-4), [week 5](#week-5)).
 
-| Where | Material to revisit                                                | Action to review                                |
-| ----- | ------------------------------------------------------------------ | ----------------------------------------------- |
-| Lab   | [Python debugger](../wiki/backend.md#python_debugger)              | Start the API under the local debugger          |
-| Lab   | [OpenObserve](../wiki/observability.md#openobserve)                | Locate matching staging logs                    |
-| Lab   | [Locate code by responsibility](competencies/cmp/CMP-015.md)       | Match the switch to its HTTP handler            |
-| Lab   | [Trace system behavior](competencies/cmp/CMP-002.md)               | Compare the local branch with the staging event |
-| Lab   | [Prepare a focused change for review](competencies/cmp/CMP-010.md) | Patch the service branch                        |
-| Lab   | [Python debugger](../wiki/backend.md#python_debugger)              | Choose a breakpoint                             |
+| Where   | Material to revisit                                                                                                                                                                     | Action to review                                |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Lecture | [Locate code by responsibility](competencies/cmp/CMP-015.md), [Explain how code transforms an input](competencies/cmp/CMP-008.md), [Trace system behavior](competencies/cmp/CMP-002.md) | Recall the meaning and purpose                  |
+| Lecture | [Python debugger](../wiki/backend.md#python_debugger)                                                                                                                                   | Trace the demonstrated steps                    |
+| Lab     | [Python debugger](../wiki/backend.md#python_debugger)                                                                                                                                   | Start the API under the local debugger          |
+| Lab     | [OpenObserve](../wiki/observability.md#openobserve)                                                                                                                                     | Locate matching staging logs                    |
+| Lab     | [Locate code by responsibility](competencies/cmp/CMP-015.md)                                                                                                                            | Match the switch to its HTTP handler            |
+| Lab     | [Trace system behavior](competencies/cmp/CMP-002.md)                                                                                                                                    | Compare the local branch with the staging event |
+| Lab     | [Prepare a focused change for review](competencies/cmp/CMP-010.md)                                                                                                                      | Patch the service branch                        |
+| Lab     | [Python debugger](../wiki/backend.md#python_debugger)                                                                                                                                   | Choose a breakpoint                             |
 
 ## Week 7
 
@@ -200,17 +208,19 @@ CI passes while a changed vote counts for the wrong choice
 
 Quiz 8 in session 9 draws four questions from week 8’s lecture and lab and one from any earlier week ([week 1](#week-1), [week 2](#week-2), [week 3](#week-3), [week 4](#week-4), [week 5](#week-5), [week 6](#week-6), [week 7](#week-7)).
 
-| Where | Material to revisit                                                         | Action to review                                       |
-| ----- | --------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Lab   | [Git](../wiki/integration.md#git)                                           | Check out the workflow revision                        |
-| Lab   | [Run a known revision](competencies/cmp/CMP-007.md)                         | Run the original Python tests locally                  |
-| Lab   | [Interpret a CI run](competencies/cmp/CMP-016.md)                           | Map workflow steps to the requirement                  |
-| Lab   | [Judge whether a check can detect a violation](competencies/cmp/CMP-006.md) | Compare a total-only assertion with the required split |
-| Lab   | [Test oracle](../wiki/testing.md#test_oracle)                               | Check both choices after the switch                    |
-| Lab   | [Trace system behavior](competencies/cmp/CMP-002.md)                        | Match the failed journey to staging logs               |
-| Lab   | [GitHub Actions](../wiki/integration.md#github_actions)                     | Run the changed workflow against faulty behavior       |
-| Lab   | [Evaluate competing repairs](competencies/cmp/CMP-004.md)                   | Compare repairs on equivalent inputs                   |
-| Lab   | [Judge whether a check can detect a violation](competencies/cmp/CMP-006.md) | Predict a separating input                             |
+| Where   | Material to revisit                                                                                                                                                                                                                            | Action to review                                       |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Lecture | [Test oracle](../wiki/testing.md#test_oracle), [Measurement boundary](../wiki/testing.md#measurement_boundary), [Judge whether a check can detect a violation](competencies/cmp/CMP-006.md), [Interpret a CI run](competencies/cmp/CMP-016.md) | Recall the meaning and purpose                         |
+| Lecture | [pytest](../wiki/testing.md#pytest)                                                                                                                                                                                                            | Trace the demonstrated steps                           |
+| Lab     | [Git](../wiki/integration.md#git)                                                                                                                                                                                                              | Check out the workflow revision                        |
+| Lab     | [Run a known revision](competencies/cmp/CMP-007.md)                                                                                                                                                                                            | Run the original Python tests locally                  |
+| Lab     | [Interpret a CI run](competencies/cmp/CMP-016.md)                                                                                                                                                                                              | Map workflow steps to the requirement                  |
+| Lab     | [Judge whether a check can detect a violation](competencies/cmp/CMP-006.md)                                                                                                                                                                    | Compare a total-only assertion with the required split |
+| Lab     | [Test oracle](../wiki/testing.md#test_oracle)                                                                                                                                                                                                  | Check both choices after the switch                    |
+| Lab     | [Trace system behavior](competencies/cmp/CMP-002.md)                                                                                                                                                                                           | Match the failed journey to staging logs               |
+| Lab     | [GitHub Actions](../wiki/integration.md#github_actions)                                                                                                                                                                                        | Run the changed workflow against faulty behavior       |
+| Lab     | [Evaluate competing repairs](competencies/cmp/CMP-004.md)                                                                                                                                                                                      | Compare repairs on equivalent inputs                   |
+| Lab     | [Judge whether a check can detect a violation](competencies/cmp/CMP-006.md)                                                                                                                                                                    | Predict a separating input                             |
 
 ## Week 9
 
@@ -218,13 +228,15 @@ Poll results time out on staging
 
 Quiz 9 in session 10 draws four questions from week 9’s lecture and lab and one from any earlier week ([week 1](#week-1), [week 2](#week-2), [week 3](#week-3), [week 4](#week-4), [week 5](#week-5), [week 6](#week-6), [week 7](#week-7), [week 8](#week-8)).
 
-| Where | Material to revisit                                                       | Action to review                          |
-| ----- | ------------------------------------------------------------------------- | ----------------------------------------- |
-| Lab   | [OpenObserve](../wiki/observability.md#openobserve)                       | Open the staging event stream             |
-| Lab   | [OpenObserve](../wiki/observability.md#openobserve)                       | Filter by the successful request ID       |
-| Lab   | [Trace system behavior](competencies/cmp/CMP-002.md)                      | Choose the next observation for a timeout |
-| Lab   | [Reconcile a metric with its source records](competencies/cmp/CMP-019.md) | Align dashboard and event filters         |
-| Lab   | [Measurement boundary](../wiki/testing.md#measurement_boundary)           | Identify the start and end of timing      |
+| Where   | Material to revisit                                                                                                                                                                              | Action to review                          |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| Lecture | [Measurement boundary](../wiki/testing.md#measurement_boundary), [Reconcile a metric with its source records](competencies/cmp/CMP-019.md), [Trace system behavior](competencies/cmp/CMP-002.md) | Recall the meaning and purpose            |
+| Lecture | [OpenObserve](../wiki/observability.md#openobserve)                                                                                                                                              | Trace the demonstrated steps              |
+| Lab     | [OpenObserve](../wiki/observability.md#openobserve)                                                                                                                                              | Open the staging event stream             |
+| Lab     | [OpenObserve](../wiki/observability.md#openobserve)                                                                                                                                              | Filter by the successful request ID       |
+| Lab     | [Trace system behavior](competencies/cmp/CMP-002.md)                                                                                                                                             | Choose the next observation for a timeout |
+| Lab     | [Reconcile a metric with its source records](competencies/cmp/CMP-019.md)                                                                                                                        | Align dashboard and event filters         |
+| Lab     | [Measurement boundary](../wiki/testing.md#measurement_boundary)                                                                                                                                  | Identify the start and end of timing      |
 
 ## Week 10
 
@@ -232,9 +244,10 @@ Investigate a fault and justify a repair
 
 There is no further regular quiz.
 
-| Where  | Material to revisit                                     | Action to review                                                                                                                                                                                                         |
-| ------ | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Review | [Week 6](#week-6), [Week 7](#week-7), [Week 8](#week-8) | Match observations across a boundary and explain the fault. Test two patches separately from the same starting state on an input that distinguishes them. Verify the chosen repair on the original and comparison cases. |
+| Where   | Material to revisit                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Action to review                                                                                                                                                                                                         |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Lecture | [Reproduce a discrepancy](competencies/cmp/CMP-001.md), [Diagnose the cause of a discrepancy](competencies/cmp/CMP-003.md), [Evaluate competing repairs](competencies/cmp/CMP-004.md), [Judge compliance with supplied quality criteria](competencies/cmp/CMP-005.md), [Judge whether a check can detect a violation](competencies/cmp/CMP-006.md), [Communicate evidence for a decision](competencies/cmp/CMP-011.md), [The latest accepted update determines a replacement value](../wiki/database.md#latest_accepted_update) | Recall the meaning and purpose                                                                                                                                                                                           |
+| Review  | [Week 6](#week-6), [Week 7](#week-7), [Week 8](#week-8)                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Match observations across a boundary and explain the fault. Test two patches separately from the same starting state on an input that distinguishes them. Verify the chosen repair on the original and comparison cases. |
 
 ## Week 11
 
