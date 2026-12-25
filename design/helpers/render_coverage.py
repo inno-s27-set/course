@@ -199,13 +199,17 @@ def render(course):
     return "\n".join(lines).rstrip() + "\n"
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail if the report is stale")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     result = format_page(OUTPUT, render(load_course()))
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text() != result:
             parser.error(f"Stale {OUTPUT}. Run render_coverage.py")
     else:
         OUTPUT.write_text(result)
+
+
+if __name__ == "__main__":
+    main()

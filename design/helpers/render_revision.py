@@ -78,13 +78,17 @@ def render(course):
     return "\n".join(lines)
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     page = format_page(OUTPUT, render(load_course()))
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text() != page:
             parser.error(f"Stale {OUTPUT}. Run render_revision.py")
     else:
         OUTPUT.write_text(page)
+
+
+if __name__ == "__main__":
+    main()

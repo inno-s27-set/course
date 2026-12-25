@@ -541,12 +541,22 @@ Follow the [teaching model](../model.md) when recording support, evidence and re
 With the [instructor checkout](../labs/lifecycle.md#instructor-checkout), run these commands from the repository root in `nix develop`.
 
 ```sh
-python3 -B design/helpers/render_coverage.py
+python3 -B design/helpers/test_course_coverage.py
 python3 -B design/helpers/render_coverage.py --check
+python3 -B design/helpers/render_revision.py --check
 ```
 
-The check detects report drift.
+Both checks compare the formatted result with the saved page without writing it.
+A missing or stale [instructor report](../coverage.md) or [student revision table](../revision.md) fails its check.
+Invalid references such as a nonexistent lab operation fail analysis.
 Curriculum findings remain advisory.
+
+After changing the evidence, regenerate both pages, review the diff and repeat the checks.
+
+```sh
+python3 -B design/helpers/render_coverage.py
+python3 -B design/helpers/render_revision.py
+```
 
 ## Review topic coverage by week
 

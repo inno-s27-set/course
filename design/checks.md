@@ -10,6 +10,12 @@ For a narrower question, name the action and who can answer it.
 A staff walkthrough can expose a shortcut in a task.
 Only observing students can tell us whether they recognize it or how long they need.
 
+## Check preparation before use
+
+Run the [coverage tests and both report checks](helpers/README.md#review-preparation-before-use).
+Review [preparation gaps](coverage.md) against the cited evidence and check the [revision tables](revision.md) against quiz scope.
+Passing the checks establishes that the pages are current. It does not establish student mastery.
+
 ## Before involving students
 
 - **Check the example.**
