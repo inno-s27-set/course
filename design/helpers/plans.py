@@ -46,6 +46,23 @@ def capability_ref(exercise, key):
     return f"CAP@{exercise[3:]}//{key}"
 
 
+def exercise_slug(exercise):
+    """Local key of an exercise: its `key`, else the last segment of its `id`."""
+    if not isinstance(exercise, dict):
+        return exercise
+    if exercise.get("key"):
+        return exercise["key"]
+    ident = exercise.get("id", "")
+    return ident.split("//")[-1] if isinstance(ident, str) else ident
+
+
+def validate_exercise(record):
+    ident = record.get("id") if isinstance(record, dict) else None
+    slug = ident.split("//")[-1] if isinstance(ident, str) else ""
+    if not slug or record.get("key", slug) != slug:
+        raise ValueError(f"Invalid exercise key at {ident}")
+
+
 def activity_slug(step):
     """Local key of an activity: its `key`, else the last segment of its `id`."""
     if not isinstance(step, dict):

@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from plans import HELPERS, ROUTINE, activity_ref, activity_slug, exercise_ref, export_nickel, load_registry, localize_outcomes, operation_learning, operation_ref, validate_activity
+from plans import HELPERS, ROUTINE, activity_ref, activity_slug, exercise_ref, exercise_slug, export_nickel, load_registry, localize_outcomes, operation_learning, operation_ref, validate_activity, validate_exercise
 
 
 def check_refs(owner, refs, known):
@@ -66,8 +66,11 @@ def index_lab(checkout, lab):
     lab["exercises"] = dict(sorted(lab["exercises"].items()))
     for key, exercise in lab["exercises"].items():
         ref = exercise_ref(ident, key)
-        if exercise["id"] != key:
+        if exercise_slug(exercise) != key:
             raise ValueError(f"{ident}: expected {key}, found {exercise['id']}")
+        if isinstance(exercise["id"], str) and exercise["id"].startswith("EX@") and exercise["id"] != ref:
+            raise ValueError(f"{ref}: expected {ref}, found {exercise['id']}")
+        validate_exercise(exercise)
         add(index, ref, exercise)
         total += exercise["minutes"]
         check_refs(ref, exercise.get("requires", []), registry["items"])

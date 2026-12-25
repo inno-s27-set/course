@@ -1,8 +1,9 @@
 let r = import "../../../../../../registry.ncl" in
 let Exercise = import "../../../../../../labs/exercise.ncl" in
-let key = r.concepts.composite_key.id in
+let concept = r.concepts.composite_key.id in
 {
-  id = "EX-03",
+  key = "EX-03",
+  id = "EX@LAB-07//EX-03",
   minutes = 45,
   student = {
     title = "Check the stored votes",
@@ -29,7 +30,7 @@ let key = r.concepts.composite_key.id in
       },
     ],
   },
-  requires = [key],
+  requires = [concept],
   activities = [
     {
       id = "predict",
@@ -46,7 +47,7 @@ let key = r.concepts.composite_key.id in
       task = "Sketch the final rows.",
       support = "Supply the column names.",
       outcomes = [r.outcomes.plan_07.distinguish_faults],
-      teaching = { "%{key}" = "assume" },
+      teaching = { "%{concept}" = "assume" },
     },
     {
       id = "inspect",

@@ -398,6 +398,7 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 
 Edit [student instructions](../labs/README.md#lab-owned-nickel-specifications) in the private lab.
 Import the spec under its local `EX-NN` key in the `exercises` record of `lab/lab.ncl`.
+Give the exercise record the same local `key` (`EX-NN`) and set its `id` to its full identity `EX@LAB-NN//EX-NN`.
 Give the exercise its own problem, starting state, time budget and observable result.
 Share setup instructions and provide a fresh fixture when another exercise could have changed the state.
 An exercise can require prior learning.
@@ -420,6 +421,8 @@ This excerpt from a possible `exercise.ncl` shows the capabilities and activitie
 ```nickel
 let r = import "../../../../../design/registry.ncl" in
 {
+  key = "EX-04",
+  id = "EX@LAB-07//EX-04",
   capabilities = {
     replay = "Run each candidate on the same chosen pair of votes and read both counts.",
   },

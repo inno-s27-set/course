@@ -4,6 +4,7 @@ from pathlib import Path
 from shutil import copy2
 
 from labs import load_lab
+from plans import exercise_slug
 
 
 def render(student):
@@ -21,7 +22,7 @@ def generate(checkout, check=False, release=None, include=()):
         if "student" in record:
             if release is not None and record.get("draft"):
                 raise ValueError(f"Cannot release draft exercise {record['id']}")
-            path = exercises / f"exercise-{record['id'][3:]}" / "README.md"
+            path = exercises / f"exercise-{exercise_slug(record)[3:]}" / "README.md"
             pages[path] = render(record["student"])
 
     for spec in (checkout / exercises).glob("*/exercise.ncl"):

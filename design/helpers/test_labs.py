@@ -54,8 +54,8 @@ class LabTests(unittest.TestCase):
                 generate(isolated, check=True)
 
     def test_checkpoint_must_belong_to_its_exercise(self):
-        self.replace(self.exercise, 'id = "EX-03",', """
-          id = "EX-03",
+        self.replace(self.exercise, 'id = "EX@LAB-07//EX-03",', """
+          id = "EX@LAB-07//EX-03",
           checks = [{
             id = "observe", kind = "Practice", checkpoint = "missing",
             outcomes = ["OUT-01"], evidence = "Show the row.", limit = "Guided.",
@@ -70,6 +70,8 @@ class LabTests(unittest.TestCase):
         other = self.course / "labs/lab-08"
         copytree(self.lab, other)
         self.replace(other / "lab/lab.ncl", "LAB-07", "LAB-08")
+        for path in other.rglob("exercise.ncl"):
+            path.write_text(path.read_text().replace("EX@LAB-07", "EX@LAB-08"))
         with self.assertRaisesRegex(ValueError, "PLAN-08.*PLAN-07"):
             load_lab(other)
         for path in other.rglob("exercise.ncl"):
@@ -198,25 +200,27 @@ class LabTests(unittest.TestCase):
         for path, old, new, error in [
             (self.schedule, "LAB-07", "LAB-08", "unexpected lab ID"),
             (self.schedule, "exercise-01", "exercise-02", "exercise-02"),
-            (self.schedule, "EX-01", "EX-02", "expected EX-02, found EX-01"),
+            (self.schedule, "EX-01", "EX-02", "expected EX-02, found EX@LAB-07//EX-01"),
             (self.schedule, "EX-01", "orient", "expected orient"),
             (self.schedule, "170", "169", "allocated 170 of 169"),
             (self.exercise, "minutes = 45", "minutes = 46", "exercise budget"),
             (self.exercise, "minutes = 45", "minutes = 0", "contract"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["ACT@LAB-07//EX-01//trace"]', "out-of-order"),
             (self.schedule, "r.tools.fastapi", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),
-            (self.exercise, "EX-03", "EX-04", "expected EX-03"),
+            (self.exercise, 'key = "EX-03"', 'key = "EX-04"', "expected EX-03"),
+            (self.exercise, 'id = "EX@LAB-07//EX-03"', 'id = "EX@LAB-07//EX-04"', "expected EX@LAB-07//EX-03"),
+            (self.exercise, 'id = "EX@LAB-07//EX-03"', 'id = "EX-04"', "Invalid exercise key"),
             (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
             (self.exercise, 'outcomes = [r.outcomes.plan_07.distinguish_faults]', 'outcomes = ["absent"]', "contract"),
-            (self.exercise, "requires = [key]", 'requires = ["CONCEPT@database//composite_key"]', "contract"),
-            (self.exercise, "requires = [key]", 'requires = ["CONCEPT@TOPIC:database//unknown"]', "CONCEPT@TOPIC:database//unknown"),
-            (self.exercise, "requires = [key]", "requires = [r.tools.fastapi]", "contract"),
+            (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@database//composite_key"]', "contract"),
+            (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@TOPIC:database//unknown"]', "CONCEPT@TOPIC:database//unknown"),
+            (self.exercise, "requires = [concept]", "requires = [r.tools.fastapi]", "contract"),
             (self.exercise, "r.tools.psql", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),
-            (self.exercise, "r.tools.psql", "key", "contract"),
+            (self.exercise, "r.tools.psql", "concept", "contract"),
             (self.exercise, 'role = "guided"', 'role = "guided", requires = ["OP@LAB-07//EX-03//ACT:inspect//missing"]', "contract"),
             (self.exercise, 'role = "guided"', 'role = "guided", requires = ["CMP-999"]', "CMP-999"),
-            (self.exercise, 'role = "guided"', 'role = "guided", practises = [key, key]', "contract"),
+            (self.exercise, 'role = "guided"', 'role = "guided", practises = [concept, concept]', "contract"),
             (self.exercise, "minutes = 15", "minutes = -1", "contract"),
         ]:
             with self.subTest(old=old, new=new):

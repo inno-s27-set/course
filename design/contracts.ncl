@@ -100,6 +100,8 @@ in
   status = Choice ["current", "proposed", "retired"],
   lab_id = std.string.Matches "^LAB-[0-9]{2}$",
   lab_exercise_id = std.string.Matches "^EX-[0-9]{2}$",
+  # An exercise `id` is its local EX-NN key or the full EX@ identity.
+  lab_exercise_ref = std.string.Matches "^(EX-[0-9]{2}|EX@LAB-[0-9]{2}//EX-[0-9]{2})$",
   local_id = LocalId,
   item_id = ItemId,
   operation = Operation,

@@ -1,7 +1,9 @@
 let contracts = import "../contracts.ncl" in
 {
   problem | optional | contracts.problem,
-  id | contracts.lab_exercise_id,
+  # `key` is the local EX-NN; `id` is that key or the full EX@ identity.
+  key | optional | contracts.lab_exercise_id,
+  id | contracts.lab_exercise_ref,
   checks | optional | Array contracts.check,
   minutes | std.number.PosNat,
   student | { title | contracts.title, sections | contracts.sections },

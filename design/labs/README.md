@@ -164,7 +164,7 @@ When the exercise is ready, remove the draft field and complete the full contrac
    Give the lab a stable `LAB-NN` ID, describe its environment and list its stack.
    Import each spec under its matching ID, as in `"EX-01" = import "exercises/exercise-01/exercise.ncl"`.
 2. Put each [exercise spec](../helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
-   Match its `EX-NN` ID to the directory and keep it through title or schedule changes.
+   Give it the matching local `key = "EX-NN"` and set its `id` to `EX@LAB-NN//EX-NN`, matching the directory, and keep both through title or schedule changes.
    Use the [exercise contract](exercise.ncl).
    Put publishable instructions in `student` and private evidence in `instructor`.
 3. List prior concepts, principles and competencies in the exercise’s `requires`.
