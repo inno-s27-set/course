@@ -62,6 +62,7 @@ It does not establish student mastery.
    Flag [unsupported credit](risks/risk/RISK-013.md) if replay or a supplied choice substitutes for reasoned predictions for both repairs and an independently chosen and interpreted check on a changed case.
    Resolve disagreements about hints and minimums and repeat on fresh work.
    Rehearse [reassessment](assessment/grading.md#targeted-reassessment) with equivalent cases.
+   The borderline cases, rehearsal timing sheets and calibration procedure are kept in the instructor `assessment` submodule.
 4. **Confirm policy separately.**
    Ask the university which grading, reassessment, appeals and retention rules apply before adopting minimums or carrying evidence forward.
 

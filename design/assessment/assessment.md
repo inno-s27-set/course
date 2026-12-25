@@ -22,43 +22,19 @@ Verify the overall pass mark and university reassessment rules before publicatio
 ## Assessment systems
 
 The custom web interface handles automated lab checks, attempt history, diagnostics, paper quiz entry, scoring and feedback.
-Course staff export lab scores, quiz scores and both practical check statuses to Moodle so the gradebook remains usable after the assessment service closes.
+Students see their own lab attempts, quiz scores and practical-check statuses there.
 Moodle holds the official gradebook, overall course grades, announcements and deadlines.
 GitHub hosts course materials, the wiki and lab repositories.
-Test [exam submission and retrieval](exam.md#proposed-report-in-the-assigned-repository) before confirming the workflow and results schedule.
-
-Include a [group roster for formative checks](#spot-check-roster) in the lab section of the web interface.
 Leave the overall course dashboard to Moodle.
-Preserve the link between each quiz item and its learning outcome for later analysis.
 
 ### Moodle grade export
 
-Each week, include both practical check statuses in the Moodle export alongside the available lab and quiz scores.
-Keep all 18 regular lab and quiz marks in Moodle.
-Add two zero-weight items visible to each student in their own gradebook.
-
-| Moodle item                 | Value from the TA roster                  |
-| --------------------------- | ----------------------------------------- |
-| Practical check · Weeks 2–5 | Pending or Complete for the first period  |
-| Practical check · Weeks 6–9 | Pending or Complete for the second period |
-
-Export **Complete** for both guided and independent demonstrations.
-Keep the level of help, observations and follow-up notes private.
-After a make-up or reassessment, update the item for the original period.
-Verify both items are complete before confirming a lab pass, even when the weighted score is 30/30.
+Moodle holds the official gradebook.
+Each student sees one zero-weight practical-check item for weeks 2–5 and one for weeks 6–9.
+Each item shows **Pending** or **Complete** for that student.
+A guided demonstration counts the same as an independent one.
 Neither item changes the numerical grade.
-
-- **Labs 1–9** — Import each best complete attempt out of 100, including technical and report points.
-  Apply the [lab weights](#lab-weights) to obtain the contribution out of 30.
-- **Quizzes 1–9** — Import every score out of five, including the dropped score.
-  Use the [best eight](#quiz-weights) for the contribution out of 40.
-  Preserve the distinction between absence, a graded zero and results awaiting entry.
-
-For [quiz reassessment after an overall shortfall](#extra-quiz-for-an-overall-shortfall), record the extra score separately and retain all nine original marks.
-For [reassessment below the quiz minimum](#reassessment-below-the-quiz-minimum), record the cumulative test score out of 20 separately and retain all nine original marks.
-Use the higher of the original best-eight total and the scaled cumulative test score, both out of 40.
-If an extra quiz follows a passing cumulative test, apply the one-point rule to the quiz contribution once and keep both raw scores unchanged.
-Use component totals for reconciliation and avoid counting them again as graded items.
+Both items must be complete before a lab pass is confirmed, even with a weighted lab score of 30/30.
 
 > **Example.**
 > 24 lab points, 32 quiz points and 80% on the exam give 24 + 32 + 24 = 80/100 under the working weights.
@@ -67,43 +43,10 @@ Apply the [passing criteria](#passing-criteria) separately.
 
 ### Evidence to retain after shutdown
 
-Give each student a short explanation with each grade in Moodle.
-
-> **Example.**
-> “Lab 4 — 90/100.
-> Attempt 3 earned 80/90 for technical checks and 10/10 for the report.
-> The external request timed out (0/10).”
-
-For quizzes, include the variant, recorded responses and missed question numbers after all groups finish.
-Keep the evidence accessible without links to the retired service.
-
-Retain a staff-only archive in approved university storage, keyed by student ID, assessment and attempt.
-Use readable files with a guide to the fields and scoring rules.
-
-> **Example.**
-> Store grades in CSV files and detailed check results in JSON files.
-
-- **Every lab attempt** — Record the attempt ID, receipt time, eligibility, completion status, submitted and deployed revisions, checker version and all available results.
-  Include per-check points, expected and observed results, report checks and reasons for blocked or interrupted runs.
-  Retain each version of the checker and scoring rules once for the course.
-- **Highest-scoring eligible complete attempt per lab** — Record which attempt supplied the Moodle grade and archive the submitted files for that attempt only.
-  Include the source, configuration, report and referenced attachments at the submitted commit.
-  Capture the files when an attempt becomes the best so later changes to the fork cannot erase the evidence.
-  Exclude credentials and unrelated logs.
-- **Practical checks** — Preserve each student’s completion status for each period so staff can reconstruct the lab pass decision.
-- **Quizzes** — Preserve the marked papers or approved scans, variant questions and keys, entered responses, absence records and any corrections.
-  Record which scores were dropped before and after any reassessment.
-- **Exam pilot** — Preserve the submitted report, applied repair, revision and receipt time under approved retention rules.
-  Keep [defense observations](grading.md#mark-the-live-defense) separate from the submitted evidence.
-  Document the judgment and explain any shortfall in writing.
-- **Corrections** — Record the previous and revised marks, reason, date and responsible staff member.
-
-Before shutdown, reconcile both practical check statuses, every imported grade and each component total against the final export.
-Verify that each lab grade points to a complete set of files for the selected attempt.
-Have a second instructor use only Moodle and the archive to reconstruct the best score from the attempt history, explain a disputed check and recalculate a quiz score.
-Confirm the archive owner, staff access and institutional retention period before deleting service data.
-[Moodle grade import](https://docs.moodle.org/en/Grade_import) supports CSV.
-[Moodle grade history](https://docs.moodle.org/en/Grade_history) can be disabled or time-limited.
+Each student receives a short explanation with each grade in Moodle.
+For quizzes, students see their variant, recorded responses and missed question numbers after all groups finish.
+Detailed evidence is kept in a staff-only archive in approved university storage.
+That archive is keyed by student, assessment and attempt.
 
 ## Evidence for each component
 
@@ -123,29 +66,11 @@ Confirm the archive owner, staff access and institutional retention period befor
 
 ### Individual evidence in the exam pilot
 
-Use the [target competencies](../competencies/README.md) to prepare practice and quiz variants.
-Each student supplies the evidence in the last column.
-Lab results and selected quiz answers cannot replace it.
-Students may already know the cause and consult all diffs throughout the supervised exam.
-Assess how they support their explanation, regardless of when they learned it.
-
-| Target                                    | Example lab practice (Lecture Polls) | Possible quiz item                      | Required individual evidence                                                                                     |
-| ----------------------------------------- | ------------------------------------ | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| [CMP-001](../competencies/cmp/CMP-001.md) | Replay a changed vote                | Which nearby case works?                | Report the starting state, failure and working comparison against the rule.                                      |
-| [CMP-002](../competencies/cmp/CMP-002.md) | Follow a vote into storage           | Which row matches the request?          | Match both sides of one relevant boundary in the report.                                                         |
-| [CMP-003](../competencies/cmp/CMP-003.md) | Contrast lost writes and stale reads | Which observation separates them?       | Predict how two causes fitting the symptom alone differ. Explain both cases and what could refute the diagnosis. |
-| [CMP-004](../competencies/cmp/CMP-004.md) | Compare repairs after a reset        | Which patch violates a requirement?     | Test competing repairs, justify the choice and submit the verified repair. Predict both live on a changed case.  |
-| [CMP-005](../competencies/cmp/CMP-005.md) | Check counts and response time       | What remains unknown from timing alone? | Report expected and observed values, verdicts and limits for supplied criteria.                                  |
-| [CMP-006](../competencies/cmp/CMP-006.md) | Strengthen a total-only test         | Which wrong result passes?              | Show a missed violation and run an adapted check on wrong and compliant results.                                 |
-
-Use matched observations for the same input to explain which prediction fits.
-In the [defense](exam.md#individual-defense), every student justifies both predictions before running the changed case and independently chooses and interprets a check.
-Sample one trace and one changed condition per student.
-Rotate boundaries, quality scenarios and test gaps across variants.
-Practise rejecting all repairs, leaving compliant systems unchanged and weighing tradeoffs between acceptable repairs in labs and quizzes.
-The repair exam samples an incident with at least one qualifying patch.
-It cannot establish mastery of every scenario or tool.
-Keep [formative debugger participation](../competencies/README.md#supporting-operations-in-the-exam) separate from exam proficiency and the current two-check roster.
+Each target competency needs individual evidence from the student.
+Lab results and selected quiz answers cannot replace that evidence.
+The evidence to supply is listed in the [exam report](exam.md#proposed-report-in-the-assigned-repository).
+In the [defense](exam.md#individual-defense), every student justifies both predictions before running the changed case.
+Every student also independently chooses and interprets a check.
 
 ## Lab weights
 
@@ -172,15 +97,12 @@ The TA collects the papers before students open their laptops for lab work.
 Each quiz lasts 15 minutes and contains five questions worth one point each.
 Give four options per question, with exactly one correct answer.
 Students select one option.
-Provide instructors with the answer, its rationale and the misconception behind each distractor.
 Budget an average of three minutes per question, including time to read any supplied evidence.
 The first quiz in session 2 covers week 1 exclusively.
 In sessions 3–10, use four questions on the previous week's lecture and lab and one on any earlier week.
 
 > **Example.**
 > Session 8 can combine four questions on week 7 database work with one on week 3 container persistence.
-
-Identify the source week and outcome of each question in the instructor key.
 
 Drop the lowest quiz score and add the remaining eight scores out of five.
 Each retained point contributes one percentage point to the course grade.
@@ -197,25 +119,15 @@ With two missed quizzes, one zero still counts.
 ## Marking paper quizzes
 
 Each student writes their identifier on the sheet bearing the printed variant code.
-After class, the TA selects the quiz and student in the web interface, confirms the printed variant code and enters all five responses in order.
-The interface compares the responses with that variant’s key and awards one point per correct answer.
-Store the responses and variant alongside the score out of five.
-
-> **Example.**
-> The response `ACBDA` against the key `ACBCA` earns 4/5.
-
-Keep each response in its original position, including blanks.
-Distinguish a missed quiz from a paper awaiting entry.
-Keep the paper available to resolve disputed entries.
-If an answer key is corrected, rescore all affected papers and recalculate each student's best eight.
-Time entry and verification with 25 papers to estimate staff time.
+Responses are scored against that variant's key at one point per correct answer.
+The paper is kept to resolve disputed entries.
+If a key is corrected, all affected papers are rescored and each student's best eight are recalculated.
 
 ### Releasing quiz feedback
 
 Wait until all groups have completed the quiz before publishing answers and explanations.
 For each variant used, identify the variant code and question number, give the correct answer and explain the reasoning.
 Include enough of the scenario for students to review it without their paper.
-Keep unused questions and future variants private.
 
 ### Student quiz results
 
@@ -258,11 +170,6 @@ Plan the same five question slots across all variants.
 For each slot, keep the source week, learning outcome, reasoning task and point value fixed.
 Vary the inputs, configuration or observations so students must interpret their own evidence.
 For the review slot, draw on the same earlier outcome across all groups.
-
-Before printing, have a second instructor solve the variants and compare reading time, reasoning steps and plausible distractors.
-Check that exactly one answer follows from the evidence in each version.
-After marking, compare responses by question and variant.
-Investigate large differences for ambiguous wording or uneven difficulty, taking group differences into account.
 
 ## Quiz preparation
 
@@ -616,12 +523,7 @@ A dash means the poll is absent.
 | Latest choice, reverse switch | Ana B, Ben A, Ana A | —       | 2/0         | —           |         Included above |
 | Both together                 | Ana A, Ben A, Ana B | Ana A   | 1/1         | 1/0         |                     10 |
 
-Run all cases independently.
-The first uses only A so the faulty assignment of B to A cannot mask a correct filter.
-Run the two single-poll sequences on separate resets.
-Award the 40 counting points only if both pass.
-Keeping the alphabetically greatest choice passes the forward switch but returns 1/1 on the reverse switch.
-These API results cannot establish which voter’s row changed.
+These API results cannot establish which voter's row changed.
 
 > **Example — Lecture Polls.**
 > With only the filter repaired, the combined case gives 2/0 for poll 17.
@@ -832,45 +734,21 @@ If you are away when the TA visits, the TA removes your request and moves to the
 In either case, select **Request TA check** when you return to join the back of your queue section.
 Your check remains pending and you lose no points.
 
-Show the group’s request queue on the [TA roster](#spot-check-roster) with each student's name and selected checkpoint.
-Use two sections, each ordered by request time.
-
-1. **Scheduled and overdue** — Serve students due today and those making up a missed check first.
-2. **Early requests** — Serve these students when time permits and no priority requests are waiting.
-
-Alongside the queue, list scheduled students who have yet to request a check so the TA can visit them and offer guidance.
-Update the checkpoint on the existing request and show the change on the TA roster.
-Keep the original request time and position within the section.
-When the TA records completion, record the checkpoint actually demonstrated and remove the request from the queue.
-If the student has moved on, the TA may choose another completed eligible checkpoint.
-If the lab is finished, the TA can ask the student to reproduce a relevant operation.
-Follow the [missed check procedure](#missed-practical-checks) for scheduled or overdue checks that remain incomplete.
-
 A queued request leaves the check pending for the [weekly Moodle export](#moodle-grade-export).
 An optional early request does not make a future check due today for [early departure](#attendance-and-early-departure).
 Only the TA can record completion.
 
 ### Balancing help and practical checks
 
-Use your judgment when deciding whether to answer a question or take the next queued check.
-Give priority to students who cannot continue.
-
-> **Example.**
-> Help a student who cannot connect to staging before visiting someone who can continue the investigation while waiting.
-
-Review the queue regularly so required checks do not accumulate near the end of the lab.
-When resuming checks, keep the existing queue order.
+TAs balance queued practical checks against students who cannot continue without help.
+Students who cannot continue come first.
+Queued checks keep their order when TAs resume them.
 
 ### TA-initiated checks
 
-While circulating, a TA who notices that a student with a scheduled or overdue check has reached an eligible checkpoint may offer to conduct the check on the spot.
-Start an unqueued check only when both sections of the queue are empty.
-
-> **Example — Lecture Polls, week 7 pilot.**
-> After a student compares the two candidates, ask which result passes the total check but fails the per-choice rule.
-
-Record the demonstration directly on the roster without requiring a website request.
-TAs need not monitor every student's progress.
+A TA may offer a check on the spot to a student who is due one and has reached an eligible checkpoint.
+The demonstration is recorded the same way as a requested check.
+Students do not need to monitor their own progress to receive one.
 
 ### Choosing a question
 
@@ -879,43 +757,27 @@ Start by asking “What have you done so far?”
 For a required check, choose a question at a completed eligible checkpoint.
 If none is ready, offer guidance, use an eligible checkpoint from an earlier lab for the same period or return later.
 
-Include all four fields below for each question in the instructor guide.
+Show the demonstration request to students in the lab task.
+Keep the expected observation and the suggested hint in the instructor guide for the same checkpoint.
 
 #### Worked example — Deployment questions
 
-| Completed milestone | Demonstration request                                                       | Satisfactory response                                                                      | Suggested hint                                |
-| ------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------- |
-| Connected to the VM | Show how you know which machine this shell is running on.                   | The student checks the host identity and compares it with the assigned VM.                 | Where can you find the expected host name?    |
-| Application started | Which container is running the backend? Show how you know.                  | The student identifies the backend in the container list and interprets its current state. | Which column tells you the container’s state? |
-| Application started | What evidence would tell you whether the backend is responding to requests? | The student sends a request to the backend and shows the response.                         | What can you observe from the client?         |
+The published questions ask students to show how they know which machine or container they are using.
+They also ask what evidence shows whether the backend is responding.
 
 #### Verify the first repair
-
-These two repair checkpoints apply to the proposed deployment sequence only.
 
 **Eligible for a practical check**
 
 Use the [week 7 checkpoint](../curriculum/weeks.md#verify-the-first-repair) before inspecting the service calculation.
-
-| Completed milestone      | Demonstration request                                                    | Satisfactory response                                                                                                          | Suggested hint                                              |
-| ------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
-| Verified the poll filter | What does the passing repository test establish, and what remains wrong? | Match the fresh request to its OpenObserve event. Only poll 17 remains, with Ana on B and Ben on A. The API still returns 2/0. | Compare the poll IDs first, then group the choices by hand. |
-
-Ask which runtime value would test the student’s explanation.
-Accept a hypothesis until the debugger confirms it.
+The student matches the fresh request to its event and states what remains wrong.
 
 #### Verify the second repair
 
 **Eligible for a practical check**
 
 Use the [fresh switch checkpoint](../curriculum/weeks.md#verify-the-second-repair) before reset.
-
-| Completed milestone | Demonstration request                                                  | Satisfactory response                                                                                      | Suggested hint                                 |
-| ------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| Verified a switch   | How do you know the accepted change counted only in the intended poll? | Show Ana’s A becoming B in pgAdmin, Ben’s unchanged A and the closed results of 1/1 for 17 and 1/0 for 18. | Which voter and poll identify the changed row? |
-
-Ask which incorrect tally a total-only test would accept.
-After reset, repeat the switch if time permits or use another completed eligible checkpoint.
+The student shows the changed row and the closed results for both polls.
 
 ### Placement in lab tasks
 
@@ -958,63 +820,25 @@ Exclude students who completed the period early from the list of checks due on t
 
 ### Missed practical checks
 
-If a queued student is away, [remove the request](#requesting-a-practical-check) and wait for the student to rejoin the queue.
-If a scheduled student has yet to request a check and is away, offer guidance when they return.
-If no time remains, keep the check pending and prioritize it at the next opportunity.
-Scanning the attendance QR code does not complete a check.
-Use subsequent labs first, even after the original period ends.
-
-In weeks 6–9, a TA may handle an overdue first-period check and a scheduled second-period check in one visit.
-Ask for a separate demonstration for each period.
-
-> **Example — Lecture Polls, week 7 pilot.**
-> The student can show how they verified the running service’s revision, then trace a fresh poll results request to its OpenObserve event.
-
-Record each demonstration against its own period on the [TA roster](#spot-check-roster).
-If the student completes only one, keep that completion and leave the other check pending.
-
-Plan for outstanding demonstrations when [testing exam capacity](../course-decisions/cdr/CDR-004.md#lab-time).
-Check whether staff can offer a separate visit without interrupting supervised work or reducing exam time.
-Choose a [prompt for each missed period](#frequency) and record each completion separately.
-
-- Weeks 2–5 — “Show me how you verified which revision you have checked out.”
-- Weeks 6–9 — “Repeat a request and show me how you matched it to a log entry or database record.”
-
+A missed check stays pending.
+It is offered again at the next opportunity, even after its original period ends.
+Each period needs its own demonstration.
 A student who missed both checks demonstrates both skills.
 The exam defense alone does not complete a practical check.
-Offer remaining checks during formal reassessment, subject to university rules.
+Outstanding checks are offered in formal reassessment, subject to university rules.
 
 ### Spot-check roster
 
-Give TAs a group roster in the assessment web interface with one row per student and separate columns for weeks 2–5 and weeks 6–9.
-For each period, show the assigned lab, the check status, the actual lab and checkpoint observed, and an optional follow-up note.
-Count both independent and guided demonstrations as completed checks for that period.
-For a guided demonstration, mark the check as guided and set a separate follow-up flag.
-Let the TA find students still waiting for a check and those who need another visit, including students whose check is complete.
-A substitute TA covering the group can use the same roster.
-Show [early departure information](#attendance-and-early-departure) alongside checks due today and overdue checks from both periods.
-
-Let TAs select the checkpoint and status and complete the check without typing.
-Keep the roster, follow-up flags and internal notes visible only to staff.
-Record an infrastructure problem separately so the next TA knows why the demonstration was interrupted.
-Use only completion for each period when deciding whether the student passes labs.
-Keep the level of help and follow-up notes out of that decision.
+TAs track both practical checks on a staff roster in the assessment interface.
+That roster also shows checks due today and overdue checks for early departure.
+Follow-up notes and the level of help given stay private.
+Only completion of each period decides whether the lab check requirement is met.
 
 ### Offline practical checks
 
-Before each lab, download a staff-only copy of the group roster.
-Include student names and IDs, assigned labs and completion status for both periods.
-Highlight checks due today and overdue checks.
-
-If the SET site goes down, use the roster to visit students at eligible checkpoints.
-Give scheduled and overdue checks priority.
-Record the period, actual lab, checkpoint and whether the demonstration was independent or guided.
-Mark an interrupted demonstration as pending if the student could not complete it.
-Use the offline record when reviewing [early departure](#attendance-and-early-departure).
-
-After recovery, compare the offline entries with the live roster and enter any missing completions before the next [Moodle export](#moodle-grade-export).
-Preserve checks already recorded online and clear queued requests for completed checks.
-Students who completed a demonstration offline do not need to repeat it.
+If the assessment site is unavailable, TAs work from an offline copy of the group roster.
+A demonstration completed offline counts and is entered after the site recovers.
+Students do not need to repeat it.
 
 ### Giving feedback
 
@@ -1029,15 +853,3 @@ The student can act on the verbal feedback even if the TA leaves the field blank
 Allow the wiki and supplied instructions.
 When assessing independent command-line work, give a changed case that leaves the operation and target for the student to select.
 Looking up syntax is allowed.
-If the TA supplies the operation, record the demonstration as guided.
-Each student operates the tools and answers individually.
-The TA asks for one changed input, observes the action and records whether the student connected the observation to the question.
-If help was needed, revisit the skill with a different case when possible.
-Record infrastructure failures separately.
-
-> **Example.**
-> At two minutes per check, 25 students × 2 checks take 100 TA minutes per group across eight labs, about 12–13 minutes per lab before follow-up visits and transitions.
-> A TA covering two groups spends 200 minutes on these checks across both groups.
-
-These samples support narrow claims about the observed actions.
-They cannot certify every practical outcome.

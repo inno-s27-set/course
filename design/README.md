@@ -15,7 +15,8 @@ Review [planned tool exposure](curriculum/tools.md) across all weeks.
 See how [data loss after redeployment](../wiki/examples/data_loss_after_redeployment.md) connects [concepts](../wiki/README.md#concepts) and [principles](../wiki/README.md#principles).
 Browse the [topics](../wiki/README.md#topics) and [tools](../wiki/README.md#tools) used in practice.
 Compare the [storage exercise requirements](plans/plan/PLAN-03/brief.md#lab-03ex-03) with the [full pilot assessment](delivery/full-pilot.md).
-See the [TA grading guide](assessment/grading.md) for practice judgments and calibration.
+See the [TA grading guide](assessment/grading.md) for the exam criteria students must demonstrate.
+Staff-only judgments and calibration are kept in the instructor `assessment` submodule.
 The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints/README.md) and [assumptions to verify](assumptions/README.md).
 
 See [independent work in labs and exams](delivery/independent-work.md) for permitted help, example adaptations and the timed exercise for beginners.

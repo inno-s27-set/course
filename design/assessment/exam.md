@@ -2,8 +2,6 @@
 
 This is the current design direction for labs 10 and 11.
 The [format decision](../course-decisions/cdr/CDR-008.md) explains why the investigation is supervised.
-Test how students submit the report and repair and how staff retrieve them before the [exam pilot](../checks.md#exam-pilot-and-grading).
-Use the rehearsal to measure timing and compare TA judgments.
 Use the [TA grading guide](grading.md) to assess the report, applied repair and live defense during the exam pilot.
 See the [target competencies](../competencies/README.md) and the decisions on [incident design](../course-decisions/cdr/CDR-005.md), [patch release](../course-decisions/cdr/CDR-006.md) and [live defense](../course-decisions/cdr/CDR-007.md).
 See also the [course constraints](../constraints/README.md).
@@ -79,54 +77,18 @@ A correct patch alone earns no credit for explaining the choice.
 
 ## Defense capacity
 
-These are timing targets for a rehearsal with first-year students.
-Use one TA and 25 students with **no early defenses** for the baseline.
-Record actual start and finish times, interruptions, assistance and unfinished evidence by student and phase.
+Lab 10 gives 165 minutes for the investigation after the 15-minute quiz.
+You may allocate that time as you choose.
+You submit the report and the applied repair by the end of session 10.
+The submitted work then stays frozen for the defense.
 
 ### Lab 10 timing sheet
 
-After the 15-minute paper quiz, start the clock at collection and include the handover to laptops.
 Students can allocate the 165 minutes differently.
-
-| Elapsed minutes | Work                                                            | Evidence at the end                  |
-| --------------- | --------------------------------------------------------------- | ------------------------------------ |
-| 0–15            | Collect papers, open the repository, start and reset the system | Known starting state                 |
-| 15–35           | Read requirements and reproduce both cases                      | Expected and observed results        |
-| 35–75           | Predict, trace and diagnose                                     | Matched observations and explanation |
-| 75–115          | Reset between patches, compare and strengthen the check         | Contrasting runs and verdicts        |
-| 115–135         | Apply the chosen repair and verify both cases                   | Before and after results             |
-| 135–155         | Finish the report from notes                                    | Evidence, decision and limits        |
-| 155–165         | Submit and confirm receipt                                      | Frozen revision and timestamp        |
-
-Replay the session with a mock early finisher and a prepared submission.
-Include TA review time before the slot.
-During the defense, stage a failed reset and a second student's submission problem.
-Compare response times, interruptions, loss of room oversight and missed receipts with the baseline.
-If supervision lapses, help is delayed or the defense is cut short, require separate cover or keep every defense in lab 11.
-Do not shorten anyone's investigation to make space.
-If students repeatedly lose submission time to writing or recovery, shorten the report or improve recovery and rerun the trial.
+No take-home work follows the session.
 
 ### Lab 11 timing sheet
 
-Complete [submission marking](grading.md#pilot-before-setting-policy) outside the session.
-Have each student ready with the frozen revision and fixture before their slot.
-
-| Slot clock | Activity                                                      |
-| ---------- | ------------------------------------------------------------- |
-| 0:00–1:00  | Reproduce decisive evidence and explain it.                   |
-| 1:00–2:00  | Hear the changed case and predict both repairs with reasons.  |
-| 2:00–4:00  | Choose, run and interpret a check.                            |
-| 4:00–5:00  | Explain the next check and its possible outcomes.             |
-| 5:00–6:00  | TA records the judgment and any hints, then changes students. |
-
-Run five blocks of five slots, each followed by six minutes of reserve.
-
-> **Example — lab 11 rehearsal.**
-> The 25 defenses take 25 × 6 = 150 minutes, leaving 30 minutes for setup delays, breaks and overruns.
-
-Track the queue and total elapsed time, including scoring and transitions.
-If reasoning gets cut off or the group exceeds 180 minutes, retest a faster fixture or book additional capacity before publication.
-
-> **Example — lab 11 rehearsal.**
-> With eight-minute slots and 30 minutes in reserve, one TA can cover 18 students in 144 minutes.
-> Book a second TA or a separate session for the other seven (56 minutes plus reserve).
+Everyone who does not pass an early defense has a scheduled individual slot in lab 11.
+Have the frozen revision and fixture ready before your slot.
+The slot follows the sequence in [Individual defense](#individual-defense).
