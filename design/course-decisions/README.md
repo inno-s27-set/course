@@ -16,6 +16,7 @@ Use a course decision record (CDR) to explain which option we chose, what it cos
 | [CDR-008 — Conduct the investigation during a supervised lab](cdr/CDR-008.md)                 | Current exam direction, timing unverified   |
 | [CDR-009 — Prepare labs with independent histories](cdr/CDR-009.md)                           | Superseded by CDR-010                       |
 | [CDR-010 — Keep self-contained labs in one private repository](cdr/CDR-010.md)                | Accepted                                    |
+| [CDR-011 — Keep lectures in one private repository and release them steadily](cdr/CDR-011.md) | Accepted                                    |
 
 ## When to write or split a record
 

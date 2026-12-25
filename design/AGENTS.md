@@ -81,9 +81,9 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 
 ## Validate from the repository root
 
-Instructors author and validate weekly plans with the [private labs checkout](labs/lifecycle.md#instructor-checkout) at the revision pinned by the course.
+Instructors author and validate weekly plans with the [private labs checkout](labs/lifecycle.md#instructor-checkout) and the private lectures checkout (`git submodule update --init --checkout -- lectures`, see [CDR-011](course-decisions/cdr/CDR-011.md)) at the revisions pinned by the course.
 Plan records may import lab and exercise definitions directly.
-Students read the generated pages without that checkout.
+Students read the generated pages without those checkouts.
 
 Use Python 3.11 or later with Nickel (included in `nix develop`).
 Run all renderers after changing shared inputs.

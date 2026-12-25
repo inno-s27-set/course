@@ -6,7 +6,11 @@ See [`syllabus.md`](./syllabus.md)
 
 ## Lectures
 
-See [lecture prototypes](lectures/README.md), which introduce Lab 10 concepts through one poll-17 vote-switch incident.
+Lecture sources live in the private [`inno-s27-set/lectures`](https://github.com/inno-s27-set/lectures) repository, pinned here at `lectures/` in the same way as the private labs.
+Instructors, who always have access to it, check out the pin with `git submodule update --init --checkout -- lectures` before validating weekly plans or building a deck.
+A regular clone skips it, so no instructor credentials are needed to read this repository.
+Lectures are released steadily: each week, only that lecture's student PDF (without instructor notes) is published as a `lecture-NN/v1` release of this repository.
+See [CDR-011](design/course-decisions/cdr/CDR-011.md).
 
 ## Labs
 

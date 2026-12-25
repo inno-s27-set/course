@@ -64,6 +64,7 @@
           "backlog/**"
           "lab-vms/**"
           "meetings/**"
+          "lectures/**"
           "private/**"
           "TODO.md"
           "labs/backlog/**"
