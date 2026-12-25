@@ -24,6 +24,7 @@ A slide can also explain a `connection` or compare alternatives in a `tradeoff`.
 The storage slide uses the same tradeoff text for projection and metadata.
 
 [coverage.ncl](coverage.ncl) follows each section’s slide order and retains each slide ID, method and level in the plan.
+`session.ncl` also derives the ordered top-level `slides` list (slide ID and its `teaching`) from the same entries, so concept-to-slide tracking is available without the deck.
 It merges repeated item roles within each activity.
 When the role changes within an activity, record the learning links on the individual operations.
 The session derives demonstrated tools from operations with the `introduce` role.

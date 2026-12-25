@@ -4,6 +4,18 @@ let r = import "../../design/registry.ncl" in
   minutes = 90,
   focus = "A volume preserves PostgreSQL data across replacement but complicates clean resets. Compare the container’s writable layer.",
   introduce = [r.concepts.container_writable_layer.id, r.concepts.named_volume.id, r.principles.restart_preserves_writable_layer.id, r.principles.replacement_reuses_mounted_data.id],
+  slides | Array contracts.slide = [
+    { id = "isolate" },
+    {
+      id = "layers",
+      teaching = {
+        "%{r.concepts.container_writable_layer.id}" = "introduce",
+        "%{r.concepts.named_volume.id}" = "introduce",
+      },
+    },
+    { id = "predict-storage", teaching = { "%{r.principles.restart_preserves_writable_layer.id}" = "guided" } },
+    { id = "predict-source", teaching = { "%{r.principles.replacement_reuses_mounted_data.id}" = "guided" } },
+  ],
   mentioned_tools = [],
   demonstrated_tools = [],
   activities = [

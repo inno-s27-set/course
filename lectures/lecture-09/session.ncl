@@ -10,6 +10,11 @@ let r = import "../../design/registry.ncl" in
   },
   focus = "Trace two requests for the same closed poll 17 result, one successful and one timed out, recording the ID the client saw before dispatch. A dashboard summarizes frequency but can obscure repeated events for one request. Compare the underlying logs and a trace of one attempt. Reconcile the dashboard count with distinct failed requests grouped by ID, and state what a missing event can and cannot prove.",
   introduce = [r.concepts.measurement_boundary.id, r.competencies.reconcile_metric, r.competencies.trace_behavior],
+  slides | Array contracts.slide = [
+    { id = "two-requests", teaching = { "%{r.competencies.trace_behavior}" = "introduce" } },
+    { id = "dashboard-versus-logs", teaching = { "%{r.concepts.measurement_boundary.id}" = "introduce" } },
+    { id = "reconcile-count", teaching = { "%{r.competencies.reconcile_metric}" = "introduce" } },
+  ],
   mentioned_tools = [r.tools.browser.id],
   demonstrated_tools = [r.tools.openobserve.id],
 }

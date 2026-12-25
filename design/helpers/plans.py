@@ -661,6 +661,24 @@ def check_sources(root=PLANS):
             raise ValueError(f"{source}: invalid lecture budget")
         if not isinstance(session.get("focus"), str) or not session["focus"].strip():
             raise ValueError(f"{source}: missing lecture focus")
+        slides = session.get("slides")
+        if slides is not None:
+            ids = [slide.get("id") if isinstance(slide, dict) else None for slide in slides]
+            if not slides or len(ids) != len(set(ids)) or not all(isinstance(i, str) and i.strip() for i in ids):
+                raise ValueError(f"{source}: duplicate or missing slide id")
+            taught = set()
+            for slide in slides:
+                for ref, role in slide.get("teaching", {}).items():
+                    folder = item_folder(ref)
+                    if not folder or role not in ACTIVITY_ROLES:
+                        raise ValueError(f"{source}: invalid slide teaching {ref} ({role}) at {slide['id']}")
+                    catalogue_title(ref, folder)
+                    taught.add(ref)
+            expected = set(session.get("introduce", [])) or {
+                ref for step in session.get("activities", []) for ref in step.get("teaching", {})}
+            if expected and taught != expected:
+                raise ValueError(
+                    f"{source}: slide teaching {sorted(taught)} disagrees with introduce roll-up {sorted(expected)}")
         if "activities" not in session:
             continue
         earlier = set()

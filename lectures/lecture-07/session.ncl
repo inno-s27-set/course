@@ -14,6 +14,10 @@ let material = import "lecture.ncl" in
     ),
   minutes = 90,
   focus = material.focus,
+  slides | Array contracts.slide =
+    std.array.map
+      (fun slide_id => { id = slide_id, teaching = material.slides."%{slide_id}".coverage.teaching })
+      (std.array.flatten (std.array.map (fun a => material.sections."%{a.id}".slides) activities)),
   activities =
     std.array.map
       (fun a => a & material.prompts."%{a.id}" & summarize material a.id)

@@ -10,6 +10,17 @@ let r = import "../../design/registry.ncl" in
   },
   focus = "Replay the poll-17 switch in both directions, Ana A to B and back, with the total fixed at two. A unit check gives quick feedback on the rule. A slower browser check also exercises integration and rendering. Compare which failures each could reveal. Use CI to name the strongest claim a green run supports and one concrete case it leaves untested, such as a single A vote counted as 1/1.",
   introduce = [r.concepts.test_oracle.id, r.concepts.measurement_boundary.id, r.competencies.evaluate_check, r.competencies.interpret_ci_run],
+  slides | Array contracts.slide = [
+    { id = "wrong-split", teaching = { "%{r.concepts.test_oracle.id}" = "introduce" } },
+    { id = "choose-a-check", teaching = { "%{r.competencies.evaluate_check}" = "introduce" } },
+    {
+      id = "ci-claim",
+      teaching = {
+        "%{r.concepts.measurement_boundary.id}" = "introduce",
+        "%{r.competencies.interpret_ci_run}" = "introduce",
+      },
+    },
+  ],
   mentioned_tools = [r.tools.github_actions.id],
   demonstrated_tools = [r.tools.pytest.id],
 }

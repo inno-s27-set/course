@@ -1,13 +1,6 @@
 let r = import "../../design/registry.ncl" in
-let Coverage = {
-  subject | String,
-  method | String,
-  level | [| 'Remember, 'Understand, 'Apply, 'Analyze, 'Evaluate, 'Create |],
-  teaching | { _ : String } | default = {},
-  connection | String | optional,
-  tradeoff | optional,
-}
-in
+let contracts = import "../../design/contracts.ncl" in
+let Coverage = contracts.slide_coverage in
 let activity_sections = {
   keys = {
     title = "Identity",

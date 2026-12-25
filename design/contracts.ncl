@@ -90,6 +90,20 @@ let Activity = {
   operations | Array Operation | std.array.NonEmpty,
 }
 in
+let SlideCoverage = {
+  subject | String,
+  method | String,
+  level | [| 'Remember, 'Understand, 'Apply, 'Analyze, 'Evaluate, 'Create |],
+  teaching | Teaching | default = {},
+  connection | String | optional,
+  tradeoff | optional,
+}
+in
+let Slide = {
+  id | LocalId,
+  teaching | Teaching | default = {},
+}
+in
 {
   text = Text,
   title = Title,
@@ -113,6 +127,8 @@ in
       { _ : Text },
     ],
   teaching = Teaching,
+  slide = Slide,
+  slide_coverage = SlideCoverage,
   sections = Sections,
   outcome = Outcome,
   problem = Problem,
