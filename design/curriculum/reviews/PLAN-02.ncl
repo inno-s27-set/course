@@ -31,7 +31,7 @@ in
 let quiz = fun n target level task =>
   event
     (start & { anchor | force = "QUIZ-02 check %{n}" })
-    "private/quizzes/quiz/QUIZ-02.ncl · checks[%{n}] (one-based)"
+    "assessment/quizzes/quiz/QUIZ-02.ncl · checks[%{n}] (one-based)"
     target
     "check"
     level
@@ -218,7 +218,7 @@ let workflow = [t.git.id, t.github.id, t.github_actions.id, c.interpret_ci_run, 
       "Week 1 only. Guided checkout and a supplied patch leave command, evidence and file selection practice uncertain. Week 2 teaching comes later.",
     boundary
       start
-      "private/quizzes/quiz/QUIZ-02.ncl · checks 1–5"
+      "assessment/quizzes/quiz/QUIZ-02.ncl · checks 1–5"
       "authored"
       "unavailable"
       opening
@@ -250,7 +250,7 @@ let workflow = [t.git.id, t.github.id, t.github_actions.id, c.interpret_ci_run, 
       "No application, branch history, tally test, CI workflow, deployment script or running build to inspect. Integration commands are proposals.",
     boundary
       end
-      "private/quizzes/quiz/QUIZ-03.ncl · checks 1–4"
+      "assessment/quizzes/quiz/QUIZ-03.ncl · checks 1–4"
       "planned"
       "partial"
       [c.prepare_change, c.interpret_ci_run, c.verify_deployment]
@@ -258,7 +258,7 @@ let workflow = [t.git.id, t.github.id, t.github_actions.id, c.interpret_ci_run, 
       "Diff selection, tested revision, build comparison and two-link check selection. Following prescribed links leaves independent check selection uncertain.",
     boundary
       end
-      "private/quizzes/quiz/QUIZ-04.ncl · check 5"
+      "assessment/quizzes/quiz/QUIZ-04.ncl · check 5"
       "planned"
       "partial"
       [c.prepare_change]
@@ -271,7 +271,7 @@ let workflow = [t.git.id, t.github.id, t.github_actions.id, c.interpret_ci_run, 
       "partial"
       [c.evaluate_repairs, c.run_known_revision]
       "Exam transfer"
-      "Compare patches from a common state and submit a retrievable revision. No fixed merged-link case identified in private/exam.md · candidate cases.",
+      "Compare patches from a common state and submit a retrievable revision. No fixed merged-link case identified in assessment/exam.md · candidate cases.",
     boundary
       end
       (collab ++ "#L47-L56")

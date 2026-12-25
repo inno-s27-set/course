@@ -284,7 +284,7 @@ class ExerciseTests(unittest.TestCase):
             generate(self.design)
         self.assertFalse(self.source.with_name("brief.md").exists())
         changed.unlink()
-        hidden = self.course / "private"
+        hidden = self.course / "assessment"
         lab.parent.rename(hidden)
         with self.assertRaisesRegex(ValueError, "Missing labs checkout"):
             check_sources(self.plans)

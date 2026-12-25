@@ -215,14 +215,14 @@ let frozen = { unresolved = "Keep replay edits separate from the frozen submissi
       "Hint boundary"
       "A neutral reminder preserves independent credit. If a hint supplies the decision, record it and seek fresh evidence. No observed student results supplied.",
     review
-      "private/exam.md#L42-L48"
+      "assessment/exam.md#L42-L48"
       "planned"
       "partial"
       reasoning
       "Candidate follow-ups"
       "Changed inputs and observations are candidates. A debugger prompt is optional. No assigned variant inferred.",
     review
-      "private/exam.md#L62-L68"
+      "assessment/exam.md#L62-L68"
       "planned"
       "partial"
       replay

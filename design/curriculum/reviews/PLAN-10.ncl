@@ -23,7 +23,7 @@ in
 let quiz = fun n target level task =>
   event
     start
-    "private/quizzes/quiz/QUIZ-10.ncl · check %{n}"
+    "assessment/quizzes/quiz/QUIZ-10.ncl · check %{n}"
     target
     "check"
     level
@@ -216,7 +216,7 @@ in
       "Submit before investigation. EX-01 and the opening quiz describe one sitting.",
     review
       start
-      "private/quizzes/quiz/QUIZ-10.ncl · checks 1–5"
+      "assessment/quizzes/quiz/QUIZ-10.ncl · checks 1–5"
       "planned"
       "partial"
       opening
@@ -224,7 +224,7 @@ in
       "Four Week 9 actions and Week 8 CI recall. Cross-service tracing extends the single-process example.",
     review
       start
-      "private/quizzes/quiz/QUIZ-10.md · Draft coverage"
+      "assessment/quizzes/quiz/QUIZ-10.md · Draft coverage"
       "authored"
       "unavailable"
       opening
@@ -336,7 +336,7 @@ in
       "15-minute quiz followed by 165 flexible minutes. The timing sheet cannot prove exact operation order.",
     review
       end
-      "private/exam.md#L50-L65"
+      "assessment/exam.md#L50-L65"
       "planned"
       "partial"
       repair

@@ -24,7 +24,7 @@ in
 let quiz = fun n target level task =>
   event
     start
-    "private/quizzes/quiz/QUIZ-07.ncl · check %{n}"
+    "assessment/quizzes/quiz/QUIZ-07.ncl · check %{n}"
     target
     "check"
     level
@@ -435,7 +435,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
   reviews = [
     review
       start
-      "private/quizzes/quiz/QUIZ-07.ncl · checks 1–5"
+      "assessment/quizzes/quiz/QUIZ-07.ncl · checks 1–5"
       "planned"
       "partial"
       opening
@@ -443,7 +443,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       "Four Week 6 demands and Week 5 ownership. Reading a trace does not establish live stepping.",
     review
       start
-      "private/quizzes/quiz/QUIZ-07.md · Draft coverage"
+      "assessment/quizzes/quiz/QUIZ-07.md · Draft coverage"
       "authored"
       "unavailable"
       opening
@@ -539,7 +539,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       "An even split for every pair agrees with the visible mixed case. Function tests exclude storage and routing.",
     review
       end
-      "private/exam.md#L34-L45"
+      "assessment/exam.md#L34-L45"
       "planned"
       "partial"
       repairs
@@ -555,7 +555,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       "Local replay and function checks cannot establish deployed behavior. Submitted checker and report workflow remain separate.",
     review
       end
-      "private/quizzes/quiz/QUIZ-08.ncl · checks 1–4"
+      "assessment/quizzes/quiz/QUIZ-08.ncl · checks 1–4"
       "planned"
       "partial"
       counts
@@ -563,7 +563,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       "Select latest votes, count choices, explain a misleading total and choose a distinguishing input.",
     review
       end
-      "private/quizzes/quiz/QUIZ-09.ncl · check 5"
+      "assessment/quizzes/quiz/QUIZ-09.ncl · check 5"
       "planned"
       "partial"
       [c.inspect_stored_state]

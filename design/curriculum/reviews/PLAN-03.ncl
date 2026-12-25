@@ -33,7 +33,7 @@ in
 let quiz = fun n target level task =>
   event
     start
-    "private/quizzes/quiz/QUIZ-03.ncl · check %{n}"
+    "assessment/quizzes/quiz/QUIZ-03.ncl · check %{n}"
     target
     "check"
     level
@@ -287,7 +287,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
   reviews = [
     review
       start
-      "private/quizzes/quiz/QUIZ-03.ncl · checks 1–5"
+      "assessment/quizzes/quiz/QUIZ-03.ncl · checks 1–5"
       "planned"
       "partial"
       quiz_items
@@ -295,7 +295,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "Four Week 2 demands and Week 1 revision recall. Earlier prescribed link checks leave independent selection uncertain.",
     review
       start
-      "private/quizzes/quiz/QUIZ-03.md · Draft coverage"
+      "assessment/quizzes/quiz/QUIZ-03.md · Draft coverage"
       "authored"
       "unavailable"
       quiz_items
@@ -359,7 +359,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "Project listing command present. Draft checks across four exercises do not establish executable probe behavior.",
     review
       end
-      "private/quizzes/quiz/QUIZ-04.ncl · checks 1–4"
+      "assessment/quizzes/quiz/QUIZ-04.ncl · checks 1–4"
       "planned"
       "partial"
       probes
@@ -367,7 +367,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "Survival, query selection, mount diagnosis and safe recovery. Running a supplied lookup leaves independent query selection uncertain.",
     review
       end
-      "private/quizzes/quiz/QUIZ-05.ncl · check 5"
+      "assessment/quizzes/quiz/QUIZ-05.ncl · check 5"
       "planned"
       "partial"
       [c.recover_service]
@@ -375,7 +375,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "Replacement prediction revisited.",
     review
       end
-      "private/exam.md#L30"
+      "assessment/exam.md#L30"
       "planned"
       "partial"
       [c.diagnose_discrepancy]

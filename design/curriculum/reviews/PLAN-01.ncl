@@ -278,21 +278,21 @@ in
       "No quiz in session 1. Quiz 1 opens session 2.",
     boundary
       "Later quiz demands"
-      "private/quizzes/quiz/QUIZ-02.ncl · checks 1–5"
+      "assessment/quizzes/quiz/QUIZ-02.ncl · checks 1–5"
       "planned"
       "partial"
       [c.run_known_revision, c.explain_transformation, c.prepare_change]
       "Revision recognition, checkout command selection, clean-run evidence, input prediction and file selection. Guided checkout and a fixed patch leave selection practice uncertain. Blueprint only.",
     boundary
       "Later revision recall"
-      "private/quizzes/quiz/QUIZ-03.ncl · check 5"
+      "assessment/quizzes/quiz/QUIZ-03.ncl · check 5"
       "planned"
       "partial"
       [c.run_known_revision]
       "Session 3 revisits log recognition. Neither later quiz is a Week 1 event.",
     boundary
       "Exam transfer"
-      "private/exam.md#L42"
+      "assessment/exam.md#L42"
       "authored"
       "partial"
       [c.explain_transformation]

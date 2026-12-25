@@ -5,8 +5,8 @@
 [submodule "lab-vms"]
 	path = lab-vms
 	url = https://github.com/inno-s27-set/lab-vms.git
-[submodule "private"]
-	path = private
+[submodule "assessment"]
+	path = assessment
 	url = https://github.com/inno-s27-set/private.git
 	update = none
 [submodule "lab-sources"]

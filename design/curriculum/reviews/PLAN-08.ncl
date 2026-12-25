@@ -23,7 +23,7 @@ in
 let quiz = fun n target level task =>
   event
     start
-    "private/quizzes/quiz/QUIZ-08.ncl · check %{n}"
+    "assessment/quizzes/quiz/QUIZ-08.ncl · check %{n}"
     target
     "check"
     level
@@ -184,7 +184,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
   reviews = [
     review
       start
-      "private/quizzes/quiz/QUIZ-08.ncl · checks 1–5"
+      "assessment/quizzes/quiz/QUIZ-08.ncl · checks 1–5"
       "planned"
       "partial"
       opening
@@ -192,7 +192,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
       "Four Week 7 actions and Week 6 branch prediction. Week 8 lecture and lab follow this check.",
     review
       start
-      "private/quizzes/quiz/QUIZ-08.md · Draft coverage"
+      "assessment/quizzes/quiz/QUIZ-08.md · Draft coverage"
       "authored"
       "unavailable"
       opening
@@ -288,7 +288,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
       "Executable variants and assertions missing.",
     review
       end
-      "private/quizzes/quiz/QUIZ-09.ncl · checks 1–4"
+      "assessment/quizzes/quiz/QUIZ-09.ncl · checks 1–4"
       "planned"
       "partial"
       (ci @ checks)
@@ -296,7 +296,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
       "Identify executed journeys, missed violations, release compliance and supported repairs.",
     review
       end
-      "private/quizzes/quiz/QUIZ-10.ncl · check 5"
+      "assessment/quizzes/quiz/QUIZ-10.ncl · check 5"
       "planned"
       "partial"
       [c.interpret_ci_run]
@@ -312,7 +312,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
       "Choose a separating input and adapt the check independently. Prescribed directions alone cannot demonstrate this.",
     review
       end
-      "private/exam.md#L34-L42"
+      "assessment/exam.md#L34-L42"
       "planned"
       "partial"
       checks

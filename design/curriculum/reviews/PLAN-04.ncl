@@ -24,7 +24,7 @@ in
 let quiz = fun n target level task =>
   event
     start
-    "private/quizzes/quiz/QUIZ-04.ncl · check %{n}"
+    "assessment/quizzes/quiz/QUIZ-04.ncl · check %{n}"
     target
     "check"
     level
@@ -273,7 +273,7 @@ let retest = step "3" "retest" in
   reviews = [
     review
       start
-      "private/quizzes/quiz/QUIZ-04.ncl · checks 1–5"
+      "assessment/quizzes/quiz/QUIZ-04.ncl · checks 1–5"
       "planned"
       "partial"
       opening
@@ -281,7 +281,7 @@ let retest = step "3" "retest" in
       "Four Week 3 storage demands and one Week 2 diff decision. Supplied probes leave independent query selection uncertain.",
     review
       start
-      "private/quizzes/quiz/QUIZ-04.md · Draft coverage"
+      "assessment/quizzes/quiz/QUIZ-04.md · Draft coverage"
       "authored"
       "unavailable"
       opening
@@ -353,7 +353,7 @@ let retest = step "3" "retest" in
       "No running API, application events, embedded build ID or binding patch to inspect. VM smoke checks cannot verify laptop access.",
     review
       end
-      "private/quizzes/quiz/QUIZ-05.ncl · checks 1–4"
+      "assessment/quizzes/quiz/QUIZ-05.ncl · checks 1–4"
       "planned"
       "partial"
       (network @ [c.verify_deployment])
@@ -361,7 +361,7 @@ let retest = step "3" "retest" in
       "Trace the request, locate failure from two probes, match the build and distinguish binding from routing.",
     review
       end
-      "private/quizzes/quiz/QUIZ-06.ncl · check 5"
+      "assessment/quizzes/quiz/QUIZ-06.ncl · check 5"
       "planned"
       "partial"
       [c.trace_behavior]
@@ -369,7 +369,7 @@ let retest = step "3" "retest" in
       "Browser-to-service tracing recurs.",
     review
       end
-      "private/exam.md#L42-L46"
+      "assessment/exam.md#L42-L46"
       "planned"
       "partial"
       [c.trace_behavior]

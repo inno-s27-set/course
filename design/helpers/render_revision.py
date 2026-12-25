@@ -33,7 +33,7 @@ def teaching_rows(plan, events):
         at = event.at
         location = at["location"]
         if (at["plan"] != plan["id"] or event.unresolved or event.role not in ROLES
-                or "private/" in event.source or location not in ("lecture", "lab", "reading")):
+                or event.source.startswith("assessment/") or location not in ("lecture", "lab", "reading")):
             continue
         action = event.scope
         if not action and at["anchor"] in activities:

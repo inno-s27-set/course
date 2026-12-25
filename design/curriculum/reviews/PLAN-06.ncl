@@ -23,7 +23,7 @@ in
 let quiz = fun n target level task =>
   event
     start
-    "private/quizzes/quiz/QUIZ-06.ncl · check %{n}"
+    "assessment/quizzes/quiz/QUIZ-06.ncl · check %{n}"
     target
     "check"
     level
@@ -179,7 +179,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
   reviews = [
     review
       start
-      "private/quizzes/quiz/QUIZ-06.ncl · checks 1–5"
+      "assessment/quizzes/quiz/QUIZ-06.ncl · checks 1–5"
       "planned"
       "partial"
       opening
@@ -187,7 +187,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "Four Week 5 decisions and one Week 4 trace. Prescribed teacher roles leave independent case selection uncertain.",
     review
       start
-      "private/quizzes/quiz/QUIZ-06.md · Draft coverage"
+      "assessment/quizzes/quiz/QUIZ-06.md · Draft coverage"
       "authored"
       "unavailable"
       opening
@@ -275,7 +275,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "Changed request and student breakpoint choice. Guided participation does not establish independent proficiency.",
     review
       end
-      "private/quizzes/quiz/QUIZ-07.ncl · checks 1–4"
+      "assessment/quizzes/quiz/QUIZ-07.ncl · checks 1–4"
       "planned"
       "partial"
       trace
@@ -283,7 +283,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "Predict a branch, choose a caller inspection point, trace handler to service and identify the incorrect decision. Explicit prediction practice uncertain.",
     review
       end
-      "private/quizzes/quiz/QUIZ-08.ncl · check 5"
+      "assessment/quizzes/quiz/QUIZ-08.ncl · check 5"
       "planned"
       "partial"
       [c.explain_transformation]
@@ -291,7 +291,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "Valid-vote branch prediction recurs.",
     review
       end
-      "private/exam.md#L42-L47"
+      "assessment/exam.md#L42-L47"
       "planned"
       "partial"
       [t.python_debugger.id]

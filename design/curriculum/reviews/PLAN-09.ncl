@@ -23,7 +23,7 @@ in
 let quiz = fun n target level task =>
   event
     start
-    "private/quizzes/quiz/QUIZ-09.ncl · check %{n}"
+    "assessment/quizzes/quiz/QUIZ-09.ncl · check %{n}"
     target
     "check"
     level
@@ -193,7 +193,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
   reviews = [
     review
       start
-      "private/quizzes/quiz/QUIZ-09.ncl · checks 1–5"
+      "assessment/quizzes/quiz/QUIZ-09.ncl · checks 1–5"
       "planned"
       "partial"
       opening
@@ -201,7 +201,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
       "Four Week 8 decisions and Week 7 vote selection. Earlier prescribed repairs leave independent selection uncertain.",
     review
       start
-      "private/quizzes/quiz/QUIZ-09.md · Draft coverage"
+      "assessment/quizzes/quiz/QUIZ-09.md · Draft coverage"
       "authored"
       "unavailable"
       opening
@@ -305,7 +305,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
       "Executable results endpoint, seeded workload and test missing. Cannot verify actual dispatch spacing or outcomes.",
     review
       end
-      "private/quizzes/quiz/QUIZ-10.ncl · checks 1–4"
+      "assessment/quizzes/quiz/QUIZ-10.ncl · checks 1–4"
       "planned"
       "partial"
       (trace @ [c.judge_compliance])
@@ -321,7 +321,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
       "Match evidence across a boundary for the same input and distinguish explanations. No mandated telemetry tool.",
     review
       end
-      "private/exam.md#L7-L14"
+      "assessment/exam.md#L7-L14"
       "planned"
       "partial"
       [c.reconcile_metric]

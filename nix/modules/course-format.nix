@@ -24,7 +24,7 @@ courseInputs:
       "lab-vms/**"
       "meetings/**"
       "lectures/**"
-      "private/**"
+      "assessment/**"
       "TODO.md"
       "labs/backlog/**"
       "inno-se-toolkit/**"

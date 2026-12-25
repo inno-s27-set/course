@@ -23,7 +23,7 @@ in
 let quiz = fun n target level task =>
   event
     start
-    "private/quizzes/quiz/QUIZ-05.ncl · check %{n}"
+    "assessment/quizzes/quiz/QUIZ-05.ncl · check %{n}"
     target
     "check"
     level
@@ -183,7 +183,7 @@ let project = point "software_project" "2026 customer access" & { timing = "unkn
   reviews = [
     review
       start
-      "private/quizzes/quiz/QUIZ-05.ncl · checks 1–5"
+      "assessment/quizzes/quiz/QUIZ-05.ncl · checks 1–5"
       "planned"
       "partial"
       opening
@@ -191,7 +191,7 @@ let project = point "software_project" "2026 customer access" & { timing = "unkn
       "Four Week 4 demands and one Week 3 prediction. Earlier three-request practice differs from diagnosis with two probes.",
     review
       start
-      "private/quizzes/quiz/QUIZ-05.md · Draft coverage"
+      "assessment/quizzes/quiz/QUIZ-05.md · Draft coverage"
       "authored"
       "unavailable"
       opening
@@ -295,7 +295,7 @@ let project = point "software_project" "2026 customer access" & { timing = "unkn
       "Changed request, breakpoint, value and caller. Timing unspecified. Guided participation cannot certify independent choice.",
     review
       end
-      "private/quizzes/quiz/QUIZ-06.ncl · checks 1–4"
+      "assessment/quizzes/quiz/QUIZ-06.ncl · checks 1–4"
       "planned"
       "partial"
       access
@@ -303,7 +303,7 @@ let project = point "software_project" "2026 customer access" & { timing = "unkn
       "Apply ownership, trace session, diagnose denial and select an excessive-access case. Prescribed actors leave case selection uncertain.",
     review
       end
-      "private/quizzes/quiz/QUIZ-07.ncl · check 5"
+      "assessment/quizzes/quiz/QUIZ-07.ncl · check 5"
       "planned"
       "partial"
       [c.verify_access_rule]
@@ -311,7 +311,7 @@ let project = point "software_project" "2026 customer access" & { timing = "unkn
       "Ownership application revisited.",
     review
       end
-      "private/exam.md#L42-L47"
+      "assessment/exam.md#L42-L47"
       "planned"
       "partial"
       [t.python_debugger.id]

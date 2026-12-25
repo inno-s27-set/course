@@ -352,25 +352,25 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified
 - [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified
 - CMP-003 → CMP-002 · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · QUIZ-04 · timing quiz_start · check · apply · independent · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-04.ncl · check 3 · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce · later teaching W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 3 · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce · later teaching W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
 - CMP-002 · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · ACT@LAB-04//EX-02//probe · earlier teaching W2 introduce · later teaching W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise · uncertain teaching W4 practise
 - CMP-002 · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//match-events · practise · unknown · guided · ACT@LAB-04//EX-03//retest · earlier teaching W2 introduce · later teaching W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise · uncertain teaching W4 practise
 - CMP-002 · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · QUIZ-05 · timing quiz_start · check · apply · independent · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-05.ncl · check 1 · earlier teaching W2 introduce, W4 practise · later teaching W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 1 · earlier teaching W2 introduce, W4 practise · later teaching W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
 - CMP-003 → CMP-002 · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Week 5 boundary · timing week_end · check · changed_case · unknown · Distinguish missing authentication from denied ownership · Changed request and API contract.
   Hint level unspecified. · design/plans/plan/PLAN-05/plan.ncl · check · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
 - CMP-002 · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · QUIZ-06 · timing quiz_start · check · apply · independent · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-06.ncl · check 2 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W6 introduce, W7 practise, W9 introduce, W9 practise · uncertain teaching W6 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 2 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W6 introduce, W7 practise, W9 introduce, W9 practise · uncertain teaching W6 practise
 - CMP-003 → CMP-002 · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · QUIZ-06 · timing quiz_start · check · apply · independent · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-06.ncl · check 3 · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W6 introduce, W7 practise, W9 introduce, W9 practise · uncertain teaching W6 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 3 · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W6 introduce, W7 practise, W9 introduce, W9 practise · uncertain teaching W6 practise
 - CMP-002 · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · QUIZ-06 · timing quiz_start · check · apply · independent · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-06.ncl · check 5 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W6 introduce, W7 practise, W9 introduce, W9 practise · uncertain teaching W6 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 5 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W6 introduce, W7 practise, W9 introduce, W9 practise · uncertain teaching W6 practise
 - CMP-002 · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · software_project · 2026 assignments · timing unknown · practise · explain · unknown · Explain a multi-component request and its boundaries · SWP requires a sequence diagram.
   Week 6 traces supplied code only. · external/swp_26/Assignment_05.md#L189-L199 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W7 practise, W9 introduce, W9 practise · uncertain teaching W6 introduce
 - CMP-002 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz_start · check · apply · independent · Trace handler to service · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-07.ncl · check 3 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W7 practise, W9 introduce, W9 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 3 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W7 practise, W9 introduce, W9 practise
 - CMP-003 → CMP-002 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz_start · check · apply · independent · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-07.ncl · check 4 · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W7 practise, W9 introduce, W9 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 4 · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W7 practise, W9 introduce, W9 practise
 - CMP-003 → CMP-002 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W7 practise, W9 introduce, W9 practise
 - CMP-003 → CMP-002 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//trace-divergence · practise · unknown · guided · ACT@PLAN-07//forecast-counts · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W7 practise, W9 introduce, W9 practise
 - CMP-002 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//match-request-id · practise · unknown · guided · ACT@LAB-07//EX-02//join · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce, W9 practise · uncertain teaching W7 practise
@@ -379,12 +379,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-003 → CMP-002 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · practise · unknown · guided · ACT@LAB-07//EX-03//explain · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise · later teaching W9 introduce, W9 practise · uncertain teaching W7 practise
 - CMP-003 → CMP-002 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · replay-demo · check replay-demo · check · explain · guided · Separate extra input from wrong allocation · Replay does not sample debugger use. · labs/lab-07/lab/exercises/exercise-03/exercise.ncl · replay-demo · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce, W9 practise · uncertain teaching W7 practise
 - CMP-003 → CMP-002 · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz_start · check · explain · independent · Explain a correct total with a wrong split · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-08.ncl · check 3 · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise · later teaching W9 introduce, W9 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 3 · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise · later teaching W9 introduce, W9 practise
 - CMP-002 · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Week 9 boundary · timing week_end · check · apply · unknown · Match fresh request events · Staff instrumentation and seeded activity. · design/plans/plan/PLAN-09/plan.ncl · check · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce · uncertain teaching W9 practise
 - CMP-002 · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · First request comparison · exercise EX-02 · timing unknown · practise · apply · independent · Choose the next observation for a timeout · Proposal supplies only symptom and question.
   Draft gives the ID strategy. · design/plans/observability.md#L104-L109 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise · uncertain teaching W9 introduce
 - CMP-002 · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · QUIZ-10 · timing quiz_start · check · apply · independent · Trace related events across services · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-10.ncl · check 1 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 1 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
 - CMP-003 → CMP-002 · **ok** · earlier / sufficient · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
 - CMP-003 → CMP-002 · **ok** · earlier / sufficient · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Week 10 boundary · timing week_end · check · apply · independent · Predict conflicting observations and identify disconfirming evidence · Access to diffs allowed. · design/assessment/exam.md#L27-L31 · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
 - CMP-003 → CMP-002 · **ok** · earlier / sufficient · [W11](plans/plan/PLAN-11/README.md) · [limits](#plan-11) · exam · 2–4 min · interpret · timing week_end · check · changed_case · independent · Explain how the observed result affects the diagnosis · Compare the observation with the predictions even if it agrees with the report. · design/assessment/grading.md#L62-L66 · → CMP-002 · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/CMP-003.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
@@ -410,20 +410,20 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 - [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
 - CMP-003 · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · QUIZ-04 · timing quiz_start · check · apply · independent · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-04.ncl · check 3 · later teaching W7 practise, W10 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 3 · later teaching W7 practise, W10 introduce
 - CMP-003 · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Week 5 boundary · timing week_end · check · changed_case · unknown · Distinguish missing authentication from denied ownership · Changed request and API contract.
   Hint level unspecified. · design/plans/plan/PLAN-05/plan.ncl · check · later teaching W7 practise, W10 introduce
 - CMP-003 · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · QUIZ-06 · timing quiz_start · check · apply · independent · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-06.ncl · check 3 · later teaching W7 practise, W10 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 3 · later teaching W7 practise, W10 introduce
 - CMP-003 · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz_start · check · apply · independent · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-07.ncl · check 4 · later teaching W7 practise, W10 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 4 · later teaching W7 practise, W10 introduce
 - CMP-003 · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · later teaching W7 practise, W10 introduce · uncertain teaching W7 practise
 - CMP-003 · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//trace-divergence · practise · unknown · guided · ACT@PLAN-07//forecast-counts · later teaching W7 practise, W10 introduce · uncertain teaching W7 practise
 - CMP-003 · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//predict · exercise EX-03 · activity predict · operation OP@LAB-07//EX-03//ACT:predict//predict-stored-choice · practise · unknown · independent · ACT@LAB-07//EX-03//predict · earlier teaching W7 practise · later teaching W7 practise, W10 introduce
 - CMP-003 · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · practise · unknown · guided · ACT@LAB-07//EX-03//explain · earlier teaching W7 practise · later teaching W10 introduce
 - CMP-003 · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · replay-demo · check replay-demo · check · explain · guided · Separate extra input from wrong allocation · Replay does not sample debugger use. · labs/lab-07/lab/exercises/exercise-03/exercise.ncl · replay-demo · later teaching W10 introduce · uncertain teaching W7 practise
 - CMP-003 · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz_start · check · explain · independent · Explain a correct total with a wrong split · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-08.ncl · check 3 · earlier teaching W7 practise · later teaching W10 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 3 · earlier teaching W7 practise · later teaching W10 introduce
 - CMP-003 · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Week 10 boundary · timing week_end · check · apply · independent · Predict conflicting observations and identify disconfirming evidence · Access to diffs allowed. · design/assessment/exam.md#L27-L31 · earlier teaching W7 practise, W10 introduce
 - CMP-003 · **unknown** · earlier / unknown · [W11](plans/plan/PLAN-11/README.md) · [limits](#plan-11) · exam · 2–4 min · interpret · timing week_end · check · changed_case · independent · Explain how the observed result affects the diagnosis · Compare the observation with the predictions even if it agrees with the report. · design/assessment/grading.md#L62-L66 · earlier teaching W7 practise, W10 introduce
 
@@ -443,7 +443,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-004 · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · practise · unknown · guided · ACT@LAB-07//EX-04//judge · later teaching W10 introduce
 - CMP-004 · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · claim · check claim · check · explain · unknown · Explain limits of candidate evidence · Saved inputs and explanation. · labs/lab-07/lab/exercises/exercise-04/exercise.ncl · claim · later teaching W10 introduce · uncertain teaching W7 practise
 - CMP-004 · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · QUIZ-09 · timing quiz_start · check · apply · independent · Select the repair supported by the tests · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-09.ncl · check 4 · earlier teaching W7 practise · later teaching W10 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-09.ncl · check 4 · earlier teaching W7 practise · later teaching W10 introduce
 - CMP-004 · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Week 10 boundary · timing week_end · check · apply · independent · Justify candidate verdicts against the requirements · Separately tested patches and comparison evidence required. · design/assessment/grading.md#L33-L37 · earlier teaching W7 practise, W10 introduce
 - CMP-004 · **unknown** · earlier / unknown · [W11](plans/plan/PLAN-11/README.md) · [limits](#plan-11) · exam · 1–2 min · predict · timing week_end · check · changed_case · independent · Predict both repairs aloud and justify each prediction before execution · TA changes one input, requirement or observation.
   Diffs remain available. · design/assessment/exam.md#L69-L70 · earlier teaching W7 practise, W10 introduce
@@ -473,10 +473,10 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-005 · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · software_project · 2026 release acceptance · timing unknown · practise · apply · unknown · Document customer acceptance runs · Three active scenarios.
   One browser replay samples only a single journey. · external/swp_26/Assignment_04.md#L257-L271 · earlier teaching W6 practise, W7 practise · later teaching W10 introduce
 - CMP-005 · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · QUIZ-09 · timing quiz_start · check · apply · independent · Judge release acceptance against supplied criteria · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-09.ncl · check 3 · earlier teaching W6 practise, W7 practise, W8 practise · later teaching W10 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-09.ncl · check 3 · earlier teaching W6 practise, W7 practise, W8 practise · later teaching W10 introduce
 - CMP-005 · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Week 9 boundary · timing week_end · check · apply · unknown · Justify the performance verdict · Use tested workload, measurement boundary and every attempt. · design/plans/plan/PLAN-09/plan.ncl · check · earlier teaching W6 practise, W7 practise, W8 practise · later teaching W10 introduce
 - CMP-005 · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · QUIZ-10 · timing quiz_start · check · apply · independent · Judge the reliability claim from a load trial · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-10.ncl · check 4 · earlier teaching W6 practise, W7 practise, W8 practise · later teaching W10 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 4 · earlier teaching W6 practise, W7 practise, W8 practise · later teaching W10 introduce
 
 **Authored · used**
 
@@ -496,11 +496,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-006 · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · Proposed paper claim · check quiz · timing unknown · check · changed_case · independent · Judge a different claim · Paper inputs supplied.
   Separate from QUIZ-07. · design/plans/plan/PLAN-07/plan.ncl · checks.quiz · later teaching W8 introduce, W8 practise, W10 introduce · uncertain teaching W7 practise
 - CMP-006 · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz_start · check · apply · independent · Select an input distinguishing two counting rules · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-08.ncl · check 4 · earlier teaching W7 practise · later teaching W8 introduce, W10 introduce · uncertain teaching W8 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 4 · earlier teaching W7 practise · later teaching W8 introduce, W10 introduce · uncertain teaching W8 practise
 - CMP-006 · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Proposed prediction · timing unknown · practise · apply · independent · Predict a separating input · Proposed comparison before running patches.
   Draft exercise already names both directions. · design/plans/testing.md#L36-L43 · earlier teaching W7 practise · later teaching W10 introduce · uncertain teaching W8 introduce
 - CMP-006 · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · QUIZ-09 · timing quiz_start · check · apply · independent · Identify a violation missed by passing tests · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-09.ncl · check 2 · earlier teaching W7 practise, W8 introduce, W8 practise · later teaching W10 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-09.ncl · check 2 · earlier teaching W7 practise, W8 introduce, W8 practise · later teaching W10 introduce
 - CMP-006 · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Week 10 boundary · timing week_end · check · apply · independent · Expose an accepted violation and adapt the check · Run the revision against both results.
   An incomplete check is promised. · design/assessment/exam.md#L32-L37 · earlier teaching W7 practise, W8 introduce, W8 practise, W10 introduce
 - CMP-006 · **unknown** · earlier / unknown · [W11](plans/plan/PLAN-11/README.md) · [limits](#plan-11) · exam · 2–4 min · select · timing week_end · check · changed_case · independent · Choose evidence that tests the predictions · Any suitable method.
@@ -526,13 +526,13 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-007 · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · software_project · 2026 expectations · timing unknown · practise · apply · unknown · Verify a runnable foundation · Mocks allowed.
   Local smoke testing covers only the tested environment. · external/swp_26/Assignment_02.md#L155-L174 · later teaching W7 practise · uncertain teaching W1 introduce
 - CMP-007 · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · QUIZ-02 check 1 · timing quiz_start · check · recognize · independent · Identify the requested revision in a checkout log · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
-  No live execution. · private/quizzes/quiz/QUIZ-02.ncl · checks&#91;1] (one-based) · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
+  No live execution. · assessment/quizzes/quiz/QUIZ-02.ncl · checks&#91;1] (one-based) · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
 - CMP-007 · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · QUIZ-02 check 2 · timing quiz_start · check · apply · independent · Select a checkout command for a supplied revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
-  No live execution. · private/quizzes/quiz/QUIZ-02.ncl · checks&#91;2] (one-based) · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
+  No live execution. · assessment/quizzes/quiz/QUIZ-02.ncl · checks&#91;2] (one-based) · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
 - CMP-007 · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · QUIZ-02 check 5 · timing quiz_start · check · apply · independent · Select evidence of a clean run at the requested revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
-  No live execution. · private/quizzes/quiz/QUIZ-02.ncl · checks&#91;5] (one-based) · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
+  No live execution. · assessment/quizzes/quiz/QUIZ-02.ncl · checks&#91;5] (one-based) · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
 - CMP-007 · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · QUIZ-03 · timing quiz_start · check · recognize · independent · Identify the requested revision in a checkout log · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-03.ncl · check 5 · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-03.ncl · check 5 · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
 - CMP-007 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · practise · unknown · guided · ACT@LAB-07//EX-01//start · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
 - CMP-007 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · practise · unknown · guided · ACT@LAB-07//EX-01//start · earlier teaching W1 introduce, W1 practise, W7 practise
 - CMP-007 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · baseline-check · check baseline-check · check · unknown · guided · baseline-check · earlier teaching W1 introduce, W1 practise · uncertain teaching W7 practise
@@ -556,11 +556,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lecture · PLAN-01/lecture · introduce · unknown · unknown · PLAN-01/lecture · form unspecified
 - [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified
 - CMP-008 · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · QUIZ-02 check 3 · timing quiz_start · check · apply · independent · Predict a supplied input’s result · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
-  No live execution. · private/quizzes/quiz/QUIZ-02.ncl · checks&#91;3] (one-based) · earlier teaching W1 introduce · later teaching W6 introduce
+  No live execution. · assessment/quizzes/quiz/QUIZ-02.ncl · checks&#91;3] (one-based) · earlier teaching W1 introduce · later teaching W6 introduce
 - CMP-008 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz_start · check · apply · independent · Predict the valid vote branch · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-07.ncl · check 1 · earlier teaching W1 introduce, W6 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 1 · earlier teaching W1 introduce, W6 introduce
 - CMP-008 · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz_start · check · apply · independent · Predict the branch for a valid vote · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-08.ncl · check 5 · earlier teaching W1 introduce, W6 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 5 · earlier teaching W1 introduce, W6 introduce
 
 **Authored · used**
 
@@ -576,9 +576,9 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-009 · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Week 2 boundary · timing week_end · check · apply · unknown · Compare staging with main and replay both links · Show merged change and explain stale page.
   Workflow supplied. · design/plans/plan/PLAN-02/plan.ncl · check, limit · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
 - CMP-009 · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · QUIZ-03 · timing quiz_start · check · apply · independent · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-03.ncl · check 3 · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-03.ncl · check 3 · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
 - CMP-009 · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · QUIZ-03 · timing quiz_start · check · apply · independent · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-03.ncl · check 4 · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-03.ncl · check 4 · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
 - CMP-009 · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · EX@LAB-03//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-03//EX-04 · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
 - CMP-009 · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · repair · exercise EX-04 · activity repair · operation deploy-patch · assume · apply · unknown · Staging procedure provided. · labs/lab-03/lab/exercises/exercise-04/exercise.ncl · repair.operations deploy-patch · Verify the serving revision before attributing persistence to the patch. · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
 - CMP-009 · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · EX@LAB-04//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-03 · earlier teaching W2 introduce · later teaching W4 practise, W5 practise · uncertain teaching W4 practise
@@ -589,7 +589,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-009 · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · software_project · Sprint release · timing unknown · practise · apply · unknown · Make the released increment accessible to the customer and TA · Agreed access method allowed.
   One laptop check cannot establish continued availability. · external/swp_26/Assignment_04.md#L233-L244 · earlier teaching W2 introduce · later teaching W5 practise · uncertain teaching W4 practise
 - CMP-009 · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · QUIZ-05 · timing quiz_start · check · apply · independent · Match a staging response to its build · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-05.ncl · check 3 · earlier teaching W2 introduce, W4 practise · uncertain teaching W5 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 3 · earlier teaching W2 introduce, W4 practise · uncertain teaching W5 practise
 - CMP-009 · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · software_project · 2026 customer access · timing unknown · practise · apply · unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · external/swp_26/Assignment_05.md#L279 · earlier teaching W2 introduce, W4 practise
 
 **Authored · used**
@@ -605,11 +605,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 - [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lecture · PLAN-02/lecture · introduce · unknown · unknown · PLAN-02/lecture · form unspecified
 - CMP-010 · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · QUIZ-02 check 4 · timing quiz_start · check · apply · independent · Select files for a focused change · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
-  No live execution. · private/quizzes/quiz/QUIZ-02.ncl · checks&#91;4] (one-based) · later teaching W2 introduce
+  No live execution. · assessment/quizzes/quiz/QUIZ-02.ncl · checks&#91;4] (one-based) · later teaching W2 introduce
 - CMP-010 · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · QUIZ-03 · timing quiz_start · check · apply · independent · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-03.ncl · check 1 · earlier teaching W2 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-03.ncl · check 1 · earlier teaching W2 introduce
 - CMP-010 · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · QUIZ-04 · timing quiz_start · check · apply · independent · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-04.ncl · check 5 · earlier teaching W2 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 5 · earlier teaching W2 introduce
 
 **Authored · used**
 
@@ -655,7 +655,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · introduce · unknown · unknown · ACT@PLAN-07//lookup · form unspecified
 - CMP-012 · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//run-unavailable-control · practise · unknown · guided · ACT@LAB-03//EX-03//compare · later teaching W7 introduce, W7 practise
 - CMP-012 · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · QUIZ-04 · timing quiz_start · check · apply · independent · Select a query separating missing data from display failure · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-04.ncl · check 2 · earlier teaching W3 practise · later teaching W7 introduce, W7 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 2 · earlier teaching W3 practise · later teaching W7 introduce, W7 practise
 - CMP-012 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//adapt-lookup · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · earlier teaching W3 practise, W7 introduce · later teaching W7 practise
 - CMP-012 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//save-choices · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · earlier teaching W3 practise, W7 introduce, W7 practise · later teaching W7 practise
 - CMP-012 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//repeat-lookup · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · earlier teaching W3 practise, W7 introduce, W7 practise · later teaching W7 practise
@@ -663,9 +663,9 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-012 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · filter-demo · check filter-demo · check · unknown · guided · filter-demo · earlier teaching W3 practise, W7 introduce, W7 practise
 - CMP-012 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · filter-demo · check filter-demo · check · apply · guided · Relate changed row to refreshed counts · Explain unchanged controls. · labs/lab-07/lab/exercises/exercise-02/exercise.ncl · filter-demo · earlier teaching W3 practise, W7 introduce, W7 practise
 - CMP-012 · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz_start · check · apply · independent · Select the latest vote per voter · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-08.ncl · check 1 · earlier teaching W3 practise, W7 introduce, W7 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 1 · earlier teaching W3 practise, W7 introduce, W7 practise
 - CMP-012 · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · QUIZ-09 · timing quiz_start · check · apply · independent · Select the latest vote per voter · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-09.ncl · check 5 · earlier teaching W3 practise, W7 introduce, W7 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-09.ncl · check 5 · earlier teaching W3 practise, W7 introduce, W7 practise
 
 **Authored · used**
 
@@ -686,9 +686,9 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-013 · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · Changed failure · exercise EX-03 · check route-demo · check · changed_case · guided · Choose the next check when only the laptop fails · Diagram and view supplied.
   VM success at the assigned IP rules out loopback alone. · labs/lab-04/lab/exercises/exercise-03/exercise.ncl · route-demo.evidence · uncertain teaching W4 practise
 - CMP-013 · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · QUIZ-05 · timing quiz_start · check · apply · independent · Identify the first failed hop from two probes · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-05.ncl · check 2 · earlier teaching W4 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 2 · earlier teaching W4 practise
 - CMP-013 · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · QUIZ-05 · timing quiz_start · check · apply · independent · Distinguish binding from routing failure · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-05.ncl · check 4 · earlier teaching W4 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 4 · earlier teaching W4 practise
 
 **Authored · used**
 
@@ -702,11 +702,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 - [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
 - CMP-014 · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · QUIZ-06 · timing quiz_start · check · apply · independent · Apply ownership to a request · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-06.ncl · check 1 · earlier teaching W5 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 1 · earlier teaching W5 introduce
 - CMP-014 · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · QUIZ-06 · timing quiz_start · check · apply · independent · Select a case exposing excessive access · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-06.ncl · check 4 · earlier teaching W5 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 4 · earlier teaching W5 introduce
 - CMP-014 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz_start · check · apply · independent · Apply an ownership rule · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-07.ncl · check 5 · earlier teaching W5 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 5 · earlier teaching W5 introduce
 
 **Authored · used**
 
@@ -724,7 +724,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
 - [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified
 - CMP-015 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz_start · check · apply · independent · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-07.ncl · check 2 · earlier teaching W5 introduce, W6 introduce · later teaching W7 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 2 · earlier teaching W5 introduce, W6 introduce · later teaching W7 practise
 - CMP-015 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-02 · earlier teaching W5 introduce, W6 introduce · later teaching W7 practise
 - CMP-015 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//locate-handler · assume · unknown · unknown · ACT@LAB-07//EX-02//inspect · earlier teaching W5 introduce, W6 introduce · later teaching W7 practise
 - CMP-015 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//trace-handler-write · practise · unknown · guided · ACT@LAB-07//EX-02//join · earlier teaching W5 introduce, W6 introduce · later teaching W7 practise
@@ -749,13 +749,13 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lecture · CI evidence · introduce · explain · unknown · Explain what a CI run establishes · Planned explanation only. · design/curriculum/weeks.md#L75
 - [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified
 - CMP-016 · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · QUIZ-03 · timing quiz_start · check · recognize · independent · Identify the tested revision · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-03.ncl · check 2 · earlier teaching W2 introduce · later teaching W8 introduce, W8 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-03.ncl · check 2 · earlier teaching W2 introduce · later teaching W8 introduce, W8 practise
 - CMP-016 · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Week 8 boundary · timing week_end · check · apply · unknown · Select the strongest supported CI claim · Use executed checks and name a concrete untested case. · design/plans/plan/PLAN-08/plan.ncl · check · earlier teaching W2 introduce, W8 introduce · uncertain teaching W8 practise
 - CMP-016 · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · software_project · 2026 release acceptance · timing unknown · practise · apply · unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · external/swp_26/Assignment_04.md#L223-L227 · earlier teaching W2 introduce · uncertain teaching W8 introduce
 - CMP-016 · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · QUIZ-09 · timing quiz_start · check · apply · independent · Determine which journeys ran · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-09.ncl · check 1 · earlier teaching W2 introduce, W8 introduce, W8 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-09.ncl · check 1 · earlier teaching W2 introduce, W8 introduce, W8 practise
 - CMP-016 · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · QUIZ-10 · timing quiz_start · check · apply · independent · Identify the journeys executed by CI · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-10.ncl · check 5 · earlier teaching W2 introduce, W8 introduce, W8 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 5 · earlier teaching W2 introduce, W8 introduce, W8 practise
 
 **Authored · used**
 
@@ -774,11 +774,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-017 · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · recovery-demo · check recovery-demo · check · unknown · guided · recovery-demo · uncertain teaching W3 practise
 - CMP-017 · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//restart-hung-app · practise · unknown · guided · ACT@LAB-03//EX-02//recover
 - CMP-017 · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · QUIZ-04 · timing quiz_start · check · apply · independent · Predict survival after container replacement · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-04.ncl · check 1 · earlier teaching W3 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 1 · earlier teaching W3 practise
 - CMP-017 · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · QUIZ-04 · timing quiz_start · check · apply · independent · Select recovery preserving the volume · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-04.ncl · check 4 · earlier teaching W3 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 4 · earlier teaching W3 practise
 - CMP-017 · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · QUIZ-05 · timing quiz_start · check · apply · independent · Predict survival after replacement · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-05.ncl · check 5 · earlier teaching W3 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 5 · earlier teaching W3 practise
 
 **Authored · unused**
 
@@ -808,12 +808,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-019 · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows · practise · unknown · guided · ACT@LAB-07//EX-03//explain · earlier teaching W7 introduce, W7 practise · later teaching W9 introduce · uncertain teaching W7 practise
 - CMP-019 · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · replay-demo · check replay-demo · check · unknown · guided · replay-demo · later teaching W9 introduce · uncertain teaching W7 introduce, W7 practise
 - CMP-019 · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz_start · check · apply · independent · Compute per-choice counts after a switch · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-08.ncl · check 2 · earlier teaching W7 introduce, W7 practise · later teaching W9 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 2 · earlier teaching W7 introduce, W7 practise · later teaching W9 introduce
 - CMP-019 · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Week 9 boundary · timing week_end · check · explain · unknown · Explain the deduplicated failure count · No query authoring specified. · design/plans/plan/PLAN-09/plan.ncl · check · earlier teaching W7 introduce, W7 practise, W9 introduce
 - CMP-019 · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · QUIZ-10 · timing quiz_start · check · apply · independent · Count distinct failed requests · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-10.ncl · check 2 · earlier teaching W7 introduce, W7 practise, W9 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 2 · earlier teaching W7 introduce, W7 practise, W9 introduce
 - CMP-019 · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · QUIZ-10 · timing quiz_start · check · explain · independent · Explain dashboard and log disagreement · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-10.ncl · check 3 · earlier teaching W7 introduce, W7 practise, W9 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 3 · earlier teaching W7 introduce, W7 practise, W9 introduce
 
 **Authored · used**
 
@@ -839,11 +839,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
 - CMP-014 → CONCEPT@TOPIC:access//authorization · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/CMP-014.md#L12-L18 · uncertain teaching W5 introduce
 - CMP-014 → CONCEPT@TOPIC:access//authorization · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · QUIZ-06 · timing quiz_start · check · apply · independent · Apply ownership to a request · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-06.ncl · check 1 · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/CMP-014.md#L12-L18 · earlier teaching W5 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 1 · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/CMP-014.md#L12-L18 · earlier teaching W5 introduce
 - CMP-014 → CONCEPT@TOPIC:access//authorization · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · QUIZ-06 · timing quiz_start · check · apply · independent · Select a case exposing excessive access · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-06.ncl · check 4 · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/CMP-014.md#L12-L18 · earlier teaching W5 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 4 · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/CMP-014.md#L12-L18 · earlier teaching W5 introduce
 - CMP-014 → CONCEPT@TOPIC:access//authorization · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz_start · check · apply · independent · Apply an ownership rule · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-07.ncl · check 5 · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/CMP-014.md#L12-L18 · earlier teaching W5 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 5 · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/CMP-014.md#L12-L18 · earlier teaching W5 introduce
 
 **Authored · used**
 
@@ -1029,12 +1029,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CMP-006 → CONCEPT@TOPIC:testing//test_oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · Proposed paper claim · check quiz · timing unknown · check · changed_case · independent · Judge a different claim · Paper inputs supplied.
   Separate from QUIZ-07. · design/plans/plan/PLAN-07/plan.ncl · checks.quiz · → CONCEPT@TOPIC:testing//test_oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/CMP-006.md#L12-L20 · later teaching W8 introduce · uncertain teaching W7 practise
 - CMP-006 → CONCEPT@TOPIC:testing//test_oracle · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz_start · check · apply · independent · Select an input distinguishing two counting rules · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-08.ncl · check 4 · → CONCEPT@TOPIC:testing//test_oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/CMP-006.md#L12-L20 · earlier teaching W7 practise · later teaching W8 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 4 · → CONCEPT@TOPIC:testing//test_oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/CMP-006.md#L12-L20 · earlier teaching W7 practise · later teaching W8 introduce
 - CMP-006 → CONCEPT@TOPIC:testing//test_oracle · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified · → CONCEPT@TOPIC:testing//test_oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/CMP-006.md#L12-L20 · earlier teaching W7 practise · uncertain teaching W8 introduce
 - CMP-006 → CONCEPT@TOPIC:testing//test_oracle · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Proposed prediction · timing unknown · practise · apply · independent · Predict a separating input · Proposed comparison before running patches.
   Draft exercise already names both directions. · design/plans/testing.md#L36-L43 · → CONCEPT@TOPIC:testing//test_oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/CMP-006.md#L12-L20 · earlier teaching W7 practise · uncertain teaching W8 introduce
 - CMP-006 → CONCEPT@TOPIC:testing//test_oracle · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · QUIZ-09 · timing quiz_start · check · apply · independent · Identify a violation missed by passing tests · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-09.ncl · check 2 · → CONCEPT@TOPIC:testing//test_oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/CMP-006.md#L12-L20 · earlier teaching W7 practise, W8 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-09.ncl · check 2 · → CONCEPT@TOPIC:testing//test_oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/CMP-006.md#L12-L20 · earlier teaching W7 practise, W8 introduce
 - CMP-006 → CONCEPT@TOPIC:testing//test_oracle · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified · → CONCEPT@TOPIC:testing//test_oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/CMP-006.md#L12-L20 · earlier teaching W7 practise, W8 introduce
 - CMP-006 → CONCEPT@TOPIC:testing//test_oracle · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Week 10 boundary · timing week_end · check · apply · independent · Expose an accepted violation and adapt the check · Run the revision against both results.
   An incomplete check is promised. · design/assessment/exam.md#L32-L37 · → CONCEPT@TOPIC:testing//test_oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/CMP-006.md#L12-L20 · earlier teaching W7 practise, W8 introduce
@@ -1846,14 +1846,14 @@ Distinguish executed checks, skips and setup failures
 
 - CMP-016 → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lecture · CI evidence · introduce · explain · unknown · Explain what a CI run establishes · Planned explanation only. · design/curriculum/weeks.md#L75 · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/CMP-016.md#L12-L18 · uncatalogued
 - CMP-016 → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · QUIZ-03 · timing quiz_start · check · recognize · independent · Identify the tested revision · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-03.ncl · check 2 · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/CMP-016.md#L12-L18 · uncatalogued
+  No tool execution. · assessment/quizzes/quiz/QUIZ-03.ncl · check 2 · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/CMP-016.md#L12-L18 · uncatalogued
 - CMP-016 → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/CMP-016.md#L12-L18 · uncatalogued
 - CMP-016 → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Week 8 boundary · timing week_end · check · apply · unknown · Select the strongest supported CI claim · Use executed checks and name a concrete untested case. · design/plans/plan/PLAN-08/plan.ncl · check · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/CMP-016.md#L12-L18 · uncatalogued
 - CMP-016 → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · software_project · 2026 release acceptance · timing unknown · practise · apply · unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · external/swp_26/Assignment_04.md#L223-L227 · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/CMP-016.md#L12-L18 · uncatalogued
 - CMP-016 → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · QUIZ-09 · timing quiz_start · check · apply · independent · Determine which journeys ran · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-09.ncl · check 1 · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/CMP-016.md#L12-L18 · uncatalogued
+  No tool execution. · assessment/quizzes/quiz/QUIZ-09.ncl · check 1 · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/CMP-016.md#L12-L18 · uncatalogued
 - CMP-016 → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · QUIZ-10 · timing quiz_start · check · apply · independent · Identify the journeys executed by CI · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-10.ncl · check 5 · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/CMP-016.md#L12-L18 · uncatalogued
+  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 5 · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/CMP-016.md#L12-L18 · uncatalogued
 
 **Authored · used**
 
@@ -1940,7 +1940,7 @@ Follow calls from an entry point to the responsible operation
 - CMP-015 → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/CMP-015.md#L12-L18 · uncatalogued
 - CMP-015 → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/CMP-015.md#L12-L18 · uncatalogued
 - CMP-015 → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz_start · check · apply · independent · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-07.ncl · check 2 · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/CMP-015.md#L12-L18 · uncatalogued
+  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 2 · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/CMP-015.md#L12-L18 · uncatalogued
 - CMP-015 → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-02 · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/CMP-015.md#L12-L18 · uncatalogued
 - CMP-015 → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//locate-handler · assume · unknown · unknown · ACT@LAB-07//EX-02//inspect · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/CMP-015.md#L12-L18 · uncatalogued
 - CMP-015 → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//trace-handler-write · practise · unknown · guided · ACT@LAB-07//EX-02//join · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/CMP-015.md#L12-L18 · uncatalogued
@@ -1969,14 +1969,14 @@ Identify the counting unit and group its records by ID
 - CMP-019 → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows · practise · unknown · guided · ACT@LAB-07//EX-03//explain · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/CMP-019.md#L12-L18 · uncatalogued
 - CMP-019 → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · replay-demo · check replay-demo · check · unknown · guided · replay-demo · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/CMP-019.md#L12-L18 · uncatalogued
 - CMP-019 → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz_start · check · apply · independent · Compute per-choice counts after a switch · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-08.ncl · check 2 · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/CMP-019.md#L12-L18 · uncatalogued
+  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 2 · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/CMP-019.md#L12-L18 · uncatalogued
 - CMP-019 → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/CMP-019.md#L12-L18 · uncatalogued
 - Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · One attempt versus frequency · assume · recognize · unknown · Distinguish repeated events from separate requests · Needed to compare logs, dashboard and trace. · lectures/lecture-09/session.ncl · focus · uncatalogued
 - CMP-019 → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Week 9 boundary · timing week_end · check · explain · unknown · Explain the deduplicated failure count · No query authoring specified. · design/plans/plan/PLAN-09/plan.ncl · check · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/CMP-019.md#L12-L18 · uncatalogued
 - CMP-019 → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · QUIZ-10 · timing quiz_start · check · apply · independent · Count distinct failed requests · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-10.ncl · check 2 · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/CMP-019.md#L12-L18 · uncatalogued
+  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 2 · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/CMP-019.md#L12-L18 · uncatalogued
 - CMP-019 → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · QUIZ-10 · timing quiz_start · check · explain · independent · Explain dashboard and log disagreement · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-10.ncl · check 3 · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/CMP-019.md#L12-L18 · uncatalogued
+  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 3 · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/CMP-019.md#L12-L18 · uncatalogued
 
 **Authored · used**
 
@@ -2126,9 +2126,9 @@ Match revision identifiers across artifacts
 - CMP-009 → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Week 2 boundary · timing week_end · check · apply · unknown · Compare staging with main and replay both links · Show merged change and explain stale page.
   Workflow supplied. · design/plans/plan/PLAN-02/plan.ncl · check, limit · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
 - CMP-009 → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · QUIZ-03 · timing quiz_start · check · apply · independent · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-03.ncl · check 3 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
+  No tool execution. · assessment/quizzes/quiz/QUIZ-03.ncl · check 3 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
 - CMP-009 → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · QUIZ-03 · timing quiz_start · check · apply · independent · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-03.ncl · check 4 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
+  No tool execution. · assessment/quizzes/quiz/QUIZ-03.ncl · check 4 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
 - CMP-009 → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · EX@LAB-03//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-03//EX-04 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
 - CMP-009 → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · repair · exercise EX-04 · activity repair · operation deploy-patch · assume · apply · unknown · Staging procedure provided. · labs/lab-03/lab/exercises/exercise-04/exercise.ncl · repair.operations deploy-patch · Verify the serving revision before attributing persistence to the patch. · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
 - CMP-009 → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · EX@LAB-04//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-03 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
@@ -2139,7 +2139,7 @@ Match revision identifiers across artifacts
 - CMP-009 → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · software_project · Sprint release · timing unknown · practise · apply · unknown · Make the released increment accessible to the customer and TA · Agreed access method allowed.
   One laptop check cannot establish continued availability. · external/swp_26/Assignment_04.md#L233-L244 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
 - CMP-009 → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · QUIZ-05 · timing quiz_start · check · apply · independent · Match a staging response to its build · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · private/quizzes/quiz/QUIZ-05.ncl · check 3 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
+  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 3 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
 - CMP-009 → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · software_project · 2026 customer access · timing unknown · practise · apply · unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · external/swp_26/Assignment_05.md#L279 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/CMP-009.md#L12-L19 · uncatalogued
 
 **Authored · used**
@@ -2376,12 +2376,12 @@ Trace the value that selects a branch
   Quiz 1 opens session 2. · design/assessment/assessment.md#L168-L177
 - planned · partial · lab · Week 1 boundary · timing week_end · Later quiz demands · Revision recognition, checkout command selection, clean-run evidence, input prediction and file selection.
   Guided checkout and a fixed patch leave selection practice uncertain.
-  Blueprint only. · private/quizzes/quiz/QUIZ-02.ncl · checks 1–5
+  Blueprint only. · assessment/quizzes/quiz/QUIZ-02.ncl · checks 1–5
 - planned · partial · lab · Week 1 boundary · timing week_end · Later revision recall · Session 3 revisits log recognition.
-  Neither later quiz is a Week 1 event. · private/quizzes/quiz/QUIZ-03.ncl · check 5
+  Neither later quiz is a Week 1 event. · assessment/quizzes/quiz/QUIZ-03.ncl · check 5
 - authored · partial · lab · Week 1 boundary · timing week_end · Exam transfer · Defense requires prediction on changed input before execution.
   Repeating the same switch does not demonstrate transfer.
-  No fixed Week 1 setup item identified. · private/exam.md#L42
+  No fixed Week 1 setup item identified. · assessment/exam.md#L42
 - planned · partial · lab · Week 1 boundary · timing week_end · Project transfer · Historical expectations only.
   No incoming diagnostic or confirmed 2027 requirement. · design/curriculum/swp-evidence.md · Weeks 2–3
 - assumptions · Prior C and Java programming experience · Running Java programs is expected background.
@@ -2395,7 +2395,7 @@ Trace the value that selects a branch
   Guided checkout and a supplied patch leave command, evidence and file selection practice uncertain.
   Week 2 teaching comes later. · design/assessment/assessment.md#L166-L178
 - authored · unavailable · quiz · QUIZ-02 · timing quiz_start · Question evidence · Blueprint only.
-  Actual stimuli, distractors and changed-case demands unavailable. · private/quizzes/quiz/QUIZ-02.ncl · checks 1–5
+  Actual stimuli, distractors and changed-case demands unavailable. · assessment/quizzes/quiz/QUIZ-02.ncl · checks 1–5
 - authored · unavailable · lab · Week 2 boundary · timing week_end · Lecture and reading · No worked lecture or assigned passage with a deadline identified.
   No teaching credit for wiki availability. · lectures/lecture-02/session.ncl · focus
 - authored · partial · lab · Week 2 boundary · timing week_end · Lab prompts · Draft prompts and evidence checks only.
@@ -2403,11 +2403,11 @@ Trace the value that selects a branch
 - authored · unavailable · lab · Week 2 boundary · timing week_end · Starter, commands and checks · No application, branch history, tally test, CI workflow, deployment script or running build to inspect.
   Integration commands are proposals. · labs/lab-02/lab/lab.ncl · software_requirements
 - planned · partial · lab · Week 2 boundary · timing week_end · Session 3 transfer · Diff selection, tested revision, build comparison and two-link check selection.
-  Following prescribed links leaves independent check selection uncertain. · private/quizzes/quiz/QUIZ-03.ncl · checks 1–4
+  Following prescribed links leaves independent check selection uncertain. · assessment/quizzes/quiz/QUIZ-03.ncl · checks 1–4
 - planned · partial · lab · Week 2 boundary · timing week_end · Session 4 recall · Smallest reviewable diff revisited.
-  No Week 2 quiz credit. · private/quizzes/quiz/QUIZ-04.ncl · check 5
+  No Week 2 quiz credit. · assessment/quizzes/quiz/QUIZ-04.ncl · check 5
 - planned · partial · lab · Week 2 boundary · timing week_end · Exam transfer · Compare patches from a common state and submit a retrievable revision.
-  No fixed merged-link case identified in private/exam.md · candidate cases. · design/assessment/exam.md#L32-L47
+  No fixed merged-link case identified in assessment/exam.md · candidate cases. · design/assessment/exam.md#L32-L47
 - planned · partial · lab · Week 2 boundary · timing week_end · Participation · Blocked-merge quiz proposed without a session.
   SWP expectations are historical and supply no entry diagnostic. · design/delivery/collaboration.md#L47-L56
 - assumptions · CMP-007 · Week 1 setup precedes local startup.
@@ -2418,9 +2418,9 @@ Trace the value that selects a branch
 [Review source](curriculum/reviews/PLAN-03.ncl)
 
 - planned · partial · quiz · QUIZ-03 · timing quiz_start · Opening quiz · Four Week 2 demands and Week 1 revision recall.
-  Earlier prescribed link checks leave independent selection uncertain. · private/quizzes/quiz/QUIZ-03.ncl · checks 1–5
+  Earlier prescribed link checks leave independent selection uncertain. · assessment/quizzes/quiz/QUIZ-03.ncl · checks 1–5
 - authored · unavailable · quiz · QUIZ-03 · timing quiz_start · Quiz items · Coverage table only.
-  Actual questions and alternatives unavailable. · private/quizzes/quiz/QUIZ-03.md · Draft coverage
+  Actual questions and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-03.md · Draft coverage
 - authored · partial · lab · Week 3 boundary · timing week_end · Lecture · Schedule describes a timeline, diagrams and transcripts.
   Separate presentation materials unavailable. · lectures/lecture-03/session.ncl · isolate through predict-source
 - authored · partial · lab · Week 3 boundary · timing week_end · Reading · Student reading identified without a completion point.
@@ -2436,10 +2436,10 @@ Trace the value that selects a branch
 - authored · partial · lab · Week 3 boundary · timing week_end · Lab prompts · Project listing command present.
   Draft checks across four exercises do not establish executable probe behavior. · labs/lab-03/lab/exercises/exercise-01/exercise.ncl · Draft exercise
 - planned · partial · lab · Week 3 boundary · timing week_end · Session 4 · Survival, query selection, mount diagnosis and safe recovery.
-  Running a supplied lookup leaves independent query selection uncertain. · private/quizzes/quiz/QUIZ-04.ncl · checks 1–4
-- planned · partial · lab · Week 3 boundary · timing week_end · Session 5 · Replacement prediction revisited. · private/quizzes/quiz/QUIZ-05.ncl · check 5
+  Running a supplied lookup leaves independent query selection uncertain. · assessment/quizzes/quiz/QUIZ-04.ncl · checks 1–4
+- planned · partial · lab · Week 3 boundary · timing week_end · Session 5 · Replacement prediction revisited. · assessment/quizzes/quiz/QUIZ-05.ncl · check 5
 - planned · partial · lab · Week 3 boundary · timing week_end · Candidate exam transfer · Distinguish a staging path issue from a connection change.
-  No confirmed container-specific item. · private/exam.md#L30
+  No confirmed container-specific item. · assessment/exam.md#L30
 - planned · partial · lab · Week 3 boundary · timing week_end · Software Project · Historical configuration documentation requirement.
   No Docker mandate or incoming proficiency established. · external/swp_26/Assignment_05.md#L122-L124
 - assumptions · CMP-010 · Prior patch application, without evidence of independent patch design. · design/plans/plan/PLAN-03/plan.ncl · background
@@ -2451,9 +2451,9 @@ Trace the value that selects a branch
 [Review source](curriculum/reviews/PLAN-04.ncl)
 
 - planned · partial · quiz · QUIZ-04 · timing quiz_start · Opening quiz · Four Week 3 storage demands and one Week 2 diff decision.
-  Supplied probes leave independent query selection uncertain. · private/quizzes/quiz/QUIZ-04.ncl · checks 1–5
+  Supplied probes leave independent query selection uncertain. · assessment/quizzes/quiz/QUIZ-04.ncl · checks 1–5
 - authored · unavailable · quiz · QUIZ-04 · timing quiz_start · Quiz evidence · Blueprint only.
-  No question stimuli or alternatives to inspect. · private/quizzes/quiz/QUIZ-04.md · Draft coverage
+  No question stimuli or alternatives to inspect. · assessment/quizzes/quiz/QUIZ-04.md · Draft coverage
 - authored · partial · lab · Week 4 boundary · timing week_end · Lecture · Scenario and intended coverage available.
   No slide sequence or worked lecture transcript. · lectures/lecture-04/session.ncl · problem, focus, introduce
 - authored · partial · lab · Week 4 boundary · timing week_end · Reading · Student reading and example linked without a completion point.
@@ -2469,10 +2469,10 @@ Trace the value that selects a branch
   Host-labelled curl, deployment and build commands are promised without runnable lab invocations. · labs/lab-04/lab/exercises/exercise-02/exercise.ncl · capabilities.requests
 - authored · unavailable · lab · Week 4 boundary · timing week_end · Starter and rehearsal · No running API, application events, embedded build ID or binding patch to inspect.
   VM smoke checks cannot verify laptop access. · labs/lab-04/lab/lab.ncl · software_requirements
-- planned · partial · lab · Week 4 boundary · timing week_end · Session 5 · Trace the request, locate failure from two probes, match the build and distinguish binding from routing. · private/quizzes/quiz/QUIZ-05.ncl · checks 1–4
-- planned · partial · lab · Week 4 boundary · timing week_end · Session 6 · Browser-to-service tracing recurs. · private/quizzes/quiz/QUIZ-06.ncl · check 5
+- planned · partial · lab · Week 4 boundary · timing week_end · Session 5 · Trace the request, locate failure from two probes, match the build and distinguish binding from routing. · assessment/quizzes/quiz/QUIZ-05.ncl · checks 1–4
+- planned · partial · lab · Week 4 boundary · timing week_end · Session 6 · Browser-to-service tracing recurs. · assessment/quizzes/quiz/QUIZ-06.ncl · check 5
 - planned · partial · lab · Week 4 boundary · timing week_end · Defense transfer · Changed evidence requires matching the poll and request before tracing rendering.
-  No fixed staging diagnosis established. · private/exam.md#L42-L46
+  No fixed staging diagnosis established. · assessment/exam.md#L42-L46
 - planned · partial · lab · Week 4 boundary · timing week_end · Release verification · Historical expectation only.
   No incoming proficiency or mandated network configuration inferred. · external/swp_26/Assignment_04.md#L233-L244
 - assumptions · CMP-009 · Prior staging use and patch application expected.
@@ -2484,9 +2484,9 @@ Trace the value that selects a branch
 [Review source](curriculum/reviews/PLAN-05.ncl)
 
 - planned · partial · quiz · QUIZ-05 · timing quiz_start · Opening quiz · Four Week 4 demands and one Week 3 prediction.
-  Earlier three-request practice differs from diagnosis with two probes. · private/quizzes/quiz/QUIZ-05.ncl · checks 1–5
+  Earlier three-request practice differs from diagnosis with two probes. · assessment/quizzes/quiz/QUIZ-05.ncl · checks 1–5
 - authored · unavailable · quiz · QUIZ-05 · timing quiz_start · Quiz items · Blueprint only.
-  Actual evidence and alternatives unavailable. · private/quizzes/quiz/QUIZ-05.md · Draft coverage
+  Actual evidence and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-05.md · Draft coverage
 - authored · unavailable · lab · Week 5 boundary · timing week_end · Lecture · No walkthrough, code trace or slides beyond the session focus. · lectures/lecture-05/session.ncl · focus
 - authored · partial · lab · Week 5 boundary · timing week_end · Browser reading · No completion deadline.
   The results-page example does not establish prior ownership practice. · design/plans/browser.md#L3-L4
@@ -2511,10 +2511,10 @@ Trace the value that selects a branch
   Timing unspecified.
   Guided participation cannot certify independent choice. · design/competencies/README.md#L236-L242
 - planned · partial · lab · Week 5 boundary · timing week_end · Session 6 · Apply ownership, trace session, diagnose denial and select an excessive-access case.
-  Prescribed actors leave case selection uncertain. · private/quizzes/quiz/QUIZ-06.ncl · checks 1–4
-- planned · partial · lab · Week 5 boundary · timing week_end · Session 7 · Ownership application revisited. · private/quizzes/quiz/QUIZ-07.ncl · check 5
+  Prescribed actors leave case selection uncertain. · assessment/quizzes/quiz/QUIZ-06.ncl · checks 1–4
+- planned · partial · lab · Week 5 boundary · timing week_end · Session 7 · Ownership application revisited. · assessment/quizzes/quiz/QUIZ-07.ncl · check 5
 - planned · partial · lab · Week 5 boundary · timing week_end · Exam transfer · Candidate caller inspection uses a fresh vote.
-  No fixed ownership item identified. · private/exam.md#L42-L47
+  No fixed ownership item identified. · assessment/exam.md#L42-L47
 - planned · partial · lab · Week 5 boundary · timing week_end · Software Project · Historical private evidence requirement.
   No incoming diagnostic. · external/swp_26/Assignment_04.md#L34
 - assumptions · CMP-002 · Staging precedes this investigation.
@@ -2525,9 +2525,9 @@ Trace the value that selects a branch
 [Review source](curriculum/reviews/PLAN-06.ncl)
 
 - planned · partial · quiz · QUIZ-06 · timing quiz_start · Opening quiz · Four Week 5 decisions and one Week 4 trace.
-  Prescribed teacher roles leave independent case selection uncertain. · private/quizzes/quiz/QUIZ-06.ncl · checks 1–5
+  Prescribed teacher roles leave independent case selection uncertain. · assessment/quizzes/quiz/QUIZ-06.ncl · checks 1–5
 - authored · unavailable · quiz · QUIZ-06 · timing quiz_start · Question evidence · Blueprint only.
-  Actual prompts and alternatives unavailable. · private/quizzes/quiz/QUIZ-06.md · Draft coverage
+  Actual prompts and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-06.md · Draft coverage
 - authored · unavailable · lab · Week 6 boundary · timing week_end · Lecture · Only a focus statement.
   No code walkthrough or ordered activities. · lectures/lecture-06/session.ncl · focus
 - authored · partial · lab · Week 6 boundary · timing week_end · Student reading · No scheduled completion point identified.
@@ -2549,10 +2549,10 @@ Trace the value that selects a branch
 - planned · partial · lab · Week 6 boundary · timing week_end · Formative check · Changed request and student breakpoint choice.
   Guided participation does not establish independent proficiency. · design/competencies/README.md#L236-L243
 - planned · partial · lab · Week 6 boundary · timing week_end · Session 7 · Predict a branch, choose a caller inspection point, trace handler to service and identify the incorrect decision.
-  Explicit prediction practice uncertain. · private/quizzes/quiz/QUIZ-07.ncl · checks 1–4
-- planned · partial · lab · Week 6 boundary · timing week_end · Session 8 · Valid-vote branch prediction recurs. · private/quizzes/quiz/QUIZ-08.ncl · check 5
+  Explicit prediction practice uncertain. · assessment/quizzes/quiz/QUIZ-07.ncl · checks 1–4
+- planned · partial · lab · Week 6 boundary · timing week_end · Session 8 · Valid-vote branch prediction recurs. · assessment/quizzes/quiz/QUIZ-08.ncl · check 5
 - planned · partial · lab · Week 6 boundary · timing week_end · Defense transfer · Candidate fresh-vote pause and caller inspection.
-  No fixed status item identified. · private/exam.md#L42-L47
+  No fixed status item identified. · assessment/exam.md#L42-L47
 - planned · partial · lab · Week 6 boundary · timing week_end · Software Project · Historical maintenance and architecture expectations.
   No prior proficiency or Week 6 architecture authorship assumed. · design/plans/plan/PLAN-06/plan.ncl · swp, limit
 - assumptions · TOOL@TOPIC:backend//python_debugger · Earlier caller inspection is requested.
@@ -2563,9 +2563,9 @@ Trace the value that selects a branch
 [Review source](curriculum/reviews/PLAN-07.ncl)
 
 - planned · partial · quiz · QUIZ-07 · timing quiz_start · Opening quiz · Four Week 6 demands and Week 5 ownership.
-  Reading a trace does not establish live stepping. · private/quizzes/quiz/QUIZ-07.ncl · checks 1–5
+  Reading a trace does not establish live stepping. · assessment/quizzes/quiz/QUIZ-07.ncl · checks 1–5
 - authored · unavailable · quiz · QUIZ-07 · timing quiz_start · Quiz items · Blueprint only.
-  Actual stimuli and alternatives unavailable. · private/quizzes/quiz/QUIZ-07.md · Draft coverage
+  Actual stimuli and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-07.md · Draft coverage
 - authored · partial · lab · Week 7 boundary · timing week_end · Reading · Prediction before exercise 2 proposed.
   No completion deadline for the linked passages. · design/plans/database.md#L3-L14
 - authored · partial · lab · Week 7 boundary · timing week_end · Database passage · Keys, state and replacement require distinguishing identity and accepted order.
@@ -2585,11 +2585,11 @@ Trace the value that selects a branch
 - authored · partial · lab · Week 7 boundary · timing week_end · Candidate comparison · An even split for every pair agrees with the visible mixed case.
   Function tests exclude storage and routing. · labs/lab-07/lab/exercises/exercise-04/candidate-b.patch#L1-L12
 - planned · partial · lab · Week 7 boundary · timing week_end · Defense pilot · Predict both repairs on changed evidence.
-  Candidate cases do not establish the assigned exam task. · private/exam.md#L34-L45
+  Candidate cases do not establish the assigned exam task. · assessment/exam.md#L34-L45
 - planned · partial · lab · Week 7 boundary · timing week_end · Grading boundary · Local replay and function checks cannot establish deployed behavior.
   Submitted checker and report workflow remain separate. · design/curriculum/week-7.md#L38-L49
-- planned · partial · lab · Week 7 boundary · timing week_end · Session 8 · Select latest votes, count choices, explain a misleading total and choose a distinguishing input. · private/quizzes/quiz/QUIZ-08.ncl · checks 1–4
-- planned · partial · lab · Week 7 boundary · timing week_end · Session 9 · Latest vote selection recurs. · private/quizzes/quiz/QUIZ-09.ncl · check 5
+- planned · partial · lab · Week 7 boundary · timing week_end · Session 8 · Select latest votes, count choices, explain a misleading total and choose a distinguishing input. · assessment/quizzes/quiz/QUIZ-08.ncl · checks 1–4
+- planned · partial · lab · Week 7 boundary · timing week_end · Session 9 · Latest vote selection recurs. · assessment/quizzes/quiz/QUIZ-09.ncl · check 5
 - planned · partial · lab · Week 7 boundary · timing week_end · Exam transfer · Independent patch comparison and adapted check required.
   Visible examples leave independent case design uncertain. · design/assessment/exam.md#L32-L40
 - planned · partial · lab · Week 7 boundary · timing week_end · Software Project · Historical criteria must be observable and testable.
@@ -2603,9 +2603,9 @@ Trace the value that selects a branch
 [Review source](curriculum/reviews/PLAN-08.ncl)
 
 - planned · partial · quiz · QUIZ-08 · timing quiz_start · Opening quiz · Four Week 7 actions and Week 6 branch prediction.
-  Week 8 lecture and lab follow this check. · private/quizzes/quiz/QUIZ-08.ncl · checks 1–5
+  Week 8 lecture and lab follow this check. · assessment/quizzes/quiz/QUIZ-08.ncl · checks 1–5
 - authored · unavailable · quiz · QUIZ-08 · timing quiz_start · Quiz items · Blueprint only.
-  Actual inputs and alternatives unavailable. · private/quizzes/quiz/QUIZ-08.md · Draft coverage
+  Actual inputs and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-08.md · Draft coverage
 - authored · unavailable · lab · Week 8 boundary · timing week_end · Lecture · No slide sequence, workflow report or unit and browser demonstration beyond the focus. · lectures/lecture-08/session.ncl · focus
 - authored · partial · lab · Week 8 boundary · timing week_end · Reading · Student passages linked without a scheduled completion point.
   No prior teaching credit. · design/plans/testing.md#L3-L4
@@ -2627,12 +2627,12 @@ Trace the value that selects a branch
   Stack names alone cannot establish tool practice. · labs/lab-08/lab/lab.ncl · software_requirements
 - authored · unavailable · lab · Week 8 boundary · timing week_end · CI pilot · No executable changed-vote workflow test or contrasting runs. · design/delivery/full-pilot.md#L39-L41
 - authored · unavailable · lab · Week 8 boundary · timing week_end · Local pilot · Executable variants and assertions missing. · design/delivery/full-pilot.md#L60-L61
-- planned · partial · lab · Week 8 boundary · timing week_end · Session 9 · Identify executed journeys, missed violations, release compliance and supported repairs. · private/quizzes/quiz/QUIZ-09.ncl · checks 1–4
-- planned · partial · lab · Week 8 boundary · timing week_end · Session 10 · Workflow journey identification recurs. · private/quizzes/quiz/QUIZ-10.ncl · check 5
+- planned · partial · lab · Week 8 boundary · timing week_end · Session 9 · Identify executed journeys, missed violations, release compliance and supported repairs. · assessment/quizzes/quiz/QUIZ-09.ncl · checks 1–4
+- planned · partial · lab · Week 8 boundary · timing week_end · Session 10 · Workflow journey identification recurs. · assessment/quizzes/quiz/QUIZ-10.ncl · check 5
 - planned · partial · lab · Week 8 boundary · timing week_end · Exam transfer · Choose a separating input and adapt the check independently.
   Prescribed directions alone cannot demonstrate this. · design/assessment/exam.md#L32-L40
 - planned · partial · lab · Week 8 boundary · timing week_end · Defense pilot · Changed-input prediction proposed.
-  No fixed vote-counting item established. · private/exam.md#L34-L42
+  No fixed vote-counting item established. · assessment/exam.md#L34-L42
 - planned · partial · lab · Week 8 boundary · timing week_end · Software Project · Historical quality gates and relevant automated tests.
   No incoming diagnostic or confirmed future requirement. · external/swp_26/Assignment_04.md#L161-L184
 - assumptions · CMP-016 · Earlier workflow inspection expected.
@@ -2645,9 +2645,9 @@ Trace the value that selects a branch
 [Review source](curriculum/reviews/PLAN-09.ncl)
 
 - planned · partial · quiz · QUIZ-09 · timing quiz_start · Opening quiz · Four Week 8 decisions and Week 7 vote selection.
-  Earlier prescribed repairs leave independent selection uncertain. · private/quizzes/quiz/QUIZ-09.ncl · checks 1–5
+  Earlier prescribed repairs leave independent selection uncertain. · assessment/quizzes/quiz/QUIZ-09.ncl · checks 1–5
 - authored · unavailable · quiz · QUIZ-09 · timing quiz_start · Question evidence · Blueprint only.
-  No actual alternatives or stimuli. · private/quizzes/quiz/QUIZ-09.md · Draft coverage
+  No actual alternatives or stimuli. · assessment/quizzes/quiz/QUIZ-09.md · Draft coverage
 - authored · unavailable · lab · Week 9 boundary · timing week_end · Lecture · Focus statement only.
   No dashboard, log extract or trace timeline to inspect. · lectures/lecture-09/session.ncl · focus
 - authored · partial · lab · Week 9 boundary · timing week_end · Reading · Linked passages lack a scheduled completion point.
@@ -2675,11 +2675,11 @@ Trace the value that selects a branch
 - authored · unavailable · lab · Week 9 boundary · timing week_end · Pilot · Executable results endpoint, seeded workload and test missing.
   Cannot verify actual dispatch spacing or outcomes. · design/delivery/full-pilot.md#L68-L70
 - planned · partial · lab · Week 9 boundary · timing week_end · Session 10 · Cross-service tracing, distinct failures, dashboard discrepancy and reliability verdict.
-  Single-process tracing alone leaves transfer uncertain. · private/quizzes/quiz/QUIZ-10.ncl · checks 1–4
+  Single-process tracing alone leaves transfer uncertain. · assessment/quizzes/quiz/QUIZ-10.ncl · checks 1–4
 - planned · partial · lab · Week 9 boundary · timing week_end · Exam transfer · Match evidence across a boundary for the same input and distinguish explanations.
   No mandated telemetry tool. · design/assessment/exam.md#L23-L31
 - planned · partial · lab · Week 9 boundary · timing week_end · Candidate case · Distinct entities and option counts use different units.
-  No fixed timeout assessment identified. · private/exam.md#L7-L14
+  No fixed timeout assessment identified. · assessment/exam.md#L7-L14
 - planned · partial · lab · Week 9 boundary · timing week_end · Software Project · Historical customer trial support.
   No specified staging latency target or prior proficiency inferred. · external/swp_26/Assignment_06.md#L181-L206
 - assumptions · CMP-002 · Prior staging and handler work expected.
@@ -2695,9 +2695,9 @@ Trace the value that selects a branch
 - authored · partial · quiz · QUIZ-10 · timing quiz_start · Quiz handover · Submit before investigation.
   EX-01 and the opening quiz describe one sitting. · labs/lab-10/lab/exercises/exercise-01/README.md#submission
 - planned · partial · quiz · QUIZ-10 · timing quiz_start · Final quiz · Four Week 9 actions and Week 8 CI recall.
-  Cross-service tracing extends the single-process example. · private/quizzes/quiz/QUIZ-10.ncl · checks 1–5
+  Cross-service tracing extends the single-process example. · assessment/quizzes/quiz/QUIZ-10.ncl · checks 1–5
 - authored · unavailable · quiz · QUIZ-10 · timing quiz_start · Question evidence · Coverage table only.
-  No actual stimuli or alternatives. · private/quizzes/quiz/QUIZ-10.md · Draft coverage
+  No actual stimuli or alternatives. · assessment/quizzes/quiz/QUIZ-10.md · Draft coverage
 - authored · unavailable · exam · Week 10 boundary · timing week_end · Lecture · No incident walkthrough or supporting slides beyond the focus. · lectures/lecture-10/session.ncl · focus
 - planned · partial · exam · Week 10 boundary · timing week_end · References · Requirements read during the investigation.
   References and visible changes allowed.
@@ -2723,7 +2723,7 @@ Trace the value that selects a branch
 - planned · partial · exam · Week 10 boundary · timing week_end · Timing · 15-minute quiz followed by 165 flexible minutes.
   The timing sheet cannot prove exact operation order. · design/assessment/exam.md#L86-L99
 - planned · partial · exam · Week 10 boundary · timing week_end · Sitting preparation · Variant isolation, reset and receipt rehearsal proposed.
-  Assigned package and live submission service unverified. · private/exam.md#L50-L65
+  Assigned package and live submission service unverified. · assessment/exam.md#L50-L65
 - planned · partial · exam · Week 10 boundary · timing week_end · Optional early defense · Only after submission if a slot exists.
   No universal Week 10 changed-case defense assumed. · design/assessment/exam.md#L61-L74
 - planned · partial · exam · Week 10 boundary · timing week_end · Software Project · Historical bug report template expectation.
@@ -2767,8 +2767,8 @@ Trace the value that selects a branch
   No observed student results supplied. · design/assessment/grading.md#L68-L75
 - planned · partial · exam · Scheduled defense completed · timing week_end · Candidate follow-ups · Changed inputs and observations are candidates.
   A debugger prompt is optional.
-  No assigned variant inferred. · private/exam.md#L42-L48
-- planned · partial · exam · Scheduled defense completed · timing week_end · Rehearsal · Separate repair trials, preserved submissions and resettable defense instances require rehearsal. · private/exam.md#L62-L68
+  No assigned variant inferred. · assessment/exam.md#L42-L48
+- planned · partial · exam · Scheduled defense completed · timing week_end · Rehearsal · Separate repair trials, preserved submissions and resettable defense instances require rehearsal. · assessment/exam.md#L62-L68
 - planned · partial · exam · Scheduled defense completed · timing week_end · Provisional timing · Five minutes for evidence and one for recording and transition.
   Reserve time is shared.
   Capacity has not been demonstrated. · design/assessment/exam.md#L109-L128
