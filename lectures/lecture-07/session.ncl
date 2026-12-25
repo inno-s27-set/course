@@ -16,7 +16,13 @@ let material = import "lecture.ncl" in
   focus = material.focus,
   slides | Array contracts.slide =
     std.array.map
-      (fun slide_id => { id = slide_id, teaching = material.slides."%{slide_id}".coverage.teaching })
+      (fun slide_id =>
+        {
+          id = slide_id,
+          teaching = material.slides."%{slide_id}".coverage.teaching,
+          boppps = material.slides."%{slide_id}".coverage.boppps,
+        }
+      )
       (std.array.flatten (std.array.map (fun a => material.sections."%{a.id}".slides) activities)),
   activities =
     std.array.map
@@ -36,7 +42,7 @@ let material = import "lecture.ncl" in
             },
           ],
           actor = "staff",
-          minutes = 15,
+          minutes = 12,
         },
         {
           id = "identify",
@@ -52,7 +58,7 @@ let material = import "lecture.ncl" in
             },
           ],
           actor = "student",
-          minutes = 10,
+          minutes = 8,
           requires = ["keys"],
         },
         {
@@ -84,6 +90,7 @@ let material = import "lecture.ncl" in
               role = "introduce",
               tools = [r.tools.pgadmin.id],
               requires = [r.concepts.composite_key.id],
+              introduces = [r.competencies.inspect_stored_state],
             },
             {
               key = "join-accounts",
@@ -92,6 +99,7 @@ let material = import "lecture.ncl" in
               result = "Each returned ID has a matching name.",
               role = "introduce",
               tools = [r.tools.pgadmin.id],
+              introduces = [r.competencies.inspect_stored_state],
             },
             {
               key = "rerun-after-switch",
@@ -118,6 +126,7 @@ let material = import "lecture.ncl" in
               result = "A/B changes from 2/1 across both polls to 1/1 in poll 41.",
               role = "introduce",
               tools = [r.tools.pgadmin.id],
+              introduces = [r.competencies.reconcile_metric],
             },
           ],
           actor = "staff",
@@ -142,9 +151,27 @@ let material = import "lecture.ncl" in
               role = "guided",
               tools = [],
             },
+            {
+              key = "trace-divergence",
+              id = "OP@PLAN-07//ACT:forecast-counts//trace-divergence",
+              action = "Trace stored choices through tally input and output to the API response.",
+              result = "The stage where the counts diverge is identified.",
+              role = "guided",
+              tools = [],
+              practises = [r.competencies.diagnose_discrepancy],
+            },
+            {
+              key = "judge-unseen-case",
+              id = "OP@PLAN-07//ACT:forecast-counts//judge-unseen-case",
+              action = "Judge the switch-back case alone against total-only and per-choice oracles.",
+              result = "The reported 1/1 is now correct per choice; the verdict follows the shown case, not the previous one.",
+              role = "independent",
+              tools = [],
+              practises = [r.concepts.test_oracle.id],
+            },
           ],
           actor = "student",
-          minutes = 15,
+          minutes = 20,
           requires = ["group"],
         },
       ],

@@ -90,11 +90,22 @@ let Activity = {
   operations | Array Operation | std.array.NonEmpty,
 }
 in
+let BopppsPhase =
+  Choice [
+    "Bridge",
+    "Objective",
+    "Pre-assessment",
+    "Participatory",
+    "Post-assessment",
+    "Summary",
+  ]
+in
 let SlideCoverage = {
   subject | String,
   method | String,
   level | [| 'Remember, 'Understand, 'Apply, 'Analyze, 'Evaluate, 'Create |],
   teaching | Teaching | default = {},
+  boppps | optional | BopppsPhase,
   connection | String | optional,
   tradeoff | optional,
 }
@@ -102,6 +113,7 @@ in
 let Slide = {
   id | LocalId,
   teaching | Teaching | default = {},
+  boppps | optional | BopppsPhase,
 }
 in
 {
@@ -129,6 +141,7 @@ in
   teaching = Teaching,
   slide = Slide,
   slide_coverage = SlideCoverage,
+  boppps_phase = BopppsPhase,
   sections = Sections,
   outcome = Outcome,
   problem = Problem,

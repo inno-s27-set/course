@@ -15,6 +15,8 @@ CURRICULUM = HELPERS.parent / "curriculum"
 ROUTINE = [(15, "the quiz"), (20, "fork and setup"),
            (25, "peer review"), (20, "recovery and debrief")]
 LEVELS = {"Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"}
+BOPPPS_PHASES = {"Bridge", "Objective", "Pre-assessment", "Participatory",
+                 "Post-assessment", "Summary"}
 OPERATION_SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
 OPERATION_REF = re.compile(
     r"OP@(?:PLAN|LAB)-[0-9]{2}//(?:EX-[0-9]{2}//)?ACT:[a-z][a-z0-9_-]*//"
@@ -668,6 +670,9 @@ def check_sources(root=PLANS):
                 raise ValueError(f"{source}: duplicate or missing slide id")
             taught = set()
             for slide in slides:
+                phase = slide.get("boppps")
+                if phase is not None and phase not in BOPPPS_PHASES:
+                    raise ValueError(f"{source}: invalid BOPPPS phase {phase} at {slide['id']}")
                 for ref, role in slide.get("teaching", {}).items():
                     folder = item_folder(ref)
                     if not folder or role not in ACTIVITY_ROLES:

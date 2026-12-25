@@ -76,7 +76,7 @@
     let s = slides.at(id)
     let n = ids.position(key => key == id) + 1
     pagebreak(weak: true)
-    label[SET  /  07   #h(20pt) #upper(a.title) #h(1fr) #if notes [#start–#end min] else [#n / #ids.len()]]
+    label[SET  /  07   #h(20pt) #upper(a.title) #h(1fr) #if notes [#start–#end min] else [#upper(s.coverage.at("boppps", default: "")) #h(12pt) #n / #ids.len()]]
     v(9pt)
     text(size: 38pt, weight: "bold", if notes [Slides #first–#last · #a.title] else if "use_problem" in s { data.question } else { s.title })
     v(12pt)
@@ -97,7 +97,7 @@
         parbreak()
         strong(str(first + offset) + "  " + entry.subject)
         h(1fr)
-        text(fill: teal, entry.method + " · " + entry.level)
+        text(fill: teal, entry.at("boppps", default: "") + " · " + entry.method + " · " + entry.level)
       }
       parbreak()
       label((a.teaching.pairs().map(((id, role)) => id + " (" + role + ")") + a.operations.map(op => op.tools).flatten().dedup()).join(" · "))

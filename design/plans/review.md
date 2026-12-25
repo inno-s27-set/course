@@ -167,7 +167,7 @@ Input revision `fa13f58417163c2e8d311e7b8cca4418b87ebe9a0f409a3510db731ff36622be
 
 [Plan](plan/PLAN-07/plan.ncl) · draft · [Brief](plan/PLAN-07/brief.md) · [Exercises](plan/PLAN-07/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `cbd59c36936b6b4d61bbcb25219b8ffe8da167397271ae5e799316c53c674a9f`
+Input revision `23183beac8b98220c4834f381d737c49cd5583c7dfb3c68f4e5b4ff2df77d145`
 
 - **Activity design** · [Plan](plan/PLAN-07/plan.ncl)
   - staff_tools unknown

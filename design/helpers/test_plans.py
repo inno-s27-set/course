@@ -258,7 +258,12 @@ class PlanTests(unittest.TestCase):
         )
         self.assertEqual(sum(step["minutes"] for step in steps), session["minutes"])
         self.assertEqual([step["stage"] for step in steps], [
-            "Motivate", "Explain", "Derive", "Demonstrate", "Compare", "Check understanding"])
+            "Bridge · Objective · Pre-assessment · Participatory", "Explain", "Derive",
+            "Demonstrate", "Compare", "Participatory · Post-assessment · Summary"])
+        self.assertEqual([slide["boppps"] for slide in session["slides"]],
+                         ["Bridge", "Objective", "Pre-assessment"]
+                         + ["Participatory"] * 17
+                         + ["Post-assessment", "Summary"])
         self.assertEqual(lecture["demonstrated_tools"], ["TOOL@TOPIC:database//pgadmin"])
         for step in steps:
             entries = step["coverage"]

@@ -4,7 +4,7 @@ let Coverage = contracts.slide_coverage in
 let activity_sections = {
   keys = {
     title = "Identity",
-    slides = ["opening", "connections", "accounts"],
+    slides = ["opening", "objectives", "preassess", "connections", "accounts"],
   },
   identify = {
     title = "Find the row",
@@ -19,13 +19,13 @@ let activity_sections = {
     slides = ["events", "latest", "order"],
   },
   group = {
-    reminder = "Keep the 2/0 result hidden until slide 16.",
+    reminder = "Keep the 2/0 result hidden until slide 18.",
     title = "Count by choice",
     slides = ["aggregate", "scope", "storage"],
   },
   "forecast-counts" = {
     title = "Check the result",
-    slides = ["predict", "zero", "investigate", "transfer"],
+    slides = ["predict", "zero", "investigate", "transfer", "postassess", "summary"],
   },
 }
 in
@@ -42,13 +42,13 @@ let switched = choices "A" "B" in
   focus = "Compare a history of accepted votes with a view of current choices. Predict both counts before grouping by choice within one poll.",
   prompts = {
     "keys" = {
-      stage = "Motivate",
+      stage = "Bridge · Objective · Pre-assessment · Participatory",
       software_need = "Project read-only pgAdmin on a separate database. Reset to voters 8 and 9 with the same name and B in 41, plus voter 8 with A in 42.",
-      task = "Show how the application and pgAdmin read the same database. Trace a voter ID to its account. Explain how a composite key identifies one row when neither column suffices.",
-      support = "Use polls 41 and 42 throughout the lecture. Ask students to explain how the same rule applies to the lab polls.",
+      task = "Open with the wrong-split problem, state the four objectives, and collect ungraded baseline predictions without revealing answers. Then show how the application and pgAdmin read the same database. Trace a voter ID to its account. Explain how a composite key identifies one row when neither column suffices.",
+      support = "Use polls 41 and 42 throughout the lecture. Ask students to explain how the same rule applies to the lab polls. Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.",
       supplied = ["Schema and read-only current choices view"],
       decisions = [],
-      results = ["A voter ID identifies an account. The pair of poll and voter IDs identifies a current choice."],
+      results = ["Objectives stated and baseline predictions collected. A voter ID identifies an account. The pair of poll and voter IDs identifies a current choice."],
     },
     "identify" = {
       stage = "Explain",
@@ -87,13 +87,13 @@ let switched = choices "A" "B" in
       results = ["Both polls together give 2/1. Filtering to 41 removes the unrelated A."],
     },
     "forecast-counts" = {
-      stage = "Check understanding",
+      stage = "Participatory · Post-assessment · Summary",
       no_software = "Predict from supplied rows on paper.",
-      task = "Now voter 9 also switches to A in 41. Predict the groups before the reveal and judge a response of 1/1.",
-      support = "Ask pairs to name the next values to inspect if the total agrees.",
+      task = "Now voter 9 also switches to A in 41. Predict the groups before the reveal and judge a response of 1/1. Then judge an unseen switch-back case alone and recap the identify-latest-group-oracle-locate chain.",
+      support = "Ask pairs to name the next values to inspect if the total agrees. Keep the post-assessment individual: no neighbour discussion before answers are committed.",
       supplied = ["Same current view and query restricted to 41"],
       decisions = ["What counts should the API return? Could checking only the total catch this error?"],
-      results = ["SQL returns one A group of two, so A/B is 2/0. Compare the service input and output because both totals are two."],
+      results = ["SQL returns one A group of two, so A/B is 2/0. Compare the service input and output because both totals are two. The same reported 1/1 is correct after voter 9 switches back, so judge the case shown, not the previous verdict."],
     },
   },
   sections = activity_sections,
@@ -103,17 +103,62 @@ let switched = choices "A" "B" in
         subject = "Correct total, wrong allocation",
         method = "Pose problem",
         level = 'Understand,
+        teaching = {},
+        boppps = "Bridge",
       },
       use_problem = true,
       lead = "Two people voted. The app reports two votes.",
       scores = ["A", "1", "B", "1"],
       cue = "What evidence would convince you that each vote went to the right choice?",
     },
+    objectives = {
+      coverage | Coverage = {
+        subject = "Learning objectives: identify, latest, group, judge",
+        method = "State objectives",
+        level = 'Understand,
+        teaching = {},
+        boppps = "Objective",
+      },
+      title = "By the end, you will be able to …",
+      steps = [
+        "Identify one current choice by its poll and voter pair, even when display names repeat.",
+        "Separate accepted-event history from current choices: the latest accepted choice per pair counts.",
+        "Group current choices within one poll, and explain why a switch preserves the total but removing the poll filter does not.",
+        "Judge reported counts choice by choice, including zero, and say which stored row or service stage to inspect next.",
+      ],
+      cue = "These are the moves in Lab 7, Exercises 2–4. We will test them again on an unseen case at the end.",
+    },
+    preassess = {
+      coverage | Coverage = {
+        subject = "Baseline predictions: changed row, current count, total-only check",
+        method = "Pre-assess individually, ungraded, answers not revealed",
+        level = 'Apply,
+        teaching = {},
+        boppps = "Pre-assessment",
+      },
+      title = "Before we learn it: your first predictions",
+      columns = [
+        initial,
+        {
+          paragraphs = [
+            "Rows at left. *No grades* — we revisit these at the end.",
+          ],
+          steps = [
+            "Voter 8 switches B → A in poll 41. Which row changes?",
+            "A/B in poll 41 before and after, current choices only?",
+            "Both choose A, app says 1/1. Does the total catch it?",
+          ],
+        }
+      ],
+      cue = "Vote alone in under a minute; mark anything you are unsure of.",
+    },
     connections = {
       coverage | Coverage = {
         subject = "App and read-only database sessions",
         method = "Trace",
         level = 'Understand,
+        teaching = {},
+        boppps = "Participatory",
         connection = "The app writes a choice. A second connection reads the committed row.",
       },
       title = "Two ways to see the same vote",
@@ -121,7 +166,7 @@ let switched = choices "A" "B" in
         { heading = "Lecture Polls", text = "A voter submits a choice. The service writes it to PostgreSQL." },
         { heading = "pgAdmin", text = "We use a separate, read-only connection to inspect committed rows.", warm = true },
       ],
-      footer = "Both connections point to the same demonstration database.",
+      footer = "Both connections point to the same demonstration database; a row is visible in the second session only after it commits.",
       cue = "Find the database name in each connection. What would a different database tell us?",
     },
     accounts = {
@@ -130,6 +175,7 @@ let switched = choices "A" "B" in
         method = "Demonstrate",
         level = 'Understand,
         teaching = { "%{r.concepts.composite_key.id}" = "introduce" },
+        boppps = "Participatory",
       },
       title = "Two voters share a name",
       columns = [
@@ -145,6 +191,7 @@ let switched = choices "A" "B" in
         method = "Mark rows",
         level = 'Apply,
         teaching = { "%{r.concepts.composite_key.id}" = "guided" },
+        boppps = "Participatory",
       },
       title = "Which row will change?",
       columns = [
@@ -164,6 +211,7 @@ let switched = choices "A" "B" in
         method = "Explain exclusions",
         level = 'Analyze,
         teaching = { "%{r.concepts.composite_key.id}" = "guided" },
+        boppps = "Participatory",
       },
       title = "The pair identifies one current choice",
       columns = [
@@ -183,6 +231,8 @@ let switched = choices "A" "B" in
         subject = "Filter by poll and voter",
         method = "Run SQL",
         level = 'Apply,
+        teaching = { "%{r.competencies.inspect_stored_state}" = "introduce" },
+        boppps = "Participatory",
       },
       title = "Look up the choice before the switch",
       sql = "lookup.sql",
@@ -195,6 +245,8 @@ let switched = choices "A" "B" in
         subject = "Join accounts by voter ID",
         method = "Run SQL",
         level = 'Apply,
+        teaching = { "%{r.competencies.inspect_stored_state}" = "introduce" },
+        boppps = "Participatory",
         connection = "The voter ID connects a choice to its account even when names repeat.",
       },
       title = "Attach the account name",
@@ -207,6 +259,8 @@ let switched = choices "A" "B" in
         subject = "Visibility after commit",
         method = "Compare rows",
         level = 'Analyze,
+        teaching = { "%{r.competencies.inspect_stored_state}" = "introduce" },
+        boppps = "Participatory",
       },
       title = "Has the switch reached storage?",
       columns = [
@@ -221,6 +275,7 @@ let switched = choices "A" "B" in
         method = "Predict counts",
         level = 'Apply,
         teaching = { "%{r.concepts.current_state_and_event_history.id}" = "guided", "%{r.principles.latest_accepted_update.id}" = "guided" },
+        boppps = "Participatory",
       },
       title = "Count the same history two ways",
       columns = [
@@ -242,6 +297,7 @@ let switched = choices "A" "B" in
         method = "Compare tallies",
         level = 'Analyze,
         teaching = { "%{r.concepts.current_state_and_event_history.id}" = "guided", "%{r.principles.latest_accepted_update.id}" = "guided" },
+        boppps = "Participatory",
       },
       title = "Three events, two current choices",
       columns = [
@@ -265,6 +321,7 @@ let switched = choices "A" "B" in
         method = "Reverse events",
         level = 'Analyze,
         teaching = { "%{r.principles.latest_accepted_update.id}" = "guided" },
+        boppps = "Participatory",
       },
       title = "What if we lose the order?",
       columns = [
@@ -279,6 +336,8 @@ let switched = choices "A" "B" in
         subject = "Count current choices by group",
         method = "Run SQL",
         level = 'Apply,
+        teaching = { "%{r.competencies.reconcile_metric}" = "introduce" },
+        boppps = "Participatory",
       },
       title = "Group the current choices for poll 41",
       columns = [
@@ -298,6 +357,7 @@ let switched = choices "A" "B" in
         method = "Vary filter",
         level = 'Analyze,
         teaching = { "%{r.principles.moving_preserves_total.id}" = "introduce" },
+        boppps = "Participatory",
       },
       title = "Where did the extra A come from?",
       columns = [
@@ -317,6 +377,7 @@ let switched = choices "A" "B" in
         method = "Weigh tradeoffs",
         level = 'Evaluate,
         teaching = { "%{r.concepts.current_state_and_event_history.id}" = "introduce" },
+        boppps = "Participatory",
         tradeoff = {
           question = "What should we keep after a switch?",
           current = "Keep one row per voter and poll. Counting is simple, but the previous choice disappears.",
@@ -336,6 +397,7 @@ let switched = choices "A" "B" in
         method = "Predict and judge",
         level = 'Evaluate,
         teaching = { "%{r.concepts.test_oracle.id}" = "guided", "%{r.principles.moving_preserves_total.id}" = "guided" },
+        boppps = "Participatory",
       },
       title = "Now voter 9 switches to A",
       columns = [
@@ -357,6 +419,7 @@ let switched = choices "A" "B" in
         method = "Compare outputs",
         level = 'Analyze,
         teaching = { "%{r.concepts.test_oracle.id}" = "guided" },
+        boppps = "Participatory",
         connection = "The API must report zero even when SQL returns no group for a choice.",
       },
       title = "One SQL group, two API counts",
@@ -381,6 +444,8 @@ let switched = choices "A" "B" in
         subject = "Service inputs and outputs",
         method = "Trace discrepancy",
         level = 'Analyze,
+        teaching = { "%{r.competencies.diagnose_discrepancy}" = "guided" },
+        boppps = "Participatory",
         connection = "Trace the stored choices through the tally to the API response.",
       },
       title = "Where did the counts diverge?",
@@ -403,6 +468,7 @@ let switched = choices "A" "B" in
         method = "Choose evidence",
         level = 'Analyze,
         teaching = { "%{r.concepts.test_oracle.id}" = "guided" },
+        boppps = "Participatory",
       },
       title = "What would you check in the lab?",
       paragraphs = ["A voter changes their choice. The total stays the same."],
@@ -412,6 +478,48 @@ let switched = choices "A" "B" in
         "Compare the stored choices with the response for that request.",
       ],
       cue = "Write down one observation that would distinguish a lost write from a counting error.",
+    },
+    postassess = {
+      coverage | Coverage = {
+        subject = "Unseen switch-back case judged with a per-choice oracle",
+        method = "Post-assess independently, answers committed before discussion",
+        level = 'Evaluate,
+        teaching = {},
+        boppps = "Post-assessment",
+      },
+      title = "New case, alone: voter 9 switches back",
+      columns = [
+        switched & { label = "NOW STORED" },
+        {
+          paragraphs = [
+            "Voter 9 switched back to B. Work alone.",
+          ],
+          steps = [
+            "Current rows in poll 41? Name rows excluded, and why.",
+            "Predict SQL groups and API A/B for poll 41.",
+            "App says 1/1. Judge: total? per choice? Next if wrong?",
+          ],
+        }
+      ],
+      cue = "Commit before comparing with a neighbour.",
+    },
+    summary = {
+      coverage | Coverage = {
+        subject = "Recap chain: identify, latest, group, judge, locate",
+        method = "Summarize and preview lab evidence",
+        level = 'Analyze,
+        teaching = {},
+        boppps = "Summary",
+      },
+      title = "Which votes count? The chain for the lab",
+      steps = [
+        "Identify: poll + voter pair. A name or single ID alone isolates nothing.",
+        "Latest wins per pair: history counts all events, current choices count once — order decides.",
+        "Filter, then group: a switch moves a vote (total preserved); another poll's row follows the filter.",
+        "Judge per choice, including zero: a correct total accepts a wrong 1/1 split.",
+        "Locate: stored row → tally input → tally output → API response.",
+      ],
+      cue = "Lab 7, Exercises 2–4: prediction, stored rows, response — separate a lost write from a counting error.",
     },
   },
 }
