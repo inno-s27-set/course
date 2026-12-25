@@ -12,7 +12,7 @@ let entries_for = fun item =>
       else 'Error {message = "Expected term ID %{expected}, got %{t.id}"}) in
     {
       id = checked.id,
-      path = ["%{term.kind}s"] @ (std.string.split "/" topic) @ [term.key],
+      path = ["%{term.kind}s", topic, term.key],
       page = "%{topic}.md",
       section = std.record.filter (fun name _ => name != "sections") checked,
     }
@@ -34,7 +34,7 @@ fun sources investigations => {
     let shared = if std.record.has_field "members" item.article then item.article.members else [] in
     {
       id = item.id,
-      path = ["topics"] @ (std.string.split "/" name),
+      path = ["topics", name],
       page = "%{name}.md",
       title = item.article.title,
       members = std.array.dedup (local @ shared),
@@ -53,7 +53,7 @@ fun sources investigations => {
     acc & (std.array.fold_right (fun key value => {"%{key}" = value}) entry.value entry.path)
   ) {} (
     std.array.map (fun e => {path = e.path, value = e.section}) entries
-    @ std.array.map (fun s => {path = ["topics"] @ (std.string.split "/" s.name), value = s.load}) sources
+    @ std.array.map (fun s => {path = ["topics", s.name], value = s.load}) sources
     @ std.array.map (fun e => {path = e.path, value = e.id}) examples
   ),
 }

@@ -69,14 +69,14 @@ class RegistryTests(unittest.TestCase):
     def test_course_bindings_match_wiki_ids(self):
         wiki = export(self.course / "wiki/registry.ncl")["concepts"]
         concepts = export(self.output)["concepts"]
-        self.assertEqual(concepts["bind_mount"], wiki["containers"]["storage"]["bind_mount"])
+        self.assertEqual(concepts["bind_mount"], wiki["containers/storage"]["bind_mount"])
         self.assertEqual(concepts["composite_key"], wiki["database"]["composite_key"])
         self.assertNotIn("server", concepts)
 
     def test_course_principles_match_wiki_ids(self):
         wiki = export(self.course / "wiki/registry.ncl")["principles"]
         principles = export(self.output)["principles"]
-        for group in (wiki["containers"]["storage"], wiki["networking"], wiki["database"]):
+        for group in (wiki["containers/storage"], wiki["networking"], wiki["database"]):
             for key, ref in group.items():
                 self.assertEqual(principles[key], ref)
 
@@ -97,7 +97,7 @@ class RegistryTests(unittest.TestCase):
         tools = export(self.output)["tools"]
         wiki = export(self.course / "wiki/registry.ncl")["tools"]
         compose = tools["docker_compose"]
-        self.assertEqual(compose, wiki["containers"]["storage"]["docker_compose"])
+        self.assertEqual(compose, wiki["containers/storage"]["docker_compose"])
         self.assertEqual(compose["id"], "TOOL/containers/storage/docker_compose")
         self.assertEqual(compose["key"], "docker_compose")
         self.assertEqual(compose["kind"], "tool")

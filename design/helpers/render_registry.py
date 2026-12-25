@@ -63,7 +63,12 @@ def generate(design, check):
              'let wiki = import "../wiki/registry.ncl" in', "{"]
     wiki = build.load(design.parent / "wiki")
     terms = wiki["course_terms"]
-    paths = {entry["id"]: ".".join(entry["path"]) for entry in wiki["entries"]}
+    paths = {}
+    for entry in wiki["entries"]:
+        group, topic, key = entry["path"]
+        if "/" in topic:
+            topic = json.dumps(topic)
+        paths[entry["id"]] = f"{group}.{topic}.{key}"
     lines.append("  topics = wiki.topics,")
     for entry in wiki["examples"]:
         group, *fields = entry["path"]

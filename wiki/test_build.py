@@ -47,9 +47,9 @@ class WikiTest(unittest.TestCase):
         pages, bindings = build.render(self.spec)
         registry = build.nickel(bindings, build.ROOT)
         self.assertEqual(registry, self.spec["registry"])
-        self.assertEqual(registry["concepts"]["containers"]["storage"]["bind_mount"]["id"],
+        self.assertEqual(registry["concepts"]["containers/storage"]["bind_mount"]["id"],
                          "CONCEPT/containers/storage/bind_mount")
-        self.assertEqual(registry["principles"]["containers"]["storage"]["replacement_reuses_mounted_data"]["id"],
+        self.assertEqual(registry["principles"]["containers/storage"]["replacement_reuses_mounted_data"]["id"],
                          "PRIN/containers/storage/replacement_reuses_mounted_data")
         self.assertEqual(registry["tools"]["python"]["uv"]["id"],
                          "TOOL/python/uv")
@@ -130,7 +130,7 @@ Subsequent explanation.""")
         topics = {t["id"]: t["members"] for t in self.spec["topics"]}
         registry = self.spec["registry"]["topics"]
         self.assertEqual(registry["devshell"]["id"], "TOPIC/devshell")
-        self.assertEqual(registry["containers"]["storage"]["id"], "TOPIC/containers/storage")
+        self.assertEqual(registry["containers/storage"]["id"], "TOPIC/containers/storage")
         self.assertIn("CONCEPT/devshell/devshell", topics["TOPIC/devshell"])
         self.assertIn("TOOL/devshell/nix", topics["TOPIC/devshell"])
         self.assertEqual(topics["TOPIC/architecture"], ["CONCEPT/architecture/server"])
@@ -140,7 +140,7 @@ Subsequent explanation.""")
         root = self.checkout()
         storage = root / "containers/storage.ncl"
         storage.write_text(storage.read_text().replace(
-            "members = [", "members = [r.concepts.containers.storage.bind_mount.id, "
+            "members = [", 'members = [r.concepts."containers/storage".bind_mount.id, '
             "r.concepts.networking.published_port.id, "))
         updated = build.load(root)["topics"]
         members = next(t["members"] for t in updated if t["id"] == "TOPIC/containers/storage")
@@ -184,7 +184,7 @@ Subsequent explanation.""")
             ("r.topics.database.id", '"TOPIC/missing"', "unknown topic"),
             ("r.topics.database.id", "r.concepts.database.composite_key.id", "unknown topic"),
             ("r.concepts.database.composite_key.id", '"CONCEPT/database/missing"', "concept or principle"),
-            ("r.principles.containers.storage.restart_preserves_writable_layer.id",
+            ('r.principles."containers/storage".restart_preserves_writable_layer.id',
              '"PRIN/containers/storage/missing"', "concept or principle"),
             ("r.concepts.database.composite_key.id", "r.tools.python.uv.id", "concept or principle"),
         ]:
@@ -285,9 +285,7 @@ Subsequent explanation.""")
     def test_topic_documents(self):
         for name, article in self.spec["articles"].items():
             self.assertEqual(self.spec["bindings"].count(f'import "{name}.ncl"'), 1)
-            topic = self.spec["registry"]["topics"]
-            for part in name.split("/"):
-                topic = topic[part]
+            topic = self.spec["registry"]["topics"][name]
             self.assertEqual(topic["article"], article)
             self.assertEqual(topic["id"], f"TOPIC/{name}")
 
@@ -322,8 +320,9 @@ Subsequent explanation.""")
         (root / "registry.ncl").write_text(bindings)
         topics = build.nickel(bindings, root)["topics"]
         self.assertEqual(topics["networking"]["id"], "TOPIC/networking")
-        self.assertEqual(topics["networking"]["http"]["id"], "TOPIC/networking/http")
-        self.assertEqual(build.nickel(bindings, root)["concepts"]["networking"]["http"]["server"]["id"],
+        self.assertNotIn("http", topics["networking"])
+        self.assertEqual(topics["networking/http"]["id"], "TOPIC/networking/http")
+        self.assertEqual(build.nickel(bindings, root)["concepts"]["networking/http"]["server"]["id"],
                          "CONCEPT/networking/http/server")
         self.assertIn("(../architecture.md#server)", pages["networking/http.md"])
         self.assertIn("## Troubleshooting", pages["networking/http.md"])

@@ -1,11 +1,11 @@
 let r = import "../registry.ncl" in
 {
   title = "Data loss after redeployment",
-  topics = [r.topics.containers.storage.id, r.topics.database.id],
+  topics = [r.topics."containers/storage".id, r.topics.database.id],
   terms = [
-    r.concepts.containers.storage.named_volume.id,
-    r.principles.containers.storage.restart_preserves_writable_layer.id,
-    r.principles.containers.storage.replacement_reuses_mounted_data.id,
+    r.concepts."containers/storage".named_volume.id,
+    r.principles."containers/storage".restart_preserves_writable_layer.id,
+    r.principles."containers/storage".replacement_reuses_mounted_data.id,
     r.concepts.database.composite_key.id,
   ],
   body = m%"

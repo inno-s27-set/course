@@ -53,12 +53,10 @@ Declare the topic ID at the top level of the document.
 The builder checks that it matches `TOPIC/` followed by the source path without `.ncl`.
 For example, `devshell.ncl` declares `TOPIC/devshell` alongside the term `CONCEPT/devshell/devshell`.
 The registry exposes the whole document, including `r.topics.devshell.id` and `r.topics.devshell.article.title`.
-Nested topics follow the directory structure.
-For example, `r.topics.containers.storage.id` is `TOPIC/containers/storage`.
+Use the full article path without `.ncl` as one registry key.
+Quote keys that contain a slash.
+For example, `r.topics."containers/storage".id` is `TOPIC/containers/storage`.
 If you add `containers.ncl`, its ID is available as `r.topics.containers.id`.
-Keep child file stems distinct from parent fields such as `id`, `article`, `concepts`, `principles` and `tools`.
-Keep a parent term key distinct from a child file stem when both articles register terms of the same kind.
-For example, a concept keyed `storage` in `containers.ncl` would occupy the namespace used by concepts in `containers/storage.ncl`.
 
 Import the registry directly so Nickel’s Go to Definition can follow references to the original fields.
 Use `../registry.ncl` from a subdirectory such as `containers` or `examples`.
@@ -111,7 +109,7 @@ examples = [
 Write each ID as `PREFIX/article_path/key`.
 The catalog checks the prefix (`CONCEPT`, `PRIN` or `TOOL`), article path and key.
 For example, set `id = "CONCEPT/containers/storage/bind_mount"` for the concept keyed `bind_mount` in `containers/storage.ncl`.
-The binding `r.concepts.containers.storage.bind_mount` returns the term record.
+The binding `r.concepts."containers/storage".bind_mount` returns the term record.
 Use `.id` for links and `.title` for its display name.
 Use registry fields in `related`.
 For example, a section about a web service can link to both meanings of server.
@@ -158,10 +156,10 @@ Supply a title, a Markdown body, one or more topics and the specific concepts an
 For example, these fields connect a storage investigation to the terms behind its checks.
 
 ```nickel
-topics = [r.topics.containers.storage.id, r.topics.database.id],
+topics = [r.topics."containers/storage".id, r.topics.database.id],
 terms = [
-  r.concepts.containers.storage.named_volume.id,
-  r.principles.containers.storage.replacement_reuses_mounted_data.id,
+  r.concepts."containers/storage".named_volume.id,
+  r.principles."containers/storage".replacement_reuses_mounted_data.id,
   r.concepts.database.composite_key.id,
 ],
 ```

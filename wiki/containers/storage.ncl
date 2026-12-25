@@ -12,7 +12,7 @@ let r = import "../registry.ncl" in
         Each container has its own layer, even when two containers use the same image.
       "%,
       examples = [{body = "Mount a volume at `/backup` and write a file to an unmounted `/data` directory. Removing the container deletes that file even if you keep the volume."}],
-      related = [r.concepts.containers.storage.named_volume.id],
+      related = [r.concepts."containers/storage".named_volume.id],
     },
     named_volume = {
       id = "CONCEPT/containers/storage/named_volume",
@@ -30,7 +30,7 @@ let r = import "../registry.ncl" in
       title = "Bind mount",
       definition = "A bind mount makes a specific host file or directory accessible at a path inside a container.",
       examples = [{body = "In Compose, `./records:/data` mounts a host directory. Compare the source with `records:/data`. Both use the same destination. Check the mount type and resolved source. A different host directory can make retained files appear to vanish."}],
-      related = [r.concepts.containers.storage.named_volume.id],
+      related = [r.concepts."containers/storage".named_volume.id],
     },
   },
 
@@ -41,7 +41,7 @@ let r = import "../registry.ncl" in
       title = "A container keeps its writable layer across restarts",
       definition = "Stopping and starting the same container preserves its writable layer. Removing the container discards that layer.",
       examples = [{body = "Write a file outside any mount. If the application leaves it alone, the file survives a restart. A new container from the same image has its own layer and lacks that file. Compare container IDs to check whether a replacement occurred."}],
-      related = [r.concepts.containers.storage.container_writable_layer.id],
+      related = [r.concepts."containers/storage".container_writable_layer.id],
     },
     replacement_reuses_mounted_data = {
       id = "PRIN/containers/storage/replacement_reuses_mounted_data",
@@ -49,7 +49,7 @@ let r = import "../registry.ncl" in
       title = "A replacement can reuse mounted data",
       definition = "A replacement container can read previously saved files if it mounts the same retained named volume or host directory and has permission to read them.",
       examples = [{body = "Save a vote in a database that stores its files in a volume at `/data`. Compare the mount source and destination before and after replacement. Reuse the same volume at `/data` and the vote remains visible. Mount an empty volume there and the original volume still holds the vote, but the database can no longer see it."}],
-      related = [r.concepts.containers.storage.named_volume.id, r.concepts.containers.storage.bind_mount.id],
+      related = [r.concepts."containers/storage".named_volume.id, r.concepts."containers/storage".bind_mount.id],
     },
   },
 
