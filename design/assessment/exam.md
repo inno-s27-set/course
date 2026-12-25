@@ -1,10 +1,10 @@
 # Individual investigation and practical defense
 
-This is the current design direction for labs 10 and 11.
-The [format decision](../course-decisions/cdr/CDR-008.md) explains why the investigation is supervised.
-Use the [TA grading guide](grading.md) to assess the report, applied repair and live defense during the exam pilot.
-See the [target competencies](../competencies/README.md) and the decisions on [incident design](../course-decisions/cdr/CDR-005.md), [patch release](../course-decisions/cdr/CDR-006.md) and [live defense](../course-decisions/cdr/CDR-007.md).
-See also the [course constraints](../constraints/README.md).
+You complete this individual investigation in lab 10 and defend it live in lab 10 or lab 11.
+Both parts are supervised and individual, so everyone has the same conditions and time budget.
+See [what you must demonstrate](grading.md#proposed-minimums) in your report, applied repair and live defense.
+The [target competencies](../competencies/README.md) describe the investigation skills this exam assesses.
+Follow the [independent work rules](../delivery/independent-work.md) in both sessions.
 
 ## Lab 10
 
@@ -20,8 +20,8 @@ Trying the investigation before reading the diffs is optional.
 1. Read the customer report and requirements for a small change to the application.
    Start from the supplied broken system.
    Several patches may pass the reported example.
-   For this exam pilot, at least one meets the mandatory criteria.
-   Staff supply the starting state, reset instructions, measurable criteria and a working but incomplete check.
+   At least one supplied patch meets all mandatory criteria.
+   You receive the starting state, reset instructions, measurable criteria and a working but incomplete check.
 2. Reproduce the symptom and a nearby working case.
    Give two explanations that fit the symptom alone and predict a different observation under each.
    Match evidence across a relevant architectural boundary for the same input.
@@ -40,9 +40,9 @@ Trying the investigation before reading the diffs is optional.
 
 ### Proposed report in the assigned repository
 
-Use a short Markdown file so a TA can find technical evidence quickly and read identifiers accurately.
+Use a short Markdown file with clear headings so that each piece of evidence is easy to find and check.
 Capture the report and repair together in one submission.
-Verify that staff can retrieve the submitted revision and its receipt time after later pushes.
+Confirm that you can retrieve your submitted revision and its receipt time after later pushes.
 
 | Part      | Prompt                                                                                                |
 | --------- | ----------------------------------------------------------------------------------------------------- |
@@ -58,22 +58,22 @@ Verify that staff can retrieve the submitted revision and its receipt time after
 
 ## Individual defense
 
-Students who submit early may volunteer for an available lab 10 defense.
-A student who passes early is excused from lab 11.
-Everyone else has a scheduled individual defense in lab 11 under the same conditions and criteria.
-The submitted work stays frozen.
+If you submit early, you may volunteer for an available lab 10 defense.
+If you pass that early defense, you are excused from lab 11.
+Otherwise you have a scheduled individual defense in lab 11 under the same conditions and criteria.
+Your submitted work stays frozen.
 
 - Reproduce the decisive part of the investigation live and explain what the observations establish.
-- When the TA changes an input, requirement or observation, explain aloud what each of two repairs would do and why before running either.
+- When an input, requirement or observation changes, explain aloud what each of two repairs would do and why before running either.
   Choose and run a check yourself.
   Interpret its result against your predictions.
   Choose a next check and explain what its possible results would mean.
 
 Choose your own tools for both sessions.
-Try the [public practice incident](grading.md#lecture-polls-practice-example) and review the [proposed minimums](grading.md#proposed-minimums).
+Try the [public practice incident](grading.md#lecture-polls-practice-example) and read [what you must demonstrate](grading.md#proposed-minimums).
 Do not share examination work or follow-up questions.
-Given the [limits of supervision on personal laptops](../constraints/con/CON-016.md), assess the reasoning the student demonstrates live.
-A correct patch alone earns no credit for explaining the choice.
+You are assessed on the reasoning you demonstrate live.
+A correct patch alone does not show that you can explain your choice.
 
 ## Defense capacity
 
@@ -84,11 +84,11 @@ The submitted work then stays frozen for the defense.
 
 ### Lab 10 timing sheet
 
-Students can allocate the 165 minutes differently.
+You can allocate the 165 minutes differently.
 No take-home work follows the session.
 
 ### Lab 11 timing sheet
 
-Everyone who does not pass an early defense has a scheduled individual slot in lab 11.
+If you do not pass an early defense, you have a scheduled individual slot in lab 11.
 Have the frozen revision and fixture ready before your slot.
 The slot follows the sequence in [Individual defense](#individual-defense).
