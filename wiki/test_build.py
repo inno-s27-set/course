@@ -1,3 +1,5 @@
+import contextlib
+import io
 from pathlib import Path
 import shutil
 import subprocess
@@ -257,9 +259,8 @@ Subsequent explanation.""")
             with self.subTest(invalid=invalid):
                 expr = ('{title="Article", sections=[' + invalid +
                         ']} | (import "contracts.ncl").Article')
-                result = subprocess.run(["nickel", "export"], cwd=build.ROOT,
-                                        input=expr, text=True, capture_output=True)
-                self.assertNotEqual(result.returncode, 0, result.stdout)
+                with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                    build.nickel(expr, build.ROOT)
 
     def test_term_id_matches_kind_topic_and_key(self):
         root = self.checkout()
@@ -281,9 +282,8 @@ Subsequent explanation.""")
         for invalid in ('"../private.ncl"', '"shell.ncl"', '"bad-name.ncl"', '"examples/extra.ncl"', '42'):
             with self.subTest(invalid=invalid):
                 manifest.write_text(original.replace('"ssh.ncl"', invalid))
-                result = subprocess.run(["nickel", "export", "wiki.ncl"], cwd=root,
-                                        text=True, capture_output=True)
-                self.assertNotEqual(result.returncode, 0, result.stdout)
+                with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                    build.nickel('import "wiki.ncl"', root)
 
     def test_topic_documents(self):
         for name, article in self.spec["articles"].items():

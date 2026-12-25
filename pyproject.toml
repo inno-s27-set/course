@@ -1,0 +1,20 @@
+[project]
+name = "course-tooling"
+version = "0.1.0"
+description = "Course authoring and validation tooling"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "py-nickel",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["design/helpers", "wiki"]
+pythonpath = ["design/helpers", "wiki"]

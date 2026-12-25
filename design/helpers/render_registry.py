@@ -1,11 +1,14 @@
 """Generate shared Nickel bindings from course catalogs and weekly outcomes."""
 import argparse
 import json
+import os
+from pathlib import Path
 import re
-import subprocess
+
+from nickel import NickelException, run as nickel_run
 
 from catalog_records import load_records
-from plans import HELPERS, ITEM_FOLDERS, catalogue_title, outcome_ref
+from plans import HELPERS, ITEM_FOLDERS, catalogue_title, nickel_error_text, outcome_ref
 from wiki import build
 
 FOLDERS = (ITEM_FOLDERS["CMP-"],)
@@ -38,12 +41,18 @@ def outcome_bindings(design):
         # Project only the keys and IDs so generation needs no existing registry.
         source = ('std.array.map (fun o => { key = o.key, id = o.id }) '
                   '((import "outcomes.ncl") {})')
-        result = subprocess.run(["nickel", "export"], cwd=path.parent, input=source,
-                                capture_output=True, text=True)
-        if result.returncode:
-            raise ValueError(f"{path}: {result.stderr.strip()}")
+        # py-nickel searches the process cwd before import_paths; run from
+        # the plan directory so "outcomes.ncl" resolves beside the plan.
+        cwd = Path.cwd()
+        try:
+            os.chdir(path.parent)
+            outcomes = json.loads(nickel_run(source, import_paths=[str(path.parent)]))
+        except NickelException as error:
+            raise ValueError(f"{path}: {nickel_error_text(error)}") from error
+        finally:
+            os.chdir(cwd)
         entries = {}
-        for outcome in json.loads(result.stdout):
+        for outcome in outcomes:
             key, ident = outcome["key"], outcome["id"]
             if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:_[a-z0-9]+)*", key):
                 raise ValueError(f"{path}: expected a snake_case key")
@@ -96,7 +105,7 @@ def generate(design, check):
     output = design / "registry.ncl"
     if check:
         if not output.is_file() or output.read_text() != result:
-            raise ValueError("Stale registry.ncl. Run python3 design/helpers/render_registry.py")
+            raise ValueError("Stale registry.ncl. Run uv run python design/helpers/render_registry.py")
     else:
         output.write_text(result)
 

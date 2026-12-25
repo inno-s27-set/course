@@ -190,6 +190,6 @@ From the course root, validate the fixture and list its qualified IDs.
 Replace `design/helpers/fixtures/lab-07` with a lab checkout that uses these contracts to validate its scheduled exercises.
 
 ```sh
-python3 -B design/helpers/labs.py design/helpers/fixtures/lab-07
-python3 -B design/helpers/test_labs.py
+uv run python -B design/helpers/labs.py design/helpers/fixtures/lab-07
+uv run pytest design/helpers/test_labs.py
 ```

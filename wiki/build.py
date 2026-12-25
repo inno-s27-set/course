@@ -1,21 +1,30 @@
 """Render the student wiki and author registry from a standalone wiki checkout."""
 import argparse
 import json
+import os
 from pathlib import Path
 import posixpath
 import re
-import subprocess
+import sys
 import tempfile
+
+from nickel import NickelException, run as nickel_run
 
 ROOT = Path(__file__).resolve().parent
 
 
 def nickel(expression, root):
-    result = subprocess.run(["nickel", "export"], input=expression, cwd=root,
-                            text=True, stdout=subprocess.PIPE)
-    if result.returncode:
-        raise SystemExit(result.returncode)
-    return json.loads(result.stdout)
+    # py-nickel searches the process cwd before import_paths, unlike the
+    # former subprocess whose cwd was root; run from root to preserve that.
+    cwd = Path.cwd()
+    try:
+        os.chdir(root)
+        return json.loads(nickel_run(expression, import_paths=[str(root)]))
+    except NickelException as error:
+        print(re.sub(r"\x1b\[[0-9;]*m", "", str(error)).rstrip(), file=sys.stderr)
+        raise SystemExit(1) from error
+    finally:
+        os.chdir(cwd)
 
 
 def registry_bindings(articles, spec, root):

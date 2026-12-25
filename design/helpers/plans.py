@@ -1,10 +1,13 @@
 """Read the ordered teaching plans shared by the design reviews."""
 from functools import cache
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+
+from nickel import NickelException, run as nickel_run
 
 HELPERS = Path(__file__).resolve().parent
 sys.path.insert(0, str(HELPERS.parents[1]))
@@ -17,6 +20,7 @@ ROUTINE = [(15, "the quiz"), (20, "fork and setup"),
 LEVELS = {"Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"}
 BOPPPS_PHASES = {"Bridge", "Objective", "Pre-assessment", "Participatory",
                  "Post-assessment", "Summary"}
+ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
 OPERATION_SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
 OPERATION_REF = re.compile(
     r"OP@(?:PLAN|LAB)-[0-9]{2}//(?:EX-[0-9]{2}//)?ACT:[a-z][a-z0-9_-]*//"
@@ -213,16 +217,24 @@ def nickel_notice(renderer, source, *, scope=""):
                             origin=" from Nickel", scope=scope)
 
 
+def nickel_error_text(error):
+    return ANSI_ESCAPE.sub("", str(error)).strip()
+
+
 def export_nickel(path, contract=None):
-    options = ["--apply-contract", contract] if contract else []
+    expression = f"import {json.dumps(str(Path(path).resolve()))}"
+    if contract:
+        expression = f"({expression}) | (import {json.dumps(str(Path(contract).resolve()))})"
+    # py-nickel searches the process cwd before nested relative imports;
+    # run from the file's directory so same-directory imports win.
+    cwd = Path.cwd()
     try:
-        result = subprocess.run(["nickel", "export", *options, path],
-                                capture_output=True, text=True)
-    except FileNotFoundError as error:
-        raise ValueError("Install Nickel or enter nix develop to read plans and exercises") from error
-    if result.returncode:
-        raise ValueError(f"{path}: {result.stderr.strip()}")
-    return json.loads(result.stdout)
+        os.chdir(Path(path).resolve().parent)
+        return json.loads(nickel_run(expression))
+    except NickelException as error:
+        raise ValueError(f"{path}: {nickel_error_text(error)}") from error
+    finally:
+        os.chdir(cwd)
 
 
 def load_registry(design):

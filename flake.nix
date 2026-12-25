@@ -84,7 +84,7 @@
               config.packages.md-shell-hook
               pkgs.nodejs_26
               pkgs.nickel
-              pkgs.python3
+              pkgs.uv
             ];
             # Identical in every consumer repo; the script itself is
             # the md-shell-hook package from the shared module.

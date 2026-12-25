@@ -1,16 +1,15 @@
 """Verify the shared catalog and imports in a course checkout."""
-import json
 from pathlib import Path
 from shutil import copy, copytree
-import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
+from plans import export_nickel
 from render_registry import FOLDERS, HELPERS, generate
 
 
 def export(path):
-    return json.loads(subprocess.check_output(["nickel", "export", path]))
+    return export_nickel(path)
 
 
 class RegistryTests(unittest.TestCase):

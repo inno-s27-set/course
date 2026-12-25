@@ -413,7 +413,7 @@ if __name__ == "__main__":
     db.close()
     if args.check:
         if not path.exists() or path.read_text() != output:
-            raise SystemExit("Regenerate with python3 design/helpers/render_competencies.py")
+            raise SystemExit("Regenerate with uv run python design/helpers/render_competencies.py")
     else:
         path.write_text(output)
     for row in coverage:

@@ -85,50 +85,37 @@ Instructors author and validate weekly plans with the [private labs checkout](la
 Plan records may import lab and exercise definitions directly.
 Students read the generated pages without those checkouts.
 
-Use Python 3.11 or later with Nickel (included in `nix develop`).
+Use the uv-managed Python 3.13 environment (`uv sync` at the repository root; Nickel evaluation comes from py-nickel).
 Run all renderers after changing shared inputs.
 Review the generated diffs, then run the drift checks and tests.
 
 ```sh
-python3 -B wiki/build.py --check
-python3 -B design/helpers/plans.py
-python3 -B design/helpers/render_competency_records.py
-python3 -B design/helpers/render_registry.py
-python3 -B design/helpers/render_scope.py
-python3 -B design/helpers/render_prerequisites.py
-python3 -B design/helpers/render_coverage.py
-python3 -B design/helpers/render_revision.py
-python3 -B design/helpers/render_competencies.py
-python3 -B design/helpers/render_tools.py
-python3 -B design/helpers/render_briefs.py
-python3 -B design/helpers/render_readiness.py
-python3 -B design/helpers/render_competency_records.py --check
-python3 -B design/helpers/render_registry.py --check
-python3 -B design/helpers/render_scope.py --check
-python3 -B design/helpers/render_prerequisites.py --check
-python3 -B design/helpers/render_coverage.py --check
-python3 -B design/helpers/render_revision.py --check
-python3 -B design/helpers/render_competencies.py --check
-python3 -B design/helpers/render_tools.py --check
-python3 -B design/helpers/render_briefs.py --check
-python3 -B design/helpers/render_readiness.py --check
-python3 -B design/helpers/test_course_coverage.py
-python3 -B design/helpers/test_format_views.py
-python3 -B design/helpers/test_competency_records.py
-python3 -B design/helpers/test_registry.py
+uv run python -B wiki/build.py --check
+uv run python -B design/helpers/plans.py
+uv run python -B design/helpers/render_competency_records.py
+uv run python -B design/helpers/render_registry.py
+uv run python -B design/helpers/render_scope.py
+uv run python -B design/helpers/render_prerequisites.py
+uv run python -B design/helpers/render_coverage.py
+uv run python -B design/helpers/render_revision.py
+uv run python -B design/helpers/render_competencies.py
+uv run python -B design/helpers/render_tools.py
+uv run python -B design/helpers/render_briefs.py
+uv run python -B design/helpers/render_readiness.py
+uv run python -B design/helpers/render_competency_records.py --check
+uv run python -B design/helpers/render_registry.py --check
+uv run python -B design/helpers/render_scope.py --check
+uv run python -B design/helpers/render_prerequisites.py --check
+uv run python -B design/helpers/render_coverage.py --check
+uv run python -B design/helpers/render_revision.py --check
+uv run python -B design/helpers/render_competencies.py --check
+uv run python -B design/helpers/render_tools.py --check
+uv run python -B design/helpers/render_briefs.py --check
+uv run python -B design/helpers/render_readiness.py --check
+uv run pytest
 for lab in labs/lab-?? design/helpers/fixtures/lab-07; do
-  python3 -B design/helpers/render_lab_readmes.py "$lab" --check || break
+  uv run python -B design/helpers/render_lab_readmes.py "$lab" --check || break
 done
-python3 -B design/helpers/test_labs.py
-python3 -B design/helpers/test_readiness.py
-python3 -B design/helpers/test_briefs.py
-python3 -B design/helpers/test_competencies.py
-python3 -B design/helpers/test_tools.py
-python3 -B design/helpers/test_problems.py
-python3 -B design/helpers/test_plans.py
-python3 -B design/helpers/test_prerequisites.py
-python3 -B design/helpers/test_exercises.py
-python3 -B design/helpers/test_workload.py
 ```
 
 After a move, search the repository for the old path and filename.

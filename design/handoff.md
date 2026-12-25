@@ -77,13 +77,13 @@ The checker, web interface and deployment workflows are design decisions and pro
   Local external references may be absent in another checkout.
 - Edit [teaching plans](plans/README.md) for weekly records and [scope-intro.template.md](curriculum/scope-intro.template.md) for the review introduction.
   Update the relevant handwritten notes alongside them.
-  Regenerate [scope.md](curriculum/scope.md) from the repository root with `python3 design/helpers/render_scope.py` using Python 3.11 or later.
+  Regenerate [scope.md](curriculum/scope.md) from the repository root with `uv run python design/helpers/render_scope.py` (the uv environment supplies Python 3.13).
   The same command generates [counting guide](plans/plan/PLAN-07/README.md) from [plan.ncl](plans/plan/PLAN-07/plan.ncl) and the weekly schedule.
   Keep both generated files with their inputs.
-- Run `python3 design/helpers/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
+- Run `uv run python design/helpers/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
   Use `.vscode/eslint/node_modules/.bin/eslint` on changed Markdown files when available.
   Check staged and unstaged changes separately.
-- Run `python3 design/helpers/simulate_workload.py --all` to review the workload scenarios across teaching plans.
+- Run `uv run python design/helpers/simulate_workload.py --all` to review the workload scenarios across teaching plans.
   If the model changes, reconcile the results with the [TA workload study](studies/ta-workload/README.md).
 
 ## Reading order
@@ -466,7 +466,7 @@ Optional early requests do not block departure and pending checks can carry over
 ### TA workload · Question 169
 
 Question 169 authorized a week 7 paper simulation for one TA and 25 students.
-Run `python3 design/helpers/simulate_workload.py --plan PLAN-07` to reproduce the [TA workload study](studies/ta-workload/README.md) scenarios.
+Run `uv run python design/helpers/simulate_workload.py --plan PLAN-07` to reproduce the [TA workload study](studies/ta-workload/README.md) scenarios.
 Moving six visits earlier cleared the required queue in the late rush scenario.
 The arrival times, service durations and service order across different kinds of requests are assumptions for the pilot.
 

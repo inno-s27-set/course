@@ -17,14 +17,15 @@ Use fictional host details and keep credentials, instructor notes and lab soluti
 
 ## Building the wiki
 
-Use Python 3.10 or newer and the Nickel CLI on your PATH.
+Use uv with Python 3.13 and py-nickel (the course root project pins both; Nickel evaluation no longer needs the `nickel` CLI).
+For a standalone wiki checkout, prefix Python commands with `uv run --python 3.13 --with py-nickel`.
 Run these commands from the wiki checkout.
 
 ```sh
-python3 build.py
-python3 build.py --check
-python3 -m unittest
-python3 build.py --export ../student-wiki
+uv run python build.py
+uv run python build.py --check
+uv run pytest test_build.py
+uv run python build.py --export ../student-wiki
 ```
 
 Edit student content in Nickel.
@@ -135,7 +136,7 @@ The article links shared terms to their original definitions.
 
 In topic articles, use `r` only in `related` and `members`.
 The contracts in `contracts.ncl` check the manifest, articles, sections and terms.
-Run `python3 build.py` after adding a topic or the first term of a kind in an article to refresh editor navigation.
+Run `uv run python build.py` after adding a topic or the first term of a kind in an article to refresh editor navigation.
 The builder generates fresh bindings in a temporary directory and compares them with the terms that `catalog.ncl` finds in the published articles.
 This catches omitted terms and mismatched names even if the checked-in registry is stale.
 A misspelled field fails during Nickel evaluation.

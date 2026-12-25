@@ -216,7 +216,7 @@ def generate(output, check):
     result = format_page(output, render(plans, load_competencies(), PLANS))
     if check:
         if not output.exists() or output.read_text() != result:
-            raise ValueError("Stale tools.md. Regenerate with python3 design/helpers/render_tools.py")
+            raise ValueError("Stale tools.md. Regenerate with uv run python design/helpers/render_tools.py")
     else:
         output.write_text(result)
 

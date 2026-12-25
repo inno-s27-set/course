@@ -44,7 +44,7 @@ The flat course binding uses the same path-based ID as the wiki.
 Keep adoption status and [teaching decisions](../README.md#topics-and-teaching-plans) in the course.
 Check [shared membership](../../wiki/CONTRIBUTING.md#writing-a-topic-article) when moving a term between articles.
 
-Run `python3 -B wiki/build.py` and `python3 -B wiki/build.py --check` before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
+Run `uv run python -B wiki/build.py` and `uv run python -B wiki/build.py --check` before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 
 Trace the wiki ID through [topic coverage](../curriculum/topic-coverage.md) and [exercise prerequisites](../curriculum/prerequisites.md).
 Follow the activity to the lecture or lab and the check to its assessment.
@@ -72,12 +72,12 @@ For required evidence, give the proposed minimum’s area in `exam.area`.
 For partial or optional evidence, omit that field and explain the limits in `exam.minimum`.
 Write Markdown links relative to the generated page beside the source.
 
-From the course root in `nix develop`, run the following commands.
+From the course root, run the following commands.
 
 ```sh
-python3 -B design/helpers/render_competency_records.py
-python3 -B design/helpers/render_competency_records.py --check
-python3 -B design/helpers/test_competency_records.py
+uv run python -B design/helpers/render_competency_records.py
+uv run python -B design/helpers/render_competency_records.py --check
+uv run pytest design/helpers/test_competency_records.py
 ```
 
 The renderer updates each Markdown page and only the marked table in the [index](../competencies/README.md).
@@ -90,7 +90,7 @@ The file imports the [registry](../registry.ncl) and binds `cmp` to the competen
 Define the tool or stack component in the relevant [wiki article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
 Set `kind = "tool"` and `course_term = true`.
 Give it an explicit ID, a unique key, a title and a definition.
-Rebuild the wiki with `python3 -B wiki/build.py`, then regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
+Rebuild the wiki with `uv run python -B wiki/build.py`, then regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 Use the same binding in a lab’s `stack` and in operations where students use that tool.
 Listing a component in the stack alone gives no practice credit.
 
@@ -128,14 +128,14 @@ Keep the key and ID when editing a display title.
 > r.concepts.composite_key.id
 > ```
 
-From the course root in `nix develop`, regenerate before building lectures or plans.
+From the course root, regenerate before building lectures or plans.
 Commit the generated file with the catalog changes.
 The check compares the registry with the indexed records without writing files.
 
 ```sh
-python3 -B design/helpers/render_registry.py
-python3 -B design/helpers/render_registry.py --check
-python3 -B design/helpers/test_registry.py
+uv run python -B design/helpers/render_registry.py
+uv run python -B design/helpers/render_registry.py --check
+uv run pytest design/helpers/test_registry.py
 ```
 
 ### Reference format
@@ -183,7 +183,7 @@ The [contract](../contracts.ncl) adds `kind = 'Problem` on export.
 The lab exercise and activity contracts apply it to the optional `problem` field automatically.
 For a different field in an open record, apply `contracts.problem` explicitly.
 
-Run `python3 -B design/helpers/problems.py` from the course root to list cases as JSON.
+Run `uv run python -B design/helpers/problems.py` from the course root to list cases as JSON.
 It walks weekly plans, lecture sessions and materials, lab schedules and every exercise file, including unscheduled drafts.
 It groups identical records and lists every source and field path, including uses through imports.
 Array indices start at zero.
@@ -213,7 +213,7 @@ The loader collects exercise checks in schedule order, then lab checks, then wee
 Check IDs must be unique across the week.
 Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
-Run `python3 -B design/helpers/plans.py` to check lecture sessions, the labs pin, Nickel sources and all weekly plans.
+Run `uv run python -B design/helpers/plans.py` to check lecture sessions, the labs pin, Nickel sources and all weekly plans.
 Validation requires the pinned labs checkout and reports the number of weekly plans validated.
 Weekly report generation checks the same pin and rejects modified or untracked lab Nickel sources before writing reports.
 To add a draft, create `design/plans/plan/PLAN-NN/plan.ncl` using the next two-digit week number, starting at `01` without gaps.
@@ -247,10 +247,10 @@ Labs 02–09 reserve 80 minutes for the shared routine.
 A draft without a summary `check` needs no competency target.
 The [earlier teaching notes](../curriculum/weeks.md) preserve the original examples and numbering.
 
-Run `python3 -B design/helpers/render_scope.py` from the repository root with Python 3.11 or later and Nickel.
-The course development shell (`nix develop`) supplies all three.
+Run `uv run python -B design/helpers/render_scope.py` from the repository root.
+The uv environment supplies Python 3.13 and py-nickel.
 The scope renderer generates the register, each plan README and the [scope review](../curriculum/scope.md) using the [introduction template](../curriculum/scope-intro.template.md).
-Run `python3 -B design/helpers/test_plans.py` and the [full design checks](../AGENTS.md#validate-from-the-repository-root) after editing shared inputs.
+Run `uv run pytest design/helpers/test_plans.py` and the [full design checks](../AGENTS.md#validate-from-the-repository-root) after editing shared inputs.
 
 ### Detailed lab plans
 
@@ -311,7 +311,7 @@ Put selected tools on each action.
 Give each outcome CMP IDs in `targets` and a `rationale` explaining what guided practice leaves untested.
 The pilot review reads the linked catalogue titles, so regenerate it after renaming a record.
 Commit generated documents alongside their inputs.
-Use `python3 design/helpers/render_scope.py --check` to detect stale output.
+Use `uv run python design/helpers/render_scope.py --check` to detect stale output.
 
 ### Scheduling activities
 
@@ -504,7 +504,7 @@ Membership and reading links never supply teaching roles.
 ## Weekly planning review
 
 Open the [weekly review](../plans/review.md) before scheduling a new pilot.
-Run `python3 -B design/helpers/render_readiness.py` after changing the sources.
+Run `uv run python -B design/helpers/render_readiness.py` after changing the sources.
 Use `--check` to detect drift.
 Keep editorial status, build availability and observed support separate.
 
@@ -566,12 +566,12 @@ The [renderer](render_coverage.py) uses the [course analysis](course_coverage.py
 Maintain [wiki terms](../../wiki/README.md) and [competencies](../competencies/README.md) through the [shared registry](#shared-nickel-registry).
 Follow the [teaching model](../model.md) when recording support, evidence and review limits.
 
-With the [instructor checkout](../labs/lifecycle.md#instructor-checkout), run these commands from the repository root in `nix develop`.
+With the [instructor checkout](../labs/lifecycle.md#instructor-checkout), run these commands from the repository root.
 
 ```sh
-python3 -B design/helpers/test_course_coverage.py
-python3 -B design/helpers/render_coverage.py --check
-python3 -B design/helpers/render_revision.py --check
+uv run pytest design/helpers/test_course_coverage.py
+uv run python -B design/helpers/render_coverage.py --check
+uv run python -B design/helpers/render_revision.py --check
 ```
 
 Both checks compare the formatted result with the saved page without writing it.
@@ -582,8 +582,8 @@ Curriculum findings remain advisory.
 After changing the evidence, regenerate both pages, review the diff and repeat the checks.
 
 ```sh
-python3 -B design/helpers/render_coverage.py
-python3 -B design/helpers/render_revision.py
+uv run python -B design/helpers/render_coverage.py
+uv run python -B design/helpers/render_revision.py
 ```
 
 ## Review topic coverage by week
@@ -606,10 +606,10 @@ Regenerate after changing topic members, catalogue titles, teaching links or wee
 Run from the repository root and commit the review with its inputs.
 
 ```sh
-python3 -B design/helpers/render_scope.py
-python3 -B design/helpers/render_scope.py --check
-python3 -B design/helpers/test_plans.py
-python3 -B design/helpers/test_workload.py
+uv run python -B design/helpers/render_scope.py
+uv run python -B design/helpers/render_scope.py --check
+uv run pytest design/helpers/test_plans.py
+uv run pytest design/helpers/test_workload.py
 ```
 
 ### Mapping changes from design guides
@@ -661,9 +661,9 @@ A later role can still be visible when earlier coverage is unknown.
 Generating the prerequisite review requires the same pinned labs checkout as weekly plan validation.
 
 ```sh
-python3 -B design/helpers/render_prerequisites.py
-python3 -B design/helpers/render_prerequisites.py --check
-python3 -B design/helpers/test_prerequisites.py
+uv run python -B design/helpers/render_prerequisites.py
+uv run python -B design/helpers/render_prerequisites.py --check
+uv run pytest design/helpers/test_prerequisites.py
 ```
 
 > **Example — Lecture Polls.**
@@ -707,9 +707,9 @@ Without a checkpoint, only previous weeks establish prior practice.
 Regenerate after changing the inputs, including operation links or tool titles, and commit the review with them.
 
 ```sh
-python3 -B design/helpers/render_tools.py
-python3 -B design/helpers/render_tools.py --check
-python3 -B design/helpers/test_tools.py
+uv run python -B design/helpers/render_tools.py
+uv run python -B design/helpers/render_tools.py --check
+uv run pytest design/helpers/test_tools.py
 ```
 
 ## Review exit competencies
@@ -735,13 +735,13 @@ Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `OUT@PLA
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 
-Run these commands from the repository root with Python 3.11 or later and Nickel.
-The course development shell (`nix develop`) supplies all three.
+Run these commands from the repository root.
+The uv environment supplies Python 3.13 and py-nickel.
 
 ```sh
-python3 -B design/helpers/render_competencies.py
-python3 -B design/helpers/render_competencies.py --check
-python3 -B design/helpers/test_competencies.py
+uv run python -B design/helpers/render_competencies.py
+uv run python -B design/helpers/render_competencies.py --check
+uv run pytest design/helpers/test_competencies.py
 ```
 
 Commit the regenerated HTML with its inputs.
@@ -781,5 +781,5 @@ The [template](review.template.html) contains the offline controls and course-wi
 
 ## TA workload
 
-Run `python3 design/helpers/simulate_workload.py --all` to compare teaching plans.
+Run `uv run python design/helpers/simulate_workload.py --all` to compare teaching plans.
 See the [study guide](../studies/ta-workload/README.md) for scenario inputs and skipped plans.
