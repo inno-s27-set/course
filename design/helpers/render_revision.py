@@ -1,0 +1,90 @@
+"""Generate student revision tables from public teaching opportunities."""
+import argparse
+from collections import defaultdict
+from html import escape
+
+from course_coverage import load_course
+from format_views import format_page
+from plans import CURRICULUM, generated_notice
+from render_scope import catalogue_link
+
+OUTPUT = CURRICULUM.parent / "revision.md"
+ROLES = {
+    "introduce": "Recall the meaning and purpose",
+    "demonstrate": "Trace the demonstrated steps",
+    "practise": "Review how you applied this",
+}
+
+
+def cell(value):
+    return escape(" ".join(value.split()), quote=False).replace("|", "&#124;")
+
+
+def material(item):
+    folder = "competencies/cmp" if item.startswith("CMP-") else "wiki"
+    return catalogue_link(item, folder, "").replace(f"[{item} · ", "[", 1)
+
+
+def teaching_rows(plan, events):
+    activities = {plan["id"] + "/" + a["id"]: a for a in
+                  plan.get("lecture", {}).get("activities", []) + plan.get("activities", [])}
+    groups = defaultdict(dict)
+    for event in events:
+        at = event.at
+        location = at["location"]
+        if (at["plan"] != plan["id"] or event.unresolved or event.role not in ROLES
+                or "private/" in event.source or location not in ("lecture", "lab", "reading")):
+            continue
+        action = event.scope
+        if not action and at["anchor"] in activities:
+            activity = activities[at["anchor"]]
+            action = (activity["operations"][at["operation"] - 1]["action"]
+                      if "operation" in at else activity["task"])
+        groups[location, action or ROLES[event.role]][event.item] = None
+    for (where, action), items in groups.items():
+        links = ", ".join(map(material, items))
+        yield f"| {where.capitalize()} | {links} | {cell(action)} |"
+
+
+def render(course):
+    plans = sorted(course.plans.values(), key=lambda p: p["week"])
+    weeks = {p["key"]: p["week"] for p in plans}
+    lines = [generated_notice("render_revision.py", "Weekly plans and teaching mappings",
+                              "Edit the plans or weekly reviews."), "", "# Weekly revision", "",
+             "Use the rows that match what you covered in class or assigned reading.",
+             "They combine planned activities and written materials. They add no homework.",
+             "Within the 30 minutes for quiz preparation, include earlier weeks when listed.",
+             "Try explaining how a change in the input would affect your observations.",
+             "These are revision prompts. No particular topic or question is guaranteed.",
+             "See the [quiz guide](assessment/assessment.md#quiz-weights) and "
+             "[worked practice question](assessment/assessment.md#practice-example-for-session-8).", ""]
+    for plan in plans:
+        week = plan["week"]
+        lines.extend([f"## Week {week}", "", plan["title"], ""])
+        if week == 1:
+            lines.append("Quiz 1 in session 2 covers week 1 only.")
+        elif week <= 9:
+            earlier = ", ".join(f"[week {i}](#week-{i})" for i in range(1, week))
+            lines.append(f"Quiz {week} in session {week + 1} draws four questions from "
+                         f"week {week}’s lecture and lab and one from any earlier week ({earlier}).")
+        else:
+            lines.append("There is no further regular quiz.")
+        rows = list(teaching_rows(plan, course.events))
+        if week > 9:
+            prior = ", ".join(f"[Week {weeks[k]}](#week-{weeks[k]})" for k in plan["requires"])
+            rows.append(f"| Review | {prior} | {cell(plan['check'])} |")
+        lines.extend(["", "| Where | Material to revisit | Action to review |",
+                      "| --- | --- | --- |", *rows, ""])
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    page = format_page(OUTPUT, render(load_course()))
+    if args.check:
+        if not OUTPUT.exists() or OUTPUT.read_text() != page:
+            parser.error(f"Stale {OUTPUT}. Run render_revision.py")
+    else:
+        OUTPUT.write_text(page)
