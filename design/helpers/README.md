@@ -138,6 +138,24 @@ python3 -B design/helpers/render_registry.py --check
 python3 -B design/helpers/test_registry.py
 ```
 
+### Reference format
+
+A reference to an entity that has an owning namespace and a local key always leads with the entity type.
+A composite reference joins the type to its namespace with `@` and separates segments with `//`.
+A single `/` occurs only inside a segment value, such as a topic path, so split on `//` first.
+Give a segment a `ROLE:` tag only when its value does not already carry its type and its role is not fixed by the leading type.
+
+```text
+OP@LAB-07//EX-02//ACT:inspect//adapt-lookup
+CONCEPT@TOPIC:containers/storage//bind_mount
+TOOL@TOPIC:shell//ripgrep
+```
+
+A lone segment is a complete reference without `@`, because its tag already leads: `TOPIC:shell` and `TOPIC:containers/storage`.
+Use the defining topic in a term reference; membership in another topic is a relation, not another identity for the term.
+Flat numbered catalogue IDs such as `CMP-004` and `PLAN-07` keep their current form because they have no namespace or local key to join.
+The operation example assumes an operation carries a local slug; until operations gain one, they are still referenced by 1-based position within their activity.
+
 ## Define a problem
 
 Describe the situation where it motivates a decision, explanation or investigation.
