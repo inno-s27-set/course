@@ -54,7 +54,7 @@
 
       # Dogfood: format course's own Markdown with the shared pipeline.
       # lab-vms/ and meetings/ are submodules with their own formatting.
-      # TODO.md, labs/ and inno-se-toolkit/ are untracked local trees
+      # TODO.md and inno-se-toolkit/ are untracked local trees
       # that are not part of this repo yet. The .vscode/eslint symlinks
       # the shared shellHook maintains are excluded by the module's
       # defaults, not here.
@@ -66,7 +66,7 @@
           "meetings/**"
           "private/**"
           "TODO.md"
-          "labs/**"
+          "labs/backlog/**"
           "inno-se-toolkit/**"
         ];
       };
@@ -86,6 +86,30 @@
           # Consumers enable their own additional formatters (lab-vms
           # adds ruff/shfmt/taplo) alongside the shared module.
           treefmt.programs.nixfmt.enable = true;
+          # Keep the lab applications out of the course code formatters.
+          treefmt.settings.formatter.nixfmt.excludes = [ "labs/**" ];
+          treefmt.settings.formatter.prettier-code.excludes = [ "labs/**" ];
+
+          # Git traversal stops at submodules. Give treefmt both roots for
+          # whole-course runs, preserving explicit file and directory arguments.
+          treefmt.flakeFormatter = false;
+          formatter = pkgs.writeShellApplication {
+            name = "format-course";
+            runtimeInputs = [ config.treefmt.build.wrapper ];
+            text = ''
+              if [[ -e labs/.git ]]; then
+                for arg in "$@"; do
+                  case "$arg" in
+                    --ci|--no-cache|--fail-on-change|-v|-vv|--verbose|-q|--quiet) ;;
+                    *) exec treefmt "$@" ;;
+                  esac
+                done
+                set -- "$@" . labs
+              fi
+              exec treefmt "$@"
+            '';
+          };
+
           # Nickel rewrites even clean files, which treefmt counts as changes.
           treefmt.settings.formatter.nickel = {
             includes = [
