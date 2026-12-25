@@ -291,7 +291,7 @@ Keep the original array in the plan for prerequisite order.
 The lecture session and its materials own demonstrations, prompts and timing.
 The lab owns the environment, stack, shared requirements, schedule and routine minutes.
 Each exercise owns its budget, prerequisites, tasks, supplied resources, support, results, capabilities and distinct evidence prompts.
-Select an activity by ID with `(teaching.activities source).inspect` and join its supplied resources with `teaching.resources`.
+Select an activity by key with `(teaching.activities source).inspect` and join its supplied resources with `teaching.resources`.
 Keep weekly context and sequencing in the plan.
 Record tested tools and evidence limits on each check.
 
@@ -317,20 +317,22 @@ Use `python3 design/helpers/render_scope.py --check` to detect stale output.
 
 List timed lecture work in `lecture.activities`.
 Define lab activities in each exercise’s `exercise.ncl`.
-The loader expands the lab’s ordered `exercises` list and qualifies local activity IDs for reports.
+The loader expands the lab’s ordered `exercises` list and qualifies local activity keys for reports.
 Omit the lecture list when the breakdown is unknown.
 Use `activities = []` under `lecture` for a reviewed lecture with no individually scheduled activities.
 A nonempty list must fill the lecture budget.
 Lab activities must fill their own exercise budget.
 Only student lab activities can be practical checkpoints.
-Set an exercise check’s `checkpoint` to a local activity ID.
+Set an exercise check’s `checkpoint` to a local activity key.
 The loader adds the lab and exercise IDs for reports.
 Omit `checkpoint` for checks outside practical sampling.
 
 Give each activity an `id`, positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
+In a lab exercise, give each activity a local `key` slug, unique within its exercise, and set `id` to its full identity `ACT@LAB-NN//EX-NN//<key>`.
+Lecture activities keep the slug in `id`.
 Set `actor` to `"staff"` or `"student"` in lectures.
 Existing lab entries default to students.
-Optional `requires` lists earlier activity IDs within the same lecture or exercise.
+Optional `requires` lists earlier activity keys within the same lecture or exercise.
 Follow the [splitting guidance](#schedule-an-exercise) when the decision or support changes.
 
 Use arrays of short descriptions for `supplied` choices, `decisions` left to students and expected `results`.
@@ -368,7 +370,7 @@ Include predictions and explanations that can be shown on paper.
 The last three lists are optional.
 Give an item one role per operation.
 Use the [registry](../registry.ncl) for these learning references and tools.
-Give each operation a local `key` slug, unique within its activity, and set `id` to its full identity: `OP@LAB-NN//EX-NN//ACT:<activity>//<key>` in a lab exercise or `OP@PLAN-NN//ACT:<activity>//<key>` in a lecture session.
+Give each operation a local `key` slug, unique within its activity, and set `id` to its full identity: `OP@LAB-NN//EX-NN//ACT:<activity key>//<key>` in a lab exercise or `OP@PLAN-NN//ACT:<activity>//<key>` in a lecture session.
 Reviews and generated views reference operations by that full `OP@…` identity.
 
 > **Example — Lecture Polls.**
@@ -404,8 +406,8 @@ Keep instructor notes and required capabilities with the exercise, including det
 Split activities when the decision, support, working state or expected evidence changes.
 Use one local key per required behavior in the `capabilities` record.
 An empty record means the exercise requires no software.
-Give each `activities` entry a local ID.
-Use letters, digits, underscores and hyphens for the ID, with lowercase letters for capability keys.
+Give each `activities` entry a local `key` slug and set its `id` to `ACT@LAB-NN//EX-NN//<key>`.
+Use lowercase letters, digits and hyphens for the key, with lowercase letters for capability keys.
 Keep `requires` inside the exercise local and in teaching order.
 List registry bindings in each activity’s `outcomes`.
 Standalone lab validation checks the format and plan prefix.
@@ -423,7 +425,8 @@ let r = import "../../../../../design/registry.ncl" in
   },
   activities = [
     {
-      id = "compare",
+      key = "compare",
+      id = "ACT@LAB-07//EX-04//compare",
       minutes = 15,
       outcomes = [r.outcomes.plan_07.evaluate_candidates],
       task = "Choose a pair that distinguishes the candidates and compare their results.",
@@ -455,7 +458,7 @@ let r = import "../../../../../design/registry.ncl" in
 ```
 
 In `lab/lab.ncl`, import the exercise under `"EX-04"` in the `exercises` record.
-A practical check in that exercise can set `checkpoint = "compare"` to reference the activity above.
+A practical check in that exercise can set `checkpoint = "compare"` to reference the activity key above.
 
 #### Check a schedule
 

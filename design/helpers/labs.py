@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from plans import HELPERS, ROUTINE, activity_ref, exercise_ref, export_nickel, load_registry, localize_outcomes, operation_learning, operation_ref, validate_activity
+from plans import HELPERS, ROUTINE, activity_ref, activity_slug, exercise_ref, export_nickel, load_registry, localize_outcomes, operation_learning, operation_ref, validate_activity
 
 
 def check_refs(owner, refs, known):
@@ -22,7 +22,9 @@ def index_activities(scope, activities, registry, index):
     """Resolve activity prerequisites here. The weekly plan resolves outcomes."""
     earlier = set()
     for step in activities:
-        ref = activity_ref(scope, step["id"])
+        ref = activity_ref(scope, activity_slug(step))
+        if isinstance(step["id"], str) and step["id"].startswith("ACT@") and step["id"] != ref:
+            raise ValueError(f"{ref}: expected {ref}, found {step['id']}")
         check_refs(ref, step.get("requires", []), earlier)
         check_refs(ref, step.get("teaching", {}), registry["items"])
         validate_activity(step, lecture=False)
@@ -31,7 +33,7 @@ def index_activities(scope, activities, registry, index):
             check_refs(ref, op.get("tools", []), registry["tools"].values())
             add(index, operation_ref(ref, op), op)
         add(index, ref, step)
-        earlier.add(step["id"])
+        earlier.add(activity_slug(step))
 
 
 def load_lab(checkout):
@@ -78,7 +80,7 @@ def index_lab(checkout, lab):
         for check in exercise.get("checks", []):
             localize_outcomes(check, plan_id)
             if "checkpoint" in check:
-                check_refs(ref, [check["checkpoint"]], {step["id"] for step in steps})
+                check_refs(ref, [check["checkpoint"]], {activity_slug(step) for step in steps})
 
     if total != lab["minutes"]:
         raise ValueError(f"{ident}: allocated {total} of {lab['minutes']} minutes")

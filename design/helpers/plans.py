@@ -46,6 +46,16 @@ def capability_ref(exercise, key):
     return f"CAP@{exercise[3:]}//{key}"
 
 
+def activity_slug(step):
+    """Local key of an activity: its `key`, else the last segment of its `id`."""
+    if not isinstance(step, dict):
+        return step
+    if step.get("key"):
+        return step["key"]
+    ident = step.get("id", "")
+    return ident.split("//")[-1] if isinstance(ident, str) else ident
+
+
 def operation_slug(operation):
     """Local key of an operation: its `key`, else the last segment of its `id`."""
     if not isinstance(operation, dict):
@@ -71,8 +81,8 @@ def qualify_activity(plan, step):
     if step["id"].startswith("ACT@"):
         return step["id"]
     if "exercise" in step:
-        return activity_ref(step["exercise"], step["id"])
-    return lecture_activity_ref(plan["id"], step["id"])
+        return activity_ref(step["exercise"], activity_slug(step))
+    return lecture_activity_ref(plan["id"], activity_slug(step))
 
 
 def operation_ref_for_step(plan, step, operation):
@@ -279,7 +289,7 @@ def resolve_exercises(plan, design):
             checks.append(check)
         for step in record.get("activities", []):
             needs = [activity_ref(ref, local) for local in step.get("requires", [])]
-            expanded.append(dict(step, id=activity_ref(ref, step["id"]), requires=needs, exercise=ref))
+            expanded.append(dict(step, id=activity_ref(ref, activity_slug(step)), requires=needs, exercise=ref))
     checks.extend(spec.get("checks", []))
     if checks:
         plan["checks"] = checks + plan.get("checks", [])
@@ -483,6 +493,9 @@ def validate_operation(op, actor, location):
 
 def validate_activity(step, lecture):
     ident = step["id"]
+    slug = ident.split("//")[-1] if isinstance(ident, str) else ""
+    if not slug or step.get("key", slug) != slug:
+        raise ValueError(f"Invalid activity key at {ident}")
     actor = step.get("actor", None if lecture else "student")
     if actor not in ("staff", "student"):
         raise ValueError(f"Invalid actor at {ident}")

@@ -73,7 +73,10 @@ let Problem = {
 in
 let Activity = {
   problem | optional | Problem,
-  id | LocalId,
+  # `key` is the local slug; `id` is that slug or the full ACT@ identity.
+  key | optional | std.string.Matches "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+  id
+    | std.string.Matches "^([a-z][a-z0-9]*(-[a-z0-9]+)*|ACT@(PLAN|LAB)-[0-9]{2}//(EX-[0-9]{2}//)?[a-z][a-z0-9_-]*)$",
   actor | optional | Choice ["student", "staff"],
   minutes | std.number.PosNat,
   outcomes | Array OutcomeRef | Unique | std.array.NonEmpty,

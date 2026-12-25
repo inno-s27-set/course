@@ -148,7 +148,7 @@ For Labs 01–10, the `exercises` record in `lab/lab.ncl` maps local IDs to impo
 The recommended order follows ascending IDs regardless of field order.
 The lab owns its environment, software requirements, stack, total time and shared routine.
 Each `exercise.ncl` owns its minutes, student instructions, teaching material and `checks`.
-For a sampled demonstration, set `checkpoint` to the local ID of a student activity in the same exercise.
+For a sampled demonstration, set `checkpoint` to the local key of a student activity in the same exercise.
 Put checks of the submitted work as a whole in `lab/lab.ncl`.
 Keep quiz prompts in the weekly plan.
 Weekly plans import the schedule as `lab`.
@@ -172,7 +172,8 @@ When the exercise is ready, remove the draft field and complete the full contrac
    List named outcome bindings from the [weekly plan](../helpers/README.md#detailed-lab-plans) in each activity’s `outcomes`.
    The course loader resolves these references when it assembles the plan.
    Record teaching roles, support and estimated minutes.
-   An activity’s `requires` names earlier activities in the same exercise.
+   An activity’s `requires` names earlier activity keys in the same exercise.
+   Give each activity a local `key` slug and set its `id` to `ACT@LAB-NN//EX-NN//<key>`.
 4. When activities are defined, their minutes must add up to the exercise budget.
    Add all exercise budgets and `routine_minutes` to get the lab total.
    Reserve 80 minutes for the shared routine or use zero when the exercises cover the full session.
