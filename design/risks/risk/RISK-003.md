@@ -12,12 +12,12 @@ Building from source over SSH may exhaust VM resources or lose network access mi
 
 ## Likelihood
 
-[CON-011](../../constraints/con/CON-011.md) limits each VM to two CPUs and 4 GB.
-[CON-012](../../constraints/con/CON-012.md) explains the route choice but gives no student build timings.
+[CON:staging_vm_resources](../../constraints/con/staging_vm_resources.md) limits each VM to two CPUs and 4 GB.
+[CON:deployment_access](../../constraints/con/deployment_access.md) explains the route choice but gives no student build timings.
 
 ## Impact
 
-A mismatched deployment invalidates the comparison needed for [TOS-001](../../threshold-of-success/tos/TOS-001.md) and rebuilding consumes [CON-007](../../constraints/con/CON-007.md) time.
+A mismatched deployment invalidates the comparison needed for [TOS-001](../../threshold-of-success/tos/TOS-001.md) and rebuilding consumes [CON:investigation_time](../../constraints/con/investigation_time.md) time.
 
 ## Response to test
 

@@ -17,7 +17,7 @@ Reproduction has yet to be demonstrated.
 
 ## Impact
 
-An entire group could lose comparable practice under [CON-005](../../constraints/con/CON-005.md) or see the answer before demonstrating [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+An entire group could lose comparable practice under [CON:consistent_delivery](../../constraints/con/consistent_delivery.md) or see the answer before demonstrating [TOS-001](../../threshold-of-success/tos/TOS-001.md).
 
 ## Response to test
 

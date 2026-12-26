@@ -1,9 +1,10 @@
----
-status: active
-origin: given
----
+<!--
+This file is generated. Do not edit it directly.
+Edit design/constraints/con/feasibility_without_ai.ncl or its imports instead.
+Regenerate with render_constraint_records.py.
+-->
 
-# CON-018 · Feasibility without AI
+# CON:feasibility_without_ai · Feasibility without AI
 
 Every required activity must be feasible without AI.
 Students must be able to perform the steps themselves with supplied examples, syntax references and conventional tools, and judge changes they may later delegate.

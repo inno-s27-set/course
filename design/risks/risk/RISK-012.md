@@ -12,13 +12,13 @@ When scheduled visits coincide with technical problems, one TA may miss timely r
 
 ## Likelihood
 
-[CON-009](../../constraints/con/CON-009.md) gives one TA for 25 students.
+[CON:group_staffing](../../constraints/con/group_staffing.md) gives one TA for 25 students.
 The [workload study](../../studies/ta-workload/README.md) identifies competing demands but supplies no observed wait times.
 
 ## Impact
 
 A student waiting for technical help may lose the chance to practise the independent investigation required by [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-Repeated waits cut into [CON-007](../../constraints/con/CON-007.md) and unresolved checks may delay a lab pass or consume defense time.
+Repeated waits cut into [CON:investigation_time](../../constraints/con/investigation_time.md) and unresolved checks may delay a lab pass or consume defense time.
 
 ## Response to test
 

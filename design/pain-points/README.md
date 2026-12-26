@@ -91,7 +91,7 @@ None documents an incident affecting a student.
 - **PP-03, line 434.**
   The notes assert that no free agent was available, without a date, service inventory or report of a blocked activity.
   They propose hosting a model or recommending paid access through Selectel or Kimi Code.
-  Check whether students without access can complete every required step under [CON-018](../constraints/con/CON-018.md).
+  Check whether students without access can complete every required step under [CON:feasibility_without_ai](../constraints/con/feasibility_without_ai.md).
   That requirement leaves the safety of optional use open.
 - **PP-17, line 567.**
   Concurrent Nix downloads could hit rate limits and delay setup.

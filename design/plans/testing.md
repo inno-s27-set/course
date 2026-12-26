@@ -140,4 +140,4 @@ See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints
 
-Use the [investigation budget](../constraints/con/CON-007.md) to limit the case to one poll.
+Use the [investigation budget](../constraints/con/investigation_time.md) to limit the case to one poll.

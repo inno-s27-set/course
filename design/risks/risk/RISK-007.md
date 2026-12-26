@@ -17,7 +17,7 @@ If the application hides the rule or configuration, beginners may misread a norm
 
 ## Impact
 
-Without a reliable comparison students cannot justify a cause under [TOS-001](../../threshold-of-success/tos/TOS-001.md) or use the system as intended under [CON-004](../../constraints/con/CON-004.md).
+Without a reliable comparison students cannot justify a cause under [TOS-001](../../threshold-of-success/tos/TOS-001.md) or use the system as intended under [CON:system_complexity](../../constraints/con/system_complexity.md).
 
 ## Response to test
 

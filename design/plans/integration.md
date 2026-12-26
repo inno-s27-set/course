@@ -182,6 +182,6 @@ Verify the [VM identity probe and fork log access](../delivery/full-pilot.md#rel
 
 ### Constraints
 
-Use the [investigation budget](../constraints/con/CON-007.md) to limit the case to one poll.
-Deploy from the assigned VM on the [university network](../constraints/con/CON-012.md).
+Use the [investigation budget](../constraints/con/investigation_time.md) to limit the case to one poll.
+Deploy from the assigned VM on the [university network](../constraints/con/deployment_access.md).
 Keep the workflow independent of VM access.

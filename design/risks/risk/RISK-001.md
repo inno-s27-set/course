@@ -16,7 +16,7 @@ When fresh forks require the same uncached inputs, simultaneous requests may sta
 
 ## Impact
 
-One shared bottleneck could take minutes from all 25 investigations under [CON-007](../../constraints/con/CON-007.md) and reduce preparation for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+One shared bottleneck could take minutes from all 25 investigations under [CON:investigation_time](../../constraints/con/investigation_time.md) and reduce preparation for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
 
 ## Response to test
 

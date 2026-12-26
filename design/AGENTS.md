@@ -21,7 +21,8 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 - Put VM operations and environment requirements in `delivery/` and studies in `studies/<study-name>/`.
   Keep hypothetical inputs separate from observations and shared simulation code in `helpers/`.
 - Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md).
-  Link directly to individual records and update the catalogue when adding, renaming or changing the status of a record.
+  Edit constraints in `constraints/con/<key>.ncl` and regenerate the pages and index.
+  Link directly to individual records and keep the assumptions catalogue current.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Edit tools and stack components in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article).
   Follow the [tool guide](helpers/README.md#edit-a-tool) to update the registry and reviews.
@@ -53,7 +54,8 @@ Regenerate and commit every changed output alongside its inputs.
 
 | Renderer                                                                             | Editable inputs relative to this directory                                                                                                                              | Generated outputs                                                                                        |
 | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| [`render_competency_records.py`](helpers/README.md#edit-a-competency)                | `competencies/cmp/<key>.ncl`                                                                                                                                          | `competencies/cmp/<key>.md` and the table in `competencies/README.md`                                  |
+| [`render_constraint_records.py`](helpers/README.md#edit-a-constraint)                | `constraints/con/<key>.ncl`                                                                                                                                             | `constraints/con/<key>.md` and the topic index in `constraints/README.md`                                |
+| [`render_competency_records.py`](helpers/README.md#edit-a-competency)                | `competencies/cmp/<key>.ncl`                                                                                                                                            | `competencies/cmp/<key>.md` and the table in `competencies/README.md`                                    |
 | [`render_registry.py`](helpers/README.md#shared-nickel-registry)                     | Wiki topics, worked examples, concepts, principles and tools marked for course use, competency records and indexes, plus `plans/plan/PLAN-NN/outcomes.ncl`              | `registry.ncl`                                                                                           |
 | [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles                                                                                                                    | Adjacent exercise `README.md` files                                                                      |
 | `render_scope.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/scope-intro.template.md`, wiki article membership and readings and linked catalogue titles, local problems and lab schedules | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NN/README.md` |
@@ -63,7 +65,7 @@ Regenerate and commit every changed output alongside its inputs.
 | `render_readiness.py`                                                                | Plans, optional weekly `review.ncl`, check classifications and software brief inputs                                                                                    | `plans/review.md`                                                                                        |
 | `render_briefs.py`                                                                   | Weekly plans, scheduled exercises and their requirements                                                                                                                | `plans/plan/PLAN-NN/brief.md`                                                                            |
 | `render_tools.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, activity operations and wiki tools                                                                        | `curriculum/tools.md`                                                                                    |
-| `render_competencies.py`                                                             | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, `competencies/cmp/<key>.ncl`, `helpers/review.template.html`                                             | `curriculum/competencies.html`                                                                           |
+| `render_competencies.py`                                                             | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, `competencies/cmp/<key>.ncl`, `helpers/review.template.html`                                              | `curriculum/competencies.html`                                                                           |
 
 Keep each plan ID tied to its week.
 Change teaching order by editing the content of the affected plans.
@@ -92,6 +94,7 @@ Review the generated diffs, then run the drift checks and tests.
 ```sh
 uv run python -B wiki/build.py --check
 uv run python -B design/helpers/plans.py
+uv run python -B design/helpers/render_constraint_records.py
 uv run python -B design/helpers/render_competency_records.py
 uv run python -B design/helpers/render_registry.py
 uv run python -B design/helpers/render_scope.py
@@ -102,6 +105,7 @@ uv run python -B design/helpers/render_competencies.py
 uv run python -B design/helpers/render_tools.py
 uv run python -B design/helpers/render_briefs.py
 uv run python -B design/helpers/render_readiness.py
+uv run python -B design/helpers/render_constraint_records.py --check
 uv run python -B design/helpers/render_competency_records.py --check
 uv run python -B design/helpers/render_registry.py --check
 uv run python -B design/helpers/render_scope.py --check

@@ -18,7 +18,7 @@ No paired ratings yet establish prompt equivalence or agreement.
 ## Impact
 
 One unsupported pass defeats [TOS-002](../../threshold-of-success/tos/TOS-002.md).
-Inconsistent judgments also distort [TOS-001](../../threshold-of-success/tos/TOS-001.md) and breach [CON-005](../../constraints/con/CON-005.md).
+Inconsistent judgments also distort [TOS-001](../../threshold-of-success/tos/TOS-001.md) and breach [CON:consistent_delivery](../../constraints/con/consistent_delivery.md).
 
 ## Response to test
 
@@ -41,7 +41,7 @@ Have two TAs independently score borderline and pre-seen work, compare each mini
 
 ### Remaining exposure
 
-Agreement cannot establish authorship of the entire submission under [CON-016](../../constraints/con/CON-016.md).
+Agreement cannot establish authorship of the entire submission under [CON:supervision_limits](../../constraints/con/supervision_limits.md).
 
 ## Next review
 

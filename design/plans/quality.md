@@ -187,6 +187,6 @@ See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints
 
-Use only an isolated [course VM](../constraints/con/CON-011.md) on the [university network](../constraints/con/CON-012.md).
+Use only an isolated [course VM](../constraints/con/staging_vm_resources.md) on the [university network](../constraints/con/deployment_access.md).
 Until staff rehearse execution, use a supplied report for interpretation only.
 It cannot show that students ran the test.

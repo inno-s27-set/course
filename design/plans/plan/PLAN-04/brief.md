@@ -50,8 +50,8 @@ Send each request and match successful requests to events.
 
 **Constraints**
 
-Use the assigned VM from [inside the university network](../../../constraints/con/CON-012.md).
-Supply host-labelled commands and a prepared log view to fit the [exercise budget](../../../constraints/con/CON-007.md).
+Use the assigned VM from [inside the university network](../../../constraints/con/deployment_access.md).
+Supply host-labelled commands and a prepared log view to fit the [exercise budget](../../../constraints/con/investigation_time.md).
 
 - ACT@LAB-04//EX-02//probe · 35 min — Open OpenObserve through the SSH tunnel.
   From the VM, use curl against loopback.
@@ -103,8 +103,8 @@ Send each request and match successful requests to events.
 
 **Constraints**
 
-Use the assigned VM from [inside the university network](../../../constraints/con/CON-012.md).
-Supply host-labelled commands and a prepared log view to fit the [exercise budget](../../../constraints/con/CON-007.md).
+Use the assigned VM from [inside the university network](../../../constraints/con/deployment_access.md).
+Supply host-labelled commands and a prepared log view to fit the [exercise budget](../../../constraints/con/investigation_time.md).
 
 - ACT@LAB-04//EX-03//retest · 30 min — Advance the checkout to the patch and verify that loopback still reports the old build.
   Redeploy.

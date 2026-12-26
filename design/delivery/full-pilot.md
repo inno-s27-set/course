@@ -17,7 +17,7 @@ Review each proposed exercise separately and narrow the scope where possible.
 The [pilot specification](https://github.com/inno-s27-set/lecture-polls/blob/f9eedfdcff5dd70ed924a7c375bc11b76ab4686d/README.md) has no runnable application.
 [QR-001](https://github.com/inno-s27-set/lecture-polls/blob/f9eedfdcff5dd70ed924a7c375bc11b76ab4686d/docs/quality-requirements/QR-001.md) proposes matching a changed vote to the same voter and poll.
 
-For [a system students can understand](../constraints/con/CON-004.md), follow one vote from the browser to storage.
+For [a system students can understand](../constraints/con/system_complexity.md), follow one vote from the browser to storage.
 Use the poll and seeded voter as its key and the latest choice as its value.
 On a working build, save a vote and repeat a supplied lookup before and after each intervention.
 Check that the lookup reports a missing vote separately from an unavailable database.
@@ -82,8 +82,8 @@ The [QEMU test](https://github.com/inno-s27-set/lab-vms/blob/5625ab5c65f34e9d090
 See the [lab lifecycle](../delivery/lab-lifecycle.md#environment-responsibilities) for laptop, CI and staging responsibilities.
 Verify exercise-specific behavior on the exact release and platform used by students.
 
-For [vote storage](../plans/plan/PLAN-03/brief.md#lab-03ex-03), check restart, replacement, mount coverage and volume reattachment separately on the [student laptop](../constraints/con/CON-010.md) and [staging VM](../constraints/con/CON-011.md).
-For [staging reachability](../plans/plan/PLAN-04/brief.md#lab-04ex-02), verify the binding change, direct requests from both hosts, distinct events and the private log tunnel on the [university network](../constraints/con/CON-012.md).
+For [vote storage](../plans/plan/PLAN-03/brief.md#lab-03ex-03), check restart, replacement, mount coverage and volume reattachment separately on the [student laptop](../constraints/con/personal_laptops.md) and [staging VM](../constraints/con/staging_vm_resources.md).
+For [staging reachability](../plans/plan/PLAN-04/brief.md#lab-04ex-02), verify the binding change, direct requests from both hosts, distinct events and the private log tunnel on the [university network](../constraints/con/deployment_access.md).
 These controls remain unverified.
 
 ### Release comparison

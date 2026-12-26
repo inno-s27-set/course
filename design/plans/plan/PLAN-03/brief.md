@@ -128,9 +128,9 @@ Review the purpose of a named volume before starting.
 
 **Constraints**
 
-Rehearse on [student laptops](../../../constraints/con/CON-010.md) and a [two-CPU, 4 GB staging VM](../../../constraints/con/CON-011.md) on the [university network](../../../constraints/con/CON-012.md).
-Use a familiar record whose expected value students can predict [without learning another workflow](../../../constraints/con/CON-004.md).
-Keep the lookup and mount change small enough to perform [without AI](../../../constraints/con/CON-018.md) within the [exercise budget](../../../constraints/con/CON-007.md).
+Rehearse on [student laptops](../../../constraints/con/personal_laptops.md) and a [two-CPU, 4 GB staging VM](../../../constraints/con/staging_vm_resources.md) on the [university network](../../../constraints/con/deployment_access.md).
+Use a familiar record whose expected value students can predict [without learning another workflow](../../../constraints/con/system_complexity.md).
+Keep the lookup and mount change small enough to perform [without AI](../../../constraints/con/feasibility_without_ai.md) within the [exercise budget](../../../constraints/con/investigation_time.md).
 
 **Changed case**
 

@@ -74,6 +74,21 @@ Set `kind = "principle"` and `course_term = true` in the article.
 Choose a key unique among course principles and follow the [same generation steps as for concepts](#edit-a-concept).
 The course binding `r.principles.latest_accepted_update.id` resolves to `PRIN@TOPIC:database//latest_accepted_update`.
 
+## Edit a constraint
+
+Edit one [Nickel source](../constraints/con/entry_skills.ncl) per constraint in `constraints/con/<key>.ncl`.
+Use a stable slug such as `key = "entry_skills"` and the full `id = "CON:entry_skills"`.
+The [contract](../constraints/constraint.ncl) requires a topic, status and Markdown body.
+Active records also need an origin of `given` or `derived`.
+Write links relative to the adjacent Markdown page.
+The renderer checks IDs, filenames and local constraint links and groups the [index](../constraints/README.md) by topic.
+
+```sh
+uv run python -B design/helpers/render_constraint_records.py
+uv run python -B design/helpers/render_constraint_records.py --check
+uv run pytest design/helpers/tests/test_constraint_records.py
+```
+
 ## Edit a competency
 
 Edit one [Nickel source](../competencies/cmp/reproduce_discrepancy.ncl) per competency in `competencies/cmp/<key>.ncl`.

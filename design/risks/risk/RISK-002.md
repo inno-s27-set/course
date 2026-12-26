@@ -17,7 +17,7 @@ Neither Node.js nor WSL is established as the cause in S27.
 
 ## Impact
 
-Repeated losses on the machines in [CON-010](../../constraints/con/CON-010.md) can remove whole practice opportunities under [CON-007](../../constraints/con/CON-007.md) and threaten [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+Repeated losses on the machines in [CON:personal_laptops](../../constraints/con/personal_laptops.md) can remove whole practice opportunities under [CON:investigation_time](../../constraints/con/investigation_time.md) and threaten [TOS-001](../../threshold-of-success/tos/TOS-001.md).
 
 ## Response to test
 

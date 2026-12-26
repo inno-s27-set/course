@@ -17,7 +17,7 @@ If the generator changes order alone, earlier groups may reveal entire papers an
 
 ## Impact
 
-Exposure compromises comparable quiz conditions under [CON-005](../../constraints/con/CON-005.md).
+Exposure compromises comparable quiz conditions under [CON:consistent_delivery](../../constraints/con/consistent_delivery.md).
 A reserve set can limit the affected sittings.
 
 ## Response to test

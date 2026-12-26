@@ -27,7 +27,7 @@ Keep the old checkout until you have accounted for local branches, edits and unt
 
 ## Repository isolation
 
-Use `lab-NN` for the lab ID and private source directory, where `NN` is the two-digit [week number](../constraints/con/CON-006.md).
+Use `lab-NN` for the lab ID and private source directory, where `NN` is the two-digit [week number](../constraints/con/course_workload.md).
 When publishing a lab, use a separate repository named `inno-s27-set/inno-s27-set-lab-NN` so student forks retain the course and semester.
 Each student forks that lab's repository and works in their own fork.
 Each lab ships a runnable version of the code needed for that investigation.

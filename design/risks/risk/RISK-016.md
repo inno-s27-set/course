@@ -12,7 +12,7 @@ With no guaranteed early volunteers, overruns or outstanding checks may force a 
 
 ## Likelihood
 
-[CON-019](../../constraints/con/CON-019.md) allows 180 minutes for 25 students.
+[CON:defense_capacity](../../constraints/con/defense_capacity.md) allows 180 minutes for 25 students.
 With 30 minutes reserved, six minutes each uses all available slots.
 Eight minutes each would need 230 minutes including reserve.
 

@@ -1,9 +1,10 @@
----
-status: active
-origin: given
----
+<!--
+This file is generated. Do not edit it directly.
+Edit design/constraints/con/personal_laptops.ncl or its imports instead.
+Regenerate with render_constraint_records.py.
+-->
 
-# CON-010 · Personal laptops and operating systems
+# CON:personal_laptops · Personal laptops and operating systems
 
 Students use personal laptops.
 University-controlled exam machines are unavailable.

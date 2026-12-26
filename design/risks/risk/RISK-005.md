@@ -12,12 +12,12 @@ Outside labs and exams, an agent with broad laptop permissions could delete unre
 
 ## Likelihood
 
-The [laptop warning](../../pain-points/README.md#risk-review) identifies possible access on [CON-010](../../constraints/con/CON-010.md) machines but reports no incident.
+The [laptop warning](../../pain-points/README.md#risk-review) identifies possible access on [CON:personal_laptops](../../constraints/con/personal_laptops.md) machines but reports no incident.
 
 ## Impact
 
 Even one student could suffer irreversible loss.
-The [CON-003](../../constraints/con/CON-003.md) prohibition during assessed sessions leaves optional work outside them exposed.
+The [CON:ai_assistance](../../constraints/con/ai_assistance.md) prohibition during assessed sessions leaves optional work outside them exposed.
 
 ## Response to test
 

@@ -12,7 +12,7 @@ When enrollment, Moodle grades and exam attempts use different identifiers or cu
 
 ## Likelihood
 
-[CON-014](../../constraints/con/CON-014.md) identifies the official gradebook, but the [export](../../assessment/assessment.md#moodle-grade-export) spans multiple records and has no demonstrated end-to-end reconciliation.
+[CON:official_gradebook](../../constraints/con/official_gradebook.md) identifies the official gradebook, but the [export](../../assessment/assessment.md#moodle-grade-export) spans multiple records and has no demonstrated end-to-end reconciliation.
 
 ## Impact
 

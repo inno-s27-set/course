@@ -67,8 +67,8 @@ Reconcile missing population records before claiming a rate.
 
 ### Earlier targets considered
 
-| Earlier S27 target                                                      | Why it was excluded                                                                                                               |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| At least 85% of students pass the course                                | A passing grade alone cannot establish independent investigation.                                                                 |
-| At least 85% of students match more than 80% of tools to their purposes | Recall alone cannot show whether students can choose a tool for an unfamiliar problem.                                            |
-| Median setup time under two academic hours per lab                      | The median hides long delays and can leave less than the [100 minutes reserved for investigation](../constraints/con/CON-007.md). |
+| Earlier S27 target                                                      | Why it was excluded                                                                                                                          |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| At least 85% of students pass the course                                | A passing grade alone cannot establish independent investigation.                                                                            |
+| At least 85% of students match more than 80% of tools to their purposes | Recall alone cannot show whether students can choose a tool for an unfamiliar problem.                                                       |
+| Median setup time under two academic hours per lab                      | The median hides long delays and can leave less than the [100 minutes reserved for investigation](../constraints/con/investigation_time.md). |

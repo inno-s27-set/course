@@ -12,13 +12,13 @@ The retained quiz and supervised deadline may leave too little time for setup, i
 
 ## Likelihood
 
-[CON-008](../../constraints/con/CON-008.md) leaves 165 minutes and the [timing plan](../../assessment/exam.md#lab-10) uses the entire window.
+[CON:exam_timetable](../../constraints/con/exam_timetable.md) leaves 165 minutes and the [timing plan](../../assessment/exam.md#lab-10) uses the entire window.
 Beginner speed under [ASM-001](../../assumptions/asm/ASM-001.md) is unknown.
 
 ## Impact
 
 An unfinished attempt can prevent a valid demonstration for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-Early defenses can divert the only supervisor under [CON-009](../../constraints/con/CON-009.md).
+Early defenses can divert the only supervisor under [CON:group_staffing](../../constraints/con/group_staffing.md).
 
 ## Response to test
 

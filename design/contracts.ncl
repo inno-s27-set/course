@@ -132,6 +132,7 @@ in
   item_id = ItemId,
   operation = Operation,
   competency_id = CompetencyId,
+  constraint_id = std.string.Matches "^CON:%{Segment}$",
   tool_id = ToolId,
   capabilities =
     std.contract.Sequence [

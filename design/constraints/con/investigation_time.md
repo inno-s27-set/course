@@ -1,9 +1,10 @@
----
-status: active
-origin: derived
----
+<!--
+This file is generated. Do not edit it directly.
+Edit design/constraints/con/investigation_time.ncl or its imports instead.
+Regenerate with render_constraint_records.py.
+-->
 
-# CON-007 · Setup and investigation time
+# CON:investigation_time · Setup and investigation time
 
 Under the [current lab allocation](../../course-decisions/cdr/CDR-004.md#lab-time), labs 2–9 provide 100 minutes each for investigation, repair and verification.
 Teaching another tool within those 800 minutes reduces practice time.

@@ -190,7 +190,7 @@ Run the supplied tests and verify each deployment.
 
 ### Constraints
 
-Fit the [investigation budget](../constraints/con/CON-007.md) by supplying the seed, tests and two separate patches.
+Fit the [investigation budget](../constraints/con/investigation_time.md) by supplying the seed, tests and two separate patches.
 Keep breakpoints local so staging stays available.
 
 ### Changed case

@@ -18,7 +18,7 @@ Individual forks reduce shared work but cannot rule out help under [ASM-002](../
 ## Impact
 
 Missed practice threatens [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-Treating guided participation as proof of independence could undermine [TOS-002](../../threshold-of-success/tos/TOS-002.md) and [CON-013](../../constraints/con/CON-013.md).
+Treating guided participation as proof of independence could undermine [TOS-002](../../threshold-of-success/tos/TOS-002.md) and [CON:individual_authorship](../../constraints/con/individual_authorship.md).
 
 ## Response to test
 

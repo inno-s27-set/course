@@ -17,7 +17,7 @@ Item frequency is unknown.
 
 ## Impact
 
-[CON-005](../../constraints/con/CON-005.md) requires comparable delivery.
+[CON:consistent_delivery](../../constraints/con/consistent_delivery.md) requires comparable delivery.
 A disputed item affects marks, though staff can review and rescore it.
 
 ## Response to test

@@ -1,9 +1,10 @@
----
-status: active
-origin: given
----
+<!--
+This file is generated. Do not edit it directly.
+Edit design/constraints/con/course_workload.ncl or its imports instead.
+Regenerate with render_constraint_records.py.
+-->
 
-# CON-006 · Course workload
+# CON:course_workload · Course workload
 
 Three credits provide 108 academic hours of 45 minutes, or 81 clock hours.
 Ten 90-minute lectures and eleven 180-minute labs use 48 hours, including quizzes and defenses.

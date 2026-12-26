@@ -90,4 +90,4 @@ See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints
 
-Use one worker on a [student laptop](../constraints/con/CON-010.md) and a separate local fixture to avoid blocking staging.
+Use one worker on a [student laptop](../constraints/con/personal_laptops.md) and a separate local fixture to avoid blocking staging.

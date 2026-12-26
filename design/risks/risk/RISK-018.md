@@ -17,7 +17,7 @@ If locating decisive observations takes longer than budgeted, graders may rush r
 
 ## Impact
 
-Late judgments can prevent evaluation of [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md) and delay official grades under [CON-014](../../constraints/con/CON-014.md).
+Late judgments can prevent evaluation of [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md) and delay official grades under [CON:official_gradebook](../../constraints/con/official_gradebook.md).
 
 ## Response to test
 
