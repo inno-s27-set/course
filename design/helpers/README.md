@@ -117,6 +117,21 @@ Commit those outputs with the specs and regenerate the [registry](#shared-nickel
 Edit weekly mappings and evidence gaps in [competencies.ncl](../curriculum/competencies.ncl).
 The file imports the [registry](../registry.ncl) and binds `cmp` to the competencies and `pilot_outcomes` to the Week 7 outcomes.
 
+## Edit a pain point
+
+Create or update `design/pain-points/pp/<key>.ncl` using the [pain point contract](../pain-points/pain_point.ncl).
+For example, [setup_delays.ncl](../pain-points/pp/setup_delays.ncl) pairs `key = "setup_delays"` with `id = "PP:setup_delays"`.
+Keep the key stable when correcting an account.
+Describe the affected group and activity in `observation` and use `context` for the short index label.
+Record the evidence date, location within the source and limitations in `source`.
+Keep shared evidence notes and the risk review outside the generated index markers in the [guide](../pain-points/README.md).
+
+```sh
+uv run python -B design/helpers/render_pain_point_records.py
+uv run python -B design/helpers/render_pain_point_records.py --check
+uv run pytest design/helpers/tests/test_pain_point_records.py
+```
+
 ## Edit a risk
 
 Follow the [risk guide](../risks/README.md) and edit `risks/risk/<key>.ncl`.

@@ -2,7 +2,13 @@
 status: reported
 ---
 
-# PP-014 · Marking the written final took too long
+<!--
+This file is generated. Do not edit it directly.
+Edit design/pain-points/pp/slow_marking.ncl or its imports instead.
+Regenerate with render_pain_point_records.py.
+-->
+
+# PP:slow_marking · Marking the written final took too long
 
 ## Context and observation
 
@@ -19,5 +25,5 @@ Drop handwritten tests and use multiple-choice lab tests with a shared question 
 
 ## Source and limitations
 
-[Retrospective](../README.md#source-and-scope), `external/main.md`, PP-15 at line 536, reviewed 2026-12-21.
+[Retrospective](../README.md#source-and-scope), entry 15 at line 536, reviewed 2026-12-21.
 The event date and prevalence are unknown.

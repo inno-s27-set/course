@@ -11,6 +11,6 @@
 
     See the [live defense decision](../../course-decisions/cdr/live_defense.md).
 
-    [Uneven participation in a pair](../../pain-points/pp/PP-008.md) illustrates the gap between a shared result and evidence of what each partner can do.
+    [Uneven participation in a pair](../../pain-points/pp/unequal_participation.md) illustrates the gap between a shared result and evidence of what each partner can do.
   "%,
 } | (import "../constraint.ncl")

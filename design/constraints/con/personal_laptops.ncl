@@ -12,7 +12,7 @@
 
     See [environment checks](../../course-decisions/cdr/deploy_from_source.md#environment-checks).
 
-    [Slow programs under WSL](../../pain-points/pp/PP-016.md) illustrate why startup checks on personal machines should include performance.
+    [Slow programs under WSL](../../pain-points/pp/wsl_performance.md) illustrate why startup checks on personal machines should include performance.
     The report gives no basis for generalizing to every Windows laptop.
   "%,
 } | (import "../constraint.ncl")

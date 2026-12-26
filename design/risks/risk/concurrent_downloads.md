@@ -18,7 +18,7 @@ When fresh forks require the same uncached inputs, simultaneous requests may sta
 
 ## Likelihood
 
-[PP-001](../../pain-points/pp/PP-001.md) reports delays, but the [Nix concern](../../pain-points/README.md#risk-review) documents no throttling or confirmed dependency.
+[PP:setup_delays](../../pain-points/pp/setup_delays.md) reports delays, but the [Nix concern](../../pain-points/README.md#risk-review) documents no throttling or confirmed dependency.
 
 ## Impact
 

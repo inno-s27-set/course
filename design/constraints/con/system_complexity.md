@@ -10,5 +10,5 @@ To demonstrate [independent diagnosis](../../competencies/cmp/diagnose_discrepan
 
 See the [Lecture Polls project](../../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project).
 
-Reports of [debugging difficulty](../../pain-points/pp/PP-002.md) and [poor system understanding](../../pain-points/pp/PP-003.md) illustrate why this matters.
+Reports of [debugging difficulty](../../pain-points/pp/debugging_information.md) and [poor system understanding](../../pain-points/pp/system_understanding.md) illustrate why this matters.
 The reports leave open whether the same students experienced both.

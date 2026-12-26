@@ -127,7 +127,7 @@ Students may act differently.
 
 ## Pain point
 
-A [pain point](pain-points/README.md) (`PP-NNN`) records a difficulty experienced during a course iteration and its consequences.
+A [pain point](pain-points/README.md) (`PP:<key>`) records a difficulty experienced during a course iteration and its consequences.
 A [problem](#problem) gives students an engineering situation to investigate.
 
 ## Prerequisite

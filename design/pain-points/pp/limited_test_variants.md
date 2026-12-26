@@ -2,7 +2,13 @@
 status: reported
 ---
 
-# PP-012 · The theory test offered only eight combinations
+<!--
+This file is generated. Do not edit it directly.
+Edit design/pain-points/pp/limited_test_variants.ncl or its imports instead.
+Regenerate with render_pain_point_records.py.
+-->
+
+# PP:limited_test_variants · The theory test offered only eight combinations
 
 ## Context and observation
 
@@ -19,5 +25,5 @@ Improve the test generation script.
 
 ## Source and limitations
 
-[Retrospective](../README.md#source-and-scope), `external/main.md`, PP-13 at line 520, reviewed 2026-12-21.
+[Retrospective](../README.md#source-and-scope), entry 13 at line 520, reviewed 2026-12-21.
 The event date and prevalence are unknown.

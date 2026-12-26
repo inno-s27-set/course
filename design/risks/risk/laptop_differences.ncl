@@ -9,7 +9,7 @@
   impact = "high",
   event = "With different host runtimes and file systems, a working lab may fail or run slowly on some laptops, leaving students unable to finish verification.",
   likelihood_reason = m%"
-    [PP-001](../../pain-points/pp/PP-001.md), [PP-006](../../pain-points/pp/PP-006.md) and [PP-016](../../pain-points/pp/PP-016.md) describe multiple setup problems.
+    [PP:setup_delays](../../pain-points/pp/setup_delays.md), [PP:node_requires_nix](../../pain-points/pp/node_requires_nix.md) and [PP:wsl_performance](../../pain-points/pp/wsl_performance.md) describe multiple setup problems.
     Neither Node.js nor WSL is established as the cause in S27.
   "%,
   impact_reason = "Repeated losses on the machines in [CON:personal_laptops](../../constraints/con/personal_laptops.md) can remove whole practice opportunities under [CON:investigation_time](../../constraints/con/investigation_time.md) and threaten [TOS-001](../../threshold-of-success/tos/TOS-001.md).",

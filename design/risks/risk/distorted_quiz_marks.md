@@ -18,7 +18,7 @@ An ambiguous stem or an untaught prerequisite may cause prepared students to los
 
 ## Likelihood
 
-[PP-010](../../pain-points/pp/PP-010.md) and [PP-011](../../pain-points/pp/PP-011.md) report both defects and nine quizzes create repeated opportunities.
+[PP:imprecise_questions](../../pain-points/pp/imprecise_questions.md) and [PP:uncovered_questions](../../pain-points/pp/uncovered_questions.md) report both defects and nine quizzes create repeated opportunities.
 Item frequency is unknown.
 
 ## Impact

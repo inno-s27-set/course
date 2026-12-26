@@ -18,7 +18,7 @@ If the application hides the rule or configuration, beginners may misread a norm
 
 ## Likelihood
 
-[PP-002](../../pain-points/pp/PP-002.md), [PP-003](../../pain-points/pp/PP-003.md) and [PP-013](../../pain-points/pp/PP-013.md) report gaps in debugging, understanding and configuration.
+[PP:debugging_information](../../pain-points/pp/debugging_information.md), [PP:system_understanding](../../pain-points/pp/system_understanding.md) and [PP:overlooked_configuration](../../pain-points/pp/overlooked_configuration.md) report gaps in debugging, understanding and configuration.
 [ASM-001](../../assumptions/asm/ASM-001.md) makes several unfamiliar layers plausible.
 
 ## Impact
@@ -48,7 +48,7 @@ Record where each trace stops.
 
 ### Remaining exposure
 
-[PP-005](../../pain-points/pp/PP-005.md) concerns SWP documentation.
+[PP:missing_architecture_examples](../../pain-points/pp/missing_architecture_examples.md) concerns SWP documentation.
 A successful trace cannot establish that students can document an architectural decision.
 
 ## Next review

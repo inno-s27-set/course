@@ -2,7 +2,13 @@
 status: reported
 ---
 
-# PP-015 · Students struggled to recall tool purposes
+<!--
+This file is generated. Do not edit it directly.
+Edit design/pain-points/pp/tool_recall.ncl or its imports instead.
+Regenerate with render_pain_point_records.py.
+-->
+
+# PP:tool_recall · Students struggled to recall tool purposes
 
 ## Context and observation
 
@@ -19,5 +25,5 @@ Ask students on each theory test to choose tools for a stated goal and explain t
 
 ## Source and limitations
 
-[Retrospective](../README.md#source-and-scope), `external/main.md`, PP-16 at line 547, reviewed 2026-12-21.
+[Retrospective](../README.md#source-and-scope), entry 16 at line 547, reviewed 2026-12-21.
 The event date and prevalence are unknown.

@@ -2,7 +2,13 @@
 status: reported
 ---
 
-# PP-016 · Some programs ran slowly under WSL
+<!--
+This file is generated. Do not edit it directly.
+Edit design/pain-points/pp/wsl_performance.ncl or its imports instead.
+Regenerate with render_pain_point_records.py.
+-->
+
+# PP:wsl_performance · Some programs ran slowly under WSL
 
 ## Context and observation
 
@@ -19,5 +25,5 @@ Encourage dual booting with Linux.
 
 ## Source and limitations
 
-[Retrospective](../README.md#source-and-scope), `external/main.md`, PP-17 at line 559, reviewed 2026-12-21.
+[Retrospective](../README.md#source-and-scope), entry 17 at line 559, reviewed 2026-12-21.
 The event date and prevalence are unknown.

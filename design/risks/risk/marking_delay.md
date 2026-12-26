@@ -18,7 +18,7 @@ If locating decisive observations takes longer than budgeted, graders may rush r
 
 ## Likelihood
 
-[PP-014](../../pain-points/pp/PP-014.md) reports slow written marking but supplies no timings for this short report.
+[PP:slow_marking](../../pain-points/pp/slow_marking.md) reports slow written marking but supplies no timings for this short report.
 [ASM-003](../../assumptions/asm/ASM-003.md) may concentrate multiple groups on one TA.
 
 ## Impact

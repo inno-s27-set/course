@@ -9,7 +9,7 @@
   impact = "high",
   event = "When one partner or a helper chooses the evidence, an individual may receive participation credit without practising the decision.",
   likelihood_reason = m%"
-    [PP-008](../../pain-points/pp/PP-008.md) reports approval-only participation.
+    [PP:unequal_participation](../../pain-points/pp/unequal_participation.md) reports approval-only participation.
     Individual forks reduce shared work but cannot rule out help under [ASM-002](../../assumptions/asm/ASM-002.md).
   "%,
   impact_reason = m%"

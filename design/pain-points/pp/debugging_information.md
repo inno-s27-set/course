@@ -2,7 +2,13 @@
 status: reported
 ---
 
-# PP-002 · Students lacked information for debugging
+<!--
+This file is generated. Do not edit it directly.
+Edit design/pain-points/pp/debugging_information.ncl or its imports instead.
+Regenerate with render_pain_point_records.py.
+-->
+
+# PP:debugging_information · Students lacked information for debugging
 
 ## Context and observation
 
@@ -19,5 +25,5 @@ Explain the problems and supply solutions.
 
 ## Source and limitations
 
-[Retrospective](../README.md#source-and-scope), `external/main.md`, PP-04 at line 443, reviewed 2026-12-21.
+[Retrospective](../README.md#source-and-scope), entry 04 at line 443, reviewed 2026-12-21.
 The event date and prevalence are unknown.

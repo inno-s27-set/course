@@ -18,7 +18,7 @@ With different host runtimes and file systems, a working lab may fail or run slo
 
 ## Likelihood
 
-[PP-001](../../pain-points/pp/PP-001.md), [PP-006](../../pain-points/pp/PP-006.md) and [PP-016](../../pain-points/pp/PP-016.md) describe multiple setup problems.
+[PP:setup_delays](../../pain-points/pp/setup_delays.md), [PP:node_requires_nix](../../pain-points/pp/node_requires_nix.md) and [PP:wsl_performance](../../pain-points/pp/wsl_performance.md) describe multiple setup problems.
 Neither Node.js nor WSL is established as the cause in S27.
 
 ## Impact

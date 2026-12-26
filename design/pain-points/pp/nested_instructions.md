@@ -2,7 +2,13 @@
 status: reported
 ---
 
-# PP-009 · Nested instructions were hard to read
+<!--
+This file is generated. Do not edit it directly.
+Edit design/pain-points/pp/nested_instructions.ncl or its imports instead.
+Regenerate with render_pain_point_records.py.
+-->
+
+# PP:nested_instructions · Nested instructions were hard to read
 
 ## Context and observation
 
@@ -18,5 +24,5 @@ Flatten the documentation, possibly into a single manual.
 
 ## Source and limitations
 
-[Retrospective](../README.md#source-and-scope), `external/main.md`, PP-11 at line 504, reviewed 2026-12-21.
+[Retrospective](../README.md#source-and-scope), entry 11 at line 504, reviewed 2026-12-21.
 The event date and prevalence are unknown.

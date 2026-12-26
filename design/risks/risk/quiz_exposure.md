@@ -18,7 +18,7 @@ If the generator changes order alone, earlier groups may reveal entire papers an
 
 ## Likelihood
 
-[PP-012](../../pain-points/pp/PP-012.md) reports eight earlier combinations.
+[PP:limited_test_variants](../../pain-points/pp/limited_test_variants.md) reports eight earlier combinations.
 [ASM-003](../../assumptions/asm/ASM-003.md) and [ASM-002](../../assumptions/asm/ASM-002.md) leave actual overlap and sharing uncertain.
 
 ## Impact

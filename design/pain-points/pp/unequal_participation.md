@@ -2,7 +2,13 @@
 status: reported
 ---
 
-# PP-008 · One partner did little beyond approving pull requests
+<!--
+This file is generated. Do not edit it directly.
+Edit design/pain-points/pp/unequal_participation.ncl or its imports instead.
+Regenerate with render_pain_point_records.py.
+-->
+
+# PP:unequal_participation · One partner did little beyond approving pull requests
 
 ## Context and observation
 
@@ -19,5 +25,5 @@ Give both partners networking tasks involving a proxy, connections to each other
 
 ## Source and limitations
 
-[Retrospective](../README.md#source-and-scope), `external/main.md`, PP-10 at line 494, reviewed 2026-12-21.
+[Retrospective](../README.md#source-and-scope), entry 10 at line 494, reviewed 2026-12-21.
 The event date and prevalence are unknown.

@@ -2,7 +2,13 @@
 status: reported
 ---
 
-# PP-010 · Theory questions were imprecise
+<!--
+This file is generated. Do not edit it directly.
+Edit design/pain-points/pp/imprecise_questions.ncl or its imports instead.
+Regenerate with render_pain_point_records.py.
+-->
+
+# PP:imprecise_questions · Theory questions were imprecise
 
 ## Context and observation
 
@@ -19,5 +25,5 @@ Revise the questions.
 
 ## Source and limitations
 
-[Retrospective](../README.md#source-and-scope), `external/main.md`, PP-12 at line 512, reviewed 2026-12-21.
+[Retrospective](../README.md#source-and-scope), entry 12 at line 512, reviewed 2026-12-21.
 The event date and prevalence are unknown.

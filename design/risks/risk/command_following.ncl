@@ -9,7 +9,7 @@
   impact = "high",
   event = "Nested instructions and long command lists may encourage copying, leaving students unable to select a check when the symptom changes.",
   likelihood_reason = m%"
-    [PP-007](../../pain-points/pp/PP-007.md), [PP-009](../../pain-points/pp/PP-009.md) and [PP-015](../../pain-points/pp/PP-015.md) report navigation and recall problems.
+    [PP:ungrouped_poe_commands](../../pain-points/pp/ungrouped_poe_commands.md), [PP:nested_instructions](../../pain-points/pp/nested_instructions.md) and [PP:tool_recall](../../pain-points/pp/tool_recall.md) report navigation and recall problems.
     Under [ASM-001](../../assumptions/asm/ASM-001.md) repeated guided success may conceal dependence.
   "%,
   impact_reason = m%"
@@ -22,7 +22,7 @@
   "%,
   prevention = m%"
     Group commands by purpose and show a running quality check with an explicit criterion.
-    [PP-004](../../pain-points/pp/PP-004.md) motivates testing that example with SWP staff.
+    [PP:missing_quality_test_examples](../../pain-points/pp/missing_quality_test_examples.md) motivates testing that example with SWP staff.
   "%,
   contingency = "Teach the missed operation separately, then remove tool names from a new prompt.",
   verification = "Record the chosen observation, prediction, adapted check and interpretation on a fresh case, separating prompted attempts from unaided ones.",

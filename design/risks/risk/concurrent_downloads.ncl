@@ -8,7 +8,7 @@
   likelihood = "medium",
   impact = "high",
   event = "When fresh forks require the same uncached inputs, simultaneous requests may stall and displace practice across a group.",
-  likelihood_reason = "[PP-001](../../pain-points/pp/PP-001.md) reports delays, but the [Nix concern](../../pain-points/README.md#risk-review) documents no throttling or confirmed dependency.",
+  likelihood_reason = "[PP:setup_delays](../../pain-points/pp/setup_delays.md) reports delays, but the [Nix concern](../../pain-points/README.md#risk-review) documents no throttling or confirmed dependency.",
   impact_reason = "One shared bottleneck could take minutes from all 25 investigations under [CON:investigation_time](../../constraints/con/investigation_time.md) and reduce preparation for [TOS-001](../../threshold-of-success/tos/TOS-001.md).",
   review_trigger = m%"
     Review before lab 1 and at each fresh start through lab 9.

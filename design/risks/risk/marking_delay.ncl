@@ -9,7 +9,7 @@
   impact = "high",
   event = "If locating decisive observations takes longer than budgeted, graders may rush reviews or leave attempts unresolved at the cutoff.",
   likelihood_reason = m%"
-    [PP-014](../../pain-points/pp/PP-014.md) reports slow written marking but supplies no timings for this short report.
+    [PP:slow_marking](../../pain-points/pp/slow_marking.md) reports slow written marking but supplies no timings for this short report.
     [ASM-003](../../assumptions/asm/ASM-003.md) may concentrate multiple groups on one TA.
   "%,
   impact_reason = "Late judgments can prevent evaluation of [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md) and delay official grades under [CON:official_gradebook](../../constraints/con/official_gradebook.md).",

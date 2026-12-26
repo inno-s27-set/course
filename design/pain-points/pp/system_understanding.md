@@ -2,7 +2,13 @@
 status: reported
 ---
 
-# PP-003 · Students struggled to understand the system
+<!--
+This file is generated. Do not edit it directly.
+Edit design/pain-points/pp/system_understanding.ncl or its imports instead.
+Regenerate with render_pain_point_records.py.
+-->
+
+# PP:system_understanding · Students struggled to understand the system
 
 ## Context and observation
 
@@ -19,5 +25,5 @@ Introduce a mental model in lectures and show system behavior in labs with visua
 
 ## Source and limitations
 
-[Retrospective](../README.md#source-and-scope), `external/main.md`, PP-05 at line 451, reviewed 2026-12-21.
+[Retrospective](../README.md#source-and-scope), entry 05 at line 451, reviewed 2026-12-21.
 The event date and prevalence are unknown.

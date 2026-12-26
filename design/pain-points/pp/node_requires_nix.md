@@ -2,7 +2,13 @@
 status: reported
 ---
 
-# PP-006 · Node.js worked only through Nix in the reported setup
+<!--
+This file is generated. Do not edit it directly.
+Edit design/pain-points/pp/node_requires_nix.ncl or its imports instead.
+Regenerate with render_pain_point_records.py.
+-->
+
+# PP:node_requires_nix · Node.js worked only through Nix in the reported setup
 
 ## Context and observation
 
@@ -19,5 +25,5 @@ Provision VM dependencies with system-manager and provide a development shell.
 
 ## Source and limitations
 
-[Retrospective](../README.md#source-and-scope), `external/main.md`, PP-08 at line 477, reviewed 2026-12-21.
+[Retrospective](../README.md#source-and-scope), entry 08 at line 477, reviewed 2026-12-21.
 The event date and prevalence are unknown.
