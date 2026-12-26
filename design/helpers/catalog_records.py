@@ -4,17 +4,23 @@ import re
 from plans import export_nickel
 
 
+LOCAL_PAGE_LINK = re.compile(r"\[([^\]\n]+)\]\((?:\./)?([^/)#]+)\.md(?:#[^)]*)?\)")
+
+
 def load_records(folder, *, kind, prefix):
     records = {}
     keys = set()
     for path in sorted(folder.glob("*.ncl")):
-        if not re.fullmatch(rf"{prefix}-[0-9]{{3}}", path.stem):
-            raise ValueError(f"Invalid {kind} ID in {path}")
         record = export_nickel(path, folder.parent / f"{kind}.ncl")
         if record["key"] in keys:
             raise ValueError(f"{path}: duplicate key {record['key']}")
         keys.add(record["key"])
-        records[path.stem] = record
+        ref = record["id"]
+        if ref in records:
+            raise ValueError(f"{path}: duplicate ID {ref}")
+        if ref != f"{prefix}:{record['key']}" or path.stem != record["key"]:
+            raise ValueError(f"{path}: {kind} ID, key and filename must agree")
+        records[ref] = record
     if not records:
         raise ValueError(f"No {kind} sources in {folder}")
     return records
@@ -23,11 +29,14 @@ def load_records(folder, *, kind, prefix):
 def generate_records(folder, check, *, kind, prefix, render, index):
     catalog = folder.parent.name
     records = load_records(folder, kind=kind, prefix=prefix)
-    pages = {folder / f"{ref}.md": render(ref, record) for ref, record in records.items()}
-    if orphans := set(folder.glob(f"{prefix}-*.md")) - pages.keys():
+    pages = {folder / f"{record['key']}.md": render(ref, record) for ref, record in records.items()}
+    if orphans := set(folder.glob("*.md")) - pages.keys():
         raise ValueError(f"Missing {kind} sources for {sorted(orphans)}")
     for path, content in pages.items():
-        for ref in re.findall(rf"\(({prefix}-[^/)#]+)\.md(?:#[^)]*)?\)", content):
+        for label, key in LOCAL_PAGE_LINK.findall(content):
+            ref = f"{prefix}:{key}"
+            if label.startswith(f"{prefix}:") and label.partition(" · ")[0] != ref:
+                raise ValueError(f"{path}: link label {label} points to {ref}")
             if ref not in records:
                 raise ValueError(f"{path}: unknown {kind} {ref}")
 
@@ -44,3 +53,4 @@ def generate_records(folder, check, *, kind, prefix, render, index):
                 raise ValueError(f"Stale {path}. Regenerate with render_{kind}_records.py")
         else:
             path.write_text(content)
+    return records

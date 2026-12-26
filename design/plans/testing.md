@@ -119,7 +119,7 @@ No proof writing or verifier setup is proposed.
 
 ## Proposal — Compare two checks for an ignored change
 
-Retain the four-run [assertion comparison](../competencies/cmp/CMP-006.md) for Week 8 review.
+Retain the four-run [assertion comparison](../competencies/cmp/evaluate_check.md) for Week 8 review.
 It leaves workflow and browser coverage open.
 
 Proposed exercise.

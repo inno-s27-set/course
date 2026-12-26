@@ -186,7 +186,7 @@ class LectureTests(PlanTestCase):
             (staff, {"no_operation": "Reasoning"}, "operation mapping"),
             (staff, {"operations": [dict(staff["operations"][0], role="guided")]}, "operation role"),
             (staff, {"operations": [dict(staff["operations"][0], result="")]}, "Invalid operation"),
-            (staff, {"operations": [dict(staff["operations"][0], requires=["CMP-999"])]}, "CMP reference"),
+            (staff, {"operations": [dict(staff["operations"][0], requires=["CMP:missing"])]}, "CMP reference"),
             (staff, {"operations": [dict(staff["operations"][0], requires=["PRIN@TOPIC:containers/storage//restart_preserves_writable_layer"],
                                          introduces=["PRIN@TOPIC:containers/storage//restart_preserves_writable_layer"])]}, "conflicting"),
         ]:

@@ -4,8 +4,11 @@ from html import escape
 import re
 import sqlite3
 
+from catalog_records import LOCAL_PAGE_LINK
+from render_competency_records import generate as competency_records
 from format_views import format_page
-from render_scope import catalogue_title, render_pilot
+from render_scope import render_pilot
+from plans import competency_page
 from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, outcome_ref, scheduled, validate
 
 
@@ -187,24 +190,17 @@ def populate(db, plans, pilot, data, targets):
             status="Proposed", evidence="Rubric")
         connect(c["target"], "check", [c["id"]])
     db.executemany("INSERT INTO link VALUES(?,?,?)", links)
-    records = {path.stem for path in (HELPERS.parent / "competencies/cmp").glob("CMP-*.md")}
-    if data["gaps"].keys() != records:
+    records = competency_records(check=True)
+    if data["gaps"].keys() != records.keys():
         raise ValueError("Describe the evidence gap for every CMP record")
     for ref in sorted(records):
-        title = catalogue_title(ref, "competencies/cmp")
+        record = records[ref]
+        title = f"{ref} · {record['title']}"
         gap = data["gaps"][ref]
         if not gap.strip():
             raise ValueError(f"Missing gap for {ref}")
-        record = (HELPERS.parent / f"competencies/cmp/{ref}.md").read_text()
-
-        def section(name):
-            text = record.partition(f"## {name}\n")[2].partition("\n## ")[0].strip()
-            if not text:
-                raise ValueError(f"Missing {name} for {ref}")
-            return text
-
         db.execute("INSERT INTO cmp VALUES(?,?,?,?,?)",
-                   (ref, title, gap, section("Expected performance"), section("Dependencies")))
+                   (ref, title, gap, record["expected_performance"], record["dependencies"]))
 
     def map_item(key, refs):
         if not isinstance(refs, list) or not refs or len(set(refs)) != len(refs):
@@ -317,8 +313,7 @@ def html(db, pilot):
             "Quiz reasoning": {"Quiz"},
             "Individual exam pilot": {"Rubric"},
         }
-        deps = re.sub(r'\[([^]]+)\]\((CMP-\d+)\.md\)',
-                      r'<a href="#\2">\1 (\2)</a>', escape(dependencies))
+        deps = LOCAL_PAGE_LINK.sub(r'<a href="#CMP:\2">\1 (CMP:\2)</a>', escape(dependencies))
         body = f'<p>{clean(performance)}</p><p>Dependencies · {deps}</p>'
         body += '<details><summary>Progression by week</summary>'
         entries = {}
@@ -356,7 +351,7 @@ def html(db, pilot):
             body += "<strong>Automatic results only among agreed checks</strong>"
         cards.append(f'''<article id="{ref}" data-kind="CMP">
             <small>Lecture Polls · target review</small>
-            <h2><a href="../competencies/cmp/{ref}.md">{clean(title)}</a></h2>
+            <h2><a href="../competencies/cmp/{competency_page(ref)}">{clean(title)}</a></h2>
             {body}<strong>Gap · {clean(gap)}</strong></article>''')
     for r in rows:
         key = r["id"]
@@ -394,7 +389,7 @@ def html(db, pilot):
     notice = generated_notice("render_competencies.py",
                               "design/curriculum/competencies.ncl",
                               "design/plans/plan/PLAN-*/plan.ncl",
-                              "design/competencies/cmp/CMP-*.ncl",
+                              "design/competencies/cmp/*.ncl",
                               "design/helpers/review.template.html")
     return ((HELPERS / "review.template.html").read_text().replace("@notice@", notice)
             .replace("@schedule@", nav)

@@ -51,7 +51,7 @@ class ExerciseTests(unittest.TestCase):
         self.exercise.write_text(EX)
         for source, error in [
             (PLAN.replace("requires = []", 'requires = ["OUT-01"]'), "prerequisite"),
-            (PLAN.replace("CMP-004", "CMP-999"), "unknown catalogue"),
+            (PLAN.replace("CMP:evaluate_repairs", "CMP:missing"), "unknown catalogue"),
             (PLAN.replace("OUT-01", "OUT@PLAN-01//OUT-01"), "contract"),
         ]:
             self.source.write_text(source)

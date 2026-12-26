@@ -7,30 +7,9 @@ import re
 
 from nickel import NickelException, run as nickel_run
 
-from catalog_records import load_records
-from plans import HELPERS, ITEM_FOLDERS, catalogue_title, nickel_error_text, outcome_ref
+from render_competency_records import generate as competency_records
+from plans import HELPERS, nickel_error_text, outcome_ref
 from wiki import build
-
-FOLDERS = (ITEM_FOLDERS["CMP-"],)
-
-
-def bindings(design, folder):
-    namespace, directory = folder.split("/")
-    catalog = design / namespace
-    index = (catalog / "README.md").read_text()
-    indexed = set(re.findall(rf"\({directory}/([^/)#]+)\.md(?:#[^)]*)?\)", index))
-    records = {path.stem: path for path in (design / folder).glob("*.md")}
-    if not records or indexed != records.keys():
-        raise ValueError(f"{namespace}: missing records {sorted(indexed - records.keys())}, "
-                         f"unindexed records {sorted(records.keys() - indexed)}")
-
-    sources = load_records(design / folder, kind="competency", prefix="CMP")
-    if sources.keys() != records.keys():
-        raise ValueError(f"{namespace}: missing sources {sorted(records.keys() - sources.keys())}, "
-                         f"missing pages {sorted(sources.keys() - records.keys())}")
-    for ref in sources:
-        catalogue_title(ref, folder, design)
-    return {record["key"]: ref for ref, record in sources.items()}
 
 
 def outcome_bindings(design):
@@ -66,7 +45,7 @@ def outcome_bindings(design):
 
 def generate(design, check):
     notice = build.generated_notice("render_registry.py", "wiki/wiki.ncl",
-                                    "design/competencies/cmp/CMP-*.ncl",
+                                    "design/competencies/cmp/*.ncl",
                                     "design/plans/plan/PLAN-*/outcomes.ncl", nickel=True)
     lines = [notice, 'let wiki = import "../wiki/registry.ncl" in', "{"]
     wiki = build.load(design.parent / "wiki")
@@ -88,12 +67,10 @@ def generate(design, check):
             if term["kind"] == kind:
                 lines.append(f'    {term["key"]} = wiki.{paths[ref]},')
         lines.append("  },")
-    for folder in FOLDERS:
-        namespace = folder.split("/")[0]
-        lines.append(f"  {namespace} = {{")
-        for key, ref in bindings(design, folder).items():
-            lines.append(f'    {key} = "{ref}",')
-        lines.append("  },")
+    lines.append("  competencies = {")
+    for ref, record in competency_records(design, check=True).items():
+        lines.append(f'    {record["key"]} = "{ref}",')
+    lines.append("  },")
     lines.append("  outcomes = {")
     for plan, entries in outcome_bindings(design):
         lines.append(f"    plan_{plan[5:]} = {{")

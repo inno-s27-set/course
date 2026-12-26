@@ -467,21 +467,26 @@ def wiki_path(ref):
     return f"../wiki/{term['page']}#{term.get('target', term['key'])}"
 
 
+def competency_page(ref):
+    if not isinstance(ref, str) or not re.fullmatch(r"CMP:[a-z][a-z0-9]*(_[a-z0-9]+)*", ref):
+        raise ValueError(f"Invalid CMP reference: {ref}")
+    return ref.removeprefix("CMP:") + ".md"
+
+
 def catalogue_title(ref, folder, root=HELPERS.parent):
     if folder == "wiki":
         return f"{ref} · {wiki_term(ref)['title']}"
-    prefix = folder.split("/")[-1].upper()
-    path = Path(folder) / f"{ref}.md"
+    path = Path(folder) / competency_page(ref)
     record = root / path
-    if not isinstance(ref, str) or not re.fullmatch(rf"{prefix}-[0-9]{{3}}", ref) or not record.is_file():
-        raise ValueError(f"Invalid {prefix} reference: {ref}")
+    if not record.is_file():
+        raise ValueError(f"Invalid CMP reference: {ref}")
     title = next((line[2:] for line in record.read_text().splitlines() if line.startswith("# ")), "")
     if not title.startswith(f"{ref} · "):
         raise ValueError(f"Invalid catalogue heading in {path}")
     return title
 
 
-ITEM_FOLDERS = {"CONCEPT@": "wiki", "PRIN@": "wiki", "CMP-": "competencies/cmp"}
+ITEM_FOLDERS = {"CONCEPT@": "wiki", "PRIN@": "wiki", "CMP:": "competencies/cmp"}
 
 
 def item_folder(ref):

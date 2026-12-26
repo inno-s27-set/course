@@ -89,15 +89,15 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(self.evaluate(self.record)[1], "Passed in 97 min")
 
     def test_unresolved_learning_links(self):
-        self.plan["outcomes"][0]["targets"] = ["CMP-999"]
+        self.plan["outcomes"][0]["targets"] = ["CMP:missing"]
         gaps = design_gaps(self.plan, {})[1]
-        self.assertTrue(any("CMP-999" in gap for gap in gaps))
+        self.assertTrue(any("CMP:missing" in gap for gap in gaps))
         self.assertTrue(any("../curriculum/competencies.ncl" in gap for gap in gaps))
 
     def test_input_revision_tracks_authored_sources(self):
         with TemporaryDirectory() as folder:
             root = Path(folder) / "design"
-            paths = ["plans/plan/PLAN-03/plan.ncl", "plans/plan/PLAN-03/outcomes.ncl", "competencies/cmp/CMP-012.md"]
+            paths = ["plans/plan/PLAN-03/plan.ncl", "plans/plan/PLAN-03/outcomes.ncl", "competencies/cmp/inspect_stored_state.md"]
             paths.extend(["../labs/lab-03/lab/lab.ncl",
                           "../labs/lab-03/lab/exercises/exercise-02/exercise.ncl"])
             for path in paths:

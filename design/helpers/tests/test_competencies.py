@@ -37,14 +37,14 @@ class ReviewTests(unittest.TestCase):
             row = next(line for line in guide.splitlines() if outcome["rationale"] in line)
             self.assertTrue(row.startswith(f"| {outcome['id']} |"))
             for ref in outcome["targets"]:
-                self.assertIn(f"competencies/cmp/{ref}.md", row)
+                self.assertIn(f"competencies/cmp/{ref.removeprefix('CMP:')}.md", row)
 
     def test_invalid_pilot_mappings(self):
         for group, field, value, error in [
             ("activities", "operations", [], "operation mapping"),
             ("activities", "no_operation", "Conflicting explanation", "operation mapping"),
             ("activities", "operations", ["OP@LAB-07//EX-01//ACT:start//missing"], "Invalid operation"),
-            ("outcomes", "targets", ["CMP-999"], "CMP reference"),
+            ("outcomes", "targets", ["CMP:missing"], "CMP reference"),
             ("outcomes", "rationale", " ", "competency mapping"),
         ]:
             with self.subTest(group=group, field=field):
@@ -105,14 +105,17 @@ class ReviewTests(unittest.TestCase):
     def test_cmp_review(self):
         db = self.build()
         page = html(db, self.pilot)
-        records = {p.stem for p in (HELPERS.parent / "competencies/cmp").glob("CMP-*.md")}
-        self.assertEqual(set(re.findall(r'<article id="(CMP-\d+)"', page)), records)
+        records = {f"CMP:{p.stem}" for p in (HELPERS.parent / "competencies/cmp").glob("*.md")}
+        self.assertEqual(set(re.findall(r'<article id="(CMP:[a-z0-9_]+)"', page)), records)
         for ref in records:
             card = page.split(f'<article id="{ref}"')[1].split("</article>")[0]
-            self.assertIn(f'href="../competencies/cmp/{ref}.md"', card)
+            self.assertIn(f'href="../competencies/cmp/{ref.removeprefix('CMP:')}.md"', card)
             self.assertIn("Practice ·", card)
             self.assertIn("Gap ·", card)
-            if ref not in {f"CMP-{n:03}" for n in (1, 2, 3, 4, 5, 6, 11)}:
+            if ref not in {
+                "CMP:reproduce_discrepancy", "CMP:trace_behavior", "CMP:diagnose_discrepancy",
+                "CMP:evaluate_repairs", "CMP:judge_compliance", "CMP:evaluate_check", "CMP:communicate_evidence",
+            }:
                 self.assertIn("Individual exam pilot · None mapped", card)
             else:
                 self.assertIn('Individual exam pilot · <a', card)
@@ -131,9 +134,9 @@ class ReviewTests(unittest.TestCase):
             self.assertIn("Dependencies ·", card)
             self.assertEqual(re.findall(r'PLAN-(\d+)/README.md">Week (\d+)', card),
                              [(f"{w:02}", str(w)) for w in range(1, 12)])
-        gap = page.split('<article id="CMP-018"')[1].split("</article>")[0]
+        gap = page.split('<article id="CMP:prevent_credential_disclosure"')[1].split("</article>")[0]
         self.assertEqual(gap.count("No mapping"), 11)
-        lookup = page.split('<article id="CMP-012"')[1].split("</details>")[0]
+        lookup = page.split('<article id="CMP:inspect_stored_state"')[1].split("</details>")[0]
         self.assertIn("Guided practice · Staff supply the lookup", lookup)
         self.assertIn("OUT@PLAN-03//OUT-02 · predict-storage, predict-source, ACT@LAB-03//EX-03//compare", lookup)
         self.assertIn("OUT@PLAN-03//OUT-03 · ACT@LAB-03//EX-04//repair", lookup)
@@ -147,13 +150,13 @@ class ReviewTests(unittest.TestCase):
         db = self.build()
         self.assertEqual(list(map(tuple, db.execute("""
             SELECT plan,stage FROM progression
-            WHERE cmp='CMP-008' AND source='debug-visit' ORDER BY plan"""))),
+            WHERE cmp='CMP:explain_transformation' AND source='debug-visit' ORDER BY plan"""))),
             [("access", "Sample"), ("handler", "Sample")])
         results = list(map(tuple, db.execute("""
             SELECT cmp,stage,detail FROM progression
             WHERE source='api-count' ORDER BY cmp""")))
         self.assertEqual(results, [(ref, "Result", "Agreed · Student method unobserved")
-                                   for ref in ("CMP-005", "CMP-019")])
+                                   for ref in ("CMP:judge_compliance", "CMP:reconcile_metric")])
 
     def test_unknown_support_and_invalid_review(self):
         del self.data["progression"]["setup"]
@@ -161,12 +164,12 @@ class ReviewTests(unittest.TestCase):
         del demo["guidance"]
         db = self.build()
         self.assertEqual(db.execute("""
-            SELECT stage FROM progression WHERE plan='setup' AND cmp='CMP-010'
+            SELECT stage FROM progression WHERE plan='setup' AND cmp='CMP:prepare_change'
         """).fetchone()[0], "Unknown support")
         self.assertIn("support unknown", db.execute("""
             SELECT detail FROM progression WHERE source='filter-demo'
         """).fetchone()[0])
-        self.data["progression"]["count"][0][1] = ["CMP-018"]
+        self.data["progression"]["count"][0][1] = ["CMP:prevent_credential_disclosure"]
         with self.assertRaisesRegex(ValueError, "Invalid progression decision"):
             self.build()
 
@@ -195,7 +198,7 @@ class ReviewTests(unittest.TestCase):
         for item, key in ((self.data["targets"]["setup"], "practice"),
                           (self.data["check_targets"], "api-count")):
             original = item[key]
-            item[key] = ["CMP-999"]
+            item[key] = ["CMP:missing"]
             with self.assertRaisesRegex(ValueError, "Invalid CMP reference"):
                 self.build()
             item[key] = original

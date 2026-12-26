@@ -13,7 +13,7 @@ PLAN = """{
       action = "Compare.",
       criterion = "Use counts.",
       limit = "One poll.",
-      targets = ["CMP-004"],
+      targets = ["CMP:evaluate_repairs"],
       rationale = "A worked case supplies the choice.",
     },
   ],

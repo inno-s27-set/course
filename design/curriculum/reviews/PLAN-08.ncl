@@ -89,7 +89,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
         {
           item = runs,
           performance = "recognize",
-          source = "design/competencies/cmp/CMP-016.md#L12-L18",
+          source = "design/competencies/cmp/interpret_ci_run.md#L12-L18",
           reason = "A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence.",
         }
       ],

@@ -84,7 +84,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       requires = [
         {
           item = { unresolved = "Follow calls from an entry point to the responsible operation" },
-          source = "design/competencies/cmp/CMP-015.md#L12-L18",
+          source = "design/competencies/cmp/locate_code.md#L12-L18",
           performance = "apply",
           reason = "Finding the decision requires distinguishing code that forwards an input from code that acts on it.",
         }

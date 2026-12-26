@@ -116,7 +116,7 @@ Ask students to check the environment, filters, time range and whether the appli
 
 ## Proposal — Correlate a changed vote with a handler event
 
-Retain for [request tracing](../competencies/cmp/CMP-002.md) when overlapping requests have distinct IDs and independent commit evidence.
+Retain for [request tracing](../competencies/cmp/trace_behavior.md) when overlapping requests have distinct IDs and independent commit evidence.
 
 Proposed exercise.
 Identify which of two events belongs to Ana’s change and show separately whether the change committed.

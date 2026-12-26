@@ -74,7 +74,7 @@ class TopicTests(PlanTestCase):
         self.assertIn("[mount-demo]", rows["PRIN@TOPIC:containers/storage//replacement_reuses_mounted_data"])
         self.assertIn("Unknown | Unknown | Unknown | Unknown | Unknown", rows["CONCEPT@TOPIC:containers/storage//bind_mount"])
         self.assertIn("[ACT@LAB-03//EX-04//repair]", rows["CONCEPT@TOPIC:containers/storage//named_volume"])
-        inspection = next(line for line in page.splitlines() if line.startswith("| [CMP-012") and "PLAN-07/" in line)
+        inspection = next(line for line in page.splitlines() if line.startswith("| [CMP:inspect_stored_state") and "PLAN-07/" in line)
         for slug in ("adapt-lookup", "save-choices", "repeat-lookup"):
             self.assertIn(f"[ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) · OP@LAB-07//EX-02//ACT:inspect//{slug}", inspection)
         self.assertIn("[lookup]", inspection)
@@ -186,7 +186,7 @@ class TopicTests(PlanTestCase):
             ("activities", "teaching", {"PRIN@TOPIC:database//unknown": "guided"}, "PRIN@TOPIC:database reference"),
             ("activities", "teaching", {"CONCEPT@TOPIC:containers/storage//named_volume": "graded"}, "teaching role"),
             ("activities", "teaching", {"OP@LAB-07//EX-01//ACT:start//missing": "guided"}, "teaching item"),
-            ("outcomes", "items", ["CMP-999"], "CMP reference"),
+            ("outcomes", "items", ["CMP:missing"], "CMP reference"),
             ("outcomes", "items", ["CONCEPT@TOPIC:containers/storage//named_volume", "CONCEPT@TOPIC:containers/storage//named_volume"], "distinct"),
             ("checks", "items", ["PRIN@TOPIC:containers/storage//replacement_reuses_mounted_data"], "exceeds linked outcomes"),
             ("checks", "outcomes", ["OUT-06"], "outcome references"),

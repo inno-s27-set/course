@@ -35,7 +35,7 @@ Teaching coverage leaves individual readiness open.
 Competencies can draw on other competencies.
 
 > **Example.**
-> [Diagnosing a discrepancy](competencies/cmp/CMP-003.md#dependencies) draws on reproduction and tracing.
+> [Diagnosing a discrepancy](competencies/cmp/diagnose_discrepancy.md#dependencies) draws on reproduction and tracing.
 
 ## How teaching and assessment connect
 
@@ -92,7 +92,7 @@ Did the application store her new choice?
 3. **Evidence of independent judgment.**
    A student selects Ana and the affected poll, shows A before the switch and B after it, and explains why a lost write is unlikely.
    The row alone cannot tell them where the display went wrong.
-   That explanation and the two observations support [CMP-012](competencies/cmp/CMP-012.md).
+   That explanation and the two observations support [CMP:inspect_stored_state](competencies/cmp/inspect_stored_state.md).
    If a tutor supplied the filters, the same rows leave the student's ability to select the relevant case untested.
 
 ## Reading teaching coverage
@@ -422,7 +422,7 @@ The time allocation comes from the current design.
 4. **Learning goal.**
    Suppose the team also requires at least 80% of enrolled students to independently select and explain the relevant stored row by the end of the changed-vote lab.
    Below 80% would miss the goal.
-   Use the [changed-case check](#worked-example) to judge each student's observations, explanation and actual help against the relevant part of [CMP-012](competencies/cmp/CMP-012.md).
+   Use the [changed-case check](#worked-example) to judge each student's observations, explanation and actual help against the relevant part of [CMP:inspect_stored_state](competencies/cmp/inspect_stored_state.md).
    Count each student once and keep absentees in the denominator.
    If 78 of 100 qualify, the iteration misses the threshold even though setup met its target.
    The planned prompt alone supplies no count.

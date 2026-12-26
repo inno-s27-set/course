@@ -161,7 +161,7 @@ Test the workflow in a student fork, including required check names, triggers an
 
 ## Proposal — Compare a passing run with a running build
 
-Retain for [CI interpretation](../competencies/cmp/CMP-016.md) and [runtime verification](../competencies/cmp/CMP-009.md).
+Retain for [CI interpretation](../competencies/cmp/interpret_ci_run.md) and [runtime verification](../competencies/cmp/verify_deployment.md).
 A merge alone leaves both the executed test and running revision unknown.
 
 Proposed exercise.

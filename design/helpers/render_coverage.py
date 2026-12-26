@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from html import escape
 
 from course_coverage import compare, load_course
+from catalog_records import load_records
 from format_views import format_page
 from plans import CURRICULUM, course_terms, generated_notice
 from render_scope import catalogue_link
@@ -106,8 +107,8 @@ def detail(demand):
 
 
 def render(course):
-    catalogue = set(course_terms()) | {
-        p.stem for p in (OUTPUT.parent / "competencies/cmp").glob("CMP-*.ncl")}
+    catalogue = set(course_terms()) | load_records(
+        CURRICULUM.parent / "competencies/cmp", kind="competency", prefix="CMP").keys()
     events, demands = defaultdict(list), defaultdict(list)
     for e in course.events:
         events[e.item, e.unresolved, e.evidence].append(e)
@@ -124,7 +125,7 @@ def render(course):
     rows, details = [], []
     findings = []
     for number, (item, unresolved) in enumerate(items, 1):
-        folder = "competencies/cmp" if item.startswith("CMP-") else "wiki"
+        folder = "competencies/cmp" if item.startswith("CMP:") else "wiki"
         name = plain(item) if unresolved else catalogue_link(item, folder, "")
         link = f"[{number}](#item-{number})"
         details.extend([f"### Item {number}", "", name, ""])

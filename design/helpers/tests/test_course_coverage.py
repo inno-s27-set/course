@@ -12,7 +12,7 @@ from plans import HELPERS
 
 
 PLAN = "PLAN-01"
-ITEM = "CMP-007"
+ITEM = "CMP:run_known_revision"
 EX = "EX@LAB-01//EX-01"
 
 
@@ -185,7 +185,7 @@ class CoverageTests(unittest.TestCase):
             Path(directory, "PLAN-01.ncl").write_text('''{
               intrinsic = [], operations = [], entry = [], diagnostics = [],
               assumptions = [], readings = [], reviews = [],
-              events = [{ item = "CMP-007", role = "check", evidence = "authored",
+              events = [{ item = "CMP:run_known_revision", role = "check", evidence = "authored",
                 source = "sample", performance = "apply", guidance = "independent",
                 at = {plan = "PLAN-01", location = "exam", anchor = "sample",
                       timing = "week_end"} }],

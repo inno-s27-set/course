@@ -41,7 +41,7 @@ let frozen = { unresolved = "Keep replay edits separate from the frozen submissi
   readings = [],
   entry = [],
   diagnostics = [],
-  # Existing CMP-003 and CMP-006 edges cover tracing and test oracles.
+  # Existing CMP:diagnose_discrepancy and CMP:evaluate_check edges cover tracing and test oracles.
   # The replay conditions below belong to this defense only.
   intrinsic = [],
   assumptions = [

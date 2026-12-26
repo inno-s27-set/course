@@ -222,7 +222,7 @@ class LabTests(unittest.TestCase):
             (self.exercise, "r.tools.psql", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),
             (self.exercise, "r.tools.psql", "concept", "contract"),
             (self.exercise, 'role = "guided"', 'role = "guided", requires = ["OP@LAB-07//EX-03//ACT:inspect//missing"]', "contract"),
-            (self.exercise, 'role = "guided"', 'role = "guided", requires = ["CMP-999"]', "CMP-999"),
+            (self.exercise, 'role = "guided"', 'role = "guided", requires = ["CMP:missing"]', "CMP:missing"),
             (self.exercise, 'role = "guided"', 'role = "guided", practises = [concept, concept]', "contract"),
             (self.exercise, "minutes = 15", "minutes = -1", "contract"),
         ]:

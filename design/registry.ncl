@@ -1,5 +1,5 @@
 # This file is generated. Do not edit it directly.
-# Edit wiki/wiki.ncl, design/competencies/cmp/CMP-*.ncl, design/plans/plan/PLAN-*/outcomes.ncl or their imports instead.
+# Edit wiki/wiki.ncl, design/competencies/cmp/*.ncl, design/plans/plan/PLAN-*/outcomes.ncl or their imports instead.
 # Regenerate with render_registry.py.
 let wiki = import "../wiki/registry.ncl" in
 {
@@ -69,26 +69,26 @@ let wiki = import "../wiki/registry.ncl" in
     pytest = wiki.tools.testing.pytest,
   },
   competencies = {
-    reproduce_discrepancy = "CMP-001",
-    trace_behavior = "CMP-002",
-    diagnose_discrepancy = "CMP-003",
-    evaluate_repairs = "CMP-004",
-    judge_compliance = "CMP-005",
-    evaluate_check = "CMP-006",
-    run_known_revision = "CMP-007",
-    explain_transformation = "CMP-008",
-    verify_deployment = "CMP-009",
-    prepare_change = "CMP-010",
-    communicate_evidence = "CMP-011",
-    inspect_stored_state = "CMP-012",
-    localize_reachability_failure = "CMP-013",
-    verify_access_rule = "CMP-014",
-    locate_code = "CMP-015",
-    interpret_ci_run = "CMP-016",
-    recover_service = "CMP-017",
-    prevent_credential_disclosure = "CMP-018",
-    reconcile_metric = "CMP-019",
-    determine_requirement = "CMP-020",
+    communicate_evidence = "CMP:communicate_evidence",
+    determine_requirement = "CMP:determine_requirement",
+    diagnose_discrepancy = "CMP:diagnose_discrepancy",
+    evaluate_check = "CMP:evaluate_check",
+    evaluate_repairs = "CMP:evaluate_repairs",
+    explain_transformation = "CMP:explain_transformation",
+    inspect_stored_state = "CMP:inspect_stored_state",
+    interpret_ci_run = "CMP:interpret_ci_run",
+    judge_compliance = "CMP:judge_compliance",
+    localize_reachability_failure = "CMP:localize_reachability_failure",
+    locate_code = "CMP:locate_code",
+    prepare_change = "CMP:prepare_change",
+    prevent_credential_disclosure = "CMP:prevent_credential_disclosure",
+    reconcile_metric = "CMP:reconcile_metric",
+    recover_service = "CMP:recover_service",
+    reproduce_discrepancy = "CMP:reproduce_discrepancy",
+    run_known_revision = "CMP:run_known_revision",
+    trace_behavior = "CMP:trace_behavior",
+    verify_access_rule = "CMP:verify_access_rule",
+    verify_deployment = "CMP:verify_deployment",
   },
   outcomes = {
     plan_03 = {

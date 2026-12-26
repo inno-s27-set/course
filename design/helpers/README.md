@@ -76,13 +76,16 @@ The course binding `r.principles.latest_accepted_update.id` resolves to `PRIN@TO
 
 ## Edit a competency
 
-Edit one [Nickel source](../competencies/cmp/CMP-001.ncl) per competency in `competencies/cmp/CMP-NNN.ncl`.
-The filename supplies the stable ID.
+Edit one [Nickel source](../competencies/cmp/reproduce_discrepancy.ncl) per competency in `competencies/cmp/<key>.ncl`.
+Declare both `id = "CMP:reproduce_discrepancy"` and `key = "reproduce_discrepancy"` in the record.
+The renderer checks that the key matches the filename stem and the ID suffix, and that both fields are unique.
 The [contract](../competencies/competency.ncl) checks the record when the renderer exports it.
 Keep adoption status separate from exam coverage.
 For required evidence, give the proposed minimum’s area in `exam.area`.
 For partial or optional evidence, omit that field and explain the limits in `exam.minimum`.
 Write Markdown links relative to the generated page beside the source.
+When a link names a competency by ID, match the destination filename to the ID suffix.
+The registry and HTML review check the generated pages and index table against the Nickel sources before using them.
 
 From the course root, run the following commands.
 
@@ -128,7 +131,8 @@ Keep the plan’s `notes` path for the instructor guide.
 
 Assign each concept, principle, tool and competency a unique lower snake_case `key` within its catalog.
 Set it in the wiki article for concepts, principles and tools and in the course Nickel source for competencies.
-For course records outside the wiki, use the canonical ID in the filename and heading and link the file from the catalog README.
+Competency filenames use the key. The generated heading and catalog link show the full ID.
+For example, `r.competencies.reproduce_discrepancy` resolves to `"CMP:reproduce_discrepancy"`.
 Keep the key and ID when editing a display title.
 
 > **Example — Lecture Polls.**
@@ -165,7 +169,7 @@ TOOL@TOPIC:shell//ripgrep
 
 A lone segment is a complete reference without `@`, because its tag already leads: `TOPIC:shell` and `TOPIC:containers/storage`.
 Use the defining topic in a term reference; membership in another topic is a relation, not another identity for the term.
-Flat numbered catalogue IDs such as `CMP-004` and `PLAN-07` keep their current form because they have no namespace or local key to join.
+Competencies use `CMP:<key>`, such as `CMP:evaluate_repairs`. Weekly plans retain numbered IDs such as `PLAN-07`.
 The operation example assumes an operation carries a local slug; until operations gain one, they are still referenced by 1-based position within their activity.
 
 ## Define a problem
@@ -464,7 +468,7 @@ let r = import "../../../../../design/registry.ncl" in
           result = "Only one output agrees with the rule.",
           role = "guided",
           tools = ["TOOL@TOPIC:python//python_interpreter"],
-          practises = ["CMP-004"],
+          practises = ["CMP:evaluate_repairs"],
         },
       ],
     },
@@ -682,7 +686,7 @@ uv run pytest design/helpers/tests/test_prerequisites.py
 > A student matches `POST /polls/17/vote` to the FastAPI route `POST /polls/{poll_id}/vote`, then follows the handler to the write.
 > FastAPI also manages application lifespan.
 > Locating the write requires no decision about startup or shutdown.
-> The `repeat-lookup` operation of `ACT@LAB-07//EX-02//inspect` assumes [source navigation](../competencies/cmp/CMP-015.md).
+> The `repeat-lookup` operation of `ACT@LAB-07//EX-02//inspect` assumes [source navigation](../competencies/cmp/locate_code.md).
 > Guided practice in `ACT@LAB-07//EX-02//join` comes later.
 > The filter demonstration samples stored state, leaving independent navigation untested.
 

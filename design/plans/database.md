@@ -46,18 +46,18 @@ Apply the [competency inclusion rules](../competencies/README.md#when-to-add-a-c
 - **Follow instructions.**
   Run a supplied script against the specified database and show its output.
   Record execution as practice, even if the student needed no help.
-- **Inspect stored state ([CMP-012](../competencies/cmp/CMP-012.md)).**
+- **Inspect stored state ([CMP:inspect_stored_state](../competencies/cmp/inspect_stored_state.md)).**
   Supply a read-only lookup for another voter.
   Ask whether Ana’s switch persisted.
   The student chooses the poll and voter, adapts the filters and shows A before the switch and B afterward.
   A successful query for Ben leaves the question open.
-- **Diagnose a discrepancy ([CMP-003](../competencies/cmp/CMP-003.md)).**
+- **Diagnose a discrepancy ([CMP:diagnose_discrepancy](../competencies/cmp/diagnose_discrepancy.md)).**
   If the display still credits Ana with A, the stored B weighs against a lost write.
   Ask the student to distinguish a stale read from a counting error by following the value into and out of the function that counts votes.
   The row alone cannot identify the fault.
 
 The [exam pilot](../assessment/assessment.md#individual-evidence-in-the-exam-pilot) permits other evidence sources.
-To assess CMP-012 for everyone, each variant would need a storage question and a marker would need to check each student’s selection, observations and interpretation.
+To assess CMP:inspect_stored_state for everyone, each variant would need a storage question and a marker would need to check each student’s selection, observations and interpretation.
 The current pilot reserves no time for that additional requirement.
 
 ## Teaching assumptions
@@ -137,7 +137,7 @@ Record official submission time only once the checker is available.
 
 ## Proposal — Separate a poll filter fault from a tally fault
 
-Retain the [sequential diagnosis](../competencies/cmp/CMP-003.md) pending separate patch, deployment and reset evidence.
+Retain the [sequential diagnosis](../competencies/cmp/diagnose_discrepancy.md) pending separate patch, deployment and reset evidence.
 
 Unscheduled Lab 07 draft.
 See the [pilot gaps](../curriculum/week-7.md#what-the-pilot-leaves-open) before implementing the sequential repairs.

@@ -99,7 +99,7 @@ It leaves the policy decision to stakeholders.
 
 ## Proposal — Locate the first wrong result on a request path
 
-Retain the [boundary trace](../competencies/cmp/CMP-002.md) for a response mapping defect.
+Retain the [boundary trace](../competencies/cmp/trace_behavior.md) for a response mapping defect.
 The Lab 07 tally replay ends before encoding.
 
 Proposed exercise.

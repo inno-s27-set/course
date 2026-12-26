@@ -4,6 +4,7 @@ from posixpath import normpath
 from typing import NamedTuple
 
 from format_views import format_pages
+from plans import competency_page
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, outcome_ref, ROUTINE, PLANS,
                    activity_operations, operation_learning, generated_notice, load_plans, scheduled, validate, validate_schedule)
@@ -160,7 +161,7 @@ def catalogue_title(ref, folder):
 
 
 def catalogue_link(ref, folder, prefix="../../../"):
-    path = wiki_path(ref) if folder == "wiki" else f"{folder}/{ref}.md"
+    path = wiki_path(ref) if folder == "wiki" else f"{folder}/{competency_page(ref)}"
     return f"[{catalogue_title(ref, folder)}]({prefix}{path})"
 
 

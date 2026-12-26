@@ -50,7 +50,7 @@ Decide separately whether every student will be assessed.
 
 > **Example.**
 > Two checkouts can both pass the smoke test.
-> Choosing the requested revision and spotting a mismatch warrants CMP-007 even when the student can already reproduce a failure.
+> Choosing the requested revision and spotting a mismatch warrants CMP:run_known_revision even when the student can already reproduce a failure.
 > Running the supplied command in a directory chosen by the TA practises one step of that competency.
 
 ## Competency records
@@ -69,32 +69,32 @@ Status describes adoption of the learning target.
 
 <!--
 This table is generated. Do not edit it directly.
-Edit design/competencies/cmp/CMP-*.ncl or their imports instead.
+Edit design/competencies/cmp/*.ncl or their imports instead.
 Regenerate with render_competency_records.py.
 -->
 
-| CMP                       | Title                                           | Status   | Exam pilot                                                          |
-| ------------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------- |
-| [CMP-001](cmp/CMP-001.md) | Reproduce a discrepancy                         | current  | Required · Failure and working comparison                           |
-| [CMP-002](cmp/CMP-002.md) | Trace system behavior                           | current  | Required · Matched observations across one boundary                 |
-| [CMP-003](cmp/CMP-003.md) | Diagnose the cause of a discrepancy             | current  | Required · Competing predictions and causal explanation             |
-| [CMP-004](cmp/CMP-004.md) | Evaluate competing repairs                      | current  | Required · Verified repair and live predictions for both candidates |
-| [CMP-005](cmp/CMP-005.md) | Judge compliance with supplied quality criteria | proposed | Required · Verdicts against supplied criteria                       |
-| [CMP-006](cmp/CMP-006.md) | Judge whether a check can detect a violation    | proposed | Required · Missed violation and adapted check on both outcomes      |
-| [CMP-007](cmp/CMP-007.md) | Run a known revision                            | proposed | Not required · Choosing the right checkout                          |
-| [CMP-008](cmp/CMP-008.md) | Explain how code transforms an input            | proposed | Not required · Predicting a value through code                      |
-| [CMP-009](cmp/CMP-009.md) | Verify a deployed revision                      | proposed | Not required · Matching reviewed, tested and deployed revisions     |
-| [CMP-010](cmp/CMP-010.md) | Prepare a focused change for review             | proposed | Not required · Selecting edits for staging                          |
-| [CMP-011](cmp/CMP-011.md) | Communicate evidence for a decision             | proposed | Partial · Explanation required, teammate replay untested            |
-| [CMP-012](cmp/CMP-012.md) | Inspect stored state for a specific case        | proposed | Not required · Selecting and interpreting a stored row              |
-| [CMP-013](cmp/CMP-013.md) | Localize a service reachability failure         | proposed | Not required · Comparing probes from two locations                  |
-| [CMP-014](cmp/CMP-014.md) | Verify an access rule                           | proposed | Not required · Checking denial and legitimate access                |
-| [CMP-015](cmp/CMP-015.md) | Locate code by responsibility                   | proposed | Not required · Finding the implementation from a route              |
-| [CMP-016](cmp/CMP-016.md) | Interpret a CI run                              | proposed | Not required · Distinguishing failed and skipped checks             |
-| [CMP-017](cmp/CMP-017.md) | Recover one service without losing state        | proposed | Not required · Restoring service while preserving data              |
-| [CMP-018](cmp/CMP-018.md) | Prevent credential disclosure                   | proposed | Not required · Recognizing exposure before sharing                  |
-| [CMP-019](cmp/CMP-019.md) | Reconcile a metric with its source records      | proposed | Not required · Checking what a dashboard counts                     |
-| [CMP-020](cmp/CMP-020.md) | Determine which requirement applies             | proposed | Not required · Resolving the rule for a given case                  |
+| CMP                                                                       | Title                                           | Status   | Exam pilot                                                          |
+| ------------------------------------------------------------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------- |
+| [CMP:communicate_evidence](cmp/communicate_evidence.md)                   | Communicate evidence for a decision             | proposed | Partial · Explanation required, teammate replay untested            |
+| [CMP:determine_requirement](cmp/determine_requirement.md)                 | Determine which requirement applies             | proposed | Not required · Resolving the rule for a given case                  |
+| [CMP:diagnose_discrepancy](cmp/diagnose_discrepancy.md)                   | Diagnose the cause of a discrepancy             | current  | Required · Competing predictions and causal explanation             |
+| [CMP:evaluate_check](cmp/evaluate_check.md)                               | Judge whether a check can detect a violation    | proposed | Required · Missed violation and adapted check on both outcomes      |
+| [CMP:evaluate_repairs](cmp/evaluate_repairs.md)                           | Evaluate competing repairs                      | current  | Required · Verified repair and live predictions for both candidates |
+| [CMP:explain_transformation](cmp/explain_transformation.md)               | Explain how code transforms an input            | proposed | Not required · Predicting a value through code                      |
+| [CMP:inspect_stored_state](cmp/inspect_stored_state.md)                   | Inspect stored state for a specific case        | proposed | Not required · Selecting and interpreting a stored row              |
+| [CMP:interpret_ci_run](cmp/interpret_ci_run.md)                           | Interpret a CI run                              | proposed | Not required · Distinguishing failed and skipped checks             |
+| [CMP:judge_compliance](cmp/judge_compliance.md)                           | Judge compliance with supplied quality criteria | proposed | Required · Verdicts against supplied criteria                       |
+| [CMP:localize_reachability_failure](cmp/localize_reachability_failure.md) | Localize a service reachability failure         | proposed | Not required · Comparing probes from two locations                  |
+| [CMP:locate_code](cmp/locate_code.md)                                     | Locate code by responsibility                   | proposed | Not required · Finding the implementation from a route              |
+| [CMP:prepare_change](cmp/prepare_change.md)                               | Prepare a focused change for review             | proposed | Not required · Selecting edits for staging                          |
+| [CMP:prevent_credential_disclosure](cmp/prevent_credential_disclosure.md) | Prevent credential disclosure                   | proposed | Not required · Recognizing exposure before sharing                  |
+| [CMP:reconcile_metric](cmp/reconcile_metric.md)                           | Reconcile a metric with its source records      | proposed | Not required · Checking what a dashboard counts                     |
+| [CMP:recover_service](cmp/recover_service.md)                             | Recover one service without losing state        | proposed | Not required · Restoring service while preserving data              |
+| [CMP:reproduce_discrepancy](cmp/reproduce_discrepancy.md)                 | Reproduce a discrepancy                         | current  | Required · Failure and working comparison                           |
+| [CMP:run_known_revision](cmp/run_known_revision.md)                       | Run a known revision                            | proposed | Not required · Choosing the right checkout                          |
+| [CMP:trace_behavior](cmp/trace_behavior.md)                               | Trace system behavior                           | current  | Required · Matched observations across one boundary                 |
+| [CMP:verify_access_rule](cmp/verify_access_rule.md)                       | Verify an access rule                           | proposed | Not required · Checking denial and legitimate access                |
+| [CMP:verify_deployment](cmp/verify_deployment.md)                         | Verify a deployed revision                      | proposed | Not required · Matching reviewed, tested and deployed revisions     |
 
 <!-- End competencies -->
 
@@ -106,19 +106,19 @@ The same exercise can reveal different needs for practice.
 > **Example — Lecture Polls.**
 > A student investigates an incorrect vote count.
 >
-> - A student can run the requested revision (CMP-007) yet fail to find a working comparison (CMP-001).
-> - Reading the loop that counts votes (CMP-008), tracing a request (CMP-002), inspecting storage (CMP-012) and locating a reachability failure (CMP-013) answer different questions during diagnosis (CMP-003).
-> - Checking the deployed build (CMP-009) and checking an access rule (CMP-014) require different evidence even when both support a compliance verdict (CMP-005).
-> - Choosing a repair (CMP-004), isolating its edits for review (CMP-010) and handing over reproducible evidence (CMP-011) can each succeed or fail independently.
+> - A student can run the requested revision (CMP:run_known_revision) yet fail to find a working comparison (CMP:reproduce_discrepancy).
+> - Reading the loop that counts votes (CMP:explain_transformation), tracing a request (CMP:trace_behavior), inspecting storage (CMP:inspect_stored_state) and locating a reachability failure (CMP:localize_reachability_failure) answer different questions during diagnosis (CMP:diagnose_discrepancy).
+> - Checking the deployed build (CMP:verify_deployment) and checking an access rule (CMP:verify_access_rule) require different evidence even when both support a compliance verdict (CMP:judge_compliance).
+> - Choosing a repair (CMP:evaluate_repairs), isolating its edits for review (CMP:prepare_change) and handing over reproducible evidence (CMP:communicate_evidence) can each succeed or fail independently.
 
-We recommend adopting CMP-007 through CMP-020 as explicit learning targets.
+We recommend adopting the 14 proposed competencies outside the six required exam targets as explicit learning targets.
 Instructors still need to review the proposed scope and decide where to collect individual evidence.
 The [topic review](../curriculum/topic-outcomes.md#what-the-topic-review-changes) explains which practice the six newest proposals would replace and why each needs separate feedback.
 They add no mandatory visits or passing requirements.
 
-**Recommend adopting CMP-005 and CMP-006 as separate targets.**
-A compliance verdict (CMP-005) concerns the system’s behavior.
-A verdict on a check (CMP-006) concerns the violations it can detect.
+**Recommend adopting CMP:judge_compliance and CMP:evaluate_check as separate targets.**
+A compliance verdict (CMP:judge_compliance) concerns the system’s behavior.
+A verdict on a check (CMP:evaluate_check) concerns the violations it can detect.
 Showing that a test misses a violation does not establish whether the running system violates the rule.
 Both decisions matter even when there is no repair to compare.
 
@@ -126,7 +126,7 @@ Both decisions matter even when there is no repair to compare.
 > A student can correctly accept the observed vote counts yet trust a test that would also accept the wrong distribution.
 > See the [worked example](#worked-example--should-we-change-how-votes-are-counted).
 
-Instructors still need to decide whether to adopt CMP-005 and CMP-006 and whether both judgments should be required for a pass.
+Instructors still need to decide whether to adopt CMP:judge_compliance and CMP:evaluate_check and whether both judgments should be required for a pass.
 Keep those decisions separate.
 Use the [exam pilot](../assessment/grading.md#pilot-before-setting-policy) to check whether students can produce both kinds of evidence in time and whether TAs agree on borderline submissions.
 
@@ -141,7 +141,8 @@ Try to construct a passing route that skips the action.
 Rotating cases across the group cannot establish that every student performed the action.
 
 The [individual evidence map](../assessment/assessment.md#individual-evidence-in-the-exam-pilot) and [proposed minimums](../assessment/grading.md#proposed-minimums) govern the pilot.
-CMP-001 through CMP-003 contribute to investigation and CMP-004 through CMP-006 to evaluation.
+Investigation covers reproduction, tracing and diagnosis.
+Evaluation covers repairs, compliance and the ability of a check to detect violations.
 The third minimum, independence, requires live reasoning on a changed case.
 All three would be required to pass.
 There is no separate pass mark per record.
@@ -183,20 +184,20 @@ Ana votes A, Ben votes B, then Ana switches to B.
 Only the latest vote per person counts.
 For this exercise, staff also require the result within 500 ms on the supplied fixture.
 
-**Check the test ([CMP-006](cmp/CMP-006.md)).**
+**Check the test ([CMP:evaluate_check](cmp/evaluate_check.md)).**
 Suppose a reviewer replaces the example’s exact comparison with `assert sum(actual.values()) == 2`.
 Both A = 1, B = 1 and A = 0, B = 2 pass.
 The first result could come from keeping Ana’s first vote.
 Compare the counts for both options with `{"A": 0, "B": 2}` instead.
 This rejects the first result and accepts the second, but still says nothing about response time.
 
-**Check the system ([CMP-005](cmp/CMP-005.md)).**
+**Check the system ([CMP:judge_compliance](cmp/judge_compliance.md)).**
 Suppose the unchanged system returns A = 0, B = 2 in 320 milliseconds.
 Both criteria hold for this run.
 Keep the implementation and strengthen the test.
 If only the total and elapsed time were recorded, the timing verdict would stand and the distribution would remain unknown.
 
-**Compare repairs ([CMP-004](cmp/CMP-004.md)).**
+**Compare repairs ([CMP:evaluate_repairs](cmp/evaluate_repairs.md)).**
 Now suppose a faulty version counts all three votes, including Ana’s superseded vote.
 The report mentions only the inflated total.
 Reset the poll before each replay.
@@ -229,8 +230,8 @@ The runs leave larger polls untested.
 Students use Python assertions, HTTP requests, SQL queries and debugger observations to gather evidence.
 
 > **Example — Lecture Polls.**
-> Inspecting a stored choice helps [trace a vote](cmp/CMP-002.md).
-> Explaining why that observation rules out a cause contributes to [diagnosis](cmp/CMP-003.md).
+> Inspecting a stored choice helps [trace a vote](cmp/trace_behavior.md).
+> Explaining why that observation rules out a cause contributes to [diagnosis](cmp/diagnose_discrepancy.md).
 
 Everyone practises debugger use and takes part in an individual formative lab check.
 For a changed request, each student chooses a breakpoint, runs to it and shows the TA a relevant value and the caller.
@@ -245,8 +246,8 @@ Students choose their tools for independent investigations.
 
 Link directly to the generated Markdown record.
 [Edit its Nickel source](../helpers/README.md#edit-a-competency) to change the record or its row in the table.
-Assign the next unused number above the highest issued ID.
+Choose a short verb phrase in snake_case for the key and declare the full ID as `CMP:<key>`.
 Keep IDs when renaming or moving competencies and never reuse retired IDs.
 
 > **Example.**
-> Refer to diagnosis as [CMP-003](cmp/CMP-003.md).
+> Refer to diagnosis as [CMP:diagnose_discrepancy](cmp/diagnose_discrepancy.md).

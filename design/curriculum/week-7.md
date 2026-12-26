@@ -17,7 +17,7 @@ Use the directories in the brief at the [course pin](../labs/lifecycle.md#instru
 
 ## Finding the vote handler
 
-[Locate code by responsibility](../competencies/cmp/CMP-015.md) already covers matching a route to a handler and following the calls to the decision.
+[Locate code by responsibility](../competencies/cmp/locate_code.md) already covers matching a route to a handler and following the calls to the decision.
 The [Week 6 lab](../plans/plan/PLAN-06/README.md#lab--180-min) asks students to match the switch to a handler in its first investigation (draft `EX@LAB-06//EX-02`).
 The lecture compares an inline rule with a service call.
 The [worked example](../plans/backend.md#worked-example) starts after decoding, and the [check](../plans/plan/PLAN-06/README.md#check--apply) samples the input, caller and branch at a breakpoint.
@@ -31,7 +31,7 @@ None shows how students learn to match a concrete request to a parameterized rou
 > The request ID identifies one exchange.
 
 The [prerequisite report](prerequisites.md) therefore leaves earlier coverage unknown.
-The [first attempt](../plans/plan/PLAN-07/README.md#operations-and-tools) assumes CMP-015 in `inspect` before guided practice in `join` and `page`.
+The [first attempt](../plans/plan/PLAN-07/README.md#operations-and-tools) assumes CMP:locate_code in `inspect` before guided practice in `join` and `page`.
 The [filter demonstration](../plans/plan/PLAN-07/README.md#assessment-coverage) samples stored state.
 For TASK-116, record whether students find the handler before seeing the component map or receiving a route hint, and time any help separately.
 

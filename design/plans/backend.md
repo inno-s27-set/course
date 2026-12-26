@@ -66,7 +66,7 @@ Instructor references include [FastAPI debugging](https://fastapi.tiangolo.com/t
 
 ## Proposal — Locate a wrong choice in the voting rule
 
-Retain the wrong-choice [branch diagnosis](../competencies/cmp/CMP-008.md) separately from Week 6’s status decision.
+Retain the wrong-choice [branch diagnosis](../competencies/cmp/explain_transformation.md) separately from Week 6’s status decision.
 
 Proposed exercise.
 Predict the new choice and locate the first incorrect value for Ana.

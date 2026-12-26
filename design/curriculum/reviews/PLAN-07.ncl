@@ -85,7 +85,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       item = c.evaluate_check,
       requires = [
         need
-          "design/competencies/cmp/CMP-006.md#L12-L20"
+          "design/competencies/cmp/evaluate_check.md#L12-L20"
           oracle
           "apply"
           "To identify a violation that escapes a check, determine which observed values decide whether it passes.",

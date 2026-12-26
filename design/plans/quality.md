@@ -166,7 +166,7 @@ No extra graded deliverable is needed.
 
 ## Proposal — Judge a results latency claim
 
-Retain for [quality evaluation](../competencies/cmp/CMP-005.md).
+Retain for [quality evaluation](../competencies/cmp/judge_compliance.md).
 Use report interpretation only until the workload is rehearsed.
 
 Proposed exercise.

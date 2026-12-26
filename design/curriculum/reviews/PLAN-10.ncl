@@ -77,7 +77,7 @@ in
         {
           item = c.trace_behavior,
           performance = "apply",
-          source = "design/competencies/cmp/CMP-003.md#L12-L18",
+          source = "design/competencies/cmp/diagnose_discrepancy.md#L12-L18",
           reason = "The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations.",
         }
       ],

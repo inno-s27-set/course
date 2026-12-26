@@ -5,6 +5,7 @@ import json
 import re
 
 from format_views import format_page
+from plans import competency_page
 from plans import HELPERS, activity_operations, catalogue_title, export_nickel, generated_notice, load_plans, operation_ref_for_step, scheduled
 from render_briefs import exercise_requirements, specification_gaps
 from render_competencies import load_competencies
@@ -28,8 +29,10 @@ def input_revision(plan, profiles, target, root=DESIGN):
             paths.add(str(source.relative_to(root)))
     for outcome in plan.get("outcomes", []):
         for ref in outcome.get("targets", []):
-            if isinstance(ref, str) and re.fullmatch(r"CMP-[0-9]{3}", ref):
-                paths.add(f"competencies/cmp/{ref}.md")
+            try:
+                paths.add(f"competencies/cmp/{competency_page(ref)}")
+            except ValueError:
+                continue  # Reported by design_gaps.
     digest = sha256(json.dumps([profiles, target], sort_keys=True).encode())
     for path in sorted(paths):
         source = root / path

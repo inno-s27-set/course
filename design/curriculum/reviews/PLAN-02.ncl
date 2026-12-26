@@ -85,7 +85,7 @@ let workflow = [t.git.id, t.github.id, t.github_actions.id, c.interpret_ci_run, 
         {
           item = revision,
           performance = "apply",
-          source = "design/competencies/cmp/CMP-009.md#L12-L19",
+          source = "design/competencies/cmp/verify_deployment.md#L12-L19",
           reason = "Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct.",
         }
       ],

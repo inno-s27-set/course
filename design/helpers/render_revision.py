@@ -21,7 +21,7 @@ def cell(value):
 
 
 def material(item):
-    folder = "competencies/cmp" if item.startswith("CMP-") else "wiki"
+    folder = "competencies/cmp" if item.startswith("CMP:") else "wiki"
     return catalogue_link(item, folder, "").replace(f"[{item} · ", "[", 1)
 
 

@@ -86,7 +86,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
         {
           item = unit,
           performance = "apply",
-          source = "design/competencies/cmp/CMP-019.md#L12-L18",
+          source = "design/competencies/cmp/reconcile_metric.md#L12-L18",
           reason = "Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity.",
         }
       ],

@@ -111,7 +111,7 @@ See [staging access paths](networking.md#staging-access-paths).
 
 ## Proposal — Verify who can close a poll
 
-Retain for [access verification](../competencies/cmp/CMP-014.md).
+Retain for [access verification](../competencies/cmp/verify_access_rule.md).
 Two signed-in teachers leave the missing-session case open.
 
 Proposed exercise.

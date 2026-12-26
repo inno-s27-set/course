@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from plans import export_nickel
-from render_registry import FOLDERS, HELPERS, generate
+from render_registry import HELPERS, generate
 
 
 def export(path):
@@ -18,9 +18,7 @@ class RegistryTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.course = Path(directory.name)
         self.design = self.course / "design"
-        for folder in FOLDERS:
-            namespace = Path(folder).parent
-            copytree(HELPERS.parent / namespace, self.design / namespace)
+        copytree(HELPERS.parent / "competencies", self.design / "competencies")
         copy(HELPERS.parent / "contracts.ncl", self.design)
         copytree(HELPERS.parents[1] / "wiki", self.course / "wiki")
         self.concept = self.course / "wiki/database.ncl"
@@ -43,11 +41,21 @@ class RegistryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate outcome"):
                 generate(self.design, check=False)
 
-    def test_competency_key_comes_from_nickel(self):
-        source = self.design / "competencies/cmp/CMP-001.ncl"
-        source.write_text(source.read_text().replace("reproduce_discrepancy", "replay_case"))
-        generate(self.design, check=False)
-        self.assertEqual(export(self.output)["competencies"]["replay_case"], "CMP-001")
+    def test_competency_key_must_match_declared_id(self):
+        source = self.design / "competencies/cmp/reproduce_discrepancy.ncl"
+        source.write_text(source.read_text().replace('key = "reproduce_discrepancy"', 'key = "replay_case"'))
+        with self.assertRaisesRegex(ValueError, "ID, key and filename"):
+            generate(self.design, check=False)
+
+    def test_invalid_competency_index(self):
+        guide = self.design / "competencies/README.md"
+        original = guide.read_text()
+        row = next(line for line in original.splitlines() if line.startswith("| [CMP:trace_behavior]"))
+        for replacement in (row + "\n" + row, row.replace("CMP:trace_behavior", "CMP:locate_code")):
+            with self.subTest(replacement=replacement):
+                guide.write_text(original.replace(row, replacement))
+                with self.assertRaisesRegex(ValueError, "Stale .*README.md"):
+                    generate(self.design, check=False)
 
     def test_title_change_preserves_bindings(self):
         self.concept.write_text(self.concept.read_text().replace("Composite key", "Compound key"))

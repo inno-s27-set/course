@@ -85,7 +85,7 @@ let project = point "software_project" "2026 customer access" & { timing = "unkn
         {
           item = auth,
           performance = "apply",
-          source = "design/competencies/cmp/CMP-014.md#L12-L18",
+          source = "design/competencies/cmp/verify_access_rule.md#L12-L18",
           reason = "Choosing permitted and restricted controls requires applying the action and resource rule to each actor.",
         }
       ],
