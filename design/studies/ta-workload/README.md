@@ -1,7 +1,7 @@
 # TA workload
 
 How many students can one TA visit before the lab closes if six required checks move to the first checkpoint?
-Run the [simulator](../../helpers/simulate_workload.py) from the repository root with Python 3.11 or later.
+Run the [simulator](../../helpers/simulate_workload.py) from the repository root with the course’s uv environment.
 
 ```sh
 uv run python design/helpers/simulate_workload.py --plan PLAN-07
@@ -15,7 +15,7 @@ The comparison skips plans without the shared routine or timed checkpoints and e
 
 ## Change the assumptions
 
-Edit [scenarios.toml](scenarios.toml) to change the hypothetical demand for 25 students.
+Edit [scenarios.ncl](scenarios.ncl) to change the hypothetical demand for 25 students.
 The two scenarios use the same help requests, optional checks and departure reviews.
 Only the timing of required checks changes.
 Each array entry represents one arrival in minutes after the named event.

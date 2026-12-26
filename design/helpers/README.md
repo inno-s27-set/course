@@ -541,24 +541,24 @@ Keep the two pilots' interface choices local to them.
 
 ### Record a judgment or rehearsal
 
-Store optional evidence in `plans/plan/PLAN-NN/review.toml` beside the plan.
+Store optional evidence in `plans/plan/PLAN-NN/review.ncl` beside the plan.
 Copy the current input revision printed in the generated weekly review only after inspecting those inputs.
 It covers the plan, lecture material, session, slide coverage, outcome competencies, weekly target, check classifications and scheduled catalog records.
 It also includes the private lab’s top-level Nickel files and exercise specs, including draft prompts.
 A changed input makes prior evidence stale.
 Repeat the affected review or walkthrough before updating the revision.
 
-- In `[review]`, record `revision`, `reviewer`, the judgment of decision quality in `decisions`, and the judgment of evidence sufficiency in `evidence`.
+- In the `review` record, record `revision`, `reviewer`, the judgment of decision quality in `decisions`, and the judgment of evidence sufficiency in `evidence`.
   Use `verdict = "accepted"` or `"revise"`.
 - For an exercise schedule, use the lab commit pinned in the course and set `environment` under `lab` to the exact tested configuration.
-  Report each activity’s observed `result` in a table such as `[rehearsal.observations."ACT@LAB-07//EX-04//compare"]`.
+  Report each activity’s observed `result` in a record such as `rehearsal.observations."ACT@LAB-07//EX-04//compare" = { result = "Matched the expected count" }`.
   Include draft activities by their report ID and qualify capability keys as `"CAP@LAB-07//EX-04//replay"`.
-- In `[rehearsal]`, record `revision`, `observer`, matching `build` and `environment`, measured `minutes` and unresolved `deviations`.
+- In the `rehearsal` record, record `revision`, `observer`, matching `build` and `environment`, measured `minutes` and unresolved `deviations`.
   The budget covers the scheduled investigation or defense work excluding the shared routine.
   Use `deviations = []` only after checking for discrepancies.
   Record a successful run as `verdict = "passed"`.
-- In `[rehearsal.capabilities]`, record each scheduled capability as `"provided"`, `"missing"` or `"unverified"`.
-  If there are no required capabilities, include the empty table to record that review.
+- In `rehearsal.capabilities`, record each scheduled capability as `"provided"`, `"missing"` or `"unverified"`.
+  If there are no required capabilities, set `rehearsal.capabilities = {}` to record that review.
   Only a complete run within budget with all capabilities provided can pass.
   Retain sensitive traces in the private repository.
 

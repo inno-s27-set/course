@@ -2,7 +2,7 @@
 id: doc-3
 title: From competency progression to exercise requirements and instructor briefs
 created_date: '2026-12-21T15:35:19Z'
-updated_date: '2026-12-22T17:28:40Z'
+updated_date: '2026-12-26T06:51:27Z'
 labels:
   - curriculum
 ---
@@ -38,7 +38,7 @@ git diff --check
 
 ## TASK-107 · Trace competency progression across the eleven weekly plans
 
-Start with `design/curriculum/competencies.toml`.
+Start with `design/curriculum/competencies.ncl`.
 
 1. Use the CMP IDs from TASK-15. Enumerate active targets, their dependencies and expected performance. Join plan keys to outcomes, activities and check profiles in teaching order.
 2. For each decision record who chooses the observation, predicts and explains it, which help is permitted and what changes in a later case. Show the planned path alongside gaps. Leave actual hints to delivery records.

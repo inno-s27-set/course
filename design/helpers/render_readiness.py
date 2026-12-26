@@ -3,10 +3,9 @@ import argparse
 from hashlib import sha256
 import json
 import re
-import tomllib
 
 from format_views import format_page
-from plans import HELPERS, activity_operations, catalogue_title, generated_notice, load_plans, operation_ref_for_step, scheduled
+from plans import HELPERS, activity_operations, catalogue_title, export_nickel, generated_notice, load_plans, operation_ref_for_step, scheduled
 from render_briefs import exercise_requirements, specification_gaps
 from render_competencies import load_competencies
 
@@ -167,7 +166,7 @@ def build_status(plan):
 def render(root=DESIGN):
     data = load_competencies(root / "curriculum")
     notice = generated_notice("render_readiness.py", "design/plans/plan/PLAN-*/plan.ncl",
-                              "Edit weekly plans, review.toml files or design/curriculum/competencies.ncl.")
+                              "Edit weekly plans, review.ncl files or design/curriculum/competencies.ncl.")
     lines = [notice, "", "# Weekly planning review", "",
              "The first four columns after the week check authored fields independently. "
              "Instructor review and rehearsal require separate records. No column grants release approval.",
@@ -186,8 +185,8 @@ def render(root=DESIGN):
         if not target:
             gaps[1].append("Missing weekly target in [competencies.ncl](../curriculum/competencies.ncl)")
         revision = input_revision(plan, profiles, target, root)
-        path = root / "plans" / folder / "review.toml"
-        record = tomllib.loads(path.read_text()) if path.exists() else {}
+        path = root / "plans" / folder / "review.ncl"
+        record = export_nickel(path) if path.exists() else {}
         review, rehearsal, issues = evidence(plan, requirements, revision, record)
         if not issues and (any(gaps) or review != "Accepted"):
             rehearsal = "Pending review"
@@ -200,7 +199,7 @@ def render(root=DESIGN):
         source = f"[Plan]({folder}/plan.ncl)"
         brief = f"[Brief]({folder}/brief.md)"
         exercises = f"[Exercises]({folder}/brief.md#scheduled-lab-exercises)"
-        evidence_link = f"[Evidence]({folder}/review.toml)" if path.exists() else "[Evidence guide](../helpers/README.md#weekly-planning-review)"
+        evidence_link = f"[Evidence]({folder}/{path.name})" if path.exists() else "[Evidence guide](../helpers/README.md#weekly-planning-review)"
         details.extend(["", f"## Week {week}", "",
                         f"{source} · {plan['status']} · {brief} · {exercises} · {evidence_link}", "",
                         f"Input revision `{revision}`", ""])

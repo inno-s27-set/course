@@ -1,9 +1,8 @@
 """Simulate one TA serving a queue of hypothetical lab requests."""
 import argparse
 from dataclasses import dataclass
-import tomllib
 
-from plans import HELPERS, ROUTINE, load_plans
+from plans import HELPERS, ROUTINE, export_nickel, load_plans
 
 STUDY = HELPERS.parent / "studies" / "ta-workload"
 
@@ -88,7 +87,7 @@ def main():
     plans = {p["id"]: p for p in load_plans().values()}
     if args.plan and args.plan not in plans:
         parser.error(f"unknown plan {args.plan}")
-    config = tomllib.loads((STUDY / "scenarios.toml").read_text())
+    config = export_nickel(STUDY / "scenarios.ncl")
     scenarios = config.pop("scenarios")
     common = config.pop("common")
     briefing, closing = config.pop("briefing"), config.pop("closing")
