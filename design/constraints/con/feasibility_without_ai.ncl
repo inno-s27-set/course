@@ -12,4 +12,4 @@
 
     See [independent work](../../competencies/README.md#conditions-for-independent-work).
   "%,
-}
+} | (import "../constraint.ncl")

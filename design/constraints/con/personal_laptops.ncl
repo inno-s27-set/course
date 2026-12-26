@@ -15,4 +15,4 @@
     [Slow programs under WSL](../../pain-points/pp/PP-016.md) illustrate why startup checks on personal machines should include performance.
     The report gives no basis for generalizing to every Windows laptop.
   "%,
-}
+} | (import "../constraint.ncl")

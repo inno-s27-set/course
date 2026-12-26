@@ -13,4 +13,4 @@
     Reports of [debugging difficulty](../../pain-points/pp/PP-002.md) and [poor system understanding](../../pain-points/pp/PP-003.md) illustrate why this matters.
     The reports leave open whether the same students experienced both.
   "%,
-}
+} | (import "../constraint.ncl")

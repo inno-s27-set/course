@@ -10,4 +10,4 @@
 
     See [shared competency targets](../../competencies/README.md).
   "%,
-}
+} | (import "../constraint.ncl")

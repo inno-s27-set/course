@@ -15,4 +15,4 @@
     [Lab 0](../../curriculum/weeks.md#lab-0-and-the-first-meeting) is setup work for week 1.
     Week 11 has only lab 11, reserved for individual defenses.
   "%,
-}
+} | (import "../constraint.ncl")

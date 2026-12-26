@@ -10,4 +10,4 @@
 
     See [environment checks](../../course-decisions/cdr/CDR-001.md#environment-checks).
   "%,
-}
+} | (import "../constraint.ncl")

@@ -10,4 +10,4 @@
 
     See [lab preparation](../../course-decisions/cdr/CDR-003.md#what-to-teach-first).
   "%,
-}
+} | (import "../constraint.ncl")

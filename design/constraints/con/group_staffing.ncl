@@ -11,4 +11,4 @@
 
     See [defense capacity](defense_capacity.md).
   "%,
-}
+} | (import "../constraint.ncl")

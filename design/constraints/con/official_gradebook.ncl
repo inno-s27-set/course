@@ -10,4 +10,4 @@
 
     See the [grading baseline](../../assessment/assessment.md#grading-baseline-for-the-individual-exam).
   "%,
-}
+} | (import "../constraint.ncl")

@@ -10,4 +10,4 @@
 
     See [time to learn required tools](tool_learning_time.md).
   "%,
-}
+} | (import "../constraint.ncl")

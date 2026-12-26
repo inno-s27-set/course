@@ -12,4 +12,4 @@
     [Earlier setup delays](../../pain-points/pp/PP-001.md) illustrate how practice time could shrink.
     The allocation above comes from the timetable, with no measured historical loss available.
   "%,
-}
+} | (import "../constraint.ncl")

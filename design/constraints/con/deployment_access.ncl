@@ -11,4 +11,4 @@
 
     See [deployment from source](../../course-decisions/cdr/CDR-001.md).
   "%,
-}
+} | (import "../constraint.ncl")

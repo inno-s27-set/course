@@ -10,4 +10,4 @@
 
     See the [exam rules](../../assessment/exam.md#lab-10) and [feasibility without AI](feasibility_without_ai.md).
   "%,
-}
+} | (import "../constraint.ncl")

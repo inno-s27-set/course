@@ -8,4 +8,4 @@
     **Retired** — Personal practice forks are a [deployment choice](../../course-decisions/cdr/CDR-001.md#practice-forks).
     This ID remains available for earlier references.
   "%,
-}
+} | (import "../constraint.ncl")

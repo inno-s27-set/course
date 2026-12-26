@@ -78,7 +78,8 @@ The course binding `r.principles.latest_accepted_update.id` resolves to `PRIN@TO
 
 Edit one [Nickel source](../constraints/con/entry_skills.ncl) per constraint in `constraints/con/<key>.ncl`.
 Use a stable slug such as `key = "entry_skills"` and the full `id = "CON:entry_skills"`.
-The [contract](../constraints/constraint.ncl) requires a topic, status and Markdown body.
+Each record applies the [contract](../constraints/constraint.ncl), which documents each field and requires a topic, status and Markdown body.
+To look up a field from the course root, run `nickel query --field origin design/constraints/con/investigation_time.ncl`.
 Active records also need an origin of `given` or `derived`.
 Write links relative to the adjacent Markdown page.
 The renderer checks IDs, filenames and local constraint links and groups the [index](../constraints/README.md) by topic.
