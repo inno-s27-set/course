@@ -35,4 +35,4 @@
     Editing the report cannot invalidate copies already seen.
     See the [security example](../../plans/security.md#deployment-and-secrets).
   "%,
-}
+} | (import "../competency.ncl")

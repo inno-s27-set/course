@@ -29,4 +29,4 @@
     Staff supply a short report template, scenario and run results.
   "%,
   rationale = "A teammate deciding whether to release a change needs to distinguish what was measured from what was assumed.",
-}
+} | (import "../competency.ncl")

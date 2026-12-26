@@ -29,4 +29,4 @@
     Staff supply a seeded database, schema, read-only access and a working lookup for another case.
   "%,
   rationale = "A maintainer needs to distinguish a lost update from a display problem before changing the storage code.",
-}
+} | (import "../competency.ncl")

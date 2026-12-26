@@ -43,4 +43,4 @@
     The student independently selects the observations and explains how they support each verdict.
   "%,
   rationale = "A reviewer can accept a change for a specified workload while leaving performance at higher loads open.",
-}
+} | (import "../competency.ncl")

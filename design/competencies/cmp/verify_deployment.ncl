@@ -31,4 +31,4 @@
     Staff supply the review and CI records, staging URL, build lookup and guided deployment steps.
   "%,
   rationale = "A customer may still be using an older build after the reviewed change passes CI.",
-}
+} | (import "../competency.ncl")

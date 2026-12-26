@@ -26,4 +26,4 @@
     Staff supply a prepared branch, patch, task description and Git reference.
   "%,
   rationale = "A focused diff lets a teammate review the intended fix without accidentally publishing local configuration.",
-}
+} | (import "../competency.ncl")

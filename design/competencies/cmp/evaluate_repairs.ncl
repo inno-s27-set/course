@@ -34,4 +34,4 @@
   dependencies = "[Reproduction](reproduce_discrepancy.md) and [diagnosis](diagnose_discrepancy.md) when evaluating repairs for the fault under investigation.",
   permitted_support = "See the [shared conditions for independent work](../README.md#conditions-for-independent-work).",
   rationale = "A reviewer must be able to spot a change that passes existing tests while violating a requirement on an uncovered case.",
-}
+} | (import "../competency.ncl")

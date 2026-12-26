@@ -29,4 +29,4 @@
     Staff supply an ownership rule, two teacher sessions, a working close request and reset instructions.
   "%,
   rationale = "A release reviewer needs to check both that unauthorized changes are blocked and that legitimate users can still work.",
-}
+} | (import "../competency.ncl")

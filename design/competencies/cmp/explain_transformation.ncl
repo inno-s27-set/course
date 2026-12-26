@@ -25,4 +25,4 @@
     Staff supply a short Python function, a runnable example and a reference for loops and dictionaries.
   "%,
   rationale = "A reviewer can explain the effect of changing an assignment even when the current program behaves correctly.",
-}
+} | (import "../competency.ncl")

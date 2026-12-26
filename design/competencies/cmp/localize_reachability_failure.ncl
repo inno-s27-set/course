@@ -28,4 +28,4 @@
     Staff supply a host diagram, port mapping, working probe examples and guided VM access.
   "%,
   rationale = "A team preparing a demo needs to know where to investigate when a service works only on the host.",
-}
+} | (import "../competency.ncl")

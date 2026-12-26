@@ -23,4 +23,4 @@
   dependencies = "None within SET.",
   permitted_support = "See the [shared conditions for independent work](../README.md#conditions-for-independent-work).",
   rationale = "During a customer trial, a teammate needs a repeatable example to investigate a report and a working case to check for regressions.",
-}
+} | (import "../competency.ncl")

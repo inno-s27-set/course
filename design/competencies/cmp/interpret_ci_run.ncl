@@ -31,4 +31,4 @@
     A release reviewer can match the right revision to staging yet mistake a missing API result for a failing assertion.
     See the [integration example](../../plans/integration.md#proposed-practice-and-checks).
   "%,
-}
+} | (import "../competency.ncl")

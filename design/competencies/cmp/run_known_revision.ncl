@@ -32,4 +32,4 @@
     Staff supply a prepared environment, revision identifier, run and reset instructions and a shell reference.
   "%,
   rationale = "A teammate needs to know which version produced a result before trying to reproduce it.",
-}
+} | (import "../competency.ncl")

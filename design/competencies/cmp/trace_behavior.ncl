@@ -29,4 +29,4 @@
   "%,
   permitted_support = "See the [shared conditions for independent work](../README.md#conditions-for-independent-work).",
   rationale = "A teammate using an architecture diagram needs to connect the responsibilities shown there to what the running system actually does.",
-}
+} | (import "../competency.ncl")

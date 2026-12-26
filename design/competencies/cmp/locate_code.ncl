@@ -39,4 +39,4 @@
     A maintainer who can read a supplied function may still change the display when the shared calculation needs attention.
     See the [architecture example](../../plans/architecture.md#proposed-teaching-and-assessment-for-agreed-outcomes).
   "%,
-}
+} | (import "../competency.ncl")

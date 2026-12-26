@@ -40,4 +40,4 @@
     The student independently chooses the counterexample and the revision, then explains the before and after results.
   "%,
   rationale = "A team relying on a passing suite needs to know which regressions could still reach users.",
-}
+} | (import "../competency.ncl")
