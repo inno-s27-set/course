@@ -124,6 +124,16 @@
 - [ ] Frontmatter in generated files - just for important info like status and generated_from
 - [ ] Convert pain points, risks, tos
 - [ ] in helpers, move render_* to helpers/render
+- [ ] don't use the word "tally"
+- [ ] don't track revision in plans/review.md?
+- [ ] Remove OUT-02 ids
+- [ ] competencies - use record for indicators
+- [ ] Contract in competencies
+- [ ] CDR about using nickel and making all entities clickable
+- [ ] registry - map to values, not accessors
+- [ ] which concepts we skip
+- [ ] CDR about using Nickel 
+- [ ] CDR about support go to (Ctrl+click) for all identifiable (having an ID) entities
 
 ## Indicators
 
