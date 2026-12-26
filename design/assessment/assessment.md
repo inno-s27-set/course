@@ -42,7 +42,7 @@
 - [Attendance and early departure](#attendance-and-early-departure)
   - [Recording lab attendance](#recording-lab-attendance)
 - [Formative practical checks](#formative-practical-checks)
-  - [Eligible practical checkpoints](#eligible-practical-checkpoints)
+  - [Exercise checkpoints](#exercise-checkpoints)
   - [Requesting a practical check](#requesting-a-practical-check)
   - [Balancing help and practical checks](#balancing-help-and-practical-checks)
   - [TA-initiated checks](#ta-initiated-checks)
@@ -743,21 +743,16 @@ An incorrect answer carries no penalty.
 Guide the student through the demonstration and count it as complete.
 The checks carry no points, and a suggestion for further practice does not reopen a completed check.
 
-### Eligible practical checkpoints
+### Exercise checkpoints
 
-For each required investigation in labs 2–9, the instructor designates at least one checkpoint where a student can demonstrate the [skill for that period](#frequency).
-Label each checkpoint **Practice** or **Eligible for a practical check** in the student tasks and instructor guide.
+Each exercise ends with one checkpoint containing one or more questions about that exercise.
+A TA may ask any published question and follow up on the student's explanation.
+Students can use every question for practice and continue working while they wait for a TA.
+Keep the evidence available or explain how to reproduce it after moving on.
 
-- **Practice** — Students can try the prompt and ask for help at any time.
-  Completing this step alone does not satisfy the required check.
-- **Eligible for a practical check** — Students can [request a TA check on the SET site](#requesting-a-practical-check) here.
-  The TA chooses a published question and may ask a follow-up.
-  Guide students who are struggling through the eligible demonstration and record it as guided.
-
-In week 7, opening psql and running the supplied query alone are practice.
-For the [local pilot](../plans/plan/PLAN-07/README.md#instructor-guide), sample the working switch or the candidate verdicts.
-The earlier deployment proposal instead samples [the filter repair](#verify-the-first-repair) or [a fresh switch](#verify-the-second-repair).
+In labs 2–9, choose questions that let students demonstrate the [skill for that period](#frequency).
 One demonstration completes the check for the period.
+If a student needs help, guide them through the demonstration and record it as guided.
 
 ### Requesting a practical check
 
@@ -767,7 +762,7 @@ Raise your hand for questions or technical help.
 A raised hand does not reserve a place in the check queue.
 
 On the SET site, show each student their own scheduled lab and completion status for each period.
-List the current lab’s eligible checkpoints with their published questions.
+List the current lab’s checkpoints with their published questions.
 You can request a check before your scheduled lab within the same period (weeks 2–5 or weeks 6–9).
 
 > **Example.**
@@ -776,10 +771,10 @@ You can request a check before your scheduled lab within the same period (weeks 
 
 If the TA cannot fit in your early request, keep your original scheduled lab.
 
-1. When you reach an eligible checkpoint, select it and choose **Request TA check**.
+1. When you reach a checkpoint, select it and choose **Request TA check**.
 2. Check that the site shows **Queued** alongside your selected checkpoint.
    Continue working while you wait.
-3. If you reach another eligible checkpoint, you can select it and choose **Update checkpoint**.
+3. If you reach another checkpoint, you can select it and choose **Update checkpoint**.
    You keep your place in the queue.
 4. When the TA visits, demonstrate the step and respond to the question they choose.
    The site shows **Complete** once the TA records the demonstration.
@@ -801,7 +796,7 @@ Queued checks keep their order when TAs resume them.
 
 ### TA-initiated checks
 
-A TA may offer a check on the spot to a student who is due one and has reached an eligible checkpoint.
+A TA may offer a check on the spot to a student who is due one and has reached a checkpoint.
 The demonstration is recorded the same way as a requested check.
 Students do not need to monitor their own progress to receive one.
 
@@ -809,8 +804,8 @@ Students do not need to monitor their own progress to receive one.
 
 Course staff organize the same questions by checkpoint in the student task text and the instructor guide.
 Start by asking “What have you done so far?”
-For a required check, choose a question at a completed eligible checkpoint.
-If none is ready, offer guidance, use an eligible checkpoint from an earlier lab for the same period or return later.
+For a required check, choose a question at a completed checkpoint.
+If none is ready, offer guidance, use a checkpoint from an earlier lab for the same period or return later.
 
 Show the demonstration request to students in the lab task.
 Keep the expected observation and the suggested hint in the instructor guide for the same checkpoint.
@@ -822,14 +817,10 @@ They also ask what evidence shows whether the backend is responding.
 
 #### Verify the first repair
 
-**Eligible for a practical check**
-
 Use the [week 7 checkpoint](../curriculum/weeks.md#verify-the-first-repair) before inspecting the service calculation.
 The student matches the fresh request to its event and states what remains wrong.
 
 #### Verify the second repair
-
-**Eligible for a practical check**
 
 Use the [fresh switch checkpoint](../curriculum/weeks.md#verify-the-second-repair) before reset.
 The student shows the changed row and the closed results for both polls.
@@ -837,7 +828,7 @@ The student shows the changed row and the closed results for both polls.
 ### Placement in lab tasks
 
 Publish the exact spot-check questions under “Check your understanding” immediately after the relevant checkpoint.
-Show the eligibility label next to the prompt so students know when they can request a check.
+Tell students that a TA may ask any of the questions.
 Keep the expected observations and suggested hints in the instructor guide under the same checkpoint heading.
 Students can use the questions for practice without writing answers or waiting for a TA.
 
@@ -845,11 +836,9 @@ Students can use the questions for practice without writing answers or waiting f
 >
 > **Checkpoint — Application started**
 >
-> **Eligible for a practical check**
->
 > **Check your understanding**
 >
-> A TA may ask you to demonstrate one of these during the lab.
+> A TA may ask you any of these questions during the lab.
 > No written answers are required.
 >
 > - Which container is running the backend?

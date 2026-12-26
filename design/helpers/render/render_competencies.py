@@ -303,7 +303,7 @@ RELATIONS = {
     "check": ("Evidence", "Checks"),
     "requires": ("Requires", "Prepares for"),
     "develops": ("Contributes to", "Pilot outcomes"),
-    "checkpoint": ("At activity", "Eligible check"),
+    "checkpoint": ("At activity", "Exercise check"),
 }
 
 

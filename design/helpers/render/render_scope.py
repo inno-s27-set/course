@@ -374,7 +374,7 @@ def pilot_mappings(outcomes, activities, plan=None):
     return lines
 
 
-def activity_table(steps, eligible, exercises):
+def activity_table(steps, exercises):
     lines = [
         "| Minutes | Action and expected observation | Support and pilot notes | Outcomes |",
         "| ---: | --- | --- | --- |",
@@ -382,8 +382,6 @@ def activity_table(steps, eligible, exercises):
     for step in steps:
         if step.get("actor") == "staff":
             label = "**Staff demonstration**"
-        elif step["id"] in eligible:
-            label = "**Eligible for a practical check**"
         else:
             label = "**Student practice**"
         if "exercise" in step:
@@ -409,7 +407,6 @@ def render_pilot(pilot):
     validate_schedule(pilot)
     outcomes, activities, checks = (pilot[k] for k in ("outcomes", "activities", "checks"))
     totals = [minutes for minutes, _ in pilot["lab"]["tasks"]]
-    eligible = {check["checkpoint"] for check in checks if "checkpoint" in check}
     timing = f"Allow {sum(totals)} minutes for the {len(totals)} exercises."
     if pilot["lab"].get("routine"):
         routine = pilot["lab"]["routine-minutes"]
@@ -435,7 +432,7 @@ def render_pilot(pilot):
     lecture = pilot.get("lecture", {})
     if lecture.get("activities"):
         lines.extend([f"### Lecture activities · {lecture['minutes']} minutes", "",
-                      *activity_table(lecture["activities"], eligible, pilot["exercises"])])
+                      *activity_table(lecture["activities"], pilot["exercises"])])
     elif "activities" in lecture:
         lines.extend(["No individual lecture activities scheduled.", ""])
     for ref, exercise in pilot["exercises"].items():
@@ -444,7 +441,8 @@ def render_pilot(pilot):
         steps = [a for a in activities if a["exercise"] == ref]
         lines.extend([f"### {title} · {minutes} minutes", ""])
         if steps:
-            lines.extend(activity_table(steps, eligible, pilot["exercises"]))
+            lines.extend(activity_table(steps, pilot["exercises"]))
+            lines.extend(["**Exercise checkpoint** · A TA may ask any question published for this exercise.", ""])
         else:
             lines.extend(["Draft exercise. Activities have yet to be defined.", ""])
     lines.extend([

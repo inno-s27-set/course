@@ -73,9 +73,10 @@ The examples require the local external checkout.
 
 ### Check your understanding
 
-After a checkpoint, include the exact [formative spot-check questions](../assessment/assessment.md#placement-in-lab-tasks) for that milestone.
-Label each checkpoint [Practice or Eligible for a practical check](../assessment/assessment.md#eligible-practical-checkpoints).
-Use the same checkpoint heading and label in the instructor guide for expected responses and TA hints.
+End each exercise with one [checkpoint](../assessment/assessment.md#exercise-checkpoints).
+Publish one or more [questions](../assessment/assessment.md#placement-in-lab-tasks) there under “Check your understanding”.
+A TA may ask any of them. Keep simpler prompts that only guide the work in the activity instructions.
+Use the same checkpoint heading in the instructor guide for expected responses and TA hints.
 Keep investigation hints available to students separately.
 
 ### Example from week 7

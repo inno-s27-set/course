@@ -23,7 +23,7 @@ Each array entry represents one arrival in minutes after the named event.
 | Event             | When it occurs                           |
 | ----------------- | ---------------------------------------- |
 | `support`         | After the quiz and TA briefing           |
-| `first`, `last`   | At the first or last eligible checkpoint |
+| `first`, `last`   | At the first or last checkpoint |
 | `peer-review-end` | After the investigations and peer review |
 
 Applying the same offsets to other plans lets you compare schedules under the same assumptions.

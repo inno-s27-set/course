@@ -151,7 +151,7 @@ Guided participation earns no points and counts as a visit.
 
 #### Check your understanding
 
-Each row is **Eligible for a practical check** after the named milestone.
+A TA may ask any question below at the end of the corresponding exercise.
 Publish the question with the lab task.
 Students show the action live and explain the result.
 Staff use the last two columns for follow-up and help.
@@ -221,7 +221,7 @@ Request poll 18 again and record 1/0 instead of 3/0.
 The filter selects only Ana’s unchanged A, so the tally has no B to miscount.
 Complete the [report entry](../assessment/assessment.md#week-7-report-after-the-first-repair).
 
-**Eligible for a practical check** · **Check your understanding**
+**Check your understanding**
 
 What does the passing repository test establish, and what remains wrong?
 
@@ -251,7 +251,7 @@ Verify 1/1 for 17 and 1/0 for 18.
 Save observations before resetting.
 Evaluate the simulated claim against the two runs.
 
-**Eligible for a practical check** · **Check your understanding**
+**Check your understanding**
 
 How do you know the accepted change counted only in the intended poll?
 

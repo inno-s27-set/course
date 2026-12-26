@@ -769,10 +769,10 @@ def validate_schedule(plan):
             checkpoint = check["checkpoint"]
             step = steps.get(checkpoint) if isinstance(checkpoint, str) else None
             if not step or not set(step["outcomes"]).intersection(check["outcomes"]):
-                raise ValueError(f"Invalid eligible checkpoint for {check['id']}")
+                raise ValueError(f"Invalid checkpoint for {check['id']}")
 
     if not any("checkpoint" in check for check in checks):
-        raise ValueError("Expected an eligible practical checkpoint")
+        raise ValueError("Expected a practical checkpoint")
     expected = [ref for ref, record in plan["exercises"].items()
                 for _ in record.get("activities", [])]
     if [step.get("exercise") for step in activities] != expected:

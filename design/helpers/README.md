@@ -533,10 +533,12 @@ Omit the lecture list when the breakdown is unknown.
 Use `activities = []` under `lecture` for a reviewed lecture with no individually scheduled activities.
 A nonempty list must fill the lecture budget.
 Lab activities must fill their own exercise budget.
-Only student lab activities can be practical checkpoints.
-Set an exercise check’s `checkpoint` to a local activity key.
+Each exercise ends with one [checkpoint](../assessment/assessment.md#exercise-checkpoints).
+A TA may ask any question published there.
+The current reporting format uses an activity key to locate the checkpoint.
+Set each exercise check’s `checkpoint` to the same final student activity key.
 The loader adds the lab and exercise IDs for reports.
-Omit `checkpoint` for checks outside practical sampling.
+Omit `checkpoint` for lab submission checks and weekly quizzes.
 
 Give each activity positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
 Define each step as a field of `activity` using a local kebab-case name.

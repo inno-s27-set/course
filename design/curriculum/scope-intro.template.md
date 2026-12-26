@@ -31,7 +31,7 @@ They establish neither the 2027 requirements nor how often students struggled wi
   A checker can verify deployed behavior and configuration, while a quiz can probe reasoning about a changed case.
   Neither establishes who operated a debugger.
   At course start, the SET site publishes each student’s two [randomly assigned labs](../assessment/assessment.md#frequency), balanced within each group and period.
-  Students [request a TA check](../assessment/assessment.md#requesting-a-practical-check) at an eligible checkpoint.
+  Students [request a TA check](../assessment/assessment.md#requesting-a-practical-check) at a checkpoint.
   Within each period, TAs serve scheduled and overdue requests before early requests.
   Students continue working while queued and the TA chooses a published question during the visit.
   Plan one [formative check](../assessment/assessment.md#frequency) per student in weeks 2–5 and another in weeks 6–9.

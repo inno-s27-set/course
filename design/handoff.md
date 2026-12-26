@@ -40,7 +40,7 @@ Pilot the proposed 45 and 55 minutes, including the report and simulated claim r
 
 - Questions 174–178 set [outage extensions](assessment/assessment.md#submission-outages) for all affected students.
   Preserve server receipts and allow at least 24 hours after recovery.
-- Questions 161–173 set [checkpoint eligibility and the request queue](assessment/assessment.md#eligible-practical-checkpoints), TA discretion and an offline fallback.
+- Questions 161–173 set [checkpoint questions and the request queue](assessment/assessment.md#exercise-checkpoints), TA discretion and an offline fallback.
   The [TA workload study](studies/ta-workload/README.md) uses hypothetical requests for one TA and 25 students.
 - Questions 154–160 produced the [week 7 inventory](plans/plan/PLAN-07/README.md) and revised the lab pass requirements.
   Students need 24/30 and both [individual practical checks](assessment/assessment.md#formative-practical-checks).
@@ -158,7 +158,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 ## Follow-up after the week 7 paper pilot
 
 1. Review the [inventory](plans/plan/PLAN-07/README.md#curriculum-inventory), [instructor guide](plans/plan/PLAN-07/README.md#instructor-guide) and [assessment coverage](plans/plan/PLAN-07/README.md#assessment-coverage) before expanding to other weeks.
-   The generator already checks IDs, references, prerequisites, coverage, eligible checkpoints, shared activity minutes and output freshness.
+   The generator already checks IDs, references, prerequisites, coverage, checkpoints, shared activity minutes and output freshness.
 2. When Lecture Polls is ready, pilot both investigations with a first-year student.
    Measure TA time separately and compare actual queues with the [simulated scenarios](studies/ta-workload/README.md).
    Ask a second instructor to teach or grade from the material.
@@ -437,19 +437,18 @@ Question 160 pilots a [curriculum inventory](plans/plan/PLAN-07/README.md#curric
 Review the structure before expanding to other weeks.
 Timings remain unverified.
 
-### Practical check eligibility and requests · Questions 161–168
+### Practical check questions and requests · Questions 161–168
 
-Question 161 distinguishes practice from [eligible practical checkpoints](assessment/assessment.md#eligible-practical-checkpoints).
-Instructors designate at least one eligible checkpoint per investigation in labs 2–9.
-Both week 7 repair demonstrations qualify.
+The [exercise checkpoint policy](assessment/assessment.md#exercise-checkpoints) supersedes the distinction in Question 161.
+Each exercise ends with one checkpoint. A TA may ask any published question there.
 The TA chooses the question and guided demonstrations count.
 
 Question 162 adopts a [request queue on the SET site](assessment/assessment.md#requesting-a-practical-check).
-Show students their scheduled lab, eligible checkpoints, published questions and personal request and completion status.
+Show students their scheduled lab, checkpoints, published questions and personal request and completion status.
 Show TAs the queue and scheduled students who have yet to request a check.
 Students keep working while queued.
-Question 163 lets students switch to another completed eligible checkpoint without losing their queue position.
-The TA can choose another completed eligible checkpoint or ask the student to reproduce a relevant operation after finishing the lab.
+Question 163 lets students switch to another completed checkpoint without losing their queue position.
+The TA can choose another completed checkpoint or ask the student to reproduce a relevant operation after finishing the lab.
 Question 164 lets students cancel before a break and requires the TA to remove a request if the student is away when called.
 In either case the student rejoins at the back on return.
 The check stays pending without a point deduction.
@@ -470,7 +469,7 @@ Run `uv run python design/helpers/simulate_workload.py --plan PLAN-07` to reprod
 Moving six visits earlier cleared the required queue in the late rush scenario.
 The arrival times, service durations and service order across different kinds of requests are assumptions for the pilot.
 
-Question 170 allows [TA-initiated checks](assessment/assessment.md#ta-initiated-checks) when a TA notices an eligible checkpoint during ordinary lab work.
+Question 170 allows [TA-initiated checks](assessment/assessment.md#ta-initiated-checks) when a TA notices a checkpoint during ordinary lab work.
 The TA may record completion directly without requiring the student to join the queue first.
 Question 171 keeps all student requests for practical checks on the SET site.
 Students may raise a hand for technical help.
