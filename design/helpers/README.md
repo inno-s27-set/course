@@ -470,7 +470,7 @@ Use the registry to read the action or criterion from a plan, lecture or exercis
 The lecture session and its materials own demonstrations, prompts and timing.
 The lab owns the environment, stack, shared requirements, schedule and routine minutes.
 Each exercise owns its budget, prerequisites, tasks, supplied resources, support, results, capabilities and distinct evidence prompts.
-Select an activity by key with `(teaching.activities source).inspect` and join its supplied resources with `teaching.resources`.
+Select an activity by key with `source.activity.inspect` and join its supplied resources with `teaching.resources`.
 Keep weekly context and sequencing in the plan.
 Record tested tools and evidence limits on each check.
 
@@ -507,7 +507,9 @@ The loader adds the lab and exercise IDs for reports.
 Omit `checkpoint` for checks outside practical sampling.
 
 Give each activity positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
-Give each lab activity a local `key` unique within its exercise.
+Define each step as a field of `activity` using a local kebab-case name.
+Put `activity-order` immediately above that record and list every field name exactly once in teaching order.
+Use `contracts.ordered activity-order activity` to export the ordered `activities` array.
 The lab contract derives `ACT@LAB-NN//EX-NN//<key>`.
 Lecture activities keep the slug in `id`.
 Set `actor` to `"staff"` or `"student"` in lectures.
@@ -532,8 +534,9 @@ An instructor can use this path to check feasibility and preparation.
 Students may choose a different path or stop early.
 Only a check or observation can establish what actually happened.
 
-Write a nonempty `operations` array in the [activity source](#scheduling-activities).
-Use the array order.
+Define a nonempty `operation` record in the [activity source](#scheduling-activities).
+List every field name exactly once in `operation-order` immediately above that record.
+The helper exports the `operations` array in that order.
 The activity supplies the actor, task, time budget, support and outcomes.
 Keep an action separate when its result, required knowledge, tools or guidance matter for review.
 Include predictions and explanations that can be shown on paper.
@@ -550,9 +553,10 @@ Include predictions and explanations that can be shown on paper.
 The last three lists are optional.
 Give an item one role per operation.
 Use the [registry](../registry.ncl) for these learning references and tools.
-Give each operation a local `key` unique within its activity.
-The lab contract derives the operation ID from the exercise and activity.
-In a lecture session, apply `contracts.scoped-activities "PLAN-NN"` to the activity array once.
+Select an operation directly with `source.activity.inspect.operation.adapt-lookup`.
+In a lab exercise, apply `contracts.named-activities 'Lab activity-scope` to the activity record.
+The scope defaults to `null` for local IDs and the lab schedule supplies the exercise scope.
+In a lecture session, apply `contracts.named-activities 'Lecture "PLAN-NN"` to the activity record.
 It derives `OP@PLAN-NN//ACT:<activity>//<key>` from the session scope, activity ID and operation key.
 Reviews and generated views reference operations by that full `OP@…` identity.
 
@@ -563,13 +567,17 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >
 > ```nickel
 > {
->   key = "adapt-lookup",
->   action = "Adapt the lookup to isolate Ana’s vote before the switch.",
->   result = "The selected row shows A in poll 17.",
->   role = "independent",
->   tools = [r.tools.psql.id],
->   requires = [r.concepts.composite-key.id],
->   practises = [r.competencies.inspect-stored-state],
+>   operation-order = ["adapt-lookup"],
+>   operation = {
+>     adapt-lookup = {
+>       action = "Adapt the lookup to isolate Ana’s vote before the switch.",
+>       result = "The selected row shows A in poll 17.",
+>       role = "independent",
+>       tools = [r.tools.psql.id],
+>       requires = [r.concepts.composite-key.id],
+>       practises = [r.competencies.inspect-stored-state],
+>     },
+>   },
 > }
 > ```
 >

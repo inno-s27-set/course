@@ -1,10 +1,10 @@
 let r = import "../../../registry.ncl" in
-let { activities, resources, ordered-outcomes, .. } = import "../../teaching.ncl" in
+let { resources, ordered-outcomes, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-03/session.ncl" in
 let LAB = import "../../../../labs/lab-03/lab/lab.ncl" in
 let { EX-01, EX-02, EX-04, .. } = LAB.exercises in
-let baseline = (activities EX-01).baseline in
-let isolate = (activities session).isolate in
+let baseline = EX-01.activity.baseline in
+let isolate = session.activity.isolate in
 {
   quiz = "QUIZ-03",
   key = "persistence",
@@ -18,7 +18,7 @@ let isolate = (activities session).isolate in
   limit = "Inspect supplied images and mounts. Explain automatic cleanup. Defer full manual teardown, orchestration and backup administration.",
   context = "Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../../plans/containers.md#worked-example) students use.",
   background = "Students have already applied a patch and deployed a revision to staging.",
-  materials = "%{lab.environment}. %{resources (activities EX-02).recover}. %{resources (activities EX-04).repair}.",
+  materials = "%{lab.environment}. %{resources EX-02.activity.recover}. %{resources EX-04.activity.repair}.",
   help = "%{baseline.support} Each student operates their own instance with wiki syntax and TA help available.",
   instructions = "Lecture — %{isolate.support} Lab — %{baseline.task} Record PostgreSQL uptime before intervention.",
   support-notes = "Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback. The default signal leaves no opportunity for application cleanup.",

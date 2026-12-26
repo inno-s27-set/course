@@ -96,7 +96,7 @@ def coverage(plan, profiles, tools):
     return uses, unknown
 
 
-def source_lines(path):
+def source_lines(path, activities=()):
     """Locate the authored plan fields for GitHub line links."""
     lines = {}
     for number, line in enumerate(path.read_text().splitlines(), 1):
@@ -106,6 +106,9 @@ def source_lines(path):
             lines["staff-tools"] = number
         elif match := re.match(r"""^\s*id\s*=\s*["']([^"']+)["']""", line):
             lines[match[1]] = number
+        elif match := re.match(r"^\s*([a-z][a-z0-9-]*)\s*=\s*\{", line):
+            if match[1] in activities:
+                lines[match[1]] = number
     return lines
 
 
@@ -132,7 +135,8 @@ def render(plans, data, root=None):
         anchors = source_lines(root / path) if root else {}
         session = f"lectures/lecture-{number:02}/session.ncl"
         source = root.parents[1] / session if root else None
-        lecture_lines = source_lines(source) if source and source.is_file() else {}
+        steps = {step["id"] for step in plan.get("lecture", {}).get("activities", [])}
+        lecture_lines = source_lines(source, steps) if source and source.is_file() else {}
         by_category = defaultdict(set)
         prior_gap = incomplete - {"Staff supply"}
         for use in uses:

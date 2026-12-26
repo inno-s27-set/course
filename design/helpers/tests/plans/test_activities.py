@@ -20,6 +20,40 @@ class ActivityTests(PlanTestCase):
                 target.write_bytes(source.read_bytes())
         return labs
 
+    def test_named_steps_match_local_and_scheduled_identities(self):
+        probe = self.root / "named.ncl"
+        probe.write_text("""
+            let session = import "../../lectures/lecture-07/session.ncl" in
+            let exercise = import "../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl" in
+            let lab = import "../../labs/lab-07/lab/lab.ncl" in
+            let ids = fun step => [step.id, step.operation.adapt-lookup.id] in
+            {
+              local = ids exercise.activity.inspect,
+              scheduled = ids lab.exercises.EX-02.activity.inspect,
+              lecture = [session.activity.lookup.id, session.activity.lookup.operation.filter-choices.id],
+            }
+        """)
+        self.assertEqual(export_nickel(probe), {
+            "local": ["inspect", "adapt-lookup"],
+            "scheduled": ["ACT@LAB-07//EX-02//inspect", "OP@LAB-07//EX-02//ACT:inspect//adapt-lookup"],
+            "lecture": ["lookup", "OP@PLAN-07//ACT:lookup//filter-choices"],
+        })
+
+    def test_orders_are_permutations_of_the_named_fields(self):
+        labs = self.copy_lab_sources("07")
+        path = labs / "lab-07/lab/exercises/exercise-02/exercise.ncl"
+        source = path.read_text()
+        for field, key, second in [("activity-order", "inspect", "join"),
+                                   ("operation-order", "predict-switch-counts", "adapt-lookup")]:
+            start = source.index(field)
+            position = source.index(f'"{key}",', start)
+            for case, replacement in [("missing", ""), ("duplicate", f'"{second}",'),
+                                      ("unknown", '"unknown",')]:
+                with self.subTest(field=field, case=case):
+                    path.write_text(source[:position] + source[position:].replace(f'"{key}",', replacement, 1))
+                    with self.assertRaises(ValueError):
+                        export_nickel(path)
+
     def test_plan_uses_current_teaching_records(self):
         labs = self.copy_lab_sources("07")
         setup = labs / "lab-07/lab/exercises/exercise-01/exercise.ncl"

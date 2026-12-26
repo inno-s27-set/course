@@ -49,6 +49,16 @@ let OutcomeDefinition = {
   rationale | Text,
 }
 in
+# Compare the sorted order with the unique record fields. This also rejects duplicates.
+let Ordered = fun order entries =>
+  let keys =
+    order
+      | Array LocalId
+      | std.array.NonEmpty
+      | std.contract.from_predicate (fun xs => std.array.sort std.string.compare xs == std.record.fields entries)
+  in
+  std.array.map (fun name => entries."%{name}") keys
+in
 let Operation = {
   # `key` is the local slug; `id` is that slug or the full OP@ identity.
   key | optional | LocalId,
@@ -88,6 +98,7 @@ let Activity = {
   decisions | optional | Strings,
   results | optional | Strings,
   teaching | optional | Teaching,
+  operation | optional | not_exported,
   operations | Array Operation | std.array.NonEmpty,
 }
 in
@@ -157,6 +168,33 @@ in
   outcome = OutcomeDefinition & { key | optional | LocalId, id | OutcomeId },
   problem = Problem,
   activity = Activity,
+  ordered = Ordered,
+  # Named records stay available to Nickel callers. Only the scheduled arrays
+  # cross the export boundary used by the renderers.
+  named-activities = fun kind scope =>
+    std.record.map (fun name step =>
+      let named =
+        std.record.map
+          (fun slug op =>
+            op
+            & { key = slug }
+            & (if scope == null then { id = slug } else { id = "OP@%{scope}//ACT:%{name}//%{slug}" })
+          )
+          step.operation
+      in
+      let body = std.record.remove "operation" (std.record.remove "operation-order" step) in
+      body
+      & (
+        if kind == 'Lecture then
+          { id = name }
+        else
+          { key = name, id = if scope == null then name else "ACT@%{scope}//%{name}" }
+      )
+      & {
+        operation | not_exported = named,
+        operations = Ordered step.operation-order named,
+      }
+    ),
   # Keyed steps get their full identity from the enclosing schedule.
   # Local-only IDs are also used in standalone material.
   scoped-activities = fun scope =>

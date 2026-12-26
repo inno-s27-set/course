@@ -4,7 +4,9 @@ let schedule = fun lab =>
   std.record.map (fun name source =>
     let scope = "%{lab}//%{name}" in
     let spec = source & { key = name, id = "EX@%{scope}" } in
-    if std.record.has_field "activities" spec then
+    if std.record.has_field "activity" spec then
+      spec & { activity-scope = scope }
+    else if std.record.has_field "activities" spec then
       std.record.update "activities" (contracts.scoped-activities scope spec.activities) spec
     else
       spec

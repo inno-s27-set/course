@@ -1,10 +1,10 @@
 let r = import "../../../registry.ncl" in
-let { activities, resources, ordered-outcomes, .. } = import "../../teaching.ncl" in
+let { resources, ordered-outcomes, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-04/session.ncl" in
 let LAB = import "../../../../labs/lab-04/lab/lab.ncl" in
 let { EX-01, EX-02, EX-03, .. } = LAB.exercises in
-let verify = (activities EX-01)."verify-build" in
-let probe = (activities EX-02).probe in
+let verify = EX-01.activity."verify-build" in
+let probe = EX-02.activity.probe in
 {
   quiz = "QUIZ-04",
   key = "staging",
@@ -18,7 +18,7 @@ let probe = (activities EX-02).probe in
   limit = "Use the assigned IP and port. Defer DNS administration, TLS provisioning and production operations.",
   context = "Use the [Networking example](../../../plans/networking.md#worked-example) to separate the client location from the destination address.",
   background = "Students have applied a patch and used staging in the persistence investigation.",
-  materials = "%{lab.environment}. %{resources verify}. %{resources probe}. %{resources (activities EX-03).retest}.",
+  materials = "%{lab.environment}. %{resources verify}. %{resources probe}. %{resources EX-03.activity.retest}.",
   help = "%{verify.support} %{EX-02.capabilities.response}",
   instructions = "%{session.problem.expected} %{EX-02.capabilities.binding} Keep the [viewer tunnel](../../../plans/networking.md#staging-access-paths) separate from direct application requests.",
   support-notes = "Send one direct HTTP request at a time. %{EX-02.capabilities.requests} %{EX-02.capabilities.events}",

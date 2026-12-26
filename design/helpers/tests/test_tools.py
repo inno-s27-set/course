@@ -139,7 +139,10 @@ class ToolTests(unittest.TestCase):
         self.assertIn('id="tool-pgadmin"', result)
         self.assertIn("### pgAdmin", result)
         self.assertIn("[W4 · build-demo](../plans/plan/PLAN-04/README.md#assessment-coverage)", result)
-        self.assertRegex(result, r"W7 · lookup\]\(../../lectures/lecture-07/session.ncl#L[0-9]+\)")
+        session = "lectures/lecture-07/session.ncl"
+        lines = (PLANS.parents[1] / session).read_text().splitlines()
+        lookup = next(i for i, line in enumerate(lines, 1) if line.strip() == "lookup = {")
+        self.assertIn(f"[W7 · lookup](../../{session}#L{lookup})", result)
         self.assertRegex(result, r"W3 · ACT@LAB-03//EX-02//recover\]\(../plans/plan/PLAN-03/README.md#operations-and-tools\) — Practised · OP@LAB-03//EX-02//ACT:recover//submit-save · Submit the prepared save for Bo. · guided")
         self.assertRegex(result, r"W7 · ACT@LAB-07//EX-02//join\]\(../plans/plan/PLAN-07/README.md#operations-and-tools\) — Practised · OP@LAB-07//EX-02//ACT:join//join-accounts · Join the choices .* · guided")
 

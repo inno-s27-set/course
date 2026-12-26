@@ -1,10 +1,10 @@
 let r = import "../../../registry.ncl" in
-let { activities, resources, ordered-outcomes, .. } = import "../../teaching.ncl" in
+let { resources, ordered-outcomes, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-07/session.ncl" in
 let LAB = import "../../../../labs/lab-07/lab/lab.ncl" in
 let { EX-01, EX-02, EX-03, EX-04, .. } = LAB.exercises in
-let inspect = (activities EX-02).inspect in
-let lookup = (activities session).lookup in
+let inspect = EX-02.activity.inspect in
+let lookup = session.activity.lookup in
 {
   quiz = "QUIZ-07",
   key = "count",
@@ -18,10 +18,10 @@ let lookup = (activities session).lookup in
   limit = "Adapt supplied filters and interpret a supplied join. Keep the replay local. No patch deployment, debugger inspection or schema design is scheduled.",
   question = "Can the total be right when the choices are wrong?",
   help = "%{lookup.support} After the first attempt, offer lab hints, a partner or TA help.",
-  materials = "%{lab.environment}. %{resources (activities EX-01).start}. %{resources lookup}. %{resources (activities EX-03).compare}. %{resources (activities EX-04).choose}.",
+  materials = "%{lab.environment}. %{resources EX-01.activity.start}. %{resources lookup}. %{resources EX-03.activity.compare}. %{resources EX-04.activity.choose}.",
   context = "Exercises 1 and 2 verify the app and trace a vote. Exercise 3 models two faults without changing it. Exercise 4 compares functions on independent inputs. See the [pilot decisions and gaps](../../../curriculum/week-7.md).",
   background = "Assume prior practice with persistence and request correlation. [Finding the vote handler](../../../curriculum/week-7.md#finding-the-vote-handler) is required on the first attempt. Earlier practice remains unverified.",
-  instructions = "%{(activities EX-01).start.task} %{inspect.support} Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
+  instructions = "%{EX-01.activity.start.task} %{inspect.support} Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
   support-notes = "Exercise budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests.",
   assessment-notes = "Sample the working trace and the candidate verdicts. The [grading cases](../../../assessment/assessment.md#week-7-counting-checks) require a separate submitted build and checker. No points follow from a replay alone.",
   outcomes = ordered-outcomes [
