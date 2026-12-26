@@ -1,16 +1,28 @@
 # Shared contract for a CMP record. Adoption and exam coverage are independent.
 let contracts = import "../contracts.ncl" in
 let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n]+$"] in
+let Level = {
+  performance | doc "Conditions, guidance and the action the student performs." | contracts.text,
+  evidence | doc "Work an observer can inspect at this level." | contracts.text,
+} in
 let Indicator = {
   key | doc "Stable key unique within this competency." | contracts.key,
   action | doc "Short phrase naming the action at all three levels." | contracts.title,
-  basic | doc "Perform the familiar action with specified guidance and explain the result." | contracts.text,
-  intermediate | doc "Choose and justify a method independently on a changed case." | contracts.text,
-  advanced | doc "Adapt the method to an ambiguous or unfamiliar case and explain its limits." | contracts.text,
-  evidence | doc "What an observer can inspect to judge this action." | contracts.text,
-  support | doc "Which decisions are supplied and what that limits the observer to claiming." | contracts.text,
+  levels | {
+    basic | Level,
+    intermediate | Level,
+    advanced | Level,
+  },
 } in
-{
+# Accept exactly one complete format during the migration.
+let format = std.contract.from_predicate (fun cmp =>
+  let has = fun field => std.record.has_field field cmp in
+  let migrated = has "indicators" in
+  (has "description" == migrated)
+    && (has "expected_performance" != migrated)
+    && (has "observable_evidence" != migrated)
+) in
+std.contract.Sequence [format, {
   id
     | doc "Stable course reference in the form CMP:<key>."
     | contracts.competency_id,
@@ -23,12 +35,11 @@ let Indicator = {
   status
     | doc "Whether the course has adopted this competency, independent of exam coverage."
     | contracts.status,
-  expected_performance
-    | doc "What the student can do independently and under what conditions."
-    | contracts.text,
-  observable_evidence
-    | doc "Actions or work products an assessor can observe to judge the performance."
-    | contracts.strings | std.array.NonEmpty,
+  description
+    | doc "The capability shared by the indicators, without a proficiency judgment."
+    | optional | contracts.text,
+  expected_performance | optional | contracts.text,
+  observable_evidence | optional | contracts.strings | std.array.NonEmpty,
   indicators
     | doc "Observable progressions judged separately. Omit until this competency is migrated."
     | optional | Array Indicator | std.array.NonEmpty
@@ -73,4 +84,4 @@ let Indicator = {
   rationale
     | doc "Why this skill matters in software engineering practice."
     | contracts.text,
-}
+}]

@@ -57,33 +57,60 @@ class CompetencyTests(unittest.TestCase):
         self.assertIn("Students may cite the patch", page)
         self.assertIn("shared limits on live assessment", page)
         self.assertIn("Leave unobserved actions unclassified", page)
+        self.assertIn("## Description\n\n" + record["description"], page)
+        self.assertNotIn("## Observable evidence", page)
+        self.assertNotIn("**Support.**", page)
+        self.assertIn("Given a stored vote lookup", page)
+        self.assertIn("independently choose where to inspect", page)
         sections = page.split("## Evidence in the exam pilot")[0].split("### ")[1:]
+        self.assertEqual(len(sections), 4)
         for indicator, section in zip(record["indicators"], sections, strict=True):
             self.assertTrue(section.startswith(f"{indicator['action']} (`{indicator['key']}`)"))
-            for field in ("basic", "intermediate", "advanced", "evidence", "support"):
-                self.assertIn(f"**{field.capitalize()}.**\n  {indicator[field]}", section)
+            for name in ("basic", "intermediate", "advanced"):
+                level = indicator["levels"][name]
+                self.assertIn(f"**{name.capitalize()}.**\n  {level['performance']}\n"
+                              f"  **Evidence.**\n  {level['evidence']}", section)
 
     def test_indicator_contract(self):
         original = self.source.read_text()
-        fields = dict(key="choose_observation", action="Choose a check", basic="Explain a supplied check.",
-                      intermediate="Choose a check.", advanced="Adapt the check.",
-                      evidence="Predictions.", support="Record hints.")
+        before, after = original.index("  expected_performance"), original.index("  lab_practice")
+        levels = {name: 'performance = "Act", evidence = "Result"'
+                  for name in ("basic", "intermediate", "advanced")}
 
-        def with_indicators(*items):
-            rows = ["{" + ", ".join(f'{k} = "{v}"' for k, v in item.items()) + "}" for item in items]
-            return original.replace("  title =", f"  indicators = [{', '.join(rows)}],\n  title =")
+        def indicator(levels):
+            rows = ", ".join(f"{name} = {{{fields}}}" for name, fields in levels.items())
+            return 'key = "choose_observation", action = "Choose a check", levels = {' + rows + '}'
+
+        item = indicator(levels)
+        overview = 'description = "Reproduce a discrepancy", indicators = [{' + item + '}],'
+
+        def source(overview):
+            return original[:before] + overview + original[after:]
 
         # The same key already exists in diagnosis, but is local to each CMP.
-        self.source.write_text(with_indicators(fields))
+        self.source.write_text(source(overview))
         generate(self.design)
-        invalid = [with_indicators(), with_indicators(dict(fields, key="Bad key")),
-                   with_indicators(fields, dict(fields, action="Another action"))]
-        for field in fields:
-            invalid.append(with_indicators(dict(fields, **{field: " "})))
-            invalid.append(with_indicators({k: v for k, v in fields.items() if k != field}))
-        for source in invalid:
-            with self.subTest(indicators=source.split("indicators = ")[1].splitlines()[0]):
-                self.source.write_text(source)
+        invalid = [
+            "", original[before:after] + overview, 'description = "Only a description",',
+            'description = "Empty", indicators = [],',
+            overview.replace('description = "Reproduce a discrepancy",', ''),
+            overview.replace('choose_observation', 'Bad key'),
+            overview.replace(item, item + "}, {" + item.replace("Choose a check", "Another action")),
+            overview.replace(item, item + ', support = "Hint"'),
+            overview.replace(item, item + ', evidence = "Shared"'),
+        ]
+        for field, value in (("key", "choose_observation"), ("action", "Choose a check")):
+            invalid.append(overview.replace(f'{field} = "{value}", ', ""))
+            invalid.append(overview.replace(value, " "))
+        for name in levels:
+            missing = {k: v for k, v in levels.items() if k != name}
+            invalid.append(overview.replace(item, indicator(missing)))
+            for fields in ('performance = "Act"', 'evidence = "Result"',
+                           'performance = " ", evidence = "Result"', 'performance = "Act", evidence = " "'):
+                invalid.append(overview.replace(item, indicator({**levels, name: fields})))
+        for candidate in invalid:
+            with self.subTest(overview=candidate):
+                self.source.write_text(source(candidate))
                 with self.assertRaisesRegex(ValueError, "reproduce_discrepancy.ncl"):
                     export_nickel(self.source)
 

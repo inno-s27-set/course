@@ -2,6 +2,7 @@
 id: doc-10
 title: Competency indicators, proficiency levels and SET course expectations
 created_date: '2026-12-26T10:47:29Z'
+updated_date: '2026-12-26T11:10:54Z'
 labels:
   - curriculum
 ---
@@ -11,7 +12,12 @@ A student may interpret a trace independently while still needing help choosing 
 
 ## Competency definitions
 
-Keep stable competency IDs, rationale and dependencies in `design/competencies/cmp/*.ncl`. Give each indicator a stable key within its competency, a short action phrase and three observable descriptions of the same action. Specify the circumstances, choices left to the student and evidence of success. Use the following shared meanings.
+Keep stable competency IDs, rationale and dependencies in `design/competencies/cmp/*.ncl`. Use `description` to summarize the capability. Assign proficiency only to individual indicators. When migrating a record, replace `expected_performance` and `observable_evidence` together with `description` and `indicators`.
+
+Give each indicator a stable local `key` and a short `action`. Describe the same action in `levels.basic`, `levels.intermediate` and `levels.advanced`. Each level has two fields.
+
+- `performance` states the conditions, what the prompt supplies and what the student must decide or explain.
+- `evidence` names the work an instructor can inspect to judge that performance.
 
 | Level | Observable performance |
 | --- | --- |
@@ -25,14 +31,19 @@ Record missing evidence separately. An unobserved student has no established pro
 
 For `CMP:diagnose_discrepancy`, a vote changes but the displayed tally stays the same. A lost write and a counting error both fit. Students may have seen the repair.
 
-| Indicator | Basic | Intermediate | Advanced |
-| --- | --- | --- | --- |
-| Choose a distinguishing observation | Given a stored vote lookup, predict the old choice for a lost write and the new choice for a counting error. | Choose the lookup independently for a changed vote and justify how the predictions distinguish the causes. | When a read may be stale, design a comparison that rules out stale data and explain what is still uncertain. |
-| Explain the mechanism | Trace a supplied faulty operation to the incorrect count. | Use matched observations to explain both the failure and a working comparison. | Predict which further inputs will fail, test a boundary case and explain the limits of the prediction. |
+For the indicator `choose_observation`, the decision about where to inspect the update changes with the level.
+
+| Level | Performance | Evidence |
+| --- | --- | --- |
+| Basic | Given a stored vote lookup, predict its result for each cause and explain the difference. | The old choice for a lost write and the new choice for a counting error, with a reason for each prediction. |
+| Intermediate | On a changed case, independently choose where to inspect the update, justify the predictions and compare them with the result. | The chosen inspection point, two distinct predictions and the observed value that favors one cause. |
+| Advanced | When a read may be stale, design a comparison that checks freshness and explain what remains uncertain. | The freshness check, its results and the causes still consistent with them. |
+
+A correct answer to a supplied lookup demonstrates interpretation. To assess independent selection, leave the inspection point open.
 
 ## SET expectations
 
-Keep one record per competency and indicator in `design/curriculum/expectations.ncl`. Generate `expectations.md` for course-wide review and show the same values on competency pages. Preserve the existing Software Project mapping in `design/curriculum/competencies.ncl`.
+TASK-219 will add `expectations` inside each indicator in its competency record. Generate `design/curriculum/expectations.md` and the competency pages from those same values. Preserve the existing Software Project mapping in `design/curriculum/competencies.ncl`.
 
 - **Entry** is the proficiency assumed at course start. Allow an explicit “none required”.
 - **Minimum** is the lowest acceptable performance for a mandatory indicator. Allow “no passing minimum” for practice-only indicators.

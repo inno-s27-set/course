@@ -117,18 +117,26 @@ Write Markdown links relative to the generated page beside the source.
 When a link names a competency by ID, match the destination filename to the ID suffix.
 
 Use [diagnosis](../competencies/cmp/diagnose_discrepancy.ncl) as the pilot for `indicators`.
-Keep `observable_evidence` as the overview. Omit `indicators` until the record has a complete progression.
-Identify an indicator by the CMP ID and a local lowercase snake_case `key`.
+Use `description` to summarize the capability. Judge each indicator separately and leave unobserved actions unclassified.
+Until migration, a record keeps both `expected_performance` and `observable_evidence`. Replace both together with `description` and a complete `indicators` list.
+Identify each indicator by the CMP ID and a local lowercase snake_case `key`.
 Keep the key stable when rewording or reordering actions. Other CMPs may reuse it.
-Write a short `action` and describe the same observable decision at all three levels.
+Write a short `action` and describe the same decision at all three levels.
 
-- **Basic** (`basic`). Specify the guidance for a familiar task and what the student explains.
-- **Intermediate** (`intermediate`). Change the case and say what the student independently chooses and justifies.
-- **Advanced** (`advanced`). Introduce ambiguity or an unfamiliar case and describe how the student adapts the method and explains its limits.
+- **Basic** (`levels.basic`). Specify the guidance for a familiar task and what the student explains.
+- **Intermediate** (`levels.intermediate`). Change the case and say what the student independently chooses and justifies.
+- **Advanced** (`levels.advanced`). Introduce ambiguity or an unfamiliar case and describe how the student adapts the method and explains its limits.
 
-Name the observable work in `evidence` and explain in `support` which decisions a prompt, hint or supplied artifact leaves to the student.
-Judge actions separately. Missing evidence leaves proficiency unknown.
-Keep course thresholds and passing decisions separate from the descriptors.
+In each level, write `performance` to state the conditions, any supplied help and what the student does.
+Use `evidence` to name the work an instructor can inspect at that level.
+Keep actual prompts and hints in the exercise or assessment guidance.
+
+> **Example — Diagnosis.**
+> At Basic, the prompt supplies a stored vote lookup. Inspect the student's predictions for each cause and the reasons for them.
+> At Intermediate, the student chooses where to inspect a changed case. Look for the chosen inspection point, distinct predictions and the observed result.
+
+TASK-219 will add `expectations` inside each indicator for SET entry, minimum and target levels.
+Generate the course overview from those records. Assessment policy determines passing requirements.
 
 The registry and HTML review check the generated pages and index table against the Nickel sources before using them.
 
@@ -840,7 +848,7 @@ uv run pytest design/helpers/tests/test_tools.py
 Open the generated [competency catalogue](../curriculum/competencies.html) locally in a browser.
 The file works offline with no server or database installation.
 Open **Progression by week** on a target for the initial review across all plans.
-The catalogue reads expected performance and dependencies from the CMP headings.
+The catalogue reads the description (or legacy expected performance) and dependencies from each CMP source.
 In `progression`, give each plan key a list of rows with the stage, applicable CMP IDs from its `practice` list and a decision review.
 Use `Modelling`, `Guided practice`, `Independent attempt`, `Independent assessment`, `Assumed` or `Unknown support`.
 Describe who selects the observation, predicts and explains it, the available help and what changes on the next attempt.

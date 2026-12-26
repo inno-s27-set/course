@@ -11,9 +11,25 @@ from plans import HELPERS, generated_notice
 
 def render_indicator(indicator):
     lines = [f"### {indicator['action']} (`{indicator['key']}`)"]
-    for field in ("basic", "intermediate", "advanced", "evidence", "support"):
-        lines.append(f"- **{field.capitalize()}.**\n{indent(indicator[field], '  ')}")
+    for name in ("basic", "intermediate", "advanced"):
+        level = indicator["levels"][name]
+        lines.append(f"- **{name.capitalize()}.**\n{indent(level['performance'], '  ')}")
+        lines.append(f"  **Evidence.**\n{indent(level['evidence'], '  ')}")
     return lines[0] + "\n\n" + "\n".join(lines[1:])
+
+
+def render_overview(record):
+    if "indicators" in record:
+        sections = ["## Description", record["description"], "## Proficiency by indicator",
+                    "Judge each action separately and record any guidance supplied. "
+                    "Leave unobserved actions unclassified. These levels do not set passing requirements."]
+    else:
+        sections = ["## Expected performance", record["expected_performance"], "## Observable evidence",
+                    "\n".join("- " + item.replace("\n", "\n  ") for item in record["observable_evidence"])]
+    if "evidence_notes" in record:
+        sections.append(record["evidence_notes"])
+    sections.extend(render_indicator(item) for item in record.get("indicators", []))
+    return "\n\n".join(sections)
 
 
 def render(ref, record):
@@ -23,28 +39,12 @@ def render(ref, record):
     individual = "Individual submission" if required else "Possible individual demonstration"
     minimum = (f"[Proposed minimum](../../assessment/grading.md#proposed-minimums) · {exam['area']}"
                if required else "Passing minimum")
-    evidence = "\n".join("- " + item.replace("\n", "\n  ") for item in record["observable_evidence"])
-    if "evidence_notes" in record:
-        evidence += "\n\n" + record["evidence_notes"]
-    if "indicators" in record:
-        evidence += "\n\n## Proficiency by indicator\n\n"
-        evidence += ("Judge each action separately and record any guidance supplied. "
-                     "Leave unobserved actions unclassified. "
-                     "These levels do not set passing requirements.")
-        for indicator in record["indicators"]:
-            evidence += "\n\n" + render_indicator(indicator)
     notice = generated_notice("render_competency_records.py", f"design/competencies/cmp/{record['key']}.ncl")
     return f"""{notice}
 
 # {ref} · {record['title']}
 
-## Expected performance
-
-{record['expected_performance']}
-
-## Observable evidence
-
-{evidence}
+{render_overview(record)}
 
 ## {heading}
 

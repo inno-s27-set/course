@@ -78,7 +78,7 @@ Input revision `ef24956ff1d41ecaee300476aaa353af267f259817ab0b6a1ecdd25124211997
 
 [Plan](plan/PLAN-03/plan.ncl) · draft · [Brief](plan/PLAN-03/brief.md) · [Exercises](plan/PLAN-03/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `05ed6d1054eebcc3c034df8f9e170e96a0e6819d9e411f2193e3c4623c983c3b`
+Input revision `661d902c41113751bfd04b66289871ef8bdd6fb71a9d06fbc6578a3a61ddf759`
 
 - **Implementation specification** · [Brief](plan/PLAN-03/brief.md)
   - EX@LAB-03//EX-01 lacks a lab implementation.
@@ -166,7 +166,7 @@ Input revision `3a9698bb59ef646d5d40cb1e87ede12aa70cb502ecf08b7c4521e6a9f9823b05
 
 [Plan](plan/PLAN-07/plan.ncl) · draft · [Brief](plan/PLAN-07/brief.md) · [Exercises](plan/PLAN-07/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `be3d0c2c993c167a128d5812feb2dfeec7e3c21c59a4016d7e080915aadeef38`
+Input revision `2ea9b833545ae893c10f547734a35dd3c0ca50e6ff18dc10e4df0436bdf0741f`
 
 - **Activity design** · [Plan](plan/PLAN-07/plan.ncl)
   - staff_tools unknown
