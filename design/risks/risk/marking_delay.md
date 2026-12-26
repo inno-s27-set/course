@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: SET course lead
+iteration: "S27"
+owner: "SET course lead"
 likelihood: medium
 impact: high
 ---
 
-# RISK-018 · Report marking misses the grade deadline
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/marking_delay.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:marking_delay · Report marking misses the grade deadline
 
 If locating decisive observations takes longer than budgeted, graders may rush reviews or leave attempts unresolved at the cutoff.
 

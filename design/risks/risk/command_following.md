@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Lab instructor
+iteration: "S27"
+owner: "Lab instructor"
 likelihood: high
 impact: high
 ---
 
-# RISK-008 · Students follow commands without choosing evidence
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/command_following.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:command_following · Students follow commands without choosing evidence
 
 Nested instructions and long command lists may encourage copying, leaving students unable to select a check when the symptom changes.
 

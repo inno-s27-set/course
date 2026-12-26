@@ -4,12 +4,12 @@ title: Rehearse the S27 grade and evidence audit
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:32Z'
-updated_date: '2026-12-21T12:36:14Z'
+updated_date: '2026-12-26T08:23:34Z'
 labels: []
 dependencies: []
 references:
-  - design/risks/risk/RISK-019.md
-  - design/risks/risk/RISK-020.md
+  - design/risks/risk/incomplete_grade_records.md
+  - design/risks/risk/evidence_policy_conflict.md
 ordinal: 60000
 ---
 

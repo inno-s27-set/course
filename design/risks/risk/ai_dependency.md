@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Lab instructor
+iteration: "S27"
+owner: "Lab instructor"
 likelihood: medium
 impact: high
 ---
 
-# RISK-006 · Required work assumes access to AI
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/ai_dependency.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:ai_dependency · Required work assumes access to AI
 
 If examples omit steps that authors delegated, beginners without an agent may need extra time or hints to finish independently.
 

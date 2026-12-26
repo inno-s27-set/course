@@ -32,8 +32,8 @@
     {
       heading = "S27 review",
       text = m%"
-        The changed case tests the independent choice required by [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md) even after guided practice ([RISK-009](../../risks/risk/RISK-009.md)) or a revealing patch ([RISK-013](../../risks/risk/RISK-013.md)).
-        The defense also creates a [capacity risk](../../risks/risk/RISK-016.md) and can introduce [unequal prompting](../../risks/risk/RISK-017.md).
+        The changed case tests the independent choice required by [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md) even after guided practice ([RISK:unequal_practice](../../risks/risk/unequal_practice.md)) or a revealing patch ([RISK:revealing_repairs](../../risks/risk/revealing_repairs.md)).
+        The defense also creates a [capacity risk](../../risks/risk/defense_capacity.md) and can introduce [unequal prompting](../../risks/risk/inconsistent_prompting.md).
       "%,
     },
     {

@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Quiz coordinator
+iteration: "S27"
+owner: "Quiz coordinator"
 likelihood: high
 impact: medium
 ---
 
-# RISK-010 · Quiz wording or coverage distorts marks
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/distorted_quiz_marks.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:distorted_quiz_marks · Quiz wording or coverage distorts marks
 
 An ambiguous stem or an untaught prerequisite may cause prepared students to lose marks for reasons unrelated to the intended outcome.
 

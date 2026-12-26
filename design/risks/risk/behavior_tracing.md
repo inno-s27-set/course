@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Lab instructor
+iteration: "S27"
+owner: "Lab instructor"
 likelihood: high
 impact: high
 ---
 
-# RISK-007 · Students cannot trace ordinary behavior
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/behavior_tracing.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:behavior_tracing · Students cannot trace ordinary behavior
 
 If the application hides the rule or configuration, beginners may misread a normal vote change and diagnose the wrong component.
 

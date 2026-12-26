@@ -148,7 +148,7 @@ Describe it where it motivates a lecture activity, [exercise](#exercise) or [wee
 
 ## Risk
 
-A [risk](risks/README.md) (`RISK-NNN`) is an uncertain event that could disrupt delivery, breach a constraint or prevent a goal from being met.
+A [risk](risks/README.md) (`RISK:<key>`) is an uncertain event that could disrupt delivery, breach a constraint or prevent a goal from being met.
 An [assumption](assumptions/README.md) is a premise to verify.
 A [course decision](course-decisions/README.md) records a choice that may reduce exposure.
 

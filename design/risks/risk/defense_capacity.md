@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Exam coordinator
+iteration: "S27"
+owner: "Exam coordinator"
 likelihood: high
 impact: high
 ---
 
-# RISK-016 · Lab 11 cannot accommodate every defense
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/defense_capacity.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:defense_capacity · Lab 11 cannot accommodate every defense
 
 With no guaranteed early volunteers, overruns or outstanding checks may force a TA to truncate or skip individual reasoning.
 

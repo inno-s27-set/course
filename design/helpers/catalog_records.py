@@ -4,7 +4,11 @@ import re
 from plans import export_nickel
 
 
-LOCAL_PAGE_LINK = re.compile(r"\[([^\]\n]+)\]\((?:\./)?([^/)#]+)\.md(?:#[^)]*)?\)")
+def page_link(directory=""):
+    return re.compile(r"\[([^\]\n]+)\]\((?:\./)?" + re.escape(directory) + r"([^/)#]+)\.md(?:#[^)]*)?\)")
+
+
+LOCAL_PAGE_LINK = page_link()
 
 
 def load_records(folder, *, kind, prefix):
@@ -40,14 +44,6 @@ def generate_records(folder, check, *, kind, prefix, render, index):
     pages = {folder / f"{record['key']}.md": render(ref, record) for ref, record in records.items()}
     if orphans := set(folder.glob("*.md")) - pages.keys():
         raise ValueError(f"Missing {kind} sources for {sorted(orphans)}")
-    for path, content in pages.items():
-        for label, key in LOCAL_PAGE_LINK.findall(content):
-            ref = f"{prefix}:{key}"
-            if label.startswith(f"{prefix}:") and label.partition(" · ")[0] != ref:
-                raise ValueError(f"{path}: link label {label} points to {ref}")
-            if ref not in records:
-                raise ValueError(f"{path}: unknown {kind} {ref}")
-
     guide = folder.parent / "README.md"
     start, end = f"<!-- {catalog.title()} -->", f"<!-- End {catalog} -->"
     content = guide.read_text()
@@ -58,6 +54,15 @@ def generate_records(folder, check, *, kind, prefix, render, index):
     if not marker or not closing:
         raise ValueError(f"Missing {kind} index markers in {guide}")
     pages[guide] = before + "\n\n".join([start, index(records), end]) + after
+    for path, content in pages.items():
+        links = page_link(folder.name + "/") if path == guide else LOCAL_PAGE_LINK
+        for label, key in links.findall(content):
+            ref = f"{prefix}:{key}"
+            if label.startswith(f"{prefix}:") and label.partition(" · ")[0] != ref:
+                raise ValueError(f"{path}: link label {label} points to {ref}")
+            if ref not in records:
+                raise ValueError(f"{path}: unknown {kind} {ref}")
+
     for path, content in pages.items():
         if check:
             if not path.is_file() or path.read_text() != content:

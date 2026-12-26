@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Exam coordinator
+iteration: "S27"
+owner: "Exam coordinator"
 likelihood: medium
 impact: high
 ---
 
-# RISK-015 · Staff cannot retrieve the submitted revision
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/lost_submission.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:lost_submission · Staff cannot retrieve the submitted revision
 
 If the submission service records only a moving branch or loses a receipt, staff may grade a later push or be unable to establish what arrived on time.
 

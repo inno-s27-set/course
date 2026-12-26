@@ -4,10 +4,11 @@ title: Check personal file isolation for optional agent use
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:25Z'
+updated_date: '2026-12-26T08:23:28Z'
 labels: []
 dependencies: []
 references:
-  - design/risks/risk/RISK-005.md
+  - design/risks/risk/agent_file_access.md
 ordinal: 53000
 ---
 

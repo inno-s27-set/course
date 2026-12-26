@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Exam coordinator
+iteration: "S27"
+owner: "Exam coordinator"
 likelihood: high
 impact: high
 ---
 
-# RISK-014 · Lab 10 ends before students can submit
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/investigation_timeout.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:investigation_timeout · Lab 10 ends before students can submit
 
 The retained quiz and supervised deadline may leave too little time for setup, investigation, writing and receipt, especially during interruptions.
 

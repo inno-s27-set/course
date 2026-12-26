@@ -4,13 +4,13 @@ title: Rehearse concurrent lab starts and recovery
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:23Z'
-updated_date: '2026-12-21T12:36:14Z'
+updated_date: '2026-12-26T08:23:25Z'
 labels: []
 dependencies: []
 references:
-  - design/risks/risk/RISK-001.md
-  - design/risks/risk/RISK-002.md
-  - design/risks/risk/RISK-003.md
+  - design/risks/risk/concurrent_downloads.md
+  - design/risks/risk/laptop_differences.md
+  - design/risks/risk/staging_build_failure.md
 ordinal: 51000
 ---
 

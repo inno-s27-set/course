@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Release owner unassigned
+iteration: "S27"
+owner: "Release owner unassigned"
 likelihood: medium
 impact: high
 ---
 
-# RISK-004 · Published variants contain the wrong starting state
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/incorrect_starting_state.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:incorrect_starting_state · Published variants contain the wrong starting state
 
 Independent branches can miss a shared fix or export private history, so students may receive a broken fixture or a revealed solution.
 

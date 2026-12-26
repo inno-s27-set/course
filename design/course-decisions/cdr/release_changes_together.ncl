@@ -28,8 +28,8 @@
     {
       heading = "S27 review",
       text = m%"
-        One handoff reduces submission overhead in [RISK-014](../../risks/risk/RISK-014.md) and protects time to demonstrate [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-        It leaves [the shortcut through visible patches](../../risks/risk/RISK-013.md) open.
+        One handoff reduces submission overhead in [RISK:investigation_timeout](../../risks/risk/investigation_timeout.md) and protects time to demonstrate [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+        It leaves [the shortcut through visible patches](../../risks/risk/revealing_repairs.md) open.
       "%,
     },
     {

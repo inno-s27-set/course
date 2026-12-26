@@ -133,6 +133,7 @@ in
   operation = Operation,
   competency_id = CompetencyId,
   constraint_id = std.string.Matches "^CON:%{Segment}$",
+  risk_id = std.string.Matches "^RISK:%{Segment}$",
   decision_id = std.string.Matches "^CDR:%{Segment}$",
   tool_id = ToolId,
   capabilities =

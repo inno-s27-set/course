@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Lab infrastructure lead
+iteration: "S27"
+owner: "Lab infrastructure lead"
 likelihood: medium
 impact: high
 ---
 
-# RISK-001 · Concurrent downloads delay a whole group
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/concurrent_downloads.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:concurrent_downloads · Concurrent downloads delay a whole group
 
 When fresh forks require the same uncached inputs, simultaneous requests may stall and displace practice across a group.
 

@@ -117,6 +117,24 @@ Commit those outputs with the specs and regenerate the [registry](#shared-nickel
 Edit weekly mappings and evidence gaps in [competencies.ncl](../curriculum/competencies.ncl).
 The file imports the [registry](../registry.ncl) and binds `cmp` to the competencies and `pilot_outcomes` to the Week 7 outcomes.
 
+## Edit a risk
+
+Follow the [risk guide](../risks/README.md) and edit `risks/risk/<key>.ncl`.
+For example, [ai_dependency.ncl](../risks/risk/ai_dependency.ncl) pairs `key = "ai_dependency"` with `id = "RISK:ai_dependency"`.
+Apply the [risk contract](../risks/risk.ncl) with `| (import "../risk.ncl")`.
+Write links relative to the adjacent Markdown page.
+The renderer calculates exposure from the ratings and updates the marked index table.
+Update the [coverage map](../risks/README.md#coverage) by hand when sources or design choices change.
+The renderer checks links to risk pages there and flags mismatched risk IDs.
+
+Run these commands from the course root and commit the generated pages and index with their sources.
+
+```sh
+uv run python -B design/helpers/render_risk_records.py
+uv run python -B design/helpers/render_risk_records.py --check
+uv run pytest design/helpers/tests/test_risk_records.py
+```
+
 ## Edit a course decision
 
 Follow the [decision guide](../course-decisions/README.md) and edit one source in `course-decisions/cdr/<key>.ncl`.

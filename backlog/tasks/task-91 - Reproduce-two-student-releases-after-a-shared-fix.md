@@ -4,11 +4,11 @@ title: Reproduce two student releases after a shared fix
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:24Z'
-updated_date: '2026-12-23T13:00:55Z'
+updated_date: '2026-12-26T08:23:27Z'
 labels: []
 dependencies: []
 references:
-  - design/risks/risk/RISK-004.md
+  - design/risks/risk/incorrect_starting_state.md
 ordinal: 52000
 ---
 

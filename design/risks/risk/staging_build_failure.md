@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Lab infrastructure lead
+iteration: "S27"
+owner: "Lab infrastructure lead"
 likelihood: medium
 impact: high
 ---
 
-# RISK-003 · A failed staging build cannot be recovered in class
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/staging_build_failure.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:staging_build_failure · A failed staging build cannot be recovered in class
 
 Building from source over SSH may exhaust VM resources or lose network access mid-update, leaving students investigating the wrong revision.
 

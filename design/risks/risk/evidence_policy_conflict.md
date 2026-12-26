@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Policy liaison unassigned
+iteration: "S27"
+owner: "Policy liaison unassigned"
 likelihood: medium
 impact: high
 ---
 
-# RISK-020 · Evidence handling conflicts with university rules
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/evidence_policy_conflict.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:evidence_policy_conflict · Evidence handling conflicts with university rules
 
 If staff assume permission to store, share or reuse assessment evidence, a retention or appeals rule may prohibit the planned audit or expose private records.
 

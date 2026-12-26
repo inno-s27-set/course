@@ -4,12 +4,12 @@ title: Rehearse a full lab 11 defense schedule
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:30Z'
-updated_date: '2026-12-21T12:36:15Z'
+updated_date: '2026-12-26T08:23:32Z'
 labels: []
 dependencies: []
 references:
-  - design/risks/risk/RISK-016.md
-  - design/risks/risk/RISK-017.md
+  - design/risks/risk/defense_capacity.md
+  - design/risks/risk/inconsistent_prompting.md
 ordinal: 58000
 ---
 

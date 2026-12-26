@@ -1,0 +1,34 @@
+{
+  id = "RISK:command_following",
+  key = "command_following",
+  title = "Students follow commands without choosing evidence",
+  status = "open",
+  iteration = "S27",
+  owner = "Lab instructor",
+  likelihood = "high",
+  impact = "high",
+  event = "Nested instructions and long command lists may encourage copying, leaving students unable to select a check when the symptom changes.",
+  likelihood_reason = m%"
+    [PP-007](../../pain-points/pp/PP-007.md), [PP-009](../../pain-points/pp/PP-009.md) and [PP-015](../../pain-points/pp/PP-015.md) report navigation and recall problems.
+    Under [ASM-001](../../assumptions/asm/ASM-001.md) repeated guided success may conceal dependence.
+  "%,
+  impact_reason = m%"
+    Students can complete practice yet fail the independent evidence choice in [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+    Relearning commands also consumes [CON:tool_learning_time](../../constraints/con/tool_learning_time.md) time.
+  "%,
+  review_trigger = m%"
+    Review at each transition to independent practice.
+    Flag a student who can replay the recipe but cannot name a discriminating observation.
+  "%,
+  prevention = m%"
+    Group commands by purpose and show a running quality check with an explicit criterion.
+    [PP-004](../../pain-points/pp/PP-004.md) motivates testing that example with SWP staff.
+  "%,
+  contingency = "Teach the missed operation separately, then remove tool names from a new prompt.",
+  verification = "Record the chosen observation, prediction, adapted check and interpretation on a fresh case, separating prompted attempts from unaided ones.",
+  remaining_exposure = "Recognizing a tool name or one familiar fixture says little about transfer.",
+  next_review = m%"
+    Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
+    See [review responsibilities](../README.md#s27-review) and TASK-93.
+  "%,
+} | (import "../risk.ncl")

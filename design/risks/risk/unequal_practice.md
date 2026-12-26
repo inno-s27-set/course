@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Lab instructor
+iteration: "S27"
+owner: "Lab instructor"
 likelihood: medium
 impact: high
 ---
 
-# RISK-009 · Unequal practice goes unnoticed
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/unequal_practice.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:unequal_practice · Unequal practice goes unnoticed
 
 When one partner or a helper chooses the evidence, an individual may receive participation credit without practising the decision.
 

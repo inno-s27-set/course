@@ -4,12 +4,13 @@ title: Trial quiz items, variants and marking
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:27Z'
+updated_date: '2026-12-26T08:23:29Z'
 labels: []
 dependencies: []
 references:
-  - design/risks/risk/RISK-010.md
-  - design/risks/risk/RISK-011.md
-  - design/risks/risk/RISK-012.md
+  - design/risks/risk/distorted_quiz_marks.md
+  - design/risks/risk/quiz_exposure.md
+  - design/risks/risk/ta_queues.md
 ordinal: 55000
 ---
 

@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Safety owner unassigned
+iteration: "S27"
+owner: "Safety owner unassigned"
 likelihood: medium
 impact: high
 ---
 
-# RISK-005 · An optional agent can change personal files
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/agent_file_access.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:agent_file_access · An optional agent can change personal files
 
 Outside labs and exams, an agent with broad laptop permissions could delete unrelated work or disclose personal data.
 

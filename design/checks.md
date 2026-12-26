@@ -59,7 +59,7 @@ It does not establish student mastery.
 3. **Compare judgments.**
    Have two TAs independently [score the same work](assessment/grading.md#pilot-before-setting-policy), including borderline attempts.
    In [marking calibration](<../backlog/tasks/task-98 - Calibrate-individual-judgments-and-marking-workload.md>) (TASK-98), include [both reversals](assessment/grading.md#worked-example--reversing-the-fault).
-   Flag [unsupported credit](risks/risk/RISK-013.md) if replay or a supplied choice substitutes for reasoned predictions for both repairs and an independently chosen and interpreted check on a changed case.
+   Flag [unsupported credit](risks/risk/revealing_repairs.md) if replay or a supplied choice substitutes for reasoned predictions for both repairs and an independently chosen and interpreted check on a changed case.
    Resolve disagreements about hints and minimums and repeat on fresh work.
    Rehearse [reassessment](assessment/grading.md#targeted-reassessment) with equivalent cases.
    The borderline cases, rehearsal timing sheets and calibration procedure are kept in the instructor `assessment` submodule.

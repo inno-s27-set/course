@@ -40,7 +40,7 @@ The cost is that we need to [adapt the earlier teaching plan](../../curriculum/w
 
 ## S27 review
 
-The narrow voting rule aims to reduce [RISK-007](../../risks/risk/RISK-007.md) so students can trace a familiar action before diagnosing an incident for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+The narrow voting rule aims to reduce [RISK:behavior_tracing](../../risks/risk/behavior_tracing.md) so students can trace a familiar action before diagnosing an incident for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
 
 ## Revisit when
 

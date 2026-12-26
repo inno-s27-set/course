@@ -4,12 +4,12 @@ title: Pilot the supervised lab 10 investigation
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:28Z'
-updated_date: '2026-12-22T14:46:26Z'
+updated_date: '2026-12-26T08:23:30Z'
 labels: []
 dependencies: []
 references:
-  - design/risks/risk/RISK-013.md
-  - design/risks/risk/RISK-014.md
+  - design/risks/risk/revealing_repairs.md
+  - design/risks/risk/investigation_timeout.md
 documentation:
   - doc-4
 ordinal: 56000

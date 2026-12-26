@@ -4,15 +4,15 @@ title: Time independent beginner work without AI
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:26Z'
-updated_date: '2026-12-21T12:36:12Z'
+updated_date: '2026-12-26T08:23:28Z'
 labels: []
 dependencies: []
 references:
-  - design/risks/risk/RISK-006.md
-  - design/risks/risk/RISK-007.md
-  - design/risks/risk/RISK-008.md
-  - design/risks/risk/RISK-009.md
-  - design/risks/risk/RISK-012.md
+  - design/risks/risk/ai_dependency.md
+  - design/risks/risk/behavior_tracing.md
+  - design/risks/risk/command_following.md
+  - design/risks/risk/unequal_practice.md
+  - design/risks/risk/ta_queues.md
 ordinal: 54000
 ---
 

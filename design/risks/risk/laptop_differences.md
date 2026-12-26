@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Lab infrastructure lead
+iteration: "S27"
+owner: "Lab infrastructure lead"
 likelihood: high
 impact: high
 ---
 
-# RISK-002 · Laptop differences consume investigation time
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/laptop_differences.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:laptop_differences · Laptop differences consume investigation time
 
 With different host runtimes and file systems, a working lab may fail or run slowly on some laptops, leaving students unable to finish verification.
 

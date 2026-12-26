@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Exam coordinator
+iteration: "S27"
+owner: "Exam coordinator"
 likelihood: medium
 impact: high
 ---
 
-# RISK-017 · Defense prompts and hints change the pass decision
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/inconsistent_prompting.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:inconsistent_prompting · Defense prompts and hints change the pass decision
 
 If a changed case is easier or the TA names the evidence, a rehearsed answer may count as independent or equivalent work may receive different judgments.
 

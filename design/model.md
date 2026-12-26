@@ -374,7 +374,7 @@ When a capability is missing, students may complete the task yet lack the eviden
 
 A [pain point](pain-points/README.md) (`PP-NNN`) records who experienced a difficulty and what happened as a result.
 An engineering problem describes what students investigate.
-A [risk](risks/README.md) (`RISK-NNN`) describes an uncertain event that could disrupt delivery, breach a binding limit (CON) or prevent success.
+A [risk](risks/README.md) (`RISK:<key>`) describes an uncertain event that could disrupt delivery, breach a binding limit (CON) or prevent success.
 An assumption (ASM) states a premise the team can check.
 
 Define the [threshold of success](threshold-of-success/README.md) by asking which failures would each make the iteration unacceptable.

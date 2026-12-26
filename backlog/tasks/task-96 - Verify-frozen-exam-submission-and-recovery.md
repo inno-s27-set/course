@@ -4,10 +4,11 @@ title: Verify frozen exam submission and recovery
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:29Z'
+updated_date: '2026-12-26T08:23:31Z'
 labels: []
 dependencies: []
 references:
-  - design/risks/risk/RISK-015.md
+  - design/risks/risk/lost_submission.md
 ordinal: 57000
 ---
 

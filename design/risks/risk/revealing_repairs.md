@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Exam coordinator
+iteration: "S27"
+owner: "Exam coordinator"
 likelihood: medium
 impact: high
 ---
 
-# RISK-013 · Repair candidates give away the diagnosis
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/revealing_repairs.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:revealing_repairs · Repair candidates give away the diagnosis
 
 A student may earn credit by reciting a rehearsed diagnosis or reversing the known fault without testing alternatives or explaining a changed case.
 

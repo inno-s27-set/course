@@ -1,0 +1,37 @@
+{
+  id = "RISK:behavior_tracing",
+  key = "behavior_tracing",
+  title = "Students cannot trace ordinary behavior",
+  status = "open",
+  iteration = "S27",
+  owner = "Lab instructor",
+  likelihood = "high",
+  impact = "high",
+  event = "If the application hides the rule or configuration, beginners may misread a normal vote change and diagnose the wrong component.",
+  likelihood_reason = m%"
+    [PP-002](../../pain-points/pp/PP-002.md), [PP-003](../../pain-points/pp/PP-003.md) and [PP-013](../../pain-points/pp/PP-013.md) report gaps in debugging, understanding and configuration.
+    [ASM-001](../../assumptions/asm/ASM-001.md) makes several unfamiliar layers plausible.
+  "%,
+  impact_reason = "Without a reliable comparison students cannot justify a cause under [TOS-001](../../threshold-of-success/tos/TOS-001.md) or use the system as intended under [CON:system_complexity](../../constraints/con/system_complexity.md).",
+  review_trigger = m%"
+    Review after HTTP and SQL practice and before introducing a fault.
+    Flag an incorrect prediction or the first boundary a student cannot cross without help.
+  "%,
+  prevention = m%"
+    Use the limited voting rule under evaluation, a short architecture map and a visible configuration change.
+    Check the working build first.
+  "%,
+  contingency = "Simplify the path, demonstrate the missing connection and postpone the incident until students can trace a fresh change.",
+  verification = m%"
+    Ask for both counts, the request, stored choice and effect of one setting without hints.
+    Record where each trace stops.
+  "%,
+  remaining_exposure = m%"
+    [PP-005](../../pain-points/pp/PP-005.md) concerns SWP documentation.
+    A successful trace cannot establish that students can document an architectural decision.
+  "%,
+  next_review = m%"
+    Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
+    See [review responsibilities](../README.md#s27-review) and TASK-93.
+  "%,
+} | (import "../risk.ncl")

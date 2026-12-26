@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Quiz coordinator
+iteration: "S27"
+owner: "Quiz coordinator"
 likelihood: medium
 impact: medium
 ---
 
-# RISK-011 · Later groups receive exposed quiz sets
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/quiz_exposure.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:quiz_exposure · Later groups receive exposed quiz sets
 
 If the generator changes order alone, earlier groups may reveal entire papers and later marks may reflect recall of shared answers.
 

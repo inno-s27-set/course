@@ -56,7 +56,7 @@
       heading = "S27 review",
       text = m%"
         Checking the deployed revision helps students connect a change to observed behavior for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-        It can expose a stale checkout in [RISK-003](../../risks/risk/RISK-003.md), though rebuilding still costs time.
+        It can expose a stale checkout in [RISK:staging_build_failure](../../risks/risk/staging_build_failure.md), though rebuilding still costs time.
       "%,
     },
     {

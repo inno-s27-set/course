@@ -23,6 +23,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
 - Keep course limits in [constraints](constraints/README.md) and uncertain premises in [assumptions](assumptions/README.md).
   Edit constraints in `constraints/con/<key>.ncl` and regenerate the pages and index.
   Link directly to individual records and keep the assumptions catalogue current.
+- Edit risks in `risks/risk/<key>.ncl` and regenerate the pages and ranked index.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Edit tools and stack components in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article).
   Follow the [tool guide](helpers/README.md#edit-a-tool) to update the registry and reviews.
@@ -56,6 +57,7 @@ Regenerate and commit every changed output alongside its inputs.
 | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | [`render_constraint_records.py`](helpers/README.md#edit-a-constraint)                | `constraints/con/<key>.ncl`                                                                                                                                             | `constraints/con/<key>.md` and the topic index in `constraints/README.md`                                |
 | [`render_competency_records.py`](helpers/README.md#edit-a-competency)                | `competencies/cmp/<key>.ncl`                                                                                                                                            | `competencies/cmp/<key>.md` and the table in `competencies/README.md`                                    |
+| [`render_risk_records.py`](helpers/README.md#edit-a-risk)                            | `risks/risk/<key>.ncl`                                                                                                                                                  | `risks/risk/<key>.md` and the table in `risks/README.md`                                                 |
 | [`render_decision_records.py`](helpers/README.md#edit-a-course-decision)             | `course-decisions/cdr/<key>.ncl`                                                                                                                                        | `course-decisions/cdr/<key>.md` and the table in `course-decisions/README.md`                            |
 | [`render_registry.py`](helpers/README.md#shared-nickel-registry)                     | Wiki topics, worked examples, concepts, principles and tools marked for course use, competency records and indexes, plus `plans/plan/PLAN-NN/outcomes.ncl`              | `registry.ncl`                                                                                           |
 | [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles                                                                                                                    | Adjacent exercise `README.md` files                                                                      |
@@ -97,6 +99,7 @@ uv run python -B wiki/build.py --check
 uv run python -B design/helpers/plans.py
 uv run python -B design/helpers/render_constraint_records.py
 uv run python -B design/helpers/render_competency_records.py
+uv run python -B design/helpers/render_risk_records.py
 uv run python -B design/helpers/render_decision_records.py
 uv run python -B design/helpers/render_registry.py
 uv run python -B design/helpers/render_scope.py
@@ -109,6 +112,7 @@ uv run python -B design/helpers/render_briefs.py
 uv run python -B design/helpers/render_readiness.py
 uv run python -B design/helpers/render_constraint_records.py --check
 uv run python -B design/helpers/render_competency_records.py --check
+uv run python -B design/helpers/render_risk_records.py --check
 uv run python -B design/helpers/render_decision_records.py --check
 uv run python -B design/helpers/render_registry.py --check
 uv run python -B design/helpers/render_scope.py --check

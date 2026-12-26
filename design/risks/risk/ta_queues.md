@@ -1,12 +1,18 @@
 ---
 status: open
-iteration: S27
-owner: Lab instructor
+iteration: "S27"
+owner: "Lab instructor"
 likelihood: high
 impact: high
 ---
 
-# RISK-012 · TA queues displace checks and help
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/ta_queues.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:ta_queues · TA queues displace checks and help
 
 When scheduled visits coincide with technical problems, one TA may miss timely requests and carry unfinished work into later sessions.
 
