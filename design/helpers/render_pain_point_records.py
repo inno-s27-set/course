@@ -26,10 +26,6 @@ status: {record['status']}
 ## Proposed solutions
 
 {record['proposed_solutions']}
-
-## Source and limitations
-
-{record['source']}
 """
 
 

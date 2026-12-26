@@ -17,13 +17,8 @@ In the previous SET iteration, students spent too long installing software, star
 ## Impact
 
 Setup delayed readiness.
-Less time for practice is plausible, but the account gives neither timings nor missed activities.
+We lack setup timings and records of missed activities, so the effect on practice time is unknown.
 
 ## Proposed solutions
 
 Offer a short setup path for each lab alongside full instructions.
-
-## Source and limitations
-
-[Retrospective](../README.md#source-and-scope), entry 01 at line 415, reviewed 2026-12-21.
-The event date and prevalence are unknown.

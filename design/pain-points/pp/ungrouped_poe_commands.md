@@ -22,8 +22,3 @@ No failed lookup or delay is documented.
 ## Proposed solutions
 
 Upgrade Poe and list all commands.
-
-## Source and limitations
-
-[Retrospective](../README.md#source-and-scope), entry 09 at line 486, reviewed 2026-12-21.
-The event date and prevalence are unknown.

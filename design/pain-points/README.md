@@ -12,7 +12,7 @@ Use `PP:<key>` for references and [regenerate the pages and index](../helpers/RE
 - Set `status` to `reported`, `corroborated` or `disputed`.
 - Identify the iteration, activity, affected group, difficulty and consequence.
   Give frequency and scale where known.
-- Cite the dated source and describe what it establishes.
+- Describe the evidence and its limits in the record itself.
   Separate direct observations, reports and suspected causes.
   Use anonymized summaries for private evidence.
 
@@ -51,57 +51,44 @@ Regenerate with render_pain_point_records.py.
 
 <!-- End pain-points -->
 
-## Source and scope
+## Scope
 
-The accounts cite the “Pain points” section of the S27 planning notes reviewed on 2026-12-21 (see TASK-87 for the local source).
-Entry numbers and heading lines refer to that snapshot.
-Use the slug in the index when linking to an account.
-The notes give no author for individual reports, event dates, cohort sizes or sampling method.
-“Previous SET” follows the retrospective framing of TASK-87.
-The notes do not establish the term or identify which claims came directly from students.
-The two Software Project (SWP) reports describe gaps students encountered there.
+The records above describe reported difficulties.
+The exact dates, cohort sizes and frequency of these difficulties are unknown.
+“Previous SET” refers to an earlier iteration whose term is unknown.
+The two Software Project (SWP) records describe gaps students encountered in that project.
 They cannot establish what an earlier SET cohort was taught.
 
-Entry 12 at line 512 covers both [imprecise questions](pp/imprecise_questions.md) and [gaps in the supplied materials](pp/uncovered_questions.md).
-A precise question can still require material students never received.
+We track [imprecise questions](pp/imprecise_questions.md) and [gaps in the supplied materials](pp/uncovered_questions.md) separately.
+A clearly worded question can still require material students never received.
 
 ## Risk review
 
-The [risk register](../risks/README.md) covers three further entries.
-The notes use entry 17 twice, first for [slow programs under WSL](pp/wsl_performance.md) at line 559 and again for possible download limits at line 567.
-None of the following three entries documents an incident affecting a student.
+The [risk register](../risks/README.md) covers three concerns for which we have no documented student incident.
 
-- **Personal file access (entry 02 at line 423).**
+- **Personal file access.**
   An agent running on a laptop could delete personal files.
-  The notes propose a separate local account with restricted access or running only on a VM.
-  VM access itself may be unavailable.
-  Check what optional agents can reach on personal machines.
-- **Free agent availability (entry 03 at line 434).**
-  The notes assert that no free agent was available, without a date, service inventory or report of a blocked activity.
-  They propose hosting a model or recommending paid access through Selectel or Kimi Code.
-  Check whether students without access can complete every required step under [CON:feasibility_without_ai](../constraints/con/feasibility_without_ai.md).
-  That requirement leaves the safety of optional use open.
-- **Concurrent Nix downloads (entry 17 at line 567).**
-  Concurrent Nix downloads could hit rate limits and delay setup.
-  The notes mention nixpkgs but supply no failed request or outage report.
-  They propose a university VM cache configured as a substituter in student flakes.
-  Check which downloads the lab actually requires and what happens on a cache miss.
+  Check what optional agents can reach on personal machines and whether a restricted account or VM would limit access.
+- **Free agent availability.**
+  Students may lack access to a free agent.
+  Check whether they can complete every required step under [CON:feasibility_without_ai](../constraints/con/feasibility_without_ai.md).
+- **Concurrent Nix downloads.**
+  Simultaneous downloads could hit rate limits and delay setup.
+  Check which downloads the lab requires and what happens if a university cache lacks a required package.
 
 ## Implications for S27
 
-For TASK-88, consider whether students lose practice time to setup, cannot diagnose unexpected behavior independently or cannot choose tools for a purpose.
-The retrospective supplies no baseline for setting cutoffs.
-The targets elsewhere in the planning notes are proposals.
-Review the following gaps when deciding what to measure.
+The records give no baseline for setting cutoffs.
+Consider the following gaps when deciding what to measure.
 
 - The [lab lifecycle](../labs/lifecycle.md#repository-isolation) repeats setup for each fork.
   Time first use and later starts separately.
   A working runtime alone says little about how easily students find commands or follow instructions.
-  The notes explicitly reject a Windows and WSL ban.
+  Include Windows and WSL setups in these checks.
 - Distinguish a student's ability to explain configuration and diagnose a fault from having seen a worked example.
   Investigate SWP preparation with the affected cohort before attributing those gaps to SET.
 - The [individual practical checks](../assessment/assessment.md#formative-practical-checks) and [exam grading guide](../assessment/grading.md#proposed-minimums) seek evidence from each student.
-  The old proxy exercise assumes paired work.
+  The [proposed proxy exercise](pp/unequal_participation.md) assumes paired work.
   It would not establish independent reasoning on its own.
 - Review quiz wording against the supplied materials and inspect which variants students actually receive.
   Shuffling a fixed bank need not change the question sets.

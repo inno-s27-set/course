@@ -10,8 +10,4 @@
     No failed lookup or delay is documented.
   "%,
   proposed_solutions = "Upgrade Poe and list all commands.",
-  source = m%"
-    [Retrospective](../README.md#source-and-scope), entry 09 at line 486, reviewed 2026-12-21.
-    The event date and prevalence are unknown.
-  "%,
 } | (import "../pain_point.ncl")

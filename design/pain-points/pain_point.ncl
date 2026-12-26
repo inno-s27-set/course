@@ -26,7 +26,4 @@ let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n
   proposed_solutions
     | doc "Proposals for addressing the difficulty and any qualifications."
     | contracts.text,
-  source
-    | doc "Dated evidence, its limitations and subsequent corrections or corroboration."
-    | contracts.text,
 }

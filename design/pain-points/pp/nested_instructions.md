@@ -16,13 +16,8 @@ In the previous SET iteration, readers struggled with deeply nested course docum
 
 ## Impact
 
-The account describes reading difficulty without identifying a missed step, a particular page or time lost.
+We do not know which pages caused difficulty, whether readers missed steps or how much time they lost.
 
 ## Proposed solutions
 
 Flatten the documentation, possibly into a single manual.
-
-## Source and limitations
-
-[Retrospective](../README.md#source-and-scope), entry 11 at line 504, reviewed 2026-12-21.
-The event date and prevalence are unknown.

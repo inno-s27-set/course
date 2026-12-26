@@ -17,13 +17,8 @@ In the previous SET iteration, students lacked information and understanding the
 ## Impact
 
 They had difficulty diagnosing problems.
-The report identifies neither the missing information nor any unresolved fault.
+We do not know what information students lacked or whether any faults went unresolved.
 
 ## Proposed solutions
 
 Explain the problems and supply solutions.
-
-## Source and limitations
-
-[Retrospective](../README.md#source-and-scope), entry 04 at line 443, reviewed 2026-12-21.
-The event date and prevalence are unknown.

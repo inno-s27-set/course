@@ -7,11 +7,7 @@
   observation = "In the previous SET iteration, the Node.js installation failed to work for the lab user, while the Nix version worked.",
   impact = m%"
     The user had a working alternative.
-    The account gives no error, versions, operating system, cause or recovery time.
+    The error, software versions, operating system, cause and recovery time are unknown.
   "%,
   proposed_solutions = "Provision VM dependencies with system-manager and provide a development shell.",
-  source = m%"
-    [Retrospective](../README.md#source-and-scope), entry 08 at line 477, reviewed 2026-12-21.
-    The event date and prevalence are unknown.
-  "%,
 } | (import "../pain_point.ncl")

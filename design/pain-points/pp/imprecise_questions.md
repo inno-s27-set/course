@@ -12,7 +12,7 @@ Regenerate with render_pain_point_records.py.
 
 ## Context and observation
 
-In the previous SET iteration, students faced theory questions the retrospective describes as insufficiently precise.
+In the previous SET iteration, some theory questions were imprecisely worded.
 
 ## Impact
 
@@ -22,8 +22,3 @@ No item text, disputed answer or score effect is available.
 ## Proposed solutions
 
 Revise the questions.
-
-## Source and limitations
-
-[Retrospective](../README.md#source-and-scope), entry 12 at line 512, reviewed 2026-12-21.
-The event date and prevalence are unknown.

@@ -10,8 +10,4 @@
     Their own documentation and prior SET participation are unknown.
   "%,
   proposed_solutions = "Document the architecture in a README and ADRs and link to them during Software Project.",
-  source = m%"
-    [Retrospective](../README.md#source-and-scope), entry 07 at line 468, reviewed 2026-12-21.
-    The event date and prevalence are unknown.
-  "%,
 } | (import "../pain_point.ncl")
