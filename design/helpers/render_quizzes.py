@@ -2,7 +2,7 @@
 import argparse
 import sys
 
-from plans import HELPERS, LEVELS, export_nickel, load_plans
+from plans import HELPERS, LEVELS, export_nickel, generated_notice, load_plans
 from render_competencies import load_competencies
 
 
@@ -14,8 +14,8 @@ def render(plan, plans, targets):
     week = plan["week"]
     quiz = plan["quiz"]
     data = export_nickel(QUIZZES / f"{quiz}.ncl", CONTRACT)
-    lines = [f"# {quiz} · Week {week}", "",
-             f"<!-- Generated from {quiz}.ncl by design/helpers/render_quizzes.py -->", "",
+    notice = generated_notice("render_quizzes.py", f"assessment/quizzes/quiz/{quiz}.ncl")
+    lines = [notice, "", f"# {quiz} · Week {week}", "",
              "Draft coverage · 15 minutes · One point per question", "",
              "| Questions | Taught in | Competency | Bloom level | Student action |",
              "| --- | --- | --- | --- | --- |"]

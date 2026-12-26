@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/experiments.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Designing a controlled comparison
 
 <a id="test_fixture"></a>

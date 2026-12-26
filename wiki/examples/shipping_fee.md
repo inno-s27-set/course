@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/examples/shipping_fee.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Two shipping repairs pass the original checks
 
 A fictional shop charges 500 cents for shipping on orders below 5,000 cents.

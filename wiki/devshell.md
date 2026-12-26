@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/devshell.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Nix devShell
 
 A devShell gives a project a set of tools and environment variables.

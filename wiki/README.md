@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/README.ncl, wiki/wiki.ncl or their imports instead.
+Regenerate with build.py.
+-->
+
 # SET student reference
 
 Start here even if you cannot connect to your VM or run the lab yet.

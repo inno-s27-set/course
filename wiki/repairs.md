@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/repairs.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Comparing proposed repairs
 
 <a id="distinguishing_case"></a>

@@ -3,7 +3,7 @@ import argparse
 from textwrap import indent
 
 from catalog_records import generate_records
-from plans import HELPERS, nickel_notice
+from plans import HELPERS, generated_notice
 
 
 def render(ref, record):
@@ -16,7 +16,7 @@ def render(ref, record):
     evidence = "\n".join("- " + item.replace("\n", "\n  ") for item in record["observable_evidence"])
     if "evidence_notes" in record:
         evidence += "\n\n" + record["evidence_notes"]
-    notice = nickel_notice("render_competency_records.py", f"design/competencies/cmp/{ref}.ncl")
+    notice = generated_notice("render_competency_records.py", f"design/competencies/cmp/{ref}.ncl")
     return f"""{notice}
 
 # {ref} · {record['title']}
@@ -62,8 +62,8 @@ def table(records):
                      f"{exam['coverage']} · {exam['summary']}"))
     widths = [max(map(len, column)) for column in zip(*rows)]
     rows.insert(1, ["-" * width for width in widths])
-    notice = nickel_notice("render_competency_records.py", "design/competencies/cmp/CMP-*.ncl",
-                           scope=" to this table")
+    notice = generated_notice("render_competency_records.py", "design/competencies/cmp/CMP-*.ncl",
+                           subject="table")
     return notice + "\n\n" + "\n".join("| " + " | ".join(cell.ljust(w) for cell, w in zip(row, widths)) + " |"
                      for row in rows)
 

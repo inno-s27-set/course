@@ -45,6 +45,17 @@ class WikiTest(unittest.TestCase):
         self.assertIn("[Command search](shell.md#path)", pages["python.md"])
         build.student_files(self.spec, pages)
 
+    def test_generated_headers(self):
+        pages, bindings = build.render(self.spec)
+        for name, page in pages.items():
+            source = "wiki/wiki.ncl" if name == "examples/README.md" else "wiki/" + name[:-3] + ".ncl"
+            self.assertTrue(page.startswith("<!--\nThis file is generated. Do not edit it directly.\nEdit " + source), name)
+            self.assertIn("Regenerate with build.py.\n-->\n\n#", page, name)
+        self.assertTrue(bindings.startswith(
+            "# This file is generated. Do not edit it directly.\n"
+            "# Edit wiki/wiki.ncl, wiki/**/*.ncl or their imports instead.\n"
+            "# Regenerate with build.py.\n{"))
+
     def test_registry_and_examples(self):
         pages, bindings = build.render(self.spec)
         registry = build.nickel(bindings, build.ROOT)

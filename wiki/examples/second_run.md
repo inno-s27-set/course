@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/examples/second_run.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # A thumbnail job succeeds on its second run
 
 A fictional photo service must generate a thumbnail on the first request for a new album.

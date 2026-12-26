@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/infrastructure.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Machines that host services
 
 <a id="server"></a>

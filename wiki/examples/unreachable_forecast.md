@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/examples/unreachable_forecast.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # A forecast only the VM can reach
 
 After a staging deployment, the weather station’s smoke test passes on the VM.

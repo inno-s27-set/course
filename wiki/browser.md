@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/browser.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Inspecting a web page
 
 ## Check what the browser displays

@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/access.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Who can change a resource?
 
 ## Authorization

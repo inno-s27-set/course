@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/patches.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Inspecting and applying source changes
 
 <a id="working_tree"></a>

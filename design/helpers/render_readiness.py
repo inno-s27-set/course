@@ -165,8 +165,10 @@ def build_status(plan):
 
 def render(root=DESIGN):
     data = load_competencies(root / "curriculum")
-    notice = generated_notice("render_readiness.py", "design/plans/plan/PLAN-*/plan.ncl",
-                              "Edit weekly plans, review.ncl files or design/curriculum/competencies.ncl.")
+    notice = generated_notice("render_readiness.py",
+                              "design/plans/plan/PLAN-*/plan.ncl",
+                              "design/plans/plan/PLAN-*/review.ncl",
+                              "design/curriculum/competencies.ncl")
     lines = [notice, "", "# Weekly planning review", "",
              "The first four columns after the week check authored fields independently. "
              "Instructor review and rehearsal require separate records. No column grants release approval.",

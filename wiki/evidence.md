@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/evidence.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Recording and justifying conclusions
 
 ## Prediction

@@ -30,6 +30,7 @@ class LabTests(unittest.TestCase):
             old = relpath(HELPERS.parent, original.parent)
             new = relpath(self.course / "design", source.parent)
             source.write_text(source.read_text().replace(f'import "{old}/', f'import "{new}/'))
+        generate(self.lab)  # The copied fixture now has a labs/ source path.
         self.schedule = self.lab / "lab/lab.ncl"
         self.exercise = self.lab / "lab/exercises/exercise-03/exercise.ncl"
 
@@ -115,7 +116,9 @@ class LabTests(unittest.TestCase):
         generate(self.lab)
         generate(self.lab, check=True)
         self.assertEqual(self.exercise.with_name("README.md").read_text(),
-                         "# Draft 03\n\n## Try\n\nPredict.\n")
+                         "<!--\nThis file is generated. Do not edit it directly.\n"
+                         "Edit labs/lab-07/lab/exercises/exercise-03/exercise.ncl or its imports instead.\n"
+                         "Regenerate with render_lab_readmes.py.\n-->\n\n# Draft 03\n\n## Try\n\nPredict.\n")
         release = self.course / "release"
         with self.assertRaisesRegex(ValueError, "Cannot release draft"):
             generate(self.lab, release=release)

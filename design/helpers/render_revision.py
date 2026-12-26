@@ -55,8 +55,9 @@ def teaching_rows(plan, events):
 def render(course):
     plans = sorted(course.plans.values(), key=lambda p: p["week"])
     weeks = {p["key"]: p["week"] for p in plans}
-    lines = [generated_notice("render_revision.py", "Weekly plans and teaching mappings",
-                              "Edit the plans or weekly reviews."), "", "# Weekly revision", "",
+    lines = [generated_notice("render_revision.py",
+                              "design/plans/plan/PLAN-*/plan.ncl",
+                              "design/curriculum/reviews/PLAN-*.ncl"), "", "# Weekly revision", "",
              "Use the rows that match what you covered in class or assigned reading.",
              "They combine planned activities and written materials. They add no homework.",
              "Within the 30 minutes for quiz preparation, include earlier weeks when listed.",

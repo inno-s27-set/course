@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/examples/wrong_file.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # A fast download with the wrong file
 
 A fictional photo archive reports that 39 of 40 downloads passed.

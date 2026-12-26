@@ -79,7 +79,7 @@ uv run python -B design/helpers/render_lab_readmes.py "$lab" --check
 ```
 
 To prepare a [student release](#prepare-and-publish-a-lab), choose a new directory outside the private checkout.
-The renderer checks the READMEs and copies them with their original paths.
+The renderer checks the READMEs and stages them at their original paths without the header that names the private Nickel source.
 Repeat `--include` for each reviewed file students need, including the root README, application, scripts, patches and fixtures.
 Directories, symlinks and Nickel sources are rejected.
 Review every included file for staff material.

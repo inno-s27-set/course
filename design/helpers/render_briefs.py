@@ -2,7 +2,7 @@
 import argparse
 
 from format_views import format_pages
-from plans import HELPERS, capability_ref, load_plans, nickel_notice
+from plans import HELPERS, capability_ref, load_plans, generated_notice
 
 DESIGN = HELPERS.parent
 
@@ -41,7 +41,7 @@ def specification_gaps(plan):
 
 
 def render(plan):
-    lines = [nickel_notice("render_briefs.py", f"design/plans/plan/{plan['id']}/plan.ncl"), "",
+    lines = [generated_notice("render_briefs.py", f"design/plans/plan/{plan['id']}/plan.ncl"), "",
              f"# Week {plan['week']} · {plan['title']}", "",
              "Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)", "",
              "## Scheduled lab exercises", ""]

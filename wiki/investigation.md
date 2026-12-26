@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/investigation.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Investigating a failure
 
 ## Failure

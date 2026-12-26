@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/architecture.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Client-server architecture
 
 <a id="server"></a>

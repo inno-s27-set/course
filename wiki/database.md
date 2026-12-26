@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/database.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Identifying rows and tracking changes
 
 <a id="composite_key"></a>

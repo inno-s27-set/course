@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/ssh.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # SSH access to the lab VM
 
 ## SSH keys

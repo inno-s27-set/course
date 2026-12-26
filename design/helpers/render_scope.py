@@ -6,10 +6,10 @@ from typing import NamedTuple
 from format_views import format_pages
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, outcome_ref, ROUTINE, PLANS,
-                   activity_operations, operation_learning, generated_notice, load_plans, nickel_notice, scheduled, validate, validate_schedule)
+                   activity_operations, operation_learning, generated_notice, load_plans, scheduled, validate, validate_schedule)
 
-HEADER = generated_notice("render_scope.py", "design/plans/plan/PLAN-*/plan.ncl",
-                          "Edit the weekly plans or their imports.")
+HEADER = generated_notice("render_scope.py",
+                          "design/plans/plan/PLAN-*/plan.ncl")
 
 
 def problem_lines(owner):
@@ -99,8 +99,9 @@ def render(plans):
         routine=", ".join(f"{m} for {name}" for m, name in ROUTINE),
         contact_hours=contact / 60, reserve=81 - contact / 60 - 20 - 4.5,
     )
-    notice = generated_notice("render_scope.py", "design/plans/plan/PLAN-*/plan.ncl",
-                              "Edit the plans, their imports or design/curriculum/scope-intro.template.md.")
+    notice = generated_notice("render_scope.py",
+                              "design/plans/plan/PLAN-*/plan.ncl",
+                              "design/curriculum/scope-intro.template.md")
     return notice + "\n\n" + intro + "\n" + "\n".join(sections)
 
 
@@ -133,7 +134,7 @@ def views(plans, root=PLANS):
         edit = "[Edit plan](plan.ncl)"
         if (root / "plan" / ident / "outcomes.ncl").is_file():
             edit += " · [Edit outcomes](outcomes.ncl)"
-        lines = [nickel_notice("render_scope.py", f"design/plans/plan/{ident}/plan.ncl"), "",
+        lines = [generated_notice("render_scope.py", f"design/plans/plan/{ident}/plan.ncl"), "",
                  f"# {ident} · {plan['title']}", "",
                  f"[Week {number}](../../README.md) · {edit}", "",
                  "## Overview", "", f"Prerequisites — {prior}", ""]
@@ -256,8 +257,9 @@ def teaching_links(plan):
 
 
 def topic_coverage(plans, members):
-    notice = generated_notice("render_scope.py", "design/plans/plan/PLAN-*/plan.ncl",
-                              "Edit teaching links in the plans or topic membership in the wiki.")
+    notice = generated_notice("render_scope.py",
+                              "design/plans/plan/PLAN-*/plan.ncl",
+                              "wiki/wiki.ncl")
     lines = [notice, "", "# Topic coverage by week", "",
              "Only explicit teaching links count. Topic membership and readings, including worked examples, provide no evidence of teaching.",
              "Unknown means the mapping is incomplete. Gap means the item was reviewed for that week and the role is absent.",

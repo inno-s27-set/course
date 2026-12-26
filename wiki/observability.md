@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/observability.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Following requests through telemetry
 
 ## Find one attempt

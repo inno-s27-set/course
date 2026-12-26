@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/integration.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Continuous integration and deployment
 
 ## Read a workflow run

@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit design/helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl or its imports instead.
+Regenerate with render_lab_readmes.py.
+-->
+
 # Check the stored votes
 
 ## Predict

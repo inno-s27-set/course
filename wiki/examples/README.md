@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/wiki.ncl, wiki/examples/*.ncl or their imports instead.
+Regenerate with build.py.
+-->
+
 # Worked examples
 
 - [Data loss after redeployment](data_loss_after_redeployment.md)

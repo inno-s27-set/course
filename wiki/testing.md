@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/testing.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Checking results and measuring time
 
 <a id="test_oracle"></a>

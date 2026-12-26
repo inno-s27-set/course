@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/examples/meal_counts.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # A meal change with the right total
 
 On flight 42, two passengers ordered soup and one ordered rice.

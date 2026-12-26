@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/networking.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Connecting to a container
 
 <a id="loopback_address"></a>

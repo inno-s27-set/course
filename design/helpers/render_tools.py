@@ -177,8 +177,10 @@ def render(plans, data, root=None):
         incomplete.update(unknown)
 
     columns = ("Week", "New interfaces", "First recorded", "Reused", *CATEGORIES)
-    notice = generated_notice("render_tools.py", "design/plans/plan/PLAN-*/plan.ncl",
-                              "Edit weekly plans, activity operations, competency mappings or wiki tools.")
+    notice = generated_notice("render_tools.py",
+                              "design/plans/plan/PLAN-*/plan.ncl",
+                              "design/curriculum/competencies.ncl",
+                              "wiki/wiki.ncl")
     lines = [
         notice, "", "# Planned tool exposure", "",
         "A dash means reviewed and empty. A question mark marks incomplete records.",

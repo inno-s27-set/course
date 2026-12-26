@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/examples/data_loss_after_redeployment.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Data loss after redeployment
 
 A fictional greenhouse keeps a SQLite database at `/data/plants.db`.

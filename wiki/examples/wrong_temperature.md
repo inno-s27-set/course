@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/examples/wrong_temperature.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # A greenhouse at 20 °F
 
 A fictional greenhouse dashboard shows 20 °F for sensor 6.

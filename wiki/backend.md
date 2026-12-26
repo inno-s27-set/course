@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/backend.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Debugging a backend request
 
 ## Pause a repeatable request

@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/python.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Python project tools
 
 ## uv

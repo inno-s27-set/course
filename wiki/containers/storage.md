@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/containers/storage.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Where containers store data
 
 <a id="container_writable_layer"></a>

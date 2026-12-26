@@ -5,6 +5,11 @@ Use a multiline string when a field contains several sentences.
 The weekly review, brief and curriculum renderers use Nix to run the same pinned formatters as `nix fmt`.
 They format temporary copies before writing or checking the results, so `--check` leaves the checkout untouched.
 
+Generated files name their editable sources relative to the course repository root.
+For a path such as `design/plans/plan/PLAN-*/plan.ncl`, choose the directory for the week you want to change.
+Run the named renderer from `design/helpers/` with the repository root as your working directory, or use `wiki/build.py` for wiki pages and the wiki registry.
+For exercise READMEs, [pass the lab checkout](../labs/lifecycle.md#generate-and-stage-student-instructions) to the renderer.
+
 Run all helper tests from the repository root with `uv run pytest design/helpers/tests`.
 
 With the private assessment submodule initialized, run `uv run python -B design/helpers/render_quizzes.py` to regenerate the weekly quiz pages beside their sources in `assessment/quizzes/quiz/`.

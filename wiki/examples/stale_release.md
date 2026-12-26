@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/examples/stale_release.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # A passing test and an old download
 
 A museum’s catalog export should quote titles that contain commas.

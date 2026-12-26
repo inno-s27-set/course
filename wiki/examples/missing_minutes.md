@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/examples/missing_minutes.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # Three explanations for a shortened journey
 
 A fictional trip planner shows 60 minutes for a direct journey from 09:00 to 10:15 on the same day in UTC.

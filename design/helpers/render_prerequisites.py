@@ -103,8 +103,9 @@ def trace(plans, labs):
 
 
 def render(plans, labs):
-    notice = generated_notice("render_prerequisites.py", "design/plans/plan/PLAN-*/plan.ncl",
-                              "Edit weekly plans, lab schedules or exercise requirements.")
+    notice = generated_notice("render_prerequisites.py",
+                              "design/plans/plan/PLAN-*/plan.ncl",
+                              "labs/lab-*/lab/lab.ncl")
     lines = [
         notice, "", "# Exercise prerequisites", "",
         "Entry requirements apply before the first exercise activity. Assumptions apply at the named step.",

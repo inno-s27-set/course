@@ -4,7 +4,7 @@ from pathlib import Path
 from shutil import copy2
 
 from labs import load_lab
-from plans import exercise_slug
+from plans import HELPERS, exercise_slug, generated_notice
 
 
 def render(student):
@@ -16,6 +16,10 @@ def render(student):
 
 def generate(checkout, check=False, release=None, include=()):
     checkout = checkout.resolve()
+    if checkout.is_relative_to(HELPERS.parents[1]):
+        lab = checkout.relative_to(HELPERS.parents[1])
+    else:
+        lab = Path("labs") / checkout.name
     exercises = Path("lab/exercises")
     pages = {}
     for record in load_lab(checkout).values():
@@ -29,7 +33,10 @@ def generate(checkout, check=False, release=None, include=()):
         if spec.relative_to(checkout).with_name("README.md") not in pages:
             raise ValueError(f"Unscheduled exercise at {spec}")
 
-    for path, content in pages.items():
+    for path, body in pages.items():
+        source = lab / path.with_name("exercise.ncl")
+        notice = generated_notice("render_lab_readmes.py", str(source))
+        content = (notice + "\n\n").encode() + body
         target = checkout / path
         if target.resolve() != target:
             raise ValueError(f"Unexpected symlink at {target}")
@@ -52,7 +59,10 @@ def generate(checkout, check=False, release=None, include=()):
     for path in [*pages, *include]:
         target = release / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        copy2(checkout / path, target)
+        if path in pages:
+            target.write_bytes(pages[path])
+        else:
+            copy2(checkout / path, target)
 
 
 if __name__ == "__main__":

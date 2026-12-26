@@ -159,8 +159,9 @@ def render(course):
             if history or uses:
                 details.append("")
 
-    lines = [generated_notice("render_coverage.py", "Weekly plans and design/curriculum/reviews",
-                              "Edit schedules, catalogue records or weekly reviews."), "", INTRO,
+    lines = [generated_notice("render_coverage.py",
+                              "design/plans/plan/PLAN-*/plan.ncl",
+                              "design/curriculum/reviews/PLAN-*.ncl"), "", INTRO,
              f"{len(course.plans)} weeks · {len(catalogue)} catalogue items · "
              f"{len(items) - len(catalogue)} uncatalogued requirements.",
              "", "| Demand paths | Errors | Warnings | Unknown | OK |",

@@ -1,3 +1,9 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit wiki/shell.ncl or its imports instead.
+Regenerate with build.py.
+-->
+
 # How a shell finds a command
 
 ## Shell sessions
