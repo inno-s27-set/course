@@ -115,6 +115,12 @@
 - [ ] Decision - why labs are exercises?
       
       To spare time - students know the routine from previous labs.
+- [ ] Reuse assessment/exam.md in labs 10, 11
+- [ ] Lectures - several BOPPPS
+  - B is questions or a well-stated problem
+  - postassesmennt is little quiz
+  - known-new
+- [ ] Labs - progression
 
 ## Important
 
