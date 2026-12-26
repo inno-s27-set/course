@@ -584,6 +584,17 @@ Include predictions and explanations that can be shown on paper.
 
 The last three lists are optional.
 Give an item one role per operation.
+For a competency, select the indicator and level that describe the decision students make with the available help.
+All three lists accept level records or their IDs alongside concepts and principles.
+A bare competency leaves proficiency unresolved.
+The activity’s outcomes describe its goals and supply no missing operation levels.
+
+> **Example — Lecture Polls.**
+> In the [worked activity](fixtures/operation-levels.ncl), students follow a supplied query for poll 17.
+> This practises `compare-rows/basic` with guidance.
+> To check poll 18 independently, they must already know how to adapt the filter.
+> The second query requires `compare-rows/intermediate`, so the earlier practice leaves a gap to investigate.
+
 Use the [registry](../registry.ncl) for these learning references and tools.
 Select an operation directly with `source.activity.inspect.operation.adapt-lookup`.
 Assign the record literal directly to `activity` so the Nickel language server can follow its fields.

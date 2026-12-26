@@ -123,6 +123,8 @@ def render(plans, labs):
     ]
     for item, use, status, events in trace(plans, labs):
         link = catalogue_link(item, item_folder(item), "../")
+        if item.startswith("CMP:"):
+            link += " (proficiency unresolved)"
         teaching = [e.describe() for e in events if e.role in ("introduce", "practice")]
         checks = [e.describe() for e in events if e.role == "assessment"]
         lines.append(f"| {link} | {use.describe()} | {status} | {'<br>'.join(teaching) or '—'} | {'<br>'.join(checks) or '—'} |")

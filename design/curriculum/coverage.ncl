@@ -2,7 +2,11 @@
 let c = import "../contracts.ncl" in
 let r = import "../registry.ncl" in
 let ids = fun terms => std.array.map (fun term => term.id) (std.record.values terms) in
-let Item = c.choice (ids r.concepts @ ids r.principles @ ids r.tools @ ids r.competencies) in
+let level-ids = fun competency =>
+  std.array.flat_map (fun indicator => ids indicator.levels) (std.record.values competency.indicators)
+in
+let levels = std.array.flat_map level-ids (std.record.values r.competencies) in
+let Item = c.choice (ids r.concepts @ ids r.principles @ ids r.tools @ ids r.competencies @ levels) in
 let Target = std.contract.any_of [Item, { unresolved | c.text }] in
 let Evidence = c.choice ["planned", "authored"] in
 let Performance = c.choice ["recognize", "explain", "procedure", "apply", "changed-case", "unknown"] in

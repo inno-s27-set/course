@@ -93,7 +93,10 @@ def scheduled_events(plan):
             for tool in op.get("tools", []):
                 learning.setdefault(tool, role)
             for item, role in learning.items():
-                yield emit(dict(point, operation=op.get("id", "")), item, role)
+                event = emit(dict(point, operation=op.get("id", "")), item, role)
+                if role == "assume" and op["role"] in ("guided", "independent"):
+                    event.guidance = op["role"]
+                yield event
     for check in plan.get("checks", []):
         point = dict(plan=plan["id"], check=check["id"], anchor=check["id"],
                      location="assessment")

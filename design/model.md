@@ -25,7 +25,9 @@ Students can take another path.
 A successful result alone cannot establish which path they took.
 
 For each operation, distinguish what students already need from what instruction introduces and what they practise.
-All three roles can apply to concepts, principles and [competencies](glossary.md#competency).
+All three roles can apply to concepts, principles and specific indicator levels of [competencies](glossary.md#competency).
+A competency alone leaves proficiency unresolved.
+Preparation reviews match the exact indicator and level and keep the guidance students receive separate from proficiency.
 Read the actions in order.
 An earlier introduction or practice can provide planned preparation for a later action.
 A requirement without apparent preparation calls for review before treating it as expected entry knowledge.

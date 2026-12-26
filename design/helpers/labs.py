@@ -29,7 +29,7 @@ def index_activities(scope, activities, registry, index):
         check_refs(ref, step.get("teaching", {}), registry["items"])
         validate_activity(step, lecture=False, step_ref=ref)
         for op in step["operations"]:
-            check_refs(ref, (item for item, _ in operation_learning(op)), registry["items"])
+            check_refs(ref, (item for item, _ in operation_learning(op)), registry["items"] | registry["levels"])
             check_refs(ref, op.get("tools", []), registry["tools"].values())
             add(index, operation_ref(ref, op), op)
         add(index, ref, step)

@@ -584,6 +584,11 @@ def entry_requirements(activities):
     return sorted(needed)
 
 
+@cache
+def catalogue_levels():
+    return load_registry(HELPERS.parent)["levels"]
+
+
 def validate_operation(op, actor, location):
     learning = ("requires", "introduces", "practises")
     ident = op.get("id") if isinstance(op, dict) else None
@@ -606,9 +611,12 @@ def validate_operation(op, actor, location):
     seen = set()
     for ref, _ in operation_learning(op):
         folder = item_folder(ref)
-        if not folder or ref in seen:
+        if ref in seen or not (folder or ref.startswith("LVL@")):
             raise ValueError(f"Invalid or conflicting learning item {ref} at {location}")
-        catalogue_title(ref, folder)
+        if folder:
+            catalogue_title(ref, folder)
+        elif ref not in catalogue_levels():
+            raise ValueError(f"Invalid level reference {ref} at {location}")
         seen.add(ref)
 
 

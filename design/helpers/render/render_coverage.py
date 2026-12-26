@@ -81,6 +81,8 @@ def describe(event):
     plan = at["plan"]
     fields = [point(at), event.role, event.performance, event.guidance,
               event.scope, event.support, event.source, event.reason]
+    if event.item.startswith("CMP:") and "operation" in at:
+        fields.append("proficiency unresolved")
     if event.legacy_intro:
         fields.append("form unspecified")
     return (f"[W{event.week}](plans/plan/{plan}/README.md) · [limits](#{plan.lower()}) · {fields[0]} · "
@@ -120,6 +122,7 @@ def render(course):
         demands[e.item, e.unresolved, e.evidence].append(d)
 
     keys = events.keys() | demands.keys()
+    catalogue.update(item for item, unresolved, _ in keys if not unresolved and item.startswith("LVL@"))
     items = sorted({(item, False) for item in catalogue} |
                    {(item, unresolved) for item, unresolved, _ in keys},
                    key=lambda pair: (pair[1], pair[0]))

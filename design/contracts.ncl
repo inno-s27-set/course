@@ -38,7 +38,9 @@ let Sections =
 in
 let OutcomeId = std.string.Matches "^OUT:%{Segment}$" in
 let OutcomeRef = Reference "^(OUT@PLAN-[0-9]{2}//|OUT:)%{Segment}$" in
-let LevelRef = Reference "^LVL@CMP:%{Segment}//%{Segment}/(basic|intermediate|advanced)$" in
+let LevelPattern = "^LVL@CMP:%{Segment}//%{Segment}/(basic|intermediate|advanced)$" in
+let LevelRef = Reference LevelPattern in
+let OperationItem = Reference "(%{ItemPattern})|(%{LevelPattern})" in
 let OutcomeDefinition = {
   level | Choice ["Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"],
   requires | Array OutcomeRef | Unique,
@@ -68,9 +70,9 @@ let Operation = {
   result | Title,
   role | Role,
   tools | optional | Array ToolId | Unique,
-  requires | optional | Array ItemId | Unique,
-  introduces | optional | Array ItemId | Unique,
-  practises | optional | Array ItemId | Unique,
+  requires | optional | Array OperationItem | Unique,
+  introduces | optional | Array OperationItem | Unique,
+  practises | optional | Array OperationItem | Unique,
 }
 in
 let Problem = {

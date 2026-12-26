@@ -7,7 +7,7 @@ from posixpath import normpath
 from typing import NamedTuple
 
 from format_views import format_pages
-from plans import competency_page, grouped_targets
+from plans import catalogue_levels, competency_page, grouped_targets, target_parts
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, outcome_ref, ROUTINE, PLANS,
                    activity_operations, operation_learning, generated_notice, load_plans, scheduled, validate, validate_schedule)
@@ -164,6 +164,12 @@ def catalogue_title(ref, folder):
 
 
 def catalogue_link(ref, folder, prefix="../../../"):
+    if ref.startswith("LVL@"):
+        if ref not in catalogue_levels():
+            raise ValueError(f"Invalid level reference: {ref}")
+        owner, level = target_parts(ref)
+        title = catalogue_title(owner, item_folder(owner)).split(" · ", 1)[1]
+        return f"[{ref} · {title} ({level})]({prefix}competencies/cmp/{competency_page(owner)})"
     path = wiki_path(ref) if folder == "wiki" else f"{folder}/{competency_page(ref)}"
     return f"[{catalogue_title(ref, folder)}]({prefix}{path})"
 
@@ -175,7 +181,7 @@ def item_links(refs):
     links = []
     for ref in refs:
         folder = item_folder(ref)
-        if not folder:
+        if not folder and not ref.startswith("LVL@"):
             raise ValueError(f"Invalid teaching item: {ref}")
         links.append(catalogue_link(ref, folder))
     return "<br>".join(links)
@@ -228,6 +234,9 @@ def teaching_rows(plan):
         for number, op in enumerate(activity_operations(step), 1):
             for ref, role in operation_learning(op):
                 label, column, guidance = ACTIVITY_ROLES[role]
+                if role == "assume" and ref.startswith("LVL@") and op["role"] in ("guided", "independent"):
+                    guidance = op["role"]
+                    label += f" ({guidance})"
                 row(step["id"], [ref], "operations-and-tools", f"{number}. {label}",
                     column, guidance, operation_ref_for_step(plan, step, op), number)
     required = {}
