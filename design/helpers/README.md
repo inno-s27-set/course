@@ -115,6 +115,21 @@ For required evidence, give the proposed minimum’s area in `exam.area`.
 For partial or optional evidence, omit that field and explain the limits in `exam.minimum`.
 Write Markdown links relative to the generated page beside the source.
 When a link names a competency by ID, match the destination filename to the ID suffix.
+
+Use [diagnosis](../competencies/cmp/diagnose_discrepancy.ncl) as the pilot for `indicators`.
+Keep `observable_evidence` as the overview. Omit `indicators` until the record has a complete progression.
+Identify an indicator by the CMP ID and a local lowercase snake_case `key`.
+Keep the key stable when rewording or reordering actions. Other CMPs may reuse it.
+Write a short `action` and describe the same observable decision at all three levels.
+
+- **Basic** (`basic`). Specify the guidance for a familiar task and what the student explains.
+- **Intermediate** (`intermediate`). Change the case and say what the student independently chooses and justifies.
+- **Advanced** (`advanced`). Introduce ambiguity or an unfamiliar case and describe how the student adapts the method and explains its limits.
+
+Name the observable work in `evidence` and explain in `support` which decisions a prompt, hint or supplied artifact leaves to the student.
+Judge actions separately. Missing evidence leaves proficiency unknown.
+Keep course thresholds and passing decisions separate from the descriptors.
+
 The registry and HTML review check the generated pages and index table against the Nickel sources before using them.
 
 From the course root, run the following commands.

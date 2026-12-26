@@ -1,6 +1,15 @@
 # Shared contract for a CMP record. Adoption and exam coverage are independent.
 let contracts = import "../contracts.ncl" in
 let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n]+$"] in
+let Indicator = {
+  key | doc "Stable key unique within this competency." | contracts.key,
+  action | doc "Short phrase naming the action at all three levels." | contracts.title,
+  basic | doc "Perform the familiar action with specified guidance and explain the result." | contracts.text,
+  intermediate | doc "Choose and justify a method independently on a changed case." | contracts.text,
+  advanced | doc "Adapt the method to an ambiguous or unfamiliar case and explain its limits." | contracts.text,
+  evidence | doc "What an observer can inspect to judge this action." | contracts.text,
+  support | doc "Which decisions are supplied and what that limits the observer to claiming." | contracts.text,
+} in
 {
   id
     | doc "Stable course reference in the form CMP:<key>."
@@ -20,6 +29,13 @@ let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n
   observable_evidence
     | doc "Actions or work products an assessor can observe to judge the performance."
     | contracts.strings | std.array.NonEmpty,
+  indicators
+    | doc "Observable progressions judged separately. Omit until this competency is migrated."
+    | optional | Array Indicator | std.array.NonEmpty
+    | std.contract.from_predicate (fun xs =>
+      let keys = std.array.map (fun indicator => indicator.key) xs in
+      keys == std.array.dedup keys
+    ),
   evidence_notes
     | doc "Clarifications about how to interpret the evidence or what it cannot establish."
     | optional | contracts.text,

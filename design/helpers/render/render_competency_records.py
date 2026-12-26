@@ -9,6 +9,13 @@ from catalog_records import generate_records, index_table
 from plans import HELPERS, generated_notice
 
 
+def render_indicator(indicator):
+    lines = [f"### {indicator['action']} (`{indicator['key']}`)"]
+    for field in ("basic", "intermediate", "advanced", "evidence", "support"):
+        lines.append(f"- **{field.capitalize()}.**\n{indent(indicator[field], '  ')}")
+    return lines[0] + "\n\n" + "\n".join(lines[1:])
+
+
 def render(ref, record):
     exam = record["exam"]
     required = exam["coverage"] == "Required"
@@ -19,6 +26,13 @@ def render(ref, record):
     evidence = "\n".join("- " + item.replace("\n", "\n  ") for item in record["observable_evidence"])
     if "evidence_notes" in record:
         evidence += "\n\n" + record["evidence_notes"]
+    if "indicators" in record:
+        evidence += "\n\n## Proficiency by indicator\n\n"
+        evidence += ("Judge each action separately and record any guidance supplied. "
+                     "Leave unobserved actions unclassified. "
+                     "These levels do not set passing requirements.")
+        for indicator in record["indicators"]:
+            evidence += "\n\n" + render_indicator(indicator)
     notice = generated_notice("render_competency_records.py", f"design/competencies/cmp/{record['key']}.ncl")
     return f"""{notice}
 

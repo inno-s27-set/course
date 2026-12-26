@@ -4,6 +4,7 @@ from shutil import copy, copytree
 from tempfile import TemporaryDirectory
 import unittest
 
+from plans import export_nickel
 from render.render_competency_records import HELPERS, generate
 
 
@@ -44,6 +45,47 @@ class CompetencyTests(unittest.TestCase):
                 self.source.write_text(original.replace(before, after))
                 with self.assertRaisesRegex(ValueError, "reproduce_discrepancy.ncl"):
                     generate(self.design)
+
+    def test_diagnosis_progressions_and_legacy_page(self):
+        legacy = self.page.read_text()
+        records = generate(self.design)
+        self.assertEqual(self.page.read_text(), legacy)
+        record = records["CMP:diagnose_discrepancy"]
+        page = self.page.with_name("diagnose_discrepancy.md").read_text()
+        self.assertEqual(record["exam"]["coverage"], "Required")
+        self.assertIn("[Proposed minimum]", page)
+        self.assertIn("Students may cite the patch", page)
+        self.assertIn("shared limits on live assessment", page)
+        self.assertIn("Leave unobserved actions unclassified", page)
+        sections = page.split("## Evidence in the exam pilot")[0].split("### ")[1:]
+        for indicator, section in zip(record["indicators"], sections, strict=True):
+            self.assertTrue(section.startswith(f"{indicator['action']} (`{indicator['key']}`)"))
+            for field in ("basic", "intermediate", "advanced", "evidence", "support"):
+                self.assertIn(f"**{field.capitalize()}.**\n  {indicator[field]}", section)
+
+    def test_indicator_contract(self):
+        original = self.source.read_text()
+        fields = dict(key="choose_observation", action="Choose a check", basic="Explain a supplied check.",
+                      intermediate="Choose a check.", advanced="Adapt the check.",
+                      evidence="Predictions.", support="Record hints.")
+
+        def with_indicators(*items):
+            rows = ["{" + ", ".join(f'{k} = "{v}"' for k, v in item.items()) + "}" for item in items]
+            return original.replace("  title =", f"  indicators = [{', '.join(rows)}],\n  title =")
+
+        # The same key already exists in diagnosis, but is local to each CMP.
+        self.source.write_text(with_indicators(fields))
+        generate(self.design)
+        invalid = [with_indicators(), with_indicators(dict(fields, key="Bad key")),
+                   with_indicators(fields, dict(fields, action="Another action"))]
+        for field in fields:
+            invalid.append(with_indicators(dict(fields, **{field: " "})))
+            invalid.append(with_indicators({k: v for k, v in fields.items() if k != field}))
+        for source in invalid:
+            with self.subTest(indicators=source.split("indicators = ")[1].splitlines()[0]):
+                self.source.write_text(source)
+                with self.assertRaisesRegex(ValueError, "reproduce_discrepancy.ncl"):
+                    export_nickel(self.source)
 
     def test_duplicate_key(self):
         self.source.write_text(self.source.read_text().replace("reproduce_discrepancy", "diagnose_discrepancy"))
