@@ -39,7 +39,7 @@ class CompetencyTests(unittest.TestCase):
     def test_invalid_fields(self):
         original = self.source.read_text()
         for before, after in [('status = "current"', 'status = "unknown"'),
-                              ('area = "Investigation",', ''),
+                              ('rationale =', 'missing ='),
                               ('observable_evidence = [', 'observable_evidence = [" ",')]:
             with self.subTest(field=before):
                 self.source.write_text(original.replace(before, after))
@@ -52,17 +52,20 @@ class CompetencyTests(unittest.TestCase):
         self.assertEqual(self.page.read_text(), legacy)
         record = records["CMP:diagnose_discrepancy"]
         page = self.page.with_name("diagnose_discrepancy.md").read_text()
-        self.assertEqual(record["exam"]["coverage"], "Required")
-        self.assertIn("[Proposed minimum]", page)
-        self.assertIn("Students may cite the patch", page)
-        self.assertIn("shared limits on live assessment", page)
-        self.assertIn("Leave unobserved actions unclassified", page)
+        self.assertNotIn("Exam pilot", self.guide.read_text())
+        for text, heading, evidence in (
+            (legacy, "Expected performance", "Observable evidence"),
+            (page, "Description", "Proficiency by indicator"),
+        ):
+            self.assertEqual([line for line in text.splitlines() if line.startswith("## ")],
+                             [f"## {heading}", "## Why it matters", f"## {evidence}"])
+        self.assertIn("## Why it matters\n\n" + record["rationale"], page)
         self.assertIn("## Description\n\n" + record["description"], page)
         self.assertNotIn("## Observable evidence", page)
         self.assertNotIn("**Support.**", page)
         self.assertIn("Given a stored vote lookup", page)
         self.assertIn("independently choose where to inspect", page)
-        sections = page.split("## Evidence in the exam pilot")[0].split("### ")[1:]
+        sections = page.split("### ")[1:]
         self.assertEqual(len(sections), 4)
         for indicator, section in zip(record["indicators"], sections, strict=True):
             self.assertTrue(section.startswith(f"{indicator['action']} (`{indicator['key']}`)"))
@@ -71,9 +74,18 @@ class CompetencyTests(unittest.TestCase):
                 self.assertIn(f"**{name.capitalize()}.**\n  {level['performance']}\n"
                               f"  **Evidence.**\n  {level['evidence']}", section)
 
+    def test_removed_fields_are_rejected(self):
+        original = self.source.read_text()
+        for field in ("lab_practice", "exam", "dependencies", "permitted_support", "evidence_notes"):
+            with self.subTest(field=field):
+                self.source.write_text(original.replace("  rationale =", f'  {field} = "extra", rationale ='))
+                with self.assertRaisesRegex(ValueError, "reproduce_discrepancy.ncl"):
+                    export_nickel(self.source)
+
     def test_indicator_contract(self):
         original = self.source.read_text()
-        before, after = original.index("  expected_performance"), original.index("  lab_practice")
+        before, after = original.index("  expected_performance"), original.index("} | (import")
+        rationale = original[original.index("  rationale"):original.index("  observable_evidence")]
         levels = {name: 'performance = "Act", evidence = "Result"'
                   for name in ("basic", "intermediate", "advanced")}
 
@@ -85,13 +97,13 @@ class CompetencyTests(unittest.TestCase):
         overview = 'description = "Reproduce a discrepancy", indicators = [{' + item + '}],'
 
         def source(overview):
-            return original[:before] + overview + original[after:]
+            return original[:before] + rationale + overview + original[after:]
 
         # The same key already exists in diagnosis, but is local to each CMP.
         self.source.write_text(source(overview))
         generate(self.design)
         invalid = [
-            "", original[before:after] + overview, 'description = "Only a description",',
+            "", original[before:after].replace(rationale, "") + overview, 'description = "Only a description",',
             'description = "Empty", indicators = [],',
             overview.replace('description = "Reproduce a discrepancy",', ''),
             overview.replace('choose_observation', 'Bad key'),
@@ -130,19 +142,19 @@ class CompetencyTests(unittest.TestCase):
             generate(self.design)
 
     def test_unknown_reference(self):
-        self.source.write_text(self.source.read_text().replace("None within SET.", "[Missing](missing.md)"))
+        self.source.write_text(self.source.read_text().replace("During a customer trial", "[Missing](missing.md)"))
         with self.assertRaisesRegex(ValueError, "unknown competency CMP:missing"):
             generate(self.design)
 
     def test_local_link_with_title_and_fragment(self):
         self.source.write_text(self.source.read_text().replace(
-            "None within SET.", "[CMP:trace_behavior · Trace system behavior](./trace_behavior.md#dependencies)"))
+            "During a customer trial", "[CMP:trace_behavior · Trace system behavior](./trace_behavior.md#why-it-matters)"))
         generate(self.design)
         generate(self.design, check=True)
 
     def test_link_label_must_match_destination(self):
         self.source.write_text(self.source.read_text().replace(
-            "None within SET.", "[CMP:locate_code](trace_behavior.md)"))
+            "During a customer trial", "[CMP:locate_code](trace_behavior.md)"))
         with self.assertRaisesRegex(ValueError, "CMP:locate_code.*CMP:trace_behavior"):
             generate(self.design)
 

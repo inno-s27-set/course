@@ -35,7 +35,8 @@ Teaching coverage leaves individual readiness open.
 Competencies can draw on other competencies.
 
 > **Example.**
-> [Diagnosing a discrepancy](competencies/cmp/diagnose_discrepancy.md#dependencies) draws on reproduction and tracing.
+> [Diagnosing a discrepancy](competencies/cmp/diagnose_discrepancy.md) can draw on reproduction and tracing.
+> Students can also explain a failure from supplied traces.
 
 ## How teaching and assessment connect
 
@@ -74,7 +75,7 @@ The plan specifies what a check samples.
 > The result leaves open whether the student used a debugger or inspected a stored choice.
 
 To judge a competency, compare the evidence with the expected performance and account for any help the student received.
-Whether every student must demonstrate that competency is a [separate assessment decision](competencies/README.md#what-the-exam-can-establish).
+Whether every student must demonstrate that competency is a [separate assessment decision](assessment/competency-evidence.md#what-the-exam-can-establish).
 
 ## Worked example
 

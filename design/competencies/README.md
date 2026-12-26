@@ -8,26 +8,6 @@ They remain responsible for checking its quality and explaining why they would a
 SET gives students hands-on practice with those decisions [without AI assistance](../delivery/independent-work.md).
 They can learn agent workflows in SWP.
 
-## Conditions for independent work
-
-Students know the application and its ordinary behavior from practice.
-
-> **Example — Lecture Polls.**
-> Students first explain why [changing a vote](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project) moves one count between choices while the total stays the same.
-
-In labs and the [individual exam](../assessment/exam.md), students can read the [working implementation, fault changes and every repair](../course-decisions/cdr/release_changes_together.md) at any time.
-They may already know the cause.
-They can use requirements, documentation, conventional development tools and tests.
-For independent work, students choose what to inspect, predict results and defend their conclusions without AI assistance or another person supplying those decisions.
-
-Record which choices the materials or a hint supplied.
-A student who follows a supplied trace can still match observations for one input and explain their significance.
-To assess independent selection, observe the student choose where to look on a changed case.
-A supervised demonstration supports a claim about the decisions observed then.
-It cannot establish unaided discovery, authorship of earlier work or absence of rehearsal.
-
-In labs, students [adapt supplied checks](../delivery/independent-work.md#what-students-change) and explain why the evidence matters.
-
 ## When to add a competency
 
 Use these proposed rules when reviewing a [topic outcome](../curriculum/topic-outcomes.md#boundaries-by-topic).
@@ -56,14 +36,10 @@ Decide separately whether every student will be assessed.
 ## Competency records
 
 Use the records below to review expected performance and the evidence that would demonstrate it.
-The dependencies describe which skills an investigation draws on.
+Status describes adoption of the learning target.
+See the [practice examples](../curriculum/competency-practice.md), [conditions for independent work](../delivery/independent-work.md#conditions-for-independent-work) and [exam pilot coverage](../assessment/competency-evidence.md).
 [CDR:evaluate_supplied_repairs](../course-decisions/cdr/evaluate_supplied_repairs.md) explains the exam’s emphasis on diagnosis and repair evaluation.
 The [Software Project examples](../curriculum/swp-evidence.md) come from 2026 and illustrate where students might use these skills.
-
-**Required** identifies evidence the exam pilot asks of every student on the assigned incident.
-**Partial** identifies a related requirement that leaves part of the target open.
-**Not required** means a student can complete the exam without demonstrating the listed action.
-Status describes adoption of the learning target.
 
 <!-- Competencies -->
 
@@ -73,28 +49,28 @@ Edit design/competencies/cmp/*.ncl or their imports instead.
 Regenerate with render_competency_records.py.
 -->
 
-| CMP                                                                       | Title                                           | Status   | Exam pilot                                                          |
-| ------------------------------------------------------------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------- |
-| [CMP:communicate_evidence](cmp/communicate_evidence.md)                   | Communicate evidence for a decision             | proposed | Partial · Explanation required, teammate replay untested            |
-| [CMP:determine_requirement](cmp/determine_requirement.md)                 | Determine which requirement applies             | proposed | Not required · Resolving the rule for a given case                  |
-| [CMP:diagnose_discrepancy](cmp/diagnose_discrepancy.md)                   | Diagnose the cause of a discrepancy             | current  | Required · Competing predictions and causal explanation             |
-| [CMP:evaluate_check](cmp/evaluate_check.md)                               | Judge whether a check can detect a violation    | proposed | Required · Missed violation and adapted check on both outcomes      |
-| [CMP:evaluate_repairs](cmp/evaluate_repairs.md)                           | Evaluate competing repairs                      | current  | Required · Verified repair and live predictions for both candidates |
-| [CMP:explain_transformation](cmp/explain_transformation.md)               | Explain how code transforms an input            | proposed | Not required · Predicting a value through code                      |
-| [CMP:inspect_stored_state](cmp/inspect_stored_state.md)                   | Inspect stored state for a specific case        | proposed | Not required · Selecting and interpreting a stored row              |
-| [CMP:interpret_ci_run](cmp/interpret_ci_run.md)                           | Interpret a CI run                              | proposed | Not required · Distinguishing failed and skipped checks             |
-| [CMP:judge_compliance](cmp/judge_compliance.md)                           | Judge compliance with supplied quality criteria | proposed | Required · Verdicts against supplied criteria                       |
-| [CMP:localize_reachability_failure](cmp/localize_reachability_failure.md) | Localize a service reachability failure         | proposed | Not required · Comparing probes from two locations                  |
-| [CMP:locate_code](cmp/locate_code.md)                                     | Locate code by responsibility                   | proposed | Not required · Finding the implementation from a route              |
-| [CMP:prepare_change](cmp/prepare_change.md)                               | Prepare a focused change for review             | proposed | Not required · Selecting edits for staging                          |
-| [CMP:prevent_credential_disclosure](cmp/prevent_credential_disclosure.md) | Prevent credential disclosure                   | proposed | Not required · Recognizing exposure before sharing                  |
-| [CMP:reconcile_metric](cmp/reconcile_metric.md)                           | Reconcile a metric with its source records      | proposed | Not required · Checking what a dashboard counts                     |
-| [CMP:recover_service](cmp/recover_service.md)                             | Recover one service without losing state        | proposed | Not required · Restoring service while preserving data              |
-| [CMP:reproduce_discrepancy](cmp/reproduce_discrepancy.md)                 | Reproduce a discrepancy                         | current  | Required · Failure and working comparison                           |
-| [CMP:run_known_revision](cmp/run_known_revision.md)                       | Run a known revision                            | proposed | Not required · Choosing the right checkout                          |
-| [CMP:trace_behavior](cmp/trace_behavior.md)                               | Trace system behavior                           | current  | Required · Matched observations across one boundary                 |
-| [CMP:verify_access_rule](cmp/verify_access_rule.md)                       | Verify an access rule                           | proposed | Not required · Checking denial and legitimate access                |
-| [CMP:verify_deployment](cmp/verify_deployment.md)                         | Verify a deployed revision                      | proposed | Not required · Matching reviewed, tested and deployed revisions     |
+| CMP                                                                       | Title                                           | Status   |
+| ------------------------------------------------------------------------- | ----------------------------------------------- | -------- |
+| [CMP:communicate_evidence](cmp/communicate_evidence.md)                   | Communicate evidence for a decision             | proposed |
+| [CMP:determine_requirement](cmp/determine_requirement.md)                 | Determine which requirement applies             | proposed |
+| [CMP:diagnose_discrepancy](cmp/diagnose_discrepancy.md)                   | Diagnose the cause of a discrepancy             | current  |
+| [CMP:evaluate_check](cmp/evaluate_check.md)                               | Judge whether a check can detect a violation    | proposed |
+| [CMP:evaluate_repairs](cmp/evaluate_repairs.md)                           | Evaluate competing repairs                      | current  |
+| [CMP:explain_transformation](cmp/explain_transformation.md)               | Explain how code transforms an input            | proposed |
+| [CMP:inspect_stored_state](cmp/inspect_stored_state.md)                   | Inspect stored state for a specific case        | proposed |
+| [CMP:interpret_ci_run](cmp/interpret_ci_run.md)                           | Interpret a CI run                              | proposed |
+| [CMP:judge_compliance](cmp/judge_compliance.md)                           | Judge compliance with supplied quality criteria | proposed |
+| [CMP:localize_reachability_failure](cmp/localize_reachability_failure.md) | Localize a service reachability failure         | proposed |
+| [CMP:locate_code](cmp/locate_code.md)                                     | Locate code by responsibility                   | proposed |
+| [CMP:prepare_change](cmp/prepare_change.md)                               | Prepare a focused change for review             | proposed |
+| [CMP:prevent_credential_disclosure](cmp/prevent_credential_disclosure.md) | Prevent credential disclosure                   | proposed |
+| [CMP:reconcile_metric](cmp/reconcile_metric.md)                           | Reconcile a metric with its source records      | proposed |
+| [CMP:recover_service](cmp/recover_service.md)                             | Recover one service without losing state        | proposed |
+| [CMP:reproduce_discrepancy](cmp/reproduce_discrepancy.md)                 | Reproduce a discrepancy                         | current  |
+| [CMP:run_known_revision](cmp/run_known_revision.md)                       | Run a known revision                            | proposed |
+| [CMP:trace_behavior](cmp/trace_behavior.md)                               | Trace system behavior                           | current  |
+| [CMP:verify_access_rule](cmp/verify_access_rule.md)                       | Verify an access rule                           | proposed |
+| [CMP:verify_deployment](cmp/verify_deployment.md)                         | Verify a deployed revision                      | proposed |
 
 <!-- End competencies -->
 
@@ -129,52 +105,6 @@ Both decisions matter even when there is no repair to compare.
 Instructors still need to decide whether to adopt CMP:judge_compliance and CMP:evaluate_check and whether both judgments should be required for a pass.
 Keep those decisions separate.
 Use the [exam pilot](../assessment/grading.md#pilot-before-setting-policy) to check whether students can produce both kinds of evidence in time and whether TAs agree on borderline submissions.
-
-## What the exam can establish
-
-Count an action as assessed for everyone only if every variant requires it, each student supplies attributable evidence and a marker checks it against explicit criteria within the available time.
-Try to construct a passing route that skips the action.
-
-> **Example — Lecture Polls.**
-> A student can trace a request from browser to handler and diagnose a counting error without querying storage.
-
-Rotating cases across the group cannot establish that every student performed the action.
-
-The [individual evidence map](../assessment/assessment.md#individual-evidence-in-the-exam-pilot) and [proposed minimums](../assessment/grading.md#proposed-minimums) govern the pilot.
-Investigation covers reproduction, tracing and diagnosis.
-Evaluation covers repairs, compliance and the ability of a check to detect violations.
-The third minimum, independence, requires live reasoning on a changed case.
-All three would be required to pass.
-There is no separate pass mark per record.
-Guided practice, automatic results and quiz answers cannot replace the individual evidence.
-
-With [one TA for 25 students](../assessment/exam.md#defense-capacity), mark the frozen reports and repairs outside the defense.
-Each six-minute slot allows five minutes for one replay, predictions for both repairs, a check and a proposed next check.
-Recording and transitions take the final minute.
-
-> **Example — exam pilot.**
-> If nobody defends early, 25 six-minute slots take 150 of the available 180 minutes.
-> That leaves 30 minutes in reserve.
-
-The TA cannot independently recheck every claim live.
-If students need more time, trial a faster fixture or add capacity before adopting the minimums.
-
-These are planned assessment opportunities.
-[Timing and marker agreement](../assessment/grading.md#pilot-before-setting-policy) still need validation.
-A pass under the proposed minimums would support a judgment about one incident and one changed case.
-It would leave other boundaries, tools and decisions untested.
-
-> **Example — exam pilot.**
-> Every variant includes a qualifying patch, so a pass cannot show whether a student knows when to reject every repair.
-
-The [two lab checks](../assessment/assessment.md#frequency) require participation.
-
-> **Example.**
-> Students can show a service or a revision, then match a request to a parameter, row or log.
-
-Both checks can be completed with guidance.
-Automated checks establish behavior on tested inputs and quizzes assess reasoning about supplied evidence.
-None establishes that every student can independently perform a particular tool operation.
 
 ## Worked example — Should we change how votes are counted?
 

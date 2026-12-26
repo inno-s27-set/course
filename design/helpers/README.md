@@ -109,10 +109,9 @@ Edit one [Nickel source](../competencies/cmp/reproduce_discrepancy.ncl) per comp
 Declare both `id = "CMP:reproduce_discrepancy"` and `key = "reproduce_discrepancy"` in the record.
 The renderer checks that the key matches the filename stem and the ID suffix, and that both fields are unique.
 Each record applies the [shared contract](../competencies/competency.ncl), which documents and validates its fields.
-To look up a field from the course root, run `nickel query --field exam.minimum design/competencies/cmp/reproduce_discrepancy.ncl`.
-Keep adoption status separate from exam coverage.
-For required evidence, give the proposed minimum’s area in `exam.area`.
-For partial or optional evidence, omit that field and explain the limits in `exam.minimum`.
+Explain why the capability matters in `rationale` immediately after the description or legacy expected performance.
+Keep [practice examples](../curriculum/competency-practice.md), [permitted support](../delivery/independent-work.md#support-by-competency) and [exam coverage and evidence limits](../assessment/competency-evidence.md) in their respective guides.
+Record prerequisites in the exercise that requires them.
 Write Markdown links relative to the generated page beside the source.
 When a link names a competency by ID, match the destination filename to the ID suffix.
 

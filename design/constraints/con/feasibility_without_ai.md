@@ -10,4 +10,4 @@ Every required activity must be feasible without AI.
 Students must be able to perform the steps themselves with supplied examples, syntax references and conventional tools, and judge changes they may later delegate.
 Check feasibility in a [timed exercise for beginners](../../delivery/independent-work.md#timed-exercise).
 
-See [independent work](../../competencies/README.md#conditions-for-independent-work).
+See [independent work](../../delivery/independent-work.md#conditions-for-independent-work).

@@ -7,7 +7,6 @@ from html import escape
 import re
 import sqlite3
 
-from catalog_records import LOCAL_PAGE_LINK
 from render.render_competency_records import generate as competency_records
 from format_views import format_page
 from render.render_scope import render_pilot
@@ -60,7 +59,7 @@ def populate(db, plans, pilot, data, targets):
             src TEXT REFERENCES item, relation TEXT, dst TEXT REFERENCES item,
             PRIMARY KEY(src,relation,dst));
         CREATE TABLE cmp(id TEXT PRIMARY KEY, title TEXT, gap TEXT,
-                         performance TEXT, dependencies TEXT);
+                         performance TEXT);
         CREATE TABLE progression(
             cmp TEXT REFERENCES cmp, plan TEXT REFERENCES item, stage TEXT,
             detail TEXT, source TEXT REFERENCES item);
@@ -203,8 +202,8 @@ def populate(db, plans, pilot, data, targets):
         if not gap.strip():
             raise ValueError(f"Missing gap for {ref}")
         description = record["description"] if "indicators" in record else record["expected_performance"]
-        db.execute("INSERT INTO cmp VALUES(?,?,?,?,?)",
-                   (ref, title, gap, description, record["dependencies"]))
+        db.execute("INSERT INTO cmp VALUES(?,?,?,?)",
+                   (ref, title, gap, description))
 
     def map_item(key, refs):
         if not isinstance(refs, list) or not refs or len(set(refs)) != len(refs):
@@ -305,7 +304,7 @@ def html(db, pilot):
     cards = []
     weeks = list(db.execute("""
         SELECT week,id FROM item WHERE kind IN ('Competency','Draft') ORDER BY week"""))
-    for ref, title, gap, performance, dependencies in db.execute("SELECT * FROM cmp ORDER BY id"):
+    for ref, title, gap, performance in db.execute("SELECT * FROM cmp ORDER BY id"):
         linked = list(db.execute("""
             SELECT i.* FROM mapping m JOIN item i ON i.id=m.item
             WHERE m.cmp=? ORDER BY i.week,i.rowid""", (ref,)))
@@ -317,8 +316,7 @@ def html(db, pilot):
             "Quiz reasoning": {"Quiz"},
             "Individual exam pilot": {"Rubric"},
         }
-        deps = LOCAL_PAGE_LINK.sub(r'<a href="#CMP:\2">\1 (CMP:\2)</a>', escape(dependencies))
-        body = f'<p>{clean(performance)}</p><p>Dependencies · {deps}</p>'
+        body = f'<p>{clean(performance)}</p>'
         body += '<details><summary>Progression by week</summary>'
         entries = {}
         for key, stage, detail, source in db.execute("""

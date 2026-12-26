@@ -10,13 +10,12 @@ Regenerate with render_competency_records.py.
 
 Diagnosis explains how a fault causes an observed symptom and why the evidence favors that explanation.
 
+## Why it matters
+
+During maintenance, the same symptom can originate in different components.
+A diagnosis helps the team decide where a change belongs.
+
 ## Proficiency by indicator
-
-Judge each action separately and record any guidance supplied. Leave unobserved actions unclassified. These levels do not set passing requirements.
-
-Students may have seen the repair. Credit their reasoning even when the causes were supplied.
-A supplied lookup shows interpretation. To assess independent selection, leave the inspection point open on a changed case.
-When students use supplied traces, record who matched the observations and who explained the difference.
 
 ### Explain why two causes fit the symptom (`compare_causes`)
 
@@ -77,31 +76,3 @@ When students use supplied traces, record who matched the observations and who e
   When a conflicting result could come from a retry, choose how to isolate one attempt and explain what the check can still miss.
   **Evidence.**
   Observations tied to one attempt, the contradiction they would establish and a remaining limitation of the check.
-
-## Evidence in the exam pilot
-
-- **Lab practice.**
-  Contrast a lost write with a counting error.
-  Predict the stored choice in each case.
-- **Individual submission.**
-  Report two causes, their distinct predictions and the observation that favors one.
-  Explain the faulty operation and why the comparison works.
-- **[Proposed minimum](../../assessment/grading.md#proposed-minimums) · Investigation.**
-  The mechanism must account for both cases.
-  Students may cite the patch that revealed the cause.
-  Assess how the evidence distinguishes the explanations without requiring original hypotheses or a particular order of discovery.
-
-See the [shared limits on live assessment](../README.md#what-the-exam-can-establish).
-
-## Dependencies
-
-[Reproduction](reproduce_discrepancy.md) and [tracing](trace_behavior.md).
-
-## Permitted support
-
-See the [shared conditions for independent work](../README.md#conditions-for-independent-work).
-
-## Why it matters
-
-During maintenance, the same symptom can originate in different components.
-A diagnosis helps the team decide where a change belongs.

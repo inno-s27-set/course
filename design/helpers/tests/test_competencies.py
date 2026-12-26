@@ -131,7 +131,7 @@ class ReviewTests(unittest.TestCase):
         page = html(self.build(), self.pilot)
         for ref in self.data["gaps"]:
             card = page.split(f'<article id="{ref}"')[1].split("</article>")[0]
-            self.assertIn("Dependencies ·", card)
+            self.assertNotIn("Dependencies ·", card)
             self.assertEqual(re.findall(r'PLAN-(\d+)/README.md">Week (\d+)', card),
                              [(f"{w:02}", str(w)) for w in range(1, 12)])
         gap = page.split('<article id="CMP:prevent_credential_disclosure"')[1].split("</article>")[0]

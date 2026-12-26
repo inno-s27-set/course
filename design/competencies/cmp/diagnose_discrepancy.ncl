@@ -4,6 +4,10 @@
   title = "Diagnose the cause of a discrepancy",
   status = "current",
   description = "Diagnosis explains how a fault causes an observed symptom and why the evidence favors that explanation.",
+  rationale = m%"
+    During maintenance, the same symptom can originate in different components.
+    A diagnosis helps the team decide where a change belongs.
+  "%,
   indicators = [
     {
       key = "compare_causes",
@@ -78,33 +82,4 @@
       },
     },
   ],
-  evidence_notes = m%"
-    Students may have seen the repair. Credit their reasoning even when the causes were supplied.
-    A supplied lookup shows interpretation. To assess independent selection, leave the inspection point open on a changed case.
-    When students use supplied traces, record who matched the observations and who explained the difference.
-  "%,
-  lab_practice = m%"
-    Contrast a lost write with a counting error.
-    Predict the stored choice in each case.
-  "%,
-  exam = {
-    coverage = "Required",
-    summary = "Competing predictions and causal explanation",
-    area = "Investigation",
-    individual_evidence = m%"
-      Report two causes, their distinct predictions and the observation that favors one.
-      Explain the faulty operation and why the comparison works.
-    "%,
-    minimum = m%"
-      The mechanism must account for both cases.
-      Students may cite the patch that revealed the cause.
-      Assess how the evidence distinguishes the explanations without requiring original hypotheses or a particular order of discovery.
-    "%,
-  },
-  dependencies = "[Reproduction](reproduce_discrepancy.md) and [tracing](trace_behavior.md).",
-  permitted_support = "See the [shared conditions for independent work](../README.md#conditions-for-independent-work).",
-  rationale = m%"
-    During maintenance, the same symptom can originate in different components.
-    A diagnosis helps the team decide where a change belongs.
-  "%,
 } | (import "../competency.ncl")

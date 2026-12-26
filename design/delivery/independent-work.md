@@ -17,6 +17,26 @@ Students choose which observation to collect and explain what it means.
 | Paper quizzes                                                       | Closed book, no electronic devices                                              | Answer individually.                                                                                                                                                                                                               |
 | [Exam investigation and live defense](../assessment/exam.md#lab-10) | Supplied requirements, course references, tests, patches and conventional tools | Work individually. No peer help or sharing exam work. Staff may clarify instructions. In the defense, [record any hints](../assessment/grading.md#mark-the-live-defense) and credit only decisions the student made independently. |
 
+## Conditions for independent work
+
+Students know the application and its ordinary behavior from practice.
+
+> **Example — Lecture Polls.**
+> Students first explain why [changing a vote](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project) moves one count between choices while the total stays the same.
+
+In labs and the [individual exam](../assessment/exam.md), students can read the [working implementation, fault changes and every repair](../course-decisions/cdr/release_changes_together.md) at any time.
+They may already know the cause.
+They can use requirements, documentation, conventional development tools and tests.
+For independent work, students choose what to inspect, predict results and defend their conclusions without AI assistance or another person supplying those decisions.
+
+Record which choices the materials or a hint supplied.
+A student who follows a supplied trace can still match observations for one input and explain their significance.
+To assess independent selection, observe the student choose where to look on a changed case.
+A supervised demonstration supports a claim about the decisions observed then.
+It cannot establish unaided discovery, authorship of earlier work or absence of rehearsal.
+
+In labs, students [adapt supplied checks](#what-students-change) and explain why the evidence matters.
+
 ## What students change
 
 Staff provide the starting state, reset and run commands, a working example, a short syntax reference and a scenario with measurable acceptance criteria.
@@ -92,3 +112,74 @@ Review slow and incomplete attempts alongside typical times.
 If syntax or setup crowds out interpretation, supply the missing example or simplify the fixture and repeat with a fresh case.
 Keep the choice of evidence with the student.
 Check the [exam schedule](../constraints/con/exam_timetable.md) separately.
+
+## Support by competency
+
+These examples show what staff can supply when designing a task.
+Apply the [rules for the setting](#references-tools-and-human-help) and record any decisions a hint supplies.
+
+### [Communicate evidence for a decision](../competencies/cmp/communicate_evidence.md)
+
+Staff supply a short report template, scenario and run results.
+
+### [Determine which requirement applies](../competencies/cmp/determine_requirement.md)
+
+Staff supply a release label, dated rules, their status and an example action.
+
+### [Judge whether a check can detect a violation](../competencies/cmp/evaluate_check.md)
+
+Staff supply runnable examples, sample outputs and editing instructions.
+The student independently chooses the counterexample and the revision, then explains the before and after results.
+
+### [Explain how code transforms an input](../competencies/cmp/explain_transformation.md)
+
+Staff supply a short Python function, a runnable example and a reference for loops and dictionaries.
+
+### [Inspect stored state for a specific case](../competencies/cmp/inspect_stored_state.md)
+
+Staff supply a seeded database, schema, read-only access and a working lookup for another case.
+
+### [Interpret a CI run](../competencies/cmp/interpret_ci_run.md)
+
+Staff supply a workflow diagram, revision and two short run logs.
+
+### [Judge compliance with supplied quality criteria](../competencies/cmp/judge_compliance.md)
+
+Staff supply reset instructions, a working check and a syntax reference.
+The student independently selects the observations and explains how they support each verdict.
+
+### [Localize a service reachability failure](../competencies/cmp/localize_reachability_failure.md)
+
+Staff supply a host diagram, port mapping, working probe examples and guided VM access.
+
+### [Locate code by responsibility](../competencies/cmp/locate_code.md)
+
+Staff supply a component map, route list, searchable source and a worked route.
+
+### [Prepare a focused change for review](../competencies/cmp/prepare_change.md)
+
+Staff supply a prepared branch, patch, task description and Git reference.
+
+### [Prevent credential disclosure](../competencies/cmp/prevent_credential_disclosure.md)
+
+Staff supply synthetic credentials, an audience description and a reporting procedure.
+
+### [Reconcile a metric with its source records](../competencies/cmp/reconcile_metric.md)
+
+Staff supply a dashboard snapshot, a small event list, field definitions and a time window.
+
+### [Recover one service without losing state](../competencies/cmp/recover_service.md)
+
+Staff supply a disposable stack, service map, prepared probes, read-only lookup and restart instructions.
+
+### [Run a known revision](../competencies/cmp/run_known_revision.md)
+
+Staff supply a prepared environment, revision identifier, run and reset instructions and a shell reference.
+
+### [Verify an access rule](../competencies/cmp/verify_access_rule.md)
+
+Staff supply an ownership rule, two teacher sessions, a working close request and reset instructions.
+
+### [Verify a deployed revision](../competencies/cmp/verify_deployment.md)
+
+Staff supply the review and CI records, staging URL, build lookup and guided deployment steps.

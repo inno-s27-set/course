@@ -121,7 +121,7 @@ That archive is keyed by student, assessment and attempt.
 
 ### Individual evidence in the exam pilot
 
-Each target competency needs individual evidence from the student.
+Each [required competency in the pilot](competency-evidence.md#required) needs individual evidence from the student.
 Lab results and selected quiz answers cannot replace that evidence.
 The evidence to supply is listed in the [exam report](exam.md#proposed-report-in-the-assigned-repository).
 In the [defense](exam.md#individual-defense), every student justifies both predictions before running the changed case.

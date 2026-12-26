@@ -5,6 +5,7 @@ See [what still needs checking](checks.md) before scheduling student sessions.
 Start with the [target competencies](competencies/README.md) and [individual exam](assessment/exam.md).
 [Define and find engineering problems](helpers/README.md#define-a-problem) in the teaching materials that use them.
 Browse the [teaching plans](plans/README.md) for lecture and lab activities in the proposed sequence.
+Review [lab practice examples](curriculum/competency-practice.md) and [individual exam evidence](assessment/competency-evidence.md) by competency.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
 Review [preparation before use](coverage.md) against [weekly plans](plans/README.md) and [weekly evidence](curriculum/reviews/README.md).
 Revisit [weekly material and actions](revision.md) during quiz preparation.

@@ -18,65 +18,27 @@ def render_indicator(indicator):
     return lines[0] + "\n\n" + "\n".join(lines[1:])
 
 
-def render_overview(record):
-    if "indicators" in record:
-        sections = ["## Description", record["description"], "## Proficiency by indicator",
-                    "Judge each action separately and record any guidance supplied. "
-                    "Leave unobserved actions unclassified. These levels do not set passing requirements."]
-    else:
-        sections = ["## Expected performance", record["expected_performance"], "## Observable evidence",
-                    "\n".join("- " + item.replace("\n", "\n  ") for item in record["observable_evidence"])]
-    if "evidence_notes" in record:
-        sections.append(record["evidence_notes"])
-    sections.extend(render_indicator(item) for item in record.get("indicators", []))
-    return "\n\n".join(sections)
-
-
 def render(ref, record):
-    exam = record["exam"]
-    required = exam["coverage"] == "Required"
-    heading = "Evidence in the exam pilot" if required else "Practice and individual evidence"
-    individual = "Individual submission" if required else "Possible individual demonstration"
-    minimum = (f"[Proposed minimum](../../assessment/grading.md#proposed-minimums) · {exam['area']}"
-               if required else "Passing minimum")
     notice = generated_notice("render_competency_records.py", f"design/competencies/cmp/{record['key']}.ncl")
-    return f"""{notice}
-
-# {ref} · {record['title']}
-
-{render_overview(record)}
-
-## {heading}
-
-- **Lab practice.**
-{indent(record['lab_practice'], '  ')}
-- **{individual}.**
-{indent(exam['individual_evidence'], '  ')}
-- **{minimum}.**
-{indent(exam['minimum'], '  ')}
-
-See the [shared limits on live assessment](../README.md#what-the-exam-can-establish).
-
-## Dependencies
-
-{record['dependencies']}
-
-## Permitted support
-
-{record['permitted_support']}
-
-## Why it matters
-
-{record['rationale']}
-"""
+    sections = [notice, f"# {ref} · {record['title']}"]
+    if "indicators" in record:
+        sections.extend(["## Description", record["description"]])
+    else:
+        sections.extend(["## Expected performance", record["expected_performance"]])
+    sections.extend(["## Why it matters", record["rationale"]])
+    if "indicators" in record:
+        sections.append("## Proficiency by indicator")
+        sections.extend(render_indicator(item) for item in record["indicators"])
+    else:
+        sections.append("## Observable evidence")
+        sections.append("\n".join("- " + indent(item, "  ").lstrip() for item in record["observable_evidence"]))
+    return "\n\n".join(sections) + "\n"
 
 
 def table(records):
-    rows = [("CMP", "Title", "Status", "Exam pilot")]
+    rows = [("CMP", "Title", "Status")]
     for ref, record in records.items():
-        exam = record["exam"]
-        rows.append((f"[{ref}](cmp/{record['key']}.md)", record["title"], record["status"],
-                     f"{exam['coverage']} · {exam['summary']}"))
+        rows.append((f"[{ref}](cmp/{record['key']}.md)", record["title"], record["status"]))
     notice = generated_notice("render_competency_records.py", "design/competencies/cmp/*.ncl",
                            subject="table")
     return index_table(notice, rows)
