@@ -1,8 +1,10 @@
 let r = import "../../../registry.ncl" in
 {
   service-baseline = {
-    targets = [r.competencies.recover-service.id],
-    rationale = "A recorded baseline makes a later continuity claim testable.",
+    targets = [
+      r.competencies.recover-service.indicators.capture-baseline.levels.basic,
+    ],
+    rationale = "The prepared probes show which vote and uptime must survive the restart. Students do not choose the probes.",
     level = "Apply",
     requires = [],
     action = "Establish a healthy service baseline.",
@@ -11,8 +13,11 @@ let r = import "../../../registry.ncl" in
   },
   restart-service = {
     items = [r.competencies.recover-service.id],
-    targets = [r.competencies.recover-service.id],
-    rationale = "Uptime and the original record distinguish recovery from a reset. The supplied fault leaves service selection in a different failure untested.",
+    targets = [
+      r.competencies.recover-service.indicators.isolate-restart.levels.basic,
+      r.competencies.recover-service.indicators.verify-recovery.levels.basic,
+    ],
+    rationale = "The prepared fault and probes guide a single-service restart and replay against the baseline. Selecting checks for a different fault remains untested.",
     level = "Apply",
     requires = [],
     action = "Identify and restart only the hung service, then retry the save.",
@@ -20,8 +25,11 @@ let r = import "../../../registry.ncl" in
     limit = "Use the prepared fault and probes.",
   },
   diagnose-storage = {
-    targets = [r.competencies.inspect-stored-state.id, r.competencies.diagnose-discrepancy.id],
-    rationale = "Matching the same record to a storage path tests the diagnosis. The supplied lookup leaves independent query selection untested.",
+    targets = [
+      r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic,
+      r.competencies.diagnose-discrepancy.indicators.explain-mechanism.levels.basic,
+    ],
+    rationale = "The supplied lookup tracks one vote. Students use the marked storage paths to explain why replacement loses it while restart preserves it.",
     level = "Analyze",
     requires = [],
     items = [r.concepts.container-writable-layer.id, r.concepts.named-volume.id, r.principles.restart-preserves-writable-layer.id, r.principles.replacement-reuses-mounted-data.id],
@@ -30,8 +38,11 @@ let r = import "../../../registry.ncl" in
     limit = "Use the supplied commands. No repair or volume recovery.",
   },
   repair-mount = {
-    targets = [r.competencies.inspect-stored-state.id, r.competencies.diagnose-discrepancy.id],
-    rationale = "Matching the same record to a storage path tests the diagnosis. The supplied lookup and patch leave independent query selection and repair untested.",
+    targets = [
+      r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic,
+      r.competencies.diagnose-discrepancy.indicators.explain-mechanism.levels.basic,
+    ],
+    rationale = "The supplied lookup and patch let students compare the same vote across replacements and explain retention from the volume source. They do not design the repair.",
     level = "Analyze",
     requires = [],
     items = [r.concepts.container-writable-layer.id, r.concepts.named-volume.id, r.principles.restart-preserves-writable-layer.id, r.principles.replacement-reuses-mounted-data.id],

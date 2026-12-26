@@ -509,7 +509,17 @@ List prerequisite outcomes first.
 Enter minutes once per activity, even when several outcomes share it.
 Write one ordered [operation list](#activity-operations) in each activity.
 Put selected tools on each action.
-Give each outcome CMP IDs in `targets` and a `rationale` explaining what guided practice leaves untested.
+Give each outcome a nonempty `targets` array of distinct indicator levels selected from the registry.
+Choose each proficiency level from the action, criterion and permitted help.
+Keep the Bloom process in `level`.
+Use `rationale` to explain the choices, what remains untested and any legacy competency link that lacks enough evidence to select a level.
+The plan exports level IDs.
+Reviews group the indicator and level paths under their owning competencies.
+
+> **Example — Lecture Polls.**
+> Students match a specified request to an event but adapt a supplied query for another poll.
+> Select `r.competencies.trace-behavior.indicators.match-events.levels.basic` and `r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate` together in `targets`.
+
 The pilot review reads the linked catalogue titles, so regenerate it after renaming a record.
 Commit generated documents alongside their inputs.
 Use `uv run python design/helpers/render/render_scope.py --check` to detect stale output.

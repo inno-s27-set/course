@@ -72,6 +72,19 @@ class ExerciseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, error):
                 self.plan()
 
+    def test_outcome_targets_require_distinct_catalogue_levels(self):
+        ref = '"LVL@CMP:evaluate-repairs//compare-runs/basic"'
+        for targets, error in [
+            ("", "contract"),
+            (f"{ref}, {ref}", "contract"),
+            ('"CMP:evaluate-repairs"', "contract"),
+            (ref.replace("basic", "expert"), "contract"),
+            (ref.replace("compare-runs", "compare-rows"), "unknown catalogue"),
+        ]:
+            with self.subTest(targets=targets), self.assertRaisesRegex(ValueError, error):
+                self.source.write_text(PLAN.replace(ref, targets))
+                self.plan()
+
     def test_unknown_outcome_references(self):
         for ref, error in [("OUT:unknown", "Invalid outcome references.*OUT:unknown"),
                            ("OUT@PLAN-02//compare", "PLAN-01.*OUT@PLAN-02//compare")]:

@@ -7,7 +7,7 @@ from posixpath import normpath
 from typing import NamedTuple
 
 from format_views import format_pages
-from plans import competency_page
+from plans import competency_page, grouped_targets
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, outcome_ref, ROUTINE, PLANS,
                    activity_operations, operation_learning, generated_notice, load_plans, scheduled, validate, validate_schedule)
@@ -356,7 +356,10 @@ def pilot_mappings(outcomes, activities, plan=None):
         why = outcome.get("rationale", "").strip()
         if not refs or len(refs) != len(set(refs)) or not why:
             raise ValueError(f"Invalid competency mapping for {outcome['id']}")
-        links = "<br>".join(catalogue_link(ref, "competencies/cmp") for ref in refs)
+        links = "<br>".join(
+            catalogue_link(owner, "competencies/cmp") + " · " + ", ".join(paths)
+            for owner, paths in grouped_targets(outcome).items()
+        )
         lines.append(f"| {outcome['id']} | {links} | {why} |")
     return lines
 

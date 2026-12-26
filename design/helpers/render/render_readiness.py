@@ -8,7 +8,7 @@ import json
 import re
 
 from format_views import format_page
-from plans import competency_page
+from plans import competency_page, target_parts
 from plans import HELPERS, activity_operations, catalogue_title, export_nickel, generated_notice, load_plans, operation_ref_for_step, scheduled
 from render.render_briefs import exercise_requirements, specification_gaps
 from render.render_competencies import load_competencies
@@ -33,7 +33,7 @@ def input_revision(plan, profiles, target, root=DESIGN):
     for outcome in plan.get("outcomes", []):
         for ref in outcome.get("targets", []):
             try:
-                paths.add(f"competencies/cmp/{competency_page(ref)}")
+                paths.add(f"competencies/cmp/{competency_page(target_parts(ref)[0])}")
             except ValueError:
                 continue  # Reported by design_gaps.
     digest = sha256(json.dumps([profiles, target], sort_keys=True).encode())
@@ -65,7 +65,7 @@ def design_gaps(plan, profiles, root=DESIGN):
     for outcome in plan.get("outcomes", []):
         for ref in outcome.get("targets", []):
             try:
-                catalogue_title(ref, "competencies/cmp", root)
+                catalogue_title(target_parts(ref)[0], "competencies/cmp", root)
             except ValueError:
                 learning.append(f"Unresolved competency {ref} for {outcome['id']}")
     if profiles.keys() != {check["id"] for check in plan.get("checks", [])}:

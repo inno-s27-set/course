@@ -56,6 +56,8 @@ A plan breaks a problem down into [learning outcomes](glossary.md#learning-outco
 Each outcome states an action, a [criterion](glossary.md#criterion) and a limit on what is expected.
 Each plan owns its [outcome definitions](helpers/README.md#detailed-lab-plans).
 An outcome can depend on earlier outcomes in the plan and name the concepts, principles and competencies students need.
+Each outcome targets one or more indicator levels.
+The Bloom process describes the thinking involved, while each proficiency level describes the performance expected with the available help.
 Lecture activities, lab activities and checks use [registry bindings](helpers/README.md#shared-nickel-registry).
 The loader checks the owning plan before resolving a local ID (`OUT:<key>`).
 References outside the plan include the plan ID (`OUT@PLAN-NN//<key>`).
@@ -283,7 +285,9 @@ erDiagram
     OUTCOME }o--o{ CONCEPT : requires
     OUTCOME }o--o{ PRINCIPLE : requires
     OUTCOME }o--o{ COMPETENCY : requires
-    OUTCOME }o--o{ COMPETENCY : targets
+    COMPETENCY ||--|{ INDICATOR : defines
+    INDICATOR ||--|{ PROFICIENCY_LEVEL : describes
+    OUTCOME }o--|{ PROFICIENCY_LEVEL : targets
     OUTCOME ||--|| CRITERION : states
     CHECK }|--|{ OUTCOME : samples
     CHECK ||--o{ EVIDENCE : elicits
@@ -460,7 +464,7 @@ Describe supplied choices in the activity’s task or support text.
 | Exercise requires prior learning                                               | Explicit entry requirements apply before any of its activities.                              | Lab exercise `requires` plus review of its ordered actions                                                       | Exercises relying on an item                    |
 | Outcome requires concept, principle or competency                              | The performance depends on this item.                                                        | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only.                         | Outcomes depending on an item                   |
 | Outcome states criterion                                                       | The standard for this performance.                                                           | Existing `outcomes[].criterion`                                                                                  | Outcome owning the criterion                    |
-| Outcome targets competency                                                     | The performance contributes to a broader ability.                                            | Existing `outcomes[].targets` and `rationale`                                                                    | Outcomes targeting a CMP                        |
+| Outcome targets indicator level                                                | The situation calls for a specific performance with the stated help.                         | Existing `outcomes[].targets` and `rationale`                                                                    | Level targets grouped by CMP                    |
 | Plan contains activities, defines outcomes and specifies checks                | The plan defines the outcomes shared by lecture and lab activities.                          | Plan `outcomes.ncl`, lecture and exercise activities, and plan checks                                            | Owning plan for each record                     |
 | Plan recommends reading                                                        | A page supplies background.                                                                  | Existing `notes` path, required with a summary `check`                                                           | Plans pointing to a page                        |
 | Week identifies plan                                                           | Each teaching week has one plan.                                                             | `PLAN-NN` uses the two-digit week number.                                                                        | Weekly plan                                     |

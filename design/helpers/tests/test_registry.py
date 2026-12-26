@@ -33,12 +33,12 @@ class RegistryTests(unittest.TestCase):
             path = self.design / f"plans/plan/PLAN-{week}/outcomes.ncl"
             path.parent.mkdir(parents=True)
             path.write_text('let r = import "../../../registry.ncl" in '
-                            '{start = {targets = [r.competencies.trace-behavior.id]}}')
+                            '{start = {targets = [r.competencies.trace-behavior.indicators.match-events.levels.basic.id]}}')
         generate(self.design, check=False)
         outcomes = export(self.output)["outcomes"]
         self.assertEqual(outcomes["plan-03"]["start"]["id"], "OUT@PLAN-03//start")
         self.assertEqual(outcomes["plan-07"]["start"]["id"], "OUT@PLAN-07//start")
-        self.assertEqual(outcomes["plan-03"]["start"]["targets"], ["CMP:trace-behavior"])
+        self.assertEqual(outcomes["plan-03"]["start"]["targets"], ["LVL@CMP:trace-behavior//match-events/basic"])
 
     def test_competency_binding_includes_authored_fields(self):
         record = export(self.design / "competencies/cmp/trace-behavior.ncl")

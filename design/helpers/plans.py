@@ -292,6 +292,12 @@ def export_nickel(path, contract=None):
 def load_registry(design):
     path = design / "registry.ncl"
     registry = export_nickel(path if path.is_file() else HELPERS.parent / "registry.ncl")
+    registry["levels"] = {
+        level["id"]
+        for competency in registry["competencies"].values()
+        for indicator in competency["indicators"].values()
+        for level in indicator["levels"].values()
+    }
     for group in ("concepts", "principles", "tools", "competencies", "examples"):
         registry[group] = {key: term["id"] for key, term in registry[group].items()}
     for plan, outcomes in registry["outcomes"].items():
@@ -339,7 +345,7 @@ def prepare_plan(plan, registry):
             binding = bindings.get(outcome["key"])
             if binding != outcome_ref(plan["id"], outcome["id"]):
                 raise ValueError(f"Stale outcome registry for {plan['id']}/{outcome['key']}")
-        missing = (set(outcome["targets"]) - competencies) | (set(outcome.get("items", [])) - items)
+        missing = (set(outcome["targets"]) - registry["levels"]) | (set(outcome.get("items", [])) - items)
         if missing:
             raise ValueError(f"{outcome_ref(plan['id'], outcome['id'])}: unknown catalogue references {sorted(missing)}")
 
@@ -480,6 +486,22 @@ def wiki_term(ref):
 def wiki_path(ref):
     term = wiki_term(ref)
     return f"../wiki/{term['page']}#{term.get('target', term['key'])}"
+
+
+def target_parts(ref):
+    """Read the owner and local indicator/level path from a validated level ID."""
+    owner, separator, path = ref.removeprefix("LVL@").partition("//")
+    if not ref.startswith("LVL@") or not separator or "/" not in path:
+        raise ValueError(f"Invalid level reference: {ref}")
+    return owner, path
+
+
+def grouped_targets(outcome):
+    groups = {}
+    for ref in outcome["targets"]:
+        owner, path = target_parts(ref)
+        groups.setdefault(owner, []).append(path)
+    return groups
 
 
 def competency_page(ref):

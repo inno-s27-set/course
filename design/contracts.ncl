@@ -38,11 +38,12 @@ let Sections =
 in
 let OutcomeId = std.string.Matches "^OUT:%{Segment}$" in
 let OutcomeRef = Reference "^(OUT@PLAN-[0-9]{2}//|OUT:)%{Segment}$" in
+let LevelRef = Reference "^LVL@CMP:%{Segment}//%{Segment}/(basic|intermediate|advanced)$" in
 let OutcomeDefinition = {
   level | Choice ["Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"],
   requires | Array OutcomeRef | Unique,
   items | optional | Array ItemId | Unique,
-  targets | Array CompetencyId | std.array.NonEmpty | Unique,
+  targets | Array LevelRef | std.array.NonEmpty | Unique,
   action | Text,
   criterion | Text,
   limit | Text,

@@ -2,8 +2,10 @@ let r = import "../../../registry.ncl" in
 {
   verify-baseline = {
     items = [r.competencies.run-known-revision.id],
-    targets = [r.competencies.run-known-revision.id],
-    rationale = "Check the running revision and data before interpreting a vote.",
+    targets = [
+      r.competencies.run-known-revision.indicators.start-and-check.levels.basic,
+    ],
+    rationale = "The supplied startup steps and two draft polls define the smoke test. Students explain the run through the matching request and event.",
     level = "Apply",
     requires = [],
     action = "Run the supplied revision and verify the starting state.",
@@ -12,8 +14,12 @@ let r = import "../../../registry.ncl" in
   },
   trace-vote = {
     items = [r.competencies.inspect-stored-state.id],
-    targets = [r.competencies.trace-behavior.id, r.competencies.inspect-stored-state.id, r.competencies.locate-code.id, r.competencies.reconcile-metric.id],
-    rationale = "A supplied lookup may reveal the filter. Save the attempt before offering the join or navigation hint.",
+    targets = [
+      r.competencies.trace-behavior.indicators.match-events.levels.basic,
+      r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate,
+      r.competencies.reconcile-metric.indicators.match-population.levels.intermediate,
+    ],
+    rationale = "Students match the specified request and event, adapt the SQL filter and justify which rows count for poll 17. The legacy CMP:locate-code target remains unresolved because the criterion requires no source location.",
     level = "Apply",
     requires = [],
     action = "Match the changed vote to a request, event and stored choice. Reconcile the refreshed page with both counts.",
@@ -22,8 +28,12 @@ let r = import "../../../registry.ncl" in
   },
   explain-count = {
     items = [r.competencies.reconcile-metric.id],
-    targets = [r.competencies.trace-behavior.id, r.competencies.diagnose-discrepancy.id, r.competencies.reconcile-metric.id],
-    rationale = "A corrected total alone cannot distinguish a lost switch from a wrong allocation.",
+    targets = [
+      r.competencies.trace-behavior.indicators.compare-trace.levels.basic,
+      r.competencies.diagnose-discrepancy.indicators.explain-mechanism.levels.basic,
+      r.competencies.reconcile-metric.indicators.match-population.levels.basic,
+    ],
+    rationale = "The replay supplies both filter conditions. Students compare the predicted counts and explain the extra vote by tracing the inclusion of the poll 18 row.",
     level = "Analyze",
     requires = [],
     action = "Explain how restricting the input removes one extra vote.",
@@ -32,8 +42,12 @@ let r = import "../../../registry.ncl" in
   },
   distinguish-faults = {
     items = [r.competencies.reconcile-metric.id],
-    targets = [r.competencies.diagnose-discrepancy.id, r.competencies.reconcile-metric.id],
-    rationale = "Students can read the faulty function. Ask what would contradict their explanation.",
+    targets = [
+      r.competencies.diagnose-discrepancy.indicators.compare-causes.levels.basic,
+      r.competencies.diagnose-discrepancy.indicators.challenge-explanation.levels.basic,
+      r.competencies.reconcile-metric.indicators.recompute-metric.levels.basic,
+    ],
+    rationale = "The two causes and replay are supplied. Students use the persisted B to challenge a lost write and explain the difference between the replay and the SQL count.",
     level = "Analyze",
     requires = [r.outcomes.plan-07.explain-count.id],
     action = "Contrast a lost switch with a counting error and test both predictions against the same rows.",
@@ -42,8 +56,12 @@ let r = import "../../../registry.ncl" in
   },
   evaluate-candidates = {
     items = [r.competencies.evaluate-repairs.id],
-    targets = [r.competencies.evaluate-repairs.id, r.competencies.judge-compliance.id],
-    rationale = "A shared result on one pair leaves the other cases unresolved.",
+    targets = [
+      r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic,
+      r.competencies.evaluate-repairs.indicators.judge-criteria.levels.basic,
+      r.competencies.judge-compliance.indicators.judge-observations.levels.basic,
+    ],
+    rationale = "Students run the supplied pair separately and justify each verdict against the expected distribution. Agreement on the total alone leaves a wrong allocation undetected.",
     level = "Evaluate",
     requires = [],
     action = "Run both candidates from equivalent inputs and justify a verdict for each.",
@@ -52,8 +70,11 @@ let r = import "../../../registry.ncl" in
   },
   vary-case = {
     items = [r.concepts.test-oracle.id],
-    targets = [r.competencies.evaluate-check.id],
-    rationale = "The visible example supplies a distinguishing case. Separate copying it from selecting another input.",
+    targets = [
+      r.competencies.evaluate-check.indicators.strengthen-check.levels.basic,
+      r.competencies.evaluate-repairs.indicators.predict-patches.levels.intermediate,
+    ],
+    rationale = "Students adapt the supplied comparison but choose a new pair and justify separate predictions for the candidates. Record partner suggestions and supplied cases before attributing that choice to the student.",
     level = "Evaluate",
     requires = [],
     action = "Choose a changed case and explain the limits of a passing check.",

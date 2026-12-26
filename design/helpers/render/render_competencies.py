@@ -10,7 +10,7 @@ import sqlite3
 from render.render_competency_records import generate as competency_records
 from format_views import format_page
 from render.render_scope import render_pilot
-from plans import ACTIVITY_ID, OPERATION_ID, SLUG, competency_page
+from plans import ACTIVITY_ID, OPERATION_ID, SLUG, competency_page, grouped_targets
 from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, outcome_ref, scheduled, validate
 
 
@@ -223,7 +223,7 @@ def populate(db, plans, pilot, data, targets):
     for key, target in targets.items():
         map_item(key, target["practice"])
     for outcome in pilot["outcomes"]:
-        map_item(pilot_ref(outcome["id"]), outcome["targets"])
+        map_item(pilot_ref(outcome["id"]), list(grouped_targets(outcome)))
     checks = {row[0] for row in db.execute("SELECT id FROM item WHERE kind='Check'")}
     if data["check-targets"].keys() != checks:
         raise ValueError("Map every check to CMP records exactly once")
@@ -263,8 +263,9 @@ def add_progression(db, plans, data):
             oid = outcome["id"]
             activities = [a["id"] for a in scheduled(plan)
                           if oid in a["outcomes"] and a.get("actor") != "staff"]
-            for ref in outcome["targets"]:
-                add(ref, key, outcome_ref(plan["id"], oid), ", ".join(activities) or "No mapped activity")
+            for ref, paths in grouped_targets(outcome).items():
+                detail = ", ".join(paths) + " · " + (", ".join(activities) or "No mapped activity")
+                add(ref, key, outcome_ref(plan["id"], oid), detail)
         for check in plan.get("checks", []):
             guidance[check["id"]] = check.get("guidance", "support unknown")
 

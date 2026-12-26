@@ -37,14 +37,31 @@ class ReviewTests(unittest.TestCase):
             row = next(line for line in guide.splitlines() if outcome["rationale"] in line)
             self.assertTrue(row.startswith(f"| {outcome['id']} |"))
             for ref in outcome["targets"]:
-                self.assertIn(f"competencies/cmp/{ref.removeprefix('CMP:')}.md", row)
+                owner, path = ref.removeprefix("LVL@CMP:").split("//")
+                self.assertIn(f"competencies/cmp/{owner}.md", row)
+                self.assertIn(path, row)
+
+    def test_mixed_levels_share_one_competency_mapping(self):
+        outcome = self.pilot["outcomes"][1]
+        self.assertEqual(outcome["id"], "OUT:trace-vote")
+        self.assertIn("LVL@CMP:trace-behavior//match-events/basic", outcome["targets"])
+        self.assertIn("LVL@CMP:inspect-stored-state//compare-rows/intermediate", outcome["targets"])
+        outcome["targets"].append("LVL@CMP:inspect-stored-state//interpret-row/basic")
+        db = self.build()
+        owner = "CMP:inspect-stored-state"
+        stage = "OUT@PLAN-07//trace-vote"
+        rows = db.execute("SELECT detail FROM progression WHERE cmp=? AND stage=?", (owner, stage)).fetchall()
+        self.assertEqual(len(rows), 1)
+        self.assertIn("compare-rows/intermediate, interpret-row/basic", rows[0][0])
+        self.assertEqual(db.execute("SELECT count(*) FROM mapping WHERE cmp=? AND item=?",
+                                    (owner, stage)).fetchone()[0], 1)
 
     def test_invalid_pilot_mappings(self):
         for group, field, value, error in [
             ("activities", "operations", [], "operation mapping"),
             ("activities", "no_operation", "Conflicting explanation", "operation mapping"),
             ("activities", "operations", ["OP@LAB-07//EX-01//ACT:start//missing"], "Invalid operation"),
-            ("outcomes", "targets", ["CMP:missing"], "CMP reference"),
+            ("outcomes", "targets", ["CMP:missing"], "level reference"),
             ("outcomes", "rationale", " ", "competency mapping"),
         ]:
             with self.subTest(group=group, field=field):
@@ -144,11 +161,11 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(gap.count("No mapping"), 11)
         lookup = page.split('<article id="CMP:inspect-stored-state"')[1].split("</details>")[0]
         self.assertIn("Guided practice · Staff supply the lookup", lookup)
-        self.assertIn("OUT@PLAN-03//diagnose-storage · predict-storage, predict-source, ACT@LAB-03//EX-03//compare", lookup)
-        self.assertIn("OUT@PLAN-03//repair-mount · ACT@LAB-03//EX-04//repair", lookup)
+        self.assertIn("OUT@PLAN-03//diagnose-storage · compare-rows/basic · predict-storage, predict-source, ACT@LAB-03//EX-03//compare", lookup)
+        self.assertIn("OUT@PLAN-03//repair-mount · compare-rows/basic · ACT@LAB-03//EX-04//repair", lookup)
         self.assertIn("Independent attempt · Before hints", lookup)
         self.assertIn("select poll and voter filters", lookup)
-        self.assertIn("OUT@PLAN-07//trace-vote · identify, history, ACT@LAB-07//EX-02//inspect, ACT@LAB-07//EX-02//join, ACT@LAB-07//EX-02//page", lookup)
+        self.assertIn("OUT@PLAN-07//trace-vote · compare-rows/intermediate · identify, history, ACT@LAB-07//EX-02//inspect, ACT@LAB-07//EX-02//join, ACT@LAB-07//EX-02//page", lookup)
         self.assertIn("local server event", lookup)
         self.assertEqual(lookup.split("Week 8</a>")[1].count("No mapping"), 4)
 
