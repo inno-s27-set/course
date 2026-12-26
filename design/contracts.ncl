@@ -195,6 +195,9 @@ in
         operations = Ordered step.operation-order named,
       }
     ),
+  # Keep the literal record visible to NLS while deriving identities at evaluation.
+  activity-definitions = fun kind scope =>
+    std.contract.custom (fun _ steps => 'Ok (named-activities kind scope steps)),
   # Keyed steps get their full identity from the enclosing schedule.
   # Local-only IDs are also used in standalone material.
   scoped-activities = fun scope =>

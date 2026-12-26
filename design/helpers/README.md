@@ -554,10 +554,12 @@ The last three lists are optional.
 Give an item one role per operation.
 Use the [registry](../registry.ncl) for these learning references and tools.
 Select an operation directly with `source.activity.inspect.operation.adapt-lookup`.
-In a lab exercise, apply `contracts.named-activities 'Lab activity-scope` to the activity record.
+Assign the record literal directly to `activity` so the Nickel language server can follow its fields.
+For example, Ctrl+click `inspect` in `EX-02.activity.inspect` in [PLAN-07](../plans/plan/PLAN-07/plan.ncl) to open its definition in the exercise.
+In a lab exercise, declare `activity | not_exported | contracts.activity-definitions 'Lab activity-scope = { … }`.
 The scope defaults to `null` for local IDs and the lab schedule supplies the exercise scope.
-In a lecture session, apply `contracts.named-activities 'Lecture "PLAN-NN"` to the activity record.
-It derives `OP@PLAN-NN//ACT:<activity>//<key>` from the session scope, activity ID and operation key.
+In a lecture session, declare `activity | not_exported | contracts.activity-definitions 'Lecture "PLAN-NN" = { … }`.
+The contract derives `OP@PLAN-NN//ACT:<activity>//<key>` from the session scope, activity ID and operation key.
 Reviews and generated views reference operations by that full `OP@…` identity.
 
 > **Example — Lecture Polls.**
