@@ -4,9 +4,9 @@
   status = "proposed",
   description = "Given a requirement and a passing check, the student can show which violations the check would catch and which could escape.",
   rationale = "A team relying on a passing suite needs to know which regressions could still reach users.",
-  indicators = [
-    {
-      key = "read-check",
+  indicator-order = ["read-check", "find-escape", "strengthen-check"],
+  indicators = {
+    read-check = {
       action = "Identify what a check observes",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "find-escape",
+    find-escape = {
       action = "Show how a violation can pass",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "strengthen-check",
+    strengthen-check = {
       action = "Revise and verify a check",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

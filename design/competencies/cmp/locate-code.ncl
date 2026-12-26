@@ -7,9 +7,9 @@
     A maintainer who can read a supplied function may still change the display when the shared calculation needs attention.
     See the [architecture example](../../plans/architecture.md#proposed-teaching-and-assessment-for-agreed-outcomes).
   "%,
-  indicators = [
-    {
-      key = "find-handler",
+  indicator-order = ["find-handler", "follow-calls", "show-responsibility"],
+  indicators = {
+    find-handler = {
       action = "Find the handler for an action",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -27,8 +27,7 @@
         },
       },
     },
-    {
-      key = "follow-calls",
+    follow-calls = {
       action = "Follow calls to the rule implementation",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -46,8 +45,7 @@
         },
       },
     },
-    {
-      key = "show-responsibility",
+    show-responsibility = {
       action = "Distinguish a decision from forwarding or display",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -65,5 +63,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

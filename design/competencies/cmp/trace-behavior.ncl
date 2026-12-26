@@ -4,9 +4,9 @@
   status = "current",
   description = "Given an input, the student can follow its effects across a relevant boundary in the system.",
   rationale = "A teammate using an architecture diagram needs to connect the responsibilities shown there to what the running system actually does.",
-  indicators = [
-    {
-      key = "predict-boundary",
+  indicator-order = ["predict-boundary", "match-events", "compare-trace"],
+  indicators = {
+    predict-boundary = {
       action = "Predict a visible state change",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "match-events",
+    match-events = {
       action = "Match observations across a boundary",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "compare-trace",
+    compare-trace = {
       action = "Identify agreement or divergence in a trace",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

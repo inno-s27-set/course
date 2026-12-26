@@ -4,9 +4,9 @@
   status = "current",
   description = "Given a report of unexpected behavior, the student can show when the system departs from a requirement.",
   rationale = "During a customer trial, a teammate needs a repeatable example to investigate a report and a working case to check for regressions.",
-  indicators = [
-    {
-      key = "predict-result",
+  indicator-order = ["predict-result", "replay-symptom", "find-control"],
+  indicators = {
+    predict-result = {
       action = "Justify the expected result",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "replay-symptom",
+    replay-symptom = {
       action = "Reproduce and record the symptom",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "find-control",
+    find-control = {
       action = "Find a nearby working case",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

@@ -4,9 +4,9 @@
   status = "proposed",
   description = "Given an access rule, the student can establish whether the permitted actor can perform an action and the restricted actor is prevented from changing state.",
   rationale = "A release reviewer needs to check both that unauthorized changes are blocked and that legitimate users can still work.",
-  indicators = [
-    {
-      key = "choose-sessions",
+  indicator-order = ["choose-sessions", "compare-attempts", "judge-enforcement"],
+  indicators = {
+    choose-sessions = {
       action = "Choose comparable authorized and restricted sessions",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "compare-attempts",
+    compare-attempts = {
       action = "Compare responses and resulting state",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "judge-enforcement",
+    judge-enforcement = {
       action = "Judge whether the rule was enforced",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

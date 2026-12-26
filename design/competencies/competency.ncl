@@ -22,7 +22,6 @@ let Expectations =
   ]
 in
 let Indicator = {
-  key | doc "Stable key unique within this competency." | contracts.key,
   action | doc "Short phrase naming the action at all three levels." | contracts.title,
   expectations | Expectations,
   levels
@@ -43,7 +42,7 @@ let Indicator = {
     ],
 }
 in
-{
+let Competency = {
   id
     | doc "Stable course reference in the form CMP:<key>."
     | contracts.competency-id
@@ -64,12 +63,24 @@ in
     | doc "Why this skill matters in software engineering practice."
     | contracts.text,
   indicators
-    | doc "Observable progressions judged separately."
-    | Array Indicator
-    | std.array.NonEmpty
-    | std.contract.from_predicate (fun xs =>
-      let keys = std.array.map (fun indicator => indicator.key) xs in
-      let actions = std.array.map (fun indicator => indicator.action) xs in
-      keys == std.array.dedup keys && actions == std.array.dedup actions
+    | doc "Observable progressions judged separately, keyed by local name."
+    | contracts.key-fields
+    | { _ : Indicator }
+    | std.contract.from_predicate (fun items =>
+      let actions = std.array.map (fun indicator => indicator.action) (std.record.values items) in
+      actions != [] && actions == std.array.dedup actions
     ),
+  indicator-order
+    | doc "Indicator keys in display order. Defaults to alphabetical order."
+    | Array contracts.key
+    | default = std.record.fields indicators,
 }
+in
+std.contract.Sequence [
+  Competency,
+  std.contract.from_predicate (fun cmp =>
+    let keys = std.record.fields cmp.indicators in
+    std.array.length cmp.indicator-order == std.array.length keys
+    && std.array.all (fun key => std.array.elem key cmp.indicator-order) keys
+  ),
+]

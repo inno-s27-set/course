@@ -4,9 +4,9 @@
   status = "proposed",
   description = "Given a small supplied change and unrelated local edits, the student can prepare and verify the intended set of changes for review.",
   rationale = "A focused diff lets a teammate review the intended fix without accidentally publishing local configuration.",
-  indicators = [
-    {
-      key = "compare-scope",
+  indicator-order = ["compare-scope", "stage-edits", "review-diff"],
+  indicators = {
+    compare-scope = {
       action = "Compare local changes with the requested scope",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "stage-edits",
+    stage-edits = {
       action = "Stage only the intended edits",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "review-diff",
+    review-diff = {
       action = "Justify the final staged change",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

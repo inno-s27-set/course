@@ -126,6 +126,7 @@ in
   unique = Unique,
   strings = Strings,
   key = LocalId,
+  key-fields = std.record.FieldsMatch "^%{Segment}$",
   status = Choice ["current", "proposed", "retired"],
   lab-id = std.string.Matches "^LAB-[0-9]{2}$",
   lab-exercise-id = std.string.Matches "^EX-[0-9]{2}$",
@@ -145,7 +146,7 @@ in
   tool-id = ToolId,
   capabilities =
     std.contract.Sequence [
-      std.record.FieldsMatch "^%{Segment}$",
+      key-fields,
       { _ : Text },
     ],
   teaching = Teaching,

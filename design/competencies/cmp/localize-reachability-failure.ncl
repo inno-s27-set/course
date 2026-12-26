@@ -4,9 +4,9 @@
   status = "proposed",
   description = "The student can choose where to probe an unreachable service and narrow the part of the request path that still needs investigation.",
   rationale = "A team preparing a demo needs to know where to investigate when a service works only on the host.",
-  indicators = [
-    {
-      key = "map-endpoints",
+  indicator-order = ["map-endpoints", "compare-probes", "bound-failure"],
+  indicators = {
+    map-endpoints = {
       action = "Map a service address from two locations",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "compare-probes",
+    compare-probes = {
       action = "Compare the same operation from two locations",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "bound-failure",
+    bound-failure = {
       action = "Bound the failure and select a next probe",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

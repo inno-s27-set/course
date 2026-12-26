@@ -16,11 +16,16 @@ def expectations(indicator):
                  for field in ("entry", "minimum", "target"))
 
 
+def ordered_indicators(record):
+    for key in record["indicator-order"]:
+        yield key, record["indicators"][key]
+
+
 def overview(records):
     rows = [("Competency", "Indicator", "Entry", "Minimum", "Target")]
     for record in records.values():
         link = f"[{record['title']}](../competencies/cmp/{record['key']}.md)"
-        for item in record["indicators"]:
+        for _, item in ordered_indicators(record):
             rows.append((link, item["action"].replace("|", r"\|"), *expectations(item)))
     notice = generated_notice("render_competency_records.py", "design/competencies/cmp/*.ncl")
     intro = """# Proposed SET proficiency expectations
@@ -40,8 +45,8 @@ Each judgment applies to one action."""
     return index_table(notice + "\n\n" + intro, rows) + "\n"
 
 
-def render_indicator(indicator):
-    lines = [f"### {indicator['action']} (`{indicator['key']}`)"]
+def render_indicator(key, indicator):
+    lines = [f"### {indicator['action']} (`{key}`)"]
     entry, minimum, target = expectations(indicator)
     lines.append(f"**Entry** {entry} · **Minimum** {minimum} · **Target** {target}\n")
     for name in ("basic", "intermediate", "advanced"):
@@ -59,7 +64,7 @@ def render(ref, record):
     sections.append("See [proposed SET expectations](../../curriculum/expectations.md) for the meaning "
                     "of entry, minimum and target.\n"
                     "These proposals do not change grading rules.")
-    sections.extend(render_indicator(item) for item in record["indicators"])
+    sections.extend(render_indicator(key, item) for key, item in ordered_indicators(record))
     return "\n\n".join(sections) + "\n"
 
 

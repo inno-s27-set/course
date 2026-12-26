@@ -7,9 +7,9 @@
     A team can apply a threshold correctly and still overstate customer impact by counting several messages for one failure.
     See the [observability example](../../plans/observability.md#proposed-lab-and-individual-evidence).
   "%,
-  indicators = [
-    {
-      key = "match-population",
+  indicator-order = ["match-population", "group-records", "recompute-metric"],
+  indicators = {
+    match-population = {
       action = "Match source records to the claim",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -27,8 +27,7 @@
         },
       },
     },
-    {
-      key = "group-records",
+    group-records = {
       action = "Group records by the claimed counting unit",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -46,8 +45,7 @@
         },
       },
     },
-    {
-      key = "recompute-metric",
+    recompute-metric = {
       action = "Recompute and explain the reported value",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -65,5 +63,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

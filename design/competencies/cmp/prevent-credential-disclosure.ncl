@@ -8,9 +8,9 @@
     Editing the report cannot invalidate copies already seen.
     See the [security example](../../plans/security.md#deployment-and-secrets).
   "%,
-  indicators = [
-    {
-      key = "map-exposure",
+  indicator-order = ["map-exposure", "redact-excerpt", "respond-to-disclosure"],
+  indicators = {
+    map-exposure = {
       action = "Identify sensitive fields and their audiences",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -28,8 +28,7 @@
         },
       },
     },
-    {
-      key = "redact-excerpt",
+    redact-excerpt = {
       action = "Prepare a safe diagnostic excerpt",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -47,8 +46,7 @@
         },
       },
     },
-    {
-      key = "respond-to-disclosure",
+    respond-to-disclosure = {
       action = "Choose a response to possible disclosure",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -66,5 +64,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

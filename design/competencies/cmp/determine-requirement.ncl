@@ -7,9 +7,9 @@
     A reviewer can run a precise test against an obsolete rule or approve a change by silently choosing between incompatible requirements.
     See the [quality example](../../plans/quality.md#instructor-example--a-requirement-changes).
   "%,
-  indicators = [
-    {
-      key = "match-scope",
+  indicator-order = ["match-scope", "derive-result", "resolve-conflict"],
+  indicators = {
+    match-scope = {
       action = "Match a case to the scope of a rule",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -27,8 +27,7 @@
         },
       },
     },
-    {
-      key = "derive-result",
+    derive-result = {
       action = "Derive a result from each applicable clause",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -46,8 +45,7 @@
         },
       },
     },
-    {
-      key = "resolve-conflict",
+    resolve-conflict = {
       action = "Distinguish replacement from a live conflict",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -65,5 +63,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

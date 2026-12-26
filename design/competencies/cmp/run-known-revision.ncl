@@ -4,9 +4,9 @@
   status = "proposed",
   description = "Given a prepared checkout and a requested revision, the student can establish which code is running and whether it is ready for a repeatable check.",
   rationale = "A teammate needs to know which version produced a result before trying to reproduce it.",
-  indicators = [
-    {
-      key = "identify-checkout",
+  indicator-order = ["identify-checkout", "start-and-check", "judge-readiness"],
+  indicators = {
+    identify-checkout = {
       action = "Match a checkout to the requested revision",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "start-and-check",
+    start-and-check = {
       action = "Start a repeatable smoke check",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "judge-readiness",
+    judge-readiness = {
       action = "Judge readiness from revision and test evidence",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

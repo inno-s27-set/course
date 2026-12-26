@@ -67,11 +67,13 @@ class CompetencyTests(unittest.TestCase):
             self.assertNotIn("**Support.**", page)
             sections = page.split("### ")[1:]
             self.assertTrue(sections)
-            for indicator, section in zip(record["indicators"], sections, strict=True):
-                link = f"cmp/{record['key']}.md)"
-                action = indicator["action"].replace("|", r"\|")
-                self.assertEqual(sum(link in row and row.split(" | ")[1].strip() == action for row in rows), 1)
-                self.assertTrue(section.startswith(f"{indicator['action']} (`{indicator['key']}`)"))
+            actions = [row.split(" | ")[1].strip() for row in rows if f"cmp/{record['key']}.md)" in row]
+            self.assertEqual(actions, [record["indicators"][key]["action"].replace("|", r"\|")
+                                       for key in record["indicator-order"]])
+            for key, section in zip(record["indicator-order"], sections, strict=True):
+                indicator = record["indicators"][key]
+                self.assertNotIn("key", indicator)
+                self.assertTrue(section.startswith(f"{indicator['action']} (`{key}`)"))
                 for name in ("basic", "intermediate", "advanced"):
                     level = indicator["levels"][name]
                     self.assertIn(f"**{name.capitalize()}.**\n{indent(level['performance'], '  ')}\n"
@@ -83,12 +85,12 @@ class CompetencyTests(unittest.TestCase):
         overview = self.design / "curriculum/expectations.md"
         records = generate(self.design, check=True)
         items = records["CMP:diagnose-discrepancy"]["indicators"]
-        for item in items:
-            minimum = "Intermediate" if item["key"] == "explain-mechanism" else "Basic"
+        for key, item in items.items():
+            minimum = "Intermediate" if key == "explain-mechanism" else "Basic"
             row = next(line for line in overview.read_text().splitlines() if item["action"] in line)
             self.assertEqual([cell.strip() for cell in row.split("|")[-4:-1]],
                              ["None required", minimum, "Intermediate"])
-            section = page.read_text().split(f"(`{item['key']}`)")[1].split("### ")[0]
+            section = page.read_text().split(f"(`{key}`)")[1].split("### ")[0]
             self.assertIn(f"**Entry** None required · **Minimum** {minimum} · **Target** Intermediate", section)
         self.assertIn("reproduce-discrepancy.md", overview.read_text())
         source.write_text(source.read_text().replace('minimum = "basic", target = "intermediate"',
@@ -136,21 +138,38 @@ class CompetencyTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "reproduce-discrepancy.ncl"):
                     export_nickel(self.source)
 
+    def test_indicator_order(self):
+        source = self.source.with_name("diagnose-discrepancy.ncl")
+        original = source.read_text()
+        start = original.index("  indicator-order")
+        end = original.index("  indicators")
+        unordered = original[:start] + original[end:]
+        source.write_text(unordered)
+        record = export_nickel(source)
+        keys = sorted(record["indicators"])
+        self.assertEqual(record["indicator-order"], keys)
+        for order in ([], keys[:-1], keys + keys[:1], keys[:-1] + ["unknown"]):
+            with self.subTest(order=order):
+                values = ", ".join(f'"{key}"' for key in order)
+                source.write_text(original[:start] + f"  indicator-order = [{values}],\n" + original[end:])
+                with self.assertRaisesRegex(ValueError, "diagnose-discrepancy.ncl"):
+                    export_nickel(source)
+
     def test_indicator_contract(self):
         original = self.source.read_text()
         before, after = original.index("  description"), original.index("} | (import")
-        rationale = original[original.index("  rationale"):original.index("  indicators")]
+        rationale = original[original.index("  rationale"):original.index("  indicator-order")]
         levels = {name: f'performance = "Act at {name}", evidence = "Result"'
                   for name in ("basic", "intermediate", "advanced")}
 
         def indicator(levels):
             rows = ", ".join(f"{name} = {{{fields}}}" for name, fields in levels.items())
-            return ('key = "choose-observation", action = "Choose a check", '
+            return ('action = "Choose a check", '
                     'expectations = { entry = "pending", minimum = "pending", target = "pending" }, '
                     'levels = {' + rows + '}')
 
         item = indicator(levels)
-        overview = 'description = "Reproduce a discrepancy", indicators = [{' + item + '}],'
+        overview = 'description = "Reproduce a discrepancy", indicators = { choose-observation = {' + item + '} },'
 
         def source(overview):
             return original[:before] + rationale + overview + original[after:]
@@ -163,16 +182,16 @@ class CompetencyTests(unittest.TestCase):
             "", legacy, legacy + overview, 'description = "Only a description",',
             'description = "Empty", indicators = [],',
             overview.replace('description = "Reproduce a discrepancy",', ''),
-            overview.replace('choose-observation', 'Bad key'),
-            overview.replace(item, item + "}, {" + item.replace("Choose a check", "Another action")),
-            overview.replace(item, item + "}, {" + item.replace("choose-observation", "another-key")),
+            'description = "Empty", indicators = {},',
+            overview.replace("choose-observation", '"Bad key"'),
+            overview.replace(item, item + ', key = "choose-observation"'),
+            overview.replace(item, item + "}, another-key = {" + item),
+            overview.replace('action = "Choose a check", ', ""),
+            overview.replace("Choose a check", " "),
             overview.replace("Act at advanced", "Act at basic"),
             overview.replace(item, item + ', support = "Hint"'),
             overview.replace(item, item + ', evidence = "Shared"'),
         ]
-        for field, value in (("key", "choose-observation"), ("action", "Choose a check")):
-            invalid.append(overview.replace(f'{field} = "{value}", ', ""))
-            invalid.append(overview.replace(value, " "))
         for name in levels:
             missing = {k: v for k, v in levels.items() if k != name}
             invalid.append(overview.replace(item, indicator(missing)))

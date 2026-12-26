@@ -4,9 +4,9 @@
   status = "proposed",
   description = "The student can select and explain enough evidence for a teammate to repeat a check and judge the scope of the conclusion.",
   rationale = "A teammate deciding whether to release a change needs to distinguish what was measured from what was assumed.",
-  indicators = [
-    {
-      key = "specify-replay",
+  indicator-order = ["specify-replay", "support-recommendation", "state-uncertainty"],
+  indicators = {
+    specify-replay = {
       action = "Specify how to repeat the check",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "support-recommendation",
+    support-recommendation = {
       action = "Support a recommendation with observations",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "state-uncertainty",
+    state-uncertainty = {
       action = "Explain what evidence is still needed",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

@@ -4,9 +4,9 @@
   status = "proposed",
   description = "The student can decide whether a specified endpoint serves the reviewed and tested revision and whether the required behavior is visible there.",
   rationale = "A customer may still be using an older build after the reviewed change passes CI.",
-  indicators = [
-    {
-      key = "match-build",
+  indicator-order = ["match-build", "replay-endpoint", "report-findings"],
+  indicators = {
+    match-build = {
       action = "Match the served build to the reviewed revision",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "replay-endpoint",
+    replay-endpoint = {
       action = "Check required behavior at the target endpoint",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "report-findings",
+    report-findings = {
       action = "Report build identity and behavior separately",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

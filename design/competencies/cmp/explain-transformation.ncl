@@ -4,9 +4,9 @@
   status = "proposed",
   description = "Given a short function and a changed input, the student can predict the result and explain which operations produce it.",
   rationale = "A reviewer can explain the effect of changing an assignment even when the current program behaves correctly.",
-  indicators = [
-    {
-      key = "find-operation",
+  indicator-order = ["find-operation", "predict-values", "check-execution"],
+  indicators = {
+    find-operation = {
       action = "Identify the operation that determines the result",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "predict-values",
+    predict-values = {
       action = "Predict values around an operation",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "check-execution",
+    check-execution = {
       action = "Explain prediction differences using execution",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

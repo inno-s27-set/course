@@ -7,9 +7,9 @@
     A demo can come back online after a full reset while the customer’s original data has disappeared.
     See the [containers example](../../plans/plan/PLAN-03/README.md#instructor-guide).
   "%,
-  indicators = [
-    {
-      key = "capture-baseline",
+  indicator-order = ["capture-baseline", "isolate-restart", "verify-recovery"],
+  indicators = {
+    capture-baseline = {
       action = "Establish a recovery baseline",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -27,8 +27,7 @@
         },
       },
     },
-    {
-      key = "isolate-restart",
+    isolate-restart = {
       action = "Limit recovery to the affected service",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -46,8 +45,7 @@
         },
       },
     },
-    {
-      key = "verify-recovery",
+    verify-recovery = {
       action = "Verify recovery and state continuity",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -65,5 +63,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

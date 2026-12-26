@@ -4,9 +4,9 @@
   status = "proposed",
   description = "The student can choose and inspect the stored data that would test a prediction about an application action.",
   rationale = "A maintainer needs to distinguish a lost update from a display problem before changing the storage code.",
-  indicators = [
-    {
-      key = "select-record",
+  indicator-order = ["select-record", "compare-rows", "interpret-row"],
+  indicators = {
+    select-record = {
       action = "Choose a record that distinguishes outcomes",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "compare-rows",
+    compare-rows = {
       action = "Compare stored state around an action",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "interpret-row",
+    interpret-row = {
       action = "Interpret storage evidence against a prediction",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

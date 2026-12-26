@@ -4,9 +4,16 @@
   status = "current",
   description = "The student can compare supplied changes against mandatory requirements and explain tradeoffs using the priorities staff provide.",
   rationale = "A reviewer must be able to spot a change that passes existing tests while violating a requirement on an uncovered case.",
-  indicators = [
-    {
-      key = "predict-patches",
+  indicator-order = [
+    "predict-patches",
+    "compare-runs",
+    "judge-criteria",
+    "screen-candidates",
+    "weigh-tradeoffs",
+    "verify-selection",
+  ],
+  indicators = {
+    predict-patches = {
       action = "Predict each patch’s behavior",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +31,7 @@
         },
       },
     },
-    {
-      key = "compare-runs",
+    compare-runs = {
       action = "Test competing patches under comparable conditions",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +49,7 @@
         },
       },
     },
-    {
-      key = "judge-criteria",
+    judge-criteria = {
       action = "Justify each patch’s result against mandatory criteria",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,8 +67,7 @@
         },
       },
     },
-    {
-      key = "screen-candidates",
+    screen-candidates = {
       action = "Determine which patches qualify",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -81,8 +85,7 @@
         },
       },
     },
-    {
-      key = "weigh-tradeoffs",
+    weigh-tradeoffs = {
       action = "Weigh tradeoffs among qualifying patches",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -100,8 +103,7 @@
         },
       },
     },
-    {
-      key = "verify-selection",
+    verify-selection = {
       action = "Apply and verify the selected repair",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -119,5 +121,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

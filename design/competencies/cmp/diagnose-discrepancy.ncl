@@ -7,9 +7,14 @@
     During maintenance, the same symptom can originate in different components.
     A diagnosis helps the team decide where a change belongs.
   "%,
-  indicators = [
-    {
-      key = "compare-causes",
+  indicator-order = [
+    "compare-causes",
+    "choose-observation",
+    "explain-mechanism",
+    "challenge-explanation",
+  ],
+  indicators = {
+    compare-causes = {
       action = "Explain why two causes fit the symptom",
       expectations = { entry = "none-required", minimum = "basic", target = "intermediate" },
       levels = {
@@ -27,8 +32,7 @@
         },
       },
     },
-    {
-      key = "choose-observation",
+    choose-observation = {
       action = "Choose a distinguishing observation",
       expectations = { entry = "none-required", minimum = "basic", target = "intermediate" },
       levels = {
@@ -52,8 +56,7 @@
         },
       },
     },
-    {
-      key = "explain-mechanism",
+    explain-mechanism = {
       action = "Explain the mechanism",
       expectations = { entry = "none-required", minimum = "intermediate", target = "intermediate" },
       levels = {
@@ -74,8 +77,7 @@
         },
       },
     },
-    {
-      key = "challenge-explanation",
+    challenge-explanation = {
       action = "Identify evidence against the preferred explanation",
       expectations = { entry = "none-required", minimum = "basic", target = "intermediate" },
       levels = {
@@ -93,5 +95,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

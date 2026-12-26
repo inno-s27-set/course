@@ -118,9 +118,11 @@ When a link names a competency by ID, match the destination filename to the ID s
 Use [diagnosis](../competencies/cmp/diagnose-discrepancy.ncl) as an example of `indicators`.
 Use `description` to summarize the capability.
 Judge each indicator separately and leave unobserved actions unclassified.
-Every record requires a nonempty `indicators` list.
-Identify each indicator by the CMP ID and a local lowercase kebab-case `key`.
-Keep the key stable when rewording or reordering actions.
+Every competency requires a nonempty `indicators` record.
+Use a local lowercase kebab-case key as each indicator’s field name.
+List each key once in `indicator-order` to set the order on the competency page and in the expectations table.
+Omit the array for alphabetical order.
+Keep the key stable when rewording actions.
 Other CMPs may reuse it.
 Give each indicator a distinct short `action` within its competency.
 Write a different `performance` for each level while keeping the decision the same.

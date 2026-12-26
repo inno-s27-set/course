@@ -4,9 +4,9 @@
   status = "proposed",
   description = "Given a scenario, starting state, metric and acceptance threshold, the student can decide whether the observed system meets the criterion under the stated conditions.",
   rationale = "A reviewer can accept a change for a specified workload while leaving performance at higher loads open.",
-  indicators = [
-    {
-      key = "plan-measurement",
+  indicator-order = ["plan-measurement", "judge-observations", "bound-decision"],
+  indicators = {
+    plan-measurement = {
       action = "Choose a measurement and predict acceptance",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -24,8 +24,7 @@
         },
       },
     },
-    {
-      key = "judge-observations",
+    judge-observations = {
       action = "Judge each criterion from a run",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -43,8 +42,7 @@
         },
       },
     },
-    {
-      key = "bound-decision",
+    bound-decision = {
       action = "Decide whether to leave the system unchanged",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -62,5 +60,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")

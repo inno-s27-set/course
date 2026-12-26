@@ -7,9 +7,9 @@
     A release reviewer can match the right revision to staging yet mistake a missing API result for a failing assertion.
     See the [integration example](../../plans/integration.md#proposed-practice-and-checks).
   "%,
-  indicators = [
-    {
-      key = "match-run",
+  indicator-order = ["match-run", "locate-stop", "interpret-results"],
+  indicators = {
+    match-run = {
       action = "Match a CI run to a change",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -27,8 +27,7 @@
         },
       },
     },
-    {
-      key = "locate-stop",
+    locate-stop = {
       action = "Locate the step that stopped a job",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -46,8 +45,7 @@
         },
       },
     },
-    {
-      key = "interpret-results",
+    interpret-results = {
       action = "Determine check outcomes and the next action",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
@@ -65,5 +63,5 @@
         },
       },
     },
-  ],
+  },
 } | (import "../competency.ncl")
