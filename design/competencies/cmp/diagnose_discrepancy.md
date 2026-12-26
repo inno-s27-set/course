@@ -17,7 +17,11 @@ A diagnosis helps the team decide where a change belongs.
 
 ## Proficiency by indicator
 
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+
 ### Explain why two causes fit the symptom (`compare_causes`)
+
+**Entry** None required · **Minimum** Basic · **Target** Intermediate
 
 - **Basic.**
   Given a lost write and a counting error, explain how either could leave the tally unchanged after a vote changes.
@@ -34,6 +38,8 @@ A diagnosis helps the team decide where a change belongs.
 
 ### Choose a distinguishing observation (`choose_observation`)
 
+**Entry** None required · **Minimum** Basic · **Target** Intermediate
+
 - **Basic.**
   Given a stored vote lookup, predict what it will show for a lost write and for a counting error. Explain the difference.
   **Evidence.**
@@ -49,6 +55,8 @@ A diagnosis helps the team decide where a change belongs.
 
 ### Explain the mechanism (`explain_mechanism`)
 
+**Entry** None required · **Minimum** Intermediate · **Target** Intermediate
+
 - **Basic.**
   Given matched traces of a vote change, follow the marked operation and explain how it produces the wrong tally.
   **Evidence.**
@@ -63,6 +71,8 @@ A diagnosis helps the team decide where a change belongs.
   A predicted boundary result, the observed result and an explanation of which inputs the mechanism accounts for.
 
 ### Identify evidence against the preferred explanation (`challenge_explanation`)
+
+**Entry** None required · **Minimum** Basic · **Target** Intermediate
 
 - **Basic.**
   Given the lost write explanation and a fresh stored vote lookup, explain why finding the new choice would undermine that explanation.

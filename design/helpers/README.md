@@ -134,10 +134,25 @@ Keep actual prompts and hints in the exercise or assessment guidance.
 > At Basic, the prompt supplies a stored vote lookup. Inspect the student's predictions for each cause and the reasons for them.
 > At Intermediate, the student chooses where to inspect a changed case. Look for the chosen inspection point, distinct predictions and the observed result.
 
-TASK-219 will add `expectations` inside each indicator for SET entry, minimum and target levels.
-Generate the course overview from those records. Assessment policy determines passing requirements.
+### Record proposed SET expectations
 
-The registry and HTML review check the generated pages and index table against the Nickel sources before using them.
+Add `expectations` to each indicator beside `levels`. Use `"basic"`, `"intermediate"` or `"advanced"` for a level.
+Use `"pending"` for any judgment that instructors have yet to make.
+
+- `entry` tells instructors what they can assume before teaching starts. Use `"none_required"` when no prior proficiency is assumed.
+- `minimum` proposes the lowest acceptable performance for passing. Use `"no_minimum"` when students practise the action without a separate passing requirement.
+- `target` guides regular instruction and practice. When both levels are known, the target must equal or exceed the minimum.
+
+Entry describes a starting assumption, so it does not constrain the passing threshold.
+Keep these course judgments separate from observations about individual students.
+Only [assessment policy](../assessment/assessment.md#passing-criteria) determines the consequences for passing.
+
+> **Example — Diagnosis.**
+> `expectations = { entry = "none_required", minimum = "basic", target = "intermediate" },`
+> Students can meet the proposed minimum by interpreting a supplied lookup. Practise choosing the observation independently.
+> For the mechanism, set both minimum and target to `"intermediate"`. Students must independently explain why one case fails and a similar case succeeds.
+
+The registry and HTML review check the generated pages, [SET overview](../curriculum/expectations.md) and index table against the Nickel sources before using them.
 
 From the course root, run the following commands.
 
@@ -147,7 +162,7 @@ uv run python -B design/helpers/render/render_competency_records.py --check
 uv run pytest design/helpers/tests/test_competency_records.py
 ```
 
-The renderer updates each Markdown page and only the marked table in the [index](../competencies/README.md).
+The renderer updates the SET overview, each competency page and only the marked table in the [index](../competencies/README.md).
 Commit those outputs with the specs and regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 Edit weekly mappings and evidence gaps in [competencies.ncl](../curriculum/competencies.ncl).
 The file imports the [registry](../registry.ncl) and binds `cmp` to the competencies and `pilot_outcomes` to the Week 7 outcomes.

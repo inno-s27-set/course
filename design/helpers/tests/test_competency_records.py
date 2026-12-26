@@ -14,6 +14,8 @@ class CompetencyTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.design = Path(directory.name)
         copy(HELPERS.parent / "contracts.ncl", self.design)
+        (self.design / "curriculum").mkdir()
+        copy(HELPERS.parent / "curriculum/expectations.md", self.design / "curriculum")
         folder = copytree(HELPERS.parent / "competencies", self.design / "competencies")
         self.guide = folder / "README.md"
         self.source = folder / "cmp/reproduce_discrepancy.ncl"
@@ -74,6 +76,57 @@ class CompetencyTests(unittest.TestCase):
                 self.assertIn(f"**{name.capitalize()}.**\n  {level['performance']}\n"
                               f"  **Evidence.**\n  {level['evidence']}", section)
 
+    def test_expectations_and_drift(self):
+        source = self.source.with_name("diagnose_discrepancy.ncl")
+        page = source.with_suffix(".md")
+        overview = self.design / "curriculum/expectations.md"
+        records = generate(self.design, check=True)
+        items = records["CMP:diagnose_discrepancy"]["indicators"]
+        for item in items:
+            minimum = "Intermediate" if item["key"] == "explain_mechanism" else "Basic"
+            row = next(line for line in overview.read_text().splitlines() if item["action"] in line)
+            self.assertEqual([cell.strip() for cell in row.split("|")[-4:-1]],
+                             ["None required", minimum, "Intermediate"])
+            section = page.read_text().split(f"(`{item['key']}`)")[1].split("### ")[0]
+            self.assertIn(f"**Entry** None required · **Minimum** {minimum} · **Target** Intermediate", section)
+        self.assertIn("reproduce_discrepancy.md", overview.read_text())
+        source.write_text(source.read_text().replace('minimum = "basic", target = "intermediate"',
+                                                     'minimum = "no_minimum", target = "pending"', 1))
+        with self.assertRaisesRegex(ValueError, "Stale .*diagnose_discrepancy.md"):
+            generate(self.design, check=True)
+        old = overview.read_text()
+        generate(self.design)
+        for view in (page, overview):
+            self.assertIn("No passing minimum", view.read_text())
+            self.assertIn("Pending", view.read_text())
+        overview.write_text(old)
+        with self.assertRaisesRegex(ValueError, "Stale .*expectations.md"):
+            generate(self.design, check=True)
+
+    def test_expectation_contract(self):
+        source = self.source.with_name("diagnose_discrepancy.ncl")
+        original = source.read_text()
+        for before, after in (
+            ('entry = "none_required"', 'entry = "advanced"'),
+            ('minimum = "basic"', 'minimum = "pending"'),
+            ('target = "intermediate"', 'target = "pending"'),
+        ):
+            source.write_text(original.replace(before, after, 1))
+            export_nickel(source)
+        for before, after in (
+            ('expectations =', 'unknown ='),
+            ('entry = "none_required",', ''),
+            ('entry = "none_required"', 'entry = "no_minimum"'),
+            ('minimum = "basic"', 'minimum = "none_required"'),
+            ('minimum = "basic"', 'minimum = "advanced"'),
+            ('target = "intermediate"', 'target = "expert"'),
+            ('target = "intermediate"', 'target = "no_minimum"'),
+        ):
+            with self.subTest(change=(before, after)):
+                source.write_text(original.replace(before, after, 1))
+                with self.assertRaisesRegex(ValueError, "diagnose_discrepancy.ncl"):
+                    export_nickel(source)
+
     def test_removed_fields_are_rejected(self):
         original = self.source.read_text()
         for field in ("lab_practice", "exam", "dependencies", "permitted_support", "evidence_notes"):
@@ -91,7 +144,9 @@ class CompetencyTests(unittest.TestCase):
 
         def indicator(levels):
             rows = ", ".join(f"{name} = {{{fields}}}" for name, fields in levels.items())
-            return 'key = "choose_observation", action = "Choose a check", levels = {' + rows + '}'
+            return ('key = "choose_observation", action = "Choose a check", '
+                    'expectations = { entry = "pending", minimum = "pending", target = "pending" }, '
+                    'levels = {' + rows + '}')
 
         item = indicator(levels)
         overview = 'description = "Reproduce a discrepancy", indicators = [{' + item + '}],'

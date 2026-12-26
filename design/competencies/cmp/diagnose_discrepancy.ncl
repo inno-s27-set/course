@@ -12,6 +12,7 @@
     {
       key = "compare_causes",
       action = "Explain why two causes fit the symptom",
+      expectations = { entry = "none_required", minimum = "basic", target = "intermediate" },
       levels = {
         basic = {
           performance = "Given a lost write and a counting error, explain how either could leave the tally unchanged after a vote changes.",
@@ -30,6 +31,7 @@
     {
       key = "choose_observation",
       action = "Choose a distinguishing observation",
+      expectations = { entry = "none_required", minimum = "basic", target = "intermediate" },
       levels = {
         basic = {
           performance = "Given a stored vote lookup, predict what it will show for a lost write and for a counting error. Explain the difference.",
@@ -48,6 +50,7 @@
     {
       key = "explain_mechanism",
       action = "Explain the mechanism",
+      expectations = { entry = "none_required", minimum = "intermediate", target = "intermediate" },
       levels = {
         basic = {
           performance = "Given matched traces of a vote change, follow the marked operation and explain how it produces the wrong tally.",
@@ -66,6 +69,7 @@
     {
       key = "challenge_explanation",
       action = "Identify evidence against the preferred explanation",
+      expectations = { entry = "none_required", minimum = "basic", target = "intermediate" },
       levels = {
         basic = {
           performance = "Given the lost write explanation and a fresh stored vote lookup, explain why finding the new choice would undermine that explanation.",

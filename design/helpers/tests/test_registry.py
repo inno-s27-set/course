@@ -20,6 +20,8 @@ class RegistryTests(unittest.TestCase):
         self.design = self.course / "design"
         copytree(HELPERS.parent / "competencies", self.design / "competencies")
         copy(HELPERS.parent / "contracts.ncl", self.design)
+        (self.design / "curriculum").mkdir()
+        copy(HELPERS.parent / "curriculum/expectations.md", self.design / "curriculum")
         copytree(HELPERS.parents[1] / "wiki", self.course / "wiki")
         self.concept = self.course / "wiki/database.ncl"
         self.output = self.design / "registry.ncl"

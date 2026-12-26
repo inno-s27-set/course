@@ -2,7 +2,7 @@
 id: doc-10
 title: Competency indicators, proficiency levels and SET course expectations
 created_date: '2026-12-26T10:47:29Z'
-updated_date: '2026-12-26T11:10:54Z'
+updated_date: '2026-12-26T12:00:04Z'
 labels:
   - curriculum
 ---
@@ -43,13 +43,13 @@ A correct answer to a supplied lookup demonstrates interpretation. To assess ind
 
 ## SET expectations
 
-TASK-219 will add `expectations` inside each indicator in its competency record. Generate `design/curriculum/expectations.md` and the competency pages from those same values. Preserve the existing Software Project mapping in `design/curriculum/competencies.ncl`.
+Record proposed `expectations` inside each indicator in its competency record. Generate `design/curriculum/expectations.md` and the competency pages from those same values. Preserve the existing Software Project mapping in `design/curriculum/competencies.ncl`.
 
 - **Entry** is the proficiency assumed at course start. Allow an explicit “none required”.
 - **Minimum** is the lowest acceptable performance for a mandatory indicator. Allow “no passing minimum” for practice-only indicators.
 - **Target** is what regular instruction and practice aim to achieve. It can equal or exceed the minimum.
 
-For example, a course could accept an explanation of a supplied observation while teaching independent selection. If independent selection is essential, set both minimum and target to Intermediate. These examples establish no SET thresholds. Leave unresolved judgments visibly pending. Omit a separate extension field.
+For example, a course could accept an explanation of a supplied observation while teaching independent selection. If independent selection is essential, set both minimum and target to Intermediate. See `design/curriculum/expectations.md` for current proposals. Assessment policy determines passing requirements. Leave unresolved judgments visibly pending. Omit a separate extension field.
 
 ## Evidence and review
 

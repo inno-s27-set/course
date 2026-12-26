@@ -5,9 +5,23 @@ let Level = {
   performance | doc "Conditions, guidance and the action the student performs." | contracts.text,
   evidence | doc "Work an observer can inspect at this level." | contracts.text,
 } in
+let rank = { basic = 1, intermediate = 2, advanced = 3 } in
+let choices = fun extra => contracts.choice ((std.record.fields rank) @ ["pending"] @ extra) in
+let Expectations = std.contract.Sequence [
+  {
+    entry | doc "Proficiency assumed at course start." | choices ["none_required"],
+    minimum | doc "Proposed passing threshold for this action." | choices ["no_minimum"],
+    target | doc "Proficiency regular instruction aims to develop." | choices [],
+  },
+  std.contract.from_predicate (fun e =>
+    !(std.record.has_field e.minimum rank && std.record.has_field e.target rank)
+      || rank."%{e.minimum}" <= rank."%{e.target}"
+  ),
+] in
 let Indicator = {
   key | doc "Stable key unique within this competency." | contracts.key,
   action | doc "Short phrase naming the action at all three levels." | contracts.title,
+  expectations | Expectations,
   levels | {
     basic | Level,
     intermediate | Level,
