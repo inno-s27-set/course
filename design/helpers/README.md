@@ -479,16 +479,16 @@ A single outcome can span several exercises or appear in just one session.
 > `r.outcomes.plan-07.trace-vote.id` exports `OUT@PLAN-07//trace-vote`.
 > The loader checks the plan prefix before using `OUT:trace-vote` locally.
 
-Use the registry to read the action or criterion from a plan, lecture or exercise.
+Link the activity to the registry outcome and describe the evidence the instructor should inspect.
 
 > **Example — Exercise 7.2.**
-> With the pinned checkout at `labs/`, these bindings in `exercise.ncl` supply the instructor criterion and the activity link.
+> With the pinned checkout at `labs/`, these bindings in `exercise.ncl` supply the instructor’s observations and the activity link.
 >
 > ```nickel
 > let r = import "../../../../../design/registry.ncl" in
 > let outcomes = r.outcomes.plan-07 in
 > {
->   instructor.evidence = [outcomes.trace-vote.criterion],
+>   instructor.evidence = ["Before and after rows for both polls and the final counts."],
 >   activities = [{ outcomes = [outcomes.trace-vote] }],
 > }
 > ```
@@ -544,6 +544,21 @@ Supply a student-facing `prompt` for each question.
 Only the prompt appears on student pages alongside the student instructions.
 Put a suggested hint in `hint`.
 Keep evidence, hints, limits and guidance private.
+
+Link each check to one or more `outcomes` and name the assessment format in `kind`.
+Write the standard for success once in the outcome’s `criterion`.
+Describe the observations or artifacts for this particular question in `evidence`.
+Use the outcome’s `limit` for the expected scope and the check’s `limit` for what the observations cannot establish.
+List only the `items` the question samples and use `assesses` for specific indicator levels.
+Set `guidance` to `guided` when instructions supply the key decisions or `independent` when students make them.
+Omitted guidance counts as `unknown`.
+Reference the required capability in `software-need` or explain why none is needed in `no-software`.
+
+> **Example — Lecture Polls.**
+> The student must judge whether the run reports the requested revision and is ready for the vote trace.
+> The TA looks for two draft polls and matches the browser request ID to a server event with the recorded revision.
+> The server reads its revision label at startup, so the match cannot establish that the working tree is clean.
+
 Put procedural instructions in activities.
 Omit IDs, activity pointers and eligibility flags.
 The schedule derives `CHECK@LAB-NN//EX-NN//<key>` from the owner and local field name.
@@ -1021,7 +1036,8 @@ The [template](review.template.html) contains the offline controls and course-wi
   Classify each check in the competency file by agreement and evidence type.
   Keep the check’s `outcomes` and list the levels its prompt can reveal in `assesses`.
   Use named references as in the [two worked checks](fixtures/check-levels.ncl).
-  For each level, describe what to look for in `evidence` and what students receive in `guidance` or `limit`.
+  For each level, describe what to look for in `evidence`.
+  Classify support in `guidance` and explain in `limit` how supplied help affects what the check can establish.
   Omit `assesses` when the prompt or permitted help is unclear.
   The weekly review compares exact levels with each linked outcome’s targets.
   The competency review combines the owners of these levels with `check-targets` and marks any remaining broad links unresolved.

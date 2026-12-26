@@ -431,7 +431,7 @@ def render_pilot(pilot):
         "## Curriculum inventory", "",
         pilot.get("background", ""),
         pilot.get("materials", ""), pilot.get("help", ""), "",
-        "| Outcome | Bloom level | Requires | Student action | Satisfactory evidence | Depth limit |",
+        "| Outcome | Bloom level | Requires | Student action | Success criterion | Depth limit |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
     for o in outcomes:

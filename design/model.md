@@ -67,7 +67,10 @@ References outside the plan include the plan ID (`OUT@PLAN-NN//<key>`).
 An [activity](glossary.md#activity) can give students practice.
 A [check](glossary.md#check) gives someone a chance to observe what they achieved.
 Both can address several outcomes.
-The activity describes the expected [evidence](glossary.md#evidence).
+Several checks can sample the same outcome.
+The outcome’s criterion defines success across those checks.
+Each check describes the [evidence](glossary.md#evidence) a reviewer can observe and the conclusions that evidence supports.
+An outcome’s limit sets the scope of the task, while a check’s limit identifies what remains unverified.
 
 Each complete exercise ends with one [checkpoint](assessment/assessment.md#exercise-checkpoints) after its final operation.
 The exercise reference identifies the checkpoint.

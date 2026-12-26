@@ -80,7 +80,7 @@ A fixed body suffices.
 Exclude writes, database access and login.
 A default proxy page must fail the check.
 
-| Outcome                | Bloom level | Requires | Student action                                                         | Satisfactory evidence                                                                                 | Depth limit                                                                         |
+| Outcome                | Bloom level | Requires | Student action                                                         | Success criterion                                                                                     | Depth limit                                                                         |
 | ---------------------- | ----------- | -------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | OUT:verify-build       | Apply       | —        | Deploy the requested revision over SSH and identify the running build. | Match the requested revision to the checkout and running build, reporting each identifier separately. | Use the supplied build and identity checks.                                         |
 | OUT:locate-failed-hop  | Analyze     | —        | Locate the failed hop using three direct requests.                     | Explain the three initial results using the running binding.                                          | Use the supplied route and probes. A missing event alone cannot locate the failure. |

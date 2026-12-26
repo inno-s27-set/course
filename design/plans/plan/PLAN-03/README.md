@@ -73,7 +73,7 @@ Git patch, staging procedure, replacement and volume controls.
 Supply a keyed lookup and uptime probe.
 Each student operates their own instance with wiki syntax and TA help available.
 
-| Outcome              | Bloom level | Requires | Student action                                                   | Satisfactory evidence                                                                    | Depth limit                                                        |
+| Outcome              | Bloom level | Requires | Student action                                                   | Success criterion                                                                        | Depth limit                                                        |
 | -------------------- | ----------- | -------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | OUT:service-baseline | Apply       | —        | Establish a healthy service baseline.                            | Identify both services and verify the seeded choice and database uptime.                 | Use the prepared project and probes.                               |
 | OUT:restart-service  | Apply       | —        | Identify and restart only the hung service, then retry the save. | Show a successful request, uninterrupted database uptime and the original vote.          | Use the prepared fault and probes.                                 |

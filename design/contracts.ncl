@@ -42,14 +42,14 @@ let LevelPattern = "^LVL@CMP:%{Segment}//%{Segment}/(basic|intermediate|advanced
 let LevelRef = Reference LevelPattern in
 let OperationItem = Reference "(%{ItemPattern})|(%{LevelPattern})" in
 let OutcomeDefinition = {
-  level | Choice ["Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"],
-  requires | Array OutcomeRef | Unique,
-  items | optional | Array ItemId | Unique,
-  targets | Array LevelRef | std.array.NonEmpty | Unique,
-  action | Text,
-  criterion | Text,
-  limit | Text,
-  rationale | Text,
+  level | doc "Bloom cognitive process required by the action." | Choice ["Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"],
+  requires | doc "Earlier outcomes students need before attempting this one." | Array OutcomeRef | Unique,
+  items | doc "Concepts, principles and competencies needed for this outcome." | optional | Array ItemId | Unique,
+  targets | doc "Indicator levels students are expected to reach." | Array LevelRef | std.array.NonEmpty | Unique,
+  action | doc "What students should be able to do." | Text,
+  criterion | doc "Standard for judging success across checks of this outcome." | Text,
+  limit | doc "Scope and conditions of the expected performance, including permitted help." | Text,
+  rationale | doc "Why the task and its conditions justify the selected targets." | Text,
 }
 in
 # Compare the sorted order with the unique record fields. This also rejects duplicates.
@@ -125,17 +125,18 @@ let SlideCoverage = {
   tradeoff | optional,
 }
 in
+let Guidance = Choice ["guided", "independent", "unknown"] in
 let Check = {
-  kind | Text,
-  outcomes | Array OutcomeRef | Unique | std.array.NonEmpty,
-  evidence | Text,
-  limit | Text,
-  assesses | optional | Array LevelRef | std.array.NonEmpty | Unique,
-  items | optional | Array ItemId | Unique,
-  guidance | optional | Text,
-  tested-tools | optional | Array ToolId | Unique,
-  software-need | optional | Text,
-  no-software | optional | Text,
+  kind | doc "Form of assessment, such as a demonstration or written explanation." | Text,
+  outcomes | doc "One or more outcomes this check samples. Several checks can sample the same outcome." | Array OutcomeRef | Unique | std.array.NonEmpty,
+  evidence | doc "Specific observations or artifacts a reviewer uses to judge the linked criteria." | Text,
+  limit | doc "What the evidence alone cannot establish." | Text,
+  assesses | doc "Indicator levels this check can demonstrate under the stated conditions." | optional | Array LevelRef | std.array.NonEmpty | Unique,
+  items | doc "Concepts, principles and competencies actually sampled from the linked outcomes." | optional | Array ItemId | Unique,
+  guidance | doc "Who makes the key decisions. Guided work supplies direction, independent work leaves decisions to students and omitted guidance is unknown." | optional | Guidance,
+  tested-tools | doc "Tools whose use is assessed, beyond tools needed to complete the task." | optional | Array ToolId | Unique,
+  software-need | doc "Software behavior needed to collect evidence. Reference an exercise capability when possible." | optional | Text,
+  no-software | doc "Why the check needs no software. Use instead of software-need." | optional | Text,
 }
 in
 let WithLocalIds =
@@ -153,6 +154,7 @@ in
   text = Text,
   title = Title,
   choice = Choice,
+  guidance = Guidance,
   unique = Unique,
   strings = Strings,
   key = LocalId,
@@ -247,15 +249,19 @@ in
   check = Check & { id | LocalId },
   check-ref = std.string.Matches "^(%{Segment}|CHECK@LAB-[0-9]{2}//EX-[0-9]{2}//%{Segment})$",
   checkpoint = {
-    scope | not_exported | default = null,
-    check-order | not_exported | Array LocalId,
+    scope | doc "Lab and exercise prefix supplied by the schedule." | not_exported | default = null,
+    check-order | doc "Each question key exactly once in display order." | not_exported | Array LocalId,
     check-by-id
+      | doc "Questions keyed by local ID for one end-of-exercise checkpoint."
       | not_exported
       | {
         _ : Check
-        & { prompt | Title, hint | optional | Title }
+        & {
+          prompt | doc "Question published for students and available to the TA." | Title,
+          hint | doc "Private suggestion a TA can offer if students need help." | optional | Title,
+        }
       },
-    checks =
+    checks | doc "Ordered questions with IDs derived from the schedule and local keys." =
       let definitions =
         std.record.map
           (fun slug question =>

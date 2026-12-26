@@ -57,6 +57,20 @@ class ActivityTests(PlanTestCase):
                     with self.assertRaises(ValueError):
                         export_nickel(path)
 
+    def test_checkpoint_guidance_uses_coverage_categories(self):
+        labs = self.copy_lab_sources("07")
+        path = labs / "lab-07/lab/exercises/exercise-01/exercise.ncl"
+        source = path.read_text()
+        for value in ("guided", "independent", "unknown", "unsupported"):
+            with self.subTest(value=value):
+                path.write_text(source.replace('guidance = "guided"', f'guidance = "{value}"'))
+                if value == "unsupported":
+                    with self.assertRaises(ValueError):
+                        export_nickel(path)
+                else:
+                    check = export_nickel(path)["checkpoint"]["checks"][0]
+                    self.assertEqual(check["guidance"], value)
+
     def test_plan_uses_current_teaching_records(self):
         labs = self.copy_lab_sources("07")
         setup = labs / "lab-07/lab/exercises/exercise-01/exercise.ncl"

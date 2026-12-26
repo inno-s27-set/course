@@ -9,7 +9,7 @@ let r = import "../../../registry.ncl" in
     level = "Apply",
     requires = [],
     action = "Run the supplied revision and verify the starting state.",
-    criterion = "Match a browser request to a server event for the recorded revision and show both draft polls.",
+    criterion = "Accept the run only if it reports the requested revision and both polls are ready for the trace.",
     limit = "Use the supplied startup commands and existing logs.",
   },
   trace-vote = {
