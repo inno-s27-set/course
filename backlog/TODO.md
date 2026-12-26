@@ -32,6 +32,11 @@
   - Answer: they define each other
 - [x] Introduce lab entity in the model
 - [x] nix/modules/md-format.nix - refactor into several files
+- [x] Markdown files should link to markdown files, not have to link to nickel files where possible
+  - It was just in review
+- [x] Use inline quotation in generated files so that it's visible in rendered markdown to readers?
+  - No, looks ugly
+- [x] Add Nickel to tools
 - [ ] GitHub Actions - use repository variables to compose a .env for GitHub Actions
 - [ ] dev, build, staging - no prod because no users
 - [ ] consider dns for VM
@@ -81,10 +86,6 @@
 - [ ] Installation instructions (setup)
 - [ ] Reconsider lecture approach
 - [ ] What is /predict in LAB-07/EX-03/predict?
-- [x] Markdown files should link to markdown files, not have to link to nickel files where possible
-  - It was just in review
-- [x] Use inline quotation in generated files so that it's visible in rendered markdown to readers?
-  - No, looks ugly
 - [ ] What are paper-based predictions?
 - [ ] Which Nickel contracts have special cases?
 - [ ] How did design/helpers/README.md become an authoritative doc?
@@ -99,7 +100,6 @@
 - [ ] Provide troubleshooting in wiki
 - [ ] Add identity discriminators like for problem to all important entities
 - [ ] Remove plan adapters from registry
-- [ ] Add Nickel to tools
 - [ ] Improve example in LAB-07/EX-03 to avoid connotations
 
       ```
@@ -121,9 +121,19 @@
   - postassesmennt is little quiz
   - known-new
 - [ ] Labs - progression
+- [ ] Frontmatter in generated files - just for important info like status and generated_from
+- [ ] Convert pain points, risks, tos
+- [ ] in helpers, move render_* to helpers/render
+
+## Indicators
+
+- [ ] Check are like competency indicators?
+- [ ] Outcomes are what then - what was mastered at which level?
+- [ ] Indicators have a closure of prerequisites?
 
 ## Important
 
+- [ ] What was taught vs what was checked
 - [ ] What is outcome?
       Where could we define it?
       Should lecture and lab have separate outcomes?
