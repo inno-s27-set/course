@@ -46,7 +46,7 @@ Apply one fix to two branches, independently reproduce both exports and inspect 
 
 ### Remaining exposure
 
-Withdrawal cannot erase copies already shared under [ASM-002](../../assumptions/asm/ASM-002.md).
+Withdrawal cannot erase copies already shared under [ASM:undisclosed_help](../../assumptions/asm/undisclosed_help.md).
 
 ## Next review
 

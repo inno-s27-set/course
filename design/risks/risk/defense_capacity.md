@@ -36,7 +36,7 @@ Flag lost reasoning, exhausted reserve or a projected finish beyond 180 minutes.
 
 ### Prevention
 
-Protect the [five blocks](../../assessment/exam.md#lab-11-timing-sheet), verify assignments under [ASM-003](../../assumptions/asm/ASM-003.md) and reserve separate make-up capacity.
+Protect the [five blocks](../../assessment/exam.md#lab-11-timing-sheet), verify assignments under [ASM:group_schedule](../../assumptions/asm/group_schedule.md) and reserve separate make-up capacity.
 
 ### If triggered
 

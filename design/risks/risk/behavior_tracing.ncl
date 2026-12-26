@@ -10,7 +10,7 @@
   event = "If the application hides the rule or configuration, beginners may misread a normal vote change and diagnose the wrong component.",
   likelihood_reason = m%"
     [PP:debugging_information](../../pain-points/pp/debugging_information.md), [PP:system_understanding](../../pain-points/pp/system_understanding.md) and [PP:overlooked_configuration](../../pain-points/pp/overlooked_configuration.md) report gaps in debugging, understanding and configuration.
-    [ASM-001](../../assumptions/asm/ASM-001.md) makes several unfamiliar layers plausible.
+    [ASM:prior_tool_experience](../../assumptions/asm/prior_tool_experience.md) makes several unfamiliar layers plausible.
   "%,
   impact_reason = "Without a reliable comparison students cannot justify a cause under [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) or use the system as intended under [CON:system_complexity](../../constraints/con/system_complexity.md).",
   review_trigger = m%"

@@ -43,7 +43,7 @@ The TA workload study cannot establish timings for Lecture Polls.
 - Compare the proposed cases and checks for [quality](plans/quality.md), [security](plans/security.md) and [testing](plans/testing.md).
 - Review [which topic outcomes students should perform independently](curriculum/topic-outcomes.md) and the estimated practice time.
 - Compare the [teaching notes](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
-- Check the [assumptions about incoming students](assumptions/asm/ASM-001.md) when sizing [independent work](delivery/independent-work.md#what-students-change).
+- Check the [assumptions about incoming students](assumptions/asm/prior_tool_experience.md) when sizing [independent work](delivery/independent-work.md#what-students-change).
 - Consult the [assessment handoff](handoff.md) for open assessment questions.
 - Review the [grading baseline](assessment/assessment.md), [TA grading guide](assessment/grading.md) and [comparison of exam formats](course-decisions/cdr/supervised_investigation.md).
 - See [delivery](delivery/) for lab operations, [worked examples](../wiki/examples/README.md) for investigations and the [TA workload study](studies/ta-workload/README.md) for workload estimates.

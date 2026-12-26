@@ -10,7 +10,7 @@
   event = "If the generator changes order alone, earlier groups may reveal entire papers and later marks may reflect recall of shared answers.",
   likelihood_reason = m%"
     [PP:limited_test_variants](../../pain-points/pp/limited_test_variants.md) reports eight earlier combinations.
-    [ASM-003](../../assumptions/asm/ASM-003.md) and [ASM-002](../../assumptions/asm/ASM-002.md) leave actual overlap and sharing uncertain.
+    [ASM:group_schedule](../../assumptions/asm/group_schedule.md) and [ASM:undisclosed_help](../../assumptions/asm/undisclosed_help.md) leave actual overlap and sharing uncertain.
   "%,
   impact_reason = m%"
     Exposure compromises comparable quiz conditions under [CON:consistent_delivery](../../constraints/con/consistent_delivery.md).

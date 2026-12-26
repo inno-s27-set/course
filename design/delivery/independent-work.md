@@ -78,7 +78,7 @@ Even 99 timely responses fail to establish acceptance if the results show only 9
 ## Timed exercise
 
 Recruit first-year students with little independent Python practice.
-Check [entry skills](../assumptions/asm/ASM-001.md) by observing a first run and a small input edit.
+Check [entry skills](../assumptions/asm/prior_tool_experience.md) by observing a first run and a small input edit.
 After the planned instruction, give each student a fresh case, the supplied references and tools, with AI disabled.
 Have them work alone so a partner cannot hide a missing step.
 

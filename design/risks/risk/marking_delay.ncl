@@ -10,7 +10,7 @@
   event = "If locating decisive observations takes longer than budgeted, graders may rush reviews or leave attempts unresolved at the cutoff.",
   likelihood_reason = m%"
     [PP:slow_marking](../../pain-points/pp/slow_marking.md) reports slow written marking but supplies no timings for this short report.
-    [ASM-003](../../assumptions/asm/ASM-003.md) may concentrate multiple groups on one TA.
+    [ASM:group_schedule](../../assumptions/asm/group_schedule.md) may concentrate multiple groups on one TA.
   "%,
   impact_reason = "Late judgments can prevent evaluation of [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) and [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md) and delay official grades under [CON:official_gradebook](../../constraints/con/official_gradebook.md).",
   review_trigger = m%"

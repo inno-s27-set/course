@@ -23,7 +23,7 @@
   prevention = "Compare the current two periods with the three-period proposal, stagger visits and budget quiz entry separately.",
   contingency = "Log timely requests, schedule make-ups outside defense slots and reduce peak visits or request cover.",
   verification = "Measure actual waits, missed visits and retries in a busy group and time entry and verification for 25 papers separately.",
-  remaining_exposure = "Shared TA assignments under [ASM-003](../../assumptions/asm/ASM-003.md) can remove apparent spare time.",
+  remaining_exposure = "Shared TA assignments under [ASM:group_schedule](../../assumptions/asm/group_schedule.md) can remove apparent spare time.",
   next_review = m%"
     Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
     See [review responsibilities](../README.md#s27-review) and TASK-25 for scheduling, TASK-93 for observed waits and TASK-94 for quiz processing.

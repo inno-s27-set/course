@@ -19,7 +19,7 @@ If the application hides the rule or configuration, beginners may misread a norm
 ## Likelihood
 
 [PP:debugging_information](../../pain-points/pp/debugging_information.md), [PP:system_understanding](../../pain-points/pp/system_understanding.md) and [PP:overlooked_configuration](../../pain-points/pp/overlooked_configuration.md) report gaps in debugging, understanding and configuration.
-[ASM-001](../../assumptions/asm/ASM-001.md) makes several unfamiliar layers plausible.
+[ASM:prior_tool_experience](../../assumptions/asm/prior_tool_experience.md) makes several unfamiliar layers plausible.
 
 ## Impact
 

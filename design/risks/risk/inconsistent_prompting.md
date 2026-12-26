@@ -18,7 +18,7 @@ If a changed case is easier or the TA names the evidence, a rehearsed answer may
 
 ## Likelihood
 
-[ASM-002](../../assumptions/asm/ASM-002.md) permits prior exposure as a planning assumption.
+[ASM:undisclosed_help](../../assumptions/asm/undisclosed_help.md) permits prior exposure as a planning assumption.
 No paired ratings yet establish prompt equivalence or agreement.
 
 ## Impact

@@ -20,7 +20,7 @@
   prevention = "Record base and branch revisions, required history and expected failing and passing cases per release.",
   contingency = "Withdraw the export, rebuild from verified revisions and replace any exposed assessment case.",
   verification = "Apply one fix to two branches, independently reproduce both exports and inspect student-visible history and behavior from clean forks.",
-  remaining_exposure = "Withdrawal cannot erase copies already shared under [ASM-002](../../assumptions/asm/ASM-002.md).",
+  remaining_exposure = "Withdrawal cannot erase copies already shared under [ASM:undisclosed_help](../../assumptions/asm/undisclosed_help.md).",
   next_review = m%"
     Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
     See [review responsibilities](../README.md#s27-review) and TASK-91.

@@ -12,7 +12,7 @@ Suitability for the course remains open.
 ## Why change the project?
 
 To assess [how students investigate faults and evaluate repairs](../../competencies/README.md), students need to know the application well enough to recognize unexpected behavior.
-Given [expected starting skills](../../assumptions/asm/ASM-001.md), teaching the tools leaves little [practice time](../../constraints/con/investigation_time.md) for learning an unfamiliar product.
+Given [expected starting skills](../../assumptions/asm/prior_tool_experience.md), teaching the tools leaves little [practice time](../../constraints/con/investigation_time.md) for learning an unfamiliar product.
 Compare applications by how much students must learn before they can predict a result and trace it across components.
 
 ## Teaching project

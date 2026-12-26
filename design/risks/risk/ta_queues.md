@@ -47,7 +47,7 @@ Measure actual waits, missed visits and retries in a busy group and time entry a
 
 ### Remaining exposure
 
-Shared TA assignments under [ASM-003](../../assumptions/asm/ASM-003.md) can remove apparent spare time.
+Shared TA assignments under [ASM:group_schedule](../../assumptions/asm/group_schedule.md) can remove apparent spare time.
 
 ## Next review
 

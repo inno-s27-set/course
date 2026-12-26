@@ -2,7 +2,13 @@
 status: unverified
 ---
 
-# ASM-003 · Group time slots and TA assignments
+<!--
+This file is generated. Do not edit it directly.
+Edit design/assumptions/asm/group_schedule.ncl or its imports instead.
+Regenerate with render_assumption_records.py.
+-->
+
+# ASM:group_schedule · Group time slots and TA assignments
 
 The ten groups will likely meet across four or five time slots.
 A TA may teach two groups at different times.

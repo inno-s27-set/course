@@ -21,7 +21,7 @@
     Check whether recovery preserves the full 100 minutes in labs 2–9.
     Compare first and later starts, counting students who never start as having zero practice minutes.
   "%,
-  remaining_exposure = "A warm rehearsal can hide upstream changes and overlapping groups under [ASM-003](../../assumptions/asm/ASM-003.md).",
+  remaining_exposure = "A warm rehearsal can hide upstream changes and overlapping groups under [ASM:group_schedule](../../assumptions/asm/group_schedule.md).",
   next_review = m%"
     Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
     See [review responsibilities](../README.md#s27-review) and TASK-90.

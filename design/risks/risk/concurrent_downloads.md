@@ -47,7 +47,7 @@ Compare first and later starts, counting students who never start as having zero
 
 ### Remaining exposure
 
-A warm rehearsal can hide upstream changes and overlapping groups under [ASM-003](../../assumptions/asm/ASM-003.md).
+A warm rehearsal can hide upstream changes and overlapping groups under [ASM:group_schedule](../../assumptions/asm/group_schedule.md).
 
 ## Next review
 

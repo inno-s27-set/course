@@ -29,18 +29,18 @@ It does not establish student mastery.
   Test [submission retrieval](assessment/exam.md#proposed-report-in-the-assigned-repository) after a later push.
   Resolve failures before timing work that depends on these operations.
 - **Walk through the exam.**
-  Give staff [the report and repairs in advance](assumptions/asm/ASM-002.md).
+  Give staff [the report and repairs in advance](assumptions/asm/undisclosed_help.md).
   With working source and all diffs available, try to pass by replaying the example or reciting a reversal.
   Revise the incident or changed case if either shortcut satisfies the [criteria](assessment/grading.md) without an explanation.
 - **Estimate staffing.**
-  Check [timetable overlaps](assumptions/asm/ASM-003.md) and compare lab visit schedules using simulated queues.
+  Check [timetable overlaps](assumptions/asm/group_schedule.md) and compare lab visit schedules using simulated queues.
   Use the estimates to choose a schedule to try, then measure actual waits, missed visits and delayed help in a representative lab.
 
 ## Questions for students
 
 | Question                                            | What to observe                                                                                                                                                                                  | What the result changes                                                                                             |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Can beginners work with the tools?                  | During [setup](assumptions/asm/ASM-001.md), ask students to edit an input, rerun a test and explain a failure. Record help needed.                                                               | Adjust instruction before the first independent task.                                                               |
+| Can beginners work with the tools?                  | During [setup](assumptions/asm/prior_tool_experience.md), ask students to edit an input, rerun a test and explain a failure. Record help needed.                                                 | Adjust instruction before the first independent task.                                                               |
 | Can students follow the voting rule?                | After HTTP and SQL practice, ask for a prediction and an [unaided trace](course-decisions/cdr/evaluate_lecture_polls.md#revisit-when) of a normal vote change. Record the first point where help is needed.     | If the prediction is right but the trace breaks down, simplify the path and retry before choosing an exam incident. |
 | Does a lab fit?                                     | [Time a fresh investigation](delivery/independent-work.md#timed-exercise) including setup, retries, verification and reporting. Compare the full set of activities with 100 minutes in labs 2–9. | Shorten or defer work that crowds out interpretation or verification. Retest the revised case.                      |
 | Do quizzes distinguish understanding from guessing? | Review [quiz responses](assessment/assessment.md) for difficulty and plausible guesses. Time staff entry and verification separately with 25 papers.                                             | Revise weak questions and adjust the marking workload.                                                              |

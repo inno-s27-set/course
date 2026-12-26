@@ -74,6 +74,19 @@ Set `kind = "principle"` and `course_term = true` in the article.
 Choose a key unique among course principles and follow the [same generation steps as for concepts](#edit-a-concept).
 The course binding `r.principles.latest_accepted_update.id` resolves to `PRIN@TOPIC:database//latest_accepted_update`.
 
+## Edit an assumption
+
+Create one [Nickel source](../assumptions/asm/prior_tool_experience.ncl) per claim in `assumptions/asm/<key>.ncl`.
+Use the snake_case filename stem as `key`, set `id` to `ASM:<key>` and apply the [contract](../assumptions/assumption.ncl).
+Write links relative to the adjacent Markdown page.
+Update the evidence and status together, then regenerate the pages and [index](../assumptions/README.md#index).
+
+```sh
+uv run python -B design/helpers/render_assumption_records.py
+uv run python -B design/helpers/render_assumption_records.py --check
+uv run pytest design/helpers/tests/test_assumption_records.py
+```
+
 ## Edit a constraint
 
 Edit one [Nickel source](../constraints/con/entry_skills.ncl) per constraint in `constraints/con/<key>.ncl`.

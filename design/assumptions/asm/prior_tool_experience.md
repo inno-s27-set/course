@@ -2,7 +2,13 @@
 status: unverified
 ---
 
-# ASM-001 · Prior experience with course tools
+<!--
+This file is generated. Do not edit it directly.
+Edit design/assumptions/asm/prior_tool_experience.ncl or its imports instead.
+Regenerate with render_assumption_records.py.
+-->
+
+# ASM:prior_tool_experience · Prior experience with course tools
 
 Most students arrive with little experience using Python, shells, Git, SQL, networking, web applications and automated tests.
 

@@ -10,7 +10,7 @@
   event = "The retained quiz and supervised deadline may leave too little time for setup, investigation, writing and receipt, especially during interruptions.",
   likelihood_reason = m%"
     [CON:exam_timetable](../../constraints/con/exam_timetable.md) leaves 165 minutes and the [timing plan](../../assessment/exam.md#lab-10) uses the entire window.
-    Beginner speed under [ASM-001](../../assumptions/asm/ASM-001.md) is unknown.
+    Beginner speed under [ASM:prior_tool_experience](../../assumptions/asm/prior_tool_experience.md) is unknown.
   "%,
   impact_reason = m%"
     An unfinished attempt can prevent a valid demonstration for [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).

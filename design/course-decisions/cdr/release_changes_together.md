@@ -16,7 +16,7 @@ The same reasoning applies even when students have already read every change.
 Given the [decision to supply competing repairs](evaluate_supplied_repairs.md), should students submit a diagnosis before seeing them?
 
 A separate diagnosis submission would preserve a record of the student's reasoning before official release.
-It would also add a handoff within the [exam window](../../constraints/con/exam_timetable.md) and could not rule out [sharing or undisclosed assistance](../../assumptions/asm/ASM-002.md).
+It would also add a handoff within the [exam window](../../constraints/con/exam_timetable.md) and could not rule out [sharing or undisclosed assistance](../../assumptions/asm/undisclosed_help.md).
 
 In every lab and the [individual exam](../../assessment/exam.md#lab-10), let students inspect the working implementation, fault changes and all candidate repairs at any time.
 Trying the investigation before reading a diff is optional practice.

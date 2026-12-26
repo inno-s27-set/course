@@ -36,7 +36,7 @@ Each row links to the competency that makes the independent action explicit.
 A skill such as choosing a shell operation can be a target in its own right and help a student demonstrate another target.
 The linked records distinguish current targets from proposals.
 
-Assume [Java and data structures](../constraints/con/entry_skills.md) and [little prior tool experience](../assumptions/asm/ASM-001.md).
+Assume [Java and data structures](../constraints/con/entry_skills.md) and [little prior tool experience](../assumptions/asm/prior_tool_experience.md).
 Staff supply a working example, reset procedure, requirements, syntax references and conventional tools.
 Apply the [rules for each setting](../delivery/independent-work.md#references-tools-and-human-help), including no AI in labs or exams.
 If a partner or TA supplies the decision, record that attempt as guided.

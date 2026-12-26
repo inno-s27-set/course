@@ -132,6 +132,7 @@ in
   item_id = ItemId,
   operation = Operation,
   competency_id = CompetencyId,
+  assumption_id = std.string.Matches "^ASM:%{Segment}$",
   constraint_id = std.string.Matches "^CON:%{Segment}$",
   pain_point_id = std.string.Matches "^PP:%{Segment}$",
   tos_id = std.string.Matches "^TOS:%{Segment}$",

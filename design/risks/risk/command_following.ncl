@@ -10,7 +10,7 @@
   event = "Nested instructions and long command lists may encourage copying, leaving students unable to select a check when the symptom changes.",
   likelihood_reason = m%"
     [PP:ungrouped_poe_commands](../../pain-points/pp/ungrouped_poe_commands.md), [PP:nested_instructions](../../pain-points/pp/nested_instructions.md) and [PP:tool_recall](../../pain-points/pp/tool_recall.md) report navigation and recall problems.
-    Under [ASM-001](../../assumptions/asm/ASM-001.md) repeated guided success may conceal dependence.
+    Under [ASM:prior_tool_experience](../../assumptions/asm/prior_tool_experience.md) repeated guided success may conceal dependence.
   "%,
   impact_reason = m%"
     Students can complete practice yet fail the independent evidence choice in [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).

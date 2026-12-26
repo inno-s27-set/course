@@ -18,7 +18,7 @@ If examples omit steps that authors delegated, beginners without an agent may ne
 
 ## Likelihood
 
-[ASM-001](../../assumptions/asm/ASM-001.md) leaves prior skill uncertain.
+[ASM:prior_tool_experience](../../assumptions/asm/prior_tool_experience.md) leaves prior skill uncertain.
 The [free access concern](../../pain-points/README.md#risk-review) establishes no actual service shortage.
 
 ## Impact

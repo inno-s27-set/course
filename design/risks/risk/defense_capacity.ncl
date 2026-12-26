@@ -21,7 +21,7 @@
     Review before publishing the timetable and after each five defenses.
     Flag lost reasoning, exhausted reserve or a projected finish beyond 180 minutes.
   "%,
-  prevention = "Protect the [five blocks](../../assessment/exam.md#lab-11-timing-sheet), verify assignments under [ASM-003](../../assumptions/asm/ASM-003.md) and reserve separate make-up capacity.",
+  prevention = "Protect the [five blocks](../../assessment/exam.md#lab-11-timing-sheet), verify assignments under [ASM:group_schedule](../../assumptions/asm/group_schedule.md) and reserve separate make-up capacity.",
   contingency = m%"
     Book another TA or session for overflow and interruptions.
     At eight minutes with reserve, move at least seven defenses to additional capacity.

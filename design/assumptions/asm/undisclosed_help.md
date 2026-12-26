@@ -2,7 +2,13 @@
 status: unverified
 ---
 
-# ASM-002 · Undisclosed help on personal laptops
+<!--
+This file is generated. Do not edit it directly.
+Edit design/assumptions/asm/undisclosed_help.ncl or its imports instead.
+Regenerate with render_assumption_records.py.
+-->
+
+# ASM:undisclosed_help · Undisclosed help on personal laptops
 
 Students may share any material they can access or use a coding agent without staff noticing, even during supervised laptop work.
 
