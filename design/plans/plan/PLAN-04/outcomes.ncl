@@ -30,4 +30,4 @@ let r = import "../../../registry.ncl" in
     criterion = "Match all three responses to events and verify the private viewer.",
     limit = "Use the supplied route and patch. A missing event alone cannot locate the failure.",
   },
-}
+} | (import "../../../contracts.ncl").outcome-definitions

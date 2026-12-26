@@ -60,4 +60,4 @@ let r = import "../../../registry.ncl" in
     criterion = "Predict both outputs for a new pair, compare with the observations and explain what remains untested.",
     limit = "Record partner suggestions and supplied cases separately from independent choices.",
   },
-}
+} | (import "../../../contracts.ncl").outcome-definitions

@@ -91,6 +91,21 @@ class ActivityTests(PlanTestCase):
         with self.assertRaisesRegex(ValueError, "unknown-key"):
             export_nickel(session)
 
+    def test_outcome_definitions_validate_without_loading_a_plan(self):
+        path = self.records / "PLAN-07/outcomes.ncl"
+        source = path.read_text()
+        self.assertNotIn("id", export_nickel(path)["verify-baseline"])
+        for old, new in [
+            ("verify-baseline =", "InvalidKey ="),
+            ('level = "Apply"', 'level = "Unknown"'),
+            ("criterion =", "misspelled ="),
+            ("requires = []", 'requires = [], id = "OUT:manual"'),
+        ]:
+            with self.subTest(new=new):
+                path.write_text(source.replace(old, new, 1))
+                with self.assertRaises(ValueError):
+                    export_nickel(path)
+
     def test_teaching_order_includes_every_definition(self):
         plan = self.records / "PLAN-07/plan.ncl"
         plan.write_text(plan.read_text().replace("    r.outcomes.plan-07.explain-count,\n", ""))

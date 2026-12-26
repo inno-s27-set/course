@@ -38,9 +38,7 @@ let Sections =
 in
 let OutcomeId = std.string.Matches "^OUT:%{Segment}$" in
 let OutcomeRef = Reference "^(OUT@PLAN-[0-9]{2}//|OUT:)%{Segment}$" in
-let Outcome = {
-  key | optional | LocalId,
-  id | OutcomeId,
+let OutcomeDefinition = {
   level | Choice ["Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"],
   requires | Array OutcomeRef | Unique,
   items | optional | Array ItemId | Unique,
@@ -155,7 +153,8 @@ in
   boppps-phase = BopppsPhase,
   sections = Sections,
   outcome-id = OutcomeId,
-  outcome = Outcome,
+  outcome-definitions = std.contract.Sequence [key-fields, { _ : OutcomeDefinition }],
+  outcome = OutcomeDefinition & { key | optional | LocalId, id | OutcomeId },
   problem = Problem,
   activity = Activity,
   # Keyed steps get their full identity from the enclosing schedule.

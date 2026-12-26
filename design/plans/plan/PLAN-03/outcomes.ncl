@@ -39,4 +39,4 @@ let r = import "../../../registry.ncl" in
     criterion = "Verify the vote across replacement and explain the effect of changing the volume source.",
     limit = "Apply the supplied patch. No volume recovery or Compose authoring.",
   },
-}
+} | (import "../../../contracts.ncl").outcome-definitions

@@ -442,6 +442,7 @@ Edit the action and success criterion there.
 The generated registry exposes each definition by key and qualifies its ID with the plan ID.
 Keep exercise-specific evidence prompts and assessment decisions with the exercise or check that uses them.
 Write `outcomes.ncl` as a record with one kebab-case field per outcome.
+Apply `| (import "../../../contracts.ncl").outcome-definitions` to the record to validate its keys and outcome fields.
 The field name supplies the key and the registry derives the ID from the plan and key.
 In `plan.ncl`, pass the registry bindings to `ordered-outcomes` in teaching order, with prerequisites first.
 Regenerate the registry when adding or removing an outcome file.
