@@ -16,7 +16,7 @@ Keep the ID permanently and update the index whenever the link, title, owner, st
 - Set `likelihood` and `impact` in frontmatter to `low`, `medium` or `high` using the [S27 criteria](#s27-review).
   Explain the evidence and uncertainty under separate Likelihood and Impact headings.
 - Describe proposed prevention, contingency and remaining exposure.
-  Find selected responses through [decision links](../helpers/relationships.md#course-review).
+  Find selected responses through [decision links](../model.md#course-review).
   Track implementation in Backlog.
 - Specify an observable review trigger, where to check it and the next review date.
 

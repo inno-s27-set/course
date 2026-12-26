@@ -196,7 +196,7 @@ Only values present in evaluated data are visible.
 
 ## Edit a teaching plan
 
-See the [relationship reference](relationships.md) for the fields that connect plans to catalogue records.
+See the [relationship reference](../model.md#relationship-reference) for the fields that connect plans to catalogue records.
 
 Instructors author plans with the [private labs checkout](../labs/lifecycle.md#instructor-checkout) at the revision pinned by the course.
 Import the lab once and read its exercise records by ID, as in [PLAN-07](../plans/plan/PLAN-07/plan.ncl).

@@ -68,7 +68,7 @@ Topic membership and reading links alone establish none.
 
 - The [course design model](model.md) connects student practice to assessment through a changed-vote example.
 - To [review an iteration](model.md#how-the-course-team-judges-an-iteration), record [past difficulties](pain-points/README.md), define the [threshold of success](threshold-of-success/README.md) and review [risks](risks/README.md).
-- The [relationship reference](helpers/relationships.md) shows where to maintain each link and how to look it up in reverse.
+- The [relationship reference](model.md#relationship-reference) shows where to maintain each link and how to look it up in reverse.
 - The [glossary](glossary.md) defines terms used across the design.
 - [Course decision records](course-decisions/README.md) explain course choices and their tradeoffs.
 - [Design helpers](helpers/README.md) list the inputs and commands for regenerating and checking the reviews.

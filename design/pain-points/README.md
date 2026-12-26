@@ -18,7 +18,7 @@ Keep the ID permanently and update the index link, title, iteration and status w
 
 Append dated corrections or corroboration and explain any status change.
 Keep the original account even if a later iteration resolves the difficulty.
-Find subsequent goals, risks and decisions through the [reverse lookups](../helpers/relationships.md#course-review).
+Find subsequent goals, risks and decisions through the [reverse lookups](../model.md#course-review).
 
 ## Index
 
