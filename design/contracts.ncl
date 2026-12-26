@@ -122,6 +122,11 @@ let SlideCoverage = {
   tradeoff | optional,
 }
 in
+let WithLocalIds =
+  std.contract.custom (fun _ definitions =>
+    'Ok (std.record.map (fun name body => body & { id = name }) definitions)
+  )
+in
 let Slide = {
   id | LocalId,
   teaching | Teaching | default = {},
@@ -160,6 +165,7 @@ in
     ],
   teaching = Teaching,
   slide = Slide,
+  slide-definitions = std.contract.Sequence [WithLocalIds, { _ : Slide }],
   slide-coverage = SlideCoverage,
   boppps-phase = BopppsPhase,
   sections = Sections,
@@ -221,10 +227,7 @@ in
       in
       std.record.update "operations" operations activity
     ),
-  check-definitions =
-    std.contract.custom (fun _ definitions =>
-      'Ok (std.record.map (fun name body => body & { id = name }) definitions)
-    ),
+  check-definitions = WithLocalIds,
   check = {
     id | LocalId,
     kind | Text,

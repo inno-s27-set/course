@@ -389,6 +389,15 @@ Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
 For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.
 Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectures/lecture-03/session.ncl) and [Week 7](../../lectures/lecture-07/session.ncl) sessions.
 Use the plan’s registry bindings for outcomes on each lecture activity in `session.ncl`.
+
+In a lecture session, define each slide as a field of `slide-by-id` under `contracts.slide-definitions`.
+The field name supplies the slide ID.
+Use an empty record for a slide without metadata.
+Put `slide-order` immediately above the record and list every key exactly once in presentation order.
+Mark both fields `not_exported` and export `slides = contracts.ordered slide-order slide-by-id`.
+Access teaching metadata directly, as in `session.slide-by-id.trace-link.teaching` for [Lecture 02](../../lectures/lecture-02/session.ncl).
+Lecture 07 derives its sequence from the material’s sections in activity order.
+
 Write exercise checks in `exercise.ncl` and submission checks in `lab/lab.ncl`.
 Keep quiz prompts in the weekly plan.
 Define each check as a field of `check-by-id` with its local kebab-case ID.

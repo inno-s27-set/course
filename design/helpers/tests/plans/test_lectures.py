@@ -1,4 +1,6 @@
 """Check lecture ownership, slide coverage and timing."""
+import json
+from pathlib import Path
 from unittest.mock import patch
 
 from render.render_competencies import load_competencies, model
@@ -11,6 +13,35 @@ from .support import PlanTestCase
 
 
 class LectureTests(PlanTestCase):
+    def test_session_slides_match_teaching_sequence(self):
+        lectures = self.root.parents[1] / "lectures"
+        expected = json.loads(Path(__file__).with_name("lecture_slides.json").read_text())
+        sessions = sorted(lectures.glob("lecture-*/session.ncl"))
+        self.assertCountEqual([path.parent.name for path in sessions], expected)
+        probe = self.root / "slides.ncl"
+        for path in sessions:
+            name = path.parent.name
+            with self.subTest(lecture=name):
+                session = export_nickel(path)
+                self.assertEqual(session["slides"], expected[name])
+                self.assertNotIn("slide-order", session)
+                self.assertNotIn("slide-by-id", session)
+                if name != "lecture-07":
+                    probe.write_text(f'(import "../../lectures/{name}/session.ncl").slide-by-id')
+                    self.assertEqual(export_nickel(probe), {s["id"]: s for s in expected[name]})
+
+    def test_slide_order_requires_each_key_once(self):
+        source = (self.root.parents[1] / "lectures/lecture-02/session.ncl").read_text()
+        probe = self.root / "session.ncl"
+        first = '"opening-incident",'
+        self.assertIn(first, source)
+        for case, replacement in [("duplicate", first + first), ("missing", ""),
+                                  ("unknown", first + '"unknown",')]:
+            with self.subTest(case=case):
+                probe.write_text(source.replace(first, replacement, 1))
+                with self.assertRaises(ValueError):
+                    export_nickel(probe)
+
     def test_lecture_ownership_and_defense(self):
         plans = load_plans(self.root)
         for plan in plans.values():
