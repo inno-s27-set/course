@@ -16,5 +16,5 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["design/helpers", "wiki"]
+testpaths = ["design/helpers/tests", "wiki"]
 pythonpath = ["design/helpers", "wiki"]

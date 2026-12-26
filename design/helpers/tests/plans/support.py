@@ -1,0 +1,31 @@
+"""Create an isolated copy of the plan register for each test."""
+from pathlib import Path
+from shutil import copytree
+from tempfile import TemporaryDirectory
+import unittest
+
+from plans import PLANS, load_plans
+
+
+class PlanTestCase(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name) / "design/plans"
+        copytree(PLANS, self.root)
+        (self.root.parent / "registry.ncl").symlink_to(PLANS.parent / "registry.ncl")
+        (self.root.parent / "labs").symlink_to(PLANS.parent / "labs")
+        (self.root.parent / "contracts.ncl").symlink_to(PLANS.parent / "contracts.ncl")
+        (self.root.parents[1] / "lectures").symlink_to(PLANS.parents[1] / "lectures")
+        (self.root.parents[1] / "wiki").symlink_to(PLANS.parents[1] / "wiki")
+        (self.root.parents[1] / "labs").symlink_to(PLANS.parents[1] / "labs")
+        self.records = self.root / "plan"
+        self.next_week = len([folder for folder in self.records.iterdir()
+                              if folder.is_dir() and folder.name.startswith("PLAN-")]) + 1
+        self.draft_id = f"PLAN-{self.next_week:02}"
+
+    def draft(self):
+        folder = self.records / self.draft_id
+        folder.mkdir()
+        (folder / "plan.ncl").write_text('{ title = "Voting", question = "Which vote counts?" }\n')
+        return load_plans(self.root)

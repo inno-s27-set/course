@@ -1,0 +1,174 @@
+"""Check scheduled activities, outcomes and exercise requirements."""
+from unittest.mock import patch
+
+from render_scope import views
+from plans import export_nickel, heading_anchor, load_plans, validate
+
+from .support import PlanTestCase
+
+
+class ActivityTests(PlanTestCase):
+    def copy_lab_sources(self, *weeks):
+        labs = self.root.parents[1] / "labs"
+        original = labs.resolve()
+        labs.unlink()  # Edit only temporary copies of the teaching records.
+        for week in weeks:
+            folder = f"lab-{week}/lab"
+            for source in (original / folder).rglob("*.ncl"):
+                target = labs / source.relative_to(original)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(source.read_bytes())
+        return labs
+
+    def test_plan_uses_current_teaching_records(self):
+        labs = self.copy_lab_sources("07")
+        setup = labs / "lab-07/lab/exercises/exercise-01/exercise.ncl"
+        trace = labs / "lab-07/lab/exercises/exercise-02/exercise.ncl"
+        setup.write_text(setup.read_text().replace('baseline = "', 'baseline = "New seed. ', 1)
+                         .replace('supplied = ["', 'supplied = ["New materials. ', 1))
+        trace.write_text(trace.read_text().replace('support = m%"', 'support = m%"New hint. ', 1))
+        plan = export_nickel(self.records / "PLAN-07/plan.ncl")
+        self.assertIn("New materials.", plan["materials"])
+        self.assertIn("New hint.", plan["instructions"])
+        baseline = plan["lab"]["exercises"]["EX-01"]["checks"][0]
+        self.assertIn("New seed.", baseline["software_need"])
+        self.assertNotIn("New seed.", baseline["evidence"])
+
+    def test_checks_follow_exercises_then_submission_then_quiz(self):
+        source = export_nickel(self.records / "PLAN-07/plan.ncl")
+        self.assertEqual([c["id"] for c in source["checks"]], ["quiz"])
+        trace = source["lab"]["exercises"]["EX-02"]["checks"][0]
+        self.assertEqual(trace["checkpoint"], "page")
+        checks = load_plans(self.root)["count"]["checks"]
+        self.assertEqual([c["id"] for c in checks], [
+            "baseline-check", "filter-demo", "replay-demo", "repeat-demo", "claim",
+            "api-filter", "api-count", "report", "quiz"])
+        self.assertEqual(checks[1]["checkpoint"], "ACT@LAB-07//EX-02//page")
+
+    def test_shared_instructor_text_follows_outcome_edits(self):
+        labs = self.copy_lab_sources("04", "07")
+        for week, matches in {
+            "04": {2: ["locate_failed_hop"], 3: ["verify_publication"]},
+            "07": {2: ["trace_vote"], 3: ["explain_count", "distinguish_faults"],
+                   4: ["evaluate_candidates", "vary_case"]},
+        }.items():
+            folder = f"lab-{week}/lab"
+            plan = self.records / f"PLAN-{week}/plan.ncl"
+            definitions = plan.with_name("outcomes.ncl")
+            records = {o["key"]: o for o in export_nickel(plan)["outcomes"]}
+            for number, keys in matches.items():
+                exercise = labs / folder / f"exercises/exercise-{number:02}/exercise.ncl"
+                before = export_nickel(exercise)
+                for key in keys:
+                    outcome = records[key]
+                    marker = f"Revised criterion for {key}."
+                    definitions.write_text(definitions.read_text().replace(outcome["criterion"], marker))
+                    outcome["criterion"] = marker
+                    after = export_nickel(exercise)
+                    self.assertEqual(after["student"], before["student"])
+                    self.assertEqual(after["activities"], before["activities"])
+                    ref = f'OUT@PLAN-{week}//{outcome["id"]}'
+                    self.assertTrue(any(ref in a["outcomes"] for a in after["activities"]))
+                    if week == "04":
+                        goal = next(s for s in after["instructor"] if s["heading"] == "Goal")
+                        self.assertEqual(goal["text"], outcome["action"] + " " + marker)
+                    else:
+                        self.assertEqual(after["instructor"]["evidence"],
+                                         [records[k]["criterion"] for k in keys])
+            self.assertEqual(export_nickel(plan)["outcomes"], list(records.values()))
+
+    def test_missing_outcome_key_fails_in_lecture(self):
+        source = self.root.parents[1] / "lectures"
+        source.unlink()
+        session = source / "lecture-07/session.ncl"
+        session.parent.mkdir(parents=True)
+        session.write_text(
+            'let teaching = import "../../design/plans/teaching.ncl" in '
+            'let outcomes = teaching.outcomes (import "../../design/plans/plan/PLAN-07/outcomes.ncl") in '
+            'outcomes.trace_vote.criterion')
+        self.assertTrue(export_nickel(session))
+        session.write_text(session.read_text().replace("trace_vote", "unknown_key"))
+        with self.assertRaisesRegex(ValueError, "unknown_key"):
+            export_nickel(session)
+
+    def test_changed_vote_scenarios(self):
+        plan = load_plans(self.root)["count"]
+        self.assertEqual(list(plan["exercises"]), ["EX@LAB-07//EX-01", "EX@LAB-07//EX-02", "EX@LAB-07//EX-03", "EX@LAB-07//EX-04"])
+        self.assertEqual([a["id"] for a in plan["activities"] if any("TOOL@TOPIC:python//python_interpreter" in op["tools"] for op in a["operations"])],
+                         ["ACT@LAB-07//EX-03//compare", "ACT@LAB-07//EX-04//judge", "ACT@LAB-07//EX-04//vary"])
+        dependencies = {o["id"]: o["requires"] for o in plan["outcomes"]}
+        self.assertEqual(dependencies["OUT-02"], [])
+        self.assertEqual(dependencies["OUT-03"], ["OUT-02"])
+        for key in ("OUT-04", "OUT-05"):
+            self.assertEqual(dependencies[key], [])
+        steps = {a["id"]: a for a in plan["activities"]}
+        self.assertEqual(steps["ACT@LAB-07//EX-04//choose"]["requires"], [])
+        self.assertIn("TOOL@TOPIC:browser//browser_devtools", steps["ACT@LAB-07//EX-03//explain"]["operations"][-1]["tools"])
+        self.assertEqual(steps["ACT@LAB-07//EX-04//choose"]["operations"][0]["role"], "guided")
+        self.assertFalse(any(any("TOOL@TOPIC:integration//lab_script" in op["tools"] for op in a["operations"]) for a in plan["activities"]))
+        self.assertEqual([c["checkpoint"] for c in plan["checks"] if "checkpoint" in c],
+                         ["ACT@LAB-07//EX-02//page", "ACT@LAB-07//EX-04//judge"])
+
+    def test_direct_software_needs(self):
+        plans = load_plans(self.root)
+        plan = plans["persistence"]
+        for entry in (plan["activities"][0], plan["checks"][0]):
+            for field, value in (("software", ["unknown"]), ("software_need", " "), ("no_software", "Paper")):
+                with self.subTest(field=field), patch.dict(entry, {field: value}):
+                    with self.assertRaisesRegex(ValueError, "Invalid software need"):
+                        validate(plans)
+
+    def test_required_exercise_links(self):
+        plans = load_plans(self.root)
+        steps = plans["persistence"]["activities"]
+        page = self.records / "PLAN-03/README.md"
+        linked = views(plans, self.root)
+        for step in steps:
+            link = "(brief.md#" + heading_anchor(step["exercise"]) + ")"
+            rows = [line for line in linked[page].splitlines() if link in line]
+            self.assertEqual(len(rows), 2)
+            self.assertIn("Lab exercises", rows[0])
+            self.assertIn(step["id"], rows[1])
+        for invalid in ("EX@LAB-07//EX-99", "CONCEPT@TOPIC:containers/storage//named_volume", ["EX@LAB-03//EX-03"], None):
+            steps[0]["exercise"] = invalid
+            with self.assertRaisesRegex(ValueError, "exercise order"):
+                views(plans, self.root)
+
+    def test_all_weeks_use_local_briefs(self):
+        plans = load_plans(self.root)
+        pages = views(plans, self.root)
+        for plan in plans.values():
+            page = pages[self.records / plan["id"] / "README.md"]
+            self.assertIn("Implementation — [Instructor brief]", page)
+            self.assertNotIn("SV-", page)
+            if not plan["exercises"]:
+                self.assertTrue(plan["software_requirements"])
+        pilot = plans["persistence"]
+        for entry in (pilot, pilot["activities"][0], pilot["checks"][0]):
+            for field in ("variant", "variants", "software_variant"):
+                entry[field] = "SV-004"
+                with self.assertRaisesRegex(ValueError, "weekly software variant"):
+                    views(plans, self.root)
+                del entry[field]
+
+    def test_draft_without_exercises_or_software_requirements(self):
+        plans = self.draft()
+        self.assertEqual(plans[self.draft_id]["exercises"], {})
+        page = views(plans, self.root)[self.records / self.draft_id / "README.md"]
+        self.assertIn("[Instructor brief]", page)
+        self.assertNotIn("SV-", page)
+
+    def test_container_inspection_precedes_staging(self):
+        plans = load_plans(self.root)
+        repair = plans["persistence"]["activities"][-1]["operations"]
+        self.assertEqual(repair[0]["tools"], ["TOOL@TOPIC:integration//git"])
+        self.assertIn("Recreate", repair[1]["action"])
+        self.assertEqual(repair[1]["role"], "guided")
+        self.assertIn("TOOL@TOPIC:containers/storage//docker_compose", repair[1]["tools"])
+        probe, retest = plans["staging"]["activities"][1:]
+        inspection = next(op for op in probe["operations"] if "TOOL@TOPIC:containers/storage//docker_compose" in op["tools"])
+        self.assertEqual(inspection["role"], "assume")
+        patch, stale, deploy = retest["operations"][:3]
+        self.assertIn("TOOL@TOPIC:integration//git", patch["tools"])
+        self.assertIn("old build", stale["result"])
+        self.assertIn("patched commit", deploy["result"])

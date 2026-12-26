@@ -15,7 +15,7 @@ Use the [instructor lifecycle](lifecycle.md) to check out sources, prepare a rel
 | Lab            | Its student README, environment, runnable software, dependencies, software tests, shared setup, exercise order, submission checks and total time |
 | Exercise       | Its instructions, activities, minutes, prerequisites, practical checks, evidence requirements, fixtures, patches and reset steps                 |
 | Course design  | Shared [lab](lab.ncl) and [exercise](exercise.ncl) contracts, authoring conventions and instructor procedures                                    |
-| Course tooling | Validation, rendering, release staging and [tests of those operations](../helpers/test_labs.py), including the public fixture                    |
+| Course tooling | Validation, rendering, release staging and [tests of those operations](../helpers/tests/test_labs.py), including the public fixture              |
 
 Students start at the root README of the published lab repository.
 Explain the purpose, prerequisites, setup and verification there.
@@ -191,5 +191,5 @@ Replace `design/helpers/fixtures/lab-07` with a lab checkout that uses these con
 
 ```sh
 uv run python -B design/helpers/labs.py design/helpers/fixtures/lab-07
-uv run pytest design/helpers/test_labs.py
+uv run pytest design/helpers/tests/test_labs.py
 ```

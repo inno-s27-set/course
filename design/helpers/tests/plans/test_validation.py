@@ -1,0 +1,83 @@
+"""Check plan structure, ordering and session budgets."""
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from render_competencies import html, load_competencies, model
+from render_scope import views
+from plans import CURRICULUM, check_sources, load_plans
+
+from .support import PlanTestCase
+
+
+class PublicSessionTests(unittest.TestCase):
+    def test_summary_requires_scope_and_budget_without_private_labs(self):
+        with TemporaryDirectory() as directory:
+            course = Path(directory)
+            source = course / "lectures/lecture-01/session.ncl"
+            source.parent.mkdir(parents=True)
+            root = course / "design/plans"
+            source.write_text('{ minutes = 90, focus = "Predict the result" }')
+            root.joinpath("plan/PLAN-01").mkdir(parents=True)
+            with self.assertRaisesRegex(ValueError, "Missing labs checkout"):
+                check_sources(root)
+            for record, error in (('{ minutes = 90 }', "focus"),
+                                  ('{ minutes = 0, focus = "Predict" }', "budget"),
+                                  ('{ minutes = 90, focus = "Predict", activities = [] }', "activity minutes")):
+                source.write_text(record)
+                with self.assertRaisesRegex(ValueError, error):
+                    check_sources(root)
+
+
+class PlanValidationTests(PlanTestCase):
+    def test_quiz_matches_administration_week(self):
+        path = self.records / "PLAN-02/plan.ncl"
+        path.write_text(path.read_text().replace("QUIZ-02", "QUIZ-01"))
+        with self.assertRaisesRegex(ValueError, "PLAN-02 expects QUIZ-02"):
+            load_plans(self.root)
+
+    def test_partial_draft(self):
+        plans = self.draft()
+        pages = views(plans, self.root)
+        self.assertIn("Which vote counts?", pages[self.records / self.draft_id / "README.md"])
+        self.assertIn("Voting | draft | — | —", pages[self.root / "README.md"])
+        self.assertIn("Which vote counts?", pages[CURRICULUM / "scope.md"])
+        db = model(plans, plans["count"], load_competencies())
+        self.addCleanup(db.close)
+        self.assertIn("Which vote counts?", html(db, plans["count"]))
+
+    def test_invalid_week_directories(self):
+        folder = self.records / "PLAN-03"
+        for name, reason in [("PLAN-003", "Invalid plan ID"), ("PLAN-99", "Expected PLAN-03")]:
+            with self.subTest(name=name):
+                folder.rename(self.records / name)
+                with self.assertRaisesRegex(ValueError, reason):
+                    load_plans(self.root)
+                (self.records / name).rename(folder)
+        (folder / "plan.ncl").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing PLAN-03/plan.ncl"):
+            load_plans(self.root)
+
+    def test_plan_contract_reports_source_for_invalid_session(self):
+        path = self.records / "PLAN-01/plan.ncl"
+        path.write_text('{ title = "Draft", question = "Which vote counts?", lecture = 90 }')
+        with self.assertRaisesRegex(ValueError, r"PLAN-01/plan\.ncl:"):
+            load_plans(self.root)
+
+    def test_forward_prerequisite(self):
+        path = self.records / "PLAN-01/plan.ncl"
+        path.write_text(path.read_text().replace("requires = []", 'requires = ["count"]'))
+        with self.assertRaisesRegex(ValueError, "earlier plans"):
+            load_plans(self.root)
+
+    def test_session_budgets(self):
+        loaded = self.draft()
+        for kind in ("lecture", "lab"):
+            plans = deepcopy(loaded)
+            session = plans[self.draft_id][kind] = {"minutes": 20, "tasks": [[20, "Predict"]]}
+            page = views(plans, self.root)[self.records / self.draft_id / "README.md"]
+            self.assertIn("20 min — Predict", page)
+            session["minutes"] = 15
+            with self.assertRaisesRegex(ValueError, kind + " minutes"):
+                views(plans, self.root)

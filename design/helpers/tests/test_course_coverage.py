@@ -8,6 +8,7 @@ from unittest.mock import patch
 import render_coverage
 import render_revision
 from course_coverage import analyze, load_course
+from plans import HELPERS
 
 
 PLAN = "PLAN-01"
@@ -189,7 +190,7 @@ class CoverageTests(unittest.TestCase):
                 at = {plan = "PLAN-01", location = "exam", anchor = "sample",
                       timing = "week_end"} }],
             }''')
-            fixture = Path(__file__).parent / "fixtures/coverage.ncl"
+            fixture = HELPERS / "fixtures/coverage.ncl"
             Path(directory, "PLAN-04.ncl").write_text(f'import "{fixture.resolve()}"')
             course = load_course(Path(directory))
         self.assertEqual(len(course.plans), 11)

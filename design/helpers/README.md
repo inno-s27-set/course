@@ -5,6 +5,8 @@ Use a multiline string when a field contains several sentences.
 The weekly review, brief and curriculum renderers use Nix to run the same pinned formatters as `nix fmt`.
 They format temporary copies before writing or checking the results, so `--check` leaves the checkout untouched.
 
+Run all helper tests from the repository root with `uv run pytest design/helpers/tests`.
+
 <h2>Table of contents</h2>
 
 - [Edit a concept](#edit-a-concept)
@@ -77,7 +79,7 @@ From the course root, run the following commands.
 ```sh
 uv run python -B design/helpers/render_competency_records.py
 uv run python -B design/helpers/render_competency_records.py --check
-uv run pytest design/helpers/test_competency_records.py
+uv run pytest design/helpers/tests/test_competency_records.py
 ```
 
 The renderer updates each Markdown page and only the marked table in the [index](../competencies/README.md).
@@ -135,7 +137,7 @@ The check compares the registry with the indexed records without writing files.
 ```sh
 uv run python -B design/helpers/render_registry.py
 uv run python -B design/helpers/render_registry.py --check
-uv run pytest design/helpers/test_registry.py
+uv run pytest design/helpers/tests/test_registry.py
 ```
 
 ### Reference format
@@ -250,7 +252,7 @@ The [earlier teaching notes](../curriculum/weeks.md) preserve the original examp
 Run `uv run python -B design/helpers/render_scope.py` from the repository root.
 The uv environment supplies Python 3.13 and py-nickel.
 The scope renderer generates the register, each plan README and the [scope review](../curriculum/scope.md) using the [introduction template](../curriculum/scope-intro.template.md).
-Run `uv run pytest design/helpers/test_plans.py` and the [full design checks](../AGENTS.md#validate-from-the-repository-root) after editing shared inputs.
+Run `uv run pytest design/helpers/tests/plans` and the [full design checks](../AGENTS.md#validate-from-the-repository-root) after editing shared inputs.
 
 ### Detailed lab plans
 
@@ -569,7 +571,7 @@ Follow the [teaching model](../model.md) when recording support, evidence and re
 With the [instructor checkout](../labs/lifecycle.md#instructor-checkout), run these commands from the repository root.
 
 ```sh
-uv run pytest design/helpers/test_course_coverage.py
+uv run pytest design/helpers/tests/test_course_coverage.py
 uv run python -B design/helpers/render_coverage.py --check
 uv run python -B design/helpers/render_revision.py --check
 ```
@@ -608,8 +610,8 @@ Run from the repository root and commit the review with its inputs.
 ```sh
 uv run python -B design/helpers/render_scope.py
 uv run python -B design/helpers/render_scope.py --check
-uv run pytest design/helpers/test_plans.py
-uv run pytest design/helpers/test_workload.py
+uv run pytest design/helpers/tests/plans
+uv run pytest design/helpers/tests/test_workload.py
 ```
 
 ### Mapping changes from design guides
@@ -663,7 +665,7 @@ Generating the prerequisite review requires the same pinned labs checkout as wee
 ```sh
 uv run python -B design/helpers/render_prerequisites.py
 uv run python -B design/helpers/render_prerequisites.py --check
-uv run pytest design/helpers/test_prerequisites.py
+uv run pytest design/helpers/tests/test_prerequisites.py
 ```
 
 > **Example — Lecture Polls.**
@@ -709,7 +711,7 @@ Regenerate after changing the inputs, including operation links or tool titles, 
 ```sh
 uv run python -B design/helpers/render_tools.py
 uv run python -B design/helpers/render_tools.py --check
-uv run pytest design/helpers/test_tools.py
+uv run pytest design/helpers/tests/test_tools.py
 ```
 
 ## Review exit competencies
@@ -741,7 +743,7 @@ The uv environment supplies Python 3.13 and py-nickel.
 ```sh
 uv run python -B design/helpers/render_competencies.py
 uv run python -B design/helpers/render_competencies.py --check
-uv run pytest design/helpers/test_competencies.py
+uv run pytest design/helpers/tests/test_competencies.py
 ```
 
 Commit the regenerated HTML with its inputs.
