@@ -13,8 +13,8 @@
     No paired ratings yet establish prompt equivalence or agreement.
   "%,
   impact_reason = m%"
-    One unsupported pass defeats [TOS-002](../../threshold-of-success/tos/TOS-002.md).
-    Inconsistent judgments also distort [TOS-001](../../threshold-of-success/tos/TOS-001.md) and breach [CON:consistent_delivery](../../constraints/con/consistent_delivery.md).
+    One unsupported pass defeats [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md).
+    Inconsistent judgments also distort [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) and breach [CON:consistent_delivery](../../constraints/con/consistent_delivery.md).
   "%,
   review_trigger = m%"
     Review before the pilot and throughout regular and replacement defenses.

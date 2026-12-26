@@ -23,7 +23,7 @@ If the application hides the rule or configuration, beginners may misread a norm
 
 ## Impact
 
-Without a reliable comparison students cannot justify a cause under [TOS-001](../../threshold-of-success/tos/TOS-001.md) or use the system as intended under [CON:system_complexity](../../constraints/con/system_complexity.md).
+Without a reliable comparison students cannot justify a cause under [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) or use the system as intended under [CON:system_complexity](../../constraints/con/system_complexity.md).
 
 ## Response to test
 

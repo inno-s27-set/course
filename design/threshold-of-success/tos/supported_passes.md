@@ -4,7 +4,13 @@ iteration: S27
 reviewer: SET course lead
 ---
 
-# TOS-002 · Every course pass has individual evidence
+<!--
+This file is generated. Do not edit it directly.
+Edit design/threshold-of-success/tos/supported_passes.ncl or its imports instead.
+Regenerate with render_tos_records.py.
+-->
+
+# TOS:supported_passes · Every course pass has individual evidence
 
 ## Failure
 
@@ -22,7 +28,7 @@ By the regular S27 grade submission deadline, 100% of official course passes mus
 
 ## Rationale
 
-Even if the cohort clears [TOS-001](TOS-001.md), its aggregate allows unsupported passes.
+Even if the cohort clears [TOS:cohort_attainment](cohort_attainment.md), its aggregate allows unsupported passes.
 One such pass gives a student and their future team an assurance the course cannot defend.
 [PP:unequal_participation](../../pain-points/pp/unequal_participation.md) illustrates how little one partner may contribute.
 A working VM or a completed guided check cannot settle who made the decisions.
@@ -35,7 +41,7 @@ Confirm [defense capacity](../../assessment/exam.md#defense-capacity) and [TA ag
 ## Evidence collection
 
 The course lead takes a dated [Moodle gradebook](../../assessment/assessment.md#assessment-systems) export and reconciles it with enrollment and withdrawal records.
-For each pass the examining TA identifies the attempt supporting it and cites the frozen work and live record against the [same competencies, plans, checks and help rules](TOS-001.md#evidence-collection).
+For each pass the examining TA identifies the attempt supporting it and cites the frozen work and live record against the [same competencies, plans, checks and help rules](cohort_attainment.md#evidence-collection).
 For an authorized [targeted reassessment](../../assessment/grading.md#targeted-reassessment), trace each retained judgment and its replacement to the approved decision.
 Keep the original judgments visible.
 

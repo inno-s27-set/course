@@ -132,6 +132,19 @@ uv run python -B design/helpers/render_pain_point_records.py --check
 uv run pytest design/helpers/tests/test_pain_point_records.py
 ```
 
+## Edit a threshold of success goal
+
+Follow the [goal guide](../threshold-of-success/README.md) and [Nickel contract](../threshold-of-success/tos.ncl).
+Use the same key for the filename, the `key` field and the suffix of the ID, as in [cohort_attainment.ncl](../threshold-of-success/tos/cohort_attainment.ncl) and `TOS:cohort_attainment`.
+Write links relative to the generated page beside the source.
+Keep iteration-wide review guidance outside the generated index markers.
+
+```sh
+uv run python -B design/helpers/render_tos_records.py
+uv run python -B design/helpers/render_tos_records.py --check
+uv run pytest design/helpers/tests/test_tos_records.py
+```
+
 ## Edit a risk
 
 Follow the [risk guide](../risks/README.md) and edit `risks/risk/<key>.ncl`.

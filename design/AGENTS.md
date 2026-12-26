@@ -25,6 +25,7 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
   Link directly to individual records and keep the assumptions catalogue current.
 - Edit pain points in `pain-points/pp/<key>.ncl` and regenerate the pages and index.
 - Edit risks in `risks/risk/<key>.ncl` and regenerate the pages and ranked index.
+- Edit threshold of success goals in `threshold-of-success/tos/<key>.ncl` and regenerate the pages and index.
 - Follow the [decision guide](course-decisions/README.md) for course decisions and product ADR ownership.
 - Edit tools and stack components in the [wiki](../wiki/CONTRIBUTING.md#writing-a-topic-article).
   Follow the [tool guide](helpers/README.md#edit-a-tool) to update the registry and reviews.
@@ -60,6 +61,7 @@ Regenerate and commit every changed output alongside its inputs.
 | [`render_competency_records.py`](helpers/README.md#edit-a-competency)                | `competencies/cmp/<key>.ncl`                                                                                                                                            | `competencies/cmp/<key>.md` and the table in `competencies/README.md`                                    |
 | [`render_pain_point_records.py`](helpers/README.md#edit-a-pain-point)                | `pain-points/pp/<key>.ncl`                                                                                                                                              | `pain-points/pp/<key>.md` and the table in `pain-points/README.md`                                       |
 | [`render_risk_records.py`](helpers/README.md#edit-a-risk)                            | `risks/risk/<key>.ncl`                                                                                                                                                  | `risks/risk/<key>.md` and the table in `risks/README.md`                                                 |
+| [`render_tos_records.py`](helpers/README.md#edit-a-threshold-of-success-goal)        | `threshold-of-success/tos/<key>.ncl`                                                                                                                                    | `threshold-of-success/tos/<key>.md` and the table in `threshold-of-success/README.md`                    |
 | [`render_decision_records.py`](helpers/README.md#edit-a-course-decision)             | `course-decisions/cdr/<key>.ncl`                                                                                                                                        | `course-decisions/cdr/<key>.md` and the table in `course-decisions/README.md`                            |
 | [`render_registry.py`](helpers/README.md#shared-nickel-registry)                     | Wiki topics, worked examples, concepts, principles and tools marked for course use, competency records and indexes, plus `plans/plan/PLAN-NN/outcomes.ncl`              | `registry.ncl`                                                                                           |
 | [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles                                                                                                                    | Adjacent exercise `README.md` files                                                                      |
@@ -103,6 +105,7 @@ uv run python -B design/helpers/render_constraint_records.py
 uv run python -B design/helpers/render_competency_records.py
 uv run python -B design/helpers/render_pain_point_records.py
 uv run python -B design/helpers/render_risk_records.py
+uv run python -B design/helpers/render_tos_records.py
 uv run python -B design/helpers/render_decision_records.py
 uv run python -B design/helpers/render_registry.py
 uv run python -B design/helpers/render_scope.py
@@ -117,6 +120,7 @@ uv run python -B design/helpers/render_constraint_records.py --check
 uv run python -B design/helpers/render_competency_records.py --check
 uv run python -B design/helpers/render_pain_point_records.py --check
 uv run python -B design/helpers/render_risk_records.py --check
+uv run python -B design/helpers/render_tos_records.py --check
 uv run python -B design/helpers/render_decision_records.py --check
 uv run python -B design/helpers/render_registry.py --check
 uv run python -B design/helpers/render_scope.py --check

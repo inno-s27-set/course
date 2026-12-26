@@ -23,7 +23,7 @@ No shortcut trial has established whether the rubric catches this.
 
 ## Impact
 
-An apparent demonstration could inflate [TOS-001](../../threshold-of-success/tos/TOS-001.md) and leave an unsupported pass under [TOS-002](../../threshold-of-success/tos/TOS-002.md).
+An apparent demonstration could inflate [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) and leave an unsupported pass under [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md).
 
 ## Response to test
 

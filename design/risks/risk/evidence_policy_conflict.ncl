@@ -13,7 +13,7 @@
     [Public lab reports](../../assessment/assessment.md#required-lab-reports) can also expose private details in screenshots or logs.
     No violation is documented.
   "%,
-  impact_reason = "Unauthorized access harms students and premature deletion can preclude appeals and verification of [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md).",
+  impact_reason = "Unauthorized access harms students and premature deletion can preclude appeals and verification of [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) and [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md).",
   review_trigger = m%"
     Review before collecting data, before publishing reports, before each reassessment and at shutdown.
     Flag missing authority, an unexpected reader or a retention date before required review.

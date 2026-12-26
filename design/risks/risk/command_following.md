@@ -23,7 +23,7 @@ Under [ASM-001](../../assumptions/asm/ASM-001.md) repeated guided success may co
 
 ## Impact
 
-Students can complete practice yet fail the independent evidence choice in [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+Students can complete practice yet fail the independent evidence choice in [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
 Relearning commands also consumes [CON:tool_learning_time](../../constraints/con/tool_learning_time.md) time.
 
 ## Response to test

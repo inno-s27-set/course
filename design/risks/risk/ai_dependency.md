@@ -24,7 +24,7 @@ The [free access concern](../../pain-points/README.md#risk-review) establishes n
 ## Impact
 
 An essential step requiring AI breaches [CON:feasibility_without_ai](../../constraints/con/feasibility_without_ai.md).
-Reliance on hints can also leave students unable to choose evidence independently for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+Reliance on hints can also leave students unable to choose evidence independently for [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
 Buying access cannot resolve [CON:ai_assistance](../../constraints/con/ai_assistance.md), and extra preparation can exceed the 33 independent hours in [CON:course_workload](../../constraints/con/course_workload.md).
 
 ## Response to test

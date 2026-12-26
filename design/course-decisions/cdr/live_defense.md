@@ -28,7 +28,7 @@ With [one TA for 25 students](../../constraints/con/group_staffing.md), even a t
 
 ## S27 review
 
-The changed case tests the independent choice required by [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md) even after guided practice ([RISK:unequal_practice](../../risks/risk/unequal_practice.md)) or a revealing patch ([RISK:revealing_repairs](../../risks/risk/revealing_repairs.md)).
+The changed case tests the independent choice required by [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) and [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md) even after guided practice ([RISK:unequal_practice](../../risks/risk/unequal_practice.md)) or a revealing patch ([RISK:revealing_repairs](../../risks/risk/revealing_repairs.md)).
 The defense also creates a [capacity risk](../../risks/risk/defense_capacity.md) and can introduce [unequal prompting](../../risks/risk/inconsistent_prompting.md).
 
 ## Revisit when

@@ -134,6 +134,7 @@ in
   competency_id = CompetencyId,
   constraint_id = std.string.Matches "^CON:%{Segment}$",
   pain_point_id = std.string.Matches "^PP:%{Segment}$",
+  tos_id = std.string.Matches "^TOS:%{Segment}$",
   risk_id = std.string.Matches "^RISK:%{Segment}$",
   decision_id = std.string.Matches "^CDR:%{Segment}$",
   tool_id = ToolId,

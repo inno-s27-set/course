@@ -13,8 +13,8 @@
     Individual forks reduce shared work but cannot rule out help under [ASM-002](../../assumptions/asm/ASM-002.md).
   "%,
   impact_reason = m%"
-    Missed practice threatens [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-    Treating guided participation as proof of independence could undermine [TOS-002](../../threshold-of-success/tos/TOS-002.md) and [CON:individual_authorship](../../constraints/con/individual_authorship.md).
+    Missed practice threatens [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
+    Treating guided participation as proof of independence could undermine [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md) and [CON:individual_authorship](../../constraints/con/individual_authorship.md).
   "%,
   review_trigger = m%"
     Review during labs 2–9.

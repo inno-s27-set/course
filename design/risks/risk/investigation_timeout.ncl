@@ -13,7 +13,7 @@
     Beginner speed under [ASM-001](../../assumptions/asm/ASM-001.md) is unknown.
   "%,
   impact_reason = m%"
-    An unfinished attempt can prevent a valid demonstration for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+    An unfinished attempt can prevent a valid demonstration for [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
     Early defenses can divert the only supervisor under [CON:group_staffing](../../constraints/con/group_staffing.md).
   "%,
   review_trigger = m%"

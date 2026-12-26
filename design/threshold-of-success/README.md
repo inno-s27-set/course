@@ -6,10 +6,10 @@ Keep desirable improvements outside the threshold.
 
 ## Adding and reviewing a goal
 
-Create `tos/TOS-NNN.md` for one goal using the next number after the highest issued, starting at 001.
-Keep the ID permanently and update the index link, title, iteration and status whenever they change.
+Create `tos/<key>.ncl` with a stable lowercase snake_case key and matching `TOS:<key>` ID.
+[Regenerate the pages and index](../helpers/README.md#edit-a-threshold-of-success-goal) after each change.
 
-- Set `status` in frontmatter to `proposed`, `mandatory` or `retired`.
+- Set `status` in the Nickel record to `proposed`, `mandatory` or `retired`.
   Name the iteration and reviewer.
 - State the unacceptable failure and its corresponding success condition together.
   Explain why the target is achievable and relevant.
@@ -30,10 +30,20 @@ Preserve past evaluations and issue a new ID when replacing a goal with a materi
 
 ## Index
 
-| ID                        | Goal                                                   | Iteration | Status   |
-| ------------------------- | ------------------------------------------------------ | --------- | -------- |
-| [TOS-001](tos/TOS-001.md) | Students independently investigate and verify a repair | S27       | proposed |
-| [TOS-002](tos/TOS-002.md) | Every course pass has individual evidence              | S27       | proposed |
+<!-- Threshold-Of-Success -->
+
+<!--
+This table is generated. Do not edit it directly.
+Edit design/threshold-of-success/tos/*.ncl or their imports instead.
+Regenerate with render_tos_records.py.
+-->
+
+| ID                                                | Goal                                                   | Iteration | Status   |
+| ------------------------------------------------- | ------------------------------------------------------ | --------- | -------- |
+| [TOS:cohort_attainment](tos/cohort_attainment.md) | Students independently investigate and verify a repair | S27       | proposed |
+| [TOS:supported_passes](tos/supported_passes.md)   | Every course pass has individual evidence              | S27       | proposed |
+
+<!-- End threshold-of-success -->
 
 ## S27 proposal
 

@@ -4,7 +4,13 @@ iteration: S27
 reviewer: SET course lead
 ---
 
-# TOS-001 · Students independently investigate and verify a repair
+<!--
+This file is generated. Do not edit it directly.
+Edit design/threshold-of-success/tos/cohort_attainment.ncl or its imports instead.
+Regenerate with render_tos_records.py.
+-->
+
+# TOS:cohort_attainment · Students independently investigate and verify a repair
 
 ## Failure
 

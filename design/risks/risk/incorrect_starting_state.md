@@ -23,7 +23,7 @@ Reproduction has yet to be demonstrated.
 
 ## Impact
 
-An entire group could lose comparable practice under [CON:consistent_delivery](../../constraints/con/consistent_delivery.md) or see the answer before demonstrating [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+An entire group could lose comparable practice under [CON:consistent_delivery](../../constraints/con/consistent_delivery.md) or see the answer before demonstrating [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
 
 ## Response to test
 

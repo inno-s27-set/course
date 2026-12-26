@@ -23,7 +23,7 @@ No earlier incident is assumed.
 
 ## Impact
 
-Loss of the report or applied repair can leave both [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md) unverifiable even after a successful defense.
+Loss of the report or applied repair can leave both [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) and [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md) unverifiable even after a successful defense.
 
 ## Response to test
 

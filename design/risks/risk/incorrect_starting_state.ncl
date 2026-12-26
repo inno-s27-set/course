@@ -12,7 +12,7 @@
     The [release trial](../../labs/lifecycle.md#prepare-and-publish-a-lab) requires selective updates and fresh exports.
     Reproduction has yet to be demonstrated.
   "%,
-  impact_reason = "An entire group could lose comparable practice under [CON:consistent_delivery](../../constraints/con/consistent_delivery.md) or see the answer before demonstrating [TOS-001](../../threshold-of-success/tos/TOS-001.md).",
+  impact_reason = "An entire group could lose comparable practice under [CON:consistent_delivery](../../constraints/con/consistent_delivery.md) or see the answer before demonstrating [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).",
   review_trigger = m%"
     Review before publication and after each shared correction.
     Stop on a missing intended fault, unexpected history or exposed answer.

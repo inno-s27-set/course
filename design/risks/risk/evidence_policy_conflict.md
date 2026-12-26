@@ -24,7 +24,7 @@ No violation is documented.
 
 ## Impact
 
-Unauthorized access harms students and premature deletion can preclude appeals and verification of [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md).
+Unauthorized access harms students and premature deletion can preclude appeals and verification of [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) and [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md).
 
 ## Response to test
 

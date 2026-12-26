@@ -10,8 +10,8 @@
   event = "When enrollment, Moodle grades and exam attempts use different identifiers or cutoffs, staff may omit students or combine evidence from incompatible attempts.",
   likelihood_reason = "[CON:official_gradebook](../../constraints/con/official_gradebook.md) identifies the official gradebook, but the [export](../../assessment/assessment.md#moodle-grade-export) spans multiple records and has no demonstrated end-to-end reconciliation.",
   impact_reason = m%"
-    A wrong denominator can reverse [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-    One confirmed unsupported pass defeats [TOS-002](../../threshold-of-success/tos/TOS-002.md), while a missing file alone leaves uncertainty.
+    A wrong denominator can reverse [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
+    One confirmed unsupported pass defeats [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md), while a missing file alone leaves uncertainty.
   "%,
   review_trigger = m%"
     Review before adopting the goals, at export and at the grade deadline.

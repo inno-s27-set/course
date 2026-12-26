@@ -23,7 +23,7 @@ The [workload study](../../studies/ta-workload/README.md) identifies competing d
 
 ## Impact
 
-A student waiting for technical help may lose the chance to practise the independent investigation required by [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+A student waiting for technical help may lose the chance to practise the independent investigation required by [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
 Repeated waits cut into [CON:investigation_time](../../constraints/con/investigation_time.md) and unresolved checks may delay a lab pass or consume defense time.
 
 ## Response to test

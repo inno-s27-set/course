@@ -12,7 +12,7 @@
     [PP:debugging_information](../../pain-points/pp/debugging_information.md), [PP:system_understanding](../../pain-points/pp/system_understanding.md) and [PP:overlooked_configuration](../../pain-points/pp/overlooked_configuration.md) report gaps in debugging, understanding and configuration.
     [ASM-001](../../assumptions/asm/ASM-001.md) makes several unfamiliar layers plausible.
   "%,
-  impact_reason = "Without a reliable comparison students cannot justify a cause under [TOS-001](../../threshold-of-success/tos/TOS-001.md) or use the system as intended under [CON:system_complexity](../../constraints/con/system_complexity.md).",
+  impact_reason = "Without a reliable comparison students cannot justify a cause under [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) or use the system as intended under [CON:system_complexity](../../constraints/con/system_complexity.md).",
   review_trigger = m%"
     Review after HTTP and SQL practice and before introducing a fault.
     Flag an incorrect prediction or the first boundary a student cannot cross without help.

@@ -26,6 +26,6 @@ In the [live defense](live_defense.md), change a condition and observe which che
 
 ## Revisit when
 
-During the exam pilot, try a rehearsed explanation against the criteria for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+During the exam pilot, try a rehearsed explanation against the criteria for [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
 If replay earns credit without a reasoned prediction or check, revise the prompt and marking examples to address [RISK:revealing_repairs](../../risks/risk/revealing_repairs.md).
 If learning the application crowds out investigation, simplify the change.

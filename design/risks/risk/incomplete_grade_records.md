@@ -22,8 +22,8 @@ When enrollment, Moodle grades and exam attempts use different identifiers or cu
 
 ## Impact
 
-A wrong denominator can reverse [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-One confirmed unsupported pass defeats [TOS-002](../../threshold-of-success/tos/TOS-002.md), while a missing file alone leaves uncertainty.
+A wrong denominator can reverse [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
+One confirmed unsupported pass defeats [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md), while a missing file alone leaves uncertainty.
 
 ## Response to test
 

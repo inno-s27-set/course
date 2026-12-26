@@ -12,7 +12,7 @@
     [CON:staging_vm_resources](../../constraints/con/staging_vm_resources.md) limits each VM to two CPUs and 4 GB.
     [CON:deployment_access](../../constraints/con/deployment_access.md) explains the route choice but gives no student build timings.
   "%,
-  impact_reason = "A mismatched deployment invalidates the comparison needed for [TOS-001](../../threshold-of-success/tos/TOS-001.md) and rebuilding consumes [CON:investigation_time](../../constraints/con/investigation_time.md) time.",
+  impact_reason = "A mismatched deployment invalidates the comparison needed for [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) and rebuilding consumes [CON:investigation_time](../../constraints/con/investigation_time.md) time.",
   review_trigger = m%"
     Review before each staging lab and after a retry.
     Flag a revision mismatch, failed checker or recovery that cuts into investigation.

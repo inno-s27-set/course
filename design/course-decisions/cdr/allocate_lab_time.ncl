@@ -29,7 +29,7 @@
     {
       heading = "S27 review",
       text = m%"
-        Reserving setup time addresses [RISK:concurrent_downloads](../../risks/risk/concurrent_downloads.md) and [RISK:laptop_differences](../../risks/risk/laptop_differences.md) to protect practice for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+        Reserving setup time addresses [RISK:concurrent_downloads](../../risks/risk/concurrent_downloads.md) and [RISK:laptop_differences](../../risks/risk/laptop_differences.md) to protect practice for [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
         It leaves repeat starts untested.
         [Keeping the quiz reduces recovery time in lab 10](../../risks/risk/investigation_timeout.md).
       "%,

@@ -33,7 +33,7 @@ Students must choose observations and defend their reasoning [without AI assista
 
 ## S27 review
 
-Supplied syntax and competing repairs aim to keep work feasible without AI ([RISK:ai_dependency](../../risks/risk/ai_dependency.md)) and make students choose evidence ([RISK:command_following](../../risks/risk/command_following.md)) for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+Supplied syntax and competing repairs aim to keep work feasible without AI ([RISK:ai_dependency](../../risks/risk/ai_dependency.md)) and make students choose evidence ([RISK:command_following](../../risks/risk/command_following.md)) for [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
 [A patch that reveals the answer](../../risks/risk/revealing_repairs.md) weakens that evidence.
 
 ## Revisit when

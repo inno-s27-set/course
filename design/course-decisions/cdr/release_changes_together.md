@@ -26,7 +26,7 @@ Assess how students justify their conclusions and [respond to a changed case](li
 
 ## S27 review
 
-One handoff reduces submission overhead in [RISK:investigation_timeout](../../risks/risk/investigation_timeout.md) and protects time to demonstrate [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+One handoff reduces submission overhead in [RISK:investigation_timeout](../../risks/risk/investigation_timeout.md) and protects time to demonstrate [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
 It leaves [the shortcut through visible patches](../../risks/risk/revealing_repairs.md) open.
 
 ## Revisit when

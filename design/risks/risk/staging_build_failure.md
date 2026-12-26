@@ -23,7 +23,7 @@ Building from source over SSH may exhaust VM resources or lose network access mi
 
 ## Impact
 
-A mismatched deployment invalidates the comparison needed for [TOS-001](../../threshold-of-success/tos/TOS-001.md) and rebuilding consumes [CON:investigation_time](../../constraints/con/investigation_time.md) time.
+A mismatched deployment invalidates the comparison needed for [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) and rebuilding consumes [CON:investigation_time](../../constraints/con/investigation_time.md) time.
 
 ## Response to test
 

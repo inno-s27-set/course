@@ -35,8 +35,8 @@ The changed case in the defense remains essential evidence of individual reasoni
 
 ## S27 review
 
-A common supervised window limits unequal preparation time for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-Keeping a written account alongside the repair helps reviewers locate evidence for [TOS-002](../../threshold-of-success/tos/TOS-002.md) and may reduce review time in [RISK:marking_delay](../../risks/risk/marking_delay.md).
+A common supervised window limits unequal preparation time for [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
+Keeping a written account alongside the repair helps reviewers locate evidence for [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md) and may reduce review time in [RISK:marking_delay](../../risks/risk/marking_delay.md).
 [The deadline leaves less time to recover](../../risks/risk/investigation_timeout.md).
 
 ## Revisit when

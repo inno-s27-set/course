@@ -45,7 +45,7 @@
     },
     {
       heading = "S27 review",
-      text = "The narrow voting rule aims to reduce [RISK:behavior_tracing](../../risks/risk/behavior_tracing.md) so students can trace a familiar action before diagnosing an incident for [TOS-001](../../threshold-of-success/tos/TOS-001.md).",
+      text = "The narrow voting rule aims to reduce [RISK:behavior_tracing](../../risks/risk/behavior_tracing.md) so students can trace a familiar action before diagnosing an incident for [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).",
     },
     {
       heading = "Revisit when",

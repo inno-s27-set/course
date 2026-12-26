@@ -55,7 +55,7 @@
     {
       heading = "S27 review",
       text = m%"
-        Checking the deployed revision helps students connect a change to observed behavior for [TOS-001](../../threshold-of-success/tos/TOS-001.md).
+        Checking the deployed revision helps students connect a change to observed behavior for [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
         It can expose a stale checkout in [RISK:staging_build_failure](../../risks/risk/staging_build_failure.md), though rebuilding still costs time.
       "%,
     },

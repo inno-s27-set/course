@@ -12,7 +12,7 @@
     The [proposed repository procedure](../../assessment/exam.md#proposed-report-in-the-assigned-repository) still requires a retrieval test.
     No earlier incident is assumed.
   "%,
-  impact_reason = "Loss of the report or applied repair can leave both [TOS-001](../../threshold-of-success/tos/TOS-001.md) and [TOS-002](../../threshold-of-success/tos/TOS-002.md) unverifiable even after a successful defense.",
+  impact_reason = "Loss of the report or applied repair can leave both [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md) and [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md) unverifiable even after a successful defense.",
   review_trigger = m%"
     Review at lab 10 receipt and before grading.
     Flag a missing timestamp, identity mismatch or retrieved content differing from the captured revision.

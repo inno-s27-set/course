@@ -24,8 +24,8 @@ Eight minutes each would need 230 minutes including reserve.
 
 ## Impact
 
-An unheard student may miss [TOS-001](../../threshold-of-success/tos/TOS-001.md).
-Passing one without evidence defeats [TOS-002](../../threshold-of-success/tos/TOS-002.md).
+An unheard student may miss [TOS:cohort_attainment](../../threshold-of-success/tos/cohort_attainment.md).
+Passing one without evidence defeats [TOS:supported_passes](../../threshold-of-success/tos/supported_passes.md).
 
 ## Response to test
 

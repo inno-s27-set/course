@@ -167,7 +167,7 @@ See [how to interpret the roles](model.md#reading-teaching-coverage).
 ## Threshold of success
 
 The [threshold of success](threshold-of-success/README.md) is the minimal set of mandatory goals for one iteration.
-Each `TOS-NNN` pairs one failure condition with a specific, measurable, achievable, relevant and time-bound (SMART) goal.
+Each `TOS:<key>` pairs one failure condition with a specific, measurable, achievable, relevant and time-bound (SMART) goal.
 A [learning outcome](#learning-outcome) describes an individual's performance.
 A goal can concern performance across a cohort or the delivery of the course itself.
 

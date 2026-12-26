@@ -378,7 +378,7 @@ A [risk](risks/README.md) (`RISK:<key>`) describes an uncertain event that could
 An assumption (ASM) states a premise the team can check.
 
 Define the [threshold of success](threshold-of-success/README.md) by asking which failures would each make the iteration unacceptable.
-Pair each failure with one mandatory SMART goal (`TOS-NNN`).
+Pair each failure with one mandatory SMART goal (`TOS:<key>`).
 The iteration succeeds only if it meets every such goal.
 An individual learning outcome supplies a standard for one student's work.
 A course goal specifies how to judge results across students or across delivery sessions.
