@@ -1,6 +1,6 @@
 # Full pilot reference assessment
 
-[Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project) · Full application proposal · No runnable build at the assessed revision
+[Lecture Polls](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project) · Full application proposal · No runnable build at the assessed revision
 
 The findings below apply to the linked specification revision.
 See the [Week 7 pilot decisions](../curriculum/week-7.md) for the working trace, isolated replays and remaining gaps in the pinned lab.

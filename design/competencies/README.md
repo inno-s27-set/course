@@ -13,9 +13,9 @@ They can learn agent workflows in SWP.
 Students know the application and its ordinary behavior from practice.
 
 > **Example — Lecture Polls.**
-> Students first explain why [changing a vote](../course-decisions/cdr/CDR-002.md#teaching-project) moves one count between choices while the total stays the same.
+> Students first explain why [changing a vote](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project) moves one count between choices while the total stays the same.
 
-In labs and the [individual exam](../assessment/exam.md), students can read the [working implementation, fault changes and every repair](../course-decisions/cdr/CDR-006.md) at any time.
+In labs and the [individual exam](../assessment/exam.md), students can read the [working implementation, fault changes and every repair](../course-decisions/cdr/release_changes_together.md) at any time.
 They may already know the cause.
 They can use requirements, documentation, conventional development tools and tests.
 For independent work, students choose what to inspect, predict results and defend their conclusions without AI assistance or another person supplying those decisions.
@@ -57,7 +57,7 @@ Decide separately whether every student will be assessed.
 
 Use the records below to review expected performance and the evidence that would demonstrate it.
 The dependencies describe which skills an investigation draws on.
-[CDR-003](../course-decisions/cdr/CDR-003.md) explains the exam’s emphasis on diagnosis and repair evaluation.
+[CDR:evaluate_supplied_repairs](../course-decisions/cdr/evaluate_supplied_repairs.md) explains the exam’s emphasis on diagnosis and repair evaluation.
 The [Software Project examples](../curriculum/swp-evidence.md) come from 2026 and illustrate where students might use these skills.
 
 **Required** identifies evidence the exam pilot asks of every student on the assigned incident.

@@ -4,19 +4,29 @@ Record uncertain premises and how to check them in [SET assumptions](../assumpti
 Record given limits and link derived constraints to their premises in [SET constraints](../constraints/README.md).
 Use a course decision record (CDR) to explain which option we chose, what it costs and when to reconsider it.
 
-| Course decision                                                                               | Status                                      |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| [CDR-001 — Deploy to staging from source over SSH](cdr/CDR-001.md)                            | Accepted for practice labs                  |
-| [CDR-002 — Evaluate Lecture Polls](cdr/CDR-002.md)                                            | Application suitability under evaluation    |
-| [CDR-003 — Evaluate supplied repairs](cdr/CDR-003.md)                                         | Current exam direction                      |
-| [CDR-004 — Allocate lab time](cdr/CDR-004.md)                                                 | Provisional schedule                        |
-| [CDR-005 — Use a staff-prepared incident even when the cause is known](cdr/CDR-005.md)        | Revised exam direction                      |
-| [CDR-006 — Make working source, fault changes and repairs available together](cdr/CDR-006.md) | Labs and exam                               |
-| [CDR-007 — Check individual reasoning in a live defense](cdr/CDR-007.md)                      | Current exam direction, capacity unverified |
-| [CDR-008 — Conduct the investigation during a supervised lab](cdr/CDR-008.md)                 | Current exam direction, timing unverified   |
-| [CDR-009 — Prepare labs with independent histories](cdr/CDR-009.md)                           | Superseded by CDR-010                       |
-| [CDR-010 — Keep self-contained labs in one private repository](cdr/CDR-010.md)                | Accepted                                    |
-| [CDR-011 — Keep lectures in one private repository and release them steadily](cdr/CDR-011.md) | Accepted                                    |
+<!-- Course-Decisions -->
+
+<!--
+This table is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/*.ncl or their imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+| CDR                                                                   | Course decision                                                   | Status                                      |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------- |
+| [CDR:allocate_lab_time](cdr/allocate_lab_time.md)                     | Reserve setup time and keep the lab 10 quiz                       | Provisional schedule                        |
+| [CDR:deploy_from_source](cdr/deploy_from_source.md)                   | Deploy to staging from source over SSH                            | Accepted for practice labs                  |
+| [CDR:evaluate_lecture_polls](cdr/evaluate_lecture_polls.md)           | Evaluate Lecture Polls as the teaching application                | Application suitability under evaluation    |
+| [CDR:evaluate_supplied_repairs](cdr/evaluate_supplied_repairs.md)     | Prioritize diagnosis and evaluation of supplied repairs           | Current exam direction                      |
+| [CDR:independent_lab_histories](cdr/independent_lab_histories.md)     | Prepare labs with independent histories                           | Superseded by CDR:private_labs_repository   |
+| [CDR:live_defense](cdr/live_defense.md)                               | Check individual reasoning in a live defense                      | Current exam direction, capacity unverified |
+| [CDR:private_labs_repository](cdr/private_labs_repository.md)         | Keep self-contained labs in one private repository                | Accepted                                    |
+| [CDR:private_lectures_repository](cdr/private_lectures_repository.md) | Keep lectures in one private repository and release them steadily | Accepted                                    |
+| [CDR:release_changes_together](cdr/release_changes_together.md)       | Make working source, fault changes and repairs available together | Labs and exam                               |
+| [CDR:staff_prepared_incident](cdr/staff_prepared_incident.md)         | Use a staff-prepared incident even when the cause is known        | Revised exam direction                      |
+| [CDR:supervised_investigation](cdr/supervised_investigation.md)       | Conduct the investigation during a supervised lab                 | Current exam direction, timing unverified   |
+
+<!-- End course-decisions -->
 
 ## When to write or split a record
 
@@ -32,8 +42,8 @@ When a draft answers several questions, ask three more.
 
 Split the record when all three answers are yes and each choice matters on its own.
 For example, we can keep supplying patches while delaying their release.
-[Whether to supply them](cdr/CDR-003.md) depends on what we want to assess.
-[When to release them](cdr/CDR-006.md) depends on how much they reveal and the cost of a second submission.
+[Whether to supply them](cdr/evaluate_supplied_repairs.md) depends on what we want to assess.
+[When to release them](cdr/release_changes_together.md) depends on how much they reveal and the cost of a second submission.
 A change to a deployment command rarely warrants a separate CDR.
 
 ## How to write and review a record
@@ -60,7 +70,7 @@ Students need no ADR writing assignment.
 
 ## Maintaining the records
 
-Assign the next available number and save the record in `cdr/` using its ID as the filename, for example `cdr/CDR-001.md`.
+Edit [one Nickel source per decision](../helpers/README.md#edit-a-course-decision) and regenerate the pages and table.
 When replacing a decision, retain the previous record, mark it superseded and link its successor.
 
 Keep product architecture decision records (ADRs) in the respective product repository.

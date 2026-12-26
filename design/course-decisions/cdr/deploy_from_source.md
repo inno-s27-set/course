@@ -1,4 +1,10 @@
-# CDR-001 — Deploy to staging from source over SSH
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/deploy_from_source.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:deploy_from_source · Deploy to staging from source over SSH
 
 Accepted for SET staging labs.
 

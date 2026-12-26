@@ -1,6 +1,6 @@
 # Eleven-session teaching plan
 
-Follow the [Lecture Polls proposal](../course-decisions/cdr/CDR-002.md) from a Python function to a running system.
+Follow the [Lecture Polls proposal](../course-decisions/cdr/evaluate_lecture_polls.md) from a Python function to a running system.
 The [plan register](../plans/README.md) contains the editable plans and teaching order.
 Test each [scheduled exercise](../helpers/README.md#schedule-an-exercise) on its pinned implementation and verify the lecture and assessment setups separately.
 Time the activities with first-year students before adopting the estimates.
@@ -287,10 +287,10 @@ Use the documented order of accepted changes to select the latest per poll and v
   Read a run and compare the deployed revision in week 2, trace the manual deployment in week 4 and analyze a misleading result in week 8.
   Run formatting, lint and type checks in the guided workflow before interpreting their limits in week 8.
 - Introduce the exam format in week 4 and practice tracing a fault across a boundary in week 6.
-  Test that students can compare [candidate patches](../course-decisions/cdr/CDR-006.md) from the same starting state.
+  Test that students can compare [candidate patches](../course-decisions/cdr/release_changes_together.md) from the same starting state.
   Require only techniques already practiced by the submission deadline.
 - For each lab decide whether evidence comes from the local instance, GitHub or staging.
   A VM-only checker cannot observe the local debugger, laptop setup or peer conversation.
-  Use the [supplied deployment command](../course-decisions/cdr/CDR-001.md) in weeks 2–3 and 5–9.
+  Use the [supplied deployment command](../course-decisions/cdr/deploy_from_source.md) in weeks 2–3 and 5–9.
   Deploy manually in week 4.
   Include startup in setup and redeployment in verification, even when the main investigation runs locally.

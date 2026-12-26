@@ -1,4 +1,10 @@
-# CDR-003 — Prioritize diagnosis and evaluation of supplied repairs
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/evaluate_supplied_repairs.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:evaluate_supplied_repairs · Prioritize diagnosis and evaluation of supplied repairs
 
 Current direction for SET.
 
@@ -47,7 +53,7 @@ For example, if Ana votes twice and Ben once, a function that counts every accep
 A patch that subtracts one appears to work.
 Ask the student for a counterexample and a prediction before running it.
 
-Move to a [familiar application](CDR-002.md) when the question requires evidence from more than one component.
+Move to a [familiar application](evaluate_lecture_polls.md) when the question requires evidence from more than one component.
 If students cannot [trace an ordinary action](../../constraints/con/system_complexity.md), simplify the application before using it to assess diagnosis.
 
 ## Scope of lab work
@@ -56,7 +62,7 @@ If students cannot [trace an ordinary action](../../constraints/con/system_compl
 Staff supply testable scenarios, acceptance thresholds and working checks.
 Students [adapt the checks](../../delivery/independent-work.md#what-students-change), choose evidence and explain the result.
 This leaves less practice in eliciting requirements and writing scripts from scratch, neither of which is required.
-[Patch release timing](CDR-006.md) is a separate exam decision.
+[Patch release timing](release_changes_together.md) is a separate exam decision.
 
 When reviewing a proposed lab, name the decision the student makes unaided and the evidence another [instructor](../../constraints/con/consistent_delivery.md) can check.
 Revisit the scope if students can complete the lab by following instructions alone or spend the investigation learning the tools.

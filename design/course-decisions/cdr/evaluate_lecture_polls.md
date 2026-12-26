@@ -1,4 +1,10 @@
-# CDR-002 — Evaluate Lecture Polls as the teaching application
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/evaluate_lecture_polls.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:evaluate_lecture_polls · Evaluate Lecture Polls as the teaching application
 
 Selected for evaluation on 20 December 2026.
 Suitability for the course remains open.
@@ -40,4 +46,4 @@ The narrow voting rule aims to reduce [RISK-007](../../risks/risk/RISK-007.md) s
 
 Before introducing a defect, use [QR-001](https://github.com/inno-s27-set/lecture-polls/blob/c9abcabf742fa22be09de17c868f60945cea159d/docs/quality-requirements/QR-001.md) to check whether students can predict the vote counts after a changed vote and trace the request to the stored state without hints.
 If they can predict the result but lose the trace, review where the implementation obscures the voting rule.
-If students still need hints after simplifying the trace, reconsider the application before using it for the [exam incident](CDR-005.md).
+If students still need hints after simplifying the trace, reconsider the application before using it for the [exam incident](staff_prepared_incident.md).

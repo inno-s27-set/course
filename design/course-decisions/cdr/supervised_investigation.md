@@ -1,4 +1,10 @@
-# CDR-008 — Conduct the investigation during a supervised lab
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/supervised_investigation.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:supervised_investigation · Conduct the investigation during a supervised lab
 
 Current exam direction, 20 December 2026.
 Timing remains unverified.
@@ -6,7 +12,7 @@ Timing remains unverified.
 ## What should students submit, and when?
 
 The [earlier project](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md) asked students to record a demonstration at home and defend it in person.
-To isolate the choice of format, this comparison assumes the same [staff-prepared incident](CDR-005.md) and [live defense](CDR-007.md) for all three options.
+To isolate the choice of format, this comparison assumes the same [staff-prepared incident](staff_prepared_incident.md) and [live defense](live_defense.md) for all three options.
 These are expected tradeoffs pending the exam pilot.
 
 | Format                    | Student time and evidence                                                                                                                                   | TA workload                                                                                        |

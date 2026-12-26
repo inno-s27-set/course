@@ -8,7 +8,7 @@
   body = m%"
     To demonstrate [independent diagnosis](../../competencies/cmp/diagnose_discrepancy.md) within the [practice budget](investigation_time.md), students must understand the system well enough to recognize unexpected behavior.
 
-    See the [Lecture Polls project](../../course-decisions/cdr/CDR-002.md#teaching-project).
+    See the [Lecture Polls project](../../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project).
 
     Reports of [debugging difficulty](../../pain-points/pp/PP-002.md) and [poor system understanding](../../pain-points/pp/PP-003.md) illustrate why this matters.
     The reports leave open whether the same students experienced both.

@@ -1,4 +1,10 @@
-# CDR-006 — Make working source, fault changes and repairs available together
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/release_changes_together.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:release_changes_together · Make working source, fault changes and repairs available together
 
 Labs and exam, revised 22 December 2026.
 
@@ -7,7 +13,7 @@ The same reasoning applies even when students have already read every change.
 
 ## Decision and alternatives
 
-Given the [decision to supply competing repairs](CDR-003.md), should students submit a diagnosis before seeing them?
+Given the [decision to supply competing repairs](evaluate_supplied_repairs.md), should students submit a diagnosis before seeing them?
 
 A separate diagnosis submission would preserve a record of the student's reasoning before official release.
 It would also add a handoff within the [exam window](../../constraints/con/exam_timetable.md) and could not rule out [sharing or undisclosed assistance](../../assumptions/asm/ASM-002.md).
@@ -16,7 +22,7 @@ In every lab and the [individual exam](../../assessment/exam.md#lab-10), let stu
 Trying the investigation before reading a diff is optional practice.
 This leaves students free to test explanations and repairs together and requires only one submission.
 The patches may suggest the cause, so the exam cannot establish that students discovered it unaided.
-Assess how students justify their conclusions and [respond to a changed case](CDR-007.md).
+Assess how students justify their conclusions and [respond to a changed case](live_defense.md).
 
 ## S27 review
 
@@ -26,4 +32,4 @@ It leaves [the shortcut through visible patches](../../risks/risk/RISK-013.md) o
 ## Revisit when
 
 In the exam pilot, check whether reading a patch lets students satisfy the diagnosis criteria without distinguishing plausible causes.
-If it does, revise the [incident](CDR-005.md) or the evidence required and repeat the pilot with the patches available.
+If it does, revise the [incident](staff_prepared_incident.md) or the evidence required and repeat the pilot with the patches available.

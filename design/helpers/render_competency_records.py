@@ -2,7 +2,7 @@
 import argparse
 from textwrap import indent
 
-from catalog_records import generate_records
+from catalog_records import generate_records, index_table
 from plans import HELPERS, generated_notice
 
 
@@ -60,12 +60,9 @@ def table(records):
         exam = record["exam"]
         rows.append((f"[{ref}](cmp/{record['key']}.md)", record["title"], record["status"],
                      f"{exam['coverage']} · {exam['summary']}"))
-    widths = [max(map(len, column)) for column in zip(*rows)]
-    rows.insert(1, ["-" * width for width in widths])
     notice = generated_notice("render_competency_records.py", "design/competencies/cmp/*.ncl",
                            subject="table")
-    return notice + "\n\n" + "\n".join("| " + " | ".join(cell.ljust(w) for cell, w in zip(row, widths)) + " |"
-                     for row in rows)
+    return index_table(notice, rows)
 
 
 def generate(design=HELPERS.parent, check=False):

@@ -26,6 +26,14 @@ def load_records(folder, *, kind, prefix):
     return records
 
 
+def index_table(notice, rows):
+    widths = [max(map(len, column)) for column in zip(*rows)]
+    separator = ["-" * width for width in widths]
+    lines = ["| " + " | ".join(cell.ljust(w) for cell, w in zip(row, widths)) + " |"
+             for row in [rows[0], separator, *rows[1:]]]
+    return notice + "\n\n" + "\n".join(lines)
+
+
 def generate_records(folder, check, *, kind, prefix, render, index):
     catalog = folder.parent.name
     records = load_records(folder, kind=kind, prefix=prefix)
@@ -42,7 +50,10 @@ def generate_records(folder, check, *, kind, prefix, render, index):
 
     guide = folder.parent / "README.md"
     start, end = f"<!-- {catalog.title()} -->", f"<!-- End {catalog} -->"
-    before, marker, rest = guide.read_text().partition(start)
+    content = guide.read_text()
+    if content.count(start) > 1 or content.count(end) > 1:
+        raise ValueError(f"Duplicate {kind} index markers in {guide}")
+    before, marker, rest = content.partition(start)
     _, closing, after = rest.partition(end)
     if not marker or not closing:
         raise ValueError(f"Missing {kind} index markers in {guide}")

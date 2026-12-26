@@ -2,7 +2,7 @@
 
 This proposal tests what first-year students in different [Software Project roles](swp-evidence.md) could practise within [81 hours](../constraints/con/course_workload.md).
 See the [competency records](../competencies/README.md) for the proposed scope and the limits of individual assessment.
-The [Lecture Polls](../course-decisions/cdr/CDR-002.md#teaching-project) cases below are exercise designs awaiting novice trials.
+The [Lecture Polls](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project) cases below are exercise designs awaiting novice trials.
 
 ## When would a sub-competency help?
 
@@ -144,7 +144,7 @@ Count each column once per row even when several topics use the same run.
 | H · Defend a repair             | D and G, patch workflow from B   |      80 |            55 |      45 | Correct implementation with only a weak check                                |
 | **Total minutes**               |                                  | **660** |       **415** | **295** |                                                                              |
 
-The [lab allocation](../course-decisions/cdr/CDR-004.md#lab-time) gives eight 100-minute blocks.
+The [lab allocation](../course-decisions/cdr/allocate_lab_time.md#lab-time) gives eight 100-minute blocks.
 Each pair fits one block on paper.
 The 710 minutes of practice leave 90 distributed across the blocks for delays and individual observations.
 D and H have no local margin.

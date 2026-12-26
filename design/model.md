@@ -409,7 +409,7 @@ The time allocation comes from the current design.
    The notes alone cannot establish the cause.
    A future download service outage could leave groups unable to start lab 2.
 2. **Response.**
-   [CDR-004](course-decisions/cdr/CDR-004.md#lab-time) reserves most of lab 1 for setup and recovery.
+   [CDR:allocate_lab_time](course-decisions/cdr/allocate_lab_time.md#lab-time) reserves most of lab 1 for setup and recovery.
    Under that allocation, [CON:investigation_time](constraints/con/investigation_time.md) leaves 100 minutes per lab in labs 2–9 for investigation, repair and verification.
    A local cache could protect that time during an outage but would need testing after each release.
    If selected, the cache decision would cite the risk and goal and link the revised setup procedure.

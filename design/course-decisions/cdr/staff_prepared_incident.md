@@ -1,4 +1,10 @@
-# CDR-005 — Use a staff-prepared incident even when the cause is known
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/staff_prepared_incident.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:staff_prepared_incident · Use a staff-prepared incident even when the cause is known
 
 Current exam direction, revised 22 December 2026.
 
@@ -8,15 +14,15 @@ In the [earlier project](https://github.com/inno-s27-set/course/blob/a4737b21521
 That exercises causal reasoning, but the author already knows where to look.
 On 20 December we chose an unseen staff-prepared incident to reduce rehearsal while keeping the application familiar.
 That precaution could never establish unaided discovery.
-Students can read [all changes](CDR-006.md) and may know the cause before running the system.
+Students can read [all changes](release_changes_together.md) and may know the cause before running the system.
 
 ## Decision and consequences
 
-Keep a small documented change to a [familiar application](CDR-002.md) for [lab 10](../../assessment/exam.md#lab-10).
+Keep a small documented change to a [familiar application](evaluate_lecture_polls.md) for [lab 10](../../assessment/exam.md#lab-10).
 Staff can control the scope, trial the investigation within the [exam window](../../constraints/con/exam_timetable.md) and check that two causes fit the symptom alone.
 The incident can be familiar.
 Ask students to [explain the mechanism](../../competencies/cmp/diagnose_discrepancy.md), distinguish the predictions with matched evidence and account for a working comparison.
-In the [live defense](CDR-007.md), change a condition and observe which check the student chooses and how they interpret it.
+In the [live defense](live_defense.md), change a condition and observe which check the student chooses and how they interpret it.
 
 ## Revisit when
 

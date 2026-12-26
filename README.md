@@ -10,7 +10,7 @@ Lecture sources live in the private [`inno-s27-set/lectures`](https://github.com
 Instructors, who always have access to it, check out the pin with `git submodule update --init --checkout -- lectures` before validating weekly plans or building a deck.
 A regular clone skips it, so no instructor credentials are needed to read this repository.
 Lectures are released steadily: each week, only that lecture's student PDF (without instructor notes) is published as a `lecture-NN/v1` release of this repository.
-See [CDR-011](design/course-decisions/cdr/CDR-011.md).
+See [CDR:private_lectures_repository](design/course-decisions/cdr/private_lectures_repository.md).
 
 ## Labs
 

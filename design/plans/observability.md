@@ -32,7 +32,7 @@ The vote investigation remains a proposal.
 
 ## Teaching notes
 
-For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), match the browser request for a changed vote to a server event for the same request.
+For the [Lecture Polls project](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project), match the browser request for a changed vote to a server event for the same request.
 Ask what additional evidence would show that the change persisted.
 
 Assume a modular FastAPI backend for this lab.

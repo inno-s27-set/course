@@ -1,6 +1,6 @@
 # SET course design
 
-[Lecture Polls](course-decisions/cdr/CDR-002.md#teaching-project) is the proposed teaching application for SET.
+[Lecture Polls](course-decisions/cdr/evaluate_lecture_polls.md#teaching-project) is the proposed teaching application for SET.
 See [what still needs checking](checks.md) before scheduling student sessions.
 Start with the [target competencies](competencies/README.md) and [individual exam](assessment/exam.md).
 [Define and find engineering problems](helpers/README.md#define-a-problem) in the teaching materials that use them.
@@ -17,14 +17,14 @@ Browse the [topics](../wiki/README.md#topics) and [tools](../wiki/README.md#tool
 Compare the [storage exercise requirements](plans/plan/PLAN-03/brief.md#lab-03ex-03) with the [full pilot assessment](delivery/full-pilot.md).
 See the [TA grading guide](assessment/grading.md) for the exam criteria students must demonstrate.
 Staff-only judgments and calibration are kept in the instructor `assessment` submodule.
-The [project decision](course-decisions/cdr/CDR-002.md) explains how the choice follows from the [course constraints](constraints/README.md) and [assumptions to verify](assumptions/README.md).
+The [project decision](course-decisions/cdr/evaluate_lecture_polls.md) explains how the choice follows from the [course constraints](constraints/README.md) and [assumptions to verify](assumptions/README.md).
 
 See [independent work in labs and exams](delivery/independent-work.md) for permitted help, example adaptations and the timed exercise for beginners.
 
 ## What belongs in the course repository
 
 Publish the rationale, learning outcomes, rules, resources, report template, criteria and independent practice examples.
-Make the [working source, fault changes and candidate repairs](course-decisions/cdr/CDR-006.md) available to students.
+Make the [working source, fault changes and candidate repairs](course-decisions/cdr/release_changes_together.md) available to students.
 Keep staff verdicts, marking notes, unreleased exam and reassessment prompts, variant assignments and specific defense prompts in the instructor submodule.
 Keep student records in approved assessment systems.
 Check public tasks, commits, generated files and archives for accidental disclosure.
@@ -45,7 +45,7 @@ The TA workload study cannot establish timings for Lecture Polls.
 - Compare the [teaching notes](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
 - Check the [assumptions about incoming students](assumptions/asm/ASM-001.md) when sizing [independent work](delivery/independent-work.md#what-students-change).
 - Consult the [assessment handoff](handoff.md) for open assessment questions.
-- Review the [grading baseline](assessment/assessment.md), [TA grading guide](assessment/grading.md) and [comparison of exam formats](course-decisions/cdr/CDR-008.md).
+- Review the [grading baseline](assessment/assessment.md), [TA grading guide](assessment/grading.md) and [comparison of exam formats](course-decisions/cdr/supervised_investigation.md).
 - See [delivery](delivery/) for lab operations, [worked examples](../wiki/examples/README.md) for investigations and the [TA workload study](studies/ta-workload/README.md) for workload estimates.
 
 ### Topics and teaching plans

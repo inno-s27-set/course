@@ -32,7 +32,7 @@ Keep teaching notes, answers and staff verdicts in the private sources and exclu
 
 Students fork the published repository for each lab.
 A regular course clone needs no instructor credentials.
-The course pins [one private repository](../course-decisions/cdr/CDR-010.md) at `labs/`.
+The course pins [one private repository](../course-decisions/cdr/private_labs_repository.md) at `labs/`.
 Each `lab-NN/` directory owns every file it ships.
 Git skips the private checkout during a recursive clone or default submodule update.
 Instructors must [initialize the pinned checkout](lifecycle.md#instructor-checkout) before working on weekly plans.

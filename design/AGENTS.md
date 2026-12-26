@@ -2,7 +2,7 @@
 
 Use the [design index](README.md) to find existing material.
 Keep the index current when adding or moving guides.
-Use the [target competencies](competencies/README.md) and [decision on diagnosis and repair evaluation](course-decisions/cdr/CDR-003.md) for curriculum priorities and the [earlier handoff](handoff.md) for open assessment questions.
+Use the [target competencies](competencies/README.md) and [decision on diagnosis and repair evaluation](course-decisions/cdr/evaluate_supplied_repairs.md) for curriculum priorities and the [earlier handoff](handoff.md) for open assessment questions.
 
 ## Where to add material
 
@@ -56,6 +56,7 @@ Regenerate and commit every changed output alongside its inputs.
 | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | [`render_constraint_records.py`](helpers/README.md#edit-a-constraint)                | `constraints/con/<key>.ncl`                                                                                                                                             | `constraints/con/<key>.md` and the topic index in `constraints/README.md`                                |
 | [`render_competency_records.py`](helpers/README.md#edit-a-competency)                | `competencies/cmp/<key>.ncl`                                                                                                                                            | `competencies/cmp/<key>.md` and the table in `competencies/README.md`                                    |
+| [`render_decision_records.py`](helpers/README.md#edit-a-course-decision)             | `course-decisions/cdr/<key>.ncl`                                                                                                                                        | `course-decisions/cdr/<key>.md` and the table in `course-decisions/README.md`                            |
 | [`render_registry.py`](helpers/README.md#shared-nickel-registry)                     | Wiki topics, worked examples, concepts, principles and tools marked for course use, competency records and indexes, plus `plans/plan/PLAN-NN/outcomes.ncl`              | `registry.ncl`                                                                                           |
 | [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab-owned `exercise.ncl` student sections and titles                                                                                                                    | Adjacent exercise `README.md` files                                                                      |
 | `render_scope.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/scope-intro.template.md`, wiki article membership and readings and linked catalogue titles, local problems and lab schedules | `curriculum/scope.md`, `curriculum/topic-coverage.md`, `plans/README.md`, `plans/plan/PLAN-NN/README.md` |
@@ -83,7 +84,7 @@ When [passing rules](assessment/assessment.md#passing-criteria), the [exam](asse
 
 ## Validate from the repository root
 
-Instructors author and validate weekly plans with the [private labs checkout](labs/lifecycle.md#instructor-checkout) and the private lectures checkout (`git submodule update --init --checkout -- lectures`, see [CDR-011](course-decisions/cdr/CDR-011.md)) at the revisions pinned by the course.
+Instructors author and validate weekly plans with the [private labs checkout](labs/lifecycle.md#instructor-checkout) and the private lectures checkout (`git submodule update --init --checkout -- lectures`, see [CDR:private_lectures_repository](course-decisions/cdr/private_lectures_repository.md)) at the revisions pinned by the course.
 Plan records may import lab and exercise definitions directly.
 Students read the generated pages without those checkouts.
 
@@ -96,6 +97,7 @@ uv run python -B wiki/build.py --check
 uv run python -B design/helpers/plans.py
 uv run python -B design/helpers/render_constraint_records.py
 uv run python -B design/helpers/render_competency_records.py
+uv run python -B design/helpers/render_decision_records.py
 uv run python -B design/helpers/render_registry.py
 uv run python -B design/helpers/render_scope.py
 uv run python -B design/helpers/render_prerequisites.py
@@ -107,6 +109,7 @@ uv run python -B design/helpers/render_briefs.py
 uv run python -B design/helpers/render_readiness.py
 uv run python -B design/helpers/render_constraint_records.py --check
 uv run python -B design/helpers/render_competency_records.py --check
+uv run python -B design/helpers/render_decision_records.py --check
 uv run python -B design/helpers/render_registry.py --check
 uv run python -B design/helpers/render_scope.py --check
 uv run python -B design/helpers/render_prerequisites.py --check

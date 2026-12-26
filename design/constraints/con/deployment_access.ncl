@@ -9,6 +9,6 @@
     SET has no production environment.
     GitHub-hosted runners cannot reliably reach staging VMs inside the university network.
 
-    See [deployment from source](../../course-decisions/cdr/CDR-001.md).
+    See [deployment from source](../../course-decisions/cdr/deploy_from_source.md).
   "%,
 } | (import "../constraint.ncl")

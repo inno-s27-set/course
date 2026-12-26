@@ -9,6 +9,6 @@ Regenerate with render_constraint_records.py.
 Under the [limits of supervision](supervision_limits.md), private repository access and passing checks alone cannot establish individual authorship.
 Assessment needs evidence of what the student can explain and verify independently.
 
-See the [live defense decision](../../course-decisions/cdr/CDR-007.md).
+See the [live defense decision](../../course-decisions/cdr/live_defense.md).
 
 [Uneven participation in a pair](../../pain-points/pp/PP-008.md) illustrates the gap between a shared result and evidence of what each partner can do.

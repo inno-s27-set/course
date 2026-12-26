@@ -1,7 +1,13 @@
-# CDR-009 — Prepare labs with independent histories
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/independent_lab_histories.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:independent_lab_histories · Prepare labs with independent histories
 
 Selected for a release trial on 22 December 2026.
-Superseded by [CDR-010](CDR-010.md) on 23 December 2026.
+Superseded by [CDR:private_labs_repository](private_labs_repository.md) on 23 December 2026.
 
 ## Decision
 

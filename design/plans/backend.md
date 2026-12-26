@@ -32,7 +32,7 @@ It provides no evidence of debugger use or patch application.
 
 ## Teaching notes
 
-For the [Lecture Polls project](../course-decisions/cdr/CDR-002.md#teaching-project), follow the request that changes Ana’s vote from A to B.
+For the [Lecture Polls project](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project), follow the request that changes Ana’s vote from A to B.
 Pause in the handler and check which poll, voter and choice reach the voting rule.
 
 ## Proposed local workflow

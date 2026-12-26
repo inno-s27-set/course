@@ -1,7 +1,13 @@
-# CDR-010 — Keep self-contained labs in one private repository
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/private_labs_repository.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:private_labs_repository · Keep self-contained labs in one private repository
 
 Accepted on 23 December 2026.
-Supersedes [CDR-009](CDR-009.md).
+Supersedes [CDR:independent_lab_histories](independent_lab_histories.md).
 
 ## Decision
 

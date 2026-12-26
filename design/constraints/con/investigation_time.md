@@ -6,7 +6,7 @@ Regenerate with render_constraint_records.py.
 
 # CON:investigation_time · Setup and investigation time
 
-Under the [current lab allocation](../../course-decisions/cdr/CDR-004.md#lab-time), labs 2–9 provide 100 minutes each for investigation, repair and verification.
+Under the [current lab allocation](../../course-decisions/cdr/allocate_lab_time.md#lab-time), labs 2–9 provide 100 minutes each for investigation, repair and verification.
 Teaching another tool within those 800 minutes reduces practice time.
 
 [Earlier setup delays](../../pain-points/pp/PP-001.md) illustrate how practice time could shrink.

@@ -117,6 +117,22 @@ Commit those outputs with the specs and regenerate the [registry](#shared-nickel
 Edit weekly mappings and evidence gaps in [competencies.ncl](../curriculum/competencies.ncl).
 The file imports the [registry](../registry.ncl) and binds `cmp` to the competencies and `pilot_outcomes` to the Week 7 outcomes.
 
+## Edit a course decision
+
+Follow the [decision guide](../course-decisions/README.md) and edit one source in `course-decisions/cdr/<key>.ncl`.
+For example, [live_defense.ncl](../course-decisions/cdr/live_defense.ncl) declares `key = "live_defense"` and `id = "CDR:live_defense"`.
+Apply the [decision contract](../course-decisions/decision.ncl) with `| (import "../decision.ncl")` on each record.
+Keep the index status short and put dates and supporting links in the introduction.
+Write section links relative to the adjacent Markdown page.
+
+Run these commands from the course root and commit the generated pages and index with their sources.
+
+```sh
+uv run python -B design/helpers/render_decision_records.py
+uv run python -B design/helpers/render_decision_records.py --check
+uv run pytest design/helpers/tests/test_decision_records.py
+```
+
 ## Edit a tool
 
 Define the tool or stack component in the relevant [wiki article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).

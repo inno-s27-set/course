@@ -1,4 +1,10 @@
-# CDR-004 — Reserve setup time and keep the lab 10 quiz
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/allocate_lab_time.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:allocate_lab_time · Reserve setup time and keep the lab 10 quiz
 
 Working allocations from the [earlier course plan](../../handoff.md).
 The [individual exam](../../assessment/exam.md) replaces the recorded project in planning.

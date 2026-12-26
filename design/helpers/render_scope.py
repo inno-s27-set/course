@@ -111,7 +111,7 @@ def views(plans, root=PLANS):
     output = {CURRICULUM / "scope.md": render(plans)}
     index = [HEADER, "", "# Teaching plans", "",
              "These drafts follow a vote from Python rules through HTTP and SQL to an individual investigation.",
-             "See [Lecture Polls](../course-decisions/cdr/CDR-002.md) for the proposed teaching application.", "",
+             "See [Lecture Polls](../course-decisions/cdr/evaluate_lecture_polls.md) for the proposed teaching application.", "",
              "Review [planning completeness and rehearsal evidence](review.md) by week.",
              "Follow each instructor brief for exercise, setup and assessment requirements.",
              "Define outcomes in weekly plans. Edit lectures in their sessions and lab activities and checks in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).",

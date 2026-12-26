@@ -100,7 +100,7 @@ The fixture illustrates publication and assumes a separate seeded PostgreSQL dat
 
 ## Prepare and publish a lab
 
-Follow [CDR-010](../course-decisions/cdr/CDR-010.md).
+Follow [CDR:private_labs_repository](../course-decisions/cdr/private_labs_repository.md).
 Use the [instructor checkout](#instructor-checkout) to prepare each lab.
 
 1. Keep every file the investigation needs inside its lab directory.

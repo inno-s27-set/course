@@ -7,9 +7,9 @@ Regenerate with render_scope.py.
 # SET scope review
 
 This proposal starts with Python voting rules, traces a changed vote through HTTP and SQL, then asks students to explain a supplied incident and defend a repair on a changed case.
-Students can inspect the [working source, fault changes and all repairs](../course-decisions/cdr/CDR-006.md) throughout.
+Students can inspect the [working source, fault changes and all repairs](../course-decisions/cdr/release_changes_together.md) throughout.
 See the [plan register](../plans/README.md) for the teaching order and individual plans.
-See the [Lecture Polls project](../course-decisions/cdr/CDR-002.md) for current planning.
+See the [Lecture Polls project](../course-decisions/cdr/evaluate_lecture_polls.md) for current planning.
 
 Students follow one system from a clean checkout through a customer incident.
 The target is individual investigation in a familiar system using supplied tools, diagrams and patches.
@@ -24,7 +24,7 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Staff supply infrastructure, diagrams and decision records.
 - **What gives way if labs run long?**
   Measure both builds in [the revision lab](../plans/integration.md#early-staging-exercises-proposal), including SSH login and cloning the public fork over HTTPS on a basic VM.
-  Students use a [supplied command](../course-decisions/cdr/CDR-001.md) in the revision and persistence labs, deploy manually in the staging lab and resume the command in subsequent practice labs.
+  Students use a [supplied command](../course-decisions/cdr/deploy_from_source.md) in the revision and persistence labs, deploy manually in the staging lab and resume the command in subsequent practice labs.
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
   In the staging lab, time the first [OpenObserve lookup](../plans/observability.md#introducing-openobserve) alongside the network checks.

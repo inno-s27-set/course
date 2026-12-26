@@ -195,7 +195,7 @@ Why CS:
 ### The app
 
 - P: Which system to use in the course?
-  - CS: [Lecture Polls](design/course-decisions/cdr/CDR-002.md) for the pilot
+  - CS: [Lecture Polls](design/course-decisions/cdr/evaluate_lecture_polls.md) for the pilot
     - W1: Students can predict a tally in Python and trace a changed vote through HTTP and SQL.
     - L1: The application still needs implementation and a first-year trial.
 

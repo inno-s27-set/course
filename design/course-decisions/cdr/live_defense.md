@@ -1,4 +1,10 @@
-# CDR-007 — Check individual reasoning in a live defense
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/live_defense.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:live_defense · Check individual reasoning in a live defense
 
 Current exam direction, 20 December 2026.
 Capacity remains unverified.

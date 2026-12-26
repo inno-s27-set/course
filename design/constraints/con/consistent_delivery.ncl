@@ -8,6 +8,6 @@
   body = m%"
     Different instructors must be able to teach the course and assess the same evidence consistently.
 
-    See [lab preparation](../../course-decisions/cdr/CDR-003.md#what-to-teach-first).
+    See [lab preparation](../../course-decisions/cdr/evaluate_supplied_repairs.md#what-to-teach-first).
   "%,
 } | (import "../constraint.ncl")

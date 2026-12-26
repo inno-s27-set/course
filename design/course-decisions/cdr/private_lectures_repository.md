@@ -1,11 +1,17 @@
-# CDR-011 — Keep lectures in one private repository and release them steadily
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/private_lectures_repository.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:private_lectures_repository · Keep lectures in one private repository and release them steadily
 
 Accepted on 25 December 2026.
 
 ## Decision
 
 Pin one private repository, [`inno-s27-set/lectures`](https://github.com/inno-s27-set/lectures), as the `lectures/` course submodule.
-Set `update = none`, as for the private labs in [CDR-010](CDR-010.md).
+Set `update = none`, as for the private labs in [CDR:private_labs_repository](private_labs_repository.md).
 Assume every instructor has access to it.
 Instructors initialize the pinned checkout before validating weekly plans or building a deck:
 
