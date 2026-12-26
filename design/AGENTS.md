@@ -101,39 +101,39 @@ Review the generated diffs, then run the drift checks and tests.
 ```sh
 uv run python -B wiki/build.py --check
 uv run python -B design/helpers/plans.py
-uv run python -B design/helpers/render_constraint_records.py
-uv run python -B design/helpers/render_competency_records.py
-uv run python -B design/helpers/render_pain_point_records.py
-uv run python -B design/helpers/render_risk_records.py
-uv run python -B design/helpers/render_tos_records.py
-uv run python -B design/helpers/render_decision_records.py
-uv run python -B design/helpers/render_registry.py
-uv run python -B design/helpers/render_scope.py
-uv run python -B design/helpers/render_prerequisites.py
-uv run python -B design/helpers/render_coverage.py
-uv run python -B design/helpers/render_revision.py
-uv run python -B design/helpers/render_competencies.py
-uv run python -B design/helpers/render_tools.py
-uv run python -B design/helpers/render_briefs.py
-uv run python -B design/helpers/render_readiness.py
-uv run python -B design/helpers/render_constraint_records.py --check
-uv run python -B design/helpers/render_competency_records.py --check
-uv run python -B design/helpers/render_pain_point_records.py --check
-uv run python -B design/helpers/render_risk_records.py --check
-uv run python -B design/helpers/render_tos_records.py --check
-uv run python -B design/helpers/render_decision_records.py --check
-uv run python -B design/helpers/render_registry.py --check
-uv run python -B design/helpers/render_scope.py --check
-uv run python -B design/helpers/render_prerequisites.py --check
-uv run python -B design/helpers/render_coverage.py --check
-uv run python -B design/helpers/render_revision.py --check
-uv run python -B design/helpers/render_competencies.py --check
-uv run python -B design/helpers/render_tools.py --check
-uv run python -B design/helpers/render_briefs.py --check
-uv run python -B design/helpers/render_readiness.py --check
+uv run python -B design/helpers/render/render_constraint_records.py
+uv run python -B design/helpers/render/render_competency_records.py
+uv run python -B design/helpers/render/render_pain_point_records.py
+uv run python -B design/helpers/render/render_risk_records.py
+uv run python -B design/helpers/render/render_tos_records.py
+uv run python -B design/helpers/render/render_decision_records.py
+uv run python -B design/helpers/render/render_registry.py
+uv run python -B design/helpers/render/render_scope.py
+uv run python -B design/helpers/render/render_prerequisites.py
+uv run python -B design/helpers/render/render_coverage.py
+uv run python -B design/helpers/render/render_revision.py
+uv run python -B design/helpers/render/render_competencies.py
+uv run python -B design/helpers/render/render_tools.py
+uv run python -B design/helpers/render/render_briefs.py
+uv run python -B design/helpers/render/render_readiness.py
+uv run python -B design/helpers/render/render_constraint_records.py --check
+uv run python -B design/helpers/render/render_competency_records.py --check
+uv run python -B design/helpers/render/render_pain_point_records.py --check
+uv run python -B design/helpers/render/render_risk_records.py --check
+uv run python -B design/helpers/render/render_tos_records.py --check
+uv run python -B design/helpers/render/render_decision_records.py --check
+uv run python -B design/helpers/render/render_registry.py --check
+uv run python -B design/helpers/render/render_scope.py --check
+uv run python -B design/helpers/render/render_prerequisites.py --check
+uv run python -B design/helpers/render/render_coverage.py --check
+uv run python -B design/helpers/render/render_revision.py --check
+uv run python -B design/helpers/render/render_competencies.py --check
+uv run python -B design/helpers/render/render_tools.py --check
+uv run python -B design/helpers/render/render_briefs.py --check
+uv run python -B design/helpers/render/render_readiness.py --check
 uv run pytest
 for lab in labs/lab-?? design/helpers/fixtures/lab-07; do
-  uv run python -B design/helpers/render_lab_readmes.py "$lab" --check || break
+  uv run python -B design/helpers/render/render_lab_readmes.py "$lab" --check || break
 done
 ```
 

@@ -11,7 +11,7 @@ import unittest
 
 from labs import load_lab, resolve
 from plans import HELPERS
-from render_lab_readmes import generate
+from render.render_lab_readmes import generate
 
 
 class LabTests(unittest.TestCase):

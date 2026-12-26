@@ -63,8 +63,8 @@ For all ten [lab directories](#instructor-checkout), run these commands from the
 
 ```sh
 for lab in labs/lab-??; do
-  uv run python -B design/helpers/render_lab_readmes.py "$lab" || break
-  uv run python -B design/helpers/render_lab_readmes.py "$lab" --check || break
+  uv run python -B design/helpers/render/render_lab_readmes.py "$lab" || break
+  uv run python -B design/helpers/render/render_lab_readmes.py "$lab" --check || break
 done
 ```
 
@@ -74,8 +74,8 @@ Run the second command before publication to detect missing or changed output wi
 
 ```sh
 lab=design/helpers/fixtures/lab-07
-uv run python -B design/helpers/render_lab_readmes.py "$lab"
-uv run python -B design/helpers/render_lab_readmes.py "$lab" --check
+uv run python -B design/helpers/render/render_lab_readmes.py "$lab"
+uv run python -B design/helpers/render/render_lab_readmes.py "$lab" --check
 ```
 
 To prepare a [student release](#prepare-and-publish-a-lab), choose a new directory outside the private checkout.
@@ -90,7 +90,7 @@ Stage the fixture and run the first exercise from the student directory.
 
 ```sh
 release="$(mktemp -d)/lab-07"
-uv run python -B design/helpers/render_lab_readmes.py "$lab" --release "$release" \
+uv run python -B design/helpers/render/render_lab_readmes.py "$lab" --release "$release" \
   --include lab/exercises/exercise-01/events.csv
 (cd "$release/lab/exercises/exercise-01" && cat README.md && cat events.csv)
 ```

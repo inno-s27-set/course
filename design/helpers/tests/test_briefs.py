@@ -6,9 +6,9 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from plans import HELPERS, load_plans
-from render_briefs import exercise_requirements, generate, render, specification_gaps
-from render_competencies import load_competencies
-from render_tools import coverage, inventory
+from render.render_briefs import exercise_requirements, generate, render, specification_gaps
+from render.render_competencies import load_competencies
+from render.render_tools import coverage, inventory
 
 
 class BriefTests(unittest.TestCase):

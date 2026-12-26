@@ -1,9 +1,9 @@
 """Check lecture ownership, slide coverage and timing."""
 from unittest.mock import patch
 
-from render_competencies import load_competencies, model
-from render_scope import views
-from render_tools import coverage, inventory
+from render.render_competencies import load_competencies, model
+from render.render_scope import views
+from render.render_tools import coverage, inventory
 from simulate_workload import schedule
 from plans import CURRICULUM, check_sources, export_nickel, load_plans, validate
 

@@ -77,10 +77,10 @@ The checker, web interface and deployment workflows are design decisions and pro
   Local external references may be absent in another checkout.
 - Edit [teaching plans](plans/README.md) for weekly records and [scope-intro.template.md](curriculum/scope-intro.template.md) for the review introduction.
   Update the relevant handwritten notes alongside them.
-  Regenerate [scope.md](curriculum/scope.md) from the repository root with `uv run python design/helpers/render_scope.py` (the uv environment supplies Python 3.13).
+  Regenerate [scope.md](curriculum/scope.md) from the repository root with `uv run python design/helpers/render/render_scope.py` (the uv environment supplies Python 3.13).
   The same command generates [counting guide](plans/plan/PLAN-07/README.md) from [plan.ncl](plans/plan/PLAN-07/plan.ncl) and the weekly schedule.
   Keep both generated files with their inputs.
-- Run `uv run python design/helpers/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
+- Run `uv run python design/helpers/render/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
   Use `.vscode/eslint/node_modules/.bin/eslint` on changed Markdown files when available.
   Check staged and unstaged changes separately.
 - Run `uv run python design/helpers/simulate_workload.py --all` to review the workload scenarios across teaching plans.

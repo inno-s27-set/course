@@ -3,9 +3,9 @@ from copy import deepcopy
 import re
 import unittest
 
-from render_scope import HELPERS, activity_operations, render_pilot
+from render.render_scope import HELPERS, activity_operations, render_pilot
 from plans import load_plans, operation_ref, wiki_path
-from render_competencies import html, load_competencies, model
+from render.render_competencies import html, load_competencies, model
 
 
 class ReviewTests(unittest.TestCase):

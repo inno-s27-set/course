@@ -1,4 +1,7 @@
 """Generate risk pages and the ranked risk index from Nickel sources."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 import json
 

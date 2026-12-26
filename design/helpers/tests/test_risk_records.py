@@ -4,7 +4,7 @@ from shutil import copy, copytree
 import pytest
 
 from plans import export_nickel
-from render_risk_records import HELPERS, generate, priority
+from render.render_risk_records import HELPERS, generate, priority
 
 
 @pytest.fixture

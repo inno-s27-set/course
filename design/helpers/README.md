@@ -12,7 +12,7 @@ For exercise READMEs, [pass the lab checkout](../labs/lifecycle.md#generate-and-
 
 Run all helper tests from the repository root with `uv run pytest design/helpers/tests`.
 
-With the private assessment submodule initialized, run `uv run python -B design/helpers/render_quizzes.py` to regenerate the weekly quiz pages beside their sources in `assessment/quizzes/quiz/`.
+With the private assessment submodule initialized, run `uv run python -B design/helpers/render/render_quizzes.py` to regenerate the weekly quiz pages beside their sources in `assessment/quizzes/quiz/`.
 Add `--check` to verify those pages without writing them.
 The [quiz contract](../assessment/quiz.ncl) defines the fields for each question.
 
@@ -82,8 +82,8 @@ Write links relative to the adjacent Markdown page.
 Update the evidence and status together, then regenerate the pages and [index](../assumptions/README.md#index).
 
 ```sh
-uv run python -B design/helpers/render_assumption_records.py
-uv run python -B design/helpers/render_assumption_records.py --check
+uv run python -B design/helpers/render/render_assumption_records.py
+uv run python -B design/helpers/render/render_assumption_records.py --check
 uv run pytest design/helpers/tests/test_assumption_records.py
 ```
 
@@ -98,8 +98,8 @@ Write links relative to the adjacent Markdown page.
 The renderer checks IDs, filenames and local constraint links and groups the [index](../constraints/README.md) by topic.
 
 ```sh
-uv run python -B design/helpers/render_constraint_records.py
-uv run python -B design/helpers/render_constraint_records.py --check
+uv run python -B design/helpers/render/render_constraint_records.py
+uv run python -B design/helpers/render/render_constraint_records.py --check
 uv run pytest design/helpers/tests/test_constraint_records.py
 ```
 
@@ -120,8 +120,8 @@ The registry and HTML review check the generated pages and index table against t
 From the course root, run the following commands.
 
 ```sh
-uv run python -B design/helpers/render_competency_records.py
-uv run python -B design/helpers/render_competency_records.py --check
+uv run python -B design/helpers/render/render_competency_records.py
+uv run python -B design/helpers/render/render_competency_records.py --check
 uv run pytest design/helpers/tests/test_competency_records.py
 ```
 
@@ -140,8 +140,8 @@ Record the evidence date, location within the source and limitations in `source`
 Keep shared evidence notes and the risk review outside the generated index markers in the [guide](../pain-points/README.md).
 
 ```sh
-uv run python -B design/helpers/render_pain_point_records.py
-uv run python -B design/helpers/render_pain_point_records.py --check
+uv run python -B design/helpers/render/render_pain_point_records.py
+uv run python -B design/helpers/render/render_pain_point_records.py --check
 uv run pytest design/helpers/tests/test_pain_point_records.py
 ```
 
@@ -153,8 +153,8 @@ Write links relative to the generated page beside the source.
 Keep iteration-wide review guidance outside the generated index markers.
 
 ```sh
-uv run python -B design/helpers/render_tos_records.py
-uv run python -B design/helpers/render_tos_records.py --check
+uv run python -B design/helpers/render/render_tos_records.py
+uv run python -B design/helpers/render/render_tos_records.py --check
 uv run pytest design/helpers/tests/test_tos_records.py
 ```
 
@@ -171,8 +171,8 @@ The renderer checks links to risk pages there and flags mismatched risk IDs.
 Run these commands from the course root and commit the generated pages and index with their sources.
 
 ```sh
-uv run python -B design/helpers/render_risk_records.py
-uv run python -B design/helpers/render_risk_records.py --check
+uv run python -B design/helpers/render/render_risk_records.py
+uv run python -B design/helpers/render/render_risk_records.py --check
 uv run pytest design/helpers/tests/test_risk_records.py
 ```
 
@@ -187,8 +187,8 @@ Write section links relative to the adjacent Markdown page.
 Run these commands from the course root and commit the generated pages and index with their sources.
 
 ```sh
-uv run python -B design/helpers/render_decision_records.py
-uv run python -B design/helpers/render_decision_records.py --check
+uv run python -B design/helpers/render/render_decision_records.py
+uv run python -B design/helpers/render/render_decision_records.py --check
 uv run pytest design/helpers/tests/test_decision_records.py
 ```
 
@@ -241,8 +241,8 @@ Commit the generated file with the catalog changes.
 The check compares the registry with the indexed records without writing files.
 
 ```sh
-uv run python -B design/helpers/render_registry.py
-uv run python -B design/helpers/render_registry.py --check
+uv run python -B design/helpers/render/render_registry.py
+uv run python -B design/helpers/render/render_registry.py --check
 uv run pytest design/helpers/tests/test_registry.py
 ```
 
@@ -355,7 +355,7 @@ Labs 02–09 reserve 80 minutes for the shared routine.
 A draft without a summary `check` needs no competency target.
 The [earlier teaching notes](../curriculum/weeks.md) preserve the original examples and numbering.
 
-Run `uv run python -B design/helpers/render_scope.py` from the repository root.
+Run `uv run python -B design/helpers/render/render_scope.py` from the repository root.
 The uv environment supplies Python 3.13 and py-nickel.
 The scope renderer generates the register, each plan README and the [scope review](../curriculum/scope.md) using the [introduction template](../curriculum/scope-intro.template.md).
 Run `uv run pytest design/helpers/tests/plans` and the [full design checks](../AGENTS.md#validate-from-the-repository-root) after editing shared inputs.
@@ -419,7 +419,7 @@ Put selected tools on each action.
 Give each outcome CMP IDs in `targets` and a `rationale` explaining what guided practice leaves untested.
 The pilot review reads the linked catalogue titles, so regenerate it after renaming a record.
 Commit generated documents alongside their inputs.
-Use `uv run python design/helpers/render_scope.py --check` to detect stale output.
+Use `uv run python design/helpers/render/render_scope.py --check` to detect stale output.
 
 ### Scheduling activities
 
@@ -612,7 +612,7 @@ Membership and reading links never supply teaching roles.
 ## Weekly planning review
 
 Open the [weekly review](../plans/review.md) before scheduling a new pilot.
-Run `uv run python -B design/helpers/render_readiness.py` after changing the sources.
+Run `uv run python -B design/helpers/render/render_readiness.py` after changing the sources.
 Use `--check` to detect drift.
 Keep editorial status, build availability and observed support separate.
 
@@ -670,7 +670,7 @@ Repeat the affected review or walkthrough before updating the revision.
 ## Review preparation before use
 
 Use the [instructor report](../coverage.md) to trace introductions and practice before each direct or indirect demand.
-The [renderer](render_coverage.py) uses the [course analysis](course_coverage.py), [weekly plans](../plans/README.md) and [weekly reviews](../curriculum/reviews/README.md) governed by the [coverage contract](../curriculum/coverage.ncl).
+The [renderer](render/render_coverage.py) uses the [course analysis](course_coverage.py), [weekly plans](../plans/README.md) and [weekly reviews](../curriculum/reviews/README.md) governed by the [coverage contract](../curriculum/coverage.ncl).
 Maintain [wiki terms](../../wiki/README.md) and [competencies](../competencies/README.md) through the [shared registry](#shared-nickel-registry).
 Follow the [teaching model](../model.md) when recording support, evidence and review limits.
 
@@ -678,8 +678,8 @@ With the [instructor checkout](../labs/lifecycle.md#instructor-checkout), run th
 
 ```sh
 uv run pytest design/helpers/tests/test_course_coverage.py
-uv run python -B design/helpers/render_coverage.py --check
-uv run python -B design/helpers/render_revision.py --check
+uv run python -B design/helpers/render/render_coverage.py --check
+uv run python -B design/helpers/render/render_revision.py --check
 ```
 
 Both checks compare the formatted result with the saved page without writing it.
@@ -690,8 +690,8 @@ Curriculum findings remain advisory.
 After changing the evidence, regenerate both pages, review the diff and repeat the checks.
 
 ```sh
-uv run python -B design/helpers/render_coverage.py
-uv run python -B design/helpers/render_revision.py
+uv run python -B design/helpers/render/render_coverage.py
+uv run python -B design/helpers/render/render_revision.py
 ```
 
 ## Review topic coverage by week
@@ -714,8 +714,8 @@ Regenerate after changing topic members, catalogue titles, teaching links or wee
 Run from the repository root and commit the review with its inputs.
 
 ```sh
-uv run python -B design/helpers/render_scope.py
-uv run python -B design/helpers/render_scope.py --check
+uv run python -B design/helpers/render/render_scope.py
+uv run python -B design/helpers/render/render_scope.py --check
 uv run pytest design/helpers/tests/plans
 uv run pytest design/helpers/tests/test_workload.py
 ```
@@ -769,8 +769,8 @@ A later role can still be visible when earlier coverage is unknown.
 Generating the prerequisite review requires the same pinned labs checkout as weekly plan validation.
 
 ```sh
-uv run python -B design/helpers/render_prerequisites.py
-uv run python -B design/helpers/render_prerequisites.py --check
+uv run python -B design/helpers/render/render_prerequisites.py
+uv run python -B design/helpers/render/render_prerequisites.py --check
 uv run pytest design/helpers/tests/test_prerequisites.py
 ```
 
@@ -815,8 +815,8 @@ Without a checkpoint, only previous weeks establish prior practice.
 Regenerate after changing the inputs, including operation links or tool titles, and commit the review with them.
 
 ```sh
-uv run python -B design/helpers/render_tools.py
-uv run python -B design/helpers/render_tools.py --check
+uv run python -B design/helpers/render/render_tools.py
+uv run python -B design/helpers/render/render_tools.py --check
 uv run pytest design/helpers/tests/test_tools.py
 ```
 
@@ -847,8 +847,8 @@ Run these commands from the repository root.
 The uv environment supplies Python 3.13 and py-nickel.
 
 ```sh
-uv run python -B design/helpers/render_competencies.py
-uv run python -B design/helpers/render_competencies.py --check
+uv run python -B design/helpers/render/render_competencies.py
+uv run python -B design/helpers/render/render_competencies.py --check
 uv run pytest design/helpers/tests/test_competencies.py
 ```
 

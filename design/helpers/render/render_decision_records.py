@@ -1,4 +1,7 @@
 """Generate course decision pages and the index table from CDR sources."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 
 from catalog_records import generate_records, index_table

@@ -4,8 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from render_competencies import html, load_competencies, model
-from render_scope import views
+from render.render_competencies import html, load_competencies, model
+from render.render_scope import views
 from plans import CURRICULUM, check_sources, load_plans
 
 from .support import PlanTestCase

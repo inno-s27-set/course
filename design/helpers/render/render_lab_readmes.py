@@ -1,4 +1,7 @@
 """Generate student exercise READMEs, check them or stage a standalone release."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 from pathlib import Path
 from shutil import copy2

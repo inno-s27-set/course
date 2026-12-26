@@ -1,4 +1,7 @@
 """Generate shared Nickel bindings from course catalogs and weekly outcomes."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 import json
 import os
@@ -7,7 +10,7 @@ import re
 
 from nickel import NickelException, run as nickel_run
 
-from render_competency_records import generate as competency_records
+from render.render_competency_records import generate as competency_records
 from plans import HELPERS, nickel_error_text, outcome_ref
 from wiki import build
 
@@ -81,7 +84,7 @@ def generate(design, check):
     output = design / "registry.ncl"
     if check:
         if not output.is_file() or output.read_text() != result:
-            raise ValueError("Stale registry.ncl. Run uv run python design/helpers/render_registry.py")
+            raise ValueError("Stale registry.ncl. Run uv run python design/helpers/render/render_registry.py")
     else:
         output.write_text(result)
 

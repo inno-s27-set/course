@@ -1,4 +1,7 @@
 """Generate constraint pages and the topic index from CON sources."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 
 from catalog_records import generate_records

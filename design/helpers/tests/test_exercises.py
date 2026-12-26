@@ -7,11 +7,11 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from plans import check_directory, check_sources, load_plans, validate
-from render_briefs import exercise_requirements, generate, render
-from render_competencies import load_competencies, model
-from render_readiness import build_status, evidence, input_revision
-from render_scope import views
-from render_tools import render as tool_review
+from render.render_briefs import exercise_requirements, generate, render
+from render.render_competencies import load_competencies, model
+from render.render_readiness import build_status, evidence, input_revision
+from render.render_scope import views
+from render.render_tools import render as tool_review
 from simulate_workload import schedule
 
 from .exercise_sources import EX, LAB, PLAN

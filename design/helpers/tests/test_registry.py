@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from plans import export_nickel
-from render_registry import HELPERS, generate
+from render.render_registry import HELPERS, generate
 
 
 def export(path):

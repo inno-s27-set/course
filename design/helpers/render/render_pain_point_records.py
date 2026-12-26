@@ -1,4 +1,7 @@
 """Generate pain point pages and the index from Nickel sources."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 
 from catalog_records import generate_records, index_table

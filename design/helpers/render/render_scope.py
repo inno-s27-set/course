@@ -1,4 +1,7 @@
 """Generate the proposed scope review with Python 3.11+."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 from posixpath import normpath
 from typing import NamedTuple
@@ -452,6 +455,6 @@ if __name__ == "__main__":
     for view, result in format_pages(views(load_plans())).items():
         if args.check:
             if not view.exists() or view.read_text() != result:
-                parser.error(f"Stale {view}. Regenerate with uv run python design/helpers/render_scope.py")
+                parser.error(f"Stale {view}. Regenerate with uv run python design/helpers/render/render_scope.py")
         else:
             view.write_text(result)

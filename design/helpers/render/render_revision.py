@@ -1,4 +1,7 @@
 """Generate student revision tables from public teaching opportunities."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 from collections import defaultdict
 from html import escape
@@ -6,7 +9,7 @@ from html import escape
 from course_coverage import load_course
 from format_views import format_page
 from plans import CURRICULUM, generated_notice, operation_slug, qualify_activity
-from render_scope import catalogue_link
+from render.render_scope import catalogue_link
 
 OUTPUT = CURRICULUM.parent / "revision.md"
 ROLES = {

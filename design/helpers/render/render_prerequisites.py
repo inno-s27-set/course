@@ -1,11 +1,14 @@
 """Trace lab entry requirements and activity assumptions against scheduled evidence."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 from collections import defaultdict
 from typing import NamedTuple
 
 from format_views import format_page
 from plans import CURRICULUM, activity_ref, activity_slug, exercise_part, exercise_ref, item_folder, generated_notice, lecture_activity_ref, load_plans
-from render_scope import catalogue_link, teaching_rows
+from render.render_scope import catalogue_link, teaching_rows
 
 
 class Event(NamedTuple):

@@ -4,7 +4,7 @@ from shutil import copy, copytree
 import pytest
 
 from plans import export_nickel
-from render_decision_records import HELPERS, generate
+from render.render_decision_records import HELPERS, generate
 
 
 @pytest.fixture

@@ -5,8 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-import render_coverage
-import render_revision
+from render import render_coverage
+from render import render_revision
 from course_coverage import analyze, load_course
 from plans import HELPERS
 

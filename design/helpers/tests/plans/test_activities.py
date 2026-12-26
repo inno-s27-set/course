@@ -1,7 +1,7 @@
 """Check scheduled activities, outcomes and exercise requirements."""
 from unittest.mock import patch
 
-from render_scope import views
+from render.render_scope import views
 from plans import export_nickel, heading_anchor, load_plans, validate
 
 from .support import PlanTestCase

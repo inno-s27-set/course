@@ -4,7 +4,7 @@ from shutil import copy, copytree
 from tempfile import TemporaryDirectory
 import unittest
 
-from render_competency_records import HELPERS, generate
+from render.render_competency_records import HELPERS, generate
 
 
 class CompetencyTests(unittest.TestCase):

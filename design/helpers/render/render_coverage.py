@@ -1,4 +1,7 @@
 """Generate the instructor review of teaching and preparation before use."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 from collections import Counter, defaultdict
 from html import escape
@@ -7,7 +10,7 @@ from course_coverage import compare, load_course
 from catalog_records import load_records
 from format_views import format_page
 from plans import CURRICULUM, course_terms, generated_notice
-from render_scope import catalogue_link
+from render.render_scope import catalogue_link
 
 OUTPUT = CURRICULUM.parent / "coverage.md"
 INTRO = """# Preparation before use

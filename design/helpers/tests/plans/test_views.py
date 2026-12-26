@@ -1,7 +1,7 @@
 """Check weekly pages and week numbers across reviews."""
-from render_competencies import html, load_competencies, model
-from render_scope import views
-from render_tools import render as render_tools
+from render.render_competencies import html, load_competencies, model
+from render.render_scope import views
+from render.render_tools import render as render_tools
 from plans import CURRICULUM, load_plans
 
 from .support import PlanTestCase

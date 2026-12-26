@@ -3,7 +3,7 @@ from shutil import copy, copytree
 
 import pytest
 
-from render_assumption_records import HELPERS, generate
+from render.render_assumption_records import HELPERS, generate
 
 
 @pytest.fixture

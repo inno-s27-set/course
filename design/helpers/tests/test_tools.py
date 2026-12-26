@@ -5,8 +5,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from plans import PLANS, load_plans, wiki_path
-from render_competencies import load_competencies
-from render_tools import coverage, generate, Use, inventory, render
+from render.render_competencies import load_competencies
+from render.render_tools import coverage, generate, Use, inventory, render
 
 
 class ToolTests(unittest.TestCase):

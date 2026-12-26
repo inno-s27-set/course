@@ -1,4 +1,7 @@
 """Report weekly design coverage and check recorded evidence against its inputs."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 from hashlib import sha256
 import json
@@ -7,8 +10,8 @@ import re
 from format_views import format_page
 from plans import competency_page
 from plans import HELPERS, activity_operations, catalogue_title, export_nickel, generated_notice, load_plans, operation_ref_for_step, scheduled
-from render_briefs import exercise_requirements, specification_gaps
-from render_competencies import load_competencies
+from render.render_briefs import exercise_requirements, specification_gaps
+from render.render_competencies import load_competencies
 
 DESIGN = HELPERS.parent
 LEVELS = ("Outline", "Learning design", "Activity design", "Implementation specification")

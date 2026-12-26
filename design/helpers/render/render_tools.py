@@ -1,4 +1,7 @@
 """Generate the weekly tool exposure review with Python 3.11+."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 from collections import defaultdict
 from dataclasses import dataclass
@@ -7,7 +10,7 @@ import re
 from format_views import format_page
 from plans import (CURRICULUM, PLANS, activity_operations, course_terms, exercise_part, generated_notice, load_plans,
                    operation_ref_for_step, scheduled, validate_operation, wiki_path)
-from render_competencies import load_competencies
+from render.render_competencies import load_competencies
 
 OUTPUT = CURRICULUM / "tools.md"
 CATEGORIES = ("Staff supply", "Mentioned", "Demonstrated", "Practised", "Assumed",
@@ -218,7 +221,7 @@ def generate(output, check):
     result = format_page(output, render(plans, load_competencies(), PLANS))
     if check:
         if not output.exists() or output.read_text() != result:
-            raise ValueError("Stale tools.md. Regenerate with uv run python design/helpers/render_tools.py")
+            raise ValueError("Stale tools.md. Regenerate with uv run python design/helpers/render/render_tools.py")
     else:
         output.write_text(result)
 

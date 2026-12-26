@@ -1,13 +1,16 @@
 """Build the offline SET review with Python 3.11+."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 from html import escape
 import re
 import sqlite3
 
 from catalog_records import LOCAL_PAGE_LINK
-from render_competency_records import generate as competency_records
+from render.render_competency_records import generate as competency_records
 from format_views import format_page
-from render_scope import render_pilot
+from render.render_scope import render_pilot
 from plans import competency_page
 from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, outcome_ref, scheduled, validate
 
@@ -411,7 +414,7 @@ if __name__ == "__main__":
     db.close()
     if args.check:
         if not path.exists() or path.read_text() != output:
-            raise SystemExit("Regenerate with uv run python design/helpers/render_competencies.py")
+            raise SystemExit("Regenerate with uv run python design/helpers/render/render_competencies.py")
     else:
         path.write_text(output)
     for row in coverage:

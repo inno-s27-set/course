@@ -1,9 +1,12 @@
 """Render private quiz specifications from the instructor checkout."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 import sys
 
 from plans import HELPERS, LEVELS, export_nickel, generated_notice, load_plans
-from render_competencies import load_competencies
+from render.render_competencies import load_competencies
 
 
 QUIZZES = HELPERS.parents[1] / "assessment/quizzes/quiz"

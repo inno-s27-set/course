@@ -3,7 +3,7 @@ import unittest
 
 from labs import load_lab
 from plans import HELPERS, entry_requirements
-from render_prerequisites import render, trace
+from render.render_prerequisites import render, trace
 
 
 ITEM = "CONCEPT@TOPIC:database//composite_key"

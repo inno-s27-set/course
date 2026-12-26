@@ -1,8 +1,8 @@
 """Check teaching links and topic evidence across weeks."""
 from copy import deepcopy
 
-from render_competencies import load_competencies, model
-from render_scope import topic_coverage, topic_memberships, views
+from render.render_competencies import load_competencies, model
+from render.render_scope import topic_coverage, topic_memberships, views
 from plans import CURRICULUM, load_plans, validate
 
 from .support import PlanTestCase

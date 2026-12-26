@@ -1,4 +1,7 @@
 """Generate the competency pages and index table from CMP sources."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 from textwrap import indent
 

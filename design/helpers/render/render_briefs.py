@@ -1,4 +1,7 @@
 """Generate instructor implementation briefs from weekly scope and scheduled work."""
+if not __package__:
+    import _bootstrap
+
 import argparse
 
 from format_views import format_pages
