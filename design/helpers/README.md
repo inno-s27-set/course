@@ -14,6 +14,7 @@ Run all helper tests from the repository root with `uv run pytest design/helpers
 - [Edit a competency](#edit-a-competency)
 - [Edit a tool](#edit-a-tool)
 - [Shared Nickel registry](#shared-nickel-registry)
+  - [Reference format](#reference-format)
 - [Define a problem](#define-a-problem)
 - [Edit a teaching plan](#edit-a-teaching-plan)
   - [Detailed lab plans](#detailed-lab-plans)
