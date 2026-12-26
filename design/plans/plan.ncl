@@ -20,6 +20,8 @@ let Session = import "session.ncl" in
   lecture | optional | Session,
   lab | optional | std.contract.any_of [Lab, Defense],
   outcomes | optional | Array contracts.outcome | std.array.NonEmpty,
+  check-order | optional | not_exported,
+  check-by-id | optional | not_exported,
   checks | optional | Array contracts.check,
   ..
 }

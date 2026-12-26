@@ -1,3 +1,4 @@
+let contracts = import "../../../contracts.ncl" in
 let r = import "../../../registry.ncl" in
 let { resources, ordered-outcomes, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-07/session.ncl" in
@@ -33,9 +34,10 @@ let lookup = session.activity.lookup in
     r.outcomes.plan-07.vary-case,
   ],
   lecture = session,
-  checks = [
-    {
-      id = "quiz",
+  checks = contracts.ordered check-order check-by-id,
+  check-order | not_exported = ["quiz"],
+  check-by-id | not_exported | contracts.check-definitions = {
+    quiz = {
       no-software = "Use supplied test inputs on paper.",
       tested-tools = [],
       kind = "Proposed quiz",
@@ -43,6 +45,6 @@ let lookup = session.activity.lookup in
       evidence = "Ask students to judge a different claim using supplied test inputs.",
       limit = "This probes individual reasoning but cannot demonstrate that the student ran the tests.",
     },
-  ],
+  },
   lab = LAB,
 }

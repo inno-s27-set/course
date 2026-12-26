@@ -30,7 +30,8 @@ LAB = """{
 }
 """
 
-EX = """{
+EX = """let contracts = import "../../../../../design/contracts.ncl" in
+{
   minutes = 100,
   student = { title = "Compare", sections = [{ heading = "Run", text = "Compare." }] },
   requires = [],
@@ -38,9 +39,10 @@ EX = """{
   capabilities = {
     replay = "Run each candidate on a fresh pair.",
   },
-  checks = [
-    {
-      id = "prediction",
+  checks = contracts.ordered check-order check-by-id,
+  check-order | not_exported = ["prediction", "verdict"],
+  check-by-id | not_exported | contracts.check-definitions = {
+    prediction = {
       checkpoint = "run",
       outcomes = ["OUT:compare"],
       kind = "Sample",
@@ -48,8 +50,7 @@ EX = """{
       limit = "On paper",
       no-software = "Read the prediction.",
     },
-    {
-      id = "verdict",
+    verdict = {
       checkpoint = "judge",
       outcomes = ["OUT:compare"],
       kind = "Sample",
@@ -57,7 +58,7 @@ EX = """{
       limit = "One input",
       software-need = "Supply two independent replay inputs.",
     },
-  ],
+  },
   activities = [
     {
       id = "run",

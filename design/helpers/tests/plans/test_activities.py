@@ -1,6 +1,7 @@
 """Check scheduled activities, outcomes and exercise requirements."""
 from unittest.mock import patch
 
+from render.render_competencies import load_competencies
 from render.render_scope import views
 from plans import export_nickel, heading_anchor, load_plans, validate
 
@@ -68,16 +69,53 @@ class ActivityTests(PlanTestCase):
         self.assertIn("New seed.", baseline["software-need"])
         self.assertNotIn("New seed.", baseline["evidence"])
 
+    def test_checks_are_addressable_by_owner_and_local_id(self):
+        probe = self.root / "checks.ncl"
+        probe.write_text("""
+            let plan = import "plan/PLAN-07/plan.ncl" in
+            {
+              quiz = plan.check-by-id.quiz.id,
+              submission = plan.lab.check-by-id.api-count.id,
+              demo = plan.lab.exercises.EX-02.check-by-id.filter-demo.checkpoint,
+            }
+        """)
+        self.assertEqual(export_nickel(probe), {
+            "quiz": "quiz", "submission": "api-count", "demo": "page",
+        })
+
+    def test_check_order_must_list_each_local_id_once(self):
+        labs = self.copy_lab_sources("07")
+        path = labs / "lab-07/lab/lab.ncl"
+        source = path.read_text()
+        for case, replacement in [("missing", ""), ("duplicate", '"api-count",'),
+                                  ("unknown", '"unknown",')]:
+            with self.subTest(case=case):
+                path.write_text(source.replace('"api-filter",', replacement, 1))
+                with self.assertRaisesRegex(ValueError, "contract"):
+                    export_nickel(path)
+
     def test_checks_follow_exercises_then_submission_then_quiz(self):
         source = export_nickel(self.records / "PLAN-07/plan.ncl")
         self.assertEqual([c["id"] for c in source["checks"]], ["quiz"])
         trace = source["lab"]["exercises"]["EX-02"]["checks"][0]
         self.assertEqual(trace["checkpoint"], "page")
-        checks = load_plans(self.root)["count"]["checks"]
+        plans = load_plans(self.root)
+        checks = plans["count"]["checks"]
         self.assertEqual([c["id"] for c in checks], [
             "baseline-check", "filter-demo", "replay-demo", "repeat-demo", "claim",
             "api-filter", "api-count", "report", "quiz"])
         self.assertEqual(checks[1]["checkpoint"], "ACT@LAB-07//EX-02//page")
+
+        self.assertEqual(checks[1]["outcomes"], ["OUT:trace-vote"])
+        curriculum = load_competencies()
+        self.assertEqual(set(curriculum["pilot"]), {c["id"] for c in checks})
+        self.assertEqual(curriculum["pilot"]["filter-demo"], ["Agreed", "Sample"])
+        self.assertEqual(curriculum["check-targets"]["filter-demo"], [
+            "CMP:trace-behavior", "CMP:inspect-stored-state", "CMP:reconcile-metric"])
+        page = views(plans, self.root)[self.records / "PLAN-07/README.md"]
+        table = page.split("## Assessment coverage", 1)[1]
+        positions = [table.index(c["evidence"]) for c in checks]
+        self.assertEqual(positions, sorted(positions))
 
     def test_shared_instructor_text_follows_outcome_edits(self):
         labs = self.copy_lab_sources("04", "07")

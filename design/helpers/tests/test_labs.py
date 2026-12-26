@@ -55,12 +55,17 @@ class LabTests(unittest.TestCase):
                 generate(isolated, check=True)
 
     def test_checkpoint_must_belong_to_its_exercise(self):
+        self.replace(self.exercise, 'let r =', 'let contracts = import "../../../../../design/contracts.ncl" in\nlet r =')
         self.replace(self.exercise, 'minutes = 45,', """
           minutes = 45,
-          checks = [{
-            id = "observe", kind = "Practice", checkpoint = "missing",
-            outcomes = ["OUT:compare"], evidence = "Show the row.", limit = "Guided.",
-          }],""")
+          checks = contracts.ordered check-order check-by-id,
+          check-order | not_exported = ["observe"],
+          check-by-id | not_exported | contracts.check-definitions = {
+            observe = {
+              kind = "Practice", checkpoint = "missing",
+              outcomes = ["OUT:compare"], evidence = "Show the row.", limit = "Guided.",
+            },
+          },""")
         with self.assertRaisesRegex(ValueError, "EX@LAB-07//EX-03.*missing"):
             load_lab(self.lab)
 

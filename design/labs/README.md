@@ -147,7 +147,8 @@ The [public fixture](../helpers/fixtures/lab-07/lab/lab.ncl) shows how to author
 For Labs 01–10, the `exercises` record in `lab/lab.ncl` maps local IDs to imported specs.
 The recommended order follows ascending IDs regardless of field order.
 The lab owns its environment, software requirements, stack, total time and shared routine.
-Each `exercise.ncl` owns its minutes, student instructions, teaching material and `checks`.
+Each `exercise.ncl` owns its minutes, student instructions, teaching material and checks.
+[Define checks by local ID](../helpers/README.md#edit-a-teaching-plan) in `check-by-id` and list them in `check-order`.
 For a sampled demonstration, set `checkpoint` to the local key of a student activity in the same exercise.
 Put checks of the submitted work as a whole in `lab/lab.ncl`.
 Keep quiz prompts in the weekly plan.

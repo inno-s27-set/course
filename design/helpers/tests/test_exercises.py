@@ -29,6 +29,7 @@ class ExerciseTests(unittest.TestCase):
         for path, text in ((self.source, PLAN), (self.exercise, EX)):
             path.parent.mkdir(parents=True)
             path.write_text(text)
+        (self.design / "contracts.ncl").symlink_to(Path(__file__).parents[2] / "contracts.ncl")
         self.lab = self.exercise.parents[2] / "lab.ncl"
         self.lab.write_text(LAB)
 
@@ -37,7 +38,7 @@ class ExerciseTests(unittest.TestCase):
 
     def test_local_and_qualified_keys_follow_the_same_contract(self):
         for old, new in (
-            ('id = "prediction"', 'id = "BadKey"'),
+            ('prediction', 'BadKey'),
             ('replay =', 'replay--case ='),
             ('id = "run"', 'id = "ACT@LAB-01//EX-01//run-"'),
             ('id = "run"', 'id = "ACT@LAB-01//run"'),

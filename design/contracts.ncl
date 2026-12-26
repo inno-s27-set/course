@@ -221,6 +221,10 @@ in
       in
       std.record.update "operations" operations activity
     ),
+  check-definitions =
+    std.contract.custom (fun _ definitions =>
+      'Ok (std.record.map (fun name body => body & { id = name }) definitions)
+    ),
   check = {
     id | LocalId,
     kind | Text,

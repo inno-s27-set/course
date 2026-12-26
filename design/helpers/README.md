@@ -391,6 +391,10 @@ Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectu
 Use the plan’s registry bindings for outcomes on each lecture activity in `session.ncl`.
 Write exercise checks in `exercise.ncl` and submission checks in `lab/lab.ncl`.
 Keep quiz prompts in the weekly plan.
+Define each check as a field of `check-by-id` with its local kebab-case ID.
+Put `check-order` immediately above that record and list every field exactly once in display order.
+Mark both fields `not_exported` and apply `contracts.check-definitions` to the record to derive each `id`.
+Export `checks = contracts.ordered check-order check-by-id` as in [Week 7](../plans/plan/PLAN-07/plan.ncl).
 The loader collects exercise checks in schedule order, then lab checks, then weekly checks.
 Check IDs must be unique across the week.
 Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
