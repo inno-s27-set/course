@@ -16,7 +16,8 @@ A customer may still be using an older build after the reviewed change passes CI
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Match the served build to the reviewed revision (`match-build`)
 

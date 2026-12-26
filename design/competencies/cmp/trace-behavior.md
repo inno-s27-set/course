@@ -16,7 +16,8 @@ A teammate using an architecture diagram needs to connect the responsibilities s
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Predict a visible state change (`predict-boundary`)
 

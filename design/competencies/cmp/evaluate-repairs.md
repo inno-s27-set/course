@@ -16,7 +16,8 @@ A reviewer must be able to spot a change that passes existing tests while violat
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Predict each patch’s behavior (`predict-patches`)
 

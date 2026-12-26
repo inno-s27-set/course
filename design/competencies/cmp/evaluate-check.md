@@ -16,7 +16,8 @@ A team relying on a passing suite needs to know which regressions could still re
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Identify what a check observes (`read-check`)
 

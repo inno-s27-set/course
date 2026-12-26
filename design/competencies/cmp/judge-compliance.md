@@ -16,7 +16,8 @@ A reviewer can accept a change for a specified workload while leaving performanc
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Choose a measurement and predict acceptance (`plan-measurement`)
 

@@ -18,7 +18,8 @@ std.contract.Sequence [
       | contracts.choice ["active", "retired"],
     origin
       | doc "Required for active records. Use given for confirmed conditions or requirements and derived for limits that follow from other constraints, assumptions or the current plan."
-      | optional | contracts.choice ["given", "derived"],
+      | optional
+      | contracts.choice ["given", "derived"],
     body
       | doc "Markdown explaining the limit and its effect on the course. State the given conditions or link the premises of a derived limit."
       | contracts.text,

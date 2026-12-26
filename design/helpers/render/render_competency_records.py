@@ -28,11 +28,15 @@ def overview(records):
 Open a competency to see the performance and evidence for each level.
 These proposals do not change the [exam grading rules](../assessment/grading.md).
 
-- **Entry** describes what instructors can assume at course start. None required means teaching can start without prior proficiency.
-- **Minimum** describes what a student would need to demonstrate to pass. No passing minimum means students practise the action without a separate pass requirement.
-- **Target** describes what regular teaching and practice aim to develop. It can equal or exceed the minimum.
+- **Entry** describes what instructors can assume at course start.
+  None required means teaching can start without prior proficiency.
+- **Minimum** describes what a student would need to demonstrate to pass.
+  No passing minimum means students practise the action without a separate pass requirement.
+- **Target** describes what regular teaching and practice aim to develop.
+  It can equal or exceed the minimum.
 
-Pending means instructors have yet to decide. Each judgment applies to one action."""
+Pending means instructors have yet to decide.
+Each judgment applies to one action."""
     return index_table(notice + "\n\n" + intro, rows) + "\n"
 
 
@@ -53,7 +57,8 @@ def render(ref, record):
     sections.extend(["## Description", record["description"], "## Why it matters", record["rationale"]])
     sections.append("## Proficiency by indicator")
     sections.append("See [proposed SET expectations](../../curriculum/expectations.md) for the meaning "
-                    "of entry, minimum and target. These proposals do not change grading rules.")
+                    "of entry, minimum and target.\n"
+                    "These proposals do not change grading rules.")
     sections.extend(render_indicator(item) for item in record["indicators"])
     return "\n\n".join(sections) + "\n"
 

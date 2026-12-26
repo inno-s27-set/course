@@ -18,7 +18,8 @@ See the [security example](../../plans/security.md#deployment-and-secrets).
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Identify sensitive fields and their audiences (`map-exposure`)
 

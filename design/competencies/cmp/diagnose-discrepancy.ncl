@@ -34,11 +34,17 @@
       expectations = { entry = "none-required", minimum = "basic", target = "intermediate" },
       levels = {
         basic = {
-          performance = "Given a stored vote lookup, predict what it will show for a lost write and for a counting error. Explain the difference.",
+          performance = m%"
+            Given a stored vote lookup, predict what it will show for a lost write and for a counting error.
+            Explain the difference.
+          "%,
           evidence = "A prediction of the old choice for a lost write and the new choice for a counting error, with a reason for each.",
         },
         intermediate = {
-          performance = "For a changed case, independently choose where to inspect the update. Justify the predictions and compare them with the observed value.",
+          performance = m%"
+            For a changed case, independently choose where to inspect the update.
+            Justify the predictions and compare them with the observed value.
+          "%,
           evidence = "The chosen inspection point, two distinct predictions and the observed value that favors one cause.",
         },
         advanced = {
@@ -61,7 +67,10 @@
           evidence = "Matched inputs and outputs on both sides of the boundary for each case and a causal explanation of the difference.",
         },
         advanced = {
-          performance = "When the fault appears only for some inputs, choose a boundary case, predict the result and test it. Explain where the mechanism applies and what remains uncertain.",
+          performance = m%"
+            When the fault appears only for some inputs, choose a boundary case, predict the result and test it.
+            Explain where the mechanism applies and what remains uncertain.
+          "%,
           evidence = "A predicted boundary result, the observed result and an explanation of which inputs the mechanism accounts for.",
         },
       },

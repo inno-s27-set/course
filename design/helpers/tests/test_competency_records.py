@@ -2,6 +2,7 @@
 from pathlib import Path
 from shutil import copy, copytree
 from tempfile import TemporaryDirectory
+from textwrap import indent
 import unittest
 
 from plans import export_nickel
@@ -73,8 +74,8 @@ class CompetencyTests(unittest.TestCase):
                 self.assertTrue(section.startswith(f"{indicator['action']} (`{indicator['key']}`)"))
                 for name in ("basic", "intermediate", "advanced"):
                     level = indicator["levels"][name]
-                    self.assertIn(f"**{name.capitalize()}.**\n  {level['performance']}\n"
-                                  f"  **Evidence.**\n  {level['evidence']}", section)
+                    self.assertIn(f"**{name.capitalize()}.**\n{indent(level['performance'], '  ')}\n"
+                                  f"  **Evidence.**\n{indent(level['evidence'], '  ')}", section)
 
     def test_expectations_and_drift(self):
         source = self.source.with_name("diagnose-discrepancy.ncl")

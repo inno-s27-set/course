@@ -16,7 +16,8 @@ A team preparing a demo needs to know where to investigate when a service works 
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Map a service address from two locations (`map-endpoints`)
 

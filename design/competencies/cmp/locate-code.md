@@ -17,7 +17,8 @@ See the [architecture example](../../plans/architecture.md#proposed-teaching-and
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Find the handler for an action (`find-handler`)
 

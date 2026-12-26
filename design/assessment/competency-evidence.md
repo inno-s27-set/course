@@ -1,13 +1,15 @@
 # Individual evidence by competency in the exam pilot
 
 Use this guide with the [exam report](exam.md#proposed-report-in-the-assigned-repository) and [TA grading guide](grading.md#proposed-minimums).
-The pilot proposes six required competencies. Adoption of a [learning target](../competencies/README.md) is a separate decision.
+The pilot proposes six required competencies.
+Adoption of a [learning target](../competencies/README.md) is a separate decision.
 Apply the [conditions for independent work](../delivery/independent-work.md#conditions-for-independent-work) when judging the student's contribution.
 
 ## What the exam can establish
 
 Judge each indicator separately and record any guidance supplied.
-Leave unobserved actions unclassified. Proficiency levels alone do not set passing requirements.
+Leave unobserved actions unclassified.
+Proficiency levels alone do not set passing requirements.
 
 Count an action as assessed for everyone only if every variant requires it, each student supplies attributable evidence and a marker checks it against explicit criteria within the available time.
 Try to construct a passing route that skips the action.
@@ -70,8 +72,10 @@ The mechanism must account for both cases.
 Students may cite the patch that revealed the cause.
 Assess how the evidence distinguishes the explanations without requiring original hypotheses or a particular order of discovery.
 
-Students may have seen the repair. Credit their reasoning even when the causes were supplied.
-A supplied lookup shows interpretation. To assess independent selection, leave the inspection point open on a changed case.
+Students may have seen the repair.
+Credit their reasoning even when the causes were supplied.
+A supplied lookup shows interpretation.
+To assess independent selection, leave the inspection point open on a changed case.
 When students use supplied traces, record who matched the observations and who explained the difference.
 
 ### [Judge whether a check can detect a violation](../competencies/cmp/evaluate-check.md)
@@ -135,7 +139,8 @@ A request trace may leave the student’s ability to follow a loop unobserved.
 
 ## Partial
 
-The exam requires part of the action. The demonstration below would cover more of the target.
+The exam requires part of the action.
+The demonstration below would cover more of the target.
 
 ### [Communicate evidence for a decision](../competencies/cmp/communicate-evidence.md)
 
@@ -152,7 +157,8 @@ It does not ask a colleague to replay the handover.
 
 ## Not required
 
-Students can complete the exam without demonstrating these actions. The examples describe possible individual checks.
+Students can complete the exam without demonstrating these actions.
+The examples describe possible individual checks.
 
 ### [Determine which requirement applies](../competencies/cmp/determine-requirement.md)
 

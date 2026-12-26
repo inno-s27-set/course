@@ -17,7 +17,8 @@ See the [quality example](../../plans/quality.md#instructor-example--a-requireme
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Match a case to the scope of a rule (`match-scope`)
 

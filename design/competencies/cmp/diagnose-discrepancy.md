@@ -17,7 +17,8 @@ A diagnosis helps the team decide where a change belongs.
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Explain why two causes fit the symptom (`compare-causes`)
 
@@ -41,11 +42,13 @@ See [proposed SET expectations](../../curriculum/expectations.md) for the meanin
 **Entry** None required · **Minimum** Basic · **Target** Intermediate
 
 - **Basic.**
-  Given a stored vote lookup, predict what it will show for a lost write and for a counting error. Explain the difference.
+  Given a stored vote lookup, predict what it will show for a lost write and for a counting error.
+  Explain the difference.
   **Evidence.**
   A prediction of the old choice for a lost write and the new choice for a counting error, with a reason for each.
 - **Intermediate.**
-  For a changed case, independently choose where to inspect the update. Justify the predictions and compare them with the observed value.
+  For a changed case, independently choose where to inspect the update.
+  Justify the predictions and compare them with the observed value.
   **Evidence.**
   The chosen inspection point, two distinct predictions and the observed value that favors one cause.
 - **Advanced.**
@@ -66,7 +69,8 @@ See [proposed SET expectations](../../curriculum/expectations.md) for the meanin
   **Evidence.**
   Matched inputs and outputs on both sides of the boundary for each case and a causal explanation of the difference.
 - **Advanced.**
-  When the fault appears only for some inputs, choose a boundary case, predict the result and test it. Explain where the mechanism applies and what remains uncertain.
+  When the fault appears only for some inputs, choose a boundary case, predict the result and test it.
+  Explain where the mechanism applies and what remains uncertain.
   **Evidence.**
   A predicted boundary result, the observed result and an explanation of which inputs the mechanism accounts for.
 

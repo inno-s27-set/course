@@ -16,7 +16,8 @@ A focused diff lets a teammate review the intended fix without accidentally publ
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Compare local changes with the requested scope (`compare-scope`)
 

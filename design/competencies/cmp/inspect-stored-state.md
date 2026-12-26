@@ -16,7 +16,8 @@ A maintainer needs to distinguish a lost update from a display problem before ch
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Choose a record that distinguishes outcomes (`select-record`)
 

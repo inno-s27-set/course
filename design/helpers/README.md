@@ -116,42 +116,54 @@ Write Markdown links relative to the generated page beside the source.
 When a link names a competency by ID, match the destination filename to the ID suffix.
 
 Use [diagnosis](../competencies/cmp/diagnose-discrepancy.ncl) as an example of `indicators`.
-Use `description` to summarize the capability. Judge each indicator separately and leave unobserved actions unclassified.
+Use `description` to summarize the capability.
+Judge each indicator separately and leave unobserved actions unclassified.
 Every record requires a nonempty `indicators` list.
 Identify each indicator by the CMP ID and a local lowercase kebab-case `key`.
-Keep the key stable when rewording or reordering actions. Other CMPs may reuse it.
+Keep the key stable when rewording or reordering actions.
+Other CMPs may reuse it.
 Give each indicator a distinct short `action` within its competency.
 Write a different `performance` for each level while keeping the decision the same.
 
-- **Basic** (`levels.basic`). Specify the guidance for a familiar task and what the student explains.
-- **Intermediate** (`levels.intermediate`). Change the case and say what the student independently chooses and justifies.
-- **Advanced** (`levels.advanced`). Introduce ambiguity or an unfamiliar case and describe how the student adapts the method and explains its limits.
+- **Basic** (`levels.basic`).
+  Specify the guidance for a familiar task and what the student explains.
+- **Intermediate** (`levels.intermediate`).
+  Change the case and say what the student independently chooses and justifies.
+- **Advanced** (`levels.advanced`).
+  Introduce ambiguity or an unfamiliar case and describe how the student adapts the method and explains its limits.
 
 In each level, write `performance` to state the conditions, any supplied help and what the student does.
 Use `evidence` to name the work an instructor can inspect at that level.
 Keep actual prompts and hints in the exercise or assessment guidance.
 
 > **Example — Diagnosis.**
-> At Basic, the prompt supplies a stored vote lookup. Inspect the student's predictions for each cause and the reasons for them.
-> At Intermediate, the student chooses where to inspect a changed case. Look for the chosen inspection point, distinct predictions and the observed result.
+> At Basic, the prompt supplies a stored vote lookup.
+> Inspect the student's predictions for each cause and the reasons for them.
+> At Intermediate, the student chooses where to inspect a changed case.
+> Look for the chosen inspection point, distinct predictions and the observed result.
 
 ### Record proposed SET expectations
 
-Add `expectations` to each indicator beside `levels`. Use `"basic"`, `"intermediate"` or `"advanced"` for a level.
+Add `expectations` to each indicator beside `levels`.
+Use `"basic"`, `"intermediate"` or `"advanced"` for a level.
 Use `"pending"` for any judgment that instructors have yet to make.
 
-- `entry` tells instructors what they can assume before teaching starts. Use `"none-required"` when no prior proficiency is assumed.
-- `minimum` proposes the lowest acceptable performance for passing. Use `"no-minimum"` when students practise the action without a separate passing requirement.
-- `target` guides regular instruction and practice. When both levels are known, the target must equal or exceed the minimum.
+- `entry` tells instructors what they can assume before teaching starts.
+  Use `"none-required"` when no prior proficiency is assumed.
+- `minimum` proposes the lowest acceptable performance for passing.
+  Use `"no-minimum"` when students practise the action without a separate passing requirement.
+- `target` guides regular instruction and practice.
+  When both levels are known, the target must equal or exceed the minimum.
 
 Entry describes a starting assumption, so it does not constrain the passing threshold.
 Keep these course judgments separate from observations about individual students.
 Only [assessment policy](../assessment/assessment.md#passing-criteria) determines the consequences for passing.
 
 > **Example — Diagnosis.**
-> `expectations = { entry = "none-required", minimum = "basic", target = "intermediate" },`
-> Students can meet the proposed minimum by interpreting a supplied lookup. Practise choosing the observation independently.
-> For the mechanism, set both minimum and target to `"intermediate"`. Students must independently explain why one case fails and a similar case succeeds.
+> `expectations = { entry = "none-required", minimum = "basic", target = "intermediate" },` Students can meet the proposed minimum by interpreting a supplied lookup.
+> Practise choosing the observation independently.
+> For the mechanism, set both minimum and target to `"intermediate"`.
+> Students must independently explain why one case fails and a similar case succeeds.
 
 The registry and HTML review check the generated pages, [SET overview](../curriculum/expectations.md) and index table against the Nickel sources before using them.
 
@@ -263,7 +275,8 @@ Use lowercase kebab-case for Nickel field names and local keys.
 Keep uppercase ID prefixes such as `CMP`, `LAB` and `EX` in full references.
 Give each concept, principle, tool and competency a unique `key` within its catalog.
 Set it in the wiki article for concepts, principles and tools and in the course Nickel source for competencies.
-Competency filenames use the key. The generated heading and catalog link show the full ID.
+Competency filenames use the key.
+The generated heading and catalog link show the full ID.
 For example, `r.competencies.reproduce-discrepancy` resolves to `"CMP:reproduce-discrepancy"`.
 Keep the key and ID when editing a display title.
 
@@ -301,7 +314,8 @@ TOOL@TOPIC:shell//ripgrep
 
 A lone segment is a complete reference without `@`, because its tag already leads: `TOPIC:shell` and `TOPIC:containers/storage`.
 Use the defining topic in a term reference; membership in another topic is a relation, not another identity for the term.
-Competencies use `CMP:<key>`, such as `CMP:evaluate-repairs`. Weekly plans retain numbered IDs such as `PLAN-07`.
+Competencies use `CMP:<key>`, such as `CMP:evaluate-repairs`.
+Weekly plans retain numbered IDs such as `PLAN-07`.
 The operation example assumes an operation carries a local slug; until operations gain one, they are still referenced by 1-based position within their activity.
 
 ## Define a problem

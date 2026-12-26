@@ -16,7 +16,8 @@ A teammate needs to know which version produced a result before trying to reprod
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Match a checkout to the requested revision (`identify-checkout`)
 

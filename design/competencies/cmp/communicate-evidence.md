@@ -16,7 +16,8 @@ A teammate deciding whether to release a change needs to distinguish what was me
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Specify how to repeat the check (`specify-replay`)
 

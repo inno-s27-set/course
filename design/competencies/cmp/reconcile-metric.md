@@ -17,7 +17,8 @@ See the [observability example](../../plans/observability.md#proposed-lab-and-in
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Match source records to the claim (`match-population`)
 

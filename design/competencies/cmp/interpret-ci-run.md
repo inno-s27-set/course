@@ -17,7 +17,8 @@ See the [integration example](../../plans/integration.md#proposed-practice-and-c
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Match a CI run to a change (`match-run`)
 

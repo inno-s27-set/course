@@ -16,7 +16,8 @@ A release reviewer needs to check both that unauthorized changes are blocked and
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Choose comparable authorized and restricted sessions (`choose-sessions`)
 

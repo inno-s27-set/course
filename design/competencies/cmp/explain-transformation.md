@@ -16,7 +16,8 @@ A reviewer can explain the effect of changing an assignment even when the curren
 
 ## Proficiency by indicator
 
-See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target.
+These proposals do not change grading rules.
 
 ### Identify the operation that determines the result (`find-operation`)
 
