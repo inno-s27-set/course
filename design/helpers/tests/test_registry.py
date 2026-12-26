@@ -45,6 +45,28 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(record["id"], "CMP:trace-behavior")
         self.assertEqual(export(self.output)["competencies"]["trace-behavior"], record)
 
+    def test_indicator_and_level_references(self):
+        source = self.design / "references.ncl"
+        bindings = 'let cmp = (import "registry.ncl").competencies in '
+        source.write_text(bindings + 'let rows = cmp.inspect-stored-state.indicators.compare-rows in '
+                          '{ indicator = rows.id, level = rows.levels.intermediate.id }')
+        refs = export(source)
+        records = export(self.output)["competencies"]
+        indicators = {item["id"]: item for cmp in records.values() for item in cmp["indicators"].values()}
+        levels = {level["id"]: level for item in indicators.values() for level in item["levels"].values()}
+        rows = export(self.design / "competencies/cmp/inspect-stored-state.ncl")["indicators"]["compare-rows"]
+        self.assertEqual(indicators[refs["indicator"]], rows)
+        self.assertEqual(levels[refs["level"]], rows["levels"]["intermediate"])
+
+        for path in ("unknown.indicators.compare-rows.levels.basic",
+                     "inspect-stored-state.indicators.unknown.levels.basic",
+                     "trace-behavior.indicators.compare-rows.levels.basic",
+                     "inspect-stored-state.indicators.compare-rows.levels.expert"):
+            with self.subTest(path=path):
+                source.write_text(bindings + f"cmp.{path}.id")
+                with self.assertRaisesRegex(ValueError, "references.ncl"):
+                    export(source)
+
     def test_competency_key_must_match_declared_id(self):
         source = self.design / "competencies/cmp/reproduce-discrepancy.ncl"
         source.write_text(source.read_text().replace('key = "reproduce-discrepancy"', 'key = "replay-case"'))

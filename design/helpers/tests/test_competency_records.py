@@ -73,9 +73,12 @@ class CompetencyTests(unittest.TestCase):
             for key, section in zip(record["indicator-order"], sections, strict=True):
                 indicator = record["indicators"][key]
                 self.assertNotIn("key", indicator)
+                path = f"{record['id']}//{key}"
+                self.assertEqual(indicator["id"], f"IND@{path}")
                 self.assertTrue(section.startswith(f"{indicator['action']} (`{key}`)"))
                 for name in ("basic", "intermediate", "advanced"):
                     level = indicator["levels"][name]
+                    self.assertEqual(level["id"], f"LVL@{path}/{name}")
                     self.assertIn(f"**{name.capitalize()}.**\n{indent(level['performance'], '  ')}\n"
                                   f"  **Evidence.**\n{indent(level['evidence'], '  ')}", section)
 
@@ -144,10 +147,18 @@ class CompetencyTests(unittest.TestCase):
         start = original.index("  indicator-order")
         end = original.index("  indicators")
         unordered = original[:start] + original[end:]
-        source.write_text(unordered)
+        before = export_nickel(source)
+        source.write_text(unordered.replace('action = "', 'action = "Revised ', 1)
+                          .replace('evidence = "', 'evidence = "Revised ', 1))
         record = export_nickel(source)
         keys = sorted(record["indicators"])
         self.assertEqual(record["indicator-order"], keys)
+        self.assertNotEqual(before["indicator-order"], keys)
+        for key in keys:
+            old, new = before["indicators"][key], record["indicators"][key]
+            self.assertEqual(old["id"], new["id"])
+            for name, level in old["levels"].items():
+                self.assertEqual(level["id"], new["levels"][name]["id"])
         for order in ([], keys[:-1], keys + keys[:1], keys[:-1] + ["unknown"]):
             with self.subTest(order=order):
                 values = ", ".join(f'"{key}"' for key in order)
@@ -176,7 +187,11 @@ class CompetencyTests(unittest.TestCase):
 
         # The same key already exists in diagnosis, but is local to each CMP.
         self.source.write_text(source(overview))
-        generate(self.design)
+        records = generate(self.design)
+        for ref in ("CMP:diagnose-discrepancy", "CMP:reproduce-discrepancy"):
+            shared = records[ref]["indicators"]["choose-observation"]
+            self.assertEqual(shared["id"], f"IND@{ref}//choose-observation")
+            self.assertEqual(shared["levels"]["basic"]["id"], f"LVL@{ref}//choose-observation/basic")
         legacy = 'expected_performance = "Replay", observable_evidence = ["Result"],'
         invalid = [
             "", legacy, legacy + overview, 'description = "Only a description",',
@@ -184,6 +199,8 @@ class CompetencyTests(unittest.TestCase):
             overview.replace('description = "Reproduce a discrepancy",', ''),
             'description = "Empty", indicators = {},',
             overview.replace("choose-observation", '"Bad key"'),
+            overview.replace(item, item + ', id = "IND@CMP:diagnose-discrepancy//choose-observation"'),
+            overview.replace("basic = {", 'basic = {id = "LVL@CMP:reproduce-discrepancy//choose-observation/advanced", '),
             overview.replace(item, item + ', key = "choose-observation"'),
             overview.replace(item, item + "}, another-key = {" + item),
             overview.replace('action = "Choose a check", ', ""),

@@ -134,6 +134,15 @@ Write a different `performance` for each level while keeping the decision the sa
 - **Advanced** (`levels.advanced`).
   Introduce ambiguity or an unfamiliar case and describe how the student adapts the method and explains its limits.
 
+Select an indicator or level through the [registry](../registry.ncl) and use its `id` for references.
+The contract derives both IDs from the competency ID and local keys.
+Changing a key changes the reference, while editing prose or display order preserves it.
+
+> **Example — Stored state.**
+> With `r` bound to the registry, bind `rows` to `r.competencies.inspect-stored-state.indicators.compare-rows`.
+> `rows.id` yields `IND@CMP:inspect-stored-state//compare-rows`.
+> `rows.levels.intermediate.id` yields `LVL@CMP:inspect-stored-state//compare-rows/intermediate`.
+
 In each level, write `performance` to state the conditions, any supplied help and what the student does.
 Use `evidence` to name the work an instructor can inspect at that level.
 Keep actual prompts and hints in the exercise or assessment guidance.

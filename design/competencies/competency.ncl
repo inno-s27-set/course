@@ -2,6 +2,7 @@
 let contracts = import "../contracts.ncl" in
 let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n]+$"] in
 let Level = {
+  id | optional | String,
   performance | doc "Conditions, guidance and the action the student performs." | contracts.text,
   evidence | doc "Work an observer can inspect at this level." | contracts.text,
 }
@@ -22,6 +23,7 @@ let Expectations =
   ]
 in
 let Indicator = {
+  id | optional | String,
   action | doc "Short phrase naming the action at all three levels." | contracts.title,
   expectations | Expectations,
   levels
@@ -82,5 +84,15 @@ std.contract.Sequence [
     let keys = std.record.fields cmp.indicators in
     std.array.length cmp.indicator-order == std.array.length keys
     && std.array.all (fun key => std.array.elem key cmp.indicator-order) keys
+  ),
+  std.contract.custom (fun _ cmp =>
+    let indicators = std.record.map (fun key indicator =>
+      let path = "%{cmp.id}//%{key}" in
+      let levels = std.record.map (fun name level =>
+        level & { id = "LVL@%{path}/%{name}" }
+      ) indicator.levels in
+      (std.record.update "levels" levels indicator) & { id = "IND@%{path}" }
+    ) cmp.indicators in
+    'Ok (std.record.update "indicators" indicators cmp)
   ),
 ]
