@@ -100,7 +100,8 @@ def scheduled_events(plan):
     for check in plan.get("checks", []):
         point = dict(plan=plan["id"], check=check["id"], anchor=check["id"],
                      location="assessment")
-        for item in dict.fromkeys(check.get("items", []) + check.get("tested-tools", [])):
+        refs = check.get("items", []) + check.get("assesses", []) + check.get("tested-tools", [])
+        for item in dict.fromkeys(refs):
             yield Event(item, "check", point, check["id"],
                         guidance=check.get("guidance", "unknown"))
 

@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from plans import HELPERS, ROUTINE, activity_ref, activity_slug, exercise_ref, exercise_slug, export_nickel, load_registry, localize_outcomes, operation_learning, operation_ref, validate_activity, validate_exercise
+from plans import HELPERS, ROUTINE, activity_ref, activity_slug, exercise_ref, exercise_slug, export_nickel, load_registry, localize_outcomes, operation_learning, operation_ref, prepare_check, validate_activity, validate_exercise
 
 
 def check_refs(owner, refs, known):
@@ -58,7 +58,7 @@ def index_lab(checkout, lab):
     for check in lab.get("checks", []):
         if "checkpoint" in check:
             raise ValueError(f"{ident}: put practical checkpoints in the owning exercise")
-        localize_outcomes(check, plan_id)
+        prepare_check(check, plan_id, registry)
     total = lab["routine-minutes"]
     shared = sum(minutes for minutes, _ in ROUTINE)
     if total not in (0, shared):
@@ -81,7 +81,7 @@ def index_lab(checkout, lab):
             localize_outcomes(step, plan_id)
         index_activities(ref, steps, registry, index)
         for check in exercise.get("checks", []):
-            localize_outcomes(check, plan_id)
+            prepare_check(check, plan_id, registry)
             if "checkpoint" in check:
                 check_refs(ref, [check["checkpoint"]], {activity_slug(step) for step in steps})
 

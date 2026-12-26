@@ -3,8 +3,9 @@ from copy import deepcopy
 import re
 import unittest
 
+from course_coverage import scheduled_events
 from render.render_scope import HELPERS, activity_operations, render_pilot
-from plans import load_plans, operation_ref, wiki_path
+from plans import export_nickel, load_plans, load_registry, prepare_check, operation_ref, wiki_path
 from render.render_competencies import html, load_competencies, model
 
 
@@ -178,8 +179,48 @@ class ReviewTests(unittest.TestCase):
         results = list(map(tuple, db.execute("""
             SELECT cmp,stage,detail FROM progression
             WHERE source='api-count' ORDER BY cmp""")))
-        self.assertEqual(results, [(ref, "Result", "Agreed · Student method unobserved")
+        self.assertEqual(results, [(ref, "Result", "Agreed · Student method unobserved · Indicator levels unresolved")
                                    for ref in ("CMP:judge-compliance", "CMP:reconcile-metric")])
+
+    def test_assessed_levels_and_unsampled_targets(self):
+        checks = export_nickel(HELPERS / "fixtures/check-levels.ncl")
+        registry = load_registry(HELPERS.parent)
+        for check in checks:
+            prepare_check(check, self.pilot["id"], registry)
+            original = next(c for c in self.pilot["checks"] if c["id"] == check["id"])
+            original.update(check)
+        db = self.build()
+        guide = render_pilot(self.pilot).split("## Assessment coverage")[1]
+        multi, guided = checks
+        self.assertEqual(multi["outcomes"], ["OUT:verify-baseline", "OUT:trace-vote"])
+        self.assertEqual(len(multi["assesses"]), 2)
+        row = next(line for line in guide.splitlines() if "· baseline-check" in line)
+        for ref in multi["outcomes"] + multi["assesses"]:
+            self.assertIn(ref, row)
+        self.assertNotIn("OUT:verify-baseline targets not sampled", row)
+        row = next(line for line in guide.splitlines() if "· filter-demo" in line)
+        card = html(db, self.pilot).split('<article id="filter-demo"')[1].split("</article>")[0]
+        for text in (row, card):
+            for phrase in (guided["evidence"], "guided", "Supply the query", "Can assess LVL@CMP:inspect-stored-state//compare-rows/basic",
+                           "targets not sampled", "compare-rows/intermediate", "match-events/basic"):
+                self.assertIn(phrase, text)
+        events = [(e.item, e.role, e.guidance) for e in scheduled_events(self.pilot)
+                  if e.source == "filter-demo" and e.item.startswith("LVL@")]
+        self.assertEqual(events, [(guided["assesses"][0], "check", "guided")])
+        details = dict(db.execute("SELECT cmp,detail FROM progression WHERE source='filter-demo'"))
+        self.assertIn("Can assess compare-rows/basic", details["CMP:inspect-stored-state"])
+        self.assertIn("unresolved", details["CMP:trace-behavior"])
+        self.assertIn("Can assess match-events/basic", db.execute(
+            "SELECT detail FROM progression WHERE source='baseline-check' AND cmp='CMP:trace-behavior'"
+        ).fetchone()[0])
+
+    def test_invalid_assessed_levels(self):
+        check = self.pilot["checks"][0]
+        level = "LVL@CMP:inspect-stored-state//compare-rows/basic"
+        for refs in ([], [level, level], ["CMP:inspect-stored-state"], [level.replace("compare-rows", "missing")]):
+            check["assesses"] = refs
+            with self.assertRaisesRegex(ValueError, "assessed levels"):
+                self.build()
 
     def test_unknown_support_and_invalid_review(self):
         del self.data["progression"]["setup"]

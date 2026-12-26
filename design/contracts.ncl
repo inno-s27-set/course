@@ -237,6 +237,7 @@ in
     outcomes | Array OutcomeRef | Unique | std.array.NonEmpty,
     evidence | Text,
     limit | Text,
+    assesses | optional | Array LevelRef | std.array.NonEmpty | Unique,
     checkpoint | optional | LocalId,
     items | optional | Array ItemId | Unique,
     guidance | optional | Text,

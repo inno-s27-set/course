@@ -215,12 +215,10 @@ Record the prediction before hints and note who chose the probe.
 A supplied command leaves independent probe selection untested.
 Neither prompt adds points or an individual passing requirement.
 
-| Evidence type                                                               | Related outcomes                          | What to check                                                                                                       | Limits of the evidence   |
-| --------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| Proposed demonstration · recovery-demo                                      | OUT:service-baseline, OUT:restart-service | Show the retry and its response, identify the running services and compare database uptime and the original record. | Use the supplied probes. |
-| A successful save alone cannot establish continuity.                        |
-| Proposed demonstration · mount-demo                                         | OUT:diagnose-storage, OUT:repair-mount    | Given a replacement using a different empty volume at `/data`, predict which vote remains visible.                  |
-| Inspect the mount and explain the result using its source and destination.  | Supply the inspection command.            |
-| Record predictions before hints.                                            |
-| A supplied inspection command cannot establish independent probe selection. |
-| An absent vote cannot establish deletion of the original volume.            |
+Levels describe what the prompt can reveal.
+Individual attainment depends on the response and help received.
+
+| Check                                  | Related outcomes                          | What to check                                                                                                                                                                 | Guidance and limits                                                                                                                                                                                                   | Indicator levels            |
+| -------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Proposed demonstration · recovery-demo | OUT:service-baseline, OUT:restart-service | Show the retry and its response, identify the running services and compare database uptime and the original record.                                                           | guided · Use the supplied probes. A successful save alone cannot establish continuity.                                                                                                                                | Indicator levels unresolved |
+| Proposed demonstration · mount-demo    | OUT:diagnose-storage, OUT:repair-mount    | Given a replacement using a different empty volume at `/data`, predict which vote remains visible. Inspect the mount and explain the result using its source and destination. | guided · Supply the inspection command. Record predictions before hints. A supplied inspection command cannot establish independent probe selection. An absent vote cannot establish deletion of the original volume. | Indicator levels unresolved |

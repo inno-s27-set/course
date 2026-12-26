@@ -68,7 +68,10 @@ An [activity](glossary.md#activity) can give students practice.
 A [check](glossary.md#check) gives someone a chance to observe what they achieved.
 Both can address several outcomes.
 The activity describes the expected [evidence](glossary.md#evidence).
-The plan specifies what a check samples.
+The check’s `outcomes` identify the intended performances it samples.
+Its optional `assesses` lists only the indicator levels the prompt can reveal with the permitted help.
+An omitted mapping leaves proficiency unresolved.
+Judging individual attainment requires the student’s response and a record of help received.
 
 > **Example — Lecture Polls, week 7 pilot.**
 > Each voter contributes only their latest choice in a poll.
@@ -292,6 +295,7 @@ erDiagram
     OUTCOME }o--|{ PROFICIENCY_LEVEL : targets
     OUTCOME ||--|| CRITERION : states
     CHECK }|--|{ OUTCOME : samples
+    CHECK }o--o{ PROFICIENCY_LEVEL : assesses
     CHECK ||--o{ EVIDENCE : elicits
     CRITERION }o--o{ EVIDENCE : evaluates
     EVIDENCE }o--o{ COMPETENCY : informs
@@ -457,6 +461,7 @@ Describe supplied choices in the activity’s task or support text.
 | Activity uses concept, principle or competency                                 | Give a role for learning that spans the activity.                                            | Optional `activities[].teaching`                                                                                 | Activities by role                              |
 | Activity defines operation                                                     | One expected sequence per activity. Each action belongs to that activity alone.              | Ordered [operations](helpers/README.md#activity-operations) in `activities[].operations`                         | Owning activity and position                    |
 | Operation requires, introduces or practises a concept, principle or competency | Separate prior learning from planned teaching and practice.                                  | Local `requires`, `introduces` and `practises` lists                                                             | Scheduled actions by learning item and role     |
+| Check assesses indicator level                                                 | The prompt can reveal this performance under the stated conditions.                          | Optional `checks[].assesses` with the check’s evidence, guidance and limits                                      | Checks by indicator level                       |
 | Check elicits evidence                                                         | A student may produce observations or explanations.                                          | Existing `checks[].evidence` describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation              |
 | Check samples outcome                                                          | The check probes a particular part of the performance.                                       | `checks[].outcomes`, `evidence` and `limit`, with optional `items` and `guidance`                                | Checks for an outcome                           |
 | Criterion evaluates evidence                                                   | Decide which part of the standard the observation meets.                                     | Judgment against the outcome criterion and limit                                                                 | Evidence considered for a criterion             |

@@ -7,7 +7,7 @@ from posixpath import normpath
 from typing import NamedTuple
 
 from format_views import format_pages
-from plans import catalogue_levels, competency_page, grouped_targets, target_parts
+from plans import catalogue_levels, check_levels, competency_page, grouped_targets, target_parts
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, outcome_ref, ROUTINE, PLANS,
                    activity_operations, operation_learning, generated_notice, load_plans, scheduled, validate, validate_schedule)
@@ -245,15 +245,16 @@ def teaching_rows(plan):
             row(outcome["id"], outcome["items"], "curriculum-inventory", "Required for outcome", "required")
             required[outcome["id"]] = outcome["items"]
     for check in plan.get("checks", []):
-        if "items" not in check:
+        if "items" not in check and "assesses" not in check:
             continue
         guidance = check.get("guidance", "unknown")
         if guidance not in ("guided", "independent", "unknown"):
             raise ValueError(f"Invalid guidance for {check['id']}")
-        row(check["id"], check["items"], "assessment-coverage",
+        items = check.get("items", [])
+        row(check["id"], items + check.get("assesses", []), "assessment-coverage",
             f"Demonstration ({guidance})", "assessment", guidance)
         allowed = {ref for oid in check["outcomes"] for ref in required.get(oid, [])}
-        if set(check["items"]) - allowed:
+        if set(items) - allowed:
             raise ValueError(f"Check exceeds linked outcomes: {check['id']}")
     return rows
 
@@ -451,12 +452,15 @@ def render_pilot(pilot):
         *pilot_mappings(outcomes, scheduled(pilot), pilot), "",
         "## Assessment coverage", "",
         pilot.get("assessment-notes", ""), "",
-        "| Evidence type | Related outcomes | What to check | Limits of the evidence |",
-        "| --- | --- | --- | --- |",
+        "Levels describe what the prompt can reveal. Individual attainment depends on the response and help received.", "",
+        "| Check | Related outcomes | What to check | Guidance and limits | Indicator levels |",
+        "| --- | --- | --- | --- | --- |",
     ])
     for c in checks:
-        label = c["kind"] + (f" · {c['id']}" if "items" in c else "")
-        lines.append(f"| {label} | {', '.join(c['outcomes'])} | {c['evidence']} | {c['limit']} |")
+        limits = " · ".join(filter(None, [c.get("guidance"), c["limit"]]))
+        cells = [f"{c['kind']} · {c['id']}", ", ".join(c["outcomes"]), c["evidence"],
+                 limits, check_levels(c, outcomes)]
+        lines.append("| " + " | ".join(" ".join(cell.splitlines()).replace("|", r"\|") for cell in cells) + " |")
     return "\n".join(lines) + "\n"
 
 

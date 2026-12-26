@@ -10,7 +10,7 @@ import sqlite3
 from render.render_competency_records import generate as competency_records
 from format_views import format_page
 from render.render_scope import render_pilot
-from plans import ACTIVITY_ID, OPERATION_ID, SLUG, competency_page, grouped_targets
+from plans import ACTIVITY_ID, OPERATION_ID, SLUG, check_levels, competency_page, grouped_targets, target_parts
 from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, outcome_ref, scheduled, validate
 
 
@@ -99,6 +99,15 @@ def populate(db, plans, pilot, data, targets):
     def connect(key, relation, refs):
         links.extend((key, relation, ref) for ref in refs)
 
+    assessed = {}
+
+    def add_check(c, plan, classification):
+        status, evidence = classification
+        assessed[c["id"]] = c.get("assesses", [])
+        limits = " · ".join(filter(None, [c.get("guidance"), c["limit"]]))
+        add(c["id"], "Check", c["kind"], c["evidence"], limits, check_levels(c, plan["outcomes"]),
+            status=status, evidence=evidence)
+
     profiles = data["profiles"]
     for key, plan in plans.items():
         number = plan["week"]
@@ -133,9 +142,7 @@ def populate(db, plans, pilot, data, targets):
                     add(aid, "Activity", task, minutes=minutes)
                     connect(key, "practice", [aid])
             for c in plan.get("checks", []):
-                status, evidence = data["checks"][key][c["id"]]
-                add(c["id"], "Check", c["kind"], c["evidence"], c["limit"],
-                    status=status, evidence=evidence)
+                add_check(c, plan, data["checks"][key][c["id"]])
                 connect(key, "check", [c["id"]])
         if key == "access":
             add("debug-visit", "Check", "Formative debugger visit · labs 5–6",
@@ -180,9 +187,7 @@ def populate(db, plans, pilot, data, targets):
                 for oid in a["outcomes"]:
                     connect(pilot_ref(oid), "practice", [a["id"]])
             for c in pilot["checks"]:
-                status, evidence = data["pilot"][c["id"]]
-                add(c["id"], "Check", c["kind"], c["evidence"], c["limit"],
-                    status=status, evidence=evidence)
+                add_check(c, plan, data["pilot"][c["id"]])
                 for oid in c["outcomes"]:
                     connect(pilot_ref(oid), "check", [c["id"]])
                 if "checkpoint" in c:
@@ -228,12 +233,13 @@ def populate(db, plans, pilot, data, targets):
     if data["check-targets"].keys() != checks:
         raise ValueError("Map every check to CMP records exactly once")
     for key, refs in data["check-targets"].items():
-        map_item(key, refs)
+        owners = {target_parts(level)[0] for level in assessed.get(key, [])}
+        map_item(key, refs + sorted(owners.difference(refs)))
 
-    add_progression(db, plans, data)
+    add_progression(db, plans, data, assessed)
 
 
-def add_progression(db, plans, data):
+def add_progression(db, plans, data, assessed):
     def add(ref, key, stage, detail, source=None):
         db.execute("INSERT INTO progression VALUES(?,?,?,?,?)",
                    (ref, key, stage, detail, source))
@@ -286,6 +292,9 @@ def add_progression(db, plans, data):
             detail += " · Student method unobserved"
         elif evidence == "Practice":
             detail += " · " + guidance.get(cid, "support unknown")
+        if cid in assessed:
+            paths = [path for owner, path in map(target_parts, assessed[cid]) if owner == ref]
+            detail += " · " + ("Can assess " + ", ".join(paths) if paths else "Indicator levels unresolved")
         add(ref, key, evidence, detail, cid)
 
 

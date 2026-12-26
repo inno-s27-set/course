@@ -993,6 +993,13 @@ The [template](review.template.html) contains the offline controls and course-wi
   Practice can include more help.
 - Edit local actions, prerequisites, checkpoints and evidence limits in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).
   Classify each check in the competency file by agreement and evidence type.
+  Keep the check’s `outcomes` and list the levels its prompt can reveal in `assesses`.
+  Use named references as in the [two worked checks](fixtures/check-levels.ncl).
+  For each level, describe what to look for in `evidence` and what students receive in `guidance` or `limit`.
+  Omit `assesses` when the prompt or permitted help is unclear.
+  The weekly review compares exact levels with each linked outcome’s targets.
+  The competency review combines the owners of these levels with `check-targets` and marks any remaining broad links unresolved.
+  Neither review awards credit or establishes individual attainment.
   The pilot inherits the counting plan’s prerequisites at entry.
   Use `extra-competencies` for other skills practised by the same outcome, including skills developed further in later sessions.
   These links do not impose prerequisites.

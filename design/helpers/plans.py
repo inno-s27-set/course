@@ -317,6 +317,34 @@ def localize_outcomes(record, plan_id, field="outcomes"):
     record[field] = local
 
 
+def prepare_check(check, plan_id, registry):
+    localize_outcomes(check, plan_id)
+    if "assesses" in check:
+        validate_assesses(check, registry["levels"])
+
+
+def validate_assesses(check, levels):
+    if not check["assesses"] or not distinct(check["assesses"]):
+        raise ValueError(f"Expected distinct assessed levels for {check['id']}")
+    missing = set(check["assesses"]) - levels
+    if missing:
+        raise ValueError(f"{check['id']}: unknown assessed levels {sorted(missing)}")
+
+
+def check_levels(check, outcomes):
+    """Compare this prompt with the exact targets of each linked outcome."""
+    levels = check.get("assesses")
+    if not levels:
+        return "Indicator levels unresolved"
+    details = ["Can assess " + ", ".join(levels)]
+    for outcome in outcomes:
+        if outcome["id"] in check["outcomes"]:
+            gaps = [ref for ref in outcome["targets"] if ref not in levels]
+            if gaps:
+                details.append(f"{outcome['id']} targets not sampled at the intended level · " + ", ".join(gaps))
+    return " · ".join(details)
+
+
 def prepare_plan(plan, registry):
     """Validate authored fields and resolve public outcome references before lab assembly."""
     if plan.keys() & {"lab-pin", "lab_pin", "exercises", "activities"}:
@@ -330,8 +358,10 @@ def prepare_plan(plan, registry):
     for entry in scheduled(plan):
         if isinstance(entry, dict) and re.match(r"(?:EX@LAB-[0-9]{2}//|ACT@LAB-[0-9]{2}//)", str(entry.get("id", ""))):
             raise ValueError("Qualified exercise IDs are reserved for resolved activities")
-    for item in scheduled(plan) + plan.get("checks", []):
+    for item in scheduled(plan):
         localize_outcomes(item, plan["id"])
+    for check in plan.get("checks", []):
+        prepare_check(check, plan["id"], registry)
     competencies = set(registry["competencies"].values())
     items = competencies.union(registry["concepts"].values(), registry["principles"].values())
     bindings = registry["outcomes"].get(plan["id"].lower(), {})
@@ -412,6 +442,8 @@ def validate(plans):
             validate_tool_list(lecture, field)
         for check in plan.get("checks", []):
             validate_tool_list(check, "tested-tools")
+            if "assesses" in check:
+                validate_assesses(check, catalogue_levels())
         for entry in (plan, *scheduled(plan), *plan.get("checks", [])):
             if entry.keys() & {"variant", "variants", "software-variant", "software_variant"}:
                 raise ValueError(f"{key} cannot specify a weekly software variant")

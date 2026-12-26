@@ -1,6 +1,7 @@
 """Check scheduled activities, outcomes and exercise requirements."""
 from unittest.mock import patch
 
+from labs import load_lab
 from render.render_competencies import load_competencies
 from render.render_scope import views
 from plans import export_nickel, heading_anchor, load_plans, validate
@@ -94,6 +95,22 @@ class ActivityTests(PlanTestCase):
                 with self.assertRaisesRegex(ValueError, "contract"):
                     export_nickel(path)
 
+    def test_check_level_references_in_plan_and_lab(self):
+        plan = self.records / "PLAN-07/plan.ncl"
+        source = plan.read_text()
+        marker = 'kind = "Proposed quiz",'
+        for invalid in ('r.competencies.evaluate-check', '"LVL@CMP:evaluate-check//missing/basic"'):
+            plan.write_text(source.replace(marker, marker + f" assesses = [{invalid}],"))
+            with self.assertRaisesRegex(ValueError, "contract|unknown assessed levels"):
+                load_plans(self.root)
+        plan.write_text(source)
+        labs = self.copy_lab_sources("07")
+        exercise = labs / "lab-07/lab/exercises/exercise-02/exercise.ncl"
+        exercise.write_text(exercise.read_text().replace(
+            'checkpoint = "page",', 'checkpoint = "page", assesses = ["LVL@CMP:inspect-stored-state//missing/basic"],'))
+        with self.assertRaisesRegex(ValueError, "filter-demo: unknown assessed levels"):
+            load_lab(labs / "lab-07")
+
     def test_checks_follow_exercises_then_submission_then_quiz(self):
         source = export_nickel(self.records / "PLAN-07/plan.ncl")
         self.assertEqual([c["id"] for c in source["checks"]], ["quiz"])
@@ -114,8 +131,14 @@ class ActivityTests(PlanTestCase):
             "CMP:trace-behavior", "CMP:inspect-stored-state", "CMP:reconcile-metric"])
         page = views(plans, self.root)[self.records / "PLAN-07/README.md"]
         table = page.split("## Assessment coverage", 1)[1]
-        positions = [table.index(c["evidence"]) for c in checks]
-        self.assertEqual(positions, sorted(positions))
+        rows = [line for line in table.splitlines() if line.startswith("|")][2:]
+        self.assertEqual(len(rows), len(checks))
+        for row, check in zip(rows, checks):
+            self.assertIn(f"{check['kind']} · {check['id']}", row)
+            self.assertIn(" ".join(check["evidence"].splitlines()), row)
+            self.assertIn(" ".join(check["limit"].splitlines()), row)
+            if "assesses" not in check:
+                self.assertIn("Indicator levels unresolved", row)
 
     def test_shared_instructor_text_follows_outcome_edits(self):
         labs = self.copy_lab_sources("04", "07")
