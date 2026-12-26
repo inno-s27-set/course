@@ -1,5 +1,4 @@
 {
-  id = "PP:uncovered-questions",
   key = "uncovered-questions",
   title = "Course materials did not cover some theory questions",
   status = "reported",

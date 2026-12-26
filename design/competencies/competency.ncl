@@ -46,7 +46,8 @@ in
 {
   id
     | doc "Stable course reference in the form CMP:<key>."
-    | contracts.competency-id,
+    | contracts.competency-id
+    = "CMP:%{key}",
   key
     | doc "Registry name and filename stem shared by the Nickel source and its generated page."
     | contracts.key,

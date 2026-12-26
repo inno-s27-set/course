@@ -1,5 +1,4 @@
 {
-  id = "CON:official-gradebook",
   key = "official-gradebook",
   title = "Official gradebook",
   topic = "Environment and assessment",

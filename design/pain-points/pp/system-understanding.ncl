@@ -1,5 +1,4 @@
 {
-  id = "PP:system-understanding",
   key = "system-understanding",
   title = "Students struggled to understand the system",
   status = "reported",

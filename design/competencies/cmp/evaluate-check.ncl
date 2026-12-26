@@ -1,5 +1,4 @@
 {
-  id = "CMP:evaluate-check",
   key = "evaluate-check",
   title = "Judge whether a check can detect a violation",
   status = "proposed",

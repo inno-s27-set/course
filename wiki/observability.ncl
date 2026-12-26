@@ -1,11 +1,10 @@
+let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:observability",
 
-  tools = {
+  tools | terms id = {
     openobserve = {
-      id = "TOOL@TOPIC:observability//openobserve",
-      key = "openobserve",
       kind = "tool",
       course-term = true,
       title = "OpenObserve",

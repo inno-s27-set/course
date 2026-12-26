@@ -1,5 +1,4 @@
 {
-  id = "CMP:verify-deployment",
   key = "verify-deployment",
   title = "Verify a deployed revision",
   status = "proposed",

@@ -6,7 +6,7 @@ A new risk can arise without a previous incident.
 
 ## Adding and reviewing a record
 
-Create `risk/<key>.ncl` with a stable lowercase kebab-case key and the ID `RISK:<key>`.
+Create `risk/<key>.ncl` with a stable lowercase kebab-case key to derive `RISK:<key>`.
 Follow the [generation guide](../helpers/README.md#edit-a-risk) to update the page and ranked index.
 
 - Set `status` to `open`, `monitoring` or `closed`.

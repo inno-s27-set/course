@@ -1,9 +1,8 @@
+let terms = (import "contracts.ncl").terms in
 {
   id = "TOPIC:requirements",
-  concepts = {
+  concepts | terms id = {
     functional-requirement = {
-      id = "CONCEPT@TOPIC:requirements//functional-requirement",
-      key = "functional-requirement",
       kind = "concept",
       title = "Functional requirement",
       definition = m%"
@@ -17,8 +16,6 @@
       "%,
     },
     acceptance-criterion = {
-      id = "CONCEPT@TOPIC:requirements//acceptance-criterion",
-      key = "acceptance-criterion",
       kind = "concept",
       title = "Acceptance criterion",
       definition = m%"
@@ -31,8 +28,6 @@
       "%,
     },
     state-transition = {
-      id = "CONCEPT@TOPIC:requirements//state-transition",
-      key = "state-transition",
       kind = "concept",
       title = "State transition",
       definition = m%"
@@ -51,10 +46,8 @@
       "%,
     },
   },
-  principles = {
+  principles | terms id = {
     independent-expectation = {
-      id = "PRIN@TOPIC:requirements//independent-expectation",
-      key = "independent-expectation",
       kind = "principle",
       title = "Derive the expected result independently of the implementation",
       definition = m%"

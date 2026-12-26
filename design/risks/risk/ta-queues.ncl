@@ -1,5 +1,4 @@
 {
-  id = "RISK:ta-queues",
   key = "ta-queues",
   title = "TA queues displace checks and help",
   status = "open",

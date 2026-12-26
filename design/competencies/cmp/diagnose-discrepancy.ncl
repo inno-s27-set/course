@@ -1,5 +1,4 @@
 {
-  id = "CMP:diagnose-discrepancy",
   key = "diagnose-discrepancy",
   title = "Diagnose the cause of a discrepancy",
   status = "current",

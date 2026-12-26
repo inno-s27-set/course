@@ -1,9 +1,8 @@
+let terms = (import "contracts.ncl").terms in
 {
   id = "TOPIC:experiments",
-  concepts = {
+  concepts | terms id = {
     test-fixture = {
-      id = "CONCEPT@TOPIC:experiments//test-fixture",
-      key = "test-fixture",
       kind = "concept",
       title = "Test fixture",
       definition = m%"
@@ -13,8 +12,6 @@
       "%,
     },
     baseline = {
-      id = "CONCEPT@TOPIC:experiments//baseline",
-      key = "baseline",
       kind = "concept",
       title = "Baseline",
       definition = m%"
@@ -24,8 +21,6 @@
       "%,
     },
     controlled-experiment = {
-      id = "CONCEPT@TOPIC:experiments//controlled-experiment",
-      key = "controlled-experiment",
       kind = "concept",
       title = "Controlled experiment",
       definition = m%"
@@ -40,8 +35,6 @@
       "%,
     },
     repeatability = {
-      id = "CONCEPT@TOPIC:experiments//repeatability",
-      key = "repeatability",
       kind = "concept",
       title = "Repeatability and reproducibility",
       definition = m%"
@@ -52,10 +45,8 @@
       "%,
     },
   },
-  principles = {
+  principles | terms id = {
     isolate-runs = {
-      id = "PRIN@TOPIC:experiments//isolate-runs",
-      key = "isolate-runs",
       kind = "principle",
       title = "State left by one run can change the next result",
       definition = m%"

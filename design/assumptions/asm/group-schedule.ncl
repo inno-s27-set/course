@@ -1,5 +1,4 @@
 {
-  id = "ASM:group-schedule",
   key = "group-schedule",
   title = "Group time slots and TA assignments",
   status = "unverified",

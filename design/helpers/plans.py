@@ -581,7 +581,7 @@ def validate_operation(op, actor, location):
         seen.add(ref)
 
 
-def validate_activity(step, lecture):
+def validate_activity(step, lecture, step_ref):
     ident = step["id"]
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
     if not isinstance(ident, str) or not ACTIVITY_ID.fullmatch(ident) or step.get("key", slug) != slug:
@@ -622,6 +622,10 @@ def validate_activity(step, lecture):
         slug = operation_slug(op) if isinstance(op, dict) else None
         location = f"{ident}//{slug}" if slug else ident
         validate_operation(op, actor, location)
+        if op["id"].startswith("OP@"):
+            expected = operation_ref(step_ref, op)
+            if op["id"] != expected:
+                raise ValueError(f"{step_ref}: expected {expected}, found {op['id']}")
 
 
 def validate_outcome_links(plan, steps_in_order):
@@ -672,7 +676,8 @@ def validate_schedule(plan):
     first = {}
     for position, step in enumerate(steps_in_order):
         in_lecture = position < len(lecture_steps)
-        validate_activity(step, in_lecture)
+        ref = lecture_activity_ref(plan["id"], activity_slug(step)) if in_lecture else step["id"]
+        validate_activity(step, in_lecture, ref)
         if in_lecture and "exercise" in step:
             raise ValueError(f"Unscheduled exercise on lecture activity at {step['id']}")
         needs = step.get("requires", [])
@@ -759,8 +764,9 @@ def check_sources(root=PLANS):
         if "activities" not in session:
             continue
         earlier = set()
+        plan_id = "PLAN-" + source.parent.name.removeprefix("lecture-")
         for step in session["activities"]:
-            validate_activity(step, True)
+            validate_activity(step, True, lecture_activity_ref(plan_id, activity_slug(step)))
             if step["id"] in earlier or set(step.get("requires", [])) - earlier:
                 raise ValueError(f"{source}: invalid activity order at {step['id']}")
             earlier.add(step["id"])

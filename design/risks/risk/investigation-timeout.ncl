@@ -1,5 +1,4 @@
 {
-  id = "RISK:investigation-timeout",
   key = "investigation-timeout",
   title = "Lab 10 ends before students can submit",
   status = "open",

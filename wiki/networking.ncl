@@ -1,11 +1,10 @@
+let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:networking",
 
-  concepts = {
+  concepts | terms id = {
     loopback-address = {
-      id = "CONCEPT@TOPIC:networking//loopback-address",
-      key = "loopback-address",
       kind = "concept",
       course-term = true,
       title = "Loopback address",
@@ -23,8 +22,6 @@ let r = import "registry.ncl" in
       ],
     },
     published-port = {
-      id = "CONCEPT@TOPIC:networking//published-port",
-      key = "published-port",
       kind = "concept",
       course-term = true,
       title = "Published port",
@@ -44,10 +41,8 @@ let r = import "registry.ncl" in
     },
   },
 
-  principles = {
+  principles | terms id = {
     loopback-only-publication = {
-      id = "PRIN@TOPIC:networking//loopback-only-publication",
-      key = "loopback-only-publication",
       kind = "principle",
       course-term = true,
       title = "A loopback-only publication excludes direct requests to the host IP",
@@ -65,10 +60,8 @@ let r = import "registry.ncl" in
     },
   },
 
-  tools = {
+  tools | terms id = {
     curl = {
-      id = "TOOL@TOPIC:networking//curl",
-      key = "curl",
       kind = "tool",
       course-term = true,
       title = "curl",

@@ -1,5 +1,4 @@
 {
-  id = "PP:unequal-participation",
   key = "unequal-participation",
   title = "One partner did little beyond approving pull requests",
   status = "reported",

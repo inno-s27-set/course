@@ -186,6 +186,7 @@ class LectureTests(PlanTestCase):
             (student, {"id": "ACT@PLAN-07//bad--key"}, "activity key"),
             (student, {"no-operation": ""}, "operation mapping"),
             (student, {"operations": [dict(student["operations"][0], id="OP@PLAN-07//ACT:bad-//run")]}, "Invalid operation"),
+            (student, {"operations": [dict(student["operations"][0], id="OP@PLAN-03//ACT:forecast//predict-next-count")]}, "expected OP@PLAN-07"),
             (student, {"no_operation": ""}, "operation mapping"),
             (staff, {"no_operation": "Reasoning"}, "operation mapping"),
             (staff, {"operations": [dict(staff["operations"][0], role="guided")]}, "operation role"),

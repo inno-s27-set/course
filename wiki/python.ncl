@@ -1,11 +1,10 @@
+let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:python",
 
-  tools = {
+  tools | terms id = {
     uv = {
-      id = "TOOL@TOPIC:python//uv",
-      key = "uv",
       kind = "tool",
       course-term = true,
       title = "uv",
@@ -17,8 +16,6 @@ let r = import "registry.ncl" in
       related = [r.concepts.shell.path.id, r.concepts.devshell.devshell.id],
     },
     ruff = {
-      id = "TOOL@TOPIC:python//ruff",
-      key = "ruff",
       kind = "tool",
       course-term = true,
       title = "Ruff",
@@ -28,8 +25,6 @@ let r = import "registry.ncl" in
       "%,
     },
     pyright = {
-      id = "TOOL@TOPIC:python//pyright",
-      key = "pyright",
       kind = "tool",
       course-term = true,
       title = "Pyright",
@@ -39,8 +34,6 @@ let r = import "registry.ncl" in
       "%,
     },
     python-interpreter = {
-      id = "TOOL@TOPIC:python//python-interpreter",
-      key = "python-interpreter",
       kind = "tool",
       course-term = true,
       title = "Python interpreter",
@@ -50,8 +43,6 @@ let r = import "registry.ncl" in
       "%,
     },
     poe = {
-      id = "TOOL@TOPIC:python//poe",
-      key = "poe",
       kind = "tool",
       course-term = true,
       title = "Poe the Poet (poe)",
@@ -61,8 +52,6 @@ let r = import "registry.ncl" in
       "%,
     },
     ty = {
-      id = "TOOL@TOPIC:python//ty",
-      key = "ty",
       kind = "tool",
       course-term = true,
       title = "ty",

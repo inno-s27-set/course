@@ -1,5 +1,4 @@
 {
-  id = "CDR:private-labs-repository",
   key = "private-labs-repository",
   title = "Keep self-contained labs in one private repository",
   status = "Accepted",

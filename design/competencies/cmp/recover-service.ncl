@@ -1,5 +1,4 @@
 {
-  id = "CMP:recover-service",
   key = "recover-service",
   title = "Recover one service without losing state",
   status = "proposed",

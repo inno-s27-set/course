@@ -1,5 +1,4 @@
 {
-  id = "PP:overlooked-configuration",
   key = "overlooked-configuration",
   title = "Students overlooked project configuration",
   status = "reported",

@@ -1,5 +1,4 @@
 {
-  id = "CDR:deploy-from-source",
   key = "deploy-from-source",
   title = "Deploy to staging from source over SSH",
   status = "Accepted for practice labs",

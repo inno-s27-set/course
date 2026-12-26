@@ -1,5 +1,4 @@
 {
-  id = "CDR:supervised-investigation",
   key = "supervised-investigation",
   title = "Conduct the investigation during a supervised lab",
   status = "Current exam direction, timing unverified",

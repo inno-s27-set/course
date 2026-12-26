@@ -1,5 +1,4 @@
 {
-  id = "CON:tool-learning-time",
   key = "tool-learning-time",
   title = "Time to learn required tools",
   topic = "Students and outcomes",

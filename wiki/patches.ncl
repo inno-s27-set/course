@@ -1,9 +1,8 @@
+let terms = (import "contracts.ncl").terms in
 {
   id = "TOPIC:patches",
-  concepts = {
+  concepts | terms id = {
     working-tree = {
-      id = "CONCEPT@TOPIC:patches//working-tree",
-      key = "working-tree",
       kind = "concept",
       title = "Working tree",
       definition = m%"
@@ -16,8 +15,6 @@
       "%,
     },
     unified-diff = {
-      id = "CONCEPT@TOPIC:patches//unified-diff",
-      key = "unified-diff",
       kind = "concept",
       title = "Unified diff",
       definition = m%"
@@ -40,8 +37,6 @@
       "%,
     },
     patch = {
-      id = "CONCEPT@TOPIC:patches//patch",
-      key = "patch",
       kind = "concept",
       title = "Applying a patch with GNU patch",
       definition = m%"

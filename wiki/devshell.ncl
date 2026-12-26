@@ -1,27 +1,22 @@
+let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:devshell",
 
-  tools = {
+  tools | terms id = {
     vs-code = {
-      id = "TOOL@TOPIC:devshell//vs-code",
-      key = "vs-code",
       kind = "tool",
       course-term = true,
       title = "VS Code",
       definition = "Visual Studio Code (VS Code) is a source code editor with an integrated terminal, debugging tools and extensions for individual languages.",
     },
     nix = {
-      id = "TOOL@TOPIC:devshell//nix",
-      key = "nix",
       kind = "tool",
       course-term = true,
       title = "Nix",
       definition = "Nix is a package manager and build system that can provide a project-specific development shell with a defined set of tools and dependencies.",
     },
     nickel = {
-      id = "TOOL@TOPIC:devshell//nickel",
-      key = "nickel",
       kind = "tool",
       course-term = true,
       title = "Nickel",
@@ -39,16 +34,12 @@ let r = import "registry.ncl" in
       ],
     },
     direnv = {
-      id = "TOOL@TOPIC:devshell//direnv",
-      key = "direnv",
       kind = "tool",
       course-term = true,
       title = "direnv",
       definition = "direnv is a shell extension that loads environment variables from an authorized `.envrc` file on entering a directory and restores the previous environment on leaving it.",
     },
     pnpm = {
-      id = "TOOL@TOPIC:devshell//pnpm",
-      key = "pnpm",
       kind = "tool",
       course-term = true,
       title = "pnpm",
@@ -58,8 +49,6 @@ let r = import "registry.ncl" in
       "%,
     },
     gitlens = {
-      id = "TOOL@TOPIC:devshell//gitlens",
-      key = "gitlens",
       kind = "tool",
       course-term = true,
       title = "GitLens",
@@ -67,10 +56,8 @@ let r = import "registry.ncl" in
     },
   },
 
-  concepts = {
+  concepts | terms id = {
     devshell = {
-      id = "CONCEPT@TOPIC:devshell//devshell",
-      key = "devshell",
       kind = "concept",
       title = "Nix devShell",
       aliases = ["development shell"],

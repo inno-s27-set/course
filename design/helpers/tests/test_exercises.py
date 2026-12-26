@@ -125,7 +125,7 @@ class ExerciseTests(unittest.TestCase):
         draft = self.exercise.parent.parent / "exercise-02/exercise.ncl"
         draft.parent.mkdir()
         draft.write_text("""{
-          id = "EX-02", draft = true, minutes = 10,
+          draft = true, minutes = 10,
           capabilities = { reset = "Supply a fresh poll." },
           student = { title = "Reset", sections = [{ heading = "Try", text = "Reset." }] },
         }""")
@@ -162,7 +162,7 @@ class ExerciseTests(unittest.TestCase):
             ('checkpoint = "judge"', 'checkpoint = "missing"', "missing"),
             ("minutes = 100", "minutes = 101", "exercise budget"),
             ('["run"]', '["ACT@LAB-01//EX-02//run"]', "out-of-order"),
-            ('id = "EX-01"', 'id = "EX-02"', "expected EX-01"),
+            ('minutes = 100', 'minutes = 100, id = "EX-02"', "merge"),
             ('["run"]', '["judge"]', "out-of-order"),
             ('["run"]', '["missing"]', "out-of-order"),
             ('id = "judge"', 'id = "run"', "Duplicate ID"),
@@ -230,7 +230,7 @@ class ExerciseTests(unittest.TestCase):
         git(self.course, "update-index", "--cacheinfo", f"160000,{pin},labs")
         other = self.exercise.parent.parent / "exercise-02/exercise.ncl"
         other.parent.mkdir()
-        other.write_text(EX.replace("EX-01", "EX-02"))
+        other.write_text(EX)
         with self.assertRaisesRegex(ValueError, "Missing directory"):
             check_directory(self.course, lab.name, pin, "lab/exercises/exercise-02")
         self.lab.write_text(LAB.replace("EX-01", "EX-02").replace("exercise-01", "exercise-02"))

@@ -1,5 +1,4 @@
 {
-  id = "RISK:quiz-exposure",
   key = "quiz-exposure",
   title = "Later groups receive exposed quiz sets",
   status = "open",

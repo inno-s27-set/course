@@ -1,5 +1,4 @@
 {
-  id = "CDR:release-changes-together",
   key = "release-changes-together",
   title = "Make working source, fault changes and repairs available together",
   status = "Labs and exam",

@@ -27,7 +27,7 @@ def index_activities(scope, activities, registry, index):
             raise ValueError(f"{ref}: expected {ref}, found {step['id']}")
         check_refs(ref, step.get("requires", []), earlier)
         check_refs(ref, step.get("teaching", {}), registry["items"])
-        validate_activity(step, lecture=False)
+        validate_activity(step, lecture=False, step_ref=ref)
         for op in step["operations"]:
             check_refs(ref, (item for item, _ in operation_learning(op)), registry["items"])
             check_refs(ref, op.get("tools", []), registry["tools"].values())

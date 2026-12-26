@@ -2,8 +2,6 @@ let r = import "../../../../../../registry.ncl" in
 let Exercise = import "../../../../../../labs/exercise.ncl" in
 let state = r.concepts.current-state-and-event-history.id in
 {
-  key = "EX-01",
-  id = "EX@LAB-07//EX-01",
   minutes = 45,
   student = {
     title = "Trace a changed choice",

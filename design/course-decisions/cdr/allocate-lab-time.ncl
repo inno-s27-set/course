@@ -1,5 +1,4 @@
 {
-  id = "CDR:allocate-lab-time",
   key = "allocate-lab-time",
   title = "Reserve setup time and keep the lab 10 quiz",
   status = "Provisional schedule",

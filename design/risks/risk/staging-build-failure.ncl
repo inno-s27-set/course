@@ -1,5 +1,4 @@
 {
-  id = "RISK:staging-build-failure",
   key = "staging-build-failure",
   title = "A failed staging build cannot be recovered in class",
   status = "open",

@@ -1,5 +1,4 @@
 {
-  id = "CMP:localize-reachability-failure",
   key = "localize-reachability-failure",
   title = "Localize a service reachability failure",
   status = "proposed",

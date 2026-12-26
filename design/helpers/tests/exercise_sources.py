@@ -32,7 +32,6 @@ LAB = """{
 
 EX = """{
   minutes = 100,
-  id = "EX-01",
   student = { title = "Compare", sections = [{ heading = "Run", text = "Compare." }] },
   requires = [],
   instructor = { evidence = ["Report the verdict."] },

@@ -67,10 +67,10 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(term["id"], "CONCEPT@TOPIC:database//composite-key")
 
     def test_duplicate_key(self):
-        duplicate = """{id = "CONCEPT@TOPIC:database//bind-mount", key = "bind-mount", kind = "concept", course-term = true,
+        duplicate = """{kind = "concept", course-term = true,
                         title = "Bind mount", definition = "Duplicate course key."},"""
         self.concept.write_text(self.concept.read_text().replace(
-            "concepts = {", "concepts = {bind-mount = " + duplicate, 1
+            "concepts | terms id = {", "concepts | terms id = {bind-mount = " + duplicate, 1
         ).replace("sections = [", "sections = [concepts.bind-mount,", 1))
         with self.assertRaisesRegex(ValueError, "duplicate key bind-mount"):
             generate(self.design, check=False)

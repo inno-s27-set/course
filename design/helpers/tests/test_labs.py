@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from labs import load_lab, resolve
-from plans import HELPERS
+from plans import HELPERS, export_nickel
 from render.render_lab_readmes import generate
 
 
@@ -55,8 +55,8 @@ class LabTests(unittest.TestCase):
                 generate(isolated, check=True)
 
     def test_checkpoint_must_belong_to_its_exercise(self):
-        self.replace(self.exercise, 'id = "EX@LAB-07//EX-03",', """
-          id = "EX@LAB-07//EX-03",
+        self.replace(self.exercise, 'minutes = 45,', """
+          minutes = 45,
           checks = [{
             id = "observe", kind = "Practice", checkpoint = "missing",
             outcomes = ["OUT-01"], evidence = "Show the row.", limit = "Guided.",
@@ -67,12 +67,42 @@ class LabTests(unittest.TestCase):
     def test_fixture_matches_checkout(self):
         self.assertEqual(load_lab(self.fixture), load_lab(self.lab))
 
+    def test_schedule_qualifies_keys_and_preserves_operation_order(self):
+        self.replace(self.exercise, 'id = "predict"', 'key = "predict"')
+        self.replace(self.exercise, 'id = "inspect"', 'key = "inspect"')
+        self.replace(self.exercise, 'id = "run-poll-query"', 'key = "observe"')
+        self.replace(self.exercise, 'id = "sketch-current-rows"', 'key = "observe"')
+        standalone = export_nickel(self.exercise, HELPERS.parent / "labs/spec.ncl")
+        self.assertNotIn("id", standalone)
+        self.assertEqual(standalone["activities"][0]["operations"][0]["key"], "observe")
+
+        schedule = self.schedule.read_text()
+        self.schedule.write_text(schedule.replace('"EX-03"', '"EX-05"'))
+        moved = load_lab(self.lab)["EX@LAB-07//EX-05"]
+        self.assertEqual(moved["key"], "EX-05")
+        self.assertEqual(moved["activities"][0]["id"], "ACT@LAB-07//EX-05//predict")
+        self.schedule.write_text(schedule)
+
+        operation = '{ key = "%s", action = "Look.", result = "Rows.", role = "guided", tools = [] }'
+        source = self.exercise.read_text()
+        for keys in (["first", "second"], ["second", "first"], ["first", "first"]):
+            ops = ", ".join(operation % key for key in keys)
+            self.exercise.write_text(source.replace("operations = [", f"operations = [{ops},", 1))
+            if keys[0] == keys[1]:
+                with self.assertRaisesRegex(ValueError, "Duplicate operation slug"):
+                    load_lab(self.lab)
+                continue
+            index = load_lab(self.lab)
+            step = index["ACT@LAB-07//EX-03//predict"]
+            self.assertEqual([op["id"] for op in step["operations"]],
+                             [f"OP@LAB-07//EX-03//ACT:predict//{key}" for key in [*keys, "observe"]])
+            self.assertEqual(index["ACT@LAB-07//EX-03//inspect"]["operations"][0]["id"],
+                             "OP@LAB-07//EX-03//ACT:inspect//observe")
+
     def test_two_lab_directories_and_reordering(self):
         other = self.course / "labs/lab-08"
         copytree(self.lab, other)
         self.replace(other / "lab/lab.ncl", "LAB-07", "LAB-08")
-        for path in other.rglob("exercise.ncl"):
-            path.write_text(path.read_text().replace("EX@LAB-07", "EX@LAB-08"))
         with self.assertRaisesRegex(ValueError, "PLAN-08.*PLAN-07"):
             load_lab(other)
         for path in other.rglob("exercise.ncl"):
@@ -110,7 +140,7 @@ class LabTests(unittest.TestCase):
         for number in ("02", "03"):
             spec = self.exercise.parent.parent / f"exercise-{number}/exercise.ncl"
             spec.parent.mkdir(exist_ok=True)
-            spec.write_text(f'''{{ id = "EX-{number}", draft = true, minutes = {20 if number == "02" else 25}, student = {{
+            spec.write_text(f'''{{ draft = true, minutes = {20 if number == "02" else 25}, student = {{
               title = "Draft {number}", sections = [{{heading = "Try", text = "Predict."}}],
             }} }}''')
         generate(self.lab)
@@ -127,6 +157,28 @@ class LabTests(unittest.TestCase):
         self.replace(self.exercise, "minutes = 25", "minutes = 45")
         with self.assertRaisesRegex(ValueError, "Unscheduled exercise"):
             generate(self.lab)
+
+    def test_swapped_imports_cannot_overwrite_student_pages(self):
+        schedule = self.schedule.read_text()
+        self.schedule.write_text(schedule.replace("exercise-01", "placeholder")
+                                 .replace("exercise-03", "exercise-01")
+                                 .replace("placeholder", "exercise-03"))
+        page = self.exercise.with_name("README.md")
+        before = page.read_bytes()
+        with self.assertRaisesRegex(ValueError, "exercise-01.*does not match"):
+            generate(self.lab)
+        self.assertEqual(page.read_bytes(), before)
+
+    def test_schedule_rejects_local_exercise_id_bypassing_derivation(self):
+        self.replace(self.exercise, "minutes = 45", 'id = "EX-03", minutes = 45')
+        with self.assertRaisesRegex(ValueError, "merge"):
+            export_nickel(self.schedule)
+
+    def test_operation_must_belong_to_its_activity(self):
+        self.replace(self.exercise, 'id = "run-poll-query"',
+                     'id = "OP@LAB-07//EX-03//ACT:predict//run-poll-query"')
+        with self.assertRaisesRegex(ValueError, "expected OP@LAB-07//EX-03//ACT:inspect"):
+            load_lab(self.lab)
 
     def test_readme_drift(self):
         generate(self.lab, check=True)
@@ -203,16 +255,15 @@ class LabTests(unittest.TestCase):
         for path, old, new, error in [
             (self.schedule, "LAB-07", "LAB-08", "unexpected lab ID"),
             (self.schedule, "exercise-01", "exercise-02", "exercise-02"),
-            (self.schedule, "EX-01", "EX-02", "expected EX-02, found EX@LAB-07//EX-01"),
-            (self.schedule, "EX-01", "orient", "expected orient"),
+            (self.schedule, "EX-01", "orient", "contract"),
             (self.schedule, "170", "169", "allocated 170 of 169"),
             (self.exercise, "minutes = 45", "minutes = 46", "exercise budget"),
             (self.exercise, "minutes = 45", "minutes = 0", "contract"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["ACT@LAB-07//EX-01//trace"]', "out-of-order"),
             (self.schedule, "r.tools.fastapi", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),
-            (self.exercise, 'key = "EX-03"', 'key = "EX-04"', "expected EX-03"),
-            (self.exercise, 'id = "EX@LAB-07//EX-03"', 'id = "EX@LAB-07//EX-04"', "expected EX@LAB-07//EX-03"),
-            (self.exercise, 'id = "EX@LAB-07//EX-03"', 'id = "EX-04"', "Invalid exercise key"),
+            (self.exercise, 'minutes = 45', 'key = "EX-04", minutes = 45', "merge"),
+            (self.exercise, 'minutes = 45', 'id = "EX@LAB-07//EX-04", minutes = 45', "merge"),
+            (self.exercise, 'minutes = 45', 'id = "EX-04", minutes = 45', "merge"),
             (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
             (self.exercise, 'outcomes = [r.outcomes.plan-07.distinguish-faults]', 'outcomes = ["absent"]', "contract"),

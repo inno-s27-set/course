@@ -61,18 +61,19 @@ If you add `containers.ncl`, its ID is available as `r.topics.containers.id`.
 
 Import the registry directly so Nickel’s Go to Definition can follow references to the original fields.
 Use `../registry.ncl` from a subdirectory such as `containers` or `examples`.
-Declare each term under `concepts`, `principles` or `tools` with a field name matching its key.
+Declare each term under `concepts`, `principles` or `tools` using the field name as its key.
+Apply the `terms` contract to each group using its topic ID.
 List the terms in reading order in `article.sections` alongside ordinary sections.
 
 ```nickel
+let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:architecture",
 
-  concepts = {
+  concepts | terms id = {
     server = {
-      id = "CONCEPT@TOPIC:architecture//server",
-      key = "server", kind = "concept",
+      kind = "concept",
       title = "Server",
       definition = "A server responds to client requests.",
       related = [r.concepts.infrastructure.server.id],
@@ -116,9 +117,9 @@ examples = [
 ],
 ```
 
-Write each ID as `PREFIX@TOPIC:article-path//key`.
+The contract derives each ID as `PREFIX@TOPIC:article-path//key`.
 The catalog checks the prefix (`CONCEPT`, `PRIN` or `TOOL`), article path and key.
-For example, set `id = "CONCEPT@TOPIC:containers/storage//bind-mount"` for the concept keyed `bind-mount` in `containers/storage.ncl`.
+For example, the concept named `bind-mount` in `containers/storage.ncl` gets `CONCEPT@TOPIC:containers/storage//bind-mount`.
 The binding `r.concepts."containers/storage".bind-mount` returns the term record.
 Use `.id` for links and `.title` for its display name.
 Use registry fields in `related`.
@@ -143,7 +144,8 @@ A misspelled field fails during Nickel evaluation.
 Course authors can import the generated `registry.ncl` to use the same paths.
 
 Changing a title preserves the ID.
-Moving an article or changing a key or kind requires updating its ID and references together.
+Moving an article or changing a key or kind changes term IDs.
+Update the affected references and keep the topic ID aligned with the article path.
 The index links to the key by default.
 Set `target` to link to an existing fragment such as `compare-command-lookup`.
 Use `heading` to preserve a published heading when changing the index title.

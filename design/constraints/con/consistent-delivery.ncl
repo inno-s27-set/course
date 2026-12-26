@@ -1,5 +1,4 @@
 {
-  id = "CON:consistent-delivery",
   key = "consistent-delivery",
   title = "Consistent delivery across instructors",
   topic = "Students and outcomes",

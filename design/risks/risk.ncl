@@ -5,7 +5,7 @@ let Rating = std.string.Matches "^(low|medium|high)$" in
   id
     | doc "Stable risk reference in the form RISK:<key>."
     | contracts.risk-id
-    | std.contract.from_predicate (fun ref => ref == "RISK:%{key}"),
+    = "RISK:%{key}",
   key
     | doc "Filename stem shared by the Nickel source and generated page."
     | contracts.key,

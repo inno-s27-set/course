@@ -1,11 +1,10 @@
+let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:integration",
 
-  tools = {
+  tools | terms id = {
     git = {
-      id = "TOOL@TOPIC:integration//git",
-      key = "git",
       kind = "tool",
       course-term = true,
       title = "Git",
@@ -15,16 +14,12 @@ let r = import "registry.ncl" in
       "%,
     },
     github = {
-      id = "TOOL@TOPIC:integration//github",
-      key = "github",
       kind = "tool",
       course-term = true,
       title = "GitHub",
       definition = "GitHub hosts Git repositories and supports collaboration through issues, pull requests and code reviews.",
     },
     github-actions = {
-      id = "TOOL@TOPIC:integration//github-actions",
-      key = "github-actions",
       kind = "tool",
       course-term = true,
       title = "GitHub Actions",
@@ -34,8 +29,6 @@ let r = import "registry.ncl" in
       "%,
     },
     lab-script = {
-      id = "TOOL@TOPIC:integration//lab-script",
-      key = "lab-script",
       kind = "tool",
       course-term = true,
       title = "Course script (./lab)",

@@ -1,5 +1,4 @@
 {
-  id = "PP:debugging-information",
   key = "debugging-information",
   title = "Students lacked information for debugging",
   status = "reported",

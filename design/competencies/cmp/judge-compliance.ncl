@@ -1,5 +1,4 @@
 {
-  id = "CMP:judge-compliance",
   key = "judge-compliance",
   title = "Judge compliance with supplied quality criteria",
   status = "proposed",

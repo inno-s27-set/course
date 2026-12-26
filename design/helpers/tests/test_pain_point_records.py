@@ -33,7 +33,7 @@ def test_regenerate_account_and_index(tmp_path, source):
 
 
 @pytest.mark.parametrize("old,new", [
-    ("PP:setup-delays", "PP:other"),
+    ('key = "setup-delays"', 'id = "PP:other", key = "setup-delays"'),
     ('"reported"', '"pending"'),
     ('"Previous SET"', '"A|B"'),
 ])

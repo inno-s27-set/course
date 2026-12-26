@@ -1,5 +1,4 @@
 {
-  id = "PP:limited-test-variants",
   key = "limited-test-variants",
   title = "The theory test offered only eight combinations",
   status = "reported",

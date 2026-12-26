@@ -1,5 +1,4 @@
 {
-  id = "CON:system-complexity",
   key = "system-complexity",
   title = "A system students can understand",
   topic = "Students and outcomes",

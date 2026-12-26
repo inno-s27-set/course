@@ -1,5 +1,4 @@
 {
-  id = "PP:nested-instructions",
   key = "nested-instructions",
   title = "Nested instructions were hard to read",
   status = "reported",

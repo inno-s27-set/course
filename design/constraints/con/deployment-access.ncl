@@ -1,5 +1,4 @@
 {
-  id = "CON:deployment-access",
   key = "deployment-access",
   title = "Deployment access",
   topic = "Environment and assessment",

@@ -1,5 +1,4 @@
 {
-  id = "PP:missing-architecture-examples",
   key = "missing-architecture-examples",
   title = "Students lacked examples of documented architecture",
   status = "reported",

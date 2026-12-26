@@ -1,19 +1,16 @@
+let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:backend",
 
-  tools = {
+  tools | terms id = {
     python-debugger = {
-      id = "TOOL@TOPIC:backend//python-debugger",
-      key = "python-debugger",
       kind = "tool",
       course-term = true,
       title = "Python debugger",
       definition = "A Python debugger pauses a running program at breakpoints and lets the programmer step through code and inspect variables in each stack frame.",
     },
     swagger-ui = {
-      id = "TOOL@TOPIC:backend//swagger-ui",
-      key = "swagger-ui",
       kind = "tool",
       course-term = true,
       title = "Swagger UI",
@@ -23,8 +20,6 @@ let r = import "registry.ncl" in
       "%,
     },
     fastapi = {
-      id = "TOOL@TOPIC:backend//fastapi",
-      key = "fastapi",
       kind = "tool",
       course-term = true,
       title = "FastAPI",

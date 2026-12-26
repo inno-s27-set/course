@@ -1,5 +1,4 @@
 {
-  id = "RISK:inconsistent-prompting",
   key = "inconsistent-prompting",
   title = "Defense prompts and hints change the pass decision",
   status = "open",

@@ -1,5 +1,4 @@
 {
-  id = "RISK:incorrect-starting-state",
   key = "incorrect-starting-state",
   title = "Published variants contain the wrong starting state",
   status = "open",

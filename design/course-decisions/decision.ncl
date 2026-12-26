@@ -4,7 +4,7 @@ let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n
   id
     | doc "Stable course reference in the form CDR:<key>."
     | contracts.decision-id
-    | std.contract.from_predicate (fun ref => ref == "CDR:%{key}"),
+    = "CDR:%{key}",
   key
     | doc "Filename stem shared by the Nickel source and generated page."
     | contracts.key,

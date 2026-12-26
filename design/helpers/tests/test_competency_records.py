@@ -190,9 +190,9 @@ class CompetencyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate key"):
             generate(self.design)
 
-    def test_duplicate_id(self):
-        self.source.write_text(self.source.read_text().replace("CMP:reproduce-discrepancy", "CMP:diagnose-discrepancy"))
-        with self.assertRaisesRegex(ValueError, "duplicate ID"):
+    def test_conflicting_id(self):
+        self.source.write_text(self.source.read_text().replace('key = "', 'id = "CMP:diagnose-discrepancy", key = "', 1))
+        with self.assertRaisesRegex(ValueError, "reproduce-discrepancy.ncl"):
             generate(self.design)
 
     def test_mismatched_filename(self):

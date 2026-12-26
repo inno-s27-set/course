@@ -45,7 +45,7 @@ class ProblemTests(unittest.TestCase):
             draft = course / "labs/lab-01/lab/exercises/exercise-02/exercise.ncl"
             draft.parent.mkdir(parents=True)
             draft.write_text('''{
-              id = "EX-02", draft = true, minutes = 10,
+              draft = true, minutes = 10,
               student = { title = "Poll", sections = [{ heading = "Try", text = "Vote" }] },
               problem = ''' + CASE + "}")
             session = course / "lectures/lecture-01/session.ncl"

@@ -1,5 +1,4 @@
 {
-  id = "ASM:undisclosed-help",
   key = "undisclosed-help",
   title = "Undisclosed help on personal laptops",
   status = "unverified",

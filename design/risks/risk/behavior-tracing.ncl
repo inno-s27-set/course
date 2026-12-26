@@ -1,5 +1,4 @@
 {
-  id = "RISK:behavior-tracing",
   key = "behavior-tracing",
   title = "Students cannot trace ordinary behavior",
   status = "open",

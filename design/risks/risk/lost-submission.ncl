@@ -1,5 +1,4 @@
 {
-  id = "RISK:lost-submission",
   key = "lost-submission",
   title = "Staff cannot retrieve the submitted revision",
   status = "open",

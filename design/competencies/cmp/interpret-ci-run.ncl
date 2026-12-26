@@ -1,5 +1,4 @@
 {
-  id = "CMP:interpret-ci-run",
   key = "interpret-ci-run",
   title = "Interpret a CI run",
   status = "proposed",

@@ -1,5 +1,4 @@
 {
-  id = "PP:wsl-performance",
   key = "wsl-performance",
   title = "Some programs ran slowly under WSL",
   status = "reported",

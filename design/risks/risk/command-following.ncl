@@ -1,5 +1,4 @@
 {
-  id = "RISK:command-following",
   key = "command-following",
   title = "Students follow commands without choosing evidence",
   status = "open",

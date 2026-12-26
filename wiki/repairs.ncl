@@ -1,9 +1,8 @@
+let terms = (import "contracts.ncl").terms in
 {
   id = "TOPIC:repairs",
-  concepts = {
+  concepts | terms id = {
     distinguishing-case = {
-      id = "CONCEPT@TOPIC:repairs//distinguishing-case",
-      key = "distinguishing-case",
       kind = "concept",
       title = "Distinguishing test case",
       definition = m%"
@@ -15,8 +14,6 @@
       "%,
     },
     counterexample = {
-      id = "CONCEPT@TOPIC:repairs//counterexample",
-      key = "counterexample",
       kind = "concept",
       title = "Counterexample",
       definition = m%"
@@ -27,8 +24,6 @@
       "%,
     },
     regression = {
-      id = "CONCEPT@TOPIC:repairs//regression",
-      key = "regression",
       kind = "concept",
       title = "Regression",
       definition = m%"
@@ -44,10 +39,8 @@
       "%,
     },
   },
-  principles = {
+  principles | terms id = {
     passing-examples = {
-      id = "PRIN@TOPIC:repairs//passing-examples",
-      key = "passing-examples",
       kind = "principle",
       title = "Passing examples leave untested behavior open",
       definition = m%"

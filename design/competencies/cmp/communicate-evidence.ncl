@@ -1,5 +1,4 @@
 {
-  id = "CMP:communicate-evidence",
   key = "communicate-evidence",
   title = "Communicate evidence for a decision",
   status = "proposed",

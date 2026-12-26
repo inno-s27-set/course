@@ -3,7 +3,7 @@ let contracts = import "../contracts.ncl" in
   id
     | doc "Stable assumption reference in the form ASM:<key>."
     | contracts.assumption-id
-    | std.contract.from_predicate (fun ref => ref == "ASM:%{key}"),
+    = "ASM:%{key}",
   key
     | doc "Filename stem shared by the Nickel source and generated page."
     | contracts.key,

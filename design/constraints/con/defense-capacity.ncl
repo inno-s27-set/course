@@ -1,5 +1,4 @@
 {
-  id = "CON:defense-capacity",
   key = "defense-capacity",
   title = "Defense capacity",
   topic = "Time and staffing",

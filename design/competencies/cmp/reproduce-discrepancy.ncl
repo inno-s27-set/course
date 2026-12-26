@@ -1,5 +1,4 @@
 {
-  id = "CMP:reproduce-discrepancy",
   key = "reproduce-discrepancy",
   title = "Reproduce a discrepancy",
   status = "current",

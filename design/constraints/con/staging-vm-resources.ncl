@@ -1,5 +1,4 @@
 {
-  id = "CON:staging-vm-resources",
   key = "staging-vm-resources",
   title = "Staging VM resources",
   topic = "Environment and assessment",

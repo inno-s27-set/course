@@ -2,8 +2,6 @@ let r = import "../../../../../../registry.ncl" in
 let Exercise = import "../../../../../../labs/exercise.ncl" in
 let concept = r.concepts.composite-key.id in
 {
-  key = "EX-03",
-  id = "EX@LAB-07//EX-03",
   minutes = 45,
   student = {
     title = "Check the stored votes",

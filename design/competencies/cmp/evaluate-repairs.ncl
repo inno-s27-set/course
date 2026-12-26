@@ -1,5 +1,4 @@
 {
-  id = "CMP:evaluate-repairs",
   key = "evaluate-repairs",
   title = "Evaluate competing repairs",
   status = "current",

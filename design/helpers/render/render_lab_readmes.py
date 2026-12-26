@@ -7,7 +7,7 @@ from pathlib import Path
 from shutil import copy2
 
 from labs import load_lab
-from plans import HELPERS, exercise_slug, generated_notice
+from plans import HELPERS, exercise_slug, export_nickel, generated_notice
 
 
 def render(student):
@@ -30,6 +30,11 @@ def generate(checkout, check=False, release=None, include=()):
             if release is not None and record.get("draft"):
                 raise ValueError(f"Cannot release draft exercise {record['id']}")
             path = exercises / f"exercise-{exercise_slug(record)[3:]}" / "README.md"
+            source = checkout / path.with_name("exercise.ncl")
+            # The schedule supplies IDs, so swapped imports can otherwise write
+            # valid instructions beside the wrong exercise files.
+            if export_nickel(source, HELPERS.parent / "labs/spec.ncl")["student"] != record["student"]:
+                raise ValueError(f"{source} does not match scheduled exercise {record['id']}")
             pages[path] = render(record["student"])
 
     for spec in (checkout / exercises).glob("*/exercise.ncl"):

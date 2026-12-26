@@ -1,5 +1,4 @@
 {
-  id = "PP:node-requires-nix",
   key = "node-requires-nix",
   title = "Node.js worked only through Nix in the reported setup",
   status = "reported",

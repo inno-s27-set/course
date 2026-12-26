@@ -1,5 +1,4 @@
 {
-  id = "CDR:evaluate-lecture-polls",
   key = "evaluate-lecture-polls",
   title = "Evaluate Lecture Polls as the teaching application",
   status = "Application suitability under evaluation",

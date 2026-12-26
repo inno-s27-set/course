@@ -1,11 +1,10 @@
+let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:database",
 
-  concepts = {
+  concepts | terms id = {
     composite-key = {
-      id = "CONCEPT@TOPIC:database//composite-key",
-      key = "composite-key",
       kind = "concept",
       course-term = true,
       title = "Composite key",
@@ -31,8 +30,6 @@ let r = import "registry.ncl" in
       ],
     },
     current-state-and-event-history = {
-      id = "CONCEPT@TOPIC:database//current-state-and-event-history",
-      key = "current-state-and-event-history",
       kind = "concept",
       course-term = true,
       title = "Current state and event history",
@@ -61,10 +58,8 @@ let r = import "registry.ncl" in
     },
   },
 
-  principles = {
+  principles | terms id = {
     latest-accepted-update = {
-      id = "PRIN@TOPIC:database//latest-accepted-update",
-      key = "latest-accepted-update",
       kind = "principle",
       course-term = true,
       title = "The latest accepted update determines a replacement value",
@@ -86,8 +81,6 @@ let r = import "registry.ncl" in
       related = [r.concepts.database.composite-key.id, r.concepts.database.current-state-and-event-history.id],
     },
     moving-preserves-total = {
-      id = "PRIN@TOPIC:database//moving-preserves-total",
-      key = "moving-preserves-total",
       kind = "principle",
       course-term = true,
       title = "Moving one item between groups preserves the total",
@@ -111,10 +104,8 @@ let r = import "registry.ncl" in
     },
   },
 
-  tools = {
+  tools | terms id = {
     psql = {
-      id = "TOOL@TOPIC:database//psql",
-      key = "psql",
       kind = "tool",
       course-term = true,
       title = "psql",
@@ -124,8 +115,6 @@ let r = import "registry.ncl" in
       "%,
     },
     pgadmin = {
-      id = "TOOL@TOPIC:database//pgadmin",
-      key = "pgadmin",
       kind = "tool",
       course-term = true,
       title = "pgAdmin",
@@ -135,8 +124,6 @@ let r = import "registry.ncl" in
       "%,
     },
     postgresql = {
-      id = "TOOL@TOPIC:database//postgresql",
-      key = "postgresql",
       kind = "tool",
       course-term = true,
       title = "PostgreSQL",

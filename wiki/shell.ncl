@@ -1,11 +1,10 @@
+let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:shell",
 
-  concepts = {
+  concepts | terms id = {
     shell-session = {
-      id = "CONCEPT@TOPIC:shell//shell-session",
-      key = "shell-session",
       kind = "concept",
       target = "shell-sessions",
       title = "Shell sessions",
@@ -24,8 +23,6 @@ let r = import "registry.ncl" in
       "%,
     },
     path = {
-      id = "CONCEPT@TOPIC:shell//path",
-      key = "path",
       kind = "concept",
       title = "PATH",
       aliases = ["search path"],
@@ -59,10 +56,8 @@ let r = import "registry.ncl" in
     },
   },
 
-  tools = {
+  tools | terms id = {
     ripgrep = {
-      id = "TOOL@TOPIC:shell//ripgrep",
-      key = "ripgrep",
       kind = "tool",
       course-term = true,
       title = "ripgrep",
@@ -72,8 +67,6 @@ let r = import "registry.ncl" in
       "%,
     },
     terminal-and-shell = {
-      id = "TOOL@TOPIC:shell//terminal-and-shell",
-      key = "terminal-and-shell",
       kind = "tool",
       course-term = true,
       title = "Terminal and shell",
@@ -83,8 +76,6 @@ let r = import "registry.ncl" in
       "%,
     },
     jq = {
-      id = "TOOL@TOPIC:shell//jq",
-      key = "jq",
       kind = "tool",
       course-term = true,
       title = "jq",

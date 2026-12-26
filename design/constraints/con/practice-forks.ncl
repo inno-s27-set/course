@@ -1,5 +1,4 @@
 {
-  id = "CON:practice-forks",
   key = "practice-forks",
   title = "Personal forks for practice labs",
   topic = "Environment and assessment",

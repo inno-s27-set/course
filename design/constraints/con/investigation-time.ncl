@@ -1,5 +1,4 @@
 {
-  id = "CON:investigation-time",
   key = "investigation-time",
   title = "Setup and investigation time",
   topic = "Time and staffing",

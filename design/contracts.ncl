@@ -54,7 +54,7 @@ in
 let Operation = {
   # `key` is the local slug; `id` is that slug or the full OP@ identity.
   key | optional | LocalId,
-  id | OperationId,
+  id | OperationId | default = key,
   action | Title,
   result | Title,
   role | Role,
@@ -77,7 +77,9 @@ let Activity = {
   # `key` is the local slug; `id` is that slug or the full ACT@ identity.
   key | optional | LocalId,
   id
-    | std.string.Matches "^(%{Segment}|ACT@%{Scope}%{Segment})$",
+    | std.string.Matches "^(%{Segment}|ACT@%{Scope}%{Segment})$"
+    | default
+    = key,
   actor | optional | Choice ["student", "staff"],
   minutes | std.number.PosNat,
   outcomes | Array OutcomeRef | Unique | std.array.NonEmpty,
@@ -154,6 +156,29 @@ in
   outcome = Outcome,
   problem = Problem,
   activity = Activity,
+  # Keyed steps get their full identity from the enclosing schedule.
+  # Local-only IDs are also used in standalone material.
+  scoped-activities = fun scope =>
+    std.array.map (fun step =>
+      let slug = std.record.get_or "key" step.id step in
+      let activity =
+        if std.record.has_field "key" step then
+          step & { id = "ACT@%{scope}//%{slug}" }
+        else
+          step
+      in
+      let operations =
+        std.array.map
+          (fun op =>
+            if std.record.has_field "key" op then
+              op & { id = "OP@%{scope}//ACT:%{slug}//%{op.key}" }
+            else
+              op
+          )
+          step.operations
+      in
+      std.record.update "operations" operations activity
+    ),
   check = {
     id | LocalId,
     kind | Text,

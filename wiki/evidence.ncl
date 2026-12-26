@@ -1,9 +1,8 @@
+let terms = (import "contracts.ncl").terms in
 {
   id = "TOPIC:evidence",
-  concepts = {
+  concepts | terms id = {
     prediction = {
-      id = "CONCEPT@TOPIC:evidence//prediction",
-      key = "prediction",
       kind = "concept",
       title = "Prediction",
       definition = m%"
@@ -13,8 +12,6 @@
       "%,
     },
     observation = {
-      id = "CONCEPT@TOPIC:evidence//observation",
-      key = "observation",
       kind = "concept",
       title = "Observation",
       definition = m%"
@@ -25,8 +22,6 @@
       "%,
     },
     run-record = {
-      id = "CONCEPT@TOPIC:evidence//run-record",
-      key = "run-record",
       kind = "concept",
       title = "Investigation record",
       definition = m%"
@@ -49,10 +44,8 @@
       "%,
     },
   },
-  principles = {
+  principles | terms id = {
     scope-of-evidence = {
-      id = "PRIN@TOPIC:evidence//scope-of-evidence",
-      key = "scope-of-evidence",
       kind = "principle",
       title = "Evidence supports a claim only under the observed conditions",
       definition = m%"

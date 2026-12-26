@@ -1,5 +1,4 @@
 {
-  id = "CON:exam-timetable",
   key = "exam-timetable",
   title = "Quiz and exam timetable",
   topic = "Time and staffing",

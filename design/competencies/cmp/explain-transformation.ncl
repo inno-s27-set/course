@@ -1,5 +1,4 @@
 {
-  id = "CMP:explain-transformation",
   key = "explain-transformation",
   title = "Explain how code transforms an input",
   status = "proposed",

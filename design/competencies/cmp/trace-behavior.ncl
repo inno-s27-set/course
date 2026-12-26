@@ -1,5 +1,4 @@
 {
-  id = "CMP:trace-behavior",
   key = "trace-behavior",
   title = "Trace system behavior",
   status = "current",

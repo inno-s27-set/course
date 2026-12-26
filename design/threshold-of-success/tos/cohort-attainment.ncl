@@ -1,5 +1,4 @@
 {
-  id = "TOS:cohort-attainment",
   key = "cohort-attainment",
   title = "Students independently investigate and verify a repair",
   status = "proposed",

@@ -1,5 +1,4 @@
 {
-  id = "CON:course-workload",
   key = "course-workload",
   title = "Course workload",
   topic = "Time and staffing",

@@ -31,7 +31,7 @@ def test_regenerate_risk_and_index(tmp_path, source):
 
 
 @pytest.mark.parametrize("old,new", [
-    ("RISK:ai-dependency", "RISK:other"),
+    ('key = "ai-dependency"', 'id = "RISK:other", key = "ai-dependency"'),
     ('"medium"', '"unknown"'),
     ('"open"', '"pending"'),
 ])

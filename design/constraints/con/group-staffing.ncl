@@ -1,5 +1,4 @@
 {
-  id = "CON:group-staffing",
   key = "group-staffing",
   title = "Group staffing",
   topic = "Time and staffing",

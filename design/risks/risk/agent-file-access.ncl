@@ -1,5 +1,4 @@
 {
-  id = "RISK:agent-file-access",
   key = "agent-file-access",
   title = "An optional agent can change personal files",
   status = "open",

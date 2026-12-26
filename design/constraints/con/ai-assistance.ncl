@@ -1,5 +1,4 @@
 {
-  id = "CON:ai-assistance",
   key = "ai-assistance",
   title = "AI assistance in labs and exams",
   topic = "Students and outcomes",

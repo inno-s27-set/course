@@ -1,5 +1,4 @@
 {
-  id = "CMP:prevent-credential-disclosure",
   key = "prevent-credential-disclosure",
   title = "Prevent credential disclosure",
   status = "proposed",

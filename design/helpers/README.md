@@ -48,7 +48,7 @@ The [quiz contract](../assessment/quiz.ncl) defines the fields for each question
 ## Edit a concept
 
 Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
-Set the ID, key, title and definition there.
+Use the concept key as the field name and supply its kind, title and definition.
 Keep the example understandable without course files.
 Set `course-term = true` when students need the distinction for an outcome and can reuse it in a changed case.
 Choose a key unique among course terms of the same kind.
@@ -77,7 +77,7 @@ The course binding `r.principles.latest-accepted-update.id` resolves to `PRIN@TO
 ## Edit an assumption
 
 Create one [Nickel source](../assumptions/asm/prior-tool-experience.ncl) per claim in `assumptions/asm/<key>.ncl`.
-Use the kebab-case filename stem as `key`, set `id` to `ASM:<key>` and apply the [contract](../assumptions/assumption.ncl).
+Use the kebab-case filename stem as `key` and apply the [contract](../assumptions/assumption.ncl).
 Write links relative to the adjacent Markdown page.
 Update the evidence and status together, then regenerate the pages and [index](../assumptions/README.md#index).
 
@@ -90,7 +90,7 @@ uv run pytest design/helpers/tests/test_assumption_records.py
 ## Edit a constraint
 
 Edit one [Nickel source](../constraints/con/entry-skills.ncl) per constraint in `constraints/con/<key>.ncl`.
-Use a stable slug such as `key = "entry-skills"` and the full `id = "CON:entry-skills"`.
+Use a stable slug such as `key = "entry-skills"` to derive `CON:entry-skills`.
 Each record applies the [contract](../constraints/constraint.ncl), which documents each field and requires a topic, status and Markdown body.
 To look up a field from the course root, run `nickel query --field origin design/constraints/con/investigation-time.ncl`.
 Active records also need an origin of `given` or `derived`.
@@ -106,7 +106,7 @@ uv run pytest design/helpers/tests/test_constraint_records.py
 ## Edit a competency
 
 Edit one [Nickel source](../competencies/cmp/reproduce-discrepancy.ncl) per competency in `competencies/cmp/<key>.ncl`.
-Declare both `id = "CMP:reproduce-discrepancy"` and `key = "reproduce-discrepancy"` in the record.
+Declare `key = "reproduce-discrepancy"` in the record to derive `CMP:reproduce-discrepancy`.
 The renderer checks that the key matches the filename stem and the ID suffix, and that both fields are unique.
 Each record applies the [shared contract](../competencies/competency.ncl), which documents and validates its fields.
 Explain why the capability matters in `rationale` immediately after the description.
@@ -183,7 +183,7 @@ The file imports the [registry](../registry.ncl) and binds `cmp` to the competen
 ## Edit a pain point
 
 Create or update `design/pain-points/pp/<key>.ncl` using the [pain point contract](../pain-points/pain-point.ncl).
-For example, [setup-delays.ncl](../pain-points/pp/setup-delays.ncl) pairs `key = "setup-delays"` with `id = "PP:setup-delays"`.
+For example, [setup-delays.ncl](../pain-points/pp/setup-delays.ncl) uses `key = "setup-delays"` to derive `PP:setup-delays`.
 Keep the key stable when correcting an account.
 Describe the affected group and activity in `observation` and use `context` for the short index label.
 Record the evidence date, location within the source and limitations in `source`.
@@ -211,7 +211,7 @@ uv run pytest design/helpers/tests/test_tos_records.py
 ## Edit a risk
 
 Follow the [risk guide](../risks/README.md) and edit `risks/risk/<key>.ncl`.
-For example, [ai-dependency.ncl](../risks/risk/ai-dependency.ncl) pairs `key = "ai-dependency"` with `id = "RISK:ai-dependency"`.
+For example, [ai-dependency.ncl](../risks/risk/ai-dependency.ncl) uses `key = "ai-dependency"` to derive `RISK:ai-dependency`.
 Apply the [risk contract](../risks/risk.ncl) with `| (import "../risk.ncl")`.
 Write links relative to the adjacent Markdown page.
 The renderer calculates exposure from the ratings and updates the marked index table.
@@ -229,7 +229,7 @@ uv run pytest design/helpers/tests/test_risk_records.py
 ## Edit a course decision
 
 Follow the [decision guide](../course-decisions/README.md) and edit one source in `course-decisions/cdr/<key>.ncl`.
-For example, [live-defense.ncl](../course-decisions/cdr/live-defense.ncl) declares `key = "live-defense"` and `id = "CDR:live-defense"`.
+For example, [live-defense.ncl](../course-decisions/cdr/live-defense.ncl) uses `key = "live-defense"` to derive `CDR:live-defense`.
 Apply the [decision contract](../course-decisions/decision.ncl) with `| (import "../decision.ncl")` on each record.
 Keep the index status short and put dates and supporting links in the introduction.
 Write section links relative to the adjacent Markdown page.
@@ -246,7 +246,7 @@ uv run pytest design/helpers/tests/test_decision_records.py
 
 Define the tool or stack component in the relevant [wiki article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
 Set `kind = "tool"` and `course-term = true`.
-Give it an explicit ID, a unique key, a title and a definition.
+Use a unique field name under `tools` and supply the kind, title and definition.
 Rebuild the wiki with `uv run python -B wiki/build.py`, then regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 Use the same binding in a lab’s `stack` and in operations where students use that tool.
 Listing a component in the stack alone gives no practice credit.
@@ -300,6 +300,23 @@ uv run pytest design/helpers/tests/test_registry.py
 ```
 
 ### Reference format
+
+Declare each identity once in the source that owns it.
+Use the evaluated `.id` in references and the local `.key` for lookups within a parent.
+Array position never determines identity.
+
+| Source               | What to author                                                               | What Nickel supplies                                                                                                  |
+| -------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Design catalogues    | A stable filename stem in `key`                                              | The contract prefixes it with `ASM:`, `CON:`, `CMP:`, `PP:`, `RISK:`, `TOS:` or `CDR:`                                |
+| Wiki                 | The standalone topic ID, then a field name and kind per term                 | The term key and its `CONCEPT`, `PRIN` or `TOOL` ID within the topic. Worked example IDs come from the manifest path. |
+| Labs                 | The standalone lab ID and an `EX-NN` field per exercise                      | The scheduled exercise key and ID, and qualified IDs for keyed activities and operations                              |
+| Lectures             | A plan scope per detailed session, local activity IDs and operation keys     | Qualified operation IDs. Slides keep their own IDs or use the slide names in the material.                            |
+| Plans and assessment | Stable outcome numbers, descriptive outcome keys, local check and rubric IDs | The registry qualifies outcome references by plan. The number and descriptive key are independent.                    |
+
+Lab and topic IDs identify independently imported records.
+Local-only steps and checks use their ID as their sole name.
+Keep those IDs explicit, including when a title or presentation order changes.
+Existing references, quiz filenames and records without IDs need no extra identity fields.
 
 A reference to an entity that has an owning namespace and a local key always leads with the entity type.
 A composite reference joins the type to its namespace with `@` and separates segments with `//`.
@@ -489,8 +506,9 @@ Set an exercise check’s `checkpoint` to a local activity key.
 The loader adds the lab and exercise IDs for reports.
 Omit `checkpoint` for checks outside practical sampling.
 
-Give each activity an `id`, positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
-In a lab exercise, give each activity a local `key` slug, unique within its exercise, and set `id` to its full identity `ACT@LAB-NN//EX-NN//<key>`.
+Give each activity positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
+Give each lab activity a local `key` unique within its exercise.
+The lab contract derives `ACT@LAB-NN//EX-NN//<key>`.
 Lecture activities keep the slug in `id`.
 Set `actor` to `"staff"` or `"student"` in lectures.
 Existing lab entries default to students.
@@ -532,7 +550,10 @@ Include predictions and explanations that can be shown on paper.
 The last three lists are optional.
 Give an item one role per operation.
 Use the [registry](../registry.ncl) for these learning references and tools.
-Give each operation a local `key` slug, unique within its activity, and set `id` to its full identity: `OP@LAB-NN//EX-NN//ACT:<activity key>//<key>` in a lab exercise or `OP@PLAN-NN//ACT:<activity>//<key>` in a lecture session.
+Give each operation a local `key` unique within its activity.
+The lab contract derives the operation ID from the exercise and activity.
+In a lecture session, apply `contracts.scoped-activities "PLAN-NN"` to the activity array once.
+It derives `OP@PLAN-NN//ACT:<activity>//<key>` from the session scope, activity ID and operation key.
 Reviews and generated views reference operations by that full `OP@…` identity.
 
 > **Example — Lecture Polls.**
@@ -543,7 +564,6 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 > ```nickel
 > {
 >   key = "adapt-lookup",
->   id = "OP@LAB-07//EX-02//ACT:inspect//adapt-lookup",
 >   action = "Adapt the lookup to isolate Ana’s vote before the switch.",
 >   result = "The selected row shows A in poll 17.",
 >   role = "independent",
@@ -560,7 +580,8 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 
 Edit [student instructions](../labs/README.md#lab-owned-nickel-specifications) in the private lab.
 Import the spec under its local `EX-NN` key in the `exercises` record of `lab/lab.ncl`.
-Give the exercise record the same local `key` (`EX-NN`) and set its `id` to its full identity `EX@LAB-NN//EX-NN`.
+Leave `key` and `id` out of the exercise source.
+The lab contract supplies both fields when it evaluates the schedule.
 Give the exercise its own problem, starting state, time budget and observable result.
 Share setup instructions and provide a fresh fixture when another exercise could have changed the state.
 An exercise can require prior learning.
@@ -569,7 +590,7 @@ Keep instructor notes and required capabilities with the exercise, including det
 Split activities when the decision, support, working state or expected evidence changes.
 Use one local key per required behavior in the `capabilities` record.
 An empty record means the exercise requires no software.
-Give each `activities` entry a local `key` slug and set its `id` to `ACT@LAB-NN//EX-NN//<key>`.
+Give each `activities` entry a local `key` slug.
 Use lowercase kebab-case for activity and capability keys.
 Start each key with a letter and separate words with a single hyphen.
 Keep `requires` inside the exercise local and in teaching order.
@@ -584,15 +605,12 @@ This excerpt from a possible `exercise.ncl` shows the capabilities and activitie
 ```nickel
 let r = import "../../../../../design/registry.ncl" in
 {
-  key = "EX-04",
-  id = "EX@LAB-07//EX-04",
   capabilities = {
     replay = "Run each candidate on the same chosen pair of votes and read both counts.",
   },
   activities = [
     {
       key = "compare",
-      id = "ACT@LAB-07//EX-04//compare",
       minutes = 15,
       outcomes = [r.outcomes.plan-07.evaluate-candidates],
       task = "Choose a pair that distinguishes the candidates and compare their results.",

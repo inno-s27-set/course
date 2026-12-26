@@ -1,5 +1,4 @@
 {
-  id = "RISK:unequal-practice",
   key = "unequal-practice",
   title = "Unequal practice goes unnoticed",
   status = "open",

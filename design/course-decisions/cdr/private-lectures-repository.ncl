@@ -1,5 +1,4 @@
 {
-  id = "CDR:private-lectures-repository",
   key = "private-lectures-repository",
   title = "Keep lectures in one private repository and release them steadily",
   status = "Accepted",

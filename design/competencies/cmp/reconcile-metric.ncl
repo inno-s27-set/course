@@ -1,5 +1,4 @@
 {
-  id = "CMP:reconcile-metric",
   key = "reconcile-metric",
   title = "Reconcile a metric with its source records",
   status = "proposed",

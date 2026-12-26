@@ -1,5 +1,4 @@
 {
-  id = "CON:swp-roles",
   key = "swp-roles",
   title = "Preparation for different SWP roles",
   topic = "Students and outcomes",

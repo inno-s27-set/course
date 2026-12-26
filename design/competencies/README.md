@@ -177,7 +177,7 @@ Students choose their tools for independent investigations.
 
 Link directly to the generated Markdown record.
 [Edit its Nickel source](../helpers/README.md#edit-a-competency) to change the record or its row in the table.
-Choose a short verb phrase in kebab-case for the key and declare the full ID as `CMP:<key>`.
+Choose a short verb phrase in kebab-case for the key and let the contract derive `CMP:<key>`.
 Keep IDs when renaming or moving competencies and never reuse retired IDs.
 
 > **Example.**

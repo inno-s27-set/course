@@ -1,5 +1,4 @@
 {
-  id = "PP:ungrouped-poe-commands",
   key = "ungrouped-poe-commands",
   title = "Poe help left commands ungrouped",
   status = "reported",

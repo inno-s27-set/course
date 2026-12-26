@@ -1,5 +1,4 @@
 {
-  id = "CON:individual-authorship",
   key = "individual-authorship",
   title = "Evidence of individual authorship",
   topic = "Environment and assessment",

@@ -1,5 +1,4 @@
 {
-  id = "RISK:defense-capacity",
   key = "defense-capacity",
   title = "Lab 11 cannot accommodate every defense",
   status = "open",

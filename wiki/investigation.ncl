@@ -1,9 +1,8 @@
+let terms = (import "contracts.ncl").terms in
 {
   id = "TOPIC:investigation",
-  concepts = {
+  concepts | terms id = {
     failure = {
-      id = "CONCEPT@TOPIC:investigation//failure",
-      key = "failure",
       kind = "concept",
       title = "Failure",
       definition = m%"
@@ -19,8 +18,6 @@
       "%,
     },
     hypothesis = {
-      id = "CONCEPT@TOPIC:investigation//hypothesis",
-      key = "hypothesis",
       kind = "concept",
       title = "Hypothesis",
       definition = m%"
@@ -34,8 +31,6 @@
       "%,
     },
     fault-localization = {
-      id = "CONCEPT@TOPIC:investigation//fault-localization",
-      key = "fault-localization",
       kind = "concept",
       title = "Fault localization",
       definition = m%"
@@ -52,10 +47,8 @@
       "%,
     },
   },
-  principles = {
+  principles | terms id = {
     shared-prediction = {
-      id = "PRIN@TOPIC:investigation//shared-prediction",
-      key = "shared-prediction",
       kind = "principle",
       title = "A shared prediction cannot distinguish two explanations",
       definition = m%"

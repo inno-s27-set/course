@@ -35,7 +35,7 @@ def test_constraint_pages_and_index(catalog):
     ('origin = "given",', ''),
     ('origin = "given"', 'origin = "other"'),
     ('status = "active"', 'status = "proposed"'),
-    ('CON:entry-skills', 'CON:other'),
+    ('key = "entry-skills"', 'id = "CON:other", key = "entry-skills"'),
     ('tool-learning-time.md', 'missing.md'),
 ])
 def test_invalid_constraint(catalog, before, after):

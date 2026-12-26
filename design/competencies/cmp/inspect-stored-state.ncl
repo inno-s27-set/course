@@ -1,5 +1,4 @@
 {
-  id = "CMP:inspect-stored-state",
   key = "inspect-stored-state",
   title = "Inspect stored state for a specific case",
   status = "proposed",

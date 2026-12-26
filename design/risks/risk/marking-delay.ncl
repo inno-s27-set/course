@@ -1,5 +1,4 @@
 {
-  id = "RISK:marking-delay",
   key = "marking-delay",
   title = "Report marking misses the grade deadline",
   status = "open",

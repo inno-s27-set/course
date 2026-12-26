@@ -1,5 +1,4 @@
 {
-  id = "CDR:live-defense",
   key = "live-defense",
   title = "Check individual reasoning in a live defense",
   status = "Current exam direction, capacity unverified",

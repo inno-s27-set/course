@@ -1,11 +1,10 @@
+let terms = (import "../contracts.ncl").terms in
 let r = import "../registry.ncl" in
 {
   id = "TOPIC:containers/storage",
 
-  concepts = {
+  concepts | terms id = {
     container-writable-layer = {
-      id = "CONCEPT@TOPIC:containers/storage//container-writable-layer",
-      key = "container-writable-layer",
       kind = "concept",
       course-term = true,
       title = "Container writable layer",
@@ -24,8 +23,6 @@ let r = import "../registry.ncl" in
       related = [r.concepts."containers/storage".named-volume.id],
     },
     named-volume = {
-      id = "CONCEPT@TOPIC:containers/storage//named-volume",
-      key = "named-volume",
       kind = "concept",
       course-term = true,
       title = "Named volume",
@@ -44,8 +41,6 @@ let r = import "../registry.ncl" in
       ],
     },
     bind-mount = {
-      id = "CONCEPT@TOPIC:containers/storage//bind-mount",
-      key = "bind-mount",
       kind = "concept",
       course-term = true,
       title = "Bind mount",
@@ -65,10 +60,8 @@ let r = import "../registry.ncl" in
     },
   },
 
-  principles = {
+  principles | terms id = {
     restart-preserves-writable-layer = {
-      id = "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer",
-      key = "restart-preserves-writable-layer",
       kind = "principle",
       course-term = true,
       title = "A container keeps its writable layer across restarts",
@@ -89,8 +82,6 @@ let r = import "../registry.ncl" in
       related = [r.concepts."containers/storage".container-writable-layer.id],
     },
     replacement-reuses-mounted-data = {
-      id = "PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data",
-      key = "replacement-reuses-mounted-data",
       kind = "principle",
       course-term = true,
       title = "A replacement can reuse mounted data",
@@ -109,10 +100,8 @@ let r = import "../registry.ncl" in
     },
   },
 
-  tools = {
+  tools | terms id = {
     docker = {
-      id = "TOOL@TOPIC:containers/storage//docker",
-      key = "docker",
       kind = "tool",
       course-term = true,
       title = "Docker",
@@ -122,8 +111,6 @@ let r = import "../registry.ncl" in
       "%,
     },
     docker-compose = {
-      id = "TOOL@TOPIC:containers/storage//docker-compose",
-      key = "docker-compose",
       kind = "tool",
       course-term = true,
       title = "Docker Compose",

@@ -1,5 +1,4 @@
 {
-  id = "CMP:locate-code",
   key = "locate-code",
   title = "Locate code by responsibility",
   status = "proposed",

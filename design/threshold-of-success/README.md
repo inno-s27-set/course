@@ -6,7 +6,7 @@ Keep desirable improvements outside the threshold.
 
 ## Adding and reviewing a goal
 
-Create `tos/<key>.ncl` with a stable lowercase kebab-case key and matching `TOS:<key>` ID.
+Create `tos/<key>.ncl` with a stable lowercase kebab-case key to derive `TOS:<key>`.
 [Regenerate the pages and index](../helpers/README.md#edit-a-threshold-of-success-goal) after each change.
 
 - Set `status` in the Nickel record to `proposed`, `mandatory` or `retired`.

@@ -1,5 +1,4 @@
 {
-  id = "CMP:verify-access-rule",
   key = "verify-access-rule",
   title = "Verify an access rule",
   status = "proposed",

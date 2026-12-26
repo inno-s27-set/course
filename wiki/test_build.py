@@ -79,10 +79,10 @@ class WikiTest(unittest.TestCase):
         source = """
             {
               id = "TOPIC:architecture",
-              concepts.server = {title = "Web server", id = "CONCEPT@TOPIC:architecture//server", key = "server", kind = "concept",
+              concepts | (import "contracts.ncl").terms id = {server = {title = "Web server", kind = "concept",
                  definition = "A server responds to requests.",
                  continue-paragraph = true,
-                 body = "Subsequent explanation."},
+                 body = "Subsequent explanation."}},
               article = {title = "Architecture", sections = [{title = "Client"}, concepts.server]},
             }
         """
@@ -223,7 +223,7 @@ Subsequent explanation.""")
         root = self.checkout()
         article = root / "database.ncl"
         article.write_text(article.read_text().replace(
-            'tools = {', 'tools = {client = {id = "TOOL@TOPIC:database//client", key = "client", kind = "tool", '
+            'tools | terms id = {', 'tools | terms id = {client = {kind = "tool", '
             'course-term = true, title = "Client", definition = "A database client."},'
         ).replace('sections = [', 'sections = [tools.client,'))
         self.assertEqual(build.load(root)["course-terms"]["TOOL@TOPIC:database//client"]["kind"], "tool")
@@ -283,7 +283,7 @@ Subsequent explanation.""")
         for invalid in ("PRIN@TOPIC:containers/storage//docker-compose", "TOOL@TOPIC:storage//docker-compose",
                         "TOOL@TOPIC:containers/storage//docker"):
             with self.subTest(invalid=invalid):
-                article.write_text(source.replace("TOOL@TOPIC:containers/storage//docker-compose", invalid))
+                article.write_text(source.replace("docker-compose = {", f'docker-compose = {{ id | force = "{invalid}",'))
                 result = subprocess.run([sys.executable, "build.py"], cwd=root, text=True,
                                         capture_output=True)
                 self.assertNotEqual(result.returncode, 0)
@@ -312,7 +312,8 @@ Subsequent explanation.""")
         result = subprocess.run([sys.executable, "build.py"], cwd=root, text=True,
                                 capture_output=True)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Expected topic ID TOPIC:networking", result.stderr)
+        self.assertIn("TOPIC:networking", result.stderr)
+        self.assertIn("TOPIC:wrong", result.stderr)
 
     def test_path_and_section_determine_identity(self):
         root = self.checkout()
@@ -323,9 +324,9 @@ Subsequent explanation.""")
         (root / "networking/http.ncl").write_text('''
             let r = import "../registry.ncl" in {
               id = "TOPIC:networking/http",
-              concepts.server = {title = "Server", id = "CONCEPT@TOPIC:networking/http//server", kind = "concept", key = "server",
+              concepts | (import "../contracts.ncl").terms id = {server = {title = "Server", kind = "concept",
                  definition = "An HTTP server responds to HTTP requests.",
-                 related = [r.concepts.architecture.server.id]},
+                 related = [r.concepts.architecture.server.id]}},
               article = {title = "HTTP", sections = [
                 concepts.server,
                 {title = "Troubleshooting", body = "Check the status code."},
@@ -376,9 +377,7 @@ Subsequent explanation.""")
         article = root / "infrastructure.ncl"
         article.write_text(article.read_text()
                            .replace("server = {", "machine = {")
-                           .replace("concepts.server,", "concepts.machine,")
-                           .replace("infrastructure//server", "infrastructure//machine")
-                           .replace('key = "server"', 'key = "machine"'))
+                           .replace("concepts.server,", "concepts.machine,"))
         cmd = [sys.executable, "build.py"]
         result = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)

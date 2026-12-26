@@ -83,4 +83,15 @@ in
   Example = { title | Text, body | Text, topics | References, terms | References },
   Wiki = WikiContract,
   Prefixes = prefixes,
+  terms = fun topic =>
+    std.contract.custom (fun _ entries =>
+      'Ok (
+        std.record.map
+          (fun name term =>
+            let prefix = prefixes."%{term.kind}" in
+            term & { key = name, id = "%{prefix}@%{topic}//%{name}" }
+          )
+          entries
+      )
+    ),
 }

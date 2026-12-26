@@ -34,7 +34,7 @@ def test_regenerate_goal_and_index(tmp_path, source):
 
 
 @pytest.mark.parametrize("old,new", [
-    ("TOS:cohort-attainment", "TOS:other"),
+    ('key = "cohort-attainment"', 'id = "TOS:other", key = "cohort-attainment"'),
     ('"proposed"', '"pending"'),
     ('"S27"', '"A|B"'),
 ])

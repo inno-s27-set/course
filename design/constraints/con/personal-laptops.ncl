@@ -1,5 +1,4 @@
 {
-  id = "CON:personal-laptops",
   key = "personal-laptops",
   title = "Personal laptops and operating systems",
   topic = "Environment and assessment",

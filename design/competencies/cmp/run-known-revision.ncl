@@ -1,5 +1,4 @@
 {
-  id = "CMP:run-known-revision",
   key = "run-known-revision",
   title = "Run a known revision",
   status = "proposed",

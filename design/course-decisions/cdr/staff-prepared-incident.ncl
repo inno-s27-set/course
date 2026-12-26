@@ -1,5 +1,4 @@
 {
-  id = "CDR:staff-prepared-incident",
   key = "staff-prepared-incident",
   title = "Use a staff-prepared incident even when the cause is known",
   status = "Revised exam direction",

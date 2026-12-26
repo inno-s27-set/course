@@ -1,5 +1,4 @@
 {
-  id = "CMP:determine-requirement",
   key = "determine-requirement",
   title = "Determine which requirement applies",
   status = "proposed",

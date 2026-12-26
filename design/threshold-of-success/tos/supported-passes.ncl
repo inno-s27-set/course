@@ -1,5 +1,4 @@
 {
-  id = "TOS:supported-passes",
   key = "supported-passes",
   title = "Every course pass has individual evidence",
   status = "proposed",

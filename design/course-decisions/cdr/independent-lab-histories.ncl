@@ -1,5 +1,4 @@
 {
-  id = "CDR:independent-lab-histories",
   key = "independent-lab-histories",
   title = "Prepare labs with independent histories",
   status = "Superseded by CDR:private-labs-repository",

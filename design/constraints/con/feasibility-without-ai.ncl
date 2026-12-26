@@ -1,5 +1,4 @@
 {
-  id = "CON:feasibility-without-ai",
   key = "feasibility-without-ai",
   title = "Feasibility without AI",
   topic = "Students and outcomes",

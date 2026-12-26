@@ -1,5 +1,4 @@
 {
-  id = "RISK:incomplete-grade-records",
   key = "incomplete-grade-records",
   title = "Grade records cannot support either audit",
   status = "open",

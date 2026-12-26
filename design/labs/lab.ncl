@@ -1,5 +1,15 @@
 let contracts = import "../contracts.ncl" in
 let Spec = import "spec.ncl" in
+let schedule = fun lab =>
+  std.record.map (fun name source =>
+    let scope = "%{lab}//%{name}" in
+    let spec = source & { key = name, id = "EX@%{scope}" } in
+    if std.record.has_field "activities" spec then
+      std.record.update "activities" (contracts.scoped-activities scope spec.activities) spec
+    else
+      spec
+  )
+in
 {
   problem | optional | contracts.problem,
   id | contracts.lab-id,
@@ -10,6 +20,8 @@ let Spec = import "spec.ncl" in
   minutes | std.number.PosNat,
   routine-minutes | std.number.Nat | default = 0,
   exercises
-    | { _ : Spec }
+    | std.contract.custom (fun label sources =>
+      std.contract.check { _ : Spec } label (schedule id sources)
+    )
     | std.contract.from_predicate (fun specs => std.record.fields specs != []),
 }

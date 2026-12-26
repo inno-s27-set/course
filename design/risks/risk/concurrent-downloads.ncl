@@ -1,5 +1,4 @@
 {
-  id = "RISK:concurrent-downloads",
   key = "concurrent-downloads",
   title = "Concurrent downloads delay a whole group",
   status = "open",

@@ -1,5 +1,4 @@
 {
-  id = "CMP:prepare-change",
   key = "prepare-change",
   title = "Prepare a focused change for review",
   status = "proposed",

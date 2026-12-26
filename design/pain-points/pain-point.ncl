@@ -4,7 +4,7 @@ let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n
   id
     | doc "Stable pain point reference in the form PP:<key>."
     | contracts.pain-point-id
-    | std.contract.from_predicate (fun ref => ref == "PP:%{key}"),
+    = "PP:%{key}",
   key
     | doc "Filename stem shared by the Nickel source and generated page."
     | contracts.key,

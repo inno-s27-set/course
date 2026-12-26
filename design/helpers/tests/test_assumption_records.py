@@ -32,8 +32,8 @@ def test_regenerate_assumption_and_index(tmp_path, source):
 
 
 @pytest.mark.parametrize("old,new", [
-    ("ASM:group-schedule", "ASM:group_schedule"),
-    ("ASM:group-schedule", "ASM:other"),
+    ("group-schedule", "group_schedule"),
+    ('key = "group-schedule"', 'id = "ASM:other", key = "group-schedule"'),
     ("group-schedule", "other"),
     ('"unverified"', '"pending"'),
     ("No verification result recorded.", " "),

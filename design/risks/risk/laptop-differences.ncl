@@ -1,5 +1,4 @@
 {
-  id = "RISK:laptop-differences",
   key = "laptop-differences",
   title = "Laptop differences consume investigation time",
   status = "open",

@@ -1,5 +1,4 @@
 {
-  id = "CON:supervision-limits",
   key = "supervision-limits",
   title = "Limits of supervision on personal laptops",
   topic = "Environment and assessment",

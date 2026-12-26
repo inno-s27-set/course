@@ -1,5 +1,4 @@
 {
-  id = "CON:entry-skills",
   key = "entry-skills",
   title = "Entry skills",
   topic = "Students and outcomes",

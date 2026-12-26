@@ -1,5 +1,4 @@
 {
-  id = "ASM:prior-tool-experience",
   key = "prior-tool-experience",
   title = "Prior experience with course tools",
   status = "unverified",

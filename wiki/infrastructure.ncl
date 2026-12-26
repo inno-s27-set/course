@@ -1,11 +1,10 @@
+let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:infrastructure",
 
-  concepts = {
+  concepts | terms id = {
     server = {
-      id = "CONCEPT@TOPIC:infrastructure//server",
-      key = "server",
       kind = "concept",
       title = "Server (machine)",
       definition = "A server is a physical or virtual machine that hosts services for other programs or users.",

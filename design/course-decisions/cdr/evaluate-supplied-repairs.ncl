@@ -1,5 +1,4 @@
 {
-  id = "CDR:evaluate-supplied-repairs",
   key = "evaluate-supplied-repairs",
   title = "Prioritize diagnosis and evaluation of supplied repairs",
   status = "Current exam direction",

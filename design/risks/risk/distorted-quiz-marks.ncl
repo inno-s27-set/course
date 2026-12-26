@@ -1,5 +1,4 @@
 {
-  id = "RISK:distorted-quiz-marks",
   key = "distorted-quiz-marks",
   title = "Quiz wording or coverage distorts marks",
   status = "open",

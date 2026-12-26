@@ -32,13 +32,13 @@ def test_regenerate_decision_and_index(tmp_path, source):
 
 def test_each_source_applies_contract(source):
     for path in source.parent.glob("*.ncl"):
-        path.write_text(path.read_text().replace('id = "CDR:', 'id = "CMP:'))
+        path.write_text(path.read_text().replace('key = "', 'id = "CMP:wrong", key = "', 1))
         with pytest.raises(ValueError, match=path.name):
             export_nickel(path)
 
 
 def test_decision_identity(source):
-    source.write_text(source.read_text().replace("CDR:live-defense", "CDR:another-key"))
+    source.write_text(source.read_text().replace('key = "live-defense"', 'id = "CDR:another-key", key = "live-defense"'))
     with pytest.raises(ValueError, match=source.name):
         export_nickel(source)
 

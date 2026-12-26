@@ -1,5 +1,4 @@
 {
-  id = "RISK:revealing-repairs",
   key = "revealing-repairs",
   title = "Repair candidates give away the diagnosis",
   status = "open",

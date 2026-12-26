@@ -1,5 +1,4 @@
 {
-  id = "RISK:ai-dependency",
   key = "ai-dependency",
   title = "Required work assumes access to AI",
   status = "open",

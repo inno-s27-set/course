@@ -164,7 +164,8 @@ When the exercise is ready, remove the draft field and complete the full contrac
    Give the lab a stable `LAB-NN` ID, describe its environment and list its stack.
    Import each spec under its matching ID, as in `"EX-01" = import "exercises/exercise-01/exercise.ncl"`.
 2. Put each [exercise spec](../helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
-   Give it the matching local `key = "EX-NN"` and set its `id` to `EX@LAB-NN//EX-NN`, matching the directory, and keep both through title or schedule changes.
+   The lab contract derives the exercise key and full ID from the schedule.
+   Omit both fields in the standalone source.
    Use the [exercise contract](exercise.ncl).
    Put publishable instructions in `student` and private evidence in `instructor`.
 3. List prior concepts, principles and competencies in the exercise’s `requires`.
@@ -173,7 +174,8 @@ When the exercise is ready, remove the draft field and complete the full contrac
    The course loader resolves these references when it assembles the plan.
    Record teaching roles, support and estimated minutes.
    An activity’s `requires` names earlier activity keys in the same exercise.
-   Give each activity a local `key` slug and set its `id` to `ACT@LAB-NN//EX-NN//<key>`.
+   Give each activity a local `key` unique within the exercise and each operation a `key` unique within its activity.
+   The schedule qualifies both IDs, so reordering steps preserves their identities.
 4. When activities are defined, their minutes must add up to the exercise budget.
    Add all exercise budgets and `routine-minutes` to get the lab total.
    Reserve 80 minutes for the shared routine or use zero when the exercises cover the full session.
