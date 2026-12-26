@@ -6,7 +6,7 @@ Regenerate with render_competency_records.py.
 
 # CMP:run_known_revision · Run a known revision
 
-## Expected performance
+## Description
 
 Given a prepared checkout and a requested revision, the student can establish which code is running and whether it is ready for a repeatable check.
 
@@ -14,9 +14,57 @@ Given a prepared checkout and a requested revision, the student can establish wh
 
 A teammate needs to know which version produced a result before trying to reproduce it.
 
-## Observable evidence
+## Proficiency by indicator
 
-- Choose the working directory and compare the checkout identifier with the requested revision.
-- Start the application from that checkout, reset the fixture and run a relevant smoke test.
-- Interpret the exit status and output.
-  Report a mismatch even if the test passes.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+
+### Match a checkout to the requested revision (`identify_checkout`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Use the marked directory and explain how its revision compares with the request.
+  **Evidence.**
+  Working path, requested identifier and actual identifier.
+- **Intermediate.**
+  Among prepared directories, select a checkout and justify the choice from its revision.
+  **Evidence.**
+  Selected path and identifier comparison with a reason for excluding a different checkout.
+- **Advanced.**
+  When directories share a revision but contain local edits, check the differences and explain what the identifier alone establishes.
+  **Evidence.**
+  Revision matches, working tree differences and a qualified identity claim.
+
+### Start a repeatable smoke check (`start_and_check`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Follow the supplied start and reset instructions, run the example smoke test and explain what it exercises.
+  **Evidence.**
+  Launch directory, reset result, test command and observed output.
+- **Intermediate.**
+  For a changed scenario, start from the selected checkout, reset the fixture, then choose, run and justify a smoke test.
+  **Evidence.**
+  Launch and reset records, the test result and a reason the test exercises the required behavior.
+- **Advanced.**
+  When an older process may still serve requests, isolate the intended instance and explain what the smoke check can verify.
+  **Evidence.**
+  Process-to-checkout evidence, a fresh fixture and a scoped smoke result.
+
+### Judge readiness from revision and test evidence (`judge_readiness`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Use supplied output and exit status to explain why a passing test can accompany a revision mismatch.
+  **Evidence.**
+  Both test signals and an explicit mismatch report.
+- **Intermediate.**
+  For a new run, reconcile revision, exit status and output and justify proceeding or stopping.
+  **Evidence.**
+  A readiness decision citing each signal and any conflicting evidence.
+- **Advanced.**
+  When a command exits successfully despite skipped work, inspect the output and explain which readiness claims remain open.
+  **Evidence.**
+  Evidence of skipped work, identity comparison and a qualified decision.

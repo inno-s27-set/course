@@ -6,7 +6,7 @@ Regenerate with render_competency_records.py.
 
 # CMP:explain_transformation · Explain how code transforms an input
 
-## Expected performance
+## Description
 
 Given a short function and a changed input, the student can predict the result and explain which operations produce it.
 
@@ -14,8 +14,57 @@ Given a short function and a changed input, the student can predict the result a
 
 A reviewer can explain the effect of changing an assignment even when the current program behaves correctly.
 
-## Observable evidence
+## Proficiency by indicator
 
-- Identify the branch or update that determines the result.
-- Predict the relevant value immediately before and after that operation.
-- Check the prediction against execution and explain any difference using the source.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+
+### Identify the operation that determines the result (`find_operation`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Use a marked loop to explain which update sets the final count.
+  **Evidence.**
+  A source line and the iteration that makes it decisive.
+- **Intermediate.**
+  For a changed input, select the controlling branch or update and explain why it runs.
+  **Evidence.**
+  A branch condition, its value and the operation reached.
+- **Advanced.**
+  When several updates overwrite each other, trace which one survives and explain when another would prevail.
+  **Evidence.**
+  Ordered writes, the surviving value and a condition that changes the decisive write.
+
+### Predict values around an operation (`predict_values`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Complete a supplied trace row and explain the change.
+  **Evidence.**
+  The value immediately before and after the marked operation and the arithmetic or rule used.
+- **Intermediate.**
+  For a different input, choose the relevant iteration and justify the before and after values.
+  **Evidence.**
+  An identified iteration and a pair of predicted values derived from the source.
+- **Advanced.**
+  When two names refer to the same collection, adapt the trace and explain which predictions depend on sharing.
+  **Evidence.**
+  Predicted values through both names before and after mutation and the effect of separate copies.
+
+### Explain prediction differences using execution (`check_execution`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Run the supplied example and explain how the marked line accounts for the observed value.
+  **Evidence.**
+  Predicted and actual values linked to a source expression.
+- **Intermediate.**
+  For a changed case, choose where to inspect execution and explain agreement or the first mismatch.
+  **Evidence.**
+  A matched observation, prediction and source-based explanation.
+- **Advanced.**
+  When the final result hides an earlier mismatch, compare intermediate steps and explain where the trace ceases to establish agreement.
+  **Evidence.**
+  The earliest divergent step, its source operation and the limits of the final output.

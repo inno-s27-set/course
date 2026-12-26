@@ -201,9 +201,8 @@ def populate(db, plans, pilot, data, targets):
         gap = data["gaps"][ref]
         if not gap.strip():
             raise ValueError(f"Missing gap for {ref}")
-        description = record["description"] if "indicators" in record else record["expected_performance"]
         db.execute("INSERT INTO cmp VALUES(?,?,?,?)",
-                   (ref, title, gap, description))
+                   (ref, title, gap, record["description"]))
 
     def map_item(key, refs):
         if not isinstance(refs, list) or not refs or len(set(refs)) != len(refs):

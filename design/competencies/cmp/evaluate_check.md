@@ -6,7 +6,7 @@ Regenerate with render_competency_records.py.
 
 # CMP:evaluate_check · Judge whether a check can detect a violation
 
-## Expected performance
+## Description
 
 Given a requirement and a passing check, the student can show which violations the check would catch and which could escape.
 
@@ -14,11 +14,57 @@ Given a requirement and a passing check, the student can show which violations t
 
 A team relying on a passing suite needs to know which regressions could still reach users.
 
-## Observable evidence
+## Proficiency by indicator
 
-- Identify the inputs exercised and the values the check actually compares.
-- Predict a wrong result that would still pass.
-  Show why the check accepts it and which requirement it violates.
-- Adapt the input or assertion and demonstrate that the revised check rejects the wrong result and accepts a compliant one.
-  When [both repairs pass a known example](../README.md#when-both-repairs-pass-the-example), explain which changed input and expected values distinguish them and run the revised check on each.
-  Name a case still untested.
+See [proposed SET expectations](../../curriculum/expectations.md) for the meaning of entry, minimum and target. These proposals do not change grading rules.
+
+### Identify what a check observes (`read_check`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Given a marked assertion, explain which input it exercises and which values it compares.
+  **Evidence.**
+  The input and both operands of the comparison.
+- **Intermediate.**
+  For a changed test, trace the input to the assertion and justify which output differences affect it.
+  **Evidence.**
+  A mapping from exercised inputs to compared values and ignored fields.
+- **Advanced.**
+  When a helper transforms the output, follow the transformation and explain which distinctions disappear.
+  **Evidence.**
+  Raw outputs, transformed operands and a difference invisible to the check.
+
+### Show how a violation can pass (`find_escape`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Given a wrong distribution with the right total, explain why the supplied check passes.
+  **Evidence.**
+  A violated clause and the equal totals compared by the assertion.
+- **Intermediate.**
+  For a changed rule, construct a violating result and justify the prediction that the check accepts it.
+  **Evidence.**
+  A counterexample, the violated requirement and the passing comparison.
+- **Advanced.**
+  When several assertions interact, adjust the counterexample to satisfy all of them and state the limits of the demonstration.
+  **Evidence.**
+  A violating output traced through every assertion and the class of errors it exposes.
+
+### Revise and verify a check (`strengthen_check`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Using a supplied exact comparison, adapt the example and explain its results on correct and incorrect outputs.
+  **Evidence.**
+  The edited assertion, a rejection, an acceptance and one untested case.
+- **Intermediate.**
+  When [both repairs pass an example](../README.md#when-both-repairs-pass-the-example), choose a distinguishing input and expected values, revise the check, run it on both repairs and explain the results.
+  **Evidence.**
+  A justified edit, predicted values, runs accepting the compliant result and rejecting the violation, and a remaining gap.
+- **Advanced.**
+  When several outputs are valid, adapt the check to admit alternatives without losing sensitivity to the fault and explain its limits.
+  **Evidence.**
+  The revised assertion, results for distinct permitted outputs and a rejected violation, plus an untested boundary.

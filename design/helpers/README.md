@@ -109,18 +109,19 @@ Edit one [Nickel source](../competencies/cmp/reproduce_discrepancy.ncl) per comp
 Declare both `id = "CMP:reproduce_discrepancy"` and `key = "reproduce_discrepancy"` in the record.
 The renderer checks that the key matches the filename stem and the ID suffix, and that both fields are unique.
 Each record applies the [shared contract](../competencies/competency.ncl), which documents and validates its fields.
-Explain why the capability matters in `rationale` immediately after the description or legacy expected performance.
+Explain why the capability matters in `rationale` immediately after the description.
 Keep [practice examples](../curriculum/competency-practice.md), [permitted support](../delivery/independent-work.md#support-by-competency) and [exam coverage and evidence limits](../assessment/competency-evidence.md) in their respective guides.
 Record prerequisites in the exercise that requires them.
 Write Markdown links relative to the generated page beside the source.
 When a link names a competency by ID, match the destination filename to the ID suffix.
 
-Use [diagnosis](../competencies/cmp/diagnose_discrepancy.ncl) as the pilot for `indicators`.
+Use [diagnosis](../competencies/cmp/diagnose_discrepancy.ncl) as an example of `indicators`.
 Use `description` to summarize the capability. Judge each indicator separately and leave unobserved actions unclassified.
-Until migration, a record keeps both `expected_performance` and `observable_evidence`. Replace both together with `description` and a complete `indicators` list.
+Every record requires a nonempty `indicators` list.
 Identify each indicator by the CMP ID and a local lowercase snake_case `key`.
 Keep the key stable when rewording or reordering actions. Other CMPs may reuse it.
-Write a short `action` and describe the same decision at all three levels.
+Give each indicator a distinct short `action` within its competency.
+Write a different `performance` for each level while keeping the decision the same.
 
 - **Basic** (`levels.basic`). Specify the guidance for a familiar task and what the student explains.
 - **Intermediate** (`levels.intermediate`). Change the case and say what the student independently chooses and justifies.
@@ -862,7 +863,7 @@ uv run pytest design/helpers/tests/test_tools.py
 Open the generated [competency catalogue](../curriculum/competencies.html) locally in a browser.
 The file works offline with no server or database installation.
 Open **Progression by week** on a target for the initial review across all plans.
-The catalogue reads the description (or legacy expected performance) and dependencies from each CMP source.
+The catalogue reads descriptions from CMP sources and prerequisites from the plans.
 In `progression`, give each plan key a list of rows with the stage, applicable CMP IDs from its `practice` list and a decision review.
 Use `Modelling`, `Guided practice`, `Independent attempt`, `Independent assessment`, `Assumed` or `Unknown support`.
 Describe who selects the observation, predicts and explains it, the available help and what changes on the next attempt.

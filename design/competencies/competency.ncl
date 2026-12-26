@@ -22,21 +22,17 @@ let Indicator = {
   key | doc "Stable key unique within this competency." | contracts.key,
   action | doc "Short phrase naming the action at all three levels." | contracts.title,
   expectations | Expectations,
-  levels | {
+  levels | std.contract.Sequence [{
     basic | Level,
     intermediate | Level,
     advanced | Level,
-  },
+  }, std.contract.from_predicate (fun levels =>
+    let performances = std.array.map (fun level => level.performance)
+      [levels.basic, levels.intermediate, levels.advanced] in
+    performances == std.array.dedup performances
+  )],
 } in
-# Accept exactly one complete format during the migration.
-let format = std.contract.from_predicate (fun cmp =>
-  let has = fun field => std.record.has_field field cmp in
-  let migrated = has "indicators" in
-  (has "description" == migrated)
-    && (has "expected_performance" != migrated)
-    && (has "observable_evidence" != migrated)
-) in
-std.contract.Sequence [format, {
+{
   id
     | doc "Stable course reference in the form CMP:<key>."
     | contracts.competency_id,
@@ -51,17 +47,16 @@ std.contract.Sequence [format, {
     | contracts.status,
   description
     | doc "The capability shared by the indicators, without a proficiency judgment."
-    | optional | contracts.text,
-  expected_performance | optional | contracts.text,
+    | contracts.text,
   rationale
     | doc "Why this skill matters in software engineering practice."
     | contracts.text,
-  observable_evidence | optional | contracts.strings | std.array.NonEmpty,
   indicators
-    | doc "Observable progressions judged separately. Omit until this competency is migrated."
-    | optional | Array Indicator | std.array.NonEmpty
+    | doc "Observable progressions judged separately."
+    | Array Indicator | std.array.NonEmpty
     | std.contract.from_predicate (fun xs =>
       let keys = std.array.map (fun indicator => indicator.key) xs in
-      keys == std.array.dedup keys
+      let actions = std.array.map (fun indicator => indicator.action) xs in
+      keys == std.array.dedup keys && actions == std.array.dedup actions
     ),
-}]
+}

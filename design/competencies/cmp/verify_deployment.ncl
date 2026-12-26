@@ -3,14 +3,65 @@
   key = "verify_deployment",
   title = "Verify a deployed revision",
   status = "proposed",
-  expected_performance = "The student can decide whether a specified endpoint serves the reviewed and tested revision and whether the required behavior is visible there.",
+  description = "The student can decide whether a specified endpoint serves the reviewed and tested revision and whether the required behavior is visible there.",
   rationale = "A customer may still be using an older build after the reviewed change passes CI.",
-  observable_evidence = [
-    "Compare the reviewed revision with the CI run and the build identifier returned by the target service.",
-    "Replay the required scenario at that endpoint and compare the result with the requirement.",
-    m%"
-      Report version identity and behavior separately.
-      If the identifier is missing, leave identity unresolved.
-    "%,
+  indicators = [
+    {
+      key = "match_build",
+      action = "Match the served build to the reviewed revision",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Use a marked build lookup to explain how the target identifier compares with review and CI records.",
+          evidence = "Endpoint, reviewed revision, tested revision and returned build identifier.",
+        },
+        intermediate = {
+          performance = "For a changed release, select the relevant CI run and justify the mapping from its artifact to the served build.",
+          evidence = "A trace from review through CI to the endpoint with any mismatch identified.",
+        },
+        advanced = {
+          performance = "When requests return different builds, compare samples and explain which revision claims remain unsupported.",
+          evidence = "Per-request build identities, CI links and limits on claiming a uniform deployment.",
+        },
+      },
+    },
+    {
+      key = "replay_endpoint",
+      action = "Check required behavior at the target endpoint",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Follow a supplied staging replay and explain the result against the requirement.",
+          evidence = "Target URL, input, expected and observed behavior.",
+        },
+        intermediate = {
+          performance = "For a different release, choose a case exercising the required behavior and justify the endpoint verdict.",
+          evidence = "An endpoint-specific replay and a requirement-based comparison.",
+        },
+        advanced = {
+          performance = "When cached responses could mask a change, adapt the replay and explain which observations establish fresh behavior.",
+          evidence = "Contrasting requests, freshness evidence and a verdict bounded to the observed responses.",
+        },
+      },
+    },
+    {
+      key = "report_findings",
+      action = "Report build identity and behavior separately",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Given a passing scenario and no build identifier, explain why identity remains unresolved.",
+          evidence = "A behavior verdict and a separate unknown identity finding.",
+        },
+        intermediate = {
+          performance = "For a new release, weigh build and replay evidence separately and justify each conclusion.",
+          evidence = "Two findings with independent citations, including any missing identifier.",
+        },
+        advanced = {
+          performance = "When mixed builds yield conflicting results, partition the report and explain which behavior can be assigned to each revision.",
+          evidence = "Build-specific findings, unassigned responses and limits on a deployment-wide conclusion.",
+        },
+      },
+    },
   ],
 } | (import "../competency.ncl")

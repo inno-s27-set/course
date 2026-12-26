@@ -18,12 +18,8 @@ def expectations(indicator):
 
 def overview(records):
     rows = [("Competency", "Indicator", "Entry", "Minimum", "Target")]
-    unmigrated = []
     for record in records.values():
         link = f"[{record['title']}](../competencies/cmp/{record['key']}.md)"
-        if "indicators" not in record:
-            unmigrated.append(f"- {link}")
-            continue
         for item in record["indicators"]:
             rows.append((link, item["action"].replace("|", r"\|"), *expectations(item)))
     notice = generated_notice("render_competency_records.py", "design/competencies/cmp/*.ncl")
@@ -37,11 +33,7 @@ These proposals do not change the [exam grading rules](../assessment/grading.md)
 - **Target** describes what regular teaching and practice aim to develop. It can equal or exceed the minimum.
 
 Pending means instructors have yet to decide. Each judgment applies to one action."""
-    text = index_table(notice + "\n\n" + intro, rows)
-    if unmigrated:
-        text += "\n\n## Competencies awaiting indicators\n\nThese competencies have no defined indicator expectations yet.\n\n"
-        text += "\n".join(unmigrated)
-    return text + "\n"
+    return index_table(notice + "\n\n" + intro, rows) + "\n"
 
 
 def render_indicator(indicator):
@@ -58,19 +50,11 @@ def render_indicator(indicator):
 def render(ref, record):
     notice = generated_notice("render_competency_records.py", f"design/competencies/cmp/{record['key']}.ncl")
     sections = [notice, f"# {ref} · {record['title']}"]
-    if "indicators" in record:
-        sections.extend(["## Description", record["description"]])
-    else:
-        sections.extend(["## Expected performance", record["expected_performance"]])
-    sections.extend(["## Why it matters", record["rationale"]])
-    if "indicators" in record:
-        sections.append("## Proficiency by indicator")
-        sections.append("See [proposed SET expectations](../../curriculum/expectations.md) for the meaning "
-                        "of entry, minimum and target. These proposals do not change grading rules.")
-        sections.extend(render_indicator(item) for item in record["indicators"])
-    else:
-        sections.append("## Observable evidence")
-        sections.append("\n".join("- " + indent(item, "  ").lstrip() for item in record["observable_evidence"]))
+    sections.extend(["## Description", record["description"], "## Why it matters", record["rationale"]])
+    sections.append("## Proficiency by indicator")
+    sections.append("See [proposed SET expectations](../../curriculum/expectations.md) for the meaning "
+                    "of entry, minimum and target. These proposals do not change grading rules.")
+    sections.extend(render_indicator(item) for item in record["indicators"])
     return "\n\n".join(sections) + "\n"
 
 

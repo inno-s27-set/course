@@ -35,7 +35,8 @@ Decide separately whether every student will be assessed.
 
 ## Competency records
 
-Use the records below to review expected performance and the evidence that would demonstrate it.
+Use the records below to review each action and its evidence at Basic, Intermediate and Advanced levels.
+See the [evidence review](evidence-review.md) for how the earlier evidence items map to indicators.
 Status describes adoption of the learning target.
 See the [practice examples](../curriculum/competency-practice.md), [conditions for independent work](../delivery/independent-work.md#conditions-for-independent-work) and [exam pilot coverage](../assessment/competency-evidence.md).
 [CDR:evaluate_supplied_repairs](../course-decisions/cdr/evaluate_supplied_repairs.md) explains the exam’s emphasis on diagnosis and repair evaluation.

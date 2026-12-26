@@ -42,39 +42,39 @@ class CompetencyTests(unittest.TestCase):
         original = self.source.read_text()
         for before, after in [('status = "current"', 'status = "unknown"'),
                               ('rationale =', 'missing ='),
-                              ('observable_evidence = [', 'observable_evidence = [" ",')]:
+                              ('description =', 'unknown =')]:
             with self.subTest(field=before):
                 self.source.write_text(original.replace(before, after))
                 with self.assertRaisesRegex(ValueError, "reproduce_discrepancy.ncl"):
                     generate(self.design)
 
-    def test_diagnosis_progressions_and_legacy_page(self):
-        legacy = self.page.read_text()
-        records = generate(self.design)
-        self.assertEqual(self.page.read_text(), legacy)
-        record = records["CMP:diagnose_discrepancy"]
-        page = self.page.with_name("diagnose_discrepancy.md").read_text()
+    def test_catalog_progressions(self):
+        records = generate(self.design, check=True)
+        overview = (self.design / "curriculum/expectations.md").read_text()
+        rows = [line for line in overview.splitlines() if line.startswith("| [")]
+        self.assertEqual(len(rows), sum(len(record["indicators"]) for record in records.values()))
         self.assertNotIn("Exam pilot", self.guide.read_text())
-        for text, heading, evidence in (
-            (legacy, "Expected performance", "Observable evidence"),
-            (page, "Description", "Proficiency by indicator"),
-        ):
-            self.assertEqual([line for line in text.splitlines() if line.startswith("## ")],
-                             [f"## {heading}", "## Why it matters", f"## {evidence}"])
-        self.assertIn("## Why it matters\n\n" + record["rationale"], page)
-        self.assertIn("## Description\n\n" + record["description"], page)
-        self.assertNotIn("## Observable evidence", page)
-        self.assertNotIn("**Support.**", page)
-        self.assertIn("Given a stored vote lookup", page)
-        self.assertIn("independently choose where to inspect", page)
-        sections = page.split("### ")[1:]
-        self.assertEqual(len(sections), 4)
-        for indicator, section in zip(record["indicators"], sections, strict=True):
-            self.assertTrue(section.startswith(f"{indicator['action']} (`{indicator['key']}`)"))
-            for name in ("basic", "intermediate", "advanced"):
-                level = indicator["levels"][name]
-                self.assertIn(f"**{name.capitalize()}.**\n  {level['performance']}\n"
-                              f"  **Evidence.**\n  {level['evidence']}", section)
+        diagnosis = self.page.with_name("diagnose_discrepancy.md").read_text()
+        self.assertIn("Given a stored vote lookup", diagnosis)
+        self.assertIn("independently choose where to inspect", diagnosis)
+        self.assertEqual(len(records["CMP:diagnose_discrepancy"]["indicators"]), 4)
+        for record in records.values():
+            page = self.page.with_name(record["key"] + ".md").read_text()
+            self.assertIn("## Why it matters\n\n" + record["rationale"], page)
+            self.assertIn("## Description\n\n" + record["description"], page)
+            self.assertNotIn("## Observable evidence", page)
+            self.assertNotIn("**Support.**", page)
+            sections = page.split("### ")[1:]
+            self.assertTrue(sections)
+            for indicator, section in zip(record["indicators"], sections, strict=True):
+                link = f"cmp/{record['key']}.md)"
+                action = indicator["action"].replace("|", r"\|")
+                self.assertEqual(sum(link in row and row.split(" | ")[1].strip() == action for row in rows), 1)
+                self.assertTrue(section.startswith(f"{indicator['action']} (`{indicator['key']}`)"))
+                for name in ("basic", "intermediate", "advanced"):
+                    level = indicator["levels"][name]
+                    self.assertIn(f"**{name.capitalize()}.**\n  {level['performance']}\n"
+                                  f"  **Evidence.**\n  {level['evidence']}", section)
 
     def test_expectations_and_drift(self):
         source = self.source.with_name("diagnose_discrepancy.ncl")
@@ -137,9 +137,9 @@ class CompetencyTests(unittest.TestCase):
 
     def test_indicator_contract(self):
         original = self.source.read_text()
-        before, after = original.index("  expected_performance"), original.index("} | (import")
-        rationale = original[original.index("  rationale"):original.index("  observable_evidence")]
-        levels = {name: 'performance = "Act", evidence = "Result"'
+        before, after = original.index("  description"), original.index("} | (import")
+        rationale = original[original.index("  rationale"):original.index("  indicators")]
+        levels = {name: f'performance = "Act at {name}", evidence = "Result"'
                   for name in ("basic", "intermediate", "advanced")}
 
         def indicator(levels):
@@ -157,12 +157,15 @@ class CompetencyTests(unittest.TestCase):
         # The same key already exists in diagnosis, but is local to each CMP.
         self.source.write_text(source(overview))
         generate(self.design)
+        legacy = 'expected_performance = "Replay", observable_evidence = ["Result"],'
         invalid = [
-            "", original[before:after].replace(rationale, "") + overview, 'description = "Only a description",',
+            "", legacy, legacy + overview, 'description = "Only a description",',
             'description = "Empty", indicators = [],',
             overview.replace('description = "Reproduce a discrepancy",', ''),
             overview.replace('choose_observation', 'Bad key'),
             overview.replace(item, item + "}, {" + item.replace("Choose a check", "Another action")),
+            overview.replace(item, item + "}, {" + item.replace("choose_observation", "another_key")),
+            overview.replace("Act at advanced", "Act at basic"),
             overview.replace(item, item + ', support = "Hint"'),
             overview.replace(item, item + ', evidence = "Shared"'),
         ]
