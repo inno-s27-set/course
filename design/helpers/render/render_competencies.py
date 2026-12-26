@@ -16,7 +16,7 @@ from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_pla
 
 # Drafts without a local key use the plan ID. Other items use course references.
 REVIEW_ID = re.compile(
-    rf"(?:PLAN-[0-9]{{2}}|OUT@PLAN-[0-9]{{2}}//OUT-[0-9]{{2}}"
+    rf"(?:PLAN-[0-9]{{2}}|OUT@PLAN-[0-9]{{2}}//{SLUG.pattern}"
     rf"|EX@LAB-[0-9]{{2}}//EX-[0-9]{{2}}(?://{SLUG.pattern})?"
     rf"|{ACTIVITY_ID.pattern}|{OPERATION_ID.pattern})"
 )

@@ -103,7 +103,7 @@ class ReviewTests(unittest.TestCase):
              ("defense", "response", "Proposed", "Rubric")})
         self.assertEqual(dict(db.execute("""
             SELECT dst,evidence FROM link JOIN item ON item.id=dst
-            WHERE src='OUT@PLAN-07//OUT-03' AND relation='check'""")),
+            WHERE src='OUT@PLAN-07//distinguish-faults' AND relation='check'""")),
             {"api-count": "Result", "replay-demo": "Sample", "report": "Completeness"})
         self.assertFalse(db.execute(
             "SELECT id FROM coverage WHERE NOT activities OR NOT checks").fetchall())
@@ -144,11 +144,11 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(gap.count("No mapping"), 11)
         lookup = page.split('<article id="CMP:inspect-stored-state"')[1].split("</details>")[0]
         self.assertIn("Guided practice · Staff supply the lookup", lookup)
-        self.assertIn("OUT@PLAN-03//OUT-02 · predict-storage, predict-source, ACT@LAB-03//EX-03//compare", lookup)
-        self.assertIn("OUT@PLAN-03//OUT-03 · ACT@LAB-03//EX-04//repair", lookup)
+        self.assertIn("OUT@PLAN-03//diagnose-storage · predict-storage, predict-source, ACT@LAB-03//EX-03//compare", lookup)
+        self.assertIn("OUT@PLAN-03//repair-mount · ACT@LAB-03//EX-04//repair", lookup)
         self.assertIn("Independent attempt · Before hints", lookup)
         self.assertIn("select poll and voter filters", lookup)
-        self.assertIn("OUT@PLAN-07//OUT-01 · identify, history, ACT@LAB-07//EX-02//inspect, ACT@LAB-07//EX-02//join, ACT@LAB-07//EX-02//page", lookup)
+        self.assertIn("OUT@PLAN-07//trace-vote · identify, history, ACT@LAB-07//EX-02//inspect, ACT@LAB-07//EX-02//join, ACT@LAB-07//EX-02//page", lookup)
         self.assertIn("local server event", lookup)
         self.assertEqual(lookup.split("Week 8</a>")[1].count("No mapping"), 4)
 
@@ -218,12 +218,12 @@ class ReviewTests(unittest.TestCase):
             self.build()
 
     def test_pilot_cycle(self):
-        self.pilot["outcomes"][0]["requires"] = ["OUT-03"]
+        self.pilot["outcomes"][0]["requires"] = ["OUT:distinguish-faults"]
         with self.assertRaisesRegex(ValueError, "prerequisite"):
             self.build()
 
     def test_unknown_reference(self):
-        self.data["extra-competencies"]["OUT@PLAN-07//OUT-03"] = ["missing"]
+        self.data["extra-competencies"]["OUT@PLAN-07//distinguish-faults"] = ["missing"]
         with self.assertRaisesRegex(ValueError, "Unknown competency"):
             self.build()
 

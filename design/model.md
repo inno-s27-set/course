@@ -57,8 +57,8 @@ Each outcome states an action, a [criterion](glossary.md#criterion) and a limit 
 Each plan owns its [outcome definitions](helpers/README.md#detailed-lab-plans).
 An outcome can depend on earlier outcomes in the plan and name the concepts, principles and competencies students need.
 Lecture activities, lab activities and checks use [registry bindings](helpers/README.md#shared-nickel-registry).
-The loader checks the owning plan before resolving a local ID (`OUT-NN`).
-References outside the plan include the plan ID (`PLAN-NN/OUT-NN`).
+The loader checks the owning plan before resolving a local ID (`OUT:<key>`).
+References outside the plan include the plan ID (`OUT@PLAN-NN//<key>`).
 
 An [activity](glossary.md#activity) can give students practice.
 A [check](glossary.md#check) gives someone a chance to observe what they achieved.
@@ -68,7 +68,7 @@ The plan specifies what a check samples.
 
 > **Example — Lecture Polls, week 7 pilot.**
 > Each voter contributes only their latest choice in a poll.
-> The [pilot’s `api-count` check](plans/plan/PLAN-07/plan.ncl) samples the result associated with [`OUT@PLAN-07//OUT-03`](plans/plan/PLAN-07/outcomes.ncl).
+> The [pilot’s `api-count` check](plans/plan/PLAN-07/plan.ncl) samples the result associated with [`OUT@PLAN-07//distinguish-faults`](plans/plan/PLAN-07/outcomes.ncl).
 > Students explain the erroneous allocation in a local replay.
 > The deployed API check is a separate grading requirement.
 > Running the check shows which counts the API actually returns.

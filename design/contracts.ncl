@@ -36,8 +36,8 @@ let Sections =
     ),
   ]
 in
-let OutcomeId = std.string.Matches "^OUT-[0-9]{2}$" in
-let OutcomeRef = Reference "^(OUT@PLAN-[0-9]{2}//)?OUT-[0-9]{2}$" in
+let OutcomeId = std.string.Matches "^OUT:%{Segment}$" in
+let OutcomeRef = Reference "^(OUT@PLAN-[0-9]{2}//|OUT:)%{Segment}$" in
 let Outcome = {
   key | optional | LocalId,
   id | OutcomeId,
@@ -153,6 +153,7 @@ in
   slide-coverage = SlideCoverage,
   boppps-phase = BopppsPhase,
   sections = Sections,
+  outcome-id = OutcomeId,
   outcome = Outcome,
   problem = Problem,
   activity = Activity,

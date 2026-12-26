@@ -57,6 +57,6 @@ class PlanViewTests(PlanTestCase):
         self.addCleanup(db.close)
         page = html(db, plans["count"])
         self.assertRegex(page, rf"""field\(["']pilot["']\)\.onclick\s*=\s*\(\)\s*=>\s*select\(["']{number}["']\)""")
-        self.assertIn(f'id="OUT@PLAN-07//OUT-03" data-week="{number}"', page)
+        self.assertIn(f'id="OUT@PLAN-07//distinguish-faults" data-week="{number}"', page)
         tools = render_tools(plans, data)
         self.assertIn(f"[W{number}](#tool-pgadmin)", tools)

@@ -26,7 +26,7 @@ Time, path and status leave the two events ambiguous.
 Repeat in isolation or obtain a shared identifier before attributing either event.
 
 [Week 4](plan/PLAN-04/README.md#instructor-guide) practises only the isolated, read-only version in [the staging investigation](plan/PLAN-04/brief.md#exlab-04ex-02).
-The guided probe and retest share [`OUT@PLAN-04//OUT-02`](plan/PLAN-04/outcomes.ncl) and its route demonstration with Networking.
+The guided probe and retest share [`OUT@PLAN-04//locate-failed-hop`](plan/PLAN-04/outcomes.ncl) and its route demonstration with Networking.
 They establish application reachability.
 The vote investigation remains a proposal.
 

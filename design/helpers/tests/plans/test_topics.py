@@ -19,7 +19,7 @@ class TopicTests(PlanTestCase):
             ("Lecture", "Exposure", "CONCEPT@TOPIC:containers/storage//container-writable-layer"),
             ("ACT@LAB-03//EX-03//compare", "3. Guided practice", "CONCEPT@TOPIC:containers/storage//container-writable-layer"),
             ("ACT@LAB-03//EX-04//repair", "3. Assumed prerequisite", "CONCEPT@TOPIC:containers/storage//named-volume"),
-            ("OUT-02", "Required for outcome", "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"),
+            ("OUT:diagnose-storage", "Required for outcome", "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"),
             ("mount-demo", "Demonstration (guided)", "PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"),
         ]:
             row = next(line for line in page.splitlines() if line.startswith(f"| {source} | {role} |"))
@@ -69,7 +69,7 @@ class TopicTests(PlanTestCase):
             line[3:line.index(" · ")]: line for line in page.splitlines()
             if line.startswith("| [") and "PLAN-03/" in line
         }
-        self.assertIn("(guided) | Gap | [OUT@PLAN-03//OUT-02]", rows["CONCEPT@TOPIC:containers/storage//container-writable-layer"])
+        self.assertIn("(guided) | Gap | [OUT@PLAN-03//diagnose-storage]", rows["CONCEPT@TOPIC:containers/storage//container-writable-layer"])
         self.assertNotIn("mount-demo", rows["PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"])
         self.assertIn("[mount-demo]", rows["PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"])
         self.assertIn("Unknown | Unknown | Unknown | Unknown | Unknown", rows["CONCEPT@TOPIC:containers/storage//bind-mount"])
@@ -89,9 +89,9 @@ class TopicTests(PlanTestCase):
             (step["id"], step["minutes"], step.get("exercise"), step["outcomes"])
             for step in plan["activities"]
         ], [
-            ("ACT@LAB-04//EX-01//verify-build", 35, "EX@LAB-04//EX-01", ["OUT-01"]),
-            ("ACT@LAB-04//EX-02//probe", 35, "EX@LAB-04//EX-02", ["OUT-02"]),
-            ("ACT@LAB-04//EX-03//retest", 30, "EX@LAB-04//EX-03", ["OUT-03"]),
+            ("ACT@LAB-04//EX-01//verify-build", 35, "EX@LAB-04//EX-01", ["OUT:verify-build"]),
+            ("ACT@LAB-04//EX-02//probe", 35, "EX@LAB-04//EX-02", ["OUT:locate-failed-hop"]),
+            ("ACT@LAB-04//EX-03//retest", 30, "EX@LAB-04//EX-03", ["OUT:verify-publication"]),
         ])
         self.assertEqual(load_competencies()["checks"]["staging"], {
             "build-demo": ["Proposed", "Sample"], "route-demo": ["Proposed", "Sample"]})
@@ -99,8 +99,8 @@ class TopicTests(PlanTestCase):
             check["id"]: (check["checkpoint"], check["outcomes"], check["guidance"])
             for check in plan["checks"]
         }, {
-            "build-demo": ("ACT@LAB-04//EX-01//verify-build", ["OUT-01"], "guided"),
-            "route-demo": ("ACT@LAB-04//EX-03//retest", ["OUT-02", "OUT-03"], "guided"),
+            "build-demo": ("ACT@LAB-04//EX-01//verify-build", ["OUT:verify-build"], "guided"),
+            "route-demo": ("ACT@LAB-04//EX-03//retest", ["OUT:locate-failed-hop", "OUT:verify-publication"], "guided"),
         })
         page = views(plans, self.root)[self.records / "PLAN-04/README.md"]
         self.assertEqual(page.count("(brief.md#exlab-04ex-02)"), 2)
@@ -113,7 +113,7 @@ class TopicTests(PlanTestCase):
         staging = next(line for line in requests if "PLAN-04/" in line)
         self.assertNotIn("[recovery-demo]", recovery)
         self.assertNotIn("[route-demo]", recovery)
-        for label in ("[ACT@LAB-04//EX-02//probe]", "[ACT@LAB-04//EX-03//retest]", "[route-demo]", "[OUT@PLAN-04//OUT-02]"):
+        for label in ("[ACT@LAB-04//EX-02//probe]", "[ACT@LAB-04//EX-03//retest]", "[route-demo]", "[OUT@PLAN-04//locate-failed-hop]"):
             self.assertIn(label, staging)
         containers = page.split("](../../wiki/containers/storage.md)", 1)[1].split("\n## ", 1)[0]
         for section in (containers, networking):
@@ -189,8 +189,8 @@ class TopicTests(PlanTestCase):
             ("outcomes", "items", ["CMP:missing"], "CMP reference"),
             ("outcomes", "items", ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:containers/storage//named-volume"], "distinct"),
             ("checks", "items", ["PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"], "exceeds linked outcomes"),
-            ("checks", "outcomes", ["OUT-06"], "outcome references"),
-            ("checks", "outcomes", ["OUT@PLAN-07//OUT-01"], "outcome references"),
+            ("checks", "outcomes", ["OUT:unknown"], "outcome references"),
+            ("checks", "outcomes", ["OUT@PLAN-07//trace-vote"], "outcome references"),
             ("checks", "guidance", "graded", "guidance"),
             ("activities", "minutes", 16, "activity minutes"),
         ]:

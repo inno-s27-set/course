@@ -22,7 +22,7 @@ let Point = {
   activity | optional | c.local-id,
   operation | optional | c.operation-id,
   check | optional | c.local-id,
-  outcome | optional | std.string.Matches "^OUT-[0-9]{2}$",
+  outcome | optional | c.outcome-id,
   timing | optional | c.choice ["before-session", "before-lecture", "quiz-start", "before-lab", "entry", "week-end", "unknown"],
   anchor | c.text,
 }

@@ -81,7 +81,8 @@ In both the weekly schedule and pilot outcome list, `requires` may reference onl
 Schedule prerequisite activities first.
 
 Define outcomes in `outcomes.ncl` beside each detailed plan.
-Give each outcome, activity and check a unique ID within the plan.
+Use each outcome’s kebab-case record field as its key and list all bindings in `ordered-outcomes` in teaching order.
+Give each activity and check a unique ID within the plan.
 Use the generated outcome bindings in prerequisites, activities and checks, and classify each check by ID in `competencies.ncl`.
 Use `extra-competencies` for additional skills practised without adding prerequisites.
 Count each activity's minutes once and keep pilot totals aligned with the weekly schedule.

@@ -59,7 +59,7 @@ class LabTests(unittest.TestCase):
           minutes = 45,
           checks = [{
             id = "observe", kind = "Practice", checkpoint = "missing",
-            outcomes = ["OUT-01"], evidence = "Show the row.", limit = "Guided.",
+            outcomes = ["OUT:compare"], evidence = "Show the row.", limit = "Guided.",
           }],""")
         with self.assertRaisesRegex(ValueError, "EX@LAB-07//EX-03.*missing"):
             load_lab(self.lab)
@@ -106,7 +106,7 @@ class LabTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "PLAN-08.*PLAN-07"):
             load_lab(other)
         for path in other.rglob("exercise.ncl"):
-            path.write_text(re.sub(r"r\.outcomes\.plan-07\.[a-z-]+", '"OUT-01"', path.read_text()))
+            path.write_text(re.sub(r"r\.outcomes\.plan-07\.[a-z-]+", '"OUT:compare"', path.read_text()))
         self.replace(other / self.exercise.relative_to(self.lab), "Sketch the final", "Draw the final")
         ref = "ACT@LAB-07//EX-03//predict"
         before = resolve(self.course, ref)

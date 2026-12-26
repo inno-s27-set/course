@@ -311,7 +311,7 @@ Array position never determines identity.
 | Wiki                 | The standalone topic ID, then a field name and kind per term                 | The term key and its `CONCEPT`, `PRIN` or `TOOL` ID within the topic. Worked example IDs come from the manifest path. |
 | Labs                 | The standalone lab ID and an `EX-NN` field per exercise                      | The scheduled exercise key and ID, and qualified IDs for keyed activities and operations                              |
 | Lectures             | A plan scope per detailed session, local activity IDs and operation keys     | Qualified operation IDs. Slides keep their own IDs or use the slide names in the material.                            |
-| Plans and assessment | Stable outcome numbers, descriptive outcome keys, local check and rubric IDs | The registry qualifies outcome references by plan. The number and descriptive key are independent.                    |
+| Plans and assessment | Plan-local outcome keys, check IDs and rubric IDs                            | The registry derives outcome IDs from the owning plan and the field name.                                             |
 
 Lab and topic IDs identify independently imported records.
 Local-only steps and checks use their ID as their sole name.
@@ -324,6 +324,7 @@ A single `/` occurs only inside a segment value, such as a topic path, so split 
 Give a segment a `ROLE:` tag only when its value does not already carry its type and its role is not fixed by the leading type.
 
 ```text
+OUT@PLAN-07//explain-count
 OP@LAB-07//EX-02//ACT:inspect//adapt-lookup
 CONCEPT@TOPIC:containers/storage//bind-mount
 TOOL@TOPIC:shell//ripgrep
@@ -438,20 +439,18 @@ The [outcomes.ncl](../plans/plan/PLAN-07/outcomes.ncl) file beside each detailed
 Edit the action and success criterion there.
 The generated registry exposes each definition by key and qualifies its ID with the plan ID.
 Keep exercise-specific evidence prompts and assessment decisions with the exercise or check that uses them.
-Add `outcomes = (import "outcomes.ncl") r,` to `plan.ncl`.
-Write `outcomes.ncl` as a function `fun r => [...]` that receives the registry.
-Give each definition a stable `OUT-NN` ID and a unique kebab-case `key` within its plan.
-Keep both literal so the [registry generator](#shared-nickel-registry) can read them before the registry exists.
-Regenerate after adding or changing a binding.
+Write `outcomes.ncl` as a record with one kebab-case field per outcome.
+The field name supplies the key and the registry derives the ID from the plan and key.
+In `plan.ncl`, pass the registry bindings to `ordered-outcomes` in teaching order, with prerequisites first.
+Regenerate the registry when adding or removing an outcome file.
 Use named bindings for lecture activities, lab activities, checks and outcome prerequisites.
 A single outcome can span several exercises or appear in just one session.
 
 > **Example — Lecture Polls.**
-> `r.outcomes.plan-07.trace-vote.id` exports `OUT@PLAN-07//OUT-01`.
-> The loader checks the plan prefix before using `OUT-01` locally.
+> `r.outcomes.plan-07.trace-vote.id` exports `OUT@PLAN-07//trace-vote`.
+> The loader checks the plan prefix before using `OUT:trace-vote` locally.
 
 Use the registry to read the action or criterion from a plan, lecture or exercise.
-Keep the original array in the plan for prerequisite order.
 
 > **Example — Exercise 7.2.**
 > With the pinned checkout at `labs/`, these bindings in `exercise.ncl` supply the instructor criterion and the activity link.
@@ -479,7 +478,7 @@ Record tested tools and evidence limits on each check.
 Keep instructor criteria out of `student` sections.
 Students only need the generated pages.
 
-Use `PLAN-NN/OUT-NN` in cross-plan references, including `extra-competencies` in the competency review.
+Use `OUT@PLAN-NN//<key>` in cross-plan references, including `extra-competencies` in the competency review.
 Give each activity and check a unique ID.
 List prerequisite outcomes first.
 Enter minutes once per activity, even when several outcomes share it.
@@ -910,7 +909,7 @@ Review these judgments after changing a prompt or its support.
 
 Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
 Use **Weekly problems** to review each session’s professional task and limits.
-Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `OUT@PLAN-07//OUT-03` and follow `replay-demo` to see what an observer could establish.
+Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `OUT@PLAN-07//distinguish-faults` and follow `replay-demo` to see what an observer could establish.
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 

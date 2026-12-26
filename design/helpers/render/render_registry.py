@@ -4,14 +4,10 @@ if not __package__:
 
 import argparse
 import json
-import os
-from pathlib import Path
 import re
 
-from nickel import NickelException, run as nickel_run
-
 from render.render_competency_records import generate as competency_records
-from plans import HELPERS, nickel_error_text
+from plans import HELPERS
 from wiki import build
 
 
@@ -20,29 +16,6 @@ def outcome_bindings(design):
         plan = path.parent.name
         if not re.fullmatch(r"PLAN-[0-9]{2}", plan):
             raise ValueError(f"Invalid plan ID {plan}")
-        # Project only the keys and IDs so generation needs no existing registry.
-        source = ('std.array.map (fun o => { key = o.key, id = o.id }) '
-                  '((import "outcomes.ncl") {})')
-        # py-nickel searches the process cwd before import_paths; run from
-        # the plan directory so "outcomes.ncl" resolves beside the plan.
-        cwd = Path.cwd()
-        try:
-            os.chdir(path.parent)
-            outcomes = json.loads(nickel_run(source, import_paths=[str(path.parent)]))
-        except NickelException as error:
-            raise ValueError(f"{path}: {nickel_error_text(error)}") from error
-        finally:
-            os.chdir(cwd)
-        entries = {}
-        for outcome in outcomes:
-            key, ident = outcome["key"], outcome["id"]
-            if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", key):
-                raise ValueError(f"{path}: expected a kebab-case key")
-            if not isinstance(ident, str) or not re.fullmatch(r"OUT-[0-9]{2}", ident):
-                raise ValueError(f"{path}: invalid outcome ID {ident}")
-            if key in entries or ident in entries.values():
-                raise ValueError(f"{path}: duplicate outcome key or ID {key} / {ident}")
-            entries[key] = ident
         yield plan
 
 
@@ -51,12 +24,8 @@ def generate(design, check):
                                     "design/competencies/cmp/*.ncl",
                                     "design/plans/plan/PLAN-*/outcomes.ncl", nickel=True)
     lines = [notice, 'let wiki = import "../wiki/registry.ncl" in',
-             'let by-key = fun plan =>',
-             '  std.array.fold_left (fun acc o =>',
-             '    acc & { "%{o.key}" = o & { id | force = "OUT@%{plan}//%{o.id}" } }',
-             '  ) {}',
-             'in',
-             'let rec registry =', "{"]
+             'let identities = fun plan => std.record.map (fun name _ => { id = "OUT@%{plan}//%{name}", key = name }) in',
+             "{"]
     wiki = build.load(design.parent / "wiki")
     terms = wiki["course-terms"]
     paths = {}
@@ -80,8 +49,10 @@ def generate(design, check):
     lines.append("  },")
     lines.append("  outcomes = {")
     for plan in outcome_bindings(design):
-        lines.append(f'    {plan.lower()} = by-key "{plan}" ((import "plans/plan/{plan}/outcomes.ncl") registry),')
-    result = "\n".join([*lines, "  },", "}", "in registry", ""])
+        # Keep the import visible to NLS so field navigation reaches the authored record.
+        lines.append(f'    {plan.lower()} = let definitions = import "plans/plan/{plan}/outcomes.ncl" in')
+        lines.append(f'      definitions & identities "{plan}" definitions,')
+    result = "\n".join([*lines, "  },", "}", ""])
     output = design / "registry.ncl"
     if check:
         if not output.is_file() or output.read_text() != result:

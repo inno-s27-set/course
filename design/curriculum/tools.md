@@ -167,7 +167,7 @@ Further uses may be missing.
 
 ### pgAdmin
 
-- [W7 · lecture](../plans/plan/PLAN-07/plan.ncl#L28) — Demonstrated
+- [W7 · lecture](../plans/plan/PLAN-07/plan.ncl#L35) — Demonstrated
 - [W7 · keys](../../lectures/lecture-07/session.ncl#L35) — Demonstrated · OP@PLAN-07//ACT:keys//match-voter-account · Browse the choices and match a voter to an account.
 - [W7 · lookup](../../lectures/lecture-07/session.ncl#L82) — Demonstrated · OP@PLAN-07//ACT:lookup//filter-choices · Filter the choices by poll and voter.
 - [W7 · lookup](../../lectures/lecture-07/session.ncl#L82) — Demonstrated · OP@PLAN-07//ACT:lookup//join-accounts · Join accounts by voter ID.

@@ -31,7 +31,7 @@ OPERATION_ID = re.compile(rf"(?:OP@{SCOPE}ACT:{SLUG.pattern}//)?{SLUG.pattern}")
 
 
 def outcome_ref(plan_id, local):
-    return f"OUT@{plan_id}//{local}"
+    return f"OUT@{plan_id}//{local.removeprefix('OUT:')}"
 
 
 def exercise_ref(lab_id, key):
@@ -300,14 +300,14 @@ def load_registry(design):
 
 
 def localize_outcomes(record, plan_id, field="outcomes"):
-    """Strip only the owning plan's OUT@ prefix, before checking uniqueness and coverage."""
+    """Convert qualified references from the owning plan to local outcome IDs."""
     refs = record.get(field)
     if not distinct(refs):
-        raise ValueError(f"Invalid outcome references in {outcome_ref(plan_id, record.get('id'))}")
+        raise ValueError(f"Invalid outcome references in {plan_id}/{record.get('id')}")
     prefix = f"OUT@{plan_id}//"
-    local = [ref.removeprefix(prefix) for ref in refs]
-    if not distinct(local) or any(not re.fullmatch(r"OUT-[0-9]{2}", ref) for ref in local):
-        raise ValueError(f"Invalid outcome references in {outcome_ref(plan_id, record.get('id'))}: {refs}")
+    local = [f"OUT:{ref.removeprefix(prefix)}" if ref.startswith(prefix) else ref for ref in refs]
+    if not distinct(local) or any(not re.fullmatch(rf"OUT:{SLUG.pattern}", ref) for ref in local):
+        raise ValueError(f"Invalid outcome references in {plan_id}/{record.get('id')}: {refs}")
     record[field] = local
 
 
@@ -328,11 +328,15 @@ def prepare_plan(plan, registry):
         localize_outcomes(item, plan["id"])
     competencies = set(registry["competencies"].values())
     items = competencies.union(registry["concepts"].values(), registry["principles"].values())
-    for outcome in plan.get("outcomes", []):
+    bindings = registry["outcomes"].get(plan["id"].lower(), {})
+    outcomes = plan.get("outcomes", [])
+    unscheduled = bindings.keys() - {o.get("key") for o in outcomes}
+    if unscheduled:
+        raise ValueError(f"Unscheduled outcomes in {plan['id']}: {sorted(unscheduled)}")
+    for outcome in outcomes:
         localize_outcomes(outcome, plan["id"], "requires")
         if "key" in outcome:
-            namespace = plan["id"].lower()
-            binding = registry["outcomes"].get(namespace, {}).get(outcome["key"])
+            binding = bindings.get(outcome["key"])
             if binding != outcome_ref(plan["id"], outcome["id"]):
                 raise ValueError(f"Stale outcome registry for {plan['id']}/{outcome['key']}")
         missing = (set(outcome["targets"]) - competencies) | (set(outcome.get("items", [])) - items)
@@ -645,7 +649,7 @@ def validate_outcome_links(plan, steps_in_order):
 
     known = set()
     for outcome in outcomes:
-        if not re.fullmatch(r"OUT-[0-9]{2}", outcome["id"]):
+        if not re.fullmatch(rf"OUT:{SLUG.pattern}", outcome["id"]):
             raise ValueError(f"Invalid outcome ID in {key}: {outcome['id']}")
         if not distinct(outcome.get("requires")):
             raise ValueError(f"Invalid prerequisites for {outcome['id']}")

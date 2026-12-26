@@ -67,7 +67,7 @@ class ActivityTests(PlanTestCase):
                     after = export_nickel(exercise)
                     self.assertEqual(after["student"], before["student"])
                     self.assertEqual(after["activities"], before["activities"])
-                    ref = f'OUT@PLAN-{week}//{outcome["id"]}'
+                    ref = f'OUT@PLAN-{week}//{key}'
                     self.assertTrue(any(ref in a["outcomes"] for a in after["activities"]))
                     if week == "04":
                         goal = next(s for s in after["instructor"] if s["heading"] == "Goal")
@@ -91,15 +91,21 @@ class ActivityTests(PlanTestCase):
         with self.assertRaisesRegex(ValueError, "unknown-key"):
             export_nickel(session)
 
+    def test_teaching_order_includes_every_definition(self):
+        plan = self.records / "PLAN-07/plan.ncl"
+        plan.write_text(plan.read_text().replace("    r.outcomes.plan-07.explain-count,\n", ""))
+        with self.assertRaisesRegex(ValueError, "Unscheduled outcomes in PLAN-07.*explain-count"):
+            load_plans(self.root)
+
     def test_changed_vote_scenarios(self):
         plan = load_plans(self.root)["count"]
         self.assertEqual(list(plan["exercises"]), ["EX@LAB-07//EX-01", "EX@LAB-07//EX-02", "EX@LAB-07//EX-03", "EX@LAB-07//EX-04"])
         self.assertEqual([a["id"] for a in plan["activities"] if any("TOOL@TOPIC:python//python-interpreter" in op["tools"] for op in a["operations"])],
                          ["ACT@LAB-07//EX-03//compare", "ACT@LAB-07//EX-04//judge", "ACT@LAB-07//EX-04//vary"])
         dependencies = {o["id"]: o["requires"] for o in plan["outcomes"]}
-        self.assertEqual(dependencies["OUT-02"], [])
-        self.assertEqual(dependencies["OUT-03"], ["OUT-02"])
-        for key in ("OUT-04", "OUT-05"):
+        self.assertEqual(dependencies["OUT:explain-count"], [])
+        self.assertEqual(dependencies["OUT:distinguish-faults"], ["OUT:explain-count"])
+        for key in ("OUT:evaluate-candidates", "OUT:vary-case"):
             self.assertEqual(dependencies[key], [])
         steps = {a["id"]: a for a in plan["activities"]}
         self.assertEqual(steps["ACT@LAB-07//EX-04//choose"]["requires"], [])

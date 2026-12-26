@@ -27,22 +27,18 @@ class RegistryTests(unittest.TestCase):
         self.output = self.design / "registry.ncl"
         generate(self.design, check=False)
 
-    def test_plan_scoped_outcomes_bootstrap_and_duplicates(self):
+    def test_plan_scoped_outcomes_bootstrap(self):
         self.output.unlink()
         for week in ("03", "07"):
             path = self.design / f"plans/plan/PLAN-{week}/outcomes.ncl"
             path.parent.mkdir(parents=True)
-            path.write_text('fun r => [{key = "start", id = "OUT-01", targets = [r.competencies.trace-behavior.id]}]')
+            path.write_text('let r = import "../../../registry.ncl" in '
+                            '{start = {targets = [r.competencies.trace-behavior.id]}}')
         generate(self.design, check=False)
         outcomes = export(self.output)["outcomes"]
-        self.assertEqual(outcomes["plan-03"]["start"]["id"], "OUT@PLAN-03//OUT-01")
-        self.assertEqual(outcomes["plan-07"]["start"]["id"], "OUT@PLAN-07//OUT-01")
+        self.assertEqual(outcomes["plan-03"]["start"]["id"], "OUT@PLAN-03//start")
+        self.assertEqual(outcomes["plan-07"]["start"]["id"], "OUT@PLAN-07//start")
         self.assertEqual(outcomes["plan-03"]["start"]["targets"], ["CMP:trace-behavior"])
-        for key, ident in [("start", "OUT-02"), ("other", "OUT-01")]:
-            path.write_text('fun r => [{key = "start", id = "OUT-01"}, '
-                            f'{{key = "{key}", id = "{ident}"}}]')
-            with self.assertRaisesRegex(ValueError, "duplicate outcome"):
-                generate(self.design, check=False)
 
     def test_competency_binding_includes_authored_fields(self):
         record = export(self.design / "competencies/cmp/trace-behavior.ncl")

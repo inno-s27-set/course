@@ -57,33 +57,34 @@ class ExerciseTests(unittest.TestCase):
             self.assertEqual(page.count(observation), 1)
 
     def test_outcomes_resolve_only_in_the_owning_plan(self):
-        self.exercise.write_text(EX.replace("OUT-01", "OUT-99"))
-        with self.assertRaisesRegex(ValueError, "Invalid outcome references.*OUT-99"):
+        self.exercise.write_text(EX.replace("OUT:compare", "OUT:unknown"))
+        with self.assertRaisesRegex(ValueError, "Invalid outcome references.*OUT:unknown"):
             self.plan()
         self.exercise.write_text(EX)
         for source, error in [
-            (PLAN.replace("requires = []", 'requires = ["OUT-01"]'), "prerequisite"),
+            (PLAN.replace("requires = []", 'requires = ["OUT:compare"]'), "prerequisite"),
+            (PLAN.replace("requires = []", 'requires = ["PLAN-01//OUT:compare"]'), "contract"),
             (PLAN.replace("CMP:evaluate-repairs", "CMP:missing"), "unknown catalogue"),
-            (PLAN.replace("OUT-01", "OUT@PLAN-01//OUT-01"), "contract"),
+            (PLAN.replace("OUT:compare", "OUT@PLAN-01//compare"), "contract"),
         ]:
             self.source.write_text(source)
             with self.assertRaisesRegex(ValueError, error):
                 self.plan()
 
     def test_unknown_outcome_references(self):
-        for ref, error in [("OUT-99", "Invalid outcome references.*OUT-99"),
-                           ("OUT@PLAN-02//OUT-01", "PLAN-01.*OUT@PLAN-02//OUT-01")]:
+        for ref, error in [("OUT:unknown", "Invalid outcome references.*OUT:unknown"),
+                           ("OUT@PLAN-02//compare", "PLAN-01.*OUT@PLAN-02//compare")]:
             lecture = PLAN + '& { lecture.activities = [{ id = "poll", outcomes = ["' + ref + '"] }] }'
-            check = EX.replace('outcomes = ["OUT-01"]', f'outcomes = ["{ref}"]', 1)
+            check = EX.replace('outcomes = ["OUT:compare"]', f'outcomes = ["{ref}"]', 1)
             for plan, exercise in [(lecture, EX), (PLAN, check)]:
                 self.source.write_text(plan)
                 self.exercise.write_text(exercise)
                 with self.assertRaisesRegex(ValueError, error):
                     check_sources(self.plans)
 
-    def test_foreign_plan_with_same_local_number(self):
-        self.source.write_text(PLAN.replace('requires = []', 'requires = ["OUT@PLAN-02//OUT-01"]'))
-        with self.assertRaisesRegex(ValueError, "PLAN-01.*OUT@PLAN-02//OUT-01"):
+    def test_foreign_plan_with_same_local_key(self):
+        self.source.write_text(PLAN.replace('requires = []', 'requires = ["OUT@PLAN-02//compare"]'))
+        with self.assertRaisesRegex(ValueError, "PLAN-01.*OUT@PLAN-02//compare"):
             check_sources(self.plans)
 
     def test_duplicate_outcome_definition(self):

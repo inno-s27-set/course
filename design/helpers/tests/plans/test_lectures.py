@@ -31,7 +31,7 @@ class LectureTests(PlanTestCase):
             for step in session.get("activities", []):
                 self.assertTrue(step["outcomes"])
         steps = plans["persistence"]["lecture"]["activities"]
-        self.assertEqual([step["outcomes"] for step in steps], [["OUT-01"]] + [["OUT-02"]] * 3)
+        self.assertEqual([step["outcomes"] for step in steps], [["OUT:restart-service"]] + [["OUT:diagnose-storage"]] * 3)
 
     def test_public_session_and_missing_private_schedule(self):
         labs = self.root.parents[1] / "labs"
@@ -65,9 +65,9 @@ class LectureTests(PlanTestCase):
         session = export_nickel(self.root.parents[1] / "lectures/lecture-07/session.ncl")
         steps = lecture["activities"]
         self.assertEqual([step["outcomes"] for step in steps],
-                         [["OUT-01"]] * 4 + [["OUT-02"], ["OUT-03"]])
+                         [["OUT:trace-vote"]] * 4 + [["OUT:explain-count"], ["OUT:distinguish-faults"]])
         self.assertEqual(
-            [dict(step, outcomes=[f"OUT@PLAN-07//{ref}" for ref in step["outcomes"]]) for step in steps],
+            [dict(step, outcomes=[f"OUT@PLAN-07//{ref.removeprefix('OUT:')}" for ref in step["outcomes"]]) for step in steps],
             session["activities"],
         )
         self.assertEqual(sum(step["minutes"] for step in steps), session["minutes"])
@@ -101,7 +101,7 @@ class LectureTests(PlanTestCase):
                 "minutes": 50,
                 "task": "Show the stored choices.",
                 "support": "Project the query.",
-                "outcomes": ["OUT-01"],
+                "outcomes": ["OUT:trace-vote"],
                 "teaching": {"CONCEPT@TOPIC:database//composite-key": "introduce"},
                 "operations": [dict(id="query-stored-choices", action="Query.", result="Rows.", role="introduce", tools=["TOOL@TOPIC:database//pgadmin"])],
                 "supplied": ["Poll ID"],
@@ -114,7 +114,7 @@ class LectureTests(PlanTestCase):
                 "task": "Predict the next count.",
                 "support": "Leave the rows visible.",
                 "requires": ["model"],
-                "outcomes": ["OUT-01", "OUT-02"],
+                "outcomes": ["OUT:trace-vote", "OUT:explain-count"],
                 "teaching": {"CONCEPT@TOPIC:containers/storage//container-writable-layer": "guided", "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer": "independent"},
                 "operations": [dict(id="predict-next-count", action="Predict.", result="One vote per voter.", role="guided", tools=[])],
                 "decisions": ["Which rows count?"],
@@ -177,7 +177,7 @@ class LectureTests(PlanTestCase):
             (staff, {"teaching": {"CONCEPT@TOPIC:database//composite-key": "guided"}}, "teaching role"),
             (staff, {"decisions": ["Choose"]}, "Student decisions"),
             (staff, {"requires": ["forecast"]}, "earlier activities"),
-            (staff, {"outcomes": ["OUT-03"]}, "precedes prerequisite"),
+            (staff, {"outcomes": ["OUT:distinguish-faults"]}, "precedes prerequisite"),
             (student, {"outcomes": ["missing"]}, "outcome references"),
             (student, {"exercise": "EX@LAB-07//EX-99"}, "Unscheduled exercise"),
             (student, {"minutes": 39}, "lecture budget"),

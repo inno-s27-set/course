@@ -7,7 +7,7 @@ PLAN = """{
   lab = import "../../../../labs/lab-01/lab/lab.ncl",
   outcomes = [
     {
-      id = "OUT-01",
+      id = "OUT:compare",
       level = "Evaluate",
       requires = [],
       action = "Compare.",
@@ -42,7 +42,7 @@ EX = """{
     {
       id = "prediction",
       checkpoint = "run",
-      outcomes = ["OUT-01"],
+      outcomes = ["OUT:compare"],
       kind = "Sample",
       evidence = "Prediction",
       limit = "On paper",
@@ -51,7 +51,7 @@ EX = """{
     {
       id = "verdict",
       checkpoint = "judge",
-      outcomes = ["OUT-01"],
+      outcomes = ["OUT:compare"],
       kind = "Sample",
       evidence = "Counts",
       limit = "One input",
@@ -64,7 +64,7 @@ EX = """{
       minutes = 70,
       task = "Run the two candidates.",
       support = "Show the runner.",
-      outcomes = ["OUT-01"],
+      outcomes = ["OUT:compare"],
       operations = [{id = "run-both", action = "Run both.", result = "Two counts.", role = "guided", tools = ["TOOL@TOPIC:python//python-interpreter"]}],
     },
     {
@@ -73,7 +73,7 @@ EX = """{
       requires = ["run"],
       task = "Give each verdict.",
       support = "Ask about totals.",
-      outcomes = ["OUT-01"],
+      outcomes = ["OUT:compare"],
       operations = [{id = "compare-counts", action = "Compare counts.", result = "A verdict.", role = "guided", tools = []}],
     },
   ],

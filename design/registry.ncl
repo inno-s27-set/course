@@ -2,12 +2,7 @@
 # Edit wiki/wiki.ncl, design/competencies/cmp/*.ncl, design/plans/plan/PLAN-*/outcomes.ncl or their imports instead.
 # Regenerate with render_registry.py.
 let wiki = import "../wiki/registry.ncl" in
-let by-key = fun plan =>
-  std.array.fold_left (fun acc o =>
-    acc & { "%{o.key}" = o & { id | force = "OUT@%{plan}//%{o.id}" } }
-  ) {}
-in
-let rec registry =
+let identities = fun plan => std.record.map (fun name _ => { id = "OUT@%{plan}//%{name}", key = name }) in
 {
   topics = wiki.topics,
   examples = std.record.map (fun key example => example & { id = "EXAMPLE:%{key}" }) wiki.examples,
@@ -89,9 +84,11 @@ let rec registry =
     verify-deployment = import "competencies/cmp/verify-deployment.ncl",
   },
   outcomes = {
-    plan-03 = by-key "PLAN-03" ((import "plans/plan/PLAN-03/outcomes.ncl") registry),
-    plan-04 = by-key "PLAN-04" ((import "plans/plan/PLAN-04/outcomes.ncl") registry),
-    plan-07 = by-key "PLAN-07" ((import "plans/plan/PLAN-07/outcomes.ncl") registry),
+    plan-03 = let definitions = import "plans/plan/PLAN-03/outcomes.ncl" in
+      definitions & identities "PLAN-03" definitions,
+    plan-04 = let definitions = import "plans/plan/PLAN-04/outcomes.ncl" in
+      definitions & identities "PLAN-04" definitions,
+    plan-07 = let definitions = import "plans/plan/PLAN-07/outcomes.ncl" in
+      definitions & identities "PLAN-07" definitions,
   },
 }
-in registry

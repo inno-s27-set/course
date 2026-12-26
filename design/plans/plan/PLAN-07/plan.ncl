@@ -1,5 +1,5 @@
 let r = import "../../../registry.ncl" in
-let { activities, resources, .. } = import "../../teaching.ncl" in
+let { activities, resources, ordered-outcomes, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-07/session.ncl" in
 let LAB = import "../../../../labs/lab-07/lab/lab.ncl" in
 let { EX-01, EX-02, EX-03, EX-04, .. } = LAB.exercises in
@@ -24,7 +24,14 @@ let lookup = (activities session).lookup in
   instructions = "%{(activities EX-01).start.task} %{inspect.support} Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
   support-notes = "Exercise budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests.",
   assessment-notes = "Sample the working trace and the candidate verdicts. The [grading cases](../../../assessment/assessment.md#week-7-counting-checks) require a separate submitted build and checker. No points follow from a replay alone.",
-  outcomes = (import "outcomes.ncl") r,
+  outcomes = ordered-outcomes [
+    r.outcomes.plan-07.verify-baseline,
+    r.outcomes.plan-07.trace-vote,
+    r.outcomes.plan-07.explain-count,
+    r.outcomes.plan-07.distinguish-faults,
+    r.outcomes.plan-07.evaluate-candidates,
+    r.outcomes.plan-07.vary-case,
+  ],
   lecture = session,
   checks = [
     {
