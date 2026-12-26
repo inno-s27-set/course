@@ -1,11 +1,11 @@
 # Database inspection
 
 Student reading and examples in [Identifying rows and tracking changes](../../wiki/database.md).
-Worked investigation in [A meal change with the right total](../../wiki/examples/meal_counts.md).
+Worked investigation in [A meal change with the right total](../../wiki/examples/meal-counts.md).
 
 ## Worked example
 
-Before [Lab 07 exercise 2](plan/PLAN-07/brief.md#lab-07ex-02), predict both counts for poll 17.
+Before [Lab 07 exercise 2](plan/PLAN-07/brief.md#exlab-07ex-02), predict both counts for poll 17.
 Ana and Ben start on A.
 When Ana changes to B, A should fall from two to one and B should rise from zero to one.
 
@@ -46,18 +46,18 @@ Apply the [competency inclusion rules](../competencies/README.md#when-to-add-a-c
 - **Follow instructions.**
   Run a supplied script against the specified database and show its output.
   Record execution as practice, even if the student needed no help.
-- **Inspect stored state ([CMP:inspect_stored_state](../competencies/cmp/inspect_stored_state.md)).**
+- **Inspect stored state ([CMP:inspect-stored-state](../competencies/cmp/inspect-stored-state.md)).**
   Supply a read-only lookup for another voter.
   Ask whether Ana’s switch persisted.
   The student chooses the poll and voter, adapts the filters and shows A before the switch and B afterward.
   A successful query for Ben leaves the question open.
-- **Diagnose a discrepancy ([CMP:diagnose_discrepancy](../competencies/cmp/diagnose_discrepancy.md)).**
+- **Diagnose a discrepancy ([CMP:diagnose-discrepancy](../competencies/cmp/diagnose-discrepancy.md)).**
   If the display still credits Ana with A, the stored B weighs against a lost write.
   Ask the student to distinguish a stale read from a counting error by following the value into and out of the function that counts votes.
   The row alone cannot identify the fault.
 
 The [exam pilot](../assessment/assessment.md#individual-evidence-in-the-exam-pilot) permits other evidence sources.
-To assess CMP:inspect_stored_state for everyone, each variant would need a storage question and a marker would need to check each student’s selection, observations and interpretation.
+To assess CMP:inspect-stored-state for everyone, each variant would need a storage question and a marker would need to check each student’s selection, observations and interpretation.
 The current pilot reserves no time for that additional requirement.
 
 ## Teaching assumptions
@@ -137,7 +137,7 @@ Record official submission time only once the checker is available.
 
 ## Proposal — Separate a poll filter fault from a tally fault
 
-Retain the [sequential diagnosis](../competencies/cmp/diagnose_discrepancy.md) pending separate patch, deployment and reset evidence.
+Retain the [sequential diagnosis](../competencies/cmp/diagnose-discrepancy.md) pending separate patch, deployment and reset evidence.
 
 Unscheduled Lab 07 draft.
 See the [pilot gaps](../curriculum/week-7.md#what-the-pilot-leaves-open) before implementing the sequential repairs.
@@ -190,7 +190,7 @@ Run the supplied tests and verify each deployment.
 
 ### Constraints
 
-Fit the [investigation budget](../constraints/con/investigation_time.md) by supplying the seed, tests and two separate patches.
+Fit the [investigation budget](../constraints/con/investigation-time.md) by supplying the seed, tests and two separate patches.
 Keep breakpoints local so staging stays available.
 
 ### Changed case

@@ -24,10 +24,10 @@ LEVELS = {"Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"}
 BOPPPS_PHASES = {"Bridge", "Objective", "Pre-assessment", "Participatory",
                  "Post-assessment", "Summary"}
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
-OPERATION_SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
-OPERATION_REF = re.compile(
-    r"OP@(?:PLAN|LAB)-[0-9]{2}//(?:EX-[0-9]{2}//)?ACT:[a-z][a-z0-9_-]*//"
-    r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+SCOPE = r"(?:PLAN-[0-9]{2}|LAB-[0-9]{2}//EX-[0-9]{2})//"
+ACTIVITY_ID = re.compile(rf"(?:ACT@{SCOPE})?{SLUG.pattern}")
+OPERATION_ID = re.compile(rf"(?:OP@{SCOPE}ACT:{SLUG.pattern}//)?{SLUG.pattern}")
 
 
 def outcome_ref(plan_id, local):
@@ -308,8 +308,14 @@ def localize_outcomes(record, plan_id, field="outcomes"):
 
 def prepare_plan(plan, registry):
     """Validate authored fields and resolve public outcome references before lab assembly."""
-    if plan.keys() & {"lab_pin", "exercises", "activities"}:
-        raise ValueError("lab_pin, exercises and lab activities are derived fields")
+    if plan.keys() & {"lab-pin", "lab_pin", "exercises", "activities"}:
+        raise ValueError("lab-pin, exercises and lab activities are derived fields")
+    # Plans and lecture records are open contracts. Reject legacy spellings
+    # before optional fields silently disappear from the generated reviews.
+    for record in (plan, plan.get("lecture", {}), *scheduled(plan)):
+        for field in record:
+            if "_" in field:
+                raise ValueError(f"Use {field.replace('_', '-')} instead of {field} in {plan['id']}")
     for entry in scheduled(plan):
         if isinstance(entry, dict) and re.match(r"(?:EX@LAB-[0-9]{2}//|ACT@LAB-[0-9]{2}//)", str(entry.get("id", ""))):
             raise ValueError("Qualified exercise IDs are reserved for resolved activities")
@@ -320,7 +326,7 @@ def prepare_plan(plan, registry):
     for outcome in plan.get("outcomes", []):
         localize_outcomes(outcome, plan["id"], "requires")
         if "key" in outcome:
-            namespace = "plan_" + plan["id"][5:]
+            namespace = plan["id"].lower()
             binding = registry["outcomes"].get(namespace, {}).get(outcome["key"])
             if binding != outcome_ref(plan["id"], outcome["id"]):
                 raise ValueError(f"Stale outcome registry for {plan['id']}/{outcome['key']}")
@@ -344,8 +350,8 @@ def resolve_exercises(plan, design):
     lab = ident.lower()
     index = index_lab(course / "labs" / lab, spec)
     tasks = []
-    plan["lab"] = dict(spec, tasks=tasks, routine=bool(spec["routine_minutes"]))
-    plan["software_requirements"] = spec.get("software_requirements", [])
+    plan["lab"] = dict(spec, tasks=tasks, routine=bool(spec["routine-minutes"]))
+    plan["software-requirements"] = spec.get("software-requirements", [])
     expanded = []
     checks = []
     for key in spec["exercises"]:
@@ -358,9 +364,9 @@ def resolve_exercises(plan, design):
         exercises[ref] = dict(record, lab=lab, directory=directory, title=title,
                               implementation="draft" if draft else "implemented")
         if not draft:
-            if "lab_pin" not in plan:
-                plan["lab_pin"] = lab_pin(course, lab)
-            status = check_directory(course, lab, plan["lab_pin"], directory)
+            if "lab-pin" not in plan:
+                plan["lab-pin"] = lab_pin(course, lab)
+            status = check_directory(course, lab, plan["lab-pin"], directory)
             print(f"{ref} {lab}/{directory} — directory {status}", file=sys.stderr)
         for source in record.get("checks", []):
             check = source.copy()
@@ -386,13 +392,13 @@ def validate(plans):
             records = group.get(field, [])
             if not isinstance(records, list) or any(not isinstance(r, dict) for r in records):
                 raise ValueError(f"Invalid {field} in {key}")
-        validate_tool_list(plan, "staff_tools")
-        for field in ("mentioned_tools", "demonstrated_tools"):
+        validate_tool_list(plan, "staff-tools")
+        for field in ("mentioned-tools", "demonstrated-tools"):
             validate_tool_list(lecture, field)
         for check in plan.get("checks", []):
-            validate_tool_list(check, "tested_tools")
+            validate_tool_list(check, "tested-tools")
         for entry in (plan, *scheduled(plan), *plan.get("checks", [])):
-            if entry.keys() & {"variant", "variants", "software_variant"}:
+            if entry.keys() & {"variant", "variants", "software-variant", "software_variant"}:
                 raise ValueError(f"{key} cannot specify a weekly software variant")
         missing = set(plan["requires"]) - seen
         if missing:
@@ -424,20 +430,20 @@ def validate(plans):
                 raise ValueError(f"Invalid {kind} activity in {key}")
             total = sum(m for m, _ in tasks)
             if kind == "lab" and session.get("routine"):
-                total += session["routine_minutes"]
+                total += session["routine-minutes"]
             if tasks and minutes is not None and total != minutes:
                 raise ValueError(f"{key} allocates {total} of {minutes} {kind} minutes")
         if any(field in plan for field in ("outcomes", "activities", "checks")) or lecture.get("activities"):
             validate_schedule(plan)
             for entry in scheduled(plan) + plan["checks"]:
-                needs = entry.keys() & {"software_need", "no_software"}
+                needs = entry.keys() & {"software-need", "no-software"}
                 if ("software" in entry or len(needs) > 1 or ("exercise" in entry and needs) or any(
                         not isinstance(entry[k], str) or not entry[k].strip() for k in needs)):
                     raise ValueError(f"Invalid software need at {entry['id']}")
                 if "exercise" in entry and (not isinstance(entry["exercise"], str)
                                             or entry["exercise"] not in plan["exercises"]):
                     raise ValueError(f"Unscheduled exercise at {entry['id']}")
-        if "operation_tools" in plan:
+        if {"operation-tools", "operation_tools"} & plan.keys():
             raise ValueError("Declare tools inside each operation")
 
 
@@ -453,7 +459,7 @@ def wiki_readings():
 
 
 def course_terms():
-    return wiki_catalog()["course_terms"]
+    return wiki_catalog()["course-terms"]
 
 
 def wiki_term(ref):
@@ -468,7 +474,7 @@ def wiki_path(ref):
 
 
 def competency_page(ref):
-    if not isinstance(ref, str) or not re.fullmatch(r"CMP:[a-z][a-z0-9]*(_[a-z0-9]+)*", ref):
+    if not isinstance(ref, str) or not re.fullmatch(r"CMP:[a-z][a-z0-9]*(-[a-z0-9]+)*", ref):
         raise ValueError(f"Invalid CMP reference: {ref}")
     return ref.removeprefix("CMP:") + ".md"
 
@@ -553,8 +559,7 @@ def validate_operation(op, actor, location):
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
     if (not isinstance(op, dict) or op.keys() - {"id", "key", "action", "result", "role", "tools", *learning}
             or not isinstance(ident, str)
-            or not (OPERATION_SLUG.fullmatch(ident) or OPERATION_REF.fullmatch(ident))
-            or not OPERATION_SLUG.fullmatch(slug)
+            or not OPERATION_ID.fullmatch(ident)
             or op.get("key", slug) != slug
             or any(not isinstance(op.get(k), str) or not op[k].strip() or "\n" in op[k]
                    for k in ("action", "result"))):
@@ -579,7 +584,7 @@ def validate_operation(op, actor, location):
 def validate_activity(step, lecture):
     ident = step["id"]
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
-    if not slug or step.get("key", slug) != slug:
+    if not isinstance(ident, str) or not ACTIVITY_ID.fullmatch(ident) or step.get("key", slug) != slug:
         raise ValueError(f"Invalid activity key at {ident}")
     actor = step.get("actor", None if lecture else "student")
     if actor not in ("staff", "student"):
@@ -607,7 +612,8 @@ def validate_activity(step, lecture):
                     or actor == "staff" and role not in ("introduce", "assume")):
                 raise ValueError(f"Invalid teaching role at {ident}: {role}")
     ops = activity_operations(step)
-    if not isinstance(ops, list) or not ops or {"no_operation", "operation_tools"} & step.keys():
+    legacy = {"no-operation", "operation-tools", "no_operation", "operation_tools"}
+    if not isinstance(ops, list) or not ops or legacy & step.keys():
         raise ValueError(f"Invalid operation mapping for {ident}")
     slugs = [operation_slug(op) for op in ops if isinstance(op, dict)]
     if len(slugs) != len(set(slugs)):
@@ -732,8 +738,8 @@ def check_sources(root=PLANS):
         slides = session.get("slides")
         if slides is not None:
             ids = [slide.get("id") if isinstance(slide, dict) else None for slide in slides]
-            if not slides or len(ids) != len(set(ids)) or not all(isinstance(i, str) and i.strip() for i in ids):
-                raise ValueError(f"{source}: duplicate or missing slide id")
+            if not slides or len(ids) != len(set(ids)) or not all(isinstance(i, str) and SLUG.fullmatch(i) for i in ids):
+                raise ValueError(f"{source}: duplicate, missing or invalid slide id")
             taught = set()
             for slide in slides:
                 phase = slide.get("boppps")

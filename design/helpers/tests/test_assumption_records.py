@@ -10,7 +10,7 @@ from render.render_assumption_records import HELPERS, generate
 def source(tmp_path):
     copy(HELPERS.parent / "contracts.ncl", tmp_path)
     folder = copytree(HELPERS.parent / "assumptions", tmp_path / "assumptions")
-    return folder / "asm/group_schedule.ncl"
+    return folder / "asm/group-schedule.ncl"
 
 
 def test_regenerate_assumption_and_index(tmp_path, source):
@@ -19,7 +19,7 @@ def test_regenerate_assumption_and_index(tmp_path, source):
     original = guide.read_text()
     source.write_text(source.read_text().replace('"unverified"', '"confirmed"').replace(
         "No verification result recorded.", "The timetable shows four slots."))
-    with pytest.raises(ValueError, match="Stale .*group_schedule.md"):
+    with pytest.raises(ValueError, match="Stale .*group-schedule.md"):
         generate(tmp_path, check=True)
     generate(tmp_path)
     page = source.with_suffix(".md").read_text()
@@ -32,14 +32,14 @@ def test_regenerate_assumption_and_index(tmp_path, source):
 
 
 @pytest.mark.parametrize("old,new", [
-    ("ASM:group_schedule", "ASM:group-schedule"),
-    ("ASM:group_schedule", "ASM:other"),
-    ("group_schedule", "other"),
+    ("ASM:group-schedule", "ASM:group_schedule"),
+    ("ASM:group-schedule", "ASM:other"),
+    ("group-schedule", "other"),
     ('"unverified"', '"pending"'),
     ("No verification result recorded.", " "),
-    ("No verification result recorded.", "[ASM:undisclosed_help](prior_tool_experience.md)"),
+    ("No verification result recorded.", "[ASM:undisclosed-help](prior-tool-experience.md)"),
 ])
 def test_invalid_assumption(tmp_path, source, old, new):
     source.write_text(source.read_text().replace(old, new))
-    with pytest.raises(ValueError, match="group_schedule"):
+    with pytest.raises(ValueError, match="group-schedule"):
         generate(tmp_path)

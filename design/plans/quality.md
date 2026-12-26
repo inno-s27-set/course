@@ -1,7 +1,7 @@
 # Checking quality claims
 
 Student reading and examples in [Evaluating quality claims](../../wiki/quality.md).
-Worked investigation in [A fast download with the wrong file](../../wiki/examples/wrong_file.md).
+Worked investigation in [A fast download with the wrong file](../../wiki/examples/wrong-file.md).
 
 ## Worked example
 
@@ -166,7 +166,7 @@ No extra graded deliverable is needed.
 
 ## Proposal — Judge a results latency claim
 
-Retain for [quality evaluation](../competencies/cmp/judge_compliance.md).
+Retain for [quality evaluation](../competencies/cmp/judge-compliance.md).
 Use report interpretation only until the workload is rehearsed.
 
 Proposed exercise.
@@ -174,7 +174,7 @@ Compare the completed workload with the [proposed target](#worked-example), clas
 
 ### Practise
 
-Run a supplied test and verify the [measurement boundary](../../wiki/testing.md#measurement_boundary), build, seed, rate, duration and failures in its report.
+Run a supplied test and verify the [measurement boundary](../../wiki/testing.md#measurement-boundary), build, seed, rate, duration and failures in its report.
 
 ### Required capabilities
 
@@ -187,6 +187,6 @@ See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints
 
-Use only an isolated [course VM](../constraints/con/staging_vm_resources.md) on the [university network](../constraints/con/deployment_access.md).
+Use only an isolated [course VM](../constraints/con/staging-vm-resources.md) on the [university network](../constraints/con/deployment-access.md).
 Until staff rehearse execution, use a supplied report for interpretation only.
 It cannot show that students ran the test.

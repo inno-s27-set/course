@@ -33,7 +33,7 @@ Not specified yet.
 Draft exercise.
 No implementation available.
 
-Follow the [workspace setup](../../setup.md#prepare-the-copies) to prepare the faulty copy and both repair copies.
+Follow the [workspace setup](../../../../labs/lab-10/lab/setup.md#prepare-the-copies) to prepare the faulty copy and both repair copies.
 
 After submitting the quiz, work individually under supervision.
 Check the supplied revision and seed in your own working copy.
@@ -52,7 +52,7 @@ Not specified yet.
 Draft exercise.
 No implementation available.
 
-Run the [two cases](../../setup.md#run-the-cases) and [match a request](../../setup.md#match-a-request) in OpenObserve.
+Run the [two cases](../../../../labs/lab-10/lab/setup.md#run-the-cases) and [match a request](../../../../labs/lab-10/lab/setup.md#match-a-request) in OpenObserve.
 
 Use a clean copy of the assigned faulty revision with its seed and the two supplied cases.
 
@@ -74,7 +74,7 @@ Not specified yet.
 Draft exercise.
 No implementation available.
 
-Follow the [repair procedure](../../setup.md#compare-repairs) to apply the patches and preserve the evidence.
+Follow the [repair procedure](../../../../labs/lab-10/lab/setup.md#compare-repairs) to apply the patches and preserve the evidence.
 
 Use the assigned faulty revision, seed, failure and comparison cases, and both supplied patches.
 Record a fresh baseline for each case.

@@ -10,8 +10,16 @@ import sqlite3
 from render.render_competency_records import generate as competency_records
 from format_views import format_page
 from render.render_scope import render_pilot
-from plans import competency_page
+from plans import ACTIVITY_ID, OPERATION_ID, SLUG, competency_page
 from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, outcome_ref, scheduled, validate
+
+
+# Drafts without a local key use the plan ID. Other items use course references.
+REVIEW_ID = re.compile(
+    rf"(?:PLAN-[0-9]{{2}}|OUT@PLAN-[0-9]{{2}}//OUT-[0-9]{{2}}"
+    rf"|EX@LAB-[0-9]{{2}}//EX-[0-9]{{2}}(?://{SLUG.pattern})?"
+    rf"|{ACTIVITY_ID.pattern}|{OPERATION_ID.pattern})"
+)
 
 
 def load_competencies(curriculum=CURRICULUM):
@@ -81,7 +89,7 @@ def populate(db, plans, pilot, data, targets):
         return outcome_ref(pilot["id"], local)
 
     def add(key, kind, title, *paragraphs, level="", minutes=0, status="", evidence=""):
-        if not re.fullmatch(r"(?:[A-Za-z0-9_-]+|OUT@PLAN-[0-9]{2}//OUT-[0-9]{2}|EX@LAB-[0-9]{2}//EX-[0-9]{2}(?://[A-Za-z0-9_-]+)?|ACT@(?:LAB-[0-9]{2}//EX-[0-9]{2}//[A-Za-z0-9_-]+|PLAN-[0-9]{2}//[A-Za-z0-9_-]+)|OP@(?:LAB-[0-9]{2}//EX-[0-9]{2}//ACT:[A-Za-z0-9_-]+//[A-Za-z0-9_-]+|PLAN-[0-9]{2}//ACT:[A-Za-z0-9_-]+//[A-Za-z0-9_-]+))", key) or not all(
+        if not REVIEW_ID.fullmatch(key) or not all(
                 s.strip() for s in (title, *paragraphs)):
             raise ValueError(f"Invalid ID or blank content in {key}")
         db.execute("INSERT INTO item VALUES(?,?,?,?,?,?,?,?,?)",
@@ -161,7 +169,7 @@ def populate(db, plans, pilot, data, targets):
                 add(oid, "Outcome", o["action"], profiles["routine"], pilot["materials"],
                     "Success · " + o["criterion"], o["limit"], level=o["level"])
                 connect(oid, "requires", [pilot_ref(ref) for ref in o["requires"]] or plan["requires"])
-                connect(oid, "develops", [key, *data["extra_competencies"].get(oid, [])])
+                connect(oid, "develops", [key, *data["extra-competencies"].get(oid, [])])
             for a in pilot["activities"]:
                 staff = a.get("actor") == "staff"
                 add(a["id"], "Demonstration" if staff else "Activity", a["task"],
@@ -179,9 +187,9 @@ def populate(db, plans, pilot, data, targets):
                     connect(pilot_ref(oid), "check", [c["id"]])
                 if "checkpoint" in c:
                     connect(c["id"], "checkpoint", [c["checkpoint"]])
-    if not data["extra_competencies"].keys() <= {pilot_ref(o["id"]) for o in pilot["outcomes"]}:
+    if not data["extra-competencies"].keys() <= {pilot_ref(o["id"]) for o in pilot["outcomes"]}:
         raise ValueError("Unknown pilot outcome")
-    for key, refs in data["extra_competencies"].items():
+    for key, refs in data["extra-competencies"].items():
         if not set(refs) <= targets.keys():
             raise ValueError(f"Unknown competency for {key}")
     for c in data["final"]:
@@ -217,9 +225,9 @@ def populate(db, plans, pilot, data, targets):
     for outcome in pilot["outcomes"]:
         map_item(pilot_ref(outcome["id"]), outcome["targets"])
     checks = {row[0] for row in db.execute("SELECT id FROM item WHERE kind='Check'")}
-    if data["check_targets"].keys() != checks:
+    if data["check-targets"].keys() != checks:
         raise ValueError("Map every check to CMP records exactly once")
-    for key, refs in data["check_targets"].items():
+    for key, refs in data["check-targets"].items():
         map_item(key, refs)
 
     add_progression(db, plans, data)
@@ -394,7 +402,7 @@ def html(db, pilot):
                               "design/helpers/review.template.html")
     return ((HELPERS / "review.template.html").read_text().replace("@notice@", notice)
             .replace("@schedule@", nav)
-            .replace("@pilot_week@", str(number)).replace("@options@", options)
+            .replace("@pilot-week@", str(number)).replace("@options@", options)
             .replace("@help@", clean(pilot["help"]))
             .replace("@cards@", "\n".join(cards)))
 

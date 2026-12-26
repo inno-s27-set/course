@@ -57,7 +57,7 @@ None establishes that every student can independently perform a particular tool 
 
 Every student supplies this evidence on the assigned incident.
 
-### [Diagnose the cause of a discrepancy](../competencies/cmp/diagnose_discrepancy.md)
+### [Diagnose the cause of a discrepancy](../competencies/cmp/diagnose-discrepancy.md)
 
 Competing predictions and causal explanation.
 
@@ -74,7 +74,7 @@ Students may have seen the repair. Credit their reasoning even when the causes w
 A supplied lookup shows interpretation. To assess independent selection, leave the inspection point open on a changed case.
 When students use supplied traces, record who matched the observations and who explained the difference.
 
-### [Judge whether a check can detect a violation](../competencies/cmp/evaluate_check.md)
+### [Judge whether a check can detect a violation](../competencies/cmp/evaluate-check.md)
 
 Missed violation and adapted check on both outcomes.
 
@@ -86,7 +86,7 @@ Report runs of the adapted check on the wrong and compliant results and name a r
 Demonstrate that the revision catches the missed violation while accepting the compliant result.
 One successful adaptation gives limited evidence about other kinds of gaps.
 
-### [Evaluate competing repairs](../competencies/cmp/evaluate_repairs.md)
+### [Evaluate competing repairs](../competencies/cmp/evaluate-repairs.md)
 
 Verified repair and live predictions for both candidates.
 
@@ -97,7 +97,7 @@ Report how the candidates differ, test a plausible wrong repair against the pref
 Justify and verify the applied repair.
 The pilot guarantees a qualifying patch, so it cannot test rejecting all repairs and may offer no tradeoff between acceptable ones.
 
-### [Judge compliance with supplied quality criteria](../competencies/cmp/judge_compliance.md)
+### [Judge compliance with supplied quality criteria](../competencies/cmp/judge-compliance.md)
 
 Verdicts against supplied criteria.
 
@@ -110,7 +110,7 @@ Support acceptance of the selected repair against every mandatory criterion.
 An unknown mandatory result leaves acceptance unresolved.
 A repair case need not test the decision to leave a system unchanged.
 
-### [Reproduce a discrepancy](../competencies/cmp/reproduce_discrepancy.md)
+### [Reproduce a discrepancy](../competencies/cmp/reproduce-discrepancy.md)
 
 Failure and working comparison.
 
@@ -121,7 +121,7 @@ Record the initial state, inputs and expected and observed counts for the failur
 A reproducible pair of cases anchors the diagnosis.
 The report alone cannot show who set up the environment.
 
-### [Trace system behavior](../competencies/cmp/trace_behavior.md)
+### [Trace system behavior](../competencies/cmp/trace-behavior.md)
 
 Matched observations across one boundary.
 
@@ -137,7 +137,7 @@ A request trace may leave the student’s ability to follow a loop unobserved.
 
 The exam requires part of the action. The demonstration below would cover more of the target.
 
-### [Communicate evidence for a decision](../competencies/cmp/communicate_evidence.md)
+### [Communicate evidence for a decision](../competencies/cmp/communicate-evidence.md)
 
 Explanation required, teammate replay untested.
 
@@ -154,7 +154,7 @@ It does not ask a colleague to replay the handover.
 
 Students can complete the exam without demonstrating these actions. The examples describe possible individual checks.
 
-### [Determine which requirement applies](../competencies/cmp/determine_requirement.md)
+### [Determine which requirement applies](../competencies/cmp/determine-requirement.md)
 
 Resolving the rule for a given case.
 
@@ -166,7 +166,7 @@ Use a second teacher to show the conflict if both rules remain active and give t
 None proposed for this target.
 The exam supplies the mandatory criteria for the incident.
 
-### [Explain how code transforms an input](../competencies/cmp/explain_transformation.md)
+### [Explain how code transforms an input](../competencies/cmp/explain-transformation.md)
 
 Predicting a value through code.
 
@@ -175,9 +175,9 @@ For a different vote sequence, identify the executed assignment and explain its 
 
 **Passing minimum.**
 None proposed for this target.
-A trace across components can satisfy [CMP:trace_behavior](../competencies/cmp/trace_behavior.md) without showing how the student reads a loop.
+A trace across components can satisfy [CMP:trace-behavior](../competencies/cmp/trace-behavior.md) without showing how the student reads a loop.
 
-### [Inspect stored state for a specific case](../competencies/cmp/inspect_stored_state.md)
+### [Inspect stored state for a specific case](../competencies/cmp/inspect-stored-state.md)
 
 Selecting and interpreting a stored row.
 
@@ -190,7 +190,7 @@ None proposed for this target.
 The exam allows students to choose a different boundary or tool.
 A correct diagnosis can leave SQL use unobserved.
 
-### [Interpret a CI run](../competencies/cmp/interpret_ci_run.md)
+### [Interpret a CI run](../competencies/cmp/interpret-ci-run.md)
 
 Distinguishing failed and skipped checks.
 
@@ -202,7 +202,7 @@ Show which assertion results are missing and what to inspect before rerunning.
 None proposed for this target.
 Students can verify a candidate locally without reading a workflow.
 
-### [Localize a service reachability failure](../competencies/cmp/localize_reachability_failure.md)
+### [Localize a service reachability failure](../competencies/cmp/localize-reachability-failure.md)
 
 Comparing probes from two locations.
 
@@ -214,7 +214,7 @@ Explain why a successful VM request and a laptop timeout alone cannot identify a
 None proposed for this target.
 An application fault in a reachable system can leave network troubleshooting unobserved.
 
-### [Locate code by responsibility](../competencies/cmp/locate_code.md)
+### [Locate code by responsibility](../competencies/cmp/locate-code.md)
 
 Finding the implementation from a route.
 
@@ -230,7 +230,7 @@ Following a disclosed change can demonstrate how the action reaches the operatio
 Naming the changed line alone shows neither that trace nor independent location.
 For independent evidence, observe the search for a related responsibility outside the supplied diff, with its location left open.
 
-### [Prepare a focused change for review](../competencies/cmp/prepare_change.md)
+### [Prepare a focused change for review](../competencies/cmp/prepare-change.md)
 
 Selecting edits for staging.
 
@@ -239,10 +239,10 @@ On a changed example, show the staged and remaining edits and justify the bounda
 
 **Passing minimum.**
 None proposed for this target.
-The applied repair in [CMP:evaluate_repairs](../competencies/cmp/evaluate_repairs.md) does not establish independent staging.
+The applied repair in [CMP:evaluate-repairs](../competencies/cmp/evaluate-repairs.md) does not establish independent staging.
 Commit and push remain guided.
 
-### [Prevent credential disclosure](../competencies/cmp/prevent_credential_disclosure.md)
+### [Prevent credential disclosure](../competencies/cmp/prevent-credential-disclosure.md)
 
 Recognizing exposure before sharing.
 
@@ -254,7 +254,7 @@ Identify the exposed session cookie, request invalidation and produce a safe rep
 None proposed for this target.
 The exam can use evidence containing no sensitive fields.
 
-### [Reconcile a metric with its source records](../competencies/cmp/reconcile_metric.md)
+### [Reconcile a metric with its source records](../competencies/cmp/reconcile-metric.md)
 
 Checking what a dashboard counts.
 
@@ -267,7 +267,7 @@ Explain how an incomplete time window limits the result.
 None proposed for this target.
 The exam can supply measurements directly.
 
-### [Recover one service without losing state](../competencies/cmp/recover_service.md)
+### [Recover one service without losing state](../competencies/cmp/recover-service.md)
 
 Restoring service while preserving data.
 
@@ -279,7 +279,7 @@ Verify the page, database uptime and a fresh vote saved before the fault.
 None proposed for this target.
 The exam can end with a verified patch and no operational recovery.
 
-### [Run a known revision](../competencies/cmp/run_known_revision.md)
+### [Run a known revision](../competencies/cmp/run-known-revision.md)
 
 Choosing the right checkout.
 
@@ -292,7 +292,7 @@ None proposed for this target.
 The exam supplies the starting repository.
 A successful replay gives little evidence of choosing between checkouts.
 
-### [Verify an access rule](../competencies/cmp/verify_access_rule.md)
+### [Verify an access rule](../competencies/cmp/verify-access-rule.md)
 
 Checking denial and legitimate access.
 
@@ -305,7 +305,7 @@ None proposed for this target.
 The exam may sample a different quality criterion.
 Checking vote counts tells us nothing about who is allowed to vote.
 
-### [Verify a deployed revision](../competencies/cmp/verify_deployment.md)
+### [Verify a deployed revision](../competencies/cmp/verify-deployment.md)
 
 Matching reviewed, tested and deployed revisions.
 

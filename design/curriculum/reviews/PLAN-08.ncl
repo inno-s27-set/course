@@ -5,8 +5,8 @@ let plan = "design/plans/plan/PLAN-08/plan.ncl" in
 let lecture = "lectures/lecture-08/session.ncl" in
 let ex = fun n => "labs/lab-08/lab/exercises/exercise-0%{n}/exercise.ncl" in
 let point = fun loc label => { plan = "PLAN-08", location = loc, anchor = label } in
-let start = point "quiz" "QUIZ-08" & { timing = "quiz_start" } in
-let end = point "lab" "Week 8 boundary" & { timing = "week_end" } in
+let start = point "quiz" "QUIZ-08" & { timing = "quiz-start" } in
+let end = point "lab" "Week 8 boundary" & { timing = "week-end" } in
 let event = fun pos src target role_ level aid task help =>
   {
     at = pos,
@@ -55,19 +55,19 @@ let practice = fun n target action level aid task help =>
     help
   & { evidence | force = "authored" }
 in
-let oracle = r.concepts.test_oracle.id in
-let latest = r.principles.latest_accepted_update.id in
-let total = r.principles.moving_preserves_total.id in
+let oracle = r.concepts.test-oracle.id in
+let latest = r.principles.latest-accepted-update.id in
+let total = r.principles.moving-preserves-total.id in
 let runs = { unresolved = "Distinguish executed checks, skips and setup failures" } in
 let scope = { unresolved = "Test boundaries from isolated rule to browser journey" } in
 let static = { unresolved = "Static findings versus observed runtime behavior" } in
 let reset = { unresolved = "Equivalent starting state for independent patch trials" } in
 let testing = "design/plans/testing.md" in
 let grading = "design/assessment/grading.md" in
-let swp = point "software_project" "2026 release acceptance" & { timing = "unknown" } in
-let opening = [c.inspect_stored_state, c.reconcile_metric, c.diagnose_discrepancy, c.evaluate_check, c.explain_transformation] in
-let ci = [c.interpret_ci_run, c.judge_compliance, t.github_actions.id] in
-let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
+let swp = point "software-project" "2026 release acceptance" & { timing = "unknown" } in
+let opening = [c.inspect-stored-state, c.reconcile-metric, c.diagnose-discrepancy, c.evaluate-check, c.explain-transformation] in
+let ci = [c.interpret-ci-run, c.judge-compliance, t.github-actions.id] in
+let checks = [oracle, total, latest, c.evaluate-check, c.evaluate-repairs] in
 {
   # No activity or operation IDs in the draft exercises.
   operations = [],
@@ -75,32 +75,32 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
   entry = [],
   diagnostics = [],
   assumptions = [
-    { item = c.interpret_ci_run, source = plan ++ " · requires (revision)", scope = "Earlier workflow inspection expected. Independent interpretation of a job report remains unverified." },
+    { item = c.interpret-ci-run, source = plan ++ " · requires (revision)", scope = "Earlier workflow inspection expected. Independent interpretation of a job report remains unverified." },
     {
-      item = c.evaluate_check,
+      item = c.evaluate-check,
       source = "labs/lab-07/lab/exercises/exercise-04/README.md#design-a-check",
       scope = "Prior tally comparison includes a distinguishing example. It cannot establish unaided case selection."
     },
   ],
   intrinsic = [
     {
-      item = c.interpret_ci_run,
+      item = c.interpret-ci-run,
       requires = [
         {
           item = runs,
           performance = "recognize",
-          source = "design/competencies/cmp/interpret_ci_run.md#L12-L18",
+          source = "design/competencies/cmp/interpret-ci-run.md#L12-L18",
           reason = "A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence.",
         }
       ],
     }
   ],
   events = [
-    quiz "1" c.inspect_stored_state "apply" "Select the latest vote per voter",
-    quiz "2" c.reconcile_metric "apply" "Compute per-choice counts after a switch",
-    quiz "3" c.diagnose_discrepancy "explain" "Explain a correct total with a wrong split",
-    quiz "4" c.evaluate_check "apply" "Select an input distinguishing two counting rules",
-    quiz "5" c.explain_transformation "apply" "Predict the branch for a valid vote",
+    quiz "1" c.inspect-stored-state "apply" "Select the latest vote per voter",
+    quiz "2" c.reconcile-metric "apply" "Compute per-choice counts after a switch",
+    quiz "3" c.diagnose-discrepancy "explain" "Explain a correct total with a wrong split",
+    quiz "4" c.evaluate-check "apply" "Select an input distinguishing two counting rules",
+    quiz "5" c.explain-transformation "apply" "Predict the branch for a valid vote",
     event
       (point "lecture" "Unit versus browser")
       (lecture ++ " · focus")
@@ -120,13 +120,13 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
       "Contrast static and dynamic evidence"
       "Planned coverage comparison. No worked report.",
     practice "1" t.git.id "practise" "procedure" "unknown" "Check out the workflow revision" "Passing run referenced. No command.",
-    practice "1" c.run_known_revision "practise" "procedure" "unknown" "Run the original Python tests locally" "Original fixture specified. Runner invocation absent.",
-    practice "1" c.interpret_ci_run "check" "recognize" "unknown" "Match local revision to workflow commit" "Record the baseline voting result before edits. No job diagnosis sampled.",
+    practice "1" c.run-known-revision "practise" "procedure" "unknown" "Run the original Python tests locally" "Original fixture specified. Runner invocation absent.",
+    practice "1" c.interpret-ci-run "check" "recognize" "unknown" "Match local revision to workflow commit" "Record the baseline voting result before edits. No job diagnosis sampled.",
     practice "2" static "assume" "explain" "unknown" "Interpret static reports against the voting requirement" "Reports referenced without contents.",
-    practice "2" c.interpret_ci_run "practise" "apply" "unknown" "Map workflow steps to the requirement" "Green run and matching source specified.",
+    practice "2" c.interpret-ci-run "practise" "apply" "unknown" "Map workflow steps to the requirement" "Green run and matching source specified.",
     practice "2" total "assume" "explain" "unknown" "Explain why the switch preserves two votes" "Expected and wrong allocations supplied.",
-    practice "2" c.evaluate_check "practise" "apply" "guided" "Compare a total-only assertion with the required split" "Draft supplies 2/0 and 1/1.",
-    practice "2" c.evaluate_check "check" "explain" "unknown" "Bound the passing claim and give an untested case" "No additional example specified.",
+    practice "2" c.evaluate-check "practise" "apply" "guided" "Compare a total-only assertion with the required split" "Draft supplies 2/0 and 1/1.",
+    practice "2" c.evaluate-check "check" "explain" "unknown" "Bound the passing claim and give an untested case" "No additional example specified.",
     practice "3" oracle "practise" "apply" "guided" "Check both choices after the switch" "Target observations specified. Python expression left to student.",
     practice
       "3"
@@ -136,18 +136,18 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
       "unknown"
       "Edit the supplied test"
       "No assertion syntax shown.",
-    practice "3" c.trace_behavior "practise" "apply" "unknown" "Match the failed journey to staging logs" "Replay through closure. Correlation fields unspecified.",
-    practice "3" t.github_actions.id "practise" "procedure" "unknown" "Run the changed workflow against faulty behavior" "No trigger instructions.",
+    practice "3" c.trace-behavior "practise" "apply" "unknown" "Match the failed journey to staging logs" "Replay through closure. Correlation fields unspecified.",
+    practice "3" t.github-actions.id "practise" "procedure" "unknown" "Run the changed workflow against faulty behavior" "No trigger instructions.",
     practice "3" runs "assume" "recognize" "unknown" "Identify an assertion failure" "A setup error would not show that the changed check detected the fault.",
-    practice "3" c.evaluate_check "check" "explain" "unknown" "Show the missed difference" "Present failing assertion and matching request.",
+    practice "3" c.evaluate-check "check" "explain" "unknown" "Show the missed difference" "Present failing assertion and matching request.",
     practice "4" latest "assume" "apply" "unknown" "Derive both expected allocations" "Two voters and both switch directions specified.",
     practice "4" reset "assume" "procedure" "unknown" "Restore the fixture for each patch and direction" "Fresh fixtures required. No reset command.",
-    practice "4" c.evaluate_repairs "practise" "apply" "guided" "Compare repairs on equivalent inputs" "Both directions and per-choice checks prescribed.",
-    practice "4" c.evaluate_repairs "check" "explain" "unknown" "Justify a repair and remaining gap" "Compare expected and observed counts for every run.",
+    practice "4" c.evaluate-repairs "practise" "apply" "guided" "Compare repairs on equivalent inputs" "Both directions and per-choice checks prescribed.",
+    practice "4" c.evaluate-repairs "check" "explain" "unknown" "Justify a repair and remaining gap" "Compare expected and observed counts for every run.",
     event
       end
       (plan ++ " · check")
-      c.interpret_ci_run
+      c.interpret-ci-run
       "check"
       "apply"
       "unknown"
@@ -156,7 +156,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
     event
       (point "lab" "Proposed prediction" & { timing = "unknown" })
       (testing ++ "#L36-L43")
-      c.evaluate_check
+      c.evaluate-check
       "practise"
       "apply"
       "independent"
@@ -165,7 +165,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
     event
       swp
       "external/swp_26/Assignment_04.md#L223-L227"
-      c.interpret_ci_run
+      c.interpret-ci-run
       "practise"
       "apply"
       "unknown"
@@ -174,7 +174,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
     event
       swp
       "external/swp_26/Assignment_04.md#L257-L271"
-      c.judge_compliance
+      c.judge-compliance
       "practise"
       "apply"
       "unknown"
@@ -224,10 +224,10 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
       "Explains static checks, test scope and skipped execution. Assumes revision matching and reading expected values.",
     review
       end
-      "wiki/examples/wrong_file.md#L20-L28"
+      "wiki/examples/wrong-file.md#L20-L28"
       "authored"
       "partial"
-      [c.judge_compliance, oracle]
+      [c.judge-compliance, oracle]
       "Worked investigation"
       "Requires comparing file contents and counting qualifying outcomes. Timely HTTP success alone misses a wrong file.",
     review
@@ -264,7 +264,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
       "No implementation, commands, actual workflow, reports, patches or reset instructions. Within-exercise timing unresolved.",
     review
       end
-      "labs/lab-08/lab/lab.ncl · software_requirements"
+      "labs/lab-08/lab/lab.ncl · software-requirements"
       "planned"
       "partial"
       [t.pytest.id, t.browser.id, t.openobserve.id]
@@ -299,7 +299,7 @@ let checks = [oracle, total, latest, c.evaluate_check, c.evaluate_repairs] in
       "assessment/quizzes/quiz/QUIZ-10.ncl · check 5"
       "planned"
       "partial"
-      [c.interpret_ci_run]
+      [c.interpret-ci-run]
       "Session 10"
       "Workflow journey identification recurs.",
     review

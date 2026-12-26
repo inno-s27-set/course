@@ -6,7 +6,7 @@ Regenerate with build.py.
 
 # Comparing proposed repairs
 
-<a id="distinguishing_case"></a>
+<a id="distinguishing-case"></a>
 
 ## Distinguishing test case
 
@@ -16,18 +16,18 @@ Read each [diff](patches.md) and write down the condition where the implementati
 Choose a reachable input that satisfies that condition.
 If the requirement permits both outcomes, the case distinguishes behavior but cannot decide correctness.
 
-Worked examples · [Two shipping repairs pass the original checks](examples/shipping_fee.md)
+Worked examples · [Two shipping repairs pass the original checks](examples/shipping-fee.md)
 
 ## Counterexample
 
 A counterexample is one valid case that contradicts a general claim.
 A repair that handles only the reported examples can overfit the tests.
 Look for constants, special branches or ignored inputs.
-Try a different value in the same [input group](testing.md#equivalence_partitioning) and check the exact result.
+Try a different value in the same [input group](testing.md#equivalence-partitioning) and check the exact result.
 
-Worked examples · [Two shipping repairs pass the original checks](examples/shipping_fee.md)
+Worked examples · [Two shipping repairs pass the original checks](examples/shipping-fee.md)
 
-<a id="passing_examples"></a>
+<a id="passing-examples"></a>
 
 ## Passing examples leave untested behavior open
 
@@ -48,10 +48,10 @@ Preserve a regression test for the defect.
 If both repairs fail, report both failures.
 If the evidence leaves a tie, say what further check could resolve it.
 
-Worked examples · [Two shipping repairs pass the original checks](examples/shipping_fee.md)
+Worked examples · [Two shipping repairs pass the original checks](examples/shipping-fee.md)
 
 ## Worked examples
 
-- [Two shipping repairs pass the original checks](examples/shipping_fee.md)
+- [Two shipping repairs pass the original checks](examples/shipping-fee.md)
 
 [All concepts](README.md#concepts)

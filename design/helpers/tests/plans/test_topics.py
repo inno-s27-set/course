@@ -13,19 +13,19 @@ class TopicTests(PlanTestCase):
         plans = load_plans(self.root)
         pages = views(plans, self.root)
         page = pages[self.records / "PLAN-03/README.md"]
-        self.assertIn("CONCEPT@TOPIC:containers/storage//bind_mount", topic_memberships()["TOPIC:containers/storage"])
-        self.assertNotIn("CONCEPT@TOPIC:containers/storage//bind_mount", page)
+        self.assertIn("CONCEPT@TOPIC:containers/storage//bind-mount", topic_memberships()["TOPIC:containers/storage"])
+        self.assertNotIn("CONCEPT@TOPIC:containers/storage//bind-mount", page)
         for source, role, ref in [
-            ("Lecture", "Exposure", "CONCEPT@TOPIC:containers/storage//container_writable_layer"),
-            ("ACT@LAB-03//EX-03//compare", "3. Guided practice", "CONCEPT@TOPIC:containers/storage//container_writable_layer"),
-            ("ACT@LAB-03//EX-04//repair", "3. Assumed prerequisite", "CONCEPT@TOPIC:containers/storage//named_volume"),
-            ("OUT-02", "Required for outcome", "PRIN@TOPIC:containers/storage//restart_preserves_writable_layer"),
-            ("mount-demo", "Demonstration (guided)", "PRIN@TOPIC:containers/storage//replacement_reuses_mounted_data"),
+            ("Lecture", "Exposure", "CONCEPT@TOPIC:containers/storage//container-writable-layer"),
+            ("ACT@LAB-03//EX-03//compare", "3. Guided practice", "CONCEPT@TOPIC:containers/storage//container-writable-layer"),
+            ("ACT@LAB-03//EX-04//repair", "3. Assumed prerequisite", "CONCEPT@TOPIC:containers/storage//named-volume"),
+            ("OUT-02", "Required for outcome", "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"),
+            ("mount-demo", "Demonstration (guided)", "PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"),
         ]:
             row = next(line for line in page.splitlines() if line.startswith(f"| {source} | {role} |"))
             self.assertIn(ref, row)
             if source == "mount-demo":
-                self.assertNotIn("PRIN@TOPIC:containers/storage//restart_preserves_writable_layer", row)
+                self.assertNotIn("PRIN@TOPIC:containers/storage//restart-preserves-writable-layer", row)
         self.assertIn("Lecture · 90 min", page)
         self.assertIn("Lab · 180 min", page)
         self.assertEqual([m for m, _ in plans["persistence"]["lab"]["tasks"]], [5, 10, 35, 50])
@@ -62,23 +62,23 @@ class TopicTests(PlanTestCase):
         plans = load_plans(self.root)
         plans["setup"]["notes"] = "../plans/containers"
         plan = plans["persistence"]
-        plan["reviewed_items"] = ["CONCEPT@TOPIC:containers/storage//container_writable_layer"]
+        plan["reviewed-items"] = ["CONCEPT@TOPIC:containers/storage//container-writable-layer"]
         page = views(plans, self.root)[CURRICULUM / "topic-coverage.md"]
         self.assertIn("[Lecture](../plans/plan/PLAN-01/plan.ncl)", page)
         rows = {
             line[3:line.index(" · ")]: line for line in page.splitlines()
             if line.startswith("| [") and "PLAN-03/" in line
         }
-        self.assertIn("(guided) | Gap | [OUT@PLAN-03//OUT-02]", rows["CONCEPT@TOPIC:containers/storage//container_writable_layer"])
-        self.assertNotIn("mount-demo", rows["PRIN@TOPIC:containers/storage//restart_preserves_writable_layer"])
-        self.assertIn("[mount-demo]", rows["PRIN@TOPIC:containers/storage//replacement_reuses_mounted_data"])
-        self.assertIn("Unknown | Unknown | Unknown | Unknown | Unknown", rows["CONCEPT@TOPIC:containers/storage//bind_mount"])
-        self.assertIn("[ACT@LAB-03//EX-04//repair]", rows["CONCEPT@TOPIC:containers/storage//named_volume"])
-        inspection = next(line for line in page.splitlines() if line.startswith("| [CMP:inspect_stored_state") and "PLAN-07/" in line)
+        self.assertIn("(guided) | Gap | [OUT@PLAN-03//OUT-02]", rows["CONCEPT@TOPIC:containers/storage//container-writable-layer"])
+        self.assertNotIn("mount-demo", rows["PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"])
+        self.assertIn("[mount-demo]", rows["PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"])
+        self.assertIn("Unknown | Unknown | Unknown | Unknown | Unknown", rows["CONCEPT@TOPIC:containers/storage//bind-mount"])
+        self.assertIn("[ACT@LAB-03//EX-04//repair]", rows["CONCEPT@TOPIC:containers/storage//named-volume"])
+        inspection = next(line for line in page.splitlines() if line.startswith("| [CMP:inspect-stored-state") and "PLAN-07/" in line)
         for slug in ("adapt-lookup", "save-choices", "repeat-lookup"):
             self.assertIn(f"[ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) · OP@LAB-07//EX-02//ACT:inspect//{slug}", inspection)
         self.assertIn("[lookup]", inspection)
-        plan["reviewed_items"] = ["CONCEPT@TOPIC:database//unknown"]
+        plan["reviewed-items"] = ["CONCEPT@TOPIC:database//unknown"]
         with self.assertRaisesRegex(ValueError, "CONCEPT@TOPIC:database reference"):
             views(plans, self.root)
 
@@ -108,7 +108,7 @@ class TopicTests(PlanTestCase):
     def test_networking_across_weeks(self):
         page = views(load_plans(self.root), self.root)[CURRICULUM / "topic-coverage.md"]
         networking = page.split("](../../wiki/networking.md)", 1)[1].split("\n## ", 1)[0]
-        requests = [line for line in networking.splitlines() if line.startswith("| [PRIN@TOPIC:networking//loopback_only_publication")]
+        requests = [line for line in networking.splitlines() if line.startswith("| [PRIN@TOPIC:networking//loopback-only-publication")]
         recovery = next(line for line in requests if "PLAN-03/" in line)
         staging = next(line for line in requests if "PLAN-04/" in line)
         self.assertNotIn("[recovery-demo]", recovery)
@@ -118,7 +118,7 @@ class TopicTests(PlanTestCase):
         containers = page.split("](../../wiki/containers/storage.md)", 1)[1].split("\n## ", 1)[0]
         for section in (containers, networking):
             binding = next(line for line in section.splitlines()
-                           if line.startswith("| [CONCEPT@TOPIC:networking//published_port") and "PLAN-04/" in line)
+                           if line.startswith("| [CONCEPT@TOPIC:networking//published-port") and "PLAN-04/" in line)
             self.assertIn("[route-demo]", binding)
         self.assertEqual(page.count("[Week 4](../plans/plan/PLAN-04/README.md) · 100 min"), 1)
 
@@ -126,13 +126,13 @@ class TopicTests(PlanTestCase):
         self.draft()
         folder = self.records / self.draft_id
         with (folder / "plan.ncl").open("a") as source:
-            source.write('& { lecture = { introduce = ["CONCEPT@TOPIC:containers/storage//named_volume"] } }\n')
-        members = {"TOPIC:containers/storage": ["CONCEPT@TOPIC:containers/storage//named_volume", "CONCEPT@TOPIC:containers/storage//container_writable_layer"], "TOPIC:networking": ["CONCEPT@TOPIC:containers/storage//named_volume", "CONCEPT@TOPIC:networking//published_port"]}
+            source.write('& { lecture = { introduce = ["CONCEPT@TOPIC:containers/storage//named-volume"] } }\n')
+        members = {"TOPIC:containers/storage": ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:containers/storage//container-writable-layer"], "TOPIC:networking": ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:networking//published-port"]}
         page = topic_coverage(load_plans(self.root), members)
         self.assertEqual(page.count("[Week 3](../plans/plan/PLAN-03/README.md) · 170 min"), 1)
         self.assertEqual(page.count("[ACT@LAB-03//EX-02//recover]"), 1)
         rows = [
-            line for line in page.splitlines() if line.startswith("| [CONCEPT@TOPIC:containers/storage//named_volume")
+            line for line in page.splitlines() if line.startswith("| [CONCEPT@TOPIC:containers/storage//named-volume")
             and ("PLAN-03/" in line or f"{self.draft_id}/" in line)
         ]
         self.assertEqual(len(rows), 4)
@@ -150,20 +150,20 @@ class TopicTests(PlanTestCase):
 
     def test_wiki_membership_and_readings_are_context_only(self):
         members = topic_memberships()
-        port = "CONCEPT@TOPIC:networking//published_port"
+        port = "CONCEPT@TOPIC:networking//published-port"
         for topic in ("TOPIC:networking", "TOPIC:containers/storage"):
             self.assertEqual(members[topic].count(port), 1)
         plans = load_plans(self.root)
         before = topic_coverage(plans, members)
         path = self.records / "PLAN-01/plan.ncl"
         path.write_text('let r = import "../../../registry.ncl" in ' + path.read_text()
-                        + '& {readings = [r.topics."containers/storage".id, r.examples.data_loss_after_redeployment]}')
+                        + '& {readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment]}')
         pages = views(load_plans(self.root), self.root)
         self.assertEqual(pages[CURRICULUM / "topic-coverage.md"], before)
         for page, prefix in [(pages[CURRICULUM / "scope.md"], "../../"),
                              (pages[path.with_name("README.md")], "../../../../")]:
             self.assertIn(f"({prefix}wiki/containers/storage.md)", page)
-            self.assertIn(f"({prefix}wiki/examples/data_loss_after_redeployment.md)", page)
+            self.assertIn(f"({prefix}wiki/examples/data-loss-after-redeployment.md)", page)
         # Regrouping cannot change minutes or any distinct evidence row.
         ungrouped = topic_coverage(plans, {})
         def evidence(page):
@@ -174,7 +174,7 @@ class TopicTests(PlanTestCase):
 
     def test_invalid_wiki_readings(self):
         plans = load_plans(self.root)
-        for ref in ("TOPIC:missing", "EXAMPLE:missing", "CONCEPT@TOPIC:networking//published_port"):
+        for ref in ("TOPIC:missing", "EXAMPLE:missing", "CONCEPT@TOPIC:networking//published-port"):
             plans["setup"]["readings"] = [ref]
             with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "Invalid wiki readings"):
                 validate(plans)
@@ -184,11 +184,11 @@ class TopicTests(PlanTestCase):
         for group, field, value, error in [
             ("lecture", "introduce", ["CONCEPT@TOPIC:database//unknown"], "CONCEPT@TOPIC:database reference"),
             ("activities", "teaching", {"PRIN@TOPIC:database//unknown": "guided"}, "PRIN@TOPIC:database reference"),
-            ("activities", "teaching", {"CONCEPT@TOPIC:containers/storage//named_volume": "graded"}, "teaching role"),
+            ("activities", "teaching", {"CONCEPT@TOPIC:containers/storage//named-volume": "graded"}, "teaching role"),
             ("activities", "teaching", {"OP@LAB-07//EX-01//ACT:start//missing": "guided"}, "teaching item"),
             ("outcomes", "items", ["CMP:missing"], "CMP reference"),
-            ("outcomes", "items", ["CONCEPT@TOPIC:containers/storage//named_volume", "CONCEPT@TOPIC:containers/storage//named_volume"], "distinct"),
-            ("checks", "items", ["PRIN@TOPIC:containers/storage//replacement_reuses_mounted_data"], "exceeds linked outcomes"),
+            ("outcomes", "items", ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:containers/storage//named-volume"], "distinct"),
+            ("checks", "items", ["PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"], "exceeds linked outcomes"),
             ("checks", "outcomes", ["OUT-06"], "outcome references"),
             ("checks", "outcomes", ["OUT@PLAN-07//OUT-01"], "outcome references"),
             ("checks", "guidance", "graded", "guidance"),

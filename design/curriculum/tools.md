@@ -64,12 +64,12 @@ Further uses may be missing.
 | Tool                                                              | First recorded                 | Later weeks                                                                         | Recorded weeks |
 | ----------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------- | -------------- |
 | [FastAPI](../../wiki/backend.md#fastapi)                          | [W6](#tool-fastapi)            | ?                                                                                   | 1              |
-| [Python debugger](../../wiki/backend.md#python_debugger)          | [W5](#tool-python_debugger)    | [W6](#tool-python_debugger)                                                         | 2              |
-| [Swagger UI](../../wiki/backend.md#swagger_ui)                    | ?                              | ?                                                                                   | 0              |
+| [Python debugger](../../wiki/backend.md#python-debugger)          | [W5](#tool-python-debugger)    | [W6](#tool-python-debugger)                                                         | 2              |
+| [Swagger UI](../../wiki/backend.md#swagger-ui)                    | ?                              | ?                                                                                   | 0              |
 | [Browser](../../wiki/browser.md#browser)                          | [W2](#tool-browser)            | [W5](#tool-browser), [W7](#tool-browser), [W9](#tool-browser)                       | 4              |
-| [Browser DevTools](../../wiki/browser.md#browser_devtools)        | [W5](#tool-browser_devtools)   | [W7](#tool-browser_devtools)                                                        | 2              |
+| [Browser DevTools](../../wiki/browser.md#browser-devtools)        | [W5](#tool-browser-devtools)   | [W7](#tool-browser-devtools)                                                        | 2              |
 | [Docker](../../wiki/containers/storage.md#docker)                 | ?                              | ?                                                                                   | 0              |
-| [Docker Compose](../../wiki/containers/storage.md#docker_compose) | [W3](#tool-docker_compose)     | [W4](#tool-docker_compose), [W7](#tool-docker_compose), [W10](#tool-docker_compose) | 4              |
+| [Docker Compose](../../wiki/containers/storage.md#docker-compose) | [W3](#tool-docker-compose)     | [W4](#tool-docker-compose), [W7](#tool-docker-compose), [W10](#tool-docker-compose) | 4              |
 | [pgAdmin](../../wiki/database.md#pgadmin)                         | [W7](#tool-pgadmin)            | ?                                                                                   | 1              |
 | [PostgreSQL](../../wiki/database.md#postgresql)                   | ?                              | ?                                                                                   | 0              |
 | [psql](../../wiki/database.md#psql)                               | [W7](#tool-psql)               | [W10](#tool-psql)                                                                   | 2              |
@@ -78,22 +78,22 @@ Further uses may be missing.
 | [Nickel](../../wiki/devshell.md#nickel)                           | ?                              | ?                                                                                   | 0              |
 | [Nix](../../wiki/devshell.md#nix)                                 | [W1](#tool-nix)                | ?                                                                                   | 1              |
 | [pnpm](../../wiki/devshell.md#pnpm)                               | [W7](#tool-pnpm)               | ?                                                                                   | 1              |
-| [VS Code](../../wiki/devshell.md#vs_code)                         | [W7](#tool-vs_code)            | ?                                                                                   | 1              |
+| [VS Code](../../wiki/devshell.md#vs-code)                         | [W7](#tool-vs-code)            | ?                                                                                   | 1              |
 | [Git](../../wiki/integration.md#git)                              | [W2](#tool-git)                | [W3](#tool-git), [W4](#tool-git), [W7](#tool-git), [W10](#tool-git)                 | 5              |
 | [GitHub](../../wiki/integration.md#github)                        | [W2](#tool-github)             | ?                                                                                   | 1              |
-| [GitHub Actions](../../wiki/integration.md#github_actions)        | [W8](#tool-github_actions)     | ?                                                                                   | 1              |
-| [Course script (./lab)](../../wiki/integration.md#lab_script)     | [W3](#tool-lab_script)         | ?                                                                                   | 1              |
+| [GitHub Actions](../../wiki/integration.md#github-actions)        | [W8](#tool-github-actions)     | ?                                                                                   | 1              |
+| [Course script (./lab)](../../wiki/integration.md#lab-script)     | [W3](#tool-lab-script)         | ?                                                                                   | 1              |
 | [curl](../../wiki/networking.md#curl)                             | [W3](#tool-curl)               | [W4](#tool-curl)                                                                    | 2              |
 | [OpenObserve](../../wiki/observability.md#openobserve)            | [W4](#tool-openobserve)        | [W5](#tool-openobserve), [W9](#tool-openobserve), [W10](#tool-openobserve)          | 4              |
 | [Poe the Poet (poe)](../../wiki/python.md#poe)                    | ?                              | ?                                                                                   | 0              |
 | [Pyright](../../wiki/python.md#pyright)                           | ?                              | ?                                                                                   | 0              |
-| [Python interpreter](../../wiki/python.md#python_interpreter)     | [W1](#tool-python_interpreter) | [W7](#tool-python_interpreter)                                                      | 2              |
+| [Python interpreter](../../wiki/python.md#python-interpreter)     | [W1](#tool-python-interpreter) | [W7](#tool-python-interpreter)                                                      | 2              |
 | [Ruff](../../wiki/python.md#ruff)                                 | ?                              | ?                                                                                   | 0              |
 | [ty](../../wiki/python.md#ty)                                     | ?                              | ?                                                                                   | 0              |
 | [uv](../../wiki/python.md#uv)                                     | [W7](#tool-uv)                 | ?                                                                                   | 1              |
 | [jq](../../wiki/shell.md#jq)                                      | ?                              | ?                                                                                   | 0              |
 | [ripgrep](../../wiki/shell.md#ripgrep)                            | ?                              | ?                                                                                   | 0              |
-| [Terminal and shell](../../wiki/shell.md#terminal_and_shell)      | [W1](#tool-terminal_and_shell) | [W7](#tool-terminal_and_shell)                                                      | 2              |
+| [Terminal and shell](../../wiki/shell.md#terminal-and-shell)      | [W1](#tool-terminal-and-shell) | [W7](#tool-terminal-and-shell)                                                      | 2              |
 | [SSH](../../wiki/ssh.md#ssh)                                      | [W4](#tool-ssh)                | ?                                                                                   | 1              |
 | [Playwright](../../wiki/testing.md#playwright)                    | ?                              | ?                                                                                   | 0              |
 | [pytest](../../wiki/testing.md#pytest)                            | [W8](#tool-pytest)             | ?                                                                                   | 1              |
@@ -106,7 +106,7 @@ Further uses may be missing.
 
 - [W6 · lecture](../plans/plan/PLAN-06/plan.ncl#L12) — Mentioned
 
-<a id="tool-python_debugger"></a>
+<a id="tool-python-debugger"></a>
 
 ### Python debugger
 
@@ -126,7 +126,7 @@ Further uses may be missing.
 - [W7 · ACT@LAB-07//EX-03//explain](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · Refresh as Ana and compare the live results response with the replay. · guided
 - [W9 · lecture](../plans/plan/PLAN-09/plan.ncl#L12) — Mentioned
 
-<a id="tool-browser_devtools"></a>
+<a id="tool-browser-devtools"></a>
 
 ### Browser DevTools
 
@@ -137,11 +137,11 @@ Further uses may be missing.
 - [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
 - [W7 · ACT@LAB-07//EX-03//explain](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · Refresh as Ana and compare the live results response with the replay. · guided
 
-<a id="tool-docker_compose"></a>
+<a id="tool-docker-compose"></a>
 
 ### Docker Compose
 
-- [W3 · staff_tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
+- [W3 · staff-tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
 - [W3 · ACT@LAB-03//EX-01//baseline](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//record-baseline · Record both container IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//restart-hung-app · Inspect the project and logs and restart only the hung application. · guided
@@ -205,7 +205,7 @@ Further uses may be missing.
 
 - [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-01//ACT:start//start-and-launch · Check the checkout, start the database, build the client and launch the server with the revision label. · guided
 
-<a id="tool-vs_code"></a>
+<a id="tool-vs-code"></a>
 
 ### VS Code
 
@@ -234,24 +234,24 @@ Further uses may be missing.
 
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L12) — Demonstrated
 
-<a id="tool-github_actions"></a>
+<a id="tool-github-actions"></a>
 
 ### GitHub Actions
 
 - [W8 · lecture](../plans/plan/PLAN-08/plan.ncl#L12) — Mentioned
 
-<a id="tool-lab_script"></a>
+<a id="tool-lab-script"></a>
 
 ### Course script (./lab)
 
-- [W3 · staff_tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
+- [W3 · staff-tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
 - [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Assumed · OP@LAB-03//EX-04//ACT:repair//deploy-patch · Deploy the patched revision and verify its identity.
 
 <a id="tool-curl"></a>
 
 ### curl
 
-- [W3 · staff_tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
+- [W3 · staff-tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
 - [W3 · ACT@LAB-03//EX-01//baseline](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//record-baseline · Record both container IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//submit-save · Submit the prepared save for Bo. · guided
@@ -290,7 +290,7 @@ Further uses may be missing.
 - [W9 · lecture](../plans/plan/PLAN-09/plan.ncl#L12) — Demonstrated
 - [W10 · lecture](../plans/plan/PLAN-10/plan.ncl#L12) — Mentioned
 
-<a id="tool-python_interpreter"></a>
+<a id="tool-python-interpreter"></a>
 
 ### Python interpreter
 
@@ -312,7 +312,7 @@ Further uses may be missing.
 - [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · Give a verdict for each function and rerun the chosen function on both cases. · guided
 - [W7 · ACT@LAB-07//EX-04//vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:vary//predict-partner-output · Predict their outputs for the partner’s input and run the revised check. · guided
 
-<a id="tool-terminal_and_shell"></a>
+<a id="tool-terminal-and-shell"></a>
 
 ### Terminal and shell
 

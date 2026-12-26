@@ -21,7 +21,7 @@ Authentication establishes identity.
 > Two teachers have valid sessions and the same role.
 > Ownership distinguishes which teacher can close this particular poll.
 
-Worked examples · [A fast download with the wrong file](examples/wrong_file.md)
+Worked examples · [A fast download with the wrong file](examples/wrong-file.md)
 
 ## Trace the session
 
@@ -77,6 +77,6 @@ Keep persistent TLS keys outside disposable storage and avoid giving a temporary
 
 ## Worked examples
 
-- [A fast download with the wrong file](examples/wrong_file.md)
+- [A fast download with the wrong file](examples/wrong-file.md)
 
 [All concepts](README.md#concepts)

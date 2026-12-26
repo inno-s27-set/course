@@ -32,7 +32,7 @@ Keep teaching notes, answers and staff verdicts in the private sources and exclu
 
 Students fork the published repository for each lab.
 A regular course clone needs no instructor credentials.
-The course pins [one private repository](../course-decisions/cdr/private_labs_repository.md) at `labs/`.
+The course pins [one private repository](../course-decisions/cdr/private-labs-repository.md) at `labs/`.
 Each `lab-NN/` directory owns every file it ships.
 Git skips the private checkout during a recursive clone or default submodule update.
 Instructors must [initialize the pinned checkout](lifecycle.md#instructor-checkout) before working on weekly plans.
@@ -175,7 +175,7 @@ When the exercise is ready, remove the draft field and complete the full contrac
    An activity’s `requires` names earlier activity keys in the same exercise.
    Give each activity a local `key` slug and set its `id` to `ACT@LAB-NN//EX-NN//<key>`.
 4. When activities are defined, their minutes must add up to the exercise budget.
-   Add all exercise budgets and `routine_minutes` to get the lab total.
+   Add all exercise budgets and `routine-minutes` to get the lab total.
    Reserve 80 minutes for the shared routine or use zero when the exercises cover the full session.
 
 > **Example — Lecture Polls.**

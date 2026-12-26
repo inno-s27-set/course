@@ -23,7 +23,7 @@ class ReadinessTests(unittest.TestCase):
         self.requirements = deepcopy(self._requirements)
         for exercise in self.plan["exercises"].values():
             exercise["implementation"] = "implemented"
-        self.plan["lab_pin"] = "a" * 40
+        self.plan["lab-pin"] = "a" * 40
         self.plan["lab"]["environment"] = "laptop-and-staging-v1"
         self.record = {
             "review": {"reviewer": "Instructor", "revision": "current", "verdict": "accepted",
@@ -44,7 +44,7 @@ class ReadinessTests(unittest.TestCase):
         self.assertIn("| [1](#week-1) | Complete | Gaps | Gaps | Gaps |", page)
         self.assertIn("| [3](#week-3) | Complete | Complete | Complete | Gaps |", page)
         self.assertIn("| [7](#week-7) | Complete | Complete | Gaps | Complete |", page)
-        self.assertIn("staff_tools unknown", page)
+        self.assertIn("staff-tools unknown", page)
         self.assertIn("Reviewed absence", page)
         self.assertIn("Inapplicable to the defense", page)
 
@@ -97,7 +97,7 @@ class ReadinessTests(unittest.TestCase):
     def test_input_revision_tracks_authored_sources(self):
         with TemporaryDirectory() as folder:
             root = Path(folder) / "design"
-            paths = ["plans/plan/PLAN-03/plan.ncl", "plans/plan/PLAN-03/outcomes.ncl", "competencies/cmp/inspect_stored_state.md"]
+            paths = ["plans/plan/PLAN-03/plan.ncl", "plans/plan/PLAN-03/outcomes.ncl", "competencies/cmp/inspect-stored-state.md"]
             paths.extend(["../labs/lab-03/lab/lab.ncl",
                           "../labs/lab-03/lab/exercises/exercise-02/exercise.ncl"])
             for path in paths:

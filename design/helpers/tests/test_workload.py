@@ -8,8 +8,8 @@ class WorkloadTests(unittest.TestCase):
     def test_schedule_follows_activity_end_times(self):
         plan = next(p for p in load_plans().values() if p["id"] == "PLAN-07")
         events = schedule(plan, 5, 10)
-        self.assertEqual(events, dict(support=20, first=80, last=127,
-                                      peer_review_end=160, stop=170))
+        self.assertEqual(events, {"support": 20, "first": 80, "last": 127,
+                                  "peer-review-end": 160, "stop": 170})
         plan["activities"][0]["minutes"] += 2
         plan["activities"][-1]["minutes"] -= 2
         events = schedule(plan, 5, 10)

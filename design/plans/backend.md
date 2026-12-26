@@ -1,7 +1,7 @@
 # Debugging the backend
 
 Student reading and examples in [Debugging a backend request](../../wiki/backend.md).
-Worked investigation in [A greenhouse at 20 °F](../../wiki/examples/wrong_temperature.md).
+Worked investigation in [A greenhouse at 20 °F](../../wiki/examples/wrong-temperature.md).
 
 ## Worked example
 
@@ -22,7 +22,7 @@ If the handler sees B but passes A, inspect the caller’s argument instead.
 What if the handler already sees A?
 Compare the captured request with the decoded value before changing the rule.
 A return value alone leaves the committed write unresolved.
-To verify the stored result separately, [look up both votes](plan/PLAN-07/brief.md#lab-07ex-02) for poll 17 after the request completes.
+To verify the stored result separately, [look up both votes](plan/PLAN-07/brief.md#exlab-07ex-02) for poll 17 after the request completes.
 Expect B for Ana and A for Ben.
 
 [Week 6](plan/PLAN-06/README.md) checks a second vote request at a breakpoint.
@@ -32,7 +32,7 @@ It provides no evidence of debugger use or patch application.
 
 ## Teaching notes
 
-For the [Lecture Polls project](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project), follow the request that changes Ana’s vote from A to B.
+For the [Lecture Polls project](../course-decisions/cdr/evaluate-lecture-polls.md#teaching-project), follow the request that changes Ana’s vote from A to B.
 Pause in the handler and check which poll, voter and choice reach the voting rule.
 
 ## Proposed local workflow
@@ -66,7 +66,7 @@ Instructor references include [FastAPI debugging](https://fastapi.tiangolo.com/t
 
 ## Proposal — Locate a wrong choice in the voting rule
 
-Retain the wrong-choice [branch diagnosis](../competencies/cmp/explain_transformation.md) separately from Week 6’s status decision.
+Retain the wrong-choice [branch diagnosis](../competencies/cmp/explain-transformation.md) separately from Week 6’s status decision.
 
 Proposed exercise.
 Predict the new choice and locate the first incorrect value for Ana.
@@ -90,4 +90,4 @@ See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints
 
-Use one worker on a [student laptop](../constraints/con/personal_laptops.md) and a separate local fixture to avoid blocking staging.
+Use one worker on a [student laptop](../constraints/con/personal-laptops.md) and a separate local fixture to avoid blocking staging.

@@ -28,9 +28,9 @@ If only the receipt template repeats the fee, the payment record should contain 
 If the system charged the inflated total, that record should show the larger amount.
 Check the currency, transaction ID and settlement status before comparing amounts.
 
-Worked examples · [Three explanations for a shortened journey](examples/missing_minutes.md)
+Worked examples · [Three explanations for a shortened journey](examples/missing-minutes.md)
 
-<a id="shared_prediction"></a>
+<a id="shared-prediction"></a>
 
 ## A shared prediction cannot distinguish two explanations
 
@@ -39,9 +39,7 @@ Printing another copy can establish repeatability while leaving the cause open.
 Choose a boundary where the predictions differ.
 If neither prediction holds, revisit the assumptions instead of choosing the closer answer.
 
-Worked examples · [Three explanations for a shortened journey](examples/missing_minutes.md)
-
-<a id="fault_localization"></a>
+Worked examples · [Three explanations for a shortened journey](examples/missing-minutes.md)
 
 ## Fault localization
 
@@ -58,6 +56,6 @@ Name the mechanism and the evidence for it, including any causes still possible.
 
 ## Worked examples
 
-- [Three explanations for a shortened journey](examples/missing_minutes.md)
+- [Three explanations for a shortened journey](examples/missing-minutes.md)
 
 [All concepts](README.md#concepts)

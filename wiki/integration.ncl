@@ -7,7 +7,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:integration//git",
       key = "git",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Git",
       definition = m%"
         Git is a distributed version control system.
@@ -18,26 +18,26 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:integration//github",
       key = "github",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "GitHub",
       definition = "GitHub hosts Git repositories and supports collaboration through issues, pull requests and code reviews.",
     },
-    github_actions = {
-      id = "TOOL@TOPIC:integration//github_actions",
-      key = "github_actions",
+    github-actions = {
+      id = "TOOL@TOPIC:integration//github-actions",
+      key = "github-actions",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "GitHub Actions",
       definition = m%"
         GitHub Actions runs automated workflows in response to repository events or manual requests.
         Each workflow defines jobs that run on machines called runners.
       "%,
     },
-    lab_script = {
-      id = "TOOL@TOPIC:integration//lab_script",
-      key = "lab_script",
+    lab-script = {
+      id = "TOOL@TOPIC:integration//lab-script",
+      key = "lab-script",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Course script (./lab)",
       definition = m%"
         The course script (`./lab`) groups lab commands in one place.
@@ -114,8 +114,8 @@ let r = import "registry.ncl" in
       },
       tools.git,
       tools.github,
-      tools.github_actions,
-      tools.lab_script,
+      tools.github-actions,
+      tools.lab-script,
     ],
   },
 }

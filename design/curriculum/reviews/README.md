@@ -14,7 +14,7 @@ For example, a hypothetical authored explanation could look like this.
 events = [{
   at = { plan = "PLAN-04", location = "lab", exercise = "EX-02",
          activity = "probe", operation = 1, anchor = "Port diagram" },
-  evidence = "authored", item = r.concepts.published_port.id,
+  evidence = "authored", item = r.concepts.published-port.id,
   role = "introduce", source = "Probe instructions, port diagram",
 }],
 ```
@@ -29,7 +29,7 @@ An activity uses its local ID and, in labs, its exercise ID.
 Operations start at one.
 Use `check` for a scheduled check ID.
 Cite additional authored prompts by source and anchor.
-For deadlines and checks outside activities, set `timing` to `before_session`, `before_lecture`, `quiz_start`, `before_lab`, `entry` (with exercise) or `week_end`.
+For deadlines and checks outside activities, set `timing` to `before-session`, `before-lecture`, `quiz-start`, `before-lab`, `entry` (with exercise) or `week-end`.
 Use `unknown` for unresolved timing.
 Only a before-session deadline guarantees completion before the opening quiz.
 Free text never orders events.

@@ -1,7 +1,7 @@
 # Browser investigation
 
 Student reading and examples in [Inspecting a web page](../../wiki/browser.md).
-Worked investigation in [A greenhouse at 20 °F](../../wiki/examples/wrong_temperature.md).
+Worked investigation in [A greenhouse at 20 °F](../../wiki/examples/wrong-temperature.md).
 
 ## Worked example
 
@@ -88,4 +88,4 @@ Check the [pilot assessment](../delivery/full-pilot.md) and rehearse on the [stu
 
 ### Constraints
 
-Use the [investigation budget](../constraints/con/investigation_time.md) to limit the case to one poll.
+Use the [investigation budget](../constraints/con/investigation-time.md) to limit the case to one poll.

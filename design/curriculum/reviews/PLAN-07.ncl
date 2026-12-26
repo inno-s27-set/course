@@ -6,8 +6,8 @@ let lecture = "lectures/lecture-07/lecture.ncl" in
 let ex = fun n => "labs/lab-07/lab/exercises/exercise-0%{n}/README.md" in
 let point = fun loc label => { plan = "PLAN-07", location = loc, anchor = label } in
 let step = fun n name slug => point "lab" name & { exercise = "EX-0%{n}", activity = name, operation = slug } in
-let start = point "quiz" "QUIZ-07" & { timing = "quiz_start" } in
-let end = point "lab" "Week 7 boundary" & { timing = "week_end" } in
+let start = point "quiz" "QUIZ-07" & { timing = "quiz-start" } in
+let end = point "lab" "Week 7 boundary" & { timing = "week-end" } in
 let event = fun pos src target role_ level aid task help =>
   {
     at = pos,
@@ -58,34 +58,34 @@ let inspect = step "2" "inspect" in
 let join = step "2" "join" in
 let page = step "2" "page" in
 let compare = step "3" "compare" in
-let key = r.concepts.composite_key.id in
-let state = r.concepts.current_state_and_event_history.id in
-let latest = r.principles.latest_accepted_update.id in
-let move = r.principles.moving_preserves_total.id in
-let oracle = r.concepts.test_oracle.id in
+let key = r.concepts.composite-key.id in
+let state = r.concepts.current-state-and-event-history.id in
+let latest = r.principles.latest-accepted-update.id in
+let move = r.principles.moving-preserves-total.id in
+let oracle = r.concepts.test-oracle.id in
 let filter = { unresolved = "Combine SQL predicates for poll and voter" } in
 let group = { unresolved = "Filter rows before grouping and counting by choice" } in
 let correlate = { unresolved = "Match response ID to the request log" } in
 let hints = "labs/lab-07/lab/hints.md" in
 let grading = "design/assessment/assessment.md" in
 let pilot = "design/curriculum/week-7.md" in
-let opening = [c.explain_transformation, c.locate_code, c.trace_behavior, c.diagnose_discrepancy, c.verify_access_rule] in
-let counts = [key, state, latest, move, oracle, c.inspect_stored_state] in
-let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
+let opening = [c.explain-transformation, c.locate-code, c.trace-behavior, c.diagnose-discrepancy, c.verify-access-rule] in
+let counts = [key, state, latest, move, oracle, c.inspect-stored-state] in
+let repairs = [c.evaluate-check, c.evaluate-repairs, c.judge-compliance] in
 {
   readings = [],
   entry = [],
   diagnostics = [],
   assumptions = [
-    { item = c.trace_behavior, source = plan ++ " · background", scope = "Prior request correlation and persistence practice expected." },
-    { item = c.locate_code, source = pilot ++ "#L18-L36", scope = "First attempt before hints. Week 6 asks for handler location without verifying unaided route matching." },
+    { item = c.trace-behavior, source = plan ++ " · background", scope = "Prior request correlation and persistence practice expected." },
+    { item = c.locate-code, source = pilot ++ "#L18-L36", scope = "First attempt before hints. Week 6 asks for handler location without verifying unaided route matching." },
   ],
   intrinsic = [
     {
-      item = c.evaluate_check,
+      item = c.evaluate-check,
       requires = [
         need
-          "design/competencies/cmp/evaluate_check.md#L12-L20"
+          "design/competencies/cmp/evaluate-check.md#L12-L20"
           oracle
           "apply"
           "To identify a violation that escapes a check, determine which observed values decide whether it passes.",
@@ -122,7 +122,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       [
         need
           "labs/lab-07/lab/setup.md#L18-L26"
-          t.terminal_and_shell.id
+          t.terminal-and-shell.id
           "procedure"
           "Export the checkout revision before Compose, uv, pnpm and Uvicorn startup.",
       ],
@@ -153,7 +153,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       "unknown"
       "Preservation requested before the switch."
       [
-        need (ex "2" ++ "#try-the-trace-yourself") t.browser_devtools.id "procedure" "Retain the vote exchange across navigation.",
+        need (ex "2" ++ "#try-the-trace-yourself") t.browser-devtools.id "procedure" "Retain the vote exchange across navigation.",
       ],
     op
       (inspect "locate-handler")
@@ -162,7 +162,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       [
         need
           "labs/lab-07/backend/presentation/http.py#L115-L123"
-          c.locate_code
+          c.locate-code
           "apply"
           "Match the POST and concrete poll path to the parameterized vote handler.",
       ],
@@ -185,7 +185,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       "guided"
       "Trace the results call with hints available."
       [
-        need "labs/lab-07/backend/application/use_cases.py#L51-L53" c.locate_code "apply" "Separate repository selection from tally allocation.",
+        need "labs/lab-07/backend/application/use_cases.py#L51-L53" c.locate-code "apply" "Separate repository selection from tally allocation.",
       ],
     op
       (step "3" "predict" "predict-stored-choice")
@@ -228,11 +228,11 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       ],
   ],
   events = [
-    quiz "1" c.explain_transformation "apply" "Predict the valid vote branch",
-    quiz "2" c.locate_code "apply" "Choose a caller argument inspection point",
-    quiz "3" c.trace_behavior "apply" "Trace handler to service",
-    quiz "4" c.diagnose_discrepancy "apply" "Identify the incorrect decision in a breakpoint trace",
-    quiz "5" c.verify_access_rule "apply" "Apply an ownership rule",
+    quiz "1" c.explain-transformation "apply" "Predict the valid vote branch",
+    quiz "2" c.locate-code "apply" "Choose a caller argument inspection point",
+    quiz "3" c.trace-behavior "apply" "Trace handler to service",
+    quiz "4" c.diagnose-discrepancy "apply" "Identify the incorrect decision in a breakpoint trace",
+    quiz "5" c.verify-access-rule "apply" "Apply an ownership rule",
     authored
       (talk "identify" "mark-affected-row")
       (lecture ++ " · mark")
@@ -290,7 +290,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     authored
       (inspect "adapt-lookup")
       (ex "2" ++ "#try-the-trace-yourself")
-      c.inspect_stored_state
+      c.inspect-stored-state
       "practise"
       "apply"
       "independent"
@@ -308,7 +308,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     authored
       (join "trace-handler-write")
       (hints ++ "#trace-the-code")
-      c.locate_code
+      c.locate-code
       "practise"
       "apply"
       "guided"
@@ -317,7 +317,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     authored
       (step "3" "explain" "compare-live-with-replay")
       (ex "3" ++ "#evidence-check")
-      c.diagnose_discrepancy
+      c.diagnose-discrepancy
       "check"
       "explain"
       "guided"
@@ -326,7 +326,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     authored
       (step "4" "judge" "verdict-and-rerun")
       (ex "4" ++ "#evidence-check")
-      c.evaluate_repairs
+      c.evaluate-repairs
       "check"
       "apply"
       "guided"
@@ -335,9 +335,9 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     authored
       (step "4" "vary" "predict-partner-output")
       (ex "4" ++ "#evidence-check")
-      c.evaluate_check
+      c.evaluate-check
       "practise"
-      "changed_case"
+      "changed-case"
       "guided"
       "Predict both outputs on a changed input"
       "Partner changes the case. Record help.",
@@ -353,7 +353,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     event
       (check "filter-demo")
       "labs/lab-07/lab/exercises/exercise-02/exercise.ncl · filter-demo"
-      c.inspect_stored_state
+      c.inspect-stored-state
       "check"
       "apply"
       "guided"
@@ -362,7 +362,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     event
       (check "replay-demo")
       "labs/lab-07/lab/exercises/exercise-03/exercise.ncl · replay-demo"
-      c.diagnose_discrepancy
+      c.diagnose-discrepancy
       "check"
       "explain"
       "guided"
@@ -371,7 +371,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     event
       (check "repeat-demo")
       "labs/lab-07/lab/exercises/exercise-04/exercise.ncl · repeat-demo"
-      c.evaluate_check
+      c.evaluate-check
       "check"
       "apply"
       "guided"
@@ -380,7 +380,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     event
       (check "claim")
       "labs/lab-07/lab/exercises/exercise-04/exercise.ncl · claim"
-      c.evaluate_repairs
+      c.evaluate-repairs
       "check"
       "explain"
       "unknown"
@@ -389,16 +389,16 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     event
       (point "quiz" "Proposed paper claim" & { check = "quiz", timing = "unknown" })
       (plan ++ " · checks.quiz")
-      c.evaluate_check
+      c.evaluate-check
       "check"
-      "changed_case"
+      "changed-case"
       "independent"
       "Judge a different claim"
       "Paper inputs supplied. Separate from QUIZ-07.",
     event
       (check "api-filter")
       (grading ++ "#L602-L624")
-      c.judge_compliance
+      c.judge-compliance
       "check"
       "apply"
       "unknown"
@@ -416,16 +416,16 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
     event
       (check "report")
       (grading ++ "#L702-L713")
-      c.communicate_evidence
+      c.communicate-evidence
       "check"
       "procedure"
       "unknown"
       "Record first-repair observations and competing predictions"
       "Completeness only.",
     event
-      (point "software_project" "2026 verification" & { timing = "unknown" })
+      (point "software-project" "2026 verification" & { timing = "unknown" })
       "external/swp_26/Assignment_06.md#L216-L220"
-      c.judge_compliance
+      c.judge-compliance
       "practise"
       "apply"
       "unknown"
@@ -467,7 +467,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       "Keys, state and replacement require distinguishing identity and accepted order. No scheduled reading credit.",
     review
       end
-      "wiki/examples/meal_counts.md#L3-L15"
+      "wiki/examples/meal-counts.md#L3-L15"
       "authored"
       "partial"
       counts
@@ -486,7 +486,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       "labs/lab-07/backend/presentation/http.py#L35-L46"
       "authored"
       "partial"
-      [c.trace_behavior]
+      [c.trace-behavior]
       "Correlation"
       "Header and JSON event identify an exchange. No guarantee of unaided route discovery.",
     review
@@ -566,7 +566,7 @@ let repairs = [c.evaluate_check, c.evaluate_repairs, c.judge_compliance] in
       "assessment/quizzes/quiz/QUIZ-09.ncl · check 5"
       "planned"
       "partial"
-      [c.inspect_stored_state]
+      [c.inspect-stored-state]
       "Session 9"
       "Latest vote selection recurs.",
     review

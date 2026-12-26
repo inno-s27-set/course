@@ -1,7 +1,7 @@
 # Course design and teaching principles
 
 > These Lecture Polls activities and workload estimates await novice trials.
-> For new labs, start with the [Lecture Polls project](../course-decisions/cdr/evaluate_lecture_polls.md).
+> For new labs, start with the [Lecture Polls project](../course-decisions/cdr/evaluate-lecture-polls.md).
 > See the [individual investigation and live defense](../assessment/exam.md) for the current direction.
 
 The agreed structure follows the system across weeks, uses problems to drive labs and teaches tool fundamentals and tradeoffs in lectures.
@@ -122,7 +122,7 @@ The supervised exam frees the five independent hours previously reserved for pro
 
 ## Assessment design
 
-- [AI assistance is prohibited](../constraints/con/ai_assistance.md) during all labs and exams.
+- [AI assistance is prohibited](../constraints/con/ai-assistance.md) during all labs and exams.
   Follow the [rules for references, tools and human help](../delivery/independent-work.md) for each setting.
   Use a [supplied patch and claim](../plans/quality.md#proposed-patch-review-exercise) to practice verification.
   Operating a coding agent is outside the assessed scope.
@@ -168,7 +168,7 @@ See [quality outcomes A–H and proposed assessment](../plans/quality.md).
 
 ## Lab conditions and prior knowledge
 
-In labs and the exam, students can inspect the [working implementation, fault changes and all repairs](../course-decisions/cdr/release_changes_together.md) at any time.
+In labs and the exam, students can inspect the [working implementation, fault changes and all repairs](../course-decisions/cdr/release-changes-together.md) at any time.
 The [task guide](../delivery/reference.md#help-at-the-point-of-failure) makes the full sequence of commands, patches and checks available during the lab.
 Earlier groups can share solutions with later groups.
 Plan for students to know the intended fix before they begin.

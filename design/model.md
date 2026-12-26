@@ -35,7 +35,7 @@ Teaching coverage leaves individual readiness open.
 Competencies can draw on other competencies.
 
 > **Example.**
-> [Diagnosing a discrepancy](competencies/cmp/diagnose_discrepancy.md) can draw on reproduction and tracing.
+> [Diagnosing a discrepancy](competencies/cmp/diagnose-discrepancy.md) can draw on reproduction and tracing.
 > Students can also explain a failure from supplied traces.
 
 ## How teaching and assessment connect
@@ -93,7 +93,7 @@ Did the application store her new choice?
 3. **Evidence of independent judgment.**
    A student selects Ana and the affected poll, shows A before the switch and B after it, and explains why a lost write is unlikely.
    The row alone cannot tell them where the display went wrong.
-   That explanation and the two observations support [CMP:inspect_stored_state](competencies/cmp/inspect_stored_state.md).
+   That explanation and the two observations support [CMP:inspect-stored-state](competencies/cmp/inspect-stored-state.md).
    If a tutor supplied the filters, the same rows leave the student's ability to select the relevant case untested.
 
 ## Reading teaching coverage
@@ -410,8 +410,8 @@ The time allocation comes from the current design.
    The notes alone cannot establish the cause.
    A future download service outage could leave groups unable to start lab 2.
 2. **Response.**
-   [CDR:allocate_lab_time](course-decisions/cdr/allocate_lab_time.md#lab-time) reserves most of lab 1 for setup and recovery.
-   Under that allocation, [CON:investigation_time](constraints/con/investigation_time.md) leaves 100 minutes per lab in labs 2–9 for investigation, repair and verification.
+   [CDR:allocate-lab-time](course-decisions/cdr/allocate-lab-time.md#lab-time) reserves most of lab 1 for setup and recovery.
+   Under that allocation, [CON:investigation-time](constraints/con/investigation-time.md) leaves 100 minutes per lab in labs 2–9 for investigation, repair and verification.
    A local cache could protect that time during an outage but would need testing after each release.
    If selected, the cache decision would cite the risk and goal and link the revised setup procedure.
 3. **Delivery goal.**
@@ -423,7 +423,7 @@ The time allocation comes from the current design.
 4. **Learning goal.**
    Suppose the team also requires at least 80% of enrolled students to independently select and explain the relevant stored row by the end of the changed-vote lab.
    Below 80% would miss the goal.
-   Use the [changed-case check](#worked-example) to judge each student's observations, explanation and actual help against the relevant part of [CMP:inspect_stored_state](competencies/cmp/inspect_stored_state.md).
+   Use the [changed-case check](#worked-example) to judge each student's observations, explanation and actual help against the relevant part of [CMP:inspect-stored-state](competencies/cmp/inspect-stored-state.md).
    Count each student once and keep absentees in the denominator.
    If 78 of 100 qualify, the iteration misses the threshold even though setup met its target.
    The planned prompt alone supplies no count.
@@ -466,8 +466,8 @@ Describe supplied choices in the activity’s task or support text.
 | Week identifies plan                                                           | Each teaching week has one plan.                                                             | `PLAN-NN` uses the two-digit week number.                                                                        | Weekly plan                                     |
 | Principle relates concepts                                                     | The rule depends on these distinctions.                                                      | Existing concept links in the principle statement                                                                | Principles using a concept                      |
 | Problem motivates teaching                                                     | Use the observations available to students at this point.                                    | [Local problem](helpers/README.md#define-a-problem) in a plan, session, exercise or activity                             | Evaluated occurrences and their locations       |
-| Lecture activity or check requires software                                    | State what the activity needs or why it needs none.                                          | `software_need` or `no_software` on the activity                                                                 | Demonstrations and draft exercises to rehearse  |
-| Check requires software                                                        | Keep grading cases with the assessment or checker.                                           | `software_need` or `no_software` on the check                                                                    | Checks affected by a change                     |
+| Lecture activity or check requires software                                    | State what the activity needs or why it needs none.                                          | `software-need` or `no-software` on the activity                                                                 | Demonstrations and draft exercises to rehearse  |
+| Check requires software                                                        | Keep grading cases with the assessment or checker.                                           | `software-need` or `no-software` on the check                                                                    | Checks affected by a change                     |
 | Rehearsal tests a capability                                                   | Evidence applies to the tested revision and environment.                                     | `rehearsal.capabilities` in the plan’s review, keyed by exercise and local name                                  | Requirements with missing or unverified support |
 | Tool enables operation                                                         | Students can perform the action with this tool.                                              | Local `operations[].tools`                                                                                       | Operations available with a tool                |
 | Topic groups concept or principle                                              | The article defines or explicitly includes the term. An item may belong to several topics.   | [Wiki article](../wiki/CONTRIBUTING.md#writing-a-topic-article) definitions and `members` references          | Topics for an item                              |

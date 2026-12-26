@@ -12,7 +12,7 @@ from plans import HELPERS
 
 
 PLAN = "PLAN-01"
-ITEM = "CMP:run_known_revision"
+ITEM = "CMP:run-known-revision"
 EX = "EX@LAB-01//EX-01"
 
 
@@ -34,7 +34,7 @@ class CoverageTests(unittest.TestCase):
             dict(id="ACT@LAB-01//EX-01//run", exercise=EX, operations=[dict(id=f"op-{name}", role="guided") for name in ("one", "two", "three", "four")])])
         self.first = point(activity="run", operation="op-one")
         self.second = point(activity="run", operation="op-two")
-        self.end = point(timing="week_end")
+        self.end = point(timing="week-end")
         self.review = dict(reviews=[dict(items=[ITEM], through=self.end,
                                          evidence="planned", status="complete")])
 
@@ -63,7 +63,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(len(entry.later), 1)
 
     def test_checks_and_unordered_links(self):
-        self.plan["checks"] = [dict(id="test", checkpoint="ACT@LAB-01//EX-01//run", tested_tools=[ITEM]),
+        self.plan["checks"] = [{"id": "test", "checkpoint": "ACT@LAB-01//EX-01//run", "tested-tools": [ITEM]},
                                dict(id="oral", items=[ITEM])]
         for d in self.run_events(event("introduce", self.first)):
             self.assertEqual(d.introduction, "unknown")
@@ -94,7 +94,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(len(choose.diagnostics), 1)
 
     def test_later_assessment_needs_decision_practice(self):
-        check = event("check", self.end, performance="changed_case", guidance="independent")
+        check = event("check", self.end, performance="changed-case", guidance="independent")
         practice = event("practise", self.second, performance="apply", guidance="guided")
         intro = event("introduce", self.first)
         _, basic, changed = self.run_events(intro, practice,
@@ -106,11 +106,11 @@ class CoverageTests(unittest.TestCase):
 
     def test_reading_deadline_and_evidence(self):
         self.review["readings"] = [dict(assignment="notice", passage="diagram",
-            evidence="planned", completion=point(timing="before_lab"),
+            evidence="planned", completion=point(timing="before-lab"),
             teaches=[dict(item=ITEM, role="introduce")], requires=[edge("B")])]
         check = event("check", self.first)
         quiz, reading, lab, authored = self.run_events(
-            check, dict(check, evidence="authored"), dict(check, at=point(timing="quiz_start")))
+            check, dict(check, evidence="authored"), dict(check, at=point(timing="quiz-start")))
         self.assertEqual((lab.introduction, authored.introduction, quiz.introduction),
                          ("earlier", "unknown", "late"))
         self.assertEqual(reading.path[0].item, "B")
@@ -138,7 +138,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_curl_requirements_depend_on_the_operation(self):
         curl = dict(edge("curl"), performance="procedure")
-        port = dict(edge("published_port"), performance="changed_case",
+        port = dict(edge("published-port"), performance="changed-case",
                     reason="Choose the destination port")
         self.review["operations"] = [
             dict(at=self.first, evidence="planned", guidance="guided",
@@ -148,7 +148,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(
             [(d.path[0].at["operation"], d.path[0].item, d.path[0].performance)
              for d in self.run_events()],
-            [("op-one", "curl", "procedure"), ("op-two", "curl", "apply"), ("op-two", "published_port", "changed_case")])
+            [("op-one", "curl", "procedure"), ("op-two", "curl", "apply"), ("op-two", "published-port", "changed-case")])
 
     def test_report_checks_are_read_only_and_findings_are_advisory(self):
         check = event("check", self.first, performance="apply", guidance="independent")
@@ -185,10 +185,10 @@ class CoverageTests(unittest.TestCase):
             Path(directory, "PLAN-01.ncl").write_text('''{
               intrinsic = [], operations = [], entry = [], diagnostics = [],
               assumptions = [], readings = [], reviews = [],
-              events = [{ item = "CMP:run_known_revision", role = "check", evidence = "authored",
+              events = [{ item = "CMP:run-known-revision", role = "check", evidence = "authored",
                 source = "sample", performance = "apply", guidance = "independent",
                 at = {plan = "PLAN-01", location = "exam", anchor = "sample",
-                      timing = "week_end"} }],
+                      timing = "week-end"} }],
             }''')
             fixture = HELPERS / "fixtures/coverage.ncl"
             Path(directory, "PLAN-04.ncl").write_text(f'import "{fixture.resolve()}"')

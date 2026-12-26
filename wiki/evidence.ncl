@@ -24,9 +24,9 @@
         “The database lost the records” is an interpretation that still needs a storage check.
       "%,
     },
-    run_record = {
-      id = "CONCEPT@TOPIC:evidence//run_record",
-      key = "run_record",
+    run-record = {
+      id = "CONCEPT@TOPIC:evidence//run-record",
+      key = "run-record",
       kind = "concept",
       title = "Investigation record",
       definition = m%"
@@ -50,9 +50,9 @@
     },
   },
   principles = {
-    scope_of_evidence = {
-      id = "PRIN@TOPIC:evidence//scope_of_evidence",
-      key = "scope_of_evidence",
+    scope-of-evidence = {
+      id = "PRIN@TOPIC:evidence//scope-of-evidence",
+      key = "scope-of-evidence",
       kind = "principle",
       title = "Evidence supports a claim only under the observed conditions",
       definition = m%"
@@ -72,8 +72,8 @@
     sections = [
       concepts.prediction,
       concepts.observation,
-      concepts.run_record,
-      principles.scope_of_evidence,
+      concepts.run-record,
+      principles.scope-of-evidence,
     ],
   },
 }

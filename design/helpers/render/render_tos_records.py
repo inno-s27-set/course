@@ -39,7 +39,7 @@ reviewer: {record['reviewer']}
 
 ## Evidence collection
 
-{record['evidence_collection']}
+{record['evidence-collection']}
 
 ## Evaluation
 

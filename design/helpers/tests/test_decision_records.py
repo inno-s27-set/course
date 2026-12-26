@@ -11,7 +11,7 @@ from render.render_decision_records import HELPERS, generate
 def source(tmp_path):
     copy(HELPERS.parent / "contracts.ncl", tmp_path)
     folder = copytree(HELPERS.parent / "course-decisions", tmp_path / "course-decisions")
-    return folder / "cdr/live_defense.ncl"
+    return folder / "cdr/live-defense.ncl"
 
 
 def test_regenerate_decision_and_index(tmp_path, source):
@@ -20,12 +20,12 @@ def test_regenerate_decision_and_index(tmp_path, source):
     guide = source.parents[1] / "README.md"
     original = page.read_text()
     source.write_text(source.read_text().replace("Check individual reasoning", "Assess reasoning"))
-    with pytest.raises(ValueError, match="Stale .*live_defense.md"):
+    with pytest.raises(ValueError, match="Stale .*live-defense.md"):
         generate(tmp_path, check=True)
     assert page.read_text() == original
     generate(tmp_path)
-    assert "# CDR:live_defense · Assess reasoning" in page.read_text()
-    assert "[CDR:live_defense](cdr/live_defense.md)" in guide.read_text()
+    assert "# CDR:live-defense · Assess reasoning" in page.read_text()
+    assert "[CDR:live-defense](cdr/live-defense.md)" in guide.read_text()
     assert "Assess reasoning" in guide.read_text()
     generate(tmp_path, check=True)
 
@@ -38,13 +38,13 @@ def test_each_source_applies_contract(source):
 
 
 def test_decision_identity(source):
-    source.write_text(source.read_text().replace("CDR:live_defense", "CDR:another_key"))
+    source.write_text(source.read_text().replace("CDR:live-defense", "CDR:another-key"))
     with pytest.raises(ValueError, match=source.name):
         export_nickel(source)
 
 
 def test_decision_filename(tmp_path, source):
-    source.rename(source.with_name("another_key.ncl"))
+    source.rename(source.with_name("another-key.ncl"))
     with pytest.raises(ValueError, match="ID, key and filename"):
         generate(tmp_path)
 

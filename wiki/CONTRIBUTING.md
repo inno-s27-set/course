@@ -45,7 +45,7 @@ Membership and reading links alone say nothing about what students practised or 
 
 List the public article path in `wiki.ncl`.
 Each article generates Markdown beside its Nickel file.
-Use lowercase snake_case for directory names, file stems and local keys.
+Use lowercase kebab-case for directory names, file stems and local keys.
 Keep related explanations together.
 For example, [container storage](containers/storage.md) covers three concepts and two principles.
 
@@ -91,7 +91,7 @@ Use a multiline string for several sentences and keep blank lines between paragr
 For an ordinary section, supply a title and body.
 If the article itself defines a term, merge the term with the page fields as in `devshell.ncl`.
 Each key must be unique within the article.
-Set `course_term = true` to expose a concept, principle or tool in the flat course registry under its local key.
+Set `course-term = true` to expose a concept, principle or tool in the flat course registry under its local key.
 These keys must be unique within each selected kind.
 Both registries use the same path-based ID.
 Use `aliases` for other names students might search for.
@@ -116,10 +116,10 @@ examples = [
 ],
 ```
 
-Write each ID as `PREFIX@TOPIC:article_path//key`.
+Write each ID as `PREFIX@TOPIC:article-path//key`.
 The catalog checks the prefix (`CONCEPT`, `PRIN` or `TOOL`), article path and key.
-For example, set `id = "CONCEPT@TOPIC:containers/storage//bind_mount"` for the concept keyed `bind_mount` in `containers/storage.ncl`.
-The binding `r.concepts."containers/storage".bind_mount` returns the term record.
+For example, set `id = "CONCEPT@TOPIC:containers/storage//bind-mount"` for the concept keyed `bind-mount` in `containers/storage.ncl`.
+The binding `r.concepts."containers/storage".bind-mount` returns the term record.
 Use `.id` for links and `.title` for its display name.
 Use registry fields in `related`.
 For example, a section about a web service can link to both meanings of server.
@@ -129,7 +129,7 @@ related = [r.concepts.architecture.server.id, r.concepts.infrastructure.server.i
 ```
 
 Each topic includes the terms defined on its article and in its sections.
-To share a term defined elsewhere, add an article field such as `members = [r.concepts.networking.published_port.id],`.
+To share a term defined elsewhere, add an article field such as `members = [r.concepts.networking.published-port.id],`.
 Each term counts once per topic.
 Ordinary links and `related` do not add members.
 The article links shared terms to their original definitions.
@@ -151,10 +151,10 @@ Use `heading` to preserve a published heading when changing the index title.
 ## Writing a worked investigation
 
 Use a separate page when readers need to follow evidence across topics.
-List `examples/data_loss_after_redeployment.ncl` under `examples` in `wiki.ncl` to register [Data loss after redeployment](examples/data_loss_after_redeployment.md) as `r.examples.data_loss_after_redeployment`.
+List `examples/data-loss-after-redeployment.ncl` under `examples` in `wiki.ncl` to register [Data loss after redeployment](examples/data-loss-after-redeployment.md) as `r.examples.data-loss-after-redeployment`.
 This field imports the example record.
-The catalog assigns it the ID `EXAMPLE:data_loss_after_redeployment`.
-Use one snake_case filename directly under `examples/`.
+The catalog assigns it the ID `EXAMPLE:data-loss-after-redeployment`.
+Use one kebab-case filename directly under `examples/`.
 The builder adds the page to the [worked example index](examples/README.md) and links back from each listed topic and term.
 An investigation leaves topic membership unchanged.
 
@@ -170,8 +170,8 @@ For example, these fields connect a storage investigation to the terms behind it
 ```nickel
 topics = [r.topics."containers/storage".id, r.topics.database.id],
 terms = [
-  r.concepts."containers/storage".named_volume.id,
-  r.principles."containers/storage".replacement_reuses_mounted_data.id,
-  r.concepts.database.composite_key.id,
+  r.concepts."containers/storage".named-volume.id,
+  r.principles."containers/storage".replacement-reuses-mounted-data.id,
+  r.concepts.database.composite-key.id,
 ],
 ```

@@ -10,7 +10,7 @@ When a premise changes, review the linked [course decisions](../course-decisions
 
 ## Index
 
-Cite a course constraint by its link, for example [SET CON:swp_roles](con/swp_roles.md).
+Cite a course constraint by its link, for example [SET CON:swp-roles](con/swp-roles.md).
 Product repositories assign their own constraint IDs.
 
 [Edit the Nickel source](../helpers/README.md#edit-a-constraint) in `con/<key>.ncl` and regenerate the pages and index.
@@ -33,30 +33,30 @@ Regenerate with render_constraint_records.py.
 
 ### Students and outcomes
 
-- [CON:system_complexity](con/system_complexity.md) — A system students can understand
-- [CON:ai_assistance](con/ai_assistance.md) — AI assistance in labs and exams
-- [CON:consistent_delivery](con/consistent_delivery.md) — Consistent delivery across instructors
-- [CON:entry_skills](con/entry_skills.md) — Entry skills
-- [CON:feasibility_without_ai](con/feasibility_without_ai.md) — Feasibility without AI
-- [CON:swp_roles](con/swp_roles.md) — Preparation for different SWP roles
-- [CON:tool_learning_time](con/tool_learning_time.md) — Time to learn required tools
+- [CON:system-complexity](con/system-complexity.md) — A system students can understand
+- [CON:ai-assistance](con/ai-assistance.md) — AI assistance in labs and exams
+- [CON:consistent-delivery](con/consistent-delivery.md) — Consistent delivery across instructors
+- [CON:entry-skills](con/entry-skills.md) — Entry skills
+- [CON:feasibility-without-ai](con/feasibility-without-ai.md) — Feasibility without AI
+- [CON:swp-roles](con/swp-roles.md) — Preparation for different SWP roles
+- [CON:tool-learning-time](con/tool-learning-time.md) — Time to learn required tools
 
 ### Time and staffing
 
-- [CON:course_workload](con/course_workload.md) — Course workload
-- [CON:defense_capacity](con/defense_capacity.md) — Defense capacity
-- [CON:group_staffing](con/group_staffing.md) — Group staffing
-- [CON:exam_timetable](con/exam_timetable.md) — Quiz and exam timetable
-- [CON:investigation_time](con/investigation_time.md) — Setup and investigation time
+- [CON:course-workload](con/course-workload.md) — Course workload
+- [CON:defense-capacity](con/defense-capacity.md) — Defense capacity
+- [CON:group-staffing](con/group-staffing.md) — Group staffing
+- [CON:exam-timetable](con/exam-timetable.md) — Quiz and exam timetable
+- [CON:investigation-time](con/investigation-time.md) — Setup and investigation time
 
 ### Environment and assessment
 
-- [CON:deployment_access](con/deployment_access.md) — Deployment access
-- [CON:individual_authorship](con/individual_authorship.md) — Evidence of individual authorship
-- [CON:supervision_limits](con/supervision_limits.md) — Limits of supervision on personal laptops
-- [CON:official_gradebook](con/official_gradebook.md) — Official gradebook
-- [CON:practice_forks](con/practice_forks.md) — Personal forks for practice labs (retired)
-- [CON:personal_laptops](con/personal_laptops.md) — Personal laptops and operating systems
-- [CON:staging_vm_resources](con/staging_vm_resources.md) — Staging VM resources
+- [CON:deployment-access](con/deployment-access.md) — Deployment access
+- [CON:individual-authorship](con/individual-authorship.md) — Evidence of individual authorship
+- [CON:supervision-limits](con/supervision-limits.md) — Limits of supervision on personal laptops
+- [CON:official-gradebook](con/official-gradebook.md) — Official gradebook
+- [CON:practice-forks](con/practice-forks.md) — Personal forks for practice labs (retired)
+- [CON:personal-laptops](con/personal-laptops.md) — Personal laptops and operating systems
+- [CON:staging-vm-resources](con/staging-vm-resources.md) — Staging VM resources
 
 <!-- End constraints -->

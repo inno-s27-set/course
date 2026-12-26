@@ -45,10 +45,10 @@ def coverage(plan, profiles, tools):
             raise ValueError(f"Invalid tool references for {source}: {refs}")
         uses.extend(Use(category, ref, source, detail) for ref in refs)
 
-    record("Staff supply", plan.get("staff_tools"), "staff_tools")
+    record("Staff supply", plan.get("staff-tools"), "staff-tools")
     lecture = plan.get("lecture", {})
     for category in ("Mentioned", "Demonstrated"):
-        record(category, lecture.get(category.lower() + "_tools"), "lecture")
+        record(category, lecture.get(category.lower() + "-tools"), "lecture")
 
     checks = defaultdict(list)
     if "checks" not in plan:
@@ -64,11 +64,11 @@ def coverage(plan, profiles, tools):
             status, kind = profiles[key]
             if kind in ASSESSMENT:
                 guidance = check.get("guidance", "guidance unknown")
-                if "tested_tools" not in check:
+                if "tested-tools" not in check:
                     uses.append(Use(ASSESSMENT[kind], None, key))
-                record(ASSESSMENT[kind], check.get("tested_tools"), key, f"{status}, {guidance}")
-            elif "tested_tools" in check:
-                raise ValueError(f"Unexpected tested_tools for {key}")
+                record(ASSESSMENT[kind], check.get("tested-tools"), key, f"{status}, {guidance}")
+            elif "tested-tools" in check:
+                raise ValueError(f"Unexpected tested-tools for {key}")
 
     if "activities" not in plan:
         unknown.update(("Practised", "Assumed"))
@@ -102,8 +102,8 @@ def source_lines(path):
     for number, line in enumerate(path.read_text().splitlines(), 1):
         if re.match(r"^\s*lecture\s*=", line):
             lines["lecture"] = number
-        elif re.match(r"^\s*staff_tools\s*=", line):
-            lines["staff_tools"] = number
+        elif re.match(r"^\s*staff-tools\s*=", line):
+            lines["staff-tools"] = number
         elif match := re.match(r"""^\s*id\s*=\s*["']([^"']+)["']""", line):
             lines[match[1]] = number
     return lines

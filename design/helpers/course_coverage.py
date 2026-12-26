@@ -70,9 +70,9 @@ def scheduled_events(plan):
     base = dict(plan=plan["id"], location="lecture", anchor=plan["id"] + "/lecture")
     for item in lecture.get("introduce", []):
         yield emit(base, item, "introduce")
-    for item in lecture.get("mentioned_tools", []):
+    for item in lecture.get("mentioned-tools", []):
         yield emit(base, item, "mention")
-    for item in lecture.get("demonstrated_tools", []):
+    for item in lecture.get("demonstrated-tools", []):
         yield emit(base, item, "demonstrate")
     for ref, exercise in plan.get("exercises", {}).items():
         for item in exercise.get("requires", []):
@@ -97,7 +97,7 @@ def scheduled_events(plan):
     for check in plan.get("checks", []):
         point = dict(plan=plan["id"], check=check["id"], anchor=check["id"],
                      location="assessment")
-        for item in dict.fromkeys(check.get("items", []) + check.get("tested_tools", [])):
+        for item in dict.fromkeys(check.get("items", []) + check.get("tested-tools", [])):
             yield Event(item, "check", point, check["id"],
                         guidance=check.get("guidance", "unknown"))
 
@@ -180,8 +180,8 @@ def position(plan, point):
         raise ValueError(f"Incomplete point {point}")
     if timing == "unknown":
         return None
-    phases = {"before_session": -1, "before_lecture": 0, "quiz_start": 1, "before_lab": 3,
-              "entry": 4, "week_end": 6}
+    phases = {"before-session": -1, "before-lecture": 0, "quiz-start": 1, "before-lab": 3,
+              "entry": 4, "week-end": 6}
     if timing in phases:
         return phases[timing], 0, 0, prefix if timing == "entry" else ""
     if point["location"] == "lecture" and "check" not in point:
@@ -235,12 +235,12 @@ def prepares(event, need):
         return event.role == "introduce" and not event.legacy_intro
     if need.performance == "procedure":
         return event.role == "demonstrate" or event.performance == "procedure"
-    if need.performance in ("apply", "changed_case"):
+    if need.performance in ("apply", "changed-case"):
         if event.role != "practise" or event.guidance == "unknown":
             return False
-        if need.performance == "changed_case":
-            return event.guidance == "independent" and event.performance in ("apply", "changed_case")
-        return event.performance in ("apply", "changed_case")
+        if need.performance == "changed-case":
+            return event.guidance == "independent" and event.performance in ("apply", "changed-case")
+        return event.performance in ("apply", "changed-case")
     return False
 
 

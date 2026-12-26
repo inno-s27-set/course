@@ -3,19 +3,19 @@ let r = import "registry.ncl" in
   id = "TOPIC:backend",
 
   tools = {
-    python_debugger = {
-      id = "TOOL@TOPIC:backend//python_debugger",
-      key = "python_debugger",
+    python-debugger = {
+      id = "TOOL@TOPIC:backend//python-debugger",
+      key = "python-debugger",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Python debugger",
       definition = "A Python debugger pauses a running program at breakpoints and lets the programmer step through code and inspect variables in each stack frame.",
     },
-    swagger_ui = {
-      id = "TOOL@TOPIC:backend//swagger_ui",
-      key = "swagger_ui",
+    swagger-ui = {
+      id = "TOOL@TOPIC:backend//swagger-ui",
+      key = "swagger-ui",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Swagger UI",
       definition = m%"
         Swagger UI turns an OpenAPI description into interactive API documentation.
@@ -26,7 +26,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:backend//fastapi",
       key = "fastapi",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "FastAPI",
       definition = m%"
         FastAPI is a Python framework for building web APIs.
@@ -82,8 +82,8 @@ let r = import "registry.ncl" in
           On a shared deployment, compare the running revision and use [events from a fresh attempt](observability.md) instead of pausing the process.
         "%,
       },
-      tools.python_debugger,
-      tools.swagger_ui,
+      tools.python-debugger,
+      tools.swagger-ui,
       tools.fastapi,
     ],
   },

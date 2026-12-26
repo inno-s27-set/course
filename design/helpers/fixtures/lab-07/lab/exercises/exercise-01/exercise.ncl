@@ -1,6 +1,6 @@
 let r = import "../../../../../../registry.ncl" in
 let Exercise = import "../../../../../../labs/exercise.ncl" in
-let state = r.concepts.current_state_and_event_history.id in
+let state = r.concepts.current-state-and-event-history.id in
 {
   key = "EX-01",
   id = "EX@LAB-07//EX-01",
@@ -34,7 +34,7 @@ let state = r.concepts.current_state_and_event_history.id in
       minutes = 5,
       task = "Read the seeded poll aloud.",
       support = "Display the starting page.",
-      outcomes = [r.outcomes.plan_07.trace_vote],
+      outcomes = [r.outcomes.plan-07.trace-vote],
     },
     {
       id = "trace",
@@ -48,7 +48,7 @@ let state = r.concepts.current_state_and_event_history.id in
         },
       ],
       minutes = 40,
-      outcomes = [r.outcomes.plan_07.explain_count],
+      outcomes = [r.outcomes.plan-07.explain-count],
       task = "Annotate each event.",
       support = "Model the first change.",
       teaching = { "%{state}" = "guided" },

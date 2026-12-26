@@ -14,17 +14,17 @@ Regenerate with render_decision_records.py.
 
 | CDR                                                                   | Course decision                                                   | Status                                      |
 | --------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------- |
-| [CDR:allocate_lab_time](cdr/allocate_lab_time.md)                     | Reserve setup time and keep the lab 10 quiz                       | Provisional schedule                        |
-| [CDR:deploy_from_source](cdr/deploy_from_source.md)                   | Deploy to staging from source over SSH                            | Accepted for practice labs                  |
-| [CDR:evaluate_lecture_polls](cdr/evaluate_lecture_polls.md)           | Evaluate Lecture Polls as the teaching application                | Application suitability under evaluation    |
-| [CDR:evaluate_supplied_repairs](cdr/evaluate_supplied_repairs.md)     | Prioritize diagnosis and evaluation of supplied repairs           | Current exam direction                      |
-| [CDR:independent_lab_histories](cdr/independent_lab_histories.md)     | Prepare labs with independent histories                           | Superseded by CDR:private_labs_repository   |
-| [CDR:live_defense](cdr/live_defense.md)                               | Check individual reasoning in a live defense                      | Current exam direction, capacity unverified |
-| [CDR:private_labs_repository](cdr/private_labs_repository.md)         | Keep self-contained labs in one private repository                | Accepted                                    |
-| [CDR:private_lectures_repository](cdr/private_lectures_repository.md) | Keep lectures in one private repository and release them steadily | Accepted                                    |
-| [CDR:release_changes_together](cdr/release_changes_together.md)       | Make working source, fault changes and repairs available together | Labs and exam                               |
-| [CDR:staff_prepared_incident](cdr/staff_prepared_incident.md)         | Use a staff-prepared incident even when the cause is known        | Revised exam direction                      |
-| [CDR:supervised_investigation](cdr/supervised_investigation.md)       | Conduct the investigation during a supervised lab                 | Current exam direction, timing unverified   |
+| [CDR:allocate-lab-time](cdr/allocate-lab-time.md)                     | Reserve setup time and keep the lab 10 quiz                       | Provisional schedule                        |
+| [CDR:deploy-from-source](cdr/deploy-from-source.md)                   | Deploy to staging from source over SSH                            | Accepted for practice labs                  |
+| [CDR:evaluate-lecture-polls](cdr/evaluate-lecture-polls.md)           | Evaluate Lecture Polls as the teaching application                | Application suitability under evaluation    |
+| [CDR:evaluate-supplied-repairs](cdr/evaluate-supplied-repairs.md)     | Prioritize diagnosis and evaluation of supplied repairs           | Current exam direction                      |
+| [CDR:independent-lab-histories](cdr/independent-lab-histories.md)     | Prepare labs with independent histories                           | Superseded by CDR:private-labs-repository   |
+| [CDR:live-defense](cdr/live-defense.md)                               | Check individual reasoning in a live defense                      | Current exam direction, capacity unverified |
+| [CDR:private-labs-repository](cdr/private-labs-repository.md)         | Keep self-contained labs in one private repository                | Accepted                                    |
+| [CDR:private-lectures-repository](cdr/private-lectures-repository.md) | Keep lectures in one private repository and release them steadily | Accepted                                    |
+| [CDR:release-changes-together](cdr/release-changes-together.md)       | Make working source, fault changes and repairs available together | Labs and exam                               |
+| [CDR:staff-prepared-incident](cdr/staff-prepared-incident.md)         | Use a staff-prepared incident even when the cause is known        | Revised exam direction                      |
+| [CDR:supervised-investigation](cdr/supervised-investigation.md)       | Conduct the investigation during a supervised lab                 | Current exam direction, timing unverified   |
 
 <!-- End course-decisions -->
 
@@ -42,8 +42,8 @@ When a draft answers several questions, ask three more.
 
 Split the record when all three answers are yes and each choice matters on its own.
 For example, we can keep supplying patches while delaying their release.
-[Whether to supply them](cdr/evaluate_supplied_repairs.md) depends on what we want to assess.
-[When to release them](cdr/release_changes_together.md) depends on how much they reveal and the cost of a second submission.
+[Whether to supply them](cdr/evaluate-supplied-repairs.md) depends on what we want to assess.
+[When to release them](cdr/release-changes-together.md) depends on how much they reveal and the cost of a second submission.
 A change to a deployment command rarely warrants a separate CDR.
 
 ## How to write and review a record

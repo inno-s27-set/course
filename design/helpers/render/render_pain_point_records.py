@@ -28,7 +28,7 @@ status: {record['status']}
 
 ## Proposed solutions
 
-{record['proposed_solutions']}
+{record['proposed-solutions']}
 """
 
 
@@ -42,7 +42,7 @@ def table(records):
 
 
 def generate(design=HELPERS.parent, check=False):
-    return generate_records(design / "pain-points/pp", check, kind="pain_point",
+    return generate_records(design / "pain-points/pp", check, kind="pain-point",
                             prefix="PP", render=render, index=table)
 
 

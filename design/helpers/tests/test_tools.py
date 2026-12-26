@@ -32,58 +32,59 @@ class ToolTests(unittest.TestCase):
         self.assertIn(Use("Practised", "TOOL@TOPIC:database//psql", "ACT@LAB-07//EX-02//join", "guided", "OP@LAB-07//EX-02//ACT:join//join-accounts · Join the choices to accounts and compare with the saved rows from before the switch."), uses)
         self.assertIn(Use("Practised", "TOOL@TOPIC:database//psql", "ACT@LAB-07//EX-02//inspect", "independent", "OP@LAB-07//EX-02//ACT:inspect//adapt-lookup · Adapt the lookup to isolate Ana’s vote before the switch."), uses)
         self.assertCountEqual([(u.tool, u.source) for u in uses if u.category == "Individual practical"],
-                         [("TOOL@TOPIC:database//psql", "filter-demo"), ("TOOL@TOPIC:python//python_interpreter", "repeat-demo"),
-                          ("TOOL@TOPIC:database//psql", "replay-demo"), ("TOOL@TOPIC:python//python_interpreter", "replay-demo")])
+                         [("TOOL@TOPIC:database//psql", "filter-demo"), ("TOOL@TOPIC:python//python-interpreter", "repeat-demo"),
+                          ("TOOL@TOPIC:database//psql", "replay-demo"), ("TOOL@TOPIC:python//python-interpreter", "replay-demo")])
         self.assertFalse(any(u.category == "Quiz" for u in uses))
         self.assertEqual([u.source for u in uses if u.category == "Demonstrated"],
                          ["lecture", "keys", "lookup", "lookup", "lookup", "group"])
         self.assertIn(("ACT@LAB-07//EX-01//start", "TOOL@TOPIC:integration//git"), {(u.source, u.tool) for u in uses if u.category == "Practised"})
         practice = {u.tool for u in uses if u.category == "Practised"}
-        self.assertTrue({"TOOL@TOPIC:devshell//vs_code", "TOOL@TOPIC:database//psql", "TOOL@TOPIC:python//python_interpreter"} <= practice)
-        self.assertTrue({"TOOL@TOPIC:integration//lab_script", "TOOL@TOPIC:backend//python_debugger"}.isdisjoint(practice))
+        self.assertTrue({"TOOL@TOPIC:devshell//vs-code", "TOOL@TOPIC:database//psql", "TOOL@TOPIC:python//python-interpreter"} <= practice)
+        self.assertTrue({"TOOL@TOPIC:integration//lab-script", "TOOL@TOPIC:backend//python-debugger"}.isdisjoint(practice))
 
     def test_missing_selection(self):
         inspect = next(a for a in self.pilot["activities"] if a["id"] == "ACT@LAB-07//EX-02//inspect")
         capture = next(op for op in inspect["operations"]
-                       if "TOOL@TOPIC:browser//browser_devtools" in op["tools"])
+                       if "TOOL@TOPIC:browser//browser-devtools" in op["tools"])
         del capture["tools"]
         uses, unknown = self.collect()
         self.assertIn("Assumed", unknown)
         self.assertEqual([u.source for u in uses if u.tool is None], ["ACT@LAB-07//EX-02//inspect"])
 
     def test_independent_categories(self):
-        self.pilot["lecture"] = dict(mentioned_tools=["TOOL@TOPIC:database//psql"], demonstrated_tools=[])
-        self.quiz["tested_tools"] = ["TOOL@TOPIC:backend//python_debugger"]
+        self.pilot["lecture"] = {"mentioned-tools": ["TOOL@TOPIC:database//psql"], "demonstrated-tools": []}
+        self.quiz["tested-tools"] = ["TOOL@TOPIC:backend//python-debugger"]
         uses, unknown = self.collect()
         self.assertEqual(unknown, {"Staff supply"})
         self.assertIn(Use("Mentioned", "TOOL@TOPIC:database//psql", "lecture"), uses)
         self.assertFalse(any(u.category == "Demonstrated" for u in uses))
-        self.assertIn(Use("Quiz", "TOOL@TOPIC:backend//python_debugger", "quiz", "Proposed, guidance unknown"), uses)
-        del self.quiz["tested_tools"]
+        self.assertIn(Use("Quiz", "TOOL@TOPIC:backend//python-debugger", "quiz", "Proposed, guidance unknown"), uses)
+        del self.quiz["tested-tools"]
         self.assertIn("Quiz", self.collect()[1])
 
     def week(self, number, roles=(), kind=None):
         key = f"week{number}"
-        plan = dict(week=number, key=key, id=f"PLAN-{number:02}", staff_tools=["TOOL@TOPIC:browser//browser"],
-                    lecture=dict(mentioned_tools=[], demonstrated_tools=[]),
-                    activities=[], checks=[])
+        plan = {"week": number, "key": key, "id": f"PLAN-{number:02}",
+                "staff-tools": ["TOOL@TOPIC:browser//browser"],
+                "lecture": {"mentioned-tools": [], "demonstrated-tools": []},
+                "activities": [], "checks": []}
         for i, role in enumerate(roles):
             plan["activities"].append(dict(id=f"step{i}", operations=[
                 dict(id="query", action="Query.", result="One row.", role=role, tools=["TOOL@TOPIC:database//pgadmin"])]))
         if kind:
-            plan["checks"].append(dict(id="verify", tested_tools=["TOOL@TOPIC:database//pgadmin"]))
+            plan["checks"].append({"id": "verify", "tested-tools": ["TOOL@TOPIC:database//pgadmin"]})
             self.data["checks"][key] = {"verify": ["Proposed", kind]}
         return plan
 
     def test_mixed_weeks(self):
         first = self.week(1, ["introduce"], "Quiz")
-        first["lecture"]["mentioned_tools"] = ["TOOL@TOPIC:database//psql", "TOOL@TOPIC:database//pgadmin"]
+        first["lecture"]["mentioned-tools"] = ["TOOL@TOPIC:database//psql", "TOOL@TOPIC:database//pgadmin"]
         second = self.week(2, ["assume", "guided"], "Sample")
         second["checks"][0]["checkpoint"] = "step1"
         third = self.week(3)
         del third["activities"], third["checks"]
         last = self.week(4, ["assume", "independent"], "Quiz")
-        last["lecture"]["mentioned_tools"] = ["TOOL@TOPIC:browser//browser"]
+        last["lecture"]["mentioned-tools"] = ["TOOL@TOPIC:browser//browser"]
         result = render({p["key"]: p for p in (last, second, first, third)}, self.data)
         self.assertIn("PLAN-01/plan.ncl) | 2 | pgAdmin, psql | — | Browser", result)
         self.assertIn("PLAN-02/plan.ncl) | 0 | — | pgAdmin |", result)
@@ -95,7 +96,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("W2 · verify](../plans/plan/PLAN-02/plan.ncl) — Individual practical", result)
         self.assertIn("[W2](#tool-pgadmin), [W4](#tool-pgadmin) | 3 |", result)
         self.assertIn("[W1](#tool-psql) | ? | 1 |", result)
-        self.assertIn("W1 · staff_tools", result)
+        self.assertIn("W1 · staff-tools", result)
 
     def test_practice_must_precede_assumption_within_activity(self):
         plan = self.week(1, ["guided"])
@@ -122,7 +123,7 @@ class ToolTests(unittest.TestCase):
         result = render({"week1": first, "week2": second}, self.data)
         self.assertIn("pgAdmin (Quiz). No prior practice", result)
         self.assertIn("PLAN-02/plan.ncl) | 0 | — | — | Browser | — | — | — | — | — | — |", result)
-        del first["checks"][0]["tested_tools"]
+        del first["checks"][0]["tested-tools"]
         result = render({"week1": first}, self.data)
         self.assertIn("Tested tools unknown (Quiz)", result)
         self.assertIn("PLAN-01/plan.ncl) | 1 + ? |", result)
@@ -148,7 +149,7 @@ class ToolTests(unittest.TestCase):
                 pilot = deepcopy(self.pilot)
                 pilot["activities"][0]["operations"][0]["tools"] = tools
                 coverage(pilot, self.profiles, self.tools)
-        self.quiz["tested_tools"] = ["TOOL@TOPIC:database//unknown"]
+        self.quiz["tested-tools"] = ["TOOL@TOPIC:database//unknown"]
         with self.assertRaises(ValueError):
             self.collect()
 

@@ -1,0 +1,70 @@
+{
+  id = "CMP:recover-service",
+  key = "recover-service",
+  title = "Recover one service without losing state",
+  status = "proposed",
+  description = "Given a transient failure on a disposable instance, the student can restore the affected service while preserving an unaffected dependency and its data.",
+  rationale = m%"
+    A demo can come back online after a full reset while the customer’s original data has disappeared.
+    See the [containers example](../../plans/plan/PLAN-03/README.md#instructor-guide).
+  "%,
+  indicators = [
+    {
+      key = "capture-baseline",
+      action = "Establish a recovery baseline",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Use the supplied probes to explain what must be preserved before intervention.",
+          evidence = "The symptom, service status, database uptime and a saved vote’s identity and value.",
+        },
+        intermediate = {
+          performance = "For a different failure, choose a distinctive vote and justify the baseline observations needed to detect disruption.",
+          evidence = "Pre-recovery request result, service status, uptime and a uniquely identified vote with its value.",
+        },
+        advanced = {
+          performance = "When status probes disagree, align observations in time and explain which continuity claims the baseline can support.",
+          evidence = "Timed symptoms, status readings, database uptime, a vote reference and any baseline gaps.",
+        },
+      },
+    },
+    {
+      key = "isolate-restart",
+      action = "Limit recovery to the affected service",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Use a marked service map to explain and perform the supplied single-service restart.",
+          evidence = "The chosen service, restart operation and unaffected dependency.",
+        },
+        intermediate = {
+          performance = "For a changed symptom, use status evidence to select and restart only the affected service and justify the scope.",
+          evidence = "Probe results, the targeted operation and a reason to leave the database running.",
+        },
+        advanced = {
+          performance = "When multiple services appear unhealthy, separate dependent symptoms and explain when to defer a restart.",
+          evidence = "A bounded intervention or deferral supported by dependency evidence and unresolved risks.",
+        },
+      },
+    },
+    {
+      key = "verify-recovery",
+      action = "Verify recovery and state continuity",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Follow the replay checklist and explain how each observation compares with the baseline.",
+          evidence = "Request result, database uptime comparison and the same vote by identity and value.",
+        },
+        intermediate = {
+          performance = "After a different restart, choose and justify checks for restored behavior, uninterrupted database service and retained data.",
+          evidence = "A successful or failed replay, elapsed time versus uptime and a matched vote lookup.",
+        },
+        advanced = {
+          performance = "When the request succeeds despite a reset uptime, reconcile the checks and explain what survived and what cannot be claimed.",
+          evidence = "Separate verdicts for availability, database continuity and vote preservation with evidence for each.",
+        },
+      },
+    },
+  ],
+} | (import "../competency.ncl")

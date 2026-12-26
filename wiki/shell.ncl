@@ -3,9 +3,9 @@ let r = import "registry.ncl" in
   id = "TOPIC:shell",
 
   concepts = {
-    shell_session = {
-      id = "CONCEPT@TOPIC:shell//shell_session",
-      key = "shell_session",
+    shell-session = {
+      id = "CONCEPT@TOPIC:shell//shell-session",
+      key = "shell-session",
       kind = "concept",
       target = "shell-sessions",
       title = "Shell sessions",
@@ -64,18 +64,18 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:shell//ripgrep",
       key = "ripgrep",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "ripgrep",
       definition = m%"
         ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories.
         By default it respects Git ignore rules.
       "%,
     },
-    terminal_and_shell = {
-      id = "TOOL@TOPIC:shell//terminal_and_shell",
-      key = "terminal_and_shell",
+    terminal-and-shell = {
+      id = "TOOL@TOPIC:shell//terminal-and-shell",
+      key = "terminal-and-shell",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Terminal and shell",
       definition = m%"
         A terminal displays text and passes keyboard input to a running program.
@@ -86,7 +86,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:shell//jq",
       key = "jq",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "jq",
       definition = m%"
         jq is a command-line processor for JSON.
@@ -99,7 +99,7 @@ let r = import "registry.ncl" in
     title = "How a shell finds a command",
     footer = false,
     sections = [
-      concepts.shell_session,
+      concepts.shell-session,
       concepts.path,
       {
         title = "Read a command that copies a workspace",
@@ -129,7 +129,7 @@ let r = import "registry.ncl" in
         "%,
       },
       tools.ripgrep,
-      tools.terminal_and_shell,
+      tools.terminal-and-shell,
       tools.jq,
     ],
   },

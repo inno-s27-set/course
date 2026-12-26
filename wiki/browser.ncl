@@ -7,18 +7,18 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:browser//browser",
       key = "browser",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Browser",
       definition = m%"
         A web browser retrieves resources over HTTP, renders pages and runs JavaScript.
         It also manages session data such as cookies.
       "%,
     },
-    browser_devtools = {
-      id = "TOOL@TOPIC:browser//browser_devtools",
-      key = "browser_devtools",
+    browser-devtools = {
+      id = "TOOL@TOPIC:browser//browser-devtools",
+      key = "browser-devtools",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Browser DevTools",
       definition = "Browser DevTools are built-in panels for inspecting a page’s live structure, styles, JavaScript execution, storage and network traffic.",
     },
@@ -105,7 +105,7 @@ let r = import "registry.ncl" in
         "%,
       },
       tools.browser,
-      tools.browser_devtools,
+      tools.browser-devtools,
     ],
   },
 }

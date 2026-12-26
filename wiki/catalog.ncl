@@ -1,5 +1,5 @@
 let C = import "contracts.ncl" in
-let entries_for = fun item =>
+let entries-for = fun item =>
   let topic = item.topic in
   let article = item.article in
   let sections = [article] @ article.sections in
@@ -46,12 +46,12 @@ fun sources investigations =>
           }
         )
         sources,
-    entries = std.array.flat_map entries_for articles,
+    entries = std.array.flat_map entries-for articles,
     topics =
       std.array.map
         (fun item =>
           let name = item.topic in
-          let local = std.array.map (fun entry => entry.id) (entries_for item) in
+          let local = std.array.map (fun entry => entry.id) (entries-for item) in
           let shared = if std.record.has_field "members" item.article then item.article.members else [] in
           {
             id = item.id,

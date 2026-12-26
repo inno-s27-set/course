@@ -1,6 +1,6 @@
 # Full pilot reference assessment
 
-[Lecture Polls](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project) · Full application proposal · No runnable build at the assessed revision
+[Lecture Polls](../course-decisions/cdr/evaluate-lecture-polls.md#teaching-project) · Full application proposal · No runnable build at the assessed revision
 
 The findings below apply to the linked specification revision.
 See the [Week 7 pilot decisions](../curriculum/week-7.md) for the working trace, isolated replays and remaining gaps in the pinned lab.
@@ -17,14 +17,14 @@ Review each proposed exercise separately and narrow the scope where possible.
 The [pilot specification](https://github.com/inno-s27-set/lecture-polls/blob/f9eedfdcff5dd70ed924a7c375bc11b76ab4686d/README.md) has no runnable application.
 [QR-001](https://github.com/inno-s27-set/lecture-polls/blob/f9eedfdcff5dd70ed924a7c375bc11b76ab4686d/docs/quality-requirements/QR-001.md) proposes matching a changed vote to the same voter and poll.
 
-For [a system students can understand](../constraints/con/system_complexity.md), follow one vote from the browser to storage.
+For [a system students can understand](../constraints/con/system-complexity.md), follow one vote from the browser to storage.
 Use the poll and seeded voter as its key and the latest choice as its value.
 On a working build, save a vote and repeat a supplied lookup before and after each intervention.
 Check that the lookup reports a missing vote separately from an unavailable database.
 A total alone could hide a different choice.
 
 **Missing — serve a recognizable application response and match a request to an application event.**
-The same specification has no running API or request events for [the staging investigation](../plans/plan/PLAN-04/brief.md#lab-04ex-02).
+The same specification has no running API or request events for [the staging investigation](../plans/plan/PLAN-04/brief.md#exlab-04ex-02).
 On a working build, select a read-only poll path, verify a known poll identifier and match two successive requests to distinct application events in the lab viewer.
 
 **Missing — distinguish concurrent requests by identifier.**
@@ -82,8 +82,8 @@ The [QEMU test](https://github.com/inno-s27-set/lab-vms/blob/5625ab5c65f34e9d090
 See the [lab lifecycle](../delivery/lab-lifecycle.md#environment-responsibilities) for laptop, CI and staging responsibilities.
 Verify exercise-specific behavior on the exact release and platform used by students.
 
-For [vote storage](../plans/plan/PLAN-03/brief.md#lab-03ex-03), check restart, replacement, mount coverage and volume reattachment separately on the [student laptop](../constraints/con/personal_laptops.md) and [staging VM](../constraints/con/staging_vm_resources.md).
-For [staging reachability](../plans/plan/PLAN-04/brief.md#lab-04ex-02), verify the binding change, direct requests from both hosts, distinct events and the private log tunnel on the [university network](../constraints/con/deployment_access.md).
+For [vote storage](../plans/plan/PLAN-03/brief.md#exlab-03ex-03), check restart, replacement, mount coverage and volume reattachment separately on the [student laptop](../constraints/con/personal-laptops.md) and [staging VM](../constraints/con/staging-vm-resources.md).
+For [staging reachability](../plans/plan/PLAN-04/brief.md#exlab-04ex-02), verify the binding change, direct requests from both hosts, distinct events and the private log tunnel on the [university network](../constraints/con/deployment-access.md).
 These controls remain unverified.
 
 ### Release comparison

@@ -50,7 +50,7 @@ The [quiz contract](../assessment/quiz.ncl) defines the fields for each question
 Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
 Set the ID, key, title and definition there.
 Keep the example understandable without course files.
-Set `course_term = true` when students need the distinction for an outcome and can reuse it in a changed case.
+Set `course-term = true` when students need the distinction for an outcome and can reuse it in a changed case.
 Choose a key unique among course terms of the same kind.
 The flat course binding uses the same path-based ID as the wiki.
 Keep adoption status and [teaching decisions](../README.md#topics-and-teaching-plans) in the course.
@@ -70,14 +70,14 @@ State the conditions, give a prediction and change one condition to show where t
 Link the concepts it relies on through `related`.
 Publish reusable [worked investigations](../../wiki/CONTRIBUTING.md#writing-a-worked-investigation) in the wiki.
 
-Set `kind = "principle"` and `course_term = true` in the article.
+Set `kind = "principle"` and `course-term = true` in the article.
 Choose a key unique among course principles and follow the [same generation steps as for concepts](#edit-a-concept).
-The course binding `r.principles.latest_accepted_update.id` resolves to `PRIN@TOPIC:database//latest_accepted_update`.
+The course binding `r.principles.latest-accepted-update.id` resolves to `PRIN@TOPIC:database//latest-accepted-update`.
 
 ## Edit an assumption
 
-Create one [Nickel source](../assumptions/asm/prior_tool_experience.ncl) per claim in `assumptions/asm/<key>.ncl`.
-Use the snake_case filename stem as `key`, set `id` to `ASM:<key>` and apply the [contract](../assumptions/assumption.ncl).
+Create one [Nickel source](../assumptions/asm/prior-tool-experience.ncl) per claim in `assumptions/asm/<key>.ncl`.
+Use the kebab-case filename stem as `key`, set `id` to `ASM:<key>` and apply the [contract](../assumptions/assumption.ncl).
 Write links relative to the adjacent Markdown page.
 Update the evidence and status together, then regenerate the pages and [index](../assumptions/README.md#index).
 
@@ -89,10 +89,10 @@ uv run pytest design/helpers/tests/test_assumption_records.py
 
 ## Edit a constraint
 
-Edit one [Nickel source](../constraints/con/entry_skills.ncl) per constraint in `constraints/con/<key>.ncl`.
-Use a stable slug such as `key = "entry_skills"` and the full `id = "CON:entry_skills"`.
+Edit one [Nickel source](../constraints/con/entry-skills.ncl) per constraint in `constraints/con/<key>.ncl`.
+Use a stable slug such as `key = "entry-skills"` and the full `id = "CON:entry-skills"`.
 Each record applies the [contract](../constraints/constraint.ncl), which documents each field and requires a topic, status and Markdown body.
-To look up a field from the course root, run `nickel query --field origin design/constraints/con/investigation_time.ncl`.
+To look up a field from the course root, run `nickel query --field origin design/constraints/con/investigation-time.ncl`.
 Active records also need an origin of `given` or `derived`.
 Write links relative to the adjacent Markdown page.
 The renderer checks IDs, filenames and local constraint links and groups the [index](../constraints/README.md) by topic.
@@ -105,8 +105,8 @@ uv run pytest design/helpers/tests/test_constraint_records.py
 
 ## Edit a competency
 
-Edit one [Nickel source](../competencies/cmp/reproduce_discrepancy.ncl) per competency in `competencies/cmp/<key>.ncl`.
-Declare both `id = "CMP:reproduce_discrepancy"` and `key = "reproduce_discrepancy"` in the record.
+Edit one [Nickel source](../competencies/cmp/reproduce-discrepancy.ncl) per competency in `competencies/cmp/<key>.ncl`.
+Declare both `id = "CMP:reproduce-discrepancy"` and `key = "reproduce-discrepancy"` in the record.
 The renderer checks that the key matches the filename stem and the ID suffix, and that both fields are unique.
 Each record applies the [shared contract](../competencies/competency.ncl), which documents and validates its fields.
 Explain why the capability matters in `rationale` immediately after the description.
@@ -115,10 +115,10 @@ Record prerequisites in the exercise that requires them.
 Write Markdown links relative to the generated page beside the source.
 When a link names a competency by ID, match the destination filename to the ID suffix.
 
-Use [diagnosis](../competencies/cmp/diagnose_discrepancy.ncl) as an example of `indicators`.
+Use [diagnosis](../competencies/cmp/diagnose-discrepancy.ncl) as an example of `indicators`.
 Use `description` to summarize the capability. Judge each indicator separately and leave unobserved actions unclassified.
 Every record requires a nonempty `indicators` list.
-Identify each indicator by the CMP ID and a local lowercase snake_case `key`.
+Identify each indicator by the CMP ID and a local lowercase kebab-case `key`.
 Keep the key stable when rewording or reordering actions. Other CMPs may reuse it.
 Give each indicator a distinct short `action` within its competency.
 Write a different `performance` for each level while keeping the decision the same.
@@ -140,8 +140,8 @@ Keep actual prompts and hints in the exercise or assessment guidance.
 Add `expectations` to each indicator beside `levels`. Use `"basic"`, `"intermediate"` or `"advanced"` for a level.
 Use `"pending"` for any judgment that instructors have yet to make.
 
-- `entry` tells instructors what they can assume before teaching starts. Use `"none_required"` when no prior proficiency is assumed.
-- `minimum` proposes the lowest acceptable performance for passing. Use `"no_minimum"` when students practise the action without a separate passing requirement.
+- `entry` tells instructors what they can assume before teaching starts. Use `"none-required"` when no prior proficiency is assumed.
+- `minimum` proposes the lowest acceptable performance for passing. Use `"no-minimum"` when students practise the action without a separate passing requirement.
 - `target` guides regular instruction and practice. When both levels are known, the target must equal or exceed the minimum.
 
 Entry describes a starting assumption, so it does not constrain the passing threshold.
@@ -149,7 +149,7 @@ Keep these course judgments separate from observations about individual students
 Only [assessment policy](../assessment/assessment.md#passing-criteria) determines the consequences for passing.
 
 > **Example — Diagnosis.**
-> `expectations = { entry = "none_required", minimum = "basic", target = "intermediate" },`
+> `expectations = { entry = "none-required", minimum = "basic", target = "intermediate" },`
 > Students can meet the proposed minimum by interpreting a supplied lookup. Practise choosing the observation independently.
 > For the mechanism, set both minimum and target to `"intermediate"`. Students must independently explain why one case fails and a similar case succeeds.
 
@@ -166,12 +166,12 @@ uv run pytest design/helpers/tests/test_competency_records.py
 The renderer updates the SET overview, each competency page and only the marked table in the [index](../competencies/README.md).
 Commit those outputs with the specs and regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 Edit weekly mappings and evidence gaps in [competencies.ncl](../curriculum/competencies.ncl).
-The file imports the [registry](../registry.ncl) and binds `cmp` to the competencies and `pilot_outcomes` to the Week 7 outcomes.
+The file imports the [registry](../registry.ncl) and binds `cmp` to the competencies and `pilot-outcomes` to the Week 7 outcomes.
 
 ## Edit a pain point
 
-Create or update `design/pain-points/pp/<key>.ncl` using the [pain point contract](../pain-points/pain_point.ncl).
-For example, [setup_delays.ncl](../pain-points/pp/setup_delays.ncl) pairs `key = "setup_delays"` with `id = "PP:setup_delays"`.
+Create or update `design/pain-points/pp/<key>.ncl` using the [pain point contract](../pain-points/pain-point.ncl).
+For example, [setup-delays.ncl](../pain-points/pp/setup-delays.ncl) pairs `key = "setup-delays"` with `id = "PP:setup-delays"`.
 Keep the key stable when correcting an account.
 Describe the affected group and activity in `observation` and use `context` for the short index label.
 Record the evidence date, location within the source and limitations in `source`.
@@ -186,7 +186,7 @@ uv run pytest design/helpers/tests/test_pain_point_records.py
 ## Edit a threshold of success goal
 
 Follow the [goal guide](../threshold-of-success/README.md) and [Nickel contract](../threshold-of-success/tos.ncl).
-Use the same key for the filename, the `key` field and the suffix of the ID, as in [cohort_attainment.ncl](../threshold-of-success/tos/cohort_attainment.ncl) and `TOS:cohort_attainment`.
+Use the same key for the filename, the `key` field and the suffix of the ID, as in [cohort-attainment.ncl](../threshold-of-success/tos/cohort-attainment.ncl) and `TOS:cohort-attainment`.
 Write links relative to the generated page beside the source.
 Keep iteration-wide review guidance outside the generated index markers.
 
@@ -199,7 +199,7 @@ uv run pytest design/helpers/tests/test_tos_records.py
 ## Edit a risk
 
 Follow the [risk guide](../risks/README.md) and edit `risks/risk/<key>.ncl`.
-For example, [ai_dependency.ncl](../risks/risk/ai_dependency.ncl) pairs `key = "ai_dependency"` with `id = "RISK:ai_dependency"`.
+For example, [ai-dependency.ncl](../risks/risk/ai-dependency.ncl) pairs `key = "ai-dependency"` with `id = "RISK:ai-dependency"`.
 Apply the [risk contract](../risks/risk.ncl) with `| (import "../risk.ncl")`.
 Write links relative to the adjacent Markdown page.
 The renderer calculates exposure from the ratings and updates the marked index table.
@@ -217,7 +217,7 @@ uv run pytest design/helpers/tests/test_risk_records.py
 ## Edit a course decision
 
 Follow the [decision guide](../course-decisions/README.md) and edit one source in `course-decisions/cdr/<key>.ncl`.
-For example, [live_defense.ncl](../course-decisions/cdr/live_defense.ncl) declares `key = "live_defense"` and `id = "CDR:live_defense"`.
+For example, [live-defense.ncl](../course-decisions/cdr/live-defense.ncl) declares `key = "live-defense"` and `id = "CDR:live-defense"`.
 Apply the [decision contract](../course-decisions/decision.ncl) with `| (import "../decision.ncl")` on each record.
 Keep the index status short and put dates and supporting links in the introduction.
 Write section links relative to the adjacent Markdown page.
@@ -233,7 +233,7 @@ uv run pytest design/helpers/tests/test_decision_records.py
 ## Edit a tool
 
 Define the tool or stack component in the relevant [wiki article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).
-Set `kind = "tool"` and `course_term = true`.
+Set `kind = "tool"` and `course-term = true`.
 Give it an explicit ID, a unique key, a title and a definition.
 Rebuild the wiki with `uv run python -B wiki/build.py`, then regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 Use the same binding in a lab’s `stack` and in operations where students use that tool.
@@ -250,28 +250,30 @@ Students can read generated instructions without Nickel or the course checkout.
 
 [The registry](../registry.ncl) exposes `topics`, `examples`, `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
 Concept, principle and tool bindings point to the authored wiki records.
-Use `r.tools.docker_compose.title` for a label and `r.tools.docker_compose.id` for a string reference.
+Use `r.tools.docker-compose.title` for a label and `r.tools.docker-compose.id` for a string reference.
 Lab contracts also accept term records in tool and learning item lists and export their IDs.
 Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
 List them in a plan’s optional `readings` array to link them from the weekly plan and scope review.
 Keep the plan’s `notes` path for the instructor guide.
 
 > **Example.**
-> With `r` bound to the registry, add `readings = [r.topics."containers/storage".id, r.examples.data_loss_after_redeployment]` to a plan.
+> With `r` bound to the registry, add `readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment]` to a plan.
 
-Assign each concept, principle, tool and competency a unique lower snake_case `key` within its catalog.
+Use lowercase kebab-case for Nickel field names and local keys.
+Keep uppercase ID prefixes such as `CMP`, `LAB` and `EX` in full references.
+Give each concept, principle, tool and competency a unique `key` within its catalog.
 Set it in the wiki article for concepts, principles and tools and in the course Nickel source for competencies.
 Competency filenames use the key. The generated heading and catalog link show the full ID.
-For example, `r.competencies.reproduce_discrepancy` resolves to `"CMP:reproduce_discrepancy"`.
+For example, `r.competencies.reproduce-discrepancy` resolves to `"CMP:reproduce-discrepancy"`.
 Keep the key and ID when editing a display title.
 
 > **Example — Lecture Polls.**
 > [Lecture 7](../../lectures/lecture-07/lecture.ncl) imports `../../design/registry.ncl`.
-> A lab at `labs/lab-07/lab/lab.ncl` gets the same `CONCEPT@TOPIC:database//composite_key` with this expression.
+> A lab at `labs/lab-07/lab/lab.ncl` gets the same `CONCEPT@TOPIC:database//composite-key` with this expression.
 >
 > ```nickel
 > let r = import "../../../design/registry.ncl" in
-> r.concepts.composite_key.id
+> r.concepts.composite-key.id
 > ```
 
 From the course root, regenerate before building lectures or plans.
@@ -293,13 +295,13 @@ Give a segment a `ROLE:` tag only when its value does not already carry its type
 
 ```text
 OP@LAB-07//EX-02//ACT:inspect//adapt-lookup
-CONCEPT@TOPIC:containers/storage//bind_mount
+CONCEPT@TOPIC:containers/storage//bind-mount
 TOOL@TOPIC:shell//ripgrep
 ```
 
 A lone segment is a complete reference without `@`, because its tag already leads: `TOPIC:shell` and `TOPIC:containers/storage`.
 Use the defining topic in a term reference; membership in another topic is a relation, not another identity for the term.
-Competencies use `CMP:<key>`, such as `CMP:evaluate_repairs`. Weekly plans retain numbered IDs such as `PLAN-07`.
+Competencies use `CMP:<key>`, such as `CMP:evaluate-repairs`. Weekly plans retain numbered IDs such as `PLAN-07`.
 The operation example assumes an operation carries a local slug; until operations gain one, they are still referenced by 1-based position within their activity.
 
 ## Define a problem
@@ -407,14 +409,14 @@ The generated registry provides qualified IDs for linking to those definitions.
 Keep exercise-specific evidence prompts and assessment decisions with the exercise or check that uses them.
 Add `outcomes = (import "outcomes.ncl") r,` to `plan.ncl`.
 Write `outcomes.ncl` as a function `fun r => [...]` that receives the registry.
-Give each definition a stable `OUT-NN` ID and a unique snake_case `key` within its plan.
+Give each definition a stable `OUT-NN` ID and a unique kebab-case `key` within its plan.
 Keep both literal so the [registry generator](#shared-nickel-registry) can read them before the registry exists.
 Regenerate after adding or changing a binding.
 Use named bindings for lecture activities, lab activities, checks and outcome prerequisites.
 A single outcome can span several exercises or appear in just one session.
 
 > **Example — Lecture Polls.**
-> `r.outcomes.plan_07.trace_vote` exports `OUT@PLAN-07//OUT-01`.
+> `r.outcomes.plan-07.trace-vote` exports `OUT@PLAN-07//OUT-01`.
 > The loader checks the plan prefix before using `OUT-01` locally.
 
 Use [teaching.ncl](../plans/teaching.ncl) to look up a full definition by key from a plan, lecture or exercise.
@@ -429,8 +431,8 @@ Keep the original array in the plan for prerequisite order.
 > let teaching = import "../../../../../design/plans/teaching.ncl" in
 > let outcomes = teaching.outcomes (import "../../../../../design/plans/plan/PLAN-07/outcomes.ncl") in
 > {
->   instructor.evidence = [outcomes.trace_vote.criterion],
->   activities = [{ outcomes = [r.outcomes.plan_07.trace_vote] }],
+>   instructor.evidence = [outcomes.trace-vote.criterion],
+>   activities = [{ outcomes = [r.outcomes.plan-07.trace-vote] }],
 > }
 > ```
 
@@ -448,7 +450,7 @@ Record tested tools and evidence limits on each check.
 Keep instructor criteria out of `student` sections.
 Students only need the generated pages.
 
-Use `PLAN-NN/OUT-NN` in cross-plan references, including `extra_competencies` in the competency review.
+Use `PLAN-NN/OUT-NN` in cross-plan references, including `extra-competencies` in the competency review.
 Give each activity and check a unique ID.
 List prerequisite outcomes first.
 Enter minutes once per activity, even when several outcomes share it.
@@ -532,8 +534,8 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >   result = "The selected row shows A in poll 17.",
 >   role = "independent",
 >   tools = [r.tools.psql.id],
->   requires = [r.concepts.composite_key.id],
->   practises = [r.competencies.inspect_stored_state],
+>   requires = [r.concepts.composite-key.id],
+>   practises = [r.competencies.inspect-stored-state],
 > }
 > ```
 >
@@ -554,7 +556,8 @@ Split activities when the decision, support, working state or expected evidence 
 Use one local key per required behavior in the `capabilities` record.
 An empty record means the exercise requires no software.
 Give each `activities` entry a local `key` slug and set its `id` to `ACT@LAB-NN//EX-NN//<key>`.
-Use lowercase letters, digits and hyphens for the key, with lowercase letters for capability keys.
+Use lowercase kebab-case for activity and capability keys.
+Start each key with a letter and separate words with a single hyphen.
 Keep `requires` inside the exercise local and in teaching order.
 List registry bindings in each activity’s `outcomes`.
 Standalone lab validation checks the format and plan prefix.
@@ -577,7 +580,7 @@ let r = import "../../../../../design/registry.ncl" in
       key = "compare",
       id = "ACT@LAB-07//EX-04//compare",
       minutes = 15,
-      outcomes = [r.outcomes.plan_07.evaluate_candidates],
+      outcomes = [r.outcomes.plan-07.evaluate-candidates],
       task = "Choose a pair that distinguishes the candidates and compare their results.",
       support = "Supply a runner.",
       supplied = ["Original case and two candidates"],
@@ -590,15 +593,15 @@ let r = import "../../../../../design/registry.ncl" in
           result = "The predicted counts differ.",
           role = "independent",
           tools = [],
-          requires = ["CONCEPT@TOPIC:testing//test_oracle"],
+          requires = ["CONCEPT@TOPIC:testing//test-oracle"],
         },
         {
           key = "run-candidates",
           action = "Run the supplied candidates on that pair.",
           result = "Only one output agrees with the rule.",
           role = "guided",
-          tools = ["TOOL@TOPIC:python//python_interpreter"],
-          practises = ["CMP:evaluate_repairs"],
+          tools = ["TOOL@TOPIC:python//python-interpreter"],
+          practises = ["CMP:evaluate-repairs"],
         },
       ],
     },
@@ -612,10 +615,10 @@ A practical check in that exercise can set `checkpoint = "compare"` to reference
 #### Check a schedule
 
 Give each exercise the sum of its activity minutes.
-The exercise budgets and `routine_minutes` must fill the lab total.
-Put lecture and grading requirements in `software_need` on the corresponding activity or check.
-Use `no_software` with a reason for work that needs none.
-Use `software_requirements` in `lab.ncl` for a list of shared setup needs or remaining outline requirements.
+The exercise budgets and `routine-minutes` must fill the lab total.
+Put lecture and grading requirements in `software-need` on the corresponding activity or check.
+Use `no-software` with a reason for work that needs none.
+Use `software-requirements` in `lab.ncl` for a list of shared setup needs or remaining outline requirements.
 Move outline requirements to the relevant exercise, activity or check as the plan becomes detailed.
 
 Run the renderers below.
@@ -635,7 +638,7 @@ Use CONCEPT, PRIN and CMP IDs from the catalogues.
 Membership and reading links never supply teaching roles.
 
 - List lecture exposure in `lecture.introduce`.
-- For learning across an activity, use `teaching`, for example `teaching = { "%{r.principles.replacement_reuses_mounted_data.id}" = "guided" }`.
+- For learning across an activity, use `teaching`, for example `teaching = { "%{r.principles.replacement-reuses-mounted-data.id}" = "guided" }`.
   Record narrower links on the [operation](#activity-operations) where they apply.
   Activity `requires` orders earlier activities.
   Operation `requires` names prior learning.
@@ -668,7 +671,7 @@ Broken references fail validation.
 An omitted list is unknown.
 Use an empty list only for a reviewed absence.
 The defense has no lecture, so lecture requirements are inapplicable there.
-Use `no_software` to explain why an activity needs no software.
+Use `no-software` to explain why an activity needs no software.
 
 ### Review the two pilots together
 
@@ -742,7 +745,7 @@ Items with teaching links but no recorded membership appear separately.
 The time total counts each activity with explicit exposure or practice once, even when several items or outcomes share it.
 
 By default, missing roles are unknown.
-After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed_items = ["CONCEPT@TOPIC:containers/storage//named_volume"]` in the plan record.
+After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed-items = ["CONCEPT@TOPIC:containers/storage//named-volume"]` in the plan record.
 The review then marks missing exposure, practice or assessment as **Gap** for that item in that week.
 A dash means no outcome or prerequisite link was found in the reviewed plan.
 Revisit the list when editing the plan.
@@ -774,10 +777,10 @@ The additional rows in weeks 3, 4 and 7 record unknown roles and add no teaching
 
 - In the [persistence plan](../plans/plan/PLAN-03/plan.ncl), the instructor introduces the writable layer and named volume.
   Students practise inspecting mounts and compare their prediction with what survives replacement.
-  The summary check asks them to explain survival with a changed mount using [PRIN@TOPIC:containers/storage//replacement_reuses_mounted_data](../../wiki/containers/storage.md#replacement_reuses_mounted_data).
+  The summary check asks them to explain survival with a changed mount using [PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data](../../wiki/containers/storage.md#replacement-reuses-mounted-data).
   The Containers reading gives no evidence of practice with build caching.
 - In the [staging plan](../plans/plan/PLAN-04/plan.ncl), students investigate a service reachable only from the VM.
-  They inspect the [published port](../../wiki/networking.md#published_port), which belongs to both Containers and Networking, and trace the proxy route.
+  They inspect the [published port](../../wiki/networking.md#published-port), which belongs to both Containers and Networking, and trace the proxy route.
   The Networking reading alone would hide that overlap.
   The task gives no reason to count storage again.
 - In the [vote count plan](../plans/plan/PLAN-07/plan.ncl), ACT@LAB-07//EX-02//join draws on database inspection, log correlation and source navigation.
@@ -801,7 +804,7 @@ Follow its link for the prompt and limits.
 An unplaced check has unknown order.
 Guidance left unspecified stays unknown.
 
-Use `reviewed_items` only after reviewing that week’s mapping for the item.
+Use `reviewed-items` only after reviewing that week’s mapping for the item.
 A missing role is a confirmed gap only if every week through use has been reviewed for it.
 A later role can still be visible when earlier coverage is unknown.
 Generating the prerequisite review requires the same pinned labs checkout as weekly plan validation.
@@ -816,20 +819,20 @@ uv run pytest design/helpers/tests/test_prerequisites.py
 > A student matches `POST /polls/17/vote` to the FastAPI route `POST /polls/{poll_id}/vote`, then follows the handler to the write.
 > FastAPI also manages application lifespan.
 > Locating the write requires no decision about startup or shutdown.
-> The `repeat-lookup` operation of `ACT@LAB-07//EX-02//inspect` assumes [source navigation](../competencies/cmp/locate_code.md).
+> The `repeat-lookup` operation of `ACT@LAB-07//EX-02//inspect` assumes [source navigation](../competencies/cmp/locate-code.md).
 > Guided practice in `ACT@LAB-07//EX-02//join` comes later.
 > The filter demonstration samples stored state, leaving independent navigation untested.
 
 ## Review planned tool exposure
 
 The [matrix and weekly summary](../curriculum/tools.md) cover all plans in week order.
-Keep `lecture`, `staff_tools` and each literal `id` assignment on separate lines so evidence links can point to the corresponding source lines.
+Keep `lecture`, `staff-tools` and each literal `id` assignment on separate lines so evidence links can point to the corresponding source lines.
 Keep tool IDs in the teaching records.
 Each category is independent.
 
-- Use the top-level `staff_tools` array for interfaces staff provision.
+- Use the top-level `staff-tools` array for interfaces staff provision.
   Supply alone gives no student exposure or practice credit.
-- In `lecture`, use `mentioned_tools` and `demonstrated_tools` arrays of TOOL IDs.
+- In `lecture`, use `mentioned-tools` and `demonstrated-tools` arrays of TOOL IDs.
   An omitted array means unknown.
   An empty array means reviewed with no tools in that category.
 - Select tools in each operation’s `tools` array.
@@ -837,10 +840,10 @@ Each category is independent.
   Demonstrations and assumptions give no practice credit.
   An unmapped operation leaves the lab list incomplete.
   Other catalogue options receive no credit.
-- For checks classified as `Quiz` or `Sample` in [competencies.ncl](../curriculum/competencies.ncl), list `tested_tools` using the same array convention.
+- For checks classified as `Quiz` or `Sample` in [competencies.ncl](../curriculum/competencies.ncl), list `tested-tools` using the same array convention.
   Include only tools the question tests or the individual practical check requires students to use.
   The [repair rubrics](../assessment/assessment.md#verify-the-first-repair) call for OpenObserve and pgAdmin at separate checkpoints.
-  The optional debugger observation and the proposed quiz about test inputs each have `tested_tools = []`.
+  The optional debugger observation and the proposed quiz about test inputs each have `tested-tools = []`.
 
 A question mark alongside named tools means the list may be incomplete.
 The report counts each newly encountered interface once per week, even when several operations use it.
@@ -897,16 +900,16 @@ The [template](review.template.html) contains the offline controls and course-wi
 - Keep the stable plan keys in [teaching plans](../plans/README.md) and [competencies.ncl](../curriculum/competencies.ncl) aligned.
   Each plan supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
-  List registry references such as `cmp.trace_behavior` in each target’s `practice` array and map each check ID in `check_targets` to the narrower action or result it covers.
+  List registry references such as `cmp.trace-behavior` in each target’s `practice` array and map each check ID in `check-targets` to the narrower action or result it covers.
   Use the `targets` on each Week 7 plan outcome.
-  In `gaps`, use keys such as `"%{cmp.trace_behavior}"` to describe each competency’s remaining limit, including those with no scheduled practice.
+  In `gaps`, use keys such as `"%{cmp.trace-behavior}"` to describe each competency’s remaining limit, including those with no scheduled practice.
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
 - Edit local actions, prerequisites, checkpoints and evidence limits in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).
   Classify each check in the competency file by agreement and evidence type.
   The pilot inherits the counting plan’s prerequisites at entry.
-  Use `extra_competencies` for other skills practised by the same outcome, including skills developed further in later sessions.
+  Use `extra-competencies` for other skills practised by the same outcome, including skills developed further in later sessions.
   These links do not impose prerequisites.
 - Put prerequisites before dependents in both schedules.
   A cycle always contains a self-reference or forward edge, so the ordering check rejects cycles as well as unknown prerequisites.

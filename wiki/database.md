@@ -6,8 +6,6 @@ Regenerate with build.py.
 
 # Identifying rows and tracking changes
 
-<a id="composite_key"></a>
-
 ## Composite key
 
 A composite key is a minimal set of two or more columns whose values together identify one row.
@@ -22,9 +20,7 @@ A combination that happens to be unique in a sample needs a uniqueness guarantee
 > A voter can appear in several polls.
 > The same pair can recur in a history of changes.
 
-Worked examples · [Data loss after redeployment](examples/data_loss_after_redeployment.md) · [A meal change with the right total](examples/meal_counts.md)
-
-<a id="current_state_and_event_history"></a>
+Worked examples · [Data loss after redeployment](examples/data-loss-after-redeployment.md) · [A meal change with the right total](examples/meal-counts.md)
 
 ## Current state and event history
 
@@ -41,11 +37,11 @@ Several events can contribute to one current value, and different histories can 
 > A current choice of B could be the first vote or a switch from A.
 > The accepted events distinguish those histories.
 
-See also · [Composite key](database.md#composite_key)
+See also · [Composite key](database.md#composite-key)
 
-Worked examples · [A meal change with the right total](examples/meal_counts.md)
+Worked examples · [A meal change with the right total](examples/meal-counts.md)
 
-<a id="latest_accepted_update"></a>
+<a id="latest-accepted-update"></a>
 
 ## The latest accepted update determines a replacement value
 
@@ -59,11 +55,11 @@ For increments, the last change alone cannot tell you the total.
 > Reverse the order and it is 12A.
 > Query the current reservation for that passenger and flight to check each prediction.
 
-See also · [Composite key](database.md#composite_key) · [Current state and event history](database.md#current_state_and_event_history)
+See also · [Composite key](database.md#composite-key) · [Current state and event history](database.md#current-state-and-event-history)
 
-Worked examples · [A meal change with the right total](examples/meal_counts.md)
+Worked examples · [A meal change with the right total](examples/meal-counts.md)
 
-<a id="moving_preserves_total"></a>
+<a id="moving-preserves-total"></a>
 
 ## Moving one item between groups preserves the total
 
@@ -78,9 +74,9 @@ Checking the total alone cannot detect a move to the wrong group.
 > Count a missing row as zero.
 > Adding a third passenger instead raises the total by one.
 
-See also · [Test oracle](testing.md#test_oracle)
+See also · [Test oracle](testing.md#test-oracle)
 
-Worked examples · [A meal change with the right total](examples/meal_counts.md)
+Worked examples · [A meal change with the right total](examples/meal-counts.md)
 
 ## Read a stored result
 
@@ -125,7 +121,7 @@ Its server stores data in tables and executes SQL statements sent by clients suc
 
 ## Worked examples
 
-- [Data loss after redeployment](examples/data_loss_after_redeployment.md)
-- [A meal change with the right total](examples/meal_counts.md)
+- [Data loss after redeployment](examples/data-loss-after-redeployment.md)
+- [A meal change with the right total](examples/meal-counts.md)
 
 [All concepts](README.md#concepts)

@@ -1,0 +1,58 @@
+---
+status: open
+iteration: "S27"
+owner: "Exam coordinator"
+likelihood: medium
+impact: high
+---
+
+<!--
+This file is generated. Do not edit it directly.
+Edit design/risks/risk/revealing-repairs.ncl or its imports instead.
+Regenerate with render_risk_records.py.
+-->
+
+# RISK:revealing-repairs · Repair candidates give away the diagnosis
+
+A student may earn credit by reciting a rehearsed diagnosis or reversing the known fault without testing alternatives or explaining a changed case.
+
+## Likelihood
+
+The [initial repository](../../assessment/exam.md#lab-10) contains the solution candidates.
+No shortcut trial has established whether the rubric catches this.
+
+## Impact
+
+An apparent demonstration could inflate [TOS:cohort-attainment](../../threshold-of-success/tos/cohort-attainment.md) and leave an unsupported pass under [TOS:supported-passes](../../threshold-of-success/tos/supported-passes.md).
+
+## Response to test
+
+### Review trigger
+
+Review before each incident release.
+Flag any minimum awarded for replay alone or a choice supplied by a hint.
+
+### Prevention
+
+Keep the working source and all diffs available.
+Require competing predictions from the symptom, matched observations, a working comparison and a possible falsifier.
+Change one condition live and observe the student justify both repair predictions before execution, then choose and interpret a check.
+
+### If triggered
+
+Identify the unsupported judgment.
+Revise the prompt or scoring example and repeat calibration with the same access to patches.
+
+### Verification
+
+Use the [exam pilot checks](../../checks.md#exam-pilot-and-grading) for the supervised investigation (TASK-95) and marking calibration (TASK-98).
+Have two TAs independently score the [memorized and justified reversals](../../assessment/grading.md#worked-example--reversing-the-fault) and compare which choices they credited.
+
+### Remaining exposure
+
+Even sound justification cannot prove unaided discovery of the original fault.
+
+## Next review
+
+Next review proposed for 2027-01-11 or at the trigger, whichever comes first.
+See [review responsibilities](../README.md#s27-review) and the [exam pilot](../../checks.md#exam-pilot-and-grading).

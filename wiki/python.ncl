@@ -7,7 +7,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:python//uv",
       key = "uv",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "uv",
       definition = m%"
         uv is a Python package and project manager.
@@ -20,7 +20,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:python//ruff",
       key = "ruff",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Ruff",
       definition = m%"
         Ruff is a Python linter and formatter.
@@ -31,18 +31,18 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:python//pyright",
       key = "pyright",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Pyright",
       definition = m%"
         Pyright is a static type checker for Python.
         It uses annotations and inferred types to detect incompatible uses of values without running the program.
       "%,
     },
-    python_interpreter = {
-      id = "TOOL@TOPIC:python//python_interpreter",
-      key = "python_interpreter",
+    python-interpreter = {
+      id = "TOOL@TOPIC:python//python-interpreter",
+      key = "python-interpreter",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Python interpreter",
       definition = m%"
         A Python interpreter executes Python code from scripts, modules or an interactive prompt.
@@ -53,7 +53,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:python//poe",
       key = "poe",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Poe the Poet (poe)",
       definition = m%"
         Poe the Poet (`poe`) is a task runner for Python projects.
@@ -64,7 +64,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:python//ty",
       key = "ty",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "ty",
       definition = m%"
         ty is a static type checker and language server for Python.
@@ -79,7 +79,7 @@ let r = import "registry.ncl" in
       tools.uv,
       tools.ruff,
       tools.pyright,
-      tools.python_interpreter,
+      tools.python-interpreter,
       tools.poe,
       tools.ty,
     ],

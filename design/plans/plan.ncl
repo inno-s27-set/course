@@ -12,7 +12,7 @@ let Session = import "session.ncl" in
   question | optional | contracts.text,
   problem | optional | contracts.problem,
   quiz | optional | String,
-  key | optional | String,
+  key | optional | contracts.key,
   title | String,
   readings | optional | Array String,
   status | optional | String,

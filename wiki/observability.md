@@ -46,7 +46,7 @@ Its spans record timed operations and their relationships.
 A handler span can contain a database call in the same request.
 Adding their durations would count that interval twice.
 A distributed trace follows work across service processes.
-Compare the [timing boundaries](testing.md#measurement_boundary) before attributing a gap between client and server times to any one component.
+Compare the [timing boundaries](testing.md#measurement-boundary) before attributing a gap between client and server times to any one component.
 
 ## OpenObserve
 
@@ -55,7 +55,7 @@ A request ID can connect log entries from several services.
 
 ## Worked examples
 
-- [A greenhouse at 20 °F](examples/wrong_temperature.md)
-- [Three explanations for a shortened journey](examples/missing_minutes.md)
+- [A greenhouse at 20 °F](examples/wrong-temperature.md)
+- [Three explanations for a shortened journey](examples/missing-minutes.md)
 
 [All concepts](README.md#concepts)

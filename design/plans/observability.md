@@ -1,7 +1,7 @@
 # Observability in a modular monolith
 
 Student reading and examples in [Following requests through telemetry](../../wiki/observability.md).
-Worked investigation in [A greenhouse at 20 °F](../../wiki/examples/wrong_temperature.md).
+Worked investigation in [A greenhouse at 20 °F](../../wiki/examples/wrong-temperature.md).
 
 ## Worked example
 
@@ -32,7 +32,7 @@ The vote investigation remains a proposal.
 
 ## Teaching notes
 
-For the [Lecture Polls project](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project), match the browser request for a changed vote to a server event for the same request.
+For the [Lecture Polls project](../course-decisions/cdr/evaluate-lecture-polls.md#teaching-project), match the browser request for a changed vote to a server event for the same request.
 Ask what additional evidence would show that the change persisted.
 
 Assume a modular FastAPI backend for this lab.
@@ -116,7 +116,7 @@ Ask students to check the environment, filters, time range and whether the appli
 
 ## Proposal — Correlate a changed vote with a handler event
 
-Retain for [request tracing](../competencies/cmp/trace_behavior.md) when overlapping requests have distinct IDs and independent commit evidence.
+Retain for [request tracing](../competencies/cmp/trace-behavior.md) when overlapping requests have distinct IDs and independent commit evidence.
 
 Proposed exercise.
 Identify which of two events belongs to Ana’s change and show separately whether the change committed.
@@ -139,4 +139,4 @@ See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints
 
-Use the [investigation budget](../constraints/con/investigation_time.md) to limit the case to one poll.
+Use the [investigation budget](../constraints/con/investigation-time.md) to limit the case to one poll.

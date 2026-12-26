@@ -3,11 +3,11 @@ let r = import "registry.ncl" in
   id = "TOPIC:devshell",
 
   tools = {
-    vs_code = {
-      id = "TOOL@TOPIC:devshell//vs_code",
-      key = "vs_code",
+    vs-code = {
+      id = "TOOL@TOPIC:devshell//vs-code",
+      key = "vs-code",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "VS Code",
       definition = "Visual Studio Code (VS Code) is a source code editor with an integrated terminal, debugging tools and extensions for individual languages.",
     },
@@ -15,7 +15,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:devshell//nix",
       key = "nix",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Nix",
       definition = "Nix is a package manager and build system that can provide a project-specific development shell with a defined set of tools and dependencies.",
     },
@@ -23,7 +23,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:devshell//nickel",
       key = "nickel",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Nickel",
       definition = m%"
         Nickel is a configuration language for defining, combining and validating structured data.
@@ -42,7 +42,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:devshell//direnv",
       key = "direnv",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "direnv",
       definition = "direnv is a shell extension that loads environment variables from an authorized `.envrc` file on entering a directory and restores the previous environment on leaving it.",
     },
@@ -50,7 +50,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:devshell//pnpm",
       key = "pnpm",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "pnpm",
       definition = m%"
         pnpm is a JavaScript package manager.
@@ -61,7 +61,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:devshell//gitlens",
       key = "gitlens",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "GitLens",
       definition = "GitLens is a VS Code extension that displays Git history alongside source code, including the commit that last changed a line.",
     },
@@ -151,7 +151,7 @@ let r = import "registry.ncl" in
           [Back to symptoms](README.md#symptoms)
         "%,
         },
-        tools.vs_code,
+        tools.vs-code,
         tools.nix,
         tools.nickel,
         tools.direnv,

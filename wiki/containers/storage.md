@@ -6,8 +6,6 @@ Regenerate with build.py.
 
 # Where containers store data
 
-<a id="container_writable_layer"></a>
-
 ## Container writable layer
 
 The writable layer stores changes a container makes to its own filesystem outside mounted paths.
@@ -17,9 +15,7 @@ Each container has its own layer, even when two containers use the same image.
 > Mount a volume at `/backup` and write a file to an unmounted `/data` directory.
 > Removing the container deletes that file even if you keep the volume.
 
-See also · [Named volume](storage.md#named_volume)
-
-<a id="named_volume"></a>
+See also · [Named volume](storage.md#named-volume)
 
 ## Named volume
 
@@ -31,9 +27,7 @@ The volume name identifies the storage and the mount destination identifies wher
 > A replacement can mount `scratch` at the same destination.
 > Compare the actual volume names on the Docker host.
 
-Worked examples · [Data loss after redeployment](../examples/data_loss_after_redeployment.md) · [A thumbnail job succeeds on its second run](../examples/second_run.md)
-
-<a id="bind_mount"></a>
+Worked examples · [Data loss after redeployment](../examples/data-loss-after-redeployment.md) · [A thumbnail job succeeds on its second run](../examples/second-run.md)
 
 ## Bind mount
 
@@ -46,9 +40,9 @@ A bind mount makes a specific host file or directory accessible at a path inside
 > Check the mount type and resolved source.
 > A different host directory can make retained files appear to vanish.
 
-See also · [Named volume](storage.md#named_volume)
+See also · [Named volume](storage.md#named-volume)
 
-<a id="restart_preserves_writable_layer"></a>
+<a id="restart-preserves-writable-layer"></a>
 
 ## A container keeps its writable layer across restarts
 
@@ -61,11 +55,11 @@ Removing the container discards that layer.
 > A new container from the same image has its own layer and lacks that file.
 > Compare container IDs to check whether a replacement occurred.
 
-See also · [Container writable layer](storage.md#container_writable_layer)
+See also · [Container writable layer](storage.md#container-writable-layer)
 
-Worked examples · [Data loss after redeployment](../examples/data_loss_after_redeployment.md)
+Worked examples · [Data loss after redeployment](../examples/data-loss-after-redeployment.md)
 
-<a id="replacement_reuses_mounted_data"></a>
+<a id="replacement-reuses-mounted-data"></a>
 
 ## A replacement can reuse mounted data
 
@@ -77,9 +71,9 @@ A replacement container can read previously saved files if it mounts the same re
 > Reuse the same volume at `/data` and the vote remains visible.
 > Mount an empty volume there and the original volume still holds the vote, but the database can no longer see it.
 
-See also · [Named volume](storage.md#named_volume) · [Bind mount](storage.md#bind_mount)
+See also · [Named volume](storage.md#named-volume) · [Bind mount](storage.md#bind-mount)
 
-Worked examples · [Data loss after redeployment](../examples/data_loss_after_redeployment.md)
+Worked examples · [Data loss after redeployment](../examples/data-loss-after-redeployment.md)
 
 ## Trace an image to a running container
 
@@ -140,18 +134,16 @@ Verify the [starting data](../experiments.md) separately before each case.
 Docker builds images and runs applications in containers.
 An image packages the application and its dependencies, and a container is an instance of that image.
 
-<a id="docker_compose"></a>
-
 ## Docker Compose
 
 Docker Compose defines and runs multi-container applications.
 A Compose file describes services, the networks they share and the volumes they use for storage.
 
-Shared terms · [Published port](../networking.md#published_port)
+Shared terms · [Published port](../networking.md#published-port)
 
 ## Worked examples
 
-- [Data loss after redeployment](../examples/data_loss_after_redeployment.md)
-- [A thumbnail job succeeds on its second run](../examples/second_run.md)
+- [Data loss after redeployment](../examples/data-loss-after-redeployment.md)
+- [A thumbnail job succeeds on its second run](../examples/second-run.md)
 
 [All concepts](../README.md#concepts)

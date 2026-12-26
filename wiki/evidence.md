@@ -19,9 +19,9 @@ An interpretation explains what you think it means.
 “Request r8 returned an empty list” is an observation.
 “The database lost the records” is an interpretation that still needs a storage check.
 
-Worked examples · [Three explanations for a shortened journey](examples/missing_minutes.md)
+Worked examples · [Three explanations for a shortened journey](examples/missing-minutes.md)
 
-<a id="run_record"></a>
+<a id="run-record"></a>
 
 ## Investigation record
 
@@ -42,7 +42,7 @@ Link repeated attempts by case name.
 Keep their [request IDs](observability.md) distinct.
 Label any later database read with its own time and note intervening writes.
 
-<a id="scope_of_evidence"></a>
+<a id="scope-of-evidence"></a>
 
 ## Evidence supports a claim only under the observed conditions
 
@@ -57,7 +57,7 @@ Check the query and intervening writes before claiming a cause.
 
 ## Worked examples
 
-- [Three explanations for a shortened journey](examples/missing_minutes.md)
-- [Two shipping repairs pass the original checks](examples/shipping_fee.md)
+- [Three explanations for a shortened journey](examples/missing-minutes.md)
+- [Two shipping repairs pass the original checks](examples/shipping-fee.md)
 
 [All concepts](README.md#concepts)

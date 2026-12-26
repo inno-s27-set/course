@@ -13,7 +13,7 @@ PLAN = """{
       action = "Compare.",
       criterion = "Use counts.",
       limit = "One poll.",
-      targets = ["CMP:evaluate_repairs"],
+      targets = ["CMP:evaluate-repairs"],
       rationale = "A worked case supplies the choice.",
     },
   ],
@@ -23,9 +23,9 @@ PLAN = """{
 LAB = """{
   id = "LAB-01",
   minutes = 180,
-  routine_minutes = 80,
+  routine-minutes = 80,
   environment = "Local replay",
-  stack = ["TOOL@TOPIC:python//python_interpreter"],
+  stack = ["TOOL@TOPIC:python//python-interpreter"],
   exercises = { "EX-01" = import "exercises/exercise-01/exercise.ncl" },
 }
 """
@@ -47,7 +47,7 @@ EX = """{
       kind = "Sample",
       evidence = "Prediction",
       limit = "On paper",
-      no_software = "Read the prediction.",
+      no-software = "Read the prediction.",
     },
     {
       id = "verdict",
@@ -56,7 +56,7 @@ EX = """{
       kind = "Sample",
       evidence = "Counts",
       limit = "One input",
-      software_need = "Supply two independent replay inputs.",
+      software-need = "Supply two independent replay inputs.",
     },
   ],
   activities = [
@@ -66,7 +66,7 @@ EX = """{
       task = "Run the two candidates.",
       support = "Show the runner.",
       outcomes = ["OUT-01"],
-      operations = [{id = "run-both", action = "Run both.", result = "Two counts.", role = "guided", tools = ["TOOL@TOPIC:python//python_interpreter"]}],
+      operations = [{id = "run-both", action = "Run both.", result = "Two counts.", role = "guided", tools = ["TOOL@TOPIC:python//python-interpreter"]}],
     },
     {
       id = "judge",

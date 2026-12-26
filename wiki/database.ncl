@@ -3,11 +3,11 @@ let r = import "registry.ncl" in
   id = "TOPIC:database",
 
   concepts = {
-    composite_key = {
-      id = "CONCEPT@TOPIC:database//composite_key",
-      key = "composite_key",
+    composite-key = {
+      id = "CONCEPT@TOPIC:database//composite-key",
+      key = "composite-key",
       kind = "concept",
-      course_term = true,
+      course-term = true,
       title = "Composite key",
       definition = m%"
         A composite key is a minimal set of two or more columns whose values together identify one row.
@@ -30,11 +30,11 @@ let r = import "registry.ncl" in
         },
       ],
     },
-    current_state_and_event_history = {
-      id = "CONCEPT@TOPIC:database//current_state_and_event_history",
-      key = "current_state_and_event_history",
+    current-state-and-event-history = {
+      id = "CONCEPT@TOPIC:database//current-state-and-event-history",
+      key = "current-state-and-event-history",
       kind = "concept",
-      course_term = true,
+      course-term = true,
       title = "Current state and event history",
       definition = m%"
         Current state describes what holds now.
@@ -57,16 +57,16 @@ let r = import "registry.ncl" in
         "%
         },
       ],
-      related = [r.concepts.database.composite_key.id],
+      related = [r.concepts.database.composite-key.id],
     },
   },
 
   principles = {
-    latest_accepted_update = {
-      id = "PRIN@TOPIC:database//latest_accepted_update",
-      key = "latest_accepted_update",
+    latest-accepted-update = {
+      id = "PRIN@TOPIC:database//latest-accepted-update",
+      key = "latest-accepted-update",
       kind = "principle",
-      course_term = true,
+      course-term = true,
       title = "The latest accepted update determines a replacement value",
       definition = m%"
         When each accepted update replaces a value, the last accepted update for each key gives its current value.
@@ -83,13 +83,13 @@ let r = import "registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts.database.composite_key.id, r.concepts.database.current_state_and_event_history.id],
+      related = [r.concepts.database.composite-key.id, r.concepts.database.current-state-and-event-history.id],
     },
-    moving_preserves_total = {
-      id = "PRIN@TOPIC:database//moving_preserves_total",
-      key = "moving_preserves_total",
+    moving-preserves-total = {
+      id = "PRIN@TOPIC:database//moving-preserves-total",
+      key = "moving-preserves-total",
       kind = "principle",
-      course_term = true,
+      course-term = true,
       title = "Moving one item between groups preserves the total",
       definition = m%"
         If each item belongs to exactly one group, moving an item subtracts one from one count and adds one to another.
@@ -107,7 +107,7 @@ let r = import "registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts.testing.test_oracle.id],
+      related = [r.concepts.testing.test-oracle.id],
     },
   },
 
@@ -116,7 +116,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:database//psql",
       key = "psql",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "psql",
       definition = m%"
         psql is a command-line client for PostgreSQL.
@@ -127,7 +127,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:database//pgadmin",
       key = "pgadmin",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "pgAdmin",
       definition = m%"
         pgAdmin is a graphical administration and query tool for PostgreSQL.
@@ -138,7 +138,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:database//postgresql",
       key = "postgresql",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "PostgreSQL",
       definition = m%"
         PostgreSQL is a relational database management system.
@@ -150,10 +150,10 @@ let r = import "registry.ncl" in
   article = {
     title = "Identifying rows and tracking changes",
     sections = [
-      concepts.composite_key,
-      concepts.current_state_and_event_history,
-      principles.latest_accepted_update,
-      principles.moving_preserves_total,
+      concepts.composite-key,
+      concepts.current-state-and-event-history,
+      principles.latest-accepted-update,
+      principles.moving-preserves-total,
       {
         title = "Read a stored result",
         introduction = m%"

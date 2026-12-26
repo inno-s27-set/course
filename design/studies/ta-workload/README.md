@@ -24,7 +24,7 @@ Each array entry represents one arrival in minutes after the named event.
 | ----------------- | ---------------------------------------- |
 | `support`         | After the quiz and TA briefing           |
 | `first`, `last`   | At the first or last eligible checkpoint |
-| `peer_review_end` | After the investigations and peer review |
+| `peer-review-end` | After the investigations and peer review |
 
 Applying the same offsets to other plans lets you compare schedules under the same assumptions.
 Actual student demand and progress may differ.

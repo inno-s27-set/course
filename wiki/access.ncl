@@ -7,7 +7,7 @@ let r = import "registry.ncl" in
       id = "CONCEPT@TOPIC:access//authorization",
       key = "authorization",
       kind = "concept",
-      course_term = true,
+      course-term = true,
       title = "Authorization",
       definition = m%"
         Authorization determines whether an actor may perform an action on a particular resource.

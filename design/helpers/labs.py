@@ -59,7 +59,7 @@ def index_lab(checkout, lab):
         if "checkpoint" in check:
             raise ValueError(f"{ident}: put practical checkpoints in the owning exercise")
         localize_outcomes(check, plan_id)
-    total = lab["routine_minutes"]
+    total = lab["routine-minutes"]
     shared = sum(minutes for minutes, _ in ROUTINE)
     if total not in (0, shared):
         raise ValueError(f"{ident}: shared routine must be 0 or {shared} minutes")

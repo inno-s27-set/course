@@ -30,7 +30,7 @@ status: {record['status']}
 
 ## Design implications
 
-{record['design_implications']}
+{record['design-implications']}
 
 ## Evidence
 

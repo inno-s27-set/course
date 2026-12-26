@@ -3,7 +3,7 @@ let Title = std.contract.Sequence [Text, std.string.Matches "^[^\\r\\n]+$"] in
 let Choice = fun choices => std.contract.from_predicate (fun x => std.array.elem x choices) in
 let Unique = std.contract.from_predicate (fun xs => xs == std.array.dedup xs) in
 let Strings = std.contract.Sequence [ Array Text, Unique] in
-let Segment = "[a-z][a-z0-9]*(_[a-z0-9]+)*" in
+let Segment = "[a-z][a-z0-9]*(-[a-z0-9]+)*" in
 let TopicPath = "%{Segment}(/%{Segment})*" in
 let ItemPattern = "^(((CONCEPT|PRIN)@TOPIC:%{TopicPath}//%{Segment})|CMP:%{Segment})$" in
 # Registry terms carry metadata. Keep references as IDs in exported plans and labs.
@@ -16,7 +16,9 @@ in
 let ItemId = Reference ItemPattern in
 let CompetencyId = std.string.Matches "^CMP:%{Segment}$" in
 let ToolId = Reference "^TOOL@TOPIC:%{TopicPath}//%{Segment}$" in
-let LocalId = std.string.Matches "^[a-zA-Z0-9_-]+$" in
+let LocalId = std.string.Matches "^%{Segment}$" in
+let Scope = "(PLAN-[0-9]{2}|LAB-[0-9]{2}//EX-[0-9]{2})//" in
+let OperationId = std.string.Matches "^(%{Segment}|OP@%{Scope}ACT:%{Segment}//%{Segment})$" in
 let Role = Choice ["assume", "introduce", "guided", "independent", "practise"] in
 let Teaching =
   std.contract.Sequence [
@@ -37,7 +39,7 @@ in
 let OutcomeId = std.string.Matches "^OUT-[0-9]{2}$" in
 let OutcomeRef = std.string.Matches "^(OUT@PLAN-[0-9]{2}//)?OUT-[0-9]{2}$" in
 let Outcome = {
-  key | optional | std.string.Matches "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
+  key | optional | LocalId,
   id | OutcomeId,
   level | Choice ["Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"],
   requires | Array OutcomeRef | Unique,
@@ -51,9 +53,8 @@ let Outcome = {
 in
 let Operation = {
   # `key` is the local slug; `id` is that slug or the full OP@ identity.
-  key | optional | std.string.Matches "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
-  id
-    | std.string.Matches "^([a-z][a-z0-9]*(-[a-z0-9]+)*|OP@(PLAN|LAB)-[0-9]{2}//(EX-[0-9]{2}//)?ACT:[a-z][a-z0-9_-]*//[a-z][a-z0-9]*(-[a-z0-9]+)*)$",
+  key | optional | LocalId,
+  id | OperationId,
   action | Title,
   result | Title,
   role | Role,
@@ -74,9 +75,9 @@ in
 let Activity = {
   problem | optional | Problem,
   # `key` is the local slug; `id` is that slug or the full ACT@ identity.
-  key | optional | std.string.Matches "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+  key | optional | LocalId,
   id
-    | std.string.Matches "^([a-z][a-z0-9]*(-[a-z0-9]+)*|ACT@(PLAN|LAB)-[0-9]{2}//(EX-[0-9]{2}//)?[a-z][a-z0-9_-]*)$",
+    | std.string.Matches "^(%{Segment}|ACT@%{Scope}%{Segment})$",
   actor | optional | Choice ["student", "staff"],
   minutes | std.number.PosNat,
   outcomes | Array OutcomeRef | Unique | std.array.NonEmpty,
@@ -122,32 +123,33 @@ in
   choice = Choice,
   unique = Unique,
   strings = Strings,
-  key = std.string.Matches "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
+  key = LocalId,
   status = Choice ["current", "proposed", "retired"],
-  lab_id = std.string.Matches "^LAB-[0-9]{2}$",
-  lab_exercise_id = std.string.Matches "^EX-[0-9]{2}$",
+  lab-id = std.string.Matches "^LAB-[0-9]{2}$",
+  lab-exercise-id = std.string.Matches "^EX-[0-9]{2}$",
   # An exercise `id` is its local EX-NN key or the full EX@ identity.
-  lab_exercise_ref = std.string.Matches "^(EX-[0-9]{2}|EX@LAB-[0-9]{2}//EX-[0-9]{2})$",
-  local_id = LocalId,
-  item_id = ItemId,
+  lab-exercise-ref = std.string.Matches "^(EX-[0-9]{2}|EX@LAB-[0-9]{2}//EX-[0-9]{2})$",
+  local-id = LocalId,
+  item-id = ItemId,
+  operation-id = OperationId,
   operation = Operation,
-  competency_id = CompetencyId,
-  assumption_id = std.string.Matches "^ASM:%{Segment}$",
-  constraint_id = std.string.Matches "^CON:%{Segment}$",
-  pain_point_id = std.string.Matches "^PP:%{Segment}$",
-  tos_id = std.string.Matches "^TOS:%{Segment}$",
-  risk_id = std.string.Matches "^RISK:%{Segment}$",
-  decision_id = std.string.Matches "^CDR:%{Segment}$",
-  tool_id = ToolId,
+  competency-id = CompetencyId,
+  assumption-id = std.string.Matches "^ASM:%{Segment}$",
+  constraint-id = std.string.Matches "^CON:%{Segment}$",
+  pain-point-id = std.string.Matches "^PP:%{Segment}$",
+  tos-id = std.string.Matches "^TOS:%{Segment}$",
+  risk-id = std.string.Matches "^RISK:%{Segment}$",
+  decision-id = std.string.Matches "^CDR:%{Segment}$",
+  tool-id = ToolId,
   capabilities =
     std.contract.Sequence [
-      std.record.FieldsMatch "^[a-z0-9_-]+$",
+      std.record.FieldsMatch "^%{Segment}$",
       { _ : Text },
     ],
   teaching = Teaching,
   slide = Slide,
-  slide_coverage = SlideCoverage,
-  boppps_phase = BopppsPhase,
+  slide-coverage = SlideCoverage,
+  boppps-phase = BopppsPhase,
   sections = Sections,
   outcome = Outcome,
   problem = Problem,
@@ -161,8 +163,8 @@ in
     checkpoint | optional | LocalId,
     items | optional | Array ItemId | Unique,
     guidance | optional | Text,
-    tested_tools | optional | Array ToolId | Unique,
-    software_need | optional | Text,
-    no_software | optional | Text,
+    tested-tools | optional | Array ToolId | Unique,
+    software-need | optional | Text,
+    no-software | optional | Text,
   },
 }

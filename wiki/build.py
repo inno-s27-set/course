@@ -131,7 +131,7 @@ def load(root=None):
     keys = set()
     for entry in model["entries"]:
         term = entry["section"]
-        if not term.get("course_term"):
+        if not term.get("course-term"):
             continue
         ref = entry["id"]
         kind, key = term["kind"], term["key"]
@@ -139,7 +139,7 @@ def load(root=None):
             raise ValueError(f"duplicate key {key} among course {kind}s")
         keys.add((kind, key))
         terms[ref] = {**term, "page": entry["page"]}
-    return {**spec, **model, "bindings": bindings, "course_terms": terms, "articles": articles}
+    return {**spec, **model, "bindings": bindings, "course-terms": terms, "articles": articles}
 
 
 def slug(heading):
@@ -224,7 +224,7 @@ def render(spec):
                 blocks.append(section["introduction"])
             blocks.extend(inline_example(example) for example in examples)
             if "body" in section:
-                if section.get("continue_paragraph") and not examples:
+                if section.get("continue-paragraph") and not examples:
                     blocks[-1] += "\n" + section["body"]
                 else:
                     blocks.append(section["body"])

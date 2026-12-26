@@ -6,10 +6,10 @@ let assessment = "design/assessment/assessment.md" in
 let point = fun loc when_ label =>
   { plan = "PLAN-11", location = loc, timing = when_, anchor = label }
 in
-let end = point "exam" "week_end" "Scheduled defense completed" in
+let end = point "exam" "week-end" "Scheduled defense completed" in
 let live = fun label src target level task aid =>
   {
-    at = point "exam" "week_end" label,
+    at = point "exam" "week-end" label,
     source = src,
     item = target,
     evidence = "planned",
@@ -31,8 +31,8 @@ let review = fun src kind extent targets topic note =>
     limits = note
   }
 in
-let replay = [c.run_known_revision, c.reproduce_discrepancy, c.trace_behavior] in
-let reasoning = [c.diagnose_discrepancy, c.evaluate_repairs, c.evaluate_check, c.communicate_evidence] in
+let replay = [c.run-known-revision, c.reproduce-discrepancy, c.trace-behavior] in
+let reasoning = [c.diagnose-discrepancy, c.evaluate-repairs, c.evaluate-check, c.communicate-evidence] in
 let frozen = { unresolved = "Keep replay edits separate from the frozen submission" } in
 {
   # Slot phases have no scheduled activity IDs. Use the common deadline for
@@ -41,25 +41,25 @@ let frozen = { unresolved = "Keep replay edits separate from the frozen submissi
   readings = [],
   entry = [],
   diagnostics = [],
-  # Existing CMP:diagnose_discrepancy and CMP:evaluate_check edges cover tracing and test oracles.
+  # Existing CMP:diagnose-discrepancy and CMP:evaluate-check edges cover tracing and test oracles.
   # The replay conditions below belong to this defense only.
   intrinsic = [],
   assumptions = [
     {
-      item = c.run_known_revision,
+      item = c.run-known-revision,
       source = exam ++ "#L109-L112",
       scope = "Have the frozen Week 10 revision and fixture ready before the individual slot. No incoming diagnostic."
     },
     {
       item = frozen,
-      source = plan ++ " · software_requirements",
+      source = plan ++ " · software-requirements",
       scope = "Use original inputs and both repairs while preserving submitted work."
     },
   ],
   events = [
     {
       at = point "exam" "unknown" "Before the individual slot",
-      source = plan ++ " · software_requirements",
+      source = plan ++ " · software-requirements",
       evidence = "planned",
       item = frozen,
       role = "assume",
@@ -71,56 +71,56 @@ let frozen = { unresolved = "Keep replay edits separate from the frozen submissi
     live
       "0–1 min · reproduce"
       (exam ++ "#L66-L68")
-      c.reproduce_discrepancy
+      c.reproduce-discrepancy
       "apply"
       "Reproduce the decisive observation"
       "Frozen work and diffs available. Only the decisive part is requested.",
     live
       "0–1 min · explain"
       (grading ++ "#L55-L57")
-      c.communicate_evidence
+      c.communicate-evidence
       "explain"
       "Explain what the replay establishes"
       "Record differences from the submitted report separately.",
     live
       "1–2 min · predict"
       (exam ++ "#L69-L70")
-      c.evaluate_repairs
-      "changed_case"
+      c.evaluate-repairs
+      "changed-case"
       "Predict both repairs aloud and justify each prediction before execution"
       "TA changes one input, requirement or observation. Diffs remain available.",
     live
       "2–4 min · select"
       (grading ++ "#L59-L66")
-      c.evaluate_check
-      "changed_case"
+      c.evaluate-check
+      "changed-case"
       "Choose evidence that tests the predictions"
       "Any suitable method. A supplied evidence source leaves independent selection untested.",
     live
       "2–4 min · execute"
       (exam ++ "#L70-L71")
       { unresolved = "Execute a self-selected check on the changed case" }
-      "changed_case"
+      "changed-case"
       "Run the chosen check"
       "Tool choice is open. No particular debugger, SQL client or workflow is required.",
     live
       "2–4 min · interpret"
       (grading ++ "#L62-L66")
-      c.diagnose_discrepancy
-      "changed_case"
+      c.diagnose-discrepancy
+      "changed-case"
       "Explain how the observed result affects the diagnosis"
       "Compare the observation with the predictions even if it agrees with the report.",
     live
       "4–5 min · next check"
       (exam ++ "#L71-L72")
-      c.evaluate_check
-      "changed_case"
+      c.evaluate-check
+      "changed-case"
       "Choose a further check and explain the implications of alternative outcomes"
       "Explain possible results. A second execution is not prescribed.",
     {
-      at = point "software_project" "unknown" "2026 customer handover",
+      at = point "software-project" "unknown" "2026 customer handover",
       source = "external/swp_26/Artifact_Requirements.md#L584-L595",
-      item = c.communicate_evidence,
+      item = c.communicate-evidence,
       evidence = "planned",
       role = "practise",
       performance = "explain",
@@ -239,7 +239,7 @@ let frozen = { unresolved = "Keep replay edits separate from the frozen submissi
       "external/swp_26/Assignment_06.md#L255-L263"
       "planned"
       "partial"
-      [c.communicate_evidence]
+      [c.communicate-evidence]
       "Technical handover"
       "Customer confirmation and handover scope extend beyond the defense. No prior student proficiency inferred.",
   ],

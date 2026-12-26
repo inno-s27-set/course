@@ -55,9 +55,9 @@ def trace(plans, labs):
         if index is None and "lab" in plan:
             reviewed.clear()
         elif week == 1:
-            reviewed = set(plan.get("reviewed_items", []))
+            reviewed = set(plan.get("reviewed-items", []))
         else:
-            reviewed.intersection_update(plan.get("reviewed_items", []))
+            reviewed.intersection_update(plan.get("reviewed-items", []))
         steps, entries = lab_steps(plan, index) if index else ([], [])
         lecture = plan.get("lecture", {}).get("activities", [])
         order = {step["id"]: i for i, step in enumerate(lecture + steps, 1)}

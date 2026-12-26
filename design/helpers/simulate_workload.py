@@ -64,9 +64,9 @@ def schedule(plan, briefing, closing):
         raise ValueError("unknown checkpoint activity")
     if elapsed + review + recovery != lab["minutes"]:
         raise ValueError("activity times disagree with the lab budget")
-    return dict(support=quiz + briefing, first=min(checkpoints.values()),
-                last=max(checkpoints.values()), peer_review_end=elapsed + review,
-                stop=lab["minutes"] - closing)
+    return {"support": quiz + briefing, "first": min(checkpoints.values()),
+            "last": max(checkpoints.values()), "peer-review-end": elapsed + review,
+            "stop": lab["minutes"] - closing}
 
 
 def requests(events, *sources):
@@ -103,7 +103,8 @@ def main():
               f"first and last checkpoints {events['first']}, {events['last']}")
         for name, scenario in scenarios.items():
             report(name, requests(events, common, scenario), start=events["support"],
-                   stop=events["stop"], **config)
+                   stop=events["stop"], help_minutes=config["help-minutes"],
+                   check_minutes=config["check-minutes"], leave_minutes=config["leave-minutes"])
 
 
 if __name__ == "__main__":

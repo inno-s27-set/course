@@ -1,8 +1,8 @@
 # Hypothetical records for contract checks only.
 let Review = import "../../curriculum/coverage.ncl" in
 let r = import "../../registry.ncl" in
-let port = r.concepts.published_port.id in
-let shell = r.tools.terminal_and_shell.id in
+let port = r.concepts.published-port.id in
+let shell = r.tools.terminal-and-shell.id in
 let point = { plan = "PLAN-04", location = "lab", exercise = "EX-02", activity = "probe", anchor = "Try both requests" } in
 let terminal = {
   item = shell,
@@ -15,7 +15,7 @@ in
 {
   intrinsic = [
     {
-      item = r.principles.loopback_only_publication.id,
+      item = r.principles.loopback-only-publication.id,
       requires = [
         {
           item = port,
@@ -42,7 +42,7 @@ in
       requires = [
         terminal,
         { item = r.tools.curl.id, source = "Probe step 2", reason = "Construct a request.", performance = "apply" },
-        { item = port, source = "Probe step 2", reason = "Choose the destination port.", performance = "changed_case" },
+        { item = port, source = "Probe step 2", reason = "Choose the destination port.", performance = "changed-case" },
         { item = { unresolved = "Host name resolution" }, source = "Probe step 2", reason = "Interpret a lookup failure.", performance = "explain" },
       ],
     },
@@ -65,7 +65,7 @@ in
   ],
   assumptions = [
     {
-      item = r.competencies.localize_reachability_failure,
+      item = r.competencies.localize-reachability-failure,
       scope = "Locate a failed hop",
       source = "Tutor prediction",
     }
@@ -74,12 +74,12 @@ in
     {
       assignment = "Week 4 preparation notice",
       passage = "Networking article, published port diagram",
-      completion = { plan = "PLAN-04", location = "reading", timing = "before_lecture", anchor = "Before lecture" },
+      completion = { plan = "PLAN-04", location = "reading", timing = "before-lecture", anchor = "Before lecture" },
       evidence = "planned",
       teaches = [{ item = port, role = "introduce" }],
       requires = [
         {
-          item = r.concepts.loopback_address.id,
+          item = r.concepts.loopback-address.id,
           source = "Diagram caption",
           reason = "Recognize the local address.",
           performance = "recognize",

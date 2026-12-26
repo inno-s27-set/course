@@ -1,0 +1,35 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/release-changes-together.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:release-changes-together · Make working source, fault changes and repairs available together
+
+Labs and exam, revised 22 December 2026.
+
+On 20 December we chose to release all exam candidates at the start.
+The same reasoning applies even when students have already read every change.
+
+## Decision and alternatives
+
+Given the [decision to supply competing repairs](evaluate-supplied-repairs.md), should students submit a diagnosis before seeing them?
+
+A separate diagnosis submission would preserve a record of the student's reasoning before official release.
+It would also add a handoff within the [exam window](../../constraints/con/exam-timetable.md) and could not rule out [sharing or undisclosed assistance](../../assumptions/asm/undisclosed-help.md).
+
+In every lab and the [individual exam](../../assessment/exam.md#lab-10), let students inspect the working implementation, fault changes and all candidate repairs at any time.
+Trying the investigation before reading a diff is optional practice.
+This leaves students free to test explanations and repairs together and requires only one submission.
+The patches may suggest the cause, so the exam cannot establish that students discovered it unaided.
+Assess how students justify their conclusions and [respond to a changed case](live-defense.md).
+
+## S27 review
+
+One handoff reduces submission overhead in [RISK:investigation-timeout](../../risks/risk/investigation-timeout.md) and protects time to demonstrate [TOS:cohort-attainment](../../threshold-of-success/tos/cohort-attainment.md).
+It leaves [the shortcut through visible patches](../../risks/risk/revealing-repairs.md) open.
+
+## Revisit when
+
+In the exam pilot, check whether reading a patch lets students satisfy the diagnosis criteria without distinguishing plausible causes.
+If it does, revise the [incident](staff-prepared-incident.md) or the evidence required and repeat the pilot with the patches available.

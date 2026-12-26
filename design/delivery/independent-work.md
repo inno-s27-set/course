@@ -1,6 +1,6 @@
 # Independent work in SET labs and exams
 
-[CON:ai_assistance](../constraints/con/ai_assistance.md) prohibits AI assistance throughout labs and exams.
+[CON:ai-assistance](../constraints/con/ai-assistance.md) prohibits AI assistance throughout labs and exams.
 Disable AI completion and chat in editors and other tools.
 Do not use AI to generate, explain or review code, interpret output or draft answers.
 A claim printed in a staff exercise is material to evaluate.
@@ -22,9 +22,9 @@ Students choose which observation to collect and explain what it means.
 Students know the application and its ordinary behavior from practice.
 
 > **Example — Lecture Polls.**
-> Students first explain why [changing a vote](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project) moves one count between choices while the total stays the same.
+> Students first explain why [changing a vote](../course-decisions/cdr/evaluate-lecture-polls.md#teaching-project) moves one count between choices while the total stays the same.
 
-In labs and the [individual exam](../assessment/exam.md), students can read the [working implementation, fault changes and every repair](../course-decisions/cdr/release_changes_together.md) at any time.
+In labs and the [individual exam](../assessment/exam.md), students can read the [working implementation, fault changes and every repair](../course-decisions/cdr/release-changes-together.md) at any time.
 They may already know the cause.
 They can use requirements, documentation, conventional development tools and tests.
 For independent work, students choose what to inspect, predict results and defend their conclusions without AI assistance or another person supplying those decisions.
@@ -98,7 +98,7 @@ Even 99 timely responses fail to establish acceptance if the results show only 9
 ## Timed exercise
 
 Recruit first-year students with little independent Python practice.
-Check [entry skills](../assumptions/asm/prior_tool_experience.md) by observing a first run and a small input edit.
+Check [entry skills](../assumptions/asm/prior-tool-experience.md) by observing a first run and a small input edit.
 After the planned instruction, give each student a fresh case, the supplied references and tools, with AI disabled.
 Have them work alone so a partner cannot hide a missing step.
 
@@ -107,79 +107,79 @@ Include retries and submission where required.
 For each student, log elapsed time, unfinished steps and every intervention.
 If someone needs a hint, record where unaided progress stopped and time the assisted remainder separately.
 
-Compare the full investigation with the [100 minutes available in each of labs 2–9](../constraints/con/investigation_time.md).
+Compare the full investigation with the [100 minutes available in each of labs 2–9](../constraints/con/investigation-time.md).
 Review slow and incomplete attempts alongside typical times.
 If syntax or setup crowds out interpretation, supply the missing example or simplify the fixture and repeat with a fresh case.
 Keep the choice of evidence with the student.
-Check the [exam schedule](../constraints/con/exam_timetable.md) separately.
+Check the [exam schedule](../constraints/con/exam-timetable.md) separately.
 
 ## Support by competency
 
 These examples show what staff can supply when designing a task.
 Apply the [rules for the setting](#references-tools-and-human-help) and record any decisions a hint supplies.
 
-### [Communicate evidence for a decision](../competencies/cmp/communicate_evidence.md)
+### [Communicate evidence for a decision](../competencies/cmp/communicate-evidence.md)
 
 Staff supply a short report template, scenario and run results.
 
-### [Determine which requirement applies](../competencies/cmp/determine_requirement.md)
+### [Determine which requirement applies](../competencies/cmp/determine-requirement.md)
 
 Staff supply a release label, dated rules, their status and an example action.
 
-### [Judge whether a check can detect a violation](../competencies/cmp/evaluate_check.md)
+### [Judge whether a check can detect a violation](../competencies/cmp/evaluate-check.md)
 
 Staff supply runnable examples, sample outputs and editing instructions.
 The student independently chooses the counterexample and the revision, then explains the before and after results.
 
-### [Explain how code transforms an input](../competencies/cmp/explain_transformation.md)
+### [Explain how code transforms an input](../competencies/cmp/explain-transformation.md)
 
 Staff supply a short Python function, a runnable example and a reference for loops and dictionaries.
 
-### [Inspect stored state for a specific case](../competencies/cmp/inspect_stored_state.md)
+### [Inspect stored state for a specific case](../competencies/cmp/inspect-stored-state.md)
 
 Staff supply a seeded database, schema, read-only access and a working lookup for another case.
 
-### [Interpret a CI run](../competencies/cmp/interpret_ci_run.md)
+### [Interpret a CI run](../competencies/cmp/interpret-ci-run.md)
 
 Staff supply a workflow diagram, revision and two short run logs.
 
-### [Judge compliance with supplied quality criteria](../competencies/cmp/judge_compliance.md)
+### [Judge compliance with supplied quality criteria](../competencies/cmp/judge-compliance.md)
 
 Staff supply reset instructions, a working check and a syntax reference.
 The student independently selects the observations and explains how they support each verdict.
 
-### [Localize a service reachability failure](../competencies/cmp/localize_reachability_failure.md)
+### [Localize a service reachability failure](../competencies/cmp/localize-reachability-failure.md)
 
 Staff supply a host diagram, port mapping, working probe examples and guided VM access.
 
-### [Locate code by responsibility](../competencies/cmp/locate_code.md)
+### [Locate code by responsibility](../competencies/cmp/locate-code.md)
 
 Staff supply a component map, route list, searchable source and a worked route.
 
-### [Prepare a focused change for review](../competencies/cmp/prepare_change.md)
+### [Prepare a focused change for review](../competencies/cmp/prepare-change.md)
 
 Staff supply a prepared branch, patch, task description and Git reference.
 
-### [Prevent credential disclosure](../competencies/cmp/prevent_credential_disclosure.md)
+### [Prevent credential disclosure](../competencies/cmp/prevent-credential-disclosure.md)
 
 Staff supply synthetic credentials, an audience description and a reporting procedure.
 
-### [Reconcile a metric with its source records](../competencies/cmp/reconcile_metric.md)
+### [Reconcile a metric with its source records](../competencies/cmp/reconcile-metric.md)
 
 Staff supply a dashboard snapshot, a small event list, field definitions and a time window.
 
-### [Recover one service without losing state](../competencies/cmp/recover_service.md)
+### [Recover one service without losing state](../competencies/cmp/recover-service.md)
 
 Staff supply a disposable stack, service map, prepared probes, read-only lookup and restart instructions.
 
-### [Run a known revision](../competencies/cmp/run_known_revision.md)
+### [Run a known revision](../competencies/cmp/run-known-revision.md)
 
 Staff supply a prepared environment, revision identifier, run and reset instructions and a shell reference.
 
-### [Verify an access rule](../competencies/cmp/verify_access_rule.md)
+### [Verify an access rule](../competencies/cmp/verify-access-rule.md)
 
 Staff supply an ownership rule, two teacher sessions, a working close request and reset instructions.
 
-### [Verify a deployed revision](../competencies/cmp/verify_deployment.md)
+### [Verify a deployed revision](../competencies/cmp/verify-deployment.md)
 
 Staff supply the review and CI records, staging URL, build lookup and guided deployment steps.

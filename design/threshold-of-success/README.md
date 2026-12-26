@@ -6,7 +6,7 @@ Keep desirable improvements outside the threshold.
 
 ## Adding and reviewing a goal
 
-Create `tos/<key>.ncl` with a stable lowercase snake_case key and matching `TOS:<key>` ID.
+Create `tos/<key>.ncl` with a stable lowercase kebab-case key and matching `TOS:<key>` ID.
 [Regenerate the pages and index](../helpers/README.md#edit-a-threshold-of-success-goal) after each change.
 
 - Set `status` in the Nickel record to `proposed`, `mandatory` or `retired`.
@@ -40,8 +40,8 @@ Regenerate with render_tos_records.py.
 
 | ID                                                | Goal                                                   | Iteration | Status   |
 | ------------------------------------------------- | ------------------------------------------------------ | --------- | -------- |
-| [TOS:cohort_attainment](tos/cohort_attainment.md) | Students independently investigate and verify a repair | S27       | proposed |
-| [TOS:supported_passes](tos/supported_passes.md)   | Every course pass has individual evidence              | S27       | proposed |
+| [TOS:cohort-attainment](tos/cohort-attainment.md) | Students independently investigate and verify a repair | S27       | proposed |
+| [TOS:supported-passes](tos/supported-passes.md)   | Every course pass has individual evidence              | S27       | proposed |
 
 <!-- End threshold-of-success -->
 
@@ -81,4 +81,4 @@ Reconcile missing population records before claiming a rate.
 | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | At least 85% of students pass the course                                | A passing grade alone cannot establish independent investigation.                                                                            |
 | At least 85% of students match more than 80% of tools to their purposes | Recall alone cannot show whether students can choose a tool for an unfamiliar problem.                                                       |
-| Median setup time under two academic hours per lab                      | The median hides long delays and can leave less than the [100 minutes reserved for investigation](../constraints/con/investigation_time.md). |
+| Median setup time under two academic hours per lab                      | The median hides long delays and can leave less than the [100 minutes reserved for investigation](../constraints/con/investigation-time.md). |

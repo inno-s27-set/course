@@ -1,10 +1,10 @@
 let r = import "../../registry.ncl" in
 let c = r.competencies in
 let t = r.tools in
-let layer = r.concepts.container_writable_layer.id in
-let volume = r.concepts.named_volume.id in
-let restart = r.principles.restart_preserves_writable_layer.id in
-let reuse = r.principles.replacement_reuses_mounted_data.id in
+let layer = r.concepts.container-writable-layer.id in
+let volume = r.concepts.named-volume.id in
+let restart = r.principles.restart-preserves-writable-layer.id in
+let reuse = r.principles.replacement-reuses-mounted-data.id in
 let identity = { unresolved = "Container identity versus process uptime" } in
 let mount = { unresolved = "Mount source, destination and write path" } in
 let status = { unresolved = "Successful empty lookup versus unavailable storage" } in
@@ -15,8 +15,8 @@ let ex = fun n => "labs/lab-03/lab/exercises/exercise-0%{n}/exercise.ncl" in
 let point = fun loc label => { plan = "PLAN-03", location = loc, anchor = label } in
 let talk = fun name slug => point "lecture" name & { activity = name, operation = "OP@PLAN-03//ACT:%{name}//%{slug}" } in
 let step = fun n name slug => point "lab" name & { exercise = "EX-0%{n}", activity = name, operation = slug } in
-let start = point "quiz" "QUIZ-03" & { timing = "quiz_start" } in
-let end = point "lab" "Week 3 boundary" & { timing = "week_end" } in
+let start = point "quiz" "QUIZ-03" & { timing = "quiz-start" } in
+let end = point "lab" "Week 3 boundary" & { timing = "week-end" } in
 let event = fun pos src target role_ level aid task help =>
   {
     at = pos,
@@ -71,14 +71,14 @@ let review = fun pos src kind extent targets topic note =>
   }
 in
 let storage = [layer, volume, restart, reuse] in
-let probes = [t.docker_compose.id, t.curl.id, c.inspect_stored_state, c.recover_service] in
-let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.run_known_revision] in
+let probes = [t.docker-compose.id, t.curl.id, c.inspect-stored-state, c.recover-service] in
+let quiz-items = [c.prepare-change, c.interpret-ci-run, c.verify-deployment, c.run-known-revision] in
 {
   entry = [],
   diagnostics = [],
   assumptions = [
-    { item = c.prepare_change, source = plan ++ " · background", scope = "Prior patch application, without evidence of independent patch design." },
-    { item = c.verify_deployment, source = plan ++ " · background, requires", scope = "Previous staging deployment expected. No individual diagnostic supplied." },
+    { item = c.prepare-change, source = plan ++ " · background", scope = "Prior patch application, without evidence of independent patch design." },
+    { item = c.verify-deployment, source = plan ++ " · background, requires", scope = "Previous staging deployment expected. No individual diagnostic supplied." },
   ],
   readings = [],
   intrinsic = [
@@ -86,7 +86,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       item = restart,
       requires = [
         need
-          "wiki/containers/storage.md#restart_preserves_writable_layer"
+          "wiki/containers/storage.md#restart-preserves-writable-layer"
           layer
           "explain"
           "The restart guarantee concerns writes in the retained container layer.",
@@ -96,7 +96,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       item = reuse,
       requires = [
         need
-          "wiki/containers/storage.md#replacement_reuses_mounted_data"
+          "wiki/containers/storage.md#replacement-reuses-mounted-data"
           mount
           "explain"
           "A repeated destination alone cannot identify the retained source. A named volume and a host directory are alternatives.",
@@ -134,7 +134,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "guided"
       "Seeded project, uptime probe and keyed lookup promised."
       [
-        need (ex "1" ++ " · Draft exercise") t.terminal_and_shell.id "procedure" "Run the supplied docker compose ps command.",
+        need (ex "1" ++ " · Draft exercise") t.terminal-and-shell.id "procedure" "Run the supplied docker compose ps command.",
         need (ex "1" ++ " · baseline.task") key "recognize" "Establish Ada’s A in poll 31 as the baseline.",
       ],
     op
@@ -188,7 +188,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "unknown"
       "Staging procedure provided."
       [
-        need (ex "4" ++ " · repair.operations deploy-patch") c.verify_deployment "apply" "Verify the serving revision before attributing persistence to the patch.",
+        need (ex "4" ++ " · repair.operations deploy-patch") c.verify-deployment "apply" "Verify the serving revision before attributing persistence to the patch.",
       ],
     op
       (step "4" "repair" "save-and-replace-in-staging")
@@ -210,11 +210,11 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       ],
   ],
   events = [
-    quiz "1" c.prepare_change "apply" "Select the smallest reviewable diff",
-    quiz "2" c.interpret_ci_run "recognize" "Identify the tested revision",
-    quiz "3" c.verify_deployment "apply" "Compare deployed and merged revisions",
-    quiz "4" c.verify_deployment "apply" "Select a check covering both deployed links",
-    quiz "5" c.run_known_revision "recognize" "Identify the requested revision in a checkout log",
+    quiz "1" c.prepare-change "apply" "Select the smallest reviewable diff",
+    quiz "2" c.interpret-ci-run "recognize" "Identify the tested revision",
+    quiz "3" c.verify-deployment "apply" "Compare deployed and merged revisions",
+    quiz "4" c.verify-deployment "apply" "Select a check covering both deployed links",
+    quiz "5" c.run-known-revision "recognize" "Identify the requested revision in a checkout log",
     event
       (talk "layers" "trace-writes")
       (lecture ++ " · layers.task")
@@ -245,14 +245,14 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
     event
       (step "1" "baseline" "start-inspect-lookup")
       (ex "1" ++ " · Draft exercise")
-      t.docker_compose.id
+      t.docker-compose.id
       "practise"
       "procedure"
       "guided"
       "Identify application and database services"
       "docker compose ps supplied."
     & { evidence | force = "authored" },
-    prompt "1" "baseline" c.inspect_stored_state "Confirm the initial vote" "Record service IDs and database uptime.",
+    prompt "1" "baseline" c.inspect-stored-state "Confirm the initial vote" "Record service IDs and database uptime.",
     prompt "2" "recover" identity "Rule out a database restart" "Show the retry, original vote and uptime.",
     prompt "3" "compare" status "Distinguish failed and empty queries" "Compare IDs, lookups and the write path.",
     prompt "4" "repair" mount "Show volume identity and vote after each change" "Also explain cleanup.",
@@ -270,14 +270,14 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       (ex "4" ++ " · mount-demo.evidence, limit")
       mount
       "check"
-      "changed_case"
+      "changed-case"
       "guided"
       "Predict visibility with another empty volume at /data"
       "Prediction before hints. Supplied inspection command leaves probe choice untested.",
     event
-      (point "software_project" "Development process" & { timing = "unknown" })
+      (point "software-project" "Development process" & { timing = "unknown" })
       "external/swp_26/Artifact_Requirements.md#L574"
-      c.communicate_evidence
+      c.communicate-evidence
       "practise"
       "explain"
       "unknown"
@@ -290,7 +290,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "assessment/quizzes/quiz/QUIZ-03.ncl · checks 1–5"
       "planned"
       "partial"
-      quiz_items
+      quiz-items
       "Opening quiz"
       "Four Week 2 demands and Week 1 revision recall. Earlier prescribed link checks leave independent selection uncertain.",
     review
@@ -298,7 +298,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "assessment/quizzes/quiz/QUIZ-03.md · Draft coverage"
       "authored"
       "unavailable"
-      quiz_items
+      quiz-items
       "Quiz items"
       "Coverage table only. Actual questions and alternatives unavailable.",
     review
@@ -327,7 +327,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "Explains layers, volume reuse and bind mounts. Examples require comparing paths and IDs.",
     review
       end
-      "wiki/examples/data_loss_after_redeployment.md#L8-L32"
+      "wiki/examples/data-loss-after-redeployment.md#L8-L32"
       "authored"
       "partial"
       storage
@@ -343,7 +343,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "The changed host directory asks about a bind mount. Named-volume practice alone cannot establish familiarity with host paths.",
     review
       end
-      "labs/lab-03/lab/lab.ncl · software_requirements"
+      "labs/lab-03/lab/lab.ncl · software-requirements"
       "authored"
       "unavailable"
       (probes @ storage)
@@ -370,7 +370,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "assessment/quizzes/quiz/QUIZ-05.ncl · check 5"
       "planned"
       "partial"
-      [c.recover_service]
+      [c.recover-service]
       "Session 5"
       "Replacement prediction revisited.",
     review
@@ -378,7 +378,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "assessment/exam.md#L30"
       "planned"
       "partial"
-      [c.diagnose_discrepancy]
+      [c.diagnose-discrepancy]
       "Candidate exam transfer"
       "Distinguish a staging path issue from a connection change. No confirmed container-specific item.",
     review
@@ -386,7 +386,7 @@ let quiz_items = [c.prepare_change, c.interpret_ci_run, c.verify_deployment, c.r
       "external/swp_26/Assignment_05.md#L122-L124"
       "planned"
       "partial"
-      [c.communicate_evidence]
+      [c.communicate-evidence]
       "Software Project"
       "Historical configuration documentation requirement. No Docker mandate or incoming proficiency established.",
   ],

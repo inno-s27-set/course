@@ -6,8 +6,6 @@ Regenerate with build.py.
 
 # Checking results and measuring time
 
-<a id="test_oracle"></a>
-
 ## Test oracle
 
 A test oracle is the rule used to decide whether an observed result is acceptable.
@@ -18,9 +16,7 @@ The same input can expose different defects depending on what the check compares
 > A test that checks only the total of three items also accepts three pears.
 > Checking each quantity catches the error.
 
-Worked examples · [A meal change with the right total](examples/meal_counts.md) · [A passing test and an old download](examples/stale_release.md) · [A fast download with the wrong file](examples/wrong_file.md)
-
-<a id="equivalence_partitioning"></a>
+Worked examples · [A meal change with the right total](examples/meal-counts.md) · [A passing test and an old download](examples/stale-release.md) · [A fast download with the wrong file](examples/wrong-file.md)
 
 ## Equivalence partitioning
 
@@ -28,8 +24,6 @@ Group inputs that the specification treats alike, then pick a representative fro
 For a locker accepting whole parcel weights from 1 through 20 kg, try a weight below the range, one inside and one above.
 A single ordinary parcel exercises only acceptance.
 Check the refusal reason too, so an unrelated error cannot pass as the expected rejection.
-
-<a id="boundary_value_analysis"></a>
 
 ## Boundary value analysis
 
@@ -39,9 +33,7 @@ A comparison using less than instead of less than or equal can reject 20 while a
 These cases come from the specification (black-box testing).
 Reading a candidate’s branches to find another [distinguishing case](repairs.md) adds white-box testing.
 
-Worked examples · [Two shipping repairs pass the original checks](examples/shipping_fee.md)
-
-<a id="measurement_boundary"></a>
+Worked examples · [Two shipping repairs pass the original checks](examples/shipping-fee.md)
 
 ## Measurement boundary
 
@@ -53,7 +45,7 @@ The same request has different elapsed times at the client and inside the handle
 > The client measures 200 ms from sending the request to receiving the last byte.
 > The client’s timer includes time spent transferring the file.
 
-Worked examples · [A fast download with the wrong file](examples/wrong_file.md)
+Worked examples · [A fast download with the wrong file](examples/wrong-file.md)
 
 ## Choose a check for the claim
 
@@ -116,9 +108,9 @@ It controls browser interactions and can record a trace of page state and networ
 
 ## Worked examples
 
-- [A meal change with the right total](examples/meal_counts.md)
-- [A passing test and an old download](examples/stale_release.md)
-- [A fast download with the wrong file](examples/wrong_file.md)
-- [Two shipping repairs pass the original checks](examples/shipping_fee.md)
+- [A meal change with the right total](examples/meal-counts.md)
+- [A passing test and an old download](examples/stale-release.md)
+- [A fast download with the wrong file](examples/wrong-file.md)
+- [Two shipping repairs pass the original checks](examples/shipping-fee.md)
 
 [All concepts](README.md#concepts)

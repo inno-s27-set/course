@@ -1,7 +1,7 @@
 # SET course assumptions
 
 Record uncertain claims here when a different answer would change the course design.
-Choose a short, unique snake_case key for each claim and keep its `ASM:<key>` ID when updating the evidence.
+Choose a short, unique kebab-case key for each claim and keep its `ASM:<key>` ID when updating the evidence.
 After a check, record the result and revisit the linked [constraints](../constraints/README.md) and [decisions](../course-decisions/README.md).
 Keep a link to any confirmed limit that replaces an assumption.
 
@@ -20,8 +20,8 @@ Edit design/assumptions/asm/*.ncl or their imports instead.
 Regenerate with render_assumption_records.py.
 -->
 
-- [ASM:group_schedule](asm/group_schedule.md) — Group time slots and TA assignments (unverified)
-- [ASM:prior_tool_experience](asm/prior_tool_experience.md) — Prior experience with course tools (unverified)
-- [ASM:undisclosed_help](asm/undisclosed_help.md) — Undisclosed help on personal laptops (unverified)
+- [ASM:group-schedule](asm/group-schedule.md) — Group time slots and TA assignments (unverified)
+- [ASM:prior-tool-experience](asm/prior-tool-experience.md) — Prior experience with course tools (unverified)
+- [ASM:undisclosed-help](asm/undisclosed-help.md) — Undisclosed help on personal laptops (unverified)
 
 <!-- End assumptions -->

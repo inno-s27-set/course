@@ -9,8 +9,8 @@ let rank = { basic = 1, intermediate = 2, advanced = 3 } in
 let choices = fun extra => contracts.choice ((std.record.fields rank) @ ["pending"] @ extra) in
 let Expectations = std.contract.Sequence [
   {
-    entry | doc "Proficiency assumed at course start." | choices ["none_required"],
-    minimum | doc "Proposed passing threshold for this action." | choices ["no_minimum"],
+    entry | doc "Proficiency assumed at course start." | choices ["none-required"],
+    minimum | doc "Proposed passing threshold for this action." | choices ["no-minimum"],
     target | doc "Proficiency regular instruction aims to develop." | choices [],
   },
   std.contract.from_predicate (fun e =>
@@ -35,7 +35,7 @@ let Indicator = {
 {
   id
     | doc "Stable course reference in the form CMP:<key>."
-    | contracts.competency_id,
+    | contracts.competency-id,
   key
     | doc "Registry name and filename stem shared by the Nickel source and its generated page."
     | contracts.key,

@@ -3,7 +3,7 @@ std.contract.Sequence [
   {
     id
       | doc "Stable course reference in the form CON:<key>."
-      | contracts.constraint_id,
+      | contracts.constraint-id,
     key
       | doc "Filename stem shared by the Nickel source and its generated page."
       | contracts.key,

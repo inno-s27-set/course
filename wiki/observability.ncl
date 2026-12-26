@@ -7,7 +7,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:observability//openobserve",
       key = "openobserve",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "OpenObserve",
       definition = m%"
         OpenObserve is an observability platform that collects and searches logs, metrics and traces.
@@ -72,7 +72,7 @@ let r = import "registry.ncl" in
           A handler span can contain a database call in the same request.
           Adding their durations would count that interval twice.
           A distributed trace follows work across service processes.
-          Compare the [timing boundaries](testing.md#measurement_boundary) before attributing a gap between client and server times to any one component.
+          Compare the [timing boundaries](testing.md#measurement-boundary) before attributing a gap between client and server times to any one component.
         "%,
       },
       tools.openobserve,

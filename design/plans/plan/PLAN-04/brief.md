@@ -44,14 +44,14 @@ Students can inspect the running container, apply a supplied patch and deploy th
 
 **Practise**
 
-Identify whose [loopback](../../../../wiki/networking.md#loopback_address) each client uses.
-Read the [published port](../../../../wiki/networking.md#published_port) and [predict which requests can use it](../../../../wiki/networking.md#loopback_only_publication).
+Identify whose [loopback](../../../../wiki/networking.md#loopback-address) each client uses.
+Read the [published port](../../../../wiki/networking.md#published-port) and [predict which requests can use it](../../../../wiki/networking.md#loopback-only-publication).
 Send each request and match successful requests to events.
 
 **Constraints**
 
-Use the assigned VM from [inside the university network](../../../constraints/con/deployment_access.md).
-Supply host-labelled commands and a prepared log view to fit the [exercise budget](../../../constraints/con/investigation_time.md).
+Use the assigned VM from [inside the university network](../../../constraints/con/deployment-access.md).
+Supply host-labelled commands and a prepared log view to fit the [exercise budget](../../../constraints/con/investigation-time.md).
 
 - ACT@LAB-04//EX-02//probe · 35 min — Open OpenObserve through the SSH tunnel.
   From the VM, use curl against loopback.
@@ -97,14 +97,14 @@ Students can inspect the running container, apply a supplied patch and deploy th
 
 **Practise**
 
-Identify whose [loopback](../../../../wiki/networking.md#loopback_address) each client uses.
-Read the [published port](../../../../wiki/networking.md#published_port) and [predict which requests can use it](../../../../wiki/networking.md#loopback_only_publication).
+Identify whose [loopback](../../../../wiki/networking.md#loopback-address) each client uses.
+Read the [published port](../../../../wiki/networking.md#published-port) and [predict which requests can use it](../../../../wiki/networking.md#loopback-only-publication).
 Send each request and match successful requests to events.
 
 **Constraints**
 
-Use the assigned VM from [inside the university network](../../../constraints/con/deployment_access.md).
-Supply host-labelled commands and a prepared log view to fit the [exercise budget](../../../constraints/con/investigation_time.md).
+Use the assigned VM from [inside the university network](../../../constraints/con/deployment-access.md).
+Supply host-labelled commands and a prepared log view to fit the [exercise budget](../../../constraints/con/investigation-time.md).
 
 - ACT@LAB-04//EX-03//retest · 30 min — Advance the checkout to the patch and verify that loopback still reports the old build.
   Redeploy.

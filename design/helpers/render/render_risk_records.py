@@ -31,17 +31,17 @@ impact: {record['impact']}
 
 ## Likelihood
 
-{record['likelihood_reason']}
+{record['likelihood-reason']}
 
 ## Impact
 
-{record['impact_reason']}
+{record['impact-reason']}
 
 ## Response to test
 
 ### Review trigger
 
-{record['review_trigger']}
+{record['review-trigger']}
 
 ### Prevention
 
@@ -57,11 +57,11 @@ impact: {record['impact']}
 
 ### Remaining exposure
 
-{record['remaining_exposure']}
+{record['remaining-exposure']}
 
 ## Next review
 
-{record['next_review']}
+{record['next-review']}
 """
 
 

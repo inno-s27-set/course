@@ -76,7 +76,7 @@ class LabTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "PLAN-08.*PLAN-07"):
             load_lab(other)
         for path in other.rglob("exercise.ncl"):
-            path.write_text(re.sub(r"r\.outcomes\.plan_07\.[a-z_]+", '"OUT-01"', path.read_text()))
+            path.write_text(re.sub(r"r\.outcomes\.plan-07\.[a-z-]+", '"OUT-01"', path.read_text()))
         self.replace(other / self.exercise.relative_to(self.lab), "Sketch the final", "Draw the final")
         ref = "ACT@LAB-07//EX-03//predict"
         before = resolve(self.course, ref)
@@ -96,7 +96,7 @@ class LabTests(unittest.TestCase):
         lab = index["LAB-07"]
         exercise = index["EX@LAB-07//EX-03"]
         self.assertEqual(lab["stack"], ["TOOL@TOPIC:backend//fastapi", "TOOL@TOPIC:database//postgresql"])
-        self.assertEqual(exercise["requires"], ["CONCEPT@TOPIC:database//composite_key"])
+        self.assertEqual(exercise["requires"], ["CONCEPT@TOPIC:database//composite-key"])
         self.assertEqual(index["ACT@LAB-07//EX-03//inspect"]["operations"][0]["tools"], ["TOOL@TOPIC:database//psql"])
         self.assertEqual(index["ACT@LAB-07//EX-01//orient"]["minutes"], 5)
         self.assertEqual(sum(a["minutes"] for a in exercise["activities"]), 45)
@@ -188,7 +188,7 @@ class LabTests(unittest.TestCase):
         self.assertCountEqual(database.execute(sql), [("Ana", "B"), ("Ben", "A")])
 
         for private in ("Ana has only B", "Identify the row replaced", "Discuss the overwritten",
-                        "Supply a read-only connection", "CONCEPT@TOPIC:database//composite_key", "exercise.ncl"):
+                        "Supply a read-only connection", "CONCEPT@TOPIC:database//composite-key", "exercise.ncl"):
             self.assertNotIn(private, page)
 
     def test_release_rejects_private_paths(self):
@@ -215,8 +215,8 @@ class LabTests(unittest.TestCase):
             (self.exercise, 'id = "EX@LAB-07//EX-03"', 'id = "EX-04"', "Invalid exercise key"),
             (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
-            (self.exercise, 'outcomes = [r.outcomes.plan_07.distinguish_faults]', 'outcomes = ["absent"]', "contract"),
-            (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@database//composite_key"]', "contract"),
+            (self.exercise, 'outcomes = [r.outcomes.plan-07.distinguish-faults]', 'outcomes = ["absent"]', "contract"),
+            (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@database//composite-key"]', "contract"),
             (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@TOPIC:database//unknown"]', "CONCEPT@TOPIC:database//unknown"),
             (self.exercise, "requires = [concept]", "requires = [r.tools.fastapi]", "contract"),
             (self.exercise, "r.tools.psql", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),

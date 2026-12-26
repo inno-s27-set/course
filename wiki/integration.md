@@ -66,14 +66,12 @@ It records snapshots of files in commits and tracks how branches of history dive
 
 GitHub hosts Git repositories and supports collaboration through issues, pull requests and code reviews.
 
-<a id="github_actions"></a>
-
 ## GitHub Actions
 
 GitHub Actions runs automated workflows in response to repository events or manual requests.
 Each workflow defines jobs that run on machines called runners.
 
-<a id="lab_script"></a>
+<a id="lab-script"></a>
 
 ## Course script (./lab)
 
@@ -82,7 +80,7 @@ Its proposed deploy command checks the repository and working tree before updati
 
 ## Worked examples
 
-- [A forecast only the VM can reach](examples/unreachable_forecast.md)
-- [A passing test and an old download](examples/stale_release.md)
+- [A forecast only the VM can reach](examples/unreachable-forecast.md)
+- [A passing test and an old download](examples/stale-release.md)
 
 [All concepts](README.md#concepts)

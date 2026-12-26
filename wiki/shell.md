@@ -70,8 +70,6 @@ Check the actual source and running build separately.
 ripgrep (`rg`) is a command-line search tool that finds lines matching a pattern across files and directories.
 By default it respects Git ignore rules.
 
-<a id="terminal_and_shell"></a>
-
 ## Terminal and shell
 
 A terminal displays text and passes keyboard input to a running program.

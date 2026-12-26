@@ -33,9 +33,9 @@
         Check the currency, transaction ID and settlement status before comparing amounts.
       "%,
     },
-    fault_localization = {
-      id = "CONCEPT@TOPIC:investigation//fault_localization",
-      key = "fault_localization",
+    fault-localization = {
+      id = "CONCEPT@TOPIC:investigation//fault-localization",
+      key = "fault-localization",
       kind = "concept",
       title = "Fault localization",
       definition = m%"
@@ -53,9 +53,9 @@
     },
   },
   principles = {
-    shared_prediction = {
-      id = "PRIN@TOPIC:investigation//shared_prediction",
-      key = "shared_prediction",
+    shared-prediction = {
+      id = "PRIN@TOPIC:investigation//shared-prediction",
+      key = "shared-prediction",
       kind = "principle",
       title = "A shared prediction cannot distinguish two explanations",
       definition = m%"
@@ -71,8 +71,8 @@
     sections = [
       concepts.failure,
       concepts.hypothesis,
-      principles.shared_prediction,
-      concepts.fault_localization,
+      principles.shared-prediction,
+      concepts.fault-localization,
     ],
   },
 }

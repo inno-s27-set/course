@@ -61,8 +61,6 @@ If the versions disagree, show the TA the paths and versions before changing you
 
 [Back to symptoms](README.md#symptoms)
 
-<a id="vs_code"></a>
-
 ## VS Code
 
 Visual Studio Code (VS Code) is a source code editor with an integrated terminal, debugging tools and extensions for individual languages.

@@ -12,7 +12,7 @@ from render.render_pain_point_records import HELPERS, generate
 def source(tmp_path):
     copy(HELPERS.parent / "contracts.ncl", tmp_path)
     folder = copytree(HELPERS.parent / "pain-points", tmp_path / "pain-points")
-    return folder / "pp/setup_delays.ncl"
+    return folder / "pp/setup-delays.ncl"
 
 
 def test_regenerate_account_and_index(tmp_path, source):
@@ -20,11 +20,11 @@ def test_regenerate_account_and_index(tmp_path, source):
     guide = source.parents[1] / "README.md"
     original = guide.read_text()
     source.write_text(source.read_text().replace('"reported"', '"corroborated"'))
-    with pytest.raises(ValueError, match="Stale .*setup_delays.md"):
+    with pytest.raises(ValueError, match="Stale .*setup-delays.md"):
         generate(tmp_path, check=True)
     generate(tmp_path)
     assert "status: corroborated" in source.with_suffix(".md").read_text()
-    row = next(line for line in guide.read_text().splitlines() if line.startswith("| [PP:setup_delays]"))
+    row = next(line for line in guide.read_text().splitlines() if line.startswith("| [PP:setup-delays]"))
     assert [cell.strip() for cell in row.split("|")[3:5]] == ["Previous SET", "corroborated"]
     assert guide.read_text().split("<!-- End pain-points -->")[1] == original.split("<!-- End pain-points -->")[1]
     guide.write_text(original)
@@ -33,7 +33,7 @@ def test_regenerate_account_and_index(tmp_path, source):
 
 
 @pytest.mark.parametrize("old,new", [
-    ("PP:setup_delays", "PP:other"),
+    ("PP:setup-delays", "PP:other"),
     ('"reported"', '"pending"'),
     ('"Previous SET"', '"A|B"'),
 ])

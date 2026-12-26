@@ -4,7 +4,7 @@ let r = import "registry.ncl" in
 
   article = {
     title = "Evaluating quality claims",
-    members = [r.concepts.testing.measurement_boundary.id],
+    members = [r.concepts.testing.measurement-boundary.id],
     sections = [
       {
         title = "Find the applicable requirement",
@@ -39,7 +39,7 @@ let r = import "registry.ncl" in
         introduction = m%"
           Replace “fast” with a success condition, a threshold and a workload.
           Match the build, machine, client location, data and cache settings.
-          Check warm-up, retries, timeouts and the [measurement boundary](testing.md#measurement_boundary).
+          Check warm-up, retries, timeouts and the [measurement boundary](testing.md#measurement-boundary).
           A single functional run can establish the expected content while leaving performance under concurrent use unknown.
         "%,
         examples = [

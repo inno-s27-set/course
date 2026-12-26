@@ -3,9 +3,9 @@ let r = import "registry.ncl" in
   id = "TOPIC:ssh",
 
   concepts = {
-    ssh_keys = {
-      id = "CONCEPT@TOPIC:ssh//ssh_keys",
-      key = "ssh_keys",
+    ssh-keys = {
+      id = "CONCEPT@TOPIC:ssh//ssh-keys",
+      key = "ssh-keys",
       kind = "concept",
       target = "ssh-keys",
       title = "SSH keys",
@@ -24,7 +24,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:ssh//ssh",
       key = "ssh",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "SSH",
       definition = m%"
         Secure Shell (SSH) is a protocol for authenticated, encrypted connections to remote machines.
@@ -37,7 +37,7 @@ let r = import "registry.ncl" in
     title = "SSH access to the lab VM",
     footer = false,
     sections = [
-      concepts.ssh_keys,
+      concepts.ssh-keys,
       {
         title = "Permission denied (publickey)",
         introduction = m%"

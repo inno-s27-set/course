@@ -10,7 +10,7 @@ from plans import HELPERS, generated_notice
 
 
 def expectations(indicator):
-    labels = {"none_required": "None required", "no_minimum": "No passing minimum"}
+    labels = {"none-required": "None required", "no-minimum": "No passing minimum"}
     values = indicator["expectations"]
     return tuple(labels.get(values[field], values[field].capitalize())
                  for field in ("entry", "minimum", "target"))

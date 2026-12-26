@@ -31,7 +31,7 @@ class ActivityTests(PlanTestCase):
         self.assertIn("New materials.", plan["materials"])
         self.assertIn("New hint.", plan["instructions"])
         baseline = plan["lab"]["exercises"]["EX-01"]["checks"][0]
-        self.assertIn("New seed.", baseline["software_need"])
+        self.assertIn("New seed.", baseline["software-need"])
         self.assertNotIn("New seed.", baseline["evidence"])
 
     def test_checks_follow_exercises_then_submission_then_quiz(self):
@@ -48,9 +48,9 @@ class ActivityTests(PlanTestCase):
     def test_shared_instructor_text_follows_outcome_edits(self):
         labs = self.copy_lab_sources("04", "07")
         for week, matches in {
-            "04": {2: ["locate_failed_hop"], 3: ["verify_publication"]},
-            "07": {2: ["trace_vote"], 3: ["explain_count", "distinguish_faults"],
-                   4: ["evaluate_candidates", "vary_case"]},
+            "04": {2: ["locate-failed-hop"], 3: ["verify-publication"]},
+            "07": {2: ["trace-vote"], 3: ["explain-count", "distinguish-faults"],
+                   4: ["evaluate-candidates", "vary-case"]},
         }.items():
             folder = f"lab-{week}/lab"
             plan = self.records / f"PLAN-{week}/plan.ncl"
@@ -85,16 +85,16 @@ class ActivityTests(PlanTestCase):
         session.write_text(
             'let teaching = import "../../design/plans/teaching.ncl" in '
             'let outcomes = teaching.outcomes (import "../../design/plans/plan/PLAN-07/outcomes.ncl") in '
-            'outcomes.trace_vote.criterion')
+            'outcomes.trace-vote.criterion')
         self.assertTrue(export_nickel(session))
-        session.write_text(session.read_text().replace("trace_vote", "unknown_key"))
-        with self.assertRaisesRegex(ValueError, "unknown_key"):
+        session.write_text(session.read_text().replace("trace-vote", "unknown-key"))
+        with self.assertRaisesRegex(ValueError, "unknown-key"):
             export_nickel(session)
 
     def test_changed_vote_scenarios(self):
         plan = load_plans(self.root)["count"]
         self.assertEqual(list(plan["exercises"]), ["EX@LAB-07//EX-01", "EX@LAB-07//EX-02", "EX@LAB-07//EX-03", "EX@LAB-07//EX-04"])
-        self.assertEqual([a["id"] for a in plan["activities"] if any("TOOL@TOPIC:python//python_interpreter" in op["tools"] for op in a["operations"])],
+        self.assertEqual([a["id"] for a in plan["activities"] if any("TOOL@TOPIC:python//python-interpreter" in op["tools"] for op in a["operations"])],
                          ["ACT@LAB-07//EX-03//compare", "ACT@LAB-07//EX-04//judge", "ACT@LAB-07//EX-04//vary"])
         dependencies = {o["id"]: o["requires"] for o in plan["outcomes"]}
         self.assertEqual(dependencies["OUT-02"], [])
@@ -103,9 +103,9 @@ class ActivityTests(PlanTestCase):
             self.assertEqual(dependencies[key], [])
         steps = {a["id"]: a for a in plan["activities"]}
         self.assertEqual(steps["ACT@LAB-07//EX-04//choose"]["requires"], [])
-        self.assertIn("TOOL@TOPIC:browser//browser_devtools", steps["ACT@LAB-07//EX-03//explain"]["operations"][-1]["tools"])
+        self.assertIn("TOOL@TOPIC:browser//browser-devtools", steps["ACT@LAB-07//EX-03//explain"]["operations"][-1]["tools"])
         self.assertEqual(steps["ACT@LAB-07//EX-04//choose"]["operations"][0]["role"], "guided")
-        self.assertFalse(any(any("TOOL@TOPIC:integration//lab_script" in op["tools"] for op in a["operations"]) for a in plan["activities"]))
+        self.assertFalse(any(any("TOOL@TOPIC:integration//lab-script" in op["tools"] for op in a["operations"]) for a in plan["activities"]))
         self.assertEqual([c["checkpoint"] for c in plan["checks"] if "checkpoint" in c],
                          ["ACT@LAB-07//EX-02//page", "ACT@LAB-07//EX-04//judge"])
 
@@ -113,7 +113,7 @@ class ActivityTests(PlanTestCase):
         plans = load_plans(self.root)
         plan = plans["persistence"]
         for entry in (plan["activities"][0], plan["checks"][0]):
-            for field, value in (("software", ["unknown"]), ("software_need", " "), ("no_software", "Paper")):
+            for field, value in (("software", ["unknown"]), ("software-need", " "), ("no-software", "Paper")):
                 with self.subTest(field=field), patch.dict(entry, {field: value}):
                     with self.assertRaisesRegex(ValueError, "Invalid software need"):
                         validate(plans)
@@ -129,7 +129,7 @@ class ActivityTests(PlanTestCase):
             self.assertEqual(len(rows), 2)
             self.assertIn("Lab exercises", rows[0])
             self.assertIn(step["id"], rows[1])
-        for invalid in ("EX@LAB-07//EX-99", "CONCEPT@TOPIC:containers/storage//named_volume", ["EX@LAB-03//EX-03"], None):
+        for invalid in ("EX@LAB-07//EX-99", "CONCEPT@TOPIC:containers/storage//named-volume", ["EX@LAB-03//EX-03"], None):
             steps[0]["exercise"] = invalid
             with self.assertRaisesRegex(ValueError, "exercise order"):
                 views(plans, self.root)
@@ -142,10 +142,10 @@ class ActivityTests(PlanTestCase):
             self.assertIn("Implementation — [Instructor brief]", page)
             self.assertNotIn("SV-", page)
             if not plan["exercises"]:
-                self.assertTrue(plan["software_requirements"])
+                self.assertTrue(plan["software-requirements"])
         pilot = plans["persistence"]
         for entry in (pilot, pilot["activities"][0], pilot["checks"][0]):
-            for field in ("variant", "variants", "software_variant"):
+            for field in ("variant", "variants", "software-variant", "software_variant"):
                 entry[field] = "SV-004"
                 with self.assertRaisesRegex(ValueError, "weekly software variant"):
                     views(plans, self.root)
@@ -164,9 +164,9 @@ class ActivityTests(PlanTestCase):
         self.assertEqual(repair[0]["tools"], ["TOOL@TOPIC:integration//git"])
         self.assertIn("Recreate", repair[1]["action"])
         self.assertEqual(repair[1]["role"], "guided")
-        self.assertIn("TOOL@TOPIC:containers/storage//docker_compose", repair[1]["tools"])
+        self.assertIn("TOOL@TOPIC:containers/storage//docker-compose", repair[1]["tools"])
         probe, retest = plans["staging"]["activities"][1:]
-        inspection = next(op for op in probe["operations"] if "TOOL@TOPIC:containers/storage//docker_compose" in op["tools"])
+        inspection = next(op for op in probe["operations"] if "TOOL@TOPIC:containers/storage//docker-compose" in op["tools"])
         self.assertEqual(inspection["role"], "assume")
         patch, stale, deploy = retest["operations"][:3]
         self.assertIn("TOOL@TOPIC:integration//git", patch["tools"])

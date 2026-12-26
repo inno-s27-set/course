@@ -1,24 +1,24 @@
 {
   id = "TOPIC:requirements",
   concepts = {
-    functional_requirement = {
-      id = "CONCEPT@TOPIC:requirements//functional_requirement",
-      key = "functional_requirement",
+    functional-requirement = {
+      id = "CONCEPT@TOPIC:requirements//functional-requirement",
+      key = "functional-requirement",
       kind = "concept",
       title = "Functional requirement",
       definition = m%"
         A functional requirement states what the system must do under specified conditions.
         Find the applicable version and identify the actor, action and observable outcome.
-        Record any ambiguity before using the rule as a [test oracle](testing.md#test_oracle).
+        Record any ambiguity before using the rule as a [test oracle](testing.md#test-oracle).
 
         Suppose a library allows a member to renew an active loan once for seven days if nobody has reserved the book.
         Does the extension start today or on the old due date?
         A test needs that decision from the specification.
       "%,
     },
-    acceptance_criterion = {
-      id = "CONCEPT@TOPIC:requirements//acceptance_criterion",
-      key = "acceptance_criterion",
+    acceptance-criterion = {
+      id = "CONCEPT@TOPIC:requirements//acceptance-criterion",
+      key = "acceptance-criterion",
       kind = "concept",
       title = "Acceptance criterion",
       definition = m%"
@@ -30,9 +30,9 @@
         Renewing on 10 May would conceal a calculation that starts from today.
       "%,
     },
-    state_transition = {
-      id = "CONCEPT@TOPIC:requirements//state_transition",
-      key = "state_transition",
+    state-transition = {
+      id = "CONCEPT@TOPIC:requirements//state-transition",
+      key = "state-transition",
       kind = "concept",
       title = "State transition",
       definition = m%"
@@ -52,9 +52,9 @@
     },
   },
   principles = {
-    independent_expectation = {
-      id = "PRIN@TOPIC:requirements//independent_expectation",
-      key = "independent_expectation",
+    independent-expectation = {
+      id = "PRIN@TOPIC:requirements//independent-expectation",
+      key = "independent-expectation",
       kind = "principle",
       title = "Derive the expected result independently of the implementation",
       definition = m%"
@@ -67,10 +67,10 @@
   article = {
     title = "Deriving expected behavior",
     sections = [
-      concepts.functional_requirement,
-      concepts.acceptance_criterion,
-      concepts.state_transition,
-      principles.independent_expectation,
+      concepts.functional-requirement,
+      concepts.acceptance-criterion,
+      concepts.state-transition,
+      principles.independent-expectation,
     ],
   },
 }

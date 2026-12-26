@@ -12,7 +12,7 @@ from render.render_tos_records import HELPERS, generate
 def source(tmp_path):
     copy(HELPERS.parent / "contracts.ncl", tmp_path)
     folder = copytree(HELPERS.parent / "threshold-of-success", tmp_path / "threshold-of-success")
-    return folder / "tos/cohort_attainment.ncl"
+    return folder / "tos/cohort-attainment.ncl"
 
 
 def test_regenerate_goal_and_index(tmp_path, source):
@@ -20,12 +20,12 @@ def test_regenerate_goal_and_index(tmp_path, source):
     guide = source.parents[1] / "README.md"
     original = guide.read_text()
     source.write_text(source.read_text().replace('"proposed"', '"mandatory"'))
-    with pytest.raises(ValueError, match="Stale .*cohort_attainment.md"):
+    with pytest.raises(ValueError, match="Stale .*cohort-attainment.md"):
         generate(tmp_path, check=True)
     generate(tmp_path)
     assert "status: mandatory" in source.with_suffix(".md").read_text()
     assert "## Proposed goal" not in source.with_suffix(".md").read_text()
-    row = next(line for line in guide.read_text().splitlines() if line.startswith("| [TOS:cohort_attainment]"))
+    row = next(line for line in guide.read_text().splitlines() if line.startswith("| [TOS:cohort-attainment]"))
     assert [cell.strip() for cell in row.split("|")[3:5]] == ["S27", "mandatory"]
     assert guide.read_text().split("<!-- End threshold-of-success -->")[1] == original.split("<!-- End threshold-of-success -->")[1]
     guide.write_text(original)
@@ -34,7 +34,7 @@ def test_regenerate_goal_and_index(tmp_path, source):
 
 
 @pytest.mark.parametrize("old,new", [
-    ("TOS:cohort_attainment", "TOS:other"),
+    ("TOS:cohort-attainment", "TOS:other"),
     ('"proposed"', '"pending"'),
     ('"S27"', '"A|B"'),
 ])

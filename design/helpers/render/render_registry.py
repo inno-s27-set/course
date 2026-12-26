@@ -36,8 +36,8 @@ def outcome_bindings(design):
         entries = {}
         for outcome in outcomes:
             key, ident = outcome["key"], outcome["id"]
-            if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:_[a-z0-9]+)*", key):
-                raise ValueError(f"{path}: expected a snake_case key")
+            if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", key):
+                raise ValueError(f"{path}: expected a kebab-case key")
             if not isinstance(ident, str) or not re.fullmatch(r"OUT-[0-9]{2}", ident):
                 raise ValueError(f"{path}: invalid outcome ID {ident}")
             if key in entries or ident in entries.values():
@@ -52,7 +52,7 @@ def generate(design, check):
                                     "design/plans/plan/PLAN-*/outcomes.ncl", nickel=True)
     lines = [notice, 'let wiki = import "../wiki/registry.ncl" in', "{"]
     wiki = build.load(design.parent / "wiki")
-    terms = wiki["course_terms"]
+    terms = wiki["course-terms"]
     paths = {}
     for entry in wiki["entries"]:
         group, topic, key = entry["path"]
@@ -76,7 +76,7 @@ def generate(design, check):
     lines.append("  },")
     lines.append("  outcomes = {")
     for plan, entries in outcome_bindings(design):
-        lines.append(f"    plan_{plan[5:]} = {{")
+        lines.append(f"    {plan.lower()} = {{")
         for key, ident in entries.items():
             lines.append(f'      {key} = "{outcome_ref(plan, ident)}",')
         lines.append("    },")

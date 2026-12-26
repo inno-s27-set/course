@@ -60,18 +60,18 @@ class WikiTest(unittest.TestCase):
         pages, bindings = build.render(self.spec)
         registry = build.nickel(bindings, build.ROOT)
         self.assertEqual(registry, self.spec["registry"])
-        self.assertEqual(registry["concepts"]["containers/storage"]["bind_mount"]["id"],
-                         "CONCEPT@TOPIC:containers/storage//bind_mount")
-        self.assertEqual(registry["principles"]["containers/storage"]["replacement_reuses_mounted_data"]["id"],
-                         "PRIN@TOPIC:containers/storage//replacement_reuses_mounted_data")
+        self.assertEqual(registry["concepts"]["containers/storage"]["bind-mount"]["id"],
+                         "CONCEPT@TOPIC:containers/storage//bind-mount")
+        self.assertEqual(registry["principles"]["containers/storage"]["replacement-reuses-mounted-data"]["id"],
+                         "PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data")
         self.assertEqual(registry["tools"]["python"]["uv"]["id"],
                          "TOOL@TOPIC:python//uv")
         self.assertIn("./records:/data", pages["containers/storage.md"])
         self.assertIn("Mount an empty volume", pages["containers/storage.md"])
         self.assertIn("uv --version", pages["python.md"])
         self.assertIn("(../README.md#concepts)", pages["containers/storage.md"])
-        self.assertEqual(set(registry["concepts"]["ssh"]), {"ssh_keys"})
-        self.assertNotIn("permission_denied", registry["concepts"]["ssh"])
+        self.assertEqual(set(registry["concepts"]["ssh"]), {"ssh-keys"})
+        self.assertNotIn("permission-denied", registry["concepts"]["ssh"])
 
     def test_inline_examples(self):
         root = self.checkout()
@@ -81,7 +81,7 @@ class WikiTest(unittest.TestCase):
               id = "TOPIC:architecture",
               concepts.server = {title = "Web server", id = "CONCEPT@TOPIC:architecture//server", key = "server", kind = "concept",
                  definition = "A server responds to requests.",
-                 continue_paragraph = true,
+                 continue-paragraph = true,
                  body = "Subsequent explanation."},
               article = {title = "Architecture", sections = [{title = "Client"}, concepts.server]},
             }
@@ -90,7 +90,7 @@ class WikiTest(unittest.TestCase):
         before, registry = build.render(build.load(root))
         self.assertIn("## Client\n\n", before["architecture.md"])
         self.assertIn("requests.\nSubsequent explanation.", before["architecture.md"])
-        article.write_text(source.replace("continue_paragraph", """
+        article.write_text(source.replace("continue-paragraph", """
       examples = [
         {body = m%"
           First paragraph.
@@ -105,7 +105,7 @@ class WikiTest(unittest.TestCase):
         "%},
         {context = "Lecture Polls", body = "Ana votes."},
       ],
-      continue_paragraph"""))
+      continue-paragraph"""))
         pages, updated = build.render(build.load(root))
         self.assertEqual(updated, registry)
         expected = before["architecture.md"].replace("\nSubsequent explanation.", """
@@ -151,23 +151,23 @@ Subsequent explanation.""")
         self.assertEqual(topics["TOPIC:architecture"], ["CONCEPT@TOPIC:architecture//server"])
         self.assertIn("[Nix devShell](devshell.md)", pages["README.md"])
         self.assertIn("[Where containers store data](containers/storage.md)", pages["README.md"])
-        self.assertIn("[Published port](../networking.md#published_port)", pages["containers/storage.md"])
+        self.assertIn("[Published port](../networking.md#published-port)", pages["containers/storage.md"])
         root = self.checkout()
         storage = root / "containers/storage.ncl"
         storage.write_text(storage.read_text().replace(
-            "members = [", 'members = [r.concepts."containers/storage".bind_mount.id, '
-            "r.concepts.networking.published_port.id, "))
+            "members = [", 'members = [r.concepts."containers/storage".bind-mount.id, '
+            "r.concepts.networking.published-port.id, "))
         updated = build.load(root)["topics"]
         members = next(t["members"] for t in updated if t["id"] == "TOPIC:containers/storage")
         self.assertEqual(members, topics["TOPIC:containers/storage"])
-        self.assertEqual(members.count("CONCEPT@TOPIC:containers/storage//bind_mount"), 1)
-        self.assertEqual(members.count("CONCEPT@TOPIC:networking//published_port"), 1)
-        self.assertIn("PRIN@TOPIC:containers/storage//replacement_reuses_mounted_data", members)
-        self.assertNotIn("CONCEPT@TOPIC:networking//loopback_address", members)
+        self.assertEqual(members.count("CONCEPT@TOPIC:containers/storage//bind-mount"), 1)
+        self.assertEqual(members.count("CONCEPT@TOPIC:networking//published-port"), 1)
+        self.assertIn("PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data", members)
+        self.assertNotIn("CONCEPT@TOPIC:networking//loopback-address", members)
 
     def test_investigation_links(self):
         pages, bindings = build.render(self.spec)
-        key = "data_loss_after_redeployment"
+        key = "data-loss-after-redeployment"
         ref = build.nickel(f"let r = {bindings} in r.examples.{key}", build.ROOT)
         self.assertEqual(ref, build.nickel(f'import "examples/{key}.ncl"', build.ROOT))
         self.assertEqual(ref["title"], "Data loss after redeployment")
@@ -176,16 +176,19 @@ Subsequent explanation.""")
         self.assertIn(f"({key}.md)", pages["examples/README.md"])
         investigation = pages[f"examples/{key}.md"]
         for page, prefix, keys in [
-            ("containers/storage.md", "../", ["named_volume", "restart_preserves_writable_layer",
-                                              "replacement_reuses_mounted_data"]),
-            ("database.md", "", ["composite_key"]),
+            ("containers/storage.md", "../", ["named-volume", "restart-preserves-writable-layer",
+                                              "replacement-reuses-mounted-data"]),
+            ("database.md", "", ["composite-key"]),
         ]:
             self.assertIn(f"(../{page})", investigation)
             target = f"({prefix}examples/{key}.md)"
             self.assertIn(target, pages[page].split("## Worked examples")[1])
             for term in keys:
                 self.assertIn(f"(../{page}#{term})", investigation)
-                section = pages[page].split(f'id="{term}"')[1].split("\n<a id=")[0]
+                sections = pages[page].split("\n## ")
+                section = next(body for previous, body in zip(sections, sections[1:])
+                               if previous.rstrip().endswith(f'<a id="{term}"></a>')
+                               or build.slug(body.splitlines()[0]) == term)
                 self.assertIn(target, section)
         root = self.checkout()
         manifest = root / "wiki.ncl"
@@ -194,15 +197,15 @@ Subsequent explanation.""")
 
     def test_invalid_investigation_references(self):
         root = self.checkout()
-        path = root / "examples/data_loss_after_redeployment.ncl"
+        path = root / "examples/data-loss-after-redeployment.ncl"
         source = path.read_text()
         for old, new, error in [
             ("r.topics.database.id", '"TOPIC:missing"', "unknown topic"),
-            ("r.topics.database.id", "r.concepts.database.composite_key.id", "unknown topic"),
-            ("r.concepts.database.composite_key.id", '"CONCEPT@TOPIC:database//missing"', "concept or principle"),
-            ('r.principles."containers/storage".restart_preserves_writable_layer.id',
+            ("r.topics.database.id", "r.concepts.database.composite-key.id", "unknown topic"),
+            ("r.concepts.database.composite-key.id", '"CONCEPT@TOPIC:database//missing"', "concept or principle"),
+            ('r.principles."containers/storage".restart-preserves-writable-layer.id',
              '"PRIN@TOPIC:containers/storage//missing"', "concept or principle"),
-            ("r.concepts.database.composite_key.id", "r.tools.python.uv.id", "concept or principle"),
+            ("r.concepts.database.composite-key.id", "r.tools.python.uv.id", "concept or principle"),
         ]:
             with self.subTest(new=new), self.assertRaisesRegex(ValueError, error):
                 path.write_text(source.replace(old, new))
@@ -212,7 +215,7 @@ Subsequent explanation.""")
         root = self.checkout()
         storage = root / "containers/storage.ncl"
         storage.write_text(storage.read_text().replace(
-            "r.concepts.networking.published_port.id", '"CONCEPT@TOPIC:networking//unknown"'))
+            "r.concepts.networking.published-port.id", '"CONCEPT@TOPIC:networking//unknown"'))
         with self.assertRaisesRegex(ValueError, "unknown member CONCEPT@TOPIC:networking//unknown"):
             build.load(root)
 
@@ -221,9 +224,9 @@ Subsequent explanation.""")
         article = root / "database.ncl"
         article.write_text(article.read_text().replace(
             'tools = {', 'tools = {client = {id = "TOOL@TOPIC:database//client", key = "client", kind = "tool", '
-            'course_term = true, title = "Client", definition = "A database client."},'
+            'course-term = true, title = "Client", definition = "A database client."},'
         ).replace('sections = [', 'sections = [tools.client,'))
-        self.assertEqual(build.load(root)["course_terms"]["TOOL@TOPIC:database//client"]["kind"], "tool")
+        self.assertEqual(build.load(root)["course-terms"]["TOOL@TOPIC:database//client"]["kind"], "tool")
 
     def test_named_terms_match_published_sections(self):
         root = self.checkout()
@@ -277,20 +280,20 @@ Subsequent explanation.""")
         root = self.checkout()
         article = root / "containers/storage.ncl"
         source = article.read_text()
-        for invalid in ("PRIN@TOPIC:containers/storage//docker_compose", "TOOL@TOPIC:storage//docker_compose",
+        for invalid in ("PRIN@TOPIC:containers/storage//docker-compose", "TOOL@TOPIC:storage//docker-compose",
                         "TOOL@TOPIC:containers/storage//docker"):
             with self.subTest(invalid=invalid):
-                article.write_text(source.replace("TOOL@TOPIC:containers/storage//docker_compose", invalid))
+                article.write_text(source.replace("TOOL@TOPIC:containers/storage//docker-compose", invalid))
                 result = subprocess.run([sys.executable, "build.py"], cwd=root, text=True,
                                         capture_output=True)
                 self.assertNotEqual(result.returncode, 0)
-                self.assertIn("Expected term ID TOOL@TOPIC:containers/storage//docker_compose", result.stderr)
+                self.assertIn("Expected term ID TOOL@TOPIC:containers/storage//docker-compose", result.stderr)
 
     def test_manifest_contract(self):
         root = self.checkout()
         manifest = root / "wiki.ncl"
         original = manifest.read_text()
-        for invalid in ('"../private.ncl"', '"shell.ncl"', '"bad-name.ncl"', '"examples/extra.ncl"', '42'):
+        for invalid in ('"../private.ncl"', '"shell.ncl"', '"bad_name.ncl"', '"examples/extra.ncl"', '42'):
             with self.subTest(invalid=invalid):
                 manifest.write_text(original.replace('"ssh.ncl"', invalid))
                 with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
@@ -408,15 +411,15 @@ Subsequent explanation.""")
                     "ssh.md", "containers/storage.md", "architecture.md",
                     "infrastructure.md", "python.md", "assets/example.png",
                     "networking.md", "access.md", "testing.md", "database.md",
-                    "examples/README.md", "examples/data_loss_after_redeployment.md",
-                    "integration.md", "examples/unreachable_forecast.md",
+                    "examples/README.md", "examples/data-loss-after-redeployment.md",
+                    "integration.md", "examples/unreachable-forecast.md",
                     "browser.md", "backend.md", "observability.md",
-                    "examples/wrong_temperature.md", "quality.md", "examples/wrong_file.md",
+                    "examples/wrong-temperature.md", "quality.md", "examples/wrong-file.md",
                     "requirements.md", "investigation.md", "experiments.md",
                     "repairs.md", "evidence.md", "patches.md",
-                    "examples/missing_minutes.md", "examples/second_run.md",
-                    "examples/shipping_fee.md",
-                    "examples/meal_counts.md", "examples/stale_release.md"}
+                    "examples/missing-minutes.md", "examples/second-run.md",
+                    "examples/shipping-fee.md",
+                    "examples/meal-counts.md", "examples/stale-release.md"}
         self.assertEqual({str(p.relative_to(output)) for p in output.rglob("*")
                           if p.is_file()}, expected)
         for name in expected:

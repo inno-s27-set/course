@@ -18,7 +18,7 @@ A server is the component that receives requests from a client and provides a se
 
 See also · [Server (machine)](infrastructure.md#server)
 
-Worked examples · [A greenhouse at 20 °F](examples/wrong_temperature.md)
+Worked examples · [A greenhouse at 20 °F](examples/wrong-temperature.md)
 
 ## Read a diagram in both directions
 
@@ -59,6 +59,6 @@ Ask the people responsible for the policy which rule should change.
 
 ## Worked examples
 
-- [A greenhouse at 20 °F](examples/wrong_temperature.md)
+- [A greenhouse at 20 °F](examples/wrong-temperature.md)
 
 [All concepts](README.md#concepts)

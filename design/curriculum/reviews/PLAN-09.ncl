@@ -5,8 +5,8 @@ let plan = "design/plans/plan/PLAN-09/plan.ncl" in
 let lecture = "lectures/lecture-09/session.ncl" in
 let ex = fun n => "labs/lab-09/lab/exercises/exercise-0%{n}/exercise.ncl" in
 let point = fun loc label => { plan = "PLAN-09", location = loc, anchor = label } in
-let start = point "quiz" "QUIZ-09" & { timing = "quiz_start" } in
-let end = point "lab" "Week 9 boundary" & { timing = "week_end" } in
+let start = point "quiz" "QUIZ-09" & { timing = "quiz-start" } in
+let end = point "lab" "Week 9 boundary" & { timing = "week-end" } in
 let event = fun pos src target role_ level aid task help =>
   {
     at = pos,
@@ -55,7 +55,7 @@ let practice = fun n target action level aid task help =>
     help
   & { evidence | force = "authored" }
 in
-let timing = r.concepts.measurement_boundary.id in
+let timing = r.concepts.measurement-boundary.id in
 let unit = { unresolved = "Identify the counting unit and group its records by ID" } in
 let id = { unresolved = "Correlate a client attempt with service events by request ID" } in
 let missing = { unresolved = "Distinguish missing telemetry from an absent request" } in
@@ -64,9 +64,9 @@ let fraction = { unresolved = "Compare an unrounded success fraction with an inc
 let obs = "design/plans/observability.md" in
 let quality = "design/plans/quality.md" in
 let trial = "external/swp_26/Assignment_06.md" in
-let opening = [c.interpret_ci_run, c.evaluate_check, c.judge_compliance, c.evaluate_repairs, c.inspect_stored_state] in
-let trace = [t.openobserve.id, c.trace_behavior, c.reconcile_metric] in
-let load = [timing, c.judge_compliance, c.reconcile_metric] in
+let opening = [c.interpret-ci-run, c.evaluate-check, c.judge-compliance, c.evaluate-repairs, c.inspect-stored-state] in
+let trace = [t.openobserve.id, c.trace-behavior, c.reconcile-metric] in
+let load = [timing, c.judge-compliance, c.reconcile-metric] in
 let comparison = point "lab" "First request comparison" & { exercise = "EX-02", timing = "unknown" } in
 {
   # Draft exercises have no scheduled operations. Prose alone cannot order them.
@@ -75,29 +75,29 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
   entry = [],
   diagnostics = [],
   assumptions = [
-    { item = c.trace_behavior, source = plan ++ " · requires", scope = "Prior staging and handler work expected. Timeout correlation without a response remains unverified." },
+    { item = c.trace-behavior, source = plan ++ " · requires", scope = "Prior staging and handler work expected. Timeout correlation without a response remains unverified." },
     { item = t.git.id, source = obs ++ "#L111-L115", scope = "Select a revision check only if evidence suggests stale deployment." },
     { item = t.docker.id, source = obs ++ "#L111-L115", scope = "Select a service check if evidence suggests a stopped service. No universal Docker requirement." },
   ],
   intrinsic = [
     {
-      item = c.reconcile_metric,
+      item = c.reconcile-metric,
       requires = [
         {
           item = unit,
           performance = "apply",
-          source = "design/competencies/cmp/reconcile_metric.md#L12-L18",
+          source = "design/competencies/cmp/reconcile-metric.md#L12-L18",
           reason = "Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity.",
         }
       ],
     }
   ],
   events = [
-    quiz "1" c.interpret_ci_run "apply" "Determine which journeys ran",
-    quiz "2" c.evaluate_check "apply" "Identify a violation missed by passing tests",
-    quiz "3" c.judge_compliance "apply" "Judge release acceptance against supplied criteria",
-    quiz "4" c.evaluate_repairs "apply" "Select the repair supported by the tests",
-    quiz "5" c.inspect_stored_state "apply" "Select the latest vote per voter",
+    quiz "1" c.interpret-ci-run "apply" "Determine which journeys ran",
+    quiz "2" c.evaluate-check "apply" "Identify a violation missed by passing tests",
+    quiz "3" c.judge-compliance "apply" "Judge release acceptance against supplied criteria",
+    quiz "4" c.evaluate-repairs "apply" "Select the repair supported by the tests",
+    quiz "5" c.inspect-stored-state "apply" "Select the latest vote per voter",
     event
       (point "lecture" "One attempt versus frequency")
       (lecture ++ " · focus")
@@ -137,26 +137,26 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
     event
       comparison
       (obs ++ "#L104-L109")
-      c.trace_behavior
+      c.trace-behavior
       "practise"
       "apply"
       "independent"
       "Choose the next observation for a timeout"
       "Proposal supplies only symptom and question. Draft gives the ID strategy.",
     practice "2" id "practise" "procedure" "guided" "Find the timed-out attempt" "Use the client ID recorded before dispatch when response headers are absent.",
-    practice "2" c.trace_behavior "check" "apply" "unknown" "Show events for both attempts" "Same closed poll, successful request and timeout.",
+    practice "2" c.trace-behavior "check" "apply" "unknown" "Show events for both attempts" "Same closed poll, successful request and timeout.",
     practice "2" missing "check" "explain" "unknown" "Bound the conclusion from an empty search" "No fallback procedure in the prompt.",
-    practice "3" c.reconcile_metric "practise" "procedure" "guided" "Align dashboard and event filters" "Interval and poll specified. Snapshots referenced.",
+    practice "3" c.reconcile-metric "practise" "procedure" "guided" "Align dashboard and event filters" "Interval and poll specified. Snapshots referenced.",
     practice "3" unit "practise" "apply" "guided" "Group error records by request ID" "Compare grouped records with final client outcomes.",
-    practice "3" c.reconcile_metric "check" "explain" "unknown" "Explain distinct failures versus error records" "Report both counts. No actual snapshot supplied.",
+    practice "3" c.reconcile-metric "check" "explain" "unknown" "Explain distinct failures versus error records" "Report both counts. No actual snapshot supplied.",
     practice "4" dispatch "practise" "apply" "guided" "Check spacing against recorded starts" "100 ms setting given. Configuration alone cannot establish achieved load.",
     practice "4" timing "practise" "apply" "unknown" "Identify the start and end of timing" "Client report referenced.",
     practice "4" fraction "assume" "apply" "unknown" "Compare outcomes with 99%" "Threshold supplied. Denominator must include timeouts and other failures.",
-    practice "4" c.judge_compliance "check" "apply" "unknown" "Justify the verdict and workload scope" "Show denominator and handling of failures.",
+    practice "4" c.judge-compliance "check" "apply" "unknown" "Justify the verdict and workload scope" "Show denominator and handling of failures.",
     event
       end
       (plan ++ " · check")
-      c.trace_behavior
+      c.trace-behavior
       "check"
       "apply"
       "unknown"
@@ -165,7 +165,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
     event
       end
       (plan ++ " · check")
-      c.reconcile_metric
+      c.reconcile-metric
       "check"
       "explain"
       "unknown"
@@ -174,16 +174,16 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
     event
       end
       (plan ++ " · check")
-      c.judge_compliance
+      c.judge-compliance
       "check"
       "apply"
       "unknown"
       "Justify the performance verdict"
       "Use tested workload, measurement boundary and every attempt.",
     event
-      (point "software_project" "Customer trial" & { timing = "unknown" })
+      (point "software-project" "Customer trial" & { timing = "unknown" })
       (trial ++ "#L198-L206")
-      c.communicate_evidence
+      c.communicate-evidence
       "practise"
       "apply"
       "unknown"
@@ -233,10 +233,10 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
       "Explains pre-dispatch IDs, ingestion delay, repeated errors and nested spans. Requires matching deployment and time window.",
     review
       end
-      "wiki/examples/wrong_temperature.md#L9-L25"
+      "wiki/examples/wrong-temperature.md#L9-L25"
       "authored"
       "partial"
-      [c.trace_behavior]
+      [c.trace-behavior]
       "Worked correlation"
       "Two same-second requests distinguished by response ID. Timeout without response requires a different ID source.",
     review
@@ -265,7 +265,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
       "Client transfer and handler duration use different endpoints. No scheduled reading credit.",
     review
       end
-      "wiki/examples/wrong_file.md#L20-L28"
+      "wiki/examples/wrong-file.md#L20-L28"
       "authored"
       "partial"
       load
@@ -289,7 +289,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
       "No implementation, query, client invocation, dashboard snapshots or dispatch log. Within-exercise order unresolved.",
     review
       end
-      "labs/lab-09/lab/lab.ncl · software_requirements"
+      "labs/lab-09/lab/lab.ncl · software-requirements"
       "planned"
       "partial"
       trace
@@ -308,7 +308,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
       "assessment/quizzes/quiz/QUIZ-10.ncl · checks 1–4"
       "planned"
       "partial"
-      (trace @ [c.judge_compliance])
+      (trace @ [c.judge-compliance])
       "Session 10"
       "Cross-service tracing, distinct failures, dashboard discrepancy and reliability verdict. Single-process tracing alone leaves transfer uncertain.",
     review
@@ -316,7 +316,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
       "design/assessment/exam.md#L23-L31"
       "planned"
       "partial"
-      [c.trace_behavior, c.diagnose_discrepancy]
+      [c.trace-behavior, c.diagnose-discrepancy]
       "Exam transfer"
       "Match evidence across a boundary for the same input and distinguish explanations. No mandated telemetry tool.",
     review
@@ -324,7 +324,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
       "assessment/exam.md#L7-L14"
       "planned"
       "partial"
-      [c.reconcile_metric]
+      [c.reconcile-metric]
       "Candidate case"
       "Distinct entities and option counts use different units. No fixed timeout assessment identified.",
     review
@@ -332,7 +332,7 @@ let comparison = point "lab" "First request comparison" & { exercise = "EX-02", 
       (trial ++ "#L181-L206")
       "planned"
       "partial"
-      [c.communicate_evidence]
+      [c.communicate-evidence]
       "Software Project"
       "Historical customer trial support. No specified staging latency target or prior proficiency inferred.",
   ],

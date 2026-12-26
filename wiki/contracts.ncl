@@ -1,5 +1,5 @@
 let Text = std.string.Matches "\\S" in
-let segment = "[a-z][a-z0-9]*(_[a-z0-9]+)*" in
+let segment = "[a-z][a-z0-9]*(-[a-z0-9]+)*" in
 let Name = std.string.Matches "^%{segment}$" in
 let Source = std.string.Matches "^(%{segment}/)*%{segment}\\.ncl$" in
 let Unique = std.contract.from_predicate (fun xs => xs == std.array.dedup xs) in
@@ -11,7 +11,7 @@ let Content = {
   introduction | optional | Text,
   examples | optional | Array { body | Text, context | optional | Text },
   body | optional | Text,
-  continue_paragraph | optional | Bool,
+  continue-paragraph | optional | Bool,
   related | optional | Array Text | Unique,
 }
 in
@@ -20,7 +20,7 @@ let TermContract =
   & {
     id | Text,
     key | Name,
-    course_term | optional | Bool,
+    course-term | optional | Bool,
     kind | String | Kind,
     definition | Text,
     aliases | optional | Array Text | Unique,

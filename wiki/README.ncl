@@ -10,17 +10,17 @@
   problems = [
     {
       label = "Both repairs pass",
-      target = "examples/shipping_fee.md",
+      target = "examples/shipping-fee.md",
       detail = "on the reported inputs",
     },
     {
       label = "The second run succeeds",
-      target = "examples/second_run.md",
+      target = "examples/second-run.md",
       detail = "with the same command",
     },
     {
       label = "The displayed value is wrong",
-      target = "examples/missing_minutes.md",
+      target = "examples/missing-minutes.md",
       detail = "despite a successful request",
     },
     {

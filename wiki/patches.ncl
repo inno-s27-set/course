@@ -1,9 +1,9 @@
 {
   id = "TOPIC:patches",
   concepts = {
-    working_tree = {
-      id = "CONCEPT@TOPIC:patches//working_tree",
-      key = "working_tree",
+    working-tree = {
+      id = "CONCEPT@TOPIC:patches//working-tree",
+      key = "working-tree",
       kind = "concept",
       title = "Working tree",
       definition = m%"
@@ -15,9 +15,9 @@
         A directory copied without Git metadata has no independent commit history.
       "%,
     },
-    unified_diff = {
-      id = "CONCEPT@TOPIC:patches//unified_diff",
-      key = "unified_diff",
+    unified-diff = {
+      id = "CONCEPT@TOPIC:patches//unified-diff",
+      key = "unified-diff",
       kind = "concept",
       title = "Unified diff",
       definition = m%"
@@ -76,8 +76,8 @@
   article = {
     title = "Inspecting and applying source changes",
     sections = [
-      concepts.working_tree,
-      concepts.unified_diff,
+      concepts.working-tree,
+      concepts.unified-diff,
       concepts.patch,
     ],
   },

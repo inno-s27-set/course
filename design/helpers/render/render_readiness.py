@@ -71,11 +71,11 @@ def design_gaps(plan, profiles, root=DESIGN):
     if profiles.keys() != {check["id"] for check in plan.get("checks", [])}:
         learning.append("Unmatched check classifications in [competencies.ncl](../curriculum/competencies.ncl)")
 
-    if "staff_tools" not in plan:
-        activities.append("staff_tools unknown")
+    if "staff-tools" not in plan:
+        activities.append("staff-tools unknown")
     if plan["key"] != "defense":
         lecture = plan.get("lecture", {})
-        for field in ("activities", "mentioned_tools", "demonstrated_tools"):
+        for field in ("activities", "mentioned-tools", "demonstrated-tools"):
             if field not in lecture:
                 activities.append(f"lecture {field} unknown")
     if not plan.get("activities"):
@@ -93,8 +93,8 @@ def design_gaps(plan, profiles, root=DESIGN):
             activities.append(f"{step['id']} lacks {', '.join(missing)}")
     for check in plan.get("checks", []):
         profile = profiles.get(check["id"])
-        if profile and profile[1] in ("Sample", "Quiz") and "tested_tools" not in check:
-            activities.append(f"{check['id']} tested_tools unknown")
+        if profile and profile[1] in ("Sample", "Quiz") and "tested-tools" not in check:
+            activities.append(f"{check['id']} tested-tools unknown")
 
     return [outline, learning, activities, specification_gaps(plan)]
 
@@ -122,7 +122,7 @@ def evidence(plan, requirements, revision, record):
     issues = []
     if run.get("revision") != revision:
         issues.append("Stale or missing plan and scope revision.")
-    build = plan.get("lab_pin")
+    build = plan.get("lab-pin")
     if (build_status(plan) != "available" or not isinstance(build, str)
             or not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", build)):
         issues.append("No available build pinned by full commit ID.")
@@ -166,7 +166,7 @@ def build_status(plan):
         return "unverified"
     if any(record["implementation"] == "draft" for record in records):
         return "unavailable"
-    return "available" if plan.get("lab_pin") else "unverified"
+    return "available" if plan.get("lab-pin") else "unverified"
 
 
 def render(root=DESIGN):
@@ -219,7 +219,7 @@ def render(root=DESIGN):
         if "lecture" not in plan and plan["key"] == "defense":
             details.append("- Lecture · Inapplicable to the defense.")
         lecture = plan.get("lecture", {})
-        empty = [key for key in ("mentioned_tools", "demonstrated_tools", "activities") if lecture.get(key) == []]
+        empty = [key for key in ("mentioned-tools", "demonstrated-tools", "activities") if lecture.get(key) == []]
         if empty:
             details.append("- Lecture · Reviewed absence of " + ", ".join(empty) + ".")
         details.append(f"- **Instructor review** · {review}.")

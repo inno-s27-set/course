@@ -2,7 +2,7 @@
 
 Use the [design index](README.md) to find existing material.
 Keep the index current when adding or moving guides.
-Use the [target competencies](competencies/README.md) and [decision on diagnosis and repair evaluation](course-decisions/cdr/evaluate_supplied_repairs.md) for curriculum priorities and the [earlier handoff](handoff.md) for open assessment questions.
+Use the [target competencies](competencies/README.md) and [decision on diagnosis and repair evaluation](course-decisions/cdr/evaluate-supplied-repairs.md) for curriculum priorities and the [earlier handoff](handoff.md) for open assessment questions.
 
 ## Where to add material
 
@@ -83,14 +83,14 @@ Schedule prerequisite activities first.
 Define outcomes in `outcomes.ncl` beside each detailed plan.
 Give each outcome, activity and check a unique ID within the plan.
 Use the generated outcome bindings in prerequisites, activities and checks, and classify each check by ID in `competencies.ncl`.
-Use `extra_competencies` for additional skills practised without adding prerequisites.
+Use `extra-competencies` for additional skills practised without adding prerequisites.
 Count each activity's minutes once and keep pilot totals aligned with the weekly schedule.
 
 When [passing rules](assessment/assessment.md#passing-criteria), the [exam](assessment/exam.md) or [TA grading guide](assessment/grading.md) change, review the evidence mappings, gap explanations, HTML template and test expectations together.
 
 ## Validate from the repository root
 
-Instructors author and validate weekly plans with the [private labs checkout](labs/lifecycle.md#instructor-checkout) and the private lectures checkout (`git submodule update --init --checkout -- lectures`, see [CDR:private_lectures_repository](course-decisions/cdr/private_lectures_repository.md)) at the revisions pinned by the course.
+Instructors author and validate weekly plans with the [private labs checkout](labs/lifecycle.md#instructor-checkout) and the private lectures checkout (`git submodule update --init --checkout -- lectures`, see [CDR:private-lectures-repository](course-decisions/cdr/private-lectures-repository.md)) at the revisions pinned by the course.
 Plan records may import lab and exercise definitions directly.
 Students read the generated pages without those checkouts.
 

@@ -3,11 +3,11 @@ let r = import "registry.ncl" in
   id = "TOPIC:testing",
 
   concepts = {
-    test_oracle = {
-      id = "CONCEPT@TOPIC:testing//test_oracle",
-      key = "test_oracle",
+    test-oracle = {
+      id = "CONCEPT@TOPIC:testing//test-oracle",
+      key = "test-oracle",
       kind = "concept",
-      course_term = true,
+      course-term = true,
       title = "Test oracle",
       definition = m%"
         A test oracle is the rule used to decide whether an observed result is acceptable.
@@ -23,9 +23,9 @@ let r = import "registry.ncl" in
         }
       ],
     },
-    equivalence_partitioning = {
-      id = "CONCEPT@TOPIC:testing//equivalence_partitioning",
-      key = "equivalence_partitioning",
+    equivalence-partitioning = {
+      id = "CONCEPT@TOPIC:testing//equivalence-partitioning",
+      key = "equivalence-partitioning",
       kind = "concept",
       title = "Equivalence partitioning",
       definition = m%"
@@ -35,9 +35,9 @@ let r = import "registry.ncl" in
         Check the refusal reason too, so an unrelated error cannot pass as the expected rejection.
       "%,
     },
-    boundary_value_analysis = {
-      id = "CONCEPT@TOPIC:testing//boundary_value_analysis",
-      key = "boundary_value_analysis",
+    boundary-value-analysis = {
+      id = "CONCEPT@TOPIC:testing//boundary-value-analysis",
+      key = "boundary-value-analysis",
       kind = "concept",
       title = "Boundary value analysis",
       definition = m%"
@@ -48,11 +48,11 @@ let r = import "registry.ncl" in
         Reading a candidate’s branches to find another [distinguishing case](repairs.md) adds white-box testing.
       "%,
     },
-    measurement_boundary = {
-      id = "CONCEPT@TOPIC:testing//measurement_boundary",
-      key = "measurement_boundary",
+    measurement-boundary = {
+      id = "CONCEPT@TOPIC:testing//measurement-boundary",
+      key = "measurement-boundary",
       kind = "concept",
-      course_term = true,
+      course-term = true,
       title = "Measurement boundary",
       definition = m%"
         A measurement boundary specifies where observation begins and ends.
@@ -75,7 +75,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:testing//pytest",
       key = "pytest",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "pytest",
       definition = m%"
         pytest is a Python testing framework.
@@ -86,7 +86,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:testing//playwright",
       key = "playwright",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Playwright",
       definition = m%"
         Playwright is a browser automation library for testing web applications.
@@ -98,10 +98,10 @@ let r = import "registry.ncl" in
   article = {
     title = "Checking results and measuring time",
     sections = [
-      concepts.test_oracle,
-      concepts.equivalence_partitioning,
-      concepts.boundary_value_analysis,
-      concepts.measurement_boundary,
+      concepts.test-oracle,
+      concepts.equivalence-partitioning,
+      concepts.boundary-value-analysis,
+      concepts.measurement-boundary,
       {
         title = "Choose a check for the claim",
         introduction = m%"

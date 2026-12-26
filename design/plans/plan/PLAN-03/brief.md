@@ -75,8 +75,8 @@ Use container IDs and mount destinations to show that the original data director
 
 **Practise**
 
-Inspect the container to distinguish its [writable layer](../../../../wiki/containers/storage.md#container_writable_layer) from a [named volume](../../../../wiki/containers/storage.md#named_volume).
-Predict what [restart preserves](../../../../wiki/containers/storage.md#restart_preserves_writable_layer) and when [replacement can reuse mounted data](../../../../wiki/containers/storage.md#replacement_reuses_mounted_data).
+Inspect the container to distinguish its [writable layer](../../../../wiki/containers/storage.md#container-writable-layer) from a [named volume](../../../../wiki/containers/storage.md#named-volume).
+Predict what [restart preserves](../../../../wiki/containers/storage.md#restart-preserves-writable-layer) and when [replacement can reuse mounted data](../../../../wiki/containers/storage.md#replacement-reuses-mounted-data).
 
 - ACT@LAB-03//EX-03//compare · 35 min — Predict what survives each test.
   Restart the database, then replace it.
@@ -128,9 +128,9 @@ Review the purpose of a named volume before starting.
 
 **Constraints**
 
-Rehearse on [student laptops](../../../constraints/con/personal_laptops.md) and a [two-CPU, 4 GB staging VM](../../../constraints/con/staging_vm_resources.md) on the [university network](../../../constraints/con/deployment_access.md).
-Use a familiar record whose expected value students can predict [without learning another workflow](../../../constraints/con/system_complexity.md).
-Keep the lookup and mount change small enough to perform [without AI](../../../constraints/con/feasibility_without_ai.md) within the [exercise budget](../../../constraints/con/investigation_time.md).
+Rehearse on [student laptops](../../../constraints/con/personal-laptops.md) and a [two-CPU, 4 GB staging VM](../../../constraints/con/staging-vm-resources.md) on the [university network](../../../constraints/con/deployment-access.md).
+Use a familiar record whose expected value students can predict [without learning another workflow](../../../constraints/con/system-complexity.md).
+Keep the lookup and mount change small enough to perform [without AI](../../../constraints/con/feasibility-without-ai.md) within the [exercise budget](../../../constraints/con/investigation-time.md).
 
 **Changed case**
 

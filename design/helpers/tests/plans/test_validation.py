@@ -31,6 +31,13 @@ class PublicSessionTests(unittest.TestCase):
 
 
 class PlanValidationTests(PlanTestCase):
+    def test_legacy_plan_keys_and_optional_fields_are_rejected(self):
+        path = self.records / "PLAN-01/plan.ncl"
+        for field in ('key = "old_key"', 'staff_tools = []', 'lecture.mentioned_tools = []'):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "PLAN-01"):
+                path.write_text('{ title = "Draft", question = "Why?", ' + field + ' }')
+                load_plans(self.root)
+
     def test_quiz_matches_administration_week(self):
         path = self.records / "PLAN-02/plan.ncl"
         path.write_text(path.read_text().replace("QUIZ-02", "QUIZ-01"))

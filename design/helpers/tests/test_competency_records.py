@@ -18,21 +18,21 @@ class CompetencyTests(unittest.TestCase):
         copy(HELPERS.parent / "curriculum/expectations.md", self.design / "curriculum")
         folder = copytree(HELPERS.parent / "competencies", self.design / "competencies")
         self.guide = folder / "README.md"
-        self.source = folder / "cmp/reproduce_discrepancy.ncl"
+        self.source = folder / "cmp/reproduce-discrepancy.ncl"
         self.page = self.source.with_suffix(".md")
 
     def test_regenerate_and_check(self):
         generate(self.design, check=True)
         old = self.page.read_text()
         self.assertTrue(old.startswith("<!--\nThis file is generated. Do not edit it directly."))
-        self.assertIn("Edit design/competencies/cmp/reproduce_discrepancy.ncl or its imports instead.", old)
-        self.assertIn("-->\n\n# CMP:reproduce_discrepancy ·", old)
+        self.assertIn("Edit design/competencies/cmp/reproduce-discrepancy.ncl or its imports instead.", old)
+        self.assertIn("-->\n\n# CMP:reproduce-discrepancy ·", old)
         self.source.write_text(self.source.read_text().replace("Reproduce a discrepancy", "Replay a case"))
-        with self.assertRaisesRegex(ValueError, "Stale .*reproduce_discrepancy.md"):
+        with self.assertRaisesRegex(ValueError, "Stale .*reproduce-discrepancy.md"):
             generate(self.design, check=True)
         self.assertEqual(self.page.read_text(), old)
         generate(self.design)
-        self.assertIn("CMP:reproduce_discrepancy · Replay a case", self.page.read_text())
+        self.assertIn("CMP:reproduce-discrepancy · Replay a case", self.page.read_text())
         self.assertIn("Replay a case", self.guide.read_text())
         self.guide.write_text(self.guide.read_text().replace("Replay a case", "Stale title"))
         with self.assertRaisesRegex(ValueError, "Stale .*README.md"):
@@ -45,7 +45,7 @@ class CompetencyTests(unittest.TestCase):
                               ('description =', 'unknown =')]:
             with self.subTest(field=before):
                 self.source.write_text(original.replace(before, after))
-                with self.assertRaisesRegex(ValueError, "reproduce_discrepancy.ncl"):
+                with self.assertRaisesRegex(ValueError, "reproduce-discrepancy.ncl"):
                     generate(self.design)
 
     def test_catalog_progressions(self):
@@ -54,10 +54,10 @@ class CompetencyTests(unittest.TestCase):
         rows = [line for line in overview.splitlines() if line.startswith("| [")]
         self.assertEqual(len(rows), sum(len(record["indicators"]) for record in records.values()))
         self.assertNotIn("Exam pilot", self.guide.read_text())
-        diagnosis = self.page.with_name("diagnose_discrepancy.md").read_text()
+        diagnosis = self.page.with_name("diagnose-discrepancy.md").read_text()
         self.assertIn("Given a stored vote lookup", diagnosis)
         self.assertIn("independently choose where to inspect", diagnosis)
-        self.assertEqual(len(records["CMP:diagnose_discrepancy"]["indicators"]), 4)
+        self.assertEqual(len(records["CMP:diagnose-discrepancy"]["indicators"]), 4)
         for record in records.values():
             page = self.page.with_name(record["key"] + ".md").read_text()
             self.assertIn("## Why it matters\n\n" + record["rationale"], page)
@@ -77,22 +77,22 @@ class CompetencyTests(unittest.TestCase):
                                   f"  **Evidence.**\n  {level['evidence']}", section)
 
     def test_expectations_and_drift(self):
-        source = self.source.with_name("diagnose_discrepancy.ncl")
+        source = self.source.with_name("diagnose-discrepancy.ncl")
         page = source.with_suffix(".md")
         overview = self.design / "curriculum/expectations.md"
         records = generate(self.design, check=True)
-        items = records["CMP:diagnose_discrepancy"]["indicators"]
+        items = records["CMP:diagnose-discrepancy"]["indicators"]
         for item in items:
-            minimum = "Intermediate" if item["key"] == "explain_mechanism" else "Basic"
+            minimum = "Intermediate" if item["key"] == "explain-mechanism" else "Basic"
             row = next(line for line in overview.read_text().splitlines() if item["action"] in line)
             self.assertEqual([cell.strip() for cell in row.split("|")[-4:-1]],
                              ["None required", minimum, "Intermediate"])
             section = page.read_text().split(f"(`{item['key']}`)")[1].split("### ")[0]
             self.assertIn(f"**Entry** None required · **Minimum** {minimum} · **Target** Intermediate", section)
-        self.assertIn("reproduce_discrepancy.md", overview.read_text())
+        self.assertIn("reproduce-discrepancy.md", overview.read_text())
         source.write_text(source.read_text().replace('minimum = "basic", target = "intermediate"',
-                                                     'minimum = "no_minimum", target = "pending"', 1))
-        with self.assertRaisesRegex(ValueError, "Stale .*diagnose_discrepancy.md"):
+                                                     'minimum = "no-minimum", target = "pending"', 1))
+        with self.assertRaisesRegex(ValueError, "Stale .*diagnose-discrepancy.md"):
             generate(self.design, check=True)
         old = overview.read_text()
         generate(self.design)
@@ -104,10 +104,10 @@ class CompetencyTests(unittest.TestCase):
             generate(self.design, check=True)
 
     def test_expectation_contract(self):
-        source = self.source.with_name("diagnose_discrepancy.ncl")
+        source = self.source.with_name("diagnose-discrepancy.ncl")
         original = source.read_text()
         for before, after in (
-            ('entry = "none_required"', 'entry = "advanced"'),
+            ('entry = "none-required"', 'entry = "advanced"'),
             ('minimum = "basic"', 'minimum = "pending"'),
             ('target = "intermediate"', 'target = "pending"'),
         ):
@@ -115,16 +115,16 @@ class CompetencyTests(unittest.TestCase):
             export_nickel(source)
         for before, after in (
             ('expectations =', 'unknown ='),
-            ('entry = "none_required",', ''),
-            ('entry = "none_required"', 'entry = "no_minimum"'),
-            ('minimum = "basic"', 'minimum = "none_required"'),
+            ('entry = "none-required",', ''),
+            ('entry = "none-required"', 'entry = "no-minimum"'),
+            ('minimum = "basic"', 'minimum = "none-required"'),
             ('minimum = "basic"', 'minimum = "advanced"'),
             ('target = "intermediate"', 'target = "expert"'),
-            ('target = "intermediate"', 'target = "no_minimum"'),
+            ('target = "intermediate"', 'target = "no-minimum"'),
         ):
             with self.subTest(change=(before, after)):
                 source.write_text(original.replace(before, after, 1))
-                with self.assertRaisesRegex(ValueError, "diagnose_discrepancy.ncl"):
+                with self.assertRaisesRegex(ValueError, "diagnose-discrepancy.ncl"):
                     export_nickel(source)
 
     def test_removed_fields_are_rejected(self):
@@ -132,7 +132,7 @@ class CompetencyTests(unittest.TestCase):
         for field in ("lab_practice", "exam", "dependencies", "permitted_support", "evidence_notes"):
             with self.subTest(field=field):
                 self.source.write_text(original.replace("  rationale =", f'  {field} = "extra", rationale ='))
-                with self.assertRaisesRegex(ValueError, "reproduce_discrepancy.ncl"):
+                with self.assertRaisesRegex(ValueError, "reproduce-discrepancy.ncl"):
                     export_nickel(self.source)
 
     def test_indicator_contract(self):
@@ -144,7 +144,7 @@ class CompetencyTests(unittest.TestCase):
 
         def indicator(levels):
             rows = ", ".join(f"{name} = {{{fields}}}" for name, fields in levels.items())
-            return ('key = "choose_observation", action = "Choose a check", '
+            return ('key = "choose-observation", action = "Choose a check", '
                     'expectations = { entry = "pending", minimum = "pending", target = "pending" }, '
                     'levels = {' + rows + '}')
 
@@ -162,14 +162,14 @@ class CompetencyTests(unittest.TestCase):
             "", legacy, legacy + overview, 'description = "Only a description",',
             'description = "Empty", indicators = [],',
             overview.replace('description = "Reproduce a discrepancy",', ''),
-            overview.replace('choose_observation', 'Bad key'),
+            overview.replace('choose-observation', 'Bad key'),
             overview.replace(item, item + "}, {" + item.replace("Choose a check", "Another action")),
-            overview.replace(item, item + "}, {" + item.replace("choose_observation", "another_key")),
+            overview.replace(item, item + "}, {" + item.replace("choose-observation", "another-key")),
             overview.replace("Act at advanced", "Act at basic"),
             overview.replace(item, item + ', support = "Hint"'),
             overview.replace(item, item + ', evidence = "Shared"'),
         ]
-        for field, value in (("key", "choose_observation"), ("action", "Choose a check")):
+        for field, value in (("key", "choose-observation"), ("action", "Choose a check")):
             invalid.append(overview.replace(f'{field} = "{value}", ', ""))
             invalid.append(overview.replace(value, " "))
         for name in levels:
@@ -181,16 +181,16 @@ class CompetencyTests(unittest.TestCase):
         for candidate in invalid:
             with self.subTest(overview=candidate):
                 self.source.write_text(source(candidate))
-                with self.assertRaisesRegex(ValueError, "reproduce_discrepancy.ncl"):
+                with self.assertRaisesRegex(ValueError, "reproduce-discrepancy.ncl"):
                     export_nickel(self.source)
 
     def test_duplicate_key(self):
-        self.source.write_text(self.source.read_text().replace("reproduce_discrepancy", "diagnose_discrepancy"))
+        self.source.write_text(self.source.read_text().replace("reproduce-discrepancy", "diagnose-discrepancy"))
         with self.assertRaisesRegex(ValueError, "duplicate key"):
             generate(self.design)
 
     def test_duplicate_id(self):
-        self.source.write_text(self.source.read_text().replace("CMP:reproduce_discrepancy", "CMP:diagnose_discrepancy"))
+        self.source.write_text(self.source.read_text().replace("CMP:reproduce-discrepancy", "CMP:diagnose-discrepancy"))
         with self.assertRaisesRegex(ValueError, "duplicate ID"):
             generate(self.design)
 
@@ -206,14 +206,14 @@ class CompetencyTests(unittest.TestCase):
 
     def test_local_link_with_title_and_fragment(self):
         self.source.write_text(self.source.read_text().replace(
-            "During a customer trial", "[CMP:trace_behavior · Trace system behavior](./trace_behavior.md#why-it-matters)"))
+            "During a customer trial", "[CMP:trace-behavior · Trace system behavior](./trace-behavior.md#why-it-matters)"))
         generate(self.design)
         generate(self.design, check=True)
 
     def test_link_label_must_match_destination(self):
         self.source.write_text(self.source.read_text().replace(
-            "During a customer trial", "[CMP:locate_code](trace_behavior.md)"))
-        with self.assertRaisesRegex(ValueError, "CMP:locate_code.*CMP:trace_behavior"):
+            "During a customer trial", "[CMP:locate-code](trace-behavior.md)"))
+        with self.assertRaisesRegex(ValueError, "CMP:locate-code.*CMP:trace-behavior"):
             generate(self.design)
 
     def test_missing_source(self):

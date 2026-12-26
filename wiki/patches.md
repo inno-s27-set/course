@@ -6,8 +6,6 @@ Regenerate with build.py.
 
 # Inspecting and applying source changes
 
-<a id="working_tree"></a>
-
 ## Working tree
 
 The working tree contains the files you edit in a Git checkout.
@@ -16,8 +14,6 @@ Run `git status --short` to see staged, unstaged and untracked changes.
 An empty listing leaves ignored files such as local settings unchecked.
 Record the original commit before making disposable copies.
 A directory copied without Git metadata has no independent commit history.
-
-<a id="unified_diff"></a>
 
 ## Unified diff
 

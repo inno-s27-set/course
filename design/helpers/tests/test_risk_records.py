@@ -11,7 +11,7 @@ from render.render_risk_records import HELPERS, generate, priority
 def source(tmp_path):
     copy(HELPERS.parent / "contracts.ncl", tmp_path)
     folder = copytree(HELPERS.parent / "risks", tmp_path / "risks")
-    return folder / "risk/ai_dependency.ncl"
+    return folder / "risk/ai-dependency.ncl"
 
 
 def test_regenerate_risk_and_index(tmp_path, source):
@@ -19,11 +19,11 @@ def test_regenerate_risk_and_index(tmp_path, source):
     guide = source.parents[1] / "README.md"
     original = guide.read_text()
     source.write_text(source.read_text().replace('likelihood = "medium"', 'likelihood = "low"'))
-    with pytest.raises(ValueError, match="Stale .*ai_dependency.md"):
+    with pytest.raises(ValueError, match="Stale .*ai-dependency.md"):
         generate(tmp_path, check=True)
     generate(tmp_path)
     assert "likelihood: low" in source.with_suffix(".md").read_text()
-    row = next(line for line in guide.read_text().splitlines() if line.startswith("| [RISK:ai_dependency]"))
+    row = next(line for line in guide.read_text().splitlines() if line.startswith("| [RISK:ai-dependency]"))
     assert [cell.strip() for cell in row.split("|")[4:7]] == ["High", "Low", "3"]
     guide.write_text(original)
     with pytest.raises(ValueError, match="Stale .*README.md"):
@@ -31,7 +31,7 @@ def test_regenerate_risk_and_index(tmp_path, source):
 
 
 @pytest.mark.parametrize("old,new", [
-    ("RISK:ai_dependency", "RISK:other"),
+    ("RISK:ai-dependency", "RISK:other"),
     ('"medium"', '"unknown"'),
     ('"open"', '"pending"'),
 ])
@@ -53,7 +53,7 @@ def test_review_order():
 
 @pytest.mark.parametrize("link, error", [
     ("[review](risk/missing.md)", "unknown risk RISK:missing"),
-    ("[RISK:ai_dependency](risk/ta_queues.md)", "link label RISK:ai_dependency points to RISK:ta_queues"),
+    ("[RISK:ai-dependency](risk/ta-queues.md)", "link label RISK:ai-dependency points to RISK:ta-queues"),
 ])
 def test_invalid_coverage_link(tmp_path, source, link, error):
     guide = source.parents[1] / "README.md"

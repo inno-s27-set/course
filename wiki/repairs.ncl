@@ -1,9 +1,9 @@
 {
   id = "TOPIC:repairs",
   concepts = {
-    distinguishing_case = {
-      id = "CONCEPT@TOPIC:repairs//distinguishing_case",
-      key = "distinguishing_case",
+    distinguishing-case = {
+      id = "CONCEPT@TOPIC:repairs//distinguishing-case",
+      key = "distinguishing-case",
       kind = "concept",
       title = "Distinguishing test case",
       definition = m%"
@@ -23,7 +23,7 @@
         A counterexample is one valid case that contradicts a general claim.
         A repair that handles only the reported examples can overfit the tests.
         Look for constants, special branches or ignored inputs.
-        Try a different value in the same [input group](testing.md#equivalence_partitioning) and check the exact result.
+        Try a different value in the same [input group](testing.md#equivalence-partitioning) and check the exact result.
       "%,
     },
     regression = {
@@ -45,9 +45,9 @@
     },
   },
   principles = {
-    passing_examples = {
-      id = "PRIN@TOPIC:repairs//passing_examples",
-      key = "passing_examples",
+    passing-examples = {
+      id = "PRIN@TOPIC:repairs//passing-examples",
+      key = "passing-examples",
       kind = "principle",
       title = "Passing examples leave untested behavior open",
       definition = m%"
@@ -61,9 +61,9 @@
   article = {
     title = "Comparing proposed repairs",
     sections = [
-      concepts.distinguishing_case,
+      concepts.distinguishing-case,
       concepts.counterexample,
-      principles.passing_examples,
+      principles.passing-examples,
       concepts.regression,
     ],
   },

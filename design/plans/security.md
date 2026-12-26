@@ -1,7 +1,7 @@
 # Proposed security scope
 
 Student reading and examples in [Who can change a resource?](../../wiki/access.md).
-Worked investigation in [A fast download with the wrong file](../../wiki/examples/wrong_file.md).
+Worked investigation in [A fast download with the wrong file](../../wiki/examples/wrong-file.md).
 
 ## Worked example
 
@@ -111,7 +111,7 @@ See [staging access paths](networking.md#staging-access-paths).
 
 ## Proposal — Verify who can close a poll
 
-Retain for [access verification](../competencies/cmp/verify_access_rule.md).
+Retain for [access verification](../competencies/cmp/verify-access-rule.md).
 Two signed-in teachers leave the missing-session case open.
 
 Proposed exercise.
@@ -133,4 +133,4 @@ See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints
 
-Use the [investigation budget](../constraints/con/investigation_time.md) to limit the case to one poll.
+Use the [investigation budget](../constraints/con/investigation-time.md) to limit the case to one poll.

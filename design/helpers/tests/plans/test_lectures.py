@@ -58,7 +58,7 @@ class LectureTests(PlanTestCase):
         session = export_nickel(source)
         self.assertNotIn("tools", session["activities"][0]["operations"][0])
         self.assertEqual(session["activities"][1]["operations"][0]["tools"], ["TOOL@TOPIC:database//psql"])
-        self.assertEqual(session["demonstrated_tools"], ["TOOL@TOPIC:database//pgadmin"])
+        self.assertEqual(session["demonstrated-tools"], ["TOOL@TOPIC:database//pgadmin"])
 
     def test_lecture_slide_coverage(self):
         lecture = load_plans(self.root)["count"]["lecture"]
@@ -78,44 +78,44 @@ class LectureTests(PlanTestCase):
                          ["Bridge", "Objective", "Pre-assessment"]
                          + ["Participatory"] * 17
                          + ["Post-assessment", "Summary"])
-        self.assertEqual(lecture["demonstrated_tools"], ["TOOL@TOPIC:database//pgadmin"])
+        self.assertEqual(lecture["demonstrated-tools"], ["TOOL@TOPIC:database//pgadmin"])
         for step in steps:
             entries = step["coverage"]
             for field in ("teaching",):
                 self.assertEqual(step[field], {key: value for entry in entries
                                                for key, value in entry[field].items()})
             for entry in entries:
-                self.assertTrue(all(entry[key] for key in ("subject", "method", "level", "slide_id")))
-        self.assertEqual([e["slide_id"] for e in steps[3]["coverage"]], ["filter", "join", "refresh"])
+                self.assertTrue(all(entry[key] for key in ("subject", "method", "level", "slide-id")))
+        self.assertEqual([e["slide-id"] for e in steps[3]["coverage"]], ["filter", "join", "refresh"])
         self.assertEqual([op["role"] for op in steps[3]["operations"]], ["introduce"] * 3)
         self.assertIn("tradeoff", steps[4]["coverage"][-1])
-        self.assertEqual(steps[-1]["teaching"]["CONCEPT@TOPIC:testing//test_oracle"], "guided")
+        self.assertEqual(steps[-1]["teaching"]["CONCEPT@TOPIC:testing//test-oracle"], "guided")
 
     def lecture_plan(self):
         plans = load_plans(self.root)
         plans["count"]["lecture"]["activities"] = [
             {
                 "id": "model",
-                "software_need": "Project the database.",
+                "software-need": "Project the database.",
                 "actor": "staff",
                 "minutes": 50,
                 "task": "Show the stored choices.",
                 "support": "Project the query.",
                 "outcomes": ["OUT-01"],
-                "teaching": {"CONCEPT@TOPIC:database//composite_key": "introduce"},
+                "teaching": {"CONCEPT@TOPIC:database//composite-key": "introduce"},
                 "operations": [dict(id="query-stored-choices", action="Query.", result="Rows.", role="introduce", tools=["TOOL@TOPIC:database//pgadmin"])],
                 "supplied": ["Poll ID"],
             },
             {
                 "id": "forecast",
-                "no_software": "Paper prediction.",
+                "no-software": "Paper prediction.",
                 "actor": "student",
                 "minutes": 40,
                 "task": "Predict the next count.",
                 "support": "Leave the rows visible.",
                 "requires": ["model"],
                 "outcomes": ["OUT-01", "OUT-02"],
-                "teaching": {"CONCEPT@TOPIC:containers/storage//container_writable_layer": "guided", "PRIN@TOPIC:containers/storage//restart_preserves_writable_layer": "independent"},
+                "teaching": {"CONCEPT@TOPIC:containers/storage//container-writable-layer": "guided", "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer": "independent"},
                 "operations": [dict(id="predict-next-count", action="Predict.", result="One vote per voter.", role="guided", tools=[])],
                 "decisions": ["Which rows count?"],
                 "supplied": [],
@@ -174,7 +174,7 @@ class LectureTests(PlanTestCase):
             (staff, {"id": "ACT@LAB-07//EX-02//inspect"}, "duplicate ID"),
             (staff, {"actor": None}, "actor"),
             (staff, {"support": " "}, "support"),
-            (staff, {"teaching": {"CONCEPT@TOPIC:database//composite_key": "guided"}}, "teaching role"),
+            (staff, {"teaching": {"CONCEPT@TOPIC:database//composite-key": "guided"}}, "teaching role"),
             (staff, {"decisions": ["Choose"]}, "Student decisions"),
             (staff, {"requires": ["forecast"]}, "earlier activities"),
             (staff, {"outcomes": ["OUT-03"]}, "precedes prerequisite"),
@@ -182,13 +182,17 @@ class LectureTests(PlanTestCase):
             (student, {"exercise": "EX@LAB-07//EX-99"}, "Unscheduled exercise"),
             (student, {"minutes": 39}, "lecture budget"),
             (student, {"results": [" "]}, "results"),
+            (student, {"id": "old_key"}, "activity key"),
+            (student, {"id": "ACT@PLAN-07//bad--key"}, "activity key"),
+            (student, {"no-operation": ""}, "operation mapping"),
+            (student, {"operations": [dict(student["operations"][0], id="OP@PLAN-07//ACT:bad-//run")]}, "Invalid operation"),
             (student, {"no_operation": ""}, "operation mapping"),
             (staff, {"no_operation": "Reasoning"}, "operation mapping"),
             (staff, {"operations": [dict(staff["operations"][0], role="guided")]}, "operation role"),
             (staff, {"operations": [dict(staff["operations"][0], result="")]}, "Invalid operation"),
             (staff, {"operations": [dict(staff["operations"][0], requires=["CMP:missing"])]}, "CMP reference"),
-            (staff, {"operations": [dict(staff["operations"][0], requires=["PRIN@TOPIC:containers/storage//restart_preserves_writable_layer"],
-                                         introduces=["PRIN@TOPIC:containers/storage//restart_preserves_writable_layer"])]}, "conflicting"),
+            (staff, {"operations": [dict(staff["operations"][0], requires=["PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"],
+                                         introduces=["PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"])]}, "conflicting"),
         ]:
             with self.subTest(changes=changes), patch.dict(step, changes):
                 with self.assertRaisesRegex(ValueError, error):

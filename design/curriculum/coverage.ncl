@@ -5,7 +5,7 @@ let ids = fun terms => std.array.map (fun term => term.id) (std.record.values te
 let Item = c.choice (ids r.concepts @ ids r.principles @ ids r.tools @ std.record.values r.competencies) in
 let Target = std.contract.any_of [Item, { unresolved | c.text }] in
 let Evidence = c.choice ["planned", "authored"] in
-let Performance = c.choice ["recognize", "explain", "procedure", "apply", "changed_case", "unknown"] in
+let Performance = c.choice ["recognize", "explain", "procedure", "apply", "changed-case", "unknown"] in
 let Guidance = c.choice ["guided", "independent", "unknown"] in
 let Requirement = {
   item | Target,
@@ -15,22 +15,21 @@ let Requirement = {
   scope | optional | c.text,
 }
 in
-let OperationRef = "^([a-z][a-z0-9]*(-[a-z0-9]+)*|OP@(PLAN|LAB)-[0-9]{2}//(EX-[0-9]{2}//)?ACT:[a-z][a-z0-9_-]*//[a-z][a-z0-9]*(-[a-z0-9]+)*)$" in
 let Point = {
   plan | std.string.Matches "^PLAN-[0-9]{2}$",
-  location | c.choice ["lecture", "lab", "quiz", "exam", "software_project", "reading"],
-  exercise | optional | c.lab_exercise_id,
-  activity | optional | c.local_id,
-  operation | optional | std.string.Matches OperationRef,
-  check | optional | c.local_id,
+  location | c.choice ["lecture", "lab", "quiz", "exam", "software-project", "reading"],
+  exercise | optional | c.lab-exercise-id,
+  activity | optional | c.local-id,
+  operation | optional | c.operation-id,
+  check | optional | c.local-id,
   outcome | optional | std.string.Matches "^OUT-[0-9]{2}$",
-  timing | optional | c.choice ["before_session", "before_lecture", "quiz_start", "before_lab", "entry", "week_end", "unknown"],
+  timing | optional | c.choice ["before-session", "before-lecture", "quiz-start", "before-lab", "entry", "week-end", "unknown"],
   anchor | c.text,
 }
 in
 let Operation = {
-  activity | c.local_id,
-  operation | std.string.Matches OperationRef,
+  activity | c.local-id,
+  operation | c.operation-id,
   ..
 }
 in

@@ -3,11 +3,11 @@ let r = import "../registry.ncl" in
   id = "TOPIC:containers/storage",
 
   concepts = {
-    container_writable_layer = {
-      id = "CONCEPT@TOPIC:containers/storage//container_writable_layer",
-      key = "container_writable_layer",
+    container-writable-layer = {
+      id = "CONCEPT@TOPIC:containers/storage//container-writable-layer",
+      key = "container-writable-layer",
       kind = "concept",
-      course_term = true,
+      course-term = true,
       title = "Container writable layer",
       definition = m%"
         The writable layer stores changes a container makes to its own filesystem outside mounted paths.
@@ -21,13 +21,13 @@ let r = import "../registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts."containers/storage".named_volume.id],
+      related = [r.concepts."containers/storage".named-volume.id],
     },
-    named_volume = {
-      id = "CONCEPT@TOPIC:containers/storage//named_volume",
-      key = "named_volume",
+    named-volume = {
+      id = "CONCEPT@TOPIC:containers/storage//named-volume",
+      key = "named-volume",
       kind = "concept",
-      course_term = true,
+      course-term = true,
       title = "Named volume",
       definition = m%"
         A named volume is storage Docker manages under a name on a Docker host.
@@ -43,11 +43,11 @@ let r = import "../registry.ncl" in
         }
       ],
     },
-    bind_mount = {
-      id = "CONCEPT@TOPIC:containers/storage//bind_mount",
-      key = "bind_mount",
+    bind-mount = {
+      id = "CONCEPT@TOPIC:containers/storage//bind-mount",
+      key = "bind-mount",
       kind = "concept",
-      course_term = true,
+      course-term = true,
       title = "Bind mount",
       definition = "A bind mount makes a specific host file or directory accessible at a path inside a container.",
       examples = [
@@ -61,16 +61,16 @@ let r = import "../registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts."containers/storage".named_volume.id],
+      related = [r.concepts."containers/storage".named-volume.id],
     },
   },
 
   principles = {
-    restart_preserves_writable_layer = {
-      id = "PRIN@TOPIC:containers/storage//restart_preserves_writable_layer",
-      key = "restart_preserves_writable_layer",
+    restart-preserves-writable-layer = {
+      id = "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer",
+      key = "restart-preserves-writable-layer",
       kind = "principle",
-      course_term = true,
+      course-term = true,
       title = "A container keeps its writable layer across restarts",
       definition = m%"
         Stopping and starting the same container preserves its writable layer.
@@ -86,13 +86,13 @@ let r = import "../registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts."containers/storage".container_writable_layer.id],
+      related = [r.concepts."containers/storage".container-writable-layer.id],
     },
-    replacement_reuses_mounted_data = {
-      id = "PRIN@TOPIC:containers/storage//replacement_reuses_mounted_data",
-      key = "replacement_reuses_mounted_data",
+    replacement-reuses-mounted-data = {
+      id = "PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data",
+      key = "replacement-reuses-mounted-data",
       kind = "principle",
-      course_term = true,
+      course-term = true,
       title = "A replacement can reuse mounted data",
       definition = "A replacement container can read previously saved files if it mounts the same retained named volume or host directory and has permission to read them.",
       examples = [
@@ -105,7 +105,7 @@ let r = import "../registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts."containers/storage".named_volume.id, r.concepts."containers/storage".bind_mount.id],
+      related = [r.concepts."containers/storage".named-volume.id, r.concepts."containers/storage".bind-mount.id],
     },
   },
 
@@ -114,18 +114,18 @@ let r = import "../registry.ncl" in
       id = "TOOL@TOPIC:containers/storage//docker",
       key = "docker",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Docker",
       definition = m%"
         Docker builds images and runs applications in containers.
         An image packages the application and its dependencies, and a container is an instance of that image.
       "%,
     },
-    docker_compose = {
-      id = "TOOL@TOPIC:containers/storage//docker_compose",
-      key = "docker_compose",
+    docker-compose = {
+      id = "TOOL@TOPIC:containers/storage//docker-compose",
+      key = "docker-compose",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "Docker Compose",
       definition = m%"
         Docker Compose defines and runs multi-container applications.
@@ -136,13 +136,13 @@ let r = import "../registry.ncl" in
 
   article = {
     title = "Where containers store data",
-    members = [r.concepts.networking.published_port.id],
+    members = [r.concepts.networking.published-port.id],
     sections = [
-      concepts.container_writable_layer,
-      concepts.named_volume,
-      concepts.bind_mount,
-      principles.restart_preserves_writable_layer,
-      principles.replacement_reuses_mounted_data,
+      concepts.container-writable-layer,
+      concepts.named-volume,
+      concepts.bind-mount,
+      principles.restart-preserves-writable-layer,
+      principles.replacement-reuses-mounted-data,
       {
         title = "Trace an image to a running container",
         introduction = m%"
@@ -208,7 +208,7 @@ let r = import "../registry.ncl" in
         "%,
       },
       tools.docker,
-      tools.docker_compose,
+      tools.docker-compose,
     ],
   },
 }

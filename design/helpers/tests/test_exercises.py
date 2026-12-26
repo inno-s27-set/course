@@ -35,6 +35,18 @@ class ExerciseTests(unittest.TestCase):
     def plan(self):
         return load_plans(self.plans)["PLAN-01"]
 
+    def test_local_and_qualified_keys_follow_the_same_contract(self):
+        for old, new in (
+            ('id = "prediction"', 'id = "BadKey"'),
+            ('replay =', 'replay--case ='),
+            ('id = "run"', 'id = "ACT@LAB-01//EX-01//run-"'),
+            ('id = "run"', 'id = "ACT@LAB-01//run"'),
+            ('id = "run-both"', 'id = "OP@LAB-01//EX-01//ACT:run--case//run-both"'),
+        ):
+            with self.subTest(new=new), self.assertRaisesRegex(ValueError, "contract"):
+                self.exercise.write_text(EX.replace(old, new))
+                self.plan()
+
     def test_exercise_and_activity_problems_render_once(self):
         case = 'problem = { context = "Poll", observed = "%s", expected = "Tie", stakes = "Vote" },'
         self.exercise.write_text(EX.replace("minutes = 100,", "minutes = 100," + case % "Wrong split")
@@ -51,7 +63,7 @@ class ExerciseTests(unittest.TestCase):
         self.exercise.write_text(EX)
         for source, error in [
             (PLAN.replace("requires = []", 'requires = ["OUT-01"]'), "prerequisite"),
-            (PLAN.replace("CMP:evaluate_repairs", "CMP:missing"), "unknown catalogue"),
+            (PLAN.replace("CMP:evaluate-repairs", "CMP:missing"), "unknown catalogue"),
             (PLAN.replace("OUT-01", "OUT@PLAN-01//OUT-01"), "contract"),
         ]:
             self.source.write_text(source)
@@ -160,7 +172,7 @@ class ExerciseTests(unittest.TestCase):
                 self.plan()
 
     def test_authored_fields_cannot_fake_pins_or_local_activities(self):
-        for field in ('lab_pin = "fake"', 'exercises = {}'):
+        for field in ('lab_pin = "fake"', 'lab-pin = "fake"', 'exercises = {}'):
             self.source.write_text(PLAN + "& { " + field + " }")
             with self.assertRaisesRegex(ValueError, "derived fields"):
                 self.plan()
@@ -192,7 +204,7 @@ class ExerciseTests(unittest.TestCase):
         with redirect_stderr(StringIO()) as checked:
             plan = self.plan()
         self.assertIn("directory verified", checked.getvalue())
-        self.assertEqual(plan["lab_pin"], pin)
+        self.assertEqual(plan["lab-pin"], pin)
         self.assertIn("unverified", render(plan))
         with redirect_stderr(StringIO()):
             self.assertIn("Validated 1", check_sources(self.plans))

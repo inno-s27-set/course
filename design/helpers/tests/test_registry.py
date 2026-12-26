@@ -35,8 +35,8 @@ class RegistryTests(unittest.TestCase):
             path.write_text('fun r => [{key = "start", id = "OUT-01", targets = [r.competencies.x]}]')
         generate(self.design, check=False)
         outcomes = export(self.output)["outcomes"]
-        self.assertEqual(outcomes["plan_03"]["start"], "OUT@PLAN-03//OUT-01")
-        self.assertEqual(outcomes["plan_07"]["start"], "OUT@PLAN-07//OUT-01")
+        self.assertEqual(outcomes["plan-03"]["start"], "OUT@PLAN-03//OUT-01")
+        self.assertEqual(outcomes["plan-07"]["start"], "OUT@PLAN-07//OUT-01")
         for key, ident in [("start", "OUT-02"), ("other", "OUT-01")]:
             path.write_text('fun r => [{key = "start", id = "OUT-01"}, '
                             f'{{key = "{key}", id = "{ident}"}}]')
@@ -44,16 +44,16 @@ class RegistryTests(unittest.TestCase):
                 generate(self.design, check=False)
 
     def test_competency_key_must_match_declared_id(self):
-        source = self.design / "competencies/cmp/reproduce_discrepancy.ncl"
-        source.write_text(source.read_text().replace('key = "reproduce_discrepancy"', 'key = "replay_case"'))
+        source = self.design / "competencies/cmp/reproduce-discrepancy.ncl"
+        source.write_text(source.read_text().replace('key = "reproduce-discrepancy"', 'key = "replay-case"'))
         with self.assertRaisesRegex(ValueError, "ID, key and filename"):
             generate(self.design, check=False)
 
     def test_invalid_competency_index(self):
         guide = self.design / "competencies/README.md"
         original = guide.read_text()
-        row = next(line for line in original.splitlines() if line.startswith("| [CMP:trace_behavior]"))
-        for replacement in (row + "\n" + row, row.replace("CMP:trace_behavior", "CMP:locate_code")):
+        row = next(line for line in original.splitlines() if line.startswith("| [CMP:trace-behavior]"))
+        for replacement in (row + "\n" + row, row.replace("CMP:trace-behavior", "CMP:locate-code")):
             with self.subTest(replacement=replacement):
                 guide.write_text(original.replace(row, replacement))
                 with self.assertRaisesRegex(ValueError, "Stale .*README.md"):
@@ -62,24 +62,24 @@ class RegistryTests(unittest.TestCase):
     def test_title_change_preserves_bindings(self):
         self.concept.write_text(self.concept.read_text().replace("Composite key", "Compound key"))
         generate(self.design, check=True)
-        term = export(self.output)["concepts"]["composite_key"]
+        term = export(self.output)["concepts"]["composite-key"]
         self.assertEqual(term["title"], "Compound key")
-        self.assertEqual(term["id"], "CONCEPT@TOPIC:database//composite_key")
+        self.assertEqual(term["id"], "CONCEPT@TOPIC:database//composite-key")
 
     def test_duplicate_key(self):
-        duplicate = """{id = "CONCEPT@TOPIC:database//bind_mount", key = "bind_mount", kind = "concept", course_term = true,
+        duplicate = """{id = "CONCEPT@TOPIC:database//bind-mount", key = "bind-mount", kind = "concept", course-term = true,
                         title = "Bind mount", definition = "Duplicate course key."},"""
         self.concept.write_text(self.concept.read_text().replace(
-            "concepts = {", "concepts = {bind_mount = " + duplicate, 1
-        ).replace("sections = [", "sections = [concepts.bind_mount,", 1))
-        with self.assertRaisesRegex(ValueError, "duplicate key bind_mount"):
+            "concepts = {", "concepts = {bind-mount = " + duplicate, 1
+        ).replace("sections = [", "sections = [concepts.bind-mount,", 1))
+        with self.assertRaisesRegex(ValueError, "duplicate key bind-mount"):
             generate(self.design, check=False)
 
     def test_course_bindings_match_wiki_ids(self):
         wiki = export(self.course / "wiki/registry.ncl")["concepts"]
         concepts = export(self.output)["concepts"]
-        self.assertEqual(concepts["bind_mount"], wiki["containers/storage"]["bind_mount"])
-        self.assertEqual(concepts["composite_key"], wiki["database"]["composite_key"])
+        self.assertEqual(concepts["bind-mount"], wiki["containers/storage"]["bind-mount"])
+        self.assertEqual(concepts["composite-key"], wiki["database"]["composite-key"])
         self.assertNotIn("server", concepts)
 
     def test_course_principles_match_wiki_ids(self):
@@ -96,7 +96,7 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(registry["examples"], {name: f"EXAMPLE:{name}" for name in wiki["examples"]})
 
     def test_stale_registry(self):
-        self.output.write_text(self.output.read_text().replace("wiki.concepts.database.composite_key", "wiki.concepts.database.unknown"))
+        self.output.write_text(self.output.read_text().replace("wiki.concepts.database.composite-key", "wiki.concepts.database.unknown"))
         with self.assertRaisesRegex(ValueError, "Stale"):
             generate(self.design, check=True)
         self.assertIn("wiki.concepts.database.unknown", self.output.read_text())
@@ -105,10 +105,10 @@ class RegistryTests(unittest.TestCase):
         self.assertNotIn("operations", export(self.output))
         tools = export(self.output)["tools"]
         wiki = export(self.course / "wiki/registry.ncl")["tools"]
-        compose = tools["docker_compose"]
-        self.assertEqual(compose, wiki["containers/storage"]["docker_compose"])
-        self.assertEqual(compose["id"], "TOOL@TOPIC:containers/storage//docker_compose")
-        self.assertEqual(compose["key"], "docker_compose")
+        compose = tools["docker-compose"]
+        self.assertEqual(compose, wiki["containers/storage"]["docker-compose"])
+        self.assertEqual(compose["id"], "TOOL@TOPIC:containers/storage//docker-compose")
+        self.assertEqual(compose["key"], "docker-compose")
         self.assertEqual(compose["kind"], "tool")
         self.assertEqual(compose["title"], "Docker Compose")
         self.assertEqual(tools["fastapi"], wiki["backend"]["fastapi"])
@@ -120,9 +120,9 @@ class RegistryTests(unittest.TestCase):
         lecture = export(HELPERS.parents[1] / "lectures/lecture-07/session.ncl")
         lab = self.course / "labs/lab-07/lab/lab.ncl"
         lab.parent.mkdir(parents=True)
-        lab.write_text('let r = import "../../../design/registry.ncl" in r.concepts.composite_key.id\n')
+        lab.write_text('let r = import "../../../design/registry.ncl" in r.concepts.composite-key.id\n')
         ref = export(lab)
-        self.assertEqual(ref, "CONCEPT@TOPIC:database//composite_key")
+        self.assertEqual(ref, "CONCEPT@TOPIC:database//composite-key")
         self.assertTrue(any(ref in activity["teaching"] for activity in lecture["activities"]))
 
 

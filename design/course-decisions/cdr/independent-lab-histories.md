@@ -1,0 +1,36 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit design/course-decisions/cdr/independent-lab-histories.ncl or its imports instead.
+Regenerate with render_decision_records.py.
+-->
+
+# CDR:independent-lab-histories · Prepare labs with independent histories
+
+Selected for a release trial on 22 December 2026.
+Superseded by [CDR:private-labs-repository](private-labs-repository.md) on 23 December 2026.
+
+## Decision
+
+Give each private lab its own repository and history.
+Reuse the existing private Lecture Polls repository for Week 7 because its changed-vote investigation uses the browser, HTTP and SQL layers together.
+Keep its existing history.
+Start subsequent repositories independently with only the files each investigation needs.
+Publish each lab separately for [student forks](../../delivery/collaboration.md#set-up-a-fresh-fork-for-each-lab).
+
+Group labs by the paths that should match byte for byte at their tested revisions.
+Any participating lab can originate a correction.
+No lab serves as the permanent baseline.
+Start with the functional requirements where the same rules apply.
+Keep setup, fixtures and deliberate faults local unless explicitly shared.
+Review a path-limited diff for each correction and [check it in each affected lab](../../labs/lifecycle.md#prepare-and-publish-a-lab).
+
+## Alternatives and costs
+
+Branches from a common baseline would support merges but couple the labs to a shared history.
+Small independent repositories should make direct comparisons practical.
+Instructors must track drift explicitly and retest each affected lab.
+
+## Revisit when
+
+During the trial, propagate a requirement clarification to two labs and reproduce both original releases.
+If patches repeatedly conflict, review the shared file boundaries and the cost of maintaining copies.

@@ -34,8 +34,8 @@ class BriefTests(unittest.TestCase):
         self.assertEqual(set(caps), {f"CAP@LAB-03//EX-03//{key}" for key in ("lookup", "restart", "replace")})
         self.assertIn("CAP@LAB-03//EX-04//retain", requirements["EX@LAB-03//EX-04"][1])
         page = render(plan)
-        self.assertIn("(../../../../wiki/containers/storage.md#named_volume)", page)
-        for key in ("restart_preserves_writable_layer", "replacement_reuses_mounted_data"):
+        self.assertIn("(../../../../wiki/containers/storage.md#named-volume)", page)
+        for key in ("restart-preserves-writable-layer", "replacement-reuses-mounted-data"):
             self.assertIn(f"(../../../../wiki/containers/storage.md#{key})", page)
         for cap in caps:
             self.assertEqual(page.count(cap), 1)
@@ -46,7 +46,7 @@ class BriefTests(unittest.TestCase):
         data = load_competencies()
         uses, unknown = coverage(plan, data["checks"]["persistence"], inventory())
         self.assertFalse(unknown)
-        self.assertEqual({u.tool for u in uses if u.category == "Practised"}, {"TOOL@TOPIC:containers/storage//docker_compose", "TOOL@TOPIC:networking//curl"})
+        self.assertEqual({u.tool for u in uses if u.category == "Practised"}, {"TOOL@TOPIC:containers/storage//docker-compose", "TOOL@TOPIC:networking//curl"})
         self.assertFalse(any(u.tool in ("TOOL@TOPIC:database//psql", "TOOL@TOPIC:database//pgadmin") for u in uses))
         counts, _ = coverage(self.plan, data["pilot"], inventory())
         self.assertTrue(any(u.tool == "TOOL@TOPIC:database//psql" and u.category == "Practised" for u in counts))
@@ -69,12 +69,17 @@ class BriefTests(unittest.TestCase):
     def test_staging_controls_and_draft_gaps(self):
         plan = self.plans["staging"]
         page = render(plan)
-        self.assertEqual(page.count("(../../../../wiki/networking.md#loopback_only_publication)"), 2)
+        self.assertEqual(page.count("(../../../../wiki/networking.md#loopback-only-publication)"), 2)
         for detail in ("loopback", "missing-ID", "assigned IP", "distinct events", "upstream", "tunnel"):
             self.assertIn(detail, page)
         gaps = specification_gaps(plan)
         self.assertIn("EX@LAB-04//EX-02 lacks a lab implementation.", gaps)
         self.assertIn("Specify the lecture activities and their software needs.", gaps)
+
+    def test_draft_setup_links_resolve_from_brief(self):
+        page = render(self.plans["workshop"])
+        for anchor in ("prepare-the-copies", "run-the-cases", "match-a-request", "compare-repairs"):
+            self.assertIn(f"(../../../../labs/lab-10/lab/setup.md#{anchor})", page)
 
     def test_partial_week(self):
         plan = self.plans["setup"].copy()

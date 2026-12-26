@@ -72,7 +72,7 @@ def summary(plan, prefix, *, sections=False):
         if "focus" in session:
             lines += [session["focus"], ""]
         if session.get("routine"):
-            lines += [f"Allow {session['routine_minutes']} minutes for the [shared routine]({prefix}scope.md#student-and-staff-time).", ""]
+            lines += [f"Allow {session['routine-minutes']} minutes for the [shared routine]({prefix}scope.md#student-and-staff-time).", ""]
         if "tasks" in session:
             lines += [f"- {m} min — {task}" for m, task in session["tasks"]]
             lines.append("")
@@ -114,7 +114,7 @@ def views(plans, root=PLANS):
     output = {CURRICULUM / "scope.md": render(plans)}
     index = [HEADER, "", "# Teaching plans", "",
              "These drafts follow a vote from Python rules through HTTP and SQL to an individual investigation.",
-             "See [Lecture Polls](../course-decisions/cdr/evaluate_lecture_polls.md) for the proposed teaching application.", "",
+             "See [Lecture Polls](../course-decisions/cdr/evaluate-lecture-polls.md) for the proposed teaching application.", "",
              "Review [planning completeness and rehearsal evidence](review.md) by week.",
              "Follow each instructor brief for exercise, setup and assessment requirements.",
              "Define outcomes in weekly plans. Edit lectures in their sessions and lab activities and checks in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).",
@@ -190,7 +190,7 @@ def topic_memberships():
     catalog = wiki_catalog()
     members = {}
     for topic in catalog["topics"]:
-        refs = [ref for ref in topic["members"] if ref in catalog["course_terms"] and item_folder(ref)]
+        refs = [ref for ref in topic["members"] if ref in catalog["course-terms"] and item_folder(ref)]
         if refs:
             members[topic["id"]] = refs
     return members
@@ -256,7 +256,7 @@ def teaching_links(plan):
     return ["## Teaching links", "",
             "Demonstrations show what a prompt asks for. Actual performance and help received can vary.",
             "See [topic coverage](../../../curriculum/topic-coverage.md) for reviewed gaps."
-            if plan.get("reviewed_items") else "Unlisted items have unknown coverage.", "",
+            if plan.get("reviewed-items") else "Unlisted items have unknown coverage.", "",
             "| Source | Role | Item |", "| --- | --- | --- |", *rows, ""]
 
 
@@ -274,8 +274,8 @@ def topic_coverage(plans, members):
     assigned = {ref for refs in members.values() for ref in refs}
     for plan in plans.values():
         number = plan["week"]
-        reviewed = plan.get("reviewed_items", [])
-        if "reviewed_items" in plan:
+        reviewed = plan.get("reviewed-items", [])
+        if "reviewed-items" in plan:
             item_links(reviewed)
         evidence = {ref: {} for ref in reviewed}
         path = f"../plans/plan/{plan['id']}/README.md"
@@ -399,7 +399,7 @@ def render_pilot(pilot):
     eligible = {check["checkpoint"] for check in checks if "checkpoint" in check}
     timing = f"Allow {sum(totals)} minutes for the {len(totals)} exercises."
     if pilot["lab"].get("routine"):
-        routine = pilot["lab"]["routine_minutes"]
+        routine = pilot["lab"]["routine-minutes"]
         timing = (f"The {pilot['lab']['minutes']}-minute lab includes {sum(totals)} minutes "
                   f"for the {len(totals)} exercises and {routine} minutes for the shared routine.")
 
@@ -417,7 +417,7 @@ def render_pilot(pilot):
         "", "## Instructor guide", "",
         pilot.get("instructions", ""),
         timing,
-        pilot.get("support_notes", ""), "",
+        pilot.get("support-notes", ""), "",
     ])
     lecture = pilot.get("lecture", {})
     if lecture.get("activities"):
@@ -438,7 +438,7 @@ def render_pilot(pilot):
         *teaching_links(pilot),
         *pilot_mappings(outcomes, scheduled(pilot), pilot), "",
         "## Assessment coverage", "",
-        pilot.get("assessment_notes", ""), "",
+        pilot.get("assessment-notes", ""), "",
         "| Evidence type | Related outcomes | What to check | Limits of the evidence |",
         "| --- | --- | --- | --- |",
     ])

@@ -1,16 +1,16 @@
 let r = import "../../registry.ncl" in
 let t = r.tools in
 let c = r.competencies in
-let latest = r.principles.latest_accepted_update.id in
-let state = r.concepts.current_state_and_event_history.id in
-let moving = r.principles.moving_preserves_total.id in
+let latest = r.principles.latest-accepted-update.id in
+let state = r.concepts.current-state-and-event-history.id in
+let moving = r.principles.moving-preserves-total.id in
 let dict = { unresolved = "Python dictionary lookup and replacement by voter key" } in
 let path = { unresolved = "Executable lookup on PATH" } in
 let point = fun _location _anchor => { plan = "PLAN-01", location = _location, anchor = _anchor } in
 let lecture = point "lecture" "Opening demonstration" in
 let lab = fun n anchor => point "lab" anchor & { exercise = "EX-0%{n}", timing = "unknown" } in
-let end = point "lab" "Week 1 boundary" & { timing = "week_end" } in
-let swp = point "software_project" "2026 expectations" & { timing = "unknown" } in
+let end = point "lab" "Week 1 boundary" & { timing = "week-end" } in
+let swp = point "software-project" "2026 expectations" & { timing = "unknown" } in
 let weeks = "design/curriculum/weeks.md" in
 let opening = weeks ++ "#L25-L34" in
 let procedure = weeks ++ "#L36-L50" in
@@ -46,16 +46,16 @@ let boundary = fun _location _source _evidence _status _items _limits =>
     limits = _limits
   }
 in
-let tally = [latest, state, moving, c.explain_transformation, r.concepts.test_oracle.id] in
+let tally = [latest, state, moving, c.explain-transformation, r.concepts.test-oracle.id] in
 let tools = [
-  t.terminal_and_shell.id,
+  t.terminal-and-shell.id,
   t.nix.id,
   t.git.id,
   t.github.id,
   t.docker.id,
-  t.python_interpreter.id,
-  c.run_known_revision,
-  c.prepare_change
+  t.python-interpreter.id,
+  c.run-known-revision,
+  c.prepare-change
 ]
 in
 {
@@ -78,7 +78,7 @@ in
         {
           item = state,
           performance = "explain",
-          source = "wiki/database.md#latest_accepted_update",
+          source = "wiki/database.md#latest-accepted-update",
           reason = "Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates.",
         }
       ],
@@ -86,9 +86,9 @@ in
   ],
   events = [
     event
-      (point "lab" "Pre-class checklist" & { timing = "before_lecture" })
+      (point "lab" "Pre-class checklist" & { timing = "before-lecture" })
       (weeks ++ "#L10-L23")
-      t.terminal_and_shell.id
+      t.terminal-and-shell.id
       "assume"
       "procedure"
       "guided"
@@ -133,7 +133,7 @@ in
     event
       lecture
       opening
-      r.concepts.test_oracle.id
+      r.concepts.test-oracle.id
       "check"
       "apply"
       "unknown"
@@ -160,7 +160,7 @@ in
     event
       (lab "1" "0–15 minutes")
       procedure
-      c.communicate_evidence
+      c.communicate-evidence
       "demonstrate"
       "procedure"
       "guided"
@@ -169,7 +169,7 @@ in
     prompt "1" t.github.id "practise" "procedure" "unknown" "Verify repository access" "No access instructions.",
     prompt "1" t.nix.id "practise" "procedure" "unknown" "Activate the shell" "No command supplied.",
     prompt "1" t.docker.id "practise" "procedure" "unknown" "Reach the daemon" "No probe supplied.",
-    prompt "1" c.communicate_evidence "check" "apply" "unknown" "Report retry and partner-only results" "Record outcomes separately.",
+    prompt "1" c.communicate-evidence "check" "apply" "unknown" "Report retry and partner-only results" "Record outcomes separately.",
     event
       (lab "2" "110–135 minutes")
       procedure
@@ -181,10 +181,10 @@ in
       "Guided fork and checkout. No revision selection.",
     prompt "2" t.github.id "practise" "procedure" "unknown" "Fork the repository" "Guide absent from draft.",
     prompt "2" path "assume" "procedure" "unknown" "Locate the selected executable" "Python named, lookup command absent.",
-    prompt "2" t.python_interpreter.id "practise" "procedure" "unknown" "Run the counter" "Supplied counter referenced.",
+    prompt "2" t.python-interpreter.id "practise" "procedure" "unknown" "Run the counter" "Supplied counter referenced.",
     prompt "2" latest "practise" "apply" "unknown" "Predict the current choice" "Switch specified.",
     prompt "2" dict "assume" "apply" "unknown" "Trace the changed voter entry" "Needed to relate output to the update.",
-    prompt "2" c.explain_transformation "check" "apply" "unknown" "Compare prediction and changed entry" "One supplied switch.",
+    prompt "2" c.explain-transformation "check" "apply" "unknown" "Compare prediction and changed entry" "One supplied switch.",
     event
       (lab "3" "135–165 minutes")
       procedure
@@ -196,13 +196,13 @@ in
       "Illustrated approval steps proposed.",
     prompt "3" t.git.id "practise" "procedure" "guided" "Apply the patch" "Patch described as guided.",
     prompt "3" t.github.id "practise" "apply" "unknown" "Review a pull request" "Inspect the supplied diff.",
-    prompt "3" t.terminal_and_shell.id "assume" "procedure" "unknown" "Open a fresh terminal" "Required for the repeat run.",
+    prompt "3" t.terminal-and-shell.id "assume" "procedure" "unknown" "Open a fresh terminal" "Required for the repeat run.",
     prompt "3" t.nix.id "practise" "procedure" "unknown" "Activate the shell" "Repeat before the smoke test.",
-    prompt "3" c.run_known_revision "check" "procedure" "unknown" "Repeat the smoke test" "Show result and repeated steps. Revision identity is not sampled.",
+    prompt "3" c.run-known-revision "check" "procedure" "unknown" "Repeat the smoke test" "Show result and repeated steps. Revision identity is not sampled.",
     event
       end
       "design/plans/plan/PLAN-01/plan.ncl · check, limit"
-      t.python_interpreter.id
+      t.python-interpreter.id
       "check"
       "procedure"
       "guided"
@@ -224,7 +224,7 @@ in
     event
       swp
       "external/swp_26/Assignment_02.md#L155-L174"
-      c.run_known_revision
+      c.run-known-revision
       "practise"
       "apply"
       "unknown"
@@ -253,7 +253,7 @@ in
       "labs/lab-01/README.md · exercises 1–3"
       "authored"
       "partial"
-      (tools @ tally @ [c.communicate_evidence])
+      (tools @ tally @ [c.communicate-evidence])
       "Draft instructions and evidence prompts exist. No operation IDs establish within-exercise order.",
     boundary
       "Starter and commands"
@@ -281,28 +281,28 @@ in
       "assessment/quizzes/quiz/QUIZ-02.ncl · checks 1–5"
       "planned"
       "partial"
-      [c.run_known_revision, c.explain_transformation, c.prepare_change]
+      [c.run-known-revision, c.explain-transformation, c.prepare-change]
       "Revision recognition, checkout command selection, clean-run evidence, input prediction and file selection. Guided checkout and a fixed patch leave selection practice uncertain. Blueprint only.",
     boundary
       "Later revision recall"
       "assessment/quizzes/quiz/QUIZ-03.ncl · check 5"
       "planned"
       "partial"
-      [c.run_known_revision]
+      [c.run-known-revision]
       "Session 3 revisits log recognition. Neither later quiz is a Week 1 event.",
     boundary
       "Exam transfer"
       "assessment/exam.md#L42"
       "authored"
       "partial"
-      [c.explain_transformation]
+      [c.explain-transformation]
       "Defense requires prediction on changed input before execution. Repeating the same switch does not demonstrate transfer. No fixed Week 1 setup item identified.",
     boundary
       "Project transfer"
       "design/curriculum/swp-evidence.md · Weeks 2–3"
       "planned"
       "partial"
-      [c.run_known_revision, t.github.id]
+      [c.run-known-revision, t.github.id]
       "Historical expectations only. No incoming diagnostic or confirmed 2027 requirement.",
   ],
 }

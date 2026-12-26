@@ -5,8 +5,8 @@ let plan = "design/plans/plan/PLAN-06/plan.ncl" in
 let lecture = "lectures/lecture-06/session.ncl" in
 let ex = fun n => "labs/lab-06/lab/exercises/exercise-0%{n}/exercise.ncl" in
 let point = fun loc label => { plan = "PLAN-06", location = loc, anchor = label } in
-let start = point "quiz" "QUIZ-06" & { timing = "quiz_start" } in
-let end = point "lab" "Week 6 boundary" & { timing = "week_end" } in
+let start = point "quiz" "QUIZ-06" & { timing = "quiz-start" } in
+let end = point "lab" "Week 6 boundary" & { timing = "week-end" } in
 let event = fun pos src target role_ level aid task help =>
   {
     at = pos,
@@ -61,10 +61,10 @@ let status = { unresolved = "Interpret vote response status against the API cont
 let reset = { unresolved = "Restore equivalent poll and voter state between trials" } in
 let boundary = { unresolved = "Separate an HTTP handler from a service rule" } in
 let backend = "design/plans/backend.md" in
-let project = point "software_project" "2026 assignments" & { timing = "unknown" } in
-let opening = [c.verify_access_rule, c.trace_behavior, c.diagnose_discrepancy] in
-let trace = [c.trace_behavior, c.explain_transformation, c.locate_code, t.python_debugger.id] in
-let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state] in
+let project = point "software-project" "2026 assignments" & { timing = "unknown" } in
+let opening = [c.verify-access-rule, c.trace-behavior, c.diagnose-discrepancy] in
+let trace = [c.trace-behavior, c.explain-transformation, c.locate-code, t.python-debugger.id] in
+let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect-stored-state] in
 {
   # No scheduled activity IDs in the four drafts.
   operations = [],
@@ -73,18 +73,18 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
   diagnostics = [],
   assumptions = [
     {
-      item = t.python_debugger.id,
+      item = t.python-debugger.id,
       source = "labs/lab-05/lab/exercises/exercise-04/exercise.ncl · Draft exercise",
       scope = "Earlier caller inspection is requested. No diagnostic establishes unaided debugger setup or breakpoint choice.",
     }
   ],
   intrinsic = [
     {
-      item = c.locate_code,
+      item = c.locate-code,
       requires = [
         {
           item = { unresolved = "Follow calls from an entry point to the responsible operation" },
-          source = "design/competencies/cmp/locate_code.md#L12-L18",
+          source = "design/competencies/cmp/locate-code.md#L12-L18",
           performance = "apply",
           reason = "Finding the decision requires distinguishing code that forwards an input from code that acts on it.",
         }
@@ -92,11 +92,11 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
     }
   ],
   events = [
-    quiz "1" c.verify_access_rule "apply" "Apply ownership to a request",
-    quiz "2" c.trace_behavior "apply" "Trace the session through the request",
-    quiz "3" c.diagnose_discrepancy "apply" "Distinguish missing authentication from denied ownership",
-    quiz "4" c.verify_access_rule "apply" "Select a case exposing excessive access",
-    quiz "5" c.trace_behavior "apply" "Trace a browser request to the service",
+    quiz "1" c.verify-access-rule "apply" "Apply ownership to a request",
+    quiz "2" c.trace-behavior "apply" "Trace the session through the request",
+    quiz "3" c.diagnose-discrepancy "apply" "Distinguish missing authentication from denied ownership",
+    quiz "4" c.verify-access-rule "apply" "Select a case exposing excessive access",
+    quiz "5" c.trace-behavior "apply" "Trace a browser request to the service",
     event
       (point "lecture" "Inline comparison")
       (lecture ++ " · focus")
@@ -115,16 +115,16 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "unknown"
       "Compare isolation and tracing cost"
       "Focus only. No demonstration sequence.",
-    practice "1" t.python_debugger.id "practise" "procedure" "unknown" "Start the API under the local debugger" "No launch command.",
+    practice "1" t.python-debugger.id "practise" "procedure" "unknown" "Start the API under the local debugger" "No launch command.",
     practice "1" t.openobserve.id "practise" "procedure" "unknown" "Locate matching staging logs" "Viewer named in lab stack. No filter provided.",
-    practice "1" c.inspect_stored_state "check" "procedure" "unknown" "Record the initial poll and choice" "Existing vote required. Read method unspecified.",
-    practice "2" c.locate_code "practise" "apply" "unknown" "Match the switch to its HTTP handler" "Faulty revision and matching staging fixture specified.",
+    practice "1" c.inspect-stored-state "check" "procedure" "unknown" "Record the initial poll and choice" "Existing vote required. Read method unspecified.",
+    practice "2" c.locate-code "practise" "apply" "unknown" "Match the switch to its HTTP handler" "Faulty revision and matching staging fixture specified.",
     practice "2" caller "assume" "apply" "unknown" "Inspect the caller and service input" "Local pause requested without a frame walkthrough.",
-    practice "2" c.trace_behavior "practise" "apply" "unknown" "Compare the local branch with the staging event" "Equivalent switch in separate environments.",
+    practice "2" c.trace-behavior "practise" "apply" "unknown" "Compare the local branch with the staging event" "Equivalent switch in separate environments.",
     practice "2" decision "check" "explain" "unknown" "Identify the branch-selecting value" "Open poll with Ana switching from A to B.",
     practice "2" status "check" "apply" "unknown" "Compare returned status with the contract" "No status code specified in the draft.",
     practice "3" reset "assume" "procedure" "unknown" "Restore the seed after capturing the failure" "Keep the open poll and original choice fixed.",
-    practice "3" c.prepare_change "practise" "apply" "unknown" "Patch the service branch" "Patch contents and amount of guidance unavailable.",
+    practice "3" c.prepare-change "practise" "apply" "unknown" "Patch the service branch" "Patch contents and amount of guidance unavailable.",
     practice
       "3"
       { unresolved = "Invoke unit and regression checks" }
@@ -133,16 +133,16 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "unknown"
       "Run both checks"
       "No test invocation or assertions supplied.",
-    practice "3" c.inspect_stored_state "check" "apply" "unknown" "Compare stored choice and response before and after repair" "A status alone cannot establish persistence.",
+    practice "3" c.inspect-stored-state "check" "apply" "unknown" "Compare stored choice and response before and after repair" "A status alone cannot establish persistence.",
     practice "3" caller "check" "explain" "unknown" "Explain the second request’s caller and input" "Second request parameters unspecified.",
     practice "4" decision "assume" "apply" "unknown" "Change the closed-poll decision" "Introduce a small defect in a reset local copy.",
-    practice "4" t.python_debugger.id "practise" "apply" "independent" "Choose a breakpoint" "Student selects the stop for the supplied closed-poll switch.",
+    practice "4" t.python-debugger.id "practise" "apply" "independent" "Choose a breakpoint" "Student selects the stop for the supplied closed-poll switch.",
     practice "4" caller "practise" "apply" "unknown" "Inspect caller and open flag" "Revert, reset and repeat.",
-    practice "4" r.concepts.test_oracle.id "check" "apply" "unknown" "Verify rejection and unchanged vote" "Compare both responses and stored choices from the same closed state.",
+    practice "4" r.concepts.test-oracle.id "check" "apply" "unknown" "Verify rejection and unchanged vote" "Compare both responses and stored choices from the same closed state.",
     event
       end
       (plan ++ " · check")
-      t.python_debugger.id
+      t.python-debugger.id
       "check"
       "apply"
       "unknown"
@@ -160,7 +160,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
     event
       project
       "external/swp_26/Assignment_05.md#L189-L199"
-      c.trace_behavior
+      c.trace-behavior
       "practise"
       "explain"
       "unknown"
@@ -169,7 +169,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
     event
       project
       "external/swp_26/Assignment_06.md#L212-L220"
-      c.judge_compliance
+      c.judge-compliance
       "practise"
       "apply"
       "unknown"
@@ -219,7 +219,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "Explains repeatable requests, frame selection and separate committed reads. Assumes route matching and target process identification.",
     review
       end
-      "wiki/examples/wrong_temperature.md#L29-L42"
+      "wiki/examples/wrong-temperature.md#L29-L42"
       "authored"
       "partial"
       trace
@@ -251,7 +251,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "No implementation, API contract, patch, seed reset, test command or assertions. Exercise sections do not establish operation order.",
     review
       end
-      "labs/lab-06/lab/lab.ncl · software_requirements"
+      "labs/lab-06/lab/lab.ncl · software-requirements"
       "planned"
       "partial"
       stack
@@ -270,7 +270,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "design/competencies/README.md#L236-L243"
       "planned"
       "partial"
-      [t.python_debugger.id]
+      [t.python-debugger.id]
       "Formative check"
       "Changed request and student breakpoint choice. Guided participation does not establish independent proficiency.",
     review
@@ -286,7 +286,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "assessment/quizzes/quiz/QUIZ-08.ncl · check 5"
       "planned"
       "partial"
-      [c.explain_transformation]
+      [c.explain-transformation]
       "Session 8"
       "Valid-vote branch prediction recurs.",
     review
@@ -294,7 +294,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       "assessment/exam.md#L42-L47"
       "planned"
       "partial"
-      [t.python_debugger.id]
+      [t.python-debugger.id]
       "Defense transfer"
       "Candidate fresh-vote pause and caller inspection. No fixed status item identified.",
     review
@@ -302,7 +302,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect_stored_state
       (plan ++ " · swp, limit")
       "planned"
       "partial"
-      [c.trace_behavior, c.judge_compliance]
+      [c.trace-behavior, c.judge-compliance]
       "Software Project"
       "Historical maintenance and architecture expectations. No prior proficiency or Week 6 architecture authorship assumed.",
   ],

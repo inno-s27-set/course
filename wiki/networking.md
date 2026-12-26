@@ -6,8 +6,6 @@ Regenerate with build.py.
 
 # Connecting to a container
 
-<a id="loopback_address"></a>
-
 ## Loopback address
 
 A loopback address such as `127.0.0.1` points back into the network environment where the client runs.
@@ -17,9 +15,7 @@ The same address in a laptop browser and in a shell on a VM reaches two differen
 > Run `curl http://127.0.0.1:8080` in an SSH session to reach a service on the VM.
 > Run it in a local terminal and the request stays on your laptop.
 
-Worked examples · [A forecast only the VM can reach](examples/unreachable_forecast.md)
-
-<a id="published_port"></a>
+Worked examples · [A forecast only the VM can reach](examples/unreachable-forecast.md)
 
 ## Published port
 
@@ -30,11 +26,11 @@ A port number alone leaves out which host addresses accept traffic.
 > In Compose, `127.0.0.1:8080:80` sends traffic from port 8080 on the host’s loopback interface to port 80 in the container.
 > A browser on another machine cannot use that mapping directly, even if the process inside the container listens on all interfaces.
 
-See also · [Loopback address](networking.md#loopback_address)
+See also · [Loopback address](networking.md#loopback-address)
 
-Worked examples · [A forecast only the VM can reach](examples/unreachable_forecast.md)
+Worked examples · [A forecast only the VM can reach](examples/unreachable-forecast.md)
 
-<a id="loopback_only_publication"></a>
+<a id="loopback-only-publication"></a>
 
 ## A loopback-only publication excludes direct requests to the host IP
 
@@ -45,9 +41,9 @@ When a port is published only on loopback, a direct request to the host’s non-
 > If both succeed, look for another mapping or route.
 > An SSH tunnel changes the test because its remote end can connect over loopback.
 
-See also · [Published port](networking.md#published_port) · [Loopback address](networking.md#loopback_address)
+See also · [Published port](networking.md#published-port) · [Loopback address](networking.md#loopback-address)
 
-Worked examples · [A forecast only the VM can reach](examples/unreachable_forecast.md)
+Worked examples · [A forecast only the VM can reach](examples/unreachable-forecast.md)
 
 ## Follow a request through a reverse proxy
 
@@ -93,6 +89,6 @@ For HTTP, it can send a request and display the response headers and body.
 
 ## Worked examples
 
-- [A forecast only the VM can reach](examples/unreachable_forecast.md)
+- [A forecast only the VM can reach](examples/unreachable-forecast.md)
 
 [All concepts](README.md#concepts)

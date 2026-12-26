@@ -41,13 +41,9 @@ Find the failing operation and check its inputs.
 Repeat from the same fixture after a change.
 On a shared deployment, compare the running revision and use [events from a fresh attempt](observability.md) instead of pausing the process.
 
-<a id="python_debugger"></a>
-
 ## Python debugger
 
 A Python debugger pauses a running program at breakpoints and lets the programmer step through code and inspect variables in each stack frame.
-
-<a id="swagger_ui"></a>
 
 ## Swagger UI
 
@@ -61,6 +57,6 @@ It maps HTTP requests to backend functions and uses type annotations to validate
 
 ## Worked examples
 
-- [A greenhouse at 20 °F](examples/wrong_temperature.md)
+- [A greenhouse at 20 °F](examples/wrong-temperature.md)
 
 [All concepts](README.md#concepts)

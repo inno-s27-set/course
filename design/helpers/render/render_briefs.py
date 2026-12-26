@@ -38,7 +38,7 @@ def specification_gaps(plan):
         if record["implementation"] == "draft":
             gaps.append(f"{ref} lacks a lab implementation.")
     for label, entry in direct_entries(plan):
-        if not entry.get("software_need") and not entry.get("no_software"):
+        if not entry.get("software-need") and not entry.get("no-software"):
             gaps.append(f"Specify software needs for {label.lower()} {entry['id']}.")
     return gaps
 
@@ -60,7 +60,8 @@ def render(plan):
                 for section in record["student"]["sections"]:
                     text = section["text"].removeprefix("The lab materials are still in preparation.").strip()
                     if text:
-                        lines.extend([text, ""])
+                        lab = f"../../../../labs/lab-{plan['week']:02}/lab/"
+                        lines.extend([text.replace("](../../setup.md", f"]({lab}setup.md"), ""])
             for section in record.get("instructor", []):
                 text = section["text"].replace("](../../../design/", "](../../../")
                 lines.extend([f"**{section['heading']}**", "", text, ""])
@@ -79,9 +80,9 @@ def render(plan):
             lines.append("None required.")
         lines.append("")
     lines.extend(["## Other requirements", ""])
-    lines.extend(f"- {need}" for need in plan.get("software_requirements", []))
+    lines.extend(f"- {need}" for need in plan.get("software-requirements", []))
     for label, group in direct_entries(plan):
-        need = group.get("software_need") or group.get("no_software") or "Software needs unspecified"
+        need = group.get("software-need") or group.get("no-software") or "Software needs unspecified"
         lines.append(f"- {label} · {group['id']} — {need}")
     if lines[-1] == "":
         lines.append("No direct requirements recorded.")

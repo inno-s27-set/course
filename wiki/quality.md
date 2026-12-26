@@ -32,7 +32,7 @@ A test for a superseded rule can reject a correct change.
 
 Replace “fast” with a success condition, a threshold and a workload.
 Match the build, machine, client location, data and cache settings.
-Check warm-up, retries, timeouts and the [measurement boundary](testing.md#measurement_boundary).
+Check warm-up, retries, timeouts and the [measurement boundary](testing.md#measurement-boundary).
 A single functional run can establish the expected content while leaving performance under concurrent use unknown.
 
 > **Example.**
@@ -54,10 +54,10 @@ A passing run leaves higher loads and other environments open.
 When reviewing a patch, trace each claim to a case that could disprove it.
 Repeat with one relevant condition changed and check an unaffected case for regressions.
 
-Shared terms · [Measurement boundary](testing.md#measurement_boundary)
+Shared terms · [Measurement boundary](testing.md#measurement-boundary)
 
 ## Worked examples
 
-- [A fast download with the wrong file](examples/wrong_file.md)
+- [A fast download with the wrong file](examples/wrong-file.md)
 
 [All concepts](README.md#concepts)

@@ -1,7 +1,7 @@
 # Using architecture to investigate a failure
 
 Student reading and examples in [Client-server architecture](../../wiki/architecture.md).
-Worked investigation in [A greenhouse at 20 °F](../../wiki/examples/wrong_temperature.md).
+Worked investigation in [A greenhouse at 20 °F](../../wiki/examples/wrong-temperature.md).
 
 ## Worked example
 
@@ -99,7 +99,7 @@ It leaves the policy decision to stakeholders.
 
 ## Proposal — Locate the first wrong result on a request path
 
-Retain the [boundary trace](../competencies/cmp/trace_behavior.md) for a response mapping defect.
+Retain the [boundary trace](../competencies/cmp/trace-behavior.md) for a response mapping defect.
 The Lab 07 tally replay ends before encoding.
 
 Proposed exercise.
@@ -121,4 +121,4 @@ See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints
 
-Use the [investigation budget](../constraints/con/investigation_time.md) to limit the case to one poll.
+Use the [investigation budget](../constraints/con/investigation-time.md) to limit the case to one poll.

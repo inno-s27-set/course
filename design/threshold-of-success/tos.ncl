@@ -3,7 +3,7 @@ let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n
 {
   id
     | doc "Stable goal reference in the form TOS:<key>."
-    | contracts.tos_id
+    | contracts.tos-id
     | std.contract.from_predicate (fun ref => ref == "TOS:%{key}"),
   key | contracts.key,
   title | Cell,
@@ -14,6 +14,6 @@ let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n
   success | contracts.text,
   goal | contracts.text,
   rationale | contracts.text,
-  evidence_collection | contracts.text,
+  evidence-collection | contracts.text,
   evaluation | contracts.text,
 }

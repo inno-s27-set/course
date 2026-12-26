@@ -119,7 +119,7 @@
       This catalogue pairs the Lecture Polls lab plan with the proposed
       individual exam. See the
       <a href="../competencies/README.md">current targets</a> and
-      <a href="../course-decisions/cdr/evaluate_lecture_polls.md">Lecture Polls project</a>.
+      <a href="../course-decisions/cdr/evaluate-lecture-polls.md">Lecture Polls project</a>.
     </p>
     <p>
       Each target links to planned practice and checks. A link can cover one
@@ -129,7 +129,7 @@
         >exam pilot</a
       >
       asks every student for the six required competencies on one incident and samples
-      part of CMP:communicate_evidence. No CMP has an agreed individual minimum.
+      part of CMP:communicate-evidence. No CMP has an agreed individual minimum.
     </p>
     <p>
       Open <b>Progression by week</b> for the initial review before rollout.
@@ -143,7 +143,7 @@
       independent attempt reserves the first choice for students before hints.
       Assumed skills receive no credit for practice from that assumption alone.
       Record actual hints during delivery. See
-      <a href="#CMP:inspect_stored_state">CMP:inspect_stored_state</a> and the
+      <a href="#CMP:inspect-stored-state">CMP:inspect-stored-state</a> and the
       <a href="weeks.md#student-opening-prompt">Week 7 opening prompt</a>.
     </p>
     <details>
@@ -164,7 +164,7 @@
       </p>
     </details>
     <aside>
-      <b>Week @pilot_week@ · A passing API can hide a missing skill</b>
+      <b>Week @pilot-week@ · A passing API can hide a missing skill</b>
       <p>
         The local replays supply no graded API submission. With a separate
         deployed build, the API can pass without a debugger. Filtering can earn
@@ -198,7 +198,7 @@
       </p>
       <p>
         Students may know the fault and inspect
-        <a href="../course-decisions/cdr/release_changes_together.md">all changes</a> throughout.
+        <a href="../course-decisions/cdr/release-changes-together.md">all changes</a> throughout.
         The report and applied repair show what was submitted. The live defense
         tests decisions observed on a changed case and cannot establish
         authorship or unaided discovery. The
@@ -228,7 +228,7 @@
   <form>
     <button type="button" id="catalogue">CMP targets</button
     ><button type="button" id="problems">Weekly problems</button
-    ><button type="button" id="pilot">Week @pilot_week@</button>
+    ><button type="button" id="pilot">Week @pilot-week@</button>
     <button type="button" id="gaps">Evidence gaps</button
     ><button type="reset">All records</button>
     <select aria-label="Evidence" id="evidence">
@@ -282,7 +282,7 @@
           String(
             (b.value ||
               {
-                pilot: "@pilot_week@",
+                pilot: "@pilot-week@",
                 catalogue: "catalogue",
                 problems: "problems",
                 gaps: "gaps",
@@ -308,7 +308,7 @@
       };
     field("catalogue").onclick = () => select("catalogue");
     field("problems").onclick = () => select("problems");
-    field("pilot").onclick = () => select("@pilot_week@");
+    field("pilot").onclick = () => select("@pilot-week@");
     field("gaps").onclick = () => select("gaps");
     form.querySelector("[type=reset]").onclick = (e) => {
       e.preventDefault();

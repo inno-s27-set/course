@@ -1,14 +1,14 @@
 # Testing and analysis
 
 Student reading and examples in [Checking results and measuring time](../../wiki/testing.md).
-Worked investigation in [A fast download with the wrong file](../../wiki/examples/wrong_file.md).
+Worked investigation in [A fast download with the wrong file](../../wiki/examples/wrong-file.md).
 
 ## Worked example
 
 In [the assertion comparison](#proposal--compare-two-checks-for-an-ignored-change), start each run with only Ana and Ben on A.
 While voting is open Ana changes to B.
 Close voting and read the tally.
-Before running either supplied case, predict which faulty result can pass each [test oracle](../../wiki/testing.md#test_oracle).
+Before running either supplied case, predict which faulty result can pass each [test oracle](../../wiki/testing.md#test-oracle).
 Run each test on the latest-choice and ignored-change variants, for four runs in all.
 Use the appended-vote row as a prediction only.
 
@@ -44,7 +44,7 @@ If time runs short, supply the browser trace and CI reports and retain the indep
 
 ## Teaching notes
 
-For the [Lecture Polls project](../course-decisions/cdr/evaluate_lecture_polls.md#teaching-project), check both choice counts after a voter switches from A to B.
+For the [Lecture Polls project](../course-decisions/cdr/evaluate-lecture-polls.md#teaching-project), check both choice counts after a voter switches from A to B.
 A test that checks only the total also passes if the application ignores the change.
 
 ## Practical outcomes
@@ -119,7 +119,7 @@ No proof writing or verifier setup is proposed.
 
 ## Proposal — Compare two checks for an ignored change
 
-Retain the four-run [assertion comparison](../competencies/cmp/evaluate_check.md) for Week 8 review.
+Retain the four-run [assertion comparison](../competencies/cmp/evaluate-check.md) for Week 8 review.
 It leaves workflow and browser coverage open.
 
 Proposed exercise.
@@ -128,7 +128,7 @@ Explain a remaining blind spot.
 
 ### Practise
 
-Run the supplied tests on both correct and faulty variants and compare their [oracles](../../wiki/testing.md#test_oracle).
+Run the supplied tests on both correct and faulty variants and compare their [oracles](../../wiki/testing.md#test-oracle).
 
 ### Required capabilities
 
@@ -140,4 +140,4 @@ See the [pilot assessment](../delivery/full-pilot.md) before scheduling.
 
 ### Constraints
 
-Use the [investigation budget](../constraints/con/investigation_time.md) to limit the case to one poll.
+Use the [investigation budget](../constraints/con/investigation-time.md) to limit the case to one poll.

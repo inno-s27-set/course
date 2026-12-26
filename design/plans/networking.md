@@ -1,7 +1,7 @@
 # Networking
 
 Student reading and examples in [Connecting to a container](../../wiki/networking.md).
-Worked investigation in [A forecast only the VM can reach](../../wiki/examples/unreachable_forecast.md).
+Worked investigation in [A forecast only the VM can reach](../../wiki/examples/unreachable-forecast.md).
 
 Students access staging by VM IP address and port.
 The course supplies no staging domain.
@@ -23,7 +23,7 @@ The laptop needs to reach the API directly at the staging VM’s assigned IP on 
 A teammate opens an SSH shell, gets a successful response from `127.0.0.1:8080` and declares the release ready.
 Which part of the route did that test cover?
 
-The [loopback address](../../wiki/networking.md#loopback_address) belongs to the VM in that shell.
+The [loopback address](../../wiki/networking.md#loopback-address) belongs to the VM in that shell.
 Caddy forwards the request to the application, where a matching event appears.
 Use a direct HTTP connection with no client proxy.
 Configure Caddy to route both host addresses to the same upstream.
@@ -36,8 +36,8 @@ Keep the method, API path and port fixed and compare three requests.
 | Laptop | Assigned VM IP           | No connection     | Expected response |
 
 The second request fails without crossing the laptop’s network path.
-The running [port mapping](../../wiki/networking.md#published_port) explains both failures.
-Caddy’s only publication is `127.0.0.1:8080:80`, so [neither request to the assigned IP can use it](../../wiki/networking.md#loopback_only_publication).
+The running [port mapping](../../wiki/networking.md#published-port) explains both failures.
+Caddy’s only publication is `127.0.0.1:8080:80`, so [neither request to the assigned IP can use it](../../wiki/networking.md#loopback-only-publication).
 An empty log view alone would leave several explanations open, including a delayed event.
 
 The patch adds a publication on the assigned VM IP while retaining the loopback mapping.
@@ -48,7 +48,7 @@ The log viewer stays on loopback behind its own SSH tunnel.
 What if the VM already gets the expected response at its assigned IP before the patch, but the laptop still times out?
 Which explanation can you rule out, and what would you check next?
 
-Practise the comparison in [Trace the unreachable request](plan/PLAN-04/brief.md#lab-04ex-02).
+Practise the comparison in [Trace the unreachable request](plan/PLAN-04/brief.md#exlab-04ex-02).
 See the [Week 4 instructor guide](plan/PLAN-04/README.md#instructor-guide) for the prepared checks.
 
 ## Proposed individual checks

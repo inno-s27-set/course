@@ -1,9 +1,9 @@
 {
   id = "TOPIC:experiments",
   concepts = {
-    test_fixture = {
-      id = "CONCEPT@TOPIC:experiments//test_fixture",
-      key = "test_fixture",
+    test-fixture = {
+      id = "CONCEPT@TOPIC:experiments//test-fixture",
+      key = "test-fixture",
       kind = "concept",
       title = "Test fixture",
       definition = m%"
@@ -23,9 +23,9 @@
         If the baselines disagree, compare builds, configuration and stored state before judging the change.
       "%,
     },
-    controlled_experiment = {
-      id = "CONCEPT@TOPIC:experiments//controlled_experiment",
-      key = "controlled_experiment",
+    controlled-experiment = {
+      id = "CONCEPT@TOPIC:experiments//controlled-experiment",
+      key = "controlled-experiment",
       kind = "concept",
       title = "Controlled experiment",
       definition = m%"
@@ -53,9 +53,9 @@
     },
   },
   principles = {
-    isolate_runs = {
-      id = "PRIN@TOPIC:experiments//isolate_runs",
-      key = "isolate_runs",
+    isolate-runs = {
+      id = "PRIN@TOPIC:experiments//isolate-runs",
+      key = "isolate-runs",
       kind = "principle",
       title = "State left by one run can change the next result",
       definition = m%"
@@ -69,10 +69,10 @@
   article = {
     title = "Designing a controlled comparison",
     sections = [
-      concepts.test_fixture,
+      concepts.test-fixture,
       concepts.baseline,
-      concepts.controlled_experiment,
-      principles.isolate_runs,
+      concepts.controlled-experiment,
+      principles.isolate-runs,
       concepts.repeatability,
     ],
   },

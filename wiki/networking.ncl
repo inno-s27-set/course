@@ -3,11 +3,11 @@ let r = import "registry.ncl" in
   id = "TOPIC:networking",
 
   concepts = {
-    loopback_address = {
-      id = "CONCEPT@TOPIC:networking//loopback_address",
-      key = "loopback_address",
+    loopback-address = {
+      id = "CONCEPT@TOPIC:networking//loopback-address",
+      key = "loopback-address",
       kind = "concept",
-      course_term = true,
+      course-term = true,
       title = "Loopback address",
       definition = m%"
         A loopback address such as `127.0.0.1` points back into the network environment where the client runs.
@@ -22,11 +22,11 @@ let r = import "registry.ncl" in
         }
       ],
     },
-    published_port = {
-      id = "CONCEPT@TOPIC:networking//published_port",
-      key = "published_port",
+    published-port = {
+      id = "CONCEPT@TOPIC:networking//published-port",
+      key = "published-port",
       kind = "concept",
-      course_term = true,
+      course-term = true,
       title = "Published port",
       definition = m%"
         A published port maps a host address and port to a port in a container.
@@ -40,16 +40,16 @@ let r = import "registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts.networking.loopback_address.id],
+      related = [r.concepts.networking.loopback-address.id],
     },
   },
 
   principles = {
-    loopback_only_publication = {
-      id = "PRIN@TOPIC:networking//loopback_only_publication",
-      key = "loopback_only_publication",
+    loopback-only-publication = {
+      id = "PRIN@TOPIC:networking//loopback-only-publication",
+      key = "loopback-only-publication",
       kind = "principle",
-      course_term = true,
+      course-term = true,
       title = "A loopback-only publication excludes direct requests to the host IP",
       definition = "When a port is published only on loopback, a direct request to the host’s non-loopback address cannot use that mapping, even from the host itself.",
       examples = [
@@ -61,7 +61,7 @@ let r = import "registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts.networking.published_port.id, r.concepts.networking.loopback_address.id],
+      related = [r.concepts.networking.published-port.id, r.concepts.networking.loopback-address.id],
     },
   },
 
@@ -70,7 +70,7 @@ let r = import "registry.ncl" in
       id = "TOOL@TOPIC:networking//curl",
       key = "curl",
       kind = "tool",
-      course_term = true,
+      course-term = true,
       title = "curl",
       definition = m%"
         curl is a command-line client for transferring data over network protocols.
@@ -82,9 +82,9 @@ let r = import "registry.ncl" in
   article = {
     title = "Connecting to a container",
     sections = [
-      concepts.loopback_address,
-      concepts.published_port,
-      principles.loopback_only_publication,
+      concepts.loopback-address,
+      concepts.published-port,
+      principles.loopback-only-publication,
       {
         title = "Follow a request through a reverse proxy",
         body = m%"

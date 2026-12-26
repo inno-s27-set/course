@@ -26,8 +26,6 @@ The linter flags potential problems in source code, and the formatter applies a 
 Pyright is a static type checker for Python.
 It uses annotations and inferred types to detect incompatible uses of values without running the program.
 
-<a id="python_interpreter"></a>
-
 ## Python interpreter
 
 A Python interpreter executes Python code from scripts, modules or an interactive prompt.
