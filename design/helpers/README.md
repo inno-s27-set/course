@@ -7,6 +7,10 @@ They format temporary copies before writing or checking the results, so `--check
 
 Run all helper tests from the repository root with `uv run pytest design/helpers/tests`.
 
+With the private assessment submodule initialized, run `uv run python -B design/helpers/render_quizzes.py` to regenerate the weekly quiz pages beside their sources in `assessment/quizzes/quiz/`.
+Add `--check` to verify those pages without writing them.
+The [quiz contract](../assessment/quiz.ncl) defines the fields for each question.
+
 <h2>Table of contents</h2>
 
 - [Edit a concept](#edit-a-concept)
