@@ -261,7 +261,7 @@ Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
 
 [The registry](../registry.ncl) exposes `topics`, `examples`, `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
-Concept, principle and tool bindings point to the authored wiki records.
+All bindings expose records. Use `.id` where a string reference is required.
 Use `r.tools.docker-compose.title` for a label and `r.tools.docker-compose.id` for a string reference.
 Lab contracts also accept term records in tool and learning item lists and export their IDs.
 Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
@@ -269,7 +269,7 @@ List them in a plan’s optional `readings` array to link them from the weekly p
 Keep the plan’s `notes` path for the instructor guide.
 
 > **Example.**
-> With `r` bound to the registry, add `readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment]` to a plan.
+> With `r` bound to the registry, add `readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment.id]` to a plan.
 
 Use lowercase kebab-case for Nickel field names and local keys.
 Keep uppercase ID prefixes such as `CMP`, `LAB` and `EX` in full references.
@@ -277,7 +277,7 @@ Give each concept, principle, tool and competency a unique `key` within its cata
 Set it in the wiki article for concepts, principles and tools and in the course Nickel source for competencies.
 Competency filenames use the key.
 The generated heading and catalog link show the full ID.
-For example, `r.competencies.reproduce-discrepancy` resolves to `"CMP:reproduce-discrepancy"`.
+For example, `r.competencies.reproduce-discrepancy.id` resolves to `"CMP:reproduce-discrepancy"`.
 Keep the key and ID when editing a display title.
 
 > **Example — Lecture Polls.**
@@ -436,7 +436,7 @@ Run `uv run pytest design/helpers/tests/plans` and the [full design checks](../A
 See the [counting plan](../plans/plan/PLAN-07/plan.ncl) for the instructor guide and assessment coverage.
 The [outcomes.ncl](../plans/plan/PLAN-07/outcomes.ncl) file beside each detailed plan is the single source of truth for the outcomes shared by the plan, lectures and labs.
 Edit the action and success criterion there.
-The generated registry provides qualified IDs for linking to those definitions.
+The generated registry exposes each definition by key and qualifies its ID with the plan ID.
 Keep exercise-specific evidence prompts and assessment decisions with the exercise or check that uses them.
 Add `outcomes = (import "outcomes.ncl") r,` to `plan.ncl`.
 Write `outcomes.ncl` as a function `fun r => [...]` that receives the registry.
@@ -447,11 +447,10 @@ Use named bindings for lecture activities, lab activities, checks and outcome pr
 A single outcome can span several exercises or appear in just one session.
 
 > **Example — Lecture Polls.**
-> `r.outcomes.plan-07.trace-vote` exports `OUT@PLAN-07//OUT-01`.
+> `r.outcomes.plan-07.trace-vote.id` exports `OUT@PLAN-07//OUT-01`.
 > The loader checks the plan prefix before using `OUT-01` locally.
 
-Use [teaching.ncl](../plans/teaching.ncl) to look up a full definition by key from a plan, lecture or exercise.
-Import the definitions directly so the exercise never imports the plan that schedules it.
+Use the registry to read the action or criterion from a plan, lecture or exercise.
 Keep the original array in the plan for prerequisite order.
 
 > **Example — Exercise 7.2.**
@@ -459,11 +458,10 @@ Keep the original array in the plan for prerequisite order.
 >
 > ```nickel
 > let r = import "../../../../../design/registry.ncl" in
-> let teaching = import "../../../../../design/plans/teaching.ncl" in
-> let outcomes = teaching.outcomes (import "../../../../../design/plans/plan/PLAN-07/outcomes.ncl") in
+> let outcomes = r.outcomes.plan-07 in
 > {
 >   instructor.evidence = [outcomes.trace-vote.criterion],
->   activities = [{ outcomes = [r.outcomes.plan-07.trace-vote] }],
+>   activities = [{ outcomes = [outcomes.trace-vote] }],
 > }
 > ```
 

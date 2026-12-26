@@ -1,5 +1,5 @@
 let r = import "../../registry.ncl" in
-let c = r.competencies in
+let c = std.record.map (fun _ value => value.id) r.competencies in
 let t = r.tools in
 let plan = "design/plans/plan/PLAN-09/plan.ncl" in
 let lecture = "lectures/lecture-09/session.ncl" in

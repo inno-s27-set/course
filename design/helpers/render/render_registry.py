@@ -11,7 +11,7 @@ import re
 from nickel import NickelException, run as nickel_run
 
 from render.render_competency_records import generate as competency_records
-from plans import HELPERS, nickel_error_text, outcome_ref
+from plans import HELPERS, nickel_error_text
 from wiki import build
 
 
@@ -43,14 +43,20 @@ def outcome_bindings(design):
             if key in entries or ident in entries.values():
                 raise ValueError(f"{path}: duplicate outcome key or ID {key} / {ident}")
             entries[key] = ident
-        yield plan, entries
+        yield plan
 
 
 def generate(design, check):
     notice = build.generated_notice("render_registry.py", "wiki/wiki.ncl",
                                     "design/competencies/cmp/*.ncl",
                                     "design/plans/plan/PLAN-*/outcomes.ncl", nickel=True)
-    lines = [notice, 'let wiki = import "../wiki/registry.ncl" in', "{"]
+    lines = [notice, 'let wiki = import "../wiki/registry.ncl" in',
+             'let by-key = fun plan =>',
+             '  std.array.fold_left (fun acc o =>',
+             '    acc & { "%{o.key}" = o & { id | force = "OUT@%{plan}//%{o.id}" } }',
+             '  ) {}',
+             'in',
+             'let rec registry =', "{"]
     wiki = build.load(design.parent / "wiki")
     terms = wiki["course-terms"]
     paths = {}
@@ -60,10 +66,7 @@ def generate(design, check):
             topic = json.dumps(topic)
         paths[entry["id"]] = f"{group}.{topic}.{key}"
     lines.append("  topics = wiki.topics,")
-    for entry in wiki["examples"]:
-        group, *fields = entry["path"]
-        path = ".".join(json.dumps(field) for field in fields)
-        lines.append(f'  {group}.{path} = "{entry["id"]}",')
+    lines.append('  examples = std.record.map (fun key example => example & { id = "EXAMPLE:%{key}" }) wiki.examples,')
     for kind in ("concept", "principle", "tool"):
         lines.append(f"  {kind}s = {{")
         for ref, term in sorted(terms.items()):
@@ -71,16 +74,14 @@ def generate(design, check):
                 lines.append(f'    {term["key"]} = wiki.{paths[ref]},')
         lines.append("  },")
     lines.append("  competencies = {")
-    for ref, record in competency_records(design, check=True).items():
-        lines.append(f'    {record["key"]} = "{ref}",')
+    for record in competency_records(design, check=True).values():
+        key = record["key"]
+        lines.append(f'    {key} = import "competencies/cmp/{key}.ncl",')
     lines.append("  },")
     lines.append("  outcomes = {")
-    for plan, entries in outcome_bindings(design):
-        lines.append(f"    {plan.lower()} = {{")
-        for key, ident in entries.items():
-            lines.append(f'      {key} = "{outcome_ref(plan, ident)}",')
-        lines.append("    },")
-    result = "\n".join([*lines, "  },", "}", ""])
+    for plan in outcome_bindings(design):
+        lines.append(f'    {plan.lower()} = by-key "{plan}" ((import "plans/plan/{plan}/outcomes.ncl") registry),')
+    result = "\n".join([*lines, "  },", "}", "in registry", ""])
     output = design / "registry.ncl"
     if check:
         if not output.is_file() or output.read_text() != result:

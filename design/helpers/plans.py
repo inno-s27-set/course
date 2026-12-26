@@ -150,8 +150,6 @@ def load_plans(root=PLANS):
             raise ValueError(f"Invalid plan ID {folder.name}")
     design = root.parent
     verify_checkout(design.parent)
-    plans = {}
-    registry = load_registry(root.parent)
     for week, folder in enumerate(folders, 1):
         ident = folder.name
         if ident != f"PLAN-{week:02}":
@@ -159,6 +157,11 @@ def load_plans(root=PLANS):
         path = folder / "plan.ncl"
         if not path.is_file():
             raise ValueError(f"Missing {ident}/plan.ncl")
+    plans = {}
+    registry = load_registry(root.parent)
+    for week, folder in enumerate(folders, 1):
+        ident = folder.name
+        path = folder / "plan.ncl"
         plan = export_nickel(path, PLANS / "plan.ncl")
         expected_quiz = f"QUIZ-{week:02}" if 2 <= week <= 10 else None
         if plan.get("quiz") != expected_quiz:
@@ -289,8 +292,10 @@ def export_nickel(path, contract=None):
 def load_registry(design):
     path = design / "registry.ncl"
     registry = export_nickel(path if path.is_file() else HELPERS.parent / "registry.ncl")
-    for group in ("concepts", "principles", "tools"):
+    for group in ("concepts", "principles", "tools", "competencies", "examples"):
         registry[group] = {key: term["id"] for key, term in registry[group].items()}
+    for plan, outcomes in registry["outcomes"].items():
+        registry["outcomes"][plan] = {key: outcome["id"] for key, outcome in outcomes.items()}
     return registry
 
 

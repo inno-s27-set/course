@@ -65,7 +65,7 @@ in
   ],
   assumptions = [
     {
-      item = r.competencies.localize-reachability-failure,
+      item = r.competencies.localize-reachability-failure.id,
       scope = "Locate a failed hop",
       source = "Tutor prediction",
     }

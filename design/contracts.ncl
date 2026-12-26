@@ -37,7 +37,7 @@ let Sections =
   ]
 in
 let OutcomeId = std.string.Matches "^OUT-[0-9]{2}$" in
-let OutcomeRef = std.string.Matches "^(OUT@PLAN-[0-9]{2}//)?OUT-[0-9]{2}$" in
+let OutcomeRef = Reference "^(OUT@PLAN-[0-9]{2}//)?OUT-[0-9]{2}$" in
 let Outcome = {
   key | optional | LocalId,
   id | OutcomeId,

@@ -157,7 +157,7 @@ class TopicTests(PlanTestCase):
         before = topic_coverage(plans, members)
         path = self.records / "PLAN-01/plan.ncl"
         path.write_text('let r = import "../../../registry.ncl" in ' + path.read_text()
-                        + '& {readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment]}')
+                        + '& {readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment.id]}')
         pages = views(load_plans(self.root), self.root)
         self.assertEqual(pages[CURRICULUM / "topic-coverage.md"], before)
         for page, prefix in [(pages[CURRICULUM / "scope.md"], "../../"),

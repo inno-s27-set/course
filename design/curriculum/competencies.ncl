@@ -1,6 +1,6 @@
 let r = import "../registry.ncl" in
-let cmp = r.competencies in
-let pilot-outcomes = r.outcomes.plan-07 in
+let cmp = std.record.map (fun _ value => value.id) r.competencies in
+let pilot-outcomes = std.record.map (fun _ value => value.id) r.outcomes.plan-07 in
 {
   # Each target key identifies a teaching plan. Sources refer to swp-evidence.md.
   targets = {

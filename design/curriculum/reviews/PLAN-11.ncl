@@ -1,4 +1,4 @@
-let c = (import "../../registry.ncl").competencies in
+let c = std.record.map (fun _ value => value.id) (import "../../registry.ncl").competencies in
 let plan = "design/plans/plan/PLAN-11/plan.ncl" in
 let exam = "design/assessment/exam.md" in
 let grading = "design/assessment/grading.md" in

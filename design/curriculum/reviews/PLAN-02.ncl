@@ -1,6 +1,6 @@
 let r = import "../../registry.ncl" in
 let t = r.tools in
-let c = r.competencies in
+let c = std.record.map (fun _ value => value.id) r.competencies in
 let revision = { unresolved = "Match revision identifiers across artifacts" } in
 let protection = { unresolved = "Protected branch approval rules" } in
 let destination = { unresolved = "Match a results link destination to its poll ID" } in

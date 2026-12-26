@@ -32,7 +32,7 @@ let lookup = (activities session).lookup in
       no-software = "Use supplied test inputs on paper.",
       tested-tools = [],
       kind = "Proposed quiz",
-      outcomes = [r.outcomes.plan-07.vary-case],
+      outcomes = [r.outcomes.plan-07.vary-case.id],
       evidence = "Ask students to judge a different claim using supplied test inputs.",
       limit = "This probes individual reasoning but cannot demonstrate that the student ran the tests.",
     },

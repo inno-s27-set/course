@@ -3,7 +3,7 @@ fun r =>
     {
       id = "OUT-00",
       key = "service-baseline",
-      targets = [r.competencies.recover-service],
+      targets = [r.competencies.recover-service.id],
       rationale = "A recorded baseline makes a later continuity claim testable.",
       level = "Apply",
       requires = [],
@@ -14,8 +14,8 @@ fun r =>
     {
       id = "OUT-01",
       key = "restart-service",
-      items = [r.competencies.recover-service],
-      targets = [r.competencies.recover-service],
+      items = [r.competencies.recover-service.id],
+      targets = [r.competencies.recover-service.id],
       rationale = "Uptime and the original record distinguish recovery from a reset. The supplied fault leaves service selection in a different failure untested.",
       level = "Apply",
       requires = [],
@@ -26,7 +26,7 @@ fun r =>
     {
       id = "OUT-02",
       key = "diagnose-storage",
-      targets = [r.competencies.inspect-stored-state, r.competencies.diagnose-discrepancy],
+      targets = [r.competencies.inspect-stored-state.id, r.competencies.diagnose-discrepancy.id],
       rationale = "Matching the same record to a storage path tests the diagnosis. The supplied lookup leaves independent query selection untested.",
       level = "Analyze",
       requires = [],
@@ -38,7 +38,7 @@ fun r =>
     {
       id = "OUT-03",
       key = "repair-mount",
-      targets = [r.competencies.inspect-stored-state, r.competencies.diagnose-discrepancy],
+      targets = [r.competencies.inspect-stored-state.id, r.competencies.diagnose-discrepancy.id],
       rationale = "Matching the same record to a storage path tests the diagnosis. The supplied lookup and patch leave independent query selection and repair untested.",
       level = "Analyze",
       requires = [],

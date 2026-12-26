@@ -32,16 +32,22 @@ class RegistryTests(unittest.TestCase):
         for week in ("03", "07"):
             path = self.design / f"plans/plan/PLAN-{week}/outcomes.ncl"
             path.parent.mkdir(parents=True)
-            path.write_text('fun r => [{key = "start", id = "OUT-01", targets = [r.competencies.x]}]')
+            path.write_text('fun r => [{key = "start", id = "OUT-01", targets = [r.competencies.trace-behavior.id]}]')
         generate(self.design, check=False)
         outcomes = export(self.output)["outcomes"]
-        self.assertEqual(outcomes["plan-03"]["start"], "OUT@PLAN-03//OUT-01")
-        self.assertEqual(outcomes["plan-07"]["start"], "OUT@PLAN-07//OUT-01")
+        self.assertEqual(outcomes["plan-03"]["start"]["id"], "OUT@PLAN-03//OUT-01")
+        self.assertEqual(outcomes["plan-07"]["start"]["id"], "OUT@PLAN-07//OUT-01")
+        self.assertEqual(outcomes["plan-03"]["start"]["targets"], ["CMP:trace-behavior"])
         for key, ident in [("start", "OUT-02"), ("other", "OUT-01")]:
             path.write_text('fun r => [{key = "start", id = "OUT-01"}, '
                             f'{{key = "{key}", id = "{ident}"}}]')
             with self.assertRaisesRegex(ValueError, "duplicate outcome"):
                 generate(self.design, check=False)
+
+    def test_competency_binding_includes_authored_fields(self):
+        record = export(self.design / "competencies/cmp/trace-behavior.ncl")
+        self.assertEqual(record["id"], "CMP:trace-behavior")
+        self.assertEqual(export(self.output)["competencies"]["trace-behavior"], record)
 
     def test_competency_key_must_match_declared_id(self):
         source = self.design / "competencies/cmp/reproduce-discrepancy.ncl"
@@ -93,7 +99,8 @@ class RegistryTests(unittest.TestCase):
         wiki = export(self.course / "wiki/registry.ncl")
         registry = export(self.output)
         self.assertEqual(registry["topics"], wiki["topics"])
-        self.assertEqual(registry["examples"], {name: f"EXAMPLE:{name}" for name in wiki["examples"]})
+        for key, example in wiki["examples"].items():
+            self.assertEqual(registry["examples"][key], {**example, "id": f"EXAMPLE:{key}"})
 
     def test_stale_registry(self):
         self.output.write_text(self.output.read_text().replace("wiki.concepts.database.composite-key", "wiki.concepts.database.unknown"))

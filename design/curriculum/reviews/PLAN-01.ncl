@@ -1,6 +1,6 @@
 let r = import "../../registry.ncl" in
 let t = r.tools in
-let c = r.competencies in
+let c = std.record.map (fun _ value => value.id) r.competencies in
 let latest = r.principles.latest-accepted-update.id in
 let state = r.concepts.current-state-and-event-history.id in
 let moving = r.principles.moving-preserves-total.id in

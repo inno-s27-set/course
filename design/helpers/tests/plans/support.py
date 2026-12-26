@@ -14,6 +14,7 @@ class PlanTestCase(unittest.TestCase):
         self.root = Path(directory.name) / "design/plans"
         copytree(PLANS, self.root)
         (self.root.parent / "registry.ncl").symlink_to(PLANS.parent / "registry.ncl")
+        (self.root.parent / "competencies").symlink_to(PLANS.parent / "competencies")
         (self.root.parent / "labs").symlink_to(PLANS.parent / "labs")
         (self.root.parent / "contracts.ncl").symlink_to(PLANS.parent / "contracts.ncl")
         (self.root.parents[1] / "lectures").symlink_to(PLANS.parents[1] / "lectures")

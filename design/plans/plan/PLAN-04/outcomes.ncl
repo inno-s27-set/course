@@ -3,8 +3,8 @@ fun r =>
     {
       id = "OUT-01",
       key = "verify-build",
-      items = [r.competencies.verify-deployment],
-      targets = [r.competencies.verify-deployment],
+      items = [r.competencies.verify-deployment.id],
+      targets = [r.competencies.verify-deployment.id],
       rationale = "Comparing checkout and running build detects a stale deployment. The revision is supplied.",
       level = "Apply",
       requires = [],
@@ -15,7 +15,7 @@ fun r =>
     {
       id = "OUT-02",
       key = "locate-failed-hop",
-      targets = [r.competencies.localize-reachability-failure, r.competencies.trace-behavior],
+      targets = [r.competencies.localize-reachability-failure.id, r.competencies.trace-behavior.id],
       rationale = "The VM request to its own assigned IP isolates the destination change. The prepared probes leave independent probe selection untested.",
       level = "Analyze",
       requires = [],
@@ -27,7 +27,7 @@ fun r =>
     {
       id = "OUT-03",
       key = "verify-publication",
-      targets = [r.competencies.localize-reachability-failure, r.competencies.trace-behavior],
+      targets = [r.competencies.localize-reachability-failure.id, r.competencies.trace-behavior.id],
       rationale = "The VM request to its own assigned IP isolates the destination change. The prepared probes leave independent probe selection untested.",
       level = "Analyze",
       requires = [],

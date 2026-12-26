@@ -2,17 +2,15 @@
 # Edit wiki/wiki.ncl, design/competencies/cmp/*.ncl, design/plans/plan/PLAN-*/outcomes.ncl or their imports instead.
 # Regenerate with render_registry.py.
 let wiki = import "../wiki/registry.ncl" in
+let by-key = fun plan =>
+  std.array.fold_left (fun acc o =>
+    acc & { "%{o.key}" = o & { id | force = "OUT@%{plan}//%{o.id}" } }
+  ) {}
+in
+let rec registry =
 {
   topics = wiki.topics,
-  examples."data-loss-after-redeployment" = "EXAMPLE:data-loss-after-redeployment",
-  examples."unreachable-forecast" = "EXAMPLE:unreachable-forecast",
-  examples."meal-counts" = "EXAMPLE:meal-counts",
-  examples."stale-release" = "EXAMPLE:stale-release",
-  examples."wrong-temperature" = "EXAMPLE:wrong-temperature",
-  examples."wrong-file" = "EXAMPLE:wrong-file",
-  examples."missing-minutes" = "EXAMPLE:missing-minutes",
-  examples."second-run" = "EXAMPLE:second-run",
-  examples."shipping-fee" = "EXAMPLE:shipping-fee",
+  examples = std.record.map (fun key example => example & { id = "EXAMPLE:%{key}" }) wiki.examples,
   concepts = {
     authorization = wiki.concepts.access.authorization,
     bind-mount = wiki.concepts."containers/storage".bind-mount,
@@ -69,46 +67,31 @@ let wiki = import "../wiki/registry.ncl" in
     pytest = wiki.tools.testing.pytest,
   },
   competencies = {
-    communicate-evidence = "CMP:communicate-evidence",
-    determine-requirement = "CMP:determine-requirement",
-    diagnose-discrepancy = "CMP:diagnose-discrepancy",
-    evaluate-check = "CMP:evaluate-check",
-    evaluate-repairs = "CMP:evaluate-repairs",
-    explain-transformation = "CMP:explain-transformation",
-    inspect-stored-state = "CMP:inspect-stored-state",
-    interpret-ci-run = "CMP:interpret-ci-run",
-    judge-compliance = "CMP:judge-compliance",
-    localize-reachability-failure = "CMP:localize-reachability-failure",
-    locate-code = "CMP:locate-code",
-    prepare-change = "CMP:prepare-change",
-    prevent-credential-disclosure = "CMP:prevent-credential-disclosure",
-    reconcile-metric = "CMP:reconcile-metric",
-    recover-service = "CMP:recover-service",
-    reproduce-discrepancy = "CMP:reproduce-discrepancy",
-    run-known-revision = "CMP:run-known-revision",
-    trace-behavior = "CMP:trace-behavior",
-    verify-access-rule = "CMP:verify-access-rule",
-    verify-deployment = "CMP:verify-deployment",
+    communicate-evidence = import "competencies/cmp/communicate-evidence.ncl",
+    determine-requirement = import "competencies/cmp/determine-requirement.ncl",
+    diagnose-discrepancy = import "competencies/cmp/diagnose-discrepancy.ncl",
+    evaluate-check = import "competencies/cmp/evaluate-check.ncl",
+    evaluate-repairs = import "competencies/cmp/evaluate-repairs.ncl",
+    explain-transformation = import "competencies/cmp/explain-transformation.ncl",
+    inspect-stored-state = import "competencies/cmp/inspect-stored-state.ncl",
+    interpret-ci-run = import "competencies/cmp/interpret-ci-run.ncl",
+    judge-compliance = import "competencies/cmp/judge-compliance.ncl",
+    localize-reachability-failure = import "competencies/cmp/localize-reachability-failure.ncl",
+    locate-code = import "competencies/cmp/locate-code.ncl",
+    prepare-change = import "competencies/cmp/prepare-change.ncl",
+    prevent-credential-disclosure = import "competencies/cmp/prevent-credential-disclosure.ncl",
+    reconcile-metric = import "competencies/cmp/reconcile-metric.ncl",
+    recover-service = import "competencies/cmp/recover-service.ncl",
+    reproduce-discrepancy = import "competencies/cmp/reproduce-discrepancy.ncl",
+    run-known-revision = import "competencies/cmp/run-known-revision.ncl",
+    trace-behavior = import "competencies/cmp/trace-behavior.ncl",
+    verify-access-rule = import "competencies/cmp/verify-access-rule.ncl",
+    verify-deployment = import "competencies/cmp/verify-deployment.ncl",
   },
   outcomes = {
-    plan-03 = {
-      service-baseline = "OUT@PLAN-03//OUT-00",
-      restart-service = "OUT@PLAN-03//OUT-01",
-      diagnose-storage = "OUT@PLAN-03//OUT-02",
-      repair-mount = "OUT@PLAN-03//OUT-03",
-    },
-    plan-04 = {
-      verify-build = "OUT@PLAN-04//OUT-01",
-      locate-failed-hop = "OUT@PLAN-04//OUT-02",
-      verify-publication = "OUT@PLAN-04//OUT-03",
-    },
-    plan-07 = {
-      verify-baseline = "OUT@PLAN-07//OUT-06",
-      trace-vote = "OUT@PLAN-07//OUT-01",
-      explain-count = "OUT@PLAN-07//OUT-02",
-      distinguish-faults = "OUT@PLAN-07//OUT-03",
-      evaluate-candidates = "OUT@PLAN-07//OUT-04",
-      vary-case = "OUT@PLAN-07//OUT-05",
-    },
+    plan-03 = by-key "PLAN-03" ((import "plans/plan/PLAN-03/outcomes.ncl") registry),
+    plan-04 = by-key "PLAN-04" ((import "plans/plan/PLAN-04/outcomes.ncl") registry),
+    plan-07 = by-key "PLAN-07" ((import "plans/plan/PLAN-07/outcomes.ncl") registry),
   },
 }
+in registry
