@@ -257,7 +257,7 @@ let quiz-items = [c.prepare-change, c.interpret-ci-run, c.verify-deployment, c.r
     prompt "3" "compare" status "Distinguish failed and empty queries" "Compare IDs, lookups and the write path.",
     prompt "4" "repair" mount "Show volume identity and vote after each change" "Also explain cleanup.",
     event
-      (point "lab" "Retry evidence" & { check = "recovery-demo", exercise = "EX-02" })
+      (point "lab" "Retry evidence" & { check = "CHECK@LAB-03//EX-02//recovery-demo", exercise = "EX-02" })
       (ex "2" ++ " · recovery-demo.evidence")
       identity
       "check"
@@ -266,7 +266,7 @@ let quiz-items = [c.prepare-change, c.interpret-ci-run, c.verify-deployment, c.r
       "Establish database continuity"
       "Supplied probes. A successful retry alone is insufficient.",
     event
-      (point "lab" "Changed source" & { check = "mount-demo", exercise = "EX-04" })
+      (point "lab" "Changed source" & { check = "CHECK@LAB-03//EX-04//mount-demo", exercise = "EX-04" })
       (ex "4" ++ " · mount-demo.evidence, limit")
       mount
       "check"

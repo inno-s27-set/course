@@ -11,3 +11,11 @@ Regenerate with render_lab_readmes.py.
 Print the [event list](events.csv) or run `cat events.csv` from this directory.
 Mark each change on the list.
 Give the final counts.
+
+## Exercise checkpoint
+
+**Check your understanding**
+
+A TA may ask any of these questions.
+
+1. How did each change affect the final count?

@@ -125,6 +125,19 @@ let SlideCoverage = {
   tradeoff | optional,
 }
 in
+let Check = {
+  kind | Text,
+  outcomes | Array OutcomeRef | Unique | std.array.NonEmpty,
+  evidence | Text,
+  limit | Text,
+  assesses | optional | Array LevelRef | std.array.NonEmpty | Unique,
+  items | optional | Array ItemId | Unique,
+  guidance | optional | Text,
+  tested-tools | optional | Array ToolId | Unique,
+  software-need | optional | Text,
+  no-software | optional | Text,
+}
+in
 let WithLocalIds =
   std.contract.custom (fun _ definitions =>
     'Ok (std.record.map (fun name body => body & { id = name }) definitions)
@@ -231,18 +244,29 @@ in
       std.record.update "operations" operations activity
     ),
   check-definitions = WithLocalIds,
-  check = {
-    id | LocalId,
-    kind | Text,
-    outcomes | Array OutcomeRef | Unique | std.array.NonEmpty,
-    evidence | Text,
-    limit | Text,
-    assesses | optional | Array LevelRef | std.array.NonEmpty | Unique,
-    checkpoint | optional | LocalId,
-    items | optional | Array ItemId | Unique,
-    guidance | optional | Text,
-    tested-tools | optional | Array ToolId | Unique,
-    software-need | optional | Text,
-    no-software | optional | Text,
+  check = Check & { id | LocalId },
+  check-ref = std.string.Matches "^(%{Segment}|CHECK@LAB-[0-9]{2}//EX-[0-9]{2}//%{Segment})$",
+  checkpoint = {
+    scope | not_exported | default = null,
+    check-order | not_exported | Array LocalId,
+    check-by-id
+      | not_exported
+      | {
+        _ : Check
+        & { prompt | Title, hint | optional | Title }
+      },
+    checks =
+      let definitions =
+        std.record.map
+          (fun slug question =>
+            question
+            & {
+              key = slug,
+              id = if scope == null then slug else "CHECK@%{scope}//%{slug}",
+            }
+          )
+          check-by-id
+      in
+      Ordered check-order definitions,
   },
 }

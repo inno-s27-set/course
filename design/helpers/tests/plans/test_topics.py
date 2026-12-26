@@ -20,17 +20,17 @@ class TopicTests(PlanTestCase):
             ("ACT@LAB-03//EX-03//compare", "3. Guided practice", "CONCEPT@TOPIC:containers/storage//container-writable-layer"),
             ("ACT@LAB-03//EX-04//repair", "3. Assumed prerequisite", "CONCEPT@TOPIC:containers/storage//named-volume"),
             ("OUT:diagnose-storage", "Required for outcome", "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"),
-            ("mount-demo", "Demonstration (guided)", "PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"),
+            ("CHECK@LAB-03//EX-04//mount-demo", "Demonstration (guided)", "PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"),
         ]:
             row = next(line for line in page.splitlines() if line.startswith(f"| {source} | {role} |"))
             self.assertIn(ref, row)
-            if source == "mount-demo":
+            if source == "CHECK@LAB-03//EX-04//mount-demo":
                 self.assertNotIn("PRIN@TOPIC:containers/storage//restart-preserves-writable-layer", row)
         self.assertIn("Lecture · 90 min", page)
         self.assertIn("Lab · 180 min", page)
         self.assertEqual([m for m, _ in plans["persistence"]["lab"]["tasks"]], [5, 10, 35, 50])
         self.assertEqual(load_competencies()["checks"]["persistence"], {
-            "recovery-demo": ["Proposed", "Sample"], "mount-demo": ["Proposed", "Sample"]})
+            "CHECK@LAB-03//EX-02//recovery-demo": ["Proposed", "Sample"], "CHECK@LAB-03//EX-04//mount-demo": ["Proposed", "Sample"]})
 
     def test_reading_and_actions_alone_do_not_imply_roles(self):
         plans = load_plans(self.root)
@@ -55,8 +55,8 @@ class TopicTests(PlanTestCase):
         del plan["checks"][0]["guidance"]
         del plan["checks"][1]["items"]
         page = views(plans, self.root)[self.records / "PLAN-03/README.md"]
-        self.assertIn("| recovery-demo | Demonstration (unknown) |", page)
-        self.assertNotIn("| mount-demo | Demonstration", page)
+        self.assertIn("| CHECK@LAB-03//EX-02//recovery-demo | Demonstration (unknown) |", page)
+        self.assertNotIn("| CHECK@LAB-03//EX-04//mount-demo | Demonstration", page)
 
     def test_topic_evidence_and_gaps(self):
         plans = load_plans(self.root)
@@ -70,8 +70,8 @@ class TopicTests(PlanTestCase):
             if line.startswith("| [") and "PLAN-03/" in line
         }
         self.assertIn("(guided) | Gap | [OUT@PLAN-03//diagnose-storage]", rows["CONCEPT@TOPIC:containers/storage//container-writable-layer"])
-        self.assertNotIn("mount-demo", rows["PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"])
-        self.assertIn("[mount-demo]", rows["PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"])
+        self.assertNotIn("CHECK@LAB-03//EX-04//mount-demo", rows["PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"])
+        self.assertIn("[CHECK@LAB-03//EX-04//mount-demo]", rows["PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"])
         self.assertIn("Unknown | Unknown | Unknown | Unknown | Unknown", rows["CONCEPT@TOPIC:containers/storage//bind-mount"])
         self.assertIn("[ACT@LAB-03//EX-04//repair]", rows["CONCEPT@TOPIC:containers/storage//named-volume"])
         inspection = next(line for line in page.splitlines() if line.startswith("| [CMP:inspect-stored-state") and "PLAN-07/" in line)
@@ -94,13 +94,13 @@ class TopicTests(PlanTestCase):
             ("ACT@LAB-04//EX-03//retest", 30, "EX@LAB-04//EX-03", ["OUT:verify-publication"]),
         ])
         self.assertEqual(load_competencies()["checks"]["staging"], {
-            "build-demo": ["Proposed", "Sample"], "route-demo": ["Proposed", "Sample"]})
+            "CHECK@LAB-04//EX-01//build-demo": ["Proposed", "Sample"], "CHECK@LAB-04//EX-03//route-demo": ["Proposed", "Sample"]})
         self.assertEqual({
             check["id"]: (check["checkpoint"], check["outcomes"], check["guidance"])
             for check in plan["checks"]
         }, {
-            "build-demo": ("ACT@LAB-04//EX-01//verify-build", ["OUT:verify-build"], "guided"),
-            "route-demo": ("ACT@LAB-04//EX-03//retest", ["OUT:locate-failed-hop", "OUT:verify-publication"], "guided"),
+            "CHECK@LAB-04//EX-01//build-demo": ("EX@LAB-04//EX-01", ["OUT:verify-build"], "guided"),
+            "CHECK@LAB-04//EX-03//route-demo": ("EX@LAB-04//EX-03", ["OUT:locate-failed-hop", "OUT:verify-publication"], "guided"),
         })
         page = views(plans, self.root)[self.records / "PLAN-04/README.md"]
         self.assertEqual(page.count("(brief.md#exlab-04ex-02)"), 2)
@@ -111,15 +111,15 @@ class TopicTests(PlanTestCase):
         requests = [line for line in networking.splitlines() if line.startswith("| [PRIN@TOPIC:networking//loopback-only-publication")]
         recovery = next(line for line in requests if "PLAN-03/" in line)
         staging = next(line for line in requests if "PLAN-04/" in line)
-        self.assertNotIn("[recovery-demo]", recovery)
-        self.assertNotIn("[route-demo]", recovery)
-        for label in ("[ACT@LAB-04//EX-02//probe]", "[ACT@LAB-04//EX-03//retest]", "[route-demo]", "[OUT@PLAN-04//locate-failed-hop]"):
+        self.assertNotIn("[CHECK@LAB-03//EX-02//recovery-demo]", recovery)
+        self.assertNotIn("[CHECK@LAB-04//EX-03//route-demo]", recovery)
+        for label in ("[ACT@LAB-04//EX-02//probe]", "[ACT@LAB-04//EX-03//retest]", "[CHECK@LAB-04//EX-03//route-demo]", "[OUT@PLAN-04//locate-failed-hop]"):
             self.assertIn(label, staging)
         containers = page.split("](../../wiki/containers/storage.md)", 1)[1].split("\n## ", 1)[0]
         for section in (containers, networking):
             binding = next(line for line in section.splitlines()
                            if line.startswith("| [CONCEPT@TOPIC:networking//published-port") and "PLAN-04/" in line)
-            self.assertIn("[route-demo]", binding)
+            self.assertIn("[CHECK@LAB-04//EX-03//route-demo]", binding)
         self.assertEqual(page.count("[Week 4](../plans/plan/PLAN-04/README.md) · 100 min"), 1)
 
     def test_shared_topics_and_repeated_teaching(self):
@@ -144,7 +144,7 @@ class TopicTests(PlanTestCase):
     def test_missing_check_classification(self):
         plans = load_plans(self.root)
         data = load_competencies()
-        del data["checks"]["persistence"]["mount-demo"]
+        del data["checks"]["persistence"]["CHECK@LAB-03//EX-04//mount-demo"]
         with self.assertRaisesRegex(ValueError, "Classify every check in persistence"):
             model(plans, plans["count"], data)
 

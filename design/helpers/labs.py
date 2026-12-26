@@ -80,10 +80,15 @@ def index_lab(checkout, lab):
         for step in steps:
             localize_outcomes(step, plan_id)
         index_activities(ref, steps, registry, index)
-        for check in exercise.get("checks", []):
+        questions = exercise.get("checkpoint", {}).get("checks", [])
+        if not questions and not exercise.get("draft"):
+            raise ValueError(f"{ref}: missing checkpoint questions")
+        for check in questions:
+            expected = f"CHECK@{ref[3:]}//{check['key']}"
+            if check["id"] != expected:
+                raise ValueError(f"{ref}: expected {expected}, found {check['id']}")
             prepare_check(check, plan_id, registry)
-            if "checkpoint" in check:
-                check_refs(ref, [check["checkpoint"]], {activity_slug(step) for step in steps})
+            add(index, expected, check)
 
     if total != lab["minutes"]:
         raise ValueError(f"{ident}: allocated {total} of {lab['minutes']} minutes")
@@ -91,7 +96,7 @@ def index_lab(checkout, lab):
 
 
 def resolve(course, ref):
-    match = re.match(r"(?:(?:EX|ACT|CAP|OP)@)?(LAB-[0-9]{2})(?://|$)", ref)
+    match = re.match(r"(?:(?:EX|ACT|CAP|OP|CHECK)@)?(LAB-[0-9]{2})(?://|$)", ref)
     lab = match.group(1) if match else ref.split("/")[0].split("//")[0]
     if not match:
         raise ValueError(f"Invalid lab ID {lab}")
@@ -105,7 +110,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout", type=Path, help="Lab repository containing lab/lab.ncl")
     try:
-        for key in load_lab(parser.parse_args().checkout):
-            print(key)
+        for key, record in load_lab(parser.parse_args().checkout).items():
+            incomplete = record.get("draft") and "checkpoint" not in record
+            print(f"{key} — incomplete checkpoint" if incomplete else key)
     except ValueError as error:
         parser.error(str(error))

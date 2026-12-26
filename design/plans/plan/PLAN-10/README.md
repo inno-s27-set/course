@@ -58,3 +58,25 @@ Verify the chosen repair on the original and comparison cases.
 
 Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools.
 No AI assistance, peer help or sharing exam work.
+
+## Exercise checkpoints
+
+### 1. Complete the final quiz
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 2. Verify the exam workspace
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 3. Investigate the failure
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 4. Justify and submit a repair
+
+Incomplete checkpoint.
+This draft has no questions yet.

@@ -58,3 +58,25 @@ Show matching events for a fresh request, explain the deduplicated failure count
 
 Use staff instrumentation and seeded activity.
 Defer alert configuration, tracing setup and load generation.
+
+## Exercise checkpoints
+
+### 1. Check the staging client
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 2. Trace two requests
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 3. Count failed requests
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 4. Evaluate the results report
+
+Incomplete checkpoint.
+This draft has no questions yet.

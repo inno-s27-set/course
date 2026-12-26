@@ -59,11 +59,11 @@ class PrerequisiteTests(unittest.TestCase):
         self.plan["checks"] = [
             {"id": "query", "items": ["CMP:inspect-stored-state"], "outcomes": ["rows"]},
             {"id": "key", "items": [ITEM], "outcomes": ["rows"], "guidance": "guided",
-             "checkpoint": "ACT@LAB-07//EX-03//predict"},
+             "checkpoint": "EX@LAB-07//EX-03"},
         ]
         _, _, status, events = self.entry()
         self.assertEqual(status, "Missing")
-        self.assertEqual(events[-1], (7, 3, "key", "assessment", "guided", "", 0))
+        self.assertEqual(events[-1], (7, 4, "key", "assessment", "guided", "", 0))
         self.assertNotIn("query", [e.source for e in events])
         self.plans[6]["lecture"] = {"activities": [{"id": "keys", "teaching": {ITEM: "introduce"}}]}
         self.assertEqual(self.entry()[2], "Covered")

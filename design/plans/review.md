@@ -15,8 +15,8 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 | -------------: | -------- | --------------- | --------------- | ---------------------------- | ----------------- | --------- | ----------- |
 |   [1](#week-1) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [2](#week-2) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
-|   [3](#week-3) | Complete | Complete        | Complete        | Gaps                         | Unknown           | Unknown   | unavailable |
-|   [4](#week-4) | Complete | Complete        | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [3](#week-3) | Complete | Gaps            | Complete        | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [4](#week-4) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [5](#week-5) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [6](#week-6) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [7](#week-7) | Complete | Complete        | Gaps            | Complete                     | Unknown           | Unknown   | pinned      |
@@ -34,6 +34,9 @@ Input revision `4546948842b1e91995c90ba823c884e5c423525c5191fdce862e2ce2cf3f0f80
 - **Learning design** · [Plan](plan/PLAN-01/plan.ncl)
   - outcomes
   - checks
+  - EX@LAB-01//EX-01 incomplete checkpoint
+  - EX@LAB-01//EX-02 incomplete checkpoint
+  - EX@LAB-01//EX-03 incomplete checkpoint
 - **Activity design** · [Plan](plan/PLAN-01/plan.ncl)
   - staff-tools unknown
   - lecture activities unknown
@@ -58,6 +61,10 @@ Input revision `1306348a076a334fd764824939e31bbf6914be3cbc73d44de096f9c11c4ecb45
 - **Learning design** · [Plan](plan/PLAN-02/plan.ncl)
   - outcomes
   - checks
+  - EX@LAB-02//EX-01 incomplete checkpoint
+  - EX@LAB-02//EX-02 incomplete checkpoint
+  - EX@LAB-02//EX-03 incomplete checkpoint
+  - EX@LAB-02//EX-04 incomplete checkpoint
 - **Activity design** · [Plan](plan/PLAN-02/plan.ncl)
   - staff-tools unknown
   - lecture activities unknown
@@ -78,8 +85,11 @@ Input revision `1306348a076a334fd764824939e31bbf6914be3cbc73d44de096f9c11c4ecb45
 
 [Plan](plan/PLAN-03/plan.ncl) · draft · [Brief](plan/PLAN-03/brief.md) · [Exercises](plan/PLAN-03/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `7af6e7b5b501adbb7343878d22491b4e2b503dce11d265f3ddac9b9fc92ffbbc`
+Input revision `50d168b4460a5fd91ad4dffbdbe1aeaa9dc69f792b2f5c8fcfd350e1b37a328f`
 
+- **Learning design** · [Plan](plan/PLAN-03/plan.ncl)
+  - EX@LAB-03//EX-01 incomplete checkpoint
+  - EX@LAB-03//EX-03 incomplete checkpoint
 - **Implementation specification** · [Brief](plan/PLAN-03/brief.md)
   - EX@LAB-03//EX-01 lacks a lab implementation.
   - EX@LAB-03//EX-02 lacks a lab implementation.
@@ -94,15 +104,17 @@ Input revision `7af6e7b5b501adbb7343878d22491b4e2b503dce11d265f3ddac9b9fc92ffbbc
 
 [Plan](plan/PLAN-04/plan.ncl) · draft · [Brief](plan/PLAN-04/brief.md) · [Exercises](plan/PLAN-04/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `5ca5be645335404117eb0e4d63723be4790f47d80d20285f61074c4fa779a0c8`
+Input revision `d2487fef56f57d0248fd6818e78181dae6f98275406dc8ff40b7b4ab4cc6268f`
 
+- **Learning design** · [Plan](plan/PLAN-04/plan.ncl)
+  - EX@LAB-04//EX-02 incomplete checkpoint
 - **Activity design** · [Plan](plan/PLAN-04/plan.ncl)
   - staff-tools unknown
   - lecture activities unknown
   - lecture mentioned-tools unknown
   - lecture demonstrated-tools unknown
-  - build-demo tested-tools unknown
-  - route-demo tested-tools unknown
+  - CHECK@LAB-04//EX-01//build-demo tested-tools unknown
+  - CHECK@LAB-04//EX-03//route-demo tested-tools unknown
 - **Implementation specification** · [Brief](plan/PLAN-04/brief.md)
   - Specify the lecture activities and their software needs.
   - EX@LAB-04//EX-01 lacks a lab implementation.
@@ -121,6 +133,10 @@ Input revision `c18d4d6737cb18fddba9035fc20771b77780ce85526691b67918378de0130b57
 - **Learning design** · [Plan](plan/PLAN-05/plan.ncl)
   - outcomes
   - checks
+  - EX@LAB-05//EX-01 incomplete checkpoint
+  - EX@LAB-05//EX-02 incomplete checkpoint
+  - EX@LAB-05//EX-03 incomplete checkpoint
+  - EX@LAB-05//EX-04 incomplete checkpoint
 - **Activity design** · [Plan](plan/PLAN-05/plan.ncl)
   - staff-tools unknown
   - lecture activities unknown
@@ -146,6 +162,10 @@ Input revision `ec062d4f067e1fac2531adfe61e9c1ef9895ce8f847cf89c4a9ceedad31ddb88
 - **Learning design** · [Plan](plan/PLAN-06/plan.ncl)
   - outcomes
   - checks
+  - EX@LAB-06//EX-01 incomplete checkpoint
+  - EX@LAB-06//EX-02 incomplete checkpoint
+  - EX@LAB-06//EX-03 incomplete checkpoint
+  - EX@LAB-06//EX-04 incomplete checkpoint
 - **Activity design** · [Plan](plan/PLAN-06/plan.ncl)
   - staff-tools unknown
   - lecture activities unknown
@@ -166,7 +186,7 @@ Input revision `ec062d4f067e1fac2531adfe61e9c1ef9895ce8f847cf89c4a9ceedad31ddb88
 
 [Plan](plan/PLAN-07/plan.ncl) · draft · [Brief](plan/PLAN-07/brief.md) · [Exercises](plan/PLAN-07/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `ff251e3f9a5185f3fc66b2f931181c9d7b7f89b0ce40343a785066f96d7b4405`
+Input revision `479376db9d47b6a5ef76c2a81a98fee3e21fe79931851d8157f22691a1d1ebde`
 
 - **Activity design** · [Plan](plan/PLAN-07/plan.ncl)
   - staff-tools unknown
@@ -184,6 +204,10 @@ Input revision `b66cc37d1c4fd78525dd0c11a2b2f067088e67d1e0a3716317962a9471d71e64
 - **Learning design** · [Plan](plan/PLAN-08/plan.ncl)
   - outcomes
   - checks
+  - EX@LAB-08//EX-01 incomplete checkpoint
+  - EX@LAB-08//EX-02 incomplete checkpoint
+  - EX@LAB-08//EX-03 incomplete checkpoint
+  - EX@LAB-08//EX-04 incomplete checkpoint
 - **Activity design** · [Plan](plan/PLAN-08/plan.ncl)
   - staff-tools unknown
   - lecture activities unknown
@@ -209,6 +233,10 @@ Input revision `3908b8537dcc47e9f038db892d4413dbd7e6aac50d051bc50c1e8db70033a8dc
 - **Learning design** · [Plan](plan/PLAN-09/plan.ncl)
   - outcomes
   - checks
+  - EX@LAB-09//EX-01 incomplete checkpoint
+  - EX@LAB-09//EX-02 incomplete checkpoint
+  - EX@LAB-09//EX-03 incomplete checkpoint
+  - EX@LAB-09//EX-04 incomplete checkpoint
 - **Activity design** · [Plan](plan/PLAN-09/plan.ncl)
   - staff-tools unknown
   - lecture activities unknown
@@ -234,6 +262,10 @@ Input revision `4e4cf5c7db9f16bcc53c5c574e03a37341e0d74611d98b41e8ee4e4dba370da6
 - **Learning design** · [Plan](plan/PLAN-10/plan.ncl)
   - outcomes
   - checks
+  - EX@LAB-10//EX-01 incomplete checkpoint
+  - EX@LAB-10//EX-02 incomplete checkpoint
+  - EX@LAB-10//EX-03 incomplete checkpoint
+  - EX@LAB-10//EX-04 incomplete checkpoint
 - **Activity design** · [Plan](plan/PLAN-10/plan.ncl)
   - staff-tools unknown
   - lecture activities unknown

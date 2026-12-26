@@ -19,3 +19,11 @@ In psql run `SELECT voter, choice FROM votes WHERE poll_id = 7;` and explain any
 ## Evidence
 
 Submit your predicted rows and the query output alongside your explanation.
+
+## Exercise checkpoint
+
+**Check your understanding**
+
+A TA may ask any of these questions.
+
+1. Which stored rows explain the result?

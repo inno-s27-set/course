@@ -7,7 +7,7 @@ from collections import defaultdict
 from typing import NamedTuple
 
 from format_views import format_page
-from plans import CURRICULUM, activity_ref, activity_slug, exercise_part, exercise_ref, item_folder, generated_notice, lecture_activity_ref, load_plans
+from plans import CURRICULUM, activity_ref, activity_slug, exercise_ends, exercise_part, exercise_ref, item_folder, generated_notice, lecture_activity_ref, load_plans
 from render.render_scope import catalogue_link, teaching_rows
 
 
@@ -41,7 +41,7 @@ def lab_steps(plan, index):
         exercise = index[scope]
         entries.append((len(steps), scope, exercise.get("requires", [])))
         for step in exercise.get("activities", []):
-            steps.append(dict(step, id=activity_ref(scope, activity_slug(step))))
+            steps.append(dict(step, exercise=scope, id=activity_ref(scope, activity_slug(step))))
     return steps, entries
 
 
@@ -61,6 +61,7 @@ def trace(plans, labs):
         steps, entries = lab_steps(plan, index) if index else ([], [])
         lecture = plan.get("lecture", {}).get("activities", [])
         order = {step["id"]: i for i, step in enumerate(lecture + steps, 1)}
+        ends = exercise_ends(lecture + steps)
         lecture_ids = {step["id"] for step in lecture}
         for offset, scope, items in entries:
             for item in items:
@@ -74,7 +75,7 @@ def trace(plans, labs):
             source = row.source
             if row.column == "assessment":
                 checkpoint = checks[source].get("checkpoint", "")
-                position = order.get(checkpoint)
+                position = ends[checkpoint] + 1 if checkpoint in ends else None
             else:
                 position = 0 if source == "Lecture" else order[source]
                 if source in lecture_ids:
@@ -116,7 +117,7 @@ def render(plans, labs):
         "Only earlier planned introduction or practice counts, including earlier operations in the same activity. Covered does not establish proficiency.",
         "Practice in another exercise of the same lab is shown for context and cannot satisfy entry requirements.",
         "Missing requires an explicit item review in every week through use. Otherwise absence is unknown.",
-        "Checks show only explicitly sampled items. A checkpoint gives the activity number.",
+        "Checks show only explicitly sampled items. A checkpoint follows the last operation of the numbered activity.",
         "A dash means no mapped evidence. See [topic coverage](topic-coverage.md) for the weekly context.", "",
         "| Item | Needed at | Prior teaching | Introduction and practice | Checks |",
         "| --- | --- | --- | --- | --- |",

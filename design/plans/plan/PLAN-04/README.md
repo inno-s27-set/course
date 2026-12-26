@@ -113,7 +113,18 @@ Allow for ingestion delay and repeat a successful control before interpreting si
 |                                                                                                                                                                                                                              Missing build metadata blocks verification. |
 |                                                                                                                                   A checkout alone cannot identify the running build.<br>**Supplied choices** · Host, requested commit, SSH, build and identity commands | OUT:verify-build                                                                                                                                                         |
 
-**Exercise checkpoint** · A TA may ask any question published for this exercise.
+**Exercise checkpoint**
+
+**Check your understanding**
+
+A TA may ask any of these questions.
+
+1. Which revision is serving requests on the VM, and what evidence distinguishes it from the checkout?
+
+**Question 1 · Expected evidence** · Show the VM identity, checkout and running revision.
+Explain which observation establishes what is serving requests.
+
+**Suggested hint** · Which observation came from the running service itself?
 
 ### 2. Trace the unreachable request · 35 minutes
 
@@ -130,7 +141,10 @@ Allow for ingestion delay and repeat a successful control before interpreting si
 |                                                                                                                                                                                                                       If the control event is missing, check the stream, filters, time window and ingestion delay. |
 |                                                                                                                                                       Repeat the successful control before interpreting silence.<br>**Supplied choices** · Host-labelled curl commands, known poll ID, diagram and filtered viewer | OUT:locate-failed-hop                                                                                                                                                      |
 
-**Exercise checkpoint** · A TA may ask any question published for this exercise.
+**Exercise checkpoint**
+
+Incomplete checkpoint.
+This draft has no questions yet.
 
 ### 3. Retest the route · 30 minutes
 
@@ -147,7 +161,19 @@ Allow for ingestion delay and repeat a successful control before interpreting si
 |                                                                                                                                                                                                                                The viewer stays on loopback. | If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.                                                                                           |
 |                                                                                                                The results alone cannot identify a particular firewall or VPN fault.<br>**Supplied choices** · Binding patch, deployment and identity probes | OUT:verify-publication                                                                                                                                                                                        |
 
-**Exercise checkpoint** · A TA may ask any question published for this exercise.
+**Exercise checkpoint**
+
+**Check your understanding**
+
+A TA may ask any of these questions.
+
+1. How do the bindings explain your connection results, and what would you check if only the laptop request failed?
+
+**Question 1 · Expected evidence** · Identify whose loopback the SSH shell uses and explain all three initial results from the original binding.
+Show both bindings after repair, the poll ID from the direct laptop request and its matching event.
+If only the laptop failed while the VM still reached its assigned IP, explain why loopback alone would no longer fit and choose the next check.
+
+**Suggested hint** · Mark the machine that originates each request on the host diagram.
 
 ## Teaching links
 
@@ -173,8 +199,8 @@ Unlisted items have unknown coverage.
 | OUT:verify-build                | Required for outcome    | [CMP:verify-deployment · Verify a deployed revision](../../../competencies/cmp/verify-deployment.md)                                                                                                                                                                                                                                                                                                                 |
 | OUT:locate-failed-hop           | Required for outcome    | [CONCEPT@TOPIC:networking//loopback-address · Loopback address](../../../../wiki/networking.md#loopback-address)<br>[CONCEPT@TOPIC:networking//published-port · Published port](../../../../wiki/networking.md#published-port)<br>[PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication) |
 | OUT:verify-publication          | Required for outcome    | [CONCEPT@TOPIC:networking//loopback-address · Loopback address](../../../../wiki/networking.md#loopback-address)<br>[CONCEPT@TOPIC:networking//published-port · Published port](../../../../wiki/networking.md#published-port)<br>[PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication) |
-| build-demo                      | Demonstration (guided)  | [CMP:verify-deployment · Verify a deployed revision](../../../competencies/cmp/verify-deployment.md)                                                                                                                                                                                                                                                                                                                 |
-| route-demo                      | Demonstration (guided)  | [CONCEPT@TOPIC:networking//loopback-address · Loopback address](../../../../wiki/networking.md#loopback-address)<br>[CONCEPT@TOPIC:networking//published-port · Published port](../../../../wiki/networking.md#published-port)<br>[PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication) |
+| CHECK@LAB-04//EX-01//build-demo | Demonstration (guided)  | [CMP:verify-deployment · Verify a deployed revision](../../../competencies/cmp/verify-deployment.md)                                                                                                                                                                                                                                                                                                                 |
+| CHECK@LAB-04//EX-03//route-demo | Demonstration (guided)  | [CONCEPT@TOPIC:networking//loopback-address · Loopback address](../../../../wiki/networking.md#loopback-address)<br>[CONCEPT@TOPIC:networking//published-port · Published port](../../../../wiki/networking.md#published-port)<br>[PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication) |
 
 ## Operations and tools
 
@@ -209,7 +235,7 @@ Neither adds points or a passing requirement.
 Levels describe what the prompt can reveal.
 Individual attainment depends on the response and help received.
 
-| Check                               | Related outcomes                              | What to check                                                                                                                                                                                                                                                                                                                                                   | Guidance and limits                                                                                   | Indicator levels            |
-| ----------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------- |
-| Proposed demonstration · build-demo | OUT:verify-build                              | Show the VM identity, checkout and running revision. Explain which observation establishes what is serving requests.                                                                                                                                                                                                                                            | guided · Supply the commands. A matching checkout alone is insufficient.                              | Indicator levels unresolved |
-| Proposed demonstration · route-demo | OUT:locate-failed-hop, OUT:verify-publication | Identify whose loopback the SSH shell uses and explain all three initial results from the original binding. Show both bindings after repair, the poll ID from the direct laptop request and its matching event. If only the laptop failed while the VM still reached its assigned IP, explain why loopback alone would no longer fit and choose the next check. | guided · Provide the host diagram and prepared view. A working tunnel cannot establish direct access. | Indicator levels unresolved |
+| Check                                                    | Related outcomes                              | What to check                                                                                                                                                                                                                                                                                                                                                   | Guidance and limits                                                                                   | Indicator levels            |
+| -------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------- |
+| Proposed demonstration · CHECK@LAB-04//EX-01//build-demo | OUT:verify-build                              | Show the VM identity, checkout and running revision. Explain which observation establishes what is serving requests.                                                                                                                                                                                                                                            | guided · Supply the commands. A matching checkout alone is insufficient.                              | Indicator levels unresolved |
+| Proposed demonstration · CHECK@LAB-04//EX-03//route-demo | OUT:locate-failed-hop, OUT:verify-publication | Identify whose loopback the SSH shell uses and explain all three initial results from the original binding. Show both bindings after repair, the poll ID from the direct laptop request and its matching event. If only the laptop failed while the VM still reached its assigned IP, explain why loopback alone would no longer fit and choose the next check. | guided · Provide the host diagram and prepared view. A working tunnel cannot establish direct access. | Indicator levels unresolved |

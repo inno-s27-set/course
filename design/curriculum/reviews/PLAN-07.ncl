@@ -342,7 +342,7 @@ let repairs = [c.evaluate-check, c.evaluate-repairs, c.judge-compliance] in
       "Predict both outputs on a changed input"
       "Partner changes the case. Record help.",
     event
-      (check "baseline-check")
+      (check "CHECK@LAB-07//EX-01//baseline-check")
       (ex "1" ++ "#evidence-check")
       correlate
       "check"
@@ -351,7 +351,7 @@ let repairs = [c.evaluate-check, c.evaluate-repairs, c.judge-compliance] in
       "Match the reload and revision"
       "Startup label and draft polls only.",
     event
-      (check "filter-demo")
+      (check "CHECK@LAB-07//EX-02//filter-demo")
       "labs/lab-07/lab/exercises/exercise-02/exercise.ncl · filter-demo"
       c.inspect-stored-state
       "check"
@@ -360,7 +360,7 @@ let repairs = [c.evaluate-check, c.evaluate-repairs, c.judge-compliance] in
       "Relate changed row to refreshed counts"
       "Explain unchanged controls.",
     event
-      (check "replay-demo")
+      (check "CHECK@LAB-07//EX-03//replay-demo")
       "labs/lab-07/lab/exercises/exercise-03/exercise.ncl · replay-demo"
       c.diagnose-discrepancy
       "check"
@@ -369,7 +369,7 @@ let repairs = [c.evaluate-check, c.evaluate-repairs, c.judge-compliance] in
       "Separate extra input from wrong allocation"
       "Replay does not sample debugger use.",
     event
-      (check "repeat-demo")
+      (check "CHECK@LAB-07//EX-04//repeat-demo")
       "labs/lab-07/lab/exercises/exercise-04/exercise.ncl · repeat-demo"
       c.evaluate-check
       "check"
@@ -378,7 +378,7 @@ let repairs = [c.evaluate-check, c.evaluate-repairs, c.judge-compliance] in
       "Show a wrong split passing the total"
       "Example visible.",
     event
-      (check "claim")
+      (check "CHECK@LAB-07//EX-04//claim")
       "labs/lab-07/lab/exercises/exercise-04/exercise.ncl · claim"
       c.evaluate-repairs
       "check"

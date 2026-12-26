@@ -42,7 +42,8 @@ class ReadinessTests(unittest.TestCase):
         page = render()
         self.assertEqual(page.count("](#week-"), len(load_plans()))
         self.assertIn("| [1](#week-1) | Complete | Gaps | Gaps | Gaps |", page)
-        self.assertIn("| [3](#week-3) | Complete | Complete | Complete | Gaps |", page)
+        self.assertIn("| [3](#week-3) | Complete | Gaps | Complete | Gaps |", page)
+        self.assertIn("EX@LAB-03//EX-01 incomplete checkpoint", page)
         self.assertIn("| [7](#week-7) | Complete | Complete | Gaps | Complete |", page)
         self.assertIn("staff-tools unknown", page)
         self.assertIn("Reviewed absence", page)
@@ -112,7 +113,7 @@ class ReadinessTests(unittest.TestCase):
                 (root / path).write_text("{}")
                 paths.append(path)
             previous = input_revision(self.plan, self.profiles, {}, root)
-            self.profiles["mount-demo"] = ["Agreed", "Sample"]
+            self.profiles["CHECK@LAB-03//EX-04//mount-demo"] = ["Agreed", "Sample"]
             changed = input_revision(self.plan, self.profiles, {}, root)
             self.assertNotEqual(previous, changed)
             previous = changed

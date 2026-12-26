@@ -68,6 +68,19 @@ An [activity](glossary.md#activity) can give students practice.
 A [check](glossary.md#check) gives someone a chance to observe what they achieved.
 Both can address several outcomes.
 The activity describes the expected [evidence](glossary.md#evidence).
+
+Each complete exercise ends with one [checkpoint](assessment/assessment.md#exercise-checkpoints) after its final operation.
+The exercise reference identifies the checkpoint.
+Its ordered questions share one opportunity for a visit and add no scheduled minutes.
+A TA may ask any published question.
+The two required visits and grading rules stay the same regardless of question count.
+A draft without questions has an incomplete checkpoint and supplies no assessment evidence.
+Lab submission checks and weekly quizzes have separate owners and timing.
+
+> **Example — Service recovery.**
+> Scheduling `recovery-demo` in Lab 03, exercise 02 gives it the ID `CHECK@LAB-03//EX-02//recovery-demo`.
+> Reordering the questions leaves this ID unchanged.
+
 The check’s `outcomes` identify the intended performances it samples.
 Its optional `assesses` lists only the indicator levels the prompt can reveal with the permitted help.
 An omitted mapping leaves proficiency unresolved.

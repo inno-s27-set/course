@@ -7,7 +7,7 @@ from posixpath import normpath
 from typing import NamedTuple
 
 from format_views import format_pages
-from plans import catalogue_levels, check_levels, competency_page, grouped_targets, target_parts
+from plans import catalogue_levels, checkpoint_lines, check_levels, competency_page, grouped_targets, target_parts
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, outcome_ref, ROUTINE, PLANS,
                    activity_operations, operation_learning, generated_notice, load_plans, scheduled, validate, validate_schedule)
@@ -153,6 +153,10 @@ def views(plans, root=PLANS):
         lines.extend(summary(plan, "../../../curriculum/", sections=True))
         if "outcomes" in plan:
             lines.append(render_pilot(plan))
+        elif plan.get("exercises"):
+            lines.extend(["## Exercise checkpoints", ""])
+            for exercise in plan["exercises"].values():
+                lines.extend([f"### {exercise['title']}", "", *instructor_checkpoint(exercise), ""])
         output[root / "plan" / ident / "README.md"] = "\n".join(lines).rstrip() + "\n"
     output[root / "README.md"] = "\n".join(index) + "\n"
     output[CURRICULUM / "topic-coverage.md"] = topic_coverage(plans, members)
@@ -403,6 +407,16 @@ def activity_table(steps, exercises):
     return [*lines, ""]
 
 
+def instructor_checkpoint(exercise):
+    lines = checkpoint_lines(exercise)
+    for i, question in enumerate(exercise.get("checkpoint", {}).get("checks", []), 1):
+        evidence = " ".join(question["evidence"].splitlines())
+        lines.extend(["", f"**Question {i} · Expected evidence** · {evidence}"])
+        if "hint" in question:
+            lines.extend(["", f"**Suggested hint** · {question['hint']}"])
+    return lines
+
+
 def render_pilot(pilot):
     validate_schedule(pilot)
     outcomes, activities, checks = (pilot[k] for k in ("outcomes", "activities", "checks"))
@@ -442,9 +456,9 @@ def render_pilot(pilot):
         lines.extend([f"### {title} · {minutes} minutes", ""])
         if steps:
             lines.extend(activity_table(steps, pilot["exercises"]))
-            lines.extend(["**Exercise checkpoint** · A TA may ask any question published for this exercise.", ""])
         else:
             lines.extend(["Draft exercise. Activities have yet to be defined.", ""])
+        lines.extend(["**Exercise checkpoint**", "", *instructor_checkpoint(exercise), ""])
     lines.extend([
         *teaching_links(pilot),
         *pilot_mappings(outcomes, scheduled(pilot), pilot), "",

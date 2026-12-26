@@ -148,8 +148,12 @@ For Labs 01–10, the `exercises` record in `lab/lab.ncl` maps local IDs to impo
 The recommended order follows ascending IDs regardless of field order.
 The lab owns its environment, software requirements, stack, total time and shared routine.
 Each `exercise.ncl` owns its minutes, student instructions, teaching material and checks.
-[Define checks by local ID](../helpers/README.md#edit-a-teaching-plan) in `check-by-id` and list them in `check-order`.
-For a sampled demonstration, set `checkpoint` to the local key of a student activity in the same exercise.
+Define one [checkpoint](../helpers/README.md#worked-example--compare-two-repairs) per exercise.
+Put each question under `checkpoint.check-by-id` and list every local key once in `checkpoint.check-order`.
+Write the public question in `prompt` and keep answers, hints and assessment limits in instructor fields.
+Every question is available to the TA after the final activity.
+A draft may omit the checkpoint until questions are ready.
+Its preview and planning review flag the omission, and promotion requires a nonempty checkpoint.
 Put checks of the submitted work as a whole in `lab/lab.ncl`.
 Keep quiz prompts in the weekly plan.
 Weekly plans import the schedule as `lab`.

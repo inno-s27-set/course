@@ -62,3 +62,25 @@ Explain why the page was still wrong after the merge.
 
 Read a supplied workflow.
 Defer advanced history repair and grading written reviews.
+
+## Exercise checkpoints
+
+### 1. Run the local app
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 2. Trace the wrong results link
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 3. Review the link correction
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 4. Verify the deployed revision
+
+Incomplete checkpoint.
+This draft has no questions yet.

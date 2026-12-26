@@ -4,6 +4,7 @@ from unittest.mock import patch
 from labs import load_lab
 from render.render_competencies import load_competencies
 from render.render_scope import views
+from render.render_lab_readmes import render
 from plans import export_nickel, heading_anchor, load_plans, validate
 
 from .support import PlanTestCase
@@ -66,7 +67,7 @@ class ActivityTests(PlanTestCase):
         plan = export_nickel(self.records / "PLAN-07/plan.ncl")
         self.assertIn("New materials.", plan["materials"])
         self.assertIn("New hint.", plan["instructions"])
-        baseline = plan["lab"]["exercises"]["EX-01"]["checks"][0]
+        baseline = plan["lab"]["exercises"]["EX-01"]["checkpoint"]["checks"][0]
         self.assertIn("New seed.", baseline["software-need"])
         self.assertNotIn("New seed.", baseline["evidence"])
 
@@ -77,11 +78,11 @@ class ActivityTests(PlanTestCase):
             {
               quiz = plan.check-by-id.quiz.id,
               submission = plan.lab.check-by-id.api-count.id,
-              demo = plan.lab.exercises.EX-02.check-by-id.filter-demo.checkpoint,
+              demo = plan.lab.exercises.EX-02.checkpoint.check-by-id.filter-demo.guidance,
             }
         """)
         self.assertEqual(export_nickel(probe), {
-            "quiz": "quiz", "submission": "api-count", "demo": "page",
+            "quiz": "quiz", "submission": "api-count", "demo": "guided",
         })
 
     def test_check_order_must_list_each_local_id_once(self):
@@ -107,27 +108,27 @@ class ActivityTests(PlanTestCase):
         labs = self.copy_lab_sources("07")
         exercise = labs / "lab-07/lab/exercises/exercise-02/exercise.ncl"
         exercise.write_text(exercise.read_text().replace(
-            'checkpoint = "page",', 'checkpoint = "page", assesses = ["LVL@CMP:inspect-stored-state//missing/basic"],'))
+            'guidance = "guided",', 'guidance = "guided", assesses = ["LVL@CMP:inspect-stored-state//missing/basic"],'))
         with self.assertRaisesRegex(ValueError, "filter-demo: unknown assessed levels"):
             load_lab(labs / "lab-07")
 
     def test_checks_follow_exercises_then_submission_then_quiz(self):
         source = export_nickel(self.records / "PLAN-07/plan.ncl")
         self.assertEqual([c["id"] for c in source["checks"]], ["quiz"])
-        trace = source["lab"]["exercises"]["EX-02"]["checks"][0]
-        self.assertEqual(trace["checkpoint"], "page")
+        trace = source["lab"]["exercises"]["EX-02"]["checkpoint"]["checks"][0]
+        self.assertEqual(trace["id"], "CHECK@LAB-07//EX-02//filter-demo")
         plans = load_plans(self.root)
         checks = plans["count"]["checks"]
         self.assertEqual([c["id"] for c in checks], [
-            "baseline-check", "filter-demo", "replay-demo", "repeat-demo", "claim",
+            "CHECK@LAB-07//EX-01//baseline-check", "CHECK@LAB-07//EX-02//filter-demo", "CHECK@LAB-07//EX-03//replay-demo", "CHECK@LAB-07//EX-04//repeat-demo", "CHECK@LAB-07//EX-04//claim",
             "api-filter", "api-count", "report", "quiz"])
-        self.assertEqual(checks[1]["checkpoint"], "ACT@LAB-07//EX-02//page")
+        self.assertEqual(checks[1]["checkpoint"], "EX@LAB-07//EX-02")
 
         self.assertEqual(checks[1]["outcomes"], ["OUT:trace-vote"])
         curriculum = load_competencies()
         self.assertEqual(set(curriculum["pilot"]), {c["id"] for c in checks})
-        self.assertEqual(curriculum["pilot"]["filter-demo"], ["Agreed", "Sample"])
-        self.assertEqual(curriculum["check-targets"]["filter-demo"], [
+        self.assertEqual(curriculum["pilot"]["CHECK@LAB-07//EX-02//filter-demo"], ["Agreed", "Sample"])
+        self.assertEqual(curriculum["check-targets"]["CHECK@LAB-07//EX-02//filter-demo"], [
             "CMP:trace-behavior", "CMP:inspect-stored-state", "CMP:reconcile-metric"])
         page = views(plans, self.root)[self.records / "PLAN-07/README.md"]
         table = page.split("## Assessment coverage", 1)[1]
@@ -139,6 +140,27 @@ class ActivityTests(PlanTestCase):
             self.assertIn(" ".join(check["limit"].splitlines()), row)
             if "assesses" not in check:
                 self.assertIn("Indicator levels unresolved", row)
+
+    def test_checkpoint_reordering_preserves_identity_and_prompt_order(self):
+        labs = self.copy_lab_sources(*(f"{week:02}" for week in range(1, 11)))
+        path = labs / "lab-07/lab/exercises/exercise-04/exercise.ncl"
+        source = path.read_text()
+        before = load_lab(labs / "lab-07")["EX@LAB-07//EX-04"]["checkpoint"]["checks"]
+        path.write_text(source.replace('["repeat-demo", "claim"]', '["claim", "repeat-demo"]'))
+        plans = load_plans(self.root)
+        questions = plans["count"]["exercises"]["EX@LAB-07//EX-04"]["checkpoint"]["checks"]
+        self.assertEqual(questions, before[::-1])
+        page = views(plans, self.root)[self.records / "PLAN-07/README.md"]
+        student = render(plans["count"]["exercises"]["EX@LAB-07//EX-04"]).decode()
+        for output in (page, student):
+            first, second = [q["prompt"] for q in questions]
+            self.assertEqual((output.count(first), output.count(second)), (1, 1))
+            self.assertLess(output.index(first), output.index(second))
+        self.assertLess(page.index("ACT@LAB-07//EX-04//vary"), page.index(first))
+        for question in questions:
+            self.assertIn(question["hint"], page)
+            self.assertNotIn(question["hint"], student)
+            self.assertNotIn(question["evidence"], student)
 
     def test_shared_instructor_text_follows_outcome_edits(self):
         labs = self.copy_lab_sources("04", "07")
@@ -223,7 +245,7 @@ class ActivityTests(PlanTestCase):
         self.assertEqual(steps["ACT@LAB-07//EX-04//choose"]["operations"][0]["role"], "guided")
         self.assertFalse(any(any("TOOL@TOPIC:integration//lab-script" in op["tools"] for op in a["operations"]) for a in plan["activities"]))
         self.assertEqual([c["checkpoint"] for c in plan["checks"] if "checkpoint" in c],
-                         ["ACT@LAB-07//EX-02//page", "ACT@LAB-07//EX-04//judge"])
+                         [f"EX@LAB-07//EX-0{i}" for i in (1, 2, 3, 4, 4)])
 
     def test_direct_software_needs(self):
         plans = load_plans(self.root)

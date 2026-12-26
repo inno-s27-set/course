@@ -272,7 +272,8 @@ Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
 
 [The registry](../registry.ncl) exposes `topics`, `examples`, `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
-All bindings expose records. Use `.id` where a string reference is required.
+All bindings expose records.
+Use `.id` where a string reference is required.
 Use `r.tools.docker-compose.title` for a label and `r.tools.docker-compose.id` for a string reference.
 Lab contracts also accept term records in tool and learning item lists and export their IDs.
 Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
@@ -316,13 +317,13 @@ Declare each identity once in the source that owns it.
 Use the evaluated `.id` in references and the local `.key` for lookups within a parent.
 Array position never determines identity.
 
-| Source               | What to author                                                               | What Nickel supplies                                                                                                  |
-| -------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Design catalogues    | A stable filename stem in `key`                                              | The contract prefixes it with `ASM:`, `CON:`, `CMP:`, `PP:`, `RISK:`, `TOS:` or `CDR:`                                |
-| Wiki                 | The standalone topic ID, then a field name and kind per term                 | The term key and its `CONCEPT`, `PRIN` or `TOOL` ID within the topic. Worked example IDs come from the manifest path. |
-| Labs                 | The standalone lab ID and an `EX-NN` field per exercise                      | The scheduled exercise key and ID, and qualified IDs for keyed activities and operations                              |
-| Lectures             | A plan scope per detailed session, local activity IDs and operation keys     | Qualified operation IDs. Slides keep their own IDs or use the slide names in the material.                            |
-| Plans and assessment | Plan-local outcome keys, check IDs and rubric IDs                            | The registry derives outcome IDs from the owning plan and the field name.                                             |
+| Source               | What to author                                                           | What Nickel supplies                                                                                                  |
+| -------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Design catalogues    | A stable filename stem in `key`                                          | The contract prefixes it with `ASM:`, `CON:`, `CMP:`, `PP:`, `RISK:`, `TOS:` or `CDR:`                                |
+| Wiki                 | The standalone topic ID, then a field name and kind per term             | The term key and its `CONCEPT`, `PRIN` or `TOOL` ID within the topic. Worked example IDs come from the manifest path. |
+| Labs                 | The standalone lab ID and an `EX-NN` field per exercise                  | The scheduled exercise key and ID, and qualified IDs for activities, operations and exercise questions                |
+| Lectures             | A plan scope per detailed session, local activity IDs and operation keys | Qualified operation IDs. Slides keep their own IDs or use the slide names in the material.                            |
+| Plans and assessment | Plan-local outcome keys, submission and quiz check IDs and rubric IDs    | The registry derives outcome IDs from the owning plan and the field name.                                             |
 
 Lab and topic IDs identify independently imported records.
 Local-only steps and checks use their ID as their sole name.
@@ -336,6 +337,7 @@ Give a segment a `ROLE:` tag only when its value does not already carry its type
 
 ```text
 OUT@PLAN-07//explain-count
+CHECK@LAB-07//EX-02//filter-demo
 OP@LAB-07//EX-02//ACT:inspect//adapt-lookup
 CONCEPT@TOPIC:containers/storage//bind-mount
 TOOL@TOPIC:shell//ripgrep
@@ -411,10 +413,12 @@ Write exercise checks in `exercise.ncl` and submission checks in `lab/lab.ncl`.
 Keep quiz prompts in the weekly plan.
 Define each check as a field of `check-by-id` with its local kebab-case ID.
 Put `check-order` immediately above that record and list every field exactly once in display order.
-Mark both fields `not_exported` and apply `contracts.check-definitions` to the record to derive each `id`.
+For submission checks and weekly quizzes, mark both fields `not_exported` and apply `contracts.check-definitions` to the record to derive each `id`.
 Export `checks = contracts.ordered check-order check-by-id` as in [Week 7](../plans/plan/PLAN-07/plan.ncl).
 The loader collects exercise checks in schedule order, then lab checks, then weekly checks.
-Check IDs must be unique across the week.
+The exercise contract derives its own `checkpoint.checks` array.
+Local question keys may recur in different exercises.
+Use the full scheduled check ID in competency mappings and coverage reviews.
 Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
 Run `uv run python -B design/helpers/plans.py` to check lecture sessions, the labs pin, Nickel sources and all weekly plans.
@@ -497,14 +501,14 @@ Keep weekly context and sequencing in the plan.
 Record tested tools and evidence limits on each check.
 
 > **Example.**
-> In [Week 7](../plans/plan/PLAN-07/README.md#assessment-coverage), the first exercise’s self-check uses `capabilities.baseline` for its software requirement.
-> The filter demonstration tests psql even though the instructor samples it at the later page activity.
+> In [Week 7](../plans/plan/PLAN-07/README.md#assessment-coverage), the first exercise’s baseline demonstration uses `capabilities.baseline` for its software requirement.
+> The filter demonstration tests psql at the end of the exercise.
 
 Keep instructor criteria out of `student` sections.
 Students only need the generated pages.
 
 Use `OUT@PLAN-NN//<key>` in cross-plan references, including `extra-competencies` in the competency review.
-Give each activity and check a unique ID.
+Use unique local keys within each activity or question collection.
 List prerequisite outcomes first.
 Enter minutes once per activity, even when several outcomes share it.
 Write one ordered [operation list](#activity-operations) in each activity.
@@ -528,16 +532,24 @@ Use `uv run python design/helpers/render/render_scope.py --check` to detect stal
 
 List timed lecture work in `lecture.activities`.
 Define lab activities in each exercise’s `exercise.ncl`.
-The loader expands the lab’s ordered `exercises` list and qualifies local activity keys for reports.
+The loader expands the lab’s `exercises` record in ascending key order and uses qualified activity and question IDs in reports.
 Omit the lecture list when the breakdown is unknown.
 Use `activities = []` under `lecture` for a reviewed lecture with no individually scheduled activities.
 A nonempty list must fill the lecture budget.
 Lab activities must fill their own exercise budget.
 Each exercise ends with one [checkpoint](../assessment/assessment.md#exercise-checkpoints).
 A TA may ask any question published there.
-The current reporting format uses an activity key to locate the checkpoint.
-Set each exercise check’s `checkpoint` to the same final student activity key.
-The loader adds the lab and exercise IDs for reports.
+Nest `check-order` and `check-by-id` inside the exercise’s single `checkpoint` record.
+Supply a student-facing `prompt` for each question.
+Only the prompt appears on student pages alongside the student instructions.
+Put a suggested hint in `hint`.
+Keep evidence, hints, limits and guidance private.
+Put procedural instructions in activities.
+Omit IDs, activity pointers and eligibility flags.
+The schedule derives `CHECK@LAB-NN//EX-NN//<key>` from the owner and local field name.
+All questions follow the final operation, regardless of their display order.
+Drafts may omit the checkpoint and show an incomplete status until they have at least one question.
+An empty checkpoint is invalid even on a draft.
 Omit `checkpoint` for lab submission checks and weekly quizzes.
 
 Give each activity positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
@@ -663,6 +675,18 @@ let r = import "../../../../../design/registry.ncl" in
   capabilities = {
     replay = "Run each candidate on the same chosen pair of votes and read both counts.",
   },
+  checkpoint = {
+    check-order = ["compare-counts"],
+    check-by-id.compare-counts = {
+      prompt = "Which input separates the candidates, and how do the counts show it?",
+      kind = "Demonstration",
+      outcomes = [r.outcomes.plan-07.evaluate-candidates],
+      hint = "Try predicting the counts before running either candidate.",
+      evidence = "Compare the predicted counts with the two observed results.",
+      limit = "One example cannot establish correctness on other inputs.",
+      software-need = capabilities.replay,
+    },
+  },
   activities = [
     {
       key = "compare",
@@ -697,7 +721,7 @@ let r = import "../../../../../design/registry.ncl" in
 ```
 
 In `lab/lab.ncl`, import the exercise under `"EX-04"` in the `exercises` record.
-A practical check in that exercise can set `checkpoint = "compare"` to reference the activity key above.
+Scheduling it in Lab 07 gives the question the ID `CHECK@LAB-07//EX-04//compare-counts`.
 
 #### Check a schedule
 
@@ -938,7 +962,7 @@ Incomplete earlier coverage leaves the introduction count unknown.
 Positive evidence still confirms reuse across gaps.
 Prerequisite warnings distinguish missing selections, unknown practice history and reviewed records without earlier practice.
 Tool assumptions are checked in operation order.
-A check follows its named checkpoint.
+Exercise questions follow the last operation of the exercise.
 Without a checkpoint, only previous weeks establish prior practice.
 Regenerate after changing the inputs, including operation links or tool titles, and commit the review with them.
 
@@ -967,7 +991,7 @@ Review these judgments after changing a prompt or its support.
 
 Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
 Use **Weekly problems** to review each session’s professional task and limits.
-Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `OUT@PLAN-07//distinguish-faults` and follow `replay-demo` to see what an observer could establish.
+Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `OUT@PLAN-07//distinguish-faults` and follow `CHECK@LAB-07//EX-03//replay-demo` to see what an observer could establish.
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 

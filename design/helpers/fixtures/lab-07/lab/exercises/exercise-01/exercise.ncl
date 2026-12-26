@@ -3,6 +3,16 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
 let state = r.concepts.current-state-and-event-history.id in
 {
   minutes = 45,
+  checkpoint = {
+    check-order = ["observe"],
+    check-by-id.observe = {
+      prompt = "How did each change affect the final count?",
+      kind = "Demonstration",
+      outcomes = [r.outcomes.plan-07.explain-count],
+      evidence = "Match each final choice to its event.",
+      limit = "Use the supplied example.",
+    },
+  },
   student = {
     title = "Trace a changed choice",
     sections = [

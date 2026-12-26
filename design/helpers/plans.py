@@ -38,6 +38,19 @@ def exercise_ref(lab_id, key):
     return f"EX@{lab_id}//{key}"
 
 
+def exercise_ends(activities):
+    """Map each exercise to the index of its final scheduled activity."""
+    return {step["exercise"]: i for i, step in enumerate(activities) if "exercise" in step}
+
+
+def checkpoint_lines(exercise):
+    questions = exercise.get("checkpoint", {}).get("checks", [])
+    if not questions:
+        return ["Incomplete checkpoint.", "This draft has no questions yet."]
+    return ["**Check your understanding**", "", "A TA may ask any of these questions.", "",
+            *(f"{i}. {q['prompt']}" for i, q in enumerate(questions, 1))]
+
+
 def activity_ref(exercise, activity):
     """Qualify a local lab activity under its EX@ exercise reference."""
     if not exercise.startswith("EX@"):
@@ -116,13 +129,13 @@ def operation_ref_for_step(plan, step, operation):
 
 
 def exercise_part(ref):
-    """Return the EX@ reference carried by an exercise/activity/capability/operation ref."""
+    """Return the EX@ reference carried by an exercise, activity, capability, operation or check reference."""
     if not isinstance(ref, str):
         return None
     if ref.startswith("EX@"):
         return ref
     parts = ref.split("//")
-    if len(parts) >= 3 and parts[0].startswith(("ACT@", "CAP@", "OP@")) \
+    if len(parts) >= 3 and parts[0].startswith(("ACT@", "CAP@", "OP@", "CHECK@")) \
             and parts[0].split("@", 1)[1].startswith("LAB-"):
         return f"EX@{parts[0].split('@', 1)[1]}//{parts[1]}"
     return None
@@ -413,11 +426,8 @@ def resolve_exercises(plan, design):
                 plan["lab-pin"] = lab_pin(course, lab)
             status = check_directory(course, lab, plan["lab-pin"], directory)
             print(f"{ref} {lab}/{directory} — directory {status}", file=sys.stderr)
-        for source in record.get("checks", []):
-            check = source.copy()
-            if "checkpoint" in check:
-                check["checkpoint"] = activity_ref(ref, check["checkpoint"])
-            checks.append(check)
+        for question in record.get("checkpoint", {}).get("checks", []):
+            checks.append(dict(question, checkpoint=ref))
         for step in record.get("activities", []):
             needs = [activity_ref(ref, local) for local in step.get("requires", [])]
             expanded.append(dict(step, id=activity_ref(ref, activity_slug(step)), requires=needs, exercise=ref))
@@ -763,16 +773,16 @@ def validate_schedule(plan):
     if lecture_steps and sum(a["minutes"] for a in lecture_steps) != lecture.get("minutes"):
         raise ValueError(f"{key} activity minutes disagree with lecture budget")
 
-    steps = {a["id"]: a for a in activities if a.get("actor", "student") == "student"}
-    for check in checks:
-        if "checkpoint" in check:
-            checkpoint = check["checkpoint"]
-            step = steps.get(checkpoint) if isinstance(checkpoint, str) else None
-            if not step or not set(step["outcomes"]).intersection(check["outcomes"]):
-                raise ValueError(f"Invalid checkpoint for {check['id']}")
-
-    if not any("checkpoint" in check for check in checks):
-        raise ValueError("Expected a practical checkpoint")
+    expected_checks = []
+    for ref, record in plan["exercises"].items():
+        questions = record.get("checkpoint", {}).get("checks", [])
+        if not questions and record.get("implementation") != "draft":
+            raise ValueError(f"{ref}: missing checkpoint questions")
+        expected_checks.extend((q["id"], ref) for q in questions)
+    actual = [(c["id"], c.get("checkpoint")) for c in checks
+              if "checkpoint" in c or c["id"].startswith("CHECK@")]
+    if actual != expected_checks:
+        raise ValueError(f"Invalid checkpoint ownership or order in {key}")
     expected = [ref for ref, record in plan["exercises"].items()
                 for _ in record.get("activities", [])]
     if [step.get("exercise") for step in activities] != expected:

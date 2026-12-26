@@ -54,3 +54,20 @@ Record any step completed only on a partner’s machine.
 
 Use the platform guide.
 Defer Nix authoring and independent Git recovery.
+
+## Exercise checkpoints
+
+### 1. Check your development environment
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 2. Run the vote counter
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 3. Review a patch and repeat the check
+
+Incomplete checkpoint.
+This draft has no questions yet.

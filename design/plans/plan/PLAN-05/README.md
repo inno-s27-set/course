@@ -60,3 +60,25 @@ Use the API contract and a changed request to distinguish a missing session from
 
 Inspect the browser and API with disposable accounts.
 Defer frontend development and implementing authentication.
+
+## Exercise checkpoints
+
+### 1. Start the local teacher session
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 2. Trace a teacher session
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 3. Inspect the ownership check
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 4. Check both teachers
+
+Incomplete checkpoint.
+This draft has no questions yet.

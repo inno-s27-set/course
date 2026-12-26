@@ -63,11 +63,16 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(len(entry.later), 1)
 
     def test_checks_and_unordered_links(self):
-        self.plan["checks"] = [{"id": "test", "checkpoint": "ACT@LAB-01//EX-01//run", "tested-tools": [ITEM]},
+        self.plan["checks"] = [{"id": "test", "checkpoint": EX, "tested-tools": [ITEM]},
                                dict(id="oral", items=[ITEM])]
-        for d in self.run_events(event("introduce", self.first)):
-            self.assertEqual(d.introduction, "unknown")
-            self.assertEqual(len(d.uncertain), 1)
+        practical, oral = self.run_events(event("introduce", point(activity="run", operation="op-four")))
+        self.assertEqual(practical.introduction, "earlier")
+        self.assertEqual(oral.introduction, "unknown")
+        self.assertEqual(len(oral.uncertain), 1)
+        whole, _ = self.run_events(event("introduce", point(activity="run")))
+        self.assertEqual(whole.introduction, "earlier")
+        with self.assertRaisesRegex(ValueError, "Conflicting checkpoint"):
+            self.run_events(event("check", point(activity="run", check="test")))
         with self.assertRaisesRegex(ValueError, "operation"):
             self.run_events(event("check", dict(self.first, operation="op-nine")))
 
@@ -198,7 +203,7 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(any(d.introduction == "assumed on entry" and d.diagnostics
                             for d in course.demands))
         self.assertTrue(any(e.source == "sample" for e in course.events))
-        scheduled = [e for e in course.events if e.at.get("check") == "recovery-demo"]
+        scheduled = [e for e in course.events if e.at.get("check") == "CHECK@LAB-03//EX-02//recovery-demo"]
         self.assertTrue(any(e.item.startswith("TOOL@") for e in scheduled))
         self.assertTrue(all(e.at["_position"] for e in scheduled))
 

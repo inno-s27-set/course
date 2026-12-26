@@ -32,8 +32,8 @@ class ToolTests(unittest.TestCase):
         self.assertIn(Use("Practised", "TOOL@TOPIC:database//psql", "ACT@LAB-07//EX-02//join", "guided", "OP@LAB-07//EX-02//ACT:join//join-accounts · Join the choices to accounts and compare with the saved rows from before the switch."), uses)
         self.assertIn(Use("Practised", "TOOL@TOPIC:database//psql", "ACT@LAB-07//EX-02//inspect", "independent", "OP@LAB-07//EX-02//ACT:inspect//adapt-lookup · Adapt the lookup to isolate Ana’s vote before the switch."), uses)
         self.assertCountEqual([(u.tool, u.source) for u in uses if u.category == "Individual practical"],
-                         [("TOOL@TOPIC:database//psql", "filter-demo"), ("TOOL@TOPIC:python//python-interpreter", "repeat-demo"),
-                          ("TOOL@TOPIC:database//psql", "replay-demo"), ("TOOL@TOPIC:python//python-interpreter", "replay-demo")])
+                         [("TOOL@TOPIC:database//psql", "CHECK@LAB-07//EX-02//filter-demo"), ("TOOL@TOPIC:python//python-interpreter", "CHECK@LAB-07//EX-04//repeat-demo"),
+                          ("TOOL@TOPIC:database//psql", "CHECK@LAB-07//EX-03//replay-demo"), ("TOOL@TOPIC:python//python-interpreter", "CHECK@LAB-07//EX-03//replay-demo")])
         self.assertFalse(any(u.category == "Quiz" for u in uses))
         self.assertEqual([u.source for u in uses if u.category == "Demonstrated"],
                          ["lecture", "keys", "lookup", "lookup", "lookup", "group"])
@@ -69,7 +69,7 @@ class ToolTests(unittest.TestCase):
                 "lecture": {"mentioned-tools": [], "demonstrated-tools": []},
                 "activities": [], "checks": []}
         for i, role in enumerate(roles):
-            plan["activities"].append(dict(id=f"step{i}", operations=[
+            plan["activities"].append(dict(id=f"step{i}", exercise=f"EX@LAB-{number:02}//EX-{i+1:02}", operations=[
                 dict(id="query", action="Query.", result="One row.", role=role, tools=["TOOL@TOPIC:database//pgadmin"])]))
         if kind:
             plan["checks"].append({"id": "verify", "tested-tools": ["TOOL@TOPIC:database//pgadmin"]})
@@ -80,7 +80,7 @@ class ToolTests(unittest.TestCase):
         first = self.week(1, ["introduce"], "Quiz")
         first["lecture"]["mentioned-tools"] = ["TOOL@TOPIC:database//psql", "TOOL@TOPIC:database//pgadmin"]
         second = self.week(2, ["assume", "guided"], "Sample")
-        second["checks"][0]["checkpoint"] = "step1"
+        second["checks"][0]["checkpoint"] = "EX@LAB-02//EX-02"
         third = self.week(3)
         del third["activities"], third["checks"]
         last = self.week(4, ["assume", "independent"], "Quiz")
@@ -110,7 +110,7 @@ class ToolTests(unittest.TestCase):
         first = self.week(1)
         del first["activities"]
         second = self.week(2, ["introduce", "guided"], "Sample")
-        second["checks"][0]["checkpoint"] = "step0"
+        second["checks"][0]["checkpoint"] = "EX@LAB-02//EX-01"
         result = render({"week1": first, "week2": second}, self.data)
         self.assertIn("pgAdmin (Individual practical). Prior practice unknown", result)
         del self.data["checks"]["week2"]
@@ -138,7 +138,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("[W7](#tool-pgadmin)", result)
         self.assertIn('id="tool-pgadmin"', result)
         self.assertIn("### pgAdmin", result)
-        self.assertIn("[W4 · build-demo](../plans/plan/PLAN-04/README.md#assessment-coverage)", result)
+        self.assertIn("[W4 · CHECK@LAB-04//EX-01//build-demo](../plans/plan/PLAN-04/README.md#assessment-coverage)", result)
         session = "lectures/lecture-07/session.ncl"
         lines = (PLANS.parents[1] / session).read_text().splitlines()
         lookup = next(i for i, line in enumerate(lines, 1) if line.strip() == "lookup = {")

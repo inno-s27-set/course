@@ -10,7 +10,8 @@ uv run python design/helpers/simulate_workload.py --all
 
 The helper reads the [teaching plans](../../plans/README.md) and the shared lab routine.
 It adds activity times after the quiz and setup, counting each activity once.
-The first and last checkpoints are the completion times of the earliest and latest activities referenced by a check's `checkpoint`.
+The first and last checkpoints occur when the earliest and latest exercises with questions finish.
+All questions in an exercise share one visit opportunity and add no minutes.
 The comparison skips plans without the shared routine or timed checkpoints and explains each omission.
 
 ## Change the assumptions
@@ -23,7 +24,7 @@ Each array entry represents one arrival in minutes after the named event.
 | Event             | When it occurs                           |
 | ----------------- | ---------------------------------------- |
 | `support`         | After the quiz and TA briefing           |
-| `first`, `last`   | At the first or last checkpoint |
+| `first`, `last`   | At the first or last checkpoint          |
 | `peer-review-end` | After the investigations and peer review |
 
 Applying the same offsets to other plans lets you compare schedules under the same assumptions.

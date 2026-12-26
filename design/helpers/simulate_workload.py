@@ -2,7 +2,7 @@
 import argparse
 from dataclasses import dataclass
 
-from plans import HELPERS, ROUTINE, export_nickel, load_plans
+from plans import HELPERS, ROUTINE, exercise_ends, export_nickel, load_plans
 
 STUDY = HELPERS.parent / "studies" / "ta-workload"
 
@@ -56,12 +56,13 @@ def schedule(plan, briefing, closing):
     quiz, setup, review, recovery = (minutes for minutes, _ in ROUTINE)
     elapsed = quiz + setup
     checkpoints = {}
-    for step in activities:
+    ends = exercise_ends(activities)
+    for i, step in enumerate(activities):
         elapsed += step["minutes"]
-        if step["id"] in eligible:
-            checkpoints[step["id"]] = elapsed
+        if step["exercise"] in eligible and ends[step["exercise"]] == i:
+            checkpoints[step["exercise"]] = elapsed
     if checkpoints.keys() != eligible:
-        raise ValueError("unknown checkpoint activity")
+        raise ValueError("unknown checkpoint exercise")
     if elapsed + review + recovery != lab["minutes"]:
         raise ValueError("activity times disagree with the lab budget")
     return {"support": quiz + briefing, "first": min(checkpoints.values()),

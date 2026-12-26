@@ -60,3 +60,25 @@ For a passing CI run, select the strongest claim supported by the executed check
 
 Run and critique supplied tests.
 Defer building a test suite and designing CI from scratch.
+
+## Exercise checkpoints
+
+### 1. Run the baseline tests
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 2. Read the passing workflow
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 3. Test each choice
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 4. Compare the candidate repairs
+
+Incomplete checkpoint.
+This draft has no questions yet.

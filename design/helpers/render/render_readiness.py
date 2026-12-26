@@ -71,6 +71,9 @@ def design_gaps(plan, profiles, root=DESIGN):
     if profiles.keys() != {check["id"] for check in plan.get("checks", [])}:
         learning.append("Unmatched check classifications in [competencies.ncl](../curriculum/competencies.ncl)")
 
+    for ref, exercise in plan.get("exercises", {}).items():
+        if "checkpoint" not in exercise:
+            learning.append(f"{ref} incomplete checkpoint")
     if "staff-tools" not in plan:
         activities.append("staff-tools unknown")
     if plan["key"] != "defense":

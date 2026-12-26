@@ -59,3 +59,25 @@ A passing test leaves debugger use unobserved.
 
 Navigate supplied code and make a small change.
 Defer designing a new architecture and writing ADRs.
+
+## Exercise checkpoints
+
+### 1. Prepare the vote change
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 2. Trace a vote change
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 3. Check the status repair
+
+Incomplete checkpoint.
+This draft has no questions yet.
+
+### 4. Test a switch after closure
+
+Incomplete checkpoint.
+This draft has no questions yet.

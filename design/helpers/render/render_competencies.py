@@ -17,6 +17,7 @@ from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_pla
 # Drafts without a local key use the plan ID. Other items use course references.
 REVIEW_ID = re.compile(
     rf"(?:PLAN-[0-9]{{2}}|OUT@PLAN-[0-9]{{2}}//{SLUG.pattern}"
+    rf"|CHECK@LAB-[0-9]{{2}}//EX-[0-9]{{2}}//{SLUG.pattern}"
     rf"|EX@LAB-[0-9]{{2}}//EX-[0-9]{{2}}(?://{SLUG.pattern})?"
     rf"|{ACTIVITY_ID.pattern}|{OPERATION_ID.pattern})"
 )
@@ -75,12 +76,13 @@ def populate(db, plans, pilot, data, targets):
             cmp TEXT REFERENCES cmp, item TEXT REFERENCES item, PRIMARY KEY(cmp,item));
         CREATE VIEW coverage AS
           SELECT o.id, o.week, count(DISTINCT a.id) activities,
-                 count(DISTINCT c.id) checks,
+                 count(DISTINCT coalesce(boundary.dst, c.id)) checks,
                  count(DISTINCT CASE WHEN c.status='Agreed' AND
                    c.evidence='Required minimum' THEN c.id END) minima
           FROM item o LEFT JOIN link l ON l.src=o.id
           LEFT JOIN item a ON a.id=l.dst AND l.relation='practice'
           LEFT JOIN item c ON c.id=l.dst AND l.relation='check'
+          LEFT JOIN link boundary ON boundary.src=c.id AND boundary.relation='checkpoint'
           WHERE o.kind IN ('Competency','Outcome') GROUP BY o.id;
     """)
     links = []
@@ -103,6 +105,8 @@ def populate(db, plans, pilot, data, targets):
 
     def add_check(c, plan, classification):
         status, evidence = classification
+        if "checkpoint" in c:
+            connect(c["id"], "checkpoint", [c["checkpoint"]])
         assessed[c["id"]] = c.get("assesses", [])
         limits = " · ".join(filter(None, [c.get("guidance"), c["limit"]]))
         add(c["id"], "Check", c["kind"], c["evidence"], limits, check_levels(c, plan["outcomes"]),
@@ -125,6 +129,8 @@ def populate(db, plans, pilot, data, targets):
         connect(key, "requires", plan["requires"])
         if plan.get("activities"):
             for ref, exercise in plan["exercises"].items():
+                if exercise.get("checkpoint") and exercise.get("activities"):
+                    add(ref, "Exercise", exercise["title"], "Questions follow the final operation.")
                 if not exercise.get("activities"):
                     add(ref, "Activity", exercise["title"], minutes=exercise["minutes"])
                     connect(key, "practice", [ref])
@@ -190,8 +196,7 @@ def populate(db, plans, pilot, data, targets):
                 add_check(c, plan, data["pilot"][c["id"]])
                 for oid in c["outcomes"]:
                     connect(pilot_ref(oid), "check", [c["id"]])
-                if "checkpoint" in c:
-                    connect(c["id"], "checkpoint", [c["checkpoint"]])
+
     if not data["extra-competencies"].keys() <= {pilot_ref(o["id"]) for o in pilot["outcomes"]}:
         raise ValueError("Unknown pilot outcome")
     for key, refs in data["extra-competencies"].items():
@@ -303,7 +308,7 @@ RELATIONS = {
     "check": ("Evidence", "Checks"),
     "requires": ("Requires", "Prepares for"),
     "develops": ("Contributes to", "Pilot outcomes"),
-    "checkpoint": ("At activity", "Exercise check"),
+    "checkpoint": ("At exercise end", "Exercise question"),
 }
 
 

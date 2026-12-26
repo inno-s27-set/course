@@ -3,6 +3,16 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
 let concept = r.concepts.composite-key.id in
 {
   minutes = 45,
+  checkpoint = {
+    check-order = ["observe"],
+    check-by-id.observe = {
+      prompt = "Which stored rows explain the result?",
+      kind = "Demonstration",
+      outcomes = [r.outcomes.plan-07.distinguish-faults],
+      evidence = "Match voter keys to their current choices.",
+      limit = "Use the supplied example.",
+    },
+  },
   student = {
     title = "Check the stored votes",
     sections = [

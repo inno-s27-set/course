@@ -4,9 +4,7 @@ let contracts = import "../contracts.ncl" in
   # Standalone sources acquire these fields when scheduled.
   key | optional | contracts.lab-exercise-id,
   id | optional | contracts.lab-exercise-ref,
-  check-order | optional | not_exported,
-  check-by-id | optional | not_exported,
-  checks | optional | Array contracts.check,
+  checkpoint | optional | contracts.checkpoint,
   minutes | std.number.PosNat,
   draft | contracts.choice [ true ],
   instructor | optional | contracts.sections,

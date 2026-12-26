@@ -243,7 +243,7 @@ let retest = step "3" "retest" in
     prompt "2" "probe" c.localize-reachability-failure "Identify the failed hop" "Record client, address, status and matching event.",
     prompt "3" "retest" match-event "Match a fresh event" "Verify the poll and viewer restriction separately.",
     event
-      (point "lab" "Build evidence" & { exercise = "EX-01", check = "build-demo" })
+      (point "lab" "Build evidence" & { exercise = "EX-01", check = "CHECK@LAB-04//EX-01//build-demo" })
       (ex "1" ++ " · build-demo.evidence")
       build
       "check"
@@ -252,7 +252,7 @@ let retest = step "3" "retest" in
       "Distinguish checkout and serving revision"
       "Commands supplied. Probe selection untested.",
     event
-      (point "lab" "Changed failure" & { exercise = "EX-03", check = "route-demo" })
+      (point "lab" "Changed failure" & { exercise = "EX-03", check = "CHECK@LAB-04//EX-03//route-demo" })
       (ex "3" ++ " · route-demo.evidence")
       c.localize-reachability-failure
       "check"

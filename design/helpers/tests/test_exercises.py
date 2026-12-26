@@ -130,7 +130,7 @@ class ExerciseTests(unittest.TestCase):
         revision = input_revision(plan, {}, {}, self.design)
         self.exercise.write_text(EX.replace("fresh pair", "new input"))
         self.assertNotEqual(revision, input_revision(plan, {}, {}, self.design))
-        profiles = {"prediction": ["Proposed", "Sample"], "verdict": ["Proposed", "Sample"]}
+        profiles = {c["id"]: ["Proposed", "Sample"] for c in plan["checks"]}
         tools = tool_review(plans, {"checks": {"PLAN-01": profiles}}, self.plans)
         self.assertIn("[W1 · ACT@LAB-01//EX-01//run](../plans/plan/PLAN-01/README.md#operations-and-tools)", tools)
 
@@ -173,8 +173,8 @@ class ExerciseTests(unittest.TestCase):
 
     def test_invalid_schedules(self):
         for old, new, message in (
-            ('checkpoint = "judge"', 'checkpoint = "ACT@LAB-01//EX-01//judge"', "contract"),
-            ('checkpoint = "judge"', 'checkpoint = "missing"', "missing"),
+            ('verdict = {', 'verdict = { checkpoint = "judge",', "contract"),
+            ('verdict = {', 'verdict = { eligible = false,', "contract"),
             ("minutes = 100", "minutes = 101", "exercise budget"),
             ('["run"]', '["ACT@LAB-01//EX-02//run"]', "out-of-order"),
             ('minutes = 100', 'minutes = 100, id = "EX-02"', "merge"),

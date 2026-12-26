@@ -3,7 +3,13 @@ let Spec = import "spec.ncl" in
 let schedule = fun lab =>
   std.record.map (fun name source =>
     let scope = "%{lab}//%{name}" in
-    let spec = source & { key = name, id = "EX@%{scope}" } in
+    let owner = source & { key = name, id = "EX@%{scope}" } in
+    let spec =
+      if std.record.has_field "checkpoint" source then
+        owner & { checkpoint.scope = scope }
+      else
+        owner
+    in
     if std.record.has_field "activity" spec then
       spec & { activity-scope = scope }
     else if std.record.has_field "activities" spec then

@@ -122,7 +122,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(dict(db.execute("""
             SELECT dst,evidence FROM link JOIN item ON item.id=dst
             WHERE src='OUT@PLAN-07//distinguish-faults' AND relation='check'""")),
-            {"api-count": "Result", "replay-demo": "Sample", "report": "Completeness"})
+            {"api-count": "Result", "CHECK@LAB-07//EX-03//replay-demo": "Sample", "report": "Completeness"})
         self.assertFalse(db.execute(
             "SELECT id FROM coverage WHERE NOT activities OR NOT checks").fetchall())
 
@@ -183,35 +183,38 @@ class ReviewTests(unittest.TestCase):
                                    for ref in ("CMP:judge-compliance", "CMP:reconcile-metric")])
 
     def test_assessed_levels_and_unsampled_targets(self):
-        checks = export_nickel(HELPERS / "fixtures/check-levels.ncl")
+        checkpoints = export_nickel(HELPERS / "fixtures/check-levels.ncl")
         registry = load_registry(HELPERS.parent)
-        for check in checks:
+        for owner, checkpoint in checkpoints.items():
+            check, = checkpoint["checks"]
             prepare_check(check, self.pilot["id"], registry)
-            original = next(c for c in self.pilot["checks"] if c["id"] == check["id"])
-            original.update(check)
+            ref = f"CHECK@LAB-07//{owner}//{check['id']}"
+            original = next(c for c in self.pilot["checks"] if c["id"] == ref)
+            original.update(check, id=ref)
         db = self.build()
         guide = render_pilot(self.pilot).split("## Assessment coverage")[1]
-        multi, guided = checks
+        multi, = checkpoints["EX-01"]["checks"]
+        guided, = checkpoints["EX-02"]["checks"]
         self.assertEqual(multi["outcomes"], ["OUT:verify-baseline", "OUT:trace-vote"])
         self.assertEqual(len(multi["assesses"]), 2)
-        row = next(line for line in guide.splitlines() if "· baseline-check" in line)
+        row = next(line for line in guide.splitlines() if "· CHECK@LAB-07//EX-01//baseline-check" in line)
         for ref in multi["outcomes"] + multi["assesses"]:
             self.assertIn(ref, row)
         self.assertNotIn("OUT:verify-baseline targets not sampled", row)
-        row = next(line for line in guide.splitlines() if "· filter-demo" in line)
-        card = html(db, self.pilot).split('<article id="filter-demo"')[1].split("</article>")[0]
+        row = next(line for line in guide.splitlines() if "· CHECK@LAB-07//EX-02//filter-demo" in line)
+        card = html(db, self.pilot).split('<article id="CHECK@LAB-07//EX-02//filter-demo"')[1].split("</article>")[0]
         for text in (row, card):
             for phrase in (guided["evidence"], "guided", "Supply the query", "Can assess LVL@CMP:inspect-stored-state//compare-rows/basic",
                            "targets not sampled", "compare-rows/intermediate", "match-events/basic"):
                 self.assertIn(phrase, text)
         events = [(e.item, e.role, e.guidance) for e in scheduled_events(self.pilot)
-                  if e.source == "filter-demo" and e.item.startswith("LVL@")]
+                  if e.source == "CHECK@LAB-07//EX-02//filter-demo" and e.item.startswith("LVL@")]
         self.assertEqual(events, [(guided["assesses"][0], "check", "guided")])
-        details = dict(db.execute("SELECT cmp,detail FROM progression WHERE source='filter-demo'"))
+        details = dict(db.execute("SELECT cmp,detail FROM progression WHERE source='CHECK@LAB-07//EX-02//filter-demo'"))
         self.assertIn("Can assess compare-rows/basic", details["CMP:inspect-stored-state"])
         self.assertIn("unresolved", details["CMP:trace-behavior"])
         self.assertIn("Can assess match-events/basic", db.execute(
-            "SELECT detail FROM progression WHERE source='baseline-check' AND cmp='CMP:trace-behavior'"
+            "SELECT detail FROM progression WHERE source='CHECK@LAB-07//EX-01//baseline-check' AND cmp='CMP:trace-behavior'"
         ).fetchone()[0])
 
     def test_invalid_assessed_levels(self):
@@ -224,14 +227,14 @@ class ReviewTests(unittest.TestCase):
 
     def test_unknown_support_and_invalid_review(self):
         del self.data["progression"]["setup"]
-        demo = next(c for c in self.pilot["checks"] if c["id"] == "filter-demo")
+        demo = next(c for c in self.pilot["checks"] if c["id"] == "CHECK@LAB-07//EX-02//filter-demo")
         del demo["guidance"]
         db = self.build()
         self.assertEqual(db.execute("""
             SELECT stage FROM progression WHERE plan='setup' AND cmp='CMP:prepare-change'
         """).fetchone()[0], "Unknown support")
         self.assertIn("support unknown", db.execute("""
-            SELECT detail FROM progression WHERE source='filter-demo'
+            SELECT detail FROM progression WHERE source='CHECK@LAB-07//EX-02//filter-demo'
         """).fetchone()[0])
         self.data["progression"]["count"][0][1] = ["CMP:prevent-credential-disclosure"]
         with self.assertRaisesRegex(ValueError, "Invalid progression decision"):
@@ -240,14 +243,14 @@ class ReviewTests(unittest.TestCase):
     def test_cmp_check_classifications(self):
         db = self.build()
         evidence = dict(db.execute("SELECT id,evidence FROM item WHERE kind='Check'"))
-        for key in ("recovery-demo", "mount-demo", "build-demo", "route-demo",
-                    "debug-visit", "replay-demo"):
+        for key in ("CHECK@LAB-03//EX-02//recovery-demo", "CHECK@LAB-03//EX-04//mount-demo", "CHECK@LAB-04//EX-01//build-demo", "CHECK@LAB-04//EX-03//route-demo",
+                    "debug-visit", "CHECK@LAB-07//EX-03//replay-demo"):
             self.assertEqual(evidence[key], "Sample")
         self.assertEqual(evidence["api-filter"], "Result")
         self.assertEqual(evidence["api-count"], "Result")
         self.assertEqual(evidence["report"], "Completeness")
         self.assertEqual(evidence["quiz"], "Quiz")
-        self.assertEqual(evidence["claim"], "Practice")
+        self.assertEqual(evidence["CHECK@LAB-07//EX-04//claim"], "Practice")
         self.assertEqual({r[0] for r in db.execute(
             "SELECT src FROM link WHERE dst='debug-visit'")}, {"access", "handler"})
         visit = db.execute("SELECT * FROM item WHERE id='debug-visit'").fetchone()
@@ -266,7 +269,7 @@ class ReviewTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid CMP reference"):
                 self.build()
             item[key] = original
-        del self.data["check-targets"]["replay-demo"]
+        del self.data["check-targets"]["CHECK@LAB-07//EX-03//replay-demo"]
         with self.assertRaisesRegex(ValueError, "Map every check"):
             self.build()
 

@@ -25,7 +25,7 @@ let Point = {
   exercise | optional | c.lab-exercise-id,
   activity | optional | c.local-id,
   operation | optional | c.operation-id,
-  check | optional | c.local-id,
+  check | optional | c.check-ref,
   outcome | optional | c.outcome-id,
   timing | optional | c.choice ["before-session", "before-lecture", "quiz-start", "before-lab", "entry", "week-end", "unknown"],
   anchor | c.text,

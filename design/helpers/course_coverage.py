@@ -2,7 +2,7 @@
 from collections import defaultdict
 from dataclasses import dataclass, replace
 
-from plans import CURRICULUM, activity_local, activity_ref, exercise_part, exercise_ref, export_nickel, load_plans, operation_learning, operation_ref_for_step, operation_slug, qualify_activity
+from plans import CURRICULUM, activity_local, activity_ref, exercise_ends, exercise_ref, export_nickel, load_plans, operation_learning, operation_ref_for_step, operation_slug, qualify_activity
 
 
 @dataclass
@@ -133,19 +133,25 @@ def position(plan, point):
     activity = point.get("activity")
     if activity and prefix:
         activity = activity_ref(prefix, activity)
+    if "outcome" in point and not any(
+            o["id"] == point["outcome"] for o in plan.get("outcomes", [])):
+        raise ValueError(f"Unknown outcome at {point}")
     if "check" in point:
         checks = {c["id"]: c for c in plan.get("checks", [])}
         if point["check"] not in checks:
             raise ValueError(f"Unknown scheduled check at {point}")
         checkpoint = checks[point["check"]].get("checkpoint")
-        if checkpoint and activity and checkpoint != activity:
-            raise ValueError(f"Conflicting checkpoint at {point}")
-        if checkpoint and prefix and exercise_part(checkpoint) != prefix:
-            raise ValueError(f"Wrong exercise at {point}")
-        activity = activity or checkpoint
-    if "outcome" in point and not any(
-            o["id"] == point["outcome"] for o in plan.get("outcomes", [])):
-        raise ValueError(f"Unknown outcome at {point}")
+        if checkpoint:
+            if activity or "operation" in point or "timing" in point or point["location"] not in ("assessment", "lab"):
+                raise ValueError(f"Conflicting checkpoint at {point}")
+            if prefix and checkpoint != prefix:
+                raise ValueError(f"Wrong exercise at {point}")
+            index = exercise_ends(lab).get(checkpoint)
+            if index is None:
+                raise ValueError(f"Unknown checkpoint exercise at {point}")
+            # Between activities so even teaching mapped to the entire final
+            # activity precedes the question. All its questions share this point.
+            return 5, index + 0.5, 0, checkpoint
     timing = point.get("timing")
     if activity:
         if timing not in (None, "unknown"):

@@ -56,7 +56,8 @@ Follow the [environment guidance](../delivery/lab-lifecycle.md) for setup and st
 Edit `student.title` and the ordered `student.sections` in each scheduled `exercise.ncl`.
 Write the prompts, commands and requests for evidence as Markdown in each section’s `text`.
 Resolve links from the exercise directory.
-Keep answers, grading criteria and teaching notes outside `student`.
+The renderer appends each question’s `prompt` in checkpoint order after the last section.
+Keep answers, grading criteria and teaching notes out of both `student` and `prompt`.
 Review the rendered text for accidental disclosures before publishing.
 
 For all ten [lab directories](#instructor-checkout), run these commands from the course root with Nickel available.

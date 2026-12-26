@@ -39,24 +39,25 @@ EX = """let contracts = import "../../../../../design/contracts.ncl" in
   capabilities = {
     replay = "Run each candidate on a fresh pair.",
   },
-  checks = contracts.ordered check-order check-by-id,
-  check-order | not_exported = ["prediction", "verdict"],
-  check-by-id | not_exported | contracts.check-definitions = {
-    prediction = {
-      checkpoint = "run",
-      outcomes = ["OUT:compare"],
-      kind = "Sample",
-      evidence = "Prediction",
-      limit = "On paper",
-      no-software = "Read the prediction.",
-    },
-    verdict = {
-      checkpoint = "judge",
-      outcomes = ["OUT:compare"],
-      kind = "Sample",
-      evidence = "Counts",
-      limit = "One input",
-      software-need = "Supply two independent replay inputs.",
+  checkpoint = {
+    check-order = ["prediction", "verdict"],
+    check-by-id = {
+      prediction = {
+        prompt = "What did you predict?",
+        outcomes = ["OUT:compare"],
+        kind = "Sample",
+        evidence = "Prediction",
+        limit = "On paper",
+        no-software = "Read the prediction.",
+      },
+      verdict = {
+        prompt = "Which candidate passed?",
+        outcomes = ["OUT:compare"],
+        kind = "Sample",
+        evidence = "Counts",
+        limit = "One input",
+        software-need = "Supply two independent replay inputs.",
+      },
     },
   },
   activities = [

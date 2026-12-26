@@ -54,20 +54,41 @@ class LabTests(unittest.TestCase):
                     self.assertFalse(path.is_symlink(), path)
                 generate(isolated, check=True)
 
-    def test_checkpoint_must_belong_to_its_exercise(self):
-        self.replace(self.exercise, 'let r =', 'let contracts = import "../../../../../design/contracts.ncl" in\nlet r =')
-        self.replace(self.exercise, 'minutes = 45,', """
-          minutes = 45,
-          checks = contracts.ordered check-order check-by-id,
-          check-order | not_exported = ["observe"],
-          check-by-id | not_exported | contracts.check-definitions = {
-            observe = {
-              kind = "Practice", checkpoint = "missing",
-              outcomes = ["OUT:compare"], evidence = "Show the row.", limit = "Guided.",
-            },
-          },""")
-        with self.assertRaisesRegex(ValueError, "EX@LAB-07//EX-03.*missing"):
+    def test_checkpoint_keys_are_local_and_resolve_per_exercise(self):
+        standalone = export_nickel(self.exercise)
+        self.assertEqual(standalone["checkpoint"]["checks"][0]["id"], "observe")
+        for number in ("01", "03"):
+            ref = f"CHECK@LAB-07//EX-{number}//observe"
+            self.assertEqual(resolve(self.course, ref)["id"], ref)
+
+    def test_missing_checkpoint_blocks_promotion(self):
+        source = self.exercise.read_text()
+        self.exercise.write_text(source[:source.index("  checkpoint =")] + source[source.index("  student ="):])
+        with self.assertRaisesRegex(ValueError, "checkpoint|check-order"):
+            export_nickel(self.exercise)
+        with self.assertRaisesRegex(ValueError, "checkpoint|check-order"):
             load_lab(self.lab)
+
+    def test_checkpoint_contract(self):
+        source = self.exercise.read_text()
+        for old, new in [
+            ('["observe"]', '[]'),
+            ('["observe"]', '["observe", "observe"]'),
+            ('["observe"]', '["unknown"]'),
+            ('observe', 'BadKey'),
+            ('prompt =', 'missing ='),
+            ('"Which stored rows explain the result?"', '" "'),
+            ('checkpoint = {', 'checkpoint = { eligible = false,'),
+            ('check-by-id.observe = {', 'check-by-id.observe = { key = "other",'),
+            ('prompt =', 'eligible = false, prompt ='),
+            ('prompt =', 'id = "CHECK@LAB-07//EX-03//observe", prompt ='),
+            ('prompt =', 'checkpoint = "inspect", prompt ='),
+            ('checkpoint = {', 'checks = [], checkpoint = {'),
+        ]:
+            self.exercise.write_text(source.replace(old, new))
+            for load in (lambda: export_nickel(self.exercise), lambda: load_lab(self.lab)):
+                with self.subTest(new=new, load=load), self.assertRaises(ValueError):
+                    load()
 
     def test_fixture_matches_checkout(self):
         self.assertEqual(load_lab(self.fixture), load_lab(self.lab))
@@ -153,7 +174,8 @@ class LabTests(unittest.TestCase):
         self.assertEqual(self.exercise.with_name("README.md").read_text(),
                          "<!--\nThis file is generated. Do not edit it directly.\n"
                          "Edit labs/lab-07/lab/exercises/exercise-03/exercise.ncl or its imports instead.\n"
-                         "Regenerate with render_lab_readmes.py.\n-->\n\n# Draft 03\n\n## Try\n\nPredict.\n")
+                         "Regenerate with render_lab_readmes.py.\n-->\n\n# Draft 03\n\n## Try\n\nPredict.\n\n"
+                         "## Exercise checkpoint\n\nIncomplete checkpoint.\nThis draft has no questions yet.\n")
         release = self.course / "release"
         with self.assertRaisesRegex(ValueError, "Cannot release draft"):
             generate(self.lab, release=release)
@@ -230,7 +252,10 @@ class LabTests(unittest.TestCase):
         self.assertIn(b"7,Ana,B", result.stdout)
 
         page = (release / query / "README.md").read_text()
-        self.assertEqual(re.findall(r"^## (.*)$", page, re.M), ["Predict", "Verify", "Evidence"])
+        self.assertEqual(re.findall(r"^## (.*)$", page, re.M), ["Predict", "Verify", "Evidence", "Exercise checkpoint"])
+        self.assertEqual(page.count("Which stored rows explain the result?"), 1)
+        self.assertNotIn("Match voter keys to their current choices.", page)
+        self.assertNotIn("Use the supplied example.", page)
         self.assertIn("Predict the current rows for poll 7.", page)
         self.assertIn("`SELECT voter, choice FROM votes WHERE poll_id = 7;`", page)
         self.assertIn("Submit your predicted rows and the query output", page)
