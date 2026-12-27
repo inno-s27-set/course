@@ -4,7 +4,7 @@
   status = "proposed",
   description = "Given a prepared checkout and a requested revision, the student can establish which code is running and whether it is ready for a repeatable check.",
   rationale = "A teammate needs to know which version produced a result before trying to reproduce it.",
-  indicator-order = ["identify-checkout", "start-and-check", "judge-readiness"],
+  indicator-order = ["identify-checkout", "start-and-check", "interpret-run", "judge-readiness"],
   indicators = {
     identify-checkout = {
       action = "Match a checkout to the requested revision",
@@ -39,6 +39,24 @@
         advanced = {
           performance = "When an older process may still serve requests, isolate the intended instance and explain what the smoke check can verify.",
           evidence = "Process-to-checkout evidence, a fresh fixture and a scoped smoke result.",
+        },
+      },
+    },
+    interpret-run = {
+      action = "Distinguish a startup failure from an incorrect result",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Use supplied commands to distinguish a missing script from a completed run with incorrect output.",
+          evidence = "Standard output, standard error and exit status for both runs, with the expected result and a reason for each verdict.",
+        },
+        intermediate = {
+          performance = "For a different failed run, select a control that distinguishes command lookup, program startup and result errors.",
+          evidence = "A justified control, matched observations and the earliest failure they establish.",
+        },
+        advanced = {
+          performance = "When a wrapper hides a failed step, isolate that step and explain which success claims still hold.",
+          evidence = "Separate results and statuses for the wrapper and the underlying step with a bounded conclusion.",
         },
       },
     },

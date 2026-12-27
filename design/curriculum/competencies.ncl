@@ -159,6 +159,11 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
 
   # Classifications apply to the specific pilot checks, separate from course rules.
   checks = {
+    setup = {
+      "CHECK@LAB-01//EX-01//restart" = ["Proposed", "Practice"],
+      "CHECK@LAB-01//EX-02//overwrite" = ["Proposed", "Practice"],
+      "CHECK@LAB-01//EX-03//classify" = ["Proposed", "Practice"],
+    },
     persistence = {
       "CHECK@LAB-03//EX-02//recovery-demo" = ["Proposed", "Sample"],
       "CHECK@LAB-03//EX-04//mount-demo" = ["Proposed", "Sample"],
@@ -200,6 +205,9 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
 
   # Map the specific action or result, which may cover only part of a problem.
   check-targets = {
+    "CHECK@LAB-01//EX-01//restart" = [cmp.run-known-revision],
+    "CHECK@LAB-01//EX-02//overwrite" = [cmp.explain-transformation],
+    "CHECK@LAB-01//EX-03//classify" = [cmp.run-known-revision],
     "CHECK@LAB-03//EX-02//recovery-demo" = [cmp.recover-service],
     "CHECK@LAB-03//EX-04//mount-demo" = [cmp.diagnose-discrepancy, cmp.inspect-stored-state],
     "CHECK@LAB-04//EX-01//build-demo" = [cmp.verify-deployment],
@@ -239,8 +247,8 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
   # the named targets. Multiple stages may occur in one investigation.
   progression = {
     setup = [
-      ["Unknown support", [cmp.run-known-revision, cmp.explain-transformation], "Students locate the tool and run the supplied tally in a fresh shell. The lecture asks for a prediction. Who selects the diagnostic step is unspecified."],
-      ["Guided practice", [cmp.prepare-change], "Students follow the patch and review procedure. Selecting the edits to stage remains open."],
+      ["Guided practice", [cmp.run-known-revision, cmp.explain-transformation], "Staff supply probes and a trace. Students predict the surviving choice and classify their own runs using output, diagnostics and status."],
+      ["Guided practice", [cmp.prepare-change], "Students justify the staged tally edit and exclusion of logs. The patch and staging command are supplied."],
     ],
     revision = [
       ["Unknown support", [cmp.reproduce-discrepancy, cmp.run-known-revision, cmp.explain-transformation], "Students predict the tally and trace the wrong link through branch history. The plan names the comparison."],

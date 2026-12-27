@@ -6,6 +6,16 @@ Regenerate with build.py.
 
 # Python project tools
 
+<a id="dictionary"></a>
+
+## Python dictionary
+
+A dictionary maps each key to one value.
+Assigning to an existing key replaces its value while keeping the number of keys unchanged.
+
+> **Example.**
+> After `seats = {"Ana": 4}` and `seats["Ana"] = 7`, looking up `seats["Ana"]` gives `7` and `len(seats)` is still `1`.
+
 ## uv
 
 uv is a Python package and project manager.

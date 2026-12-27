@@ -3,6 +3,19 @@ let r = import "registry.ncl" in
 {
   id = "TOPIC:python",
 
+  concepts | terms id = {
+    dictionary = {
+      kind = "concept",
+      course-term = true,
+      title = "Python dictionary",
+      definition = m%"
+        A dictionary maps each key to one value.
+        Assigning to an existing key replaces its value while keeping the number of keys unchanged.
+      "%,
+      examples = [{ body = m%"After `seats = {"Ana": 4}` and `seats["Ana"] = 7`, looking up `seats["Ana"]` gives `7` and `len(seats)` is still `1`."% }],
+    },
+  },
+
   tools | terms id = {
     uv = {
       kind = "tool",
@@ -12,7 +25,7 @@ let r = import "registry.ncl" in
         uv is a Python package and project manager.
         It resolves dependencies, creates virtual environments and runs commands in a project’s environment.
       "%,
-      examples = [{ body = "Run `uv --version` to check the version selected by your shell." }],
+      examples = [{ body = m%"Run `uv --version` to check the version selected by your shell."% }],
       related = [r.concepts.shell.path.id, r.concepts.devshell.devshell.id],
     },
     ruff = {
@@ -65,6 +78,7 @@ let r = import "registry.ncl" in
   article = {
     title = "Python project tools",
     sections = [
+      concepts.dictionary,
       tools.uv,
       tools.ruff,
       tools.pyright,

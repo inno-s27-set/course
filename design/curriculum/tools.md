@@ -17,19 +17,19 @@ They do not establish use by everyone.
 
 ## Weekly summary
 
-| Week                                 | New interfaces | First recorded                                         | Reused                                                                                    | Staff supply                                | Mentioned                              | Demonstrated            | Practised                                                                                                       | Assumed                            | Quiz | Individual practical     |
-| ------------------------------------ | -------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---- | ------------------------ |
-| [1](../plans/plan/PLAN-01/plan.ncl)  | 4 + ?          | Nix, Python interpreter, Terminal and shell, direnv, ? | ?                                                                                         | ?                                           | Terminal and shell, direnv             | Nix, Python interpreter | ?                                                                                                               | ?                                  | ?    | ?                        |
-| [2](../plans/plan/PLAN-02/plan.ncl)  | ?              | Browser, Git, GitHub, ?                                | ?                                                                                         | ?                                           | Browser                                | Git, GitHub             | ?                                                                                                               | ?                                  | —    | ?                        |
-| [3](../plans/plan/PLAN-03/plan.ncl)  | ?              | Course script (./lab), Docker Compose, curl            | Git, ?                                                                                    | Course script (./lab), Docker Compose, curl | —                                      | —                       | Docker Compose, curl                                                                                            | Course script (./lab), Git         | —    | Docker Compose, curl     |
-| [4](../plans/plan/PLAN-04/plan.ncl)  | ?              | OpenObserve, SSH, ?                                    | Docker Compose, Git, curl, ?                                                              | ?                                           | ?                                      | ?                       | Git, OpenObserve, SSH, curl                                                                                     | Docker Compose, Git, SSH, curl     | —    | ?                        |
-| [5](../plans/plan/PLAN-05/plan.ncl)  | ?              | Browser DevTools, Python debugger, ?                   | Browser, OpenObserve, ?                                                                   | ?                                           | Browser, Browser DevTools, OpenObserve | Python debugger         | ?                                                                                                               | ?                                  | —    | ?                        |
-| [6](../plans/plan/PLAN-06/plan.ncl)  | ?              | FastAPI, ?                                             | Python debugger, ?                                                                        | ?                                           | FastAPI                                | Python debugger         | ?                                                                                                               | ?                                  | —    | ?                        |
-| [7](../plans/plan/PLAN-07/plan.ncl)  | ?              | VS Code, pgAdmin, pnpm, psql, uv                       | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, ? | ?                                           | —                                      | pgAdmin                 | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, VS Code, pnpm, psql, uv | Browser, Browser DevTools, VS Code | —    | Python interpreter, psql |
-| [8](../plans/plan/PLAN-08/plan.ncl)  | ?              | GitHub Actions, pytest, ?                              | ?                                                                                         | ?                                           | GitHub Actions                         | pytest                  | ?                                                                                                               | ?                                  | —    | ?                        |
-| [9](../plans/plan/PLAN-09/plan.ncl)  | ?              | ?                                                      | Browser, OpenObserve, ?                                                                   | ?                                           | Browser                                | OpenObserve             | ?                                                                                                               | ?                                  | —    | ?                        |
-| [10](../plans/plan/PLAN-10/plan.ncl) | ?              | ?                                                      | Docker Compose, Git, OpenObserve, psql, ?                                                 | ?                                           | Docker Compose, Git, OpenObserve, psql | —                       | ?                                                                                                               | ?                                  | —    | ?                        |
-| [11](../plans/plan/PLAN-11/plan.ncl) | ?              | ?                                                      | ?                                                                                         | ?                                           | ?                                      | ?                       | ?                                                                                                               | ?                                  | ?    | ?                        |
+| Week                                 | New interfaces | First recorded                                                   | Reused                                                                                    | Staff supply                                                     | Mentioned                              | Demonstrated                                     | Practised                                                                                                       | Assumed                            | Quiz | Individual practical     |
+| ------------------------------------ | -------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---- | ------------------------ |
+| [1](../plans/plan/PLAN-01/plan.ncl)  | 6              | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell | —                                                                                         | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell | —                                      | Git, Nix, Python interpreter, Terminal and shell | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell                                                | —                                  | —    | —                        |
+| [2](../plans/plan/PLAN-02/plan.ncl)  | 1 + ?          | Browser, ?                                                       | Git, GitHub, ?                                                                            | ?                                                                | Browser                                | Git, GitHub                                      | ?                                                                                                               | ?                                  | —    | ?                        |
+| [3](../plans/plan/PLAN-03/plan.ncl)  | ?              | Course script (./lab), Docker Compose, curl                      | Git, ?                                                                                    | Course script (./lab), Docker Compose, curl                      | —                                      | —                                                | Docker Compose, curl                                                                                            | Course script (./lab), Git         | —    | Docker Compose, curl     |
+| [4](../plans/plan/PLAN-04/plan.ncl)  | ?              | OpenObserve, SSH, ?                                              | Docker Compose, Git, curl, ?                                                              | ?                                                                | ?                                      | ?                                                | Git, OpenObserve, SSH, curl                                                                                     | Docker Compose, Git, SSH, curl     | —    | ?                        |
+| [5](../plans/plan/PLAN-05/plan.ncl)  | ?              | Browser DevTools, Python debugger, ?                             | Browser, OpenObserve, ?                                                                   | ?                                                                | Browser, Browser DevTools, OpenObserve | Python debugger                                  | ?                                                                                                               | ?                                  | —    | ?                        |
+| [6](../plans/plan/PLAN-06/plan.ncl)  | ?              | FastAPI, ?                                                       | Python debugger, ?                                                                        | ?                                                                | FastAPI                                | Python debugger                                  | ?                                                                                                               | ?                                  | —    | ?                        |
+| [7](../plans/plan/PLAN-07/plan.ncl)  | ?              | VS Code, pgAdmin, pnpm, psql, uv                                 | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, ? | ?                                                                | —                                      | pgAdmin                                          | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, VS Code, pnpm, psql, uv | Browser, Browser DevTools, VS Code | —    | Python interpreter, psql |
+| [8](../plans/plan/PLAN-08/plan.ncl)  | ?              | GitHub Actions, pytest, ?                                        | ?                                                                                         | ?                                                                | GitHub Actions                         | pytest                                           | ?                                                                                                               | ?                                  | —    | ?                        |
+| [9](../plans/plan/PLAN-09/plan.ncl)  | ?              | ?                                                                | Browser, OpenObserve, ?                                                                   | ?                                                                | Browser                                | OpenObserve                                      | ?                                                                                                               | ?                                  | —    | ?                        |
+| [10](../plans/plan/PLAN-10/plan.ncl) | ?              | ?                                                                | Docker Compose, Git, OpenObserve, psql, ?                                                 | ?                                                                | Docker Compose, Git, OpenObserve, psql | —                                                | ?                                                                                                               | ?                                  | —    | ?                        |
+| [11](../plans/plan/PLAN-11/plan.ncl) | ?              | ?                                                                | ?                                                                                         | ?                                                                | ?                                      | ?                                                | ?                                                                                                               | ?                                  | ?    | ?                        |
 
 ## Selections and prerequisites
 
@@ -37,8 +37,6 @@ Only earlier student practice supports an assumption or check.
 Exercise questions follow the final operation in their exercise.
 Quizzes take place before the week’s activities.
 
-- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Git (Assumed).
-  Prior practice unknown.
 - [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Course script (./lab) (Assumed).
   Prior practice unknown.
 - [W4 · CHECK@LAB-04//EX-01//build-demo](../plans/plan/PLAN-04/README.md#assessment-coverage) — Tested tools unknown (Individual practical).
@@ -57,42 +55,42 @@ Quizzes take place before the week’s activities.
 One recorded week means a single known appearance.
 Further uses may be missing.
 
-| Tool                                                              | First recorded                 | Later weeks                                                                         | Recorded weeks |
-| ----------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------- | -------------- |
-| [FastAPI](../../wiki/backend.md#fastapi)                          | [W6](#tool-fastapi)            | ?                                                                                   | 1              |
-| [Python debugger](../../wiki/backend.md#python-debugger)          | [W5](#tool-python-debugger)    | [W6](#tool-python-debugger)                                                         | 2              |
-| [Swagger UI](../../wiki/backend.md#swagger-ui)                    | ?                              | ?                                                                                   | 0              |
-| [Browser](../../wiki/browser.md#browser)                          | [W2](#tool-browser)            | [W5](#tool-browser), [W7](#tool-browser), [W9](#tool-browser)                       | 4              |
-| [Browser DevTools](../../wiki/browser.md#browser-devtools)        | [W5](#tool-browser-devtools)   | [W7](#tool-browser-devtools)                                                        | 2              |
-| [Docker](../../wiki/containers/storage.md#docker)                 | ?                              | ?                                                                                   | 0              |
-| [Docker Compose](../../wiki/containers/storage.md#docker-compose) | [W3](#tool-docker-compose)     | [W4](#tool-docker-compose), [W7](#tool-docker-compose), [W10](#tool-docker-compose) | 4              |
-| [pgAdmin](../../wiki/database.md#pgadmin)                         | [W7](#tool-pgadmin)            | ?                                                                                   | 1              |
-| [PostgreSQL](../../wiki/database.md#postgresql)                   | ?                              | ?                                                                                   | 0              |
-| [psql](../../wiki/database.md#psql)                               | [W7](#tool-psql)               | [W10](#tool-psql)                                                                   | 2              |
-| [direnv](../../wiki/devshell.md#direnv)                           | [W1](#tool-direnv)             | ?                                                                                   | 1              |
-| [GitLens](../../wiki/devshell.md#gitlens)                         | ?                              | ?                                                                                   | 0              |
-| [Nickel](../../wiki/devshell.md#nickel)                           | ?                              | ?                                                                                   | 0              |
-| [Nix](../../wiki/devshell.md#nix)                                 | [W1](#tool-nix)                | ?                                                                                   | 1              |
-| [pnpm](../../wiki/devshell.md#pnpm)                               | [W7](#tool-pnpm)               | ?                                                                                   | 1              |
-| [VS Code](../../wiki/devshell.md#vs-code)                         | [W7](#tool-vs-code)            | ?                                                                                   | 1              |
-| [Git](../../wiki/integration.md#git)                              | [W2](#tool-git)                | [W3](#tool-git), [W4](#tool-git), [W7](#tool-git), [W10](#tool-git)                 | 5              |
-| [GitHub](../../wiki/integration.md#github)                        | [W2](#tool-github)             | ?                                                                                   | 1              |
-| [GitHub Actions](../../wiki/integration.md#github-actions)        | [W8](#tool-github-actions)     | ?                                                                                   | 1              |
-| [Course script (./lab)](../../wiki/integration.md#lab-script)     | [W3](#tool-lab-script)         | ?                                                                                   | 1              |
-| [curl](../../wiki/networking.md#curl)                             | [W3](#tool-curl)               | [W4](#tool-curl)                                                                    | 2              |
-| [OpenObserve](../../wiki/observability.md#openobserve)            | [W4](#tool-openobserve)        | [W5](#tool-openobserve), [W9](#tool-openobserve), [W10](#tool-openobserve)          | 4              |
-| [Poe the Poet (poe)](../../wiki/python.md#poe)                    | ?                              | ?                                                                                   | 0              |
-| [Pyright](../../wiki/python.md#pyright)                           | ?                              | ?                                                                                   | 0              |
-| [Python interpreter](../../wiki/python.md#python-interpreter)     | [W1](#tool-python-interpreter) | [W7](#tool-python-interpreter)                                                      | 2              |
-| [Ruff](../../wiki/python.md#ruff)                                 | ?                              | ?                                                                                   | 0              |
-| [ty](../../wiki/python.md#ty)                                     | ?                              | ?                                                                                   | 0              |
-| [uv](../../wiki/python.md#uv)                                     | [W7](#tool-uv)                 | ?                                                                                   | 1              |
-| [jq](../../wiki/shell.md#jq)                                      | ?                              | ?                                                                                   | 0              |
-| [ripgrep](../../wiki/shell.md#ripgrep)                            | ?                              | ?                                                                                   | 0              |
-| [Terminal and shell](../../wiki/shell.md#terminal-and-shell)      | [W1](#tool-terminal-and-shell) | [W7](#tool-terminal-and-shell)                                                      | 2              |
-| [SSH](../../wiki/ssh.md#ssh)                                      | [W4](#tool-ssh)                | ?                                                                                   | 1              |
-| [Playwright](../../wiki/testing.md#playwright)                    | ?                              | ?                                                                                   | 0              |
-| [pytest](../../wiki/testing.md#pytest)                            | [W8](#tool-pytest)             | ?                                                                                   | 1              |
+| Tool                                                              | First recorded                 | Later weeks                                                                          | Recorded weeks |
+| ----------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------ | -------------- |
+| [FastAPI](../../wiki/backend.md#fastapi)                          | [W6](#tool-fastapi)            | ?                                                                                    | 1              |
+| [Python debugger](../../wiki/backend.md#python-debugger)          | [W5](#tool-python-debugger)    | [W6](#tool-python-debugger)                                                          | 2              |
+| [Swagger UI](../../wiki/backend.md#swagger-ui)                    | ?                              | ?                                                                                    | 0              |
+| [Browser](../../wiki/browser.md#browser)                          | [W2](#tool-browser)            | [W5](#tool-browser), [W7](#tool-browser), [W9](#tool-browser)                        | 4              |
+| [Browser DevTools](../../wiki/browser.md#browser-devtools)        | [W5](#tool-browser-devtools)   | [W7](#tool-browser-devtools)                                                         | 2              |
+| [Docker](../../wiki/containers/storage.md#docker)                 | [W1](#tool-docker)             | ?                                                                                    | 1              |
+| [Docker Compose](../../wiki/containers/storage.md#docker-compose) | [W3](#tool-docker-compose)     | [W4](#tool-docker-compose), [W7](#tool-docker-compose), [W10](#tool-docker-compose)  | 4              |
+| [pgAdmin](../../wiki/database.md#pgadmin)                         | [W7](#tool-pgadmin)            | ?                                                                                    | 1              |
+| [PostgreSQL](../../wiki/database.md#postgresql)                   | ?                              | ?                                                                                    | 0              |
+| [psql](../../wiki/database.md#psql)                               | [W7](#tool-psql)               | [W10](#tool-psql)                                                                    | 2              |
+| [direnv](../../wiki/devshell.md#direnv)                           | ?                              | ?                                                                                    | 0              |
+| [GitLens](../../wiki/devshell.md#gitlens)                         | ?                              | ?                                                                                    | 0              |
+| [Nickel](../../wiki/devshell.md#nickel)                           | ?                              | ?                                                                                    | 0              |
+| [Nix](../../wiki/devshell.md#nix)                                 | [W1](#tool-nix)                | ?                                                                                    | 1              |
+| [pnpm](../../wiki/devshell.md#pnpm)                               | [W7](#tool-pnpm)               | ?                                                                                    | 1              |
+| [VS Code](../../wiki/devshell.md#vs-code)                         | [W7](#tool-vs-code)            | ?                                                                                    | 1              |
+| [Git](../../wiki/integration.md#git)                              | [W1](#tool-git)                | [W2](#tool-git), [W3](#tool-git), [W4](#tool-git), [W7](#tool-git), [W10](#tool-git) | 6              |
+| [GitHub](../../wiki/integration.md#github)                        | [W1](#tool-github)             | [W2](#tool-github)                                                                   | 2              |
+| [GitHub Actions](../../wiki/integration.md#github-actions)        | [W8](#tool-github-actions)     | ?                                                                                    | 1              |
+| [Course script (./lab)](../../wiki/integration.md#lab-script)     | [W3](#tool-lab-script)         | ?                                                                                    | 1              |
+| [curl](../../wiki/networking.md#curl)                             | [W3](#tool-curl)               | [W4](#tool-curl)                                                                     | 2              |
+| [OpenObserve](../../wiki/observability.md#openobserve)            | [W4](#tool-openobserve)        | [W5](#tool-openobserve), [W9](#tool-openobserve), [W10](#tool-openobserve)           | 4              |
+| [Poe the Poet (poe)](../../wiki/python.md#poe)                    | ?                              | ?                                                                                    | 0              |
+| [Pyright](../../wiki/python.md#pyright)                           | ?                              | ?                                                                                    | 0              |
+| [Python interpreter](../../wiki/python.md#python-interpreter)     | [W1](#tool-python-interpreter) | [W7](#tool-python-interpreter)                                                       | 2              |
+| [Ruff](../../wiki/python.md#ruff)                                 | ?                              | ?                                                                                    | 0              |
+| [ty](../../wiki/python.md#ty)                                     | ?                              | ?                                                                                    | 0              |
+| [uv](../../wiki/python.md#uv)                                     | [W7](#tool-uv)                 | ?                                                                                    | 1              |
+| [jq](../../wiki/shell.md#jq)                                      | ?                              | ?                                                                                    | 0              |
+| [ripgrep](../../wiki/shell.md#ripgrep)                            | ?                              | ?                                                                                    | 0              |
+| [Terminal and shell](../../wiki/shell.md#terminal-and-shell)      | [W1](#tool-terminal-and-shell) | [W7](#tool-terminal-and-shell)                                                       | 2              |
+| [SSH](../../wiki/ssh.md#ssh)                                      | [W4](#tool-ssh)                | ?                                                                                    | 1              |
+| [Playwright](../../wiki/testing.md#playwright)                    | ?                              | ?                                                                                    | 0              |
+| [pytest](../../wiki/testing.md#pytest)                            | [W8](#tool-pytest)             | ?                                                                                    | 1              |
 
 ## Evidence
 
@@ -132,6 +130,13 @@ Further uses may be missing.
 - [W7 · ACT@LAB-07//EX-02//join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:join//match-request-id · Match the vote response’s X-Request-ID to the server event. · guided
 - [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
 - [W7 · ACT@LAB-07//EX-03//explain](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · Refresh as Ana and compare the live results response with the replay. · guided
+
+<a id="tool-docker"></a>
+
+### Docker
+
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
+- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 
 <a id="tool-docker-compose"></a>
 
@@ -183,17 +188,16 @@ Further uses may be missing.
 - [W7 · CHECK@LAB-07//EX-03//replay-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Proposed, guided
 - [W10 · lecture](../plans/plan/PLAN-10/plan.ncl#L21) — Mentioned
 
-<a id="tool-direnv"></a>
-
-### direnv
-
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L21) — Mentioned
-
 <a id="tool-nix"></a>
 
 ### Nix
 
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L21) — Demonstrated
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L68) — Demonstrated
+- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L73) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
+- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 
 <a id="tool-pnpm"></a>
 
@@ -213,6 +217,12 @@ Further uses may be missing.
 
 ### Git
 
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L68) — Demonstrated
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
+- [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L35) — Demonstrated
 - [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Assumed · OP@LAB-03//EX-04//ACT:repair//apply-mount-patch · Apply the supplied mount patch and inspect the diff.
 - [W4 · ACT@LAB-04//EX-01//verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout · Connect to the assigned VM and compare the checkout with the requested commit. · guided
@@ -228,6 +238,8 @@ Further uses may be missing.
 
 ### GitHub
 
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
+- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L35) — Demonstrated
 
 <a id="tool-github-actions"></a>
@@ -290,7 +302,15 @@ Further uses may be missing.
 
 ### Python interpreter
 
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L21) — Demonstrated
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L68) — Demonstrated
+- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L73) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
+- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
+- [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
+- [W1 · ACT@LAB-01//EX-03//capture](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:capture//capture · Capture a working switch and a missing script with separate streams and status. · guided
+- [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
 - [W7 · ACT@LAB-07//EX-03//compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · Record the inputs and counts for the change, candidate A and the restored baseline. · guided
 - [W7 · CHECK@LAB-07//EX-03//replay-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Proposed, guided
 - [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:judge//run-both-functions · Run both functions on identical inputs and compare totals and per-choice counts. · guided
@@ -312,7 +332,16 @@ Further uses may be missing.
 
 ### Terminal and shell
 
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L21) — Mentioned
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L68) — Demonstrated
+- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L73) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
+- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
+- [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
+- [W1 · ACT@LAB-01//EX-03//capture](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:capture//capture · Capture a working switch and a missing script with separate streams and status. · guided
+- [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
 - [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-01//ACT:start//reload-and-match · Reload as Mira, check both polls and match the response ID to the logged request and revision. · guided
 - [W7 · ACT@LAB-07//EX-02//join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:join//match-request-id · Match the vote response’s X-Request-ID to the server event. · guided
 

@@ -121,11 +121,13 @@ Keep exam minimums provisional pending [timing, TA agreement and institutional r
 **Lab exercises** · [EX@LAB-01//EX-01 · 1.
 Check your development environment](../plans/plan/PLAN-01/brief.md#exlab-01ex-01), [EX@LAB-01//EX-02 · 2.
 Run the vote counter](../plans/plan/PLAN-01/brief.md#exlab-01ex-02), [EX@LAB-01//EX-03 · 3.
-Review a patch and repeat the check](../plans/plan/PLAN-01/brief.md#exlab-01ex-03)
+Diagnose a failed run](../plans/plan/PLAN-01/brief.md#exlab-01ex-03)
 
 [Instructor notes](../delivery/lab-lifecycle.md)
 
 Software Project — Runnable foundation
+
+Did the tally start, and did it count the latest vote?
 
 **Lecture · 90 min**
 
@@ -149,7 +151,7 @@ Finish by running a known revision from a fresh checkout and recording any step 
 - 25 min — 2.
   Run the vote counter
 - 45 min — 3.
-  Review a patch and repeat the check
+  Diagnose a failed run
 
 **Target Bloom level** · Apply
 

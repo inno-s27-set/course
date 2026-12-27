@@ -41,7 +41,7 @@ class ReadinessTests(unittest.TestCase):
     def test_summary_and_pilot_comparison(self):
         page = render()
         self.assertEqual(page.count("](#week-"), len(load_plans()))
-        self.assertIn("| [1](#week-1) | Complete | Gaps | Gaps | Gaps |", page)
+        self.assertIn("| [1](#week-1) | Complete | Complete | Complete | Complete | Unknown | Unknown | pinned |", page)
         self.assertIn("| [3](#week-3) | Complete | Gaps | Complete | Gaps |", page)
         self.assertIn("EX@LAB-03//EX-01 incomplete checkpoint", page)
         self.assertIn("| [7](#week-7) | Complete | Gaps | Gaps | Complete |", page)

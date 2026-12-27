@@ -40,6 +40,27 @@ If it describes an alias or function, the shell has a definition for that name t
 
 [Missing command](devshell.md#missing-command) · [Unexpected version](devshell.md#different-versions) · [All concepts](README.md#concepts)
 
+<a id="standard-streams"></a>
+
+## Standard output and standard error
+
+A command can write results to standard output (stdout) and diagnostics to standard error (stderr).
+Both usually appear in the same terminal.
+A warning on stderr can accompany a valid result.
+
+> **Example.**
+> In an empty scratch directory, run `ls . missing >out 2>err` in Bash. Read `cat out` for the directory listing and `cat err` for the missing path. Repeating the command replaces both files.
+
+## Exit status
+
+The shell reports a number for a completed command.
+Zero conventionally signals success and other values depend on the command.
+In Bash, save `status=$?` immediately because another command replaces the status.
+Compare the result with the requirement even when the program reports success.
+
+> **Example.**
+> Run `printf 'total=3\n'` followed by `echo "$?"`. A zero means the print succeeded even if the expected total was four.
+
 ## Read a command that copies a workspace
 
 Read this illustration from the source directory in a Linux shell.

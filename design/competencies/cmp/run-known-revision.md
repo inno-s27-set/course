@@ -53,6 +53,23 @@ These proposals do not change grading rules.
   **Evidence.**
   Process-to-checkout evidence, a fresh fixture and a scoped smoke result.
 
+### Distinguish a startup failure from an incorrect result (`interpret-run`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Use supplied commands to distinguish a missing script from a completed run with incorrect output.
+  **Evidence.**
+  Standard output, standard error and exit status for both runs, with the expected result and a reason for each verdict.
+- **Intermediate.**
+  For a different failed run, select a control that distinguishes command lookup, program startup and result errors.
+  **Evidence.**
+  A justified control, matched observations and the earliest failure they establish.
+- **Advanced.**
+  When a wrapper hides a failed step, isolate that step and explain which success claims still hold.
+  **Evidence.**
+  Separate results and statuses for the wrapper and the underlying step with a bounded conclusion.
+
 ### Judge readiness from revision and test evidence (`judge-readiness`)
 
 **Entry** Pending · **Minimum** Pending · **Target** Pending

@@ -105,7 +105,7 @@ class ReviewTests(unittest.TestCase):
                         for q in ex.get("checkpoint", {}).get("checks", []))
         self.assertEqual({r[0] for r in db.execute("SELECT id FROM item WHERE kind='Check'")}, expected)
         self.assertEqual(dict(db.execute("SELECT id,checks FROM coverage WHERE NOT checks")),
-                         {"setup": 0, "defense": 0})
+                         {"defense": 0})
 
     def test_cmp_review(self):
         db = self.build()

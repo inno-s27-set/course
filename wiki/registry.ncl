@@ -43,6 +43,7 @@
     "database" = topics."database".concepts,
     "architecture" = topics."architecture".concepts,
     "infrastructure" = topics."infrastructure".concepts,
+    "python" = topics."python".concepts,
   },
   tools = {
     "devshell" = topics."devshell".tools,

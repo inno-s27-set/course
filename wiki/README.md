@@ -42,6 +42,8 @@ Open a link in a new tab to keep your place in the lab.
 - [Nix devShell](devshell.md#compare-command-lookup) (development shell) — Which copy of a tool does the lab use?
 - [Shell sessions](shell.md#shell-sessions) — Why does a command work in only one terminal?
 - [PATH](shell.md#path) (search path) — How does the shell choose between two copies?
+- [Standard output and standard error](shell.md#standard-streams)
+- [Exit status](shell.md#exit-status)
 - [SSH keys](ssh.md#ssh-keys) — Which key belongs on the VM?
 - [Container writable layer](containers/storage.md#container-writable-layer)
 - [Named volume](containers/storage.md#named-volume)
@@ -76,6 +78,7 @@ Open a link in a new tab to keep your place in the lab.
 - [Current state and event history](database.md#current-state-and-event-history)
 - [Server (client-server architecture)](architecture.md#server)
 - [Server (machine)](infrastructure.md#server)
+- [Python dictionary](python.md#dictionary)
 
 ## Principles
 

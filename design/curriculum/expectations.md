@@ -75,6 +75,7 @@ Each judgment applies to one action.
 | [Reproduce a discrepancy](../competencies/cmp/reproduce-discrepancy.md)                         | Find a nearby working case                             | Pending       | Pending      | Pending      |
 | [Run a known revision](../competencies/cmp/run-known-revision.md)                               | Match a checkout to the requested revision             | Pending       | Pending      | Pending      |
 | [Run a known revision](../competencies/cmp/run-known-revision.md)                               | Start a repeatable smoke check                         | Pending       | Pending      | Pending      |
+| [Run a known revision](../competencies/cmp/run-known-revision.md)                               | Distinguish a startup failure from an incorrect result | Pending       | Pending      | Pending      |
 | [Run a known revision](../competencies/cmp/run-known-revision.md)                               | Judge readiness from revision and test evidence        | Pending       | Pending      | Pending      |
 | [Trace system behavior](../competencies/cmp/trace-behavior.md)                                  | Predict a visible state change                         | Pending       | Pending      | Pending      |
 | [Trace system behavior](../competencies/cmp/trace-behavior.md)                                  | Match observations across a boundary                   | Pending       | Pending      | Pending      |

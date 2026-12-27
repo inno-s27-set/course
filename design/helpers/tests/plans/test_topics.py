@@ -48,7 +48,8 @@ class TopicTests(PlanTestCase):
                 op.pop("knowledge", None)
                 op.pop("competencies", None)
         pages = views(plans, self.root)
-        for ident in ("PLAN-01", "PLAN-07"):
+        self.assertIn("## Teaching links", pages[self.records / "PLAN-01/README.md"])
+        for ident in ("PLAN-02", "PLAN-07"):
             self.assertNotIn("## Teaching links", pages[self.records / ident / "README.md"])
         self.assertIn("capture Ana’s switch to B", pages[self.records / "PLAN-07/README.md"])
 
@@ -68,7 +69,7 @@ class TopicTests(PlanTestCase):
         plan = plans["persistence"]
         plan["reviewed-items"] = ["CONCEPT@TOPIC:containers/storage//container-writable-layer"]
         page = views(plans, self.root)[CURRICULUM / "topic-coverage.md"]
-        self.assertIn("[Lecture](../plans/plan/PLAN-01/plan.ncl)", page)
+        self.assertIn("[predict-latest-choice](../plans/plan/PLAN-01/README.md#operations-and-tools)", page)
         rows = {
             line[3:line.index(" · ")]: line for line in page.splitlines()
             if line.startswith("| [") and "PLAN-03/" in line

@@ -58,6 +58,7 @@ let r = import "registry.ncl" in
 
   concepts | terms id = {
     devshell = {
+      course-term = true,
       kind = "concept",
       title = "Nix devShell",
       aliases = ["development shell"],

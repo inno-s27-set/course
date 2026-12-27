@@ -13,7 +13,7 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 
 |           Week | Outline  | Learning design | Activity design | Implementation specification | Instructor review | Rehearsal | Build       |
 | -------------: | -------- | --------------- | --------------- | ---------------------------- | ----------------- | --------- | ----------- |
-|   [1](#week-1) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [1](#week-1) | Complete | Complete        | Complete        | Complete                     | Unknown           | Unknown   | pinned      |
 |   [2](#week-2) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [3](#week-3) | Complete | Gaps            | Complete        | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [4](#week-4) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
@@ -29,25 +29,9 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 
 [Plan](plan/PLAN-01/plan.ncl) · draft · [Brief](plan/PLAN-01/brief.md) · [Exercises](plan/PLAN-01/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `31d2332d6484fc2a676f89490df9b5bee01eb0acf78bd62083371a5357ab76b6`
+Input revision `7b8fbaac3fdb5504d7e40e350fe79cac93699b824fccfeb2d26d8bebb6923527`
 
-- **Learning design** · [Plan](plan/PLAN-01/plan.ncl)
-  - checks
-  - No practice mapped to indicator levels
-  - EX@LAB-01//EX-01 incomplete checkpoint
-  - EX@LAB-01//EX-02 incomplete checkpoint
-  - EX@LAB-01//EX-03 incomplete checkpoint
-- **Activity design** · [Plan](plan/PLAN-01/plan.ncl)
-  - staff-tools unknown
-  - lecture activities unknown
-  - lab activities unknown
-- **Implementation specification** · [Brief](plan/PLAN-01/brief.md)
-  - Define activities for the scheduled exercises.
-  - Specify the lecture activities and their software needs.
-  - Identify the checks and their evidence.
-  - EX@LAB-01//EX-01 lacks a lab implementation.
-  - EX@LAB-01//EX-02 lacks a lab implementation.
-  - EX@LAB-01//EX-03 lacks a lab implementation.
+- Lecture · Reviewed absence of mentioned-tools.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
@@ -208,7 +192,7 @@ Input revision `846fc4c246016655ebe530c7b5887b30188cb6ba8a7af16fe94460802ea13684
 
 [Plan](plan/PLAN-07/plan.ncl) · draft · [Brief](plan/PLAN-07/brief.md) · [Exercises](plan/PLAN-07/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `46d099b2068b61113da350a3454ab3c1f35c95f52c817249c093633810afd971`
+Input revision `3bba40e526d6a1448e3a8aaed3d5c834c8ad27f86278d1f79e015c49f5986563`
 
 - **Learning design** · [Plan](plan/PLAN-07/plan.ncl)
   - CHECK@QUIZ-07//q1 assessment levels unresolved

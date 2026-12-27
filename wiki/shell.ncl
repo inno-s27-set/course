@@ -4,7 +4,31 @@ let r = import "registry.ncl" in
   id = "TOPIC:shell",
 
   concepts | terms id = {
+    standard-streams = {
+      kind = "concept",
+      course-term = true,
+      title = "Standard output and standard error",
+      definition = m%"
+        A command can write results to standard output (stdout) and diagnostics to standard error (stderr).
+        Both usually appear in the same terminal.
+        A warning on stderr can accompany a valid result.
+      "%,
+      examples = [{ body = m%"In an empty scratch directory, run `ls . missing >out 2>err` in Bash. Read `cat out` for the directory listing and `cat err` for the missing path. Repeating the command replaces both files."% }],
+    },
+    exit-status = {
+      kind = "concept",
+      course-term = true,
+      title = "Exit status",
+      definition = m%"
+        The shell reports a number for a completed command.
+        Zero conventionally signals success and other values depend on the command.
+        In Bash, save `status=$?` immediately because another command replaces the status.
+        Compare the result with the requirement even when the program reports success.
+      "%,
+      examples = [{ body = m%"Run `printf 'total=3\n'` followed by `echo "$?"`. A zero means the print succeeded even if the expected total was four."% }],
+    },
     shell-session = {
+      course-term = true,
       kind = "concept",
       target = "shell-sessions",
       title = "Shell sessions",
@@ -23,6 +47,7 @@ let r = import "registry.ncl" in
       "%,
     },
     path = {
+      course-term = true,
       kind = "concept",
       title = "PATH",
       aliases = ["search path"],
@@ -92,6 +117,8 @@ let r = import "registry.ncl" in
     sections = [
       concepts.shell-session,
       concepts.path,
+      concepts.standard-streams,
+      concepts.exit-status,
       {
         title = "Read a command that copies a workspace",
         body = m%"
