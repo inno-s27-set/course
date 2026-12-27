@@ -9,7 +9,7 @@ from unittest.mock import patch
 from render import render_coverage
 from render import render_revision
 from course_coverage import Event, analyze, load_course, scheduled_events
-from plans import HELPERS, export_nickel, load_plans, operation_slug
+from plans import HELPERS, export_nickel, load_plans
 
 
 PLAN = "PLAN-01"
@@ -227,28 +227,22 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(len(edges), count)
             self.assertTrue(all(e["reason"] and e["source"].startswith(prefix) for e in edges))
 
-    def test_one_operation_updates_both_reports_once(self):
-        annotation = dict(item=ITEM, role="practise", evidence="planned", refines=True,
-                          scope="Compare the original checkout")
+    def test_one_operation_creates_one_demand(self):
         operation = self.plan["activities"][0]["operations"][0]
-        operation.update(practises=[ITEM], **{"teaching-evidence": [annotation]})
+        operation.update(practises=[ITEM])
         self.plan.update(title="Revisions", key="revisions")
         del self.plan["coverage"]
         with patch("course_coverage.load_plans", return_value={PLAN: self.plan}):
-            for prompt in ("Compare the original checkout", "Compare the updated checkout"):
-                annotation["scope"] = prompt
-                course = load_course()
-                self.assertEqual(len(course.events), 1)
-                self.assertEqual(len(course.demands), 1)
-                self.assertEqual(render_revision.render(course).count(prompt), 1)
-                instructor = render_coverage.render(course)
-                self.assertEqual(instructor.count(prompt), 1)
-                self.assertIn("No weekly review.", instructor)
-                self.assertEqual(course.demands[0].introduction, "unknown")
+            course = load_course()
+            self.assertEqual(len(course.events), 1)
+            self.assertEqual(len(course.demands), 1)
+            instructor = render_coverage.render(course)
+            self.assertIn("No weekly review.", instructor)
+            self.assertEqual(course.demands[0].introduction, "unknown")
 
     def test_course_judgments_dependencies_and_privacy(self):
         course = load_course()
-        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 443, "authored": 151})
+        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 366})
         self.assertEqual(len(course.reviews), 11)
         self.assertEqual(sum(len(r["assumptions"]) for r in course.reviews.values()), 19)
         limits = [b for r in course.reviews.values() for b in r["reviews"]]
@@ -276,14 +270,9 @@ class CoverageTests(unittest.TestCase):
         fixture = export_nickel(HELPERS / "fixtures/coverage.ncl")
         plan = next(p for p in plans.values() if p["id"] == "PLAN-04")
         plan["coverage"] = {k: fixture[k] for k in ("entry", "diagnostics", "assumptions", "reviews")}
-        op = next(op for step in plan["activities"] for op in step.get("operations", [])
-                  if operation_slug(op) == "check-viewer-binding")
-        op.setdefault("teaching-evidence", []).extend(fixture["teaching-evidence"])
         course = analyze(plans, fixture["intrinsic"])
         self.assertEqual(len(course.plans), 11)
         self.assertTrue(any(d.path[-1].unresolved for d in course.demands))
-        self.assertTrue(any(d.introduction == "assumed on entry" and d.diagnostics
-                            for d in course.demands))
         scheduled = [e for e in course.events if e.at.get("check") == "CHECK@LAB-03//EX-02//recovery-demo"]
         self.assertTrue(any(e.item.startswith("TOOL@") for e in scheduled))
         self.assertTrue(all(e.at["_position"] for e in scheduled))

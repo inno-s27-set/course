@@ -51,14 +51,6 @@ class OperationLevelTests(unittest.TestCase):
         self.assertIn("practice (guided)", report)
         self.assertIn("assume (independent)", report)
 
-    def test_teaching_evidence_resolves_only_catalogued_levels(self):
-        evidence = dict(item=INTERMEDIATE, role="assume", evidence="planned")
-        self.step["teaching-evidence"] = [evidence]
-        self.assertEqual(analyze(self.plans).events[0].item, INTERMEDIATE)
-        evidence["item"] = INTERMEDIATE.replace("compare-rows", "missing")
-        with self.assertRaisesRegex(ValueError, "Unknown evidence item"):
-            analyze(self.plans)
-
     def test_unresolved_proficiency_and_invalid_references(self):
         op = self.step["operations"][1]
         op["practises"] = ["CMP:inspect-stored-state"]

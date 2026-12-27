@@ -20,6 +20,7 @@ class RegistryTests(unittest.TestCase):
         self.design = self.course / "design"
         copytree(HELPERS.parent / "competencies", self.design / "competencies")
         copy(HELPERS.parent / "contracts.ncl", self.design)
+        copy(HELPERS.parent / "registry-ids.ncl", self.design)
         (self.design / "curriculum").mkdir()
         copy(HELPERS.parent / "curriculum/expectations.md", self.design / "curriculum")
         copytree(HELPERS.parents[1] / "wiki", self.course / "wiki")
@@ -110,6 +111,18 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(registry["topics"], wiki["topics"])
         for key, example in wiki["examples"].items():
             self.assertEqual(registry["examples"][key], {**example, "id": f"EXAMPLE:{key}"})
+
+    def test_operation_index_tracks_registry(self):
+        index = self.design / "registry-ids.ncl"
+        registry = export(self.output)
+        ids = {entry["id"] for group in ("concepts", "principles", "tools", "competencies")
+               for entry in registry[group].values()}
+        ids.update(level["id"] for cmp in registry["competencies"].values()
+                   for item in cmp["indicators"].values() for level in item["levels"].values())
+        self.assertEqual(export(index), sorted(ids))
+        index.write_text("[]")
+        with self.assertRaisesRegex(ValueError, "Stale registry-ids"):
+            generate(self.design, check=True)
 
     def test_stale_registry(self):
         self.output.write_text(self.output.read_text().replace("wiki.concepts.database.composite-key", "wiki.concepts.database.unknown"))

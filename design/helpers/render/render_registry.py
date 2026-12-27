@@ -32,15 +32,26 @@ def generate(design, check):
                 lines.append(f'    {term["key"]} = wiki.{paths[ref]},')
         lines.append("  },")
     lines.append("  competencies = {")
+    # Keep the ID index independent of the competency imports. Those records
+    # use contracts.ncl, which needs to validate operation references.
+    ids = set(terms)
     for record in competency_records(design, check=True).values():
+        ids.add(record["id"])
+        for indicator in record["indicators"].values():
+            ids.update(level["id"] for level in indicator["levels"].values())
         key = record["key"]
         lines.append(f'    {key} = import "competencies/cmp/{key}.ncl",')
     lines.append("  },")
     result = "\n".join([*lines, "}", ""])
-    output = design / "registry.ncl"
+    write_registry(design / "registry.ncl", result, check)
+    index = [notice, "[", *(f'  "{ref}",' for ref in sorted(ids)), "]", ""]
+    write_registry(design / "registry-ids.ncl", "\n".join(index), check)
+
+
+def write_registry(output, result, check):
     if check:
         if not output.is_file() or output.read_text() != result:
-            raise ValueError("Stale registry.ncl. Run uv run python design/helpers/render/render_registry.py")
+            raise ValueError(f"Stale {output.name}. Run uv run python design/helpers/render/render_registry.py")
     else:
         output.write_text(result)
 

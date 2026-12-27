@@ -11,8 +11,6 @@ The [prerequisite graph](../prerequisites.ncl) collects shared requirements from
 It applies to every week.
 Keep requirements specific to one decision with its operation, as described in the [authoring guide](../../helpers/README.md#review-preparation-before-use).
 
-Add `teaching-evidence` to the slide, activity, operation or check that owns the action.
-See the [authoring guide](../../helpers/README.md#review-preparation-before-use) for readings, quiz questions and refinements.
 The [inventory](inventory.md#results-after-migration) compares the reports with the original eleven files.
 
 An explicit `introduce` records an explanation.

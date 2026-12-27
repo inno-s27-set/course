@@ -30,6 +30,7 @@ class ExerciseTests(unittest.TestCase):
             path.parent.mkdir(parents=True)
             path.write_text(text)
         (self.design / "contracts.ncl").symlink_to(Path(__file__).parents[2] / "contracts.ncl")
+        (self.design / "registry-ids.ncl").symlink_to(Path(__file__).parents[2] / "registry-ids.ncl")
         self.lab = self.exercise.parents[2] / "lab.ncl"
         self.lab.write_text(LAB)
 

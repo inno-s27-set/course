@@ -272,6 +272,8 @@ Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
 
 [The registry](../registry.ncl) exposes `topics`, `examples`, `concepts`, `principles`, `tools` and `competencies`.
+The same renderer generates the [ID index](../registry-ids.ncl) used by operation contracts.
+This lets Nickel reject unknown references without importing competency records back into their own contracts.
 All bindings expose records.
 Use `.id` where a string reference is required.
 Use `r.tools.docker-compose.title` for a label and `r.tools.docker-compose.id` for a string reference.
@@ -420,6 +422,15 @@ The exercise contract derives its own `checkpoint.checks` array.
 Local question keys may recur in different exercises.
 Use the full scheduled check ID in competency mappings and coverage reviews.
 Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
+
+The [operation-based check fixture](fixtures/operation-checks.ncl) shows the Nickel format for the migration.
+Keep existing course checks in their current format until the renderers and curriculum reports support the new records.
+Use `expected` for the overall acceptance criteria and `operation-order` for one valid solution.
+Attach knowledge actions and competency levels to the step that reveals them.
+Write prerequisites in `requires` and tools used in `tools`.
+Keep `ta-instructions`, `hint` and `limitations` private.
+Exercise checks inherit capabilities from the exercise.
+For standalone checks, use `contracts.scoped-check-definitions` with the plan, lab or quiz ID to qualify operation IDs.
 
 Run `uv run python -B design/helpers/plans.py` to check lecture sessions, the labs pin, Nickel sources and all weekly plans.
 Validation requires the pinned labs checkout and reports the number of weekly plans validated.
@@ -844,9 +855,7 @@ Keep the explanation in `scope`.
 Both renderers need the private assessment checkout to resolve each scheduled quiz ID.
 Run `git submodule update --init --checkout -- assessment` from the repository root.
 
-- Put `teaching-evidence` on the slide, activity, operation or check that elicits the action.
-  A draft exercise can carry a prompt directly, with `timing = "unknown"` when its order is unclear.
-  Use `check-evidence` for the weekly summary check and `sampling` for a quiz question.
+- Use `check-evidence` for the weekly summary check and `sampling` for a quiz question.
   Plans import [exam](../assessment/exam.ncl) and [Software Project](../curriculum/swp-evidence.ncl) evidence by key.
 - Give each action its own item, role and evidence stream.
   Record performance, guidance, support and scope where known, and give local demands a reason.
@@ -855,10 +864,7 @@ Run `git submodule update --init --checkout -- assessment` from the repository r
   An authored prompt establishes only the help recorded for that prompt.
 - Set `refines = true` only to add detail to one existing scheduled action with the same item and role.
   Separate actions on the same item stay separate by default.
-  The [inventory](../curriculum/reviews/inventory.md) lists the four refinements.
-- For an assigned wiki reading, reference its ID from `readings` in `reading-evidence` as `assignment`.
-  Give the passage, completion timing and any teaching or demands in `teaching-evidence`.
-  Listing a reading alone gives no preparation credit.
+- Listing a reading alone gives no preparation credit.
 
 With the [instructor checkout](../labs/lifecycle.md#instructor-checkout), run these commands from the repository root.
 

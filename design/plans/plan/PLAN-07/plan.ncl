@@ -1,4 +1,3 @@
-let r = import "../../../registry.ncl" in
 let contracts = import "../../../contracts.ncl" in
 let { resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-07/session.ncl" in
@@ -32,24 +31,6 @@ let lookup = session.activity.lookup in
   check-order | not_exported = ["quiz"],
   check-by-id | not_exported | contracts.check-definitions = {
     quiz = {
-      teaching-evidence = [
-        {
-          item = r.competencies.evaluate-check.id,
-          role = "check",
-          evidence = "planned",
-          performance = "changed-case",
-          guidance = "independent",
-          location = "quiz",
-          anchor = "Proposed paper claim",
-          timing = "unknown",
-          locator = "checks.quiz",
-          scope = "Judge a different claim",
-          support = m%"
-            Paper inputs supplied.
-            Separate from QUIZ-07.
-          "%,
-        },
-      ],
       no-software = "Use supplied test inputs on paper.",
       tested-tools = [],
       kind = "Proposed quiz",

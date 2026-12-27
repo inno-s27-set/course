@@ -15,6 +15,7 @@ class CompetencyTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.design = Path(directory.name)
         copy(HELPERS.parent / "contracts.ncl", self.design)
+        copy(HELPERS.parent / "registry-ids.ncl", self.design)
         (self.design / "curriculum").mkdir()
         copy(HELPERS.parent / "curriculum/expectations.md", self.design / "curriculum")
         folder = copytree(HELPERS.parent / "competencies", self.design / "competencies")

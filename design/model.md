@@ -273,7 +273,7 @@ Only a scoped, complete review supports a claim of absence.
   Match decisions using the item ID and `scope_id`.
   Reference unsupported predictions from the [assumptions catalogue](assumptions/coverage.ncl).
   In `diagnostics`, identify the sampled learners and action in `scope` and record only the observed result.
-- In `reading-evidence`, cite the assignment and exact passage, schedule completion and list both teaching and prerequisites.
+- In `reading-evidence`, cite the assignment and exact passage and schedule completion.
   In `reviews`, identify the source, scope, limits and last point examined in `through`.
   Use separate records for planned and authored evidence.
   A partial or unavailable source leaves the affected judgement open.

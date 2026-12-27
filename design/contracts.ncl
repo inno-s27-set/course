@@ -18,7 +18,8 @@ let CompetencyId = std.string.Matches "^CMP:%{Segment}$" in
 let ToolId = Reference "^TOOL@TOPIC:%{TopicPath}//%{Segment}$" in
 let LocalId = std.string.Matches "^%{Segment}$" in
 let Scope = "(PLAN-[0-9]{2}|LAB-[0-9]{2}//EX-[0-9]{2})//" in
-let OperationId = std.string.Matches "^(%{Segment}|OP@%{Scope}ACT:%{Segment}//%{Segment})$" in
+let ActivityOperationId = std.string.Matches "^(%{Segment}|OP@%{Scope}ACT:%{Segment}//%{Segment})$" in
+let OperationId = std.string.Matches "^(%{Segment}|OP@%{Scope}(ACT|CHECK):%{Segment}//%{Segment}|OP@(LAB|QUIZ)-[0-9]{2}//CHECK:%{Segment}//%{Segment})$" in
 let Role = Choice ["assume", "introduce", "guided", "independent", "practise"] in
 let Teaching =
   std.contract.Sequence [
@@ -87,22 +88,67 @@ let Evidence =
     refines | optional | Bool,
   }
 in
-let Operation = {
-  teaching-evidence | optional | Evidence,
-  # `key` is the local slug; `id` is that slug or the full OP@ identity.
-  key | optional | LocalId,
-  id | OperationId | default = key,
+# Resolve direct references before comparing IDs. The registry itself imports
+# these contracts when building competency records.
+let Registered = fun reference =>
+  std.contract.Sequence [
+    reference,
+    std.contract.from_predicate (fun id => std.array.elem id (import "registry-ids.ncl")),
+  ]
+in
+let Direct = fun reference =>
+  std.contract.Sequence [std.contract.from_predicate std.is_record, Registered reference]
+in
+let Term = Direct (Reference "^(CONCEPT|PRIN)@TOPIC:%{TopicPath}//%{Segment}$") in
+let Objectives =
+  std.contract.Sequence [
+    Array { item | Term, actions | Actions },
+    std.contract.from_predicate (fun entries =>
+      let items = std.array.map (fun entry => entry.item) entries in
+      items == std.array.dedup items
+    ),
+  ]
+in
+let SolutionStep = fun reference =>
+  {
+    key | optional | LocalId,
+    id | OperationId | default = key,
+    action | Text,
+    result | Text,
+    tools | optional | Array (reference ToolId) | Unique,
+    requires | optional | Array (reference OperationItem) | Unique,
+    competencies | optional | Array (Direct LevelRef) | Unique,
+  }
+in
+let DistinctTargets =
+  std.contract.from_predicate (fun op =>
+    let get = fun field => std.record.get_or field [] op in
+    let targets = get "competencies" @ std.array.map (fun entry => entry.item) (get "knowledge") in
+    std.array.all (fun item => !(std.array.elem item targets)) (get "requires")
+  )
+in
+let Targets = (SolutionStep Direct) & { knowledge | optional | Objectives } in
+let CheckOperation = std.contract.Sequence [Targets, DistinctTargets] in
+let ActivityStep = {
+  id | ActivityOperationId,
   action | Title,
   result | Title,
   role | Role,
-  tools | optional | Array ToolId | Unique,
-  requires | optional | Array OperationItem | Unique,
-  introduces | optional | Array OperationItem | Unique,
-  practises | optional | Array OperationItem | Unique,
-  knowledge | optional | Knowledge,
+  introduces | optional | Array (Registered OperationItem) | Unique,
+  practises | optional | Array (Registered OperationItem) | Unique,
   changed-case | optional | Bool,
   support | optional | Text,
 }
+in
+# Legacy activities can still use ID strings and a knowledge map.
+let LegacyOperation = (SolutionStep Registered) & ActivityStep & { knowledge | optional | Knowledge } in
+let Operation =
+  std.contract.custom (fun label op =>
+    if std.record.has_field "competencies" op || std.is_array (std.record.get_or "knowledge" null op) then
+      std.contract.check (std.contract.Sequence [Targets & ActivityStep, DistinctTargets]) label op
+    else
+      std.contract.check LegacyOperation label op
+  )
 in
 let Problem = {
   kind | [| 'Problem |] | default = 'Problem,
@@ -113,7 +159,6 @@ let Problem = {
 }
 in
 let Activity = {
-  teaching-evidence | optional | Evidence,
   problem | optional | Problem,
   # `key` is the local slug; `id` is that slug or the full ACT@ identity.
   key | optional | LocalId,
@@ -154,8 +199,7 @@ let SlideCoverage = {
   tradeoff | optional,
 }
 in
-let Check = {
-  teaching-evidence | optional | Evidence,
+let LegacyCheck = {
   kind | doc "Form of assessment, such as a demonstration or written explanation." | Text,
   evidence | doc "Observations or artifacts a reviewer can inspect under the stated conditions." | Text,
   limit | doc "What the evidence alone cannot establish." | Text,
@@ -170,13 +214,67 @@ let Check = {
   no-software | doc "Why the check needs no software. Use instead of software-need." | optional | Text,
 }
 in
+let Check = {
+  kind | [| 'Demonstration, 'OralExplanation, 'WrittenResponse, 'ArtifactInspection, 'Quiz |],
+  prompt | Text,
+  expected | Text,
+  guidance | Guidance,
+  ta-instructions | optional | Text,
+  hint | optional | Text,
+  limitations | optional | Text,
+  tested-tools | optional | Array (Direct ToolId) | Unique,
+  operation-order | not_exported | Array LocalId,
+  operation | not_exported,
+  operations | Array CheckOperation =
+    Ordered
+      operation-order
+      (
+        std.record.map
+          (fun slug step =>
+            step
+            & {
+              key = slug,
+              id = if operation-scope == null then slug else "OP@%{operation-scope}//%{slug}",
+            }
+          )
+          operation
+      ),
+  operation-scope | not_exported | default = null,
+}
+in
+let Software = {
+  software-need | optional | Text,
+  no-software | optional | Text,
+}
+in
+let Standalone =
+  std.contract.Sequence [
+    Check & Software & {
+      id | LocalId,
+      operation-scope | std.string.Matches "^(PLAN|LAB|QUIZ)-[0-9]{2}//CHECK:%{Segment}$",
+    },
+    std.contract.from_predicate (fun check =>
+      std.string.is_match "//CHECK:%{check.id}$" check.operation-scope
+      && !(std.record.has_field "software-need" check && std.record.has_field "no-software" check)
+    ),
+  ]
+in
+let CheckContract = fun legacy current =>
+  std.contract.custom (fun label value =>
+    std.contract.check (if std.is_string value.kind then legacy else current) label value
+  )
+in
+let Question =
+  CheckContract
+    (LegacyCheck & { prompt | Title, hint | optional | Title })
+    Check
+in
 let WithLocalIds =
   std.contract.custom (fun _ definitions =>
     'Ok (std.record.map (fun name body => body & { id = name }) definitions)
   )
 in
 let Slide = {
-  teaching-evidence | optional | Evidence,
   id | LocalId,
   teaching | Teaching | default = {},
   boppps | optional | BopppsPhase,
@@ -187,7 +285,7 @@ in
   title = Title,
   choice = Choice,
   guidance = Guidance,
-  teaching-evidence = Evidence,
+  evidence = Evidence,
   performance = Performance,
   timing = Timing,
   unique = Unique,
@@ -279,26 +377,40 @@ in
       std.record.update "operations" operations activity
     ),
   check-definitions = WithLocalIds,
-  check = Check & { id | LocalId },
+  scoped-check-definitions = fun scope =>
+    std.contract.custom (fun _ definitions =>
+      'Ok (
+        std.record.map
+          (fun slug body =>
+            body & { id = slug, operation-scope = "%{scope}//CHECK:%{slug}" }
+          )
+          definitions
+      )
+    ),
+  check = CheckContract (LegacyCheck & { id | LocalId }) Standalone,
   check-ref = std.string.Matches "^(%{Segment}|CHECK@LAB-[0-9]{2}//EX-[0-9]{2}//%{Segment})$",
   checkpoint = {
-    scope | doc "Lab and exercise prefix supplied by the schedule." | not_exported | default = null,
+    scope
+      | doc "Lab and exercise prefix supplied by the schedule."
+      | not_exported
+      | std.contract.from_predicate (fun value => value == null || std.string.is_match "^LAB-[0-9]{2}//EX-[0-9]{2}$" value)
+      | default = null,
     check-order | doc "Each question key exactly once in display order." | not_exported | Array LocalId,
     check-by-id
       | doc "Questions keyed by local ID for one end-of-exercise checkpoint."
       | not_exported
-      | {
-        _ : Check
-        & {
-          prompt | doc "Question published for students and available to the TA." | Title,
-          hint | doc "Private suggestion a TA can offer if students need help." | optional | Title,
-        }
-      },
+      | { _ : Question },
     checks | doc "Ordered questions with IDs derived from the schedule and local keys." =
       let definitions =
         std.record.map
           (fun slug question =>
             question
+            & (
+              if std.is_string question.kind || scope == null then
+                {}
+              else
+                { operation-scope = "%{scope}//CHECK:%{slug}" }
+            )
             & {
               key = slug,
               id = if scope == null then slug else "CHECK@%{scope}//%{slug}",

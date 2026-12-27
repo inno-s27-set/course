@@ -122,17 +122,13 @@ def local_evidence(plan):
     ident = plan["id"]
     week = f"{plan['week']:02}"
     plan_file = f"design/plans/plan/{ident}/plan.ncl"
-    lecture_file = f"lectures/lecture-{week}/session.ncl"
-    lab_file = f"labs/lab-{week}/lab/lab.ncl"
 
-    def rows(owner, source, location, field="teaching-evidence", **point):
+    def rows(owner, source, location, field):
         for annotation in owner.get(field, []):
             data = annotation.copy()
-            at = dict(plan=ident, location=location, **point)
+            at = dict(plan=ident, location=location)
             for key in ("location", "anchor", "timing"):
                 if key in data:
-                    if key in point:
-                        raise ValueError(f"Conflicting {key} at {point}")
                     at[key] = data.pop(key)
             if "locator" in data and "source" in data:
                 raise ValueError(f"Conflicting citations at {at}")
@@ -150,42 +146,10 @@ def local_evidence(plan):
     yield from rows(plan, plan_file, "lab", "check-evidence")
     yield from rows(plan, "design/curriculum/swp-evidence.ncl", "software-project", "swp-evidence")
     yield from rows(plan, "design/assessment/exam.ncl", "exam", "exam-evidence")
-    lecture = plan.get("lecture", {})
-    for slide in lecture.get("slides", []):
-        yield from rows(slide, lecture_file, "lecture", slide=slide["id"])
-    lab = plan.get("lab", {})
-    yield from rows(lab, lab_file, "lab")
-    sources = {}
-    for ref, exercise in plan.get("exercises", {}).items():
-        key = ref.split("//")[-1]
-        sources[ref] = f"labs/lab-{week}/lab/exercises/exercise-{key[-2:]}/exercise.ncl"
-        yield from rows(exercise, sources[ref], "lab", exercise=key)
-    for step in lecture.get("activities", []) + plan.get("activities", []):
-        point = dict(activity=activity_local(step["id"]))
-        source, location = lecture_file, "lecture"
-        if "exercise" in step:
-            ref = step["exercise"]
-            point["exercise"] = ref.split("//")[-1]
-            source, location = sources[ref], "lab"
-        yield from rows(step, source, location, **point)
-        for op in step.get("operations", []):
-            yield from rows(op, source, location, **point, operation=op["id"])
-    lab_checks = {check["id"] for check in lab.get("checks", [])}
-    for check in plan.get("checks", []):
-        source = lab_file if check["id"] in lab_checks else plan_file
-        point = dict(check=check["id"])
-        if "checkpoint" in check:
-            ref = check["checkpoint"]
-            source = sources[ref]
-            point["exercise"] = ref.split("//")[-1]
-        yield from rows(check, source, "lab", **point)
-
     for reading in plan.get("reading-evidence", []):
         ref = reading["assignment"]
         if ref not in plan.get("readings", []) or ref not in wiki_readings():
             raise ValueError(f"Unknown reading assignment {ref} in {ident}")
-        source = f"wiki/{wiki_readings()[ref]['page']} · {reading['passage']}"
-        yield from rows(reading, source, "reading", assignment=ref, timing=reading["completion"])
 
     if quiz := plan.get("quiz"):
         if quiz != f"QUIZ-{week}":

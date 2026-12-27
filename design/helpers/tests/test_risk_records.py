@@ -10,6 +10,7 @@ from render.render_risk_records import HELPERS, generate, priority
 @pytest.fixture
 def source(tmp_path):
     copy(HELPERS.parent / "contracts.ncl", tmp_path)
+    copy(HELPERS.parent / "registry-ids.ncl", tmp_path)
     folder = copytree(HELPERS.parent / "risks", tmp_path / "risks")
     return folder / "risk/ai-dependency.ncl"
 

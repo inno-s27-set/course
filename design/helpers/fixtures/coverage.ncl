@@ -1,20 +1,10 @@
 # Hypothetical records for contract checks only.
 let types = import "../../curriculum/coverage-types.ncl" in
-let c = import "../../contracts.ncl" in
-let Review = types.Dependencies & types.Judgments & { teaching-evidence | c.teaching-evidence } in
+let Review = types.Dependencies & types.Judgments in
 let r = import "../../registry.ncl" in
 let port = r.concepts.published-port.id in
 let shell = r.tools.terminal-and-shell.id in
 let point = { plan = "PLAN-04", location = "lab", exercise = "EX-02", activity = "probe", anchor = "Try both requests" } in
-let terminal = {
-  item = shell,
-  scope_id = "run-command",
-  scope = "Run supplied commands",
-  source = "Probe instructions, command block",
-  reason = "Run the supplied command.",
-  performance = "procedure",
-}
-in
 {
   intrinsic = [
     {
@@ -29,7 +19,6 @@ in
       ],
     }
   ],
-  teaching-evidence = [terminal & { role = "assume", evidence = "authored", guidance = "guided" }],
   entry = [
     {
       item = shell,

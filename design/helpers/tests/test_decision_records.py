@@ -10,6 +10,7 @@ from render.render_decision_records import HELPERS, generate
 @pytest.fixture
 def source(tmp_path):
     copy(HELPERS.parent / "contracts.ncl", tmp_path)
+    copy(HELPERS.parent / "registry-ids.ncl", tmp_path)
     folder = copytree(HELPERS.parent / "course-decisions", tmp_path / "course-decisions")
     return folder / "cdr/live-defense.ncl"
 

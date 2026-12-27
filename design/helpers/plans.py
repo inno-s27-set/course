@@ -607,7 +607,7 @@ def validate_operation(op, actor, location):
     learning = ("requires", "introduces", "practises")
     ident = op.get("id") if isinstance(op, dict) else None
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
-    allowed = {"id", "key", "action", "result", "role", "tools", "knowledge", "changed-case", "support", "teaching-evidence", *learning}
+    allowed = {"id", "key", "action", "result", "role", "tools", "knowledge", "changed-case", "support", *learning}
     if (not isinstance(op, dict) or op.keys() - allowed
             or not isinstance(ident, str)
             or not OPERATION_ID.fullmatch(ident)

@@ -96,6 +96,7 @@ class BriefTests(unittest.TestCase):
             copytree(HELPERS.parent / "plans", root / "plans")
             (root / "registry.ncl").symlink_to(HELPERS.parent / "registry.ncl")
             (root / "contracts.ncl").symlink_to(HELPERS.parent / "contracts.ncl")
+            (root / "registry-ids.ncl").symlink_to(HELPERS.parent / "registry-ids.ncl")
             (root.parent / "lectures").symlink_to(HELPERS.parents[1] / "lectures")
             (root.parent / "wiki").symlink_to(HELPERS.parents[1] / "wiki")
             (root.parent / "labs").symlink_to(HELPERS.parents[1] / "labs")
