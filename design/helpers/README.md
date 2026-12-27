@@ -470,7 +470,11 @@ The weekly learning outcomes show the knowledge students practise and group indi
 Keep local criteria in the exercise’s instructor guidance.
 The [progression review](../curriculum/progression.md) compares practice with the course target and independent checks with the proposed minimum.
 It also compares each action in [knowledge.ncl](../curriculum/knowledge.ncl) with scheduled practice and checks across all weeks.
-An omitted decision stays pending. An excluded item can still have additional practice or checks.
+When adding a week, include its plan in the import list in `knowledge.ncl` in week order.
+The [Nickel collector](../curriculum/knowledge-index.ncl) derives occurrences from those plans.
+The knowledge tests compare them with the preparation analysis across all plan directories.
+An omitted decision stays pending.
+An excluded item can still have additional practice or checks.
 Follow the source links to review guidance, supplied information and changes of case.
 The preparation section looks for earlier direct matches in schedule order.
 Use the [preparation report](../coverage.md) for indirect prerequisites, review boundaries and entry assumptions.

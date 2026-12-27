@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from course_coverage import analyze
+from course_coverage import analyze, scheduled_events
 from labs import index_activities
 from plans import HELPERS, activity_ref, export_nickel, load_registry, prepare_check, validate_activity, validate_operation
 from render.render_coverage import describe
@@ -18,7 +18,42 @@ REUSE = "PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"
 
 class KnowledgeTests(unittest.TestCase):
     def test_course_decisions(self):
-        export_nickel(CURRICULUM / "knowledge.ncl", CURRICULUM / "knowledge-contract.ncl")
+        from plans import load_plans
+
+        index = export_nickel(CURRICULUM / "knowledge.ncl")
+        entries = index["by-id"]
+        events = [e for plan in load_plans().values() for e in scheduled_events(plan)
+                  if e.item.startswith(("CONCEPT@", "PRIN@"))]
+        authored = [key for key in index["order"] if "expectation" in entries[key]]
+        self.assertEqual(index["order"], list(dict.fromkeys(authored + [e.item for e in events])))
+        self.assertEqual(set(entries), set(index["order"]))
+        roles = {"requires": "assume", "introduces": "introduce", "practises": "practise", "checks": "check"}
+        for key, entry in entries.items():
+            for field, role in roles.items():
+                with self.subTest(key=key, field=field):
+                    self.assertEqual(
+                        [(u["plan"], u["source"], u.get("operation"), u["actions"],
+                          u["guidance"], u.get("changed-case")) for u in entry[field]],
+                        [(e.at["plan"], e.source, e.at.get("operation"), list(e.actions),
+                          e.guidance, e.changed_case) for e in events if e.item == key and e.role == role],
+                    )
+
+    def test_order_and_missing_decisions(self):
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "index.ncl"
+            source.write_text(f'''(import "{CURRICULUM}/knowledge-index.ncl")
+                [{{ item = "{REUSE}", expectation = "excluded" }}]
+                [{{ id = "PLAN-01", spec.lecture = {{
+                    introduce = ["{VOLUME}", "{REUSE}"],
+                    activities = [{{ id = "trial", teaching."{VOLUME}" = "practise" }}],
+                }} }}]''')
+            index = export_nickel(source)
+        self.assertEqual(index["order"], [REUSE, VOLUME])
+        self.assertEqual(index["by-id"][REUSE]["expectation"], "excluded")
+        volume = index["by-id"][VOLUME]
+        self.assertNotIn("expectation", volume)
+        self.assertEqual(volume["practises"][0]["guidance"], "unknown")
+        self.assertEqual(volume["checks"], [])
 
     def test_storage_example(self):
         entries = export_nickel(HELPERS / "fixtures/knowledge.ncl")

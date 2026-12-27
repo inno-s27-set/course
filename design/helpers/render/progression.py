@@ -91,22 +91,22 @@ def alignment(indicator, events):
     return list(dict.fromkeys(findings))
 
 
-def knowledge_findings(expected, events):
+def knowledge_findings(expected, entry):
     if expected == "pending":
         yield "Expectation undecided"
     else:
         targets = [] if expected == "excluded" else expected
-        for role, label, extra in (("practise", "practice", "Additional practice"),
-                                   ("check", "check", "Check beyond expectation")):
-            mapped = {action for e in events if e.role == role for action in e.actions}
+        for role, label, extra in (("practises", "practice", "Additional practice"),
+                                   ("checks", "check", "Check beyond expectation")):
+            mapped = {action for use in entry[role] for action in use["actions"]}
             for action in targets:
                 if action not in mapped:
                     yield f"No {action} {label} mapped"
             for action in sorted(mapped.difference(targets)):
                 yield f"{extra} · {action}"
-    if any(e.guidance == "unknown" and e.role in ("practise", "check") for e in events):
+    if any(use["guidance"] == "unknown" for use in entry["practises"] + entry["checks"]):
         yield "Support unresolved"
-    if any(not e.actions for e in events):
+    if any(not use["actions"] for field in ("requires", "introduces", "practises", "checks") for use in entry[field]):
         yield "Action unresolved"
 
 
@@ -179,7 +179,7 @@ def preparation_gaps(course, detailed):
             yield f"- {reason} · {source_link(event, detailed, detail)}"
 
 
-def progression(plans, records, knowledge=()):
+def progression(plans, records, knowledge):
     notice = generated_notice("render_scope.py", "design/curriculum/knowledge.ncl",
                               "design/competencies/cmp/*.ncl", "design/plans/plan/PLAN-*/plan.ncl")
     lines = [notice, "", "# Course progression", "",
@@ -199,22 +199,17 @@ def progression(plans, records, knowledge=()):
     for event in course.events:
         if event.item.startswith("LVL@"):
             events[event.item.rsplit("/", 1)[0]].append(event)
-        elif event.item.startswith(KNOWLEDGE):
-            events[event.item].append(event)
-    decisions = {row["item"]: row for row in knowledge}
-    items = sorted(set(decisions) | {ref for ref in events if ref.startswith(KNOWLEDGE)})
-    for item in items:
-        uses = events[item]
-        decision = decisions.get(item, {})
+    for item in knowledge["order"]:
+        decision = knowledge["by-id"][item]
         expected = decision.get("expectation", "pending")
         label = expected if isinstance(expected, str) else ", ".join(expected)
         if decision.get("proposed"):
             label = "Proposed · " + label
         cells = [term_link(item), label]
-        for role in ("practise", "check"):
-            actions = (a for e in uses if e.role == role for a in (e.actions or ("unknown",)))
+        for role in ("practises", "checks"):
+            actions = (a for use in decision[role] for a in (use["actions"] or ("unknown",)))
             cells.append(", ".join(dict.fromkeys(actions)) or "—")
-        cells.append("<br>".join(knowledge_findings(expected, uses)) or "—")
+        cells.append("<br>".join(knowledge_findings(expected, decision)) or "—")
         lines.append("| " + " | ".join(cells) + " |")
     lines.extend(["", "## Indicator progression", "",
                   "Compare practice with the target and independent checks with the minimum. Higher levels cannot fill missing exact matches.", ""])

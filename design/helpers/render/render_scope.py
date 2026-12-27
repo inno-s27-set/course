@@ -159,7 +159,7 @@ def views(plans, root=PLANS):
                 lines.extend([f"### {exercise['title']}", "", *instructor_checkpoint(exercise), ""])
         output[root / "plan" / ident / "README.md"] = "\n".join(lines).rstrip() + "\n"
     output[root / "README.md"] = "\n".join(index) + "\n"
-    knowledge = export_nickel(CURRICULUM / "knowledge.ncl", CURRICULUM / "knowledge-contract.ncl")
+    knowledge = export_nickel(CURRICULUM / "knowledge.ncl")
     output[CURRICULUM / "progression.md"] = progression(plans, competency_records(check=True), knowledge)
     output[CURRICULUM / "topic-coverage.md"] = topic_coverage(plans, members)
     return output

@@ -47,7 +47,7 @@ Select the canonical `.id` of a concept or principle from the [registry](registr
 Keep the definition in the wiki and use the existing [indicator expectations](curriculum/expectations.md) for competency proficiency.
 Track tool use on operations.
 
-Use one row per item.
+Use one row per item in the `decisions` array.
 Mark a trial expectation with `proposed = true` so the [progression review](curriculum/progression.md#knowledge) labels it until the team adopts or revises it.
 Omit an undecided item or set `expectation = "pending"` to flag it for discussion.
 Use `"excluded"` when the team has decided to use the item only as background.
@@ -62,6 +62,13 @@ The [contract](curriculum/knowledge-contract.ncl) checks the list when you run `
 | Recall (`recall`)       | Retrieve a fact, definition or rule without the answer in view.                        |
 | Explain (`explain`)     | Give a reason or describe a relationship in their own words.                           |
 | Apply (`apply`)         | Use the concept or rule to decide what to do or predict a result in a particular case. |
+
+The export pairs each decision with the uses collected from the weekly plans.
+Read `by-id` with the canonical ID to find the item's `requires`, `introduces`, `practises` and `checks` arrays.
+An empty array means no use was mapped for that role.
+An empty `actions` array on a use means the performance is unknown.
+The `order` array lists authored decisions first, then items without a decision in order of first scheduled occurrence.
+Those items have no `expectation` field.
 
 ### Worked example — container storage
 

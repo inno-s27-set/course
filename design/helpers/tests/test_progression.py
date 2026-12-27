@@ -1,4 +1,7 @@
 """Keep course expectations independent of what a particular week happens to cover."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from plans import HELPERS, check_levels, export_nickel
@@ -18,7 +21,7 @@ class ProgressionTests(unittest.TestCase):
         self.plan = dict(id="PLAN-07", week=7, lecture=dict(activities=[self.step]), checks=[self.check])
 
     def report(self):
-        return progression({"count": self.plan}, {self.owner: self.record})
+        return progression({"count": self.plan}, {self.owner: self.record}, {"order": [], "by-id": {}})
 
     def test_only_student_practice_generates_weekly_outcomes(self):
         self.check["assesses"] = [self.intermediate]
@@ -83,8 +86,17 @@ class KnowledgeProgressionTests(unittest.TestCase):
                          checks=fixture["checks"])
         self.decisions = export_nickel(HELPERS / "fixtures/knowledge.ncl")
 
-    def report(self):
-        return progression({3: self.plan}, {}, self.decisions)
+    def report(self, plans=None):
+        plans = plans or {3: self.plan}
+        weeks = [dict(id=p["id"], spec=p) for p in plans.values()]
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "weeks.json").write_text(json.dumps(weeks))
+            (root / "decisions.json").write_text(json.dumps(self.decisions))
+            source = root / "review.ncl"
+            source.write_text(f'(import "{HELPERS.parent}/curriculum/knowledge-index.ncl") '
+                              '(import "decisions.json") (import "weeks.json")')
+            return progression(plans, {}, export_nickel(source))
 
     def test_only_practice_in_weekly_knowledge(self):
         weekly = "\n".join(weekly_outcomes(self.plan))
@@ -129,9 +141,9 @@ class KnowledgeProgressionTests(unittest.TestCase):
         self.plan["checks"] = []
         later = dict(id="PLAN-04", week=4, checks=[check])
         plans = {3: self.plan, 4: later}
-        self.assertIn("Review reduced support", progression(plans, {}, self.decisions))
+        self.assertIn("Review reduced support", self.report(plans))
         del self.op["knowledge"][self.reuse]
-        self.assertIn("Earlier action unresolved", progression(plans, {}, self.decisions))
+        self.assertIn("Earlier action unresolved", self.report(plans))
 
 
 class PilotProgressionTests(unittest.TestCase):
