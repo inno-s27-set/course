@@ -73,7 +73,7 @@ let Evidence =
   Array {
     location | optional | Choice ["exam", "quiz"],
     item | std.contract.any_of [Text, { unresolved | Text }],
-    role | Choice ["mention", "introduce", "demonstrate", "practise", "assume", "check"],
+    role | Choice ["mention", "introduce", "demonstrate", "practise", "assume"],
     evidence | Choice ["planned", "authored"],
     performance | optional | Performance,
     guidance | optional | Guidance,

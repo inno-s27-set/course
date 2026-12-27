@@ -39,8 +39,9 @@ class PlanViewTests(PlanTestCase):
                 if kind in plan:
                     label = "Defense" if plan["key"] == "defense" else kind.title()
                     self.assertIn(f"## {label} · {plan[kind]['minutes']} min\n", page)
-            if "check" in plan:
-                self.assertIn(f"## Check · {plan['level']}\n", page)
+            self.assertNotIn("## Check · ", page)
+            if "level" in plan:
+                self.assertIn(f"**Target Bloom level** · {plan['level']}", page)
             if "limit" in plan:
                 self.assertIn("## Depth limit\n", page)
 

@@ -76,7 +76,7 @@ Regenerate and commit every changed output alongside its inputs.
 
 Keep each plan ID tied to its week.
 Change teaching order by editing the content of the affected plans.
-Each plan with a summary check needs a matching target in `competencies.ncl`, such as `key = "count"` and `targets.count`.
+Each plan with a target level needs a matching target in `competencies.ncl`, such as `key = "count"` and `targets.count`.
 Schedule prerequisites first.
 Define course-wide proficiency expectations in the competency records.
 Name exact indicator levels in `competencies` on activity and checkpoint operations.

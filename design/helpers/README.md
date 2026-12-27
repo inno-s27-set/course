@@ -454,7 +454,7 @@ Use [exercise links](#schedule-an-exercise) for lab exercises.
 Check assumed operations against earlier practice in the [tool review](../curriculum/tools.md).
 
 Use `question` for a prompt and [`problem`](#define-a-problem) for the situation students investigate.
-A draft without a performance check needs at least one of these fields.
+A draft without a target level needs at least one of these fields.
 
 The default status is `draft`.
 The directory ID doubles as the plan key until you set `key` in the plan.
@@ -463,7 +463,7 @@ Use [the setup plan](../plans/plan/PLAN-01/plan.ncl) as a complete example.
 Lecture summaries and the defense session accept a `focus`, a budget in `minutes` and a `tasks` list of pairs such as `[[15, "Predict the result"], [75, "Compare implementations"]]`.
 Timed tasks must fill the budget.
 Labs 02–09 reserve 80 minutes for the shared routine.
-A draft without a summary `check` needs no competency target.
+A draft without a `level` needs no competency target.
 The [earlier teaching notes](../curriculum/weeks.md) preserve the original examples and numbering.
 
 Run `uv run python -B design/helpers/render/render_scope.py` from the repository root.
@@ -806,7 +806,7 @@ Keep editorial status, build availability and observed support separate.
 
 | Level                        | Evidence to inspect                                                                                                               |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Outline                      | Teaching problem or performance check, depth limit, level and time budgets                                                        |
+| Outline                      | Title, depth limit, target level and time budgets                                                                                 |
 | Learning design              | Practice mapped to indicator levels. Checks have evidence, limits, a classification and a reviewed proficiency mapping.           |
 | Activity design              | Scheduled work with support, supplied choices, decisions, results and tools for operations and sampled checks                     |
 | Implementation specification | Scheduled exercise implementations and direct software needs for lectures, draft exercises and checks                             |
@@ -877,7 +877,8 @@ Keep the explanation in `scope`.
 Both renderers need the private assessment checkout to resolve each scheduled quiz ID.
 Run `git submodule update --init --checkout -- assessment` from the repository root.
 
-- Use `check-evidence` for the weekly summary check and `sampling` for a quiz question.
+- Use `practice-evidence` for additional weekly practice and `sampling` for a quiz question.
+  Only exercise checkpoints and individual quiz questions define checks.
   Plans import [exam](../assessment/exam.ncl) and [Software Project](../curriculum/swp-evidence.ncl) evidence by key.
 - Give each action its own item, role and evidence stream.
   Record performance, guidance, support and scope where known, and give local demands a reason.
@@ -950,7 +951,7 @@ The additional rows in weeks 3, 4 and 7 record unknown roles and add no teaching
 
 - In the [persistence plan](../plans/plan/PLAN-03/plan.ncl), the instructor introduces the writable layer and named volume.
   Students practise inspecting mounts and compare their prediction with what survives replacement.
-  The summary check asks them to explain survival with a changed mount using [PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data](../../wiki/containers/storage.md#replacement-reuses-mounted-data).
+  They can explain the result using [PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data](../../wiki/containers/storage.md#replacement-reuses-mounted-data).
   The Containers reading gives no evidence of practice with build caching.
 - In the [staging plan](../plans/plan/PLAN-04/plan.ncl), students investigate a service reachable only from the VM.
   They inspect the [published port](../../wiki/networking.md#published-port), which belongs to both Containers and Networking, and trace the proxy route.

@@ -16,7 +16,6 @@ let isolate = session.activity.isolate in
   swp = "Reproducible configuration",
   requires = ["setup", "revision"],
   level = "Analyze",
-  check = "Given a changed mount, predict which record survives replacement and use the observed storage path to explain the result.",
   limit = "Inspect supplied images and mounts. Explain automatic cleanup. Defer full manual teardown, orchestration and backup administration.",
   context = "Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../../plans/containers.md#worked-example) students use.",
   background = "Students have already applied a patch and deployed a revision to staging.",

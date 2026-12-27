@@ -547,13 +547,15 @@ def validate(plans, registry=None):
         if missing:
             raise ValueError(f"{key} needs earlier plans for {sorted(missing)}")
         seen.add(key)
-        if not plan.get("title") or not (plan.get("question") or plan.get("problem") or plan.get("check")):
-            raise ValueError(f"{key} needs a title and a question, problem or performance check")
-        if "check" in plan:
-            required = ("notes", "swp", "level", "limit", "check")
+        if not plan.get("title") or not (plan.get("question") or plan.get("problem") or plan.get("level")):
+            raise ValueError(f"{key} needs a title and a question, problem or target level")
+        if "check" in plan or "check-evidence" in plan:
+            raise ValueError(f"{key} cannot define weekly checks")
+        if "level" in plan:
+            required = ("notes", "swp", "level", "limit")
             focus = (plan.get("lecture") or plan.get("lab", {})).get("focus")
             if not all(plan.get(k) for k in required) or not focus or not plan.get("lab", {}).get("tasks"):
-                raise ValueError(f"{key} needs a complete problem, scope and check")
+                raise ValueError(f"{key} needs a complete problem and scope")
         if "level" in plan and plan["level"] not in LEVELS:
             raise ValueError(f"Invalid level for {key}")
         if "notes" in plan and not (CURRICULUM / (plan["notes"] + ".md")).is_file():
@@ -565,7 +567,7 @@ def validate(plans, registry=None):
             session = plan.get(kind, {})
             tasks = session.get("tasks", [])
             minutes = session.get("minutes")
-            if "check" in plan and kind in plan and minutes is None:
+            if "level" in plan and kind in plan and minutes is None:
                 raise ValueError(f"Missing {kind} budget in {key}")
             if minutes is not None and (type(minutes) is not int or minutes <= 0):
                 raise ValueError(f"Invalid {kind} budget in {key}")

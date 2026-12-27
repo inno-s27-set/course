@@ -48,11 +48,7 @@ Choose an input that distinguishes the candidates -- a lone A vote separates the
 - 75 min — 4.
   Justify and submit a repair
 
-## Check · Evaluate
-
-Match observations across a boundary and explain the fault.
-Test two patches separately from the same starting state on an input that distinguishes them.
-Verify the chosen repair on the original and comparison cases.
+**Target Bloom level** · Evaluate
 
 ## Depth limit
 

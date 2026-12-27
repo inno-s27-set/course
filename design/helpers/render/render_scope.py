@@ -79,13 +79,13 @@ def summary(plan, prefix, *, sections=False):
         if "tasks" in session:
             lines += [f"- {m} min — {task}" for m, task in session["tasks"]]
             lines.append("")
-    for field, label in (("check", plan.get("level", "Check")), ("limit", "Depth limit")):
-        if field in plan:
-            if sections:
-                heading = f"Check · {label}" if field == "check" and label != "Check" else label
-                lines += [f"## {heading}", "", plan[field], ""]
-            else:
-                lines += [f"**{label}** — {plan[field]}", ""]
+    if "level" in plan:
+        lines += [f"**Target Bloom level** · {plan['level']}", ""]
+    if "limit" in plan:
+        if sections:
+            lines += ["## Depth limit", "", plan["limit"], ""]
+        else:
+            lines += [f"**Depth limit** — {plan['limit']}", ""]
     return lines
 
 

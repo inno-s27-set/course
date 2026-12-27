@@ -54,11 +54,7 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 30 min — 3.
   Retest the route
 
-## Check · Analyze
-
-Identify the failed hop and show that the declared route and external HTTP response meet the requirement.
-Report checkout and running build separately.
-Leave identity unresolved if the build identifier is missing.
+**Target Bloom level** · Analyze
 
 ## Depth limit
 

@@ -52,9 +52,7 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 35 min — 4.
   Compare the candidate repairs
 
-## Check · Evaluate
-
-For a passing CI run, select the strongest claim supported by the executed checks and name a concrete untested case.
+**Target Bloom level** · Evaluate
 
 ## Depth limit
 

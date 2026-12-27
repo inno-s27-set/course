@@ -81,7 +81,8 @@ def render(course):
         rows = list(teaching_rows(plan, course.events))
         if week > 9:
             prior = ", ".join(f"[Week {weeks[k]}](#week-{weeks[k]})" for k in plan["requires"])
-            rows.append(f"| Review | {prior} | {cell(plan['check'])} |")
+            focus = (plan.get("lecture") or plan["lab"])["focus"]
+            rows.append(f"| Review | {prior} | {cell(focus)} |")
         lines.extend(["", "| Where | Material to revisit | Action to review |",
                       "| --- | --- | --- |", *rows, ""])
     return "\n".join(lines)

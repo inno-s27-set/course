@@ -23,7 +23,7 @@ let Session = import "session.ncl" in
       passage | contracts.text,
       completion | contracts.timing,
     },
-  check-evidence | optional | contracts.evidence,
+  practice-evidence | optional | contracts.evidence,
   swp-evidence | optional | contracts.evidence,
   exam-evidence | optional | contracts.evidence,
   status | optional | String,

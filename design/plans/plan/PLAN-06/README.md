@@ -50,10 +50,7 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 35 min — 4.
   Test a switch after closure
 
-## Check · Apply
-
-Pause a second request, show its input and caller and identify the value that selected the branch.
-A passing test leaves debugger use unobserved.
+**Target Bloom level** · Apply
 
 ## Depth limit
 

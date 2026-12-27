@@ -15,7 +15,6 @@ let lookup = session.activity.lookup in
   swp = "Changed acceptance criteria",
   requires = ["handler", "persistence"],
   level = "Analyze",
-  check = "Trace the switch by ID. Explain 3/0, 2/0 and 1/1 from the replay. Choose an input that separates the tally candidates and defend both verdicts.",
   limit = "Adapt supplied filters and interpret a supplied join. Keep the replay local. No patch deployment, debugger inspection or schema design is scheduled.",
   question = "Can the total be right when the choices are wrong?",
   help = "%{lookup.support} After the first attempt, offer lab hints, a partner or TA help.",

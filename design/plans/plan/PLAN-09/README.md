@@ -50,9 +50,7 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 25 min — 4.
   Evaluate the results report
 
-## Check · Evaluate
-
-Show matching events for a fresh request, explain the deduplicated failure count and justify the performance verdict using the tested workload, timing boundary and all attempts, including failures.
+**Target Bloom level** · Evaluate
 
 ## Depth limit
 

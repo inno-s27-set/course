@@ -137,6 +137,8 @@ def local_evidence(plan):
 
     def rows(owner, source, location, field):
         for annotation in owner.get(field, []):
+            if annotation["role"] == "check":
+                raise ValueError(f"Only exercises and quiz questions define checks in {ident}")
             data = annotation.copy()
             at = dict(plan=ident, location=location)
             for key in ("location", "anchor", "timing"):
@@ -155,7 +157,7 @@ def local_evidence(plan):
             refines = data.pop("refines", False)
             yield Event(**data, at=at, source=citation), refines
 
-    yield from rows(plan, plan_file, "lab", "check-evidence")
+    yield from rows(plan, plan_file, "lab", "practice-evidence")
     yield from rows(plan, "design/curriculum/swp-evidence.ncl", "software-project", "swp-evidence")
     yield from rows(plan, "design/assessment/exam.ncl", "exam", "exam-evidence")
     for reading in plan.get("reading-evidence", []):

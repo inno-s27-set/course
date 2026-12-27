@@ -20,7 +20,7 @@ Use the directories in the brief at the [course pin](../labs/lifecycle.md#instru
 [Locate code by responsibility](../competencies/cmp/locate-code.md) already covers matching a route to a handler and following the calls to the decision.
 The [Week 6 lab](../plans/plan/PLAN-06/README.md#lab--180-min) asks students to match the switch to a handler in its first investigation (draft `EX@LAB-06//EX-02`).
 The lecture compares an inline rule with a service call.
-The [worked example](../plans/backend.md#worked-example) starts after decoding, and the [check](../plans/plan/PLAN-06/README.md#check--apply) samples the input, caller and branch at a breakpoint.
+The [worked example](../plans/backend.md#worked-example) starts after decoding.
 None shows how students learn to match a concrete request to a parameterized route or whether they can find it unaided.
 
 > **Example — Lecture Polls.**

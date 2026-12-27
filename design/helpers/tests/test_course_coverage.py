@@ -242,7 +242,14 @@ class CoverageTests(unittest.TestCase):
 
     def test_course_judgments_dependencies_and_privacy(self):
         course = load_course()
-        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 388})
+        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 363})
+        for plan in course.plans.values():
+            allowed = {q["id"] for q in plan.get("quiz-questions", [])}
+            allowed.update(q["id"] for ex in plan.get("exercises", {}).values()
+                           for q in ex.get("checkpoint", {}).get("checks", []))
+            actual = {e.at["check"] for e in course.events
+                      if e.role == "check" and e.at["plan"] == plan["id"]}
+            self.assertEqual(actual, allowed, plan["id"])
         self.assertEqual(len(course.reviews), 11)
         self.assertEqual(sum(len(r["assumptions"]) for r in course.reviews.values()), 19)
         limits = [b for r in course.reviews.values() for b in r["reviews"]]

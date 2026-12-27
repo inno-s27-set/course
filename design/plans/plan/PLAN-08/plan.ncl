@@ -1,21 +1,6 @@
-let r = import "../../../registry.ncl" in
 {
   coverage = import "./coverage.ncl",
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").quality,
-  check-evidence = [
-    {
-      item = r.competencies.interpret-ci-run.id,
-      role = "check",
-      evidence = "planned",
-      performance = "apply",
-      guidance = "unknown",
-      anchor = "Week 8 boundary",
-      timing = "week-end",
-      locator = "check",
-      scope = "Select the strongest supported CI claim",
-      support = "Use executed checks and name a concrete untested case.",
-    },
-  ],
   quiz = "QUIZ-08",
   key = "quality",
   status = "draft",
@@ -24,7 +9,6 @@ let r = import "../../../registry.ncl" in
   swp = "Release acceptance",
   requires = ["revision", "count"],
   level = "Evaluate",
-  check = "For a passing CI run, select the strongest claim supported by the executed checks and name a concrete untested case.",
   limit = "Run and critique supplied tests. Defer building a test suite and designing CI from scratch.",
   lecture = import "../../../../lectures/lecture-08/session.ncl",
   lab = import "../../../../labs/lab-08/lab/lab.ncl",

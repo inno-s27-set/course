@@ -15,7 +15,6 @@ let probe = EX-02.activity.probe in
   swp = "Release verification",
   requires = ["revision", "persistence"],
   level = "Analyze",
-  check = "Identify the failed hop and show that the declared route and external HTTP response meet the requirement. Report checkout and running build separately. Leave identity unresolved if the build identifier is missing.",
   limit = "Use the assigned IP and port. Defer DNS administration, TLS provisioning and production operations.",
   context = "Use the [Networking example](../../../plans/networking.md#worked-example) to separate the client location from the destination address.",
   background = "Students have applied a patch and used staging in the persistence investigation.",

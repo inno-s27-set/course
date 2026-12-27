@@ -63,7 +63,8 @@ Measure [marking and preparation time](../assessment/grading.md#pilot-before-set
 
 ## How to read the weekly checks
 
-Each weekly summary names the main performance and its revised Bloom level.
+Each weekly summary gives a target Bloom level and a depth limit.
+Exercise checkpoints and individual quiz questions define the checks.
 Compare the [indicator progression](progression.md) from detailed plans with the [course expectations](expectations.md).
 Students can consult the wiki and discuss lab work in pairs.
 [Guide new operations](../delivery/reference.md#reducing-guidance-within-and-across-labs) with inline commands, then vary the case within the lab.
@@ -148,8 +149,7 @@ Finish by running a known revision from a fresh checkout and recording any step 
 - 45 min — 3.
   Review a patch and repeat the check
 
-**Apply** — Locate a tool inside the shell and run the Python tally check for a switch from A to B from a fresh checkout.
-Record any step completed only on a partner’s machine.
+**Target Bloom level** · Apply
 
 **Depth limit** — Use the platform guide.
 Defer Nix authoring and independent Git recovery.
@@ -197,8 +197,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 30 min — 4.
   Verify the deployed revision
 
-**Apply** — Show the merged change and verify both poll links on staging.
-Explain why the page was still wrong after the merge.
+**Target Bloom level** · Apply
 
 **Depth limit** — Read a supplied workflow.
 Defer advanced history repair and grading written reviews.
@@ -243,7 +242,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 50 min — 4.
   Verify the storage repair
 
-**Analyze** — Given a changed mount, predict which record survives replacement and use the observed storage path to explain the result.
+**Target Bloom level** · Analyze
 
 **Depth limit** — Inspect supplied images and mounts.
 Explain automatic cleanup.
@@ -289,9 +288,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 30 min — 3.
   Retest the route
 
-**Analyze** — Identify the failed hop and show that the declared route and external HTTP response meet the requirement.
-Report checkout and running build separately.
-Leave identity unresolved if the build identifier is missing.
+**Target Bloom level** · Analyze
 
 **Depth limit** — Use the assigned IP and port.
 Defer DNS administration, TLS provisioning and production operations.
@@ -338,7 +335,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 40 min — 4.
   Check both teachers
 
-**Analyze** — Use the API contract and a changed request to distinguish a missing session from an authenticated user lacking permission.
+**Target Bloom level** · Analyze
 
 **Depth limit** — Inspect the browser and API with disposable accounts.
 Defer frontend development and implementing authentication.
@@ -383,8 +380,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 35 min — 4.
   Test a switch after closure
 
-**Apply** — Pause a second request, show its input and caller and identify the value that selected the branch.
-A passing test leaves debugger use unobserved.
+**Target Bloom level** · Apply
 
 **Depth limit** — Navigate supplied code and make a small change.
 Defer designing a new architecture and writing ADRs.
@@ -431,9 +427,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 25 min — 4.
   Compare two repairs
 
-**Analyze** — Trace the switch by ID.
-Explain 3/0, 2/0 and 1/1 from the replay.
-Choose an input that separates the tally candidates and defend both verdicts.
+**Target Bloom level** · Analyze
 
 **Depth limit** — Adapt supplied filters and interpret a supplied join.
 Keep the replay local.
@@ -481,7 +475,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 35 min — 4.
   Compare the candidate repairs
 
-**Evaluate** — For a passing CI run, select the strongest claim supported by the executed checks and name a concrete untested case.
+**Target Bloom level** · Evaluate
 
 **Depth limit** — Run and critique supplied tests.
 Defer building a test suite and designing CI from scratch.
@@ -526,7 +520,7 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 25 min — 4.
   Evaluate the results report
 
-**Evaluate** — Show matching events for a fresh request, explain the deduplicated failure count and justify the performance verdict using the tested workload, timing boundary and all attempts, including failures.
+**Target Bloom level** · Evaluate
 
 **Depth limit** — Use staff instrumentation and seeded activity.
 Defer alert configuration, tracing setup and load generation.
@@ -569,9 +563,7 @@ Choose an input that distinguishes the candidates -- a lone A vote separates the
 - 75 min — 4.
   Justify and submit a repair
 
-**Evaluate** — Match observations across a boundary and explain the fault.
-Test two patches separately from the same starting state on an input that distinguishes them.
-Verify the chosen repair on the original and comparison cases.
+**Target Bloom level** · Evaluate
 
 **Depth limit** — Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools.
 No AI assistance, peer help or sharing exam work.
@@ -594,8 +586,7 @@ Respond to a changed input, requirement or observation under the same independen
 - 150 min — Time 25 individual slots of six minutes each, including scoring and transitions
 - 30 min — Allow for delays and overruns
 
-**Analyze** — Justify predictions for both repairs aloud before running the changed case.
-Independently choose, run and interpret a check and explain what the possible results of the next check would mean.
+**Target Bloom level** · Analyze
 
 **Depth limit** — Students may consult all diffs and choose their tools.
 Students who pass early in lab 10 are excused.

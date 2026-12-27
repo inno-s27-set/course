@@ -53,10 +53,7 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 30 min — 4.
   Verify the deployed revision
 
-## Check · Apply
-
-Show the merged change and verify both poll links on staging.
-Explain why the page was still wrong after the merge.
+**Target Bloom level** · Apply
 
 ## Depth limit
 

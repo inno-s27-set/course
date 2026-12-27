@@ -52,9 +52,7 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 40 min — 4.
   Check both teachers
 
-## Check · Analyze
-
-Use the API contract and a changed request to distinguish a missing session from an authenticated user lacking permission.
+**Target Bloom level** · Analyze
 
 ## Depth limit
 

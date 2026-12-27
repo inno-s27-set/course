@@ -59,11 +59,7 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 25 min — 4.
   Compare two repairs
 
-## Check · Analyze
-
-Trace the switch by ID.
-Explain 3/0, 2/0 and 1/1 from the replay.
-Choose an input that separates the tally candidates and defend both verdicts.
+**Target Bloom level** · Analyze
 
 ## Depth limit
 

@@ -38,7 +38,8 @@ See the [teaching model](model.md) and [regeneration guide](helpers/README.md#re
 | Assigned reading | Count the assigned explanation or demonstration at scheduled completion and trace its prerequisites. |
 | Lecture or lab | Either can teach. Respect exercise entry and ordered operations. Unordered links cannot establish precedence. |
 | Outside class | Finishing an exercise continues it. Revision revisits earlier work. |
-| Quiz or exam | Match prior opportunities to the reasoning and tools actually checked. |
+| Exercise or quiz | Match prior opportunities to the reasoning and tools each question checks. |
+| Exam | Record assumptions separately from grading criteria. |
 | Software Project | Separate justified expectations from observations within their recorded scope. |
 
 ## Findings

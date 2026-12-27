@@ -44,7 +44,7 @@ def input_revision(plan, profiles, target, root=DESIGN):
 
 def design_gaps(plan, profiles, root=DESIGN):
     outline, learning, activities = [], [], []
-    for field in ("title", "check", "limit", "level"):
+    for field in ("title", "limit", "level"):
         if not plan.get(field):
             outline.append(field)
     if not plan.get("lab", {}).get("tasks"):

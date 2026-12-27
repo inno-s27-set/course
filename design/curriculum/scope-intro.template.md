@@ -57,7 +57,8 @@ Measure [marking and preparation time](../assessment/grading.md#pilot-before-set
 
 ## How to read the weekly checks
 
-Each weekly summary names the main performance and its revised Bloom level.
+Each weekly summary gives a target Bloom level and a depth limit.
+Exercise checkpoints and individual quiz questions define the checks.
 Compare the [indicator progression](progression.md) from detailed plans with the [course expectations](expectations.md).
 Students can consult the wiki and discuss lab work in pairs.
 [Guide new operations](../delivery/reference.md#reducing-guidance-within-and-across-labs) with inline commands, then vary the case within the lab.

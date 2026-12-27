@@ -45,10 +45,7 @@ Finish by running a known revision from a fresh checkout and recording any step 
 - 45 min — 3.
   Review a patch and repeat the check
 
-## Check · Apply
-
-Locate a tool inside the shell and run the Python tally check for a switch from A to B from a fresh checkout.
-Record any step completed only on a partner’s machine.
+**Target Bloom level** · Apply
 
 ## Depth limit
 

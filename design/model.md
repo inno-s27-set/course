@@ -226,14 +226,16 @@ Compare [exercise prerequisites](curriculum/prerequisites.md) with earlier teach
   A wiki page makes material available.
   For an explicitly assigned passage, count its explanation or demonstration at scheduled completion and review what readers must already understand.
 - **Lectures and labs.**
-  Both can explain, demonstrate, offer practice, assume knowledge and check learning.
+  Both can explain, demonstrate, offer practice and assume prior knowledge.
+  Exercise checkpoints record what students demonstrate.
   Lab instructions can teach a procedure immediately before students perform it.
 - **Outside class.**
   Finishing a lab continues the same exercise.
   Quiz revision revisits material already encountered.
   Neither creates a separate homework event.
 - **Quizzes and exams.**
-  At each check, identify the reasoning, decisions and tools the question actually requires.
+  For each quiz question, identify the reasoning, decisions and tools the question requires.
+  Exam criteria guide grading separately.
   Follow the [assessment plan](assessment/assessment.md) for quiz scope.
 - **Software Project.**
   Identify when the course relies on prior experience and cite evidence for its scope.
@@ -538,7 +540,7 @@ Describe supplied choices in the activity’s task or support text.
 | Exercise requires capability                                                                    | Specify any behavior, control or observation needed to complete the task.                    | Local `capabilities` record in the lab exercise                                                                     | Exercises affected by a gap                     |
 | Exercise requires prior learning                                                                | Explicit entry requirements apply before any of its activities.                              | Lab exercise `requires` plus review of its ordered actions                                                          | Exercises relying on an item                    |
 | Plan schedules activities and checks                                                            | Combine the lecture and lab schedules with the quiz link.                                    | Plan, lecture session, lab and exercise records                                                                     | Owning week                                     |
-| Plan recommends reading                                                                         | A page supplies background.                                                                  | Existing `notes` path, required with a summary `check`                                                              | Plans pointing to a page                        |
+| Plan recommends reading                                                                         | A page supplies background.                                                                  | Existing `notes` path, required with a target `level`                                                               | Plans pointing to a page                        |
 | Week identifies plan                                                                            | Each teaching week has one plan.                                                             | `PLAN-NN` uses the two-digit week number.                                                                           | Weekly plan                                     |
 | Principle relates concepts                                                                      | The rule depends on these distinctions.                                                      | Existing concept links in the principle statement                                                                   | Principles using a concept                      |
 | Problem motivates teaching                                                                      | Use the observations available to students at this point.                                    | [Local problem](helpers/README.md#define-a-problem) in a plan, session, exercise or activity                        | Evaluated occurrences and their locations       |

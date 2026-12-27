@@ -26,10 +26,7 @@ Respond to a changed input, requirement or observation under the same independen
 - 150 min — Time 25 individual slots of six minutes each, including scoring and transitions
 - 30 min — Allow for delays and overruns
 
-## Check · Analyze
-
-Justify predictions for both repairs aloud before running the changed case.
-Independently choose, run and interpret a check and explain what the possible results of the next check would mean.
+**Target Bloom level** · Analyze
 
 ## Depth limit
 

@@ -54,9 +54,7 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 50 min — 4.
   Verify the storage repair
 
-## Check · Analyze
-
-Given a changed mount, predict which record survives replacement and use the observed storage path to explain the result.
+**Target Bloom level** · Analyze
 
 ## Depth limit
 
