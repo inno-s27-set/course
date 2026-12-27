@@ -8,7 +8,7 @@ from unittest.mock import patch
 from render import render_coverage
 from render import render_revision
 from course_coverage import analyze, load_course
-from plans import HELPERS
+from plans import HELPERS, export_nickel, load_plans
 
 
 PLAN = "PLAN-01"
@@ -38,8 +38,12 @@ class CoverageTests(unittest.TestCase):
         self.review = dict(reviews=[dict(items=[ITEM], through=self.end,
                                          evidence="planned", status="complete")])
 
+        self.plan["coverage"] = self.review
+        self.actions = {}
+        self.intrinsic = []
+
     def run_events(self, *events):
-        return analyze({PLAN: self.plan}, {PLAN: dict(self.review, events=events)}).demands
+        return analyze({PLAN: self.plan}, {PLAN: dict(self.actions, events=events)}, self.intrinsic).demands
 
     def test_legacy_introduction_form_is_unknown(self):
         self.plan["lecture"] = dict(introduce=[ITEM])
@@ -77,7 +81,7 @@ class CoverageTests(unittest.TestCase):
             self.run_events(event("check", dict(self.first, operation="op-nine")))
 
     def test_paths_from_teaching_cycle_diamond_and_unresolved(self):
-        self.review["intrinsic"] = [
+        self.intrinsic = [
             dict(item="A", requires=[edge("B"), edge("C")]),
             dict(item="B", requires=[edge("D")]),
             dict(item="C", requires=[edge("D")]),
@@ -90,13 +94,37 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(demands[0].path[-1].reason, "interpret")
 
     def test_scoped_entry_does_not_verify_preparation(self):
-        self.review.update(entry=[dict(item=ITEM, scope="copy")],
-                           diagnostics=[dict(item=ITEM, observed="one partner")])
-        copy, choose = self.run_events(event("assume", self.first, scope="copy"),
-                                       event("assume", self.second, scope="choose"))
+        self.review.update(entry=[dict(item=ITEM, scope_id="copy", scope="Supplied command")],
+                           diagnostics=[dict(item=ITEM, scope_id="copy", observed="one partner")])
+        copy, choose = self.run_events(event("assume", self.first, scope_id="copy", scope="Repeat"),
+                                       event("assume", self.second, scope_id="choose", scope="Supplied command"))
         self.assertEqual((copy.introduction, copy.preparation), ("assumed on entry", "unknown"))
         self.assertEqual(choose.introduction, "missing")
-        self.assertEqual(len(choose.diagnostics), 1)
+        self.assertEqual(len(copy.diagnostics), 1)
+        self.assertFalse(choose.diagnostics)
+
+    def test_preparation_matches_decision_id_even_when_wording_changes(self):
+        demo = event("demonstrate", self.first, scope="Original", scope_id="copy")
+        use = event("assume", self.second, scope="Rephrased", scope_id="copy", performance="procedure")
+        self.assertEqual(self.run_events(demo, use)[0].preparation, "sufficient")
+        for key in ("select", ""):
+            other = dict(use, scope="Original", scope_id=key)
+            self.assertNotEqual(self.run_events(demo, other)[0].preparation, "sufficient")
+
+    def test_cross_week_indirect_demand_preserves_unknown_evidence(self):
+        second = dict(id="PLAN-02", week=2)
+        use = event("check", dict(plan="PLAN-02", location="exam", timing="week-end", anchor="Final"), "A")
+        edges = [dict(item="A", requires=[edge(ITEM), edge({"unresolved": ITEM})])]
+        course = analyze({1: self.plan, 2: second}, {
+            PLAN: dict(events=[event("introduce", self.first)]),
+            "PLAN-02": dict(events=[use]),
+        }, edges)
+        direct, known, unknown = course.demands
+        self.assertEqual(known.introduction, "earlier")
+        self.assertEqual(known.path[-1].week, 2)
+        self.assertEqual(unknown.introduction, "unknown")
+        self.assertFalse(unknown.earlier)
+        self.assertEqual(direct.preparation, "unknown")
 
     def test_later_assessment_needs_decision_practice(self):
         check = event("check", self.end, performance="changed-case", guidance="independent")
@@ -110,7 +138,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(changed.preparation, "sufficient")
 
     def test_reading_deadline_and_evidence(self):
-        self.review["readings"] = [dict(assignment="notice", passage="diagram",
+        self.actions["readings"] = [dict(assignment="notice", passage="diagram",
             evidence="planned", completion=point(timing="before-lab"),
             teaches=[dict(item=ITEM, role="introduce")], requires=[edge("B")])]
         check = event("check", self.first)
@@ -132,9 +160,9 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(unknown.introduction, "unknown")
 
     def test_contextual_operation_keeps_support_and_indirect_source(self):
-        self.review.update(operations=[dict(at=self.second, evidence="authored",
-            guidance="guided", support="copy", requires=[edge("A")])],
-            intrinsic=[dict(item="A", requires=[edge("B")])])
+        self.actions.update(operations=[dict(at=self.second, evidence="authored",
+            guidance="guided", support="copy", requires=[edge("A")])])
+        self.intrinsic = [dict(item="A", requires=[edge("B")])]
         direct, indirect = self.run_events()
         self.assertEqual(direct.path[0].support, "copy")
         self.assertEqual(indirect.path[0], direct.path[0])
@@ -145,7 +173,7 @@ class CoverageTests(unittest.TestCase):
         curl = dict(edge("curl"), performance="procedure")
         port = dict(edge("published-port"), performance="changed-case",
                     reason="Choose the destination port")
-        self.review["operations"] = [
+        self.actions["operations"] = [
             dict(at=self.first, evidence="planned", guidance="guided",
                  support="Copy the command", requires=[curl]),
             dict(at=self.second, evidence="planned", guidance="independent",
@@ -159,7 +187,7 @@ class CoverageTests(unittest.TestCase):
         check = event("check", self.first, performance="apply", guidance="independent")
         self.plan.update(title="Requests", key="requests")
         self.review["reviews"][0].update(scope="Requests", limits="Lab only", source="Handout")
-        course = analyze({PLAN: self.plan}, {PLAN: dict(self.review, events=[check])})
+        course = analyze({PLAN: self.plan}, {PLAN: dict(self.actions, events=[check])})
         self.assertEqual(course.demands[0].severity, "error")
         for module in (render_coverage, render_revision):
             with self.subTest(report=module.OUTPUT.name), TemporaryDirectory() as directory:
@@ -185,24 +213,51 @@ class CoverageTests(unittest.TestCase):
                         self.assertIn(f"Stale {output}", errors.getvalue())
                         self.assertEqual(output.read_text() if output.exists() else None, content)
 
-    def test_real_course_with_weekly_nickel_review(self):
+    def test_shared_and_course_edges_keep_their_sources(self):
+        graph = export_nickel(HELPERS.parent / "curriculum/prerequisites.ncl")["intrinsic"]
+        shared = [row for row in graph if row["item"].startswith("PRIN@")]
+        course = [row for row in graph if row["item"].startswith("CMP:")]
+        self.assertEqual((len(shared), len(course)), (4, 7))
+        for rows, prefix, count in ((shared, "wiki/", 5), (course, "design/competencies/", 7)):
+            edges = [edge for row in rows for edge in row["requires"]]
+            self.assertEqual(len(edges), count)
+            self.assertTrue(all(e["reason"] and e["source"].startswith(prefix) for e in edges))
+
+    def test_judgments_and_dependencies_survive_without_legacy_actions(self):
         with TemporaryDirectory() as directory:
-            Path(directory, "PLAN-01.ncl").write_text('''{
-              intrinsic = [], operations = [], entry = [], diagnostics = [],
-              assumptions = [], readings = [], reviews = [],
-              events = [{ item = "CMP:run-known-revision", role = "check", evidence = "authored",
-                source = "sample", performance = "apply", guidance = "independent",
-                at = {plan = "PLAN-01", location = "exam", anchor = "sample",
-                      timing = "week-end"} }],
-            }''')
-            fixture = HELPERS / "fixtures/coverage.ncl"
-            Path(directory, "PLAN-04.ncl").write_text(f'import "{fixture.resolve()}"')
             course = load_course(Path(directory))
+        self.assertEqual(len(course.reviews), 11)
+        self.assertEqual(sum(len(r["assumptions"]) for r in course.reviews.values()), 19)
+        limits = [b for r in course.reviews.values() for b in r["reviews"]]
+        self.assertEqual(len(limits), 169)
+        self.assertEqual(sum(len(b["items"]) for b in limits), 648)
+        self.assertTrue(all(not b["items"] for b in limits if b["status"] == "complete"))
+        self.assertTrue(any(d.path[-1].unresolved for d in course.demands))
+        self.assertTrue(any(len(d.path) > 1 and d.path[-1].source.startswith("wiki/")
+                            for d in course.demands))
+        private = course.reviews[PLAN]
+        private["diagnostics"].append(dict(item=ITEM, scope_id="copy", scope="Pilot",
+                                           source="Observer", observed="PRIVATE OBSERVATION"))
+        private["entry"].append(dict(item=ITEM, scope_id="copy", scope="Command",
+                                     source="Rubric", justification="PRIVATE JUSTIFICATION"))
+        private["reviews"][0]["limits"] = "PRIVATE LIMIT"
+        private["assumptions"][0]["scope"] = "PRIVATE CLAIM"
+        instructor = render_coverage.render(course)
+        student = render_revision.render(course)
+        for text in ("PRIVATE LIMIT", "PRIVATE CLAIM", "PRIVATE OBSERVATION", "PRIVATE JUSTIFICATION"):
+            self.assertIn(text, instructor)
+            self.assertNotIn(text, student)
+
+    def test_real_course_with_nickel_fixture(self):
+        plans = load_plans()
+        fixture = export_nickel(HELPERS / "fixtures/coverage.ncl")
+        plan = next(p for p in plans.values() if p["id"] == "PLAN-04")
+        plan["coverage"] = {k: fixture[k] for k in ("entry", "diagnostics", "assumptions", "reviews")}
+        course = analyze(plans, {"PLAN-04": fixture}, fixture["intrinsic"])
         self.assertEqual(len(course.plans), 11)
         self.assertTrue(any(d.path[-1].unresolved for d in course.demands))
         self.assertTrue(any(d.introduction == "assumed on entry" and d.diagnostics
                             for d in course.demands))
-        self.assertTrue(any(e.source == "sample" for e in course.events))
         scheduled = [e for e in course.events if e.at.get("check") == "CHECK@LAB-03//EX-02//recovery-demo"]
         self.assertTrue(any(e.item.startswith("TOOL@") for e in scheduled))
         self.assertTrue(all(e.at["_position"] for e in scheduled))

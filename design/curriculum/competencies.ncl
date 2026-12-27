@@ -1,6 +1,64 @@
 let r = import "../registry.ncl" in
 let cmp = std.record.map (fun _ value => value.id) r.competencies in
 {
+  prerequisites = [
+    { item = cmp.verify-deployment, requires = [
+      {
+        item = { unresolved = "Match revision identifiers across artifacts" },
+        performance = "apply",
+        reason = "Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct.",
+        source = "design/competencies/cmp/verify-deployment.md#L12-L19",
+      },
+    ] },
+    { item = cmp.verify-access-rule, requires = [
+      {
+        item = r.concepts.authorization.id,
+        performance = "apply",
+        reason = "Choosing permitted and restricted controls requires applying the action and resource rule to each actor.",
+        source = "design/competencies/cmp/verify-access-rule.md#L12-L18",
+      },
+    ] },
+    { item = cmp.locate-code, requires = [
+      {
+        item = { unresolved = "Follow calls from an entry point to the responsible operation" },
+        performance = "apply",
+        reason = "Finding the decision requires distinguishing code that forwards an input from code that acts on it.",
+        source = "design/competencies/cmp/locate-code.md#L12-L18",
+      },
+    ] },
+    { item = cmp.evaluate-check, requires = [
+      {
+        item = r.concepts.test-oracle.id,
+        performance = "apply",
+        reason = "To identify a violation that escapes a check, determine which observed values decide whether it passes.",
+        source = "design/competencies/cmp/evaluate-check.md#L12-L20",
+      },
+    ] },
+    { item = cmp.interpret-ci-run, requires = [
+      {
+        item = { unresolved = "Distinguish executed checks, skips and setup failures" },
+        performance = "recognize",
+        reason = "A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence.",
+        source = "design/competencies/cmp/interpret-ci-run.md#L12-L18",
+      },
+    ] },
+    { item = cmp.reconcile-metric, requires = [
+      {
+        item = { unresolved = "Identify the counting unit and group its records by ID" },
+        performance = "apply",
+        reason = "Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity.",
+        source = "design/competencies/cmp/reconcile-metric.md#L12-L18",
+      },
+    ] },
+    { item = cmp.diagnose-discrepancy, requires = [
+      {
+        item = r.competencies.trace-behavior.id,
+        performance = "apply",
+        reason = "The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations.",
+        source = "design/competencies/cmp/diagnose-discrepancy.md#L12-L18",
+      },
+    ] },
+  ],
   # Each target key identifies a teaching plan. Sources refer to swp-evidence.md.
   targets = {
     setup = {

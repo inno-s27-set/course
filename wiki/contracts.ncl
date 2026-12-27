@@ -23,6 +23,14 @@ let TermContract =
     course-term | optional | Bool,
     kind | String | Kind,
     definition | Text,
+    prerequisites
+      | optional
+      | Array {
+        item | std.contract.any_of [Text, { unresolved | Text }],
+        performance | Text,
+        reason | Text,
+        source | Text,
+      } | std.array.NonEmpty,
     aliases | optional | Array Text | Unique,
     question | optional | Text,
     target | optional | Text,

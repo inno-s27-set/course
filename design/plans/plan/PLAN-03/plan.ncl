@@ -6,6 +6,7 @@ let { EX-01, EX-02, EX-04, .. } = LAB.exercises in
 let baseline = EX-01.activity.baseline in
 let isolate = session.activity.isolate in
 {
+  coverage = import "./coverage.ncl",
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").persistence,
   quiz = "QUIZ-03",
   key = "persistence",

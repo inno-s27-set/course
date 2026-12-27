@@ -62,6 +62,14 @@ let r = import "../registry.ncl" in
 
   principles | terms id = {
     restart-preserves-writable-layer = {
+      prerequisites = [
+        {
+          item = concepts.container-writable-layer.id,
+          performance = "explain",
+          reason = "The restart guarantee concerns writes in the retained container layer.",
+          source = "wiki/containers/storage.md#restart-preserves-writable-layer",
+        },
+      ],
       kind = "principle",
       course-term = true,
       title = "A container keeps its writable layer across restarts",
@@ -82,6 +90,14 @@ let r = import "../registry.ncl" in
       related = [r.concepts."containers/storage".container-writable-layer.id],
     },
     replacement-reuses-mounted-data = {
+      prerequisites = [
+        {
+          item = { unresolved = "Mount source, destination and write path" },
+          performance = "explain",
+          reason = "A repeated destination alone cannot identify the retained source. A named volume and a host directory are alternatives.",
+          source = "wiki/containers/storage.md#replacement-reuses-mounted-data",
+        },
+      ],
       kind = "principle",
       course-term = true,
       title = "A replacement can reuse mounted data",

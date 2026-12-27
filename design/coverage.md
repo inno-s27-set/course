@@ -1,6 +1,6 @@
 <!--
 This file is generated. Do not edit it directly.
-Edit design/plans/plan/PLAN-*/plan.ncl, design/curriculum/reviews/PLAN-*.ncl or their imports instead.
+Edit design/plans/plan/PLAN-*/plan.ncl, design/plans/plan/PLAN-*/coverage.ncl, design/assumptions/coverage.ncl, design/curriculum/prerequisites.ncl, design/curriculum/reviews/PLAN-*.ncl or their imports instead.
 Regenerate with render_coverage.py.
 -->
 
@@ -2737,7 +2737,7 @@ Trace the value that selects a branch
 
 ### PLAN-01
 
-[Review source](curriculum/reviews/PLAN-01.ncl)
+[Review source](plans/plan/PLAN-01/coverage.ncl)
 
 - authored · unavailable · lab · Week 1 boundary · timing week-end · Lecture and reading · Only a focus statement.
   No walkthrough or assigned passage with a completion deadline.
@@ -2764,7 +2764,7 @@ Trace the value that selects a branch
 
 ### PLAN-02
 
-[Review source](curriculum/reviews/PLAN-02.ncl)
+[Review source](plans/plan/PLAN-02/coverage.ncl)
 
 - planned · partial · quiz · QUIZ-02 · timing quiz-start · Opening quiz · Week 1 only.
   Guided checkout and a supplied patch leave command, evidence and file selection practice uncertain.
@@ -2790,7 +2790,7 @@ Trace the value that selects a branch
 
 ### PLAN-03
 
-[Review source](curriculum/reviews/PLAN-03.ncl)
+[Review source](plans/plan/PLAN-03/coverage.ncl)
 
 - planned · partial · quiz · QUIZ-03 · timing quiz-start · Opening quiz · Four Week 2 demands and Week 1 revision recall.
   Earlier prescribed link checks leave independent selection uncertain. · assessment/quizzes/quiz/QUIZ-03.ncl · checks 1–5
@@ -2823,7 +2823,7 @@ Trace the value that selects a branch
 
 ### PLAN-04
 
-[Review source](curriculum/reviews/PLAN-04.ncl)
+[Review source](plans/plan/PLAN-04/coverage.ncl)
 
 - planned · partial · quiz · QUIZ-04 · timing quiz-start · Opening quiz · Four Week 3 storage demands and one Week 2 diff decision.
   Supplied probes leave independent query selection uncertain. · assessment/quizzes/quiz/QUIZ-04.ncl · checks 1–5
@@ -2856,7 +2856,7 @@ Trace the value that selects a branch
 
 ### PLAN-05
 
-[Review source](curriculum/reviews/PLAN-05.ncl)
+[Review source](plans/plan/PLAN-05/coverage.ncl)
 
 - planned · partial · quiz · QUIZ-05 · timing quiz-start · Opening quiz · Four Week 4 demands and one Week 3 prediction.
   Earlier three-request practice differs from diagnosis with two probes. · assessment/quizzes/quiz/QUIZ-05.ncl · checks 1–5
@@ -2897,7 +2897,7 @@ Trace the value that selects a branch
 
 ### PLAN-06
 
-[Review source](curriculum/reviews/PLAN-06.ncl)
+[Review source](plans/plan/PLAN-06/coverage.ncl)
 
 - planned · partial · quiz · QUIZ-06 · timing quiz-start · Opening quiz · Four Week 5 decisions and one Week 4 trace.
   Prescribed teacher roles leave independent case selection uncertain. · assessment/quizzes/quiz/QUIZ-06.ncl · checks 1–5
@@ -2935,7 +2935,7 @@ Trace the value that selects a branch
 
 ### PLAN-07
 
-[Review source](curriculum/reviews/PLAN-07.ncl)
+[Review source](plans/plan/PLAN-07/coverage.ncl)
 
 - planned · partial · quiz · QUIZ-07 · timing quiz-start · Opening quiz · Four Week 6 demands and Week 5 ownership.
   Reading a trace does not establish live stepping. · assessment/quizzes/quiz/QUIZ-07.ncl · checks 1–5
@@ -2975,7 +2975,7 @@ Trace the value that selects a branch
 
 ### PLAN-08
 
-[Review source](curriculum/reviews/PLAN-08.ncl)
+[Review source](plans/plan/PLAN-08/coverage.ncl)
 
 - planned · partial · quiz · QUIZ-08 · timing quiz-start · Opening quiz · Four Week 7 actions and Week 6 branch prediction.
   Week 8 lecture and lab follow this check. · assessment/quizzes/quiz/QUIZ-08.ncl · checks 1–5
@@ -3017,7 +3017,7 @@ Trace the value that selects a branch
 
 ### PLAN-09
 
-[Review source](curriculum/reviews/PLAN-09.ncl)
+[Review source](plans/plan/PLAN-09/coverage.ncl)
 
 - planned · partial · quiz · QUIZ-09 · timing quiz-start · Opening quiz · Four Week 8 decisions and Week 7 vote selection.
   Earlier prescribed repairs leave independent selection uncertain. · assessment/quizzes/quiz/QUIZ-09.ncl · checks 1–5
@@ -3065,7 +3065,7 @@ Trace the value that selects a branch
 
 ### PLAN-10
 
-[Review source](curriculum/reviews/PLAN-10.ncl)
+[Review source](plans/plan/PLAN-10/coverage.ncl)
 
 - authored · partial · quiz · QUIZ-10 · timing quiz-start · Quiz handover · Submit before investigation.
   EX-01 and the opening quiz describe one sitting. · labs/lab-10/lab/exercises/exercise-01/README.md#submission
@@ -3110,7 +3110,7 @@ Trace the value that selects a branch
 
 ### PLAN-11
 
-[Review source](curriculum/reviews/PLAN-11.ncl)
+[Review source](plans/plan/PLAN-11/coverage.ncl)
 
 - planned · complete · exam · Scheduled defense completed · timing week-end · Session format · No Week 11 lecture.
   The individual defense is the scheduled session. · design/curriculum/weeks.md#L84

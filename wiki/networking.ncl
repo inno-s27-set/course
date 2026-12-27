@@ -43,6 +43,20 @@ let r = import "registry.ncl" in
 
   principles | terms id = {
     loopback-only-publication = {
+      prerequisites = [
+        {
+          item = concepts.loopback-address.id,
+          performance = "explain",
+          reason = "Whether the destination is local depends on where the client runs.",
+          source = "wiki/networking.md#loopback-only-publication",
+        },
+        {
+          item = concepts.published-port.id,
+          performance = "explain",
+          reason = "The host address of the publication determines which direct requests can use it.",
+          source = "wiki/networking.md#loopback-only-publication",
+        },
+      ],
       kind = "principle",
       course-term = true,
       title = "A loopback-only publication excludes direct requests to the host IP",

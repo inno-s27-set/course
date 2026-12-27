@@ -1,5 +1,6 @@
 let r = import "../../../registry.ncl" in
 {
+  coverage = import "./coverage.ncl",
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").access,
   check-evidence = [
     {

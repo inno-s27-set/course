@@ -1,4 +1,5 @@
 {
+  coverage = import "./coverage.ncl",
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").workshop,
   exam-evidence = (import "../../../assessment/exam.ncl").workshop,
   quiz = "QUIZ-10",

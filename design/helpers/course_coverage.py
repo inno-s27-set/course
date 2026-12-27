@@ -19,6 +19,7 @@ class Event:
     performance: str = "unknown"
     guidance: str = "unknown"
     scope: str = ""
+    scope_id: str = ""
     support: str = ""
     reason: str = ""
     unresolved: bool = False
@@ -55,13 +56,14 @@ class Analysis:
 
 def load_course(directory=CURRICULUM / "reviews"):
     plans = load_plans()
-    reviews = {}
+    actions = {}
     ids = {p["id"] for p in plans.values()}
     for file in sorted(directory.glob("*.ncl")):
         if file.stem not in ids:
             raise ValueError(f"Unexpected weekly review {file}")
-        reviews[file.stem] = export_nickel(file, CURRICULUM / "coverage.ncl")
-    return analyze(plans, reviews)
+        actions[file.stem] = export_nickel(file, CURRICULUM / "coverage.ncl")
+    intrinsic = export_nickel(CURRICULUM / "prerequisites.ncl")["intrinsic"]
+    return analyze(plans, actions, intrinsic)
 
 
 def annotate(event, record, activity_support=""):
@@ -372,7 +374,9 @@ def paths(path, graph):
 
 
 def prepares(event, need):
-    if need.scope and event.scope != need.scope:
+    if need.scope_id and event.scope_id != need.scope_id:
+        return False
+    if need.scope and not need.scope_id:
         return False
     if need.performance == "recognize":
         return event.role in ("introduce", "demonstrate")
@@ -408,7 +412,9 @@ def judge(path, cycle, history, boundaries, entries, diagnostics):
         for row in boundaries)
     covered &= not any(row["status"] != "complete" and
                        row["through"]["plan"] <= need.at["plan"] for row in boundaries)
-    justified = any(need.scope and row["scope"] == need.scope for row in entries)
+    entries = [row for row in entries if need.scope_id and row["scope_id"] == need.scope_id]
+    diagnostics = [row for row in diagnostics if need.scope_id and row["scope_id"] == need.scope_id]
+    justified = bool(entries)
     intro = prep = severity = "unknown"
 
     def introduced(events):
@@ -452,26 +458,27 @@ def judge(path, cycle, history, boundaries, entries, diagnostics):
                   entries, diagnostics, cycle)
 
 
-def analyze(plans, reviews):
+def analyze(plans, actions, intrinsic=()):
     by_id = {p["id"]: p for p in plans.values()}
     graph = defaultdict(list)
+    for row in intrinsic:
+        graph[row["item"]].extend(row["requires"])
     history = defaultdict(list)
     boundaries = defaultdict(list)
     entries = defaultdict(list)
     diagnostics = defaultdict(list)
     events = []
-    if reviews.keys() - by_id.keys():
+    if actions.keys() - by_id.keys():
         raise ValueError("Review without a matching plan")
+    judgments = {ident: p["coverage"] for ident, p in by_id.items() if "coverage" in p}
     for ident, plan in sorted(by_id.items()):
-        review = reviews.get(ident, {})
+        review = judgments.get(ident, {})
 
         def locate(point):
             if point["plan"] != ident:
                 raise ValueError(f"Expected {ident} at {point}")
             return dict(point, _position=position(plan, point))
 
-        for row in review.get("intrinsic", []):
-            graph[row["item"]].extend(row["requires"])
         for row in review.get("entry", []):
             entries[row["item"]].append(row)
         for row in review.get("diagnostics", []):
@@ -480,7 +487,7 @@ def analyze(plans, reviews):
             boundary = dict(row, through=locate(row["through"]))
             for item in row.get("items", []):
                 boundaries[item, row["evidence"]].append(boundary)
-        for event in [*scheduled_events(plan), *mapped_events(review)]:
+        for event in [*scheduled_events(plan), *mapped_events(actions.get(ident, {}))]:
             event = normalize(replace(event, at=locate(event.at)))
             events.append(event)
             if event.role in ("introduce", "demonstrate", "practise") and not event.unresolved:
@@ -501,4 +508,4 @@ def analyze(plans, reviews):
             item = None if need.unresolved else need.item
             demands.append(judge(path, cycle, history[item], boundaries[item, need.evidence],
                                  entries[item], diagnostics[item]))
-    return Analysis(events, demands, reviews, plans)
+    return Analysis(events, demands, judgments, plans)

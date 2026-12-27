@@ -31,17 +31,6 @@ let quiz = fun n target level task =>
     task
     "Printed choices under design/assessment/assessment.md#L166-L178. No tool execution."
 in
-let review = fun pos src kind extent targets topic note =>
-  {
-    through = pos,
-    source = src,
-    evidence = kind,
-    status = extent,
-    items = targets,
-    scope = topic,
-    limits = note
-  }
-in
 let practice = fun n target action level aid task help =>
   let section = if action == "check" then "Evidence check" else "Draft exercise" in
   event
@@ -60,37 +49,11 @@ let decision = { unresolved = "Trace the value that selects a branch" } in
 let status = { unresolved = "Interpret vote response status against the API contract" } in
 let reset = { unresolved = "Restore equivalent poll and voter state between trials" } in
 let boundary = { unresolved = "Separate an HTTP handler from a service rule" } in
-let backend = "design/plans/backend.md" in
 let project = point "software-project" "2026 assignments" & { timing = "unknown" } in
-let opening = [c.verify-access-rule, c.trace-behavior, c.diagnose-discrepancy] in
-let trace = [c.trace-behavior, c.explain-transformation, c.locate-code, t.python-debugger.id] in
-let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect-stored-state] in
 {
   # No scheduled activity IDs in the four drafts.
   operations = [],
   readings = [],
-  entry = [],
-  diagnostics = [],
-  assumptions = [
-    {
-      item = t.python-debugger.id,
-      source = "labs/lab-05/lab/exercises/exercise-04/exercise.ncl · Draft exercise",
-      scope = "Earlier caller inspection is requested. No diagnostic establishes unaided debugger setup or breakpoint choice.",
-    }
-  ],
-  intrinsic = [
-    {
-      item = c.locate-code,
-      requires = [
-        {
-          item = { unresolved = "Follow calls from an entry point to the responsible operation" },
-          source = "design/competencies/cmp/locate-code.md#L12-L18",
-          performance = "apply",
-          reason = "Finding the decision requires distinguishing code that forwards an input from code that acts on it.",
-        }
-      ],
-    }
-  ],
   events = [
     quiz "1" c.verify-access-rule "apply" "Apply ownership to a request",
     quiz "2" c.trace-behavior "apply" "Trace the session through the request",
@@ -175,135 +138,5 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect-stored-state
       "unknown"
       "Verify maintenance acceptance criteria before merge"
       "Keep affected tests current. Running supplied checks samples only part of this work.",
-  ],
-  reviews = [
-    review
-      start
-      "assessment/quizzes/quiz/QUIZ-06.ncl · checks 1–5"
-      "planned"
-      "partial"
-      opening
-      "Opening quiz"
-      "Four Week 5 decisions and one Week 4 trace. Prescribed teacher roles leave independent case selection uncertain.",
-    review
-      start
-      "assessment/quizzes/quiz/QUIZ-06.md · Draft coverage"
-      "authored"
-      "unavailable"
-      opening
-      "Question evidence"
-      "Blueprint only. Actual prompts and alternatives unavailable.",
-    review
-      end
-      (lecture ++ " · focus")
-      "authored"
-      "unavailable"
-      trace
-      "Lecture"
-      "Only a focus statement. No code walkthrough or ordered activities.",
-    review
-      end
-      (backend ++ "#L3-L4")
-      "authored"
-      "partial"
-      trace
-      "Student reading"
-      "No scheduled completion point identified. Linked passages receive no prior teaching credit.",
-    review
-      end
-      "wiki/backend.md#L3-L36"
-      "authored"
-      "partial"
-      trace
-      "Debugger passage"
-      "Explains repeatable requests, frame selection and separate committed reads. Assumes route matching and target process identification.",
-    review
-      end
-      "wiki/examples/wrong-temperature.md#L29-L42"
-      "authored"
-      "partial"
-      trace
-      "Worked trace"
-      "Compare predicted and observed service values on a private replay with its own ID. Requires matching builds and inputs.",
-    review
-      end
-      (backend ++ "#L38-L55")
-      "planned"
-      "partial"
-      trace
-      "Local workflow"
-      "Proposed single-worker launch and staging log comparison use a count example. No confirmed Week 6 launch configuration.",
-    review
-      end
-      (backend ++ "#L63-L72")
-      "planned"
-      "partial"
-      trace
-      "Transfer limit"
-      "Wrong-choice diagnosis is separate from the status decision. Its proposed branch cannot identify the Week 6 defect.",
-    review
-      end
-      "design/plans/plan/PLAN-06/brief.md · EX@LAB-06//EX-01–04"
-      "authored"
-      "partial"
-      (trace @ stack)
-      "Draft prompts"
-      "No implementation, API contract, patch, seed reset, test command or assertions. Exercise sections do not establish operation order.",
-    review
-      end
-      "labs/lab-06/lab/lab.ncl · software-requirements"
-      "planned"
-      "partial"
-      stack
-      "Starter requirements"
-      "Handler, staging events and resettable tests requested. Tool listing alone cannot establish pytest practice.",
-    review
-      end
-      "design/delivery/full-pilot.md#L30-L33"
-      "authored"
-      "unavailable"
-      [t.fastapi.id, t.openobserve.id]
-      "Pilot"
-      "No executable handler or ID propagation in the pilot specification. Cross-environment correlation remains unverified.",
-    review
-      end
-      "design/competencies/README.md#L236-L243"
-      "planned"
-      "partial"
-      [t.python-debugger.id]
-      "Formative check"
-      "Changed request and student breakpoint choice. Guided participation does not establish independent proficiency.",
-    review
-      end
-      "assessment/quizzes/quiz/QUIZ-07.ncl · checks 1–4"
-      "planned"
-      "partial"
-      trace
-      "Session 7"
-      "Predict a branch, choose a caller inspection point, trace handler to service and identify the incorrect decision. Explicit prediction practice uncertain.",
-    review
-      end
-      "assessment/quizzes/quiz/QUIZ-08.ncl · check 5"
-      "planned"
-      "partial"
-      [c.explain-transformation]
-      "Session 8"
-      "Valid-vote branch prediction recurs.",
-    review
-      end
-      "assessment/exam.md#L42-L47"
-      "planned"
-      "partial"
-      [t.python-debugger.id]
-      "Defense transfer"
-      "Candidate fresh-vote pause and caller inspection. No fixed status item identified.",
-    review
-      end
-      (plan ++ " · swp, limit")
-      "planned"
-      "partial"
-      [c.trace-behavior, c.judge-compliance]
-      "Software Project"
-      "Historical maintenance and architecture expectations. No prior proficiency or Week 6 architecture authorship assumed.",
   ],
 }

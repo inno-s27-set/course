@@ -58,8 +58,7 @@ class OperationLevelTests(unittest.TestCase):
             source = Path(directory) / "review.ncl"
             contract = HELPERS.parent / "curriculum/coverage.ncl"
             review = """{
-              intrinsic = [], operations = [], entry = [], diagnostics = [],
-              assumptions = [], readings = [], reviews = [],
+              operations = [], readings = [],
               events = [{ item = "%s", role = "assume", evidence = "planned",
                 source = "poll 18", guidance = "independent",
                 at = {plan = "PLAN-07", location = "lecture", anchor = "compare-votes"} }],

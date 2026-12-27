@@ -9,6 +9,7 @@ let Defense = {
 in
 let Session = import "session.ncl" in
 {
+  coverage | optional | (import "../curriculum/coverage-types.ncl").Judgments,
   question | optional | contracts.text,
   problem | optional | contracts.problem,
   quiz | optional | String,

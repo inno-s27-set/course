@@ -78,6 +78,7 @@ let Evidence =
     guidance | optional | Guidance,
     support | optional | Text,
     reason | optional | Text,
+    scope_id | optional | LocalId,
     scope | optional | Text,
     source | optional | Text,
     locator | optional | Text,

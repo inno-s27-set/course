@@ -1,4 +1,5 @@
 {
+  coverage = import "./coverage.ncl",
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").defense,
   exam-evidence = (import "../../../assessment/exam.ncl").defense,
   key = "defense",

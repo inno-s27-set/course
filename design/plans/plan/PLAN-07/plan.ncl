@@ -7,6 +7,7 @@ let { EX-01, EX-02, EX-03, EX-04, .. } = LAB.exercises in
 let inspect = EX-02.activity.inspect in
 let lookup = session.activity.lookup in
 {
+  coverage = import "./coverage.ncl",
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").count,
   quiz = "QUIZ-07",
   key = "count",

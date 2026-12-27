@@ -60,6 +60,14 @@ let r = import "registry.ncl" in
 
   principles | terms id = {
     latest-accepted-update = {
+      prerequisites = [
+        {
+          item = concepts.current-state-and-event-history.id,
+          performance = "explain",
+          reason = "Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates.",
+          source = "wiki/database.md#latest-accepted-update",
+        },
+      ],
       kind = "principle",
       course-term = true,
       title = "The latest accepted update determines a replacement value",

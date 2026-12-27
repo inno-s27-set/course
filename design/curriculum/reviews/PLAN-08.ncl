@@ -31,17 +31,6 @@ let quiz = fun n target level task =>
     task
     "Printed choices under design/assessment/assessment.md#L166-L178. No tool execution."
 in
-let review = fun pos src kind extent targets topic note =>
-  {
-    through = pos,
-    source = src,
-    evidence = kind,
-    status = extent,
-    items = targets,
-    scope = topic,
-    limits = note
-  }
-in
 let practice = fun n target action level aid task help =>
   let section = if action == "check" then "Evidence check" else "Draft exercise" in
   event
@@ -63,38 +52,11 @@ let scope = { unresolved = "Test boundaries from isolated rule to browser journe
 let static = { unresolved = "Static findings versus observed runtime behavior" } in
 let reset = { unresolved = "Equivalent starting state for independent patch trials" } in
 let testing = "design/plans/testing.md" in
-let grading = "design/assessment/grading.md" in
 let swp = point "software-project" "2026 release acceptance" & { timing = "unknown" } in
-let opening = [c.inspect-stored-state, c.reconcile-metric, c.diagnose-discrepancy, c.evaluate-check, c.explain-transformation] in
-let ci = [c.interpret-ci-run, c.judge-compliance, t.github-actions.id] in
-let checks = [oracle, total, latest, c.evaluate-check, c.evaluate-repairs] in
 {
   # No activity or operation IDs in the draft exercises.
   operations = [],
   readings = [],
-  entry = [],
-  diagnostics = [],
-  assumptions = [
-    { item = c.interpret-ci-run, source = plan ++ " · requires (revision)", scope = "Earlier workflow inspection expected. Independent interpretation of a job report remains unverified." },
-    {
-      item = c.evaluate-check,
-      source = "labs/lab-07/lab/exercises/exercise-04/README.md#design-a-check",
-      scope = "Prior tally comparison includes a distinguishing example. It cannot establish unaided case selection."
-    },
-  ],
-  intrinsic = [
-    {
-      item = c.interpret-ci-run,
-      requires = [
-        {
-          item = runs,
-          performance = "recognize",
-          source = "design/competencies/cmp/interpret-ci-run.md#L12-L18",
-          reason = "A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence.",
-        }
-      ],
-    }
-  ],
   events = [
     quiz "1" c.inspect-stored-state "apply" "Select the latest vote per voter",
     quiz "2" c.reconcile-metric "apply" "Compute per-choice counts after a switch",
@@ -180,151 +142,5 @@ let checks = [oracle, total, latest, c.evaluate-check, c.evaluate-repairs] in
       "unknown"
       "Document customer acceptance runs"
       "Three active scenarios. One browser replay samples only a single journey.",
-  ],
-  reviews = [
-    review
-      start
-      "assessment/quizzes/quiz/QUIZ-08.ncl · checks 1–5"
-      "planned"
-      "partial"
-      opening
-      "Opening quiz"
-      "Four Week 7 actions and Week 6 branch prediction. Week 8 lecture and lab follow this check.",
-    review
-      start
-      "assessment/quizzes/quiz/QUIZ-08.md · Draft coverage"
-      "authored"
-      "unavailable"
-      opening
-      "Quiz items"
-      "Blueprint only. Actual inputs and alternatives unavailable.",
-    review
-      end
-      (lecture ++ " · focus")
-      "authored"
-      "unavailable"
-      (ci @ checks)
-      "Lecture"
-      "No slide sequence, workflow report or unit and browser demonstration beyond the focus.",
-    review
-      end
-      (testing ++ "#L3-L4")
-      "authored"
-      "partial"
-      checks
-      "Reading"
-      "Student passages linked without a scheduled completion point. No prior teaching credit.",
-    review
-      end
-      "wiki/testing.md#L52-L86"
-      "authored"
-      "partial"
-      (ci @ checks)
-      "Test boundaries"
-      "Explains static checks, test scope and skipped execution. Assumes revision matching and reading expected values.",
-    review
-      end
-      "wiki/examples/wrong-file.md#L20-L28"
-      "authored"
-      "partial"
-      [c.judge-compliance, oracle]
-      "Worked investigation"
-      "Requires comparing file contents and counting qualifying outcomes. Timely HTTP success alone misses a wrong file.",
-    review
-      end
-      (testing ++ "#L8-L32")
-      "planned"
-      "partial"
-      checks
-      "Assertion comparison"
-      "Four runs proposed. Appended vote is prediction only. Correct counts can still hide a change to the wrong voter.",
-    review
-      end
-      (grading ++ "#L95-L109")
-      "authored"
-      "partial"
-      checks
-      "Practice repair table"
-      "Reverse order separates greatest from latest. Expected counts are calibration evidence. No student execution established.",
-    review
-      end
-      (testing ++ "#L36-L43")
-      "planned"
-      "partial"
-      checks
-      "Support and order"
-      "Proposal asks for independent prediction and a no-switch control. Draft EX-04 supplies directions and omits that control.",
-    review
-      end
-      "design/plans/plan/PLAN-08/brief.md · EX@LAB-08//EX-01–04"
-      "authored"
-      "partial"
-      (ci @ checks)
-      "Draft prompts"
-      "No implementation, commands, actual workflow, reports, patches or reset instructions. Within-exercise timing unresolved.",
-    review
-      end
-      "labs/lab-08/lab/lab.ncl · software-requirements"
-      "planned"
-      "partial"
-      [t.pytest.id, t.browser.id, t.openobserve.id]
-      "Starter"
-      "Browser journey, staging events and two repairs requested. Stack names alone cannot establish tool practice.",
-    review
-      end
-      "design/delivery/full-pilot.md#L39-L41"
-      "authored"
-      "unavailable"
-      ci
-      "CI pilot"
-      "No executable changed-vote workflow test or contrasting runs.",
-    review
-      end
-      "design/delivery/full-pilot.md#L60-L61"
-      "authored"
-      "unavailable"
-      checks
-      "Local pilot"
-      "Executable variants and assertions missing.",
-    review
-      end
-      "assessment/quizzes/quiz/QUIZ-09.ncl · checks 1–4"
-      "planned"
-      "partial"
-      (ci @ checks)
-      "Session 9"
-      "Identify executed journeys, missed violations, release compliance and supported repairs.",
-    review
-      end
-      "assessment/quizzes/quiz/QUIZ-10.ncl · check 5"
-      "planned"
-      "partial"
-      [c.interpret-ci-run]
-      "Session 10"
-      "Workflow journey identification recurs.",
-    review
-      end
-      "design/assessment/exam.md#L32-L40"
-      "planned"
-      "partial"
-      checks
-      "Exam transfer"
-      "Choose a separating input and adapt the check independently. Prescribed directions alone cannot demonstrate this.",
-    review
-      end
-      "assessment/exam.md#L34-L42"
-      "planned"
-      "partial"
-      checks
-      "Defense pilot"
-      "Changed-input prediction proposed. No fixed vote-counting item established.",
-    review
-      end
-      "external/swp_26/Assignment_04.md#L161-L184"
-      "planned"
-      "partial"
-      ci
-      "Software Project"
-      "Historical quality gates and relevant automated tests. No incoming diagnostic or confirmed future requirement.",
   ],
 }

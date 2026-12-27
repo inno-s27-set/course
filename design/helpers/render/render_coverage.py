@@ -172,6 +172,9 @@ def render(course):
 
     lines = [generated_notice("render_coverage.py",
                               "design/plans/plan/PLAN-*/plan.ncl",
+                              "design/plans/plan/PLAN-*/coverage.ncl",
+                              "design/assumptions/coverage.ncl",
+                              "design/curriculum/prerequisites.ncl",
                               "design/curriculum/reviews/PLAN-*.ncl"), "", INTRO,
              f"{len(course.plans)} weeks · {len(catalogue)} catalogue items · "
              f"{len(items) - len(catalogue)} uncatalogued requirements.",
@@ -199,7 +202,7 @@ def render(course):
         if review is None:
             lines.extend(["No weekly review.", ""])
             continue
-        lines.extend([f"[Review source](curriculum/reviews/{plan}.ncl)", ""])
+        lines.extend([f"[Review source](plans/plan/{plan}/coverage.ncl)", ""])
         for row in review.get("reviews", []):
             lines.append("- " + " · ".join([row["evidence"], row["status"], point(row["through"]),
                                              plain(row["scope"]), plain(row["limits"]), plain(row["source"])]))

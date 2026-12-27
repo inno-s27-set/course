@@ -256,20 +256,21 @@ Flag cycles and uncatalogued items for review.
 
 ### Recording prerequisite evidence in Nickel
 
-Apply the [coverage contract](curriculum/coverage.ncl) to a course review.
-Use [registry](registry.ncl) IDs for concepts, principles and tools (select `.id`) and the competency binding itself.
-Keep all seven arrays present, using empty arrays where nothing has been recorded.
+Follow the [coverage contracts](curriculum/coverage-types.ncl) and [source guide](curriculum/reviews/README.md).
+Use [registry](registry.ncl) IDs for concepts, principles, tools and competencies (select `.id`).
+Import private judgments from the weekly plan and leave arrays empty where evidence is unknown.
 Only a scoped, complete review supports a claim of absence.
 
-- In `intrinsic`, list what understanding the item itself requires.
-  In `operations`, cite the plan, location, activity and one-based operation number in the scheduled activity.
+- Record shared prerequisites on the wiki term and SET prerequisites in [competencies.ncl](curriculum/competencies.ncl).
+  Keep local demands on the operation that requires them.
   Include the exercise ID for lab exercises and identify the relevant passage or step in `anchor`.
   Describe the supplied help and classify guidance by who makes the decision.
   Split records if guidance differs between decisions.
   Each requirement names the prerequisite, performance, source and reason.
   Use `{ unresolved = "description" }` for an uncatalogued prerequisite and keep its path open for review.
 - In `entry`, justify each expectation within its stated scope.
-  Put unsupported predictions in `assumptions`.
+  Match decisions using the item ID and `scope_id`.
+  Reference unsupported predictions from the [assumptions catalogue](assumptions/coverage.ncl).
   In `diagnostics`, identify the sampled learners and action in `scope` and record only the observed result.
 - In `readings`, cite the assignment and exact passage, schedule completion and list both teaching and prerequisites.
   In `reviews`, identify the source, scope, limits and last point examined in `through`.

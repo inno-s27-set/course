@@ -10,6 +10,10 @@ State the claim, its basis, how to check it and what depends on it.
 Record the evidence and update the status to `confirmed` or `refuted` when the results support a conclusion.
 [Regenerate the pages and index](../helpers/README.md#edit-an-assumption) after each change.
 
+For scoped predictions about prior learning, use the [coverage claims](coverage.ncl).
+Reference each claim by key from the relevant plan’s [instructor judgments](../curriculum/reviews/README.md).
+These predictions provide no entry credit.
+
 ## Index
 
 <!-- Assumptions -->

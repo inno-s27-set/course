@@ -1,11 +1,13 @@
 # Hypothetical records for contract checks only.
-let Review = import "../../curriculum/coverage.ncl" in
+let types = import "../../curriculum/coverage-types.ncl" in
+let Review = types.Actions & types.Dependencies & types.Judgments in
 let r = import "../../registry.ncl" in
 let port = r.concepts.published-port.id in
 let shell = r.tools.terminal-and-shell.id in
 let point = { plan = "PLAN-04", location = "lab", exercise = "EX-02", activity = "probe", anchor = "Try both requests" } in
 let terminal = {
   item = shell,
+  scope_id = "run-command",
   scope = "Run supplied commands",
   source = "Probe instructions, command block",
   reason = "Run the supplied command.",
@@ -50,6 +52,7 @@ in
   entry = [
     {
       item = shell,
+      scope_id = "run-command",
       scope = "Run supplied commands",
       source = "Prior project setup rubric",
       justification = "Each student had to launch the server in a terminal.",
@@ -58,6 +61,7 @@ in
   diagnostics = [
     {
       item = shell,
+      scope_id = "run-command",
       scope = "Pilot pair, one supplied command",
       source = "Setup observation 1",
       observed = "One partner launched the process.",
