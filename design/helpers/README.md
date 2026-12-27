@@ -697,6 +697,16 @@ Give each tool at most one entry.
 A tool inherits operation or activity support unless its entry specifies other help.
 A locator narrows the source or, by default, the activity or check reference.
 
+> **Example — Reading the weekly tool reports.**
+> In weeks 1 and 2, the eight guided procedures now occur at their lab operations, so reviewers can order them against later actions and checkpoints.
+> The Docker availability probe only records whether Docker is available.
+> In week 3, students use Compose to establish service identities, isolate a restart and verify which mount survives replacement.
+> The prepared curl request only exposes a timeout.
+> The retry requires students to repeat the request and verify the saved state against the original vote.
+> In week 4, students connect to the assigned host, open and recheck the forwarded viewer over SSH, and use OpenObserve to filter and match fresh events.
+> In week 7, students adapt a psql lookup and repeat it against saved rows independently, then interpret the supplied join and compare grouped counts with guidance.
+> Running a supplied replay script provides no evidence of practising the Python interpreter.
+
 Choose [knowledge actions](../model.md#what-students-should-retain) from `recognize`, `recall`, `explain` and `apply`.
 Give an item one role per operation.
 The operation role determines whether each objective is assumed, introduced or practised.
@@ -966,7 +976,9 @@ Keep the explanation in `scope`.
 Both renderers need the private assessment checkout to resolve each scheduled quiz ID.
 Run `git submodule update --init --checkout -- assessment` from the repository root.
 
-- Use `practice-evidence` for additional weekly practice and `sampling` for a quiz question.
+- Reserve `practice-evidence` for practice without an equivalent scheduled operation.
+  Keep the week 2 communication prompt and the unresolved week 5 response match at week end.
+  Use `sampling` for a quiz question.
   Only exercise checkpoints and individual quiz questions define checks.
   Plans import [exam](../assessment/exam.ncl) and [Software Project](../curriculum/swp-evidence.ncl) evidence by key.
 - Give each action its own item, role and evidence stream.

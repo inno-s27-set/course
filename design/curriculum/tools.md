@@ -17,19 +17,19 @@ They do not establish use by everyone.
 
 ## Weekly summary
 
-| Week                                 | New interfaces | First recorded                                                   | Reused                                                                                    | Staff supply                                                                      | Mentioned                              | Demonstrated                                                                      | Practised                                                                                                       | Assumed                            | Quiz | Individual practical     |
-| ------------------------------------ | -------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---- | ------------------------ |
-| [1](../plans/plan/PLAN-01/plan.ncl)  | 6              | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell | —                                                                                         | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell                  | —                                      | Git, Nix, Python interpreter, Terminal and shell                                  | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell                                                | —                                  | —    | —                        |
-| [2](../plans/plan/PLAN-02/plan.ncl)  | 3              | Browser, GitHub Actions, SSH                                     | Git, GitHub, Python interpreter, Terminal and shell                                       | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell | —                                      | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell                               | —                                  | —    | —                        |
-| [3](../plans/plan/PLAN-03/plan.ncl)  | 3              | Course script (./lab), Docker Compose, curl                      | Git                                                                                       | Course script (./lab), Docker Compose, curl                                       | —                                      | —                                                                                 | Docker Compose, curl                                                                                            | Course script (./lab), Git         | —    | Docker Compose, curl     |
-| [4](../plans/plan/PLAN-04/plan.ncl)  | 1 + ?          | OpenObserve, ?                                                   | Docker Compose, Git, SSH, curl, ?                                                         | ?                                                                                 | ?                                      | ?                                                                                 | Git, OpenObserve, SSH, curl                                                                                     | Docker Compose, Git, SSH, curl     | —    | ?                        |
-| [5](../plans/plan/PLAN-05/plan.ncl)  | ?              | Browser DevTools, Python debugger, ?                             | Browser, OpenObserve, ?                                                                   | ?                                                                                 | Browser, Browser DevTools, OpenObserve | Python debugger                                                                   | ?                                                                                                               | ?                                  | —    | ?                        |
-| [6](../plans/plan/PLAN-06/plan.ncl)  | ?              | FastAPI, ?                                                       | Python debugger, ?                                                                        | ?                                                                                 | FastAPI                                | Python debugger                                                                   | ?                                                                                                               | ?                                  | —    | ?                        |
-| [7](../plans/plan/PLAN-07/plan.ncl)  | ?              | VS Code, pgAdmin, pnpm, psql, uv                                 | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, ? | ?                                                                                 | —                                      | pgAdmin                                                                           | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, VS Code, pnpm, psql, uv | Browser, Browser DevTools, VS Code | —    | Python interpreter, psql |
-| [8](../plans/plan/PLAN-08/plan.ncl)  | ?              | pytest, ?                                                        | GitHub Actions, ?                                                                         | ?                                                                                 | GitHub Actions                         | pytest                                                                            | ?                                                                                                               | ?                                  | —    | ?                        |
-| [9](../plans/plan/PLAN-09/plan.ncl)  | ?              | ?                                                                | Browser, OpenObserve, ?                                                                   | ?                                                                                 | Browser                                | OpenObserve                                                                       | ?                                                                                                               | ?                                  | —    | ?                        |
-| [10](../plans/plan/PLAN-10/plan.ncl) | ?              | ?                                                                | Docker Compose, Git, OpenObserve, psql, ?                                                 | ?                                                                                 | Docker Compose, Git, OpenObserve, psql | —                                                                                 | ?                                                                                                               | ?                                  | —    | ?                        |
-| [11](../plans/plan/PLAN-11/plan.ncl) | ?              | ?                                                                | ?                                                                                         | ?                                                                                 | ?                                      | ?                                                                                 | ?                                                                                                               | ?                                  | ?    | ?                        |
+| Week                                 | New interfaces | First recorded                                                   | Reused                                                                                    | Staff supply                                                                      | Mentioned                                                                                                 | Demonstrated                                                                      | Practised                                        | Assumed                    | Quiz | Individual practical     |
+| ------------------------------------ | -------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------- | ---- | ------------------------ |
+| [1](../plans/plan/PLAN-01/plan.ncl)  | 6              | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell | —                                                                                         | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell                  | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell                                          | Git, Nix, Python interpreter, Terminal and shell                                  | Git, Nix, Python interpreter, Terminal and shell | —                          | —    | —                        |
+| [2](../plans/plan/PLAN-02/plan.ncl)  | 3              | Browser, GitHub Actions, SSH                                     | Git, GitHub, Python interpreter, Terminal and shell                                       | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell                         | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell | Browser, Git, GitHub, GitHub Actions             | —                          | —    | —                        |
+| [3](../plans/plan/PLAN-03/plan.ncl)  | 3              | Course script (./lab), Docker Compose, curl                      | Git                                                                                       | Course script (./lab), Docker Compose, curl                                       | curl                                                                                                      | —                                                                                 | Docker Compose, curl                             | Course script (./lab), Git | —    | Docker Compose, curl     |
+| [4](../plans/plan/PLAN-04/plan.ncl)  | 1 + ?          | OpenObserve, ?                                                   | Docker Compose, Git, SSH, curl, ?                                                         | ?                                                                                 | Git, OpenObserve, SSH, curl, ?                                                                            | ?                                                                                 | OpenObserve, SSH                                 | Docker Compose, Git        | —    | ?                        |
+| [5](../plans/plan/PLAN-05/plan.ncl)  | ?              | Browser DevTools, Python debugger, ?                             | Browser, OpenObserve, ?                                                                   | ?                                                                                 | Browser, Browser DevTools, OpenObserve                                                                    | Python debugger                                                                   | ?                                                | ?                          | —    | ?                        |
+| [6](../plans/plan/PLAN-06/plan.ncl)  | ?              | FastAPI, ?                                                       | Python debugger, ?                                                                        | ?                                                                                 | FastAPI                                                                                                   | Python debugger                                                                   | ?                                                | ?                          | —    | ?                        |
+| [7](../plans/plan/PLAN-07/plan.ncl)  | ?              | VS Code, pgAdmin, pnpm, psql, uv                                 | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, ? | ?                                                                                 | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, VS Code, pnpm, uv | pgAdmin                                                                           | psql                                             | Browser DevTools, VS Code  | —    | Python interpreter, psql |
+| [8](../plans/plan/PLAN-08/plan.ncl)  | ?              | pytest, ?                                                        | GitHub Actions, ?                                                                         | ?                                                                                 | GitHub Actions                                                                                            | pytest                                                                            | ?                                                | ?                          | —    | ?                        |
+| [9](../plans/plan/PLAN-09/plan.ncl)  | ?              | ?                                                                | Browser, OpenObserve, ?                                                                   | ?                                                                                 | Browser                                                                                                   | OpenObserve                                                                       | ?                                                | ?                          | —    | ?                        |
+| [10](../plans/plan/PLAN-10/plan.ncl) | ?              | ?                                                                | Docker Compose, Git, OpenObserve, psql, ?                                                 | ?                                                                                 | Docker Compose, Git, OpenObserve, psql                                                                    | —                                                                                 | ?                                                | ?                          | —    | ?                        |
+| [11](../plans/plan/PLAN-11/plan.ncl) | ?              | ?                                                                | ?                                                                                         | ?                                                                                 | ?                                                                                                         | ?                                                                                 | ?                                                | ?                          | ?    | ?                        |
 
 ## Selections and prerequisites
 
@@ -41,6 +41,8 @@ Quizzes take place before the week’s activities.
   No prior practice.
 - [W4 · CHECK@LAB-04//EX-01//build-demo](../plans/plan/PLAN-04/README.md#assessment-coverage) — Tested tools unknown (Individual practical).
 - [W4 · CHECK@LAB-04//EX-03//route-demo](../plans/plan/PLAN-04/README.md#assessment-coverage) — Tested tools unknown (Individual practical).
+- [W7 · ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Browser DevTools (Assumed).
+  Prior practice unknown.
 - [W7 · ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — VS Code (Assumed).
   Prior practice unknown.
 
@@ -106,20 +108,20 @@ Further uses may be missing.
 ### Browser
 
 - [W2 · staff-tools](../plans/plan/PLAN-02/plan.ncl#L23) — Staff supply
-- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L84) — Demonstrated
+- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L48) — Demonstrated
 - [W2 · trace-link](../../lectures/lecture-02/session.ncl#L50) — Demonstrated · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
-- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L69) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
+- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L69) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
 - [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
-- [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
-- [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-02//ACT:trace//trace · Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. · guided
-- [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
+- [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
+- [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-02//ACT:trace//trace · Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. · guided
+- [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
 - [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
 - [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L37) — Mentioned
-- [W7 · ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · OP@LAB-07//EX-02//ACT:inspect//capture-switch · Preserve the Network log and capture Ana’s switch to B in poll 17.
-- [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · OP@LAB-07//EX-02//ACT:page//refresh-personal-choice · Refresh as Ana before closure and check her personal choice.
-- [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · OP@LAB-07//EX-02//ACT:page//close-and-switch-user · Close poll 17 as Mira and switch back to Ana.
-- [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
-- [W7 · ACT@LAB-07//EX-03//explain](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · Refresh as Ana and compare the live results response with the replay. · guided
+- [W7 · ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-02//ACT:inspect//capture-switch · Preserve the Network log and capture Ana’s switch to B in poll 17.
+- [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-02//ACT:page//refresh-personal-choice · Refresh as Ana before closure and check her personal choice.
+- [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-02//ACT:page//close-and-switch-user · Close poll 17 as Mira and switch back to Ana.
+- [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
+- [W7 · ACT@LAB-07//EX-03//explain](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · Refresh as Ana and compare the live results response with the replay. · guided
 - [W9 · lecture](../plans/plan/PLAN-09/plan.ncl#L24) — Mentioned
 
 <a id="tool-browser-devtools"></a>
@@ -127,18 +129,18 @@ Further uses may be missing.
 ### Browser DevTools
 
 - [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L37) — Mentioned
-- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-01//ACT:start//reload-and-match · Reload as Mira, check both polls and match the response ID to the logged request and revision. · guided
+- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-01//ACT:start//reload-and-match · Reload as Mira, check both polls and match the response ID to the logged request and revision. · guided
 - [W7 · ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · OP@LAB-07//EX-02//ACT:inspect//capture-switch · Preserve the Network log and capture Ana’s switch to B in poll 17.
-- [W7 · ACT@LAB-07//EX-02//join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:join//match-request-id · Match the vote response’s X-Request-ID to the server event. · guided
-- [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
-- [W7 · ACT@LAB-07//EX-03//explain](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · Refresh as Ana and compare the live results response with the replay. · guided
+- [W7 · ACT@LAB-07//EX-02//join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-02//ACT:join//match-request-id · Match the vote response’s X-Request-ID to the server event. · guided
+- [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
+- [W7 · ACT@LAB-07//EX-03//explain](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · Refresh as Ana and compare the live results response with the replay. · guided
 
 <a id="tool-docker"></a>
 
 ### Docker
 
-- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
-- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L29) — Staff supply
+- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 
 <a id="tool-docker-compose"></a>
 
@@ -163,7 +165,7 @@ Further uses may be missing.
 - [W3 · CHECK@LAB-03//EX-04//mount-demo](../plans/plan/PLAN-03/README.md#assessment-coverage) — Individual practical · Proposed, guided
 - [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · OP@LAB-04//EX-02//ACT:probe//inspect-publication-route · Inspect the running container’s publication and the Caddy route.
 - [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · Redeploy and compare the serving revision and routes.
-- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-01//ACT:start//start-and-launch · Check the checkout, start the database, build the client and launch the server with the revision label. · guided
+- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-01//ACT:start//start-and-launch · Check the checkout, start the database, build the client and launch the server with the revision label. · guided
 - [W10 · lecture](../plans/plan/PLAN-10/plan.ncl#L21) — Mentioned
 
 <a id="tool-pgadmin"></a>
@@ -194,80 +196,80 @@ Further uses may be missing.
 
 ### Nix
 
-- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L68) — Demonstrated
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L29) — Staff supply
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L30) — Demonstrated
 - [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L73) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
-- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 
 <a id="tool-pnpm"></a>
 
 ### pnpm
 
-- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-01//ACT:start//start-and-launch · Check the checkout, start the database, build the client and launch the server with the revision label. · guided
+- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-01//ACT:start//start-and-launch · Check the checkout, start the database, build the client and launch the server with the revision label. · guided
 
 <a id="tool-vs-code"></a>
 
 ### VS Code
 
 - [W7 · ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · OP@LAB-07//EX-02//ACT:inspect//locate-handler · Locate the vote handler in source.
-- [W7 · ACT@LAB-07//EX-02//join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:join//trace-handler-write · Trace the event to the write in the handler. · guided
-- [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:page//follow-results-handler · Follow the results handler to the poll filter and tally. · guided
+- [W7 · ACT@LAB-07//EX-02//join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-02//ACT:join//trace-handler-write · Trace the event to the write in the handler. · guided
+- [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-02//ACT:page//follow-results-handler · Follow the results handler to the poll filter and tally. · guided
 
 <a id="tool-git"></a>
 
 ### Git
 
-- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L68) — Demonstrated
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L29) — Staff supply
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L30) — Demonstrated
 - [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
-- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
 - [W2 · staff-tools](../plans/plan/PLAN-02/plan.ncl#L23) — Staff supply
-- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L84) — Demonstrated
+- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L48) — Demonstrated
 - [W2 · opening-incident](../../lectures/lecture-02/session.ncl#L31) — Demonstrated · OP@PLAN-02//ACT:opening-incident//opening-incident · Mark the parent, fault and branch tip on the incident timeline.
-- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L50) — Demonstrated · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
-- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L69) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
-- [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
+- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L50) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
+- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L69) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
 - [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-02//ACT:trace//trace · Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. · guided
-- [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
-- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
+- [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
+- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
 - [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Assumed · OP@LAB-03//EX-04//ACT:repair//apply-mount-patch · Apply the supplied mount patch and inspect the diff.
-- [W4 · ACT@LAB-04//EX-01//verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout · Connect to the assigned VM and compare the checkout with the requested commit. · guided
+- [W4 · ACT@LAB-04//EX-01//verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout · Connect to the assigned VM and compare the checkout with the requested commit. · guided
 - [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · OP@LAB-04//EX-03//ACT:retest//advance-checkout · Advance the VM checkout to the supplied binding patch and inspect the diff.
-- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-01//ACT:start//start-and-launch · Check the checkout, start the database, build the client and launch the server with the revision label. · guided
-- [W7 · ACT@LAB-07//EX-03//compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · Record the inputs and counts for the change, candidate A and the restored baseline. · guided
-- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:judge//run-both-functions · Run both functions on identical inputs and compare totals and per-choice counts. · guided
-- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · Give a verdict for each function and rerun the chosen function on both cases. · guided
-- [W7 · ACT@LAB-07//EX-04//vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:vary//predict-partner-output · Predict their outputs for the partner’s input and run the revised check. · guided
+- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-01//ACT:start//start-and-launch · Check the checkout, start the database, build the client and launch the server with the revision label. · guided
+- [W7 · ACT@LAB-07//EX-03//compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · Record the inputs and counts for the change, candidate A and the restored baseline. · guided
+- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:judge//run-both-functions · Run both functions on identical inputs and compare totals and per-choice counts. · guided
+- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · Give a verdict for each function and rerun the chosen function on both cases. · guided
+- [W7 · ACT@LAB-07//EX-04//vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:vary//predict-partner-output · Predict their outputs for the partner’s input and run the revised check. · guided
 - [W10 · lecture](../plans/plan/PLAN-10/plan.ncl#L21) — Mentioned
 
 <a id="tool-github"></a>
 
 ### GitHub
 
-- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
-- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L29) — Staff supply
+- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W2 · staff-tools](../plans/plan/PLAN-02/plan.ncl#L23) — Staff supply
-- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L84) — Demonstrated
+- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L48) — Demonstrated
 - [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L69) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
 - [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
-- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
+- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
 
 <a id="tool-github-actions"></a>
 
 ### GitHub Actions
 
 - [W2 · staff-tools](../plans/plan/PLAN-02/plan.ncl#L23) — Staff supply
-- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L84) — Demonstrated
+- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L48) — Demonstrated
 - [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L69) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
 - [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
-- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
+- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
 - [W8 · lecture](../plans/plan/PLAN-08/plan.ncl#L22) — Mentioned
 
 <a id="tool-lab-script"></a>
@@ -282,29 +284,29 @@ Further uses may be missing.
 ### curl
 
 - [W3 · staff-tools](../plans/plan/PLAN-03/plan.ncl#L38) — Staff supply
-- [W3 · ACT@LAB-03//EX-01//baseline](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
-- [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//record-baseline · Record both container IDs and uptimes and look up Ada in poll 31. · guided
-- [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//submit-save · Submit the prepared save for Bo. · guided
+- [W3 · ACT@LAB-03//EX-01//baseline](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
+- [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-02//ACT:recover//record-baseline · Record both container IDs and uptimes and look up Ada in poll 31. · guided
+- [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-02//ACT:recover//submit-save · Submit the prepared save for Bo. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//retry-and-verify · Retry the save, look up the original vote and compare database identity and uptime. · guided
 - [W3 · CHECK@LAB-03//EX-02//recovery-demo](../plans/plan/PLAN-03/README.md#assessment-coverage) — Individual practical · Proposed, guided
-- [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-03//ACT:compare//restart-postgresql · Restart only PostgreSQL.
+- [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-03//ACT:compare//restart-postgresql · Restart only PostgreSQL.
   After readiness, compare IDs and uptimes and look up Ada in poll 31. · guided
-- [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-03//ACT:compare//replace-postgresql · Replace only PostgreSQL.
+- [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-03//ACT:compare//replace-postgresql · Replace only PostgreSQL.
   After readiness, compare IDs and uptimes and repeat the lookup. · guided
-- [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-03//ACT:compare//run-unavailable-control · Run the unavailable-storage control for the same key and compare the two lookup statuses. · guided
-- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided
-- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · Save B for Ada in poll 32 locally.
+- [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-03//ACT:compare//run-unavailable-control · Run the unavailable-storage control for the same key and compare the two lookup statuses. · guided
+- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided
+- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · Save B for Ada in poll 32 locally.
   Replace PostgreSQL with records, then spare, then records again.
   Check the mount and vote after each replacement. · guided
-- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided
-- [W4 · ACT@LAB-04//EX-01//verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · Build and deploy the checkout.
+- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided
+- [W4 · ACT@LAB-04//EX-01//verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · Build and deploy the checkout.
   Probe the embedded revision over VM loopback. · guided
-- [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-02//ACT:probe//request-loopback · Request the poll directly over VM loopback and verify its ID. · guided
-- [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · Predict and try the same direct request to the assigned IP from the VM and then the laptop.
+- [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-02//ACT:probe//request-loopback · Request the poll directly over VM loopback and verify its ID. · guided
+- [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · Predict and try the same direct request to the assigned IP from the VM and then the laptop.
   Refresh the stream after each attempt. · guided
-- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · Probe the running revision over VM loopback before redeploying. · guided
-- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · Redeploy and compare the serving revision and routes.
-- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-03//ACT:retest//repeat-requests · Repeat all three requests one at a time. · guided
+- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · Probe the running revision over VM loopback before redeploying. · guided
+- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · Redeploy and compare the serving revision and routes.
+- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-03//ACT:retest//repeat-requests · Repeat all three requests one at a time. · guided
 
 <a id="tool-openobserve"></a>
 
@@ -312,7 +314,7 @@ Further uses may be missing.
 
 - [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-02//ACT:probe//check-viewer-binding · Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. · guided
 - [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-02//ACT:probe//match-control-event · Match the control to a fresh event by time, path and status. · guided
-- [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · Predict and try the same direct request to the assigned IP from the VM and then the laptop.
+- [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · Predict and try the same direct request to the assigned IP from the VM and then the laptop.
   Refresh the stream after each attempt. · guided
 - [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-03//ACT:retest//match-events · Match the responses to fresh application events. · guided
 - [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-03//ACT:retest//recheck-publication · Recheck the viewer publication and refresh it through SSH. · guided
@@ -324,83 +326,83 @@ Further uses may be missing.
 
 ### Python interpreter
 
-- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L68) — Demonstrated
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L29) — Staff supply
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L30) — Demonstrated
 - [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L73) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
-- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
-- [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
-- [W1 · ACT@LAB-01//EX-03//capture](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:capture//capture · Capture a working switch and a missing script with separate streams and status. · guided
-- [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
+- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
+- [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
+- [W1 · ACT@LAB-01//EX-03//capture](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-03//ACT:capture//capture · Capture a working switch and a missing script with separate streams and status. · guided
+- [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
 - [W2 · staff-tools](../plans/plan/PLAN-02/plan.ncl#L23) — Staff supply
-- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L84) — Demonstrated
-- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L50) — Demonstrated · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
-- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L69) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
-- [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
-- [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-02//ACT:trace//trace · Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. · guided
-- [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
-- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
-- [W7 · ACT@LAB-07//EX-03//compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · Record the inputs and counts for the change, candidate A and the restored baseline. · guided
+- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L48) — Demonstrated
+- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L50) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
+- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L69) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
+- [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-02//ACT:trace//trace · Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. · guided
+- [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
+- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
+- [W7 · ACT@LAB-07//EX-03//compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · Record the inputs and counts for the change, candidate A and the restored baseline. · guided
 - [W7 · CHECK@LAB-07//EX-03//replay-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Proposed, guided
-- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:judge//run-both-functions · Run both functions on identical inputs and compare totals and per-choice counts. · guided
-- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · Give a verdict for each function and rerun the chosen function on both cases. · guided
-- [W7 · ACT@LAB-07//EX-04//vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:vary//predict-partner-output · Predict their outputs for the partner’s input and run the revised check. · guided
+- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:judge//run-both-functions · Run both functions on identical inputs and compare totals and per-choice counts. · guided
+- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · Give a verdict for each function and rerun the chosen function on both cases. · guided
+- [W7 · ACT@LAB-07//EX-04//vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:vary//predict-partner-output · Predict their outputs for the partner’s input and run the revised check. · guided
 - [W7 · CHECK@LAB-07//EX-04//repeat-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Agreed, guided
 
 <a id="tool-uv"></a>
 
 ### uv
 
-- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-01//ACT:start//start-and-launch · Check the checkout, start the database, build the client and launch the server with the revision label. · guided
-- [W7 · ACT@LAB-07//EX-03//compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · Record the inputs and counts for the change, candidate A and the restored baseline. · guided
-- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:judge//run-both-functions · Run both functions on identical inputs and compare totals and per-choice counts. · guided
-- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · Give a verdict for each function and rerun the chosen function on both cases. · guided
-- [W7 · ACT@LAB-07//EX-04//vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-04//ACT:vary//predict-partner-output · Predict their outputs for the partner’s input and run the revised check. · guided
+- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-01//ACT:start//start-and-launch · Check the checkout, start the database, build the client and launch the server with the revision label. · guided
+- [W7 · ACT@LAB-07//EX-03//compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · Record the inputs and counts for the change, candidate A and the restored baseline. · guided
+- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:judge//run-both-functions · Run both functions on identical inputs and compare totals and per-choice counts. · guided
+- [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · Give a verdict for each function and rerun the chosen function on both cases. · guided
+- [W7 · ACT@LAB-07//EX-04//vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:vary//predict-partner-output · Predict their outputs for the partner’s input and run the revised check. · guided
 
 <a id="tool-terminal-and-shell"></a>
 
 ### Terminal and shell
 
-- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L67) — Staff supply
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L68) — Demonstrated
+- [W1 · staff-tools](../plans/plan/PLAN-01/plan.ncl#L29) — Staff supply
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L30) — Demonstrated
 - [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L73) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
-- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
-- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
-- [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L92) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
+- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
+- [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
 - [W1 · ACT@LAB-01//EX-03//capture](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:capture//capture · Capture a working switch and a missing script with separate streams and status. · guided
-- [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
+- [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
 - [W2 · staff-tools](../plans/plan/PLAN-02/plan.ncl#L23) — Staff supply
-- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L84) — Demonstrated
-- [W2 · opening-incident](../../lectures/lecture-02/session.ncl#L31) — Demonstrated · OP@PLAN-02//ACT:opening-incident//opening-incident · Mark the parent, fault and branch tip on the incident timeline.
-- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L50) — Demonstrated · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
-- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L69) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
-- [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
-- [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-02//ACT:trace//trace · Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. · guided
-- [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
-- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
-- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-01//ACT:start//reload-and-match · Reload as Mira, check both polls and match the response ID to the logged request and revision. · guided
-- [W7 · ACT@LAB-07//EX-02//join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:join//match-request-id · Match the vote response’s X-Request-ID to the server event. · guided
+- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L48) — Demonstrated
+- [W2 · opening-incident](../../lectures/lecture-02/session.ncl#L31) — Mentioned · OP@PLAN-02//ACT:opening-incident//opening-incident · Mark the parent, fault and branch tip on the incident timeline.
+- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L50) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
+- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L69) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
+- [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-02//ACT:trace//trace · Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. · guided
+- [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
+- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
+- [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-01//ACT:start//reload-and-match · Reload as Mira, check both polls and match the response ID to the logged request and revision. · guided
+- [W7 · ACT@LAB-07//EX-02//join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-02//ACT:join//match-request-id · Match the vote response’s X-Request-ID to the server event. · guided
 
 <a id="tool-ssh"></a>
 
 ### SSH
 
 - [W2 · staff-tools](../plans/plan/PLAN-02/plan.ncl#L23) — Staff supply
-- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L84) — Demonstrated
+- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L48) — Demonstrated
 - [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L88) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
-- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
+- [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
 - [W4 · ACT@LAB-04//EX-01//verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout · Connect to the assigned VM and compare the checkout with the requested commit. · guided
-- [W4 · ACT@LAB-04//EX-01//verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · Build and deploy the checkout.
+- [W4 · ACT@LAB-04//EX-01//verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · Build and deploy the checkout.
   Probe the embedded revision over VM loopback. · guided
 - [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-02//ACT:probe//check-viewer-binding · Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. · guided
-- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · OP@LAB-04//EX-03//ACT:retest//advance-checkout · Advance the VM checkout to the supplied binding patch and inspect the diff.
-- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · Probe the running revision over VM loopback before redeploying. · guided
-- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · Redeploy and compare the serving revision and routes.
+- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-03//ACT:retest//advance-checkout · Advance the VM checkout to the supplied binding patch and inspect the diff.
+- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · Probe the running revision over VM loopback before redeploying. · guided
+- [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · Redeploy and compare the serving revision and routes.
 - [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-03//ACT:retest//recheck-publication · Recheck the viewer publication and refresh it through SSH. · guided
 
 <a id="tool-pytest"></a>

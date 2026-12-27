@@ -1,8 +1,9 @@
 """Check evidence resolution from the weekly plan."""
+from collections import Counter
 import unittest
 
-from course_coverage import scheduled_events, weekly_events
-from plans import wiki_readings
+from course_coverage import normalize, scheduled_events, weekly_events
+from plans import load_plans, wiki_readings
 
 ITEM = "CMP:run-known-revision"
 
@@ -48,3 +49,87 @@ class WeeklyEvidenceTests(unittest.TestCase):
             weekly_events(self.plan)
         self.plan["readings"] = [ref]
         self.assertEqual(weekly_events(self.plan), [])
+
+class ScheduledToolTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.plans = {plan["week"]: plan for plan in load_plans().values()}
+
+    def test_activity_tools_are_classified(self):
+        for plan in self.plans.values():
+            for step in plan.get("lecture", {}).get("activities", []) + plan.get("activities", []):
+                for op in step.get("operations", []):
+                    self.assertIsInstance(op["tools"], dict, op["id"])
+                    self.assertIn("targeted", op["tools"], op["id"])
+
+    def test_guided_procedures_belong_to_their_operations(self):
+        self.assertNotIn("practice-evidence", self.plans[1])
+        self.assertEqual([row["item"] for row in self.plans[2]["practice-evidence"]],
+                         ["CMP:communicate-evidence"])
+        expected = [
+            (1, "terminal-and-shell", "EX-03", "capture",
+             "labs/lab-01/lab/exercises/exercise-03/README.md#capture-each-run",
+             "Redirect the streams and save the status before printing either file."),
+            (1, "nix", "EX-01", "recover",
+             "labs/lab-01/lab/exercises/exercise-01/README.md#repeat-or-recover",
+             "Reactivate the locked shell in a fresh terminal."),
+            (1, "python-interpreter", "EX-01", "checkout",
+             "labs/lab-01/README.md#start-here",
+             "Verify the selected executable and version and invoke the first case."),
+            (1, "git", "EX-03", "compare",
+             "labs/lab-01/lab/exercises/exercise-03/README.md#restore-the-baseline",
+             "Reverse the staged patch and verify a clean checkout."),
+            (2, "git", "EX-02", "trace",
+             "labs/lab-02/lab/exercises/exercise-02/README.md#compare-two-commits",
+             "Compare the regression with its parent and check the supplied patch in reverse."),
+            (2, "github", "EX-03", "review",
+             "labs/lab-02/lab/exercises/exercise-03/README.md#match-the-runs",
+             "Check the PR target, observe the blocked merge and match the reviewer to the approved head."),
+            (2, "github-actions", "EX-03", "review",
+             "labs/lab-02/lab/exercises/exercise-03/README.md#match-the-runs",
+             "Read event, ref, checkout and tally output in the branch and main push runs."),
+            (2, "browser", "EX-04", "staging",
+             "labs/lab-02/lab/exercises/exercise-04/README.md#verify-the-replacement",
+             "Reopen both links from the list and compare destinations and visible build IDs after replacement."),
+        ]
+        actual = []
+        for week in (1, 2):
+            for event in weekly_events(self.plans[week]):
+                if event.at["location"] != "lab" or event.role != "practise" or not event.item.startswith("TOOL@"):
+                    continue
+                self.assertEqual((event.evidence, event.guidance, event.performance),
+                                 ("planned", "guided", "procedure"))
+                actual.append((week, event.item.split("//")[-1], event.at["exercise"],
+                               event.at["operation"].split("//")[-1], event.source, event.scope))
+        self.assertCountEqual(actual, expected)
+        probe, = [event for event in scheduled_events(self.plans[1])
+                  if event.item.endswith("//docker") and event.at.get("activity") == "recover"]
+        self.assertEqual(probe.role, "mention")
+
+    def test_later_procedures_keep_their_guidance(self):
+        practice = Counter(
+            (week, event.item.split("//")[-1], event.guidance)
+            for week in (3, 4, 7)
+            for event in scheduled_events(self.plans[week])
+            if event.role == "practise" and event.item.startswith("TOOL@")
+        )
+        self.assertEqual(practice, {
+            (3, "docker-compose", "guided"): 10,
+            (3, "curl", "guided"): 1,
+            (4, "ssh", "guided"): 3,
+            (4, "openobserve", "guided"): 4,
+            (7, "psql", "independent"): 3,
+            (7, "psql", "guided"): 2,
+        })
+
+    def test_supplemental_practice_stays_at_week_end(self):
+        for week, item, support in [
+            (2, "CMP:communicate-evidence",
+             "Example asks for the actual destination and last successful deployment revision."),
+            (5, "Match response ID to application event",
+             "Planned browser and documented API comparison with the same identity."),
+        ]:
+            event, = [normalize(e) for e in weekly_events(self.plans[week])
+                      if e.role == "practise" and e.at.get("timing") == "week-end"]
+            self.assertEqual((event.item, event.guidance, event.support, event.unresolved),
+                             (item, "guided", support, week == 5))

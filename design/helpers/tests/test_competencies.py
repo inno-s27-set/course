@@ -5,7 +5,7 @@ import unittest
 
 from course_coverage import scheduled_events
 from render.render_scope import HELPERS, activity_operations, render_pilot
-from plans import export_nickel, load_plans, load_registry, prepare_check, operation_ref, wiki_path
+from plans import export_nickel, load_plans, load_registry, prepare_check, operation_ref, operation_tools, wiki_path
 from render.render_competencies import html, load_competencies, model
 
 
@@ -32,7 +32,7 @@ class ReviewTests(unittest.TestCase):
             row = next(line for line in guide.splitlines() if line.startswith(f"| {step['id']} |"))
             for op in activity_operations(step):
                 self.assertIn(f"{operation_ref(step['id'], op)} · {op['action']} {op['result']}", row)
-                for tool in op["tools"]:
+                for tool in operation_tools(op):
                     self.assertIn(wiki_path(tool), row)
 
     def test_mixed_levels_share_one_competency_mapping(self):

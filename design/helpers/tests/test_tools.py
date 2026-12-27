@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from plans import PLANS, load_plans, wiki_path
+from plans import PLANS, load_plans, operation_tools, wiki_path
 from render.render_competencies import load_competencies
 from render.render_tools import coverage, generate, Use, inventory, render
 
@@ -37,15 +37,15 @@ class ToolTests(unittest.TestCase):
         self.assertFalse(any(u.category == "Quiz" for u in uses))
         self.assertEqual([u.source for u in uses if u.category == "Demonstrated"],
                          ["lecture", "keys", "lookup", "lookup", "lookup", "group"])
-        self.assertIn(("ACT@LAB-07//EX-01//start", "TOOL@TOPIC:integration//git"), {(u.source, u.tool) for u in uses if u.category == "Practised"})
-        practice = {u.tool for u in uses if u.category == "Practised"}
-        self.assertTrue({"TOOL@TOPIC:devshell//vs-code", "TOOL@TOPIC:database//psql", "TOOL@TOPIC:python//python-interpreter"} <= practice)
-        self.assertTrue({"TOOL@TOPIC:integration//lab-script", "TOOL@TOPIC:backend//python-debugger"}.isdisjoint(practice))
+        self.assertIn(("ACT@LAB-07//EX-01//start", "TOOL@TOPIC:integration//git"),
+                      {(u.source, u.tool) for u in uses if u.category == "Mentioned"})
+        self.assertEqual({u.tool for u in uses if u.category == "Practised"},
+                         {"TOOL@TOPIC:database//psql"})
 
     def test_missing_selection(self):
         inspect = next(a for a in self.pilot["activities"] if a["id"] == "ACT@LAB-07//EX-02//inspect")
         capture = next(op for op in inspect["operations"]
-                       if "TOOL@TOPIC:browser//browser-devtools" in op["tools"])
+                       if "TOOL@TOPIC:browser//browser-devtools" in operation_tools(op))
         del capture["tools"]
         uses, unknown = self.collect()
         self.assertIn("Assumed", unknown)
@@ -148,7 +148,7 @@ class ToolTests(unittest.TestCase):
         lines = (PLANS.parents[1] / session).read_text().splitlines()
         lookup = next(i for i, line in enumerate(lines, 1) if line.strip() == "lookup = {")
         self.assertIn(f"[W7 · lookup](../../{session}#L{lookup})", result)
-        self.assertRegex(result, r"W3 · ACT@LAB-03//EX-02//recover\]\(../plans/plan/PLAN-03/README.md#operations-and-tools\) — Practised · OP@LAB-03//EX-02//ACT:recover//submit-save · Submit the prepared save for Bo. · guided")
+        self.assertRegex(result, r"W3 · ACT@LAB-03//EX-02//recover\]\(../plans/plan/PLAN-03/README.md#operations-and-tools\) — Mentioned · OP@LAB-03//EX-02//ACT:recover//submit-save · Submit the prepared save for Bo. · guided")
         self.assertRegex(result, r"W7 · ACT@LAB-07//EX-02//join\]\(../plans/plan/PLAN-07/README.md#operations-and-tools\) — Practised · OP@LAB-07//EX-02//ACT:join//join-accounts · Join the choices .* · guided")
 
     def test_invalid_references(self):

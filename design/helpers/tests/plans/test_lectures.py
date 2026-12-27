@@ -82,12 +82,12 @@ class LectureTests(PlanTestCase):
             (self.root / name).symlink_to(lecture / name)
         # Keep the lecture's relative imports intact when evaluating a modified session.
         text = (lecture / "session.ncl").read_text()
-        text = text.replace(" tools = [],", ' tools = [r.tools.psql],', 1)
-        text = text.replace("tools = [r.tools.pgadmin],", "", 1)
+        text = text.replace(" tools = { supporting = [], targeted = [] },", ' tools = { supporting = [], targeted = [r.tools.psql] },', 1)
+        text = text.replace("tools = { supporting = [], targeted = [r.tools.pgadmin] },", "", 1)
         source.write_text(text)
         session = export_nickel(source)
         self.assertNotIn("tools", session["activities"][0]["operations"][0])
-        self.assertEqual(session["activities"][1]["operations"][0]["tools"], ["TOOL@TOPIC:database//psql"])
+        self.assertEqual(session["activities"][1]["operations"][0]["tools"]["targeted"], ["TOOL@TOPIC:database//psql"])
         self.assertEqual(session["demonstrated-tools"], ["TOOL@TOPIC:database//pgadmin"])
 
     def test_lecture_slide_coverage(self):
