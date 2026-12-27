@@ -42,8 +42,6 @@ class Demand:
     earlier: list[Event]
     later: list[Event]
     uncertain: list[Event]
-    entry: list[dict]
-    diagnostics: list[dict]
     cycle: bool
 
 
@@ -51,7 +49,6 @@ class Demand:
 class Analysis:
     events: list[Event]
     demands: list[Demand]
-    reviews: dict
     plans: dict
 
 
@@ -343,7 +340,7 @@ def prepares(event, need):
     return False
 
 
-def judge(path, cycle, history, boundaries, entries, diagnostics):
+def judge(path, cycle, history):
     need = path[-1]
     earlier, later, uncertain = [], [], []
     for event in history:
@@ -357,55 +354,17 @@ def judge(path, cycle, history, boundaries, entries, diagnostics):
         elif order is None:
             uncertain.append(event)
 
-    covered = need.at["_position"] is not None and any(row["status"] == "complete" and (
-        row["through"] == need.at or compare(need.at, row["through"]) in (-1, 0))
-        for row in boundaries)
-    covered &= not any(row["status"] != "complete" and
-                       row["through"]["plan"] <= need.at["plan"] for row in boundaries)
-    entries = [row for row in entries if need.scope_id and row["scope_id"] == need.scope_id]
-    diagnostics = [row for row in diagnostics if need.scope_id and row["scope_id"] == need.scope_id]
-    justified = bool(entries)
+    # The schedule can establish earlier opportunities, never exhaustive coverage.
     intro = prep = severity = "unknown"
-
-    def introduced(events):
-        return any(e.role in ("introduce", "demonstrate") for e in events)
-
     if not (cycle or need.unresolved):
-        if introduced(earlier):
+        if any(e.role in ("introduce", "demonstrate") for e in earlier):
             intro = "earlier"
-        elif justified:
-            intro = "assumed on entry"
-        elif covered and not introduced(uncertain):
-            intro = "late" if introduced(later) else "missing"
-
-        independent = need.guidance == "independent"
-        candidates = [e for e in earlier if prepares(e, need)]
-        if candidates:
+        if any(prepares(e, need) for e in earlier):
             prep = "sufficient"
-        elif (covered and not justified and need.performance != "unknown"
-              and not any(prepares(e, need) for e in uncertain)
-              and not any(e.legacy_intro and need.performance in ("explain", "procedure")
-                          for e in earlier + uncertain)
-              and not any(e.role == "practise" and
-                          (e.performance == "unknown" or e.guidance == "unknown")
-                          for e in earlier + uncertain)):
-            prep = "insufficient"
-
-        if intro in ("late", "missing") and (need.role != "practise" or independent):
-            severity = "error"
-        elif need.role == "check" and independent and prep == "insufficient":
-            severity = "error"
-        elif (need.role == "practise" and independent and covered
-              and not any(e.guidance == "guided" and e.role == "practise"
-                          for e in earlier + uncertain)
-              and not any(e.guidance == "unknown" and e.role == "practise"
-                          for e in earlier + uncertain)):
-            severity = "warning"
-        elif (intro != "unknown" and prep != "unknown"
-              and (need.role == "assume" or need.guidance != "unknown")):
-            severity = "warning" if prep == "insufficient" else "ok"
-    return Demand(path, intro, prep, severity, earlier, later, uncertain,
-                  entries, diagnostics, cycle)
+        if (intro == "earlier" and prep == "sufficient"
+                and (need.role == "assume" or need.guidance != "unknown")):
+            severity = "ok"
+    return Demand(path, intro, prep, severity, earlier, later, uncertain, cycle)
 
 
 def check_rollups(events):
@@ -439,27 +398,13 @@ def analyze(plans, intrinsic=(), *, event_source=weekly_events):
     for row in intrinsic:
         graph[row["item"]].extend(row["requires"])
     history = defaultdict(list)
-    boundaries = defaultdict(list)
-    entries = defaultdict(list)
-    diagnostics = defaultdict(list)
     events = []
-    judgments = {ident: p["coverage"] for ident, p in by_id.items() if "coverage" in p}
     for ident, plan in sorted(by_id.items()):
-        review = judgments.get(ident, {})
-
         def locate(point):
             if point["plan"] != ident:
                 raise ValueError(f"Expected {ident} at {point}")
             return dict(point, _position=position(plan, point))
 
-        for row in review.get("entry", []):
-            entries[row["item"]].append(row)
-        for row in review.get("diagnostics", []):
-            diagnostics[row["item"]].append(row)
-        for row in review.get("reviews", []):
-            boundary = dict(row, through=locate(row["through"]))
-            for item in row.get("items", []):
-                boundaries[item, row["evidence"]].append(boundary)
         for event in event_source(plan):
             event = normalize(replace(event, at=locate(event.at)))
             events.append(event)
@@ -479,6 +424,5 @@ def analyze(plans, intrinsic=(), *, event_source=weekly_events):
         for path, cycle in paths((root,), graph):
             need = path[-1]
             item = None if need.unresolved else need.item
-            demands.append(judge(path, cycle, history[item], boundaries[item, need.evidence],
-                                 entries[item], diagnostics[item]))
-    return Analysis(events, demands, judgments, plans)
+            demands.append(judge(path, cycle, history[item]))
+    return Analysis(events, demands, plans)

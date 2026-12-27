@@ -16,7 +16,7 @@ OUTPUT = CURRICULUM.parent / "coverage.md"
 INTRO = """# Preparation before use
 
 Use the [catalogue](#catalogue) to find the first mapped opportunities and demands.
-Follow the item number to inspect every use, including later gaps.
+Follow the item number to inspect every use, including later demands.
 See the [teaching model](model.md) and [regeneration guide](helpers/README.md#review-preparation-before-use).
 
 ## Lifecycle
@@ -45,9 +45,8 @@ See the [teaching model](model.md) and [regeneration guide](helpers/README.md#re
 ## Findings
 
 These findings are advisory.
-An error calls for earlier instruction or relevant practice before independent assessment.
-For warnings, check guided practice, performance fit and whether introduced items get used.
-For unknowns, resolve missing identities, order, support or review limits before inferring absence.
+Only mapped opportunities count. Missing materials, uncertain order or unclear support can leave preparation unknown.
+An introduction without mapped use invites review. It does not establish a gap.
 Planned opportunities cannot establish mastery.
 """
 
@@ -92,7 +91,7 @@ def describe(event):
         fields.append("proficiency unresolved")
     if event.legacy_intro:
         fields.append("form unspecified")
-    return (f"[W{event.week}](plans/plan/{plan}/README.md) · [limits](#{plan.lower()}) · {fields[0]} · "
+    return (f"[W{event.week}](plans/plan/{plan}/README.md) · {fields[0]} · "
             + " · ".join(plain(s) for s in fields[1:] if s))
 
 
@@ -155,9 +154,6 @@ def render(course):
             states[state] += 1
             if state == "introduced only":
                 findings.append(f"- Warning · {link} {name} · {evidence} introduction without mapped use")
-            for d in uses:
-                if d.severity in ("error", "warning"):
-                    findings.append(f"- {link} {name} · {evidence} · {detail(d)}")
             milestones = [first(roles[r]) for r in (
                 "introduce", "demonstrate", "guided", "independent", "unknown",
                 "assume", "direct", "indirect", "check")]
@@ -175,19 +171,17 @@ def render(course):
 
     lines = [generated_notice("render_coverage.py",
                               "design/plans/plan/PLAN-*/plan.ncl",
-                              "design/plans/plan/PLAN-*/coverage.ncl",
                               "design/assumptions/coverage.ncl",
                               "design/curriculum/prerequisites.ncl"), "", INTRO,
              f"{len(course.plans)} weeks · {len(catalogue)} catalogue items · "
              f"{len(items) - len(catalogue)} uncatalogued requirements.",
-             "", "| Demand paths | Errors | Warnings | Unknown | OK |",
-             "| --- | --- | --- | --- | --- |",
-             f"| {len(course.demands)} | {counts['error']} | {counts['warning']} | "
-             f"{counts['unknown']} | {counts['ok']} |", "",
+             "", "| Demand paths | Unknown | OK |",
+             "| --- | --- | --- |",
+             f"| {len(course.demands)} | {counts['unknown']} | {counts['ok']} |", "",
              f"Across planned and authored rows, {states['used']} are used, "
              f"{states['introduced only']} introduced only and {states['unused']} unused.",
              "Introduction-only warnings are separate from demand counts.", "",
-             *(findings or ["No mapped errors or warnings."]), "",
+             *(findings or ["No introductions without mapped use."]), "",
              "## Catalogue", "",
              "Weeks show the earliest mapped candidates. Multiplicity includes ties and uncertain order.",
              "Direct use includes assumptions, practice and checks. Indirect use follows prerequisite paths.",
@@ -196,23 +190,17 @@ def render(course):
              "", "| Item | Name | Evidence | Intro | Demo | Guided | Independent | Guidance unknown | Assume | Direct | Indirect | Check | Use | Introduction / preparation |",
              "| " + " --- |" * 14, *rows, "", "## Evidence by item", "",
              "Each demand shows severity, introduction / preparation, location, role, performance, guidance and available context.",
-             "Arrows lead from the activity item to its prerequisites. See [weekly limits](#weekly-limits) for evidence boundaries.", "",
-             *details, "## Weekly limits", ""]
-    for plan in sorted(p["id"] for p in course.plans.values()):
-        review = course.reviews.get(plan)
-        lines.extend([f"### {plan}", ""])
-        if review is None:
-            lines.extend(["No weekly review.", ""])
-            continue
-        lines.extend([f"[Review source](plans/plan/{plan}/coverage.ncl)", ""])
-        for row in review.get("reviews", []):
-            lines.append("- " + " · ".join([row["evidence"], row["status"], point(row["through"]),
-                                             plain(row["scope"]), plain(row["limits"]), plain(row["source"])]))
-        for kind in ("entry", "diagnostics", "assumptions"):
-            for row in review.get(kind, []):
-                lines.append(f"- {kind} · " + " · ".join(plain(row[k]) for k in (
-                    "item", "scope", "justification", "observed", "source") if k in row))
-        lines.append("")
+             "Arrows lead from the activity item to its prerequisites. See [assumed background](#assumed-background) for staff expectations.", "",
+             *details, "## Assumed background", "",
+             "These scoped assumptions supply no evidence of teaching, checks or individual readiness.", ""]
+    for plan in sorted(course.plans.values(), key=lambda p: p["id"]):
+        background = plan.get("inputs", {}).get("assumed", {}).get("background", [])
+        if background:
+            ident = plan["id"]
+            lines.extend([f"### {ident}", "", f"[Plan source](plans/plan/{ident}/plan.ncl)", ""])
+            for row in background:
+                lines.append("- " + " · ".join(plain(row[k]) for k in ("item", "scope", "source")))
+            lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 

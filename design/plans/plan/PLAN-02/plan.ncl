@@ -8,7 +8,6 @@ let r = import "../../../registry.ncl" in
     tools = [r.tools.git, r.tools.github],
     scope = "Identify the merged fix and show the approval and merge. Use the supplied staging command.",
   },
-  coverage = (import "./coverage.ncl") & { assumptions = inputs.assumed.background },
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").revision,
   practice-evidence = [
     {

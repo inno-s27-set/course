@@ -74,6 +74,6 @@ Compare the first use of each demand under the stated guidance.
 Unordered uses remain separate.
 Checks never supply preparation.
 Unsupported means no suitable preparation or assumption is mapped.
-Actual coverage remains unknown outside the [review limits](../../../coverage.md#plan-11).
+Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
 No requirements mapped.

@@ -478,12 +478,14 @@ Use the [weekly questions and individual evidence](../curriculum/weeks.md#weekly
 In `plan.ncl`, declare what staff accept without verification in `inputs.assumed` and what students should be able to do by the end in `outcomes.expected`.
 Keep these choices independent of the schedule and the course exit targets.
 Removing an exercise should leave its intended outcome visible.
-Checks come from assessment operations. Never add `inputs.checked`.
+Checks come from assessment operations.
+Never add `inputs.checked`.
 
 Both groups accept direct registry references in `knowledge`, `tools` and `competencies`.
 Give each concept or principle one nonempty list of distinct actions from `recognize`, `recall`, `explain` and `apply`.
 Select an exact indicator level when the intended performance and help are clear.
-The plan contract exports IDs. Omit undecided categories and use `[]` only for a deliberate choice of none.
+The plan contract exports IDs.
+Omit undecided categories and use `[]` only for a deliberate choice of none.
 Use `scope` to record the task, conditions and limits, including any choice of tools or supplied help.
 
 > **Example — Staging.**
@@ -913,9 +915,9 @@ Repeat the affected review or walkthrough before updating the revision.
 ## Review preparation before use
 
 Use the [instructor report](../coverage.md) to trace introductions and practice before each direct or indirect demand.
-The [renderer](render/render_coverage.py) uses the [course analysis](course_coverage.py), [weekly plans](../plans/README.md) and [coverage records](../curriculum/reviews/README.md) governed by the [coverage contracts](../curriculum/coverage-types.ncl).
+The [renderer](render/render_coverage.py) uses the [course analysis](course_coverage.py), [weekly plans](../plans/README.md) and [evidence sources](../curriculum/reviews/README.md) governed by the [coverage contracts](../curriculum/coverage-types.ncl).
 Maintain [wiki terms](../../wiki/README.md) and [competencies](../competencies/README.md) through the [shared registry](#shared-nickel-registry).
-Follow the [teaching model](../model.md) when recording support, evidence and review limits.
+Follow the [teaching model](../model.md) when recording support and evidence.
 
 Both reports use `weekly_events(plan)` to combine scheduled activities and checks with the evidence listed below.
 For [operation-based checks](fixtures/operation-checks.ncl), the index records each operation’s knowledge actions and indicator levels at the time of the check.
@@ -926,8 +928,10 @@ Use `tested-tools` for explicit tool assessment.
 In activities, `requires` creates an assumption and `introduces` records an introduction.
 The operation role determines whether students practise the mapped objectives and how much guidance they receive.
 A tool used incidentally earns no practice credit.
-The instructor report uses [course prerequisites](../curriculum/prerequisites.ncl) and each plan’s private `coverage.ncl`.
-Use `scope_id` to identify the same decision across activities and entry evidence.
+The instructor report uses [course prerequisites](../curriculum/prerequisites.ncl) and scoped background from `inputs.assumed.background`.
+Keep claims and their sources out of student revision.
+Missing materials leave coverage unknown.
+Use `scope_id` to identify the same decision across activities and requirements.
 Keep the explanation in `scope`.
 Both renderers need the private assessment checkout to resolve each scheduled quiz ID.
 Run `git submodule update --init --checkout -- assessment` from the repository root.

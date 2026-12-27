@@ -262,8 +262,8 @@ Flag cycles and uncatalogued items for review.
 
 Follow the [coverage contracts](curriculum/coverage-types.ncl) and [source guide](curriculum/reviews/README.md).
 Use [registry](registry.ncl) IDs for concepts, principles, tools and competencies (select `.id`).
-Import private judgments from the weekly plan and leave arrays empty where evidence is unknown.
-Only a scoped, complete review supports a claim of absence.
+Derive teaching and demands from the schedule.
+Missing mappings leave coverage unknown.
 
 - Record shared prerequisites on the wiki term and SET prerequisites in [competencies.ncl](curriculum/competencies.ncl).
   Keep local demands on the operation that requires them.
@@ -273,22 +273,15 @@ Only a scoped, complete review supports a claim of absence.
   Split records if guidance differs between decisions.
   Each requirement names the prerequisite, performance, source and reason.
   Use `{ unresolved = "description" }` for an uncatalogued prerequisite and keep its path open for review.
-- In `entry`, justify each expectation within its stated scope.
-  Match decisions using the item ID and `scope_id`.
-  Reference unsupported predictions from the [assumptions catalogue](assumptions/coverage.ncl).
-  In `diagnostics`, identify the sampled learners and action in `scope` and record only the observed result.
+- Declare assumed inputs in the [weekly plan](helpers/README.md#weekly-intent).
+  Reference scoped predictions from the [assumptions catalogue](assumptions/coverage.ncl).
+  Keep observations with their source and identify the sampled learners, action and support.
 - In `reading-evidence`, cite the assignment and exact passage and schedule completion.
-  In `reviews`, identify the source, scope, limits and last point examined in `through`.
-  Use separate records for planned and authored evidence.
-  A partial or unavailable source leaves the affected judgement open.
   Check schedule references against the plan before inferring order.
 
 > **Example.**
-> Run `nickel export design/helpers/fixtures/coverage.ncl` from the repository root to inspect a [hypothetical review](helpers/fixtures/coverage.ncl).
-> The command needs shell use.
-> The handout review covers only part of the authored material.
-> The prior project justifies expecting shell use.
-> Observing one partner run a command verifies only that action for that partner.
+> Observing one partner run a supplied command verifies only that action for that partner.
+> The other partner’s ability to select the command remains unknown.
 
 ### Was the item introduced and was preparation sufficient?
 
@@ -296,11 +289,9 @@ Judge each demand separately, including later demands after a covered first use.
 Planned opportunities cannot establish mastery.
 
 1. **Introduction.**
-   Report **earlier** for prior introductory teaching or **assumed on entry** for a justified entry expectation.
+   Report **earlier** for prior introductory teaching in the same evidence stream.
    Practice alone cannot establish an introduction.
-   Confirm absence only after reviewing sources through the demand.
-   Then report **late** if teaching first comes after the demand or **missing** if no introduction is mapped.
-   If evidence is inconclusive, report **unknown** and show any later teaching found.
+   Otherwise report **unknown** and show any later teaching found.
    List introduced items without use separately from other unused items.
 2. **Preparation.**
    Compare earlier opportunities with the performance required, including the support available during assessment.
@@ -308,15 +299,12 @@ Planned opportunities cannot establish mastery.
    A supplied procedure can suffice for immediate execution.
    Independent application needs relevant practice.
    For a changed case, look for earlier opportunities to make the relevant decisions.
-   Record whether preparation was sufficient, insufficient or unknown and cite the evidence.
+   Report **sufficient** for a matching earlier opportunity and **unknown** otherwise.
+   This describes the opportunity.
+   Individual attainment requires student evidence.
 
-Keep curriculum findings advisory pending review of mapping completeness.
-
-> **Example.**
-> An **error** arises when a task or assessment requires a concept before introduction without justified entry knowledge, or independently assesses a decision students never practised.
-> A **warning** applies when independent practice comes before guided practice or an introduction has no subsequent use.
-> Record **unknown** when incomplete review, an unresolved dependency, unclear support or uncertain timing prevents judgement.
-> If the quiz prompt is unavailable, record that limit and avoid inferring a gap from the topic list.
+An introduction without mapped use invites review.
+Before inferring a gap, trace the sources from course start through the demand and resolve missing materials, identity, timing and support.
 
 ## How the parts fit together
 
@@ -542,7 +530,7 @@ Describe supplied choices in the activity’s task or support text.
 | Exercise requires capability                                                                    | Specify any behavior, control or observation needed to complete the task.                    | Local `capabilities` record in the lab exercise                                                                     | Exercises affected by a gap                     |
 | Exercise requires prior learning                                                                | Explicit entry requirements apply before any of its activities.                              | Lab exercise `requires` plus review of its ordered actions                                                          | Exercises relying on an item                    |
 | Plan schedules activities and checks                                                            | Combine the lecture and lab schedules with the quiz link.                                    | Plan, lecture session, lab and exercise records                                                                     | Owning week                                     |
-| Plan recommends reading                                                                         | A page supplies background.                                                                  | Optional instructor `notes` path and wiki `readings`                                                                 | Plans pointing to a page                        |
+| Plan recommends reading                                                                         | A page supplies background.                                                                  | Optional instructor `notes` path and wiki `readings`                                                                | Plans pointing to a page                        |
 | Week identifies plan                                                                            | Each teaching week has one plan.                                                             | `PLAN-NN` uses the two-digit week number.                                                                           | Weekly plan                                     |
 | Principle relates concepts                                                                      | The rule depends on these distinctions.                                                      | Existing concept links in the principle statement                                                                   | Principles using a concept                      |
 | Problem motivates teaching                                                                      | Use the observations available to students at this point.                                    | [Local problem](helpers/README.md#define-a-problem) in a plan, session, exercise or activity                        | Evaluated occurrences and their locations       |

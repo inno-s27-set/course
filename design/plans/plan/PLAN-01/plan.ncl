@@ -9,7 +9,6 @@ let r = import "../../../registry.ncl" in
     competencies = [r.competencies.run-known-revision.indicators.start-and-check.levels.basic],
     scope = "Use the platform guide to run the local smoke check from a fresh terminal.",
   },
-  coverage = (import "./coverage.ncl") & { assumptions = inputs.assumed.background },
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").setup,
   key = "setup",
   status = "draft",

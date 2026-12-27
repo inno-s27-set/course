@@ -1,13 +1,13 @@
 <!--
 This file is generated. Do not edit it directly.
-Edit design/plans/plan/PLAN-*/plan.ncl, design/plans/plan/PLAN-*/coverage.ncl, design/assumptions/coverage.ncl, design/curriculum/prerequisites.ncl or their imports instead.
+Edit design/plans/plan/PLAN-*/plan.ncl, design/assumptions/coverage.ncl, design/curriculum/prerequisites.ncl or their imports instead.
 Regenerate with render_coverage.py.
 -->
 
 # Preparation before use
 
 Use the [catalogue](#catalogue) to find the first mapped opportunities and demands.
-Follow the item number to inspect every use, including later gaps.
+Follow the item number to inspect every use, including later demands.
 See the [teaching model](model.md) and [regeneration guide](helpers/README.md#review-preparation-before-use).
 
 ## Lifecycle
@@ -36,16 +36,17 @@ See the [teaching model](model.md) and [regeneration guide](helpers/README.md#re
 ## Findings
 
 These findings are advisory.
-An error calls for earlier instruction or relevant practice before independent assessment.
-For warnings, check guided practice, performance fit and whether introduced items get used.
-For unknowns, resolve missing identities, order, support or review limits before inferring absence.
+Only mapped opportunities count.
+Missing materials, uncertain order or unclear support can leave preparation unknown.
+An introduction without mapped use invites review.
+It does not establish a gap.
 Planned opportunities cannot establish mastery.
 
 11 weeks · 94 catalogue items · 7 uncatalogued requirements.
 
-| Demand paths | Errors | Warnings | Unknown | OK  |
-| ------------ | ------ | -------- | ------- | --- |
-| 253          | 0      | 0        | 253     | 0   |
+| Demand paths | Unknown | OK  |
+| ------------ | ------- | --- |
+| 253          | 253     | 0   |
 
 Across planned and authored rows, 68 are used, 8 introduced only and 126 unused.
 Introduction-only warnings are separate from demand counts.
@@ -279,7 +280,7 @@ Only strictly earlier opportunities in the same stream count.
 
 Each demand shows severity, introduction / preparation, location, role, performance, guidance and available context.
 Arrows lead from the activity item to its prerequisites.
-See [weekly limits](#weekly-limits) for evidence boundaries.
+See [assumed background](#assumed-background) for staff expectations.
 
 ### Item 1
 
@@ -287,15 +288,15 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
-- CMP:communicate-evidence · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Week 2 boundary · timing week-end · practise · explain · guided · Distinguish prediction, observation and interpretation · Example asks for the actual destination and last successful deployment revision. · design/assessment/assessment.md#L694-L700 · later teaching W3 practise, W9 practise, W10 introduce, W10 practise, W11 practise
-- CMP:communicate-evidence · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · software-project · Development process · timing unknown · practise · explain · unknown · Document reproducible development setup · Containers are one option.
+- [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
+- CMP:communicate-evidence · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · lab · Week 2 boundary · timing week-end · practise · explain · guided · Distinguish prediction, observation and interpretation · Example asks for the actual destination and last successful deployment revision. · design/assessment/assessment.md#L694-L700 · later teaching W3 practise, W9 practise, W10 introduce, W10 practise, W11 practise
+- CMP:communicate-evidence · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · software-project · Development process · timing unknown · practise · explain · unknown · Document reproducible development setup · Containers are one option.
   The lab can supply evidence about required mounts. · external/swp_26/Artifact_Requirements.md#L574 · earlier teaching W2 practise · later teaching W9 practise, W10 introduce, W10 practise, W11 practise
-- CMP:communicate-evidence · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · software-project · Customer trial · timing unknown · practise · apply · unknown · Record customer use and turn reported problems into traceable actions · Historical trial expectation.
+- CMP:communicate-evidence · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · software-project · Customer trial · timing unknown · practise · apply · unknown · Record customer use and turn reported problems into traceable actions · Historical trial expectation.
   Telemetry can support follow-up without establishing the customer's experience. · external/swp_26/Assignment_06.md#L198-L206 · earlier teaching W2 practise, W3 practise · later teaching W10 introduce, W10 practise, W11 practise
-- CMP:communicate-evidence · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · software-project · 2026 bug report · timing unknown · practise · apply · unknown · Document reproducible steps, environment, expected and actual behavior and fix criteria · Template requirement.
+- CMP:communicate-evidence · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · software-project · 2026 bug report · timing unknown · practise · apply · unknown · Document reproducible steps, environment, expected and actual behavior and fix criteria · Template requirement.
   No prior proficiency inferred. · external/swp_26/Repository_Requirements.md#L126-L132 · earlier teaching W2 practise, W3 practise, W9 practise · later teaching W11 practise · uncertain teaching W10 introduce
-- CMP:communicate-evidence · **unknown** · earlier / unknown · [W11](plans/plan/PLAN-11/README.md) · [limits](#plan-11) · software-project · 2026 customer handover · timing unknown · practise · explain · unknown · Communicate troubleshooting guidance and known limitations · Historical customer-facing documentation requirement.
+- CMP:communicate-evidence · **unknown** · earlier / unknown · [W11](plans/plan/PLAN-11/README.md) · software-project · 2026 customer handover · timing unknown · practise · explain · unknown · Communicate troubleshooting guidance and known limitations · Historical customer-facing documentation requirement.
   Oral reasoning samples only part of this work. · external/swp_26/Artifact_Requirements.md#L584-L595 · earlier teaching W2 practise, W3 practise, W9 practise, W10 introduce, W10 practise
 
 **Authored · unused**
@@ -314,15 +315,15 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
-- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · CHECK@QUIZ-04//q3 · timing quiz-start · check · apply · independent · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
+- [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
+- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · quiz · CHECK@QUIZ-04//q3 · timing quiz-start · check · apply · independent · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-04//q3 · proficiency unresolved · later teaching W7 practise, W10 introduce
-- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · CHECK@QUIZ-06//q3 · timing quiz-start · check · apply · independent · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · quiz · CHECK@QUIZ-06//q3 · timing quiz-start · check · apply · independent · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-06//q3 · proficiency unresolved · later teaching W7 practise, W10 introduce
-- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · CHECK@QUIZ-07//q4 · timing quiz-start · check · apply · independent · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · quiz · CHECK@QUIZ-07//q4 · timing quiz-start · check · apply · independent · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-07//q4 · proficiency unresolved · later teaching W7 practise, W10 introduce
-- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · later teaching W10 introduce
-- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · CHECK@QUIZ-08//q3 · timing quiz-start · check · explain · independent · Explain a correct total with a wrong split · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · later teaching W10 introduce
+- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q3 · timing quiz-start · check · explain · independent · Explain a correct total with a wrong split · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-08//q3 · proficiency unresolved · earlier teaching W7 practise · later teaching W10 introduce
 
 **Authored · unused**
@@ -333,11 +334,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified
-- [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
-- CMP:evaluate-check · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · CHECK@QUIZ-08//q4 · timing quiz-start · check · apply · independent · Select an input distinguishing two counting rules · Printed choices under design/assessment/assessment.md#L166-L178.
+- [W8](plans/plan/PLAN-08/README.md) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified
+- [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
+- CMP:evaluate-check · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q4 · timing quiz-start · check · apply · independent · Select an input distinguishing two counting rules · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-08//q4 · proficiency unresolved · later teaching W8 introduce, W10 introduce
-- CMP:evaluate-check · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · CHECK@QUIZ-09//q2 · timing quiz-start · check · apply · independent · Identify a violation missed by passing tests · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:evaluate-check · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · quiz · CHECK@QUIZ-09//q2 · timing quiz-start · check · apply · independent · Identify a violation missed by passing tests · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-09//q2 · proficiency unresolved · earlier teaching W8 introduce · later teaching W10 introduce
 
 **Authored · unused**
@@ -348,8 +349,8 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
-- CMP:evaluate-repairs · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · CHECK@QUIZ-09//q4 · timing quiz-start · check · apply · independent · Select the repair supported by the tests · Printed choices under design/assessment/assessment.md#L166-L178.
+- [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
+- CMP:evaluate-repairs · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · quiz · CHECK@QUIZ-09//q4 · timing quiz-start · check · apply · independent · Select the repair supported by the tests · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-09//q4 · proficiency unresolved · later teaching W10 introduce
 
 **Authored · unused**
@@ -360,13 +361,13 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lecture · PLAN-01/lecture · introduce · unknown · unknown · PLAN-01/lecture · form unspecified
-- [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified
-- CMP:explain-transformation · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · CHECK@QUIZ-02//q3 · timing quiz-start · check · apply · independent · Predict a supplied input’s result · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+- [W1](plans/plan/PLAN-01/README.md) · lecture · PLAN-01/lecture · introduce · unknown · unknown · PLAN-01/lecture · form unspecified
+- [W6](plans/plan/PLAN-06/README.md) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified
+- CMP:explain-transformation · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · quiz · CHECK@QUIZ-02//q3 · timing quiz-start · check · apply · independent · Predict a supplied input’s result · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
   No live execution. · CHECK@QUIZ-02//q3 · proficiency unresolved · earlier teaching W1 introduce · later teaching W6 introduce
-- CMP:explain-transformation · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · CHECK@QUIZ-07//q1 · timing quiz-start · check · apply · independent · Predict the valid vote branch · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:explain-transformation · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · quiz · CHECK@QUIZ-07//q1 · timing quiz-start · check · apply · independent · Predict the valid vote branch · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-07//q1 · proficiency unresolved · earlier teaching W1 introduce, W6 introduce
-- CMP:explain-transformation · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · CHECK@QUIZ-08//q5 · timing quiz-start · check · apply · independent · Predict the branch for a valid vote · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:explain-transformation · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q5 · timing quiz-start · check · apply · independent · Predict the branch for a valid vote · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-08//q5 · proficiency unresolved · earlier teaching W1 introduce, W6 introduce
 
 **Authored · unused**
@@ -377,15 +378,15 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · introduce · unknown · unknown · ACT@PLAN-07//lookup · form unspecified
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//join-accounts · introduce · unknown · unknown · ACT@PLAN-07//lookup · proficiency unresolved · form unspecified
-- CMP:inspect-stored-state · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · practise · unknown · guided · ACT@LAB-03//EX-03//compare · later teaching W7 introduce, W7 practise
-- CMP:inspect-stored-state · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · CHECK@QUIZ-04//q2 · timing quiz-start · check · apply · independent · Select a query separating missing data from display failure · Printed choices under design/assessment/assessment.md#L166-L178.
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · introduce · unknown · unknown · ACT@PLAN-07//lookup · form unspecified
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//join-accounts · introduce · unknown · unknown · ACT@PLAN-07//lookup · proficiency unresolved · form unspecified
+- CMP:inspect-stored-state · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · practise · unknown · guided · ACT@LAB-03//EX-03//compare · later teaching W7 introduce, W7 practise
+- CMP:inspect-stored-state · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · quiz · CHECK@QUIZ-04//q2 · timing quiz-start · check · apply · independent · Select a query separating missing data from display failure · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-04//q2 · proficiency unresolved · earlier teaching W3 practise · later teaching W7 introduce, W7 practise
-- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · earlier teaching W3 practise, W7 introduce
-- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · CHECK@QUIZ-08//q1 · timing quiz-start · check · apply · independent · Select the latest vote per voter · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · earlier teaching W3 practise, W7 introduce
+- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q1 · timing quiz-start · check · apply · independent · Select the latest vote per voter · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-08//q1 · proficiency unresolved · earlier teaching W3 practise, W7 introduce, W7 practise
-- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · CHECK@QUIZ-09//q5 · timing quiz-start · check · apply · independent · Select the latest vote per voter · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · quiz · CHECK@QUIZ-09//q5 · timing quiz-start · check · apply · independent · Select the latest vote per voter · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-09//q5 · proficiency unresolved · earlier teaching W3 practise, W7 introduce, W7 practise
 
 **Authored · unused**
@@ -396,13 +397,13 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified
-- CMP:interpret-ci-run · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · CHECK@QUIZ-03//q2 · timing quiz-start · check · recognize · independent · Identify the tested revision · Printed choices under design/assessment/assessment.md#L166-L178.
+- [W8](plans/plan/PLAN-08/README.md) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified
+- CMP:interpret-ci-run · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · quiz · CHECK@QUIZ-03//q2 · timing quiz-start · check · recognize · independent · Identify the tested revision · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-03//q2 · proficiency unresolved · later teaching W8 introduce, W8 practise
-- CMP:interpret-ci-run · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · software-project · 2026 release acceptance · timing unknown · practise · apply · unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · external/swp_26/Assignment_04.md#L223-L227 · uncertain teaching W8 introduce
-- CMP:interpret-ci-run · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · CHECK@QUIZ-09//q1 · timing quiz-start · check · apply · independent · Determine which journeys ran · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:interpret-ci-run · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · software-project · 2026 release acceptance · timing unknown · practise · apply · unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · external/swp_26/Assignment_04.md#L223-L227 · uncertain teaching W8 introduce
+- CMP:interpret-ci-run · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · quiz · CHECK@QUIZ-09//q1 · timing quiz-start · check · apply · independent · Determine which journeys ran · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-09//q1 · proficiency unresolved · earlier teaching W8 introduce, W8 practise
-- CMP:interpret-ci-run · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · CHECK@QUIZ-10//q5 · timing quiz-start · check · apply · independent · Identify the journeys executed by CI · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:interpret-ci-run · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · quiz · CHECK@QUIZ-10//q5 · timing quiz-start · check · apply · independent · Identify the journeys executed by CI · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-10//q5 · proficiency unresolved · earlier teaching W8 introduce, W8 practise
 
 **Authored · unused**
@@ -413,16 +414,16 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
-- CMP:judge-compliance · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · software-project · 2026 assignments · timing unknown · practise · apply · unknown · Verify maintenance acceptance criteria before merge · Keep affected tests current.
+- [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
+- CMP:judge-compliance · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · software-project · 2026 assignments · timing unknown · practise · apply · unknown · Verify maintenance acceptance criteria before merge · Keep affected tests current.
   Running supplied checks samples only part of this work. · external/swp_26/Assignment_06.md#L212-L220 · later teaching W7 practise, W8 practise, W10 introduce
-- CMP:judge-compliance · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · software-project · 2026 verification · timing unknown · practise · apply · unknown · Verify acceptance criteria before merge · Maintain affected tests.
+- CMP:judge-compliance · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · software-project · 2026 verification · timing unknown · practise · apply · unknown · Verify acceptance criteria before merge · Maintain affected tests.
   The local exercise compares functions only. · external/swp_26/Assignment_06.md#L216-L220 · earlier teaching W6 practise · later teaching W8 practise, W10 introduce
-- CMP:judge-compliance · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · software-project · 2026 release acceptance · timing unknown · practise · apply · unknown · Document customer acceptance runs · Three active scenarios.
+- CMP:judge-compliance · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · software-project · 2026 release acceptance · timing unknown · practise · apply · unknown · Document customer acceptance runs · Three active scenarios.
   One browser replay samples only a single journey. · external/swp_26/Assignment_04.md#L257-L271 · earlier teaching W6 practise, W7 practise · later teaching W10 introduce
-- CMP:judge-compliance · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · CHECK@QUIZ-09//q3 · timing quiz-start · check · apply · independent · Judge release acceptance against supplied criteria · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:judge-compliance · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · quiz · CHECK@QUIZ-09//q3 · timing quiz-start · check · apply · independent · Judge release acceptance against supplied criteria · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-09//q3 · proficiency unresolved · earlier teaching W6 practise, W7 practise, W8 practise · later teaching W10 introduce
-- CMP:judge-compliance · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · CHECK@QUIZ-10//q4 · timing quiz-start · check · apply · independent · Judge the reliability claim from a load trial · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:judge-compliance · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · quiz · CHECK@QUIZ-10//q4 · timing quiz-start · check · apply · independent · Judge the reliability claim from a load trial · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-10//q4 · proficiency unresolved · earlier teaching W6 practise, W7 practise, W8 practise · later teaching W10 introduce
 
 **Authored · unused**
@@ -433,9 +434,9 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- CMP:localize-reachability-failure · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · CHECK@QUIZ-05//q2 · timing quiz-start · check · apply · independent · Identify the first failed hop from two probes · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:localize-reachability-failure · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · quiz · CHECK@QUIZ-05//q2 · timing quiz-start · check · apply · independent · Identify the first failed hop from two probes · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-05//q2 · proficiency unresolved
-- CMP:localize-reachability-failure · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · CHECK@QUIZ-05//q4 · timing quiz-start · check · apply · independent · Distinguish binding from routing failure · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:localize-reachability-failure · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · quiz · CHECK@QUIZ-05//q4 · timing quiz-start · check · apply · independent · Distinguish binding from routing failure · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-05//q4 · proficiency unresolved
 
 **Authored · unused**
@@ -446,12 +447,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
-- [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified
-- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · CHECK@QUIZ-07//q2 · timing quiz-start · check · apply · independent · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
+- [W5](plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
+- [W6](plans/plan/PLAN-06/README.md) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified
+- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · quiz · CHECK@QUIZ-07//q2 · timing quiz-start · check · apply · independent · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-07//q2 · proficiency unresolved · earlier teaching W5 introduce, W6 introduce
-- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-02 · earlier teaching W5 introduce, W6 introduce
-- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//locate-handler · assume · unknown · unknown · ACT@LAB-07//EX-02//inspect · proficiency unresolved · earlier teaching W5 introduce, W6 introduce
+- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · EX@LAB-07//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-02 · earlier teaching W5 introduce, W6 introduce
+- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//locate-handler · assume · unknown · unknown · ACT@LAB-07//EX-02//inspect · proficiency unresolved · earlier teaching W5 introduce, W6 introduce
 
 **Authored · unused**
 
@@ -461,12 +462,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lecture · PLAN-02/lecture · introduce · unknown · unknown · PLAN-02/lecture · form unspecified
-- CMP:prepare-change · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · CHECK@QUIZ-02//q4 · timing quiz-start · check · apply · independent · Select files for a focused change · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+- [W2](plans/plan/PLAN-02/README.md) · lecture · PLAN-02/lecture · introduce · unknown · unknown · PLAN-02/lecture · form unspecified
+- CMP:prepare-change · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · quiz · CHECK@QUIZ-02//q4 · timing quiz-start · check · apply · independent · Select files for a focused change · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
   No live execution. · CHECK@QUIZ-02//q4 · proficiency unresolved · later teaching W2 introduce
-- CMP:prepare-change · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · CHECK@QUIZ-03//q1 · timing quiz-start · check · apply · independent · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:prepare-change · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · quiz · CHECK@QUIZ-03//q1 · timing quiz-start · check · apply · independent · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-03//q1 · proficiency unresolved · earlier teaching W2 introduce
-- CMP:prepare-change · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · CHECK@QUIZ-04//q5 · timing quiz-start · check · apply · independent · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:prepare-change · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · quiz · CHECK@QUIZ-04//q5 · timing quiz-start · check · apply · independent · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-04//q5 · proficiency unresolved · earlier teaching W2 introduce
 
 **Authored · unused**
@@ -477,7 +478,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- CMP:prevent-credential-disclosure · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · software-project · 2026 customer access · timing unknown · assume · apply · unknown · Separate private access details from public evidence · Private submission channel specified. · external/swp_26/Assignment_05.md#L22
+- CMP:prevent-credential-disclosure · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · software-project · 2026 customer access · timing unknown · assume · apply · unknown · Separate private access details from public evidence · Private submission channel specified. · external/swp_26/Assignment_05.md#L22
 
 **Authored · unused**
 
@@ -487,13 +488,13 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//group · activity group · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified
-- [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified
-- CMP:reconcile-metric · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · CHECK@QUIZ-08//q2 · timing quiz-start · check · apply · independent · Compute per-choice counts after a switch · Printed choices under design/assessment/assessment.md#L166-L178.
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//group · activity group · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified
+- [W9](plans/plan/PLAN-09/README.md) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified
+- CMP:reconcile-metric · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q2 · timing quiz-start · check · apply · independent · Compute per-choice counts after a switch · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-08//q2 · proficiency unresolved · earlier teaching W7 introduce · later teaching W9 introduce
-- CMP:reconcile-metric · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · CHECK@QUIZ-10//q2 · timing quiz-start · check · apply · independent · Count distinct failed requests · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:reconcile-metric · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · quiz · CHECK@QUIZ-10//q2 · timing quiz-start · check · apply · independent · Count distinct failed requests · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-10//q2 · proficiency unresolved · earlier teaching W7 introduce, W9 introduce
-- CMP:reconcile-metric · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · CHECK@QUIZ-10//q3 · timing quiz-start · check · explain · independent · Explain dashboard and log disagreement · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:reconcile-metric · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · quiz · CHECK@QUIZ-10//q3 · timing quiz-start · check · explain · independent · Explain dashboard and log disagreement · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-10//q3 · proficiency unresolved · earlier teaching W7 introduce, W9 introduce
 
 **Authored · unused**
@@ -504,11 +505,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- CMP:recover-service · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · CHECK@QUIZ-04//q1 · timing quiz-start · check · apply · independent · Predict survival after container replacement · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:recover-service · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · quiz · CHECK@QUIZ-04//q1 · timing quiz-start · check · apply · independent · Predict survival after container replacement · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-04//q1 · proficiency unresolved
-- CMP:recover-service · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · CHECK@QUIZ-04//q4 · timing quiz-start · check · apply · independent · Select recovery preserving the volume · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:recover-service · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · quiz · CHECK@QUIZ-04//q4 · timing quiz-start · check · apply · independent · Select recovery preserving the volume · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-04//q4 · proficiency unresolved
-- CMP:recover-service · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · CHECK@QUIZ-05//q5 · timing quiz-start · check · apply · independent · Predict survival after replacement · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:recover-service · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · quiz · CHECK@QUIZ-05//q5 · timing quiz-start · check · apply · independent · Predict survival after replacement · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-05//q5 · proficiency unresolved
 
 **Authored · unused**
@@ -519,7 +520,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · introduced only**
 
-- [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
+- [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
 
 **Authored · unused**
 
@@ -529,16 +530,16 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lecture · PLAN-01/lecture · introduce · unknown · unknown · PLAN-01/lecture · form unspecified
-- CMP:run-known-revision · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · software-project · 2026 expectations · timing unknown · practise · apply · unknown · Verify a runnable foundation · Mocks allowed.
+- [W1](plans/plan/PLAN-01/README.md) · lecture · PLAN-01/lecture · introduce · unknown · unknown · PLAN-01/lecture · form unspecified
+- CMP:run-known-revision · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · software-project · 2026 expectations · timing unknown · practise · apply · unknown · Verify a runnable foundation · Mocks allowed.
   Local smoke testing covers only the tested environment. · external/swp_26/Assignment_02.md#L155-L174 · uncertain teaching W1 introduce
-- CMP:run-known-revision · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · CHECK@QUIZ-02//q1 · timing quiz-start · check · recognize · independent · Identify the requested revision in a checkout log · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+- CMP:run-known-revision · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · quiz · CHECK@QUIZ-02//q1 · timing quiz-start · check · recognize · independent · Identify the requested revision in a checkout log · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
   No live execution. · CHECK@QUIZ-02//q1 · proficiency unresolved · earlier teaching W1 introduce, W1 practise
-- CMP:run-known-revision · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · CHECK@QUIZ-02//q2 · timing quiz-start · check · apply · independent · Select a checkout command for a supplied revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+- CMP:run-known-revision · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · quiz · CHECK@QUIZ-02//q2 · timing quiz-start · check · apply · independent · Select a checkout command for a supplied revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
   No live execution. · CHECK@QUIZ-02//q2 · proficiency unresolved · earlier teaching W1 introduce, W1 practise
-- CMP:run-known-revision · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · CHECK@QUIZ-02//q5 · timing quiz-start · check · apply · independent · Select evidence of a clean run at the requested revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+- CMP:run-known-revision · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · quiz · CHECK@QUIZ-02//q5 · timing quiz-start · check · apply · independent · Select evidence of a clean run at the requested revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
   No live execution. · CHECK@QUIZ-02//q5 · proficiency unresolved · earlier teaching W1 introduce, W1 practise
-- CMP:run-known-revision · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · CHECK@QUIZ-03//q5 · timing quiz-start · check · recognize · independent · Identify the requested revision in a checkout log · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:run-known-revision · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · quiz · CHECK@QUIZ-03//q5 · timing quiz-start · check · recognize · independent · Identify the requested revision in a checkout log · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-03//q5 · proficiency unresolved · earlier teaching W1 introduce, W1 practise
 
 **Authored · unused**
@@ -549,32 +550,32 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lecture · PLAN-02/lecture · introduce · unknown · unknown · PLAN-02/lecture · form unspecified
-- [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
-- [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified
-- [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · CHECK@QUIZ-04//q3 · timing quiz-start · check · apply · independent · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
+- [W2](plans/plan/PLAN-02/README.md) · lecture · PLAN-02/lecture · introduce · unknown · unknown · PLAN-02/lecture · form unspecified
+- [W5](plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
+- [W6](plans/plan/PLAN-06/README.md) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified
+- [W9](plans/plan/PLAN-09/README.md) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified
+- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · quiz · CHECK@QUIZ-04//q3 · timing quiz-start · check · apply · independent · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-04//q3 · proficiency unresolved · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce · later teaching W5 introduce, W6 introduce, W6 practise, W9 introduce
-- CMP:trace-behavior · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · CHECK@QUIZ-05//q1 · timing quiz-start · check · apply · independent · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:trace-behavior · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · quiz · CHECK@QUIZ-05//q1 · timing quiz-start · check · apply · independent · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-05//q1 · proficiency unresolved · earlier teaching W2 introduce · later teaching W5 introduce, W6 introduce, W6 practise, W9 introduce
-- CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · CHECK@QUIZ-06//q2 · timing quiz-start · check · apply · independent · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · quiz · CHECK@QUIZ-06//q2 · timing quiz-start · check · apply · independent · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-06//q2 · proficiency unresolved · earlier teaching W2 introduce, W5 introduce · later teaching W6 introduce, W9 introduce · uncertain teaching W6 practise
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · CHECK@QUIZ-06//q3 · timing quiz-start · check · apply · independent · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · quiz · CHECK@QUIZ-06//q3 · timing quiz-start · check · apply · independent · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-06//q3 · proficiency unresolved · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce · later teaching W6 introduce, W9 introduce · uncertain teaching W6 practise
-- CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · CHECK@QUIZ-06//q5 · timing quiz-start · check · apply · independent · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · quiz · CHECK@QUIZ-06//q5 · timing quiz-start · check · apply · independent · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-06//q5 · proficiency unresolved · earlier teaching W2 introduce, W5 introduce · later teaching W6 introduce, W9 introduce · uncertain teaching W6 practise
-- CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · software-project · 2026 assignments · timing unknown · practise · explain · unknown · Explain a multi-component request and its boundaries · SWP requires a sequence diagram.
+- CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · software-project · 2026 assignments · timing unknown · practise · explain · unknown · Explain a multi-component request and its boundaries · SWP requires a sequence diagram.
   Week 6 traces supplied code only. · external/swp_26/Assignment_05.md#L189-L199 · earlier teaching W2 introduce, W5 introduce · later teaching W9 introduce · uncertain teaching W6 introduce
-- CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · CHECK@QUIZ-07//q3 · timing quiz-start · check · apply · independent · Trace handler to service · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · quiz · CHECK@QUIZ-07//q3 · timing quiz-start · check · apply · independent · Trace handler to service · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-07//q3 · proficiency unresolved · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · CHECK@QUIZ-07//q4 · timing quiz-start · check · apply · independent · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · quiz · CHECK@QUIZ-07//q4 · timing quiz-start · check · apply · independent · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-07//q4 · proficiency unresolved · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · CHECK@QUIZ-08//q3 · timing quiz-start · check · explain · independent · Explain a correct total with a wrong split · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce
+- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q3 · timing quiz-start · check · explain · independent · Explain a correct total with a wrong split · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-08//q3 · proficiency unresolved · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce
-- CMP:trace-behavior · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · CHECK@QUIZ-10//q1 · timing quiz-start · check · apply · independent · Trace related events across services · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:trace-behavior · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · quiz · CHECK@QUIZ-10//q1 · timing quiz-start · check · apply · independent · Trace related events across services · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-10//q1 · proficiency unresolved · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise, W9 introduce
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise, W9 introduce
+- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise, W9 introduce
 
 **Authored · unused**
 
@@ -584,12 +585,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
-- CMP:verify-access-rule · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · CHECK@QUIZ-06//q1 · timing quiz-start · check · apply · independent · Apply ownership to a request · Printed choices under design/assessment/assessment.md#L166-L178.
+- [W5](plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
+- CMP:verify-access-rule · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · quiz · CHECK@QUIZ-06//q1 · timing quiz-start · check · apply · independent · Apply ownership to a request · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-06//q1 · proficiency unresolved · earlier teaching W5 introduce
-- CMP:verify-access-rule · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · CHECK@QUIZ-06//q4 · timing quiz-start · check · apply · independent · Select a case exposing excessive access · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:verify-access-rule · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · quiz · CHECK@QUIZ-06//q4 · timing quiz-start · check · apply · independent · Select a case exposing excessive access · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-06//q4 · proficiency unresolved · earlier teaching W5 introduce
-- CMP:verify-access-rule · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · CHECK@QUIZ-07//q5 · timing quiz-start · check · apply · independent · Apply an ownership rule · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:verify-access-rule · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · quiz · CHECK@QUIZ-07//q5 · timing quiz-start · check · apply · independent · Apply an ownership rule · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-07//q5 · proficiency unresolved · earlier teaching W5 introduce
 
 **Authored · unused**
@@ -600,19 +601,19 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lecture · PLAN-02/lecture · introduce · unknown · unknown · PLAN-02/lecture · form unspecified
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · CHECK@QUIZ-03//q3 · timing quiz-start · check · apply · independent · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
+- [W2](plans/plan/PLAN-02/README.md) · lecture · PLAN-02/lecture · introduce · unknown · unknown · PLAN-02/lecture · form unspecified
+- CMP:verify-deployment · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · quiz · CHECK@QUIZ-03//q3 · timing quiz-start · check · apply · independent · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-03//q3 · proficiency unresolved · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · CHECK@QUIZ-03//q4 · timing quiz-start · check · apply · independent · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:verify-deployment · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · quiz · CHECK@QUIZ-03//q4 · timing quiz-start · check · apply · independent · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-03//q4 · proficiency unresolved · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · EX@LAB-03//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-03//EX-04 · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · EX@LAB-04//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-03 · earlier teaching W2 introduce · later teaching W5 practise · uncertain teaching W4 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · assume · unknown · unknown · ACT@LAB-04//EX-03//retest · proficiency unresolved · earlier teaching W2 introduce · later teaching W5 practise · uncertain teaching W4 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · software-project · Sprint release · timing unknown · practise · apply · unknown · Make the released increment accessible to the customer and TA · Agreed access method allowed.
+- CMP:verify-deployment · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · EX@LAB-03//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-03//EX-04 · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
+- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · EX@LAB-04//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-03 · earlier teaching W2 introduce · later teaching W5 practise · uncertain teaching W4 practise
+- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · assume · unknown · unknown · ACT@LAB-04//EX-03//retest · proficiency unresolved · earlier teaching W2 introduce · later teaching W5 practise · uncertain teaching W4 practise
+- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · software-project · Sprint release · timing unknown · practise · apply · unknown · Make the released increment accessible to the customer and TA · Agreed access method allowed.
   One laptop check cannot establish continued availability. · external/swp_26/Assignment_04.md#L233-L244 · earlier teaching W2 introduce · later teaching W5 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · CHECK@QUIZ-05//q3 · timing quiz-start · check · apply · independent · Match a staging response to its build · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:verify-deployment · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · quiz · CHECK@QUIZ-05//q3 · timing quiz-start · check · apply · independent · Match a staging response to its build · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-05//q3 · proficiency unresolved · earlier teaching W2 introduce, W4 practise · uncertain teaching W5 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · software-project · 2026 customer access · timing unknown · practise · apply · unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · external/swp_26/Assignment_05.md#L279 · earlier teaching W2 introduce, W4 practise
+- CMP:verify-deployment · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · software-project · 2026 customer access · timing unknown · practise · apply · unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · external/swp_26/Assignment_05.md#L279 · earlier teaching W2 introduce, W4 practise
 
 **Authored · unused**
 
@@ -622,13 +623,13 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
-- CMP:verify-access-rule → CONCEPT@TOPIC:access//authorization · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/verify-access-rule.md#L12-L18 · uncertain teaching W5 introduce
-- CMP:verify-access-rule → CONCEPT@TOPIC:access//authorization · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · CHECK@QUIZ-06//q1 · timing quiz-start · check · apply · independent · Apply ownership to a request · Printed choices under design/assessment/assessment.md#L166-L178.
+- [W5](plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
+- CMP:verify-access-rule → CONCEPT@TOPIC:access//authorization · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/verify-access-rule.md#L12-L18 · uncertain teaching W5 introduce
+- CMP:verify-access-rule → CONCEPT@TOPIC:access//authorization · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · quiz · CHECK@QUIZ-06//q1 · timing quiz-start · check · apply · independent · Apply ownership to a request · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-06//q1 · proficiency unresolved · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/verify-access-rule.md#L12-L18 · earlier teaching W5 introduce
-- CMP:verify-access-rule → CONCEPT@TOPIC:access//authorization · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · CHECK@QUIZ-06//q4 · timing quiz-start · check · apply · independent · Select a case exposing excessive access · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:verify-access-rule → CONCEPT@TOPIC:access//authorization · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · quiz · CHECK@QUIZ-06//q4 · timing quiz-start · check · apply · independent · Select a case exposing excessive access · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-06//q4 · proficiency unresolved · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/verify-access-rule.md#L12-L18 · earlier teaching W5 introduce
-- CMP:verify-access-rule → CONCEPT@TOPIC:access//authorization · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · CHECK@QUIZ-07//q5 · timing quiz-start · check · apply · independent · Apply an ownership rule · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:verify-access-rule → CONCEPT@TOPIC:access//authorization · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · quiz · CHECK@QUIZ-07//q5 · timing quiz-start · check · apply · independent · Apply an ownership rule · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-07//q5 · proficiency unresolved · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/verify-access-rule.md#L12-L18 · earlier teaching W5 introduce
 
 **Authored · unused**
@@ -647,21 +648,21 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · ACT@PLAN-03//layers · activity layers · operation OP@PLAN-03//ACT:layers//trace-writes · introduce · unknown · unknown · Leave the layer and volume labels visible.
+- [W3](plans/plan/PLAN-03/README.md) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified
+- [W3](plans/plan/PLAN-03/README.md) · lecture · ACT@PLAN-03//layers · activity layers · operation OP@PLAN-03//ACT:layers//trace-writes · introduce · unknown · unknown · Leave the layer and volume labels visible.
   Separate container identity from process uptime. · ACT@PLAN-03//layers · knowledge explain · form unspecified
-- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer → CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified · → CONCEPT@TOPIC:containers/storage//container-writable-layer · explain · The restart guarantee concerns writes in the retained container layer. · wiki/containers/storage.md#restart-preserves-writable-layer · later teaching W3 practise · uncertain teaching W3 introduce
-- CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · ACT@PLAN-03//predict-storage · activity predict-storage · operation OP@PLAN-03//ACT:predict-storage//locate-writes · assume · unknown · unknown · Collect individual predictions before pair discussion.
+- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer → CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified · → CONCEPT@TOPIC:containers/storage//container-writable-layer · explain · The restart guarantee concerns writes in the retained container layer. · wiki/containers/storage.md#restart-preserves-writable-layer · later teaching W3 practise · uncertain teaching W3 introduce
+- CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lecture · ACT@PLAN-03//predict-storage · activity predict-storage · operation OP@PLAN-03//ACT:predict-storage//locate-writes · assume · unknown · unknown · Collect individual predictions before pair discussion.
   Reveal only the container IDs first. · ACT@PLAN-03//predict-storage · knowledge apply · earlier teaching W3 introduce · later teaching W3 practise · uncertain teaching W3 introduce
-- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer → CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · ACT@PLAN-03//predict-storage · activity predict-storage · operation OP@PLAN-03//ACT:predict-storage//mark-surviving-records · practise · unknown · guided · Collect individual predictions before pair discussion.
+- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer → CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lecture · ACT@PLAN-03//predict-storage · activity predict-storage · operation OP@PLAN-03//ACT:predict-storage//mark-surviving-records · practise · unknown · guided · Collect individual predictions before pair discussion.
   Reveal only the container IDs first. · ACT@PLAN-03//predict-storage · knowledge apply, explain · → CONCEPT@TOPIC:containers/storage//container-writable-layer · explain · The restart guarantee concerns writes in the retained container layer. · wiki/containers/storage.md#restart-preserves-writable-layer · earlier teaching W3 introduce · later teaching W3 practise · uncertain teaching W3 introduce
-- CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//predict-outcomes · practise · unknown · guided · Supply the replacement command.
+- CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//predict-outcomes · practise · unknown · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare · knowledge apply · earlier teaching W3 introduce · later teaching W3 practise
-- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer → CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//predict-outcomes · practise · unknown · guided · Supply the replacement command.
+- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer → CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//predict-outcomes · practise · unknown · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare · knowledge apply · → CONCEPT@TOPIC:containers/storage//container-writable-layer · explain · The restart guarantee concerns writes in the retained container layer. · wiki/containers/storage.md#restart-preserves-writable-layer · earlier teaching W3 introduce · later teaching W3 practise
-- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer → CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · practise · unknown · guided · Supply the replacement command.
+- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer → CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · practise · unknown · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare · knowledge apply · → CONCEPT@TOPIC:containers/storage//container-writable-layer · explain · The restart guarantee concerns writes in the retained container layer. · wiki/containers/storage.md#restart-preserves-writable-layer · earlier teaching W3 introduce, W3 practise · later teaching W3 practise
-- CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · practise · unknown · guided · Supply the replacement command.
+- CONCEPT@TOPIC:containers/storage//container-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · practise · unknown · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare · knowledge apply · earlier teaching W3 introduce, W3 practise
 
 **Authored · unused**
@@ -672,25 +673,25 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · ACT@PLAN-03//layers · activity layers · operation OP@PLAN-03//ACT:layers//trace-writes · introduce · unknown · unknown · Leave the layer and volume labels visible.
+- [W3](plans/plan/PLAN-03/README.md) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified
+- [W3](plans/plan/PLAN-03/README.md) · lecture · ACT@PLAN-03//layers · activity layers · operation OP@PLAN-03//ACT:layers//trace-writes · introduce · unknown · unknown · Leave the layer and volume labels visible.
   Separate container identity from process uptime. · ACT@PLAN-03//layers · knowledge explain · form unspecified
-- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · ACT@PLAN-03//predict-storage · activity predict-storage · operation OP@PLAN-03//ACT:predict-storage//locate-writes · assume · unknown · unknown · Collect individual predictions before pair discussion.
+- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lecture · ACT@PLAN-03//predict-storage · activity predict-storage · operation OP@PLAN-03//ACT:predict-storage//locate-writes · assume · unknown · unknown · Collect individual predictions before pair discussion.
   Reveal only the container IDs first. · ACT@PLAN-03//predict-storage · knowledge apply · earlier teaching W3 introduce · later teaching W3 practise · uncertain teaching W3 introduce
-- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · ACT@PLAN-03//predict-source · activity predict-source · operation OP@PLAN-03//ACT:predict-source//identify-volume · assume · unknown · unknown · Ask what evidence would distinguish a disconnected volume from deletion. · ACT@PLAN-03//predict-source · knowledge recognize · earlier teaching W3 introduce · later teaching W3 practise · uncertain teaching W3 introduce
-- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · EX@LAB-03//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-03//EX-04 · earlier teaching W3 introduce · later teaching W3 practise · uncertain teaching W3 practise
-- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//compare-mount · practise · unknown · guided · Supply the replacement command.
+- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lecture · ACT@PLAN-03//predict-source · activity predict-source · operation OP@PLAN-03//ACT:predict-source//identify-volume · assume · unknown · unknown · Ask what evidence would distinguish a disconnected volume from deletion. · ACT@PLAN-03//predict-source · knowledge recognize · earlier teaching W3 introduce · later teaching W3 practise · uncertain teaching W3 introduce
+- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · EX@LAB-03//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-03//EX-04 · earlier teaching W3 introduce · later teaching W3 practise · uncertain teaching W3 practise
+- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//compare-mount · practise · unknown · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare · knowledge apply · earlier teaching W3 introduce · uncertain teaching W3 practise
-- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · practise · unknown · guided · Provide the staging procedure.
+- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · practise · unknown · guided · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · knowledge recognize · earlier teaching W3 introduce · later teaching W3 practise · uncertain teaching W3 practise
-- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//identify-source · assume · unknown · unknown · Provide the staging procedure.
+- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//identify-source · assume · unknown · unknown · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · knowledge recognize · earlier teaching W3 introduce, W3 practise · later teaching W3 practise · uncertain teaching W3 practise
-- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//explain-retained-state · practise · unknown · guided · Provide the staging procedure.
+- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//explain-retained-state · practise · unknown · guided · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · knowledge explain · earlier teaching W3 introduce, W3 practise · uncertain teaching W3 practise
-- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · knowledge explain · earlier teaching W3 introduce, W3 practise · uncertain teaching W3 practise
+- CONCEPT@TOPIC:containers/storage//named-volume · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · knowledge explain · earlier teaching W3 introduce, W3 practise · uncertain teaching W3 practise
 
 **Authored · unused**
 
@@ -700,21 +701,21 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//keys · activity keys · introduce · unknown · unknown · ACT@PLAN-07//keys · form unspecified
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//keys · activity keys · operation OP@PLAN-07//ACT:keys//match-voter-account · introduce · unknown · unknown · Use polls 41 and 42 throughout the lecture.
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//keys · activity keys · introduce · unknown · unknown · ACT@PLAN-07//keys · form unspecified
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//keys · activity keys · operation OP@PLAN-07//ACT:keys//match-voter-account · introduce · unknown · unknown · Use polls 41 and 42 throughout the lecture.
   Ask students to explain how the same rule applies to the lab polls.
   Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment. · ACT@PLAN-07//keys · knowledge explain · form unspecified
-- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//identify · activity identify · practise · unknown · guided · ACT@PLAN-07//identify · earlier teaching W7 introduce · uncertain teaching W7 practise
-- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//identify · activity identify · operation OP@PLAN-07//ACT:identify//mark-affected-row · practise · unknown · guided · Show two accounts with the same display name.
+- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//identify · activity identify · practise · unknown · guided · ACT@PLAN-07//identify · earlier teaching W7 introduce · uncertain teaching W7 practise
+- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//identify · activity identify · operation OP@PLAN-07//ACT:identify//mark-affected-row · practise · unknown · guided · Show two accounts with the same display name.
   Ask for a reason before revealing the key. · ACT@PLAN-07//identify · knowledge apply, explain · earlier teaching W7 introduce · uncertain teaching W7 practise
-- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//identify-filters · assume · unknown · unknown · Leave a copy of this lookup available for the lab.
+- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//identify-filters · assume · unknown · unknown · Leave a copy of this lookup available for the lab.
   Show how to refresh after a committed change. · ACT@PLAN-07//lookup · knowledge apply · earlier teaching W7 introduce, W7 practise
-- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-02 · earlier teaching W7 introduce, W7 practise
-- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-03 · earlier teaching W7 introduce, W7 practise
-- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//select-key · assume · unknown · unknown · Attempt individually.
+- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · EX@LAB-07//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-02 · earlier teaching W7 introduce, W7 practise
+- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · EX@LAB-07//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-03 · earlier teaching W7 introduce, W7 practise
+- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//select-key · assume · unknown · unknown · Attempt individually.
   Record progress at ten minutes or the first hint. · ACT@LAB-07//EX-02//inspect · knowledge apply · earlier teaching W7 introduce, W7 practise
-- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//join-accounts · assume · unknown · guided · ACT@LAB-07//EX-02//join · earlier teaching W7 introduce, W7 practise
-- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//group-filtered-choices · assume · unknown · guided · ACT@LAB-07//EX-03//compare · earlier teaching W7 introduce, W7 practise
+- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//join-accounts · assume · unknown · guided · ACT@LAB-07//EX-02//join · earlier teaching W7 introduce, W7 practise
+- CONCEPT@TOPIC:database//composite-key · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//group-filtered-choices · assume · unknown · guided · ACT@LAB-07//EX-03//compare · earlier teaching W7 introduce, W7 practise
 
 **Authored · unused**
 
@@ -724,19 +725,19 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//group · activity group · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified
-- CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//history · activity history · practise · unknown · guided · ACT@PLAN-07//history · later teaching W7 introduce · uncertain teaching W7 practise
-- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//history · activity history · practise · unknown · guided · ACT@PLAN-07//history · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · later teaching W7 introduce · uncertain teaching W7 practise
-- CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//history · activity history · operation OP@PLAN-07//ACT:history//tally-updates-separately · practise · unknown · guided · Collect predictions before displaying the current view.
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//group · activity group · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified
+- CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//history · activity history · practise · unknown · guided · ACT@PLAN-07//history · later teaching W7 introduce · uncertain teaching W7 practise
+- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//history · activity history · practise · unknown · guided · ACT@PLAN-07//history · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · later teaching W7 introduce · uncertain teaching W7 practise
+- CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//history · activity history · operation OP@PLAN-07//ACT:history//tally-updates-separately · practise · unknown · guided · Collect predictions before displaying the current view.
   Ask what information would be missing without the order. · ACT@PLAN-07//history · knowledge apply · later teaching W7 introduce · uncertain teaching W7 practise
-- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//history · activity history · operation OP@PLAN-07//ACT:history//tally-updates-separately · practise · unknown · guided · Collect predictions before displaying the current view.
+- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//history · activity history · operation OP@PLAN-07//ACT:history//tally-updates-separately · practise · unknown · guided · Collect predictions before displaying the current view.
   Ask what information would be missing without the order. · ACT@PLAN-07//history · knowledge apply · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · later teaching W7 introduce · uncertain teaching W7 practise
-- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-03 · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · earlier teaching W7 practise, W7 introduce
-- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts · practise · unknown · independent · Attempt individually.
+- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · EX@LAB-07//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-03 · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · earlier teaching W7 practise, W7 introduce
+- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts · practise · unknown · independent · Attempt individually.
   Record progress at ten minutes or the first hint. · ACT@LAB-07//EX-02//inspect · knowledge apply · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · earlier teaching W7 practise, W7 introduce
-- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//explain-counts · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · knowledge explain · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · earlier teaching W7 practise, W7 introduce
-- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//predict · exercise EX-03 · activity predict · operation OP@LAB-07//EX-03//ACT:predict//identify-latest · assume · unknown · unknown · Collect the competing predictions before the replay. · ACT@LAB-07//EX-03//predict · knowledge apply · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · earlier teaching W7 practise, W7 introduce
-- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · earlier teaching W7 practise, W7 introduce
+- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//explain-counts · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · knowledge explain · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · earlier teaching W7 practise, W7 introduce
+- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//predict · exercise EX-03 · activity predict · operation OP@LAB-07//EX-03//ACT:predict//identify-latest · assume · unknown · unknown · Collect the competing predictions before the replay. · ACT@LAB-07//EX-03//predict · knowledge apply · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · earlier teaching W7 practise, W7 introduce
+- PRIN@TOPIC:database//latest-accepted-update → CONCEPT@TOPIC:database//current-state-and-event-history · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · earlier teaching W7 practise, W7 introduce
 
 **Authored · unused**
 
@@ -746,22 +747,22 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lecture · PLAN-04/lecture · introduce · unknown · unknown · PLAN-04/lecture · form unspecified
-- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//loopback-address · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lecture · PLAN-04/lecture · introduce · unknown · unknown · PLAN-04/lecture · form unspecified · → CONCEPT@TOPIC:networking//loopback-address · explain · Whether the destination is local depends on where the client runs. · wiki/networking.md#loopback-only-publication · later teaching W4 practise · uncertain teaching W4 introduce
-- CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · EX@LAB-04//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-02 · earlier teaching W4 introduce · later teaching W4 practise
-- CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · practise · unknown · guided · ACT@LAB-04//EX-02//probe · earlier teaching W4 introduce
-- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+- [W4](plans/plan/PLAN-04/README.md) · lecture · PLAN-04/lecture · introduce · unknown · unknown · PLAN-04/lecture · form unspecified
+- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//loopback-address · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lecture · PLAN-04/lecture · introduce · unknown · unknown · PLAN-04/lecture · form unspecified · → CONCEPT@TOPIC:networking//loopback-address · explain · Whether the destination is local depends on where the client runs. · wiki/networking.md#loopback-only-publication · later teaching W4 practise · uncertain teaching W4 introduce
+- CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · EX@LAB-04//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-02 · earlier teaching W4 introduce · later teaching W4 practise
+- CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · practise · unknown · guided · ACT@LAB-04//EX-02//probe · earlier teaching W4 introduce
+- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe · knowledge apply · → CONCEPT@TOPIC:networking//loopback-address · explain · Whether the destination is local depends on where the client runs. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce · uncertain teaching W4 practise
-- CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//locate-loopback · assume · unknown · unknown · If several events match, pause other traffic and repeat the request in a fresh time window.
+- CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//locate-loopback · assume · unknown · unknown · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe · knowledge apply · earlier teaching W4 introduce · uncertain teaching W4 practise
-- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe · knowledge explain · → CONCEPT@TOPIC:networking//loopback-address · explain · Whether the destination is local depends on where the client runs. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce · uncertain teaching W4 practise
-- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//repeat-requests · practise · unknown · guided · Repeat the supplied probes after redeployment and verify the known poll ID. · ACT@LAB-04//EX-03//retest · knowledge apply · → CONCEPT@TOPIC:networking//loopback-address · explain · Whether the destination is local depends on where the client runs. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce · uncertain teaching W4 practise
-- CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//explain-results · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · knowledge recognize · earlier teaching W4 introduce · uncertain teaching W4 practise
-- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · OP@LAB-04//EX-03//CHECK:route-demo//explain-results · explain · OP@LAB-04//EX-03//CHECK:route-demo//diagnose · apply · → CONCEPT@TOPIC:networking//loopback-address · explain · Whether the destination is local depends on where the client runs. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce · uncertain teaching W4 practise
+- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//repeat-requests · practise · unknown · guided · Repeat the supplied probes after redeployment and verify the known poll ID. · ACT@LAB-04//EX-03//retest · knowledge apply · → CONCEPT@TOPIC:networking//loopback-address · explain · Whether the destination is local depends on where the client runs. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce · uncertain teaching W4 practise
+- CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//explain-results · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · knowledge recognize · earlier teaching W4 introduce · uncertain teaching W4 practise
+- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//loopback-address · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · OP@LAB-04//EX-03//CHECK:route-demo//explain-results · explain · OP@LAB-04//EX-03//CHECK:route-demo//diagnose · apply · → CONCEPT@TOPIC:networking//loopback-address · explain · Whether the destination is local depends on where the client runs. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce · uncertain teaching W4 practise
 
 **Authored · unused**
 
@@ -771,23 +772,23 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lecture · PLAN-04/lecture · introduce · unknown · unknown · PLAN-04/lecture · form unspecified
-- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//published-port · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lecture · PLAN-04/lecture · introduce · unknown · unknown · PLAN-04/lecture · form unspecified · → CONCEPT@TOPIC:networking//published-port · explain · The host address of the publication determines which direct requests can use it. · wiki/networking.md#loopback-only-publication · later teaching W4 practise · uncertain teaching W4 introduce
-- CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · EX@LAB-04//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-03 · earlier teaching W4 introduce · uncertain teaching W4 practise
-- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+- [W4](plans/plan/PLAN-04/README.md) · lecture · PLAN-04/lecture · introduce · unknown · unknown · PLAN-04/lecture · form unspecified
+- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//published-port · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lecture · PLAN-04/lecture · introduce · unknown · unknown · PLAN-04/lecture · form unspecified · → CONCEPT@TOPIC:networking//published-port · explain · The host address of the publication determines which direct requests can use it. · wiki/networking.md#loopback-only-publication · later teaching W4 practise · uncertain teaching W4 introduce
+- CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · EX@LAB-04//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-03 · earlier teaching W4 introduce · uncertain teaching W4 practise
+- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe · knowledge apply · → CONCEPT@TOPIC:networking//published-port · explain · The host address of the publication determines which direct requests can use it. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce · later teaching W4 practise
-- CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+- CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe · knowledge explain · earlier teaching W4 introduce
-- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe · knowledge explain · → CONCEPT@TOPIC:networking//published-port · explain · The host address of the publication determines which direct requests can use it. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce
-- CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//read-port · assume · unknown · unknown · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+- CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//read-port · assume · unknown · unknown · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
   The results alone cannot identify a particular firewall or VPN fault. · ACT@LAB-04//EX-03//retest · knowledge recognize · earlier teaching W4 introduce · uncertain teaching W4 practise
-- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//repeat-requests · practise · unknown · guided · Repeat the supplied probes after redeployment and verify the known poll ID. · ACT@LAB-04//EX-03//retest · knowledge apply · → CONCEPT@TOPIC:networking//published-port · explain · The host address of the publication determines which direct requests can use it. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce · uncertain teaching W4 practise
-- CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//explain-results · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · knowledge explain · earlier teaching W4 introduce · uncertain teaching W4 practise
-- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · OP@LAB-04//EX-03//CHECK:route-demo//explain-results · explain · OP@LAB-04//EX-03//CHECK:route-demo//diagnose · apply · → CONCEPT@TOPIC:networking//published-port · explain · The host address of the publication determines which direct requests can use it. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce · uncertain teaching W4 practise
+- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//repeat-requests · practise · unknown · guided · Repeat the supplied probes after redeployment and verify the known poll ID. · ACT@LAB-04//EX-03//retest · knowledge apply · → CONCEPT@TOPIC:networking//published-port · explain · The host address of the publication determines which direct requests can use it. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce · uncertain teaching W4 practise
+- CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//explain-results · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · knowledge explain · earlier teaching W4 introduce · uncertain teaching W4 practise
+- PRIN@TOPIC:networking//loopback-only-publication → CONCEPT@TOPIC:networking//published-port · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · OP@LAB-04//EX-03//CHECK:route-demo//explain-results · explain · OP@LAB-04//EX-03//CHECK:route-demo//diagnose · apply · → CONCEPT@TOPIC:networking//published-port · explain · The host address of the publication determines which direct requests can use it. · wiki/networking.md#loopback-only-publication · earlier teaching W4 introduce · uncertain teaching W4 practise
 
 **Authored · unused**
 
@@ -797,8 +798,8 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · introduced only**
 
-- [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified
-- [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified
+- [W8](plans/plan/PLAN-08/README.md) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified
+- [W9](plans/plan/PLAN-09/README.md) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified
 
 **Authored · unused**
 
@@ -808,22 +809,22 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified
-- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · later teaching W7 practise, W8 introduce · uncertain teaching W7 practise
-- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//predict-groups · practise · unknown · guided · Ask pairs to name the next values to inspect if the total agrees.
+- [W8](plans/plan/PLAN-08/README.md) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified
+- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · later teaching W7 practise, W8 introduce · uncertain teaching W7 practise
+- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//predict-groups · practise · unknown · guided · Ask pairs to name the next values to inspect if the total agrees.
   Keep the post-assessment individual: no neighbour discussion before answers are committed. · ACT@PLAN-07//forecast-counts · knowledge apply · later teaching W7 practise, W8 introduce · uncertain teaching W7 practise
-- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//judge-unseen-case · practise · unknown · independent · Ask pairs to name the next values to inspect if the total agrees.
+- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//judge-unseen-case · practise · unknown · independent · Ask pairs to name the next values to inspect if the total agrees.
   Keep the post-assessment individual: no neighbour discussion before answers are committed. · ACT@PLAN-07//forecast-counts · knowledge apply · changed case · earlier teaching W7 practise · later teaching W7 practise, W8 introduce · uncertain teaching W7 practise
-- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//choose · exercise EX-04 · activity choose · operation OP@LAB-07//EX-04//ACT:choose//choose-pair-predict · practise · unknown · guided · Record whether the two-B example supplied the decision. · ACT@LAB-07//EX-04//choose · knowledge apply · earlier teaching W7 practise · later teaching W8 introduce
-- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//set-oracle · assume · unknown · unknown · Ask for a verdict against the rule for each candidate. · ACT@LAB-07//EX-04//judge · knowledge apply · earlier teaching W7 practise · later teaching W8 introduce
-- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-04//repeat-demo · operation OP@LAB-07//EX-04//CHECK:repeat-demo//predict-counts · check · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo · knowledge apply · earlier teaching W7 practise · later teaching W8 introduce
-- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-04//claim · operation OP@LAB-07//EX-04//CHECK:claim//bound-claim · check · unknown · unknown · CHECK@LAB-07//EX-04//claim · knowledge explain · earlier teaching W7 practise · later teaching W8 introduce
-- CMP:evaluate-check → CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · CHECK@QUIZ-08//q4 · timing quiz-start · check · apply · independent · Select an input distinguishing two counting rules · Printed choices under design/assessment/assessment.md#L166-L178.
+- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//choose · exercise EX-04 · activity choose · operation OP@LAB-07//EX-04//ACT:choose//choose-pair-predict · practise · unknown · guided · Record whether the two-B example supplied the decision. · ACT@LAB-07//EX-04//choose · knowledge apply · earlier teaching W7 practise · later teaching W8 introduce
+- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//set-oracle · assume · unknown · unknown · Ask for a verdict against the rule for each candidate. · ACT@LAB-07//EX-04//judge · knowledge apply · earlier teaching W7 practise · later teaching W8 introduce
+- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-04//repeat-demo · operation OP@LAB-07//EX-04//CHECK:repeat-demo//predict-counts · check · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo · knowledge apply · earlier teaching W7 practise · later teaching W8 introduce
+- CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-04//claim · operation OP@LAB-07//EX-04//CHECK:claim//bound-claim · check · unknown · unknown · CHECK@LAB-07//EX-04//claim · knowledge explain · earlier teaching W7 practise · later teaching W8 introduce
+- CMP:evaluate-check → CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q4 · timing quiz-start · check · apply · independent · Select an input distinguishing two counting rules · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-08//q4 · proficiency unresolved · → CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/evaluate-check.md#L12-L20 · earlier teaching W7 practise · later teaching W8 introduce
-- CMP:evaluate-check → CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified · → CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/evaluate-check.md#L12-L20 · earlier teaching W7 practise · uncertain teaching W8 introduce
-- CMP:evaluate-check → CONCEPT@TOPIC:testing//test-oracle · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · CHECK@QUIZ-09//q2 · timing quiz-start · check · apply · independent · Identify a violation missed by passing tests · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:evaluate-check → CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified · → CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/evaluate-check.md#L12-L20 · earlier teaching W7 practise · uncertain teaching W8 introduce
+- CMP:evaluate-check → CONCEPT@TOPIC:testing//test-oracle · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · quiz · CHECK@QUIZ-09//q2 · timing quiz-start · check · apply · independent · Identify a violation missed by passing tests · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-09//q2 · proficiency unresolved · → CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/evaluate-check.md#L12-L20 · earlier teaching W7 practise, W8 introduce
-- CMP:evaluate-check → CONCEPT@TOPIC:testing//test-oracle · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified · → CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/evaluate-check.md#L12-L20 · earlier teaching W7 practise, W8 introduce
+- CMP:evaluate-check → CONCEPT@TOPIC:testing//test-oracle · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified · → CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/evaluate-check.md#L12-L20 · earlier teaching W7 practise, W8 introduce
 
 **Authored · unused**
 
@@ -833,7 +834,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:diagnose-discrepancy//challenge-explanation/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · practise · unknown · guided · ACT@LAB-07//EX-03//explain
+- LVL@CMP:diagnose-discrepancy//challenge-explanation/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · practise · unknown · guided · ACT@LAB-07//EX-03//explain
 
 **Authored · unused**
 
@@ -843,7 +844,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:diagnose-discrepancy//compare-causes/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//predict · exercise EX-03 · activity predict · operation OP@LAB-07//EX-03//ACT:predict//predict-stored-choice · practise · unknown · independent · ACT@LAB-07//EX-03//predict
+- LVL@CMP:diagnose-discrepancy//compare-causes/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//predict · exercise EX-03 · activity predict · operation OP@LAB-07//EX-03//ACT:predict//predict-stored-choice · practise · unknown · independent · ACT@LAB-07//EX-03//predict
 
 **Authored · unused**
 
@@ -853,12 +854,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//compare-mount · practise · unknown · guided · Supply the replacement command.
+- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//compare-mount · practise · unknown · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare · later teaching W7 practise
-- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · later teaching W7 practise · uncertain teaching W3 practise
-- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//trace-divergence · practise · unknown · guided · ACT@PLAN-07//forecast-counts · earlier teaching W3 practise · later teaching W7 practise
-- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows · practise · unknown · guided · ACT@LAB-07//EX-03//explain · earlier teaching W3 practise, W7 practise
-- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-tallies · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W3 practise, W7 practise
+- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · later teaching W7 practise · uncertain teaching W3 practise
+- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//trace-divergence · practise · unknown · guided · ACT@PLAN-07//forecast-counts · earlier teaching W3 practise · later teaching W7 practise
+- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows · practise · unknown · guided · ACT@LAB-07//EX-03//explain · earlier teaching W3 practise, W7 practise
+- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-tallies · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W3 practise, W7 practise
 
 **Authored · unused**
 
@@ -868,10 +869,10 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:evaluate-check//find-escape/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//judge-unseen-case · practise · unknown · independent · Ask pairs to name the next values to inspect if the total agrees.
+- LVL@CMP:evaluate-check//find-escape/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//judge-unseen-case · practise · unknown · independent · Ask pairs to name the next values to inspect if the total agrees.
   Keep the post-assessment individual: no neighbour discussion before answers are committed. · ACT@PLAN-07//forecast-counts · changed case
-- LVL@CMP:evaluate-check//find-escape/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-04//repeat-demo · operation OP@LAB-07//EX-04//CHECK:repeat-demo//compare-candidates · check · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo · earlier teaching W7 practise
-- LVL@CMP:evaluate-check//find-escape/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-04//claim · operation OP@LAB-07//EX-04//CHECK:claim//bound-claim · check · unknown · unknown · CHECK@LAB-07//EX-04//claim · earlier teaching W7 practise
+- LVL@CMP:evaluate-check//find-escape/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-04//repeat-demo · operation OP@LAB-07//EX-04//CHECK:repeat-demo//compare-candidates · check · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo · earlier teaching W7 practise
+- LVL@CMP:evaluate-check//find-escape/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-04//claim · operation OP@LAB-07//EX-04//CHECK:claim//bound-claim · check · unknown · unknown · CHECK@LAB-07//EX-04//claim · earlier teaching W7 practise
 
 **Authored · unused**
 
@@ -881,7 +882,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:evaluate-check//strengthen-check/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · practise · unknown · guided · ACT@LAB-07//EX-04//vary
+- LVL@CMP:evaluate-check//strengthen-check/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · practise · unknown · guided · ACT@LAB-07//EX-04//vary
 
 **Authored · unused**
 
@@ -891,7 +892,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:evaluate-repairs//compare-runs/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · practise · unknown · guided · ACT@LAB-07//EX-04//judge
+- LVL@CMP:evaluate-repairs//compare-runs/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · practise · unknown · guided · ACT@LAB-07//EX-04//judge
 
 **Authored · unused**
 
@@ -901,7 +902,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:evaluate-repairs//judge-criteria/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · practise · unknown · guided · ACT@LAB-07//EX-04//judge
+- LVL@CMP:evaluate-repairs//judge-criteria/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · practise · unknown · guided · ACT@LAB-07//EX-04//judge
 
 **Authored · unused**
 
@@ -911,7 +912,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:evaluate-repairs//predict-patches/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//choose · exercise EX-04 · activity choose · operation OP@LAB-07//EX-04//ACT:choose//choose-pair-predict · practise · unknown · guided · Record whether the two-B example supplied the decision. · ACT@LAB-07//EX-04//choose
+- LVL@CMP:evaluate-repairs//predict-patches/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//choose · exercise EX-04 · activity choose · operation OP@LAB-07//EX-04//ACT:choose//choose-pair-predict · practise · unknown · guided · Record whether the two-B example supplied the decision. · ACT@LAB-07//EX-04//choose
 
 **Authored · unused**
 
@@ -921,19 +922,19 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · introduce · unknown · unknown · ACT@PLAN-07//lookup · form unspecified
-- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · practise · unknown · guided · Supply the replacement command.
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · introduce · unknown · unknown · ACT@PLAN-07//lookup · form unspecified
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · practise · unknown · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare · later teaching W3 practise, W7 introduce, W7 practise · uncertain teaching W3 practise
-- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · practise · unknown · guided · Supply the replacement command.
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · practise · unknown · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare · earlier teaching W3 practise · later teaching W7 introduce, W7 practise · uncertain teaching W3 practise
-- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · practise · unknown · guided · Provide the staging procedure.
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · practise · unknown · guided · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · changed case · later teaching W3 practise, W7 introduce, W7 practise · uncertain teaching W3 practise
-- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · practise · unknown · guided · Provide the staging procedure.
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · practise · unknown · guided · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · earlier teaching W3 practise · later teaching W7 introduce, W7 practise · uncertain teaching W3 practise
-- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//join-accounts · practise · unknown · guided · ACT@LAB-07//EX-02//join · earlier teaching W3 practise, W7 introduce
-- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//compare-choices · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · earlier teaching W3 practise, W7 introduce, W7 practise
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//join-accounts · practise · unknown · guided · ACT@LAB-07//EX-02//join · earlier teaching W3 practise, W7 introduce
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//compare-choices · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · earlier teaching W3 practise, W7 introduce, W7 practise
 
 **Authored · unused**
 
@@ -943,8 +944,8 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:inspect-stored-state//compare-rows/intermediate · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//adapt-lookup · practise · unknown · independent · Supply the two-column lookup for Ben in poll 17 and ask for Ana’s row. · ACT@LAB-07//EX-02//inspect · changed case · later teaching W7 practise
-- LVL@CMP:inspect-stored-state//compare-rows/intermediate · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//repeat-lookup · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · earlier teaching W7 practise
+- LVL@CMP:inspect-stored-state//compare-rows/intermediate · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//adapt-lookup · practise · unknown · independent · Supply the two-column lookup for Ben in poll 17 and ask for Ana’s row. · ACT@LAB-07//EX-02//inspect · changed case · later teaching W7 practise
+- LVL@CMP:inspect-stored-state//compare-rows/intermediate · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//repeat-lookup · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · earlier teaching W7 practise
 
 **Authored · unused**
 
@@ -954,7 +955,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · introduced only**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//filter-choices · introduce · unknown · unknown · ACT@PLAN-07//lookup · form unspecified
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//filter-choices · introduce · unknown · unknown · ACT@PLAN-07//lookup · form unspecified
 
 **Authored · unused**
 
@@ -964,7 +965,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:judge-compliance//judge-observations/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · practise · unknown · guided · ACT@LAB-07//EX-04//judge
+- LVL@CMP:judge-compliance//judge-observations/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · practise · unknown · guided · ACT@LAB-07//EX-04//judge
 
 **Authored · unused**
 
@@ -974,7 +975,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:localize-reachability-failure//bound-failure/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+- LVL@CMP:localize-reachability-failure//bound-failure/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe
 
@@ -986,11 +987,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:localize-reachability-failure//compare-probes/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+- LVL@CMP:localize-reachability-failure//compare-probes/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe · uncertain teaching W4 practise
-- LVL@CMP:localize-reachability-failure//compare-probes/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//repeat-requests · practise · unknown · guided · Repeat the supplied probes after redeployment and verify the known poll ID. · ACT@LAB-04//EX-03//retest · uncertain teaching W4 practise
-- LVL@CMP:localize-reachability-failure//compare-probes/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//diagnose · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · earlier teaching W4 practise · uncertain teaching W4 practise
+- LVL@CMP:localize-reachability-failure//compare-probes/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//repeat-requests · practise · unknown · guided · Repeat the supplied probes after redeployment and verify the known poll ID. · ACT@LAB-04//EX-03//retest · uncertain teaching W4 practise
+- LVL@CMP:localize-reachability-failure//compare-probes/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//diagnose · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · earlier teaching W4 practise · uncertain teaching W4 practise
 
 **Authored · unused**
 
@@ -1000,7 +1001,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:locate-code//find-handler/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//trace-handler-write · practise · unknown · guided · ACT@LAB-07//EX-02//join
+- LVL@CMP:locate-code//find-handler/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//trace-handler-write · practise · unknown · guided · ACT@LAB-07//EX-02//join
 
 **Authored · unused**
 
@@ -1010,7 +1011,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:locate-code//follow-calls/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//follow-results-handler · practise · unknown · guided · ACT@LAB-07//EX-02//page
+- LVL@CMP:locate-code//follow-calls/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//follow-results-handler · practise · unknown · guided · ACT@LAB-07//EX-02//page
 
 **Authored · unused**
 
@@ -1020,9 +1021,9 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified
-- LVL@CMP:reconcile-metric//match-population/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//group-filtered-choices · practise · unknown · guided · ACT@LAB-07//EX-03//compare · earlier teaching W7 introduce
-- LVL@CMP:reconcile-metric//match-population/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W7 introduce, W7 practise
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified
+- LVL@CMP:reconcile-metric//match-population/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//group-filtered-choices · practise · unknown · guided · ACT@LAB-07//EX-03//compare · earlier teaching W7 introduce
+- LVL@CMP:reconcile-metric//match-population/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W7 introduce, W7 practise
 
 **Authored · unused**
 
@@ -1032,9 +1033,9 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:reconcile-metric//recompute-metric/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · practise · unknown · guided · ACT@LAB-07//EX-02//page · uncertain teaching W7 practise
-- LVL@CMP:reconcile-metric//recompute-metric/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//predict-faulty-counts · practise · unknown · guided · ACT@LAB-07//EX-03//compare · later teaching W7 practise · uncertain teaching W7 practise
-- LVL@CMP:reconcile-metric//recompute-metric/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows · practise · unknown · guided · ACT@LAB-07//EX-03//explain · earlier teaching W7 practise · uncertain teaching W7 practise
+- LVL@CMP:reconcile-metric//recompute-metric/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · practise · unknown · guided · ACT@LAB-07//EX-02//page · uncertain teaching W7 practise
+- LVL@CMP:reconcile-metric//recompute-metric/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//predict-faulty-counts · practise · unknown · guided · ACT@LAB-07//EX-03//compare · later teaching W7 practise · uncertain teaching W7 practise
+- LVL@CMP:reconcile-metric//recompute-metric/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows · practise · unknown · guided · ACT@LAB-07//EX-03//explain · earlier teaching W7 practise · uncertain teaching W7 practise
 
 **Authored · unused**
 
@@ -1044,8 +1045,8 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:recover-service//capture-baseline/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-01//baseline · exercise EX-01 · activity baseline · operation OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · practise · unknown · guided · ACT@LAB-03//EX-01//baseline · uncertain teaching W3 practise
-- LVL@CMP:recover-service//capture-baseline/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//record-baseline · practise · unknown · guided · ACT@LAB-03//EX-02//recover · uncertain teaching W3 practise
+- LVL@CMP:recover-service//capture-baseline/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-01//baseline · exercise EX-01 · activity baseline · operation OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · practise · unknown · guided · ACT@LAB-03//EX-01//baseline · uncertain teaching W3 practise
+- LVL@CMP:recover-service//capture-baseline/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//record-baseline · practise · unknown · guided · ACT@LAB-03//EX-02//recover · uncertain teaching W3 practise
 
 **Authored · unused**
 
@@ -1055,7 +1056,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:recover-service//isolate-restart/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//restart-hung-app · practise · unknown · guided · ACT@LAB-03//EX-02//recover
+- LVL@CMP:recover-service//isolate-restart/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//restart-hung-app · practise · unknown · guided · ACT@LAB-03//EX-02//recover
 
 **Authored · unused**
 
@@ -1065,8 +1066,8 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:recover-service//verify-recovery/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//retry-and-verify · practise · unknown · guided · ACT@LAB-03//EX-02//recover
-- LVL@CMP:recover-service//verify-recovery/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-02//recovery-demo · operation OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo · earlier teaching W3 practise
+- LVL@CMP:recover-service//verify-recovery/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//retry-and-verify · practise · unknown · guided · ACT@LAB-03//EX-02//recover
+- LVL@CMP:recover-service//verify-recovery/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · operation OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo · earlier teaching W3 practise
 
 **Authored · unused**
 
@@ -1076,8 +1077,8 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:run-known-revision//start-and-check/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · practise · unknown · guided · ACT@LAB-07//EX-01//start · later teaching W7 practise
-- LVL@CMP:run-known-revision//start-and-check/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · practise · unknown · guided · ACT@LAB-07//EX-01//start · earlier teaching W7 practise
+- LVL@CMP:run-known-revision//start-and-check/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · practise · unknown · guided · ACT@LAB-07//EX-01//start · later teaching W7 practise
+- LVL@CMP:run-known-revision//start-and-check/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · practise · unknown · guided · ACT@LAB-07//EX-01//start · earlier teaching W7 practise
 
 **Authored · unused**
 
@@ -1087,10 +1088,10 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:trace-behavior//compare-trace/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+- LVL@CMP:trace-behavior//compare-trace/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe · later teaching W7 practise
-- LVL@CMP:trace-behavior//compare-trace/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · practise · unknown · guided · ACT@LAB-07//EX-03//compare · earlier teaching W4 practise
+- LVL@CMP:trace-behavior//compare-trace/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · practise · unknown · guided · ACT@LAB-07//EX-03//compare · earlier teaching W4 practise
 
 **Authored · unused**
 
@@ -1100,13 +1101,13 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//match-control-event · practise · unknown · guided · ACT@LAB-04//EX-02//probe · later teaching W7 practise · uncertain teaching W4 practise
-- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//match-events · practise · unknown · guided · ACT@LAB-04//EX-03//retest · later teaching W7 practise · uncertain teaching W4 practise
-- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//match-event · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · earlier teaching W4 practise · later teaching W7 practise · uncertain teaching W4 practise
-- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · practise · unknown · guided · ACT@LAB-07//EX-01//start · earlier teaching W4 practise · uncertain teaching W7 practise
-- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-01//baseline-check · operation OP@LAB-07//EX-01//CHECK:baseline-check//match-request · check · unknown · guided · CHECK@LAB-07//EX-01//baseline-check · earlier teaching W4 practise, W7 practise · uncertain teaching W7 practise
-- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//match-request-id · practise · unknown · guided · ACT@LAB-07//EX-02//join · earlier teaching W4 practise · uncertain teaching W7 practise
-- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//match-switch · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · earlier teaching W4 practise, W7 practise · uncertain teaching W7 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//match-control-event · practise · unknown · guided · ACT@LAB-04//EX-02//probe · later teaching W7 practise · uncertain teaching W4 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//match-events · practise · unknown · guided · ACT@LAB-04//EX-03//retest · later teaching W7 practise · uncertain teaching W4 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//match-event · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · earlier teaching W4 practise · later teaching W7 practise · uncertain teaching W4 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · practise · unknown · guided · ACT@LAB-07//EX-01//start · earlier teaching W4 practise · uncertain teaching W7 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-01//baseline-check · operation OP@LAB-07//EX-01//CHECK:baseline-check//match-request · check · unknown · guided · CHECK@LAB-07//EX-01//baseline-check · earlier teaching W4 practise, W7 practise · uncertain teaching W7 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//match-request-id · practise · unknown · guided · ACT@LAB-07//EX-02//join · earlier teaching W4 practise · uncertain teaching W7 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//match-switch · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · earlier teaching W4 practise, W7 practise · uncertain teaching W7 practise
 
 **Authored · unused**
 
@@ -1116,9 +1117,9 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- LVL@CMP:verify-deployment//match-build/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · practise · unknown · guided · ACT@LAB-04//EX-01//verify-build · uncertain teaching W4 practise
-- LVL@CMP:verify-deployment//match-build/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-01//build-demo · operation OP@LAB-04//EX-01//CHECK:build-demo//probe-build · check · unknown · guided · CHECK@LAB-04//EX-01//build-demo · earlier teaching W4 practise · uncertain teaching W4 practise
-- LVL@CMP:verify-deployment//match-build/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · practise · unknown · guided · ACT@LAB-04//EX-03//retest · uncertain teaching W4 practise
+- LVL@CMP:verify-deployment//match-build/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · practise · unknown · guided · ACT@LAB-04//EX-01//verify-build · uncertain teaching W4 practise
+- LVL@CMP:verify-deployment//match-build/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-01//build-demo · operation OP@LAB-04//EX-01//CHECK:build-demo//probe-build · check · unknown · guided · CHECK@LAB-04//EX-01//build-demo · earlier teaching W4 practise · uncertain teaching W4 practise
+- LVL@CMP:verify-deployment//match-build/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · practise · unknown · guided · ACT@LAB-04//EX-03//retest · uncertain teaching W4 practise
 
 **Authored · unused**
 
@@ -1128,15 +1129,15 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified
-- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · ACT@PLAN-03//predict-source · activity predict-source · operation OP@PLAN-03//ACT:predict-source//compare-lookups · practise · unknown · guided · Ask what evidence would distinguish a disconnected volume from deletion. · ACT@PLAN-03//predict-source · knowledge apply · changed case · later teaching W3 practise · uncertain teaching W3 introduce
-- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · practise · unknown · guided · Provide the staging procedure.
+- [W3](plans/plan/PLAN-03/README.md) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified
+- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lecture · ACT@PLAN-03//predict-source · activity predict-source · operation OP@PLAN-03//ACT:predict-source//compare-lookups · practise · unknown · guided · Ask what evidence would distinguish a disconnected volume from deletion. · ACT@PLAN-03//predict-source · knowledge apply · changed case · later teaching W3 practise · uncertain teaching W3 introduce
+- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · practise · unknown · guided · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · knowledge apply · changed case · earlier teaching W3 introduce, W3 practise · later teaching W3 practise
-- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · practise · unknown · guided · Provide the staging procedure.
+- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · practise · unknown · guided · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · knowledge apply · earlier teaching W3 introduce, W3 practise
-- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-04//mount-demo · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · OP@LAB-03//EX-04//CHECK:mount-demo//predict · apply · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · explain · earlier teaching W3 introduce, W3 practise
+- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · OP@LAB-03//EX-04//CHECK:mount-demo//predict · apply · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · explain · earlier teaching W3 introduce, W3 practise
 
 **Authored · unused**
 
@@ -1146,12 +1147,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified
-- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · ACT@PLAN-03//predict-storage · activity predict-storage · operation OP@PLAN-03//ACT:predict-storage//mark-surviving-records · practise · unknown · guided · Collect individual predictions before pair discussion.
+- [W3](plans/plan/PLAN-03/README.md) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified
+- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lecture · ACT@PLAN-03//predict-storage · activity predict-storage · operation OP@PLAN-03//ACT:predict-storage//mark-surviving-records · practise · unknown · guided · Collect individual predictions before pair discussion.
   Reveal only the container IDs first. · ACT@PLAN-03//predict-storage · knowledge apply, explain · later teaching W3 practise · uncertain teaching W3 introduce
-- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//predict-outcomes · practise · unknown · guided · Supply the replacement command.
+- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//predict-outcomes · practise · unknown · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare · knowledge apply · earlier teaching W3 introduce, W3 practise · later teaching W3 practise
-- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · practise · unknown · guided · Supply the replacement command.
+- PRIN@TOPIC:containers/storage//restart-preserves-writable-layer · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · practise · unknown · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare · knowledge apply · earlier teaching W3 introduce, W3 practise
 
 **Authored · unused**
@@ -1162,15 +1163,15 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
-- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//history · activity history · practise · unknown · guided · ACT@PLAN-07//history · later teaching W7 practise, W10 introduce · uncertain teaching W7 practise
-- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//history · activity history · operation OP@PLAN-07//ACT:history//tally-updates-separately · practise · unknown · guided · Collect predictions before displaying the current view.
+- [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
+- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//history · activity history · practise · unknown · guided · ACT@PLAN-07//history · later teaching W7 practise, W10 introduce · uncertain teaching W7 practise
+- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//history · activity history · operation OP@PLAN-07//ACT:history//tally-updates-separately · practise · unknown · guided · Collect predictions before displaying the current view.
   Ask what information would be missing without the order. · ACT@PLAN-07//history · knowledge apply · later teaching W7 practise, W10 introduce · uncertain teaching W7 practise
-- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-03 · earlier teaching W7 practise · later teaching W10 introduce · uncertain teaching W7 practise
-- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts · practise · unknown · independent · Attempt individually.
+- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · EX@LAB-07//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-03 · earlier teaching W7 practise · later teaching W10 introduce · uncertain teaching W7 practise
+- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts · practise · unknown · independent · Attempt individually.
   Record progress at ten minutes or the first hint. · ACT@LAB-07//EX-02//inspect · knowledge apply · earlier teaching W7 practise · later teaching W10 introduce
-- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//explain-counts · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · knowledge explain · earlier teaching W7 practise · later teaching W10 introduce
-- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//predict · exercise EX-03 · activity predict · operation OP@LAB-07//EX-03//ACT:predict//identify-latest · assume · unknown · unknown · Collect the competing predictions before the replay. · ACT@LAB-07//EX-03//predict · knowledge apply · earlier teaching W7 practise · later teaching W10 introduce · uncertain teaching W7 practise
+- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//explain-counts · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · knowledge explain · earlier teaching W7 practise · later teaching W10 introduce
+- PRIN@TOPIC:database//latest-accepted-update · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//predict · exercise EX-03 · activity predict · operation OP@LAB-07//EX-03//ACT:predict//identify-latest · assume · unknown · unknown · Collect the competing predictions before the replay. · ACT@LAB-07//EX-03//predict · knowledge apply · earlier teaching W7 practise · later teaching W10 introduce · uncertain teaching W7 practise
 
 **Authored · unused**
 
@@ -1180,12 +1181,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//group · activity group · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified
-- PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · earlier teaching W7 introduce · uncertain teaching W7 practise
-- PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//predict-groups · practise · unknown · guided · Ask pairs to name the next values to inspect if the total agrees.
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//group · activity group · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified
+- PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · earlier teaching W7 introduce · uncertain teaching W7 practise
+- PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//predict-groups · practise · unknown · guided · Ask pairs to name the next values to inspect if the total agrees.
   Keep the post-assessment individual: no neighbour discussion before answers are committed. · ACT@PLAN-07//forecast-counts · knowledge apply · earlier teaching W7 introduce · uncertain teaching W7 practise
-- PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-04 · earlier teaching W7 introduce, W7 practise
-- PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//choose · exercise EX-04 · activity choose · operation OP@LAB-07//EX-04//ACT:choose//fix-total · assume · unknown · unknown · Record whether the two-B example supplied the decision. · ACT@LAB-07//EX-04//choose · knowledge apply · earlier teaching W7 introduce, W7 practise
+- PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · EX@LAB-07//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-04 · earlier teaching W7 introduce, W7 practise
+- PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//choose · exercise EX-04 · activity choose · operation OP@LAB-07//EX-04//ACT:choose//fix-total · assume · unknown · unknown · Record whether the two-B example supplied the decision. · ACT@LAB-07//EX-04//choose · knowledge apply · earlier teaching W7 introduce, W7 practise
 
 **Authored · unused**
 
@@ -1195,15 +1196,15 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lecture · PLAN-04/lecture · introduce · unknown · unknown · PLAN-04/lecture · form unspecified
-- PRIN@TOPIC:networking//loopback-only-publication · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+- [W4](plans/plan/PLAN-04/README.md) · lecture · PLAN-04/lecture · introduce · unknown · unknown · PLAN-04/lecture · form unspecified
+- PRIN@TOPIC:networking//loopback-only-publication · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe · knowledge apply · earlier teaching W4 introduce · later teaching W4 practise · uncertain teaching W4 practise
-- PRIN@TOPIC:networking//loopback-only-publication · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+- PRIN@TOPIC:networking//loopback-only-publication · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe · knowledge explain · earlier teaching W4 introduce, W4 practise · uncertain teaching W4 practise
-- PRIN@TOPIC:networking//loopback-only-publication · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//repeat-requests · practise · unknown · guided · Repeat the supplied probes after redeployment and verify the known poll ID. · ACT@LAB-04//EX-03//retest · knowledge apply · earlier teaching W4 introduce · uncertain teaching W4 practise
-- PRIN@TOPIC:networking//loopback-only-publication · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · OP@LAB-04//EX-03//CHECK:route-demo//explain-results · explain · OP@LAB-04//EX-03//CHECK:route-demo//diagnose · apply · earlier teaching W4 introduce, W4 practise · uncertain teaching W4 practise
+- PRIN@TOPIC:networking//loopback-only-publication · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//repeat-requests · practise · unknown · guided · Repeat the supplied probes after redeployment and verify the known poll ID. · ACT@LAB-04//EX-03//retest · knowledge apply · earlier teaching W4 introduce · uncertain teaching W4 practise
+- PRIN@TOPIC:networking//loopback-only-publication · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · OP@LAB-04//EX-03//CHECK:route-demo//explain-results · explain · OP@LAB-04//EX-03//CHECK:route-demo//diagnose · apply · earlier teaching W4 introduce, W4 practise · uncertain teaching W4 practise
 
 **Authored · unused**
 
@@ -1213,7 +1214,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · unused**
 
-- [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · mention · unknown · unknown · PLAN-06/lecture
+- [W6](plans/plan/PLAN-06/README.md) · lecture · PLAN-06/lecture · mention · unknown · unknown · PLAN-06/lecture
 
 **Authored · unused**
 
@@ -1223,8 +1224,8 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · introduced only**
 
-- [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · demonstrate · unknown · unknown · PLAN-05/lecture
-- [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · demonstrate · unknown · unknown · PLAN-06/lecture
+- [W5](plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · demonstrate · unknown · unknown · PLAN-05/lecture
+- [W6](plans/plan/PLAN-06/README.md) · lecture · PLAN-06/lecture · demonstrate · unknown · unknown · PLAN-06/lecture
 
 **Authored · unused**
 
@@ -1242,15 +1243,15 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · unused**
 
-- [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lecture · PLAN-02/lecture · mention · unknown · unknown · PLAN-02/lecture
-- [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · mention · unknown · unknown · PLAN-05/lecture
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-01//baseline-check · operation OP@LAB-07//EX-01//CHECK:baseline-check//show-polls · mention · unknown · guided · CHECK@LAB-07//EX-01//baseline-check
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//capture-switch · mention · unknown · unknown · ACT@LAB-07//EX-02//inspect
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//refresh-personal-choice · mention · unknown · unknown · ACT@LAB-07//EX-02//page
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//close-and-switch-user · mention · unknown · unknown · ACT@LAB-07//EX-02//page
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · mention · unknown · unknown · ACT@LAB-07//EX-02//page
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · mention · unknown · unknown · ACT@LAB-07//EX-03//explain
-- [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · PLAN-09/lecture · mention · unknown · unknown · PLAN-09/lecture
+- [W2](plans/plan/PLAN-02/README.md) · lecture · PLAN-02/lecture · mention · unknown · unknown · PLAN-02/lecture
+- [W5](plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · mention · unknown · unknown · PLAN-05/lecture
+- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-01//baseline-check · operation OP@LAB-07//EX-01//CHECK:baseline-check//show-polls · mention · unknown · guided · CHECK@LAB-07//EX-01//baseline-check
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//capture-switch · mention · unknown · unknown · ACT@LAB-07//EX-02//inspect
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//refresh-personal-choice · mention · unknown · unknown · ACT@LAB-07//EX-02//page
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//close-and-switch-user · mention · unknown · unknown · ACT@LAB-07//EX-02//page
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · mention · unknown · unknown · ACT@LAB-07//EX-02//page
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · mention · unknown · unknown · ACT@LAB-07//EX-03//explain
+- [W9](plans/plan/PLAN-09/README.md) · lecture · PLAN-09/lecture · mention · unknown · unknown · PLAN-09/lecture
 
 **Authored · unused**
 
@@ -1260,14 +1261,14 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · unused**
 
-- [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · mention · unknown · unknown · PLAN-05/lecture
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · mention · unknown · unknown · ACT@LAB-07//EX-01//start
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-01//baseline-check · operation OP@LAB-07//EX-01//CHECK:baseline-check//match-request · mention · unknown · guided · CHECK@LAB-07//EX-01//baseline-check
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//capture-switch · mention · unknown · unknown · ACT@LAB-07//EX-02//inspect
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//match-request-id · mention · unknown · unknown · ACT@LAB-07//EX-02//join
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · mention · unknown · unknown · ACT@LAB-07//EX-02//page
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//match-switch · mention · unknown · guided · CHECK@LAB-07//EX-02//filter-demo
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · mention · unknown · unknown · ACT@LAB-07//EX-03//explain
+- [W5](plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · mention · unknown · unknown · PLAN-05/lecture
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · mention · unknown · unknown · ACT@LAB-07//EX-01//start
+- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-01//baseline-check · operation OP@LAB-07//EX-01//CHECK:baseline-check//match-request · mention · unknown · guided · CHECK@LAB-07//EX-01//baseline-check
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//capture-switch · mention · unknown · unknown · ACT@LAB-07//EX-02//inspect
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//match-request-id · mention · unknown · unknown · ACT@LAB-07//EX-02//join
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · mention · unknown · unknown · ACT@LAB-07//EX-02//page
+- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//match-switch · mention · unknown · guided · CHECK@LAB-07//EX-02//filter-demo
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · mention · unknown · unknown · ACT@LAB-07//EX-03//explain
 
 **Authored · unused**
 
@@ -1285,34 +1286,34 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-01//baseline · exercise EX-01 · activity baseline · operation OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · mention · unknown · unknown · ACT@LAB-03//EX-01//baseline
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//record-baseline · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//restart-hung-app · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//retry-and-verify · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-02//recovery-demo · operation OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services · mention · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · mention · unknown · unknown · Supply the replacement command.
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-01//baseline · exercise EX-01 · activity baseline · operation OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · mention · unknown · unknown · ACT@LAB-03//EX-01//baseline
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//record-baseline · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//restart-hung-app · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//retry-and-verify · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
+- [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · operation OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services · mention · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · mention · unknown · unknown · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · mention · unknown · unknown · Supply the replacement command.
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · mention · unknown · unknown · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//compare-mount · mention · unknown · unknown · Supply the replacement command.
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//compare-mount · mention · unknown · unknown · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · mention · unknown · unknown · Provide the staging procedure.
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · mention · unknown · unknown · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · mention · unknown · unknown · Provide the staging procedure.
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · mention · unknown · unknown · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · changed case
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · mention · unknown · unknown · Provide the staging procedure.
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · mention · unknown · unknown · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · mention · unknown · guided · CHECK@LAB-03//EX-04//mount-demo
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//inspect-publication-route · mention · unknown · unknown · ACT@LAB-04//EX-02//probe
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//verify-route · mention · unknown · guided · CHECK@LAB-04//EX-03//route-demo
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · mention · unknown · unknown · ACT@LAB-07//EX-01//start
-- [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · mention · unknown · unknown · PLAN-10/lecture
-- TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-02//recovery-demo · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo
-- TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-04//mount-demo · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo
+- [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · mention · unknown · guided · CHECK@LAB-03//EX-04//mount-demo
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//inspect-publication-route · mention · unknown · unknown · ACT@LAB-04//EX-02//probe
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
+- [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//verify-route · mention · unknown · guided · CHECK@LAB-04//EX-03//route-demo
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · mention · unknown · unknown · ACT@LAB-07//EX-01//start
+- [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · mention · unknown · unknown · PLAN-10/lecture
+- TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo
+- TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo
 
 **Authored · unused**
 
@@ -1322,14 +1323,14 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · introduced only**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · PLAN-07/lecture · demonstrate · unknown · unknown · PLAN-07/lecture
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//keys · activity keys · operation OP@PLAN-07//ACT:keys//match-voter-account · demonstrate · unknown · unknown · Use polls 41 and 42 throughout the lecture.
+- [W7](plans/plan/PLAN-07/README.md) · lecture · PLAN-07/lecture · demonstrate · unknown · unknown · PLAN-07/lecture
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//keys · activity keys · operation OP@PLAN-07//ACT:keys//match-voter-account · demonstrate · unknown · unknown · Use polls 41 and 42 throughout the lecture.
   Ask students to explain how the same rule applies to the lab polls.
   Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment. · ACT@PLAN-07//keys
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//filter-choices · demonstrate · unknown · unknown · ACT@PLAN-07//lookup
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//join-accounts · demonstrate · unknown · unknown · ACT@PLAN-07//lookup
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · demonstrate · unknown · unknown · ACT@PLAN-07//lookup
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · demonstrate · unknown · unknown · ACT@PLAN-07//group
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//filter-choices · demonstrate · unknown · unknown · ACT@PLAN-07//lookup
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//join-accounts · demonstrate · unknown · unknown · ACT@PLAN-07//lookup
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · demonstrate · unknown · unknown · ACT@PLAN-07//lookup
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · demonstrate · unknown · unknown · ACT@PLAN-07//group
 
 **Authored · unused**
 
@@ -1347,16 +1348,16 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//adapt-lookup · mention · unknown · unknown · Supply the two-column lookup for Ben in poll 17 and ask for Ana’s row. · ACT@LAB-07//EX-02//inspect · changed case
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//save-choices · mention · unknown · unknown · ACT@LAB-07//EX-02//inspect
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//repeat-lookup · mention · unknown · unknown · ACT@LAB-07//EX-02//inspect
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//join-accounts · mention · unknown · unknown · ACT@LAB-07//EX-02//join
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//compare-choices · mention · unknown · guided · CHECK@LAB-07//EX-02//filter-demo
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//group-filtered-choices · mention · unknown · unknown · ACT@LAB-07//EX-03//compare
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs · mention · unknown · guided · CHECK@LAB-07//EX-03//replay-demo
-- [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · mention · unknown · unknown · PLAN-10/lecture
-- TOOL@TOPIC:database//psql · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-02//filter-demo · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo
-- TOOL@TOPIC:database//psql · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-03//replay-demo · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//adapt-lookup · mention · unknown · unknown · Supply the two-column lookup for Ben in poll 17 and ask for Ana’s row. · ACT@LAB-07//EX-02//inspect · changed case
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//save-choices · mention · unknown · unknown · ACT@LAB-07//EX-02//inspect
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//repeat-lookup · mention · unknown · unknown · ACT@LAB-07//EX-02//inspect
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//join-accounts · mention · unknown · unknown · ACT@LAB-07//EX-02//join
+- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//compare-choices · mention · unknown · guided · CHECK@LAB-07//EX-02//filter-demo
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//group-filtered-choices · mention · unknown · unknown · ACT@LAB-07//EX-03//compare
+- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs · mention · unknown · guided · CHECK@LAB-07//EX-03//replay-demo
+- [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · mention · unknown · unknown · PLAN-10/lecture
+- TOOL@TOPIC:database//psql · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-02//filter-demo · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo
+- TOOL@TOPIC:database//psql · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo
 
 **Authored · unused**
 
@@ -1366,7 +1367,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · unused**
 
-- [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lecture · PLAN-01/lecture · mention · unknown · unknown · PLAN-01/lecture
+- [W1](plans/plan/PLAN-01/README.md) · lecture · PLAN-01/lecture · mention · unknown · unknown · PLAN-01/lecture
 
 **Authored · unused**
 
@@ -1392,7 +1393,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · introduced only**
 
-- [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lecture · PLAN-01/lecture · demonstrate · unknown · unknown · PLAN-01/lecture
+- [W1](plans/plan/PLAN-01/README.md) · lecture · PLAN-01/lecture · demonstrate · unknown · unknown · PLAN-01/lecture
 
 **Authored · unused**
 
@@ -1402,7 +1403,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · unused**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · mention · unknown · unknown · ACT@LAB-07//EX-01//start
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · mention · unknown · unknown · ACT@LAB-07//EX-01//start
 
 **Authored · unused**
 
@@ -1412,9 +1413,9 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · unused**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//locate-handler · mention · unknown · unknown · ACT@LAB-07//EX-02//inspect
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//trace-handler-write · mention · unknown · unknown · ACT@LAB-07//EX-02//join
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//follow-results-handler · mention · unknown · unknown · ACT@LAB-07//EX-02//page
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//locate-handler · mention · unknown · unknown · ACT@LAB-07//EX-02//inspect
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//trace-handler-write · mention · unknown · unknown · ACT@LAB-07//EX-02//join
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//follow-results-handler · mention · unknown · unknown · ACT@LAB-07//EX-02//page
 
 **Authored · unused**
 
@@ -1424,18 +1425,18 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lecture · PLAN-02/lecture · demonstrate · unknown · unknown · PLAN-02/lecture
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//apply-mount-patch · mention · unknown · unknown · ACT@LAB-03//EX-04//repair
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout · mention · unknown · unknown · ACT@LAB-04//EX-01//verify-build
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-01//build-demo · operation OP@LAB-04//EX-01//CHECK:build-demo//identify-host · mention · unknown · guided · CHECK@LAB-04//EX-01//build-demo
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//advance-checkout · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · mention · unknown · unknown · ACT@LAB-07//EX-01//start
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · mention · unknown · unknown · ACT@LAB-07//EX-03//compare
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · mention · unknown · unknown · ACT@LAB-07//EX-04//vary
-- [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · mention · unknown · unknown · PLAN-10/lecture
-- TOOL@TOPIC:integration//git · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · software-project · 2026 individual contributions · timing unknown · practise · apply · unknown · Push an individual commit · Historical individual requirement. · external/swp_26/Assignment_03.md#L105-L110 · uncertain teaching W2 demonstrate
+- [W2](plans/plan/PLAN-02/README.md) · lecture · PLAN-02/lecture · demonstrate · unknown · unknown · PLAN-02/lecture
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//apply-mount-patch · mention · unknown · unknown · ACT@LAB-03//EX-04//repair
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout · mention · unknown · unknown · ACT@LAB-04//EX-01//verify-build
+- [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-01//build-demo · operation OP@LAB-04//EX-01//CHECK:build-demo//identify-host · mention · unknown · guided · CHECK@LAB-04//EX-01//build-demo
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//advance-checkout · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · mention · unknown · unknown · ACT@LAB-07//EX-01//start
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · mention · unknown · unknown · ACT@LAB-07//EX-03//compare
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · mention · unknown · unknown · ACT@LAB-07//EX-04//vary
+- [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · mention · unknown · unknown · PLAN-10/lecture
+- TOOL@TOPIC:integration//git · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · software-project · 2026 individual contributions · timing unknown · practise · apply · unknown · Push an individual commit · Historical individual requirement. · external/swp_26/Assignment_03.md#L105-L110 · uncertain teaching W2 demonstrate
 
 **Authored · unused**
 
@@ -1445,10 +1446,10 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lecture · PLAN-02/lecture · demonstrate · unknown · unknown · PLAN-02/lecture
-- TOOL@TOPIC:integration//github · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · software-project · 2026 expectations · timing unknown · practise · apply · unknown · Review a pull request · Each member must approve and comment.
+- [W2](plans/plan/PLAN-02/README.md) · lecture · PLAN-02/lecture · demonstrate · unknown · unknown · PLAN-02/lecture
+- TOOL@TOPIC:integration//github · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · software-project · 2026 expectations · timing unknown · practise · apply · unknown · Review a pull request · Each member must approve and comment.
   Guided patch review alone cannot establish comment quality. · external/swp_26/Assignment_03.md#L105-L110 · later teaching W2 demonstrate, W2 practise
-- TOOL@TOPIC:integration//github · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · software-project · 2026 individual contributions · timing unknown · practise · apply · unknown · Open an issue-linked PR and approve a peer change · SWP also requires a meaningful comment.
+- TOOL@TOPIC:integration//github · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · software-project · 2026 individual contributions · timing unknown · practise · apply · unknown · Open an issue-linked PR and approve a peer change · SWP also requires a meaningful comment.
   SET approval metadata cannot establish its quality. · external/swp_26/Assignment_03.md#L105-L110 · earlier teaching W1 practise · uncertain teaching W2 demonstrate
 
 **Authored · unused**
@@ -1459,7 +1460,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · unused**
 
-- [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · mention · unknown · unknown · PLAN-08/lecture
+- [W8](plans/plan/PLAN-08/README.md) · lecture · PLAN-08/lecture · mention · unknown · unknown · PLAN-08/lecture
 
 **Authored · unused**
 
@@ -1469,7 +1470,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · unused**
 
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//deploy-patch · mention · unknown · unknown · ACT@LAB-03//EX-04//repair
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//deploy-patch · mention · unknown · unknown · ACT@LAB-03//EX-04//repair
 
 **Authored · unused**
 
@@ -1479,37 +1480,37 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-01//baseline · exercise EX-01 · activity baseline · operation OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · mention · unknown · unknown · ACT@LAB-03//EX-01//baseline
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//record-baseline · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//submit-save · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//retry-and-verify · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-02//recovery-demo · operation OP@LAB-03//EX-02//CHECK:recovery-demo//retry · mention · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · mention · unknown · unknown · Supply the replacement command.
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-01//baseline · exercise EX-01 · activity baseline · operation OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · mention · unknown · unknown · ACT@LAB-03//EX-01//baseline
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//record-baseline · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//submit-save · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//retry-and-verify · mention · unknown · unknown · ACT@LAB-03//EX-02//recover
+- [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · operation OP@LAB-03//EX-02//CHECK:recovery-demo//retry · mention · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · mention · unknown · unknown · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · mention · unknown · unknown · Supply the replacement command.
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · mention · unknown · unknown · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//run-unavailable-control · mention · unknown · unknown · ACT@LAB-03//EX-03//compare
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · mention · unknown · unknown · Provide the staging procedure.
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//run-unavailable-control · mention · unknown · unknown · ACT@LAB-03//EX-03//compare
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · mention · unknown · unknown · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · mention · unknown · unknown · Provide the staging procedure.
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · mention · unknown · unknown · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · changed case
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · mention · unknown · unknown · Provide the staging procedure.
+- [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · mention · unknown · unknown · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair
-- [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · mention · unknown · guided · CHECK@LAB-03//EX-04//mount-demo
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · mention · unknown · unknown · ACT@LAB-04//EX-01//verify-build
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-01//build-demo · operation OP@LAB-04//EX-01//CHECK:build-demo//probe-build · mention · unknown · guided · CHECK@LAB-04//EX-01//build-demo
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//request-loopback · mention · unknown · unknown · Supply the host-labelled curl command and expected poll ID. · ACT@LAB-04//EX-02//probe
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · mention · unknown · unknown · If several events match, pause other traffic and repeat the request in a fresh time window.
+- [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · mention · unknown · guided · CHECK@LAB-03//EX-04//mount-demo
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · mention · unknown · unknown · ACT@LAB-04//EX-01//verify-build
+- [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-01//build-demo · operation OP@LAB-04//EX-01//CHECK:build-demo//probe-build · mention · unknown · guided · CHECK@LAB-04//EX-01//build-demo
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//request-loopback · mention · unknown · unknown · Supply the host-labelled curl command and expected poll ID. · ACT@LAB-04//EX-02//probe
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · mention · unknown · unknown · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//repeat-requests · mention · unknown · unknown · Repeat the supplied probes after redeployment and verify the known poll ID. · ACT@LAB-04//EX-03//retest
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//verify-route · mention · unknown · guided · CHECK@LAB-04//EX-03//route-demo
-- TOOL@TOPIC:networking//curl · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-02//recovery-demo · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//repeat-requests · mention · unknown · unknown · Repeat the supplied probes after redeployment and verify the known poll ID. · ACT@LAB-04//EX-03//retest
+- [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//verify-route · mention · unknown · guided · CHECK@LAB-04//EX-03//route-demo
+- TOOL@TOPIC:networking//curl · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo
 
 **Authored · unused**
 
@@ -1519,17 +1520,17 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · introduced only**
 
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//check-viewer-binding · mention · unknown · unknown · ACT@LAB-04//EX-02//probe
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//match-control-event · mention · unknown · unknown · ACT@LAB-04//EX-02//probe
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · mention · unknown · unknown · If several events match, pause other traffic and repeat the request in a fresh time window.
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//check-viewer-binding · mention · unknown · unknown · ACT@LAB-04//EX-02//probe
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//match-control-event · mention · unknown · unknown · ACT@LAB-04//EX-02//probe
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · mention · unknown · unknown · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//match-events · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//recheck-publication · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//match-event · mention · unknown · guided · CHECK@LAB-04//EX-03//route-demo
-- [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · mention · unknown · unknown · PLAN-05/lecture
-- [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · PLAN-09/lecture · demonstrate · unknown · unknown · PLAN-09/lecture
-- [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · mention · unknown · unknown · PLAN-10/lecture
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//match-events · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//recheck-publication · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
+- [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//match-event · mention · unknown · guided · CHECK@LAB-04//EX-03//route-demo
+- [W5](plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · mention · unknown · unknown · PLAN-05/lecture
+- [W9](plans/plan/PLAN-09/README.md) · lecture · PLAN-09/lecture · demonstrate · unknown · unknown · PLAN-09/lecture
+- [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · mention · unknown · unknown · PLAN-10/lecture
 
 **Authored · unused**
 
@@ -1555,15 +1556,15 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lecture · PLAN-01/lecture · demonstrate · unknown · unknown · PLAN-01/lecture
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · mention · unknown · unknown · ACT@LAB-07//EX-03//compare
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-tallies · mention · unknown · guided · CHECK@LAB-07//EX-03//replay-demo
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · mention · unknown · unknown · ACT@LAB-07//EX-04//vary
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-04//repeat-demo · operation OP@LAB-07//EX-04//CHECK:repeat-demo//compare-candidates · mention · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo
-- TOOL@TOPIC:python//python-interpreter · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-03//replay-demo · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W1 demonstrate
-- TOOL@TOPIC:python//python-interpreter · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-04//repeat-demo · check · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo · earlier teaching W1 demonstrate
+- [W1](plans/plan/PLAN-01/README.md) · lecture · PLAN-01/lecture · demonstrate · unknown · unknown · PLAN-01/lecture
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · mention · unknown · unknown · ACT@LAB-07//EX-03//compare
+- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-tallies · mention · unknown · guided · CHECK@LAB-07//EX-03//replay-demo
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · mention · unknown · unknown · ACT@LAB-07//EX-04//vary
+- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-04//repeat-demo · operation OP@LAB-07//EX-04//CHECK:repeat-demo//compare-candidates · mention · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo
+- TOOL@TOPIC:python//python-interpreter · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W1 demonstrate
+- TOOL@TOPIC:python//python-interpreter · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-04//repeat-demo · check · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo · earlier teaching W1 demonstrate
 
 **Authored · unused**
 
@@ -1589,11 +1590,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · unused**
 
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · mention · unknown · unknown · ACT@LAB-07//EX-01//start
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · mention · unknown · unknown · ACT@LAB-07//EX-03//compare
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · mention · unknown · unknown · ACT@LAB-07//EX-04//vary
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · mention · unknown · unknown · ACT@LAB-07//EX-01//start
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · mention · unknown · unknown · ACT@LAB-07//EX-03//compare
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · mention · unknown · unknown · ACT@LAB-07//EX-04//judge
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · mention · unknown · unknown · ACT@LAB-07//EX-04//vary
 
 **Authored · unused**
 
@@ -1619,11 +1620,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · unused**
 
-- [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lecture · PLAN-01/lecture · mention · unknown · unknown · PLAN-01/lecture
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · mention · unknown · unknown · ACT@LAB-07//EX-01//start
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-01//baseline-check · operation OP@LAB-07//EX-01//CHECK:baseline-check//match-request · mention · unknown · guided · CHECK@LAB-07//EX-01//baseline-check
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//match-request-id · mention · unknown · unknown · ACT@LAB-07//EX-02//join
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//match-switch · mention · unknown · guided · CHECK@LAB-07//EX-02//filter-demo
+- [W1](plans/plan/PLAN-01/README.md) · lecture · PLAN-01/lecture · mention · unknown · unknown · PLAN-01/lecture
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · mention · unknown · unknown · ACT@LAB-07//EX-01//start
+- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-01//baseline-check · operation OP@LAB-07//EX-01//CHECK:baseline-check//match-request · mention · unknown · guided · CHECK@LAB-07//EX-01//baseline-check
+- [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//match-request-id · mention · unknown · unknown · ACT@LAB-07//EX-02//join
+- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//match-switch · mention · unknown · guided · CHECK@LAB-07//EX-02//filter-demo
 
 **Authored · unused**
 
@@ -1633,15 +1634,15 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · unused**
 
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout · mention · unknown · unknown · ACT@LAB-04//EX-01//verify-build
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · mention · unknown · unknown · ACT@LAB-04//EX-01//verify-build
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-01//build-demo · operation OP@LAB-04//EX-01//CHECK:build-demo//identify-host · mention · unknown · guided · CHECK@LAB-04//EX-01//build-demo
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-01//build-demo · operation OP@LAB-04//EX-01//CHECK:build-demo//probe-build · mention · unknown · guided · CHECK@LAB-04//EX-01//build-demo
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//check-viewer-binding · mention · unknown · unknown · ACT@LAB-04//EX-02//probe
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//advance-checkout · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
-- [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//recheck-publication · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout · mention · unknown · unknown · ACT@LAB-04//EX-01//verify-build
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · mention · unknown · unknown · ACT@LAB-04//EX-01//verify-build
+- [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-01//build-demo · operation OP@LAB-04//EX-01//CHECK:build-demo//identify-host · mention · unknown · guided · CHECK@LAB-04//EX-01//build-demo
+- [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-01//build-demo · operation OP@LAB-04//EX-01//CHECK:build-demo//probe-build · mention · unknown · guided · CHECK@LAB-04//EX-01//build-demo
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//check-viewer-binding · mention · unknown · unknown · ACT@LAB-04//EX-02//probe
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//advance-checkout · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
+- [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//recheck-publication · mention · unknown · unknown · ACT@LAB-04//EX-03//retest
 
 **Authored · unused**
 
@@ -1659,7 +1660,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · introduced only**
 
-- [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · demonstrate · unknown · unknown · PLAN-08/lecture
+- [W8](plans/plan/PLAN-08/README.md) · lecture · PLAN-08/lecture · demonstrate · unknown · unknown · PLAN-08/lecture
 
 **Authored · unused**
 
@@ -1669,13 +1670,13 @@ Distinguish executed checks, skips and setup failures
 
 **Planned · used**
 
-- CMP:interpret-ci-run → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · CHECK@QUIZ-03//q2 · timing quiz-start · check · recognize · independent · Identify the tested revision · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:interpret-ci-run → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · quiz · CHECK@QUIZ-03//q2 · timing quiz-start · check · recognize · independent · Identify the tested revision · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-03//q2 · proficiency unresolved · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/interpret-ci-run.md#L12-L18 · uncatalogued
-- CMP:interpret-ci-run → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/interpret-ci-run.md#L12-L18 · uncatalogued
-- CMP:interpret-ci-run → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · software-project · 2026 release acceptance · timing unknown · practise · apply · unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · external/swp_26/Assignment_04.md#L223-L227 · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/interpret-ci-run.md#L12-L18 · uncatalogued
-- CMP:interpret-ci-run → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · CHECK@QUIZ-09//q1 · timing quiz-start · check · apply · independent · Determine which journeys ran · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:interpret-ci-run → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/interpret-ci-run.md#L12-L18 · uncatalogued
+- CMP:interpret-ci-run → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · software-project · 2026 release acceptance · timing unknown · practise · apply · unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · external/swp_26/Assignment_04.md#L223-L227 · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/interpret-ci-run.md#L12-L18 · uncatalogued
+- CMP:interpret-ci-run → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · quiz · CHECK@QUIZ-09//q1 · timing quiz-start · check · apply · independent · Determine which journeys ran · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-09//q1 · proficiency unresolved · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/interpret-ci-run.md#L12-L18 · uncatalogued
-- CMP:interpret-ci-run → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · CHECK@QUIZ-10//q5 · timing quiz-start · check · apply · independent · Identify the journeys executed by CI · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:interpret-ci-run → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · quiz · CHECK@QUIZ-10//q5 · timing quiz-start · check · apply · independent · Identify the journeys executed by CI · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-10//q5 · proficiency unresolved · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/interpret-ci-run.md#L12-L18 · uncatalogued
 
 **Authored · unused**
@@ -1686,12 +1687,12 @@ Follow calls from an entry point to the responsible operation
 
 **Planned · used**
 
-- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
-- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
-- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · CHECK@QUIZ-07//q2 · timing quiz-start · check · apply · independent · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
+- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
+- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · quiz · CHECK@QUIZ-07//q2 · timing quiz-start · check · apply · independent · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-07//q2 · proficiency unresolved · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
-- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-02 · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
-- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//locate-handler · assume · unknown · unknown · ACT@LAB-07//EX-02//inspect · proficiency unresolved · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
+- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · EX@LAB-07//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-02 · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
+- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//locate-handler · assume · unknown · unknown · ACT@LAB-07//EX-02//inspect · proficiency unresolved · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
 
 **Authored · unused**
 
@@ -1701,13 +1702,13 @@ Identify the counting unit and group its records by ID
 
 **Planned · used**
 
-- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//group · activity group · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
-- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · CHECK@QUIZ-08//q2 · timing quiz-start · check · apply · independent · Compute per-choice counts after a switch · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//group · activity group · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
+- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q2 · timing quiz-start · check · apply · independent · Compute per-choice counts after a switch · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-08//q2 · proficiency unresolved · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
-- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
-- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · CHECK@QUIZ-10//q2 · timing quiz-start · check · apply · independent · Count distinct failed requests · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
+- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · quiz · CHECK@QUIZ-10//q2 · timing quiz-start · check · apply · independent · Count distinct failed requests · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-10//q2 · proficiency unresolved · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
-- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · CHECK@QUIZ-10//q3 · timing quiz-start · check · explain · independent · Explain dashboard and log disagreement · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · quiz · CHECK@QUIZ-10//q3 · timing quiz-start · check · explain · independent · Explain dashboard and log disagreement · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-10//q3 · proficiency unresolved · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
 
 **Authored · unused**
@@ -1718,7 +1719,7 @@ Keep replay edits separate from the frozen submission
 
 **Planned · used**
 
-- Keep replay edits separate from the frozen submission · **unknown** · unknown / unknown · [W11](plans/plan/PLAN-11/README.md) · [limits](#plan-11) · exam · Before the individual slot · timing unknown · assume · procedure · unknown · Isolate the replay workspace · No fixed pre-session deadline or student provisioning procedure. · design/plans/plan/PLAN-11/plan.ncl · software-requirements · uncatalogued
+- Keep replay edits separate from the frozen submission · **unknown** · unknown / unknown · [W11](plans/plan/PLAN-11/README.md) · exam · Before the individual slot · timing unknown · assume · procedure · unknown · Isolate the replay workspace · No fixed pre-session deadline or student provisioning procedure. · design/plans/plan/PLAN-11/plan.ncl · software-requirements · uncatalogued
 
 **Authored · unused**
 
@@ -1728,7 +1729,7 @@ Match response ID to application event
 
 **Planned · used**
 
-- Match response ID to application event · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Week 5 boundary · timing week-end · practise · apply · guided · Match the response to its event · Planned browser and documented API comparison with the same identity. · design/curriculum/weeks.md#L78 · uncatalogued
+- Match response ID to application event · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · lab · Week 5 boundary · timing week-end · practise · apply · guided · Match the response to its event · Planned browser and documented API comparison with the same identity. · design/curriculum/weeks.md#L78 · uncatalogued
 
 **Authored · unused**
 
@@ -1738,19 +1739,19 @@ Match revision identifiers across artifacts
 
 **Planned · used**
 
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lecture · PLAN-02/lecture · introduce · unknown · unknown · PLAN-02/lecture · form unspecified · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · CHECK@QUIZ-03//q3 · timing quiz-start · check · apply · independent · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · lecture · PLAN-02/lecture · introduce · unknown · unknown · PLAN-02/lecture · form unspecified · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
+- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · quiz · CHECK@QUIZ-03//q3 · timing quiz-start · check · apply · independent · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-03//q3 · proficiency unresolved · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · CHECK@QUIZ-03//q4 · timing quiz-start · check · apply · independent · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · quiz · CHECK@QUIZ-03//q4 · timing quiz-start · check · apply · independent · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-03//q4 · proficiency unresolved · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · EX@LAB-03//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-03//EX-04 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · EX@LAB-04//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-03 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · assume · unknown · unknown · ACT@LAB-04//EX-03//retest · proficiency unresolved · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · software-project · Sprint release · timing unknown · practise · apply · unknown · Make the released increment accessible to the customer and TA · Agreed access method allowed.
+- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · EX@LAB-03//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-03//EX-04 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
+- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · EX@LAB-04//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-03 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
+- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · assume · unknown · unknown · ACT@LAB-04//EX-03//retest · proficiency unresolved · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
+- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · software-project · Sprint release · timing unknown · practise · apply · unknown · Make the released increment accessible to the customer and TA · Agreed access method allowed.
   One laptop check cannot establish continued availability. · external/swp_26/Assignment_04.md#L233-L244 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · CHECK@QUIZ-05//q3 · timing quiz-start · check · apply · independent · Match a staging response to its build · Printed choices under design/assessment/assessment.md#L166-L178.
+- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · quiz · CHECK@QUIZ-05//q3 · timing quiz-start · check · apply · independent · Match a staging response to its build · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · CHECK@QUIZ-05//q3 · proficiency unresolved · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · software-project · 2026 customer access · timing unknown · practise · apply · unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · external/swp_26/Assignment_05.md#L279 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
+- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · software-project · 2026 customer access · timing unknown · practise · apply · unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · external/swp_26/Assignment_05.md#L279 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
 
 **Authored · unused**
 
@@ -1760,439 +1761,111 @@ Mount source, destination and write path
 
 **Planned · used**
 
-- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data → Mount source, destination and write path · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified · → Mount source, destination and write path · explain · A repeated destination alone cannot identify the retained source.
+- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data → Mount source, destination and write path · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lecture · PLAN-03/lecture · introduce · unknown · unknown · PLAN-03/lecture · form unspecified · → Mount source, destination and write path · explain · A repeated destination alone cannot identify the retained source.
   A named volume and a host directory are alternatives. · wiki/containers/storage.md#replacement-reuses-mounted-data · uncatalogued
-- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data → Mount source, destination and write path · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lecture · ACT@PLAN-03//predict-source · activity predict-source · operation OP@PLAN-03//ACT:predict-source//compare-lookups · practise · unknown · guided · Ask what evidence would distinguish a disconnected volume from deletion. · ACT@PLAN-03//predict-source · knowledge apply · changed case · → Mount source, destination and write path · explain · A repeated destination alone cannot identify the retained source.
+- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data → Mount source, destination and write path · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lecture · ACT@PLAN-03//predict-source · activity predict-source · operation OP@PLAN-03//ACT:predict-source//compare-lookups · practise · unknown · guided · Ask what evidence would distinguish a disconnected volume from deletion. · ACT@PLAN-03//predict-source · knowledge apply · changed case · → Mount source, destination and write path · explain · A repeated destination alone cannot identify the retained source.
   A named volume and a host directory are alternatives. · wiki/containers/storage.md#replacement-reuses-mounted-data · uncatalogued
-- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data → Mount source, destination and write path · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · practise · unknown · guided · Provide the staging procedure.
+- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data → Mount source, destination and write path · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · practise · unknown · guided · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · knowledge apply · changed case · → Mount source, destination and write path · explain · A repeated destination alone cannot identify the retained source.
   A named volume and a host directory are alternatives. · wiki/containers/storage.md#replacement-reuses-mounted-data · uncatalogued
-- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data → Mount source, destination and write path · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · practise · unknown · guided · Provide the staging procedure.
+- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data → Mount source, destination and write path · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · practise · unknown · guided · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · knowledge apply · → Mount source, destination and write path · explain · A repeated destination alone cannot identify the retained source.
   A named volume and a host directory are alternatives. · wiki/containers/storage.md#replacement-reuses-mounted-data · uncatalogued
-- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data → Mount source, destination and write path · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-04//mount-demo · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · OP@LAB-03//EX-04//CHECK:mount-demo//predict · apply · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · explain · → Mount source, destination and write path · explain · A repeated destination alone cannot identify the retained source.
+- PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data → Mount source, destination and write path · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · OP@LAB-03//EX-04//CHECK:mount-demo//predict · apply · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · explain · → Mount source, destination and write path · explain · A repeated destination alone cannot identify the retained source.
   A named volume and a host directory are alternatives. · wiki/containers/storage.md#replacement-reuses-mounted-data · uncatalogued
 
 **Authored · unused**
 
-## Weekly limits
+## Assumed background
+
+These scoped assumptions supply no evidence of teaching, checks or individual readiness.
 
 ### PLAN-01
 
-[Review source](plans/plan/PLAN-01/coverage.ncl)
+[Plan source](plans/plan/PLAN-01/plan.ncl)
 
-- authored · unavailable · lab · Week 1 boundary · timing week-end · Lecture and reading · Only a focus statement.
-  No walkthrough or assigned passage with a completion deadline.
-  The proposed platform checklist does not establish reading completion. · lectures/lecture-01/session.ncl · focus
-- authored · partial · lab · Week 1 boundary · timing week-end · Lab prompts · Draft instructions and evidence prompts exist.
-  No operation IDs establish within-exercise order. · labs/lab-01/README.md · exercises 1–3
-- authored · unavailable · lab · Week 1 boundary · timing week-end · Starter and commands · No implementation, platform commands, counter, smoke assertions, readiness script or review patch to inspect. · design/plans/plan/PLAN-01/brief.md · EX@LAB-01//EX-01–03
-- planned · partial · lab · Week 1 boundary · timing week-end · Individual setup · Proposed tool lookup and shell versus daemon diagnosis.
-  No scheduled changed-case check or proof of individual success from a partner run. · design/delivery/lab-lifecycle.md#L35-L44
-- planned · complete · lab · Week 1 boundary · timing week-end · Opening quiz · No quiz in session 1.
-  Quiz 1 opens session 2. · design/assessment/assessment.md#L168-L177
-- planned · partial · lab · Week 1 boundary · timing week-end · Later quiz demands · Revision recognition, checkout command selection, clean-run evidence, input prediction and file selection.
-  Guided checkout and a fixed patch leave selection practice uncertain.
-  Blueprint only. · assessment/quizzes/quiz/QUIZ-02.ncl · checks 1–5
-- planned · partial · lab · Week 1 boundary · timing week-end · Later revision recall · Session 3 revisits log recognition.
-  Neither later quiz is a Week 1 event. · assessment/quizzes/quiz/QUIZ-03.ncl · check 5
-- authored · partial · lab · Week 1 boundary · timing week-end · Exam transfer · Defense requires prediction on changed input before execution.
-  Repeating the same switch does not demonstrate transfer.
-  No fixed Week 1 setup item identified. · assessment/exam.md#L42
-- planned · partial · lab · Week 1 boundary · timing week-end · Project transfer · Historical expectations only.
-  No incoming diagnostic or confirmed 2027 requirement. · design/curriculum/swp-evidence.md · Weeks 2–3
-- assumptions · Prior C and Java programming experience · Running Java programs is expected background.
+- Prior C and Java programming experience · Running Java programs is expected background.
   No Python fluency or measured setup proficiency follows. · design/curriculum/overview.md#L179-L185
 
 ### PLAN-02
 
-[Review source](plans/plan/PLAN-02/coverage.ncl)
+[Plan source](plans/plan/PLAN-02/plan.ncl)
 
-- planned · partial · quiz · QUIZ-02 · timing quiz-start · Opening quiz · Week 1 only.
-  Guided checkout and a supplied patch leave command, evidence and file selection practice uncertain.
-  Week 2 teaching comes later. · design/assessment/assessment.md#L166-L178
-- authored · unavailable · quiz · QUIZ-02 · timing quiz-start · Question evidence · Blueprint only.
-  Actual stimuli, distractors and changed-case demands unavailable. · assessment/quizzes/quiz/QUIZ-02.ncl · checks 1–5
-- authored · unavailable · lab · Week 2 boundary · timing week-end · Lecture and reading · No worked lecture or assigned passage with a deadline identified.
-  No teaching credit for wiki availability. · lectures/lecture-02/session.ncl · focus
-- authored · partial · lab · Week 2 boundary · timing week-end · Lab prompts · Draft prompts and evidence checks only.
-  Timing within activities is unresolved. · labs/lab-02/README.md · exercises 1–4
-- authored · unavailable · lab · Week 2 boundary · timing week-end · Starter, commands and checks · No application, branch history, tally test, CI workflow, deployment script or running build to inspect.
-  Integration commands are proposals. · labs/lab-02/lab/lab.ncl · software-requirements
-- planned · partial · lab · Week 2 boundary · timing week-end · Session 3 transfer · Diff selection, tested revision, build comparison and two-link check selection.
-  Following prescribed links leaves independent check selection uncertain. · assessment/quizzes/quiz/QUIZ-03.ncl · checks 1–4
-- planned · partial · lab · Week 2 boundary · timing week-end · Session 4 recall · Smallest reviewable diff revisited.
-  No Week 2 quiz credit. · assessment/quizzes/quiz/QUIZ-04.ncl · check 5
-- planned · partial · lab · Week 2 boundary · timing week-end · Exam transfer · Compare patches from a common state and submit a retrievable revision.
-  No fixed merged-link case identified in assessment/exam.md · candidate cases. · design/assessment/exam.md#L32-L47
-- planned · partial · lab · Week 2 boundary · timing week-end · Participation · Blocked-merge quiz proposed without a session.
-  SWP expectations are historical and supply no entry diagnostic. · design/delivery/collaboration.md#L47-L56
-- assumptions · CMP:run-known-revision · Week 1 setup precedes local startup.
+- CMP:run-known-revision · Week 1 setup precedes local startup.
   Partner-assisted success does not verify individual readiness or revision selection. · design/plans/plan/PLAN-02/plan.ncl · requires (setup), lab
 
 ### PLAN-03
 
-[Review source](plans/plan/PLAN-03/coverage.ncl)
+[Plan source](plans/plan/PLAN-03/plan.ncl)
 
-- planned · partial · quiz · QUIZ-03 · timing quiz-start · Opening quiz · Four Week 2 demands and Week 1 revision recall.
-  Earlier prescribed link checks leave independent selection uncertain. · assessment/quizzes/quiz/QUIZ-03.ncl · checks 1–5
-- authored · unavailable · quiz · QUIZ-03 · timing quiz-start · Quiz items · Coverage table only.
-  Actual questions and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-03.md · Draft coverage
-- authored · partial · lab · Week 3 boundary · timing week-end · Lecture · Schedule describes a timeline, diagrams and transcripts.
-  Separate presentation materials unavailable. · lectures/lecture-03/session.ncl · isolate through predict-source
-- authored · partial · lab · Week 3 boundary · timing week-end · Reading · Student reading identified without a completion point.
-  No earlier teaching credit. · design/delivery/verify-release.md#L180-L181
-- authored · partial · lab · Week 3 boundary · timing week-end · Storage passage · Explains layers, volume reuse and bind mounts.
-  Examples require comparing paths and IDs. · wiki/containers/storage.md#L5-L70
-- authored · partial · lab · Week 3 boundary · timing week-end · Worked investigation · Greenhouse example compares sources at one destination and introduces a two-part lookup key.
-  No scheduled deadline. · wiki/examples/data-loss-after-redeployment.md#L8-L32
-- planned · partial · lab · Week 3 boundary · timing week-end · Transfer · The changed host directory asks about a bind mount.
-  Named-volume practice alone cannot establish familiarity with host paths. · design/delivery/verify-release.md#check-what-survives-container-replacement
-- authored · unavailable · lab · Week 3 boundary · timing week-end · Pilot implementation · No runnable fixture, patch or keyed lookup in the lab.
-  Exit codes, failure control and replacement command remain open. · labs/lab-03/lab/lab.ncl · software-requirements
-- authored · partial · lab · Week 3 boundary · timing week-end · Lab prompts · Project listing command present.
-  Draft checks across four exercises do not establish executable probe behavior. · labs/lab-03/lab/exercises/exercise-01/exercise.ncl · Draft exercise
-- planned · partial · lab · Week 3 boundary · timing week-end · Session 4 · Survival, query selection, mount diagnosis and safe recovery.
-  Running a supplied lookup leaves independent query selection uncertain. · assessment/quizzes/quiz/QUIZ-04.ncl · checks 1–4
-- planned · partial · lab · Week 3 boundary · timing week-end · Session 5 · Replacement prediction revisited. · assessment/quizzes/quiz/QUIZ-05.ncl · check 5
-- planned · partial · lab · Week 3 boundary · timing week-end · Candidate exam transfer · Distinguish a staging path issue from a connection change.
-  No confirmed container-specific item. · assessment/exam.md#L30
-- planned · partial · lab · Week 3 boundary · timing week-end · Software Project · Historical configuration documentation requirement.
-  No Docker mandate or incoming proficiency established. · external/swp_26/Assignment_05.md#L122-L124
-- assumptions · CMP:prepare-change · Prior patch application, without evidence of independent patch design. · design/plans/plan/PLAN-03/plan.ncl · background
-- assumptions · CMP:verify-deployment · Previous staging deployment expected.
+- CMP:prepare-change · Prior patch application, without evidence of independent patch design. · design/plans/plan/PLAN-03/plan.ncl · background
+- CMP:verify-deployment · Previous staging deployment expected.
   No individual diagnostic supplied. · design/plans/plan/PLAN-03/plan.ncl · background, requires
 
 ### PLAN-04
 
-[Review source](plans/plan/PLAN-04/coverage.ncl)
+[Plan source](plans/plan/PLAN-04/plan.ncl)
 
-- planned · partial · quiz · QUIZ-04 · timing quiz-start · Opening quiz · Four Week 3 storage demands and one Week 2 diff decision.
-  Supplied probes leave independent query selection uncertain. · assessment/quizzes/quiz/QUIZ-04.ncl · checks 1–5
-- authored · unavailable · quiz · QUIZ-04 · timing quiz-start · Quiz evidence · Blueprint only.
-  No question stimuli or alternatives to inspect. · assessment/quizzes/quiz/QUIZ-04.md · Draft coverage
-- authored · partial · lab · Week 4 boundary · timing week-end · Lecture · Scenario and intended coverage available.
-  No slide sequence or worked lecture transcript. · lectures/lecture-04/session.ncl · problem, focus, introduce
-- authored · partial · lab · Week 4 boundary · timing week-end · Reading · Student reading and example linked without a completion point.
-  No prior teaching credit. · design/delivery/verify-release.md#L214-L215
-- authored · partial · lab · Week 4 boundary · timing week-end · Proxy and tunnel passages · Following the upstream requires URL components.
-  Local forwarding requires distinguishing both loopback endpoints. · wiki/networking.md#L46-L78
-- authored · partial · lab · Week 4 boundary · timing week-end · Worked investigation · Connection trace identifies a laptop proxy while the VM reaches its assigned IP.
-  No guaranteed preparation before route-demo. · wiki/examples/unreachable-forecast.md#L7-L29
-- planned · partial · lab · Week 4 boundary · timing week-end · Three-request comparison · Worked example includes the laptop-only variant.
-  Timing relative to the practical check is unclear. · design/delivery/verify-release.md#L231-L260
-- planned · partial · lab · Week 4 boundary · timing week-end · Other proposals · Moving the client into a container and diagnosing port conflicts are proposed checks without scheduled prompts. · design/delivery/verify-release.md#L265-L268
-- authored · partial · lab · Week 4 boundary · timing week-end · Draft commands · Drafts specify probes and evidence.
-  Host-labelled curl, deployment and build commands are promised without runnable lab invocations. · labs/lab-04/lab/exercises/exercise-02/exercise.ncl · capabilities.requests
-- authored · unavailable · lab · Week 4 boundary · timing week-end · Starter and rehearsal · No running API, application events, embedded build ID or binding patch to inspect.
-  VM smoke checks cannot verify laptop access. · labs/lab-04/lab/lab.ncl · software-requirements
-- planned · partial · lab · Week 4 boundary · timing week-end · Session 5 · Trace the request, locate failure from two probes, match the build and distinguish binding from routing. · assessment/quizzes/quiz/QUIZ-05.ncl · checks 1–4
-- planned · partial · lab · Week 4 boundary · timing week-end · Session 6 · Browser-to-service tracing recurs. · assessment/quizzes/quiz/QUIZ-06.ncl · check 5
-- planned · partial · lab · Week 4 boundary · timing week-end · Defense transfer · Changed evidence requires matching the poll and request before tracing rendering.
-  No fixed staging diagnosis established. · assessment/exam.md#L42-L46
-- planned · partial · lab · Week 4 boundary · timing week-end · Release verification · Historical expectation only.
-  No incoming proficiency or mandated network configuration inferred. · external/swp_26/Assignment_04.md#L233-L244
-- assumptions · CMP:verify-deployment · Prior staging use and patch application expected.
+- CMP:verify-deployment · Prior staging use and patch application expected.
   No individual verification supplied. · design/plans/plan/PLAN-04/plan.ncl · background
-- assumptions · TOOL@TOPIC:containers/storage//docker-compose · Inspect a running container before interpreting its publication. · labs/lab-04/lab/exercises/exercise-02/exercise.ncl · Assume
+- TOOL@TOPIC:containers/storage//docker-compose · Inspect a running container before interpreting its publication. · labs/lab-04/lab/exercises/exercise-02/exercise.ncl · Assume
 
 ### PLAN-05
 
-[Review source](plans/plan/PLAN-05/coverage.ncl)
+[Plan source](plans/plan/PLAN-05/plan.ncl)
 
-- planned · partial · quiz · QUIZ-05 · timing quiz-start · Opening quiz · Four Week 4 demands and one Week 3 prediction.
-  Earlier three-request practice differs from diagnosis with two probes. · assessment/quizzes/quiz/QUIZ-05.ncl · checks 1–5
-- authored · unavailable · quiz · QUIZ-05 · timing quiz-start · Quiz items · Blueprint only.
-  Actual evidence and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-05.md · Draft coverage
-- authored · unavailable · lab · Week 5 boundary · timing week-end · Lecture · No walkthrough, code trace or slides beyond the session focus. · lectures/lecture-05/session.ncl · focus
-- authored · partial · lab · Week 5 boundary · timing week-end · Browser reading · No completion deadline.
-  The results-page example does not establish prior ownership practice. · design/delivery/trace-vote.md#L146-L147
-- authored · partial · lab · Week 5 boundary · timing week-end · Network panel · Demonstrates isolating one exchange and checking fresh state.
-  Requires identifying method, URL and payload. · wiki/browser.md#L20-L30
-- authored · partial · lab · Week 5 boundary · timing week-end · Event correlation · Same-second requests require ID matching.
-  No scheduled completion. · wiki/examples/wrong-temperature.md#L9-L22
-- authored · partial · lab · Week 5 boundary · timing week-end · Security reading · Linked without a deadline.
-  No prior teaching credit. · design/delivery/trace-vote.md#L15-L16
-- authored · partial · lab · Week 5 boundary · timing week-end · Ownership and session passage · Explains identity, resource permission and session expiry.
-  Status interpretation requires the API contract. · wiki/access.md#L3-L46
-- authored · partial · lab · Week 5 boundary · timing week-end · Download example · Separate signed-in clients and expected file contents matter even when status indicates success. · wiki/examples/wrong-file.md#L3-L16
-- planned · partial · lab · Week 5 boundary · timing week-end · Worked comparison · Expired session and voter readback extend the draft.
-  No scheduled order or guaranteed rehearsal. · design/delivery/trace-vote.md#L20-L46
-- authored · partial · lab · Week 5 boundary · timing week-end · Draft prompts · No activity IDs, API contract, runnable patch, debugger launch or authorization test command.
-  The stack alone cannot establish pytest practice. · design/plans/plan/PLAN-05/brief.md · EX@LAB-05//EX-01–04
-- authored · unavailable · lab · Week 5 boundary · timing week-end · Starter · Running sessions, close action and state lookup missing.
-  Cannot verify the comparison. · design/delivery/full-pilot.md#L56-L58
-- planned · partial · lab · Week 5 boundary · timing week-end · Fixture · Resettable poll, request IDs and events specified.
-  Account provisioning excluded. · labs/lab-05/lab/lab.ncl · software-requirements
-- planned · partial · lab · Week 5 boundary · timing week-end · Formative check · Changed request, breakpoint, value and caller.
-  Timing unspecified.
-  Guided participation cannot certify independent choice. · design/competencies/README.md#L236-L242
-- planned · partial · lab · Week 5 boundary · timing week-end · Session 6 · Apply ownership, trace session, diagnose denial and select an excessive-access case.
-  Prescribed actors leave case selection uncertain. · assessment/quizzes/quiz/QUIZ-06.ncl · checks 1–4
-- planned · partial · lab · Week 5 boundary · timing week-end · Session 7 · Ownership application revisited. · assessment/quizzes/quiz/QUIZ-07.ncl · check 5
-- planned · partial · lab · Week 5 boundary · timing week-end · Exam transfer · Candidate caller inspection uses a fresh vote.
-  No fixed ownership item identified. · assessment/exam.md#L42-L47
-- planned · partial · lab · Week 5 boundary · timing week-end · Software Project · Historical private evidence requirement.
-  No incoming diagnostic. · external/swp_26/Assignment_04.md#L34
-- assumptions · CMP:trace-behavior · Staging precedes this investigation.
+- CMP:trace-behavior · Staging precedes this investigation.
   Prior request tracing does not establish session or ownership knowledge. · design/plans/plan/PLAN-05/plan.ncl · requires, limit
 
 ### PLAN-06
 
-[Review source](plans/plan/PLAN-06/coverage.ncl)
+[Plan source](plans/plan/PLAN-06/plan.ncl)
 
-- planned · partial · quiz · QUIZ-06 · timing quiz-start · Opening quiz · Four Week 5 decisions and one Week 4 trace.
-  Prescribed teacher roles leave independent case selection uncertain. · assessment/quizzes/quiz/QUIZ-06.ncl · checks 1–5
-- authored · unavailable · quiz · QUIZ-06 · timing quiz-start · Question evidence · Blueprint only.
-  Actual prompts and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-06.md · Draft coverage
-- authored · unavailable · lab · Week 6 boundary · timing week-end · Lecture · Only a focus statement.
-  No code walkthrough or ordered activities. · lectures/lecture-06/session.ncl · focus
-- authored · partial · lab · Week 6 boundary · timing week-end · Student reading · No scheduled completion point identified.
-  Linked passages receive no prior teaching credit. · design/delivery/trace-vote.md#L227-L228
-- authored · partial · lab · Week 6 boundary · timing week-end · Debugger passage · Explains repeatable requests, frame selection and separate committed reads.
-  Assumes route matching and target process identification. · wiki/backend.md#L3-L36
-- authored · partial · lab · Week 6 boundary · timing week-end · Worked trace · Compare predicted and observed service values on a private replay with its own ID.
-  Requires matching builds and inputs. · wiki/examples/wrong-temperature.md#L29-L42
-- planned · partial · lab · Week 6 boundary · timing week-end · Local workflow · Proposed single-worker launch and staging log comparison use a count example.
-  No confirmed Week 6 launch configuration. · design/delivery/trace-vote.md#L262-L279
-- planned · partial · lab · Week 6 boundary · timing week-end · Transfer limit · Wrong-choice diagnosis is separate from the status decision.
-  Its proposed branch cannot identify the Week 6 defect. · design/delivery/trace-vote.md#L287-L296
-- authored · partial · lab · Week 6 boundary · timing week-end · Draft prompts · No implementation, API contract, patch, seed reset, test command or assertions.
-  Exercise sections do not establish operation order. · design/plans/plan/PLAN-06/brief.md · EX@LAB-06//EX-01–04
-- planned · partial · lab · Week 6 boundary · timing week-end · Starter requirements · Handler, staging events and resettable tests requested.
-  Tool listing alone cannot establish pytest practice. · labs/lab-06/lab/lab.ncl · software-requirements
-- authored · unavailable · lab · Week 6 boundary · timing week-end · Pilot · No executable handler or ID propagation in the pilot specification.
-  Cross-environment correlation remains unverified. · design/delivery/full-pilot.md#L30-L33
-- planned · partial · lab · Week 6 boundary · timing week-end · Formative check · Changed request and student breakpoint choice.
-  Guided participation does not establish independent proficiency. · design/competencies/README.md#L236-L243
-- planned · partial · lab · Week 6 boundary · timing week-end · Session 7 · Predict a branch, choose a caller inspection point, trace handler to service and identify the incorrect decision.
-  Explicit prediction practice uncertain. · assessment/quizzes/quiz/QUIZ-07.ncl · checks 1–4
-- planned · partial · lab · Week 6 boundary · timing week-end · Session 8 · Valid-vote branch prediction recurs. · assessment/quizzes/quiz/QUIZ-08.ncl · check 5
-- planned · partial · lab · Week 6 boundary · timing week-end · Defense transfer · Candidate fresh-vote pause and caller inspection.
-  No fixed status item identified. · assessment/exam.md#L42-L47
-- planned · partial · lab · Week 6 boundary · timing week-end · Software Project · Historical maintenance and architecture expectations.
-  No prior proficiency or Week 6 architecture authorship assumed. · design/plans/plan/PLAN-06/plan.ncl · swp, limit
-- assumptions · TOOL@TOPIC:backend//python-debugger · Earlier caller inspection is requested.
+- TOOL@TOPIC:backend//python-debugger · Earlier caller inspection is requested.
   No diagnostic establishes unaided debugger setup or breakpoint choice. · labs/lab-05/lab/exercises/exercise-04/exercise.ncl · Draft exercise
 
 ### PLAN-07
 
-[Review source](plans/plan/PLAN-07/coverage.ncl)
+[Plan source](plans/plan/PLAN-07/plan.ncl)
 
-- planned · partial · quiz · QUIZ-07 · timing quiz-start · Opening quiz · Four Week 6 demands and Week 5 ownership.
-  Reading a trace does not establish live stepping. · assessment/quizzes/quiz/QUIZ-07.ncl · checks 1–5
-- authored · unavailable · quiz · QUIZ-07 · timing quiz-start · Quiz items · Blueprint only.
-  Actual stimuli and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-07.md · Draft coverage
-- authored · partial · lab · Week 7 boundary · timing week-end · Reading · Prediction before exercise 2 proposed.
-  No completion deadline for the linked passages. · design/delivery/trace-vote.md#L321-L332
-- authored · partial · lab · Week 7 boundary · timing week-end · Database passage · Keys, state and replacement require distinguishing identity and accepted order.
-  No scheduled reading credit. · wiki/database.md#L5-L66
-- authored · partial · lab · Week 7 boundary · timing week-end · Meal example · Correct total and wrong allocation require checking the passenger within the flight. · wiki/examples/meal-counts.md#L3-L15
-- authored · partial · lab · Week 7 boundary · timing week-end · Lecture fixture · Two Sams and two polls.
-  Standalone current_votes table differs from the app’s current_choices. · lectures/lecture-07/fixture.sql#L1-L10
-- authored · partial · lab · Week 7 boundary · timing week-end · Correlation · Header and JSON event identify an exchange.
-  No guarantee of unaided route discovery. · labs/lab-07/backend/presentation/http.py#L35-L46
-- authored · partial · lab · Week 7 boundary · timing week-end · Working selection · Repository filters by poll before passing choices to the tally. · labs/lab-07/backend/infrastructure/postgres.py#L82-L87
-- authored · partial · lab · Week 7 boundary · timing week-end · Working allocation · Both buckets start at zero.
-  Increment by actual choice. · labs/lab-07/backend/domain/rules.py#L57-L61
-- authored · partial · lab · Week 7 boundary · timing week-end · Acceptance rule · After closure include zero counts and only current votes from this poll. · labs/lab-07/docs/functional-requirements/fr/FR-005.md#behavior
-- authored · partial · lab · Week 7 boundary · timing week-end · Replay fault · Unfiltered choices and assignment to A are separate defects. · labs/lab-07/lab/exercises/exercise-03/change.patch#L1-L17
-- authored · partial · lab · Week 7 boundary · timing week-end · First repair · Restores selection only.
-  Total can pass while the split fails. · labs/lab-07/lab/exercises/exercise-03/candidate-a.patch#L1-L9
-- authored · partial · lab · Week 7 boundary · timing week-end · Candidate comparison · An even split for every pair agrees with the visible mixed case.
-  Function tests exclude storage and routing. · labs/lab-07/lab/exercises/exercise-04/candidate-b.patch#L1-L12
-- planned · partial · lab · Week 7 boundary · timing week-end · Defense pilot · Predict both repairs on changed evidence.
-  Candidate cases do not establish the assigned exam task. · assessment/exam.md#L34-L45
-- planned · partial · lab · Week 7 boundary · timing week-end · Grading boundary · Local replay and function checks cannot establish deployed behavior.
-  Submitted checker and report workflow remain separate. · design/curriculum/week-7.md#L38-L49
-- planned · partial · lab · Week 7 boundary · timing week-end · Session 8 · Select latest votes, count choices, explain a misleading total and choose a distinguishing input. · assessment/quizzes/quiz/QUIZ-08.ncl · checks 1–4
-- planned · partial · lab · Week 7 boundary · timing week-end · Session 9 · Latest vote selection recurs. · assessment/quizzes/quiz/QUIZ-09.ncl · check 5
-- planned · partial · lab · Week 7 boundary · timing week-end · Exam transfer · Independent patch comparison and adapted check required.
-  Visible examples leave independent case design uncertain. · design/assessment/exam.md#L32-L40
-- planned · partial · lab · Week 7 boundary · timing week-end · Software Project · Historical criteria must be observable and testable.
-  No incoming proficiency established. · external/swp_26/Process_Requirements.md#L62-L70
-- assumptions · CMP:trace-behavior · Prior request correlation and persistence practice expected. · design/plans/plan/PLAN-07/plan.ncl · background
-- assumptions · CMP:locate-code · First attempt before hints.
+- CMP:trace-behavior · Prior request correlation and persistence practice expected. · design/plans/plan/PLAN-07/plan.ncl · background
+- CMP:locate-code · First attempt before hints.
   Week 6 asks for handler location without verifying unaided route matching. · design/curriculum/week-7.md#L18-L36
 
 ### PLAN-08
 
-[Review source](plans/plan/PLAN-08/coverage.ncl)
+[Plan source](plans/plan/PLAN-08/plan.ncl)
 
-- planned · partial · quiz · QUIZ-08 · timing quiz-start · Opening quiz · Four Week 7 actions and Week 6 branch prediction.
-  Week 8 lecture and lab follow this check. · assessment/quizzes/quiz/QUIZ-08.ncl · checks 1–5
-- authored · unavailable · quiz · QUIZ-08 · timing quiz-start · Quiz items · Blueprint only.
-  Actual inputs and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-08.md · Draft coverage
-- authored · unavailable · lab · Week 8 boundary · timing week-end · Lecture · No slide sequence, workflow report or unit and browser demonstration beyond the focus. · lectures/lecture-08/session.ncl · focus
-- authored · partial · lab · Week 8 boundary · timing week-end · Reading · Student passages linked without a scheduled completion point.
-  No prior teaching credit. · design/delivery/evaluate-evidence.md#L13-L14
-- authored · partial · lab · Week 8 boundary · timing week-end · Test boundaries · Explains static checks, test scope and skipped execution.
-  Assumes revision matching and reading expected values. · wiki/testing.md#L52-L86
-- authored · partial · lab · Week 8 boundary · timing week-end · Worked investigation · Requires comparing file contents and counting qualifying outcomes.
-  Timely HTTP success alone misses a wrong file. · wiki/examples/wrong-file.md#L20-L28
-- planned · partial · lab · Week 8 boundary · timing week-end · Assertion comparison · Four runs proposed.
-  Appended vote is prediction only.
-  Correct counts can still hide a change to the wrong voter. · design/delivery/evaluate-evidence.md#L18-L42
-- authored · partial · lab · Week 8 boundary · timing week-end · Practice repair table · Reverse order separates greatest from latest.
-  Expected counts are calibration evidence.
-  No student execution established. · design/assessment/grading.md#L95-L109
-- planned · partial · lab · Week 8 boundary · timing week-end · Support and order · Proposal asks for independent prediction and a no-switch control.
-  Draft EX-04 supplies directions and omits that control. · design/delivery/evaluate-evidence.md#L46-L53
-- authored · partial · lab · Week 8 boundary · timing week-end · Draft prompts · No implementation, commands, actual workflow, reports, patches or reset instructions.
-  Within-exercise timing unresolved. · design/plans/plan/PLAN-08/brief.md · EX@LAB-08//EX-01–04
-- planned · partial · lab · Week 8 boundary · timing week-end · Starter · Browser journey, staging events and two repairs requested.
-  Stack names alone cannot establish tool practice. · labs/lab-08/lab/lab.ncl · software-requirements
-- authored · unavailable · lab · Week 8 boundary · timing week-end · CI pilot · No executable changed-vote workflow test or contrasting runs. · design/delivery/full-pilot.md#L39-L41
-- authored · unavailable · lab · Week 8 boundary · timing week-end · Local pilot · Executable variants and assertions missing. · design/delivery/full-pilot.md#L60-L61
-- planned · partial · lab · Week 8 boundary · timing week-end · Session 9 · Identify executed journeys, missed violations, release compliance and supported repairs. · assessment/quizzes/quiz/QUIZ-09.ncl · checks 1–4
-- planned · partial · lab · Week 8 boundary · timing week-end · Session 10 · Workflow journey identification recurs. · assessment/quizzes/quiz/QUIZ-10.ncl · check 5
-- planned · partial · lab · Week 8 boundary · timing week-end · Exam transfer · Choose a separating input and adapt the check independently.
-  Prescribed directions alone cannot demonstrate this. · design/assessment/exam.md#L32-L40
-- planned · partial · lab · Week 8 boundary · timing week-end · Defense pilot · Changed-input prediction proposed.
-  No fixed vote-counting item established. · assessment/exam.md#L34-L42
-- planned · partial · lab · Week 8 boundary · timing week-end · Software Project · Historical quality gates and relevant automated tests.
-  No incoming diagnostic or confirmed future requirement. · external/swp_26/Assignment_04.md#L161-L184
-- assumptions · CMP:interpret-ci-run · Earlier workflow inspection expected.
+- CMP:interpret-ci-run · Earlier workflow inspection expected.
   Independent interpretation of a job report remains unverified. · design/plans/plan/PLAN-08/plan.ncl · requires (revision)
-- assumptions · CMP:evaluate-check · Prior tally comparison includes a distinguishing example.
+- CMP:evaluate-check · Prior tally comparison includes a distinguishing example.
   It cannot establish unaided case selection. · labs/lab-07/lab/exercises/exercise-04/README.md#design-a-check
 
 ### PLAN-09
 
-[Review source](plans/plan/PLAN-09/coverage.ncl)
+[Plan source](plans/plan/PLAN-09/plan.ncl)
 
-- planned · partial · quiz · QUIZ-09 · timing quiz-start · Opening quiz · Four Week 8 decisions and Week 7 vote selection.
-  Earlier prescribed repairs leave independent selection uncertain. · assessment/quizzes/quiz/QUIZ-09.ncl · checks 1–5
-- authored · unavailable · quiz · QUIZ-09 · timing quiz-start · Question evidence · Blueprint only.
-  No actual alternatives or stimuli. · assessment/quizzes/quiz/QUIZ-09.md · Draft coverage
-- authored · unavailable · lab · Week 9 boundary · timing week-end · Lecture · Focus statement only.
-  No dashboard, log extract or trace timeline to inspect. · lectures/lecture-09/session.ncl · focus
-- authored · partial · lab · Week 9 boundary · timing week-end · Reading · Linked passages lack a scheduled completion point.
-  No earlier teaching credit. · design/delivery/evaluate-evidence.md#L121-L122
-- authored · partial · lab · Week 9 boundary · timing week-end · Telemetry passage · Explains pre-dispatch IDs, ingestion delay, repeated errors and nested spans.
-  Requires matching deployment and time window. · wiki/observability.md#L10-L43
-- authored · partial · lab · Week 9 boundary · timing week-end · Worked correlation · Two same-second requests distinguished by response ID.
-  Timeout without response requires a different ID source. · wiki/examples/wrong-temperature.md#L9-L25
-- authored · partial · lab · Week 9 boundary · timing week-end · Quality reading · Linked examples have no deadline.
-  The latency target is illustrative. · design/delivery/evaluate-evidence.md#L237-L244
-- authored · partial · lab · Week 9 boundary · timing week-end · Workload passage · Compares bursts with spaced starts and includes timeouts.
-  Requires checking missing starts and computing fractions. · wiki/quality.md#L25-L48
-- authored · partial · lab · Week 9 boundary · timing week-end · Timing passage · Client transfer and handler duration use different endpoints.
-  No scheduled reading credit. · wiki/testing.md#L40-L49
-- authored · partial · lab · Week 9 boundary · timing week-end · Content check · Timely status alone misses incorrect bodies.
-  The download example has a different workload. · wiki/examples/wrong-file.md#L20-L28
-- planned · partial · lab · Week 9 boundary · timing week-end · Closed-poll report · Illustration only.
-  Ten sessions, 100 ms spacing and 1,000 measured starts.
-  Correct complete bodies within 500 ms qualify. 989 falls short of 990.
-  Omitting two timeouts reverses the verdict. · design/delivery/evaluate-evidence.md#L246-L281
-- authored · partial · lab · Week 9 boundary · timing week-end · Draft prompts · No implementation, query, client invocation, dashboard snapshots or dispatch log.
-  Within-exercise order unresolved. · design/plans/plan/PLAN-09/brief.md · EX@LAB-09//EX-01–04
-- planned · partial · lab · Week 9 boundary · timing week-end · Starter requirements · Shared identifiers, events, filters and dispatch times requested.
-  No student instrumentation or load generator required. · labs/lab-09/lab/lab.ncl · software-requirements
-- authored · unavailable · lab · Week 9 boundary · timing week-end · Pilot · Executable results endpoint, seeded workload and test missing.
-  Cannot verify actual dispatch spacing or outcomes. · design/delivery/full-pilot.md#L68-L70
-- planned · partial · lab · Week 9 boundary · timing week-end · Session 10 · Cross-service tracing, distinct failures, dashboard discrepancy and reliability verdict.
-  Single-process tracing alone leaves transfer uncertain. · assessment/quizzes/quiz/QUIZ-10.ncl · checks 1–4
-- planned · partial · lab · Week 9 boundary · timing week-end · Exam transfer · Match evidence across a boundary for the same input and distinguish explanations.
-  No mandated telemetry tool. · design/assessment/exam.md#L23-L31
-- planned · partial · lab · Week 9 boundary · timing week-end · Candidate case · Distinct entities and option counts use different units.
-  No fixed timeout assessment identified. · assessment/exam.md#L7-L14
-- planned · partial · lab · Week 9 boundary · timing week-end · Software Project · Historical customer trial support.
-  No specified staging latency target or prior proficiency inferred. · external/swp_26/Assignment_06.md#L181-L206
-- assumptions · CMP:trace-behavior · Prior staging and handler work expected.
+- CMP:trace-behavior · Prior staging and handler work expected.
   Timeout correlation without a response remains unverified. · design/plans/plan/PLAN-09/plan.ncl · requires
-- assumptions · TOOL@TOPIC:integration//git · Select a revision check only if evidence suggests stale deployment. · design/delivery/evaluate-evidence.md#L202-L206
-- assumptions · TOOL@TOPIC:containers/storage//docker · Select a service check if evidence suggests a stopped service.
+- TOOL@TOPIC:integration//git · Select a revision check only if evidence suggests stale deployment. · design/delivery/evaluate-evidence.md#L202-L206
+- TOOL@TOPIC:containers/storage//docker · Select a service check if evidence suggests a stopped service.
   No universal Docker requirement. · design/delivery/evaluate-evidence.md#L202-L206
 
 ### PLAN-10
 
-[Review source](plans/plan/PLAN-10/coverage.ncl)
+[Plan source](plans/plan/PLAN-10/plan.ncl)
 
-- authored · partial · quiz · QUIZ-10 · timing quiz-start · Quiz handover · Submit before investigation.
-  EX-01 and the opening quiz describe one sitting. · labs/lab-10/lab/exercises/exercise-01/README.md#submission
-- planned · partial · quiz · QUIZ-10 · timing quiz-start · Final quiz · Four Week 9 actions and Week 8 CI recall.
-  Cross-service tracing extends the single-process example. · assessment/quizzes/quiz/QUIZ-10.ncl · checks 1–5
-- authored · unavailable · quiz · QUIZ-10 · timing quiz-start · Question evidence · Coverage table only.
-  No actual stimuli or alternatives. · assessment/quizzes/quiz/QUIZ-10.md · Draft coverage
-- authored · unavailable · exam · Week 10 boundary · timing week-end · Lecture · No incident walkthrough or supporting slides beyond the focus. · lectures/lecture-10/session.ncl · focus
-- planned · partial · exam · Week 10 boundary · timing week-end · References · Requirements read during the investigation.
-  References and visible changes allowed.
-  No earlier reading deadline.
-  Individual work without peers or AI. · design/assessment/exam.md#L13-L26
-- authored · partial · exam · Week 10 boundary · timing week-end · Prior preparation · Earlier practice supplies an example input and patch commands.
-  Independent selection and separate workspace management remain uncertain. · labs/lab-07/lab/exercises/exercise-04/README.md#design-a-check
-- authored · partial · exam · Week 10 boundary · timing week-end · Practice reading · Illustrates alternative explanations and comparison from equal seeds.
-  Requires interpreting update order.
-  No guaranteed completion or equivalence to the prototype. · design/assessment/grading.md#L81-L109
-- authored · partial · exam · Week 10 boundary · timing week-end · Working starter · Dev setup, build and test commands provided.
-  A working start precedes fault injection. · labs/lab-10/README.md#run-the-prototype
-- authored · partial · exam · Week 10 boundary · timing week-end · Correlation · Response and event share ID and revision.
-  Background delivery can fail independently. · labs/lab-10/backend/presentation/http.py#L55-L70
-- authored · partial · exam · Week 10 boundary · timing week-end · Results boundary · Distinguish repository inputs from computed output. · labs/lab-10/backend/application/use_cases.py#L51-L53
-- authored · partial · exam · Week 10 boundary · timing week-end · Stored choices · Poll-filtered current choices feed the calculation. · labs/lab-10/backend/infrastructure/postgres.py#L78-L84
-- authored · partial · exam · Week 10 boundary · timing week-end · Existing check · Changed vote, stored choices and results sampled.
-  No explicit designation as the assigned incomplete exam check. · labs/lab-10/backend/tests/test_app.py#L50-L76
-- authored · partial · exam · Week 10 boundary · timing week-end · Fault · Prototype change targets the tally function.
-  No claim about the final assigned incident. · labs/lab-10/lab/exercises/exercise-04/change.patch#L1-L8
-- authored · partial · exam · Week 10 boundary · timing week-end · First candidate · Apply to the faulty copy and compare with requirements. · labs/lab-10/lab/exercises/exercise-04/candidate-a.patch#L1-L8
-- authored · partial · exam · Week 10 boundary · timing week-end · Second candidate · Use a separate faulty copy and the same initial data. · labs/lab-10/lab/exercises/exercise-04/candidate-b.patch#L1-L12
-- planned · partial · exam · Week 10 boundary · timing week-end · Timing · 15-minute quiz followed by 165 flexible minutes.
-  The timing sheet cannot prove exact operation order. · design/assessment/exam.md#L86-L99
-- planned · partial · exam · Week 10 boundary · timing week-end · Sitting preparation · Variant isolation, reset and receipt rehearsal proposed.
-  Assigned package and live submission service unverified. · assessment/exam.md#L50-L65
-- planned · partial · exam · Week 10 boundary · timing week-end · Optional early defense · Only after submission if a slot exists.
-  No universal Week 10 changed-case defense assumed. · design/assessment/exam.md#L61-L74
-- planned · partial · exam · Week 10 boundary · timing week-end · Software Project · Historical bug report template expectation.
-  Exam report prompts do not require creating an issue. · external/swp_26/Assignment_03.md#L81
-- assumptions · CMP:trace-behavior · Prior handler investigation expected.
+- CMP:trace-behavior · Prior handler investigation expected.
   No diagnostic of independent boundary selection. · design/plans/plan/PLAN-10/plan.ncl · requires, check
-- assumptions · CMP:evaluate-repairs · Earlier counting and quality practice precede the workshop.
+- CMP:evaluate-repairs · Earlier counting and quality practice precede the workshop.
   Supplied examples do not establish independent case design. · design/plans/plan/PLAN-10/plan.ncl · requires, limit
 
 ### PLAN-11
 
-[Review source](plans/plan/PLAN-11/coverage.ncl)
+[Plan source](plans/plan/PLAN-11/plan.ncl)
 
-- planned · complete · exam · Scheduled defense completed · timing week-end · Session format · No Week 11 lecture.
-  The individual defense is the scheduled session. · design/curriculum/weeks.md#L84
-- planned · complete · exam · Scheduled defense completed · timing week-end · Participation and quiz · Session 10 opened with the final quiz.
-  Early passes are excused.
-  Only remaining students defend in session 11. · design/assessment/assessment.md#L301-L305
-- authored · partial · exam · Scheduled defense completed · timing week-end · Reading and tools · Public practice incident and minimums recommended without a completion deadline.
-  No prior teaching credit. · design/assessment/exam.md#L74-L78
-- authored · partial · exam · Scheduled defense completed · timing week-end · Minimums · Investigation and evaluation use submitted evidence.
-  Live independence is a separate provisional judgment. · design/assessment/grading.md#L8-L21
-- authored · partial · exam · Scheduled defense completed · timing week-end · Practice questions · Changed input requires following update order.
-  Changed observation requires matching a response to the displayed case.
-  Worked answers leave independent choice unverified. · design/assessment/grading.md#L129-L140
-- authored · partial · exam · Scheduled defense completed · timing week-end · Earlier oral practice · A partner changes an input and students predict both outputs aloud.
-  Example inputs and help may supply the decision. · labs/lab-07/lab/exercises/exercise-04/README.md#L73-L80
-- authored · partial · exam · Scheduled defense completed · timing week-end · Earlier investigation · Individual comparison and written justification are requested.
-  A submission alone cannot demonstrate live adaptation. · labs/lab-10/lab/exercises/exercise-04/README.md#L7-L17
-- authored · partial · exam · Scheduled defense completed · timing week-end · Available prototype commands · Compose and psql reset practice data.
-  The guide matches request IDs to events and supplies a log fallback.
-  No evidence of a frozen student environment. · labs/lab-10/lab/setup.md#L44-L63
-- authored · partial · exam · Scheduled defense completed · timing week-end · Repair copies · Patch and rebuild commands use separate copies and fresh data.
-  Retention instructions extend to submission only. · labs/lab-10/lab/setup.md#L65-L81
-- authored · unavailable · exam · Scheduled defense completed · timing week-end · Defense workspace · No separate exercise or verified Week 11 starter, restore command or frozen fixture.
-  Replay capability remains unverified. · design/plans/plan/PLAN-11/brief.md#L12-L28
-- planned · partial · exam · Scheduled defense completed · timing week-end · Sampling · One trace and one changed condition per student.
-  No guarantee that every fault family or quality scenario is sampled. · design/assessment/assessment.md#L141-L146
-- planned · partial · exam · Scheduled defense completed · timing week-end · Hint boundary · A neutral reminder preserves independent credit.
-  If a hint supplies the decision, record it and seek fresh evidence.
-  No observed student results supplied. · design/assessment/grading.md#L68-L75
-- planned · partial · exam · Scheduled defense completed · timing week-end · Candidate follow-ups · Changed inputs and observations are candidates.
-  A debugger prompt is optional.
-  No assigned variant inferred. · assessment/exam.md#L42-L48
-- planned · partial · exam · Scheduled defense completed · timing week-end · Rehearsal · Separate repair trials, preserved submissions and resettable defense instances require rehearsal. · assessment/exam.md#L62-L68
-- planned · partial · exam · Scheduled defense completed · timing week-end · Provisional timing · Five minutes for evidence and one for recording and transition.
-  Reserve time is shared.
-  Capacity has not been demonstrated. · design/assessment/exam.md#L109-L128
-- planned · partial · exam · Scheduled defense completed · timing week-end · Technical handover · Customer confirmation and handover scope extend beyond the defense.
-  No prior student proficiency inferred. · external/swp_26/Assignment_06.md#L255-L263
-- assumptions · CMP:run-known-revision · Have the frozen Week 10 revision and fixture ready before the individual slot.
+- CMP:run-known-revision · Have the frozen Week 10 revision and fixture ready before the individual slot.
   No incoming diagnostic. · design/assessment/exam.md#lab-11-timing-sheet
-- assumptions · Keep replay edits separate from the frozen submission · Use original inputs and both repairs while preserving submitted work. · design/plans/plan/PLAN-11/plan.ncl · software-requirements
+- Keep replay edits separate from the frozen submission · Use original inputs and both repairs while preserving submitted work. · design/plans/plan/PLAN-11/plan.ncl · software-requirements

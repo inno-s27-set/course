@@ -1,17 +1,70 @@
 ---
 id: TASK-258
 title: Retire weekly coverage.ncl files and their review workflow
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@codex'
 created_date: '2026-12-27T20:49:28Z'
+updated_date: '2026-12-27T21:19:35Z'
 labels:
   - curriculum
 dependencies:
   - TASK-257
 references:
   - design/curriculum/reviews/README.md
+  - TASK-192
 documentation:
   - doc-15
+modified_files:
+  - design/assumptions/README.md
+  - design/coverage.md
+  - design/curriculum/coverage-types.ncl
+  - design/curriculum/reviews/README.md
+  - design/curriculum/reviews/findings.md
+  - design/curriculum/reviews/inventory.md
+  - design/curriculum/tools.md
+  - design/helpers/README.md
+  - design/helpers/course_coverage.py
+  - design/helpers/fixtures/coverage.ncl
+  - design/helpers/render/render_coverage.py
+  - design/helpers/render/weekly_intent.py
+  - design/helpers/tests/test_course_coverage.py
+  - design/model.md
+  - design/plans/plan.ncl
+  - design/plans/plan/PLAN-01/README.md
+  - design/plans/plan/PLAN-01/coverage.ncl
+  - design/plans/plan/PLAN-01/plan.ncl
+  - design/plans/plan/PLAN-02/README.md
+  - design/plans/plan/PLAN-02/coverage.ncl
+  - design/plans/plan/PLAN-02/plan.ncl
+  - design/plans/plan/PLAN-03/README.md
+  - design/plans/plan/PLAN-03/coverage.ncl
+  - design/plans/plan/PLAN-03/plan.ncl
+  - design/plans/plan/PLAN-04/README.md
+  - design/plans/plan/PLAN-04/coverage.ncl
+  - design/plans/plan/PLAN-04/plan.ncl
+  - design/plans/plan/PLAN-05/README.md
+  - design/plans/plan/PLAN-05/coverage.ncl
+  - design/plans/plan/PLAN-05/plan.ncl
+  - design/plans/plan/PLAN-06/README.md
+  - design/plans/plan/PLAN-06/coverage.ncl
+  - design/plans/plan/PLAN-06/plan.ncl
+  - design/plans/plan/PLAN-07/README.md
+  - design/plans/plan/PLAN-07/coverage.ncl
+  - design/plans/plan/PLAN-07/plan.ncl
+  - design/plans/plan/PLAN-08/README.md
+  - design/plans/plan/PLAN-08/coverage.ncl
+  - design/plans/plan/PLAN-08/plan.ncl
+  - design/plans/plan/PLAN-09/README.md
+  - design/plans/plan/PLAN-09/coverage.ncl
+  - design/plans/plan/PLAN-09/plan.ncl
+  - design/plans/plan/PLAN-10/README.md
+  - design/plans/plan/PLAN-10/coverage.ncl
+  - design/plans/plan/PLAN-10/plan.ncl
+  - design/plans/plan/PLAN-11/README.md
+  - design/plans/plan/PLAN-11/coverage.ncl
+  - design/plans/plan/PLAN-11/plan.ncl
+  - design/plans/review.md
 ordinal: 168000
 ---
 
@@ -23,16 +76,38 @@ The eleven manually maintained reviews can drift from the activities they descri
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 All eleven weekly coverage.ncl files, imports and obsolete review dependencies are gone. No replacement weekly inventory is required. Unrelated lecture helpers remain intact.
-- [ ] #2 Account for scoped assumptions and observations, and retain unresolved actionable findings in linked Backlog work, reusing TASK-192 where applicable.
-- [ ] #3 Instructor coverage and student revision regenerate from current sources with private evidence protected. Tests show missing materials cannot silently produce confirmed gaps or readiness.
-- [ ] #4 Update author guidance, generated links and fixtures. Verify all plans, affected reports, regression tests and links.
+- [x] #1 All eleven weekly coverage.ncl files, imports and obsolete review dependencies are gone. No replacement weekly inventory is required. Unrelated lecture helpers remain intact.
+- [x] #2 Account for scoped assumptions and observations, and retain unresolved actionable findings in linked Backlog work, reusing TASK-192 where applicable.
+- [x] #3 Instructor coverage and student revision regenerate from current sources with private evidence protected. Tests show missing materials cannot silently produce confirmed gaps or readiness.
+- [x] #4 Update author guidance, generated links and fixtures. Verify all plans, affected reports, regression tests and links.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are verified and subtasks completed.
-- [ ] #2 Implementation notes briefly explain significant decisions, tradeoffs and rejected alternatives where relevant.
-- [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
-- [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
+- [x] #1 All acceptance criteria are verified and subtasks completed.
+- [x] #2 Implementation notes briefly explain significant decisions, tradeoffs and rejected alternatives where relevant.
+- [x] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
+- [x] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Audit assumptions, observations and unresolved limits against current plans and TASK-192.
+2. Remove weekly imports, contracts and review-based judgments. Render scoped background from plans and preserve unknowns.
+3. Update fixtures, guidance and links, regenerate outputs and verify plans, privacy and regressions.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Audited all eleven exports against the plan background references. All 19 scoped claims already belong to inputs.assumed.background. Entry and diagnostics were empty throughout. Of 169 boundaries, the only three complete ones concerned schedule, format or participation and covered no items. Removed the boundary model instead of maintaining a parallel inventory. TASK-192 retains the unresolved paths and source limitations, linked to the historical findings.
+
+Validated all 11 plans. Compared all item evidence and 19 claims against HEAD after removing retired links. Revision regenerated byte-for-byte. All eight affected renderer drift checks passed, as did wiki, record, registry and lab README checks, git diff --check and 3,153 local link checks. Full suite passed (362 tests), then the expanded coverage suite passed separately (18 tests including the additional private assessment regression). No required checks skipped.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Retired all eleven weekly coverage files, their imports and review judgments. The reports use current plan and activity sources. All 253 demand paths retain their evidence and unknown status. Student revision is unchanged. Plans, regression tests, report drift checks and local links passed. TASK-192 tracks remaining assessment evidence and introduction-only findings.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -8,7 +8,6 @@ let r = import "../../../registry.ncl" in
     tools = [r.tools.python-debugger],
     scope = "Pause a second request and explain the result from the caller and the value at the decision.",
   },
-  coverage = (import "./coverage.ncl") & { assumptions = inputs.assumed.background },
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").handler,
   quiz = "QUIZ-06",
   key = "handler",

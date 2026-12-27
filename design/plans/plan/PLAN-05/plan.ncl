@@ -11,7 +11,6 @@ let r = import "../../../registry.ncl" in
     tools = [r.tools.browser-devtools],
     scope = "Distinguish missing authentication from denied access on a changed request.",
   },
-  coverage = (import "./coverage.ncl") & { assumptions = inputs.assumed.background },
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").access,
   practice-evidence = [
     {

@@ -4,12 +4,15 @@ title: Verify preparation evidence through assessment demands across weeks
 status: To Do
 assignee: []
 created_date: '2026-12-25T10:11:52Z'
+updated_date: '2026-12-27T21:16:35Z'
 labels:
   - curriculum
 dependencies: []
 references:
   - design/curriculum/reviews
   - design/coverage.md
+  - TASK-258
+  - design/curriculum/reviews/findings.md
 documentation:
   - doc-9
 ordinal: 138000
@@ -35,3 +38,9 @@ TASK-191.18 found no item-scoped complete reviews. Prioritize the Week 2–10 qu
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-258 retired the review files at baseline 34dbe27. No entry justifications, diagnostic results or item-scoped complete reviews existed. Trace the scheduled quiz operations and their actual support before crediting transfer. Check individual checkout and file selection after paired setup, private replay versus deployed evidence, trace reading versus live debugging, and changed-case repair choices after hints. Separate the optional Week 10 defense from Week 11 participation. Verify starter, CI, workspace and rehearsal availability against the pinned materials. Linked readings without deadlines and historical Software Project expectations cannot supply preparation. Reconcile the historical pgAdmin and Week 9 findings with the current report, including the other introduction-only warnings for reproducing discrepancies, measurement boundaries, record selection, Python debugger, Nix, OpenObserve and pytest. Preserve evidence and limits with the investigation.
+<!-- SECTION:NOTES:END -->

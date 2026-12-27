@@ -11,7 +11,7 @@ Record the evidence and update the status to `confirmed` or `refuted` when the r
 [Regenerate the pages and index](../helpers/README.md#edit-an-assumption) after each change.
 
 For scoped predictions about prior learning, use the [coverage claims](coverage.ncl).
-Reference each claim by key from the relevant plan’s [instructor judgments](../curriculum/reviews/README.md).
+Reference each claim by key from the relevant plan’s [assumed background](../helpers/README.md#weekly-intent).
 These predictions provide no entry credit.
 
 ## Index

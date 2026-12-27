@@ -18,7 +18,6 @@ let lookup = session.activity.lookup in
     competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate],
     scope = "Predict the tally for another poll, adapt the supplied filter and explain what the original check missed.",
   },
-  coverage = (import "./coverage.ncl") & { assumptions = inputs.assumed.background },
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").count,
   quiz = "QUIZ-07",
   key = "count",

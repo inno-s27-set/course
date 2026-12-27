@@ -178,8 +178,9 @@ Revision has 148 teaching rows and two closing reviews.
 
 TASK-248 compared both reports with the snapshot above.
 Immediately before the switch, only the edit notice and eleven review links differed from that snapshot.
-Each [weekly plan](../../plans/README.md) now imports its own `coverage.ncl`.
-All 169 limits and 19 assumptions are unchanged.
+At that revision the [weekly plans](../../plans/README.md) imported all 169 limits and 19 assumptions.
+TASK-258 later retired the review files.
+Plans retain the scoped assumptions directly.
 
 Comparing paths by week, evidence stream, ordered items and roles, resolved position, severity and both judgments left 625 matches and three duplicate paths.
 The 443 planned and 151 authored events retain the six cross-stream matches.

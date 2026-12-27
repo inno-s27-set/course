@@ -13,7 +13,6 @@ let Intent = contracts.learning-targets & { scope | optional | contracts.text } 
 let Plan = {
   inputs | optional | { assumed | Intent & { background | optional | coverage-types.Assumptions } },
   outcomes | optional | { expected | Intent },
-  coverage | optional | coverage-types.Judgments,
   question | optional | contracts.text,
   problem | optional | contracts.problem,
   quiz | optional | String,

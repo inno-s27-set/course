@@ -316,7 +316,7 @@ Compare the first use of each demand under the stated guidance.
 Unordered uses remain separate.
 Checks never supply preparation.
 Unsupported means no suitable preparation or assumption is mapped.
-Actual coverage remains unknown outside the [review limits](../../../coverage.md#plan-07).
+Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
 - **Unknown mapping** · `CMP:explain-transformation` · level unknown — Check · [W7 quiz · CHECK@QUIZ-07//q1](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Predict the valid vote branch · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution.
