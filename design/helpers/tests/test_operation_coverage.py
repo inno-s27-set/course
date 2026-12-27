@@ -2,7 +2,7 @@
 import pytest
 
 from course_coverage import analyze, scheduled_events
-from plans import (HELPERS, check_targets, entry_requirements, export_nickel, load_registry,
+from plans import (HELPERS, check_targets, check_tools, operation_tools, entry_requirements, export_nickel, load_registry,
                    prepare_check, validate_operation)
 from render.progression import occurrences, preparation_gaps, weekly_outcomes
 from render.render_coverage import describe
@@ -84,7 +84,7 @@ def test_role_and_tool_boundaries(example):
     op, = step["operations"]
     check = example["quiz"]["checks"][0]
     plan = dict(id="PLAN-04", week=4, lecture=dict(activities=[step]), **{"quiz-questions": [check]})
-    check["tested-tools"] = op["tools"]
+    check["operations"][0]["tools"] = dict(targeted=op["tools"])
     check["kind"] = "Quiz"
     op["role"] = "introduce"
     course = analyze({4: plan})
@@ -149,7 +149,7 @@ def test_route_demo_accepts_equivalent_methods_without_testing_tools():
     assert "only the laptop fails" in diagnose["action"]
     assert "VM success rules out loopback-only publication" in diagnose["result"]
     assert diagnose["knowledge"][0]["actions"] == ["apply"]
-    assert all(not op.get("tools") for op in (explain, diagnose))
+    assert all(not operation_tools(op) for op in (explain, diagnose))
     assert "Accept other methods, tools and orders" in "\n".join(instructor_checkpoint(exercise))
 
     registry = load_registry(HELPERS.parent)
@@ -160,7 +160,7 @@ def test_route_demo_accepts_equivalent_methods_without_testing_tools():
         assert check_targets(route) == targets
         events = list(scheduled_events(dict(id="PLAN-04", checks=[route])))
         uses = [e for e in events if e.item.startswith("TOOL@")]
-        assert {e.item for e in uses} == set(tools + match["tools"])
+        assert {e.item for e in uses} == set(operation_tools(verify) + operation_tools(match))
         assert all(e.role == "mention" for e in uses)
 
 
@@ -172,7 +172,6 @@ def test_route_demo_accepts_equivalent_methods_without_testing_tools():
     ("student", "practise", "practise", "unknown"),
 ])
 def test_tool_roles(example, actor, role, expected, guidance):
-    from plans import operation_tools
     from render.render_tools import coverage, inventory
 
     step = example["activity"]
@@ -199,7 +198,6 @@ def test_tool_roles(example, actor, role, expected, guidance):
 @pytest.mark.parametrize("quiz", [True, False])
 def test_assessed_tool_occurrences(example, quiz):
     from course_coverage import check_rollups
-    from plans import check_tools
 
     check = (example["quiz"] if quiz else example["exercise"]["checkpoint"])["checks"][0]
     registry = load_registry(HELPERS.parent)
@@ -212,9 +210,10 @@ def test_assessed_tool_occurrences(example, quiz):
     first["tools"] = dict(supporting=[docker], targeted=[curl],
                           details=[dict(item=curl, support="URL", source="prompt", scope="Send")])
     assert check_tools(check) == ([curl], False)
-    check["tested-tools"] = [curl, docker]
-    assert check_tools(check) == ([curl], True)
+    with pytest.raises(ValueError, match="tested-tools"):
+        prepare_check({**check, "tested-tools": []}, registry)
     last["tools"] = dict(targeted=[curl])
+    assert check_tools(check) == ([curl], True)
     prepare_check(check, registry)
     events = [e for e in scheduled_events(plan) if e.item in (curl, docker)]
     assert [(e.item, e.role) for e in events] == [(docker, "mention"), (curl, "check"), (curl, "check")]

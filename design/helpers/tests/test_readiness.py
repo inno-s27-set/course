@@ -51,6 +51,20 @@ class ReadinessTests(unittest.TestCase):
         self.assertIn("Reviewed absence", page)
         self.assertIn("Inapplicable to the defense", page)
 
+    def test_paper_question_and_partial_checkpoint(self):
+        question = self.plan["quiz-questions"][0]
+        check = self.plan["checks"][0]
+
+        def gaps():
+            return [gap for gap in design_gaps(self.plan, self.profiles)[2] if "assessed tools" in gap]
+
+        self.assertEqual(gaps(), [])
+        del question["operations"][0]["tools"]["targeted"]
+        del check["operations"][0]["tools"]
+        self.assertEqual(gaps(), [f"{question['id']} assessed tools unknown", f"{check['id']} assessed tools unknown"])
+        self.profiles[check["id"]] = ["Proposed", "Practice"]
+        self.assertEqual(gaps(), [f"{question['id']} assessed tools unknown"])
+
     def test_unknown_tools_and_incomplete_coverage(self):
         del self.plan["activities"][0]["operations"][0]["tools"]
         self.plan["activities"][0].pop("exercise")

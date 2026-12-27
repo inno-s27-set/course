@@ -554,7 +554,7 @@ The lab owns the environment, stack, shared requirements, schedule and routine m
 Each exercise owns its budget, prerequisites, tasks, supplied resources, support, results, capabilities and distinct evidence prompts.
 Select an activity by key with `source.activity.inspect` and join its supplied resources with `teaching.resources`.
 Keep weekly context and sequencing in the plan.
-Record tested tools and evidence limits on each check.
+Record evidence limits on the check and classify tools on each solution operation.
 
 > **Example.**
 > In [Week 7](../plans/plan/PLAN-07/README.md#assessment-coverage), the first exercise’s baseline demonstration uses `capabilities.baseline` for its software requirement.
@@ -1116,7 +1116,7 @@ Each category is independent.
   They yield no new practice or assessment evidence.
 - For quiz questions and exercise checks classified as `Sample` in [competencies.ncl](../curriculum/competencies.ncl), declare `tools.targeted` on each solution operation.
   Use `targeted = []` when the operation assesses no tool, including paper responses.
-  Missing declarations leave the assessment incomplete unless a legacy `tested-tools` list supplies the remaining information.
+  Omitting `targeted` leaves the assessment incomplete, even when the operation lists supporting tools.
   Each tool counts once per check, with evidence retained for every targeted operation.
 
 A question mark alongside named tools means the list may be incomplete.

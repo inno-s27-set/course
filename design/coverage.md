@@ -1634,8 +1634,6 @@ See [assumed background](#assumed-background) for staff expectations.
 
 **Planned · used**
 
-- [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · operation OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services · mention · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo
-- [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · mention · unknown · guided · CHECK@LAB-03//EX-04//mount-demo
 - [W4](plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//verify-route · mention · unknown · guided · CHECK@LAB-04//EX-03//route-demo
 - [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · mention · unknown · guided · Supply startup and reset commands. · ACT@LAB-07//EX-01//start
 - [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · mention · unknown · unknown · PLAN-10/lecture
@@ -1649,7 +1647,7 @@ See [assumed background](#assumed-background) for staff expectations.
 - TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / sufficient · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//retry-and-verify · practise · procedure · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
   A &#91;restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
   Deleting volumes destroys evidence. · ACT@LAB-03//EX-02//recover · earlier teaching W3 practise · uncertain teaching W3 practise
-- TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo · earlier teaching W3 practise · uncertain teaching W3 practise
+- TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · operation OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo · earlier teaching W3 practise · uncertain teaching W3 practise
 - TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · practise · procedure · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare · later teaching W3 practise · uncertain teaching W3 practise
 - TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / sufficient · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · practise · procedure · guided · Supply the replacement command.
@@ -1665,7 +1663,7 @@ See [assumed background](#assumed-background) for staff expectations.
 - TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / sufficient · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · practise · procedure · guided · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data. · ACT@LAB-03//EX-04//repair · earlier teaching W3 practise · uncertain teaching W3 practise
-- TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · earlier teaching W3 practise · uncertain teaching W3 practise
+- TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · earlier teaching W3 practise · uncertain teaching W3 practise
 - TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//inspect-publication-route · assume · unknown · unknown · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence. · ACT@LAB-04//EX-02//probe · earlier teaching W3 practise
@@ -1709,8 +1707,6 @@ See [assumed background](#assumed-background) for staff expectations.
 
 **Planned · used**
 
-- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//compare-choices · mention · unknown · guided · CHECK@LAB-07//EX-02//filter-demo
-- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs · mention · unknown · guided · CHECK@LAB-07//EX-03//replay-demo
 - [W10](plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · mention · unknown · unknown · PLAN-10/lecture
 - TOOL@TOPIC:database//psql · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//adapt-lookup · practise · procedure · independent · Supply the two-column lookup for Ben in poll 17 and ask for Ana’s row. · ACT@LAB-07//EX-02//inspect · changed case · later teaching W7 practise · uncertain teaching W7 practise
 - TOOL@TOPIC:database//psql · **unknown** · unknown / sufficient · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//save-choices · practise · procedure · independent · Attempt individually.
@@ -1718,10 +1714,10 @@ See [assumed background](#assumed-background) for staff expectations.
 - TOOL@TOPIC:database//psql · **unknown** · unknown / sufficient · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//repeat-lookup · practise · procedure · independent · Attempt individually.
   Record progress at ten minutes or the first hint. · ACT@LAB-07//EX-02//inspect · earlier teaching W7 practise · later teaching W7 practise · uncertain teaching W7 practise
 - TOOL@TOPIC:database//psql · **unknown** · unknown / sufficient · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//join-accounts · practise · procedure · guided · Offer missing steps after recording the first attempt. · ACT@LAB-07//EX-02//join · earlier teaching W7 practise · uncertain teaching W7 practise
-- TOOL@TOPIC:database//psql · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-02//filter-demo · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · earlier teaching W7 practise · uncertain teaching W7 practise
+- TOOL@TOPIC:database//psql · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-02//filter-demo · operation OP@LAB-07//EX-02//CHECK:filter-demo//compare-choices · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · earlier teaching W7 practise · uncertain teaching W7 practise
 - TOOL@TOPIC:database//psql · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//group-filtered-choices · practise · procedure · guided · Supply the grouping query and replay.
   Ask for predictions before revealing output. · ACT@LAB-07//EX-03//compare · uncertain teaching W7 practise
-- TOOL@TOPIC:database//psql · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W7 practise · uncertain teaching W7 practise
+- TOOL@TOPIC:database//psql · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W7 practise · uncertain teaching W7 practise
 
 **Authored · unused**
 
@@ -1894,7 +1890,6 @@ See [assumed background](#assumed-background) for staff expectations.
 - [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//submit-save · mention · unknown · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
   A &#91;restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
   Deleting volumes destroys evidence. · ACT@LAB-03//EX-02//recover
-- [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · operation OP@LAB-03//EX-02//CHECK:recovery-demo//retry · mention · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo
 - [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · mention · unknown · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount. · ACT@LAB-03//EX-03//compare
 - [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · mention · unknown · guided · Supply the replacement command.
@@ -1928,7 +1923,7 @@ See [assumed background](#assumed-background) for staff expectations.
 - TOOL@TOPIC:networking//curl · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//retry-and-verify · practise · procedure · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
   A &#91;restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
   Deleting volumes destroys evidence. · ACT@LAB-03//EX-02//recover
-- TOOL@TOPIC:networking//curl · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo · earlier teaching W3 practise
+- TOOL@TOPIC:networking//curl · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · operation OP@LAB-03//EX-02//CHECK:recovery-demo//retry · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo · earlier teaching W3 practise
 
 **Authored · unused**
 
@@ -2004,14 +1999,12 @@ See [assumed background](#assumed-background) for staff expectations.
 - [W2](plans/plan/PLAN-02/README.md) · assessment · CHECK@LAB-02//EX-04//staging · operation OP@LAB-02//EX-04//CHECK:staging//show · mention · unknown · guided · CHECK@LAB-02//EX-04//staging
 - [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · mention · unknown · guided · Supply the grouping query and replay.
   Ask for predictions before revealing output. · ACT@LAB-07//EX-03//compare
-- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-tallies · mention · unknown · guided · CHECK@LAB-07//EX-03//replay-demo
 - [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · mention · unknown · guided · Ask for a verdict against the rule for each candidate. · ACT@LAB-07//EX-04//judge
 - [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · mention · unknown · guided · Ask for a verdict against the rule for each candidate. · ACT@LAB-07//EX-04//judge
 - [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · mention · unknown · guided · Record any suggestion that supplied the check. · ACT@LAB-07//EX-04//vary
-- [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-04//repeat-demo · operation OP@LAB-07//EX-04//CHECK:repeat-demo//compare-candidates · mention · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo
 - TOOL@TOPIC:python//python-interpreter · **unknown** · earlier / unknown · [W1](plans/plan/PLAN-01/README.md) · lab · ACT@LAB-01//EX-01//checkout · exercise EX-01 · activity checkout · operation OP@LAB-01//EX-01//ACT:checkout//checkout · practise · procedure · guided · Verify the selected executable and version and invoke the first case. · Use the platform guide and TA installation help. · labs/lab-01/README.md#start-here · earlier teaching W1 demonstrate · later teaching W2 demonstrate
-- TOOL@TOPIC:python//python-interpreter · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W1 demonstrate, W1 practise, W2 demonstrate
-- TOOL@TOPIC:python//python-interpreter · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-04//repeat-demo · check · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo · earlier teaching W1 demonstrate, W1 practise, W2 demonstrate
+- TOOL@TOPIC:python//python-interpreter · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-tallies · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W1 demonstrate, W1 practise, W2 demonstrate
+- TOOL@TOPIC:python//python-interpreter · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-04//repeat-demo · operation OP@LAB-07//EX-04//CHECK:repeat-demo//compare-candidates · check · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo · earlier teaching W1 demonstrate, W1 practise, W2 demonstrate
 
 **Authored · unused**
 

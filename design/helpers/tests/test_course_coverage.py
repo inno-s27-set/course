@@ -241,7 +241,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_course_dependencies_and_background_privacy(self):
         course = load_course()
-        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 553})
+        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 546})
         for plan in course.plans.values():
             allowed = {q["id"] for q in plan.get("quiz-questions", [])}
             allowed.update(q["id"] for ex in plan.get("exercises", {}).values()
@@ -272,8 +272,11 @@ class CoverageTests(unittest.TestCase):
                             for d in course.demands))
         self.assertTrue(any(d.path[-1].unresolved for d in course.demands))
         scheduled = [e for e in course.events if e.at.get("check") == "CHECK@LAB-03//EX-02//recovery-demo"]
-        self.assertEqual({e.item for e in scheduled if e.role == "check" and e.item.startswith("TOOL@")},
-                         {"TOOL@TOPIC:containers/storage//docker-compose", "TOOL@TOPIC:networking//curl"})
+        prefix = "OP@LAB-03//EX-02//CHECK:recovery-demo//"
+        self.assertCountEqual(
+            [(e.at["operation"], e.item, e.role, e.guidance) for e in scheduled if e.item.startswith("TOOL@")],
+            [(prefix + "retry", "TOOL@TOPIC:networking//curl", "check", "guided"),
+             (prefix + "compare-services", "TOOL@TOPIC:containers/storage//docker-compose", "check", "guided")])
         self.assertTrue(all(e.at["_position"] for e in scheduled))
 
 

@@ -151,7 +151,7 @@ Further uses may be missing.
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//record-baseline · Record both container IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//restart-hung-app · Inspect the project and logs and restart only the hung application. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//retry-and-verify · Retry the save, look up the original vote and compare database identity and uptime. · guided
-- [W3 · CHECK@LAB-03//EX-02//recovery-demo](../plans/plan/PLAN-03/README.md#assessment-coverage) — Individual practical · Proposed, guided
+- [W3 · CHECK@LAB-03//EX-02//recovery-demo](../plans/plan/PLAN-03/README.md#assessment-coverage) — Individual practical · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services · Proposed, guided
 - [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-03//ACT:compare//restart-postgresql · Restart only PostgreSQL.
   After readiness, compare IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-03//ACT:compare//replace-postgresql · Replace only PostgreSQL.
@@ -162,7 +162,7 @@ Further uses may be missing.
   Replace PostgreSQL with records, then spare, then records again.
   Check the mount and vote after each replacement. · guided
 - [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided
-- [W3 · CHECK@LAB-03//EX-04//mount-demo](../plans/plan/PLAN-03/README.md#assessment-coverage) — Individual practical · Proposed, guided
+- [W3 · CHECK@LAB-03//EX-04//mount-demo](../plans/plan/PLAN-03/README.md#assessment-coverage) — Individual practical · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · Proposed, guided
 - [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · OP@LAB-04//EX-02//ACT:probe//inspect-publication-route · Inspect the running container’s publication and the Caddy route.
 - [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Assumed · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · Redeploy and compare the serving revision and routes.
 - [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-01//ACT:start//start-and-launch · Check the checkout, start the database, build the client and launch the server with the revision label. · guided
@@ -187,9 +187,9 @@ Further uses may be missing.
 - [W7 · ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:inspect//save-choices · Save the current choices for both polls before changing the vote. · independent
 - [W7 · ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:inspect//repeat-lookup · Repeat the lookup with the same filters. · independent
 - [W7 · ACT@LAB-07//EX-02//join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:join//join-accounts · Join the choices to accounts and compare with the saved rows from before the switch. · guided
-- [W7 · CHECK@LAB-07//EX-02//filter-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Agreed, guided
+- [W7 · CHECK@LAB-07//EX-02//filter-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · OP@LAB-07//EX-02//CHECK:filter-demo//compare-choices · Agreed, guided
 - [W7 · ACT@LAB-07//EX-03//compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-03//ACT:compare//group-filtered-choices · Group the choices with and without the poll filter. · guided
-- [W7 · CHECK@LAB-07//EX-03//replay-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Proposed, guided
+- [W7 · CHECK@LAB-07//EX-03//replay-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs · Proposed, guided
 - [W10 · lecture](../plans/plan/PLAN-10/plan.ncl#L21) — Mentioned
 
 <a id="tool-nix"></a>
@@ -288,7 +288,7 @@ Further uses may be missing.
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-02//ACT:recover//record-baseline · Record both container IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-02//ACT:recover//submit-save · Submit the prepared save for Bo. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//retry-and-verify · Retry the save, look up the original vote and compare database identity and uptime. · guided
-- [W3 · CHECK@LAB-03//EX-02//recovery-demo](../plans/plan/PLAN-03/README.md#assessment-coverage) — Individual practical · Proposed, guided
+- [W3 · CHECK@LAB-03//EX-02//recovery-demo](../plans/plan/PLAN-03/README.md#assessment-coverage) — Individual practical · OP@LAB-03//EX-02//CHECK:recovery-demo//retry · Proposed, guided
 - [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-03//ACT:compare//restart-postgresql · Restart only PostgreSQL.
   After readiness, compare IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-03//ACT:compare//replace-postgresql · Replace only PostgreSQL.
@@ -345,11 +345,11 @@ Further uses may be missing.
 - [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
 - [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
 - [W7 · ACT@LAB-07//EX-03//compare](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · Record the inputs and counts for the change, candidate A and the restored baseline. · guided
-- [W7 · CHECK@LAB-07//EX-03//replay-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Proposed, guided
+- [W7 · CHECK@LAB-07//EX-03//replay-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · OP@LAB-07//EX-03//CHECK:replay-demo//compare-tallies · Proposed, guided
 - [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:judge//run-both-functions · Run both functions on identical inputs and compare totals and per-choice counts. · guided
 - [W7 · ACT@LAB-07//EX-04//judge](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · Give a verdict for each function and rerun the chosen function on both cases. · guided
 - [W7 · ACT@LAB-07//EX-04//vary](../plans/plan/PLAN-07/README.md#operations-and-tools) — Mentioned · OP@LAB-07//EX-04//ACT:vary//predict-partner-output · Predict their outputs for the partner’s input and run the revised check. · guided
-- [W7 · CHECK@LAB-07//EX-04//repeat-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · Agreed, guided
+- [W7 · CHECK@LAB-07//EX-04//repeat-demo](../plans/plan/PLAN-07/README.md#assessment-coverage) — Individual practical · OP@LAB-07//EX-04//CHECK:repeat-demo//compare-candidates · Agreed, guided
 
 <a id="tool-uv"></a>
 

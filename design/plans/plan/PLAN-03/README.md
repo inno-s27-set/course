@@ -111,8 +111,7 @@ Incidental tool use earns no practice credit.
   - Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
     Deleting volumes destroys evidence.
-  - Incidental use · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.
   - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
@@ -128,8 +127,7 @@ Incidental tool use earns no practice credit.
   - Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
     Compare mount source and destination before and after replacement.
     The patch cannot restore discarded data.
-  - Incidental use · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
-  - Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Unknown mapping** · `CMP:prepare-change` · level unknown
   - Check · [W3 quiz · CHECK@QUIZ-03//q1](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
     No tool execution.
@@ -183,8 +181,7 @@ Incidental tool use earns no practice credit.
   - Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
     Deleting volumes destroys evidence.
-  - Incidental use · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//retry](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//retry](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Incidental use · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.
   - Incidental use · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
@@ -330,7 +327,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
     Deleting volumes destroys evidence.<br>Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
-    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
+    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
@@ -339,7 +336,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     Compare mount source and destination before and after replacement.
     The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
     Compare mount source and destination before and after replacement.
-    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Unknown order** · `LVL@CMP:recover-service//capture-baseline/basic` — Practice · [W3 lab · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup](../../../../labs/lab-03/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply a keyed lookup and uptime probe.
   - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//record-baseline](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
@@ -360,7 +357,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     Compare mount source and destination before and after replacement.
     The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
     Compare mount source and destination before and after replacement.
-    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `LVL@CMP:recover-service//isolate-restart/basic` — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//restart-hung-app](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
   A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
   Deleting volumes destroys evidence.
@@ -370,11 +367,15 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 - **Unsupported in mappings** · `LVL@CMP:recover-service//verify-recovery/basic` — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
   A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
   Deleting volumes destroys evidence.
+- **Earlier in week** · `TOOL@TOPIC:networking//curl` — Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//retry](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
+    A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
+    Deleting volumes destroys evidence.
 - **Earlier in week** · `LVL@CMP:recover-service//verify-recovery/basic` — Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Earlier this week — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
     Deleting volumes destroys evidence.
-- **Earlier in week** · `TOOL@TOPIC:containers/storage//docker-compose` — Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Earlier in week** · `TOOL@TOPIC:containers/storage//docker-compose` — Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Earlier this week — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//record-baseline](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
     Deleting volumes destroys evidence.<br>Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//restart-hung-app](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
@@ -391,8 +392,8 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     Compare mount source and destination before and after replacement.
     The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
     Compare mount source and destination before and after replacement.
-    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
-- **Earlier in week** · `TOOL@TOPIC:containers/storage//docker-compose` — Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Earlier in week** · `TOOL@TOPIC:containers/storage//docker-compose` — Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
   - Earlier this week — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
     Compare mount source and destination before and after replacement.
     The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · changed case · Provide the staging procedure.
@@ -406,14 +407,10 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
     Deleting volumes destroys evidence.<br>Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
-    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
+    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.
-- **Earlier in week** · `TOOL@TOPIC:networking//curl` — Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Earlier this week — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
-    A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
-    Deleting volumes destroys evidence.
 - **Unknown mapping** · `CMP:inspect-stored-state` · level unknown — Practice · [W3 lab · ACT@LAB-03//EX-03//compare](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount.
 - **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · apply — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//predict-outcomes](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
@@ -431,13 +428,13 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
     Deleting volumes destroys evidence.<br>Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
-    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
+    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
     Compare mount source and destination before and after replacement.
     The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · changed case · Provide the staging procedure.
     Compare mount source and destination before and after replacement.
     The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
     Compare mount source and destination before and after replacement.
-    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Unknown order** · `LVL@CMP:inspect-stored-state//compare-rows/basic` — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount.
   - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case · Provide the staging procedure.
@@ -464,7 +461,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
     Deleting volumes destroys evidence.<br>Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
-    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
+    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.
@@ -490,7 +487,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
     Deleting volumes destroys evidence.<br>Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
-    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
+    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.

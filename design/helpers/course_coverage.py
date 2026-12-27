@@ -3,7 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 
 from plans import (
-    CURRICULUM, check_tools, operation_tools, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
+    CURRICULUM, operation_tools, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
     export_nickel, load_plans, load_registry, knowledge_actions, operation_targets, operation_learning, operation_ref_for_step,
     operation_slug, qualify_activity, wiki_readings,
 )
@@ -137,26 +137,16 @@ def scheduled_events(plan):
             if "sampling" in check and not any(op.get("competencies") for op in check["operations"]):
                 yield Event(check["competency"], "check", point, check["id"], **check["sampling"])
         guidance = check.get("guidance", "unknown")
-        assessed, _ = check_tools(check)
-        attributed = set()
         for op in check["operations"]:
             at = dict(point, operation=op["id"])
             for item in operation_targets(op):
                 yield annotate(Event(item, "check", at, check["id"], guidance=guidance), op)
             for tool in operation_tools(op):
                 if isinstance(op["tools"], dict):
-                    role = "mention"
-                    if tool in op["tools"].get("targeted", []):
-                        role = "check"
-                        attributed.add(tool)
+                    role = "check" if tool in op["tools"].get("targeted", []) else "mention"
                     yield tool_event(op, tool, role, at, guidance)
                 else:
                     yield Event(tool, "mention", at, check["id"], guidance=guidance)
-        for item in assessed:
-            if item in attributed:
-                continue
-            event = Event(item, "check", point, check["id"], guidance=guidance)
-            yield annotate(event, check)
 
 
 def local_evidence(plan):

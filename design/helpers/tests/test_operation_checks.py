@@ -53,6 +53,7 @@ def test_formats(tmp_path, kind):
     ('scope = "LAB-04//EX-03"', 'scope = "PLAN-04"'),
     ("'Demonstration", '"Demonstration"'),
     ('hint =', 'assesses = [], hint ='),
+    ('hint =', 'tested-tools = [], hint ='),
     ('hint =', 'items = [], hint ='),
     ('hint =', 'knowledge = [], hint ='),
     ('hint =', 'changed-case = true, hint ='),
@@ -150,7 +151,7 @@ def test_scoped_check_references(tmp_path, owner):
 
 @pytest.mark.parametrize("field", [
     'kind = "Quiz"', 'assesses = []', 'items = []', 'knowledge = {}', 'support = "Given"',
-    'limit = "Old"', 'evidence = "Old"', 'changed-case = true',
+    'limit = "Old"', 'evidence = "Old"', 'changed-case = true', 'tested-tools = []',
 ])
 def test_quiz_rejects_obsolete_fields(tmp_path, field):
     with pytest.raises(ValueError):

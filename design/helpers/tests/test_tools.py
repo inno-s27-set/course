@@ -42,6 +42,19 @@ class ToolTests(unittest.TestCase):
         self.assertEqual({u.tool for u in uses if u.category == "Practised"},
                          {"TOOL@TOPIC:database//psql"})
 
+    def test_repeated_target_and_practice_eligibility(self):
+        plan = self.week(1, ["guided"], "Sample")
+        check, = plan["checks"]
+        op, = check["operations"]
+        check["operations"] = [dict(op, id="first"), dict(op, id="second")]
+        profiles = self.data["checks"]["week1"]
+        uses, _ = coverage(plan, profiles, self.tools)
+        assessed, = [u for u in uses if u.category == "Individual practical"]
+        self.assertEqual(assessed.operation, "first, second")
+        profiles[check["id"]] = ["Proposed", "Practice"]
+        with self.assertRaisesRegex(ValueError, "Unexpected assessed tools"):
+            coverage(plan, profiles, self.tools)
+
     def test_missing_selection(self):
         inspect = next(a for a in self.pilot["activities"] if a["id"] == "ACT@LAB-07//EX-02//inspect")
         capture = next(op for op in inspect["operations"]
@@ -53,13 +66,13 @@ class ToolTests(unittest.TestCase):
 
     def test_independent_categories(self):
         self.pilot["lecture"] = {"mentioned-tools": ["TOOL@TOPIC:database//psql"], "demonstrated-tools": []}
-        self.quiz["tested-tools"] = ["TOOL@TOPIC:backend//python-debugger"]
+        self.quiz["operations"][0]["tools"]["targeted"] = ["TOOL@TOPIC:backend//python-debugger"]
         uses, unknown = self.collect()
         self.assertEqual(unknown, {"Staff supply"})
         self.assertIn(Use("Mentioned", "TOOL@TOPIC:database//psql", "lecture"), uses)
         self.assertFalse(any(u.category == "Demonstrated" for u in uses))
         self.assertIn(Use("Quiz", "TOOL@TOPIC:backend//python-debugger", self.quiz["id"], "Proposed, independent"), uses)
-        del self.quiz["tested-tools"]
+        del self.quiz["operations"][0]["tools"]["targeted"]
         self.assertIn("Quiz", self.collect()[1])
 
     def week(self, number, roles=(), kind=None):
@@ -71,13 +84,14 @@ class ToolTests(unittest.TestCase):
         for i, role in enumerate(roles):
             plan["activities"].append(dict(id=f"step{i}", exercise=f"EX@LAB-{number:02}//EX-{i+1:02}", operations=[
                 dict(id="query", action="Query.", result="One row.", role=role, tools=["TOOL@TOPIC:database//pgadmin"])]))
+        operations = [dict(id="verify", tools=dict(targeted=["TOOL@TOPIC:database//pgadmin"]))]
         if kind == "Quiz":
             plan["quiz-questions"] = [{"id": f"CHECK@QUIZ-{number:02}//verify", "guidance": "independent",
-                                       "tested-tools": ["TOOL@TOPIC:database//pgadmin"]}]
+                                       "operations": operations}]
         elif kind:
             owner = plan["activities"][0]["exercise"]
             ref = f"CHECK@{owner[3:]}//verify"
-            plan["checks"].append({"id": ref, "checkpoint": owner, "tested-tools": ["TOOL@TOPIC:database//pgadmin"]})
+            plan["checks"].append({"id": ref, "checkpoint": owner, "operations": operations})
             self.data["checks"][key] = {ref: ["Proposed", kind]}
         return plan
 
@@ -128,7 +142,7 @@ class ToolTests(unittest.TestCase):
         result = render({"week1": first, "week2": second}, self.data)
         self.assertIn("pgAdmin (Quiz). No prior practice", result)
         self.assertIn("PLAN-02/plan.ncl) | 0 | — | — | Browser | — | — | — | — | — | — |", result)
-        del first["quiz-questions"][0]["tested-tools"]
+        del first["quiz-questions"][0]["operations"][0]["tools"]["targeted"]
         result = render({"week1": first}, self.data)
         self.assertIn("Tested tools unknown (Quiz)", result)
         self.assertIn("PLAN-01/plan.ncl) | 1 + ? |", result)
@@ -157,7 +171,7 @@ class ToolTests(unittest.TestCase):
                 pilot = deepcopy(self.pilot)
                 pilot["activities"][0]["operations"][0]["tools"] = tools
                 coverage(pilot, self.profiles, self.tools)
-        self.quiz["tested-tools"] = ["TOOL@TOPIC:database//unknown"]
+        self.quiz["operations"][0]["tools"]["targeted"] = ["TOOL@TOPIC:database//unknown"]
         with self.assertRaises(ValueError):
             self.collect()
 

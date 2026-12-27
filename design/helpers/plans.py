@@ -394,7 +394,7 @@ def validate_knowledge(record, links):
 
 
 def prepare_check(check, registry):
-    obsolete = check.keys() & {"items", "assesses", "knowledge", "changed-case", "support", "limit", "evidence"}
+    obsolete = check.keys() & {"items", "assesses", "knowledge", "changed-case", "support", "limit", "evidence", "tested-tools"}
     if obsolete:
         raise ValueError(f"Obsolete check fields {sorted(obsolete)} at {check['id']}")
     if (check.get("kind") not in ("Demonstration", "OralExplanation", "WrittenResponse", "ArtifactInspection", "Quiz")
@@ -419,7 +419,6 @@ def prepare_check(check, registry):
         seen.add(key)
         validate_operation_tools(op, registry)
         validate_targets(op, registry)
-    validate_tool_list(check, "tested-tools")
 
 
 def validate_targets(op, registry):
@@ -705,17 +704,25 @@ def validate_operation_tools(op, registry):
         seen.add(detail["item"])
 
 
+def assessed_tool_operations(check):
+    """Group evidence in solution order, keeping partial declarations visible."""
+    ops = check.get("operations", [])
+    complete = bool(ops)
+    evidence = {}
+    for op in ops:
+        tools = op.get("tools")
+        if not isinstance(tools, dict) or "targeted" not in tools:
+            complete = False
+            continue
+        for ref in tools["targeted"]:
+            evidence.setdefault(ref, []).append(op)
+    return evidence, complete
+
+
 def check_tools(check):
     """Return distinct assessed tools and whether the declaration is complete."""
-    ops = check.get("operations", [])
-    classified = [op["tools"] for op in ops if isinstance(op.get("tools"), dict)]
-    targets = dict.fromkeys(ref for tools in classified for ref in tools.get("targeted", []))
-    complete = bool(ops) and len(classified) == len(ops) and all("targeted" in t for t in classified)
-    if not complete and "tested-tools" in check:
-        supporting = {ref for tools in classified for ref in tools.get("supporting", [])}
-        targets.update(dict.fromkeys(ref for ref in check["tested-tools"] if ref not in supporting))
-        complete = True
-    return list(targets), complete
+    evidence, complete = assessed_tool_operations(check)
+    return list(evidence), complete
 
 
 def operation_learning(op):

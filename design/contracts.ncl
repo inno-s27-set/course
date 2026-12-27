@@ -225,7 +225,6 @@ let Check = {
   ta-instructions | optional | Text,
   hint | optional | Text,
   limitations | optional | Text,
-  tested-tools | optional | Array (Direct ToolId) | Unique,
   operation-order | not_exported | Array LocalId,
   operation | not_exported,
   operations | Array CheckOperation =

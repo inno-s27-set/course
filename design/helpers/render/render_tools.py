@@ -9,7 +9,7 @@ import re
 
 from format_views import format_page
 from plans import (CURRICULUM, HELPERS, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
-                   check_tools, load_registry, operation_tools, operation_ref_for_step, scheduled, validate_operation, wiki_path)
+                   assessed_tool_operations, check_tools, load_registry, operation_tools, operation_ref_for_step, scheduled, validate_operation, wiki_path)
 from render.render_competencies import load_competencies
 
 OUTPUT = CURRICULUM / "tools.md"
@@ -37,13 +37,15 @@ def coverage(plan, profiles, tools):
     uses = []
     unknown = set()
 
-    def record(category, refs, source, detail=""):
+    def record(category, refs, source, detail="", evidence=None):
         if refs is None:
             unknown.add(category)
             return
         if not isinstance(refs, list) or any(not isinstance(r, str) or r not in tools for r in refs):
             raise ValueError(f"Invalid tool references for {source}: {refs}")
-        uses.extend(Use(category, ref, source, detail) for ref in refs)
+        for ref in refs:
+            operations = ", ".join(op["id"] for op in evidence[ref]) if evidence else ""
+            uses.append(Use(category, ref, source, detail, operations))
 
     record("Staff supply", plan.get("staff-tools"), "staff-tools")
     lecture = plan.get("lecture", {})
@@ -61,11 +63,12 @@ def coverage(plan, profiles, tools):
         checks[check["checkpoint"]].append(check)
 
     def record_assessment(check, category, detail):
-        refs, complete = check_tools(check)
+        evidence, complete = assessed_tool_operations(check)
         if not complete:
             uses.append(Use(category, None, check["id"]))
             unknown.add(category)
-        record(category, refs, check["id"], detail)
+        # Keep private solution operations out of the public tool report.
+        record(category, list(evidence), check["id"], detail, evidence if category == "Individual practical" else None)
 
     for question in plan.get("quiz-questions", []):
         record_assessment(question, "Quiz", f"Proposed, {question['guidance']}")
@@ -77,8 +80,8 @@ def coverage(plan, profiles, tools):
             if kind in ASSESSMENT:
                 guidance = check.get("guidance", "guidance unknown")
                 record_assessment(check, ASSESSMENT[kind], f"{status}, {guidance}")
-            elif "tested-tools" in check:
-                raise ValueError(f"Unexpected tested-tools for {key}")
+            elif check_tools(check)[0]:
+                raise ValueError(f"Unexpected assessed tools for {key}")
 
     if "activities" not in plan:
         unknown.update(("Practised", "Assumed"))

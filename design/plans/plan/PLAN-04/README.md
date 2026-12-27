@@ -87,7 +87,7 @@ Undecided — knowledge, competencies.
   A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
   Deleting volumes destroys evidence.<br>Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
   A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
-  Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
+  Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
   Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
@@ -96,7 +96,7 @@ Undecided — knowledge, competencies.
   Compare mount source and destination before and after replacement.
   The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
   Compare mount source and destination before and after replacement.
-  The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 
 ### Expected and scheduled outcomes
 
@@ -353,7 +353,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
     Deleting volumes destroys evidence.<br>Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
-    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
+    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
@@ -362,7 +362,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     Compare mount source and destination before and after replacement.
     The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
     Compare mount source and destination before and after replacement.
-    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Unknown earlier action** · `CONCEPT@TOPIC:networking//loopback-address` · apply — Requirement · [W4 lab · OP@LAB-04//EX-02//ACT:probe//locate-loopback](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · If several events match, pause other traffic and repeat the request in a fresh time window.
   If the control event is missing, check the stream, filters, time window and ingestion delay.
   Repeat the successful control before interpreting silence.
@@ -393,7 +393,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
     Deleting volumes destroys evidence.<br>Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · If the hang recurs after every restart, ask when to redeploy a corrected revision.
     A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
-    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
+    Deleting volumes destroys evidence.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Supply the replacement command.
     Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
@@ -402,7 +402,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     Compare mount source and destination before and after replacement.
     The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · procedure · Provide the staging procedure.
     Compare mount source and destination before and after replacement.
-    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+    The patch cannot restore discarded data.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Unknown earlier action** · `CONCEPT@TOPIC:networking//published-port` · recognize — Requirement · [W4 lab · OP@LAB-04//EX-03//ACT:retest//read-port](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
   The results alone cannot identify a particular firewall or VPN fault.
   - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned

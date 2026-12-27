@@ -93,10 +93,11 @@ def design_gaps(plan, profiles, root=DESIGN):
                 missing.append(f"tools for {operation_ref_for_step(plan, step, op)}")
         if missing:
             activities.append(f"{step['id']} lacks {', '.join(missing)}")
-    for check in plan.get("checks", []):
+    for check in scheduled_checks(plan):
         profile = profiles.get(check["id"])
-        if profile and profile[1] in ("Sample", "Quiz") and not check_tools(check)[1]:
-            activities.append(f"{check['id']} tested-tools unknown")
+        eligible = profile[1] in ("Sample", "Quiz") if profile else check.get("kind") == "Quiz"
+        if eligible and not check_tools(check)[1]:
+            activities.append(f"{check['id']} assessed tools unknown")
 
     return [outline, learning, activities, specification_gaps(plan)]
 
