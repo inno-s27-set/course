@@ -1,11 +1,10 @@
-"""Check the plan traversal separately from the legacy report loader."""
-from collections import Counter
+"""Check evidence resolution from the weekly plan."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from course_coverage import mapped_events, normalize, position, weekly_events
-from plans import CURRICULUM, export_nickel, load_plans, wiki_readings
+from course_coverage import position, weekly_events
+from plans import CURRICULUM, export_nickel, wiki_readings
 
 ITEM = "CMP:run-known-revision"
 
@@ -72,31 +71,3 @@ class WeeklyEvidenceTests(unittest.TestCase):
         action["item"] = "CMP:missing"
         with self.assertRaisesRegex(ValueError, "Unknown evidence item"):
             weekly_events(self.plan)
-
-    @unittest.skipUnless((CURRICULUM.parents[1] / "assessment/quizzes/quiz").is_dir(),
-                         "requires the private quiz specifications")
-    def test_migration_against_all_eleven_reviews(self):
-        # Temporary parity check until TASK-248 retires the weekly reviews.
-        plans = load_plans()
-        self.assertEqual(len(plans), 11)
-        totals = Counter()
-        for plan in plans.values():
-            with self.subTest(plan=plan["id"]):
-                review = export_nickel(CURRICULUM / "reviews" / f"{plan['id']}.ncl",
-                                       CURRICULUM / "coverage.ncl")
-
-                def key(event):
-                    event = normalize(event)
-                    at = event.at
-                    # Quiz locators now use one consistent one-based spelling.
-                    source = event.source.replace("checks[", "check ").replace("] (one-based)", "")
-                    text = tuple(" ".join(s.split()) for s in (event.scope, event.support, event.reason))
-                    return (event.item, event.unresolved, event.role, event.performance, event.guidance,
-                            event.evidence, text, source, at["location"], at.get("timing"),
-                            at.get("check") or at.get("exercise"), position(plan, at))
-
-                old = Counter(map(key, mapped_events(review)))
-                events = weekly_events(plan)
-                self.assertFalse(old - Counter(map(key, events)))
-                totals.update(e.evidence for e in events)
-        self.assertEqual(totals, {"planned": 443, "authored": 151})

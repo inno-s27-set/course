@@ -1,13 +1,12 @@
 # Weekly evidence inventory before migration
 
 This is the TASK-245 snapshot at `c02bcdba065400927b3560a2c6009ebcd8e53efd`.
-Use it to compare the reports when moving evidence to its owners (Backlog docs 9 and 13).
-The [weekly loader](../../helpers/course_coverage.py) accepts absent files.
-A successful render alone cannot establish that evidence survived.
+The following sections describe that snapshot until [Results after migration](#results-after-migration).
+The old loader accepted absent files, so a successful render alone could not establish that evidence survived.
 
 ## What each file adds
 
-Counts refer to exported [review records](../coverage.ncl), after Nickel helpers expand.
+Counts refer to exported review records, after Nickel helpers expand.
 Schedule counts all planned occurrences before merging.
 Knowledge counts the subset in the [Nickel index](../knowledge-index.ncl).
 Ops and Local count operation records and their individual requirements.
@@ -174,3 +173,29 @@ There are no demand errors or warnings.
 Five introduction-only warnings appear separately.
 The catalogue has 94 registered items and 56 uncatalogued requirements.
 Revision has 148 teaching rows and two closing reviews.
+
+## Results after migration
+
+TASK-248 compared both reports with the snapshot above.
+Immediately before the switch, only the edit notice and eleven review links differed from that snapshot.
+Each [weekly plan](../../plans/README.md) now imports its own `coverage.ncl`.
+All 169 limits and 19 assumptions are unchanged.
+
+Comparing paths by week, evidence stream, ordered items and roles, resolved position, severity and both judgments left 625 matches and three duplicate paths.
+The 443 planned and 151 authored events retain the six cross-stream matches.
+All six OK findings and five introduction-only warnings remain.
+The other 619 paths have unknown severity.
+Revision now has 147 teaching rows and two closing reviews.
+
+| Week      | Demand paths before and after | Changes                                                                                                                                                                                                                                                                                     |
+| --------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1, 2      | 34 → 34, 39 → 39              | No changes to findings or prompts.                                                                                                                                                                                                                                                          |
+| 3         | 100 → 99                      | Git at `apply-mount-patch` now has one requirement with the procedure and support. The removed copy had earlier introduction and unknown preparation. Prompts are unchanged.                                                                                                                |
+| 4         | 97 → 95                       | Git at `advance-checkout` had the same duplicate judgments as Week 3. The duplicate guided SSH practice at `check-viewer-binding` had both judgments unknown. SSH now appears once for this operation under “Open the private viewer”, followed by OpenObserve under the operation wording. |
+| 5         | 38 → 38                       | The debugger demonstration retains “Pause, inspect the caller and resume”. This replaces the redundant “Trace the demonstrated steps” row. Demonstrations do not create direct demands.                                                                                                     |
+| 6, 7      | 33 → 33, 166 → 166            | No changes to findings or prompts.                                                                                                                                                                                                                                                          |
+| 8         | 43 → 43                       | “Predict a separating input” moves to the first lab row because the lab annotation is visited before the exercise prompts. This display order establishes no precedence.                                                                                                                    |
+| 9, 10, 11 | 29 → 29, 37 → 37, 12 → 12     | No changes to findings or prompts.                                                                                                                                                                                                                                                          |
+
+The report derives activity and operation identifiers from their owners and uses one-based quiz check numbers.
+These citation changes and the ordering of tied or unordered evidence do not change timing judgments.

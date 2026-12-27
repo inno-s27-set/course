@@ -193,7 +193,7 @@ def progression(plans, records, knowledge):
              "Proposed actions are under review. See the [pilot findings](reviews/knowledge-pilot.md) for Weeks 3, 4 and 7.",
              "Unknown actions earn no match. A missing check invites review only. Some targets need no individual assessment.", "",
              "| Concept or principle | Expected | Practice | Checks | Review |", "| --- | --- | --- | --- | --- |"]
-    course = analyze(plans, {})
+    course = analyze(plans, event_source=scheduled_events)
     weeks = [p for p in plans.values() if scheduled(p) or p.get("checks")]
     events = defaultdict(list)
     for event in course.events:

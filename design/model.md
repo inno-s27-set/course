@@ -263,7 +263,8 @@ Only a scoped, complete review supports a claim of absence.
 
 - Record shared prerequisites on the wiki term and SET prerequisites in [competencies.ncl](curriculum/competencies.ncl).
   Keep local demands on the operation that requires them.
-  Include the exercise ID for lab exercises and identify the relevant passage or step in `anchor`.
+  The enclosing exercise and operation supply their IDs.
+  Use `locator` for a passage in the same file.
   Describe the supplied help and classify guidance by who makes the decision.
   Split records if guidance differs between decisions.
   Each requirement names the prerequisite, performance, source and reason.
@@ -272,7 +273,7 @@ Only a scoped, complete review supports a claim of absence.
   Match decisions using the item ID and `scope_id`.
   Reference unsupported predictions from the [assumptions catalogue](assumptions/coverage.ncl).
   In `diagnostics`, identify the sampled learners and action in `scope` and record only the observed result.
-- In `readings`, cite the assignment and exact passage, schedule completion and list both teaching and prerequisites.
+- In `reading-evidence`, cite the assignment and exact passage, schedule completion and list both teaching and prerequisites.
   In `reviews`, identify the source, scope, limits and last point examined in `through`.
   Use separate records for planned and authored evidence.
   A partial or unavailable source leaves the affected judgement open.
@@ -280,9 +281,8 @@ Only a scoped, complete review supports a claim of absence.
 
 > **Example.**
 > Run `nickel export design/helpers/fixtures/coverage.ncl` from the repository root to inspect a [hypothetical review](helpers/fixtures/coverage.ncl).
-> The first command needs shell use.
-> The second asks students to choose a port and leaves name resolution unresolved.
-> A planned reading explains port publication, but the handout review covers only part of the authored material.
+> The command needs shell use.
+> The handout review covers only part of the authored material.
 > The prior project justifies expecting shell use.
 > Observing one partner run a command verifies only that action for that partner.
 

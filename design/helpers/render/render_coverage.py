@@ -174,8 +174,7 @@ def render(course):
                               "design/plans/plan/PLAN-*/plan.ncl",
                               "design/plans/plan/PLAN-*/coverage.ncl",
                               "design/assumptions/coverage.ncl",
-                              "design/curriculum/prerequisites.ncl",
-                              "design/curriculum/reviews/PLAN-*.ncl"), "", INTRO,
+                              "design/curriculum/prerequisites.ncl"), "", INTRO,
              f"{len(course.plans)} weeks · {len(catalogue)} catalogue items · "
              f"{len(items) - len(catalogue)} uncatalogued requirements.",
              "", "| Demand paths | Errors | Warnings | Unknown | OK |",

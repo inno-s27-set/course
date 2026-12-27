@@ -12,20 +12,20 @@ Indirect paths and unresolved endpoints are overlapping subsets of paths.
 The final column lists unavailable evidence from each [weekly review](README.md).
 Partial reviews also limit conclusions.
 
-| Week              | Paths | Indirect | Unresolved | Unavailable                                                   |
-| ----------------- | ----- | -------- | ---------- | ------------------------------------------------------------- |
-| [1](PLAN-01.ncl)  | 34    | 3        | 4          | Lecture and reading, starter and commands                     |
-| [2](PLAN-02.ncl)  | 38    | 5        | 12         | Quiz items, lecture and reading, starter, commands and checks |
-| [3](PLAN-03.ncl)  | 89    | 14       | 28         | Quiz items, pilot implementation                              |
-| [4](PLAN-04.ncl)  | 92    | 21       | 19         | Quiz items, starter and rehearsal                             |
-| [5](PLAN-05.ncl)  | 36    | 6        | 13         | Quiz items, lecture, starter                                  |
-| [6](PLAN-06.ncl)  | 32    | 4        | 12         | Quiz items, lecture, pilot                                    |
-| [7](PLAN-07.ncl)  | 151   | 29       | 20         | Quiz items                                                    |
-| [8](PLAN-08.ncl)  | 41    | 12       | 11         | Quiz items, lecture, CI and local pilots                      |
-| [9](PLAN-09.ncl)  | 28    | 5        | 11         | Quiz items, lecture, pilot                                    |
-| [10](PLAN-10.ncl) | 34    | 7        | 8          | Quiz items, lecture                                           |
-| [11](PLAN-11.ncl) | 12    | 3        | 2          | Defense workspace                                             |
-| Total             | 587   | 109      | 140        |                                                               |
+| Week                                        | Paths | Indirect | Unresolved | Unavailable                                                   |
+| ------------------------------------------- | ----- | -------- | ---------- | ------------------------------------------------------------- |
+| [1](../../plans/plan/PLAN-01/coverage.ncl)  | 34    | 3        | 4          | Lecture and reading, starter and commands                     |
+| [2](../../plans/plan/PLAN-02/coverage.ncl)  | 38    | 5        | 12         | Quiz items, lecture and reading, starter, commands and checks |
+| [3](../../plans/plan/PLAN-03/coverage.ncl)  | 89    | 14       | 28         | Quiz items, pilot implementation                              |
+| [4](../../plans/plan/PLAN-04/coverage.ncl)  | 92    | 21       | 19         | Quiz items, starter and rehearsal                             |
+| [5](../../plans/plan/PLAN-05/coverage.ncl)  | 36    | 6        | 13         | Quiz items, lecture, starter                                  |
+| [6](../../plans/plan/PLAN-06/coverage.ncl)  | 32    | 4        | 12         | Quiz items, lecture, pilot                                    |
+| [7](../../plans/plan/PLAN-07/coverage.ncl)  | 151   | 29       | 20         | Quiz items                                                    |
+| [8](../../plans/plan/PLAN-08/coverage.ncl)  | 41    | 12       | 11         | Quiz items, lecture, CI and local pilots                      |
+| [9](../../plans/plan/PLAN-09/coverage.ncl)  | 28    | 5        | 11         | Quiz items, lecture, pilot                                    |
+| [10](../../plans/plan/PLAN-10/coverage.ncl) | 34    | 7        | 8          | Quiz items, lecture                                           |
+| [11](../../plans/plan/PLAN-11/coverage.ncl) | 12    | 3        | 2          | Defense workspace                                             |
+| Total                                       | 587   | 109      | 140        |                                                               |
 
 ## Why 586 paths remain unknown
 
@@ -73,5 +73,5 @@ TASK-192 tracks evidence verification, including two planned introduction-only w
   The [local exercise uses psql](../../plans/database.md).
   Verify whether students must operate pgAdmin before requiring practice in that tool.
 - [Week 9 aggregate, log event and trace span](../../coverage.md#item-71) groups three forms of evidence under an unresolved label.
-  [Dashboard reconciliation and request tracing](PLAN-09.ncl) use different identities.
+  [Dashboard reconciliation and request tracing](../../plans/plan/PLAN-09/coverage.ncl) use different identities.
   Verify which choices students make before crediting independent selection for frequency, occurrence or duration.

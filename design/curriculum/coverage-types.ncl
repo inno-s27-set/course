@@ -9,7 +9,6 @@ let Item = c.choice (ids r.concepts @ ids r.principles @ ids r.tools @ ids r.com
 let Target = std.contract.any_of [Item, { unresolved | c.text }] in
 let Evidence = c.choice ["planned", "authored"] in
 let Performance = c.choice ["recognize", "explain", "procedure", "apply", "changed-case", "unknown"] in
-let Guidance = c.guidance in
 let Requirement = {
   item | Target,
   source | c.text,
@@ -30,50 +29,7 @@ let Point = {
   anchor | c.text,
 }
 in
-let Operation = {
-  activity | c.local-id,
-  operation | c.operation-id,
-  ..
-}
-in
 {
-  Actions = {
-    events
-      | optional
-      | Array {
-        at | Point,
-        evidence | Evidence,
-        item | Target,
-        role | c.choice ["mention", "introduce", "demonstrate", "practise", "assume", "check"],
-        source | c.text,
-        performance | optional | Performance,
-        guidance | optional | Guidance,
-        scope_id | optional | c.local-id,
-        scope | optional | c.text,
-        support | optional | c.text,
-      },
-    operations
-      | Array {
-        at | Point | Operation,
-        evidence | Evidence,
-        support | c.text,
-        guidance | Guidance,
-        requires | Array Requirement | std.array.NonEmpty,
-      },
-    readings
-      | Array {
-        assignment | c.text,
-        passage | c.text,
-        completion | Point,
-        evidence | Evidence,
-        teaches
-          | Array {
-            item | Target,
-            role | c.choice ["introduce", "demonstrate"],
-          },
-        requires | Array Requirement,
-      },
-  },
   Judgments = {
     entry
       | Array {

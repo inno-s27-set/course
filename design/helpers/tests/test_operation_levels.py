@@ -1,5 +1,3 @@
-from pathlib import Path
-from tempfile import TemporaryDirectory
 import unittest
 
 from course_coverage import analyze
@@ -25,7 +23,7 @@ class OperationLevelTests(unittest.TestCase):
         registry["items"] = set(registry["concepts"].values()) | set(registry["principles"].values())
         index_activities("EX@LAB-07//EX-01", [self.step], registry, {})
         self.assertEqual(entry_requirements([self.step]), [INTERMEDIATE])
-        course = analyze(self.plans, {})
+        course = analyze(self.plans)
         expected = [("LVL@CMP:inspect-stored-state//select-record/basic", "introduce", "unknown"),
                     (BASIC, "practise", "guided"), (INTERMEDIATE, "assume", "independent")]
 
@@ -44,7 +42,7 @@ class OperationLevelTests(unittest.TestCase):
 
     def test_matching_level_preserves_guidance_without_proving_readiness(self):
         self.step["operations"][2]["requires"] = [BASIC]
-        course = analyze(self.plans, {})
+        course = analyze(self.plans)
         need = next(d for d in course.demands if d.path[-1].role == "assume")
         self.assertEqual([(e.item, e.guidance) for e in need.earlier], [(BASIC, "guided")])
         self.assertEqual(need.path[-1].guidance, "independent")
@@ -53,26 +51,18 @@ class OperationLevelTests(unittest.TestCase):
         self.assertIn("practice (guided)", report)
         self.assertIn("assume (independent)", report)
 
-    def test_weekly_review_resolves_only_catalogued_levels(self):
-        with TemporaryDirectory() as directory:
-            source = Path(directory) / "review.ncl"
-            contract = HELPERS.parent / "curriculum/coverage.ncl"
-            review = """{
-              operations = [], readings = [],
-              events = [{ item = "%s", role = "assume", evidence = "planned",
-                source = "poll 18", guidance = "independent",
-                at = {plan = "PLAN-07", location = "lecture", anchor = "compare-votes"} }],
-            }"""
-            source.write_text(review % INTERMEDIATE)
-            self.assertEqual(export_nickel(source, contract)["events"][0]["item"], INTERMEDIATE)
-            source.write_text(review % INTERMEDIATE.replace("compare-rows", "missing"))
-            with self.assertRaises(ValueError):
-                export_nickel(source, contract)
+    def test_teaching_evidence_resolves_only_catalogued_levels(self):
+        evidence = dict(item=INTERMEDIATE, role="assume", evidence="planned")
+        self.step["teaching-evidence"] = [evidence]
+        self.assertEqual(analyze(self.plans).events[0].item, INTERMEDIATE)
+        evidence["item"] = INTERMEDIATE.replace("compare-rows", "missing")
+        with self.assertRaisesRegex(ValueError, "Unknown evidence item"):
+            analyze(self.plans)
 
     def test_unresolved_proficiency_and_invalid_references(self):
         op = self.step["operations"][1]
         op["practises"] = ["CMP:inspect-stored-state"]
-        course = analyze(self.plans, {})
+        course = analyze(self.plans)
         self.assertIn("proficiency unresolved", render_coverage.render(course))
         self.assertNotIn(BASIC, [e.item for e in course.events])
         for field in ("requires", "introduces", "practises"):

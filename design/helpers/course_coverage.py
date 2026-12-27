@@ -54,16 +54,9 @@ class Analysis:
     plans: dict
 
 
-def load_course(directory=CURRICULUM / "reviews"):
-    plans = load_plans()
-    actions = {}
-    ids = {p["id"] for p in plans.values()}
-    for file in sorted(directory.glob("*.ncl")):
-        if file.stem not in ids:
-            raise ValueError(f"Unexpected weekly review {file}")
-        actions[file.stem] = export_nickel(file, CURRICULUM / "coverage.ncl")
+def load_course():
     intrinsic = export_nickel(CURRICULUM / "prerequisites.ncl")["intrinsic"]
-    return analyze(plans, actions, intrinsic)
+    return analyze(load_plans(), intrinsic)
 
 
 def annotate(event, record, activity_support=""):
@@ -208,7 +201,7 @@ def local_evidence(plan):
 
 
 def weekly_events(plan):
-    """Resolve one plan independently of the legacy weekly review files."""
+    """Combine scheduled links and local evidence, applying each refinement once."""
     registry = load_registry(CURRICULUM.parent)
     known = registry["items"] | registry["levels"] | set(registry["tools"].values())
     events = list(scheduled_events(plan))
@@ -244,22 +237,6 @@ def weekly_events(plan):
                                 support=event.support or original.support,
                                 guidance=original.guidance if event.guidance == "unknown" else event.guidance)
     return events
-
-
-def mapped_events(review):
-    for row in review.get("events", []):
-        yield Event(**row)
-    for op in review.get("operations", []):
-        for edge in op["requires"]:
-            yield Event(**edge, role="assume", at=op["at"], evidence=op["evidence"],
-                        guidance=op["guidance"], support=op["support"])
-    for reading in review.get("readings", []):
-        point = reading["completion"]
-        for row in reading["teaches"]:
-            yield Event(**row, at=point, evidence=reading["evidence"],
-                        source=reading["assignment"] + " · " + reading["passage"])
-        for edge in reading["requires"]:
-            yield Event(**edge, role="assume", at=point, evidence=reading["evidence"])
 
 
 def position(plan, point):
@@ -458,7 +435,7 @@ def judge(path, cycle, history, boundaries, entries, diagnostics):
                   entries, diagnostics, cycle)
 
 
-def analyze(plans, actions, intrinsic=()):
+def analyze(plans, intrinsic=(), *, event_source=weekly_events):
     by_id = {p["id"]: p for p in plans.values()}
     graph = defaultdict(list)
     for row in intrinsic:
@@ -468,8 +445,6 @@ def analyze(plans, actions, intrinsic=()):
     entries = defaultdict(list)
     diagnostics = defaultdict(list)
     events = []
-    if actions.keys() - by_id.keys():
-        raise ValueError("Review without a matching plan")
     judgments = {ident: p["coverage"] for ident, p in by_id.items() if "coverage" in p}
     for ident, plan in sorted(by_id.items()):
         review = judgments.get(ident, {})
@@ -487,7 +462,7 @@ def analyze(plans, actions, intrinsic=()):
             boundary = dict(row, through=locate(row["through"]))
             for item in row.get("items", []):
                 boundaries[item, row["evidence"]].append(boundary)
-        for event in [*scheduled_events(plan), *mapped_events(actions.get(ident, {}))]:
+        for event in event_source(plan):
             event = normalize(replace(event, at=locate(event.at)))
             events.append(event)
             if event.role in ("introduce", "demonstrate", "practise") and not event.unresolved:

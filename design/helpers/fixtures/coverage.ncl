@@ -1,6 +1,7 @@
 # Hypothetical records for contract checks only.
 let types = import "../../curriculum/coverage-types.ncl" in
-let Review = types.Actions & types.Dependencies & types.Judgments in
+let c = import "../../contracts.ncl" in
+let Review = types.Dependencies & types.Judgments & { teaching-evidence | c.teaching-evidence } in
 let r = import "../../registry.ncl" in
 let port = r.concepts.published-port.id in
 let shell = r.tools.terminal-and-shell.id in
@@ -28,27 +29,7 @@ in
       ],
     }
   ],
-  operations = [
-    {
-      at = point & { operation = "check-viewer-binding" },
-      evidence = "authored",
-      guidance = "guided",
-      support = "Copy the entire curl command.",
-      requires = [terminal],
-    },
-    {
-      at = point & { operation = "request-loopback" },
-      evidence = "authored",
-      guidance = "independent",
-      support = "Only the command name is supplied.",
-      requires = [
-        terminal,
-        { item = r.tools.curl.id, source = "Probe step 2", reason = "Construct a request.", performance = "apply" },
-        { item = port, source = "Probe step 2", reason = "Choose the destination port.", performance = "changed-case" },
-        { item = { unresolved = "Host name resolution" }, source = "Probe step 2", reason = "Interpret a lookup failure.", performance = "explain" },
-      ],
-    },
-  ],
+  teaching-evidence = [terminal & { role = "assume", evidence = "authored", guidance = "guided" }],
   entry = [
     {
       item = shell,
@@ -72,23 +53,6 @@ in
       item = r.competencies.localize-reachability-failure.id,
       scope = "Locate a failed hop",
       source = "Tutor prediction",
-    }
-  ],
-  readings = [
-    {
-      assignment = "Week 4 preparation notice",
-      passage = "Networking article, published port diagram",
-      completion = { plan = "PLAN-04", location = "reading", timing = "before-lecture", anchor = "Before lecture" },
-      evidence = "planned",
-      teaches = [{ item = port, role = "introduce" }],
-      requires = [
-        {
-          item = r.concepts.loopback-address.id,
-          source = "Diagram caption",
-          reason = "Recognize the local address.",
-          performance = "recognize",
-        }
-      ],
     }
   ],
   reviews = [

@@ -108,7 +108,7 @@ class KnowledgeDemandTests(unittest.TestCase):
             prepare_check(check, self.registry)
         plan = dict(id="PLAN-03", week=3, lecture=dict(activities=[self.activity]),
                     checks=self.checks)
-        course = analyze({3: plan}, {})
+        course = analyze({3: plan})
         restart = self.registry["principles"]["restart-preserves-writable-layer"]
         docker = self.registry["tools"]["docker"]
         basic, = self.checks[1]["assesses"]
@@ -143,7 +143,7 @@ class KnowledgeDemandTests(unittest.TestCase):
         step = dict(self.activity, exercise=ref, id=activity_ref(ref, self.activity["id"]))
         plan = dict(id="PLAN-03", week=3, activities=[step], exercises={ref: {}},
                     checks=[dict(self.checks[0], checkpoint=ref)])
-        course = analyze({3: plan}, {})
+        course = analyze({3: plan})
         practice, check = [e for e in course.events if e.item == REUSE]
         demand, = [d for d in course.demands if d.path[0] is check]
         self.assertEqual(demand.earlier, [practice])

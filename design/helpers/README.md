@@ -837,12 +837,12 @@ The [renderer](render/render_coverage.py) uses the [course analysis](course_cove
 Maintain [wiki terms](../../wiki/README.md) and [competencies](../competencies/README.md) through the [shared registry](#shared-nickel-registry).
 Follow the [teaching model](../model.md) when recording support, evidence and review limits.
 
-During the migration, `weekly_events(plan)` in [course coverage](course_coverage.py) resolves teaching evidence directly from a loaded plan.
-The reports still read legacy actions until TASK-248 completes the comparison.
-The instructor report already uses [course prerequisites](../curriculum/prerequisites.ncl) and each plan’s private `coverage.ncl`.
+Both reports use `weekly_events(plan)`, which resolves teaching evidence directly from a loaded plan.
+The instructor report uses [course prerequisites](../curriculum/prerequisites.ncl) and each plan’s private `coverage.ncl`.
 Use `scope_id` to identify the same decision across activities and entry evidence.
 Keep the explanation in `scope`.
-Use the private assessment checkout to resolve the plan’s quiz ID and run the eleven-week comparison.
+Both renderers need the private assessment checkout to resolve each scheduled quiz ID.
+Run `git submodule update --init --checkout -- assessment` from the repository root.
 
 - Put `teaching-evidence` on the slide, activity, operation or check that elicits the action.
   A draft exercise can carry a prompt directly, with `timing = "unknown"` when its order is unclear.
