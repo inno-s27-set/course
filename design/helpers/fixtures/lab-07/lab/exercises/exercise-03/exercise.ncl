@@ -8,7 +8,6 @@ let concept = r.concepts.composite-key.id in
     check-by-id.observe = {
       prompt = "Which stored rows explain the result?",
       kind = "Demonstration",
-      outcomes = [r.outcomes.plan-07.distinguish-faults],
       evidence = "Match voter keys to their current choices.",
       limit = "Use the supplied example.",
     },
@@ -54,7 +53,6 @@ let concept = r.concepts.composite-key.id in
       minutes = 15,
       task = "Sketch the final rows.",
       support = "Supply the column names.",
-      outcomes = [r.outcomes.plan-07.distinguish-faults],
       teaching = { "%{concept}" = "assume" },
     },
     {
@@ -72,7 +70,6 @@ let concept = r.concepts.composite-key.id in
       requires = ["predict"],
       task = "Run the query and explain the rows.",
       support = "Supply a read-only connection and the query.",
-      outcomes = [r.outcomes.plan-07.distinguish-faults],
     },
   ],
   capabilities = { seed = "Replay the three votes for poll 7." },

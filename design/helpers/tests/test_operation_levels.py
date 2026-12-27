@@ -33,8 +33,6 @@ class OperationLevelTests(unittest.TestCase):
             return [(e.item, e.role, e.guidance) for e in analysis.events if e.item.startswith("LVL@")]
 
         self.assertEqual(levels(course), expected)
-        self.step["outcomes"] = ["OUT@PLAN-07//verify-baseline"]
-        self.assertEqual(levels(analyze(self.plans, {})), expected)
         need = next(d for d in course.demands if d.path[-1].item == INTERMEDIATE)
         self.assertEqual((need.earlier, need.preparation), ([], "unknown"))
         self.assertIn(INTERMEDIATE, render_coverage.render(course))

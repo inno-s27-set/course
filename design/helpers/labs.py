@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from plans import HELPERS, ROUTINE, activity_ref, activity_slug, exercise_ref, exercise_slug, export_nickel, load_registry, localize_outcomes, operation_learning, operation_ref, prepare_check, validate_activity, validate_exercise
+from plans import HELPERS, ROUTINE, activity_ref, activity_slug, exercise_ref, exercise_slug, export_nickel, load_registry, operation_learning, operation_ref, prepare_check, validate_activity, validate_exercise
 
 
 def check_refs(owner, refs, known):
@@ -19,7 +19,7 @@ def add(index, key, value):
 
 
 def index_activities(scope, activities, registry, index):
-    """Resolve activity prerequisites here. The weekly plan resolves outcomes."""
+    """Validate local activity prerequisites and catalogue references."""
     earlier = set()
     for step in activities:
         ref = activity_ref(scope, activity_slug(step))
@@ -46,19 +46,16 @@ def index_lab(checkout, lab):
     """Validate and index exercises against an already evaluated schedule."""
     design = HELPERS.parent
     registry = load_registry(design)
-    registry["items"] = {ref for group in ("concepts", "principles", "competencies")
-                         for ref in registry[group].values()}
     ident = lab["id"]
     folder = checkout.absolute().name
     if re.fullmatch(r"lab-[0-9]{2}", folder) and folder != ident.lower():
         raise ValueError(f"{checkout}: unexpected lab ID {ident}")
     check_refs(ident, lab["stack"], registry["tools"].values())
     index = {ident: lab}
-    plan_id = f"PLAN-{ident[4:]}"
     for check in lab.get("checks", []):
         if "checkpoint" in check:
             raise ValueError(f"{ident}: put practical checkpoints in the owning exercise")
-        prepare_check(check, plan_id, registry)
+        prepare_check(check, registry)
     total = lab["routine-minutes"]
     shared = sum(minutes for minutes, _ in ROUTINE)
     if total not in (0, shared):
@@ -77,8 +74,6 @@ def index_lab(checkout, lab):
         steps = exercise.get("activities", [])
         if steps and sum(step["minutes"] for step in steps) != exercise["minutes"]:
             raise ValueError(f"{ref}: activity minutes disagree with exercise budget")
-        for step in steps:
-            localize_outcomes(step, plan_id)
         index_activities(ref, steps, registry, index)
         questions = exercise.get("checkpoint", {}).get("checks", [])
         if not questions and not exercise.get("draft"):
@@ -87,7 +82,7 @@ def index_lab(checkout, lab):
             expected = f"CHECK@{ref[3:]}//{check['key']}"
             if check["id"] != expected:
                 raise ValueError(f"{ref}: expected {expected}, found {check['id']}")
-            prepare_check(check, plan_id, registry)
+            prepare_check(check, registry)
             add(index, expected, check)
 
     if total != lab["minutes"]:

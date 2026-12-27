@@ -59,7 +59,7 @@ def plain(value):
 
 def point(at):
     details = [at["location"], at["anchor"]]
-    for key in ("exercise", "activity", "operation", "check", "outcome", "timing"):
+    for key in ("exercise", "activity", "operation", "check", "timing"):
         if key in at:
             details.append(f"{key} {at[key]}")
     return plain(" · ".join(details))

@@ -102,7 +102,7 @@ Save the unaided prediction, filters and last step before giving a hint.
 
 ### Provisional outcomes after the walkthrough
 
-Use the [five provisional outcomes](plan/PLAN-07/README.md#curriculum-inventory) to plan the pilot.
+Use the [weekly learning outcomes](plan/PLAN-07/README.md#weekly-learning-outcomes) to plan the pilot.
 The broader topic list above includes ideas outside the required pilot.
 Review [assessment coverage](plan/PLAN-07/README.md#assessment-coverage) before drawing conclusions from a passing API case.
 Record any guidance during the pilot and measure TA observation time separately.

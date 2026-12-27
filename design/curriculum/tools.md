@@ -163,12 +163,12 @@ Further uses may be missing.
 
 ### pgAdmin
 
-- [W7 · lecture](../plans/plan/PLAN-07/plan.ncl#L36) — Demonstrated
+- [W7 · lecture](../plans/plan/PLAN-07/plan.ncl#L27) — Demonstrated
 - [W7 · keys](../../lectures/lecture-07/session.ncl#L33) — Demonstrated · OP@PLAN-07//ACT:keys//match-voter-account · Browse the choices and match a voter to an account.
-- [W7 · lookup](../../lectures/lecture-07/session.ncl#L77) — Demonstrated · OP@PLAN-07//ACT:lookup//filter-choices · Filter the choices by poll and voter.
-- [W7 · lookup](../../lectures/lecture-07/session.ncl#L77) — Demonstrated · OP@PLAN-07//ACT:lookup//join-accounts · Join accounts by voter ID.
-- [W7 · lookup](../../lectures/lecture-07/session.ncl#L77) — Demonstrated · OP@PLAN-07//ACT:lookup//rerun-after-switch · After voter 8 switches to A in poll 41, rerun the lookup in a separate session.
-- [W7 · group](../../lectures/lecture-07/session.ncl#L108) — Demonstrated · OP@PLAN-07//ACT:group//group-before-after · Group choices before and after filtering to poll 41.
+- [W7 · lookup](../../lectures/lecture-07/session.ncl#L74) — Demonstrated · OP@PLAN-07//ACT:lookup//filter-choices · Filter the choices by poll and voter.
+- [W7 · lookup](../../lectures/lecture-07/session.ncl#L74) — Demonstrated · OP@PLAN-07//ACT:lookup//join-accounts · Join accounts by voter ID.
+- [W7 · lookup](../../lectures/lecture-07/session.ncl#L74) — Demonstrated · OP@PLAN-07//ACT:lookup//rerun-after-switch · After voter 8 switches to A in poll 41, rerun the lookup in a separate session.
+- [W7 · group](../../lectures/lecture-07/session.ncl#L104) — Demonstrated · OP@PLAN-07//ACT:group//group-before-after · Group choices before and after filtering to poll 41.
 
 <a id="tool-psql"></a>
 

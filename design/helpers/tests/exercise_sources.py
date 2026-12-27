@@ -5,18 +5,6 @@ PLAN = """{
   question = "Which input would distinguish the repairs?",
   candidates = ["EX@LAB-01//EX-99"],
   lab = import "../../../../labs/lab-01/lab/lab.ncl",
-  outcomes = [
-    {
-      id = "OUT:compare",
-      level = "Evaluate",
-      requires = [],
-      action = "Compare.",
-      criterion = "Use counts.",
-      limit = "One poll.",
-      targets = ["LVL@CMP:evaluate-repairs//compare-runs/basic"],
-      rationale = "A worked case supplies the choice.",
-    },
-  ],
 }
 """
 
@@ -44,7 +32,6 @@ EX = """let contracts = import "../../../../../design/contracts.ncl" in
     check-by-id = {
       prediction = {
         prompt = "What did you predict?",
-        outcomes = ["OUT:compare"],
         kind = "Sample",
         evidence = "Prediction",
         limit = "On paper",
@@ -52,7 +39,6 @@ EX = """let contracts = import "../../../../../design/contracts.ncl" in
       },
       verdict = {
         prompt = "Which candidate passed?",
-        outcomes = ["OUT:compare"],
         kind = "Sample",
         evidence = "Counts",
         limit = "One input",
@@ -66,7 +52,6 @@ EX = """let contracts = import "../../../../../design/contracts.ncl" in
       minutes = 70,
       task = "Run the two candidates.",
       support = "Show the runner.",
-      outcomes = ["OUT:compare"],
       operations = [{id = "run-both", action = "Run both.", result = "Two counts.", role = "guided", tools = ["TOOL@TOPIC:python//python-interpreter"]}],
     },
     {
@@ -75,7 +60,6 @@ EX = """let contracts = import "../../../../../design/contracts.ncl" in
       requires = ["run"],
       task = "Give each verdict.",
       support = "Ask about totals.",
-      outcomes = ["OUT:compare"],
       operations = [{id = "compare-counts", action = "Compare counts.", result = "A verdict.", role = "guided", tools = []}],
     },
   ],

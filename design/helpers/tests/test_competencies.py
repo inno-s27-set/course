@@ -34,36 +34,22 @@ class ReviewTests(unittest.TestCase):
                 self.assertIn(f"{operation_ref(step['id'], op)} · {op['action']} {op['result']}", row)
                 for tool in op["tools"]:
                     self.assertIn(wiki_path(tool), row)
-        for outcome in self.pilot["outcomes"]:
-            row = next(line for line in guide.splitlines() if outcome["rationale"] in line)
-            self.assertTrue(row.startswith(f"| {outcome['id']} |"))
-            for ref in outcome["targets"]:
-                owner, path = ref.removeprefix("LVL@CMP:").split("//")
-                self.assertIn(f"competencies/cmp/{owner}.md", row)
-                self.assertIn(path, row)
 
     def test_mixed_levels_share_one_competency_mapping(self):
-        outcome = self.pilot["outcomes"][1]
-        self.assertEqual(outcome["id"], "OUT:trace-vote")
-        self.assertIn("LVL@CMP:trace-behavior//match-events/basic", outcome["targets"])
-        self.assertIn("LVL@CMP:inspect-stored-state//compare-rows/intermediate", outcome["targets"])
-        outcome["targets"].append("LVL@CMP:inspect-stored-state//interpret-row/basic")
+        op = self.pilot["activities"][1]["operations"][1]
+        op["practises"].append("LVL@CMP:inspect-stored-state//interpret-row/basic")
         db = self.build()
-        owner = "CMP:inspect-stored-state"
-        stage = "OUT@PLAN-07//trace-vote"
-        rows = db.execute("SELECT detail FROM progression WHERE cmp=? AND stage=?", (owner, stage)).fetchall()
-        self.assertEqual(len(rows), 1)
-        self.assertIn("compare-rows/intermediate, interpret-row/basic", rows[0][0])
-        self.assertEqual(db.execute("SELECT count(*) FROM mapping WHERE cmp=? AND item=?",
-                                    (owner, stage)).fetchone()[0], 1)
+        rows = db.execute("""SELECT detail FROM progression WHERE cmp='CMP:inspect-stored-state'
+                            AND stage='Practises' AND detail LIKE '%adapt-lookup%'""").fetchall()
+        self.assertEqual([r[0].split(" · ")[0] for r in rows], ["compare-rows/intermediate", "interpret-row/basic"])
+        self.assertEqual(db.execute("""SELECT count(*) FROM mapping
+                                      WHERE cmp='CMP:inspect-stored-state' AND item='count'""").fetchone()[0], 1)
 
     def test_invalid_pilot_mappings(self):
         for group, field, value, error in [
             ("activities", "operations", [], "operation mapping"),
             ("activities", "no_operation", "Conflicting explanation", "operation mapping"),
             ("activities", "operations", ["OP@LAB-07//EX-01//ACT:start//missing"], "Invalid operation"),
-            ("outcomes", "targets", ["CMP:missing"], "level reference"),
-            ("outcomes", "rationale", " ", "competency mapping"),
         ]:
             with self.subTest(group=group, field=field):
                 pilot = deepcopy(self.pilot)
@@ -119,10 +105,12 @@ class ReviewTests(unittest.TestCase):
             {("workshop", "investigation", "Proposed", "Rubric"),
              ("workshop", "submission", "Proposed", "Rubric"),
              ("defense", "response", "Proposed", "Rubric")})
-        self.assertEqual(dict(db.execute("""
+        evidence = dict(db.execute("""
             SELECT dst,evidence FROM link JOIN item ON item.id=dst
-            WHERE src='OUT@PLAN-07//distinguish-faults' AND relation='check'""")),
-            {"api-count": "Result", "CHECK@LAB-07//EX-03//replay-demo": "Sample", "report": "Completeness"})
+            WHERE src='count' AND relation='check'"""))
+        self.assertEqual(evidence["api-count"], "Result")
+        self.assertEqual(evidence["CHECK@LAB-07//EX-03//replay-demo"], "Sample")
+        self.assertEqual(evidence["report"], "Completeness")
         self.assertFalse(db.execute(
             "SELECT id FROM coverage WHERE NOT activities OR NOT checks").fetchall())
 
@@ -162,11 +150,11 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(gap.count("No mapping"), 11)
         lookup = page.split('<article id="CMP:inspect-stored-state"')[1].split("</details>")[0]
         self.assertIn("Guided practice · Staff supply the lookup", lookup)
-        self.assertIn("OUT@PLAN-03//diagnose-storage · compare-rows/basic · predict-storage, predict-source, ACT@LAB-03//EX-03//compare", lookup)
-        self.assertIn("OUT@PLAN-03//repair-mount · compare-rows/basic · ACT@LAB-03//EX-04//repair", lookup)
+        self.assertIn("Practises · compare-rows/basic · OP@LAB-03//EX-03//ACT:compare//restart-postgresql", lookup)
+        self.assertIn("Practises · compare-rows/basic · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace", lookup)
         self.assertIn("Independent attempt · Before hints", lookup)
         self.assertIn("select poll and voter filters", lookup)
-        self.assertIn("OUT@PLAN-07//trace-vote · compare-rows/intermediate · identify, history, ACT@LAB-07//EX-02//inspect, ACT@LAB-07//EX-02//join, ACT@LAB-07//EX-02//page", lookup)
+        self.assertIn("Practises · compare-rows/intermediate · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup", lookup)
         self.assertIn("local server event", lookup)
         self.assertEqual(lookup.split("Week 8</a>")[1].count("No mapping"), 4)
 
@@ -179,15 +167,15 @@ class ReviewTests(unittest.TestCase):
         results = list(map(tuple, db.execute("""
             SELECT cmp,stage,detail FROM progression
             WHERE source='api-count' ORDER BY cmp""")))
-        self.assertEqual(results, [(ref, "Result", "Agreed · Student method unobserved · Indicator levels unresolved")
+        self.assertEqual(results, [(ref, "Result", "Agreed · Student method unobserved · No individual proficiency evidence")
                                    for ref in ("CMP:judge-compliance", "CMP:reconcile-metric")])
 
-    def test_assessed_levels_and_unsampled_targets(self):
+    def test_checks_only_claim_explicit_levels(self):
         checkpoints = export_nickel(HELPERS / "fixtures/check-levels.ncl")
         registry = load_registry(HELPERS.parent)
         for owner, checkpoint in checkpoints.items():
             check, = checkpoint["checks"]
-            prepare_check(check, self.pilot["id"], registry)
+            prepare_check(check, registry)
             ref = f"CHECK@LAB-07//{owner}//{check['id']}"
             original = next(c for c in self.pilot["checks"] if c["id"] == ref)
             original.update(check, id=ref)
@@ -195,18 +183,17 @@ class ReviewTests(unittest.TestCase):
         guide = render_pilot(self.pilot).split("## Assessment coverage")[1]
         multi, = checkpoints["EX-01"]["checks"]
         guided, = checkpoints["EX-02"]["checks"]
-        self.assertEqual(multi["outcomes"], ["OUT:verify-baseline", "OUT:trace-vote"])
         self.assertEqual(len(multi["assesses"]), 2)
         row = next(line for line in guide.splitlines() if "· CHECK@LAB-07//EX-01//baseline-check" in line)
-        for ref in multi["outcomes"] + multi["assesses"]:
+        for ref in multi["assesses"]:
             self.assertIn(ref, row)
-        self.assertNotIn("OUT:verify-baseline targets not sampled", row)
         row = next(line for line in guide.splitlines() if "· CHECK@LAB-07//EX-02//filter-demo" in line)
         card = html(db, self.pilot).split('<article id="CHECK@LAB-07//EX-02//filter-demo"')[1].split("</article>")[0]
         for text in (row, card):
-            for phrase in (guided["evidence"], "guided", "Supply the query", "Can assess LVL@CMP:inspect-stored-state//compare-rows/basic",
-                           "targets not sampled", "compare-rows/intermediate", "match-events/basic"):
+            for phrase in (guided["evidence"], "guided", "Supply the query", "Can assess LVL@CMP:inspect-stored-state//compare-rows/basic"):
                 self.assertIn(phrase, text)
+            self.assertNotIn("compare-rows/intermediate", text)
+            self.assertNotIn("match-events/basic", text)
         events = [(e.item, e.role, e.guidance) for e in scheduled_events(self.pilot)
                   if e.source == "CHECK@LAB-07//EX-02//filter-demo" and e.item.startswith("LVL@")]
         self.assertEqual(events, [(guided["assesses"][0], "check", "guided")])
@@ -220,7 +207,7 @@ class ReviewTests(unittest.TestCase):
     def test_invalid_assessed_levels(self):
         check = self.pilot["checks"][0]
         level = "LVL@CMP:inspect-stored-state//compare-rows/basic"
-        for refs in ([], [level, level], ["CMP:inspect-stored-state"], [level.replace("compare-rows", "missing")]):
+        for refs in ([level, level], ["CMP:inspect-stored-state"], [level.replace("compare-rows", "missing")]):
             check["assesses"] = refs
             with self.assertRaisesRegex(ValueError, "assessed levels"):
                 self.build()
@@ -276,16 +263,6 @@ class ReviewTests(unittest.TestCase):
     def test_cycle(self):
         self.plans["setup"]["requires"] = ["revision"]
         with self.assertRaisesRegex(ValueError, "earlier plans"):
-            self.build()
-
-    def test_pilot_cycle(self):
-        self.pilot["outcomes"][0]["requires"] = ["OUT:distinguish-faults"]
-        with self.assertRaisesRegex(ValueError, "prerequisite"):
-            self.build()
-
-    def test_unknown_reference(self):
-        self.data["extra-competencies"]["OUT@PLAN-07//distinguish-faults"] = ["missing"]
-        with self.assertRaisesRegex(ValueError, "Unknown competency"):
             self.build()
 
     def test_result_cannot_become_a_minimum(self):

@@ -55,7 +55,7 @@ Each exercise states its own requirements so reviewers can check them against it
 
 ## Check
 
-A question, demonstration or test used to gather [evidence](#evidence) about an outcome.
+A question, demonstration or test used to gather [evidence](#evidence) about an action, explanation or result.
 See [what a check can establish](model.md#how-teaching-and-assessment-connect).
 
 ## Competency
@@ -113,6 +113,7 @@ Work in which the student chooses what to inspect, predicts the result and expla
 ## Learning outcome
 
 A statement of what a student should be able to do in a particular learning context and how well they should do it.
+The weekly view groups scheduled practice by indicator level.
 See [how teaching and assessment connect](model.md#how-teaching-and-assessment-connect).
 
 ## Operation

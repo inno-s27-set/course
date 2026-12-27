@@ -8,8 +8,9 @@ import json
 import re
 
 from format_views import format_page
-from plans import competency_page, target_parts
+from plans import target_parts
 from plans import HELPERS, activity_operations, catalogue_title, export_nickel, generated_notice, load_plans, operation_ref_for_step, scheduled
+from render.progression import level_events
 from render.render_briefs import exercise_requirements, specification_gaps
 from render.render_competencies import load_competencies
 
@@ -20,8 +21,6 @@ LEVELS = ("Outline", "Learning design", "Activity design", "Implementation speci
 def input_revision(plan, profiles, target, root=DESIGN):
     """Hash authored inputs only. Review records never include their own digest."""
     paths = {f"plans/plan/{plan['id']}/plan.ncl"}
-    if plan.get("outcomes"):
-        paths.add(f"plans/plan/{plan['id']}/outcomes.ncl")
     for name in ("lecture", "session", "coverage"):
         lecture = f"../lectures/lecture-{plan['week']:02}/{name}.ncl"
         if (root / lecture).is_file():
@@ -30,12 +29,9 @@ def input_revision(plan, profiles, target, root=DESIGN):
     for pattern in ("*.ncl", "exercises/exercise-*/exercise.ncl"):
         for source in (root / lab).glob(pattern):
             paths.add(str(source.relative_to(root)))
-    for outcome in plan.get("outcomes", []):
-        for ref in outcome.get("targets", []):
-            try:
-                paths.add(f"competencies/cmp/{competency_page(target_parts(ref)[0])}")
-            except ValueError:
-                continue  # Reported by design_gaps.
+    for event in level_events(plan):
+        owner, _ = target_parts(event.item)
+        paths.add(f"competencies/cmp/{owner.removeprefix('CMP:')}.ncl")
     digest = sha256(json.dumps([profiles, target], sort_keys=True).encode())
     for path in sorted(paths):
         source = root / path
@@ -54,20 +50,22 @@ def design_gaps(plan, profiles, root=DESIGN):
     if plan["key"] != "defense" and not plan.get("lecture", {}).get("minutes"):
         outline.append("lecture budget")
 
-    for group, fields in (("outcomes", ("action", "criterion", "limit", "targets", "rationale")),
-                          ("checks", ("outcomes", "evidence", "limit"))):
-        if not plan.get(group):
-            learning.append(group)
-        for entry in plan.get(group, []):
-            missing = [field for field in fields if not entry.get(field)]
-            if missing:
-                learning.append(f"{entry['id']} lacks {', '.join(missing)}")
-    for outcome in plan.get("outcomes", []):
-        for ref in outcome.get("targets", []):
-            try:
-                catalogue_title(target_parts(ref)[0], "competencies/cmp", root)
-            except ValueError:
-                learning.append(f"Unresolved competency {ref} for {outcome['id']}")
+    if not plan.get("checks"):
+        learning.append("checks")
+    for check in plan.get("checks", []):
+        missing = [field for field in ("evidence", "limit") if not check.get(field)]
+        if missing:
+            learning.append(f"{check['id']} lacks {', '.join(missing)}")
+        if "assesses" not in check:
+            learning.append(f"{check['id']} assessment levels unresolved")
+    events = list(level_events(plan))
+    if not any(event.role == "practise" for event in events):
+        learning.append("No practice mapped to indicator levels")
+    for event in events:
+        try:
+            catalogue_title(target_parts(event.item)[0], "competencies/cmp", root)
+        except ValueError:
+            learning.append(f"Unresolved competency {event.item} for {event.source}")
     if profiles.keys() != {check["id"] for check in plan.get("checks", [])}:
         learning.append("Unmatched check classifications in [competencies.ncl](../curriculum/competencies.ncl)")
 

@@ -19,7 +19,7 @@ Students distinguish [concepts](glossary.md#concept) and use [principles](glossa
 
 An [activity](glossary.md#activity) organizes a stage of work.
 Its [operations](helpers/README.md#activity-operations) describe one expected path through that work.
-The activity supplies the situation, actor, support and outcomes.
+The activity supplies the situation, actor and support.
 Each operation describes an action, its expected result and any [tools](glossary.md#tool) used.
 Students can take another path.
 A successful result alone cannot establish which path they took.
@@ -54,23 +54,25 @@ Describe the [problem](helpers/README.md#define-a-problem) where students encoun
 Each activity can ask a different question about the same observations.
 The plan schedules the exercises students will work on.
 
-A plan breaks a problem down into [learning outcomes](glossary.md#learning-outcome).
-Each outcome states an action, a [criterion](glossary.md#criterion) and a limit on what is expected.
-Each plan owns its [outcome definitions](helpers/README.md#detailed-lab-plans).
-An outcome can depend on earlier outcomes in the plan and name the concepts, principles and competencies students need.
-Each outcome targets one or more indicator levels.
-The Bloom process describes the thinking involved, while each proficiency level describes the performance expected with the available help.
-Lecture activities, lab activities and checks use [registry bindings](helpers/README.md#shared-nickel-registry).
-The loader checks the owning plan before resolving a local ID (`OUT:<key>`).
-References outside the plan include the plan ID (`OUT@PLAN-NN//<key>`).
+Each competency indicator defines [course-wide expectations](curriculum/expectations.md) for entry, minimum and target proficiency.
+The plan’s Bloom level describes the thinking involved in the main task.
+A proficiency level describes what students do with the available help.
 
-An [activity](glossary.md#activity) can give students practice.
-A [check](glossary.md#check) gives someone a chance to observe what they achieved.
-Both can address several outcomes.
-Several checks can sample the same outcome.
-The outcome’s criterion defines success across those checks.
-Each check describes the [evidence](glossary.md#evidence) a reviewer can observe and the conclusions that evidence supports.
-An outcome’s limit sets the scope of the task, while a check’s limit identifies what remains unverified.
+The [weekly learning outcomes](plans/plan/PLAN-07/README.md#weekly-learning-outcomes) group student actions by the exact indicator levels they practise.
+The problem and operation supply the context.
+An operation can practise several levels, introduce another skill and require prior knowledge.
+The [progression review](curriculum/progression.md) keeps these roles separate so a prerequisite or demonstration cannot count as practice.
+
+A [check](glossary.md#check) gives someone a chance to observe a performance or inspect a result.
+Choose its levels independently from the operation using the prompt, permitted help and [evidence](glossary.md#evidence).
+Use the indicator’s performance description and the exercise’s criteria to judge what the evidence supports.
+A check’s limit identifies what remains unverified.
+
+> **Example — Lecture Polls.**
+> In [Week 7](plans/plan/PLAN-07/README.md#operations-and-tools), students adapt a query and repeat it after a vote changes.
+> They practise [comparing rows](competencies/cmp/inspect-stored-state.md) at Intermediate.
+> The guided question permits a supplied lookup, so it samples Basic comparison.
+> Matching the request to the event is a separate judgment.
 
 Each complete exercise ends with one [checkpoint](assessment/assessment.md#exercise-checkpoints) after its final operation.
 The exercise reference identifies the checkpoint.
@@ -84,14 +86,14 @@ Lab submission checks and weekly quizzes have separate owners and timing.
 > Scheduling `recovery-demo` in Lab 03, exercise 02 gives it the ID `CHECK@LAB-03//EX-02//recovery-demo`.
 > Reordering the questions leaves this ID unchanged.
 
-The check’s `outcomes` identify the intended performances it samples.
-Its optional `assesses` lists only the indicator levels the prompt can reveal with the permitted help.
-An omitted mapping leaves proficiency unresolved.
+A check’s optional `assesses` lists only the indicator levels the prompt can reveal with the permitted help.
+Omission leaves proficiency unresolved.
+An empty list records that a reviewer found no individual level evidence.
 Judging individual attainment requires the student’s response and a record of help received.
 
 > **Example — Lecture Polls, week 7 pilot.**
 > Each voter contributes only their latest choice in a poll.
-> The [pilot’s `api-count` check](plans/plan/PLAN-07/plan.ncl) samples the result associated with [`OUT@PLAN-07//distinguish-faults`](plans/plan/PLAN-07/outcomes.ncl).
+> The [pilot’s `api-count` check](plans/plan/PLAN-07/README.md#assessment-coverage) verifies the deployed counts.
 > Students explain the erroneous allocation in a local replay.
 > The deployed API check is a separate grading requirement.
 > Running the check shows which counts the API actually returns.
@@ -137,7 +139,7 @@ Read each item in context, even when an operation has a single overall role.
 - **Assume** when students need prior knowledge (`assume` or an operation’s `requires`).
   This gives no teaching credit.
 - **Check** when a prompt elicits evidence.
-  Follow the check to its outcome and count only what the prompt samples.
+  Count only the items and levels the prompt samples.
 
 Record the first student use, including practice and checks, separately from the first demand for prior knowledge.
 Explanation, demonstration and supported practice can teach.
@@ -257,13 +259,12 @@ Keep curriculum findings advisory pending review of mapping completeness.
 ## How the parts fit together
 
 A topic groups material.
-To find when students use it, start with the activity or outcome in a weekly plan and read the week number from its [plan ID](plans/README.md).
+To find when students use it, start with the operation or check in a weekly plan and read the week number from its [plan ID](plans/README.md).
 A link to a guide tells readers where to look.
 It says nothing about which parts students encounter.
 
 For a scheduled exercise, compare its required capabilities with what students can observe in the pinned lab and its environment.
 Each activity belongs to either the exercise or the plan.
-The outcome links below apply to scheduled activities.
 
 Read the symbol beside each entity as the number allowed for one entity at the other end.
 `||` means exactly one, `o|` or `|o` zero or one, `o{` or `}o` zero or more, and `|{` or `}|` one or more.
@@ -290,7 +291,6 @@ erDiagram
     PLAN }o--o| READING : recommends
     PLAN |o--o{ ACTIVITY : defines
     LAB ||--o{ EXERCISE : schedules
-    PLAN ||--o{ OUTCOME : defines
     PLAN ||--o{ CHECK : specifies
     EXERCISE |o--|{ ACTIVITY : defines
     EXERCISE }o--o{ CONCEPT : uses
@@ -298,19 +298,15 @@ erDiagram
     EXERCISE }o--o{ COMPETENCY : requires
     EXERCISE ||--o{ CAPABILITY : requires
     EXERCISE }o--o{ CONSTRAINT : cites
-    ACTIVITY }|--|{ OUTCOME : addresses
     ACTIVITY }o--o{ CONCEPT : uses
     ACTIVITY }o--o{ PRINCIPLE : uses
     ACTIVITY }o--o{ COMPETENCY : uses
     ACTIVITY ||--|{ OPERATION : defines
-    OUTCOME }o--o{ CONCEPT : requires
-    OUTCOME }o--o{ PRINCIPLE : requires
-    OUTCOME }o--o{ COMPETENCY : requires
     COMPETENCY ||--|{ INDICATOR : defines
     INDICATOR ||--|{ PROFICIENCY_LEVEL : describes
-    OUTCOME }o--|{ PROFICIENCY_LEVEL : targets
-    OUTCOME ||--|| CRITERION : states
-    CHECK }|--|{ OUTCOME : samples
+    OPERATION }o--o{ PROFICIENCY_LEVEL : requires
+    OPERATION }o--o{ PROFICIENCY_LEVEL : introduces
+    OPERATION }o--o{ PROFICIENCY_LEVEL : practises
     CHECK }o--o{ PROFICIENCY_LEVEL : assesses
     CHECK ||--o{ EVIDENCE : elicits
     CRITERION }o--o{ EVIDENCE : evaluates
@@ -322,8 +318,8 @@ erDiagram
 Maintain each recorded link at its source and derive the reverse lookup from it.
 
 > **Example.**
-> An activity names the outcomes it addresses.
-> To find activities for an outcome, read those same links in reverse.
+> An operation names the indicator levels it practises.
+> To find practice for an indicator level, read those links in reverse.
 
 The [relationship reference](#relationship-reference) lists the source for each link.
 Existing links include those recorded in drafts and pilots.
@@ -344,14 +340,14 @@ Catalogue backlinks, index entries and incidental mentions help readers navigate
 A plan can pose a `question` and describe a `problem` shared across the week.
 Keep cases specific to a session, activity or exercise with that material.
 The directory ID (`PLAN-NN`) gives the teaching week as a two-digit number.
-Prerequisites and competency targets use the plan’s `key`, which defaults to the directory ID.
+Prerequisites and the Software Project mapping use the plan’s `key`, which defaults to the directory ID.
 To change the teaching order, move content within or between weekly plans.
 Keep the directory IDs fixed.
-A summary plan can omit the lists of activities, outcomes and checks.
+A summary plan can omit the lists of activities and checks.
 
 > **Example — Lecture Polls.**
-> In the [week 7 plan](plans/plan/PLAN-07/README.md#assessment-coverage), every detailed outcome has at least one activity and one check.
-> Each activity and check names at least one outcome in that plan.
+> The [week 7 plan](plans/plan/PLAN-07/README.md#assessment-coverage) separates the replay demonstration from the API checks.
+> Only the demonstration asks for an explanation of the extra row.
 
 ### Exercises and lab implementations
 
@@ -369,7 +365,7 @@ Each exercise owns its time budget and supplies a starting state that students c
 The weekly plan combines the lecture and lab schedules.
 It collects checks from each exercise, then submission checks from the lab, then any weekly quiz prompts.
 Only scheduled activities contribute to planned coverage.
-Follow their outcomes to find the relevant checks.
+Compare practised and assessed levels directly and review each check’s conditions.
 
 State only the capabilities required by that exercise in concrete, checkable terms.
 Repeat a requirement in another exercise when needed.
@@ -470,34 +466,29 @@ Describe supplied choices in the activity’s task or support text.
 - **Proposed** describes a link the current format does not capture explicitly.
 - **Judgment** requires a person to interpret evidence.
 
-| Link                                                                           | Meaning                                                                                      | Source                                                                                                           | Derived inverse                                 |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Activity addresses outcome                                                     | Students work towards this performance.                                                      | Existing `activities[].outcomes`                                                                                 | Activities for an outcome                       |
-| Lab schedules exercise                                                         | A scheduled exercise supplies its local activities and their outcome references once.        | [Schedule entry](helpers/README.md#schedule-an-exercise) in `lab.ncl`                                            | Order and exercise-owned time budget            |
-| Activity uses concept, principle or competency                                 | Give a role for learning that spans the activity.                                            | Optional `activities[].teaching`                                                                                 | Activities by role                              |
-| Activity defines operation                                                     | One expected sequence per activity. Each action belongs to that activity alone.              | Ordered [operations](helpers/README.md#activity-operations) in `activities[].operations`                         | Owning activity and position                    |
-| Operation requires, introduces or practises a concept, principle or competency | Separate prior learning from planned teaching and practice.                                  | Local `requires`, `introduces` and `practises` lists                                                             | Scheduled actions by learning item and role     |
-| Check assesses indicator level                                                 | The prompt can reveal this performance under the stated conditions.                          | Optional `checks[].assesses` with the check’s evidence, guidance and limits                                      | Checks by indicator level                       |
-| Check elicits evidence                                                         | A student may produce observations or explanations.                                          | Existing `checks[].evidence` describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation              |
-| Check samples outcome                                                          | The check probes a particular part of the performance.                                       | `checks[].outcomes`, `evidence` and `limit`, with optional `items` and `guidance`                                | Checks for an outcome                           |
-| Criterion evaluates evidence                                                   | Decide which part of the standard the observation meets.                                     | Judgment against the outcome criterion and limit                                                                 | Evidence considered for a criterion             |
-| Evidence informs competency                                                    | Decide what the student demonstrated with the help received.                                 | Judgment using the CMP's expectations and the observed work                                                      | Evidence supporting a competency judgment       |
-| Exercise cites constraint                                                      | Cite any applicable limits and explain their effect. Each limit can apply to many exercises. | Pilot links from each exercise to [course constraints](constraints/README.md)                                    | Exercises to review when a limit changes        |
-| Exercise requires capability                                                   | Specify any behavior, control or observation needed to complete the task.                    | Local `capabilities` record in the lab exercise                                                                  | Exercises affected by a gap                     |
-| Exercise requires prior learning                                               | Explicit entry requirements apply before any of its activities.                              | Lab exercise `requires` plus review of its ordered actions                                                       | Exercises relying on an item                    |
-| Outcome requires concept, principle or competency                              | The performance depends on this item.                                                        | Optional `outcomes[].items`. Existing `outcomes[].requires` names earlier outcomes only.                         | Outcomes depending on an item                   |
-| Outcome states criterion                                                       | The standard for this performance.                                                           | Existing `outcomes[].criterion`                                                                                  | Outcome owning the criterion                    |
-| Outcome targets indicator level                                                | The situation calls for a specific performance with the stated help.                         | Existing `outcomes[].targets` and `rationale`                                                                    | Level targets grouped by CMP                    |
-| Plan contains activities, defines outcomes and specifies checks                | The plan defines the outcomes shared by lecture and lab activities.                          | Plan `outcomes.ncl`, lecture and exercise activities, and plan checks                                            | Owning plan for each record                     |
-| Plan recommends reading                                                        | A page supplies background.                                                                  | Existing `notes` path, required with a summary `check`                                                           | Plans pointing to a page                        |
-| Week identifies plan                                                           | Each teaching week has one plan.                                                             | `PLAN-NN` uses the two-digit week number.                                                                        | Weekly plan                                     |
-| Principle relates concepts                                                     | The rule depends on these distinctions.                                                      | Existing concept links in the principle statement                                                                | Principles using a concept                      |
-| Problem motivates teaching                                                     | Use the observations available to students at this point.                                    | [Local problem](helpers/README.md#define-a-problem) in a plan, session, exercise or activity                     | Evaluated occurrences and their locations       |
-| Lecture activity or check requires software                                    | State what the activity needs or why it needs none.                                          | `software-need` or `no-software` on the activity                                                                 | Demonstrations and draft exercises to rehearse  |
-| Check requires software                                                        | Keep grading cases with the assessment or checker.                                           | `software-need` or `no-software` on the check                                                                    | Checks affected by a change                     |
-| Rehearsal tests a capability                                                   | Evidence applies to the tested revision and environment.                                     | `rehearsal.capabilities` in the plan’s review, keyed by exercise and local name                                  | Requirements with missing or unverified support |
-| Tool enables operation                                                         | Students can perform the action with this tool.                                              | Local `operations[].tools`                                                                                       | Operations available with a tool                |
-| Topic groups concept or principle                                              | The article defines or explicitly includes the term. An item may belong to several topics.   | [Wiki article](../wiki/CONTRIBUTING.md#writing-a-topic-article) definitions and `members` references             | Topics for an item                              |
+| Link                                                                                            | Meaning                                                                                      | Source                                                                                                           | Derived inverse                                 |
+| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Lab schedules exercise                                                                          | A scheduled exercise supplies its local activities and checkpoint once.                      | [Schedule entry](helpers/README.md#schedule-an-exercise) in `lab.ncl`                                            | Order and exercise-owned time budget            |
+| Activity uses concept, principle or competency                                                  | Give a role for learning that spans the activity.                                            | Optional `activities[].teaching`                                                                                 | Activities by role                              |
+| Activity defines operation                                                                      | One expected sequence per activity. Each action belongs to that activity alone.              | Ordered [operations](helpers/README.md#activity-operations) in `activities[].operations`                         | Owning activity and position                    |
+| Operation requires, introduces or practises a concept, principle, competency or indicator level | Separate prior learning from planned teaching and practice.                                  | Local `requires`, `introduces` and `practises` lists                                                             | Scheduled actions by learning item and role     |
+| Check assesses indicator level                                                                  | The prompt can reveal this performance under the stated conditions.                          | Optional `checks[].assesses` with the check’s evidence, guidance and limits                                      | Checks by indicator level                       |
+| Check elicits evidence                                                                          | A student may produce observations or explanations.                                          | Existing `checks[].evidence` describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation              |
+| Criterion evaluates evidence                                                                    | Decide which part of the standard the observation meets.                                     | Judgment against the indicator descriptor and the task conditions                                                | Evidence considered for a criterion             |
+| Evidence informs competency                                                                     | Decide what the student demonstrated with the help received.                                 | Judgment using the CMP's expectations and the observed work                                                      | Evidence supporting a competency judgment       |
+| Exercise cites constraint                                                                       | Cite any applicable limits and explain their effect. Each limit can apply to many exercises. | Pilot links from each exercise to [course constraints](constraints/README.md)                                    | Exercises to review when a limit changes        |
+| Exercise requires capability                                                                    | Specify any behavior, control or observation needed to complete the task.                    | Local `capabilities` record in the lab exercise                                                                  | Exercises affected by a gap                     |
+| Exercise requires prior learning                                                                | Explicit entry requirements apply before any of its activities.                              | Lab exercise `requires` plus review of its ordered actions                                                       | Exercises relying on an item                    |
+| Plan schedules activities and checks                                                            | Combine lecture and lab schedules with the weekly checks.                                    | Plan, lecture session, lab and exercise records                                                                  | Owning week                                     |
+| Plan recommends reading                                                                         | A page supplies background.                                                                  | Existing `notes` path, required with a summary `check`                                                           | Plans pointing to a page                        |
+| Week identifies plan                                                                            | Each teaching week has one plan.                                                             | `PLAN-NN` uses the two-digit week number.                                                                        | Weekly plan                                     |
+| Principle relates concepts                                                                      | The rule depends on these distinctions.                                                      | Existing concept links in the principle statement                                                                | Principles using a concept                      |
+| Problem motivates teaching                                                                      | Use the observations available to students at this point.                                    | [Local problem](helpers/README.md#define-a-problem) in a plan, session, exercise or activity                     | Evaluated occurrences and their locations       |
+| Lecture activity or check requires software                                                     | State what the activity needs or why it needs none.                                          | `software-need` or `no-software` on the activity                                                                 | Demonstrations and draft exercises to rehearse  |
+| Check requires software                                                                         | Keep grading cases with the assessment or checker.                                           | `software-need` or `no-software` on the check                                                                    | Checks affected by a change                     |
+| Rehearsal tests a capability                                                                    | Evidence applies to the tested revision and environment.                                     | `rehearsal.capabilities` in the plan’s review, keyed by exercise and local name                                  | Requirements with missing or unverified support |
+| Tool enables operation                                                                          | Students can perform the action with this tool.                                              | Local `operations[].tools`                                                                                       | Operations available with a tool                |
+| Topic groups concept or principle                                                               | The article defines or explicitly includes the term. An item may belong to several topics.   | [Wiki article](../wiki/CONTRIBUTING.md#writing-a-topic-article) definitions and `members` references             | Topics for an item                              |
 
 ### Course review
 

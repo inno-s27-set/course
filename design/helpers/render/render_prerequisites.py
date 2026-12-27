@@ -70,8 +70,6 @@ def trace(plans, labs):
 
         checks = {check["id"]: check for check in plan.get("checks", [])}
         for row in teaching_rows(dict(plan, activities=steps)):
-            if row.column == "required":
-                continue
             source = row.source
             if row.column == "assessment":
                 checkpoint = checks[source].get("checkpoint", "")

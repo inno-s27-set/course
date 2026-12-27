@@ -7,9 +7,11 @@ from posixpath import normpath
 from typing import NamedTuple
 
 from format_views import format_pages
-from plans import catalogue_levels, checkpoint_lines, check_levels, competency_page, grouped_targets, target_parts
+from render.progression import progression, weekly_outcomes
+from render.render_competency_records import generate as competency_records
+from plans import catalogue_levels, checkpoint_lines, check_levels, competency_page, target_parts
 from plans import catalogue_title as read_title
-from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, outcome_ref, ROUTINE, PLANS,
+from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, ROUTINE, PLANS,
                    activity_operations, operation_learning, generated_notice, load_plans, scheduled, validate, validate_schedule)
 
 HEADER = generated_notice("render_scope.py",
@@ -117,7 +119,7 @@ def views(plans, root=PLANS):
              "See [Lecture Polls](../course-decisions/cdr/evaluate-lecture-polls.md) for the proposed teaching application.", "",
              "Review [planning completeness and rehearsal evidence](review.md) by week.",
              "Follow each instructor brief for exercise, setup and assessment requirements.",
-             "Define outcomes in weekly plans. Edit lectures in their sessions and lab activities and checks in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).",
+             "Review [indicator progression](../curriculum/progression.md) across weeks. Edit lectures in their sessions and lab activities and checks in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).",
              "See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).", "",
              "| Week | Record | Title | Status | Lecture (min) | Lab or defense (min) | Implementation | Source |",
              "| ---: | --- | --- | --- | ---: | ---: | --- | --- |"]
@@ -136,22 +138,20 @@ def views(plans, root=PLANS):
         requires = [plans[key]["id"] for key in plan["requires"]]
         prior = ", ".join(f"[{ref}](../{ref}/README.md)" for ref in requires) or "none"
         edit = "[Edit plan](plan.ncl)"
-        if (root / "plan" / ident / "outcomes.ncl").is_file():
-            edit += " · [Edit outcomes](outcomes.ncl)"
         lines = [generated_notice("render_scope.py", f"design/plans/plan/{ident}/plan.ncl"), "",
                  f"# {ident} · {plan['title']}", "",
                  f"[Week {number}](../../README.md) · {edit}", "",
                  "## Overview", "", f"Prerequisites — {prior}", ""]
         if "quiz" in plan:
             lines.extend([f"Quiz — {plan['quiz']}", ""])
-        if "outcomes" in plan:
+        if "activities" in plan:
             if plan.get("context"):
                 lines.extend([plan["context"], ""])
             lines.extend([
-                "See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [competencies practised](#competencies-practised) and [assessment coverage](#assessment-coverage).", "",
+                "See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [weekly learning outcomes](#weekly-learning-outcomes) and [assessment coverage](#assessment-coverage).", "",
             ])
         lines.extend(summary(plan, "../../../curriculum/", sections=True))
-        if "outcomes" in plan:
+        if "activities" in plan:
             lines.append(render_pilot(plan))
         elif plan.get("exercises"):
             lines.extend(["## Exercise checkpoints", ""])
@@ -159,6 +159,7 @@ def views(plans, root=PLANS):
                 lines.extend([f"### {exercise['title']}", "", *instructor_checkpoint(exercise), ""])
         output[root / "plan" / ident / "README.md"] = "\n".join(lines).rstrip() + "\n"
     output[root / "README.md"] = "\n".join(index) + "\n"
+    output[CURRICULUM / "progression.md"] = progression(plans, competency_records(check=True))
     output[CURRICULUM / "topic-coverage.md"] = topic_coverage(plans, members)
     return output
 
@@ -243,13 +244,8 @@ def teaching_rows(plan):
                     label += f" ({guidance})"
                 row(step["id"], [ref], "operations-and-tools", f"{number}. {label}",
                     column, guidance, operation_ref_for_step(plan, step, op), number)
-    required = {}
-    for outcome in plan.get("outcomes", []):
-        if "items" in outcome:
-            row(outcome["id"], outcome["items"], "curriculum-inventory", "Required for outcome", "required")
-            required[outcome["id"]] = outcome["items"]
     for check in plan.get("checks", []):
-        if "items" not in check and "assesses" not in check:
+        if not check.get("items") and not check.get("assesses"):
             continue
         guidance = check.get("guidance", "unknown")
         if guidance not in ("guided", "independent", "unknown"):
@@ -257,9 +253,6 @@ def teaching_rows(plan):
         items = check.get("items", [])
         row(check["id"], items + check.get("assesses", []), "assessment-coverage",
             f"Demonstration ({guidance})", "assessment", guidance)
-        allowed = {ref for oid in check["outcomes"] for ref in required.get(oid, [])}
-        if set(items) - allowed:
-            raise ValueError(f"Check exceeds linked outcomes: {check['id']}")
     return rows
 
 
@@ -281,7 +274,7 @@ def topic_coverage(plans, members):
     lines = [notice, "", "# Topic coverage by week", "",
              "Only explicit teaching links count. Topic membership and readings, including worked examples, provide no evidence of teaching.",
              "Unknown means the mapping is incomplete. Gap means the item was reviewed for that week and the role is absent.",
-             "Outcomes and assumptions give context only. Assessment shows what a prompt requests, without guaranteeing performance.", ""]
+             "Assumptions give context only. Assessment shows what a prompt requests, without guaranteeing performance.", ""]
     mapped = {}
     totals = []
     unassigned = set()
@@ -298,9 +291,8 @@ def topic_coverage(plans, members):
         for row in teaching_rows(plan):
             if row.column in ("introduce", "practice") and row.anchor != "teaching-links":
                 timed_sources.add(row.source)
-            destination = f"{path}#{row.anchor}" if "outcomes" in plan else f"../plans/plan/{plan['id']}/plan.ncl"
-            source = outcome_ref(plan["id"], row.source) if row.column == "required" else row.source
-            link = f"[{source}]({destination})"
+            destination = f"{path}#{row.anchor}" if "activities" in plan else f"../plans/plan/{plan['id']}/plan.ncl"
+            link = f"[{row.source}]({destination})"
             if row.operation:
                 link += f" · {row.operation}"
             if row.guidance:
@@ -324,8 +316,8 @@ def topic_coverage(plans, members):
         groups.append(("Other learning items", sorted(unassigned)))
     for title, refs in groups:
         lines += [f"## {title}", "",
-                  "| Item | Week | Exposure | Practice | Assessment | Required for outcome | Assumed by |",
-                  "| --- | --- | --- | --- | --- | --- | --- |"]
+                  "| Item | Week | Exposure | Practice | Assessment | Assumed by |",
+                  "| --- | --- | --- | --- | --- | --- |"]
         for ref in refs:
             item = catalogue_link(ref, item_folder(ref), prefix="../")
             for week, (evidence, reviewed) in mapped.items():
@@ -333,14 +325,13 @@ def topic_coverage(plans, members):
                 missing = "Gap" if ref in reviewed else "Unknown"
                 cells = ["<br>".join(roles.get(key, [missing])) for key in
                          ("introduce", "practice", "assessment")]
-                cells.extend("<br>".join(roles.get(key, ["—" if ref in reviewed else "Unknown"]))
-                             for key in ("required", "assume"))
+                cells.append("<br>".join(roles.get("assume", ["—" if ref in reviewed else "Unknown"])))
                 lines.append("| " + " | ".join([item, week, *cells]) + " |")
         lines.append("")
     return "\n".join(lines)
 
 
-def pilot_mappings(outcomes, activities, plan=None):
+def operation_table(plan):
     lines = [
         "## Operations and tools", "",
         "Each row shows one expected path. Students may take another path. Results describe what to look for.",
@@ -348,40 +339,29 @@ def pilot_mappings(outcomes, activities, plan=None):
         "| Activity | Operations and tools |",
         "| --- | --- |",
     ]
-    for step in activities:
+    for step in scheduled(plan):
         links = []
         for op in activity_operations(step):
             tools = ", ".join(catalogue_link(ref, "wiki") for ref in op.get("tools", []))
             if not tools:
                 tools = "No tools" if "tools" in op else "Tools unknown"
             label = ACTIVITY_ROLES[op["role"]][0]
-            ref = operation_ref_for_step(plan, step, op) if plan else op.get("id", "")
+            ref = operation_ref_for_step(plan, step, op)
             links.append(f"{ref} · {op['action']} {op['result']} ({label} · {tools})")
         detail = "<br>".join(links)
         lines.append(f"| {step['id']} | {detail} |")
-    lines.extend([
-        "", "## Competencies practised", "",
-        "These proposed links describe guided practice. They add no individual passing requirements.", "",
-        "| Outcome | Targets | What the evidence can establish |",
-        "| --- | --- | --- |",
-    ])
-    for outcome in outcomes:
-        refs = outcome.get("targets", [])
-        why = outcome.get("rationale", "").strip()
-        if not refs or len(refs) != len(set(refs)) or not why:
-            raise ValueError(f"Invalid competency mapping for {outcome['id']}")
-        links = "<br>".join(
-            catalogue_link(owner, "competencies/cmp") + " · " + ", ".join(paths)
-            for owner, paths in grouped_targets(outcome).items()
-        )
-        lines.append(f"| {outcome['id']} | {links} | {why} |")
     return lines
+
+
+def table_row(*cells):
+    """Keep multiline prompts and support in the cells of one Markdown row."""
+    return "| " + " | ".join(" ".join(cell.splitlines()).replace("|", r"\|") for cell in cells) + " |"
 
 
 def activity_table(steps, exercises):
     lines = [
-        "| Minutes | Action and expected observation | Support and pilot notes | Outcomes |",
-        "| ---: | --- | --- | --- |",
+        "| Minutes | Action and expected observation | Support and pilot notes |",
+        "| ---: | --- | --- |",
     ]
     for step in steps:
         if step.get("actor") == "staff":
@@ -403,7 +383,7 @@ def activity_table(steps, exercises):
                     support += detail
                 else:
                     action += detail
-        lines.append(f"| {step['minutes']} | {action} | {support} | {', '.join(step['outcomes'])} |")
+        lines.append(table_row(str(step["minutes"]), action, support))
     return [*lines, ""]
 
 
@@ -419,7 +399,7 @@ def instructor_checkpoint(exercise):
 
 def render_pilot(pilot):
     validate_schedule(pilot)
-    outcomes, activities, checks = (pilot[k] for k in ("outcomes", "activities", "checks"))
+    activities, checks = pilot["activities"], pilot["checks"]
     totals = [minutes for minutes, _ in pilot["lab"]["tasks"]]
     timing = f"Allow {sum(totals)} minutes for the {len(totals)} exercises."
     if pilot["lab"].get("routine"):
@@ -431,18 +411,12 @@ def render_pilot(pilot):
         "## Curriculum inventory", "",
         pilot.get("background", ""),
         pilot.get("materials", ""), pilot.get("help", ""), "",
-        "| Outcome | Bloom level | Requires | Student action | Success criterion | Depth limit |",
-        "| --- | --- | --- | --- | --- | --- |",
-    ]
-    for o in outcomes:
-        needs = ", ".join(o["requires"]) or "—"
-        lines.append(f"| {o['id']} | {o['level']} | {needs} | {o['action']} | {o['criterion']} | {o['limit']} |")
-    lines.extend([
-        "", "## Instructor guide", "",
+        *weekly_outcomes(pilot),
+        "## Instructor guide", "",
         pilot.get("instructions", ""),
         timing,
         pilot.get("support-notes", ""), "",
-    ])
+    ]
     lecture = pilot.get("lecture", {})
     if lecture.get("activities"):
         lines.extend([f"### Lecture activities · {lecture['minutes']} minutes", "",
@@ -458,21 +432,28 @@ def render_pilot(pilot):
             lines.extend(activity_table(steps, pilot["exercises"]))
         else:
             lines.extend(["Draft exercise. Activities have yet to be defined.", ""])
+        guidance = exercise.get("instructor")
+        if isinstance(guidance, dict):
+            lines.extend(["**Exercise criteria**", ""])
+            lines.extend(f"- {criterion}" for criterion in guidance["evidence"])
+            lines.append("")
+            if guidance.get("notes"):
+                lines.extend([guidance["notes"], ""])
         lines.extend(["**Exercise checkpoint**", "", *instructor_checkpoint(exercise), ""])
     lines.extend([
         *teaching_links(pilot),
-        *pilot_mappings(outcomes, scheduled(pilot), pilot), "",
+        *operation_table(pilot), "",
         "## Assessment coverage", "",
         pilot.get("assessment-notes", ""), "",
         "Levels describe what the prompt can reveal. Individual attainment depends on the response and help received.", "",
-        "| Check | Related outcomes | What to check | Guidance and limits | Indicator levels |",
-        "| --- | --- | --- | --- | --- |",
+        "| Check | What to check | Guidance and limits | Indicator levels |",
+        "| --- | --- | --- | --- |",
     ])
     for c in checks:
         limits = " · ".join(filter(None, [c.get("guidance"), c["limit"]]))
-        cells = [f"{c['kind']} · {c['id']}", ", ".join(c["outcomes"]), c["evidence"],
-                 limits, check_levels(c, outcomes)]
-        lines.append("| " + " | ".join(" ".join(cell.splitlines()).replace("|", r"\|") for cell in cells) + " |")
+        cells = [f"{c['kind']} · {c['id']}", c["evidence"],
+                 limits, check_levels(c)]
+        lines.append(table_row(*cells))
     return "\n".join(lines) + "\n"
 
 

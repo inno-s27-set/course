@@ -44,7 +44,7 @@ class ReadinessTests(unittest.TestCase):
         self.assertIn("| [1](#week-1) | Complete | Gaps | Gaps | Gaps |", page)
         self.assertIn("| [3](#week-3) | Complete | Gaps | Complete | Gaps |", page)
         self.assertIn("EX@LAB-03//EX-01 incomplete checkpoint", page)
-        self.assertIn("| [7](#week-7) | Complete | Complete | Gaps | Complete |", page)
+        self.assertIn("| [7](#week-7) | Complete | Gaps | Gaps | Complete |", page)
         self.assertIn("staff-tools unknown", page)
         self.assertIn("Reviewed absence", page)
         self.assertIn("Inapplicable to the defense", page)
@@ -90,7 +90,7 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(self.evaluate(self.record)[1], "Passed in 97 min")
 
     def test_unresolved_learning_links(self):
-        self.plan["outcomes"][0]["targets"] = ["CMP:missing"]
+        self.plan["checks"][0]["assesses"] = ["LVL@CMP:missing//compare-rows/basic"]
         gaps = design_gaps(self.plan, {})[1]
         self.assertTrue(any("CMP:missing" in gap for gap in gaps))
         self.assertTrue(any("../curriculum/competencies.ncl" in gap for gap in gaps))
@@ -98,7 +98,7 @@ class ReadinessTests(unittest.TestCase):
     def test_input_revision_tracks_authored_sources(self):
         with TemporaryDirectory() as folder:
             root = Path(folder) / "design"
-            paths = ["plans/plan/PLAN-03/plan.ncl", "plans/plan/PLAN-03/outcomes.ncl", "competencies/cmp/inspect-stored-state.md"]
+            paths = ["plans/plan/PLAN-03/plan.ncl", "competencies/cmp/inspect-stored-state.ncl"]
             paths.extend(["../labs/lab-03/lab/lab.ncl",
                           "../labs/lab-03/lab/exercises/exercise-02/exercise.ncl"])
             for path in paths:

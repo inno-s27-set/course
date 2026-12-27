@@ -30,10 +30,6 @@ ACTIVITY_ID = re.compile(rf"(?:ACT@{SCOPE})?{SLUG.pattern}")
 OPERATION_ID = re.compile(rf"(?:OP@{SCOPE}ACT:{SLUG.pattern}//)?{SLUG.pattern}")
 
 
-def outcome_ref(plan_id, local):
-    return f"OUT@{plan_id}//{local.removeprefix('OUT:')}"
-
-
 def exercise_ref(lab_id, key):
     return f"EX@{lab_id}//{key}"
 
@@ -313,53 +309,39 @@ def load_registry(design):
     }
     for group in ("concepts", "principles", "tools", "competencies", "examples"):
         registry[group] = {key: term["id"] for key, term in registry[group].items()}
-    for plan, outcomes in registry["outcomes"].items():
-        registry["outcomes"][plan] = {key: outcome["id"] for key, outcome in outcomes.items()}
+    registry["items"] = {ref for group in ("concepts", "principles", "competencies")
+                         for ref in registry[group].values()}
     return registry
 
 
-def localize_outcomes(record, plan_id, field="outcomes"):
-    """Convert qualified references from the owning plan to local outcome IDs."""
-    refs = record.get(field)
-    if not distinct(refs):
-        raise ValueError(f"Invalid outcome references in {plan_id}/{record.get('id')}")
-    prefix = f"OUT@{plan_id}//"
-    local = [f"OUT:{ref.removeprefix(prefix)}" if ref.startswith(prefix) else ref for ref in refs]
-    if not distinct(local) or any(not re.fullmatch(rf"OUT:{SLUG.pattern}", ref) for ref in local):
-        raise ValueError(f"Invalid outcome references in {plan_id}/{record.get('id')}: {refs}")
-    record[field] = local
-
-
-def prepare_check(check, plan_id, registry):
-    localize_outcomes(check, plan_id)
+def prepare_check(check, registry):
     if "assesses" in check:
         validate_assesses(check, registry["levels"])
+    missing = set(check.get("items", [])) - registry["items"]
+    if missing:
+        raise ValueError(f"{check['id']}: unknown check items {sorted(missing)}")
 
 
 def validate_assesses(check, levels):
-    if not check["assesses"] or not distinct(check["assesses"]):
+    if not distinct(check["assesses"]):
         raise ValueError(f"Expected distinct assessed levels for {check['id']}")
     missing = set(check["assesses"]) - levels
     if missing:
         raise ValueError(f"{check['id']}: unknown assessed levels {sorted(missing)}")
 
 
-def check_levels(check, outcomes):
-    """Compare this prompt with the exact targets of each linked outcome."""
-    levels = check.get("assesses")
-    if not levels:
+def check_levels(check):
+    if "assesses" not in check:
         return "Indicator levels unresolved"
-    details = ["Can assess " + ", ".join(levels)]
-    for outcome in outcomes:
-        if outcome["id"] in check["outcomes"]:
-            gaps = [ref for ref in outcome["targets"] if ref not in levels]
-            if gaps:
-                details.append(f"{outcome['id']} targets not sampled at the intended level · " + ", ".join(gaps))
-    return " · ".join(details)
+    if not check["assesses"]:
+        return "No individual proficiency evidence"
+    return "Can assess " + ", ".join(check["assesses"])
 
 
 def prepare_plan(plan, registry):
-    """Validate authored fields and resolve public outcome references before lab assembly."""
+    """Validate authored fields before lab assembly."""
+    if "outcomes" in plan or "targets" in plan:
+        raise ValueError("Declare proficiency expectations in competency records and levels on operations and checks")
     if plan.keys() & {"lab-pin", "lab_pin", "exercises", "activities"}:
         raise ValueError("lab-pin, exercises and lab activities are derived fields")
     # Plans and lecture records are open contracts. Reject legacy spellings
@@ -371,26 +353,8 @@ def prepare_plan(plan, registry):
     for entry in scheduled(plan):
         if isinstance(entry, dict) and re.match(r"(?:EX@LAB-[0-9]{2}//|ACT@LAB-[0-9]{2}//)", str(entry.get("id", ""))):
             raise ValueError("Qualified exercise IDs are reserved for resolved activities")
-    for item in scheduled(plan):
-        localize_outcomes(item, plan["id"])
     for check in plan.get("checks", []):
-        prepare_check(check, plan["id"], registry)
-    competencies = set(registry["competencies"].values())
-    items = competencies.union(registry["concepts"].values(), registry["principles"].values())
-    bindings = registry["outcomes"].get(plan["id"].lower(), {})
-    outcomes = plan.get("outcomes", [])
-    unscheduled = bindings.keys() - {o.get("key") for o in outcomes}
-    if unscheduled:
-        raise ValueError(f"Unscheduled outcomes in {plan['id']}: {sorted(unscheduled)}")
-    for outcome in outcomes:
-        localize_outcomes(outcome, plan["id"], "requires")
-        if "key" in outcome:
-            binding = bindings.get(outcome["key"])
-            if binding != outcome_ref(plan["id"], outcome["id"]):
-                raise ValueError(f"Stale outcome registry for {plan['id']}/{outcome['key']}")
-        missing = (set(outcome["targets"]) - registry["levels"]) | (set(outcome.get("items", [])) - items)
-        if missing:
-            raise ValueError(f"{outcome_ref(plan['id'], outcome['id'])}: unknown catalogue references {sorted(missing)}")
+        prepare_check(check, registry)
 
 
 def resolve_exercises(plan, design):
@@ -443,7 +407,7 @@ def validate(plans):
     for key, plan in plans.items():
         lecture = plan.get("lecture", {})
         for group, field in ((lecture, "activities"), (plan, "activities"),
-                             (plan, "outcomes"), (plan, "checks")):
+                             (plan, "checks")):
             records = group.get(field, [])
             if not isinstance(records, list) or any(not isinstance(r, dict) for r in records):
                 raise ValueError(f"Invalid {field} in {key}")
@@ -467,7 +431,7 @@ def validate(plans):
             required = ("notes", "swp", "level", "limit", "check")
             focus = (plan.get("lecture") or plan.get("lab", {})).get("focus")
             if not all(plan.get(k) for k in required) or not focus or not plan.get("lab", {}).get("tasks"):
-                raise ValueError(f"{key} needs a complete problem, outcome and check")
+                raise ValueError(f"{key} needs a complete problem, scope and check")
         if "level" in plan and plan["level"] not in LEVELS:
             raise ValueError(f"Invalid level for {key}")
         if "notes" in plan and not (CURRICULUM / (plan["notes"] + ".md")).is_file():
@@ -490,7 +454,7 @@ def validate(plans):
                 total += session["routine-minutes"]
             if tasks and minutes is not None and total != minutes:
                 raise ValueError(f"{key} allocates {total} of {minutes} {kind} minutes")
-        if any(field in plan for field in ("outcomes", "activities", "checks")) or lecture.get("activities"):
+        if any(field in plan for field in ("activities", "checks")) or lecture.get("activities"):
             validate_schedule(plan)
             for entry in scheduled(plan) + plan["checks"]:
                 needs = entry.keys() & {"software-need", "no-software"}
@@ -536,14 +500,6 @@ def target_parts(ref):
     if not ref.startswith("LVL@") or not separator or "/" not in path:
         raise ValueError(f"Invalid level reference: {ref}")
     return owner, path
-
-
-def grouped_targets(outcome):
-    groups = {}
-    for ref in outcome["targets"]:
-        owner, path = target_parts(ref)
-        groups.setdefault(owner, []).append(path)
-    return groups
 
 
 def competency_page(ref):
@@ -709,52 +665,22 @@ def validate_activity(step, lecture, step_ref):
                 raise ValueError(f"{step_ref}: expected {expected}, found {op['id']}")
 
 
-def validate_outcome_links(plan, steps_in_order):
-    """Only a complete schedule can establish activity coverage."""
-    key = plan["id"]
-    outcomes, checks = plan.get("outcomes", []), plan.get("checks", [])
-    ids = set()
-    for item in outcomes + steps_in_order + checks:
-        if not isinstance(item.get("id"), str) or not item["id"].strip() or item["id"] in ids:
-            raise ValueError(f"Missing or duplicate ID: {item.get('id')}")
-        ids.add(item["id"])
-
-    known = set()
-    for outcome in outcomes:
-        if not re.fullmatch(rf"OUT:{SLUG.pattern}", outcome["id"]):
-            raise ValueError(f"Invalid outcome ID in {key}: {outcome['id']}")
-        if not distinct(outcome.get("requires")):
-            raise ValueError(f"Invalid prerequisites for {outcome['id']}")
-        missing = set(outcome["requires"]) - known
-        if missing or outcome.get("level") not in LEVELS:
-            raise ValueError(f"Invalid level or prerequisite for {outcome['id']}: {missing}")
-        known.add(outcome["id"])
-    for label, records in (("activities", steps_in_order), ("checks", checks)):
-        covered = set()
-        for item in records:
-            if not distinct(item.get("outcomes")):
-                raise ValueError(f"Invalid outcome references in {item['id']}")
-            refs = set(item["outcomes"])
-            if not refs or refs - known:
-                raise ValueError(f"Invalid outcome references in {key}/{item['id']}: {sorted(refs - known)}")
-            covered.update(refs)
-        if covered != known:
-            raise ValueError(f"Missing {label} for {known - covered}")
-
-
 def validate_schedule(plan):
     key = plan["key"]
     lecture = plan.get("lecture", {})
     lecture_steps = lecture.get("activities", [])
     activities = plan.get("activities", [])
-    outcomes, checks = plan.get("outcomes", []), plan.get("checks", [])
+    checks = plan.get("checks", [])
     steps_in_order = scheduled(plan)
-    if not outcomes or not activities or not checks or not plan.get("lab", {}).get("tasks"):
+    if not activities or not checks or not plan.get("lab", {}).get("tasks"):
         raise ValueError(f"Incomplete detailed schedule in {key}")
-    validate_outcome_links(plan, steps_in_order)
+    ids = set()
+    for item in steps_in_order + checks:
+        if not isinstance(item.get("id"), str) or not item["id"].strip() or item["id"] in ids:
+            raise ValueError(f"Missing or duplicate ID: {item.get('id')}")
+        ids.add(item["id"])
 
     earlier = set()
-    first = {}
     for position, step in enumerate(steps_in_order):
         in_lecture = position < len(lecture_steps)
         ref = lecture_activity_ref(plan["id"], activity_slug(step)) if in_lecture else step["id"]
@@ -768,8 +694,6 @@ def validate_schedule(plan):
         if not distinct(needs) or set(needs) - earlier:
             raise ValueError(f"Expected earlier activities for {step['id']}")
         earlier.add(step["id"])
-        for ref in step["outcomes"]:
-            first.setdefault(ref, position)
     if lecture_steps and sum(a["minutes"] for a in lecture_steps) != lecture.get("minutes"):
         raise ValueError(f"{key} activity minutes disagree with lecture budget")
 
@@ -791,9 +715,6 @@ def validate_schedule(plan):
         total = sum(step["minutes"] for step in activities if step["exercise"] == ref)
         if record.get("activities") and total != record["minutes"]:
             raise ValueError(f"{ref} activity minutes disagree with exercise budget")
-    for outcome in outcomes:
-        if any(first[p] >= first[outcome["id"]] for p in outcome["requires"]):
-            raise ValueError(f"Activity precedes prerequisite for {outcome['id']}")
 
 
 def verify_checkout(course):

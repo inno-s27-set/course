@@ -45,7 +45,7 @@ A shared student repository with branches would require students to select the c
 
 ## Design and implement exercises
 
-Use the weekly outcomes to choose the evidence students should produce.
+Use the relevant indicator descriptors and task conditions to choose the evidence students should produce.
 Define the [exercise layout](README.md#exercise-layout) and [Nickel specifications](README.md#lab-owned-nickel-specifications).
 Preview drafts while developing the software.
 Before release, complete each exercise and verify its starting state independently.

@@ -11,7 +11,7 @@ Use the [instructor lifecycle](lifecycle.md) to check out sources, prepare a rel
 | Owner          | What it maintains                                                                                                                                |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Course         | The [syllabus](../../syllabus.md), course-wide policies and links to published labs                                                              |
-| Weekly plan    | Learning outcomes, quiz prompts and coordination of lectures and labs                                                                            |
+| Weekly plan    | Teaching context, quiz prompts and coordination of lectures and labs                                                                             |
 | Lab            | Its student README, environment, runnable software, dependencies, software tests, shared setup, exercise order, submission checks and total time |
 | Exercise       | Its instructions, activities, minutes, prerequisites, practical checks, evidence requirements, fixtures, patches and reset steps                 |
 | Course design  | Shared [lab](lab.ncl) and [exercise](exercise.ncl) contracts, authoring conventions and instructor procedures                                    |
@@ -175,8 +175,8 @@ When the exercise is ready, remove the draft field and complete the full contrac
    Put publishable instructions in `student` and private evidence in `instructor`.
 3. List prior concepts, principles and competencies in the exercise’s `requires`.
    Give each activity one ordered list of [expected operations](../helpers/README.md#activity-operations) with the learning needed, introduced or practised at each step.
-   List named outcome bindings from the [weekly plan](../helpers/README.md#detailed-lab-plans) in each activity’s `outcomes`.
-   The course loader resolves these references when it assembles the plan.
+   Use registry references to identify the levels each operation practises and each check can assess.
+   The [weekly review](../helpers/README.md#detailed-lab-plans) derives learning outcomes from practice.
    Record teaching roles, support and estimated minutes.
    An activity’s `requires` names earlier activity keys in the same exercise.
    Give each activity a local `key` unique within the exercise and each operation a `key` unique within its activity.

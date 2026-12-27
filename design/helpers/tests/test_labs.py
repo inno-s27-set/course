@@ -129,10 +129,6 @@ class LabTests(unittest.TestCase):
         other = self.course / "labs/lab-08"
         copytree(self.lab, other)
         self.replace(other / "lab/lab.ncl", "LAB-07", "LAB-08")
-        with self.assertRaisesRegex(ValueError, "PLAN-08.*PLAN-07"):
-            load_lab(other)
-        for path in other.rglob("exercise.ncl"):
-            path.write_text(re.sub(r"r\.outcomes\.plan-07\.[a-z-]+", '"OUT:compare"', path.read_text()))
         self.replace(other / self.exercise.relative_to(self.lab), "Sketch the final", "Draw the final")
         ref = "ACT@LAB-07//EX-03//predict"
         before = resolve(self.course, ref)
@@ -296,7 +292,7 @@ class LabTests(unittest.TestCase):
             (self.exercise, 'minutes = 45', 'id = "EX-04", minutes = 45', "merge"),
             (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
-            (self.exercise, 'outcomes = [r.outcomes.plan-07.distinguish-faults]', 'outcomes = ["absent"]', "contract"),
+            (self.exercise, 'kind = "Demonstration"', 'kind = "Demonstration", assesses = ["absent"]', "contract"),
             (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@database//composite-key"]', "contract"),
             (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@TOPIC:database//unknown"]', "CONCEPT@TOPIC:database//unknown"),
             (self.exercise, "requires = [concept]", "requires = [r.tools.fastapi]", "contract"),

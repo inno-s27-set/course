@@ -5,7 +5,6 @@ let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
   id = "compare-votes",
   actor = "student",
   minutes = 15,
-  outcomes = [r.outcomes.plan-07.trace-vote],
   task = "Explain what changed when Ana switched her vote.",
   support = "Supply the query for poll 17 and the two candidate rows.",
   operations = [

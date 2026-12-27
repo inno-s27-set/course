@@ -1,9 +1,9 @@
-"""Check scheduled activities, outcomes and exercise requirements."""
+"""Check scheduled activities and exercise requirements."""
 from unittest.mock import patch
 
 from labs import load_lab
 from render.render_competencies import load_competencies
-from render.render_scope import views
+from render.render_scope import activity_table, views
 from render.render_lab_readmes import render
 from plans import export_nickel, heading_anchor, load_plans, validate
 
@@ -114,7 +114,7 @@ class ActivityTests(PlanTestCase):
         plan = self.records / "PLAN-07/plan.ncl"
         source = plan.read_text()
         marker = 'kind = "Proposed quiz",'
-        for invalid in ('r.competencies.evaluate-check', '"LVL@CMP:evaluate-check//missing/basic"'):
+        for invalid in ('"CMP:evaluate-check"', '"LVL@CMP:evaluate-check//missing/basic"'):
             plan.write_text(source.replace(marker, marker + f" assesses = [{invalid}],"))
             with self.assertRaisesRegex(ValueError, "contract|unknown assessed levels"):
                 load_plans(self.root)
@@ -122,7 +122,8 @@ class ActivityTests(PlanTestCase):
         labs = self.copy_lab_sources("07")
         exercise = labs / "lab-07/lab/exercises/exercise-02/exercise.ncl"
         exercise.write_text(exercise.read_text().replace(
-            'guidance = "guided",', 'guidance = "guided", assesses = ["LVL@CMP:inspect-stored-state//missing/basic"],'))
+            'r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic',
+            '"LVL@CMP:inspect-stored-state//missing/basic"', 1))
         with self.assertRaisesRegex(ValueError, "filter-demo: unknown assessed levels"):
             load_lab(labs / "lab-07")
 
@@ -138,7 +139,7 @@ class ActivityTests(PlanTestCase):
             "api-filter", "api-count", "report", "quiz"])
         self.assertEqual(checks[1]["checkpoint"], "EX@LAB-07//EX-02")
 
-        self.assertEqual(checks[1]["outcomes"], ["OUT:trace-vote"])
+        self.assertIn("LVL@CMP:inspect-stored-state//compare-rows/basic", checks[1]["assesses"])
         curriculum = load_competencies()
         self.assertEqual(set(curriculum["pilot"]), {c["id"] for c in checks})
         self.assertEqual(curriculum["pilot"]["CHECK@LAB-07//EX-02//filter-demo"], ["Agreed", "Sample"])
@@ -176,83 +177,29 @@ class ActivityTests(PlanTestCase):
             self.assertNotIn(question["hint"], student)
             self.assertNotIn(question["evidence"], student)
 
-    def test_shared_instructor_text_follows_outcome_edits(self):
-        labs = self.copy_lab_sources("04", "07")
-        for week, matches in {
-            "04": {2: ["locate-failed-hop"], 3: ["verify-publication"]},
-            "07": {2: ["trace-vote"], 3: ["explain-count", "distinguish-faults"],
-                   4: ["evaluate-candidates", "vary-case"]},
-        }.items():
-            folder = f"lab-{week}/lab"
-            plan = self.records / f"PLAN-{week}/plan.ncl"
-            definitions = plan.with_name("outcomes.ncl")
-            records = {o["key"]: o for o in export_nickel(plan)["outcomes"]}
-            for number, keys in matches.items():
-                exercise = labs / folder / f"exercises/exercise-{number:02}/exercise.ncl"
-                before = export_nickel(exercise)
-                for key in keys:
-                    outcome = records[key]
-                    marker = f"Revised criterion for {key}."
-                    definitions.write_text(definitions.read_text().replace(outcome["criterion"], marker))
-                    outcome["criterion"] = marker
-                    after = export_nickel(exercise)
-                    self.assertEqual(after["student"], before["student"])
-                    self.assertEqual(after["activities"], before["activities"])
-                    ref = f'OUT@PLAN-{week}//{key}'
-                    self.assertTrue(any(ref in a["outcomes"] for a in after["activities"]))
-                    if week == "04":
-                        goal = next(s for s in after["instructor"] if s["heading"] == "Goal")
-                        self.assertEqual(goal["text"], outcome["action"] + " " + marker)
-                    else:
-                        self.assertEqual(after["instructor"]["evidence"],
-                                         [records[k]["criterion"] for k in keys])
-            self.assertEqual(export_nickel(plan)["outcomes"], list(records.values()))
+    def test_multiline_actions_and_support_share_a_single_row(self):
+        step = dict(id="predict", minutes=5, task="Predict.\nCompare.", support="Use A | B.\nRecord help.")
+        row = activity_table([step], {})[2]
+        self.assertEqual(row, r"| 5 | **Student practice** · predict — Predict. Compare. | Use A \| B. Record help. |")
 
-    def test_missing_outcome_key_fails_in_lecture(self):
-        source = self.root.parents[1] / "lectures"
-        source.unlink()
-        session = source / "lecture-07/session.ncl"
-        session.parent.mkdir(parents=True)
-        session.write_text(
-            'let teaching = import "../../design/plans/teaching.ncl" in '
-            'let outcomes = teaching.outcomes (import "../../design/plans/plan/PLAN-07/outcomes.ncl") in '
-            'outcomes.trace-vote.criterion')
-        self.assertTrue(export_nickel(session))
-        session.write_text(session.read_text().replace("trace-vote", "unknown-key"))
-        with self.assertRaisesRegex(ValueError, "unknown-key"):
-            export_nickel(session)
-
-    def test_outcome_definitions_validate_without_loading_a_plan(self):
-        path = self.records / "PLAN-07/outcomes.ncl"
-        source = path.read_text()
-        self.assertNotIn("id", export_nickel(path)["verify-baseline"])
-        for old, new in [
-            ("verify-baseline =", "InvalidKey ="),
-            ('level = "Apply"', 'level = "Unknown"'),
-            ("criterion =", "misspelled ="),
-            ("requires = []", 'requires = [], id = "OUT:manual"'),
-        ]:
-            with self.subTest(new=new):
-                path.write_text(source.replace(old, new, 1))
-                with self.assertRaises(ValueError):
-                    export_nickel(path)
-
-    def test_teaching_order_includes_every_definition(self):
-        plan = self.records / "PLAN-07/plan.ncl"
-        plan.write_text(plan.read_text().replace("    r.outcomes.plan-07.explain-count,\n", ""))
-        with self.assertRaisesRegex(ValueError, "Unscheduled outcomes in PLAN-07.*explain-count"):
-            load_plans(self.root)
+    def test_exercises_own_their_goals_and_evidence(self):
+        plans = load_plans(self.root)
+        exercise = plans["staging"]["exercises"]["EX@LAB-04//EX-02"]
+        self.assertIn("Locate the failed hop", exercise["instructor"][0]["text"])
+        evidence = plans["count"]["exercises"]["EX@LAB-07//EX-03"]["instructor"]["evidence"]
+        self.assertIn("3/0 across polls", evidence[0])
+        self.assertIn("B persists", evidence[1])
+        guide = views(plans, self.root)[self.records / "PLAN-07/README.md"]
+        student = render(plans["count"]["exercises"]["EX@LAB-07//EX-03"]).decode()
+        for criterion in evidence:
+            self.assertIn(criterion, guide)
+            self.assertNotIn(criterion, student)
 
     def test_changed_vote_scenarios(self):
         plan = load_plans(self.root)["count"]
         self.assertEqual(list(plan["exercises"]), ["EX@LAB-07//EX-01", "EX@LAB-07//EX-02", "EX@LAB-07//EX-03", "EX@LAB-07//EX-04"])
         self.assertEqual([a["id"] for a in plan["activities"] if any("TOOL@TOPIC:python//python-interpreter" in op["tools"] for op in a["operations"])],
                          ["ACT@LAB-07//EX-03//compare", "ACT@LAB-07//EX-04//judge", "ACT@LAB-07//EX-04//vary"])
-        dependencies = {o["id"]: o["requires"] for o in plan["outcomes"]}
-        self.assertEqual(dependencies["OUT:explain-count"], [])
-        self.assertEqual(dependencies["OUT:distinguish-faults"], ["OUT:explain-count"])
-        for key in ("OUT:evaluate-candidates", "OUT:vary-case"):
-            self.assertEqual(dependencies[key], [])
         steps = {a["id"]: a for a in plan["activities"]}
         self.assertEqual(steps["ACT@LAB-07//EX-04//choose"]["requires"], [])
         self.assertIn("TOOL@TOPIC:browser//browser-devtools", steps["ACT@LAB-07//EX-03//explain"]["operations"][-1]["tools"])

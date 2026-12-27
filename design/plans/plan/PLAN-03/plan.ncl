@@ -1,5 +1,5 @@
 let r = import "../../../registry.ncl" in
-let { resources, ordered-outcomes, .. } = import "../../teaching.ncl" in
+let { resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-03/session.ncl" in
 let LAB = import "../../../../labs/lab-03/lab/lab.ncl" in
 let { EX-01, EX-02, EX-04, .. } = LAB.exercises in
@@ -24,12 +24,6 @@ let isolate = session.activity.isolate in
   support-notes = "Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback. The default signal leaves no opportunity for application cleanup.",
   assessment-notes = "These proposed prompts fit the [sampled practical checks](../../../assessment/assessment.md#frequency). Record the prediction before hints and note who chose the probe. A supplied command leaves independent probe selection untested. Neither prompt adds points or an individual passing requirement.",
   staff-tools = [r.tools.docker-compose.id, r.tools.curl.id, r.tools.lab-script.id],
-  outcomes = ordered-outcomes [
-    r.outcomes.plan-03.service-baseline,
-    r.outcomes.plan-03.restart-service,
-    r.outcomes.plan-03.diagnose-storage,
-    r.outcomes.plan-03.repair-mount,
-  ],
   lecture = session,
   lab = LAB,
 }

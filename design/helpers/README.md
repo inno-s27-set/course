@@ -189,7 +189,7 @@ uv run pytest design/helpers/tests/test_competency_records.py
 The renderer updates the SET overview, each competency page and only the marked table in the [index](../competencies/README.md).
 Commit those outputs with the specs and regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 Edit weekly mappings and evidence gaps in [competencies.ncl](../curriculum/competencies.ncl).
-The file imports the [registry](../registry.ncl) and binds `cmp` to the competencies and `pilot-outcomes` to the Week 7 outcomes.
+The file imports the [registry](../registry.ncl) and binds `cmp` to the competencies.
 
 ## Edit a pain point
 
@@ -271,7 +271,7 @@ Use the course revision and its lab pin together to reproduce a build.
 Relative imports need no reverse submodule or separate registry release.
 Students can read generated instructions without Nickel or the course checkout.
 
-[The registry](../registry.ncl) exposes `topics`, `examples`, `concepts`, `principles`, `tools`, `competencies` and [plan outcomes](#detailed-lab-plans).
+[The registry](../registry.ncl) exposes `topics`, `examples`, `concepts`, `principles`, `tools` and `competencies`.
 All bindings expose records.
 Use `.id` where a string reference is required.
 Use `r.tools.docker-compose.title` for a label and `r.tools.docker-compose.id` for a string reference.
@@ -323,7 +323,7 @@ Array position never determines identity.
 | Wiki                 | The standalone topic ID, then a field name and kind per term             | The term key and its `CONCEPT`, `PRIN` or `TOOL` ID within the topic. Worked example IDs come from the manifest path. |
 | Labs                 | The standalone lab ID and an `EX-NN` field per exercise                  | The scheduled exercise key and ID, and qualified IDs for activities, operations and exercise questions                |
 | Lectures             | A plan scope per detailed session, local activity IDs and operation keys | Qualified operation IDs. Slides keep their own IDs or use the slide names in the material.                            |
-| Plans and assessment | Plan-local outcome keys, submission and quiz check IDs and rubric IDs    | The registry derives outcome IDs from the owning plan and the field name.                                             |
+| Plans and assessment | Submission, quiz and rubric IDs                                          | Check keys belong to the plan, lab or exercise that defines them.                                                     |
 
 Lab and topic IDs identify independently imported records.
 Local-only steps and checks use their ID as their sole name.
@@ -336,7 +336,6 @@ A single `/` occurs only inside a segment value, such as a topic path, so split 
 Give a segment a `ROLE:` tag only when its value does not already carry its type and its role is not fixed by the leading type.
 
 ```text
-OUT@PLAN-07//explain-count
 CHECK@LAB-07//EX-02//filter-demo
 OP@LAB-07//EX-02//ACT:inspect//adapt-lookup
 CONCEPT@TOPIC:containers/storage//bind-mount
@@ -399,7 +398,8 @@ Edit each budget in its exercise.
 Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
 For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.
 Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectures/lecture-03/session.ncl) and [Week 7](../../lectures/lecture-07/session.ncl) sessions.
-Use the plan’s registry bindings for outcomes on each lecture activity in `session.ncl`.
+Select indicator levels for each lecture operation in `session.ncl`.
+Use `.id` when exporting a session directly.
 
 In a lecture session, define each slide as a field of `slide-by-id` under `contracts.slide-definitions`.
 The field name supplies the slide ID.
@@ -463,35 +463,14 @@ Run `uv run pytest design/helpers/tests/plans` and the [full design checks](../A
 ### Detailed lab plans
 
 See the [counting plan](../plans/plan/PLAN-07/plan.ncl) for the instructor guide and assessment coverage.
-The [outcomes.ncl](../plans/plan/PLAN-07/outcomes.ncl) file beside each detailed plan is the single source of truth for the outcomes shared by the plan, lectures and labs.
-Edit the action and success criterion there.
-The generated registry exposes each definition by key and qualifies its ID with the plan ID.
-Keep exercise-specific evidence prompts and assessment decisions with the exercise or check that uses them.
-Write `outcomes.ncl` as a record with one kebab-case field per outcome.
-Apply `| (import "../../../contracts.ncl").outcome-definitions` to the record to validate its keys and outcome fields.
-The field name supplies the key and the registry derives the ID from the plan and key.
-In `plan.ncl`, pass the registry bindings to `ordered-outcomes` in teaching order, with prerequisites first.
-Regenerate the registry when adding or removing an outcome file.
-Use named bindings for lecture activities, lab activities, checks and outcome prerequisites.
-A single outcome can span several exercises or appear in just one session.
-
-> **Example — Lecture Polls.**
-> `r.outcomes.plan-07.trace-vote.id` exports `OUT@PLAN-07//trace-vote`.
-> The loader checks the plan prefix before using `OUT:trace-vote` locally.
-
-Link the activity to the registry outcome and describe the evidence the instructor should inspect.
-
-> **Example — Exercise 7.2.**
-> With the pinned checkout at `labs/`, these bindings in `exercise.ncl` supply the instructor’s observations and the activity link.
->
-> ```nickel
-> let r = import "../../../../../design/registry.ncl" in
-> let outcomes = r.outcomes.plan-07 in
-> {
->   instructor.evidence = ["Before and after rows for both polls and the final counts."],
->   activities = [{ outcomes = [outcomes.trace-vote] }],
-> }
-> ```
+Set entry, minimum and target proficiency once in the [competency records](#edit-a-competency).
+Record indicator levels where an action requires, introduces or practises them.
+For each question, identify what the prompt can reveal given its evidence and permitted help.
+The weekly learning outcomes group practice by exact level and show the actions students perform in that setting.
+Keep local criteria in the exercise’s instructor guidance.
+The [progression review](../curriculum/progression.md) compares practice with the course target and independent checks with the proposed minimum.
+Review each gap before changing a plan.
+A missing mapping may reflect an incomplete draft.
 
 The lecture session and its materials own demonstrations, prompts and timing.
 The lab owns the environment, stack, shared requirements, schedule and routine minutes.
@@ -507,22 +486,15 @@ Record tested tools and evidence limits on each check.
 Keep instructor criteria out of `student` sections.
 Students only need the generated pages.
 
-Use `OUT@PLAN-NN//<key>` in cross-plan references, including `extra-competencies` in the competency review.
 Use unique local keys within each activity or question collection.
-List prerequisite outcomes first.
-Enter minutes once per activity, even when several outcomes share it.
+Enter minutes once per activity and keep the Bloom process in the plan’s `level`.
 Write one ordered [operation list](#activity-operations) in each activity.
 Put selected tools on each action.
-Give each outcome a nonempty `targets` array of distinct indicator levels selected from the registry.
-Choose each proficiency level from the action, criterion and permitted help.
-Keep the Bloom process in `level`.
-Use `rationale` to explain the choices, what remains untested and any legacy competency link that lacks enough evidence to select a level.
-The plan exports level IDs.
-Reviews group the indicator and level paths under their owning competencies.
 
 > **Example — Lecture Polls.**
-> Students match a specified request to an event but adapt a supplied query for another poll.
-> Select `r.competencies.trace-behavior.indicators.match-events.levels.basic` and `r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate` together in `targets`.
+> Adapting the lookup practises `r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate`.
+> A guided check that can supply the filter samples `compare-rows.levels.basic`.
+> Add `match-events.levels.basic` only if the prompt also asks students to match the request and event.
 
 The pilot review reads the linked catalogue titles, so regenerate it after renaming a record.
 Commit generated documents alongside their inputs.
@@ -545,11 +517,12 @@ Only the prompt appears on student pages alongside the student instructions.
 Put a suggested hint in `hint`.
 Keep evidence, hints, limits and guidance private.
 
-Link each check to one or more `outcomes` and name the assessment format in `kind`.
-Write the standard for success once in the outcome’s `criterion`.
-Describe the observations or artifacts for this particular question in `evidence`.
-Use the outcome’s `limit` for the expected scope and the check’s `limit` for what the observations cannot establish.
+Name the assessment format in `kind`.
+Describe the observations or artifacts for this question in `evidence` and the conclusions they leave open in `limit`.
 List only the `items` the question samples and use `assesses` for specific indicator levels.
+Omit `assesses` when the prompt or permitted help is unclear.
+Use `assesses = []` after reviewing a check that supplies no individual proficiency evidence, such as an automatic API result.
+
 Set `guidance` to `guided` when instructions supply the key decisions or `independent` when students make them.
 Omitted guidance counts as `unknown`.
 Reference the required capability in `software-need` or explain why none is needed in `no-software`.
@@ -567,7 +540,7 @@ Drafts may omit the checkpoint and show an incomplete status until they have at 
 An empty checkpoint is invalid even on a draft.
 Omit `checkpoint` for lab submission checks and weekly quizzes.
 
-Give each activity positive integer `minutes`, a `task`, `support` and a list of `outcomes`.
+Give each activity positive integer `minutes`, a `task`, `support` and an ordered list of `operations`.
 Define each step as a field of `activity` using a local kebab-case name.
 Put `activity-order` immediately above that record and list every field name exactly once in teaching order.
 Use `contracts.ordered activity-order activity` to export the ordered `activities` array.
@@ -598,7 +571,7 @@ Only a check or observation can establish what actually happened.
 Define a nonempty `operation` record in the [activity source](#scheduling-activities).
 List every field name exactly once in `operation-order` immediately above that record.
 The helper exports the `operations` array in that order.
-The activity supplies the actor, task, time budget, support and outcomes.
+The activity supplies the actor, task, time budget and support.
 Keep an action separate when its result, required knowledge, tools or guidance matter for review.
 Include predictions and explanations that can be shown on paper.
 
@@ -616,7 +589,7 @@ Give an item one role per operation.
 For a competency, select the indicator and level that describe the decision students make with the available help.
 All three lists accept level records or their IDs alongside concepts and principles.
 A bare competency leaves proficiency unresolved.
-The activity’s outcomes describe its goals and supply no missing operation levels.
+A broader competency alone leaves the level unresolved.
 
 > **Example — Lecture Polls.**
 > In the [worked activity](fixtures/operation-levels.ncl), students follow a supplied query for poll 17.
@@ -676,13 +649,11 @@ Give each `activities` entry a local `key` slug.
 Use lowercase kebab-case for activity and capability keys.
 Start each key with a letter and separate words with a single hyphen.
 Keep `requires` inside the exercise local and in teaching order.
-List registry bindings in each activity’s `outcomes`.
-Standalone lab validation checks the format and plan prefix.
-The weekly loader resolves them against the scheduling plan and checks activity and assessment coverage.
+Standalone lab validation checks the referenced items and levels against the registry.
 
 #### Worked example — Compare two repairs
 
-This excerpt from a possible `exercise.ncl` shows the capabilities and activities for an existing outcome.
+This excerpt from a possible `exercise.ncl` shows the capabilities and activities for a repair comparison.
 
 ```nickel
 let r = import "../../../../../design/registry.ncl" in
@@ -695,7 +666,7 @@ let r = import "../../../../../design/registry.ncl" in
     check-by-id.compare-counts = {
       prompt = "Which input separates the candidates, and how do the counts show it?",
       kind = "Demonstration",
-      outcomes = [r.outcomes.plan-07.evaluate-candidates],
+      assesses = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic],
       hint = "Try predicting the counts before running either candidate.",
       evidence = "Compare the predicted counts with the two observed results.",
       limit = "One example cannot establish correctness on other inputs.",
@@ -706,7 +677,6 @@ let r = import "../../../../../design/registry.ncl" in
     {
       key = "compare",
       minutes = 15,
-      outcomes = [r.outcomes.plan-07.evaluate-candidates],
       task = "Choose a pair that distinguishes the candidates and compare their results.",
       support = "Supply a runner.",
       supplied = ["Original case and two candidates"],
@@ -727,7 +697,7 @@ let r = import "../../../../../design/registry.ncl" in
           result = "Only one output agrees with the rule.",
           role = "guided",
           tools = ["TOOL@TOPIC:python//python-interpreter"],
-          practises = ["CMP:evaluate-repairs"],
+          practises = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
         },
       ],
     },
@@ -768,9 +738,8 @@ Membership and reading links never supply teaching roles.
   Record narrower links on the [operation](#activity-operations) where they apply.
   Activity `requires` orders earlier activities.
   Operation `requires` names prior learning.
-- List items needed for an outcome in `items`.
-  Keep prerequisite outcomes in `requires`.
-- On a check, use `items` only for the subset of the linked outcomes that the prompt can establish.
+- On a check, list the concepts, principles or broad competencies the prompt samples in `items`.
+  Use `assesses` for resolved indicator levels.
   Use `guidance` for `guided` or `independent` work.
   Omitted guidance stays unknown.
   Classify checks in [competencies.ncl](../curriculum/competencies.ncl) under `checks.<plan key>`.
@@ -786,7 +755,7 @@ Keep editorial status, build availability and observed support separate.
 | Level                        | Evidence to inspect                                                                                                               |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Outline                      | Teaching problem or performance check, depth limit, level and time budgets                                                        |
-| Learning design              | Outcomes with actions, criteria, limits, competency targets and reasons. Each check has evidence, limits and a classification.    |
+| Learning design              | Practice mapped to indicator levels. Checks have evidence, limits, a classification and a reviewed proficiency mapping.           |
 | Activity design              | Scheduled work with support, supplied choices, decisions, results and tools for operations and sampled checks                     |
 | Implementation specification | Scheduled exercise implementations and direct software needs for lectures, draft exercises and checks                             |
 | Rehearsal                    | Instructor acceptance and a timed walkthrough on the matching build and environment with all observations and capability verdicts |
@@ -815,7 +784,7 @@ Keep the two pilots' interface choices local to them.
 
 Store optional evidence in `plans/plan/PLAN-NN/review.ncl` beside the plan.
 Copy the current input revision printed in the generated weekly review only after inspecting those inputs.
-It covers the plan, lecture material, session, slide coverage, outcome competencies, weekly target, check classifications and scheduled catalog records.
+It covers the plan, lecture material, session, slide coverage, referenced indicator definitions, professional task, check classifications and scheduled catalog records.
 It also includes the private lab’s top-level Nickel files and exercise specs, including draft prompts.
 A changed input makes prior evidence stale.
 Repeat the affected review or walkthrough before updating the revision.
@@ -868,12 +837,12 @@ The report groups course concepts and principles by the [wiki articles](../../wi
 It skips topics with no course terms.
 A shared item appears under each of its topics.
 Items with teaching links but no recorded membership appear separately.
-The time total counts each activity with explicit exposure or practice once, even when several items or outcomes share it.
+The time total counts each activity with explicit exposure or practice once, even when several items share it.
 
 By default, missing roles are unknown.
-After reviewing **all** lectures, activities, outcomes and checks for an item in a week, add its ID to a top-level list such as `reviewed-items = ["CONCEPT@TOPIC:containers/storage//named-volume"]` in the plan record.
+After reviewing **all** lectures, activities, operations and checks for an item in a week, add its ID to a top-level list such as `reviewed-items = ["CONCEPT@TOPIC:containers/storage//named-volume"]` in the plan record.
 The review then marks missing exposure, practice or assessment as **Gap** for that item in that week.
-A dash means no outcome or prerequisite link was found in the reviewed plan.
+A dash means no prerequisite link was found in the reviewed plan.
 Revisit the list when editing the plan.
 Topic and worked example readings alone establish no teaching roles.
 
@@ -924,7 +893,7 @@ Only earlier operations can prepare a later operation within the same activity.
 An unsequenced activity link cannot establish that order.
 The report shows other exercises in the same lab for context.
 They cannot satisfy an exercise’s prerequisites.
-Unscheduled proposals, stack membership, outcomes and check prompts earn no teaching credit.
+Unscheduled proposals, stack membership and check prompts earn no teaching credit.
 Only a check’s explicit `items` appear in the last column.
 Follow its link for the prompt and limits.
 An unplaced check has unknown order.
@@ -999,14 +968,14 @@ Describe who selects the observation, predicts and explains it, the available he
 Keep separate rows when help changes.
 Cite the prompt in the linked plan and record any actual hints during delivery.
 Missing reviews retain unknown support.
-Outcome and activity IDs come from the plans.
+Operation IDs identify the lecture or exercise where students practise each level.
 Check links determine eligible weeks, so one shared check can appear twice.
 A result measures behavior only.
 Review these judgments after changing a prompt or its support.
 
 Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
 Use **Weekly problems** to review each session’s professional task and limits.
-Choose **Week 7**, filter evidence by **Result**, follow `api-count` to `OUT@PLAN-07//distinguish-faults` and follow `CHECK@LAB-07//EX-03//replay-demo` to see what an observer could establish.
+Choose **Week 7**, filter evidence by **Result**, compare `api-count` with `CHECK@LAB-07//EX-03//replay-demo` to see what an observer could establish.
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 
@@ -1020,39 +989,36 @@ uv run pytest design/helpers/tests/test_competencies.py
 ```
 
 Commit the regenerated HTML with its inputs.
-The generator builds an in-memory SQLite database, prints coverage by outcome and checks the saved page for drift with `--check`.
+The generator builds an in-memory SQLite database, prints coverage by plan and checks the saved page for drift with `--check`.
 The [template](review.template.html) contains the offline controls and course-wide grading explanation.
 
 - Keep the stable plan keys in [teaching plans](../plans/README.md) and [competencies.ncl](../curriculum/competencies.ncl) aligned.
   Each plan supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
   List registry references such as `cmp.trace-behavior` in each target’s `practice` array and map each check ID in `check-targets` to the narrower action or result it covers.
-  Use the `targets` on each Week 7 plan outcome.
   In `gaps`, use keys such as `"%{cmp.trace-behavior}"` to describe each competency’s remaining limit, including those with no scheduled practice.
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
 - Edit local actions, prerequisites, checkpoints and evidence limits in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).
   Classify each check in the competency file by agreement and evidence type.
-  Keep the check’s `outcomes` and list the levels its prompt can reveal in `assesses`.
+  List the levels its prompt can reveal in `assesses`.
   Use named references as in the [two worked checks](fixtures/check-levels.ncl).
   For each level, describe what to look for in `evidence`.
   Classify support in `guidance` and explain in `limit` how supplied help affects what the check can establish.
   Omit `assesses` when the prompt or permitted help is unclear.
-  The weekly review compares exact levels with each linked outcome’s targets.
+  The progression review compares scheduled practice and assessment opportunities with course expectations.
   The competency review combines the owners of these levels with `check-targets` and marks any remaining broad links unresolved.
   Neither review awards credit or establishes individual attainment.
   The pilot inherits the counting plan’s prerequisites at entry.
-  Use `extra-competencies` for other skills practised by the same outcome, including skills developed further in later sessions.
-  These links do not impose prerequisites.
 - Put prerequisites before dependents in both schedules.
   A cycle always contains a self-reference or forward edge, so the ordering check rejects cycles as well as unknown prerequisites.
   Correct the reference or teach the prerequisite earlier, then rerun the checks.
   The existing pilot validator also checks timing, coverage and checkpoint references.
   SQLite enforces unique links and valid endpoints.
-- Read activity totals from the activity records, never by summing outcome rows.
+- Read activity totals from the activity records, never by summing indicator rows.
   Week 7 has four exercises totaling 100 minutes.
-  Count each replay once even when it addresses multiple outcomes.
+  Count each replay once even when it practises several skills.
   Outside the pilot, activities describe the whole session including setup or transitions.
 - Review the period prompts and final criteria against the assessment documents whenever rules change.
   A sampled checkpoint can satisfy a participation requirement even with help.

@@ -1,6 +1,5 @@
 let contracts = import "../../../contracts.ncl" in
-let r = import "../../../registry.ncl" in
-let { resources, ordered-outcomes, .. } = import "../../teaching.ncl" in
+let { resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-07/session.ncl" in
 let LAB = import "../../../../labs/lab-07/lab/lab.ncl" in
 let { EX-01, EX-02, EX-03, EX-04, .. } = LAB.exercises in
@@ -25,14 +24,6 @@ let lookup = session.activity.lookup in
   instructions = "%{EX-01.activity.start.task} %{inspect.support} Stop if the working comparison fails. Separate observations from predictions and supplied decisions.",
   support-notes = "Exercise budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests.",
   assessment-notes = "Sample the working trace and the candidate verdicts. The [grading cases](../../../assessment/assessment.md#week-7-counting-checks) require a separate submitted build and checker. No points follow from a replay alone.",
-  outcomes = ordered-outcomes [
-    r.outcomes.plan-07.verify-baseline,
-    r.outcomes.plan-07.trace-vote,
-    r.outcomes.plan-07.explain-count,
-    r.outcomes.plan-07.distinguish-faults,
-    r.outcomes.plan-07.evaluate-candidates,
-    r.outcomes.plan-07.vary-case,
-  ],
   lecture = session,
   checks = contracts.ordered check-order check-by-id,
   check-order | not_exported = ["quiz"],
@@ -41,7 +32,6 @@ let lookup = session.activity.lookup in
       no-software = "Use supplied test inputs on paper.",
       tested-tools = [],
       kind = "Proposed quiz",
-      outcomes = [r.outcomes.plan-07.vary-case.id],
       evidence = "Ask students to judge a different claim using supplied test inputs.",
       limit = "This probes individual reasoning but cannot demonstrate that the student ran the tests.",
     },

@@ -1,8 +1,7 @@
 # This file is generated. Do not edit it directly.
-# Edit wiki/wiki.ncl, design/competencies/cmp/*.ncl, design/plans/plan/PLAN-*/outcomes.ncl or their imports instead.
+# Edit wiki/wiki.ncl, design/competencies/cmp/*.ncl or their imports instead.
 # Regenerate with render_registry.py.
 let wiki = import "../wiki/registry.ncl" in
-let identities = fun plan => std.record.map (fun name _ => { id = "OUT@%{plan}//%{name}", key = name }) in
 {
   topics = wiki.topics,
   examples = std.record.map (fun key example => example & { id = "EXAMPLE:%{key}" }) wiki.examples,
@@ -82,13 +81,5 @@ let identities = fun plan => std.record.map (fun name _ => { id = "OUT@%{plan}//
     trace-behavior = import "competencies/cmp/trace-behavior.ncl",
     verify-access-rule = import "competencies/cmp/verify-access-rule.ncl",
     verify-deployment = import "competencies/cmp/verify-deployment.ncl",
-  },
-  outcomes = {
-    plan-03 = let definitions = import "plans/plan/PLAN-03/outcomes.ncl" in
-      definitions & identities "PLAN-03" definitions,
-    plan-04 = let definitions = import "plans/plan/PLAN-04/outcomes.ncl" in
-      definitions & identities "PLAN-04" definitions,
-    plan-07 = let definitions = import "plans/plan/PLAN-07/outcomes.ncl" in
-      definitions & identities "PLAN-07" definitions,
   },
 }

@@ -1,6 +1,5 @@
 let r = import "../registry.ncl" in
 let cmp = std.record.map (fun _ value => value.id) r.competencies in
-let pilot-outcomes = std.record.map (fun _ value => value.id) r.outcomes.plan-07 in
 {
   # Each target key identifies a teaching plan. Sources refer to swp-evidence.md.
   targets = {
@@ -122,13 +121,6 @@ let pilot-outcomes = std.record.map (fun _ value => value.id) r.outcomes.plan-07
     api-count = ["Agreed", "Result"],
     report = ["Agreed", "Completeness"],
     quiz = ["Proposed", "Quiz"],
-  },
-
-  extra-competencies = {
-    "%{pilot-outcomes.trace-vote}" = ["telemetry"],
-    "%{pilot-outcomes.distinguish-faults}" = ["quality"],
-    "%{pilot-outcomes.evaluate-candidates}" = ["quality"],
-    "%{pilot-outcomes.vary-case}" = ["quality"],
   },
 
   final = [

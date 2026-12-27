@@ -6,6 +6,7 @@ Start with the [target competencies](competencies/README.md) and [individual exa
 [Define and find engineering problems](helpers/README.md#define-a-problem) in the teaching materials that use them.
 Browse the [teaching plans](plans/README.md) for lecture and lab activities in the proposed sequence.
 Review [proposed SET proficiency expectations](curriculum/expectations.md), the [evidence review](competencies/evidence-review.md), [lab practice examples](curriculum/competency-practice.md) and [individual exam evidence](assessment/competency-evidence.md) by competency.
+Compare [indicator progression](curriculum/progression.md) with course expectations and review gaps in practice and checks.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
 Review [preparation before use](coverage.md) against [weekly plans](plans/README.md) and [weekly evidence](curriculum/reviews/README.md).
 Revisit [weekly material and actions](revision.md) during quiz preparation.
@@ -58,7 +59,7 @@ Put short illustrations in the section’s `examples` array.
 Give a [worked investigation](../wiki/CONTRIBUTING.md#writing-a-worked-investigation) its own page when readers should be able to find it independently.
 
 Describe scope, expected independence and the relevant competencies in the [topic outcomes](curriculum/topic-outcomes.md).
-Maintain weekly competency mappings and evidence gaps in [competencies.ncl](curriculum/competencies.ncl).
+Maintain professional task mappings and evidence gaps in [competencies.ncl](curriculum/competencies.ncl).
 Record guided cases and teaching proposals in the relevant teaching plan, such as the [storage plan](plans/containers.md).
 Label unscheduled proposals.
 Record lab activities and checks in [lab specifications](labs/README.md#lab-owned-nickel-specifications) and grading rules in [assessment](assessment/assessment.md).

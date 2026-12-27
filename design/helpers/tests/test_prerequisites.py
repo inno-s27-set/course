@@ -55,10 +55,9 @@ class PrerequisiteTests(unittest.TestCase):
         self.assertEqual(self.entry()[2], "Unknown")
 
     def test_checks_sample_only_explicit_items_and_never_teach(self):
-        self.plan["outcomes"] = [{"id": "rows", "items": [ITEM, "CMP:inspect-stored-state"]}]
         self.plan["checks"] = [
-            {"id": "query", "items": ["CMP:inspect-stored-state"], "outcomes": ["rows"]},
-            {"id": "key", "items": [ITEM], "outcomes": ["rows"], "guidance": "guided",
+            {"id": "query", "items": ["CMP:inspect-stored-state"]},
+            {"id": "key", "items": [ITEM], "guidance": "guided",
              "checkpoint": "EX@LAB-07//EX-03"},
         ]
         _, _, status, events = self.entry()

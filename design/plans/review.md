@@ -19,7 +19,7 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 |   [4](#week-4) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [5](#week-5) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [6](#week-6) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
-|   [7](#week-7) | Complete | Complete        | Gaps            | Complete                     | Unknown           | Unknown   | pinned      |
+|   [7](#week-7) | Complete | Gaps            | Gaps            | Complete                     | Unknown           | Unknown   | pinned      |
 |   [8](#week-8) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [9](#week-9) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 | [10](#week-10) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
@@ -32,8 +32,8 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 Input revision `4546948842b1e91995c90ba823c884e5c423525c5191fdce862e2ce2cf3f0f80`
 
 - **Learning design** · [Plan](plan/PLAN-01/plan.ncl)
-  - outcomes
   - checks
+  - No practice mapped to indicator levels
   - EX@LAB-01//EX-01 incomplete checkpoint
   - EX@LAB-01//EX-02 incomplete checkpoint
   - EX@LAB-01//EX-03 incomplete checkpoint
@@ -59,8 +59,8 @@ Input revision `4546948842b1e91995c90ba823c884e5c423525c5191fdce862e2ce2cf3f0f80
 Input revision `1306348a076a334fd764824939e31bbf6914be3cbc73d44de096f9c11c4ecb45`
 
 - **Learning design** · [Plan](plan/PLAN-02/plan.ncl)
-  - outcomes
   - checks
+  - No practice mapped to indicator levels
   - EX@LAB-02//EX-01 incomplete checkpoint
   - EX@LAB-02//EX-02 incomplete checkpoint
   - EX@LAB-02//EX-03 incomplete checkpoint
@@ -85,7 +85,7 @@ Input revision `1306348a076a334fd764824939e31bbf6914be3cbc73d44de096f9c11c4ecb45
 
 [Plan](plan/PLAN-03/plan.ncl) · draft · [Brief](plan/PLAN-03/brief.md) · [Exercises](plan/PLAN-03/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `50d168b4460a5fd91ad4dffbdbe1aeaa9dc69f792b2f5c8fcfd350e1b37a328f`
+Input revision `caea53413c6cdd84b9051eb1f683d6ba2da66d92df26331a0c8db8da59a39356`
 
 - **Learning design** · [Plan](plan/PLAN-03/plan.ncl)
   - EX@LAB-03//EX-01 incomplete checkpoint
@@ -104,7 +104,7 @@ Input revision `50d168b4460a5fd91ad4dffbdbe1aeaa9dc69f792b2f5c8fcfd350e1b37a328f
 
 [Plan](plan/PLAN-04/plan.ncl) · draft · [Brief](plan/PLAN-04/brief.md) · [Exercises](plan/PLAN-04/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `d2487fef56f57d0248fd6818e78181dae6f98275406dc8ff40b7b4ab4cc6268f`
+Input revision `fcd0b00db291d374691986cc8eaad72edd9380eaf2794e603d1aeb494d090481`
 
 - **Learning design** · [Plan](plan/PLAN-04/plan.ncl)
   - EX@LAB-04//EX-02 incomplete checkpoint
@@ -131,8 +131,8 @@ Input revision `d2487fef56f57d0248fd6818e78181dae6f98275406dc8ff40b7b4ab4cc6268f
 Input revision `c18d4d6737cb18fddba9035fc20771b77780ce85526691b67918378de0130b57`
 
 - **Learning design** · [Plan](plan/PLAN-05/plan.ncl)
-  - outcomes
   - checks
+  - No practice mapped to indicator levels
   - EX@LAB-05//EX-01 incomplete checkpoint
   - EX@LAB-05//EX-02 incomplete checkpoint
   - EX@LAB-05//EX-03 incomplete checkpoint
@@ -160,8 +160,8 @@ Input revision `c18d4d6737cb18fddba9035fc20771b77780ce85526691b67918378de0130b57
 Input revision `ec062d4f067e1fac2531adfe61e9c1ef9895ce8f847cf89c4a9ceedad31ddb88`
 
 - **Learning design** · [Plan](plan/PLAN-06/plan.ncl)
-  - outcomes
   - checks
+  - No practice mapped to indicator levels
   - EX@LAB-06//EX-01 incomplete checkpoint
   - EX@LAB-06//EX-02 incomplete checkpoint
   - EX@LAB-06//EX-03 incomplete checkpoint
@@ -186,8 +186,10 @@ Input revision `ec062d4f067e1fac2531adfe61e9c1ef9895ce8f847cf89c4a9ceedad31ddb88
 
 [Plan](plan/PLAN-07/plan.ncl) · draft · [Brief](plan/PLAN-07/brief.md) · [Exercises](plan/PLAN-07/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `efbf35f3f8a5a3ec4ec2e32cb3f6876f909c23ba12ba5814a6666cd576042be8`
+Input revision `9eefa4abb70717da4d1310518add97e1ee1c5be120ca4df9fdb3eb93eb58c366`
 
+- **Learning design** · [Plan](plan/PLAN-07/plan.ncl)
+  - quiz assessment levels unresolved
 - **Activity design** · [Plan](plan/PLAN-07/plan.ncl)
   - staff-tools unknown
 - Lecture · Reviewed absence of mentioned-tools.
@@ -202,8 +204,8 @@ Input revision `efbf35f3f8a5a3ec4ec2e32cb3f6876f909c23ba12ba5814a6666cd576042be8
 Input revision `b66cc37d1c4fd78525dd0c11a2b2f067088e67d1e0a3716317962a9471d71e64`
 
 - **Learning design** · [Plan](plan/PLAN-08/plan.ncl)
-  - outcomes
   - checks
+  - No practice mapped to indicator levels
   - EX@LAB-08//EX-01 incomplete checkpoint
   - EX@LAB-08//EX-02 incomplete checkpoint
   - EX@LAB-08//EX-03 incomplete checkpoint
@@ -231,8 +233,8 @@ Input revision `b66cc37d1c4fd78525dd0c11a2b2f067088e67d1e0a3716317962a9471d71e64
 Input revision `3908b8537dcc47e9f038db892d4413dbd7e6aac50d051bc50c1e8db70033a8dc`
 
 - **Learning design** · [Plan](plan/PLAN-09/plan.ncl)
-  - outcomes
   - checks
+  - No practice mapped to indicator levels
   - EX@LAB-09//EX-01 incomplete checkpoint
   - EX@LAB-09//EX-02 incomplete checkpoint
   - EX@LAB-09//EX-03 incomplete checkpoint
@@ -260,8 +262,8 @@ Input revision `3908b8537dcc47e9f038db892d4413dbd7e6aac50d051bc50c1e8db70033a8dc
 Input revision `4e4cf5c7db9f16bcc53c5c574e03a37341e0d74611d98b41e8ee4e4dba370da6`
 
 - **Learning design** · [Plan](plan/PLAN-10/plan.ncl)
-  - outcomes
   - checks
+  - No practice mapped to indicator levels
   - EX@LAB-10//EX-01 incomplete checkpoint
   - EX@LAB-10//EX-02 incomplete checkpoint
   - EX@LAB-10//EX-03 incomplete checkpoint
@@ -290,8 +292,8 @@ Input revision `4e4cf5c7db9f16bcc53c5c574e03a37341e0d74611d98b41e8ee4e4dba370da6
 Input revision `5719a6130a4410a589344d32a821336d773ca10f881e479d4e9abbfcefd6ede7`
 
 - **Learning design** · [Plan](plan/PLAN-11/plan.ncl)
-  - outcomes
   - checks
+  - No practice mapped to indicator levels
 - **Activity design** · [Plan](plan/PLAN-11/plan.ncl)
   - staff-tools unknown
   - lab activities unknown

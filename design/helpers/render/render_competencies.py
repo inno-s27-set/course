@@ -10,13 +10,14 @@ import sqlite3
 from render.render_competency_records import generate as competency_records
 from format_views import format_page
 from render.render_scope import render_pilot
-from plans import ACTIVITY_ID, OPERATION_ID, SLUG, check_levels, competency_page, grouped_targets, target_parts
-from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, outcome_ref, scheduled, validate
+from render.progression import ROLES, level_events
+from plans import ACTIVITY_ID, OPERATION_ID, SLUG, check_levels, competency_page, target_parts
+from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, validate
 
 
 # Drafts without a local key use the plan ID. Other items use course references.
 REVIEW_ID = re.compile(
-    rf"(?:PLAN-[0-9]{{2}}|OUT@PLAN-[0-9]{{2}}//{SLUG.pattern}"
+    rf"(?:PLAN-[0-9]{{2}}"
     rf"|CHECK@LAB-[0-9]{{2}}//EX-[0-9]{{2}}//{SLUG.pattern}"
     rf"|EX@LAB-[0-9]{{2}}//EX-[0-9]{{2}}(?://{SLUG.pattern})?"
     rf"|{ACTIVITY_ID.pattern}|{OPERATION_ID.pattern})"
@@ -83,12 +84,9 @@ def populate(db, plans, pilot, data, targets):
           LEFT JOIN item a ON a.id=l.dst AND l.relation='practice'
           LEFT JOIN item c ON c.id=l.dst AND l.relation='check'
           LEFT JOIN link boundary ON boundary.src=c.id AND boundary.relation='checkpoint'
-          WHERE o.kind IN ('Competency','Outcome') GROUP BY o.id;
+          WHERE o.kind='Competency' GROUP BY o.id;
     """)
     links = []
-
-    def pilot_ref(local):
-        return outcome_ref(pilot["id"], local)
 
     def add(key, kind, title, *paragraphs, level="", minutes=0, status="", evidence=""):
         if not REVIEW_ID.fullmatch(key) or not all(
@@ -103,13 +101,13 @@ def populate(db, plans, pilot, data, targets):
 
     assessed = {}
 
-    def add_check(c, plan, classification):
+    def add_check(c, classification):
         status, evidence = classification
         if "checkpoint" in c:
             connect(c["id"], "checkpoint", [c["checkpoint"]])
-        assessed[c["id"]] = c.get("assesses", [])
+        assessed[c["id"]] = c.get("assesses")
         limits = " · ".join(filter(None, [c.get("guidance"), c["limit"]]))
-        add(c["id"], "Check", c["kind"], c["evidence"], limits, check_levels(c, plan["outcomes"]),
+        add(c["id"], "Check", c["kind"], c["evidence"], limits, check_levels(c),
             status=status, evidence=evidence)
 
     profiles = data["profiles"]
@@ -148,7 +146,7 @@ def populate(db, plans, pilot, data, targets):
                     add(aid, "Activity", task, minutes=minutes)
                     connect(key, "practice", [aid])
             for c in plan.get("checks", []):
-                add_check(c, plan, data["checks"][key][c["id"]])
+                add_check(c, data["checks"][key][c["id"]])
                 connect(key, "check", [c["id"]])
         if key == "access":
             add("debug-visit", "Check", "Formative debugger visit · labs 5–6",
@@ -177,12 +175,6 @@ def populate(db, plans, pilot, data, targets):
                 status="Proposed", evidence="Practice")
             connect(key, "check", [cid])
         if key == pilot["key"]:
-            for o in pilot["outcomes"]:
-                oid = pilot_ref(o["id"])
-                add(oid, "Outcome", o["action"], profiles["routine"], pilot["materials"],
-                    "Success · " + o["criterion"], o["limit"], level=o["level"])
-                connect(oid, "requires", [pilot_ref(ref) for ref in o["requires"]] or plan["requires"])
-                connect(oid, "develops", [key, *data["extra-competencies"].get(oid, [])])
             for a in pilot["activities"]:
                 staff = a.get("actor") == "staff"
                 add(a["id"], "Demonstration" if staff else "Activity", a["task"],
@@ -190,18 +182,10 @@ def populate(db, plans, pilot, data, targets):
                 if staff:
                     continue
                 connect(key, "practice", [a["id"]])
-                for oid in a["outcomes"]:
-                    connect(pilot_ref(oid), "practice", [a["id"]])
             for c in pilot["checks"]:
-                add_check(c, plan, data["pilot"][c["id"]])
-                for oid in c["outcomes"]:
-                    connect(pilot_ref(oid), "check", [c["id"]])
+                add_check(c, data["pilot"][c["id"]])
+                connect(key, "check", [c["id"]])
 
-    if not data["extra-competencies"].keys() <= {pilot_ref(o["id"]) for o in pilot["outcomes"]}:
-        raise ValueError("Unknown pilot outcome")
-    for key, refs in data["extra-competencies"].items():
-        if not set(refs) <= targets.keys():
-            raise ValueError(f"Unknown competency for {key}")
     for c in data["final"]:
         if c["target"] not in ("workshop", "defense"):
             raise ValueError("Final criteria must reference the investigation or defense")
@@ -231,14 +215,13 @@ def populate(db, plans, pilot, data, targets):
             db.execute("INSERT INTO mapping VALUES(?,?)", (ref, key))
 
     for key, target in targets.items():
-        map_item(key, target["practice"])
-    for outcome in pilot["outcomes"]:
-        map_item(pilot_ref(outcome["id"]), list(grouped_targets(outcome)))
+        practised = {target_parts(e.item)[0] for e in level_events(plans[key]) if e.role == "practise"}
+        map_item(key, target["practice"] + sorted(practised.difference(target["practice"])))
     checks = {row[0] for row in db.execute("SELECT id FROM item WHERE kind='Check'")}
     if data["check-targets"].keys() != checks:
         raise ValueError("Map every check to CMP records exactly once")
     for key, refs in data["check-targets"].items():
-        owners = {target_parts(level)[0] for level in assessed.get(key, [])}
+        owners = {target_parts(level)[0] for level in assessed.get(key) or []}
         map_item(key, refs + sorted(owners.difference(refs)))
 
     add_progression(db, plans, data, assessed)
@@ -270,18 +253,18 @@ def add_progression(db, plans, data, assessed):
         if help_text:
             for ref in sorted(practice):
                 add(ref, key, "Plan support", help_text)
-        for outcome in plan.get("outcomes", []):
-            oid = outcome["id"]
-            activities = [a["id"] for a in scheduled(plan)
-                          if oid in a["outcomes"] and a.get("actor") != "staff"]
-            for ref, paths in grouped_targets(outcome).items():
-                detail = ", ".join(paths) + " · " + (", ".join(activities) or "No mapped activity")
-                add(ref, key, outcome_ref(plan["id"], oid), detail)
+        for event in level_events(plan):
+            if event.role == "check":
+                continue
+            owner, path = target_parts(event.item)
+            detail = f"{path} · {event.at['operation']}"
+            if event.role == "practise":
+                detail += f" · {event.guidance}"
+            add(owner, key, ROLES[event.role], detail)
         for check in plan.get("checks", []):
             guidance[check["id"]] = check.get("guidance", "support unknown")
 
     # A shared observation has one check ID but several eligible weeks.
-    # Follow the check links, including those from individual pilot outcomes.
     checks = db.execute("""
         SELECT DISTINCT m.cmp, p.id, c.id, c.status, c.evidence
         FROM mapping m JOIN item c ON c.id=m.item
@@ -297,8 +280,10 @@ def add_progression(db, plans, data, assessed):
             detail += " · Student method unobserved"
         elif evidence == "Practice":
             detail += " · " + guidance.get(cid, "support unknown")
-        if cid in assessed:
-            paths = [path for owner, path in map(target_parts, assessed[cid]) if owner == ref]
+        if assessed.get(cid) == []:
+            detail += " · No individual proficiency evidence"
+        elif cid in assessed:
+            paths = [path for owner, path in map(target_parts, assessed[cid] or []) if owner == ref]
             detail += " · " + ("Can assess " + ", ".join(paths) if paths else "Indicator levels unresolved")
         add(ref, key, evidence, detail, cid)
 
@@ -307,7 +292,6 @@ RELATIONS = {
     "practice": ("Practice", "Practises"),
     "check": ("Evidence", "Checks"),
     "requires": ("Requires", "Prepares for"),
-    "develops": ("Contributes to", "Pilot outcomes"),
     "checkpoint": ("At exercise end", "Exercise question"),
 }
 

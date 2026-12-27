@@ -36,22 +36,9 @@ let Sections =
     ),
   ]
 in
-let OutcomeId = std.string.Matches "^OUT:%{Segment}$" in
-let OutcomeRef = Reference "^(OUT@PLAN-[0-9]{2}//|OUT:)%{Segment}$" in
 let LevelPattern = "^LVL@CMP:%{Segment}//%{Segment}/(basic|intermediate|advanced)$" in
 let LevelRef = Reference LevelPattern in
 let OperationItem = Reference "(%{ItemPattern})|(%{LevelPattern})" in
-let OutcomeDefinition = {
-  level | doc "Bloom cognitive process required by the action." | Choice ["Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"],
-  requires | doc "Earlier outcomes students need before attempting this one." | Array OutcomeRef | Unique,
-  items | doc "Concepts, principles and competencies needed for this outcome." | optional | Array ItemId | Unique,
-  targets | doc "Indicator levels students are expected to reach." | Array LevelRef | std.array.NonEmpty | Unique,
-  action | doc "What students should be able to do." | Text,
-  criterion | doc "Standard for judging success across checks of this outcome." | Text,
-  limit | doc "Scope and conditions of the expected performance, including permitted help." | Text,
-  rationale | doc "Why the task and its conditions justify the selected targets." | Text,
-}
-in
 # Compare the sorted order with the unique record fields. This also rejects duplicates.
 let Ordered = fun order entries =>
   let keys =
@@ -93,7 +80,6 @@ let Activity = {
     = key,
   actor | optional | Choice ["student", "staff"],
   minutes | std.number.PosNat,
-  outcomes | Array OutcomeRef | Unique | std.array.NonEmpty,
   requires | optional | Strings,
   task | Text,
   support | Text,
@@ -128,11 +114,10 @@ in
 let Guidance = Choice ["guided", "independent", "unknown"] in
 let Check = {
   kind | doc "Form of assessment, such as a demonstration or written explanation." | Text,
-  outcomes | doc "One or more outcomes this check samples. Several checks can sample the same outcome." | Array OutcomeRef | Unique | std.array.NonEmpty,
-  evidence | doc "Specific observations or artifacts a reviewer uses to judge the linked criteria." | Text,
+  evidence | doc "Observations or artifacts a reviewer can inspect under the stated conditions." | Text,
   limit | doc "What the evidence alone cannot establish." | Text,
-  assesses | doc "Indicator levels this check can demonstrate under the stated conditions." | optional | Array LevelRef | std.array.NonEmpty | Unique,
-  items | doc "Concepts, principles and competencies actually sampled from the linked outcomes." | optional | Array ItemId | Unique,
+  assesses | doc "Indicator levels the prompt can reveal. Omit if unknown. Use [] for a reviewed check that establishes no individual level." | optional | Array LevelRef | Unique,
+  items | doc "Concepts, principles and competencies sampled by this prompt." | optional | Array ItemId | Unique,
   guidance | doc "Who makes the key decisions. Guided work supplies direction, independent work leaves decisions to students and omitted guidance is unknown." | optional | Guidance,
   tested-tools | doc "Tools whose use is assessed, beyond tools needed to complete the task." | optional | Array ToolId | Unique,
   software-need | doc "Software behavior needed to collect evidence. Reference an exercise capability when possible." | optional | Text,
@@ -187,9 +172,6 @@ in
   slide-coverage = SlideCoverage,
   boppps-phase = BopppsPhase,
   sections = Sections,
-  outcome-id = OutcomeId,
-  outcome-definitions = std.contract.Sequence [key-fields, { _ : OutcomeDefinition }],
-  outcome = OutcomeDefinition & { key | optional | LocalId, id | OutcomeId },
   problem = Problem,
   activity = Activity,
   ordered = Ordered,

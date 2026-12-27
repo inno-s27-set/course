@@ -40,19 +40,20 @@ For warnings, check guided practice, performance fit and whether introduced item
 For unknowns, resolve missing identities, order, support or review limits before inferring absence.
 Planned opportunities cannot establish mastery.
 
-11 weeks · 69 catalogue items · 56 uncatalogued requirements.
+11 weeks · 94 catalogue items · 56 uncatalogued requirements.
 
 | Demand paths | Errors | Warnings | Unknown | OK  |
 | ------------ | ------ | -------- | ------- | --- |
-| 604          | 0      | 0        | 598     | 6   |
+| 613          | 0      | 0        | 607     | 6   |
 
-Across planned and authored rows, 161 are used, 4 introduced only and 85 unused.
+Across planned and authored rows, 185 are used, 5 introduced only and 110 unused.
 Introduction-only warnings are separate from demand counts.
 
 - Warning · [29](#item-29) [CONCEPT@TOPIC:testing//measurement-boundary · Measurement boundary](../wiki/testing.md#measurement-boundary) · planned introduction without mapped use
-- Warning · [43](#item-43) [TOOL@TOPIC:database//pgadmin · pgAdmin](../wiki/database.md#pgadmin) · planned introduction without mapped use
-- Warning · [69](#item-69) [TOOL@TOPIC:testing//pytest · pytest](../wiki/testing.md#pytest) · planned introduction without mapped use
-- Warning · [71](#item-71) Aggregate, log event and trace span · planned introduction without mapped use
+- Warning · [41](#item-41) [LVL@CMP:inspect-stored-state//select-record/basic · Inspect stored state for a specific case (select-record/basic)](competencies/cmp/inspect-stored-state.md) · planned introduction without mapped use
+- Warning · [68](#item-68) [TOOL@TOPIC:database//pgadmin · pgAdmin](../wiki/database.md#pgadmin) · planned introduction without mapped use
+- Warning · [94](#item-94) [TOOL@TOPIC:testing//pytest · pytest](../wiki/testing.md#pytest) · planned introduction without mapped use
+- Warning · [96](#item-96) Aggregate, log event and trace span · planned introduction without mapped use
 
 ## Catalogue
 
@@ -71,11 +72,11 @@ Only strictly earlier opportunities in the same stream count.
 | [1](#item-1)     | [CMP:communicate-evidence · Communicate evidence for a decision](competencies/cmp/communicate-evidence.md)                                                                               | authored | —      | —      | —      | —           | —                | —      | W1      | —        | W1     | used            | unknown / unknown                                              |
 | [2](#item-2)     | [CMP:determine-requirement · Determine which requirement applies](competencies/cmp/determine-requirement.md)                                                                             | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
 | [2](#item-2)     | [CMP:determine-requirement · Determine which requirement applies](competencies/cmp/determine-requirement.md)                                                                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [3](#item-3)     | [CMP:diagnose-discrepancy · Diagnose the cause of a discrepancy](competencies/cmp/diagnose-discrepancy.md)                                                                               | planned  | W10    | —      | W7 × 2 | W7          | —                | —      | W4      | —        | W4     | used            | unknown / unknown<br>earlier / unknown                         |
+| [3](#item-3)     | [CMP:diagnose-discrepancy · Diagnose the cause of a discrepancy](competencies/cmp/diagnose-discrepancy.md)                                                                               | planned  | W10    | —      | W7     | —           | —                | —      | W4      | —        | W4     | used            | unknown / unknown<br>earlier / unknown                         |
 | [3](#item-3)     | [CMP:diagnose-discrepancy · Diagnose the cause of a discrepancy](competencies/cmp/diagnose-discrepancy.md)                                                                               | authored | —      | —      | —      | —           | —                | —      | W7      | —        | W7     | used            | unknown / unknown                                              |
-| [4](#item-4)     | [CMP:evaluate-check · Judge whether a check can detect a violation](competencies/cmp/evaluate-check.md)                                                                                  | planned  | W8     | —      | W7     | W8          | —                | —      | W7 × 2  | —        | W7 × 2 | used            | unknown / unknown<br>earlier / unknown                         |
+| [4](#item-4)     | [CMP:evaluate-check · Judge whether a check can detect a violation](competencies/cmp/evaluate-check.md)                                                                                  | planned  | W8     | —      | —      | W8          | —                | —      | W7 × 2  | —        | W7 × 2 | used            | unknown / unknown<br>earlier / unknown                         |
 | [4](#item-4)     | [CMP:evaluate-check · Judge whether a check can detect a violation](competencies/cmp/evaluate-check.md)                                                                                  | authored | —      | —      | W7     | —           | —                | —      | W7      | —        | W8 × 2 | used            | unknown / unknown                                              |
-| [5](#item-5)     | [CMP:evaluate-repairs · Evaluate competing repairs](competencies/cmp/evaluate-repairs.md)                                                                                                | planned  | W10    | —      | W7     | —           | —                | —      | W7      | —        | W7 × 2 | used            | unknown / unknown<br>earlier / unknown                         |
+| [5](#item-5)     | [CMP:evaluate-repairs · Evaluate competing repairs](competencies/cmp/evaluate-repairs.md)                                                                                                | planned  | W10    | —      | —      | —           | —                | —      | W7      | —        | W7     | used            | unknown / unknown<br>earlier / unknown                         |
 | [5](#item-5)     | [CMP:evaluate-repairs · Evaluate competing repairs](competencies/cmp/evaluate-repairs.md)                                                                                                | authored | —      | —      | W8     | —           | —                | —      | W7      | —        | W7     | used            | unknown / unknown                                              |
 | [6](#item-6)     | [CMP:explain-transformation · Explain how code transforms an input](competencies/cmp/explain-transformation.md)                                                                          | planned  | W1     | —      | —      | —           | —                | —      | W2      | —        | W2     | used            | earlier / unknown                                              |
 | [6](#item-6)     | [CMP:explain-transformation · Explain how code transforms an input](competencies/cmp/explain-transformation.md)                                                                          | authored | —      | —      | —      | —           | —                | —      | W1      | —        | W1     | used            | unknown / unknown                                              |
@@ -83,29 +84,29 @@ Only strictly earlier opportunities in the same stream count.
 | [7](#item-7)     | [CMP:inspect-stored-state · Inspect stored state for a specific case](competencies/cmp/inspect-stored-state.md)                                                                          | authored | —      | —      | —      | W7          | —                | —      | W3      | —        | W3     | used            | unknown / unknown                                              |
 | [8](#item-8)     | [CMP:interpret-ci-run · Interpret a CI run](competencies/cmp/interpret-ci-run.md)                                                                                                        | planned  | W2     | —      | —      | —           | W8               | —      | W3      | —        | W3     | used            | earlier / unknown                                              |
 | [8](#item-8)     | [CMP:interpret-ci-run · Interpret a CI run](competencies/cmp/interpret-ci-run.md)                                                                                                        | authored | —      | —      | —      | —           | W8               | —      | W2      | —        | W2     | used            | unknown / unknown                                              |
-| [9](#item-9)     | [CMP:judge-compliance · Judge compliance with supplied quality criteria](competencies/cmp/judge-compliance.md)                                                                           | planned  | W10    | —      | W7     | —           | W6               | —      | W6      | —        | W7     | used            | unknown / unknown                                              |
+| [9](#item-9)     | [CMP:judge-compliance · Judge compliance with supplied quality criteria](competencies/cmp/judge-compliance.md)                                                                           | planned  | W10    | —      | —      | —           | W6               | —      | W6      | —        | W7     | used            | unknown / unknown                                              |
 | [9](#item-9)     | [CMP:judge-compliance · Judge compliance with supplied quality criteria](competencies/cmp/judge-compliance.md)                                                                           | authored | —      | —      | —      | —           | —                | —      | W9      | —        | W9     | used            | unknown / unknown                                              |
-| [10](#item-10)   | [CMP:localize-reachability-failure · Localize a service reachability failure](competencies/cmp/localize-reachability-failure.md)                                                         | planned  | —      | —      | W4     | —           | —                | —      | W4 × 2  | —        | W4     | used            | unknown / unknown                                              |
+| [10](#item-10)   | [CMP:localize-reachability-failure · Localize a service reachability failure](competencies/cmp/localize-reachability-failure.md)                                                         | planned  | —      | —      | —      | —           | —                | —      | W4      | —        | W4     | used            | unknown / unknown                                              |
 | [10](#item-10)   | [CMP:localize-reachability-failure · Localize a service reachability failure](competencies/cmp/localize-reachability-failure.md)                                                         | authored | —      | —      | —      | —           | —                | —      | W4      | —        | W4     | used            | unknown / unknown                                              |
-| [11](#item-11)   | [CMP:locate-code · Locate code by responsibility](competencies/cmp/locate-code.md)                                                                                                       | planned  | W5     | —      | W7     | —           | —                | W7     | W7      | —        | W7     | used            | earlier / unknown                                              |
+| [11](#item-11)   | [CMP:locate-code · Locate code by responsibility](competencies/cmp/locate-code.md)                                                                                                       | planned  | W5     | —      | —      | —           | —                | W7     | W7      | —        | W7     | used            | earlier / unknown                                              |
 | [11](#item-11)   | [CMP:locate-code · Locate code by responsibility](competencies/cmp/locate-code.md)                                                                                                       | authored | —      | —      | W7     | —           | W5               | W7     | W5      | —        | —      | used            | unknown / unknown<br>unknown / sufficient                      |
 | [12](#item-12)   | [CMP:prepare-change · Prepare a focused change for review](competencies/cmp/prepare-change.md)                                                                                           | planned  | W2     | —      | —      | —           | —                | —      | W2      | —        | W2     | used            | unknown / unknown<br>earlier / unknown                         |
 | [12](#item-12)   | [CMP:prepare-change · Prepare a focused change for review](competencies/cmp/prepare-change.md)                                                                                           | authored | —      | —      | —      | —           | W2               | —      | W2      | —        | —      | used            | unknown / unknown                                              |
 | [13](#item-13)   | [CMP:prevent-credential-disclosure · Prevent credential disclosure](competencies/cmp/prevent-credential-disclosure.md)                                                                   | planned  | —      | —      | —      | —           | —                | W5     | W5      | —        | —      | used            | unknown / unknown                                              |
 | [13](#item-13)   | [CMP:prevent-credential-disclosure · Prevent credential disclosure](competencies/cmp/prevent-credential-disclosure.md)                                                                   | authored | —      | —      | —      | —           | —                | W5     | W5      | —        | —      | used            | unknown / unknown                                              |
-| [14](#item-14)   | [CMP:reconcile-metric · Reconcile a metric with its source records](competencies/cmp/reconcile-metric.md)                                                                                | planned  | W7 × 2 | —      | W7 × 2 | —           | —                | —      | W7 × 2  | —        | W7     | used            | earlier / unknown                                              |
+| [14](#item-14)   | [CMP:reconcile-metric · Reconcile a metric with its source records](competencies/cmp/reconcile-metric.md)                                                                                | planned  | W7     | —      | —      | —           | —                | —      | W8      | —        | W8     | used            | earlier / unknown                                              |
 | [14](#item-14)   | [CMP:reconcile-metric · Reconcile a metric with its source records](competencies/cmp/reconcile-metric.md)                                                                                | authored | —      | —      | W9     | —           | —                | —      | W9 × 2  | —        | W9     | used            | unknown / unknown                                              |
-| [15](#item-15)   | [CMP:recover-service · Recover one service without losing state](competencies/cmp/recover-service.md)                                                                                    | planned  | —      | —      | W3     | —           | —                | —      | W3      | —        | W3     | used            | unknown / unknown                                              |
+| [15](#item-15)   | [CMP:recover-service · Recover one service without losing state](competencies/cmp/recover-service.md)                                                                                    | planned  | —      | —      | —      | —           | —                | —      | W4 × 2  | —        | W4 × 2 | used            | unknown / unknown                                              |
 | [15](#item-15)   | [CMP:recover-service · Recover one service without losing state](competencies/cmp/recover-service.md)                                                                                    | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
 | [16](#item-16)   | [CMP:reproduce-discrepancy · Reproduce a discrepancy](competencies/cmp/reproduce-discrepancy.md)                                                                                         | planned  | W10    | —      | —      | —           | —                | —      | W11     | —        | W11    | used            | earlier / unknown                                              |
 | [16](#item-16)   | [CMP:reproduce-discrepancy · Reproduce a discrepancy](competencies/cmp/reproduce-discrepancy.md)                                                                                         | authored | —      | —      | —      | —           | W5               | —      | W5      | —        | W10    | used            | unknown / unknown                                              |
-| [17](#item-17)   | [CMP:run-known-revision · Run a known revision](competencies/cmp/run-known-revision.md)                                                                                                  | planned  | W1     | —      | W7     | —           | W1               | —      | W1      | —        | W2 × 3 | used            | unknown / unknown<br>earlier / unknown                         |
+| [17](#item-17)   | [CMP:run-known-revision · Run a known revision](competencies/cmp/run-known-revision.md)                                                                                                  | planned  | W1     | —      | —      | —           | W1               | —      | W1      | —        | W2 × 3 | used            | unknown / unknown<br>earlier / unknown                         |
 | [17](#item-17)   | [CMP:run-known-revision · Run a known revision](competencies/cmp/run-known-revision.md)                                                                                                  | authored | —      | —      | —      | —           | W2               | —      | W1      | —        | W1     | used            | unknown / unknown                                              |
-| [18](#item-18)   | [CMP:trace-behavior · Trace system behavior](competencies/cmp/trace-behavior.md)                                                                                                         | planned  | W2     | —      | W4 × 2 | W9          | W6               | —      | W4 × 2  | W4       | W5     | used            | earlier / unknown<br>earlier / sufficient                      |
+| [18](#item-18)   | [CMP:trace-behavior · Trace system behavior](competencies/cmp/trace-behavior.md)                                                                                                         | planned  | W2     | —      | —      | W9          | W6               | —      | W5      | W4       | W5     | used            | earlier / unknown<br>earlier / sufficient                      |
 | [18](#item-18)   | [CMP:trace-behavior · Trace system behavior](competencies/cmp/trace-behavior.md)                                                                                                         | authored | —      | —      | W5     | —           | W6               | —      | W2      | W7       | W2     | used            | unknown / unknown<br>unknown / sufficient                      |
 | [19](#item-19)   | [CMP:verify-access-rule · Verify an access rule](competencies/cmp/verify-access-rule.md)                                                                                                 | planned  | W5     | —      | —      | —           | —                | —      | W6 × 2  | —        | W6 × 2 | used            | earlier / unknown                                              |
 | [19](#item-19)   | [CMP:verify-access-rule · Verify an access rule](competencies/cmp/verify-access-rule.md)                                                                                                 | authored | —      | —      | W5     | —           | —                | —      | W5 × 2  | —        | W5     | used            | unknown / unknown                                              |
-| [20](#item-20)   | [CMP:verify-deployment · Verify a deployed revision](competencies/cmp/verify-deployment.md)                                                                                              | planned  | W2     | —      | W4 × 2 | —           | W4               | W3     | W2      | —        | W2     | used            | earlier / unknown                                              |
+| [20](#item-20)   | [CMP:verify-deployment · Verify a deployed revision](competencies/cmp/verify-deployment.md)                                                                                              | planned  | W2     | —      | —      | —           | W4               | W3     | W2      | —        | W2     | used            | earlier / unknown                                              |
 | [20](#item-20)   | [CMP:verify-deployment · Verify a deployed revision](competencies/cmp/verify-deployment.md)                                                                                              | authored | —      | —      | —      | —           | W2               | —      | W2      | —        | —      | used            | unknown / unknown                                              |
 | [21](#item-21)   | [CONCEPT@TOPIC:access//authorization · Authorization](../wiki/access.md#authorization)                                                                                                   | planned  | W5     | —      | —      | —           | —                | —      | —       | W5       | —      | used            | unknown / unknown<br>earlier / unknown                         |
 | [21](#item-21)   | [CONCEPT@TOPIC:access//authorization · Authorization](../wiki/access.md#authorization)                                                                                                   | authored | —      | —      | —      | —           | —                | W5     | W5      | W5 × 2   | —      | used            | unknown / unknown                                              |
@@ -127,196 +128,246 @@ Only strictly earlier opportunities in the same stream count.
 | [29](#item-29)   | [CONCEPT@TOPIC:testing//measurement-boundary · Measurement boundary](../wiki/testing.md#measurement-boundary)                                                                            | authored | —      | —      | —      | —           | W9               | —      | W9      | —        | —      | used            | unknown / unknown                                              |
 | [30](#item-30)   | [CONCEPT@TOPIC:testing//test-oracle · Test oracle](../wiki/testing.md#test-oracle)                                                                                                       | planned  | W8     | —      | W7     | W7          | —                | W4     | W1      | W7 × 2   | W1     | used            | unknown / unknown<br>earlier / unknown                         |
 | [30](#item-30)   | [CONCEPT@TOPIC:testing//test-oracle · Test oracle](../wiki/testing.md#test-oracle)                                                                                                       | authored | —      | —      | W7     | —           | —                | W7     | W6      | W7       | W6     | used            | unknown / unknown<br>unknown / sufficient                      |
-| [31](#item-31)   | [PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · A replacement can reuse mounted data](../wiki/containers/storage.md#replacement-reuses-mounted-data)                   | planned  | W3     | —      | W3     | —           | —                | W3     | W3      | —        | W3     | used            | unknown / unknown<br>earlier / unknown                         |
-| [31](#item-31)   | [PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · A replacement can reuse mounted data](../wiki/containers/storage.md#replacement-reuses-mounted-data)                   | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [32](#item-32)   | [PRIN@TOPIC:containers/storage//restart-preserves-writable-layer · A container keeps its writable layer across restarts](../wiki/containers/storage.md#restart-preserves-writable-layer) | planned  | W3     | —      | W3     | —           | —                | —      | W3      | —        | —      | used            | unknown / unknown<br>earlier / unknown                         |
-| [32](#item-32)   | [PRIN@TOPIC:containers/storage//restart-preserves-writable-layer · A container keeps its writable layer across restarts](../wiki/containers/storage.md#restart-preserves-writable-layer) | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [33](#item-33)   | [PRIN@TOPIC:database//latest-accepted-update · The latest accepted update determines a replacement value](../wiki/database.md#latest-accepted-update)                                    | planned  | W10    | W1     | W7     | W7          | W1               | W7     | W1      | —        | W7     | used            | unknown / unknown<br>earlier / unknown                         |
-| [33](#item-33)   | [PRIN@TOPIC:database//latest-accepted-update · The latest accepted update determines a replacement value](../wiki/database.md#latest-accepted-update)                                    | authored | W7     | —      | —      | —           | W1               | W7     | W1      | —        | —      | used            | unknown / unknown<br>earlier / unknown                         |
-| [34](#item-34)   | [PRIN@TOPIC:database//moving-preserves-total · Moving one item between groups preserves the total](../wiki/database.md#moving-preserves-total)                                           | planned  | W7     | —      | W7     | —           | —                | W7     | W1      | —        | W1     | used            | unknown / unknown<br>earlier / unknown                         |
-| [34](#item-34)   | [PRIN@TOPIC:database//moving-preserves-total · Moving one item between groups preserves the total](../wiki/database.md#moving-preserves-total)                                           | authored | —      | —      | —      | —           | —                | W8     | W8      | —        | —      | used            | unknown / unknown                                              |
-| [35](#item-35)   | [PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../wiki/networking.md#loopback-only-publication)                | planned  | W4     | —      | W4 × 2 | —           | W4               | W4 × 2 | W4      | —        | W4     | used            | unknown / unknown<br>earlier / unknown                         |
-| [35](#item-35)   | [PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../wiki/networking.md#loopback-only-publication)                | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [36](#item-36)   | [TOOL@TOPIC:backend//fastapi · FastAPI](../wiki/backend.md#fastapi)                                                                                                                      | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [36](#item-36)   | [TOOL@TOPIC:backend//fastapi · FastAPI](../wiki/backend.md#fastapi)                                                                                                                      | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [37](#item-37)   | [TOOL@TOPIC:backend//python-debugger · Python debugger](../wiki/backend.md#python-debugger)                                                                                              | planned  | —      | W5 × 2 | —      | —           | —                | —      | W6      | —        | W6     | used            | earlier / unknown                                              |
-| [37](#item-37)   | [TOOL@TOPIC:backend//python-debugger · Python debugger](../wiki/backend.md#python-debugger)                                                                                              | authored | —      | —      | W5     | W5          | W5               | —      | W5 × 3  | —        | —      | used            | unknown / unknown                                              |
-| [38](#item-38)   | [TOOL@TOPIC:backend//swagger-ui · Swagger UI](../wiki/backend.md#swagger-ui)                                                                                                             | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [38](#item-38)   | [TOOL@TOPIC:backend//swagger-ui · Swagger UI](../wiki/backend.md#swagger-ui)                                                                                                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [39](#item-39)   | [TOOL@TOPIC:browser//browser · Browser](../wiki/browser.md#browser)                                                                                                                      | planned  | —      | —      | W7 × 2 | —           | —                | W7     | W7 × 2  | —        | —      | used            | unknown / unknown                                              |
-| [39](#item-39)   | [TOOL@TOPIC:browser//browser · Browser](../wiki/browser.md#browser)                                                                                                                      | authored | —      | —      | —      | —           | W2               | —      | W2      | —        | —      | used            | unknown / unknown                                              |
-| [40](#item-40)   | [TOOL@TOPIC:browser//browser-devtools · Browser DevTools](../wiki/browser.md#browser-devtools)                                                                                           | planned  | —      | —      | W7 × 3 | —           | —                | W7     | W7 × 3  | —        | —      | used            | unknown / unknown                                              |
-| [40](#item-40)   | [TOOL@TOPIC:browser//browser-devtools · Browser DevTools](../wiki/browser.md#browser-devtools)                                                                                           | authored | —      | —      | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
-| [41](#item-41)   | [TOOL@TOPIC:containers/storage//docker · Docker](../wiki/containers/storage.md#docker)                                                                                                   | planned  | —      | —      | —      | —           | —                | —      | W1 × 2  | —        | W1 × 2 | used            | unknown / unknown                                              |
-| [41](#item-41)   | [TOOL@TOPIC:containers/storage//docker · Docker](../wiki/containers/storage.md#docker)                                                                                                   | authored | —      | —      | —      | —           | W1               | —      | W1      | —        | —      | used            | unknown / unknown                                              |
-| [42](#item-42)   | [TOOL@TOPIC:containers/storage//docker-compose · Docker Compose](../wiki/containers/storage.md#docker-compose)                                                                           | planned  | —      | —      | W3 × 4 | —           | —                | W4 × 2 | W3 × 4  | —        | W3 × 2 | used            | unknown / unknown                                              |
-| [42](#item-42)   | [TOOL@TOPIC:containers/storage//docker-compose · Docker Compose](../wiki/containers/storage.md#docker-compose)                                                                           | authored | —      | —      | W3     | —           | —                | —      | W3      | —        | —      | used            | unknown / unknown                                              |
-| [43](#item-43)   | [TOOL@TOPIC:database//pgadmin · pgAdmin](../wiki/database.md#pgadmin)                                                                                                                    | planned  | —      | W7 × 2 | —      | —           | —                | —      | —       | —        | —      | introduced only | — / —                                                          |
-| [43](#item-43)   | [TOOL@TOPIC:database//pgadmin · pgAdmin](../wiki/database.md#pgadmin)                                                                                                                    | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [44](#item-44)   | [TOOL@TOPIC:database//postgresql · PostgreSQL](../wiki/database.md#postgresql)                                                                                                           | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [44](#item-44)   | [TOOL@TOPIC:database//postgresql · PostgreSQL](../wiki/database.md#postgresql)                                                                                                           | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [45](#item-45)   | [TOOL@TOPIC:database//psql · psql](../wiki/database.md#psql)                                                                                                                             | planned  | —      | —      | W7 × 2 | W7          | —                | —      | W7 × 2  | —        | W7 × 2 | used            | unknown / unknown                                              |
-| [45](#item-45)   | [TOOL@TOPIC:database//psql · psql](../wiki/database.md#psql)                                                                                                                             | authored | —      | —      | W10    | —           | —                | —      | W10     | —        | —      | used            | unknown / unknown                                              |
-| [46](#item-46)   | [TOOL@TOPIC:devshell//direnv · direnv](../wiki/devshell.md#direnv)                                                                                                                       | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [46](#item-46)   | [TOOL@TOPIC:devshell//direnv · direnv](../wiki/devshell.md#direnv)                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [47](#item-47)   | [TOOL@TOPIC:devshell//gitlens · GitLens](../wiki/devshell.md#gitlens)                                                                                                                    | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [47](#item-47)   | [TOOL@TOPIC:devshell//gitlens · GitLens](../wiki/devshell.md#gitlens)                                                                                                                    | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [48](#item-48)   | [TOOL@TOPIC:devshell//nickel · Nickel](../wiki/devshell.md#nickel)                                                                                                                       | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [48](#item-48)   | [TOOL@TOPIC:devshell//nickel · Nickel](../wiki/devshell.md#nickel)                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [49](#item-49)   | [TOOL@TOPIC:devshell//nix · Nix](../wiki/devshell.md#nix)                                                                                                                                | planned  | —      | W1     | —      | —           | W1               | —      | W1      | —        | W1     | used            | unknown / unknown<br>earlier / unknown                         |
-| [49](#item-49)   | [TOOL@TOPIC:devshell//nix · Nix](../wiki/devshell.md#nix)                                                                                                                                | authored | —      | —      | —      | —           | W1 × 2           | —      | W1 × 2  | —        | —      | used            | unknown / unknown                                              |
-| [50](#item-50)   | [TOOL@TOPIC:devshell//pnpm · pnpm](../wiki/devshell.md#pnpm)                                                                                                                             | planned  | —      | —      | W7     | —           | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
-| [50](#item-50)   | [TOOL@TOPIC:devshell//pnpm · pnpm](../wiki/devshell.md#pnpm)                                                                                                                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [51](#item-51)   | [TOOL@TOPIC:devshell//vs-code · VS Code](../wiki/devshell.md#vs-code)                                                                                                                    | planned  | —      | —      | W7     | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
-| [51](#item-51)   | [TOOL@TOPIC:devshell//vs-code · VS Code](../wiki/devshell.md#vs-code)                                                                                                                    | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [52](#item-52)   | [TOOL@TOPIC:integration//git · Git](../wiki/integration.md#git)                                                                                                                          | planned  | —      | W2     | W1     | —           | W2               | W2     | W1      | —        | —      | used            | unknown / unknown<br>earlier / unknown<br>earlier / sufficient |
-| [52](#item-52)   | [TOOL@TOPIC:integration//git · Git](../wiki/integration.md#git)                                                                                                                          | authored | —      | —      | W1     | —           | W2 × 2           | W7     | W1      | —        | —      | used            | unknown / unknown<br>unknown / sufficient                      |
-| [53](#item-53)   | [TOOL@TOPIC:integration//github · GitHub](../wiki/integration.md#github)                                                                                                                 | planned  | —      | W2     | W1 × 2 | —           | W1               | —      | W1 × 3  | —        | W2     | used            | unknown / unknown                                              |
-| [53](#item-53)   | [TOOL@TOPIC:integration//github · GitHub](../wiki/integration.md#github)                                                                                                                 | authored | —      | —      | —      | —           | W1 × 3           | —      | W1 × 3  | —        | —      | used            | unknown / unknown                                              |
-| [54](#item-54)   | [TOOL@TOPIC:integration//github-actions · GitHub Actions](../wiki/integration.md#github-actions)                                                                                         | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [54](#item-54)   | [TOOL@TOPIC:integration//github-actions · GitHub Actions](../wiki/integration.md#github-actions)                                                                                         | authored | —      | —      | —      | —           | W8               | —      | W8      | —        | —      | used            | unknown / unknown                                              |
-| [55](#item-55)   | [TOOL@TOPIC:integration//lab-script · Course script (./lab)](../wiki/integration.md#lab-script)                                                                                          | planned  | —      | —      | W2     | —           | —                | W3     | W2      | —        | —      | used            | unknown / unknown                                              |
-| [55](#item-55)   | [TOOL@TOPIC:integration//lab-script · Course script (./lab)](../wiki/integration.md#lab-script)                                                                                          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [56](#item-56)   | [TOOL@TOPIC:networking//curl · curl](../wiki/networking.md#curl)                                                                                                                         | planned  | —      | —      | W3 × 4 | —           | —                | W4     | W3 × 4  | —        | W3     | used            | unknown / unknown                                              |
-| [56](#item-56)   | [TOOL@TOPIC:networking//curl · curl](../wiki/networking.md#curl)                                                                                                                         | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [57](#item-57)   | [TOOL@TOPIC:observability//openobserve · OpenObserve](../wiki/observability.md#openobserve)                                                                                              | planned  | —      | W9 × 2 | W4 × 2 | —           | —                | —      | W4 × 2  | —        | —      | used            | unknown / unknown                                              |
-| [57](#item-57)   | [TOOL@TOPIC:observability//openobserve · OpenObserve](../wiki/observability.md#openobserve)                                                                                              | authored | —      | —      | W10    | —           | W6               | —      | W5      | —        | W5     | used            | unknown / unknown                                              |
-| [58](#item-58)   | [TOOL@TOPIC:python//poe · Poe the Poet (poe)](../wiki/python.md#poe)                                                                                                                     | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [58](#item-58)   | [TOOL@TOPIC:python//poe · Poe the Poet (poe)](../wiki/python.md#poe)                                                                                                                     | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [59](#item-59)   | [TOOL@TOPIC:python//pyright · Pyright](../wiki/python.md#pyright)                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [59](#item-59)   | [TOOL@TOPIC:python//pyright · Pyright](../wiki/python.md#pyright)                                                                                                                        | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [60](#item-60)   | [TOOL@TOPIC:python//python-interpreter · Python interpreter](../wiki/python.md#python-interpreter)                                                                                       | planned  | —      | W1     | W7 × 2 | —           | —                | —      | W1      | —        | W1     | used            | earlier / unknown                                              |
-| [60](#item-60)   | [TOOL@TOPIC:python//python-interpreter · Python interpreter](../wiki/python.md#python-interpreter)                                                                                       | authored | —      | —      | —      | —           | W1               | —      | W1      | —        | —      | used            | unknown / unknown                                              |
-| [61](#item-61)   | [TOOL@TOPIC:python//ruff · Ruff](../wiki/python.md#ruff)                                                                                                                                 | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [61](#item-61)   | [TOOL@TOPIC:python//ruff · Ruff](../wiki/python.md#ruff)                                                                                                                                 | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [62](#item-62)   | [TOOL@TOPIC:python//ty · ty](../wiki/python.md#ty)                                                                                                                                       | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [62](#item-62)   | [TOOL@TOPIC:python//ty · ty](../wiki/python.md#ty)                                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [63](#item-63)   | [TOOL@TOPIC:python//uv · uv](../wiki/python.md#uv)                                                                                                                                       | planned  | —      | —      | W7 × 3 | —           | —                | —      | W7 × 3  | —        | —      | used            | unknown / unknown                                              |
-| [63](#item-63)   | [TOOL@TOPIC:python//uv · uv](../wiki/python.md#uv)                                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [64](#item-64)   | [TOOL@TOPIC:shell//jq · jq](../wiki/shell.md#jq)                                                                                                                                         | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [64](#item-64)   | [TOOL@TOPIC:shell//jq · jq](../wiki/shell.md#jq)                                                                                                                                         | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [65](#item-65)   | [TOOL@TOPIC:shell//ripgrep · ripgrep](../wiki/shell.md#ripgrep)                                                                                                                          | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [65](#item-65)   | [TOOL@TOPIC:shell//ripgrep · ripgrep](../wiki/shell.md#ripgrep)                                                                                                                          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [66](#item-66)   | [TOOL@TOPIC:shell//terminal-and-shell · Terminal and shell](../wiki/shell.md#terminal-and-shell)                                                                                         | planned  | —      | —      | W7 × 2 | —           | —                | W1     | W1      | —        | —      | used            | unknown / unknown                                              |
-| [66](#item-66)   | [TOOL@TOPIC:shell//terminal-and-shell · Terminal and shell](../wiki/shell.md#terminal-and-shell)                                                                                         | authored | —      | —      | —      | —           | —                | W1     | W1      | —        | —      | used            | unknown / unknown                                              |
-| [67](#item-67)   | [TOOL@TOPIC:ssh//ssh · SSH](../wiki/ssh.md#ssh)                                                                                                                                          | planned  | —      | —      | W2     | —           | —                | W4     | W2      | —        | —      | used            | unknown / unknown                                              |
-| [67](#item-67)   | [TOOL@TOPIC:ssh//ssh · SSH](../wiki/ssh.md#ssh)                                                                                                                                          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [68](#item-68)   | [TOOL@TOPIC:testing//playwright · Playwright](../wiki/testing.md#playwright)                                                                                                             | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [68](#item-68)   | [TOOL@TOPIC:testing//playwright · Playwright](../wiki/testing.md#playwright)                                                                                                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [69](#item-69)   | [TOOL@TOPIC:testing//pytest · pytest](../wiki/testing.md#pytest)                                                                                                                         | planned  | —      | W8     | —      | —           | —                | —      | —       | —        | —      | introduced only | — / —                                                          |
-| [69](#item-69)   | [TOOL@TOPIC:testing//pytest · pytest](../wiki/testing.md#pytest)                                                                                                                         | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [70](#item-70)   | Adapt a Python assertion to compare both counts                                                                                                                                          | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [70](#item-70)   | Adapt a Python assertion to compare both counts                                                                                                                                          | authored | —      | —      | —      | —           | —                | W8     | W8      | —        | —      | used            | unknown / unknown                                              |
-| [71](#item-71)   | Aggregate, log event and trace span                                                                                                                                                      | planned  | W9     | —      | —      | —           | —                | —      | —       | —        | —      | introduced only | — / —                                                          |
-| [71](#item-71)   | Aggregate, log event and trace span                                                                                                                                                      | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [72](#item-72)   | Authentication and session validity                                                                                                                                                      | planned  | —      | —      | —      | —           | —                | W5     | W5      | —        | —      | used            | unknown / unknown                                              |
-| [72](#item-72)   | Authentication and session validity                                                                                                                                                      | authored | —      | —      | —      | —           | —                | —      | W5 × 2  | —        | W5 × 2 | used            | unknown / unknown                                              |
-| [73](#item-73)   | Caller frames and argument passing                                                                                                                                                       | planned  | —      | —      | —      | —           | —                | W6     | W6      | —        | —      | used            | unknown / unknown                                              |
-| [73](#item-73)   | Caller frames and argument passing                                                                                                                                                       | authored | —      | —      | —      | —           | W6               | W6     | W6 × 3  | —        | W6     | used            | unknown / unknown                                              |
-| [74](#item-74)   | Checkout versus embedded build identity                                                                                                                                                  | planned  | —      | —      | —      | —           | —                | W4 × 2 | W4 × 2  | —        | W4     | used            | unknown / unknown                                              |
-| [74](#item-74)   | Checkout versus embedded build identity                                                                                                                                                  | authored | —      | —      | —      | —           | —                | —      | W4      | —        | W4     | used            | unknown / unknown                                              |
-| [75](#item-75)   | Combine SQL predicates for poll and voter                                                                                                                                                | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [75](#item-75)   | Combine SQL predicates for poll and voter                                                                                                                                                | authored | —      | W7     | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
-| [76](#item-76)   | Committed changes visible to a fresh read                                                                                                                                                | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [76](#item-76)   | Committed changes visible to a fresh read                                                                                                                                                | authored | —      | —      | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
-| [77](#item-77)   | Compare actual dispatch spacing with the workload schedule                                                                                                                               | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [77](#item-77)   | Compare actual dispatch spacing with the workload schedule                                                                                                                               | authored | —      | —      | W9     | —           | —                | —      | W9      | —        | —      | used            | unknown / unknown                                              |
-| [78](#item-78)   | Compare an unrounded success fraction with an inclusive threshold                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [78](#item-78)   | Compare an unrounded success fraction with an inclusive threshold                                                                                                                        | authored | —      | —      | —      | —           | —                | W9     | W9      | —        | —      | used            | unknown / unknown                                              |
-| [79](#item-79)   | Compare signed-in teacher ID with the target poll owner ID                                                                                                                               | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [79](#item-79)   | Compare signed-in teacher ID with the target poll owner ID                                                                                                                               | authored | —      | —      | —      | —           | W5               | —      | W5 × 2  | —        | W5     | used            | unknown / unknown                                              |
-| [80](#item-80)   | Confirm frozen submission revision and receipt time                                                                                                                                      | planned  | —      | —      | —      | —           | —                | —      | W10     | —        | W10    | used            | unknown / unknown                                              |
-| [80](#item-80)   | Confirm frozen submission revision and receipt time                                                                                                                                      | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [81](#item-81)   | Connection failure versus HTTP response                                                                                                                                                  | planned  | —      | —      | —      | —           | —                | W4     | W4      | —        | —      | used            | unknown / unknown                                              |
-| [81](#item-81)   | Connection failure versus HTTP response                                                                                                                                                  | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [82](#item-82)   | Container identity versus process uptime                                                                                                                                                 | planned  | —      | —      | —      | —           | —                | W3     | W3      | —        | W3     | used            | unknown / unknown                                              |
-| [82](#item-82)   | Container identity versus process uptime                                                                                                                                                 | authored | —      | —      | —      | —           | —                | —      | W3      | —        | W3     | used            | unknown / unknown                                              |
-| [83](#item-83)   | Correlate a client attempt with service events by request ID                                                                                                                             | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [83](#item-83)   | Correlate a client attempt with service events by request ID                                                                                                                             | authored | —      | —      | W9     | —           | —                | —      | W9      | —        | —      | used            | unknown / unknown                                              |
-| [84](#item-84)   | Correlate a request with a fresh application event                                                                                                                                       | planned  | —      | —      | W4     | —           | —                | W4 × 2 | W4 × 3  | —        | —      | used            | unknown / unknown                                              |
-| [84](#item-84)   | Correlate a request with a fresh application event                                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | W4      | —        | W4     | used            | unknown / unknown                                              |
-| [85](#item-85)   | Directory path containment                                                                                                                                                               | planned  | —      | —      | —      | —           | —                | W3     | W3      | —        | —      | used            | unknown / unknown                                              |
-| [85](#item-85)   | Directory path containment                                                                                                                                                               | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [86](#item-86)   | Distinguish checkout state from the running build                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [86](#item-86)   | Distinguish checkout state from the running build                                                                                                                                        | authored | —      | —      | —      | —           | —                | W2     | W2 × 2  | —        | W2     | used            | unknown / unknown                                              |
-| [87](#item-87)   | Distinguish executed checks, skips and setup failures                                                                                                                                    | planned  | —      | —      | —      | —           | —                | —      | —       | W2       | —      | used            | unknown / unknown                                              |
-| [87](#item-87)   | Distinguish executed checks, skips and setup failures                                                                                                                                    | authored | —      | —      | —      | —           | —                | W8     | W8      | W2       | —      | used            | unknown / unknown                                              |
-| [88](#item-88)   | Distinguish missing telemetry from an absent request                                                                                                                                     | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [88](#item-88)   | Distinguish missing telemetry from an absent request                                                                                                                                     | authored | —      | —      | —      | —           | —                | —      | W9      | —        | W9     | used            | unknown / unknown                                              |
-| [89](#item-89)   | Distinguish the original commit from a copy label                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [89](#item-89)   | Distinguish the original commit from a copy label                                                                                                                                        | authored | —      | —      | —      | —           | —                | W10    | W10     | —        | —      | used            | unknown / unknown                                              |
-| [90](#item-90)   | Equivalent starting state for independent patch trials                                                                                                                                   | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [90](#item-90)   | Equivalent starting state for independent patch trials                                                                                                                                   | authored | —      | —      | —      | —           | —                | W8     | W8      | —        | —      | used            | unknown / unknown                                              |
-| [91](#item-91)   | Executable lookup on PATH                                                                                                                                                                | planned  | —      | W1     | —      | —           | —                | —      | W1      | —        | W1     | used            | unknown / unknown                                              |
-| [91](#item-91)   | Executable lookup on PATH                                                                                                                                                                | authored | —      | —      | —      | —           | —                | W1     | W1      | —        | —      | used            | unknown / unknown                                              |
-| [92](#item-92)   | Execute a self-selected check on the changed case                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | W11     | —        | W11    | used            | unknown / unknown                                              |
-| [92](#item-92)   | Execute a self-selected check on the changed case                                                                                                                                        | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [93](#item-93)   | Filter rows before grouping and counting by choice                                                                                                                                       | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [93](#item-93)   | Filter rows before grouping and counting by choice                                                                                                                                       | authored | —      | W7     | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
-| [94](#item-94)   | Follow calls from an entry point to the responsible operation                                                                                                                            | planned  | —      | —      | —      | —           | —                | —      | —       | W5       | —      | used            | unknown / unknown                                              |
-| [94](#item-94)   | Follow calls from an entry point to the responsible operation                                                                                                                            | authored | —      | —      | —      | —           | —                | —      | —       | W5       | —      | used            | unknown / unknown                                              |
-| [95](#item-95)   | Identify the counting unit and group its records by ID                                                                                                                                   | planned  | —      | —      | —      | —           | —                | W9     | W9      | W7 × 2   | —      | used            | unknown / unknown                                              |
-| [95](#item-95)   | Identify the counting unit and group its records by ID                                                                                                                                   | authored | —      | —      | W9     | —           | —                | —      | W9      | W9 × 2   | —      | used            | unknown / unknown                                              |
-| [96](#item-96)   | Interpret response status under the supplied API contract                                                                                                                                | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [96](#item-96)   | Interpret response status under the supplied API contract                                                                                                                                | authored | —      | —      | —      | —           | —                | W5     | W5      | —        | —      | used            | unknown / unknown                                              |
-| [97](#item-97)   | Interpret vote response status against the API contract                                                                                                                                  | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [97](#item-97)   | Interpret vote response status against the API contract                                                                                                                                  | authored | —      | —      | —      | —           | —                | —      | W6      | —        | W6     | used            | unknown / unknown                                              |
-| [98](#item-98)   | Invoke the supplied authorization tests                                                                                                                                                  | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [98](#item-98)   | Invoke the supplied authorization tests                                                                                                                                                  | authored | —      | —      | —      | —           | W5               | —      | W5      | —        | —      | used            | unknown / unknown                                              |
-| [99](#item-99)   | Invoke unit and regression checks                                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [99](#item-99)   | Invoke unit and regression checks                                                                                                                                                        | authored | —      | —      | —      | —           | W6               | —      | W6      | —        | —      | used            | unknown / unknown                                              |
-| [100](#item-100) | Join on account identity rather than display name                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [100](#item-100) | Join on account identity rather than display name                                                                                                                                        | authored | —      | —      | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
-| [101](#item-101) | Keep poll and voter fixed across lookup probes                                                                                                                                           | planned  | —      | —      | —      | —           | —                | W3 × 3 | W3 × 3  | —        | —      | used            | unknown / unknown                                              |
-| [101](#item-101) | Keep poll and voter fixed across lookup probes                                                                                                                                           | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [102](#item-102) | Keep replay edits separate from the frozen submission                                                                                                                                    | planned  | —      | —      | —      | —           | —                | W11    | W11     | —        | —      | used            | unknown / unknown                                              |
-| [102](#item-102) | Keep replay edits separate from the frozen submission                                                                                                                                    | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [103](#item-103) | Lab-specific resource retention policy                                                                                                                                                   | planned  | —      | —      | —      | —           | —                | W3     | W3      | —        | —      | used            | unknown / unknown                                              |
-| [103](#item-103) | Lab-specific resource retention policy                                                                                                                                                   | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [104](#item-104) | Map service logs to the stalled component                                                                                                                                                | planned  | —      | —      | —      | —           | —                | W3     | W3      | —        | —      | used            | unknown / unknown                                              |
-| [104](#item-104) | Map service logs to the stalled component                                                                                                                                                | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [105](#item-105) | Match a results link destination to its poll ID                                                                                                                                          | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [105](#item-105) | Match a results link destination to its poll ID                                                                                                                                          | authored | —      | —      | —      | —           | W2               | W2     | W2 × 2  | —        | —      | used            | unknown / unknown                                              |
-| [106](#item-106) | Match response ID to application event                                                                                                                                                   | planned  | —      | —      | W5     | —           | —                | —      | W5      | —        | —      | used            | unknown / unknown                                              |
-| [106](#item-106) | Match response ID to application event                                                                                                                                                   | authored | —      | —      | W5     | —           | —                | —      | W5      | —        | —      | used            | unknown / unknown                                              |
-| [107](#item-107) | Match response ID to the request log                                                                                                                                                     | planned  | —      | —      | —      | —           | —                | —      | W7      | —        | W7     | used            | unknown / unknown                                              |
-| [107](#item-107) | Match response ID to the request log                                                                                                                                                     | authored | —      | —      | —      | —           | —                | W7 × 2 | W7 × 2  | —        | —      | used            | unknown / unknown                                              |
-| [108](#item-108) | Match revision identifiers across artifacts                                                                                                                                              | planned  | —      | —      | —      | —           | —                | —      | —       | W2       | —      | used            | unknown / unknown                                              |
-| [108](#item-108) | Match revision identifiers across artifacts                                                                                                                                              | authored | —      | —      | —      | —           | —                | W2     | W2 × 2  | W2       | W2     | used            | unknown / unknown                                              |
-| [109](#item-109) | Mount source, destination and write path                                                                                                                                                 | planned  | —      | W3     | W3     | —           | —                | W3     | W3 × 2  | W3 × 2   | W3     | used            | unknown / unknown                                              |
-| [109](#item-109) | Mount source, destination and write path                                                                                                                                                 | authored | —      | —      | —      | —           | —                | —      | W3      | —        | W3     | used            | unknown / unknown                                              |
-| [110](#item-110) | Pinned image versus local build                                                                                                                                                          | planned  | —      | —      | —      | —           | W4               | —      | W4      | —        | —      | used            | unknown / unknown                                              |
-| [110](#item-110) | Pinned image versus local build                                                                                                                                                          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [111](#item-111) | Protected branch approval rules                                                                                                                                                          | planned  | —      | —      | —      | —           | W2               | —      | W2      | —        | —      | used            | unknown / unknown                                              |
-| [111](#item-111) | Protected branch approval rules                                                                                                                                                          | authored | —      | —      | —      | —           | —                | W2     | W2      | —        | —      | used            | unknown / unknown                                              |
-| [112](#item-112) | Python dictionary lookup and replacement by voter key                                                                                                                                    | planned  | —      | —      | —      | —           | —                | W1     | W1      | —        | —      | used            | unknown / unknown                                              |
-| [112](#item-112) | Python dictionary lookup and replacement by voter key                                                                                                                                    | authored | —      | —      | —      | —           | —                | W1     | W1      | —        | —      | used            | unknown / unknown                                              |
-| [113](#item-113) | Reassess engineering tradeoffs after constraints change                                                                                                                                  | planned  | —      | —      | —      | —           | W10              | —      | W10     | —        | —      | used            | unknown / unknown                                              |
-| [113](#item-113) | Reassess engineering tradeoffs after constraints change                                                                                                                                  | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [114](#item-114) | Reset to identical faulty code between candidates                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [114](#item-114) | Reset to identical faulty code between candidates                                                                                                                                        | authored | —      | —      | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
-| [115](#item-115) | Restore equivalent poll and voter state between trials                                                                                                                                   | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [115](#item-115) | Restore equivalent poll and voter state between trials                                                                                                                                   | authored | —      | —      | —      | —           | —                | W6     | W6      | —        | —      | used            | unknown / unknown                                              |
-| [116](#item-116) | Restore the same faulty revision and seed without losing evidence                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [116](#item-116) | Restore the same faulty revision and seed without losing evidence                                                                                                                        | authored | —      | —      | W10    | —           | —                | W10    | W10 × 2 | —        | —      | used            | unknown / unknown                                              |
-| [117](#item-117) | Reverse proxy route to an upstream service                                                                                                                                               | planned  | —      | —      | —      | —           | W4               | W4     | W4      | —        | —      | used            | unknown / unknown                                              |
-| [117](#item-117) | Reverse proxy route to an upstream service                                                                                                                                               | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [118](#item-118) | SSH local forwarding endpoints                                                                                                                                                           | planned  | —      | —      | —      | —           | —                | W4     | W4      | —        | —      | used            | unknown / unknown                                              |
-| [118](#item-118) | SSH local forwarding endpoints                                                                                                                                                           | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [119](#item-119) | Select the deployment, poll and observation window                                                                                                                                       | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [119](#item-119) | Select the deployment, poll and observation window                                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | W9      | —        | W9     | used            | unknown / unknown                                              |
-| [120](#item-120) | Separate an HTTP handler from a service rule                                                                                                                                             | planned  | —      | —      | —      | —           | W6               | —      | W6      | —        | —      | used            | unknown / unknown                                              |
-| [120](#item-120) | Separate an HTTP handler from a service rule                                                                                                                                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [121](#item-121) | Signed token expiry versus central revocation                                                                                                                                            | planned  | —      | —      | —      | —           | W5               | —      | W5      | —        | —      | used            | unknown / unknown                                              |
-| [121](#item-121) | Signed token expiry versus central revocation                                                                                                                                            | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [122](#item-122) | Static findings versus observed runtime behavior                                                                                                                                         | planned  | —      | —      | —      | —           | W8               | —      | W8      | —        | —      | used            | unknown / unknown                                              |
-| [122](#item-122) | Static findings versus observed runtime behavior                                                                                                                                         | authored | —      | —      | —      | —           | —                | W8     | W8      | —        | —      | used            | unknown / unknown                                              |
-| [123](#item-123) | Successful empty lookup versus unavailable storage                                                                                                                                       | planned  | —      | —      | W3     | —           | —                | W3     | W3      | —        | —      | used            | unknown / unknown                                              |
-| [123](#item-123) | Successful empty lookup versus unavailable storage                                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | W3      | —        | W3     | used            | unknown / unknown                                              |
-| [124](#item-124) | Test boundaries from isolated rule to browser journey                                                                                                                                    | planned  | —      | —      | —      | —           | W8               | —      | W8      | —        | —      | used            | unknown / unknown                                              |
-| [124](#item-124) | Test boundaries from isolated rule to browser journey                                                                                                                                    | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
-| [125](#item-125) | Trace the value that selects a branch                                                                                                                                                    | planned  | —      | —      | —      | —           | —                | —      | W6      | —        | W6     | used            | unknown / unknown                                              |
-| [125](#item-125) | Trace the value that selects a branch                                                                                                                                                    | authored | —      | —      | —      | —           | —                | W6     | W6 × 2  | —        | W6     | used            | unknown / unknown                                              |
+| [31](#item-31)   | [LVL@CMP:diagnose-discrepancy//challenge-explanation/basic · Diagnose the cause of a discrepancy (challenge-explanation/basic)](competencies/cmp/diagnose-discrepancy.md)                | planned  | —      | —      | W7     | —           | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [31](#item-31)   | [LVL@CMP:diagnose-discrepancy//challenge-explanation/basic · Diagnose the cause of a discrepancy (challenge-explanation/basic)](competencies/cmp/diagnose-discrepancy.md)                | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [32](#item-32)   | [LVL@CMP:diagnose-discrepancy//compare-causes/basic · Diagnose the cause of a discrepancy (compare-causes/basic)](competencies/cmp/diagnose-discrepancy.md)                              | planned  | —      | —      | —      | W7          | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [32](#item-32)   | [LVL@CMP:diagnose-discrepancy//compare-causes/basic · Diagnose the cause of a discrepancy (compare-causes/basic)](competencies/cmp/diagnose-discrepancy.md)                              | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [33](#item-33)   | [LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · Diagnose the cause of a discrepancy (explain-mechanism/basic)](competencies/cmp/diagnose-discrepancy.md)                        | planned  | —      | —      | W3     | —           | —                | —      | W3 × 2  | —        | W3     | used            | unknown / unknown                                              |
+| [33](#item-33)   | [LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · Diagnose the cause of a discrepancy (explain-mechanism/basic)](competencies/cmp/diagnose-discrepancy.md)                        | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [34](#item-34)   | [LVL@CMP:evaluate-check//find-escape/basic · Judge whether a check can detect a violation (find-escape/basic)](competencies/cmp/evaluate-check.md)                                       | planned  | —      | —      | —      | W7          | —                | —      | W7      | —        | W7 × 2 | used            | unknown / unknown                                              |
+| [34](#item-34)   | [LVL@CMP:evaluate-check//find-escape/basic · Judge whether a check can detect a violation (find-escape/basic)](competencies/cmp/evaluate-check.md)                                       | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [35](#item-35)   | [LVL@CMP:evaluate-check//strengthen-check/basic · Judge whether a check can detect a violation (strengthen-check/basic)](competencies/cmp/evaluate-check.md)                             | planned  | —      | —      | W7     | —           | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [35](#item-35)   | [LVL@CMP:evaluate-check//strengthen-check/basic · Judge whether a check can detect a violation (strengthen-check/basic)](competencies/cmp/evaluate-check.md)                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [36](#item-36)   | [LVL@CMP:evaluate-repairs//compare-runs/basic · Evaluate competing repairs (compare-runs/basic)](competencies/cmp/evaluate-repairs.md)                                                   | planned  | —      | —      | W7     | —           | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [36](#item-36)   | [LVL@CMP:evaluate-repairs//compare-runs/basic · Evaluate competing repairs (compare-runs/basic)](competencies/cmp/evaluate-repairs.md)                                                   | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [37](#item-37)   | [LVL@CMP:evaluate-repairs//judge-criteria/basic · Evaluate competing repairs (judge-criteria/basic)](competencies/cmp/evaluate-repairs.md)                                               | planned  | —      | —      | W7     | —           | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [37](#item-37)   | [LVL@CMP:evaluate-repairs//judge-criteria/basic · Evaluate competing repairs (judge-criteria/basic)](competencies/cmp/evaluate-repairs.md)                                               | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [38](#item-38)   | [LVL@CMP:evaluate-repairs//predict-patches/basic · Evaluate competing repairs (predict-patches/basic)](competencies/cmp/evaluate-repairs.md)                                             | planned  | —      | —      | W7     | —           | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [38](#item-38)   | [LVL@CMP:evaluate-repairs//predict-patches/basic · Evaluate competing repairs (predict-patches/basic)](competencies/cmp/evaluate-repairs.md)                                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [39](#item-39)   | [LVL@CMP:inspect-stored-state//compare-rows/basic · Inspect stored state for a specific case (compare-rows/basic)](competencies/cmp/inspect-stored-state.md)                             | planned  | W7     | —      | W3 × 2 | —           | —                | —      | W3 × 2  | —        | W7     | used            | unknown / unknown<br>earlier / unknown                         |
+| [39](#item-39)   | [LVL@CMP:inspect-stored-state//compare-rows/basic · Inspect stored state for a specific case (compare-rows/basic)](competencies/cmp/inspect-stored-state.md)                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [40](#item-40)   | [LVL@CMP:inspect-stored-state//compare-rows/intermediate · Inspect stored state for a specific case (compare-rows/intermediate)](competencies/cmp/inspect-stored-state.md)               | planned  | —      | —      | —      | W7          | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [40](#item-40)   | [LVL@CMP:inspect-stored-state//compare-rows/intermediate · Inspect stored state for a specific case (compare-rows/intermediate)](competencies/cmp/inspect-stored-state.md)               | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [41](#item-41)   | [LVL@CMP:inspect-stored-state//select-record/basic · Inspect stored state for a specific case (select-record/basic)](competencies/cmp/inspect-stored-state.md)                           | planned  | W7     | —      | —      | —           | —                | —      | —       | —        | —      | introduced only | — / —                                                          |
+| [41](#item-41)   | [LVL@CMP:inspect-stored-state//select-record/basic · Inspect stored state for a specific case (select-record/basic)](competencies/cmp/inspect-stored-state.md)                           | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [42](#item-42)   | [LVL@CMP:judge-compliance//judge-observations/basic · Judge compliance with supplied quality criteria (judge-observations/basic)](competencies/cmp/judge-compliance.md)                  | planned  | —      | —      | W7     | —           | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [42](#item-42)   | [LVL@CMP:judge-compliance//judge-observations/basic · Judge compliance with supplied quality criteria (judge-observations/basic)](competencies/cmp/judge-compliance.md)                  | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [43](#item-43)   | [LVL@CMP:localize-reachability-failure//bound-failure/basic · Localize a service reachability failure (bound-failure/basic)](competencies/cmp/localize-reachability-failure.md)          | planned  | —      | —      | W4     | —           | —                | —      | W4      | —        | —      | used            | unknown / unknown                                              |
+| [43](#item-43)   | [LVL@CMP:localize-reachability-failure//bound-failure/basic · Localize a service reachability failure (bound-failure/basic)](competencies/cmp/localize-reachability-failure.md)          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [44](#item-44)   | [LVL@CMP:localize-reachability-failure//compare-probes/basic · Localize a service reachability failure (compare-probes/basic)](competencies/cmp/localize-reachability-failure.md)        | planned  | —      | —      | W4 × 2 | —           | —                | —      | W4 × 2  | —        | W4     | used            | unknown / unknown                                              |
+| [44](#item-44)   | [LVL@CMP:localize-reachability-failure//compare-probes/basic · Localize a service reachability failure (compare-probes/basic)](competencies/cmp/localize-reachability-failure.md)        | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [45](#item-45)   | [LVL@CMP:locate-code//find-handler/basic · Locate code by responsibility (find-handler/basic)](competencies/cmp/locate-code.md)                                                          | planned  | —      | —      | W7     | —           | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [45](#item-45)   | [LVL@CMP:locate-code//find-handler/basic · Locate code by responsibility (find-handler/basic)](competencies/cmp/locate-code.md)                                                          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [46](#item-46)   | [LVL@CMP:locate-code//follow-calls/basic · Locate code by responsibility (follow-calls/basic)](competencies/cmp/locate-code.md)                                                          | planned  | —      | —      | W7     | —           | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [46](#item-46)   | [LVL@CMP:locate-code//follow-calls/basic · Locate code by responsibility (follow-calls/basic)](competencies/cmp/locate-code.md)                                                          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [47](#item-47)   | [LVL@CMP:reconcile-metric//match-population/basic · Reconcile a metric with its source records (match-population/basic)](competencies/cmp/reconcile-metric.md)                           | planned  | W7     | —      | W7     | —           | —                | —      | W7      | —        | W7     | used            | earlier / unknown                                              |
+| [47](#item-47)   | [LVL@CMP:reconcile-metric//match-population/basic · Reconcile a metric with its source records (match-population/basic)](competencies/cmp/reconcile-metric.md)                           | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [48](#item-48)   | [LVL@CMP:reconcile-metric//recompute-metric/basic · Reconcile a metric with its source records (recompute-metric/basic)](competencies/cmp/reconcile-metric.md)                           | planned  | —      | —      | W7 × 2 | —           | —                | —      | W7 × 2  | —        | —      | used            | unknown / unknown                                              |
+| [48](#item-48)   | [LVL@CMP:reconcile-metric//recompute-metric/basic · Reconcile a metric with its source records (recompute-metric/basic)](competencies/cmp/reconcile-metric.md)                           | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [49](#item-49)   | [LVL@CMP:recover-service//capture-baseline/basic · Recover one service without losing state (capture-baseline/basic)](competencies/cmp/recover-service.md)                               | planned  | —      | —      | W3 × 2 | —           | —                | —      | W3 × 2  | —        | —      | used            | unknown / unknown                                              |
+| [49](#item-49)   | [LVL@CMP:recover-service//capture-baseline/basic · Recover one service without losing state (capture-baseline/basic)](competencies/cmp/recover-service.md)                               | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [50](#item-50)   | [LVL@CMP:recover-service//isolate-restart/basic · Recover one service without losing state (isolate-restart/basic)](competencies/cmp/recover-service.md)                                 | planned  | —      | —      | W3     | —           | —                | —      | W3      | —        | —      | used            | unknown / unknown                                              |
+| [50](#item-50)   | [LVL@CMP:recover-service//isolate-restart/basic · Recover one service without losing state (isolate-restart/basic)](competencies/cmp/recover-service.md)                                 | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [51](#item-51)   | [LVL@CMP:recover-service//verify-recovery/basic · Recover one service without losing state (verify-recovery/basic)](competencies/cmp/recover-service.md)                                 | planned  | —      | —      | W3     | —           | —                | —      | W3      | —        | W3     | used            | unknown / unknown                                              |
+| [51](#item-51)   | [LVL@CMP:recover-service//verify-recovery/basic · Recover one service without losing state (verify-recovery/basic)](competencies/cmp/recover-service.md)                                 | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [52](#item-52)   | [LVL@CMP:run-known-revision//start-and-check/basic · Run a known revision (start-and-check/basic)](competencies/cmp/run-known-revision.md)                                               | planned  | —      | —      | W7     | —           | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [52](#item-52)   | [LVL@CMP:run-known-revision//start-and-check/basic · Run a known revision (start-and-check/basic)](competencies/cmp/run-known-revision.md)                                               | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [53](#item-53)   | [LVL@CMP:trace-behavior//compare-trace/basic · Trace system behavior (compare-trace/basic)](competencies/cmp/trace-behavior.md)                                                          | planned  | —      | —      | W4     | —           | —                | —      | W4      | —        | —      | used            | unknown / unknown                                              |
+| [53](#item-53)   | [LVL@CMP:trace-behavior//compare-trace/basic · Trace system behavior (compare-trace/basic)](competencies/cmp/trace-behavior.md)                                                          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [54](#item-54)   | [LVL@CMP:trace-behavior//match-events/basic · Trace system behavior (match-events/basic)](competencies/cmp/trace-behavior.md)                                                            | planned  | —      | —      | W4 × 2 | —           | —                | —      | W4 × 2  | —        | W4     | used            | unknown / unknown                                              |
+| [54](#item-54)   | [LVL@CMP:trace-behavior//match-events/basic · Trace system behavior (match-events/basic)](competencies/cmp/trace-behavior.md)                                                            | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [55](#item-55)   | [LVL@CMP:verify-deployment//match-build/basic · Verify a deployed revision (match-build/basic)](competencies/cmp/verify-deployment.md)                                                   | planned  | —      | —      | W4 × 2 | —           | —                | —      | W4 × 2  | —        | W4     | used            | unknown / unknown                                              |
+| [55](#item-55)   | [LVL@CMP:verify-deployment//match-build/basic · Verify a deployed revision (match-build/basic)](competencies/cmp/verify-deployment.md)                                                   | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [56](#item-56)   | [PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · A replacement can reuse mounted data](../wiki/containers/storage.md#replacement-reuses-mounted-data)                   | planned  | W3     | —      | W3     | —           | —                | W3     | W3      | —        | W3     | used            | unknown / unknown<br>earlier / unknown                         |
+| [56](#item-56)   | [PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · A replacement can reuse mounted data](../wiki/containers/storage.md#replacement-reuses-mounted-data)                   | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [57](#item-57)   | [PRIN@TOPIC:containers/storage//restart-preserves-writable-layer · A container keeps its writable layer across restarts](../wiki/containers/storage.md#restart-preserves-writable-layer) | planned  | W3     | —      | W3     | —           | —                | —      | W3      | —        | —      | used            | unknown / unknown<br>earlier / unknown                         |
+| [57](#item-57)   | [PRIN@TOPIC:containers/storage//restart-preserves-writable-layer · A container keeps its writable layer across restarts](../wiki/containers/storage.md#restart-preserves-writable-layer) | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [58](#item-58)   | [PRIN@TOPIC:database//latest-accepted-update · The latest accepted update determines a replacement value](../wiki/database.md#latest-accepted-update)                                    | planned  | W10    | W1     | W7     | W7          | W1               | W7     | W1      | —        | W7     | used            | unknown / unknown<br>earlier / unknown                         |
+| [58](#item-58)   | [PRIN@TOPIC:database//latest-accepted-update · The latest accepted update determines a replacement value](../wiki/database.md#latest-accepted-update)                                    | authored | W7     | —      | —      | —           | W1               | W7     | W1      | —        | —      | used            | unknown / unknown<br>earlier / unknown                         |
+| [59](#item-59)   | [PRIN@TOPIC:database//moving-preserves-total · Moving one item between groups preserves the total](../wiki/database.md#moving-preserves-total)                                           | planned  | W7     | —      | W7     | —           | —                | W7     | W1      | —        | W1     | used            | unknown / unknown<br>earlier / unknown                         |
+| [59](#item-59)   | [PRIN@TOPIC:database//moving-preserves-total · Moving one item between groups preserves the total](../wiki/database.md#moving-preserves-total)                                           | authored | —      | —      | —      | —           | —                | W8     | W8      | —        | —      | used            | unknown / unknown                                              |
+| [60](#item-60)   | [PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../wiki/networking.md#loopback-only-publication)                | planned  | W4     | —      | W4 × 2 | —           | W4               | W4 × 2 | W4      | —        | W4     | used            | unknown / unknown<br>earlier / unknown                         |
+| [60](#item-60)   | [PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../wiki/networking.md#loopback-only-publication)                | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [61](#item-61)   | [TOOL@TOPIC:backend//fastapi · FastAPI](../wiki/backend.md#fastapi)                                                                                                                      | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [61](#item-61)   | [TOOL@TOPIC:backend//fastapi · FastAPI](../wiki/backend.md#fastapi)                                                                                                                      | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [62](#item-62)   | [TOOL@TOPIC:backend//python-debugger · Python debugger](../wiki/backend.md#python-debugger)                                                                                              | planned  | —      | W5 × 2 | —      | —           | —                | —      | W6      | —        | W6     | used            | earlier / unknown                                              |
+| [62](#item-62)   | [TOOL@TOPIC:backend//python-debugger · Python debugger](../wiki/backend.md#python-debugger)                                                                                              | authored | —      | —      | W5     | W5          | W5               | —      | W5 × 3  | —        | —      | used            | unknown / unknown                                              |
+| [63](#item-63)   | [TOOL@TOPIC:backend//swagger-ui · Swagger UI](../wiki/backend.md#swagger-ui)                                                                                                             | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [63](#item-63)   | [TOOL@TOPIC:backend//swagger-ui · Swagger UI](../wiki/backend.md#swagger-ui)                                                                                                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [64](#item-64)   | [TOOL@TOPIC:browser//browser · Browser](../wiki/browser.md#browser)                                                                                                                      | planned  | —      | —      | W7 × 2 | —           | —                | W7     | W7 × 2  | —        | —      | used            | unknown / unknown                                              |
+| [64](#item-64)   | [TOOL@TOPIC:browser//browser · Browser](../wiki/browser.md#browser)                                                                                                                      | authored | —      | —      | —      | —           | W2               | —      | W2      | —        | —      | used            | unknown / unknown                                              |
+| [65](#item-65)   | [TOOL@TOPIC:browser//browser-devtools · Browser DevTools](../wiki/browser.md#browser-devtools)                                                                                           | planned  | —      | —      | W7 × 3 | —           | —                | W7     | W7 × 3  | —        | —      | used            | unknown / unknown                                              |
+| [65](#item-65)   | [TOOL@TOPIC:browser//browser-devtools · Browser DevTools](../wiki/browser.md#browser-devtools)                                                                                           | authored | —      | —      | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
+| [66](#item-66)   | [TOOL@TOPIC:containers/storage//docker · Docker](../wiki/containers/storage.md#docker)                                                                                                   | planned  | —      | —      | —      | —           | —                | —      | W1 × 2  | —        | W1 × 2 | used            | unknown / unknown                                              |
+| [66](#item-66)   | [TOOL@TOPIC:containers/storage//docker · Docker](../wiki/containers/storage.md#docker)                                                                                                   | authored | —      | —      | —      | —           | W1               | —      | W1      | —        | —      | used            | unknown / unknown                                              |
+| [67](#item-67)   | [TOOL@TOPIC:containers/storage//docker-compose · Docker Compose](../wiki/containers/storage.md#docker-compose)                                                                           | planned  | —      | —      | W3 × 4 | —           | —                | W4 × 2 | W3 × 4  | —        | W3 × 2 | used            | unknown / unknown                                              |
+| [67](#item-67)   | [TOOL@TOPIC:containers/storage//docker-compose · Docker Compose](../wiki/containers/storage.md#docker-compose)                                                                           | authored | —      | —      | W3     | —           | —                | —      | W3      | —        | —      | used            | unknown / unknown                                              |
+| [68](#item-68)   | [TOOL@TOPIC:database//pgadmin · pgAdmin](../wiki/database.md#pgadmin)                                                                                                                    | planned  | —      | W7 × 2 | —      | —           | —                | —      | —       | —        | —      | introduced only | — / —                                                          |
+| [68](#item-68)   | [TOOL@TOPIC:database//pgadmin · pgAdmin](../wiki/database.md#pgadmin)                                                                                                                    | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [69](#item-69)   | [TOOL@TOPIC:database//postgresql · PostgreSQL](../wiki/database.md#postgresql)                                                                                                           | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [69](#item-69)   | [TOOL@TOPIC:database//postgresql · PostgreSQL](../wiki/database.md#postgresql)                                                                                                           | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [70](#item-70)   | [TOOL@TOPIC:database//psql · psql](../wiki/database.md#psql)                                                                                                                             | planned  | —      | —      | W7 × 2 | W7          | —                | —      | W7 × 2  | —        | W7 × 2 | used            | unknown / unknown                                              |
+| [70](#item-70)   | [TOOL@TOPIC:database//psql · psql](../wiki/database.md#psql)                                                                                                                             | authored | —      | —      | W10    | —           | —                | —      | W10     | —        | —      | used            | unknown / unknown                                              |
+| [71](#item-71)   | [TOOL@TOPIC:devshell//direnv · direnv](../wiki/devshell.md#direnv)                                                                                                                       | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [71](#item-71)   | [TOOL@TOPIC:devshell//direnv · direnv](../wiki/devshell.md#direnv)                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [72](#item-72)   | [TOOL@TOPIC:devshell//gitlens · GitLens](../wiki/devshell.md#gitlens)                                                                                                                    | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [72](#item-72)   | [TOOL@TOPIC:devshell//gitlens · GitLens](../wiki/devshell.md#gitlens)                                                                                                                    | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [73](#item-73)   | [TOOL@TOPIC:devshell//nickel · Nickel](../wiki/devshell.md#nickel)                                                                                                                       | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [73](#item-73)   | [TOOL@TOPIC:devshell//nickel · Nickel](../wiki/devshell.md#nickel)                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [74](#item-74)   | [TOOL@TOPIC:devshell//nix · Nix](../wiki/devshell.md#nix)                                                                                                                                | planned  | —      | W1     | —      | —           | W1               | —      | W1      | —        | W1     | used            | unknown / unknown<br>earlier / unknown                         |
+| [74](#item-74)   | [TOOL@TOPIC:devshell//nix · Nix](../wiki/devshell.md#nix)                                                                                                                                | authored | —      | —      | —      | —           | W1 × 2           | —      | W1 × 2  | —        | —      | used            | unknown / unknown                                              |
+| [75](#item-75)   | [TOOL@TOPIC:devshell//pnpm · pnpm](../wiki/devshell.md#pnpm)                                                                                                                             | planned  | —      | —      | W7     | —           | —                | —      | W7      | —        | —      | used            | unknown / unknown                                              |
+| [75](#item-75)   | [TOOL@TOPIC:devshell//pnpm · pnpm](../wiki/devshell.md#pnpm)                                                                                                                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [76](#item-76)   | [TOOL@TOPIC:devshell//vs-code · VS Code](../wiki/devshell.md#vs-code)                                                                                                                    | planned  | —      | —      | W7     | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
+| [76](#item-76)   | [TOOL@TOPIC:devshell//vs-code · VS Code](../wiki/devshell.md#vs-code)                                                                                                                    | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [77](#item-77)   | [TOOL@TOPIC:integration//git · Git](../wiki/integration.md#git)                                                                                                                          | planned  | —      | W2     | W1     | —           | W2               | W2     | W1      | —        | —      | used            | unknown / unknown<br>earlier / unknown<br>earlier / sufficient |
+| [77](#item-77)   | [TOOL@TOPIC:integration//git · Git](../wiki/integration.md#git)                                                                                                                          | authored | —      | —      | W1     | —           | W2 × 2           | W7     | W1      | —        | —      | used            | unknown / unknown<br>unknown / sufficient                      |
+| [78](#item-78)   | [TOOL@TOPIC:integration//github · GitHub](../wiki/integration.md#github)                                                                                                                 | planned  | —      | W2     | W1 × 2 | —           | W1               | —      | W1 × 3  | —        | W2     | used            | unknown / unknown                                              |
+| [78](#item-78)   | [TOOL@TOPIC:integration//github · GitHub](../wiki/integration.md#github)                                                                                                                 | authored | —      | —      | —      | —           | W1 × 3           | —      | W1 × 3  | —        | —      | used            | unknown / unknown                                              |
+| [79](#item-79)   | [TOOL@TOPIC:integration//github-actions · GitHub Actions](../wiki/integration.md#github-actions)                                                                                         | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [79](#item-79)   | [TOOL@TOPIC:integration//github-actions · GitHub Actions](../wiki/integration.md#github-actions)                                                                                         | authored | —      | —      | —      | —           | W8               | —      | W8      | —        | —      | used            | unknown / unknown                                              |
+| [80](#item-80)   | [TOOL@TOPIC:integration//lab-script · Course script (./lab)](../wiki/integration.md#lab-script)                                                                                          | planned  | —      | —      | W2     | —           | —                | W3     | W2      | —        | —      | used            | unknown / unknown                                              |
+| [80](#item-80)   | [TOOL@TOPIC:integration//lab-script · Course script (./lab)](../wiki/integration.md#lab-script)                                                                                          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [81](#item-81)   | [TOOL@TOPIC:networking//curl · curl](../wiki/networking.md#curl)                                                                                                                         | planned  | —      | —      | W3 × 4 | —           | —                | W4     | W3 × 4  | —        | W3     | used            | unknown / unknown                                              |
+| [81](#item-81)   | [TOOL@TOPIC:networking//curl · curl](../wiki/networking.md#curl)                                                                                                                         | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [82](#item-82)   | [TOOL@TOPIC:observability//openobserve · OpenObserve](../wiki/observability.md#openobserve)                                                                                              | planned  | —      | W9 × 2 | W4 × 2 | —           | —                | —      | W4 × 2  | —        | —      | used            | unknown / unknown                                              |
+| [82](#item-82)   | [TOOL@TOPIC:observability//openobserve · OpenObserve](../wiki/observability.md#openobserve)                                                                                              | authored | —      | —      | W10    | —           | W6               | —      | W5      | —        | W5     | used            | unknown / unknown                                              |
+| [83](#item-83)   | [TOOL@TOPIC:python//poe · Poe the Poet (poe)](../wiki/python.md#poe)                                                                                                                     | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [83](#item-83)   | [TOOL@TOPIC:python//poe · Poe the Poet (poe)](../wiki/python.md#poe)                                                                                                                     | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [84](#item-84)   | [TOOL@TOPIC:python//pyright · Pyright](../wiki/python.md#pyright)                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [84](#item-84)   | [TOOL@TOPIC:python//pyright · Pyright](../wiki/python.md#pyright)                                                                                                                        | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [85](#item-85)   | [TOOL@TOPIC:python//python-interpreter · Python interpreter](../wiki/python.md#python-interpreter)                                                                                       | planned  | —      | W1     | W7 × 2 | —           | —                | —      | W1      | —        | W1     | used            | earlier / unknown                                              |
+| [85](#item-85)   | [TOOL@TOPIC:python//python-interpreter · Python interpreter](../wiki/python.md#python-interpreter)                                                                                       | authored | —      | —      | —      | —           | W1               | —      | W1      | —        | —      | used            | unknown / unknown                                              |
+| [86](#item-86)   | [TOOL@TOPIC:python//ruff · Ruff](../wiki/python.md#ruff)                                                                                                                                 | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [86](#item-86)   | [TOOL@TOPIC:python//ruff · Ruff](../wiki/python.md#ruff)                                                                                                                                 | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [87](#item-87)   | [TOOL@TOPIC:python//ty · ty](../wiki/python.md#ty)                                                                                                                                       | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [87](#item-87)   | [TOOL@TOPIC:python//ty · ty](../wiki/python.md#ty)                                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [88](#item-88)   | [TOOL@TOPIC:python//uv · uv](../wiki/python.md#uv)                                                                                                                                       | planned  | —      | —      | W7 × 3 | —           | —                | —      | W7 × 3  | —        | —      | used            | unknown / unknown                                              |
+| [88](#item-88)   | [TOOL@TOPIC:python//uv · uv](../wiki/python.md#uv)                                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [89](#item-89)   | [TOOL@TOPIC:shell//jq · jq](../wiki/shell.md#jq)                                                                                                                                         | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [89](#item-89)   | [TOOL@TOPIC:shell//jq · jq](../wiki/shell.md#jq)                                                                                                                                         | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [90](#item-90)   | [TOOL@TOPIC:shell//ripgrep · ripgrep](../wiki/shell.md#ripgrep)                                                                                                                          | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [90](#item-90)   | [TOOL@TOPIC:shell//ripgrep · ripgrep](../wiki/shell.md#ripgrep)                                                                                                                          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [91](#item-91)   | [TOOL@TOPIC:shell//terminal-and-shell · Terminal and shell](../wiki/shell.md#terminal-and-shell)                                                                                         | planned  | —      | —      | W7 × 2 | —           | —                | W1     | W1      | —        | —      | used            | unknown / unknown                                              |
+| [91](#item-91)   | [TOOL@TOPIC:shell//terminal-and-shell · Terminal and shell](../wiki/shell.md#terminal-and-shell)                                                                                         | authored | —      | —      | —      | —           | —                | W1     | W1      | —        | —      | used            | unknown / unknown                                              |
+| [92](#item-92)   | [TOOL@TOPIC:ssh//ssh · SSH](../wiki/ssh.md#ssh)                                                                                                                                          | planned  | —      | —      | W2     | —           | —                | W4     | W2      | —        | —      | used            | unknown / unknown                                              |
+| [92](#item-92)   | [TOOL@TOPIC:ssh//ssh · SSH](../wiki/ssh.md#ssh)                                                                                                                                          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [93](#item-93)   | [TOOL@TOPIC:testing//playwright · Playwright](../wiki/testing.md#playwright)                                                                                                             | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [93](#item-93)   | [TOOL@TOPIC:testing//playwright · Playwright](../wiki/testing.md#playwright)                                                                                                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [94](#item-94)   | [TOOL@TOPIC:testing//pytest · pytest](../wiki/testing.md#pytest)                                                                                                                         | planned  | —      | W8     | —      | —           | —                | —      | —       | —        | —      | introduced only | — / —                                                          |
+| [94](#item-94)   | [TOOL@TOPIC:testing//pytest · pytest](../wiki/testing.md#pytest)                                                                                                                         | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [95](#item-95)   | Adapt a Python assertion to compare both counts                                                                                                                                          | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [95](#item-95)   | Adapt a Python assertion to compare both counts                                                                                                                                          | authored | —      | —      | —      | —           | —                | W8     | W8      | —        | —      | used            | unknown / unknown                                              |
+| [96](#item-96)   | Aggregate, log event and trace span                                                                                                                                                      | planned  | W9     | —      | —      | —           | —                | —      | —       | —        | —      | introduced only | — / —                                                          |
+| [96](#item-96)   | Aggregate, log event and trace span                                                                                                                                                      | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [97](#item-97)   | Authentication and session validity                                                                                                                                                      | planned  | —      | —      | —      | —           | —                | W5     | W5      | —        | —      | used            | unknown / unknown                                              |
+| [97](#item-97)   | Authentication and session validity                                                                                                                                                      | authored | —      | —      | —      | —           | —                | —      | W5 × 2  | —        | W5 × 2 | used            | unknown / unknown                                              |
+| [98](#item-98)   | Caller frames and argument passing                                                                                                                                                       | planned  | —      | —      | —      | —           | —                | W6     | W6      | —        | —      | used            | unknown / unknown                                              |
+| [98](#item-98)   | Caller frames and argument passing                                                                                                                                                       | authored | —      | —      | —      | —           | W6               | W6     | W6 × 3  | —        | W6     | used            | unknown / unknown                                              |
+| [99](#item-99)   | Checkout versus embedded build identity                                                                                                                                                  | planned  | —      | —      | —      | —           | —                | W4 × 2 | W4 × 2  | —        | W4     | used            | unknown / unknown                                              |
+| [99](#item-99)   | Checkout versus embedded build identity                                                                                                                                                  | authored | —      | —      | —      | —           | —                | —      | W4      | —        | W4     | used            | unknown / unknown                                              |
+| [100](#item-100) | Combine SQL predicates for poll and voter                                                                                                                                                | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [100](#item-100) | Combine SQL predicates for poll and voter                                                                                                                                                | authored | —      | W7     | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
+| [101](#item-101) | Committed changes visible to a fresh read                                                                                                                                                | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [101](#item-101) | Committed changes visible to a fresh read                                                                                                                                                | authored | —      | —      | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
+| [102](#item-102) | Compare actual dispatch spacing with the workload schedule                                                                                                                               | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [102](#item-102) | Compare actual dispatch spacing with the workload schedule                                                                                                                               | authored | —      | —      | W9     | —           | —                | —      | W9      | —        | —      | used            | unknown / unknown                                              |
+| [103](#item-103) | Compare an unrounded success fraction with an inclusive threshold                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [103](#item-103) | Compare an unrounded success fraction with an inclusive threshold                                                                                                                        | authored | —      | —      | —      | —           | —                | W9     | W9      | —        | —      | used            | unknown / unknown                                              |
+| [104](#item-104) | Compare signed-in teacher ID with the target poll owner ID                                                                                                                               | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [104](#item-104) | Compare signed-in teacher ID with the target poll owner ID                                                                                                                               | authored | —      | —      | —      | —           | W5               | —      | W5 × 2  | —        | W5     | used            | unknown / unknown                                              |
+| [105](#item-105) | Confirm frozen submission revision and receipt time                                                                                                                                      | planned  | —      | —      | —      | —           | —                | —      | W10     | —        | W10    | used            | unknown / unknown                                              |
+| [105](#item-105) | Confirm frozen submission revision and receipt time                                                                                                                                      | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [106](#item-106) | Connection failure versus HTTP response                                                                                                                                                  | planned  | —      | —      | —      | —           | —                | W4     | W4      | —        | —      | used            | unknown / unknown                                              |
+| [106](#item-106) | Connection failure versus HTTP response                                                                                                                                                  | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [107](#item-107) | Container identity versus process uptime                                                                                                                                                 | planned  | —      | —      | —      | —           | —                | W3     | W3      | —        | W3     | used            | unknown / unknown                                              |
+| [107](#item-107) | Container identity versus process uptime                                                                                                                                                 | authored | —      | —      | —      | —           | —                | —      | W3      | —        | W3     | used            | unknown / unknown                                              |
+| [108](#item-108) | Correlate a client attempt with service events by request ID                                                                                                                             | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [108](#item-108) | Correlate a client attempt with service events by request ID                                                                                                                             | authored | —      | —      | W9     | —           | —                | —      | W9      | —        | —      | used            | unknown / unknown                                              |
+| [109](#item-109) | Correlate a request with a fresh application event                                                                                                                                       | planned  | —      | —      | W4     | —           | —                | W4 × 2 | W4 × 3  | —        | —      | used            | unknown / unknown                                              |
+| [109](#item-109) | Correlate a request with a fresh application event                                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | W4      | —        | W4     | used            | unknown / unknown                                              |
+| [110](#item-110) | Directory path containment                                                                                                                                                               | planned  | —      | —      | —      | —           | —                | W3     | W3      | —        | —      | used            | unknown / unknown                                              |
+| [110](#item-110) | Directory path containment                                                                                                                                                               | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [111](#item-111) | Distinguish checkout state from the running build                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [111](#item-111) | Distinguish checkout state from the running build                                                                                                                                        | authored | —      | —      | —      | —           | —                | W2     | W2 × 2  | —        | W2     | used            | unknown / unknown                                              |
+| [112](#item-112) | Distinguish executed checks, skips and setup failures                                                                                                                                    | planned  | —      | —      | —      | —           | —                | —      | —       | W2       | —      | used            | unknown / unknown                                              |
+| [112](#item-112) | Distinguish executed checks, skips and setup failures                                                                                                                                    | authored | —      | —      | —      | —           | —                | W8     | W8      | W2       | —      | used            | unknown / unknown                                              |
+| [113](#item-113) | Distinguish missing telemetry from an absent request                                                                                                                                     | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [113](#item-113) | Distinguish missing telemetry from an absent request                                                                                                                                     | authored | —      | —      | —      | —           | —                | —      | W9      | —        | W9     | used            | unknown / unknown                                              |
+| [114](#item-114) | Distinguish the original commit from a copy label                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [114](#item-114) | Distinguish the original commit from a copy label                                                                                                                                        | authored | —      | —      | —      | —           | —                | W10    | W10     | —        | —      | used            | unknown / unknown                                              |
+| [115](#item-115) | Equivalent starting state for independent patch trials                                                                                                                                   | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [115](#item-115) | Equivalent starting state for independent patch trials                                                                                                                                   | authored | —      | —      | —      | —           | —                | W8     | W8      | —        | —      | used            | unknown / unknown                                              |
+| [116](#item-116) | Executable lookup on PATH                                                                                                                                                                | planned  | —      | W1     | —      | —           | —                | —      | W1      | —        | W1     | used            | unknown / unknown                                              |
+| [116](#item-116) | Executable lookup on PATH                                                                                                                                                                | authored | —      | —      | —      | —           | —                | W1     | W1      | —        | —      | used            | unknown / unknown                                              |
+| [117](#item-117) | Execute a self-selected check on the changed case                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | W11     | —        | W11    | used            | unknown / unknown                                              |
+| [117](#item-117) | Execute a self-selected check on the changed case                                                                                                                                        | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [118](#item-118) | Filter rows before grouping and counting by choice                                                                                                                                       | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [118](#item-118) | Filter rows before grouping and counting by choice                                                                                                                                       | authored | —      | W7     | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
+| [119](#item-119) | Follow calls from an entry point to the responsible operation                                                                                                                            | planned  | —      | —      | —      | —           | —                | —      | —       | W5       | —      | used            | unknown / unknown                                              |
+| [119](#item-119) | Follow calls from an entry point to the responsible operation                                                                                                                            | authored | —      | —      | —      | —           | —                | —      | —       | W5       | —      | used            | unknown / unknown                                              |
+| [120](#item-120) | Identify the counting unit and group its records by ID                                                                                                                                   | planned  | —      | —      | —      | —           | —                | W9     | W9      | W7       | —      | used            | unknown / unknown                                              |
+| [120](#item-120) | Identify the counting unit and group its records by ID                                                                                                                                   | authored | —      | —      | W9     | —           | —                | —      | W9      | W9 × 2   | —      | used            | unknown / unknown                                              |
+| [121](#item-121) | Interpret response status under the supplied API contract                                                                                                                                | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [121](#item-121) | Interpret response status under the supplied API contract                                                                                                                                | authored | —      | —      | —      | —           | —                | W5     | W5      | —        | —      | used            | unknown / unknown                                              |
+| [122](#item-122) | Interpret vote response status against the API contract                                                                                                                                  | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [122](#item-122) | Interpret vote response status against the API contract                                                                                                                                  | authored | —      | —      | —      | —           | —                | —      | W6      | —        | W6     | used            | unknown / unknown                                              |
+| [123](#item-123) | Invoke the supplied authorization tests                                                                                                                                                  | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [123](#item-123) | Invoke the supplied authorization tests                                                                                                                                                  | authored | —      | —      | —      | —           | W5               | —      | W5      | —        | —      | used            | unknown / unknown                                              |
+| [124](#item-124) | Invoke unit and regression checks                                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [124](#item-124) | Invoke unit and regression checks                                                                                                                                                        | authored | —      | —      | —      | —           | W6               | —      | W6      | —        | —      | used            | unknown / unknown                                              |
+| [125](#item-125) | Join on account identity rather than display name                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [125](#item-125) | Join on account identity rather than display name                                                                                                                                        | authored | —      | —      | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
+| [126](#item-126) | Keep poll and voter fixed across lookup probes                                                                                                                                           | planned  | —      | —      | —      | —           | —                | W3 × 3 | W3 × 3  | —        | —      | used            | unknown / unknown                                              |
+| [126](#item-126) | Keep poll and voter fixed across lookup probes                                                                                                                                           | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [127](#item-127) | Keep replay edits separate from the frozen submission                                                                                                                                    | planned  | —      | —      | —      | —           | —                | W11    | W11     | —        | —      | used            | unknown / unknown                                              |
+| [127](#item-127) | Keep replay edits separate from the frozen submission                                                                                                                                    | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [128](#item-128) | Lab-specific resource retention policy                                                                                                                                                   | planned  | —      | —      | —      | —           | —                | W3     | W3      | —        | —      | used            | unknown / unknown                                              |
+| [128](#item-128) | Lab-specific resource retention policy                                                                                                                                                   | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [129](#item-129) | Map service logs to the stalled component                                                                                                                                                | planned  | —      | —      | —      | —           | —                | W3     | W3      | —        | —      | used            | unknown / unknown                                              |
+| [129](#item-129) | Map service logs to the stalled component                                                                                                                                                | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [130](#item-130) | Match a results link destination to its poll ID                                                                                                                                          | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [130](#item-130) | Match a results link destination to its poll ID                                                                                                                                          | authored | —      | —      | —      | —           | W2               | W2     | W2 × 2  | —        | —      | used            | unknown / unknown                                              |
+| [131](#item-131) | Match response ID to application event                                                                                                                                                   | planned  | —      | —      | W5     | —           | —                | —      | W5      | —        | —      | used            | unknown / unknown                                              |
+| [131](#item-131) | Match response ID to application event                                                                                                                                                   | authored | —      | —      | W5     | —           | —                | —      | W5      | —        | —      | used            | unknown / unknown                                              |
+| [132](#item-132) | Match response ID to the request log                                                                                                                                                     | planned  | —      | —      | —      | —           | —                | —      | W7      | —        | W7     | used            | unknown / unknown                                              |
+| [132](#item-132) | Match response ID to the request log                                                                                                                                                     | authored | —      | —      | —      | —           | —                | W7 × 2 | W7 × 2  | —        | —      | used            | unknown / unknown                                              |
+| [133](#item-133) | Match revision identifiers across artifacts                                                                                                                                              | planned  | —      | —      | —      | —           | —                | —      | —       | W2       | —      | used            | unknown / unknown                                              |
+| [133](#item-133) | Match revision identifiers across artifacts                                                                                                                                              | authored | —      | —      | —      | —           | —                | W2     | W2 × 2  | W2       | W2     | used            | unknown / unknown                                              |
+| [134](#item-134) | Mount source, destination and write path                                                                                                                                                 | planned  | —      | W3     | W3     | —           | —                | W3     | W3 × 2  | W3 × 2   | W3     | used            | unknown / unknown                                              |
+| [134](#item-134) | Mount source, destination and write path                                                                                                                                                 | authored | —      | —      | —      | —           | —                | —      | W3      | —        | W3     | used            | unknown / unknown                                              |
+| [135](#item-135) | Pinned image versus local build                                                                                                                                                          | planned  | —      | —      | —      | —           | W4               | —      | W4      | —        | —      | used            | unknown / unknown                                              |
+| [135](#item-135) | Pinned image versus local build                                                                                                                                                          | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [136](#item-136) | Protected branch approval rules                                                                                                                                                          | planned  | —      | —      | —      | —           | W2               | —      | W2      | —        | —      | used            | unknown / unknown                                              |
+| [136](#item-136) | Protected branch approval rules                                                                                                                                                          | authored | —      | —      | —      | —           | —                | W2     | W2      | —        | —      | used            | unknown / unknown                                              |
+| [137](#item-137) | Python dictionary lookup and replacement by voter key                                                                                                                                    | planned  | —      | —      | —      | —           | —                | W1     | W1      | —        | —      | used            | unknown / unknown                                              |
+| [137](#item-137) | Python dictionary lookup and replacement by voter key                                                                                                                                    | authored | —      | —      | —      | —           | —                | W1     | W1      | —        | —      | used            | unknown / unknown                                              |
+| [138](#item-138) | Reassess engineering tradeoffs after constraints change                                                                                                                                  | planned  | —      | —      | —      | —           | W10              | —      | W10     | —        | —      | used            | unknown / unknown                                              |
+| [138](#item-138) | Reassess engineering tradeoffs after constraints change                                                                                                                                  | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [139](#item-139) | Reset to identical faulty code between candidates                                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [139](#item-139) | Reset to identical faulty code between candidates                                                                                                                                        | authored | —      | —      | —      | —           | —                | W7     | W7      | —        | —      | used            | unknown / unknown                                              |
+| [140](#item-140) | Restore equivalent poll and voter state between trials                                                                                                                                   | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [140](#item-140) | Restore equivalent poll and voter state between trials                                                                                                                                   | authored | —      | —      | —      | —           | —                | W6     | W6      | —        | —      | used            | unknown / unknown                                              |
+| [141](#item-141) | Restore the same faulty revision and seed without losing evidence                                                                                                                        | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [141](#item-141) | Restore the same faulty revision and seed without losing evidence                                                                                                                        | authored | —      | —      | W10    | —           | —                | W10    | W10 × 2 | —        | —      | used            | unknown / unknown                                              |
+| [142](#item-142) | Reverse proxy route to an upstream service                                                                                                                                               | planned  | —      | —      | —      | —           | W4               | W4     | W4      | —        | —      | used            | unknown / unknown                                              |
+| [142](#item-142) | Reverse proxy route to an upstream service                                                                                                                                               | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [143](#item-143) | SSH local forwarding endpoints                                                                                                                                                           | planned  | —      | —      | —      | —           | —                | W4     | W4      | —        | —      | used            | unknown / unknown                                              |
+| [143](#item-143) | SSH local forwarding endpoints                                                                                                                                                           | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [144](#item-144) | Select the deployment, poll and observation window                                                                                                                                       | planned  | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [144](#item-144) | Select the deployment, poll and observation window                                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | W9      | —        | W9     | used            | unknown / unknown                                              |
+| [145](#item-145) | Separate an HTTP handler from a service rule                                                                                                                                             | planned  | —      | —      | —      | —           | W6               | —      | W6      | —        | —      | used            | unknown / unknown                                              |
+| [145](#item-145) | Separate an HTTP handler from a service rule                                                                                                                                             | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [146](#item-146) | Signed token expiry versus central revocation                                                                                                                                            | planned  | —      | —      | —      | —           | W5               | —      | W5      | —        | —      | used            | unknown / unknown                                              |
+| [146](#item-146) | Signed token expiry versus central revocation                                                                                                                                            | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [147](#item-147) | Static findings versus observed runtime behavior                                                                                                                                         | planned  | —      | —      | —      | —           | W8               | —      | W8      | —        | —      | used            | unknown / unknown                                              |
+| [147](#item-147) | Static findings versus observed runtime behavior                                                                                                                                         | authored | —      | —      | —      | —           | —                | W8     | W8      | —        | —      | used            | unknown / unknown                                              |
+| [148](#item-148) | Successful empty lookup versus unavailable storage                                                                                                                                       | planned  | —      | —      | W3     | —           | —                | W3     | W3      | —        | —      | used            | unknown / unknown                                              |
+| [148](#item-148) | Successful empty lookup versus unavailable storage                                                                                                                                       | authored | —      | —      | —      | —           | —                | —      | W3      | —        | W3     | used            | unknown / unknown                                              |
+| [149](#item-149) | Test boundaries from isolated rule to browser journey                                                                                                                                    | planned  | —      | —      | —      | —           | W8               | —      | W8      | —        | —      | used            | unknown / unknown                                              |
+| [149](#item-149) | Test boundaries from isolated rule to browser journey                                                                                                                                    | authored | —      | —      | —      | —           | —                | —      | —       | —        | —      | unused          | — / —                                                          |
+| [150](#item-150) | Trace the value that selects a branch                                                                                                                                                    | planned  | —      | —      | —      | —           | —                | —      | W6      | —        | W6     | used            | unknown / unknown                                              |
+| [150](#item-150) | Trace the value that selects a branch                                                                                                                                                    | authored | —      | —      | —      | —           | —                | W6     | W6 × 2  | —        | W6     | used            | unknown / unknown                                              |
 
 ## Evidence by item
 
@@ -373,10 +424,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
   No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 3 · later teaching W7 practise, W10 introduce
 - CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz-start · check · apply · independent · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 4 · later teaching W7 practise, W10 introduce
-- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · later teaching W7 practise, W10 introduce · uncertain teaching W7 practise
-- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//trace-divergence · practise · unknown · guided · ACT@PLAN-07//forecast-counts · proficiency unresolved · later teaching W7 practise, W10 introduce · uncertain teaching W7 practise
-- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//predict · exercise EX-03 · activity predict · operation OP@LAB-07//EX-03//ACT:predict//predict-stored-choice · practise · unknown · independent · ACT@LAB-07//EX-03//predict · proficiency unresolved · earlier teaching W7 practise · later teaching W7 practise, W10 introduce
-- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · practise · unknown · guided · ACT@LAB-07//EX-03//explain · proficiency unresolved · earlier teaching W7 practise · later teaching W10 introduce
+- CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · later teaching W10 introduce
 - CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · CHECK@LAB-07//EX-03//replay-demo · check CHECK@LAB-07//EX-03//replay-demo · check · explain · guided · Separate extra input from wrong allocation · Replay does not sample debugger use. · labs/lab-07/lab/exercises/exercise-03/exercise.ncl · replay-demo · earlier teaching W7 practise · later teaching W10 introduce
 - CMP:diagnose-discrepancy · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz-start · check · explain · independent · Explain a correct total with a wrong split · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 3 · earlier teaching W7 practise · later teaching W10 introduce
@@ -396,22 +444,21 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 - [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lecture · PLAN-08/lecture · introduce · unknown · unknown · PLAN-08/lecture · form unspecified
 - [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
-- CMP:evaluate-check · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · practise · unknown · guided · ACT@LAB-07//EX-04//vary · proficiency unresolved · later teaching W8 introduce, W8 practise, W10 introduce
-- CMP:evaluate-check · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · CHECK@LAB-07//EX-04//repeat-demo · check CHECK@LAB-07//EX-04//repeat-demo · check · apply · guided · Show a wrong split passing the total · Example visible. · labs/lab-07/lab/exercises/exercise-04/exercise.ncl · repeat-demo · earlier teaching W7 practise · later teaching W8 introduce, W8 practise, W10 introduce
+- CMP:evaluate-check · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · CHECK@LAB-07//EX-04//repeat-demo · check CHECK@LAB-07//EX-04//repeat-demo · check · apply · guided · Show a wrong split passing the total · Example visible. · labs/lab-07/lab/exercises/exercise-04/exercise.ncl · repeat-demo · later teaching W8 introduce, W8 practise, W10 introduce
 - CMP:evaluate-check · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · Proposed paper claim · check quiz · timing unknown · check · changed-case · independent · Judge a different claim · Paper inputs supplied.
-  Separate from QUIZ-07. · design/plans/plan/PLAN-07/plan.ncl · checks.quiz · later teaching W8 introduce, W8 practise, W10 introduce · uncertain teaching W7 practise
+  Separate from QUIZ-07. · design/plans/plan/PLAN-07/plan.ncl · checks.quiz · later teaching W8 introduce, W8 practise, W10 introduce
 - CMP:evaluate-check · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz-start · check · apply · independent · Select an input distinguishing two counting rules · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 4 · earlier teaching W7 practise · later teaching W8 introduce, W10 introduce · uncertain teaching W8 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 4 · later teaching W8 introduce, W10 introduce · uncertain teaching W8 practise
 - CMP:evaluate-check · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Proposed prediction · timing unknown · practise · apply · independent · Predict a separating input · Proposed comparison before running patches.
-  Draft exercise already names both directions. · design/plans/testing.md#L36-L43 · earlier teaching W7 practise · later teaching W10 introduce · uncertain teaching W8 introduce
+  Draft exercise already names both directions. · design/plans/testing.md#L36-L43 · later teaching W10 introduce · uncertain teaching W8 introduce
 - CMP:evaluate-check · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · QUIZ-09 · timing quiz-start · check · apply · independent · Identify a violation missed by passing tests · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-09.ncl · check 2 · earlier teaching W7 practise, W8 introduce, W8 practise · later teaching W10 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-09.ncl · check 2 · earlier teaching W8 introduce, W8 practise · later teaching W10 introduce
 - CMP:evaluate-check · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Week 10 boundary · timing week-end · check · apply · independent · Expose an accepted violation and adapt the check · Run the revision against both results.
-  An incomplete check is promised. · design/assessment/exam.md#L32-L37 · earlier teaching W7 practise, W8 introduce, W8 practise, W10 introduce
+  An incomplete check is promised. · design/assessment/exam.md#L32-L37 · earlier teaching W8 introduce, W8 practise, W10 introduce
 - CMP:evaluate-check · **unknown** · earlier / unknown · [W11](plans/plan/PLAN-11/README.md) · [limits](#plan-11) · exam · 2–4 min · select · timing week-end · check · changed-case · independent · Choose evidence that tests the predictions · Any suitable method.
-  A supplied evidence source leaves independent selection untested. · design/assessment/grading.md#L59-L66 · earlier teaching W7 practise, W8 introduce, W8 practise, W10 introduce
+  A supplied evidence source leaves independent selection untested. · design/assessment/grading.md#L59-L66 · earlier teaching W8 introduce, W8 practise, W10 introduce
 - CMP:evaluate-check · **unknown** · earlier / unknown · [W11](plans/plan/PLAN-11/README.md) · [limits](#plan-11) · exam · 4–5 min · next check · timing week-end · check · changed-case · independent · Choose a further check and explain the implications of alternative outcomes · Explain possible results.
-  A second execution is not prescribed. · design/assessment/exam.md#L71-L72 · earlier teaching W7 practise, W8 introduce, W8 practise, W10 introduce
+  A second execution is not prescribed. · design/assessment/exam.md#L71-L72 · earlier teaching W8 introduce, W8 practise, W10 introduce
 
 **Authored · used**
 
@@ -428,14 +475,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 **Planned · used**
 
 - [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
-- CMP:evaluate-repairs · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · practise · unknown · guided · ACT@LAB-07//EX-04//judge · proficiency unresolved · later teaching W10 introduce
-- CMP:evaluate-repairs · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-04//repeat-demo · check CHECK@LAB-07//EX-04//repeat-demo · check · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo · earlier teaching W7 practise · later teaching W10 introduce
-- CMP:evaluate-repairs · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · CHECK@LAB-07//EX-04//claim · check CHECK@LAB-07//EX-04//claim · check · explain · unknown · Explain limits of candidate evidence · Saved inputs and explanation. · labs/lab-07/lab/exercises/exercise-04/exercise.ncl · claim · earlier teaching W7 practise · later teaching W10 introduce
+- CMP:evaluate-repairs · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · CHECK@LAB-07//EX-04//claim · check CHECK@LAB-07//EX-04//claim · check · explain · unknown · Explain limits of candidate evidence · Saved inputs and explanation. · labs/lab-07/lab/exercises/exercise-04/exercise.ncl · claim · later teaching W10 introduce
 - CMP:evaluate-repairs · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · QUIZ-09 · timing quiz-start · check · apply · independent · Select the repair supported by the tests · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-09.ncl · check 4 · earlier teaching W7 practise · later teaching W10 introduce
-- CMP:evaluate-repairs · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Week 10 boundary · timing week-end · check · apply · independent · Justify candidate verdicts against the requirements · Separately tested patches and comparison evidence required. · design/assessment/grading.md#L33-L37 · earlier teaching W7 practise, W10 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-09.ncl · check 4 · later teaching W10 introduce
+- CMP:evaluate-repairs · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Week 10 boundary · timing week-end · check · apply · independent · Justify candidate verdicts against the requirements · Separately tested patches and comparison evidence required. · design/assessment/grading.md#L33-L37 · earlier teaching W10 introduce
 - CMP:evaluate-repairs · **unknown** · earlier / unknown · [W11](plans/plan/PLAN-11/README.md) · [limits](#plan-11) · exam · 1–2 min · predict · timing week-end · check · changed-case · independent · Predict both repairs aloud and justify each prediction before execution · TA changes one input, requirement or observation.
-  Diffs remain available. · design/assessment/exam.md#L69-L70 · earlier teaching W7 practise, W10 introduce
+  Diffs remain available. · design/assessment/exam.md#L69-L70 · earlier teaching W10 introduce
 
 **Authored · used**
 
@@ -471,17 +516,11 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 **Planned · used**
 
 - [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · introduce · unknown · unknown · ACT@PLAN-07//lookup · form unspecified
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//filter-choices · introduce · unknown · unknown · ACT@PLAN-07//lookup · proficiency unresolved · form unspecified
 - [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//join-accounts · introduce · unknown · unknown · ACT@PLAN-07//lookup · proficiency unresolved · form unspecified
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · introduce · unknown · unknown · ACT@PLAN-07//lookup · proficiency unresolved · form unspecified
 - CMP:inspect-stored-state · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//run-unavailable-control · practise · unknown · guided · ACT@LAB-03//EX-03//compare · proficiency unresolved · later teaching W7 introduce, W7 practise
 - CMP:inspect-stored-state · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · QUIZ-04 · timing quiz-start · check · apply · independent · Select a query separating missing data from display failure · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 2 · earlier teaching W3 practise · later teaching W7 introduce, W7 practise
-- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//adapt-lookup · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · proficiency unresolved · earlier teaching W3 practise, W7 introduce · later teaching W7 practise
-- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//save-choices · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · proficiency unresolved · earlier teaching W3 practise, W7 introduce, W7 practise · later teaching W7 practise
-- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//repeat-lookup · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · proficiency unresolved · earlier teaching W3 practise, W7 introduce, W7 practise · later teaching W7 practise
-- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//join-accounts · practise · unknown · guided · ACT@LAB-07//EX-02//join · proficiency unresolved · earlier teaching W3 practise, W7 introduce, W7 practise
-- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-02//filter-demo · check CHECK@LAB-07//EX-02//filter-demo · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · earlier teaching W3 practise, W7 introduce, W7 practise
+- CMP:inspect-stored-state · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//save-choices · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · proficiency unresolved · earlier teaching W3 practise, W7 introduce
 - CMP:inspect-stored-state · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · CHECK@LAB-07//EX-02//filter-demo · check CHECK@LAB-07//EX-02//filter-demo · check · apply · guided · Relate changed row to refreshed counts · Explain unchanged controls. · labs/lab-07/lab/exercises/exercise-02/exercise.ncl · filter-demo · earlier teaching W3 practise, W7 introduce, W7 practise
 - CMP:inspect-stored-state · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz-start · check · apply · independent · Select the latest vote per voter · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 1 · earlier teaching W3 practise, W7 introduce, W7 practise
@@ -531,11 +570,10 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified
 - CMP:judge-compliance · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · software-project · 2026 assignments · timing unknown · practise · apply · unknown · Verify maintenance acceptance criteria before merge · Keep affected tests current.
   Running supplied checks samples only part of this work. · external/swp_26/Assignment_06.md#L212-L220 · later teaching W7 practise, W8 practise, W10 introduce
-- CMP:judge-compliance · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · practise · unknown · guided · ACT@LAB-07//EX-04//judge · proficiency unresolved · earlier teaching W6 practise · later teaching W8 practise, W10 introduce · uncertain teaching W7 practise
 - CMP:judge-compliance · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · api-filter · check api-filter · check · apply · unknown · Restrict results to the requested poll · Submitted API behavior only.
   No switch. · design/assessment/assessment.md#L602-L624 · earlier teaching W6 practise · later teaching W8 practise, W10 introduce · uncertain teaching W7 practise
 - CMP:judge-compliance · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · software-project · 2026 verification · timing unknown · practise · apply · unknown · Verify acceptance criteria before merge · Maintain affected tests.
-  The local exercise compares functions only. · external/swp_26/Assignment_06.md#L216-L220 · earlier teaching W6 practise · later teaching W8 practise, W10 introduce · uncertain teaching W7 practise
+  The local exercise compares functions only. · external/swp_26/Assignment_06.md#L216-L220 · earlier teaching W6 practise · later teaching W8 practise, W10 introduce
 - CMP:judge-compliance · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · software-project · 2026 release acceptance · timing unknown · practise · apply · unknown · Document customer acceptance runs · Three active scenarios.
   One browser replay samples only a single journey. · external/swp_26/Assignment_04.md#L257-L271 · earlier teaching W6 practise, W7 practise · later teaching W10 introduce
 - CMP:judge-compliance · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · quiz · QUIZ-09 · timing quiz-start · check · apply · independent · Judge release acceptance against supplied criteria · Printed choices under design/assessment/assessment.md#L166-L178.
@@ -555,13 +593,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- CMP:localize-reachability-failure · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · ACT@LAB-04//EX-02//probe · proficiency unresolved
 - CMP:localize-reachability-failure · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · Changed failure · exercise EX-03 · check CHECK@LAB-04//EX-03//route-demo · check · changed-case · guided · Choose the next check when only the laptop fails · Diagram and view supplied.
-  VM success at the assigned IP rules out loopback alone. · labs/lab-04/lab/exercises/exercise-03/exercise.ncl · route-demo.evidence · uncertain teaching W4 practise
+  VM success at the assigned IP rules out loopback alone. · labs/lab-04/lab/exercises/exercise-03/exercise.ncl · route-demo.evidence
 - CMP:localize-reachability-failure · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · QUIZ-05 · timing quiz-start · check · apply · independent · Identify the first failed hop from two probes · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 2 · earlier teaching W4 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 2
 - CMP:localize-reachability-failure · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · QUIZ-05 · timing quiz-start · check · apply · independent · Distinguish binding from routing failure · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 4 · earlier teaching W4 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 4
 
 **Authored · used**
 
@@ -576,11 +613,9 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lecture · PLAN-05/lecture · introduce · unknown · unknown · PLAN-05/lecture · form unspecified
 - [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified
 - CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz-start · check · apply · independent · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 2 · earlier teaching W5 introduce, W6 introduce · later teaching W7 practise
-- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-02 · earlier teaching W5 introduce, W6 introduce · later teaching W7 practise
-- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//locate-handler · assume · unknown · unknown · ACT@LAB-07//EX-02//inspect · proficiency unresolved · earlier teaching W5 introduce, W6 introduce · later teaching W7 practise
-- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//trace-handler-write · practise · unknown · guided · ACT@LAB-07//EX-02//join · proficiency unresolved · earlier teaching W5 introduce, W6 introduce · later teaching W7 practise
-- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//follow-results-handler · practise · unknown · guided · ACT@LAB-07//EX-02//page · proficiency unresolved · earlier teaching W5 introduce, W6 introduce, W7 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 2 · earlier teaching W5 introduce, W6 introduce
+- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-02 · earlier teaching W5 introduce, W6 introduce
+- CMP:locate-code · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//locate-handler · assume · unknown · unknown · ACT@LAB-07//EX-02//inspect · proficiency unresolved · earlier teaching W5 introduce, W6 introduce
 
 **Authored · used**
 
@@ -631,19 +666,14 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 **Planned · used**
 
 - [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//group · activity group · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified
-- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · introduce · unknown · unknown · ACT@PLAN-07//group · proficiency unresolved · form unspecified
 - [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified
-- CMP:reconcile-metric · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · practise · unknown · guided · ACT@LAB-07//EX-02//page · proficiency unresolved · earlier teaching W7 introduce · later teaching W9 introduce · uncertain teaching W7 practise
-- CMP:reconcile-metric · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//predict-faulty-counts · practise · unknown · guided · ACT@LAB-07//EX-03//compare · proficiency unresolved · earlier teaching W7 introduce · later teaching W7 practise, W9 introduce · uncertain teaching W7 practise
-- CMP:reconcile-metric · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows · practise · unknown · guided · ACT@LAB-07//EX-03//explain · proficiency unresolved · earlier teaching W7 introduce, W7 practise · later teaching W9 introduce · uncertain teaching W7 practise
-- CMP:reconcile-metric · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-03//replay-demo · check CHECK@LAB-07//EX-03//replay-demo · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W7 introduce, W7 practise · later teaching W9 introduce · uncertain teaching W7 practise
 - CMP:reconcile-metric · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz-start · check · apply · independent · Compute per-choice counts after a switch · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 2 · earlier teaching W7 introduce, W7 practise · later teaching W9 introduce
-- CMP:reconcile-metric · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Week 9 boundary · timing week-end · check · explain · unknown · Explain the deduplicated failure count · No query authoring specified. · design/plans/plan/PLAN-09/plan.ncl · check · earlier teaching W7 introduce, W7 practise, W9 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 2 · earlier teaching W7 introduce · later teaching W9 introduce
+- CMP:reconcile-metric · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Week 9 boundary · timing week-end · check · explain · unknown · Explain the deduplicated failure count · No query authoring specified. · design/plans/plan/PLAN-09/plan.ncl · check · earlier teaching W7 introduce, W9 introduce
 - CMP:reconcile-metric · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · QUIZ-10 · timing quiz-start · check · apply · independent · Count distinct failed requests · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 2 · earlier teaching W7 introduce, W7 practise, W9 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 2 · earlier teaching W7 introduce, W9 introduce
 - CMP:reconcile-metric · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · QUIZ-10 · timing quiz-start · check · explain · independent · Explain dashboard and log disagreement · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 3 · earlier teaching W7 introduce, W7 practise, W9 introduce
+  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 3 · earlier teaching W7 introduce, W9 introduce
 
 **Authored · used**
 
@@ -658,14 +688,12 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Planned · used**
 
-- CMP:recover-service · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//restart-hung-app · practise · unknown · guided · ACT@LAB-03//EX-02//recover · proficiency unresolved
-- CMP:recover-service · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-02//recovery-demo · check CHECK@LAB-03//EX-02//recovery-demo · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo · earlier teaching W3 practise
 - CMP:recover-service · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · QUIZ-04 · timing quiz-start · check · apply · independent · Predict survival after container replacement · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 1 · earlier teaching W3 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 1
 - CMP:recover-service · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · QUIZ-04 · timing quiz-start · check · apply · independent · Select recovery preserving the volume · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 4 · earlier teaching W3 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 4
 - CMP:recover-service · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · QUIZ-05 · timing quiz-start · check · apply · independent · Predict survival after replacement · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 5 · earlier teaching W3 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 5
 
 **Authored · unused**
 
@@ -693,18 +721,15 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 - [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lecture · PLAN-01/lecture · introduce · unknown · unknown · PLAN-01/lecture · form unspecified
 - CMP:run-known-revision · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · software-project · 2026 expectations · timing unknown · practise · apply · unknown · Verify a runnable foundation · Mocks allowed.
-  Local smoke testing covers only the tested environment. · external/swp_26/Assignment_02.md#L155-L174 · later teaching W7 practise · uncertain teaching W1 introduce
+  Local smoke testing covers only the tested environment. · external/swp_26/Assignment_02.md#L155-L174 · uncertain teaching W1 introduce
 - CMP:run-known-revision · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · QUIZ-02 check 1 · timing quiz-start · check · recognize · independent · Identify the requested revision in a checkout log · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
-  No live execution. · assessment/quizzes/quiz/QUIZ-02.ncl · checks&#91;1] (one-based) · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
+  No live execution. · assessment/quizzes/quiz/QUIZ-02.ncl · checks&#91;1] (one-based) · earlier teaching W1 introduce, W1 practise
 - CMP:run-known-revision · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · QUIZ-02 check 2 · timing quiz-start · check · apply · independent · Select a checkout command for a supplied revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
-  No live execution. · assessment/quizzes/quiz/QUIZ-02.ncl · checks&#91;2] (one-based) · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
+  No live execution. · assessment/quizzes/quiz/QUIZ-02.ncl · checks&#91;2] (one-based) · earlier teaching W1 introduce, W1 practise
 - CMP:run-known-revision · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · quiz · QUIZ-02 check 5 · timing quiz-start · check · apply · independent · Select evidence of a clean run at the requested revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
-  No live execution. · assessment/quizzes/quiz/QUIZ-02.ncl · checks&#91;5] (one-based) · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
+  No live execution. · assessment/quizzes/quiz/QUIZ-02.ncl · checks&#91;5] (one-based) · earlier teaching W1 introduce, W1 practise
 - CMP:run-known-revision · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · quiz · QUIZ-03 · timing quiz-start · check · recognize · independent · Identify the requested revision in a checkout log · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-03.ncl · check 5 · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
-- CMP:run-known-revision · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · practise · unknown · guided · ACT@LAB-07//EX-01//start · proficiency unresolved · earlier teaching W1 introduce, W1 practise · later teaching W7 practise
-- CMP:run-known-revision · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · practise · unknown · guided · ACT@LAB-07//EX-01//start · proficiency unresolved · earlier teaching W1 introduce, W1 practise, W7 practise
-- CMP:run-known-revision · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-01//baseline-check · check CHECK@LAB-07//EX-01//baseline-check · check · unknown · guided · CHECK@LAB-07//EX-01//baseline-check · earlier teaching W1 introduce, W1 practise, W7 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-03.ncl · check 5 · earlier teaching W1 introduce, W1 practise
 
 **Authored · used**
 
@@ -727,42 +752,35 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lecture · PLAN-06/lecture · introduce · unknown · unknown · PLAN-06/lecture · form unspecified
 - [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified
 - CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · quiz · QUIZ-04 · timing quiz-start · check · apply · independent · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 3 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce · later teaching W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
-- CMP:trace-behavior · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · ACT@LAB-04//EX-02//probe · proficiency unresolved · earlier teaching W2 introduce · later teaching W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise · uncertain teaching W4 practise
-- CMP:trace-behavior · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//match-events · practise · unknown · guided · ACT@LAB-04//EX-03//retest · proficiency unresolved · earlier teaching W2 introduce · later teaching W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise · uncertain teaching W4 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-04.ncl · check 3 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce · later teaching W5 introduce, W6 introduce, W6 practise, W9 introduce, W9 practise
 - CMP:trace-behavior · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · QUIZ-05 · timing quiz-start · check · apply · independent · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 1 · earlier teaching W2 introduce, W4 practise · later teaching W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 1 · earlier teaching W2 introduce · later teaching W5 introduce, W6 introduce, W6 practise, W9 introduce, W9 practise
 - CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Week 5 boundary · timing week-end · check · changed-case · unknown · Distinguish missing authentication from denied ownership · Changed request and API contract.
-  Hint level unspecified. · design/plans/plan/PLAN-05/plan.ncl · check · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
+  Hint level unspecified. · design/plans/plan/PLAN-05/plan.ncl · check · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce · later teaching W6 introduce, W6 practise, W9 introduce, W9 practise
 - CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · QUIZ-06 · timing quiz-start · check · apply · independent · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 2 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W6 introduce, W7 practise, W9 introduce, W9 practise · uncertain teaching W6 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 2 · earlier teaching W2 introduce, W5 introduce · later teaching W6 introduce, W9 introduce, W9 practise · uncertain teaching W6 practise
 - CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · QUIZ-06 · timing quiz-start · check · apply · independent · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 3 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W6 introduce, W7 practise, W9 introduce, W9 practise · uncertain teaching W6 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 3 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce · later teaching W6 introduce, W9 introduce, W9 practise · uncertain teaching W6 practise
 - CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · quiz · QUIZ-06 · timing quiz-start · check · apply · independent · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 5 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W6 introduce, W7 practise, W9 introduce, W9 practise · uncertain teaching W6 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-06.ncl · check 5 · earlier teaching W2 introduce, W5 introduce · later teaching W6 introduce, W9 introduce, W9 practise · uncertain teaching W6 practise
 - CMP:trace-behavior · **unknown** · earlier / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · software-project · 2026 assignments · timing unknown · practise · explain · unknown · Explain a multi-component request and its boundaries · SWP requires a sequence diagram.
-  Week 6 traces supplied code only. · external/swp_26/Assignment_05.md#L189-L199 · earlier teaching W2 introduce, W4 practise, W5 introduce · later teaching W7 practise, W9 introduce, W9 practise · uncertain teaching W6 introduce
+  Week 6 traces supplied code only. · external/swp_26/Assignment_05.md#L189-L199 · earlier teaching W2 introduce, W5 introduce · later teaching W9 introduce, W9 practise · uncertain teaching W6 introduce
 - CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz-start · check · apply · independent · Trace handler to service · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 3 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W7 practise, W9 introduce, W9 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 3 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce, W9 practise
 - CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · QUIZ-07 · timing quiz-start · check · apply · independent · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 4 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W7 practise, W9 introduce, W9 practise
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W7 practise, W9 introduce, W9 practise
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//trace-divergence · practise · unknown · guided · ACT@PLAN-07//forecast-counts · proficiency unresolved · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W7 practise, W9 introduce, W9 practise
-- CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//match-request-id · practise · unknown · guided · ACT@LAB-07//EX-02//join · proficiency unresolved · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce, W9 practise · uncertain teaching W7 practise
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//predict · exercise EX-03 · activity predict · operation OP@LAB-07//EX-03//ACT:predict//predict-stored-choice · practise · unknown · independent · ACT@LAB-07//EX-03//predict · proficiency unresolved · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W7 practise, W9 introduce, W9 practise · uncertain teaching W7 practise
-- CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · practise · unknown · guided · ACT@LAB-07//EX-03//compare · proficiency unresolved · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce, W9 practise · uncertain teaching W7 practise
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · practise · unknown · guided · ACT@LAB-07//EX-03//explain · proficiency unresolved · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise · later teaching W9 introduce, W9 practise · uncertain teaching W7 practise
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · CHECK@LAB-07//EX-03//replay-demo · check CHECK@LAB-07//EX-03//replay-demo · check · explain · guided · Separate extra input from wrong allocation · Replay does not sample debugger use. · labs/lab-07/lab/exercises/exercise-03/exercise.ncl · replay-demo · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise · later teaching W9 introduce, W9 practise · uncertain teaching W7 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 4 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce, W9 practise
+- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · practise · unknown · guided · ACT@PLAN-07//forecast-counts · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce, W9 practise
+- CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · CHECK@LAB-07//EX-03//replay-demo · check CHECK@LAB-07//EX-03//replay-demo · check · explain · guided · Separate extra input from wrong allocation · Replay does not sample debugger use. · labs/lab-07/lab/exercises/exercise-03/exercise.ncl · replay-demo · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce, W9 practise
 - CMP:diagnose-discrepancy → CMP:trace-behavior · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz-start · check · explain · independent · Explain a correct total with a wrong split · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 3 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise · later teaching W9 introduce, W9 practise
-- CMP:trace-behavior · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Week 9 boundary · timing week-end · check · apply · unknown · Match fresh request events · Staff instrumentation and seeded activity. · design/plans/plan/PLAN-09/plan.ncl · check · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce · uncertain teaching W9 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 3 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise · later teaching W9 introduce, W9 practise
+- CMP:trace-behavior · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Week 9 boundary · timing week-end · check · apply · unknown · Match fresh request events · Staff instrumentation and seeded activity. · design/plans/plan/PLAN-09/plan.ncl · check · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise, W9 introduce · uncertain teaching W9 practise
 - CMP:trace-behavior · **unknown** · earlier / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · First request comparison · exercise EX-02 · timing unknown · practise · apply · independent · Choose the next observation for a timeout · Proposal supplies only symptom and question.
-  Draft gives the ID strategy. · design/plans/observability.md#L104-L109 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise · uncertain teaching W9 introduce
+  Draft gives the ID strategy. · design/plans/observability.md#L104-L109 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise · uncertain teaching W9 introduce
 - CMP:trace-behavior · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · quiz · QUIZ-10 · timing quiz-start · check · apply · independent · Trace related events across services · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 1 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **ok** · earlier / sufficient · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **ok** · earlier / sufficient · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Week 10 boundary · timing week-end · check · apply · independent · Predict conflicting observations and identify disconfirming evidence · Access to diffs allowed. · design/assessment/exam.md#L27-L31 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
-- CMP:diagnose-discrepancy → CMP:trace-behavior · **ok** · earlier / sufficient · [W11](plans/plan/PLAN-11/README.md) · [limits](#plan-11) · exam · 2–4 min · interpret · timing week-end · check · changed-case · independent · Explain how the observed result affects the diagnosis · Compare the observation with the predictions even if it agrees with the report. · design/assessment/grading.md#L62-L66 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W4 practise, W5 introduce, W6 introduce, W6 practise, W7 practise, W9 introduce, W9 practise
+  No tool execution. · assessment/quizzes/quiz/QUIZ-10.ncl · check 1 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise, W9 introduce, W9 practise
+- CMP:diagnose-discrepancy → CMP:trace-behavior · **ok** · earlier / sufficient · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · lecture · PLAN-10/lecture · introduce · unknown · unknown · PLAN-10/lecture · form unspecified · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise, W9 introduce, W9 practise
+- CMP:diagnose-discrepancy → CMP:trace-behavior · **ok** · earlier / sufficient · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Week 10 boundary · timing week-end · check · apply · independent · Predict conflicting observations and identify disconfirming evidence · Access to diffs allowed. · design/assessment/exam.md#L27-L31 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise, W9 introduce, W9 practise
+- CMP:diagnose-discrepancy → CMP:trace-behavior · **ok** · earlier / sufficient · [W11](plans/plan/PLAN-11/README.md) · [limits](#plan-11) · exam · 2–4 min · interpret · timing week-end · check · changed-case · independent · Explain how the observed result affects the diagnosis · Compare the observation with the predictions even if it agrees with the report. · design/assessment/grading.md#L62-L66 · → CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · design/competencies/cmp/diagnose-discrepancy.md#L12-L18 · earlier teaching W2 introduce, W5 introduce, W6 introduce, W6 practise, W9 introduce, W9 practise
 
 **Authored · used**
 
@@ -813,13 +831,10 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
   No tool execution. · assessment/quizzes/quiz/QUIZ-03.ncl · check 4 · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
 - CMP:verify-deployment · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · EX@LAB-03//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-03//EX-04 · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
 - CMP:verify-deployment · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · repair · exercise EX-04 · activity repair · operation deploy-patch · assume · apply · unknown · Staging procedure provided. · labs/lab-03/lab/exercises/exercise-04/exercise.ncl · repair.operations deploy-patch · Verify the serving revision before attributing persistence to the patch. · proficiency unresolved · earlier teaching W2 introduce · later teaching W4 practise, W5 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · EX@LAB-04//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-03 · earlier teaching W2 introduce · later teaching W4 practise, W5 practise · uncertain teaching W4 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · practise · unknown · guided · ACT@LAB-04//EX-01//verify-build · proficiency unresolved · earlier teaching W2 introduce · later teaching W5 practise · uncertain teaching W4 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-01//build-demo · check CHECK@LAB-04//EX-01//build-demo · check · unknown · guided · CHECK@LAB-04//EX-01//build-demo · earlier teaching W2 introduce, W4 practise · later teaching W5 practise · uncertain teaching W4 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · practise · unknown · guided · ACT@LAB-04//EX-03//retest · proficiency unresolved · earlier teaching W2 introduce · later teaching W5 practise · uncertain teaching W4 practise
-- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · assume · unknown · unknown · ACT@LAB-04//EX-03//retest · proficiency unresolved · earlier teaching W2 introduce, W4 practise · later teaching W5 practise · uncertain teaching W4 practise
+- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · EX@LAB-04//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-03 · earlier teaching W2 introduce · later teaching W5 practise · uncertain teaching W4 practise
+- CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · assume · unknown · unknown · ACT@LAB-04//EX-03//retest · proficiency unresolved · earlier teaching W2 introduce · later teaching W5 practise · uncertain teaching W4 practise
 - CMP:verify-deployment · **unknown** · earlier / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · software-project · Sprint release · timing unknown · practise · apply · unknown · Make the released increment accessible to the customer and TA · Agreed access method allowed.
-  One laptop check cannot establish continued availability. · external/swp_26/Assignment_04.md#L233-L244 · earlier teaching W2 introduce · later teaching W5 practise · uncertain teaching W4 practise
+  One laptop check cannot establish continued availability. · external/swp_26/Assignment_04.md#L233-L244 · earlier teaching W2 introduce · later teaching W5 practise
 - CMP:verify-deployment · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · quiz · QUIZ-05 · timing quiz-start · check · apply · independent · Match a staging response to its build · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · assessment/quizzes/quiz/QUIZ-05.ncl · check 3 · earlier teaching W2 introduce, W4 practise · uncertain teaching W5 practise
 - CMP:verify-deployment · **unknown** · earlier / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · software-project · 2026 customer access · timing unknown · practise · apply · unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · external/swp_26/Assignment_05.md#L279 · earlier teaching W2 introduce, W4 practise
@@ -1023,7 +1038,6 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//judge-unseen-case · practise · unknown · independent · ACT@PLAN-07//forecast-counts · later teaching W7 practise, W8 introduce · uncertain teaching W7 practise
 - CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//choose · exercise EX-04 · activity choose · operation OP@LAB-07//EX-04//ACT:choose//choose-pair-predict · practise · unknown · guided · ACT@LAB-07//EX-04//choose · earlier teaching W7 practise · later teaching W8 introduce
 - CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · assume · unknown · guided · ACT@LAB-07//EX-04//judge · earlier teaching W7 practise · later teaching W8 introduce
-- CMP:evaluate-check → CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · practise · unknown · guided · ACT@LAB-07//EX-04//vary · proficiency unresolved · → CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/evaluate-check.md#L12-L20 · earlier teaching W7 practise · later teaching W8 introduce
 - CMP:evaluate-check → CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · CHECK@LAB-07//EX-04//repeat-demo · check CHECK@LAB-07//EX-04//repeat-demo · check · apply · guided · Show a wrong split passing the total · Example visible. · labs/lab-07/lab/exercises/exercise-04/exercise.ncl · repeat-demo · → CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/evaluate-check.md#L12-L20 · earlier teaching W7 practise · later teaching W8 introduce
 - CMP:evaluate-check → CONCEPT@TOPIC:testing//test-oracle · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · quiz · Proposed paper claim · check quiz · timing unknown · check · changed-case · independent · Judge a different claim · Paper inputs supplied.
   Separate from QUIZ-07. · design/plans/plan/PLAN-07/plan.ncl · checks.quiz · → CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/evaluate-check.md#L12-L20 · later teaching W8 introduce · uncertain teaching W7 practise
@@ -1057,6 +1071,287 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 ### Item 31
 
+[LVL@CMP:diagnose-discrepancy//challenge-explanation/basic · Diagnose the cause of a discrepancy (challenge-explanation/basic)](competencies/cmp/diagnose-discrepancy.md)
+
+**Planned · used**
+
+- LVL@CMP:diagnose-discrepancy//challenge-explanation/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · practise · unknown · guided · ACT@LAB-07//EX-03//explain
+
+**Authored · unused**
+
+### Item 32
+
+[LVL@CMP:diagnose-discrepancy//compare-causes/basic · Diagnose the cause of a discrepancy (compare-causes/basic)](competencies/cmp/diagnose-discrepancy.md)
+
+**Planned · used**
+
+- LVL@CMP:diagnose-discrepancy//compare-causes/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//predict · exercise EX-03 · activity predict · operation OP@LAB-07//EX-03//ACT:predict//predict-stored-choice · practise · unknown · independent · ACT@LAB-07//EX-03//predict
+
+**Authored · unused**
+
+### Item 33
+
+[LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · Diagnose the cause of a discrepancy (explain-mechanism/basic)](competencies/cmp/diagnose-discrepancy.md)
+
+**Planned · used**
+
+- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//compare-mount · practise · unknown · guided · ACT@LAB-03//EX-03//compare · later teaching W7 practise
+- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-04//mount-demo · check CHECK@LAB-03//EX-04//mount-demo · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · later teaching W7 practise · uncertain teaching W3 practise
+- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//trace-divergence · practise · unknown · guided · ACT@PLAN-07//forecast-counts · earlier teaching W3 practise · later teaching W7 practise
+- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows · practise · unknown · guided · ACT@LAB-07//EX-03//explain · earlier teaching W3 practise, W7 practise
+- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-03//replay-demo · check CHECK@LAB-07//EX-03//replay-demo · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W3 practise, W7 practise
+
+**Authored · unused**
+
+### Item 34
+
+[LVL@CMP:evaluate-check//find-escape/basic · Judge whether a check can detect a violation (find-escape/basic)](competencies/cmp/evaluate-check.md)
+
+**Planned · used**
+
+- LVL@CMP:evaluate-check//find-escape/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//judge-unseen-case · practise · unknown · independent · ACT@PLAN-07//forecast-counts
+- LVL@CMP:evaluate-check//find-escape/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-04//repeat-demo · check CHECK@LAB-07//EX-04//repeat-demo · check · unknown · guided · CHECK@LAB-07//EX-04//repeat-demo · earlier teaching W7 practise
+- LVL@CMP:evaluate-check//find-escape/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-04//claim · check CHECK@LAB-07//EX-04//claim · check · unknown · unknown · CHECK@LAB-07//EX-04//claim · earlier teaching W7 practise
+
+**Authored · unused**
+
+### Item 35
+
+[LVL@CMP:evaluate-check//strengthen-check/basic · Judge whether a check can detect a violation (strengthen-check/basic)](competencies/cmp/evaluate-check.md)
+
+**Planned · used**
+
+- LVL@CMP:evaluate-check//strengthen-check/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//vary · exercise EX-04 · activity vary · operation OP@LAB-07//EX-04//ACT:vary//predict-partner-output · practise · unknown · guided · ACT@LAB-07//EX-04//vary
+
+**Authored · unused**
+
+### Item 36
+
+[LVL@CMP:evaluate-repairs//compare-runs/basic · Evaluate competing repairs (compare-runs/basic)](competencies/cmp/evaluate-repairs.md)
+
+**Planned · used**
+
+- LVL@CMP:evaluate-repairs//compare-runs/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//run-both-functions · practise · unknown · guided · ACT@LAB-07//EX-04//judge
+
+**Authored · unused**
+
+### Item 37
+
+[LVL@CMP:evaluate-repairs//judge-criteria/basic · Evaluate competing repairs (judge-criteria/basic)](competencies/cmp/evaluate-repairs.md)
+
+**Planned · used**
+
+- LVL@CMP:evaluate-repairs//judge-criteria/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · practise · unknown · guided · ACT@LAB-07//EX-04//judge
+
+**Authored · unused**
+
+### Item 38
+
+[LVL@CMP:evaluate-repairs//predict-patches/basic · Evaluate competing repairs (predict-patches/basic)](competencies/cmp/evaluate-repairs.md)
+
+**Planned · used**
+
+- LVL@CMP:evaluate-repairs//predict-patches/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//choose · exercise EX-04 · activity choose · operation OP@LAB-07//EX-04//ACT:choose//choose-pair-predict · practise · unknown · guided · ACT@LAB-07//EX-04//choose
+
+**Authored · unused**
+
+### Item 39
+
+[LVL@CMP:inspect-stored-state//compare-rows/basic · Inspect stored state for a specific case (compare-rows/basic)](competencies/cmp/inspect-stored-state.md)
+
+**Planned · used**
+
+- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · introduce · unknown · unknown · ACT@PLAN-07//lookup · form unspecified
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · practise · unknown · guided · ACT@LAB-03//EX-03//compare · later teaching W3 practise, W7 introduce, W7 practise · uncertain teaching W3 practise
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · practise · unknown · guided · ACT@LAB-03//EX-03//compare · earlier teaching W3 practise · later teaching W7 introduce, W7 practise · uncertain teaching W3 practise
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · practise · unknown · guided · ACT@LAB-03//EX-04//repair · later teaching W3 practise, W7 introduce, W7 practise · uncertain teaching W3 practise
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · practise · unknown · guided · ACT@LAB-03//EX-04//repair · earlier teaching W3 practise · later teaching W7 introduce, W7 practise · uncertain teaching W3 practise
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//join-accounts · practise · unknown · guided · ACT@LAB-07//EX-02//join · earlier teaching W3 practise, W7 introduce
+- LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-02//filter-demo · check CHECK@LAB-07//EX-02//filter-demo · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · earlier teaching W3 practise, W7 introduce, W7 practise
+
+**Authored · unused**
+
+### Item 40
+
+[LVL@CMP:inspect-stored-state//compare-rows/intermediate · Inspect stored state for a specific case (compare-rows/intermediate)](competencies/cmp/inspect-stored-state.md)
+
+**Planned · used**
+
+- LVL@CMP:inspect-stored-state//compare-rows/intermediate · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//adapt-lookup · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · later teaching W7 practise
+- LVL@CMP:inspect-stored-state//compare-rows/intermediate · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//repeat-lookup · practise · unknown · independent · ACT@LAB-07//EX-02//inspect · earlier teaching W7 practise
+
+**Authored · unused**
+
+### Item 41
+
+[LVL@CMP:inspect-stored-state//select-record/basic · Inspect stored state for a specific case (select-record/basic)](competencies/cmp/inspect-stored-state.md)
+
+**Planned · introduced only**
+
+- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//filter-choices · introduce · unknown · unknown · ACT@PLAN-07//lookup · form unspecified
+
+**Authored · unused**
+
+### Item 42
+
+[LVL@CMP:judge-compliance//judge-observations/basic · Judge compliance with supplied quality criteria (judge-observations/basic)](competencies/cmp/judge-compliance.md)
+
+**Planned · used**
+
+- LVL@CMP:judge-compliance//judge-observations/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-04//judge · exercise EX-04 · activity judge · operation OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun · practise · unknown · guided · ACT@LAB-07//EX-04//judge
+
+**Authored · unused**
+
+### Item 43
+
+[LVL@CMP:localize-reachability-failure//bound-failure/basic · Localize a service reachability failure (bound-failure/basic)](competencies/cmp/localize-reachability-failure.md)
+
+**Planned · used**
+
+- LVL@CMP:localize-reachability-failure//bound-failure/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//explain-destinations · practise · unknown · guided · ACT@LAB-04//EX-02//probe
+
+**Authored · unused**
+
+### Item 44
+
+[LVL@CMP:localize-reachability-failure//compare-probes/basic · Localize a service reachability failure (compare-probes/basic)](competencies/cmp/localize-reachability-failure.md)
+
+**Planned · used**
+
+- LVL@CMP:localize-reachability-failure//compare-probes/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · ACT@LAB-04//EX-02//probe · uncertain teaching W4 practise
+- LVL@CMP:localize-reachability-failure//compare-probes/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//repeat-requests · practise · unknown · guided · ACT@LAB-04//EX-03//retest · uncertain teaching W4 practise
+- LVL@CMP:localize-reachability-failure//compare-probes/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · check CHECK@LAB-04//EX-03//route-demo · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · earlier teaching W4 practise · uncertain teaching W4 practise
+
+**Authored · unused**
+
+### Item 45
+
+[LVL@CMP:locate-code//find-handler/basic · Locate code by responsibility (find-handler/basic)](competencies/cmp/locate-code.md)
+
+**Planned · used**
+
+- LVL@CMP:locate-code//find-handler/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//trace-handler-write · practise · unknown · guided · ACT@LAB-07//EX-02//join
+
+**Authored · unused**
+
+### Item 46
+
+[LVL@CMP:locate-code//follow-calls/basic · Locate code by responsibility (follow-calls/basic)](competencies/cmp/locate-code.md)
+
+**Planned · used**
+
+- LVL@CMP:locate-code//follow-calls/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//follow-results-handler · practise · unknown · guided · ACT@LAB-07//EX-02//page
+
+**Authored · unused**
+
+### Item 47
+
+[LVL@CMP:reconcile-metric//match-population/basic · Reconcile a metric with its source records (match-population/basic)](competencies/cmp/reconcile-metric.md)
+
+**Planned · used**
+
+- [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified
+- LVL@CMP:reconcile-metric//match-population/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//group-filtered-choices · practise · unknown · guided · ACT@LAB-07//EX-03//compare · earlier teaching W7 introduce
+- LVL@CMP:reconcile-metric//match-population/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-03//replay-demo · check CHECK@LAB-07//EX-03//replay-demo · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W7 introduce, W7 practise
+
+**Authored · unused**
+
+### Item 48
+
+[LVL@CMP:reconcile-metric//recompute-metric/basic · Reconcile a metric with its source records (recompute-metric/basic)](competencies/cmp/reconcile-metric.md)
+
+**Planned · used**
+
+- LVL@CMP:reconcile-metric//recompute-metric/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · practise · unknown · guided · ACT@LAB-07//EX-02//page · uncertain teaching W7 practise
+- LVL@CMP:reconcile-metric//recompute-metric/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//predict-faulty-counts · practise · unknown · guided · ACT@LAB-07//EX-03//compare · later teaching W7 practise · uncertain teaching W7 practise
+- LVL@CMP:reconcile-metric//recompute-metric/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows · practise · unknown · guided · ACT@LAB-07//EX-03//explain · earlier teaching W7 practise · uncertain teaching W7 practise
+
+**Authored · unused**
+
+### Item 49
+
+[LVL@CMP:recover-service//capture-baseline/basic · Recover one service without losing state (capture-baseline/basic)](competencies/cmp/recover-service.md)
+
+**Planned · used**
+
+- LVL@CMP:recover-service//capture-baseline/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-01//baseline · exercise EX-01 · activity baseline · operation OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · practise · unknown · guided · ACT@LAB-03//EX-01//baseline · uncertain teaching W3 practise
+- LVL@CMP:recover-service//capture-baseline/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//record-baseline · practise · unknown · guided · ACT@LAB-03//EX-02//recover · uncertain teaching W3 practise
+
+**Authored · unused**
+
+### Item 50
+
+[LVL@CMP:recover-service//isolate-restart/basic · Recover one service without losing state (isolate-restart/basic)](competencies/cmp/recover-service.md)
+
+**Planned · used**
+
+- LVL@CMP:recover-service//isolate-restart/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//restart-hung-app · practise · unknown · guided · ACT@LAB-03//EX-02//recover
+
+**Authored · unused**
+
+### Item 51
+
+[LVL@CMP:recover-service//verify-recovery/basic · Recover one service without losing state (verify-recovery/basic)](competencies/cmp/recover-service.md)
+
+**Planned · used**
+
+- LVL@CMP:recover-service//verify-recovery/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//retry-and-verify · practise · unknown · guided · ACT@LAB-03//EX-02//recover
+- LVL@CMP:recover-service//verify-recovery/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · assessment · CHECK@LAB-03//EX-02//recovery-demo · check CHECK@LAB-03//EX-02//recovery-demo · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo · earlier teaching W3 practise
+
+**Authored · unused**
+
+### Item 52
+
+[LVL@CMP:run-known-revision//start-and-check/basic · Run a known revision (start-and-check/basic)](competencies/cmp/run-known-revision.md)
+
+**Planned · used**
+
+- LVL@CMP:run-known-revision//start-and-check/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//start-and-launch · practise · unknown · guided · ACT@LAB-07//EX-01//start · later teaching W7 practise
+- LVL@CMP:run-known-revision//start-and-check/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · practise · unknown · guided · ACT@LAB-07//EX-01//start · earlier teaching W7 practise
+
+**Authored · unused**
+
+### Item 53
+
+[LVL@CMP:trace-behavior//compare-trace/basic · Trace system behavior (compare-trace/basic)](competencies/cmp/trace-behavior.md)
+
+**Planned · used**
+
+- LVL@CMP:trace-behavior//compare-trace/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · practise · unknown · guided · ACT@LAB-04//EX-02//probe · later teaching W7 practise
+- LVL@CMP:trace-behavior//compare-trace/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//record-replay-inputs · practise · unknown · guided · ACT@LAB-07//EX-03//compare · earlier teaching W4 practise
+
+**Authored · unused**
+
+### Item 54
+
+[LVL@CMP:trace-behavior//match-events/basic · Trace system behavior (match-events/basic)](competencies/cmp/trace-behavior.md)
+
+**Planned · used**
+
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-02//probe · exercise EX-02 · activity probe · operation OP@LAB-04//EX-02//ACT:probe//match-control-event · practise · unknown · guided · ACT@LAB-04//EX-02//probe · later teaching W7 practise · uncertain teaching W4 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//match-events · practise · unknown · guided · ACT@LAB-04//EX-03//retest · later teaching W7 practise · uncertain teaching W4 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-03//route-demo · check CHECK@LAB-04//EX-03//route-demo · check · unknown · guided · CHECK@LAB-04//EX-03//route-demo · earlier teaching W4 practise · later teaching W7 practise · uncertain teaching W4 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-01//start · exercise EX-01 · activity start · operation OP@LAB-07//EX-01//ACT:start//reload-and-match · practise · unknown · guided · ACT@LAB-07//EX-01//start · earlier teaching W4 practise · uncertain teaching W7 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-01//baseline-check · check CHECK@LAB-07//EX-01//baseline-check · check · unknown · guided · CHECK@LAB-07//EX-01//baseline-check · earlier teaching W4 practise, W7 practise · uncertain teaching W7 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//match-request-id · practise · unknown · guided · ACT@LAB-07//EX-02//join · earlier teaching W4 practise · uncertain teaching W7 practise
+- LVL@CMP:trace-behavior//match-events/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-02//filter-demo · check CHECK@LAB-07//EX-02//filter-demo · check · unknown · guided · CHECK@LAB-07//EX-02//filter-demo · earlier teaching W4 practise, W7 practise · uncertain teaching W7 practise
+
+**Authored · unused**
+
+### Item 55
+
+[LVL@CMP:verify-deployment//match-build/basic · Verify a deployed revision (match-build/basic)](competencies/cmp/verify-deployment.md)
+
+**Planned · used**
+
+- LVL@CMP:verify-deployment//match-build/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · practise · unknown · guided · ACT@LAB-04//EX-01//verify-build · uncertain teaching W4 practise
+- LVL@CMP:verify-deployment//match-build/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-01//build-demo · check CHECK@LAB-04//EX-01//build-demo · check · unknown · guided · CHECK@LAB-04//EX-01//build-demo · earlier teaching W4 practise · uncertain teaching W4 practise
+- LVL@CMP:verify-deployment//match-build/basic · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · practise · unknown · guided · ACT@LAB-04//EX-03//retest · uncertain teaching W4 practise
+
+**Authored · unused**
+
+### Item 56
+
 [PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · A replacement can reuse mounted data](../wiki/containers/storage.md#replacement-reuses-mounted-data)
 
 **Planned · used**
@@ -1070,7 +1365,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 32
+### Item 57
 
 [PRIN@TOPIC:containers/storage//restart-preserves-writable-layer · A container keeps its writable layer across restarts](../wiki/containers/storage.md#restart-preserves-writable-layer)
 
@@ -1082,7 +1377,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 33
+### Item 58
 
 [PRIN@TOPIC:database//latest-accepted-update · The latest accepted update determines a replacement value](../wiki/database.md#latest-accepted-update)
 
@@ -1109,7 +1404,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - PRIN@TOPIC:database//latest-accepted-update · **unknown** · earlier / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Results requirement · exercise EX-03 · timing unknown · assume · apply · independent · Predict both counts after closure · Only current votes in the selected poll count.
   Include zeros. · labs/lab-10/docs/functional-requirements/fr/FR-005.md#behavior · earlier teaching W1 practise, W2 practise, W7 introduce
 
-### Item 34
+### Item 59
 
 [PRIN@TOPIC:database//moving-preserves-total · Moving one item between groups preserves the total](../wiki/database.md#moving-preserves-total)
 
@@ -1125,7 +1420,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 - PRIN@TOPIC:database//moving-preserves-total · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Draft exercise · exercise EX-02 · timing unknown · assume · explain · unknown · Explain why the switch preserves two votes · Expected and wrong allocations supplied. · labs/lab-08/lab/exercises/exercise-02/exercise.ncl · Draft exercise
 
-### Item 35
+### Item 60
 
 [PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../wiki/networking.md#loopback-only-publication)
 
@@ -1141,7 +1436,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 36
+### Item 61
 
 [TOOL@TOPIC:backend//fastapi · FastAPI](../wiki/backend.md#fastapi)
 
@@ -1151,7 +1446,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 37
+### Item 62
 
 [TOOL@TOPIC:backend//python-debugger · Python debugger](../wiki/backend.md#python-debugger)
 
@@ -1171,7 +1466,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - TOOL@TOPIC:backend//python-debugger · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lab · Draft exercise · exercise EX-01 · timing unknown · practise · procedure · unknown · Start the API under the local debugger · No launch command. · labs/lab-06/lab/exercises/exercise-01/exercise.ncl · Draft exercise · earlier teaching W5 practise · uncertain teaching W6 practise
 - TOOL@TOPIC:backend//python-debugger · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lab · Draft exercise · exercise EX-04 · timing unknown · practise · apply · independent · Choose a breakpoint · Student selects the stop for the supplied closed-poll switch. · labs/lab-06/lab/exercises/exercise-04/exercise.ncl · Draft exercise · earlier teaching W5 practise · uncertain teaching W6 practise
 
-### Item 38
+### Item 63
 
 [TOOL@TOPIC:backend//swagger-ui · Swagger UI](../wiki/backend.md#swagger-ui)
 
@@ -1179,7 +1474,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 39
+### Item 64
 
 [TOOL@TOPIC:browser//browser · Browser](../wiki/browser.md#browser)
 
@@ -1199,7 +1494,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - TOOL@TOPIC:browser//browser · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Draft exercise · exercise EX-01 · timing unknown · practise · procedure · unknown · Locate both results links · Poll list specified. · labs/lab-02/lab/exercises/exercise-01/exercise.ncl · Draft exercise · later teaching W5 practise
 - TOOL@TOPIC:browser//browser · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Draft exercise · exercise EX-01 · timing unknown · practise · procedure · unknown · Select the owner and open the poll · Owner account supplied. · labs/lab-05/lab/exercises/exercise-01/exercise.ncl · Draft exercise · earlier teaching W2 practise
 
-### Item 40
+### Item 65
 
 [TOOL@TOPIC:browser//browser-devtools · Browser DevTools](../wiki/browser.md#browser-devtools)
 
@@ -1216,7 +1511,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 - TOOL@TOPIC:browser//browser-devtools · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · inspect · exercise EX-02 · activity inspect · operation capture-switch · assume · procedure · unknown · Preservation requested before the switch. · labs/lab-07/lab/exercises/exercise-02/README.md#try-the-trace-yourself · Retain the vote exchange across navigation.
 
-### Item 41
+### Item 66
 
 [TOOL@TOPIC:containers/storage//docker · Docker](../wiki/containers/storage.md#docker)
 
@@ -1230,7 +1525,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 - TOOL@TOPIC:containers/storage//docker · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lab · Draft exercise · exercise EX-01 · timing unknown · practise · procedure · unknown · Reach the daemon · No probe supplied. · labs/lab-01/lab/exercises/exercise-01/exercise.ncl · Draft exercise
 
-### Item 42
+### Item 67
 
 [TOOL@TOPIC:containers/storage//docker-compose · Docker Compose](../wiki/containers/storage.md#docker-compose)
 
@@ -1259,7 +1554,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - TOOL@TOPIC:containers/storage//docker-compose · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Start dev · exercise EX-02 · timing unknown · practise · procedure · guided · Start one copy at a time · Commands provided.
   Ports shared, volumes separated by directory. · labs/lab-10/lab/setup.md#L16-L32 · earlier teaching W3 practise
 
-### Item 43
+### Item 68
 
 [TOOL@TOPIC:database//pgadmin · pgAdmin](../wiki/database.md#pgadmin)
 
@@ -1274,7 +1569,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 44
+### Item 69
 
 [TOOL@TOPIC:database//postgresql · PostgreSQL](../wiki/database.md#postgresql)
 
@@ -1282,7 +1577,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 45
+### Item 70
 
 [TOOL@TOPIC:database//psql · psql](../wiki/database.md#psql)
 
@@ -1302,7 +1597,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - TOOL@TOPIC:database//psql · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Storage inspection · exercise EX-03 · timing unknown · practise · procedure · guided · Inspect current choices · Optional table command.
   No SQL authoring requirement. · labs/lab-10/lab/setup.md#L44-L53
 
-### Item 46
+### Item 71
 
 [TOOL@TOPIC:devshell//direnv · direnv](../wiki/devshell.md#direnv)
 
@@ -1312,7 +1607,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 47
+### Item 72
 
 [TOOL@TOPIC:devshell//gitlens · GitLens](../wiki/devshell.md#gitlens)
 
@@ -1320,7 +1615,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 48
+### Item 73
 
 [TOOL@TOPIC:devshell//nickel · Nickel](../wiki/devshell.md#nickel)
 
@@ -1328,7 +1623,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 49
+### Item 74
 
 [TOOL@TOPIC:devshell//nix · Nix](../wiki/devshell.md#nix)
 
@@ -1343,7 +1638,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - TOOL@TOPIC:devshell//nix · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lab · Draft exercise · exercise EX-01 · timing unknown · practise · procedure · unknown · Activate the shell · No command supplied. · labs/lab-01/lab/exercises/exercise-01/exercise.ncl · Draft exercise · uncertain teaching W1 practise
 - TOOL@TOPIC:devshell//nix · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lab · Draft exercise · exercise EX-03 · timing unknown · practise · procedure · unknown · Activate the shell · Repeat before the smoke test. · labs/lab-01/lab/exercises/exercise-03/exercise.ncl · Draft exercise · uncertain teaching W1 practise
 
-### Item 50
+### Item 75
 
 [TOOL@TOPIC:devshell//pnpm · pnpm](../wiki/devshell.md#pnpm)
 
@@ -1353,7 +1648,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 51
+### Item 76
 
 [TOOL@TOPIC:devshell//vs-code · VS Code](../wiki/devshell.md#vs-code)
 
@@ -1365,7 +1660,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 52
+### Item 77
 
 [TOOL@TOPIC:integration//git · Git](../wiki/integration.md#git)
 
@@ -1399,7 +1694,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - TOOL@TOPIC:integration//git · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Copy preparation · exercise EX-02 · timing unknown · assume · procedure · guided · Record revision and check cleanliness · Commands supplied.
   Extracted copies exclude .git. · labs/lab-10/lab/setup.md#prepare-the-copies · earlier teaching W1 practise, W2 practise, W8 practise
 
-### Item 53
+### Item 78
 
 [TOOL@TOPIC:integration//github · GitHub](../wiki/integration.md#github)
 
@@ -1425,7 +1720,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - TOOL@TOPIC:integration//github · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lab · Draft exercise · exercise EX-03 · timing unknown · practise · apply · unknown · Review a pull request · Inspect the supplied diff. · labs/lab-01/lab/exercises/exercise-03/exercise.ncl · Draft exercise · later teaching W2 practise · uncertain teaching W1 practise
 - TOOL@TOPIC:integration//github · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Draft exercise · exercise EX-03 · timing unknown · practise · procedure · unknown · Merge after review · Inspect diff and CI first. · labs/lab-02/lab/exercises/exercise-03/exercise.ncl · Draft exercise · earlier teaching W1 practise
 
-### Item 54
+### Item 79
 
 [TOOL@TOPIC:integration//github-actions · GitHub Actions](../wiki/integration.md#github-actions)
 
@@ -1437,7 +1732,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 - TOOL@TOPIC:integration//github-actions · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Draft exercise · exercise EX-03 · timing unknown · practise · procedure · unknown · Run the changed workflow against faulty behavior · No trigger instructions. · labs/lab-08/lab/exercises/exercise-03/exercise.ncl · Draft exercise
 
-### Item 55
+### Item 80
 
 [TOOL@TOPIC:integration//lab-script · Course script (./lab)](../wiki/integration.md#lab-script)
 
@@ -1448,7 +1743,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 56
+### Item 81
 
 [TOOL@TOPIC:networking//curl · curl](../wiki/networking.md#curl)
 
@@ -1474,7 +1769,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 57
+### Item 82
 
 [TOOL@TOPIC:observability//openobserve · OpenObserve](../wiki/observability.md#openobserve)
 
@@ -1500,7 +1795,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - TOOL@TOPIC:observability//openobserve · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Request match · exercise EX-03 · timing unknown · practise · procedure · guided · Match response ID to a log event · Filter and fallback Compose logs supplied.
   Publication can lag. · labs/lab-10/lab/setup.md#match-a-request · earlier teaching W6 practise, W9 practise
 
-### Item 58
+### Item 83
 
 [TOOL@TOPIC:python//poe · Poe the Poet (poe)](../wiki/python.md#poe)
 
@@ -1508,7 +1803,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 59
+### Item 84
 
 [TOOL@TOPIC:python//pyright · Pyright](../wiki/python.md#pyright)
 
@@ -1516,7 +1811,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 60
+### Item 85
 
 [TOOL@TOPIC:python//python-interpreter · Python interpreter](../wiki/python.md#python-interpreter)
 
@@ -1537,7 +1832,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - TOOL@TOPIC:python//python-interpreter · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lab · Draft exercise · exercise EX-02 · timing unknown · practise · procedure · unknown · Run the counter · Supplied counter referenced. · labs/lab-01/lab/exercises/exercise-02/exercise.ncl · Draft exercise · later teaching W2 practise
 - TOOL@TOPIC:python//python-interpreter · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Draft exercise · exercise EX-02 · timing unknown · practise · procedure · unknown · Run the tally test · Test referenced without invocation. · labs/lab-02/lab/exercises/exercise-02/exercise.ncl · Draft exercise · earlier teaching W1 practise
 
-### Item 61
+### Item 86
 
 [TOOL@TOPIC:python//ruff · Ruff](../wiki/python.md#ruff)
 
@@ -1545,7 +1840,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 62
+### Item 87
 
 [TOOL@TOPIC:python//ty · ty](../wiki/python.md#ty)
 
@@ -1553,7 +1848,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 63
+### Item 88
 
 [TOOL@TOPIC:python//uv · uv](../wiki/python.md#uv)
 
@@ -1567,7 +1862,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 64
+### Item 89
 
 [TOOL@TOPIC:shell//jq · jq](../wiki/shell.md#jq)
 
@@ -1575,7 +1870,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 65
+### Item 90
 
 [TOOL@TOPIC:shell//ripgrep · ripgrep](../wiki/shell.md#ripgrep)
 
@@ -1583,7 +1878,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 66
+### Item 91
 
 [TOOL@TOPIC:shell//terminal-and-shell · Terminal and shell](../wiki/shell.md#terminal-and-shell)
 
@@ -1602,7 +1897,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 - TOOL@TOPIC:shell//terminal-and-shell · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lab · Draft exercise · exercise EX-03 · timing unknown · assume · procedure · unknown · Open a fresh terminal · Required for the repeat run. · labs/lab-01/lab/exercises/exercise-03/exercise.ncl · Draft exercise
 - TOOL@TOPIC:shell//terminal-and-shell · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · start · exercise EX-01 · activity start · operation start-and-launch · assume · procedure · guided · Supplied shell commands with locked dependencies. · labs/lab-07/lab/setup.md#L18-L26 · Export the checkout revision before Compose, uv, pnpm and Uvicorn startup.
 
-### Item 67
+### Item 92
 
 [TOOL@TOPIC:ssh//ssh · SSH](../wiki/ssh.md#ssh)
 
@@ -1620,7 +1915,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 68
+### Item 93
 
 [TOOL@TOPIC:testing//playwright · Playwright](../wiki/testing.md#playwright)
 
@@ -1628,7 +1923,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 69
+### Item 94
 
 [TOOL@TOPIC:testing//pytest · pytest](../wiki/testing.md#pytest)
 
@@ -1638,7 +1933,7 @@ See [weekly limits](#weekly-limits) for evidence boundaries.
 
 **Authored · unused**
 
-### Item 70
+### Item 95
 
 Adapt a Python assertion to compare both counts
 
@@ -1648,7 +1943,7 @@ Adapt a Python assertion to compare both counts
 
 - Adapt a Python assertion to compare both counts · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Draft exercise · exercise EX-03 · timing unknown · assume · apply · unknown · Edit the supplied test · No assertion syntax shown. · labs/lab-08/lab/exercises/exercise-03/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 71
+### Item 96
 
 Aggregate, log event and trace span
 
@@ -1659,7 +1954,7 @@ Aggregate, log event and trace span
 
 **Authored · unused**
 
-### Item 72
+### Item 97
 
 Authentication and session validity
 
@@ -1672,7 +1967,7 @@ Authentication and session validity
 - Authentication and session validity · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Evidence check · exercise EX-02 · timing unknown · check · explain · unknown · Establish whether the teacher was signed in · Use contract and event together. · labs/lab-05/lab/exercises/exercise-02/exercise.ncl · Evidence check · uncatalogued
 - Authentication and session validity · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Evidence check · exercise EX-04 · timing unknown · check · explain · unknown · Distinguish denial from a missing session · No expired-session replay specified. · labs/lab-05/lab/exercises/exercise-04/exercise.ncl · Evidence check · uncatalogued
 
-### Item 73
+### Item 98
 
 Caller frames and argument passing
 
@@ -1686,7 +1981,7 @@ Caller frames and argument passing
 - Caller frames and argument passing · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lab · Evidence check · exercise EX-03 · timing unknown · check · explain · unknown · Explain the second request’s caller and input · Second request parameters unspecified. · labs/lab-06/lab/exercises/exercise-03/exercise.ncl · Evidence check · uncatalogued
 - Caller frames and argument passing · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lab · Draft exercise · exercise EX-04 · timing unknown · practise · apply · unknown · Inspect caller and open flag · Revert, reset and repeat. · labs/lab-06/lab/exercises/exercise-04/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 74
+### Item 99
 
 Checkout versus embedded build identity
 
@@ -1701,7 +1996,7 @@ Checkout versus embedded build identity
 
 - Checkout versus embedded build identity · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · Evidence check · exercise EX-01 · activity verify-build · check · apply · unknown · Identify the first revision mismatch · Address missing build identity explicitly. · labs/lab-04/lab/exercises/exercise-01/exercise.ncl · Evidence check · uncatalogued
 
-### Item 75
+### Item 100
 
 Combine SQL predicates for poll and voter
 
@@ -1714,7 +2009,7 @@ Combine SQL predicates for poll and voter
 - Combine SQL predicates for poll and voter · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · inspect · exercise EX-02 · activity inspect · operation adapt-lookup · assume · apply · independent · Ben’s lookup supplied.
   Student chooses the changed filter. · labs/lab-07/lab/exercises/exercise-02/README.md#try-the-trace-yourself · Select Ana in 17 without including her unchanged vote in 18. · uncatalogued
 
-### Item 76
+### Item 101
 
 Committed changes visible to a fresh read
 
@@ -1724,7 +2019,7 @@ Committed changes visible to a fresh read
 
 - Committed changes visible to a fresh read · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · assume · explain · guided · Separate writer and reader sessions. · lectures/lecture-07/README.md#L40-L48 · Refresh after the writer commits to distinguish a stale read from a lost update. · uncatalogued
 
-### Item 77
+### Item 102
 
 Compare actual dispatch spacing with the workload schedule
 
@@ -1735,7 +2030,7 @@ Compare actual dispatch spacing with the workload schedule
 - Compare actual dispatch spacing with the workload schedule · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Draft exercise · exercise EX-04 · timing unknown · practise · apply · guided · Check spacing against recorded starts · 100 ms setting given.
   Configuration alone cannot establish achieved load. · labs/lab-09/lab/exercises/exercise-04/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 78
+### Item 103
 
 Compare an unrounded success fraction with an inclusive threshold
 
@@ -1746,7 +2041,7 @@ Compare an unrounded success fraction with an inclusive threshold
 - Compare an unrounded success fraction with an inclusive threshold · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Draft exercise · exercise EX-04 · timing unknown · assume · apply · unknown · Compare outcomes with 99% · Threshold supplied.
   Denominator must include timeouts and other failures. · labs/lab-09/lab/exercises/exercise-04/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 79
+### Item 104
 
 Compare signed-in teacher ID with the target poll owner ID
 
@@ -1757,7 +2052,7 @@ Compare signed-in teacher ID with the target poll owner ID
 - Compare signed-in teacher ID with the target poll owner ID · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Evidence check · exercise EX-03 · timing unknown · check · explain · unknown · Explain the compared identifiers and response · No faulty expression supplied in the draft. · labs/lab-05/lab/exercises/exercise-03/exercise.ncl · Evidence check · uncatalogued
 - Compare signed-in teacher ID with the target poll owner ID · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Draft exercise · exercise EX-04 · timing unknown · practise · apply · unknown · Inspect caller and both IDs before resuming · Corrected revision and second teacher supplied. · labs/lab-05/lab/exercises/exercise-04/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 80
+### Item 105
 
 Confirm frozen submission revision and receipt time
 
@@ -1767,7 +2062,7 @@ Confirm frozen submission revision and receipt time
 
 **Authored · unused**
 
-### Item 81
+### Item 106
 
 Connection failure versus HTTP response
 
@@ -1777,7 +2072,7 @@ Connection failure versus HTTP response
 
 **Authored · unused**
 
-### Item 82
+### Item 107
 
 Container identity versus process uptime
 
@@ -1792,7 +2087,7 @@ Container identity versus process uptime
 
 - Container identity versus process uptime · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · Evidence check · exercise EX-02 · activity recover · check · apply · unknown · Rule out a database restart · Show the retry, original vote and uptime. · labs/lab-03/lab/exercises/exercise-02/exercise.ncl · Evidence check · uncatalogued
 
-### Item 83
+### Item 108
 
 Correlate a client attempt with service events by request ID
 
@@ -1802,7 +2097,7 @@ Correlate a client attempt with service events by request ID
 
 - Correlate a client attempt with service events by request ID · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Draft exercise · exercise EX-02 · timing unknown · practise · procedure · guided · Find the timed-out attempt · Use the client ID recorded before dispatch when response headers are absent. · labs/lab-09/lab/exercises/exercise-02/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 84
+### Item 109
 
 Correlate a request with a fresh application event
 
@@ -1816,7 +2111,7 @@ Correlate a request with a fresh application event
 
 - Correlate a request with a fresh application event · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · Evidence check · exercise EX-03 · activity retest · check · apply · unknown · Match a fresh event · Verify the poll and viewer restriction separately. · labs/lab-04/lab/exercises/exercise-03/exercise.ncl · Evidence check · uncatalogued
 
-### Item 85
+### Item 110
 
 Directory path containment
 
@@ -1826,7 +2121,7 @@ Directory path containment
 
 **Authored · unused**
 
-### Item 86
+### Item 111
 
 Distinguish checkout state from the running build
 
@@ -1837,7 +2132,7 @@ Distinguish checkout state from the running build
 - Distinguish checkout state from the running build · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Draft exercise · exercise EX-04 · timing unknown · assume · explain · unknown · Distinguish merged code from serving code · Old staging build explicitly specified. · labs/lab-02/lab/exercises/exercise-04/exercise.ncl · Draft exercise · uncatalogued
 - Distinguish checkout state from the running build · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Evidence check · exercise EX-04 · timing unknown · check · explain · unknown · Explain stale results after merge · Show running revisions before and after deployment. · labs/lab-02/lab/exercises/exercise-04/exercise.ncl · Evidence check · uncatalogued
 
-### Item 87
+### Item 112
 
 Distinguish executed checks, skips and setup failures
 
@@ -1863,7 +2158,7 @@ Distinguish executed checks, skips and setup failures
 - CMP:interpret-ci-run → Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Draft exercise · exercise EX-02 · timing unknown · practise · apply · unknown · Map workflow steps to the requirement · Green run and matching source specified. · labs/lab-08/lab/exercises/exercise-02/exercise.ncl · Draft exercise · → Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/interpret-ci-run.md#L12-L18 · uncatalogued
 - Distinguish executed checks, skips and setup failures · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Draft exercise · exercise EX-03 · timing unknown · assume · recognize · unknown · Identify an assertion failure · A setup error would not show that the changed check detected the fault. · labs/lab-08/lab/exercises/exercise-03/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 88
+### Item 113
 
 Distinguish missing telemetry from an absent request
 
@@ -1873,7 +2168,7 @@ Distinguish missing telemetry from an absent request
 
 - Distinguish missing telemetry from an absent request · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Evidence check · exercise EX-02 · timing unknown · check · explain · unknown · Bound the conclusion from an empty search · No fallback procedure in the prompt. · labs/lab-09/lab/exercises/exercise-02/exercise.ncl · Evidence check · uncatalogued
 
-### Item 89
+### Item 114
 
 Distinguish the original commit from a copy label
 
@@ -1883,7 +2178,7 @@ Distinguish the original commit from a copy label
 
 - Distinguish the original commit from a copy label · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Run labels · exercise EX-02 · timing unknown · assume · explain · unknown · Identify the tested state · REVISION uses the copy name during startup. · labs/lab-10/lab/setup.md#L16-L26 · uncatalogued
 
-### Item 90
+### Item 115
 
 Equivalent starting state for independent patch trials
 
@@ -1894,7 +2189,7 @@ Equivalent starting state for independent patch trials
 - Equivalent starting state for independent patch trials · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Draft exercise · exercise EX-04 · timing unknown · assume · procedure · unknown · Restore the fixture for each patch and direction · Fresh fixtures required.
   No reset command. · labs/lab-08/lab/exercises/exercise-04/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 91
+### Item 116
 
 Executable lookup on PATH
 
@@ -1908,7 +2203,7 @@ Executable lookup on PATH
 
 - Executable lookup on PATH · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lab · Draft exercise · exercise EX-02 · timing unknown · assume · procedure · unknown · Locate the selected executable · Python named, lookup command absent. · labs/lab-01/lab/exercises/exercise-02/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 92
+### Item 117
 
 Execute a self-selected check on the changed case
 
@@ -1919,7 +2214,7 @@ Execute a self-selected check on the changed case
 
 **Authored · unused**
 
-### Item 93
+### Item 118
 
 Filter rows before grouping and counting by choice
 
@@ -1930,7 +2225,7 @@ Filter rows before grouping and counting by choice
 - [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · demonstrate · procedure · guided · Count current choices within a poll · Filtered SQL grouped by choice. · lectures/lecture-07/count.sql#L1-L6
 - Filter rows before grouping and counting by choice · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · compare · exercise EX-03 · activity compare · operation group-filtered-choices · assume · apply · guided · Supplied query and filter. · labs/lab-07/lab/exercises/exercise-03/README.md#replay-the-counts · Identify the extra row from poll 18. · uncatalogued
 
-### Item 94
+### Item 119
 
 Follow calls from an entry point to the responsible operation
 
@@ -1942,8 +2237,6 @@ Follow calls from an entry point to the responsible operation
   No tool execution. · assessment/quizzes/quiz/QUIZ-07.ncl · check 2 · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
 - CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · EX@LAB-07//EX-02 · exercise EX-02 · timing entry · assume · unknown · unknown · EX@LAB-07//EX-02 · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
 - CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//inspect · exercise EX-02 · activity inspect · operation OP@LAB-07//EX-02//ACT:inspect//locate-handler · assume · unknown · unknown · ACT@LAB-07//EX-02//inspect · proficiency unresolved · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
-- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//join · exercise EX-02 · activity join · operation OP@LAB-07//EX-02//ACT:join//trace-handler-write · practise · unknown · guided · ACT@LAB-07//EX-02//join · proficiency unresolved · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
-- CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//follow-results-handler · practise · unknown · guided · ACT@LAB-07//EX-02//page · proficiency unresolved · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
 
 **Authored · used**
 
@@ -1955,18 +2248,13 @@ Follow calls from an entry point to the responsible operation
 - CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · join · exercise EX-02 · activity join · operation trace-handler-write · practise · apply · guided · Find the vote write · Optional route through Polls.vote to save_vote. · labs/lab-07/lab/hints.md#trace-the-code · proficiency unresolved · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
 - CMP:locate-code → Follow calls from an entry point to the responsible operation · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · page · exercise EX-02 · activity page · operation follow-results-handler · assume · apply · guided · Trace the results call with hints available. · labs/lab-07/backend/application/use_cases.py#L51-L53 · Separate repository selection from tally allocation. · proficiency unresolved · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · uncatalogued
 
-### Item 95
+### Item 120
 
 Identify the counting unit and group its records by ID
 
 **Planned · used**
 
 - CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//group · activity group · introduce · unknown · unknown · ACT@PLAN-07//group · form unspecified · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
-- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · ACT@PLAN-07//group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · introduce · unknown · unknown · ACT@PLAN-07//group · proficiency unresolved · form unspecified · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
-- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-02//page · exercise EX-02 · activity page · operation OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · practise · unknown · guided · ACT@LAB-07//EX-02//page · proficiency unresolved · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
-- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//predict-faulty-counts · practise · unknown · guided · ACT@LAB-07//EX-03//compare · proficiency unresolved · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
-- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows · practise · unknown · guided · ACT@LAB-07//EX-03//explain · proficiency unresolved · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
-- CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · assessment · CHECK@LAB-07//EX-03//replay-demo · check CHECK@LAB-07//EX-03//replay-demo · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
 - CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · quiz · QUIZ-08 · timing quiz-start · check · apply · independent · Compute per-choice counts after a switch · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution. · assessment/quizzes/quiz/QUIZ-08.ncl · check 2 · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
 - CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lecture · PLAN-09/lecture · introduce · unknown · unknown · PLAN-09/lecture · form unspecified · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
@@ -1985,7 +2273,7 @@ Identify the counting unit and group its records by ID
 - CMP:reconcile-metric → Identify the counting unit and group its records by ID · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Evidence check · exercise EX-03 · timing unknown · check · explain · unknown · Explain distinct failures versus error records · Report both counts.
   No actual snapshot supplied. · labs/lab-09/lab/exercises/exercise-03/exercise.ncl · Evidence check · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · uncatalogued
 
-### Item 96
+### Item 121
 
 Interpret response status under the supplied API contract
 
@@ -1995,7 +2283,7 @@ Interpret response status under the supplied API contract
 
 - Interpret response status under the supplied API contract · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Draft exercise · exercise EX-02 · timing unknown · assume · explain · unknown · Interpret sign-in evidence · Contract referenced without response examples. · labs/lab-05/lab/exercises/exercise-02/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 97
+### Item 122
 
 Interpret vote response status against the API contract
 
@@ -2005,7 +2293,7 @@ Interpret vote response status against the API contract
 
 - Interpret vote response status against the API contract · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lab · Evidence check · exercise EX-02 · timing unknown · check · apply · unknown · Compare returned status with the contract · No status code specified in the draft. · labs/lab-06/lab/exercises/exercise-02/exercise.ncl · Evidence check · uncatalogued
 
-### Item 98
+### Item 123
 
 Invoke the supplied authorization tests
 
@@ -2015,7 +2303,7 @@ Invoke the supplied authorization tests
 
 - Invoke the supplied authorization tests · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Draft exercise · exercise EX-04 · timing unknown · practise · procedure · unknown · Run the authorization tests · No runner invocation in the draft. · labs/lab-05/lab/exercises/exercise-04/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 99
+### Item 124
 
 Invoke unit and regression checks
 
@@ -2025,7 +2313,7 @@ Invoke unit and regression checks
 
 - Invoke unit and regression checks · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lab · Draft exercise · exercise EX-03 · timing unknown · practise · procedure · unknown · Run both checks · No test invocation or assertions supplied. · labs/lab-06/lab/exercises/exercise-03/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 100
+### Item 125
 
 Join on account identity rather than display name
 
@@ -2035,7 +2323,7 @@ Join on account identity rather than display name
 
 - Join on account identity rather than display name · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lecture · lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//join-accounts · assume · recognize · guided · Supplied join with two matching display names. · lectures/lecture-07/join.sql#L1-L5 · Map voter_id to accounts.id to avoid confusing the two Sams. · uncatalogued
 
-### Item 101
+### Item 126
 
 Keep poll and voter fixed across lookup probes
 
@@ -2047,7 +2335,7 @@ Keep poll and voter fixed across lookup probes
 
 **Authored · unused**
 
-### Item 102
+### Item 127
 
 Keep replay edits separate from the frozen submission
 
@@ -2057,7 +2345,7 @@ Keep replay edits separate from the frozen submission
 
 **Authored · unused**
 
-### Item 103
+### Item 128
 
 Lab-specific resource retention policy
 
@@ -2067,7 +2355,7 @@ Lab-specific resource retention policy
 
 **Authored · unused**
 
-### Item 104
+### Item 129
 
 Map service logs to the stalled component
 
@@ -2078,7 +2366,7 @@ Map service logs to the stalled component
 
 **Authored · unused**
 
-### Item 105
+### Item 130
 
 Match a results link destination to its poll ID
 
@@ -2089,7 +2377,7 @@ Match a results link destination to its poll ID
 - Match a results link destination to its poll ID · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Draft exercise · exercise EX-02 · timing unknown · assume · apply · unknown · Identify the wrong destination · Compare both links before tracing history. · labs/lab-02/lab/exercises/exercise-02/exercise.ncl · Draft exercise · uncatalogued
 - Match a results link destination to its poll ID · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Draft exercise · exercise EX-03 · timing unknown · practise · apply · unknown · Test both destinations locally · Both expected targets supplied. · labs/lab-02/lab/exercises/exercise-03/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 106
+### Item 131
 
 Match response ID to application event
 
@@ -2101,7 +2389,7 @@ Match response ID to application event
 
 - Match response ID to application event · **unknown** · unknown / unknown · [W5](plans/plan/PLAN-05/README.md) · [limits](#plan-05) · lab · Draft exercise · exercise EX-02 · timing unknown · practise · apply · guided · Match the response to its event · Use the response ID. · labs/lab-05/lab/exercises/exercise-02/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 107
+### Item 132
 
 Match response ID to the request log
 
@@ -2115,7 +2403,7 @@ Match response ID to the request log
 - Match response ID to the request log · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · join · exercise EX-02 · activity join · operation match-request-id · assume · apply · guided · Optional header lookup hint. · labs/lab-07/lab/hints.md#match-one-request · The request ID identifies the exchange.
   Poll and voter identify storage. · uncatalogued
 
-### Item 108
+### Item 133
 
 Match revision identifiers across artifacts
 
@@ -2131,9 +2419,6 @@ Match revision identifiers across artifacts
 - CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · EX@LAB-03//EX-04 · exercise EX-04 · timing entry · assume · unknown · unknown · EX@LAB-03//EX-04 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
 - CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · repair · exercise EX-04 · activity repair · operation deploy-patch · assume · apply · unknown · Staging procedure provided. · labs/lab-03/lab/exercises/exercise-04/exercise.ncl · repair.operations deploy-patch · Verify the serving revision before attributing persistence to the patch. · proficiency unresolved · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
 - CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · EX@LAB-04//EX-03 · exercise EX-03 · timing entry · assume · unknown · unknown · EX@LAB-04//EX-03 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-01//verify-build · exercise EX-01 · activity verify-build · operation OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · practise · unknown · guided · ACT@LAB-04//EX-01//verify-build · proficiency unresolved · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · assessment · CHECK@LAB-04//EX-01//build-demo · check CHECK@LAB-04//EX-01//build-demo · check · unknown · guided · CHECK@LAB-04//EX-01//build-demo · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
-- CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · practise · unknown · guided · ACT@LAB-04//EX-03//retest · proficiency unresolved · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
 - CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · lab · ACT@LAB-04//EX-03//retest · exercise EX-03 · activity retest · operation OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · assume · unknown · unknown · ACT@LAB-04//EX-03//retest · proficiency unresolved · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
 - CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W4](plans/plan/PLAN-04/README.md) · [limits](#plan-04) · software-project · Sprint release · timing unknown · practise · apply · unknown · Make the released increment accessible to the customer and TA · Agreed access method allowed.
   One laptop check cannot establish continued availability. · external/swp_26/Assignment_04.md#L233-L244 · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
@@ -2148,7 +2433,7 @@ Match revision identifiers across artifacts
 - CMP:verify-deployment → Match revision identifiers across artifacts · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Draft exercise · exercise EX-04 · timing unknown · practise · apply · unknown · Compare staging with main and replay both links · Prepared mismatch.
   No deployment steps in draft. · labs/lab-02/lab/exercises/exercise-04/exercise.ncl · Draft exercise · → Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · uncatalogued
 
-### Item 109
+### Item 134
 
 Mount source, destination and write path
 
@@ -2176,7 +2461,7 @@ Mount source, destination and write path
 
 - Mount source, destination and write path · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · Evidence check · exercise EX-04 · activity repair · check · apply · unknown · Show volume identity and vote after each change · Also explain cleanup. · labs/lab-03/lab/exercises/exercise-04/exercise.ncl · Evidence check · uncatalogued
 
-### Item 110
+### Item 135
 
 Pinned image versus local build
 
@@ -2186,7 +2471,7 @@ Pinned image versus local build
 
 **Authored · unused**
 
-### Item 111
+### Item 136
 
 Protected branch approval rules
 
@@ -2198,7 +2483,7 @@ Protected branch approval rules
 
 - Protected branch approval rules · **unknown** · unknown / unknown · [W2](plans/plan/PLAN-02/README.md) · [limits](#plan-02) · lab · Draft exercise · exercise EX-03 · timing unknown · assume · recognize · unknown · Inspect protection on main · Rule configuration absent from draft. · labs/lab-02/lab/exercises/exercise-03/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 112
+### Item 137
 
 Python dictionary lookup and replacement by voter key
 
@@ -2210,7 +2495,7 @@ Python dictionary lookup and replacement by voter key
 
 - Python dictionary lookup and replacement by voter key · **unknown** · unknown / unknown · [W1](plans/plan/PLAN-01/README.md) · [limits](#plan-01) · lab · Draft exercise · exercise EX-02 · timing unknown · assume · apply · unknown · Trace the changed voter entry · Needed to relate output to the update. · labs/lab-01/lab/exercises/exercise-02/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 113
+### Item 138
 
 Reassess engineering tradeoffs after constraints change
 
@@ -2220,7 +2505,7 @@ Reassess engineering tradeoffs after constraints change
 
 **Authored · unused**
 
-### Item 114
+### Item 139
 
 Reset to identical faulty code between candidates
 
@@ -2230,7 +2515,7 @@ Reset to identical faulty code between candidates
 
 - Reset to identical faulty code between candidates · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · [limits](#plan-07) · lab · judge · exercise EX-04 · activity judge · operation run-both-functions · assume · procedure · guided · Check both candidates separately. · labs/lab-07/lab/exercises/exercise-04/README.md#design-a-check · Reverse each candidate before trying the other on the same inputs. · uncatalogued
 
-### Item 115
+### Item 140
 
 Restore equivalent poll and voter state between trials
 
@@ -2240,7 +2525,7 @@ Restore equivalent poll and voter state between trials
 
 - Restore equivalent poll and voter state between trials · **unknown** · unknown / unknown · [W6](plans/plan/PLAN-06/README.md) · [limits](#plan-06) · lab · Draft exercise · exercise EX-03 · timing unknown · assume · procedure · unknown · Restore the seed after capturing the failure · Keep the open poll and original choice fixed. · labs/lab-06/lab/exercises/exercise-03/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 116
+### Item 141
 
 Restore the same faulty revision and seed without losing evidence
 
@@ -2252,7 +2537,7 @@ Restore the same faulty revision and seed without losing evidence
 - Restore the same faulty revision and seed without losing evidence · **unknown** · unknown / unknown · [W10](plans/plan/PLAN-10/README.md) · [limits](#plan-10) · exam · Separate trials · exercise EX-04 · timing unknown · assume · procedure · guided · Apply each candidate to its own faulty baseline · Stop, reset and rebuild instructions supplied.
   Preserve evidence. · labs/lab-10/lab/setup.md#compare-repairs · uncatalogued
 
-### Item 117
+### Item 142
 
 Reverse proxy route to an upstream service
 
@@ -2264,7 +2549,7 @@ Reverse proxy route to an upstream service
 
 **Authored · unused**
 
-### Item 118
+### Item 143
 
 SSH local forwarding endpoints
 
@@ -2274,7 +2559,7 @@ SSH local forwarding endpoints
 
 **Authored · unused**
 
-### Item 119
+### Item 144
 
 Select the deployment, poll and observation window
 
@@ -2284,7 +2569,7 @@ Select the deployment, poll and observation window
 
 - Select the deployment, poll and observation window · **unknown** · unknown / unknown · [W9](plans/plan/PLAN-09/README.md) · [limits](#plan-09) · lab · Evidence check · exercise EX-01 · timing unknown · check · procedure · unknown · Verify host, poll ID and time range · Before the two requests. · labs/lab-09/lab/exercises/exercise-01/exercise.ncl · Evidence check · uncatalogued
 
-### Item 120
+### Item 145
 
 Separate an HTTP handler from a service rule
 
@@ -2295,7 +2580,7 @@ Separate an HTTP handler from a service rule
 
 **Authored · unused**
 
-### Item 121
+### Item 146
 
 Signed token expiry versus central revocation
 
@@ -2306,7 +2591,7 @@ Signed token expiry versus central revocation
 
 **Authored · unused**
 
-### Item 122
+### Item 147
 
 Static findings versus observed runtime behavior
 
@@ -2319,7 +2604,7 @@ Static findings versus observed runtime behavior
 
 - Static findings versus observed runtime behavior · **unknown** · unknown / unknown · [W8](plans/plan/PLAN-08/README.md) · [limits](#plan-08) · lab · Draft exercise · exercise EX-02 · timing unknown · assume · explain · unknown · Interpret static reports against the voting requirement · Reports referenced without contents. · labs/lab-08/lab/exercises/exercise-02/exercise.ncl · Draft exercise · uncatalogued
 
-### Item 123
+### Item 148
 
 Successful empty lookup versus unavailable storage
 
@@ -2332,7 +2617,7 @@ Successful empty lookup versus unavailable storage
 
 - Successful empty lookup versus unavailable storage · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · [limits](#plan-03) · lab · Evidence check · exercise EX-03 · activity compare · check · apply · unknown · Distinguish failed and empty queries · Compare IDs, lookups and the write path. · labs/lab-03/lab/exercises/exercise-03/exercise.ncl · Evidence check · uncatalogued
 
-### Item 124
+### Item 149
 
 Test boundaries from isolated rule to browser journey
 
@@ -2343,7 +2628,7 @@ Test boundaries from isolated rule to browser journey
 
 **Authored · unused**
 
-### Item 125
+### Item 150
 
 Trace the value that selects a branch
 

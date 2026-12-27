@@ -8,7 +8,6 @@ let state = r.concepts.current-state-and-event-history.id in
     check-by-id.observe = {
       prompt = "How did each change affect the final count?",
       kind = "Demonstration",
-      outcomes = [r.outcomes.plan-07.explain-count],
       evidence = "Match each final choice to its event.",
       limit = "Use the supplied example.",
     },
@@ -42,7 +41,6 @@ let state = r.concepts.current-state-and-event-history.id in
       minutes = 5,
       task = "Read the seeded poll aloud.",
       support = "Display the starting page.",
-      outcomes = [r.outcomes.plan-07.trace-vote],
     },
     {
       id = "trace",
@@ -56,7 +54,6 @@ let state = r.concepts.current-state-and-event-history.id in
         },
       ],
       minutes = 40,
-      outcomes = [r.outcomes.plan-07.explain-count],
       task = "Annotate each event.",
       support = "Model the first change.",
       teaching = { "%{state}" = "guided" },

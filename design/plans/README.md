@@ -11,7 +11,7 @@ See [Lecture Polls](../course-decisions/cdr/evaluate-lecture-polls.md) for the p
 
 Review [planning completeness and rehearsal evidence](review.md) by week.
 Follow each instructor brief for exercise, setup and assessment requirements.
-Define outcomes in weekly plans.
+Review [indicator progression](../curriculum/progression.md) across weeks.
 Edit lectures in their sessions and lab activities and checks in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).
 See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).
 

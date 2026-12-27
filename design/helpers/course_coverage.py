@@ -133,9 +133,6 @@ def position(plan, point):
     activity = point.get("activity")
     if activity and prefix:
         activity = activity_ref(prefix, activity)
-    if "outcome" in point and not any(
-            o["id"] == point["outcome"] for o in plan.get("outcomes", [])):
-        raise ValueError(f"Unknown outcome at {point}")
     if "check" in point:
         checks = {c["id"]: c for c in plan.get("checks", [])}
         if point["check"] not in checks:
