@@ -387,6 +387,7 @@ in
           definitions
       )
     ),
+  quiz-question = Check & Software,
   check = CheckContract (LegacyCheck & { id | LocalId }) Standalone,
   check-ref = std.string.Matches "^(%{Segment}|CHECK@LAB-[0-9]{2}//EX-[0-9]{2}//%{Segment})$",
   checkpoint = {

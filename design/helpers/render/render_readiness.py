@@ -8,7 +8,7 @@ import json
 import re
 
 from format_views import format_page
-from plans import check_targets, target_parts
+from plans import check_targets, scheduled_checks, target_parts
 from plans import HELPERS, activity_operations, catalogue_title, export_nickel, generated_notice, load_plans, operation_ref_for_step, scheduled
 from render.progression import level_events
 from render.render_briefs import exercise_requirements, specification_gaps
@@ -21,6 +21,8 @@ LEVELS = ("Outline", "Learning design", "Activity design", "Implementation speci
 def input_revision(plan, profiles, target, root=DESIGN):
     """Hash authored inputs only. Review records never include their own digest."""
     paths = {f"plans/plan/{plan['id']}/plan.ncl"}
+    if "quiz" in plan:
+        paths.add(f"../assessment/quizzes/quiz/{plan['quiz']}.ncl")
     for name in ("lecture", "session", "coverage"):
         lecture = f"../lectures/lecture-{plan['week']:02}/{name}.ncl"
         if (root / lecture).is_file():
@@ -50,9 +52,9 @@ def design_gaps(plan, profiles, root=DESIGN):
     if plan["key"] != "defense" and not plan.get("lecture", {}).get("minutes"):
         outline.append("lecture budget")
 
-    if not plan.get("checks"):
+    if not scheduled_checks(plan):
         learning.append("checks")
-    for check in plan.get("checks", []):
+    for check in scheduled_checks(plan):
         fields = ("expected",) if "operations" in check else ("evidence", "limit")
         missing = [field for field in fields if not check.get(field)]
         if missing:

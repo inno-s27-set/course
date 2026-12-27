@@ -19,6 +19,7 @@ from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_pla
 # Drafts without a local key use the plan ID. Other items use course references.
 REVIEW_ID = re.compile(
     rf"(?:PLAN-[0-9]{{2}}"
+    rf"|CHECK@QUIZ-[0-9]{{2}}//{SLUG.pattern}"
     rf"|CHECK@LAB-[0-9]{{2}}//EX-[0-9]{{2}}//{SLUG.pattern}"
     rf"|EX@LAB-[0-9]{{2}}//EX-[0-9]{{2}}(?://{SLUG.pattern})?"
     rf"|{ACTIVITY_ID.pattern}|{OPERATION_ID.pattern})"
@@ -33,7 +34,7 @@ def model(plans, pilot, data):
     validate(plans)
     render_pilot(pilot)
     targets = data["targets"]
-    if targets.keys() != {k for k, w in plans.items() if "check" in w}:
+    if targets.keys() != {k for k, w in plans.items() if "level" in w}:
         raise ValueError("Each scheduled problem needs one exit target")
     for key, plan in plans.items():
         if "checks" not in plan:
@@ -113,6 +114,9 @@ def populate(db, plans, pilot, data, targets):
             *objectives, check_levels(c),
             status=status, evidence=evidence)
 
+    criteria = {"workshop": [], "defense": []}
+    for rubric in data["final"]:
+        criteria[rubric["target"]].append(f"{rubric['title']} · {rubric['criterion']}")
     profiles = data["profiles"]
     for key, plan in plans.items():
         number = plan["week"]
@@ -125,7 +129,7 @@ def populate(db, plans, pilot, data, targets):
         add(key, "Competency", t["name"], t["task"], t["why"],
             "SWP 2026 · " + t["source"], plan["title"], "Session focus · " + focus,
             profiles.get(key, profiles["routine"]),
-            "Success · " + plan["check"], plan["limit"], "Gap · " + t["gap"],
+            plan["limit"], *criteria.get(key, []), "Gap · " + t["gap"],
             level=plan["level"])
         connect(key, "requires", plan["requires"])
         if plan.get("activities"):
@@ -151,32 +155,6 @@ def populate(db, plans, pilot, data, targets):
             for c in plan.get("checks", []):
                 add_check(c, data["checks"][key][c["id"]])
                 connect(key, "check", [c["id"]])
-        if key == "access":
-            add("debug-visit", "Check", "Formative debugger visit · labs 5–6",
-                "After guided practice, each student chooses a breakpoint for a changed request, "
-                "runs to it, shows the TA a relevant value and the caller, predicts the response "
-                "and resumes to check it.",
-                "Record which decisions the TA supplied. Guided work counts only for participation. "
-                "The visit earns no points and has no proficiency minimum.",
-                status="Proposed", evidence="Sample")
-            for session in ("access", "handler"):
-                connect(session, "check", ["debug-visit"])
-        if plan["lab"].get("routine"):
-            early = number <= 5
-            period = "2–5" if early else "6–9"
-            prompt = ("Find the running service or identify the checkout and show how you verified it."
-                      if early else "Repeat a request and match a parameter, record or log entry.")
-            add(f"{key}-sample", "Check", f"Practical participation · weeks {period}", prompt,
-                "One demonstration in this period is mandatory. This week is one option. "
-                "Guidance and incorrect answers count for participation.",
-                status="Agreed", evidence="Sample")
-            connect(key, "check", [f"{key}-sample"])
-        if key not in ("workshop", "defense"):
-            cid = f"{key}-criterion"
-            add(cid, "Check", "Candidate individual check", plan["check"],
-                "No separate pass threshold for this performance.",
-                status="Proposed", evidence="Practice")
-            connect(key, "check", [cid])
         if key == pilot["key"]:
             for a in pilot["activities"]:
                 staff = a.get("actor") == "staff"
@@ -189,13 +167,14 @@ def populate(db, plans, pilot, data, targets):
                 add_check(c, data["pilot"][c["id"]])
                 connect(key, "check", [c["id"]])
 
-    for c in data["final"]:
-        if c["target"] not in ("workshop", "defense"):
-            raise ValueError("Final criteria must reference the investigation or defense")
-        number = plans[c["target"]]["week"]
-        add(c["id"], "Check", c["title"], c["criterion"],
-            status="Proposed", evidence="Rubric")
-        connect(c["target"], "check", [c["id"]])
+        for question in plan.get("quiz-questions", []):
+            # Keep the private answer key out of the public review.
+            qid = question["id"]
+            assessed[qid] = check_targets(question)[1]
+            add(qid, "Check", "Quiz question", f"Taught in week {question['week']}",
+                check_levels(question), level=question["level"], status="Proposed", evidence="Quiz")
+            connect(key, "check", [qid])
+
     db.executemany("INSERT INTO link VALUES(?,?,?)", links)
     records = competency_records(check=True)
     if data["gaps"].keys() != records.keys():
@@ -224,10 +203,11 @@ def populate(db, plans, pilot, data, targets):
     # Operation levels supply their own owners. Keep explicit mappings for legacy
     # checks and broader review judgments without requiring duplicate declarations.
     derived = {c["id"] for plan in plans.values() for c in plan.get("checks", []) if "operations" in c}
-    if data["check-targets"].keys() | derived != checks:
+    quizzes = {q["id"]: q["competency"] for plan in plans.values() for q in plan.get("quiz-questions", [])}
+    if data["check-targets"].keys() | derived | quizzes.keys() != checks:
         raise ValueError("Map every check to CMP records exactly once")
     for key in sorted(checks):
-        refs = data["check-targets"].get(key, [])
+        refs = [quizzes[key]] if key in quizzes else data["check-targets"].get(key, [])
         if key in derived and not refs and not assessed[key]:
             continue
         owners = {target_parts(level)[0] for level in assessed.get(key) or []}
@@ -329,7 +309,6 @@ def html(db, pilot):
             "Automatic result": {"Result"},
             "Report completeness": {"Completeness"},
             "Quiz reasoning": {"Quiz"},
-            "Individual exam pilot": {"Rubric"},
         }
         body = f'<p>{clean(performance)}</p>'
         body += '<details><summary>Progression by week</summary>'
@@ -358,7 +337,7 @@ def html(db, pilot):
         for label, types in groups.items():
             links = " ".join(anchor(i) for i in linked
                              if i["evidence"] in types and i["id"] not in ("workshop", "defense"))
-            if links or label in ("Practice", "Individual exam pilot"):
+            if links or label == "Practice":
                 body += f'<footer>{label} · {links or "None mapped"}</footer>'
         sessions = " ".join(anchor(i) for i in linked if i["id"] in ("workshop", "defense"))
         if sessions:

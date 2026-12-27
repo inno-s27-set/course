@@ -5,26 +5,22 @@ if not __package__:
 import argparse
 import sys
 
-from plans import HELPERS, LEVELS, export_nickel, generated_notice, load_plans
+from plans import HELPERS, LEVELS, generated_notice, load_plans
 from render.render_competencies import load_competencies
 
 
 QUIZZES = HELPERS.parents[1] / "assessment/quizzes/quiz"
-CONTRACT = HELPERS.parent / "assessment/quiz.ncl"
 
 
 def render(plan, plans, targets):
     week = plan["week"]
     quiz = plan["quiz"]
-    data = export_nickel(QUIZZES / f"{quiz}.ncl", CONTRACT)
     notice = generated_notice("render_quizzes.py", f"assessment/quizzes/quiz/{quiz}.ncl")
     lines = [notice, "", f"# {quiz} · Week {week}", "",
              "Draft coverage · 15 minutes · One point per question", "",
              "| Questions | Taught in | Competency | Bloom level | Student action |",
              "| --- | --- | --- | --- | --- |"]
-    checks = data["checks"]
-    if len(checks) != 5:
-        raise ValueError(f"{quiz} needs five questions")
+    checks = plan["quiz-questions"]
     for i, check in enumerate(checks, 1):
         source = check["week"]
         if not (1 <= source < week) or ((i <= 4 or week == 2) != (source == week - 1)):
@@ -32,8 +28,14 @@ def render(plan, plans, targets):
         key = plans[source - 1]["key"]
         if check["competency"] not in targets[key]["practice"] or check["level"] not in LEVELS:
             raise ValueError(f"{quiz} question {i} has invalid competency or level")
-        lines.append(f"| {i} | Week {source} | {check['competency']} | {check['level']} | {check['action']} |")
-    return "\n".join(lines) + "\n"
+        lines.append(f"| {i} | Week {source} | {check['competency']} | {check['level']} | {check['prompt']} |")
+    lines.extend(["", "## Answer criteria", ""])
+    for check in checks:
+        lines.extend([f"### {check['id']}", ""])
+        for step in check["operations"]:
+            lines.append(f"- {step['action']} {step['result']}")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def main():

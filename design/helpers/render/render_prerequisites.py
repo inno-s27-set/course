@@ -7,7 +7,7 @@ from collections import defaultdict
 from typing import NamedTuple
 
 from format_views import format_page
-from plans import CURRICULUM, activity_ref, activity_slug, exercise_ends, exercise_part, exercise_ref, item_folder, generated_notice, lecture_activity_ref, load_plans
+from plans import CURRICULUM, scheduled_checks, activity_ref, activity_slug, exercise_ends, exercise_part, exercise_ref, item_folder, generated_notice, lecture_activity_ref, load_plans
 from render.render_scope import catalogue_link, teaching_rows
 
 
@@ -27,7 +27,8 @@ class Event(NamedTuple):
         if self.operation:
             source += f" · {self.operation}"
         if self.role == "assessment":
-            source = f"[{source}](../plans/plan/PLAN-{self.week:02}/README.md#assessment-coverage)"
+            anchor = "overview" if source.startswith("CHECK@QUIZ-") else "assessment-coverage"
+            source = f"[{source}](../plans/plan/PLAN-{self.week:02}/README.md#{anchor})"
         return f"W{self.week} {position} · {source} · {self.role}{detail}"
 
 
@@ -68,7 +69,7 @@ def trace(plans, labs):
                 use = Event(week, len(lecture) + offset + 1, scope, "entry")
                 needs[item, use] = item in reviewed
 
-        checks = {check["id"]: check for check in plan.get("checks", [])}
+        checks = {check["id"]: check for check in scheduled_checks(plan)}
         for row in teaching_rows(dict(plan, activities=steps)):
             source = row.source
             if row.column == "assessment":

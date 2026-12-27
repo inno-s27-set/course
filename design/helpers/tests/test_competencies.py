@@ -68,11 +68,12 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(db.execute("SELECT sum(minutes) FROM item WHERE week=7").fetchone()[0], 110)
         self.assertIn("Activities have yet to be defined.", render_pilot(self.pilot))
 
-    def test_final_check_requires_a_valid_key(self):
-        for key in ("old_key", "BadKey", "bad--key", "bad-"):
-            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "Invalid ID"):
-                self.data["final"][0]["id"] = key
-                self.build()
+    def test_exam_criteria_are_separate_from_checks(self):
+        db = self.build()
+        for criterion in self.data["final"]:
+            self.assertIsNone(db.execute("SELECT id FROM item WHERE id=?", (criterion["id"],)).fetchone())
+            self.assertIn(criterion["criterion"], db.execute(
+                "SELECT body FROM item WHERE id=?", (criterion["target"],)).fetchone()[0])
 
     def test_schedule_and_links(self):
         db = self.build()
@@ -99,20 +100,12 @@ class ReviewTests(unittest.TestCase):
     def test_evidence(self):
         db = self.build()
         self.assertFalse(db.execute("SELECT id FROM coverage WHERE minima").fetchall())
-        self.assertEqual(set(map(tuple, db.execute("""
-            SELECT src,dst,status,evidence FROM link JOIN item ON item.id=dst
-            WHERE src IN ('workshop','defense') AND relation='check'"""))),
-            {("workshop", "investigation", "Proposed", "Rubric"),
-             ("workshop", "submission", "Proposed", "Rubric"),
-             ("defense", "response", "Proposed", "Rubric")})
-        evidence = dict(db.execute("""
-            SELECT dst,evidence FROM link JOIN item ON item.id=dst
-            WHERE src='count' AND relation='check'"""))
-        self.assertEqual(evidence["api-count"], "Result")
-        self.assertEqual(evidence["CHECK@LAB-07//EX-03//replay-demo"], "Sample")
-        self.assertEqual(evidence["report"], "Completeness")
-        self.assertFalse(db.execute(
-            "SELECT id FROM coverage WHERE NOT activities OR NOT checks").fetchall())
+        expected = {q["id"] for p in self.plans.values() for q in p.get("quiz-questions", [])}
+        expected.update(q["id"] for p in self.plans.values() for ex in p["exercises"].values()
+                        for q in ex.get("checkpoint", {}).get("checks", []))
+        self.assertEqual({r[0] for r in db.execute("SELECT id FROM item WHERE kind='Check'")}, expected)
+        self.assertEqual(dict(db.execute("SELECT id,checks FROM coverage WHERE NOT checks")),
+                         {"setup": 0, "defense": 0})
 
     def test_cmp_review(self):
         db = self.build()
@@ -124,13 +117,7 @@ class ReviewTests(unittest.TestCase):
             self.assertIn(f'href="../competencies/cmp/{ref.removeprefix('CMP:')}.md"', card)
             self.assertIn("Practice ·", card)
             self.assertIn("Gap ·", card)
-            if ref not in {
-                "CMP:reproduce-discrepancy", "CMP:trace-behavior", "CMP:diagnose-discrepancy",
-                "CMP:evaluate-repairs", "CMP:judge-compliance", "CMP:evaluate-check", "CMP:communicate-evidence",
-            }:
-                self.assertIn("Individual exam pilot · None mapped", card)
-            else:
-                self.assertIn('Individual exam pilot · <a', card)
+            self.assertNotIn("Individual exam pilot ·", card)
             self.assertNotIn("Automatic results only", card)
         for ref, key in db.execute("SELECT cmp,item FROM mapping"):
             for src, dst in ((ref, key), (key, ref)):
@@ -156,19 +143,17 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("select poll and voter filters", lookup)
         self.assertIn("Practises · compare-rows/intermediate · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup", lookup)
         self.assertIn("local server event", lookup)
-        self.assertEqual(lookup.split("Week 8</a>")[1].count("No mapping"), 4)
+        later = lookup.split("Week 8</a>")[1]
+        self.assertIn("CHECK@QUIZ-08//q1", later)
+        self.assertIn("CHECK@QUIZ-09//q5", later)
+        self.assertEqual(later.count("No mapping"), 2)
 
-    def test_shared_sample_and_automatic_result(self):
-        db = self.build()
-        self.assertEqual(list(map(tuple, db.execute("""
-            SELECT plan,stage FROM progression
-            WHERE cmp='CMP:explain-transformation' AND source='debug-visit' ORDER BY plan"""))),
-            [("access", "Sample"), ("handler", "Sample")])
-        results = list(map(tuple, db.execute("""
-            SELECT cmp,stage,detail FROM progression
-            WHERE source='api-count' ORDER BY cmp""")))
-        self.assertEqual(results, [(ref, "Result", "Agreed · Student method unobserved · No individual proficiency evidence")
-                                   for ref in ("CMP:judge-compliance", "CMP:reconcile-metric")])
+    def test_quiz_review_keeps_solutions_private(self):
+        page = html(self.build(), self.pilot)
+        for question in self.pilot["quiz-questions"]:
+            self.assertIn(question["id"], page)
+            self.assertNotIn(question["expected"], page)
+            self.assertNotIn(question["prompt"], page)
 
     def test_operation_check_drives_review_without_manual_target(self):
         check = export_nickel(HELPERS / "fixtures/operation-checks.ncl")["standalone"]["checks"][0]
@@ -223,7 +208,8 @@ class ReviewTests(unittest.TestCase):
         ).fetchone()[0])
 
     def test_invalid_assessed_levels(self):
-        check = next(c for c in self.pilot["checks"] if c["id"] == "api-count")
+        check = self.pilot["checks"][0]
+        check.pop("operations")
         level = "LVL@CMP:inspect-stored-state//compare-rows/basic"
         for refs in ([level, level], ["CMP:inspect-stored-state"], [level.replace("compare-rows", "missing")]):
             check["assesses"] = refs
@@ -249,32 +235,20 @@ class ReviewTests(unittest.TestCase):
         db = self.build()
         evidence = dict(db.execute("SELECT id,evidence FROM item WHERE kind='Check'"))
         for key in ("CHECK@LAB-03//EX-02//recovery-demo", "CHECK@LAB-03//EX-04//mount-demo", "CHECK@LAB-04//EX-01//build-demo", "CHECK@LAB-04//EX-03//route-demo",
-                    "debug-visit", "CHECK@LAB-07//EX-03//replay-demo"):
+                    "CHECK@LAB-07//EX-03//replay-demo"):
             self.assertEqual(evidence[key], "Sample")
-        self.assertEqual(evidence["api-filter"], "Result")
-        self.assertEqual(evidence["api-count"], "Result")
-        self.assertEqual(evidence["report"], "Completeness")
-        self.assertEqual(evidence["quiz"], "Quiz")
         self.assertEqual(evidence["CHECK@LAB-07//EX-04//claim"], "Practice")
-        self.assertEqual({r[0] for r in db.execute(
-            "SELECT src FROM link WHERE dst='debug-visit'")}, {"access", "handler"})
-        visit = db.execute("SELECT * FROM item WHERE id='debug-visit'").fetchone()
-        self.assertEqual(visit["status"], "Proposed")
-        for phrase in ("breakpoint", "caller", "Guided work counts only for participation",
-                       "no points", "no proficiency minimum"):
-            self.assertIn(phrase, visit["body"])
-        for row in db.execute("SELECT * FROM item WHERE week=11 OR evidence='Rubric'"):
-            self.assertNotIn("debugger", row["body"].lower())
+        self.assertEqual(sum(kind == "Quiz" for kind in evidence.values()), 45)
 
     def test_invalid_cmp_references(self):
         for item, key in ((self.data["targets"]["setup"], "practice"),
-                          (self.data["check-targets"], "api-count")):
+                          (self.data["check-targets"], "CHECK@LAB-07//EX-02//filter-demo")):
             original = item[key]
             item[key] = ["CMP:missing"]
             with self.assertRaisesRegex(ValueError, "Invalid CMP reference"):
                 self.build()
             item[key] = original
-        del self.data["check-targets"]["api-count"]
+        self.data["check-targets"]["stale"] = ["CMP:trace-behavior"]
         with self.assertRaisesRegex(ValueError, "Map every check"):
             self.build()
 
@@ -283,8 +257,8 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "earlier plans"):
             self.build()
 
-    def test_result_cannot_become_a_minimum(self):
-        self.data["pilot"]["api-count"][1] = "Required minimum"
+    def test_sample_cannot_become_a_minimum(self):
+        self.data["pilot"]["CHECK@LAB-07//EX-02//filter-demo"][1] = "Required minimum"
         with self.assertRaisesRegex(ValueError, "Invalid pilot evidence"):
             self.build()
 

@@ -62,8 +62,9 @@ class BriefTests(unittest.TestCase):
         for excluded in ("CAP-", "SV-", "EX@LAB-07//EX-97", "EX@LAB-07//EX-98", "EX@LAB-07//EX-96", "EX@LAB-03//EX-03"):
             self.assertNotIn(excluded, page)
         self.assertEqual(page.count("CAP@LAB-07//EX-02//rows"), 1)
-        for ident in ("keys", "ACT@LAB-07//EX-03//predict", "api-filter", "report"):
+        for ident in ("keys", "ACT@LAB-07//EX-03//predict"):
             self.assertIn(ident, page)
+        self.assertNotIn("api-filter", page)
         self.assertIn("Capability support remains unverified", page)
 
     def test_staging_controls_and_draft_gaps(self):

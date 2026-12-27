@@ -91,35 +91,15 @@ class ActivityTests(PlanTestCase):
         probe.write_text("""
             let plan = import "plan/PLAN-07/plan.ncl" in
             {
-              quiz = plan.check-by-id.quiz.id,
-              submission = plan.lab.check-by-id.api-count.id,
+              quiz = plan.quiz,
               demo = plan.lab.exercises.EX-02.checkpoint.check-by-id.filter-demo.guidance,
             }
         """)
         self.assertEqual(export_nickel(probe), {
-            "quiz": "quiz", "submission": "api-count", "demo": "guided",
+            "quiz": "QUIZ-07", "demo": "guided",
         })
 
-    def test_check_order_must_list_each_local_id_once(self):
-        labs = self.copy_lab_sources("07")
-        path = labs / "lab-07/lab/lab.ncl"
-        source = path.read_text()
-        for case, replacement in [("missing", ""), ("duplicate", '"api-count",'),
-                                  ("unknown", '"unknown",')]:
-            with self.subTest(case=case):
-                path.write_text(source.replace('"api-filter",', replacement, 1))
-                with self.assertRaisesRegex(ValueError, "contract"):
-                    export_nickel(path)
-
-    def test_check_level_references_in_plan_and_lab(self):
-        plan = self.records / "PLAN-07/plan.ncl"
-        source = plan.read_text()
-        marker = 'kind = "Proposed quiz",'
-        for invalid in ('"CMP:evaluate-check"', '"LVL@CMP:evaluate-check//missing/basic"'):
-            plan.write_text(source.replace(marker, marker + f" assesses = [{invalid}],"))
-            with self.assertRaisesRegex(ValueError, "contract|unknown assessed levels"):
-                load_plans(self.root)
-        plan.write_text(source)
+    def test_check_level_references_in_exercise(self):
         labs = self.copy_lab_sources("07")
         exercise = labs / "lab-07/lab/exercises/exercise-02/exercise.ncl"
         exercise.write_text(exercise.read_text().replace(
@@ -128,16 +108,16 @@ class ActivityTests(PlanTestCase):
         with self.assertRaisesRegex(ValueError, "contract"):
             load_lab(labs / "lab-07")
 
-    def test_checks_follow_exercises_then_submission_then_quiz(self):
+    def test_checks_follow_exercises_and_quiz_has_its_own_questions(self):
         source = export_nickel(self.records / "PLAN-07/plan.ncl")
-        self.assertEqual([c["id"] for c in source["checks"]], ["quiz"])
+        self.assertNotIn("checks", source)
+        self.assertNotIn("checks", source["lab"])
         trace = source["lab"]["exercises"]["EX-02"]["checkpoint"]["checks"][0]
         self.assertEqual(trace["id"], "CHECK@LAB-07//EX-02//filter-demo")
         plans = load_plans(self.root)
         checks = plans["count"]["checks"]
         self.assertEqual([c["id"] for c in checks], [
-            "CHECK@LAB-07//EX-01//baseline-check", "CHECK@LAB-07//EX-02//filter-demo", "CHECK@LAB-07//EX-03//replay-demo", "CHECK@LAB-07//EX-04//repeat-demo", "CHECK@LAB-07//EX-04//claim",
-            "api-filter", "api-count", "report", "quiz"])
+            "CHECK@LAB-07//EX-01//baseline-check", "CHECK@LAB-07//EX-02//filter-demo", "CHECK@LAB-07//EX-03//replay-demo", "CHECK@LAB-07//EX-04//repeat-demo", "CHECK@LAB-07//EX-04//claim"])
         self.assertEqual(checks[1]["checkpoint"], "EX@LAB-07//EX-02")
 
         self.assertIn("LVL@CMP:inspect-stored-state//compare-rows/basic", check_targets(checks[1])[1])

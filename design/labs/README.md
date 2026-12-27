@@ -8,14 +8,14 @@ Use the [instructor lifecycle](lifecycle.md) to check out sources, prepare a rel
 
 ## Ownership
 
-| Owner          | What it maintains                                                                                                                                |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Course         | The [syllabus](../../syllabus.md), course-wide policies and links to published labs                                                              |
-| Weekly plan    | Teaching context, quiz prompts and coordination of lectures and labs                                                                             |
-| Lab            | Its student README, environment, runnable software, dependencies, software tests, shared setup, exercise order, submission checks and total time |
-| Exercise       | Its instructions, activities, minutes, prerequisites, practical checks, evidence requirements, fixtures, patches and reset steps                 |
-| Course design  | Shared [lab](lab.ncl) and [exercise](exercise.ncl) contracts, authoring conventions and instructor procedures                                    |
-| Course tooling | Validation, rendering, release staging and [tests of those operations](../helpers/tests/test_labs.py), including the public fixture              |
+| Owner          | What it maintains                                                                                                                   |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Course         | The [syllabus](../../syllabus.md), course-wide policies and links to published labs                                                 |
+| Weekly plan    | Teaching context, quiz scheduling and coordination of lectures and labs                                                             |
+| Lab            | Its student README, environment, runnable software, dependencies, software tests, shared setup, exercise order and total time       |
+| Exercise       | Its instructions, activities, minutes, prerequisites, practical checks, evidence requirements, fixtures, patches and reset steps    |
+| Course design  | Shared [lab](lab.ncl) and [exercise](exercise.ncl) contracts, authoring conventions and instructor procedures                       |
+| Course tooling | Validation, rendering, release staging and [tests of those operations](../helpers/tests/test_labs.py), including the public fixture |
 
 Students start at the root README of the published lab repository.
 Explain the purpose, prerequisites, setup and verification there.
@@ -154,8 +154,8 @@ Write the public question in `prompt` and keep answers, hints and assessment lim
 Every question is available to the TA after the final activity.
 A draft may omit the checkpoint until questions are ready.
 Its preview and planning review flag the omission, and promotion requires a nonempty checkpoint.
-Put checks of the submitted work as a whole in `lab/lab.ncl`.
-Keep quiz prompts in the weekly plan.
+Keep submission grading in the [assessment guide](../assessment/assessment.md).
+Weekly plans link to the private quiz specifications.
 Weekly plans import the schedule as `lab`.
 Reports and student pages read the same schedule.
 

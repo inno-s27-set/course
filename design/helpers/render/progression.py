@@ -3,7 +3,7 @@ from collections import defaultdict
 
 from course_coverage import analyze, scheduled_events
 from plans import (ACTIVITY_ROLES, check_targets, knowledge_actions, operation_learning, HELPERS, competency_page, export_nickel, generated_notice,
-                   qualify_activity, scheduled, target_parts, wiki_path, wiki_term)
+                   qualify_activity, scheduled, scheduled_checks, target_parts, wiki_path, wiki_term)
 from render.render_competency_records import expectations, ordered_indicators
 
 
@@ -115,7 +115,9 @@ def knowledge_findings(expected, entry):
 def source_link(event, detailed, suffix=""):
     point = event.at
     anchor = ""
-    if point["plan"] in detailed:
+    if point["location"] == "quiz":
+        anchor = "#overview"
+    elif point["plan"] in detailed:
         if "operation" in point and "check" not in point:
             anchor = "#operations-and-tools"
         elif "check" in point:
@@ -198,7 +200,7 @@ def progression(plans, records, knowledge):
              "Unknown actions earn no match. A missing check invites review only. Some targets need no individual assessment.", "",
              "| Concept or principle | Expected | Practice | Checks | Review |", "| --- | --- | --- | --- | --- |"]
     course = analyze(plans, event_source=scheduled_events)
-    weeks = [p for p in plans.values() if scheduled(p) or p.get("checks")]
+    weeks = [p for p in plans.values() if scheduled(p) or scheduled_checks(p)]
     events = defaultdict(list)
     for event in course.events:
         if event.item.startswith("LVL@"):
@@ -253,7 +255,7 @@ def progression(plans, records, knowledge):
         if e.item.startswith("CMP:") and "operation" in e.at:
             unknown.append(f"- Week {e.week} · {e.at['operation']} · {ROLES[e.role]} {e.item}")
     for plan in weeks:
-        for check in plan.get("checks", []):
+        for check in scheduled_checks(plan):
             if check_targets(check)[1] is None:
                 unknown.append(f"- Week {plan['week']} · {check['id']} · Assessment levels unknown")
     lines.extend(unknown or ["No unresolved operation or check mappings recorded."])

@@ -87,14 +87,6 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-04`
 - Lecture · group — Group current choices for 41 and across polls.
   Verify 1/1 versus 2/1, then switch voter 9 to A in 41 and verify 2/0.
 - Lecture · forecast-counts — Predict from supplied rows on paper.
-- Check · api-filter — Separate grading requirement.
-  Independently reset open polls, cast two A votes in 17 and one A in 18, close both as owner and compare the deployed API counts.
-- Check · api-count — Separate grading requirement.
-  Use a fresh fixture per forward, reverse and combined sequence.
-  Close as owner and compare both counts per poll on the submitted revision.
-- Check · report — Separate grading requirement.
-  Reject missing entries in the five prompts and accept complete entries without scoring reasoning.
-- Check · quiz — Use supplied test inputs on paper.
 
 ## Gaps and verification
 

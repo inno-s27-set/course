@@ -204,9 +204,27 @@ def load_plans(root=PLANS):
         plan.setdefault("requires", [])
         prepare_plan(plan, registry)
         resolve_exercises(plan, design, registry)
+        if expected_quiz:
+            plan["quiz-questions"] = quiz_questions(expected_quiz, registry)
         plans[key] = plan
     validate(plans, registry)
     return plans
+
+
+def quiz_questions(quiz, registry):
+    source = HELPERS.parents[1] / "assessment/quizzes/quiz" / f"{quiz}.ncl"
+    spec = export_nickel(source, HELPERS.parent / "assessment/quiz.ncl")
+    if spec["id"] != quiz or len(spec["checks"]) != 5:
+        raise ValueError(f"{quiz} needs five questions with the correct owner")
+    for question in spec["checks"]:
+        prepare_check(question, registry)
+        if question["competency"] not in registry["items"]:
+            raise ValueError(f"Unknown quiz competency at {question['id']}")
+    return spec["checks"]
+
+
+def scheduled_checks(plan):
+    return plan.get("quiz-questions", []) + plan.get("checks", [])
 
 
 def git_output(folder, *args):

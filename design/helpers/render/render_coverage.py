@@ -60,7 +60,7 @@ def plain(value):
 def point(at):
     details = [at["location"], at["anchor"]]
     for key in ("exercise", "activity", "operation", "check", "timing"):
-        if key in at:
+        if key in at and at[key] != at["anchor"]:
             details.append(f"{key} {at[key]}")
     return plain(" · ".join(details))
 
@@ -87,7 +87,7 @@ def describe(event):
         fields.append("knowledge " + ", ".join(event.actions))
     if event.changed_case is not None:
         fields.append("changed case" if event.changed_case else "same case")
-    if event.item.startswith("CMP:") and "operation" in at:
+    if event.item.startswith("CMP:") and ("operation" in at or at["location"] == "quiz"):
         fields.append("proficiency unresolved")
     if event.legacy_intro:
         fields.append("form unspecified")

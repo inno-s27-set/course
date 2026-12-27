@@ -175,10 +175,6 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
     "CHECK@LAB-07//EX-04//repeat-demo" = ["Agreed", "Sample"],
     "CHECK@LAB-07//EX-03//replay-demo" = ["Proposed", "Sample"],
     "CHECK@LAB-07//EX-04//claim" = ["Proposed", "Practice"],
-    api-filter = ["Agreed", "Result"],
-    api-count = ["Agreed", "Result"],
-    report = ["Agreed", "Completeness"],
-    quiz = ["Proposed", "Quiz"],
   },
 
   final = [
@@ -204,23 +200,6 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
 
   # Map the specific action or result, which may cover only part of a problem.
   check-targets = {
-    revision-sample = [cmp.run-known-revision],
-    persistence-sample = [cmp.run-known-revision],
-    staging-sample = [cmp.run-known-revision],
-    access-sample = [cmp.run-known-revision],
-    handler-sample = [cmp.trace-behavior],
-    count-sample = [cmp.trace-behavior],
-    quality-sample = [cmp.trace-behavior],
-    telemetry-sample = [cmp.trace-behavior],
-    setup-criterion = [cmp.run-known-revision, cmp.explain-transformation],
-    revision-criterion = [cmp.verify-deployment],
-    persistence-criterion = [cmp.diagnose-discrepancy, cmp.inspect-stored-state],
-    staging-criterion = [cmp.verify-deployment, cmp.localize-reachability-failure],
-    access-criterion = [cmp.verify-access-rule],
-    handler-criterion = [cmp.trace-behavior, cmp.explain-transformation],
-    count-criterion = [cmp.trace-behavior, cmp.judge-compliance, cmp.inspect-stored-state, cmp.reconcile-metric],
-    quality-criterion = [cmp.evaluate-check, cmp.interpret-ci-run],
-    telemetry-criterion = [cmp.trace-behavior, cmp.judge-compliance, cmp.reconcile-metric],
     "CHECK@LAB-03//EX-02//recovery-demo" = [cmp.recover-service],
     "CHECK@LAB-03//EX-04//mount-demo" = [cmp.diagnose-discrepancy, cmp.inspect-stored-state],
     "CHECK@LAB-04//EX-01//build-demo" = [cmp.verify-deployment],
@@ -230,14 +209,6 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
     "CHECK@LAB-07//EX-04//repeat-demo" = [cmp.evaluate-repairs, cmp.judge-compliance],
     "CHECK@LAB-07//EX-03//replay-demo" = [cmp.diagnose-discrepancy, cmp.reconcile-metric],
     "CHECK@LAB-07//EX-04//claim" = [cmp.evaluate-check],
-    api-filter = [cmp.judge-compliance],
-    api-count = [cmp.judge-compliance, cmp.reconcile-metric],
-    report = [cmp.trace-behavior, cmp.diagnose-discrepancy, cmp.communicate-evidence],
-    quiz = [cmp.evaluate-check],
-    debug-visit = [cmp.trace-behavior, cmp.explain-transformation],
-    investigation = [cmp.reproduce-discrepancy, cmp.trace-behavior, cmp.diagnose-discrepancy, cmp.communicate-evidence],
-    submission = [cmp.evaluate-repairs, cmp.judge-compliance, cmp.evaluate-check, cmp.communicate-evidence],
-    response = [cmp.diagnose-discrepancy, cmp.evaluate-repairs, cmp.communicate-evidence],
   },
 
   # What remains open even if the proposed checks succeed.

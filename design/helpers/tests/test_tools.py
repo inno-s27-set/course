@@ -21,7 +21,7 @@ class ToolTests(unittest.TestCase):
         self.data = deepcopy(self._data)
         self.profiles = self.data["pilot"]
         self.tools = deepcopy(self._tools)
-        self.quiz = next(c for c in self.pilot["checks"] if c["id"] == "quiz")
+        self.quiz = self.pilot["quiz-questions"][0]
 
     def collect(self):
         return coverage(self.pilot, self.profiles, self.tools)
@@ -58,7 +58,7 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(unknown, {"Staff supply"})
         self.assertIn(Use("Mentioned", "TOOL@TOPIC:database//psql", "lecture"), uses)
         self.assertFalse(any(u.category == "Demonstrated" for u in uses))
-        self.assertIn(Use("Quiz", "TOOL@TOPIC:backend//python-debugger", "quiz", "Proposed, guidance unknown"), uses)
+        self.assertIn(Use("Quiz", "TOOL@TOPIC:backend//python-debugger", self.quiz["id"], "Proposed, independent"), uses)
         del self.quiz["tested-tools"]
         self.assertIn("Quiz", self.collect()[1])
 

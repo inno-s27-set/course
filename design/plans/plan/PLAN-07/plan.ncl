@@ -1,4 +1,3 @@
-let contracts = import "../../../contracts.ncl" in
 let { resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-07/session.ncl" in
 let LAB = import "../../../../labs/lab-07/lab/lab.ncl" in
@@ -27,16 +26,5 @@ let lookup = session.activity.lookup in
   support-notes = "Exercise budgets are estimates. TASK-116 must time setup, resets, waiting and help. Serve due and overdue checks before early requests.",
   assessment-notes = "Sample the working trace and the candidate verdicts. The [grading cases](../../../assessment/assessment.md#week-7-counting-checks) require a separate submitted build and checker. No points follow from a replay alone.",
   lecture = session,
-  checks = contracts.ordered check-order check-by-id,
-  check-order | not_exported = ["quiz"],
-  check-by-id | not_exported | contracts.check-definitions = {
-    quiz = {
-      no-software = "Use supplied test inputs on paper.",
-      tested-tools = [],
-      kind = "Proposed quiz",
-      evidence = "Ask students to judge a different claim using supplied test inputs.",
-      limit = "This probes individual reasoning but cannot demonstrate that the student ran the tests.",
-    },
-  },
   lab = LAB,
 }

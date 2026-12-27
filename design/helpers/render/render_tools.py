@@ -52,11 +52,17 @@ def coverage(plan, profiles, tools):
 
     checks = defaultdict(list)
     if "checks" not in plan:
-        unknown.update(ASSESSMENT.values())
+        unknown.add("Individual practical")
+        if "quiz-questions" not in plan:
+            unknown.add("Quiz")
     if profiles.keys() != {c["id"] for c in plan.get("checks", [])}:
         raise ValueError(f"Check IDs disagree with competency profiles in {plan['key']}")
     for check in plan.get("checks", []):
         checks[check.get("checkpoint")].append(check)
+
+    for question in plan.get("quiz-questions", []):
+        record("Quiz", question.get("tested-tools"), question["id"],
+               f"Proposed, {question['guidance']}")
 
     def assess(checkpoint):
         for check in checks.pop(checkpoint, []):

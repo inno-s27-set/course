@@ -9,7 +9,7 @@ from typing import NamedTuple
 from format_views import format_pages
 from render.progression import progression, weekly_outcomes
 from render.render_competency_records import generate as competency_records
-from plans import check_format, knowledge_objectives, numbered_text
+from plans import scheduled_checks, check_format, knowledge_objectives, numbered_text
 from plans import export_nickel, catalogue_levels, checkpoint_lines, check_levels, check_targets, competency_page, target_parts
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, ROUTINE, PLANS,
@@ -248,7 +248,7 @@ def teaching_rows(plan):
                     label += f" ({guidance})"
                 row(step["id"], [ref], "operations-and-tools", f"{number}. {label}",
                     column, guidance, operation_ref_for_step(plan, step, op), number)
-    for check in plan.get("checks", []):
+    for check in scheduled_checks(plan):
         items, levels = check_targets(check)
         if not items and not levels:
             continue
@@ -256,7 +256,8 @@ def teaching_rows(plan):
         if guidance not in ("guided", "independent", "unknown"):
             raise ValueError(f"Invalid guidance for {check['id']}")
         label = check_format(check) if "operations" in check else "Demonstration"
-        row(check["id"], items + (levels or []), "assessment-coverage",
+        anchor = "overview" if check.get("kind") == "Quiz" else "assessment-coverage"
+        row(check["id"], items + (levels or []), anchor,
             f"{label} ({guidance})", "assessment", guidance)
     return rows
 

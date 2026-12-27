@@ -325,7 +325,7 @@ Array position never determines identity.
 | Wiki                 | The standalone topic ID, then a field name and kind per term             | The term key and its `CONCEPT`, `PRIN` or `TOOL` ID within the topic. Worked example IDs come from the manifest path. |
 | Labs                 | The standalone lab ID and an `EX-NN` field per exercise                  | The scheduled exercise key and ID, and qualified IDs for activities, operations and exercise questions                |
 | Lectures             | A plan scope per detailed session, local activity IDs and operation keys | Qualified operation IDs. Slides keep their own IDs or use the slide names in the material.                            |
-| Plans and assessment | Submission, quiz and rubric IDs                                          | Check keys belong to the plan, lab or exercise that defines them.                                                     |
+| Plans and assessment | Exercise and quiz question IDs                                           | Check keys belong to their exercise or quiz.                                                                          |
 
 Lab and topic IDs identify independently imported records.
 Local-only steps and checks use their ID as their sole name.
@@ -411,29 +411,29 @@ Mark both fields `not_exported` and export `slides = contracts.ordered slide-ord
 Access teaching metadata directly, as in `session.slide-by-id.trace-link.teaching` for [Lecture 02](../../lectures/lecture-02/session.ncl).
 Lecture 07 derives its sequence from the material’s sections in activity order.
 
-Write exercise checks in `exercise.ncl` and submission checks in `lab/lab.ncl`.
-Keep quiz prompts in the weekly plan.
-Define each check as a field of `check-by-id` with its local kebab-case ID.
-Put `check-order` immediately above that record and list every field exactly once in display order.
-For submission checks and weekly quizzes, mark both fields `not_exported` and apply `contracts.check-definitions` to the record to derive each `id`.
-Export `checks = contracts.ordered check-order check-by-id` as in [Week 7](../plans/plan/PLAN-07/plan.ncl).
-The loader collects exercise checks in schedule order, then lab checks, then weekly checks.
-The exercise contract derives its own `checkpoint.checks` array.
-Local question keys may recur in different exercises.
+Only exercises and individual quiz questions define checks.
+Write exercise questions in the checkpoint in `exercise.ncl`.
+Keep quiz questions in the private `assessment/quizzes/quiz/QUIZ-NN.ncl` record.
+The plan schedules that quiz once with `quiz = "QUIZ-NN"`.
+Use `check-by-id` and list every local key once in `check-order`.
+The [quiz contract](../assessment/quiz.ncl) derives the ordered checks, quiz format, guidance and scoped IDs.
+Keep the source week in `week`, the Bloom level in `level` and the broad competency reference in `competency`.
+Describe what the question samples in `sampling`.
+A broad competency and Bloom level leave the exact indicator level unresolved.
+Use the operation’s `competencies` only when the prompt supports that level.
 Use the full scheduled check ID in competency mappings and coverage reviews.
 Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
 The [operation-based check fixture](fixtures/operation-checks.ncl) shows the Nickel format for the migration.
-Keep existing course checks in their current format until the renderers and curriculum reports support the new records.
 Use `expected` for the overall acceptance criteria and `operation-order` for one valid solution.
 Attach knowledge actions and competency levels to the step that reveals them.
 Write prerequisites in `requires` and tools used in `tools`.
 Keep `ta-instructions`, `hint` and `limitations` private.
 Exercise checks inherit capabilities from the exercise.
-For standalone checks, use `contracts.scoped-check-definitions` with the plan, lab or quiz ID to qualify operation IDs.
+Quiz questions may specify `software-need` or explain in `no-software` why the printed material suffices.
 
 Run `uv run python -B design/helpers/plans.py` to check lecture sessions, the labs pin, Nickel sources and all weekly plans.
-Validation requires the pinned labs checkout and reports the number of weekly plans validated.
+Validation requires the pinned labs, lectures and assessment checkouts and reports the number of weekly plans validated.
 Weekly report generation checks the same pin and rejects modified or untracked lab Nickel sources before writing reports.
 To add a draft, create `design/plans/plan/PLAN-NN/plan.ncl` using the next two-digit week number, starting at `01` without gaps.
 To change the teaching order, move content within or between weekly plans and review prerequisites and time budgets.
@@ -562,7 +562,7 @@ Resolve an individual solution step with `OP@LAB-NN//EX-NN//CHECK:<key>//<step>`
 All questions follow the final activity operation, regardless of their display order.
 Drafts may omit the checkpoint and show an incomplete status until they have at least one question.
 An empty checkpoint is invalid even on a draft.
-Omit `checkpoint` for lab submission checks and weekly quizzes.
+Quiz questions use the opening quiz time and have no exercise checkpoint.
 
 Give each activity positive integer `minutes`, a `task`, `support` and an ordered list of `operations`.
 Define each step as a field of `activity` using a local kebab-case name.
@@ -1013,10 +1013,10 @@ Each category is independent.
   Demonstrations and assumptions give no practice credit.
   An unmapped operation leaves the lab list incomplete.
   Other catalogue options receive no credit.
-- For checks classified as `Quiz` or `Sample` in [competencies.ncl](../curriculum/competencies.ncl), list `tested-tools` using the same array convention.
+- For quiz questions and exercise checks classified as `Sample` in [competencies.ncl](../curriculum/competencies.ncl), list `tested-tools` using the same array convention.
   Include only tools the question tests or the individual practical check requires students to use.
   The [repair rubrics](../assessment/assessment.md#verify-the-first-repair) call for OpenObserve and pgAdmin at separate checkpoints.
-  The optional debugger observation and the proposed quiz about test inputs each have `tested-tools = []`.
+  Use `tested-tools = []` for paper questions that assess no tool use.
 
 A question mark alongside named tools means the list may be incomplete.
 The report counts each newly encountered interface once per week, even when several operations use it.
@@ -1047,13 +1047,13 @@ Keep separate rows when help changes.
 Cite the prompt in the linked plan and record any actual hints during delivery.
 Missing reviews retain unknown support.
 Operation IDs identify the lecture or exercise where students practise each level.
-Check links determine eligible weeks, so one shared check can appear twice.
+The schedule determines the week of each question.
 A result measures behavior only.
 Review these judgments after changing a prompt or its support.
 
 Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
 Use **Weekly problems** to review each session’s professional task and limits.
-Choose **Week 7**, filter evidence by **Result**, compare `api-count` with `CHECK@LAB-07//EX-03//replay-demo` to see what an observer could establish.
+Choose **Week 7** and compare `CHECK@LAB-07//EX-03//replay-demo` with the [API grading rules](../assessment/assessment.md#week-7-counting-checks).
 Links open the destination week and clear filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 

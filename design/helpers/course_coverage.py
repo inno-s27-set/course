@@ -3,7 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 
 from plans import (
-    CURRICULUM, activity_local, activity_ref, exercise_ends, exercise_ref,
+    CURRICULUM, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
     export_nickel, load_plans, load_registry, knowledge_actions, operation_targets, operation_learning, operation_ref_for_step,
     operation_slug, qualify_activity, wiki_readings,
 )
@@ -107,11 +107,14 @@ def scheduled_events(plan):
                 if role == "assume" and op["role"] in ("guided", "independent"):
                     event.guidance = op["role"]
                 yield annotate(event, op, step.get("support", ""))
-    for check in plan.get("checks", []):
+    for check in scheduled_checks(plan):
         point = dict(plan=plan["id"], check=check["id"], anchor=check["id"],
                      location="assessment")
         if check.get("kind") == "Quiz" and "operations" in check and "checkpoint" not in check:
-            point["timing"] = "quiz-start"
+            point.update(timing="quiz-start", location="quiz")
+            # Draft blueprints identify a broad competency, not an indicator level.
+            if "sampling" in check and not any(op.get("competencies") for op in check["operations"]):
+                yield Event(check["competency"], "check", point, check["id"], **check["sampling"])
         guidance = check.get("guidance", "unknown")
         for op in check.get("operations", []):
             at = dict(point, operation=op["id"])
@@ -130,7 +133,6 @@ def scheduled_events(plan):
 def local_evidence(plan):
     """Yield annotations with the point and citation supplied by their owner."""
     ident = plan["id"]
-    week = f"{plan['week']:02}"
     plan_file = f"design/plans/plan/{ident}/plan.ncl"
 
     def rows(owner, source, location, field):
@@ -160,18 +162,6 @@ def local_evidence(plan):
         ref = reading["assignment"]
         if ref not in plan.get("readings", []) or ref not in wiki_readings():
             raise ValueError(f"Unknown reading assignment {ref} in {ident}")
-
-    if quiz := plan.get("quiz"):
-        if quiz != f"QUIZ-{week}":
-            raise ValueError(f"Wrong quiz {quiz} for {ident}")
-        source = f"assessment/quizzes/quiz/{quiz}.ncl"
-        spec = export_nickel(CURRICULUM.parents[1] / source, CURRICULUM.parent / "assessment/quiz.ncl")
-        for index, question in enumerate(spec["checks"], 1):
-            if "sampling" in question:
-                at = dict(plan=ident, location="quiz", timing="quiz-start",
-                          anchor=f"{quiz} check {index}")
-                yield Event(question["competency"], "check", at, f"{source} · check {index}",
-                            **question["sampling"]), False
 
 
 def weekly_events(plan):
@@ -228,7 +218,7 @@ def position(plan, point):
     if activity and prefix:
         activity = activity_ref(prefix, activity)
     if "check" in point:
-        checks = {c["id"]: c for c in plan.get("checks", [])}
+        checks = {c["id"]: c for c in scheduled_checks(plan)}
         if point["check"] not in checks:
             raise ValueError(f"Unknown scheduled check at {point}")
         check = checks[point["check"]]
