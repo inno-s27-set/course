@@ -94,11 +94,9 @@ def render(plan):
 
 def direct_entries(plan):
     for label, group in (("Lecture", plan.get("lecture", {}).get("activities", [])),
-                         ("Lab", plan.get("activities", [])), ("Check", plan.get("checks", []))):
+                         ("Lab", plan.get("activities", [])), ("Check", plan.get("quiz-questions", []))):
         for entry in group:
             if label == "Lab" and "exercise" in entry:
-                continue
-            if "checkpoint" in entry and "operations" in entry:
                 continue
             yield label, entry
 

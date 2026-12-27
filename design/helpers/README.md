@@ -401,7 +401,7 @@ Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
 For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.
 Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectures/lecture-03/session.ncl) and [Week 7](../../lectures/lecture-07/session.ncl) sessions.
 Select indicator levels for each lecture operation in `session.ncl`.
-Use `.id` when exporting a session directly.
+Use direct registry references in operations and let the contract export their IDs.
 
 In a lecture session, define each slide as a field of `slide-by-id` under `contracts.slide-definitions`.
 The field name supplies the slide ID.
@@ -424,7 +424,7 @@ Use the operation’s `competencies` only when the prompt supports that level.
 Use the full scheduled check ID in competency mappings and coverage reviews.
 Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
-The [operation-based check fixture](fixtures/operation-checks.ncl) shows the Nickel format for the migration.
+The [operation-based check fixture](fixtures/operation-checks.ncl) shows both an exercise checkpoint and a quiz.
 Use `expected` for the overall acceptance criteria and `operation-order` for one valid solution.
 Attach knowledge actions and competency levels to the step that reveals them.
 Write prerequisites in `requires` and tools used in `tools`.
@@ -548,7 +548,7 @@ Use direct registry references for each step’s `knowledge` entries with `item`
 The review derives objectives from these steps.
 Use `tested-tools` for explicit tool assessment.
 Exercise questions inherit the exercise’s capabilities.
-Standalone checks can declare `software-need` or explain why none is needed in `no-software`.
+Quiz questions can declare `software-need` or explain why none is needed in `no-software`.
 
 > **Example — Lecture Polls.**
 > The student must judge whether the run reports the requested revision and is ready for the vote trace.
@@ -766,7 +766,7 @@ Scheduling it in Lab 07 gives the question the ID `CHECK@LAB-07//EX-04//compare-
 
 Give each exercise the sum of its activity minutes.
 The exercise budgets and `routine-minutes` must fill the lab total.
-Put lecture and standalone grading requirements in `software-need` on the corresponding activity or check.
+Put lecture requirements in `software-need` on the activity and quiz requirements on the question.
 Use `no-software` with a reason for work that needs none.
 Use `software-requirements` in `lab.ncl` for a list of shared setup needs or remaining outline requirements.
 Move outline requirements to the relevant exercise, activity or check as the plan becomes detailed.
@@ -1074,7 +1074,7 @@ The [template](review.template.html) contains the offline controls and course-wi
 - Keep the stable plan keys in [teaching plans](../plans/README.md) and [competencies.ncl](../curriculum/competencies.ncl) aligned.
   Each plan supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
-  List registry references such as `cmp.trace-behavior` in each target’s `practice` array and use `check-targets` for legacy checks and additional broad competency links.
+  List registry references such as `cmp.trace-behavior` in each target’s `practice` array and use `check-targets` for additional broad competency links.
   In `gaps`, use keys such as `"%{cmp.trace-behavior}"` to describe each competency’s remaining limit, including those with no scheduled practice.
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.

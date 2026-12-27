@@ -47,9 +47,6 @@ class TopicTests(PlanTestCase):
             for op in entry.get("operations", []):
                 op.pop("knowledge", None)
                 op.pop("competencies", None)
-            entry.pop("items", None)
-            entry.pop("knowledge", None)
-            entry.pop("assesses", None)
         pages = views(plans, self.root)
         for ident in ("PLAN-01", "PLAN-07"):
             self.assertNotIn("## Teaching links", pages[self.records / ident / "README.md"])

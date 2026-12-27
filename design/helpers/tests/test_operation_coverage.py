@@ -22,17 +22,18 @@ def test_index_preserves_sources_and_roles(tmp_path):
           spec = {{
             lecture.activities = [data.activity],
             lab.exercises.EX-03 = data.exercise,
-            checks = data.standalone.checks,
+            quiz-questions = data.quiz.checks,
           }},
         }}]''')
     index = export_nickel(source)
     level, = index["levels"].values()
     assert [use["guidance"] for use in level["practises"]] == ["guided"]
-    assert [use["timing"] for use in level["checks"]] == ["checkpoint"] * 2 + ["unknown"] * 2
-    assert level["checks"][0]["operation"] == "OP@LAB-04//EX-03//CHECK:route//match"
-    assert level["checks"][0]["source"] == "CHECK@LAB-04//EX-03//route"
+    assert [use["timing"] for use in level["checks"]] == ["quiz-start"] * 2 + ["checkpoint"] * 2
+    assert level["checks"][2]["operation"] == "OP@LAB-04//EX-03//CHECK:route//match"
+    assert level["checks"][2]["source"] == "CHECK@LAB-04//EX-03//route"
     assert [row["source"] for row in level["check-sources"]] == [
-        "CHECK@LAB-04//EX-03//route", "CHECK@LAB-04//EX-03//event", "probe", "paper"]
+        "CHECK@QUIZ-04//probe", "CHECK@QUIZ-04//paper",
+        "CHECK@LAB-04//EX-03//route", "CHECK@LAB-04//EX-03//event"]
     address, port, rule = (index["by-id"][key] for key in index["order"])
     assert len(address["requires"]) == 1 and not address["checks"]
     assert port["practises"][0]["actions"] == ["recognize", "explain"]
@@ -81,8 +82,8 @@ def test_trace_operations_and_count_each_assessment_once(example):
 def test_role_and_tool_boundaries(example):
     step = example["activity"]
     op, = step["operations"]
-    check = example["standalone"]["checks"][0]
-    plan = dict(id="PLAN-04", week=4, lecture=dict(activities=[step]), checks=[check])
+    check = example["quiz"]["checks"][0]
+    plan = dict(id="PLAN-04", week=4, lecture=dict(activities=[step]), **{"quiz-questions": [check]})
     check["tested-tools"] = op["tools"]
     check["kind"] = "Quiz"
     op["role"] = "introduce"
@@ -102,7 +103,7 @@ def test_role_and_tool_boundaries(example):
 
 
 def test_invalid_solution_objectives(example):
-    check = example["standalone"]["checks"][0]
+    check = example["quiz"]["checks"][0]
     first, last = check["operations"]
     registry = load_registry(HELPERS.parent)
     for change in [dict(knowledge=last["knowledge"] * 2), dict(competencies=["LVL@unknown"]),

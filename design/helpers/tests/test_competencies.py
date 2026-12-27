@@ -156,11 +156,13 @@ class ReviewTests(unittest.TestCase):
             self.assertNotIn(question["prompt"], page)
 
     def test_operation_check_drives_review_without_manual_target(self):
-        check = export_nickel(HELPERS / "fixtures/operation-checks.ncl")["standalone"]["checks"][0]
-        check["kind"] = "OralExplanation"
-        key = check["id"]
-        self.pilot["checks"].append(check)
-        self.data["pilot"][key] = ["Proposed", "Sample"]
+        check = export_nickel(HELPERS / "fixtures/operation-checks.ncl")["exercise"]["checkpoint"]["checks"][0]
+        original = self.pilot["checks"][0]
+        key = original["id"]
+        for op in check["operations"]:
+            op["id"] = f"OP@LAB-07//EX-01//CHECK:{original['key']}//{op['key']}"
+        original.update(kind="OralExplanation", operations=check["operations"])
+        self.data["check-targets"].pop(key, None)
         db = self.build()
         title, body = db.execute("SELECT title,body FROM item WHERE id=?", (key,)).fetchone()
         self.assertEqual(title, "Oral explanation")
@@ -169,8 +171,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual([r[0] for r in db.execute("SELECT cmp FROM mapping WHERE item=?", (key,))],
                          ["CMP:trace-behavior"])
         guide = render_pilot(self.pilot)
-        self.assertIn("Oral explanation · probe", guide)
-        self.assertIn(check["ta-instructions"], guide)
+        self.assertIn(f"Oral explanation · {key}", guide)
 
     def test_checks_only_claim_explicit_levels(self):
         checkpoints = export_nickel(HELPERS / "fixtures/check-levels.ncl")
@@ -178,7 +179,7 @@ class ReviewTests(unittest.TestCase):
         for owner, checkpoint in checkpoints.items():
             check, = checkpoint["checks"]
             prepare_check(check, registry)
-            ref = f"CHECK@LAB-07//{owner}//{check['id']}"
+            ref = check["id"]
             original = next(c for c in self.pilot["checks"] if c["id"] == ref)
             original.clear()
             original.update(check, id=ref, checkpoint=f"EX@LAB-07//{owner}")
@@ -186,20 +187,20 @@ class ReviewTests(unittest.TestCase):
         guide = render_pilot(self.pilot).split("## Assessment coverage")[1]
         multi, = checkpoints["EX-01"]["checks"]
         guided, = checkpoints["EX-02"]["checks"]
-        self.assertEqual(len(multi["assesses"]), 2)
+        self.assertEqual(len(multi["operations"][0]["competencies"]), 2)
         row = next(line for line in guide.splitlines() if "· CHECK@LAB-07//EX-01//baseline-check" in line)
-        for ref in multi["assesses"]:
+        for ref in multi["operations"][0]["competencies"]:
             self.assertIn(ref, row)
         row = next(line for line in guide.splitlines() if "· CHECK@LAB-07//EX-02//filter-demo" in line)
         card = html(db, self.pilot).split('<article id="CHECK@LAB-07//EX-02//filter-demo"')[1].split("</article>")[0]
         for text in (row, card):
-            for phrase in (guided["evidence"], "guided", "Supply the query", "Can assess LVL@CMP:inspect-stored-state//compare-rows/basic"):
+            for phrase in (guided["expected"], "guided", "Supply the query", "Can assess LVL@CMP:inspect-stored-state//compare-rows/basic"):
                 self.assertIn(phrase, text)
             self.assertNotIn("compare-rows/intermediate", text)
             self.assertNotIn("match-events/basic", text)
         events = [(e.item, e.role, e.guidance) for e in scheduled_events(self.pilot)
                   if e.source == "CHECK@LAB-07//EX-02//filter-demo" and e.item.startswith("LVL@")]
-        self.assertEqual(events, [(guided["assesses"][0], "check", "guided")])
+        self.assertEqual(events, [(guided["operations"][0]["competencies"][0], "check", "guided")])
         details = dict(db.execute("SELECT cmp,detail FROM progression WHERE source='CHECK@LAB-07//EX-02//filter-demo'"))
         self.assertIn("Can assess compare-rows/basic", details["CMP:inspect-stored-state"])
         self.assertIn("unresolved", details["CMP:trace-behavior"])
@@ -209,11 +210,10 @@ class ReviewTests(unittest.TestCase):
 
     def test_invalid_assessed_levels(self):
         check = self.pilot["checks"][0]
-        check.pop("operations")
         level = "LVL@CMP:inspect-stored-state//compare-rows/basic"
         for refs in ([level, level], ["CMP:inspect-stored-state"], [level.replace("compare-rows", "missing")]):
-            check["assesses"] = refs
-            with self.assertRaisesRegex(ValueError, "assessed levels"):
+            check["operations"][0]["competencies"] = refs
+            with self.assertRaisesRegex(ValueError, "operation references"):
                 self.build()
 
     def test_unknown_support_and_invalid_review(self):

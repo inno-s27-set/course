@@ -7,9 +7,12 @@ let concept = r.concepts.composite-key.id in
     check-order = ["observe"],
     check-by-id.observe = {
       prompt = "Which stored rows explain the result?",
-      kind = "Demonstration",
-      evidence = "Match voter keys to their current choices.",
-      limit = "Use the supplied example.",
+      kind = 'Demonstration,
+      guidance = "guided",
+      operation-order = ["compare"],
+      operation.compare = { action = "Compare the choices with the events.", result = "Each voter has one final choice." },
+      expected = "Match voter keys to their current choices.",
+      ta-instructions = "Use the supplied example.",
     },
   },
   student = {

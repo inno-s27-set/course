@@ -7,9 +7,12 @@ let state = r.concepts.current-state-and-event-history.id in
     check-order = ["observe"],
     check-by-id.observe = {
       prompt = "How did each change affect the final count?",
-      kind = "Demonstration",
-      evidence = "Match each final choice to its event.",
-      limit = "Use the supplied example.",
+      kind = 'Demonstration,
+      guidance = "guided",
+      operation-order = ["compare"],
+      operation.compare = { action = "Compare the choices with the events.", result = "Each voter has one final choice." },
+      expected = "Match each final choice to its event.",
+      ta-instructions = "Use the supplied example.",
     },
   },
   student = {

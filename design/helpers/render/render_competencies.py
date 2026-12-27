@@ -108,9 +108,9 @@ def populate(db, plans, pilot, data, targets):
         if "checkpoint" in c:
             connect(c["id"], "checkpoint", [c["checkpoint"]])
         assessed[c["id"]] = check_targets(c)[1]
-        limits = " · ".join(filter(None, [c.get("guidance"), c.get("limitations", c.get("limit"))]))
-        objectives = [detail for op in c.get("operations", []) for detail in knowledge_objectives(op)]
-        add(c["id"], "Check", check_format(c), c.get("expected", c.get("evidence")), limits,
+        limits = " · ".join(filter(None, [c.get("guidance"), c.get("limitations")]))
+        objectives = [detail for op in c["operations"] for detail in knowledge_objectives(op)]
+        add(c["id"], "Check", check_format(c), c["expected"], limits,
             *objectives, check_levels(c),
             status=status, evidence=evidence)
 
@@ -200,9 +200,8 @@ def populate(db, plans, pilot, data, targets):
         practised = {target_parts(e.item)[0] for e in level_events(plans[key]) if e.role == "practise"}
         map_item(key, target["practice"] + sorted(practised.difference(target["practice"])))
     checks = {row[0] for row in db.execute("SELECT id FROM item WHERE kind='Check'")}
-    # Operation levels supply their own owners. Keep explicit mappings for legacy
-    # checks and broader review judgments without requiring duplicate declarations.
-    derived = {c["id"] for plan in plans.values() for c in plan.get("checks", []) if "operations" in c}
+    # Explicit mappings can add broader review judgments to operation targets.
+    derived = {c["id"] for plan in plans.values() for c in plan.get("checks", [])}
     quizzes = {q["id"]: q["competency"] for plan in plans.values() for q in plan.get("quiz-questions", [])}
     if data["check-targets"].keys() | derived | quizzes.keys() != checks:
         raise ValueError("Map every check to CMP records exactly once")

@@ -88,6 +88,11 @@ Not specified yet.
 
 - Supply two results links, a small Python tally test and a branch history that reveals the wrong destination.
   Make the deployed revision visible so students can distinguish a merged fix from a deployed fix without tracing the backend.
+- Check · CHECK@QUIZ-02//q1 — Use the printed alternatives.
+- Check · CHECK@QUIZ-02//q2 — Use the printed alternatives.
+- Check · CHECK@QUIZ-02//q3 — Use the printed alternatives.
+- Check · CHECK@QUIZ-02//q4 — Use the printed alternatives.
+- Check · CHECK@QUIZ-02//q5 — Use the printed alternatives.
 
 ## Gaps and verification
 

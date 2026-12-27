@@ -8,7 +8,7 @@ let Defense = {
 }
 in
 let Session = import "session.ncl" in
-{
+let Plan = {
   coverage | optional | (import "../curriculum/coverage-types.ncl").Judgments,
   question | optional | contracts.text,
   problem | optional | contracts.problem,
@@ -30,8 +30,14 @@ let Session = import "session.ncl" in
   requires | optional | Array String,
   lecture | optional | Session,
   lab | optional | std.contract.any_of [Lab, Defense],
-  check-order | optional | not_exported,
-  check-by-id | optional | not_exported,
-  checks | optional | Array contracts.check,
   ..
 }
+in
+std.contract.Sequence [
+  Plan,
+  std.contract.from_predicate (fun plan =>
+    std.array.all
+      (fun field => !(std.record.has_field field plan))
+      ["check", "checks", "check-order", "check-by-id", "checkpoint", "check-evidence", "quiz-questions"]
+  ),
+]

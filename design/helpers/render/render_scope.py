@@ -158,8 +158,6 @@ def views(plans, root=PLANS):
             lines.extend(["## Exercise checkpoints", ""])
             for exercise in plan["exercises"].values():
                 lines.extend([f"### {exercise['title']}", "", *instructor_checkpoint(exercise), ""])
-        if "activities" not in plan:
-            lines.extend(standalone_checks(plan))
         output[root / "plan" / ident / "README.md"] = "\n".join(lines).rstrip() + "\n"
     output[root / "README.md"] = "\n".join(index) + "\n"
     knowledge = export_nickel(CURRICULUM / "knowledge.ncl")
@@ -255,7 +253,7 @@ def teaching_rows(plan):
         guidance = check.get("guidance", "unknown")
         if guidance not in ("guided", "independent", "unknown"):
             raise ValueError(f"Invalid guidance for {check['id']}")
-        label = check_format(check) if "operations" in check else "Demonstration"
+        label = check_format(check)
         anchor = "overview" if check.get("kind") == "Quiz" else "assessment-coverage"
         row(check["id"], items + (levels or []), anchor,
             f"{label} ({guidance})", "assessment", guidance)
@@ -410,27 +408,10 @@ def instructor_check(question):
     return lines
 
 
-def standalone_checks(plan):
-    lines = []
-    for check in plan.get("checks", []):
-        if "checkpoint" in check or "operations" not in check:
-            continue
-        if not lines:
-            lines.extend(["## Standalone checks", ""])
-        lines.extend([check["prompt"], "", *instructor_check(check), ""])
-    return lines
-
-
 def instructor_checkpoint(exercise):
     lines = checkpoint_lines(exercise)
     for i, question in enumerate(exercise.get("checkpoint", {}).get("checks", []), 1):
-        if "operations" in question:
-            lines.extend(["", f"**Question {i}**", "", *instructor_check(question)])
-            continue
-        evidence = " ".join(question["evidence"].splitlines())
-        lines.extend(["", f"**Question {i} · Expected evidence** · {evidence}"])
-        if "hint" in question:
-            lines.extend(["", f"**Suggested hint** · {question['hint']}"])
+        lines.extend(["", f"**Question {i}**", "", *instructor_check(question)])
     return lines
 
 
@@ -478,7 +459,6 @@ def render_pilot(pilot):
                 lines.extend([guidance["notes"], ""])
         lines.extend(["**Exercise checkpoint**", "", *instructor_checkpoint(exercise), ""])
     lines.extend([
-        *standalone_checks(pilot),
         *teaching_links(pilot),
         *operation_table(pilot), "",
         "## Assessment coverage", "",
@@ -488,8 +468,8 @@ def render_pilot(pilot):
         "| --- | --- | --- | --- |",
     ])
     for c in checks:
-        limits = " · ".join(filter(None, [c.get("guidance"), c.get("limitations", c.get("limit"))]))
-        cells = [f"{check_format(c)} · {c['id']}", c.get("expected", c.get("evidence")),
+        limits = " · ".join(filter(None, [c.get("guidance"), c.get("limitations")]))
+        cells = [f"{check_format(c)} · {c['id']}", c["expected"],
                  limits, check_levels(c)]
         lines.append(table_row(*cells))
     return "\n".join(lines) + "\n"

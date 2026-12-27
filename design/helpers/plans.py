@@ -355,7 +355,7 @@ def load_registry(design):
 
 
 def knowledge_actions(record):
-    knowledge = record.get("knowledge", {})
+    knowledge = record.get("knowledge", [])
     if isinstance(knowledge, list):
         if any(not isinstance(row, dict) or row.keys() != {"item", "actions"}
                or not isinstance(row["item"], str) for row in knowledge):
@@ -364,19 +364,16 @@ def knowledge_actions(record):
         if len(actions) != len(knowledge):
             raise ValueError(f"Duplicate knowledge objective at {record['id']}")
         return actions
-    return knowledge
+    raise ValueError(f"Invalid knowledge objectives at {record['id']}")
 
 
 def operation_targets(op):
-    if isinstance(op.get("knowledge"), list):
-        yield from knowledge_actions(op)
+    yield from knowledge_actions(op)
     yield from op.get("competencies", [])
 
 
 def check_targets(check):
     """Return each target once in solution order. Missing levels stay unresolved."""
-    if "operations" not in check:
-        return check.get("items", []), check.get("assesses")
     refs = dict.fromkeys(ref for op in check["operations"] for ref in operation_targets(op))
     return ([ref for ref in refs if not ref.startswith("LVL@")],
             [ref for ref in refs if ref.startswith("LVL@")] or None)
@@ -386,7 +383,7 @@ def validate_knowledge(record, links):
     """Actions refine direct links without adding a second occurrence."""
     knowledge = knowledge_actions(record)
     support = record.get("support", "")
-    if (not isinstance(knowledge, dict) or not isinstance(record.get("changed-case", False), bool)
+    if (not isinstance(record.get("changed-case", False), bool)
             or "support" in record and (not isinstance(support, str) or not support.strip())):
         raise ValueError(f"Invalid knowledge context at {record['id']}")
     for item, actions in knowledge.items():
@@ -397,33 +394,32 @@ def validate_knowledge(record, links):
 
 
 def prepare_check(check, registry):
-    if "operations" in check:
-        ops = check["operations"]
-        if not isinstance(ops, list) or not ops or check.get("guidance") not in ("guided", "independent", "unknown"):
-            raise ValueError(f"Invalid solution at {check['id']}")
-        scope, _, name = check["id"].removeprefix("CHECK@").rpartition("//")
-        prefix = re.escape(scope) if scope else r"(?:PLAN|LAB|QUIZ)-[0-9]{2}"
-        seen = set()
-        for op in ops:
-            key = op.get("key") if isinstance(op, dict) else None
-            if (not isinstance(key, str) or not SLUG.fullmatch(key) or key in seen
-                    or not isinstance(op.get("id"), str)
-                    or not re.fullmatch(rf"OP@{prefix}//CHECK:{re.escape(name)}//{key}", op.get("id", ""))
-                    or op.keys() - {"key", "id", "action", "result", "requires", "knowledge", "competencies", "tools"}
-                    or any(not isinstance(op.get(k), str) or not op[k].strip() for k in ("action", "result"))
-                    or not isinstance(op.get("knowledge", []), list)):
-                raise ValueError(f"Invalid solution operation at {check['id']}")
-            seen.add(key)
-            validate_tool_list(op, "tools")
-            validate_targets(op, registry)
-        validate_tool_list(check, "tested-tools")
-        return
-    validate_knowledge(check, check.get("items", []))
-    if "assesses" in check:
-        validate_assesses(check, registry["levels"])
-    missing = set(check.get("items", [])) - registry["items"]
-    if missing:
-        raise ValueError(f"{check['id']}: unknown check items {sorted(missing)}")
+    obsolete = check.keys() & {"items", "assesses", "knowledge", "changed-case", "support", "limit", "evidence"}
+    if obsolete:
+        raise ValueError(f"Obsolete check fields {sorted(obsolete)} at {check['id']}")
+    if (check.get("kind") not in ("Demonstration", "OralExplanation", "WrittenResponse", "ArtifactInspection", "Quiz")
+            or not re.fullmatch(rf"CHECK@(?:LAB-[0-9]{{2}}//EX-[0-9]{{2}}|QUIZ-[0-9]{{2}})//{SLUG.pattern}", check["id"])
+            or any(not isinstance(check.get(k), str) or not check[k].strip() for k in ("prompt", "expected"))):
+        raise ValueError(f"Invalid check at {check['id']}")
+    ops = check.get("operations")
+    if not isinstance(ops, list) or not ops or check.get("guidance") not in ("guided", "independent", "unknown"):
+        raise ValueError(f"Invalid solution at {check['id']}")
+    scope, _, name = check["id"].removeprefix("CHECK@").rpartition("//")
+    prefix = re.escape(scope)
+    seen = set()
+    for op in ops:
+        key = op.get("key") if isinstance(op, dict) else None
+        if (not isinstance(key, str) or not SLUG.fullmatch(key) or key in seen
+                or not isinstance(op.get("id"), str)
+                or not re.fullmatch(rf"OP@{prefix}//CHECK:{re.escape(name)}//{key}", op.get("id", ""))
+                or op.keys() - {"key", "id", "action", "result", "requires", "knowledge", "competencies", "tools"}
+                or any(not isinstance(op.get(k), str) or not op[k].strip() for k in ("action", "result"))
+                or not isinstance(op.get("knowledge", []), list)):
+            raise ValueError(f"Invalid solution operation at {check['id']}")
+        seen.add(key)
+        validate_tool_list(op, "tools")
+        validate_targets(op, registry)
+    validate_tool_list(check, "tested-tools")
 
 
 def validate_targets(op, registry):
@@ -437,20 +433,10 @@ def validate_targets(op, registry):
         raise ValueError(f"Unknown or conflicting operation references at {op['id']}")
 
 
-def validate_assesses(check, levels):
-    if not distinct(check["assesses"]):
-        raise ValueError(f"Expected distinct assessed levels for {check['id']}")
-    missing = set(check["assesses"]) - levels
-    if missing:
-        raise ValueError(f"{check['id']}: unknown assessed levels {sorted(missing)}")
-
-
 def check_levels(check):
     _, levels = check_targets(check)
     if levels is None:
         return "Indicator levels unresolved"
-    if not levels:
-        return "No individual proficiency evidence"
     return "Can assess " + ", ".join(levels)
 
 
@@ -469,8 +455,13 @@ def prepare_plan(plan, registry):
     for entry in scheduled(plan):
         if isinstance(entry, dict) and re.match(r"(?:EX@LAB-[0-9]{2}//|ACT@LAB-[0-9]{2}//)", str(entry.get("id", ""))):
             raise ValueError("Qualified exercise IDs are reserved for resolved activities")
-    for check in plan.get("checks", []):
-        prepare_check(check, registry)
+    for owner in (plan, plan.get("lecture", {}), plan.get("lab", {})):
+        reject_check_definitions(owner)
+
+
+def reject_check_definitions(owner):
+    if owner.keys() & {"check", "checks", "check-by-id", "check-order", "checkpoint", "check-evidence", "quiz-questions"}:
+        raise ValueError("Only exercises and quizzes can define checks")
 
 
 def resolve_exercises(plan, design, registry):
@@ -511,9 +502,8 @@ def resolve_exercises(plan, design, registry):
         for step in record.get("activities", []):
             needs = [activity_ref(ref, local) for local in step.get("requires", [])]
             expanded.append(dict(step, id=activity_ref(ref, activity_slug(step)), requires=needs, exercise=ref))
-    checks.extend(spec.get("checks", []))
     if checks:
-        plan["checks"] = checks + plan.get("checks", [])
+        plan["checks"] = checks
     if expanded:
         plan["activities"] = expanded
 
@@ -533,13 +523,7 @@ def validate(plans, registry=None):
         for field in ("mentioned-tools", "demonstrated-tools"):
             validate_tool_list(lecture, field)
         for check in plan.get("checks", []):
-            if "operations" in check:
-                prepare_check(check, registry)
-                continue
-            validate_knowledge(check, check.get("items", []))
-            validate_tool_list(check, "tested-tools")
-            if "assesses" in check:
-                validate_assesses(check, registry["levels"])
+            prepare_check(check, registry)
         for entry in (plan, *scheduled(plan), *plan.get("checks", [])):
             if entry.keys() & {"variant", "variants", "software-variant", "software_variant"}:
                 raise ValueError(f"{key} cannot specify a weekly software variant")
@@ -582,7 +566,7 @@ def validate(plans, registry=None):
             validate_schedule(plan, registry)
             for entry in scheduled(plan) + plan["checks"]:
                 needs = entry.keys() & {"software-need", "no-software"}
-                inherits = "exercise" in entry or ("checkpoint" in entry and "operations" in entry)
+                inherits = "exercise" in entry or "checkpoint" in entry
                 if ("software" in entry or len(needs) > 1 or (inherits and needs) or any(
                         not isinstance(entry[k], str) or not entry[k].strip() for k in needs)):
                     raise ValueError(f"Invalid software need at {entry['id']}")
@@ -686,8 +670,7 @@ def validate_tool_list(record, field):
 
 def operation_learning(op):
     """Keep assumed knowledge separate from the guidance for performing the action."""
-    for field, role in (("requires", "assume"), ("introduces", "introduce"),
-                        ("practises", op.get("role", "practise"))):
+    for field, role in (("requires", "assume"), ("introduces", "introduce")):
         for ref in op.get(field, []):
             yield ref, role
     for ref in operation_targets(op):
@@ -717,7 +700,7 @@ def catalogue_levels():
 
 
 def validate_operation(op, actor, location, registry=None):
-    learning = ("requires", "introduces", "practises")
+    learning = ("requires", "introduces")
     ident = op.get("id") if isinstance(op, dict) else None
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
     allowed = {"id", "key", "action", "result", "role", "tools", "knowledge", "changed-case", "support", "competencies", *learning}
@@ -730,12 +713,10 @@ def validate_operation(op, actor, location, registry=None):
         raise ValueError(f"Invalid operation at {location}")
     role = op.get("role")
     if (not isinstance(role, str) or role not in ACTIVITY_ROLES
-            or actor == "staff" and role not in ("introduce", "assume")
-            or role in ("introduce", "assume") and op.get("practises")):
+            or actor == "staff" and role not in ("introduce", "assume")):
         raise ValueError(f"Invalid operation role at {location}")
     validate_tool_list(op, "tools")
-    objectives = "competencies" in op or isinstance(op.get("knowledge"), list)
-    if objectives:
+    if op.keys() & {"competencies", "knowledge", "support", "changed-case"}:
         validate_targets(op, registry if registry is not None else load_registry(HELPERS.parent))
     if any(not distinct(op.get(field, [])) for field in learning):
         raise ValueError(f"Invalid learning references at {location}")
@@ -749,8 +730,6 @@ def validate_operation(op, actor, location, registry=None):
         elif ref not in (registry["levels"] if registry is not None else catalogue_levels()):
             raise ValueError(f"Invalid level reference {ref} at {location}")
         seen.add(ref)
-    if not objectives:
-        validate_knowledge(op, seen)
 
 
 def validate_activity(step, lecture, step_ref, registry=None):
@@ -840,8 +819,7 @@ def validate_schedule(plan, registry=None):
         if not questions and record.get("implementation") != "draft":
             raise ValueError(f"{ref}: missing checkpoint questions")
         expected_checks.extend((q["id"], ref) for q in questions)
-    actual = [(c["id"], c.get("checkpoint")) for c in checks
-              if "checkpoint" in c or c["id"].startswith("CHECK@")]
+    actual = [(c["id"], c.get("checkpoint")) for c in checks]
     if actual != expected_checks:
         raise ValueError(f"Invalid checkpoint ownership or order in {key}")
     expected = [ref for ref, record in plan["exercises"].items()

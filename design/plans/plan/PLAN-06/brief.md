@@ -91,6 +91,11 @@ Not specified yet.
 
 - Expose the FastAPI handler, service branch and poll state for the same switch before and after closure.
   Supply staging events and resettable local tests so students can compare the HTTP status with the stored choice without implementing a client.
+- Check · CHECK@QUIZ-06//q1 — Use the printed alternatives.
+- Check · CHECK@QUIZ-06//q2 — Use the printed alternatives.
+- Check · CHECK@QUIZ-06//q3 — Use the printed alternatives.
+- Check · CHECK@QUIZ-06//q4 — Use the printed alternatives.
+- Check · CHECK@QUIZ-06//q5 — Use the printed alternatives.
 
 ## Gaps and verification
 

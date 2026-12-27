@@ -1,4 +1,4 @@
-"""Exercise the Nickel export boundary before the renderer migration."""
+"""Verify ordered exercise and quiz solutions at the Nickel export boundary."""
 import pytest
 
 from plans import HELPERS, export_nickel
@@ -28,9 +28,9 @@ def test_ordered_solution_and_software_ownership():
     step = route["operations"][1]
     assert step["id"] == "OP@LAB-04//EX-03//CHECK:route//match"
     assert event["operations"][1]["id"] == "OP@LAB-04//EX-03//CHECK:event//match"
-    probe, paper = data["standalone"]["checks"]
+    probe, paper = data["quiz"]["checks"]
     assert probe["software-need"] and paper["no-software"]
-    assert probe["operations"][0]["id"] == "OP@PLAN-04//CHECK:probe//send"
+    assert probe["operations"][0]["id"] == "OP@QUIZ-04//CHECK:probe//send"
     activity, = data["activity"]["operations"]
     for field in ("knowledge", "competencies", "requires", "tools"):
         assert activity[field] == step[field]
@@ -51,8 +51,16 @@ def test_formats(tmp_path, kind):
 @pytest.mark.parametrize(("old", "new"), [
     ("'Demonstration", "'Draft"),
     ('scope = "LAB-04//EX-03"', 'scope = "PLAN-04"'),
-    ('c.scoped-check-definitions "PLAN-04"', 'c.check-definitions'),
-    ('c.scoped-check-definitions "PLAN-04"', 'c.scoped-check-definitions "LAB-04//EX-03"'),
+    ("'Demonstration", '"Demonstration"'),
+    ('hint =', 'assesses = [], hint ='),
+    ('hint =', 'items = [], hint ='),
+    ('hint =', 'knowledge = [], hint ='),
+    ('hint =', 'changed-case = true, hint ='),
+    ('hint =', 'evidence = "Old", hint ='),
+    ('hint =', 'limit = "Old", hint ='),
+    ('hint =', 'support = "Old", hint ='),
+    ('"match" = step,', '"match" = std.record.update "knowledge" { "CONCEPT@TOPIC:networking//published-port" = ["apply"] } step,'),
+    ('step & { id = "match"', '(std.record.update "knowledge" {} step) & { id = "match"'),
     ('id = "match"', 'id = "OP@PLAN-04//CHECK:probe//match"'),
     ('r.concepts.published-port', '{ id = "CONCEPT@TOPIC:networking//missing" }'),
     ('r.tools.curl', '{ id = "TOOL@TOPIC:networking//missing" }'),
@@ -66,7 +74,7 @@ def test_formats(tmp_path, kind):
     ('guidance = "unknown",', ''),
     ('hint =', 'software-need ='),
     ('hint =', 'no-software ='),
-    ('probe = question & {', 'probe = question & { no-software = "Paper",'),
+    ('probe = sample & {', 'probe = sample & { no-software = "Paper",'),
     ('["route", "event"]', '["route"]'),
     ('["send", "match"]', '[]'),
     ('["send", "match"]', '["match"]'),
@@ -94,14 +102,6 @@ def test_invalid_contracts(tmp_path, old, new):
         export_variant(tmp_path, old, new)
 
 
-@pytest.mark.parametrize("owner", ["LAB-04", "QUIZ-04"])
-def test_standalone_owner(tmp_path, owner):
-    data = export_variant(tmp_path, '"PLAN-04"', f'"{owner}"')
-    probe, paper = data["standalone"]["checks"]
-    assert probe["operations"][0]["id"] == f"OP@{owner}//CHECK:probe//send"
-    assert paper["operations"][0]["id"] == f"OP@{owner}//CHECK:paper//send"
-
-
 def test_lab_schedule_qualifies_exercise_checks(tmp_path):
     data = export_variant(tmp_path, 'scope = "LAB-04//EX-03",', '')
     route = data["exercise"]["checkpoint"]["checks"][0]
@@ -121,3 +121,37 @@ def test_lab_schedule_qualifies_exercise_checks(tmp_path):
     route = scheduled["checkpoint"]["checks"][0]
     assert route["id"] == "CHECK@LAB-05//EX-02//route"
     assert route["operations"][0]["id"] == "OP@LAB-05//EX-02//CHECK:route//send"
+
+
+@pytest.mark.parametrize("field", ["check", "checks", "checkpoint", "check-order", "check-by-id", "quiz-questions"])
+@pytest.mark.parametrize("owner", ["plans/plan", "labs/lab"])
+def test_only_exercises_and_quizzes_define_checks(tmp_path, owner, field):
+    path = tmp_path / "owner.ncl"
+    if owner == "plans/plan":
+        body = 'title = "Trace", quiz = "QUIZ-04", candidates = ["EX@LAB-04//EX-03"]'
+    else:
+        body = f'''id = "LAB-04", minutes = 10, environment = "Local", stack = [],
+                   exercises.EX-03 = (import "{FIXTURE}").exercise'''
+    contract = HELPERS.parent / f"{owner}.ncl"
+    path.write_text("{" + body + "}")
+    export_nickel(path, contract)
+    path.write_text("{" + body + ", " + field + " = []}")
+    with pytest.raises(ValueError):
+        export_nickel(path, contract)
+
+
+@pytest.mark.parametrize("owner", ["LAB-04//EX-03", "QUIZ-04"])
+def test_scoped_check_references(tmp_path, owner):
+    source = tmp_path / "reference.ncl"
+    ref = f"CHECK@{owner}//probe"
+    source.write_text(f'"{ref}" | (import "{HELPERS.parent}/contracts.ncl").check-ref')
+    assert export_nickel(source) == ref
+
+
+@pytest.mark.parametrize("field", [
+    'kind = "Quiz"', 'assesses = []', 'items = []', 'knowledge = {}', 'support = "Given"',
+    'limit = "Old"', 'evidence = "Old"', 'changed-case = true',
+])
+def test_quiz_rejects_obsolete_fields(tmp_path, field):
+    with pytest.raises(ValueError):
+        export_variant(tmp_path, "probe = sample & {", "probe = sample & { " + field + ",")

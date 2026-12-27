@@ -97,6 +97,11 @@ Not specified yet.
 - Restore the same faulty revision and seed in separate copies for each candidate.
   Students justify a distinguishing input and verify the chosen repair on the failure and comparison cases.
   Preserve their edits and evidence.
+- Check · CHECK@QUIZ-10//q1 — Use the printed alternatives.
+- Check · CHECK@QUIZ-10//q2 — Use the printed alternatives.
+- Check · CHECK@QUIZ-10//q3 — Use the printed alternatives.
+- Check · CHECK@QUIZ-10//q4 — Use the printed alternatives.
+- Check · CHECK@QUIZ-10//q5 — Use the printed alternatives.
 
 ## Gaps and verification
 

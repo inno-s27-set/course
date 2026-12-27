@@ -87,6 +87,11 @@ Not specified yet.
 - Serve a known closed poll under a repeatable workload.
   Record request IDs before dispatch and expose events, dashboard filters and dispatch times.
   Include timeouts in the report so students can evaluate the target without building a load generator.
+- Check · CHECK@QUIZ-09//q1 — Use the printed alternatives.
+- Check · CHECK@QUIZ-09//q2 — Use the printed alternatives.
+- Check · CHECK@QUIZ-09//q3 — Use the printed alternatives.
+- Check · CHECK@QUIZ-09//q4 — Use the printed alternatives.
+- Check · CHECK@QUIZ-09//q5 — Use the printed alternatives.
 
 ## Gaps and verification
 

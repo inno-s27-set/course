@@ -21,7 +21,8 @@ let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
       result = "Ana’s choice changes from A to B for the same key.",
       role = "guided",
       tools = [r.tools.psql],
-      practises = [rows.basic, r.principles.latest-accepted-update],
+      competencies = [rows.basic],
+      knowledge = [{ item = r.principles.latest-accepted-update, actions = ["apply"] }],
     },
     {
       id = "check-other-poll",

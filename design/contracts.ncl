@@ -19,7 +19,7 @@ let ToolId = Reference "^TOOL@TOPIC:%{TopicPath}//%{Segment}$" in
 let LocalId = std.string.Matches "^%{Segment}$" in
 let Scope = "(PLAN-[0-9]{2}|LAB-[0-9]{2}//EX-[0-9]{2})//" in
 let ActivityOperationId = std.string.Matches "^(%{Segment}|OP@%{Scope}ACT:%{Segment}//%{Segment})$" in
-let OperationId = std.string.Matches "^(%{Segment}|OP@%{Scope}(ACT|CHECK):%{Segment}//%{Segment}|OP@(LAB|QUIZ)-[0-9]{2}//CHECK:%{Segment}//%{Segment})$" in
+let OperationId = std.string.Matches "^(%{Segment}|OP@%{Scope}ACT:%{Segment}//%{Segment}|OP@(LAB-[0-9]{2}//EX-[0-9]{2}|QUIZ-[0-9]{2})//CHECK:%{Segment}//%{Segment})$" in
 let Role = Choice ["assume", "introduce", "guided", "independent", "practise"] in
 let Teaching =
   std.contract.Sequence [
@@ -55,13 +55,6 @@ let Actions =
     Array (Choice ["recognize", "recall", "explain", "apply"]),
     std.array.NonEmpty,
     Unique,
-  ]
-in
-# Keys annotate existing direct links. Plan and lab validation check membership.
-let Knowledge =
-  std.contract.Sequence [
-    { _ : Actions },
-    std.record.FieldsMatch "^(CONCEPT|PRIN)@TOPIC:%{TopicPath}//%{Segment}$",
   ]
 in
 let Guidance = Choice ["guided", "independent", "unknown"] in
@@ -109,16 +102,15 @@ let Objectives =
     ),
   ]
 in
-let SolutionStep = fun reference =>
-  {
-    key | optional | LocalId,
-    id | OperationId | default = key,
-    action | Text,
-    result | Text,
-    tools | optional | Array (reference ToolId) | Unique,
-    requires | optional | Array (reference OperationItem) | Unique,
-    competencies | optional | Array (Direct LevelRef) | Unique,
-  }
+let SolutionStep = {
+  key | optional | LocalId,
+  id | OperationId | default = key,
+  action | Text,
+  result | Text,
+  tools | optional | Array (Direct ToolId) | Unique,
+  requires | optional | Array (Direct OperationItem) | Unique,
+  competencies | optional | Array (Direct LevelRef) | Unique,
+}
 in
 let DistinctTargets =
   std.contract.from_predicate (fun op =>
@@ -127,29 +119,19 @@ let DistinctTargets =
     std.array.all (fun item => !(std.array.elem item targets)) (get "requires")
   )
 in
-let Targets = (SolutionStep Direct) & { knowledge | optional | Objectives } in
+let Targets = SolutionStep & { knowledge | optional | Objectives } in
 let CheckOperation = std.contract.Sequence [Targets, DistinctTargets] in
 let ActivityStep = {
   id | ActivityOperationId,
   action | Title,
   result | Title,
   role | Role,
-  introduces | optional | Array (Registered OperationItem) | Unique,
-  practises | optional | Array (Registered OperationItem) | Unique,
+  introduces | optional | Array (Direct OperationItem) | Unique,
   changed-case | optional | Bool,
   support | optional | Text,
 }
 in
-# Legacy activities can still use ID strings and a knowledge map.
-let LegacyOperation = (SolutionStep Registered) & ActivityStep & { knowledge | optional | Knowledge } in
-let Operation =
-  std.contract.custom (fun label op =>
-    if std.record.has_field "competencies" op || std.is_array (std.record.get_or "knowledge" null op) then
-      std.contract.check (std.contract.Sequence [Targets & ActivityStep, DistinctTargets]) label op
-    else
-      std.contract.check LegacyOperation label op
-  )
-in
+let Operation = std.contract.Sequence [Targets & ActivityStep, DistinctTargets] in
 let Problem = {
   kind | [| 'Problem |] | default = 'Problem,
   context | Text,
@@ -199,21 +181,6 @@ let SlideCoverage = {
   tradeoff | optional,
 }
 in
-let LegacyCheck = {
-  kind | doc "Form of assessment, such as a demonstration or written explanation." | Text,
-  evidence | doc "Observations or artifacts a reviewer can inspect under the stated conditions." | Text,
-  limit | doc "What the evidence alone cannot establish." | Text,
-  assesses | doc "Indicator levels the prompt can reveal. Omit if unknown. Use [] for a reviewed check that establishes no individual level." | optional | Array LevelRef | Unique,
-  items | doc "Concepts, principles and competencies sampled by this prompt." | optional | Array ItemId | Unique,
-  guidance | doc "Who makes the key decisions. Guided work supplies direction, independent work leaves decisions to students and omitted guidance is unknown." | optional | Guidance,
-  knowledge | optional | Knowledge,
-  changed-case | optional | Bool,
-  support | optional | Text,
-  tested-tools | doc "Tools whose use is assessed, beyond tools needed to complete the task." | optional | Array ToolId | Unique,
-  software-need | doc "Software behavior needed to collect evidence. Reference an exercise capability when possible." | optional | Text,
-  no-software | doc "Why the check needs no software. Use instead of software-need." | optional | Text,
-}
-in
 let Check = {
   kind | [| 'Demonstration, 'OralExplanation, 'WrittenResponse, 'ArtifactInspection, 'Quiz |],
   prompt | Text,
@@ -246,28 +213,6 @@ let Software = {
   software-need | optional | Text,
   no-software | optional | Text,
 }
-in
-let Standalone =
-  std.contract.Sequence [
-    Check & Software & {
-      id | LocalId,
-      operation-scope | std.string.Matches "^(PLAN|LAB|QUIZ)-[0-9]{2}//CHECK:%{Segment}$",
-    },
-    std.contract.from_predicate (fun check =>
-      std.string.is_match "//CHECK:%{check.id}$" check.operation-scope
-      && !(std.record.has_field "software-need" check && std.record.has_field "no-software" check)
-    ),
-  ]
-in
-let CheckContract = fun legacy current =>
-  std.contract.custom (fun label value =>
-    std.contract.check (if std.is_string value.kind then legacy else current) label value
-  )
-in
-let Question =
-  CheckContract
-    (LegacyCheck & { prompt | Title, hint | optional | Title })
-    Check
 in
 let WithLocalIds =
   std.contract.custom (fun _ definitions =>
@@ -376,38 +321,27 @@ in
       in
       std.record.update "operations" operations activity
     ),
-  check-definitions = WithLocalIds,
-  scoped-check-definitions = fun scope =>
-    std.contract.custom (fun _ definitions =>
-      'Ok (
-        std.record.map
-          (fun slug body =>
-            body & { id = slug, operation-scope = "%{scope}//CHECK:%{slug}" }
-          )
-          definitions
-      )
-    ),
   quiz-question = Check & Software,
-  check = CheckContract (LegacyCheck & { id | LocalId }) Standalone,
-  check-ref = std.string.Matches "^(%{Segment}|CHECK@LAB-[0-9]{2}//EX-[0-9]{2}//%{Segment})$",
+  check-ref = std.string.Matches "^(%{Segment}|CHECK@(LAB-[0-9]{2}//EX-[0-9]{2}|QUIZ-[0-9]{2})//%{Segment})$",
   checkpoint = {
     scope
       | doc "Lab and exercise prefix supplied by the schedule."
       | not_exported
       | std.contract.from_predicate (fun value => value == null || std.string.is_match "^LAB-[0-9]{2}//EX-[0-9]{2}$" value)
-      | default = null,
+      | default
+      = null,
     check-order | doc "Each question key exactly once in display order." | not_exported | Array LocalId,
     check-by-id
       | doc "Questions keyed by local ID for one end-of-exercise checkpoint."
       | not_exported
-      | { _ : Question },
+      | { _ : Check },
     checks | doc "Ordered questions with IDs derived from the schedule and local keys." =
       let definitions =
         std.record.map
           (fun slug question =>
             question
             & (
-              if std.is_string question.kind || scope == null then
+              if scope == null then
                 {}
               else
                 { operation-scope = "%{scope}//CHECK:%{slug}" }

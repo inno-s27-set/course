@@ -98,7 +98,7 @@ class LabTests(unittest.TestCase):
         self.replace(self.exercise, 'id = "inspect"', 'key = "inspect"')
         self.replace(self.exercise, 'id = "run-poll-query"', 'key = "observe"')
         self.replace(self.exercise, 'id = "sketch-current-rows"', 'key = "observe"')
-        standalone = export_nickel(self.exercise, HELPERS.parent / "labs/spec.ncl")
+        standalone = export_nickel(self.exercise, self.course / "design/labs/spec.ncl")
         self.assertNotIn("id", standalone)
         self.assertEqual(standalone["activities"][0]["operations"][0]["key"], "observe")
 
@@ -292,7 +292,7 @@ class LabTests(unittest.TestCase):
             (self.exercise, 'minutes = 45', 'id = "EX-04", minutes = 45', "merge"),
             (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
-            (self.exercise, 'kind = "Demonstration"', 'kind = "Demonstration", assesses = ["absent"]', "contract"),
+            (self.exercise, 'guidance = "guided"', 'guidance = "guided", assesses = ["absent"]', "contract"),
             (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@database//composite-key"]', "contract"),
             (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@TOPIC:database//unknown"]', "CONCEPT@TOPIC:database//unknown"),
             (self.exercise, "requires = [concept]", "requires = [r.tools.fastapi]", "contract"),

@@ -92,6 +92,11 @@ Not specified yet.
 - Expose session lookup and the ownership check in a local debugger.
   Supply owner and non-owner sessions, request IDs, matching events and a resettable open poll.
   Keep account provisioning outside the investigation.
+- Check · CHECK@QUIZ-05//q1 — Use the printed alternatives.
+- Check · CHECK@QUIZ-05//q2 — Use the printed alternatives.
+- Check · CHECK@QUIZ-05//q3 — Use the printed alternatives.
+- Check · CHECK@QUIZ-05//q4 — Use the printed alternatives.
+- Check · CHECK@QUIZ-05//q5 — Use the printed alternatives.
 
 ## Gaps and verification
 

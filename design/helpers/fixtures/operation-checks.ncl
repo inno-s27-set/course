@@ -46,13 +46,24 @@ in
         },
       },
     } | (import "../../labs/draft.ncl"),
-  standalone = {
-    check-by-id | not_exported | c.scoped-check-definitions "PLAN-04" = {
-      probe = question & { software-need = "Record a request ID." },
-      paper = (std.record.update "kind" 'WrittenResponse question) & { no-software = "Use a printed trace." },
-    },
-    checks | Array c.check = c.ordered ["probe", "paper"] check-by-id,
-  },
+  quiz =
+    let sample =
+      (std.record.update "kind" 'Quiz question)
+      & {
+        week = 3,
+        competency = r.competencies.trace-behavior.id,
+        level = "Apply",
+        sampling = { guidance = "unknown", scope = "Match events", support = "Provide a trace.", performance = "apply" },
+      }
+    in
+    {
+      id = "QUIZ-04",
+      check-order = ["probe", "paper"],
+      check-by-id = {
+        probe = sample & { software-need = "Record a request ID." },
+        paper = sample & { no-software = "Use a printed trace." },
+      },
+    } | (import "../../assessment/quiz.ncl"),
   activity =
     {
       id = "probe",

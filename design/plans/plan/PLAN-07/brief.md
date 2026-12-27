@@ -87,6 +87,11 @@ Directory in the pinned lab · `lab-07/lab/exercises/exercise-04`
 - Lecture · group — Group current choices for 41 and across polls.
   Verify 1/1 versus 2/1, then switch voter 9 to A in 41 and verify 2/0.
 - Lecture · forecast-counts — Predict from supplied rows on paper.
+- Check · CHECK@QUIZ-07//q1 — Use the printed alternatives.
+- Check · CHECK@QUIZ-07//q2 — Use the printed alternatives.
+- Check · CHECK@QUIZ-07//q3 — Use the printed alternatives.
+- Check · CHECK@QUIZ-07//q4 — Use the printed alternatives.
+- Check · CHECK@QUIZ-07//q5 — Use the printed alternatives.
 
 ## Gaps and verification
 

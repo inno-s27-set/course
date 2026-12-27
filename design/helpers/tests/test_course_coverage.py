@@ -71,14 +71,12 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(entry.introduction, "unknown")
         self.assertEqual(len(entry.later), 1)
 
-    def test_checks_and_unordered_links(self):
-        self.plan["checks"] = [{"id": "test", "checkpoint": EX, "tested-tools": [ITEM]},
-                               dict(id="oral", items=[ITEM])]
-        practical, oral = self.run_events(event("introduce", point(activity="run", operation="op-four")))
+    def test_checkpoints_follow_their_exercise(self):
+        level = "LVL@CMP:run-known-revision//start-and-check/basic"
+        self.plan["checks"] = [dict(id="test", checkpoint=EX, operations=[dict(id="verify", competencies=[level])])]
+        practical, = self.run_events(event("introduce", point(activity="run", operation="op-four"), level))
         self.assertEqual(practical.introduction, "earlier")
-        self.assertEqual(oral.introduction, "unknown")
-        self.assertEqual(len(oral.uncertain), 1)
-        whole, _ = self.run_events(event("introduce", point(activity="run")))
+        whole, = self.run_events(event("introduce", point(activity="run"), level))
         self.assertEqual(whole.introduction, "earlier")
         with self.assertRaisesRegex(ValueError, "Conflicting checkpoint"):
             self.run_events(event("check", point(activity="run", check="test")))
@@ -229,7 +227,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_one_operation_creates_one_demand(self):
         operation = self.plan["activities"][0]["operations"][0]
-        operation.update(practises=[ITEM])
+        operation.update(competencies=["LVL@CMP:run-known-revision//start-and-check/basic"])
         self.plan.update(title="Revisions", key="revisions")
         del self.plan["coverage"]
         with patch("course_coverage.load_plans", return_value={PLAN: self.plan}):

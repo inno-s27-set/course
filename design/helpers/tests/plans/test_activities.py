@@ -132,8 +132,8 @@ class ActivityTests(PlanTestCase):
         self.assertEqual(len(rows), len(checks))
         for row, check in zip(rows, checks):
             self.assertIn(f"{check_format(check)} · {check['id']}", row)
-            self.assertIn(" ".join(check.get("expected", check.get("evidence")).splitlines()), row)
-            self.assertIn(" ".join(check.get("limitations", check.get("limit")).splitlines()), row)
+            self.assertIn(" ".join(check["expected"].splitlines()), row)
+            self.assertIn(" ".join(check["limitations"].splitlines()), row)
             if check_targets(check)[1] is None:
                 self.assertIn("Indicator levels unresolved", row)
 

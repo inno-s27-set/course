@@ -31,6 +31,7 @@ class ExerciseTests(unittest.TestCase):
             path.write_text(text)
         (self.design / "contracts.ncl").symlink_to(Path(__file__).parents[2] / "contracts.ncl")
         (self.design / "registry-ids.ncl").symlink_to(Path(__file__).parents[2] / "registry-ids.ncl")
+        (self.design / "registry.ncl").write_text(f'import "{Path(__file__).parents[2]}/registry.ncl"')
         self.lab = self.exercise.parents[2] / "lab.ncl"
         self.lab.write_text(LAB)
 
@@ -66,8 +67,8 @@ class ExerciseTests(unittest.TestCase):
                 self.plan()
 
     def test_direct_check_items_are_validated(self):
-        self.exercise.write_text(EX.replace('kind = "Sample",', 'kind = "Sample", items = ["CMP:missing"],'))
-        with self.assertRaisesRegex(ValueError, "unknown check items"):
+        self.exercise.write_text(EX.replace('prompt =', 'items = ["CMP:missing"], prompt ='))
+        with self.assertRaisesRegex(ValueError, "contract"):
             self.plan()
 
     def test_duplicate_schedule_id(self):

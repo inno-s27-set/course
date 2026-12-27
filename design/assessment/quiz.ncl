@@ -21,19 +21,26 @@ in
   id | std.string.Matches "^QUIZ-[0-9]{2}$",
   check-order | not_exported | Array contracts.key,
   check-by-id | not_exported | contracts.key-fields,
-  checks | Array Question =
-    let scope = id in
-    contracts.ordered
-      check-order
-      (
-        std.record.map
-          (fun key body =>
-            body
-            & {
-              id = "CHECK@%{scope}//%{key}",
-              operation-scope = "%{scope}//CHECK:%{key}",
-            }
-          )
-          check-by-id
-      ),
+  checks
+    | Array Question
+    | std.contract.from_predicate (
+      std.array.all (fun q =>
+        !(std.record.has_field "software-need" q && std.record.has_field "no-software" q)
+      )
+    )
+    =
+      let scope = id in
+      contracts.ordered
+        check-order
+        (
+          std.record.map
+            (fun key body =>
+              body
+              & {
+                id = "CHECK@%{scope}//%{key}",
+                operation-scope = "%{scope}//CHECK:%{key}",
+              }
+            )
+            check-by-id
+        ),
 }

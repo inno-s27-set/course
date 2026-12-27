@@ -2,27 +2,36 @@ let r = import "../../registry.ncl" in
 let c = import "../../contracts.ncl" in
 {
   EX-01 = {
+    scope = "LAB-07//EX-01",
     check-order = ["baseline-check"],
     check-by-id.baseline-check = {
       prompt = "How did you verify startup and match the request to the write?",
-      kind = "Baseline demonstration",
-      assesses = [
+      kind = 'Demonstration,
+      guidance = "unknown",
+      operation-order = ["trace"],
+      operation.trace.action = "Run the smoke test and follow the request ID.",
+      operation.trace.result = "The request ID matches the write.",
+      operation.trace.competencies = [
         r.competencies.run-known-revision.indicators.start-and-check.levels.basic,
         r.competencies.trace-behavior.indicators.match-events.levels.basic,
       ],
-      evidence = "Show the launch directory, reset, smoke test and output. Explain the test and match its vote request to the write by highlighted ID.",
-      limit = "Supply startup and reset instructions and highlight the identifiers.",
+      expected = "Show the launch directory, reset, smoke test and output. Explain the test and match its vote request to the write by highlighted ID.",
+      limitations = "Supply startup and reset instructions and highlight the identifiers.",
     },
   },
   EX-02 = {
+    scope = "LAB-07//EX-02",
     check-order = ["filter-demo"],
     check-by-id.filter-demo = {
       prompt = "How did you identify the changed row and verify both choices?",
-      kind = "Sampled demonstration",
-      assesses = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
-      evidence = "Run the lookup before and after the vote. Match the keys and explain both choices.",
+      kind = 'Demonstration,
+      operation-order = ["trace"],
+      operation.trace.action = "Compare the rows by key.",
+      operation.trace.result = "The choice changed for the same key.",
+      operation.trace.competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
+      expected = "Run the lookup before and after the vote. Match the keys and explain both choices.",
       guidance = "guided",
-      limit = "Supply the query and filter.\nNo adaptation is required.",
+      limitations = "Supply the query and filter.\nNo adaptation is required.",
     },
   },
 } | { _ : c.checkpoint }

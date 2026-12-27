@@ -102,7 +102,7 @@ class KnowledgeDemandTests(unittest.TestCase):
         cls.registry = load_registry(HELPERS.parent)
         fixture = export_nickel(HELPERS / "fixtures/knowledge-demands.ncl")
         cls.activity = fixture["activity"]
-        cls.checks = fixture["checks"]
+        cls.checks = fixture["checkpoint"]["checks"]
 
     def test_mixed_roles_and_partial_checks(self):
         validate_activity(self.activity, True, "ACT@PLAN-03//compare-mounts")
@@ -113,31 +113,31 @@ class KnowledgeDemandTests(unittest.TestCase):
         course = analyze({3: plan})
         restart = self.registry["principles"]["restart-preserves-writable-layer"]
         docker = self.registry["tools"]["docker"]
-        basic, = self.checks[1]["assesses"]
+        basic, = self.checks[1]["operations"][0]["competencies"]
         self.assertIn(basic, self.registry["levels"])
-        self.assertEqual(self.checks[0]["assesses"], [])
+        self.assertNotIn("competencies", self.checks[0]["operations"][0])
         self.assertEqual([(e.item, e.role, e.actions) for e in course.events], [
             (docker, "mention", ()),
-            (restart, "assume", ("recall",)),
-            (VOLUME, "introduce", ("recognize",)),
+            (restart, "assume", ()),
+            (VOLUME, "introduce", ()),
             (REUSE, "practise", ("apply", "explain")),
             (basic, "practise", ()),
             (REUSE, "check", ("apply",)),
             (REUSE, "check", ("explain",)),
-            (VOLUME, "check", ()),
+            (VOLUME, "check", ("recognize",)),
             (basic, "check", ()),
         ])
-        supplied, _, _, practice, _, prediction, _, legacy, _ = course.events
+        supplied, _, _, practice, _, prediction, _, recognition, _ = course.events
         self.assertIsNone(supplied.changed_case)
         self.assertEqual(supplied.support, "Copy the supplied command verbatim.")
-        self.assertEqual(legacy.performance, "unknown")
+        self.assertEqual(recognition.performance, "unknown")
         self.assertEqual(practice.support, self.activity["support"])
-        self.assertEqual(prediction.support, self.checks[0]["support"])
+        self.assertIsNone(prediction.changed_case)
         for event in (practice, prediction):
-            self.assertEqual((event.guidance, event.changed_case), ("guided", True))
+            self.assertEqual(event.guidance, "guided")
             self.assertEqual(event.performance, "unknown")
         self.assertIn("knowledge apply, explain", describe(practice))
-        self.assertIn("changed case", describe(prediction))
+        self.assertIn("changed case", describe(practice))
 
     def test_lab_and_checkpoint(self):
         ref = "EX@LAB-03//EX-01"
@@ -153,9 +153,9 @@ class KnowledgeDemandTests(unittest.TestCase):
         self.assertEqual(practice.actions, ("apply", "explain"))
         self.assertEqual(check.actions, ("apply",))
 
-    def test_only_linked_knowledge_can_be_annotated(self):
+    def test_knowledge_maps_are_rejected(self):
         op = self.activity["operations"][1]
-        for item in (self.registry["tools"]["docker"], self.checks[1]["assesses"][0],
+        for item in (self.registry["tools"]["docker"], self.checks[1]["operations"][0]["competencies"][0],
                      self.registry["concepts"]["bind-mount"]):
             with self.subTest(item=item), self.assertRaisesRegex(ValueError, "knowledge"):
                 validate_operation(dict(op, knowledge={item: ["apply"]}), "student", "predict")
@@ -167,8 +167,10 @@ class KnowledgeDemandTests(unittest.TestCase):
             source = Path(directory) / "check.ncl"
             for actions in (["apply"], [], ["apply", "apply"], ["procedure"], ["changed-case"], ["unknown"]):
                 source.write_text(f'''let c = import "{HELPERS.parent}/contracts.ncl" in
-                    {{ id = "test", kind = "oral", evidence = "answer", limit = "guided",
-                       items = ["{REUSE}"], knowledge."{REUSE}" = {json.dumps(actions)} }} | c.check''')
+                    let r = import "{HELPERS.parent}/registry.ncl" in
+                    {{ id = "test", action = "Explain.", result = "Explained.", role = "guided",
+                       knowledge = [{{ item = r.principles.replacement-reuses-mounted-data,
+                                       actions = {json.dumps(actions)} }}] }} | c.operation''')
                 if actions == ["apply"]:
                     export_nickel(source)
                 else:

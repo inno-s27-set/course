@@ -35,7 +35,7 @@ They do not establish use by everyone.
 
 Only earlier student practice supports an assumption or check.
 Exercise questions follow the final operation in their exercise.
-For checks without a checkpoint, only prior weeks count.
+Quizzes take place before the week’s activities.
 
 - [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Git (Assumed).
   Prior practice unknown.

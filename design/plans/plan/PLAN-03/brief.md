@@ -172,6 +172,11 @@ Predict the lookup result and use the volume source to explain why an absent vot
 - Lecture · layers — Use annotated diagrams of two containers and a named volume.
 - Lecture · predict-storage — Use paper diagrams and lookup transcripts.
 - Lecture · predict-source — Use printed mount sources and lookup results.
+- Check · CHECK@QUIZ-03//q1 — Use the printed alternatives.
+- Check · CHECK@QUIZ-03//q2 — Use the printed alternatives.
+- Check · CHECK@QUIZ-03//q3 — Use the printed alternatives.
+- Check · CHECK@QUIZ-03//q4 — Use the printed alternatives.
+- Check · CHECK@QUIZ-03//q5 — Use the printed alternatives.
 
 ## Gaps and verification
 

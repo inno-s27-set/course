@@ -56,8 +56,9 @@ class PrerequisiteTests(unittest.TestCase):
 
     def test_checks_sample_only_explicit_items_and_never_teach(self):
         self.plan["checks"] = [
-            {"id": "query", "items": ["CMP:inspect-stored-state"]},
-            {"id": "key", "items": [ITEM], "guidance": "guided",
+            {"id": "query", "kind": "Demonstration", "operations": [{"competencies": ["LVL@CMP:inspect-stored-state//compare-rows/basic"]}]},
+            {"id": "key", "kind": "OralExplanation", "guidance": "guided",
+             "operations": [{"knowledge": [{"item": ITEM, "actions": ["explain"]}]}],
              "checkpoint": "EX@LAB-07//EX-03"},
         ]
         _, _, status, events = self.entry()
@@ -69,10 +70,11 @@ class PrerequisiteTests(unittest.TestCase):
         self.assertIn("W6 #1 · ACT@PLAN-06//keys", render(self.plans, self.labs))
 
     def test_entry_learning_is_derived_in_order(self):
-        first = {"operations": [{"introduces": [ITEM]}, {"requires": [ITEM], "practises": ["CMP:inspect-stored-state"]}]}
-        second = {"operations": [{"requires": ["CMP:inspect-stored-state", "PRIN@TOPIC:database//latest-accepted-update"]}]}
+        level = "LVL@CMP:inspect-stored-state//compare-rows/basic"
+        first = {"operations": [{"introduces": [ITEM]}, {"requires": [ITEM], "role": "guided", "competencies": [level]}]}
+        second = {"operations": [{"requires": [level, "PRIN@TOPIC:database//latest-accepted-update"]}]}
         self.assertEqual(entry_requirements([first]), [])
-        self.assertEqual(entry_requirements([second]), ["CMP:inspect-stored-state", "PRIN@TOPIC:database//latest-accepted-update"])
+        self.assertEqual(entry_requirements([second]), [level, "PRIN@TOPIC:database//latest-accepted-update"])
         self.assertEqual(entry_requirements([first, second]), ["PRIN@TOPIC:database//latest-accepted-update"])
         first["operations"].reverse()
         self.assertEqual(entry_requirements([first, second]), [ITEM, "PRIN@TOPIC:database//latest-accepted-update"])

@@ -17,14 +17,15 @@ class ProgressionTests(unittest.TestCase):
         self.rows["expectations"].update(minimum="basic", target="intermediate")
         self.basic = self.rows["levels"]["basic"]["id"]
         self.intermediate = self.rows["levels"]["intermediate"]["id"]
-        self.check = {"id": "lookup", "assesses": [self.basic], "guidance": "guided"}
+        self.check, = export_nickel(HELPERS / "fixtures/check-levels.ncl")["EX-02"]["checks"]
+        self.solution = self.check["operations"][0]
         self.plan = dict(id="PLAN-07", week=7, lecture=dict(activities=[self.step]), checks=[self.check])
 
     def report(self):
         return progression({"count": self.plan}, {self.owner: self.record}, {"order": [], "by-id": {}})
 
     def test_only_student_practice_generates_weekly_outcomes(self):
-        self.check["assesses"] = [self.intermediate]
+        self.solution["competencies"] = [self.intermediate]
         page = "\n".join(weekly_outcomes(self.plan))
         self.assertIn(self.rows["action"], page)
         self.assertIn("| Basic | Guided |", page)
@@ -32,7 +33,8 @@ class ProgressionTests(unittest.TestCase):
         self.assertNotIn("Intermediate", page)
         self.assertNotIn(self.step["operations"][0]["action"], page)
         self.assertNotIn(self.step["operations"][2]["action"], page)
-        self.step["operations"][1]["practises"] = [self.owner]
+        del self.step["operations"][1]["competencies"]
+        self.step["teaching"] = {self.owner: "guided"}
         self.assertIn("No practice mapped", "\n".join(weekly_outcomes(self.plan)))
 
     def test_requirements_and_prompts_cannot_supply_missing_practice(self):
@@ -42,32 +44,33 @@ class ProgressionTests(unittest.TestCase):
                        "No independent basic check mapped", "check-other-poll · Requires"):
             self.assertIn(phrase, text)
         self.check["guidance"] = "independent"
-        self.step["operations"][1]["practises"].append(self.intermediate)
+        self.step["operations"][1]["competencies"].append(self.intermediate)
         text = self.report()
         self.assertNotIn("No intermediate practice mapped", text)
         self.assertNotIn("No independent basic check mapped", text)
         self.assertNotIn("check-other-poll · Requires", text)
 
-    def test_unknown_and_reviewed_absence_are_distinct(self):
-        self.check.pop("assesses")
-        self.assertIn("lookup · Assessment levels unknown", self.report())
-        self.assertIn("unresolved", check_levels(self.check))
-        self.check["assesses"] = []
-        self.assertNotIn("lookup · Assessment levels unknown", self.report())
-        self.assertIn("No individual proficiency evidence", check_levels(self.check))
+    def test_missing_levels_remain_unresolved(self):
+        for levels in (None, []):
+            self.solution.pop("competencies", None)
+            if levels is not None:
+                self.solution["competencies"] = levels
+            self.assertIn("filter-demo · Assessment levels unknown", self.report())
+            self.assertIn("unresolved", check_levels(self.check))
 
     def test_unsupported_check_and_pending_expectations(self):
-        self.check["assesses"] = [self.intermediate]
+        self.solution["competencies"] = [self.intermediate]
         self.rows["expectations"].update(minimum="pending", target="pending")
         text = self.report()
-        self.assertIn("lookup · Checks " + self.intermediate, text)
+        self.assertIn("filter-demo//trace · Checks " + self.intermediate, text)
         self.assertNotIn("No intermediate practice mapped", text)
         self.assertNotIn("No independent basic check mapped", text)
 
     def test_higher_check_does_not_replace_minimum(self):
-        self.check.update(assesses=[self.intermediate], guidance="independent")
+        self.solution["competencies"] = [self.intermediate]
+        self.check["guidance"] = "independent"
         self.rows["expectations"]["target"] = "basic"
-        self.step["operations"][1]["practises"] = [self.intermediate]
+        self.step["operations"][1]["competencies"] = [self.intermediate]
         text = self.report()
         for phrase in ("Check beyond minimum · intermediate", "No independent basic check mapped",
                        "Additional practice · intermediate", "No basic practice mapped"):
@@ -80,15 +83,16 @@ class KnowledgeProgressionTests(unittest.TestCase):
         fixture = export_nickel(HELPERS / "fixtures/knowledge-demands.ncl")
         self.step = fixture["activity"]
         self.op = self.step["operations"][1]
-        self.reuse = self.op["practises"][0]
+        self.reuse = self.op["knowledge"][0]["item"]
         self.volume = self.op["introduces"][0]
         self.plan = dict(id="PLAN-03", week=3, activities=[], lecture=dict(activities=[self.step]),
-                         checks=fixture["checks"])
+                         checks=fixture["checkpoint"]["checks"])
         self.decisions = export_nickel(HELPERS / "fixtures/knowledge.ncl")
 
     def report(self, plans=None):
         plans = plans or {3: self.plan}
-        weeks = [dict(id=p["id"], spec=p) for p in plans.values()]
+        weeks = [dict(id=p["id"], spec=dict(lecture=p.get("lecture", {}), lab={"exercises": {
+            "EX-01": {"checkpoint": {"checks": p["checks"]}}}})) for p in plans.values()]
         with TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "weeks.json").write_text(json.dumps(weeks))
@@ -105,8 +109,7 @@ class KnowledgeProgressionTests(unittest.TestCase):
         self.assertNotIn("recall", weekly)
         self.assertNotIn("Print the rule", weekly)
         self.assertIn("Additional practice · apply", self.report())
-        self.op["practises"].remove(self.reuse)
-        del self.op["knowledge"][self.reuse]
+        del self.op["knowledge"]
         self.assertNotIn("| Knowledge |", "\n".join(weekly_outcomes(self.plan)))
         self.assertIn("No explain practice mapped", self.report())
 
@@ -114,10 +117,10 @@ class KnowledgeProgressionTests(unittest.TestCase):
         self.plan["checks"].pop()
         text = self.report()
         for phrase in ("No explain check mapped", "Check beyond expectation · apply",
-                       "No recognize practice mapped", "Introduces | recognize", "Requires | recall",
-                       "Week 3 · predict-only", "#assessment-coverage", "#operations-and-tools",
-                       self.step["support"], "Print the rule and identify the new volume. · changed case",
-                       "No earlier match mapped", "Order unresolved"):
+                       "No recognize practice mapped", "Introduces | unknown", "Requires | unknown",
+                       "Week 3 · OP@LAB-03//EX-01//CHECK:predict-only//predict", "#assessment-coverage", "#operations-and-tools",
+                       self.step["support"], "guided · Supply the inspection command and the rule for mounted data. · changed case",
+                       "Assessment levels unknown", "Order unresolved"):
             self.assertIn(phrase, text)
         self.plan["lecture"]["activities"] = []
         self.plan["checks"] = []
@@ -125,11 +128,11 @@ class KnowledgeProgressionTests(unittest.TestCase):
 
     def test_supplied_rule_does_not_match_recall(self):
         self.decisions = [dict(item=self.reuse, expectation=["recall"])]
-        self.op["knowledge"][self.reuse] = ["apply"]
+        self.op["knowledge"][0]["actions"] = ["apply"]
         text = self.report()
         for phrase in ("No recall practice mapped", "No recall check mapped", "Additional practice · apply",
                        "Check beyond expectation · apply", "Expectation undecided", "Action unresolved",
-                       "Checks | unknown"):
+                       "Checks | recognize"):
             self.assertIn(phrase, text)
         self.assertEqual(self.decisions[0]["expectation"], ["recall"])
         self.decisions[0]["expectation"] = "excluded"
@@ -142,7 +145,8 @@ class KnowledgeProgressionTests(unittest.TestCase):
         later = dict(id="PLAN-04", week=4, checks=[check])
         plans = {3: self.plan, 4: later}
         self.assertIn("Review reduced support", self.report(plans))
-        del self.op["knowledge"][self.reuse]
+        del self.op["knowledge"]
+        self.step["teaching"] = {self.reuse: "guided"}
         self.assertIn("Earlier action unresolved", self.report(plans))
 
 

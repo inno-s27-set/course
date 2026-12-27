@@ -90,6 +90,11 @@ Not specified yet.
 - Run a total-only check and a per-choice assertion against repeatable switches in both directions.
   Include the workflow, browser replay through closure, staging events and two candidate repairs.
   Supply the fixtures so students can focus on what each check detects.
+- Check · CHECK@QUIZ-08//q1 — Use the printed alternatives.
+- Check · CHECK@QUIZ-08//q2 — Use the printed alternatives.
+- Check · CHECK@QUIZ-08//q3 — Use the printed alternatives.
+- Check · CHECK@QUIZ-08//q4 — Use the printed alternatives.
+- Check · CHECK@QUIZ-08//q5 — Use the printed alternatives.
 
 ## Gaps and verification
 

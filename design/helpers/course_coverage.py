@@ -110,22 +110,19 @@ def scheduled_events(plan):
     for check in scheduled_checks(plan):
         point = dict(plan=plan["id"], check=check["id"], anchor=check["id"],
                      location="assessment")
-        if check.get("kind") == "Quiz" and "operations" in check and "checkpoint" not in check:
+        if check.get("kind") == "Quiz" and "checkpoint" not in check:
             point.update(timing="quiz-start", location="quiz")
             # Draft blueprints identify a broad competency, not an indicator level.
             if "sampling" in check and not any(op.get("competencies") for op in check["operations"]):
                 yield Event(check["competency"], "check", point, check["id"], **check["sampling"])
         guidance = check.get("guidance", "unknown")
-        for op in check.get("operations", []):
+        for op in check["operations"]:
             at = dict(point, operation=op["id"])
             for item in operation_targets(op):
                 yield annotate(Event(item, "check", at, check["id"], guidance=guidance), op)
             for tool in op.get("tools", []):
                 yield Event(tool, "mention", at, check["id"], guidance=guidance)
-        refs = list(check.get("tested-tools", []))
-        if "operations" not in check:
-            refs = check.get("items", []) + check.get("assesses", []) + refs
-        for item in dict.fromkeys(refs):
+        for item in check.get("tested-tools", []):
             event = Event(item, "check", point, check["id"], guidance=guidance)
             yield annotate(event, check)
 
@@ -225,7 +222,7 @@ def position(plan, point):
             raise ValueError(f"Unknown scheduled check at {point}")
         check = checks[point["check"]]
         if "operation" in point:
-            if point["operation"] not in {op["id"] for op in check.get("operations", [])}:
+            if point["operation"] not in {op["id"] for op in check["operations"]}:
                 raise ValueError(f"Unknown check operation at {point}")
             # All solution steps share their check's position.
             point = point.copy()

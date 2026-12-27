@@ -58,9 +58,11 @@ def coverage(plan, profiles, tools):
     if profiles.keys() != {c["id"] for c in plan.get("checks", [])}:
         raise ValueError(f"Check IDs disagree with competency profiles in {plan['key']}")
     for check in plan.get("checks", []):
-        checks[check.get("checkpoint")].append(check)
+        checks[check["checkpoint"]].append(check)
 
     for question in plan.get("quiz-questions", []):
+        if "tested-tools" not in question:
+            uses.append(Use("Quiz", None, question["id"]))
         record("Quiz", question.get("tested-tools"), question["id"],
                f"Proposed, {question['guidance']}")
 
@@ -78,7 +80,6 @@ def coverage(plan, profiles, tools):
 
     if "activities" not in plan:
         unknown.update(("Practised", "Assumed"))
-    assess(None)  # Without a checkpoint, only prior weeks establish practice.
     steps = scheduled(plan)
     registry = load_registry(HELPERS.parent) if steps else None
     ends = exercise_ends(steps)
@@ -210,7 +211,7 @@ def render(plans, data, root=None):
         "| " + " | ".join(columns) + " |", "|" + " --- |" * len(columns), *weekly, "",
         "## Selections and prerequisites", "",
         "Only earlier student practice supports an assumption or check.",
-        "Exercise questions follow the final operation in their exercise. For checks without a checkpoint, only prior weeks count.", "",
+        "Exercise questions follow the final operation in their exercise. Quizzes take place before the week’s activities.", "",
         *(warnings or ["No warnings."]), "",
         "## Tool matrix", "",
         "One recorded week means a single known appearance. Further uses may be missing.", "",

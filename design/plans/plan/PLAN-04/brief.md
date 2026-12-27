@@ -145,6 +145,11 @@ Supply host-labelled commands and a prepared log view to fit the [exercise budge
 - The pilot lacks a running API, application events and embedded build ID.
   Rehearse the stale build, bindings, direct requests and tunnel with a student account and laptop on the university network.
   VM smoke checks leave these controls unverified.
+- Check · CHECK@QUIZ-04//q1 — Use the printed alternatives.
+- Check · CHECK@QUIZ-04//q2 — Use the printed alternatives.
+- Check · CHECK@QUIZ-04//q3 — Use the printed alternatives.
+- Check · CHECK@QUIZ-04//q4 — Use the printed alternatives.
+- Check · CHECK@QUIZ-04//q5 — Use the printed alternatives.
 
 ## Gaps and verification
 

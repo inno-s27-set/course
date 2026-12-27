@@ -12,9 +12,10 @@ class WeeklyEvidenceTests(unittest.TestCase):
         self.plan = dict(id="PLAN-01", week=1)
 
     def test_scheduled_operations_and_checks_survive_supplemental_evidence(self):
-        op = dict(id="run", role="guided", practises=[ITEM])
+        op = dict(id="run", role="guided", competencies=["LVL@CMP:run-known-revision//start-and-check/basic"])
         self.plan["lecture"] = dict(activities=[dict(id="start", operations=[op])])
-        self.plan["checks"] = [dict(id="demo", items=[ITEM])]
+        self.plan["checks"] = [dict(id="demo", operations=[
+            dict(id="verify", competencies=["LVL@CMP:run-known-revision//start-and-check/basic"])])]
         for field in ("practice-evidence", "swp-evidence", "exam-evidence"):
             self.plan[field] = [dict(item=ITEM, role="practise", evidence="planned")]
         events = weekly_events(self.plan)

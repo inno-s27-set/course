@@ -55,10 +55,8 @@ def design_gaps(plan, profiles, root=DESIGN):
     if not scheduled_checks(plan):
         learning.append("checks")
     for check in scheduled_checks(plan):
-        fields = ("expected",) if "operations" in check else ("evidence", "limit")
-        missing = [field for field in fields if not check.get(field)]
-        if missing:
-            learning.append(f"{check['id']} lacks {', '.join(missing)}")
+        if not check.get("expected"):
+            learning.append(f"{check['id']} lacks expected")
         if check_targets(check)[1] is None:
             learning.append(f"{check['id']} assessment levels unresolved")
     events = list(level_events(plan))

@@ -71,9 +71,14 @@ class ToolTests(unittest.TestCase):
         for i, role in enumerate(roles):
             plan["activities"].append(dict(id=f"step{i}", exercise=f"EX@LAB-{number:02}//EX-{i+1:02}", operations=[
                 dict(id="query", action="Query.", result="One row.", role=role, tools=["TOOL@TOPIC:database//pgadmin"])]))
-        if kind:
-            plan["checks"].append({"id": "verify", "tested-tools": ["TOOL@TOPIC:database//pgadmin"]})
-            self.data["checks"][key] = {"verify": ["Proposed", kind]}
+        if kind == "Quiz":
+            plan["quiz-questions"] = [{"id": f"CHECK@QUIZ-{number:02}//verify", "guidance": "independent",
+                                       "tested-tools": ["TOOL@TOPIC:database//pgadmin"]}]
+        elif kind:
+            owner = plan["activities"][0]["exercise"]
+            ref = f"CHECK@{owner[3:]}//verify"
+            plan["checks"].append({"id": ref, "checkpoint": owner, "tested-tools": ["TOOL@TOPIC:database//pgadmin"]})
+            self.data["checks"][key] = {ref: ["Proposed", kind]}
         return plan
 
     def test_mixed_weeks(self):
@@ -89,11 +94,11 @@ class ToolTests(unittest.TestCase):
         self.assertIn("PLAN-01/plan.ncl) | 2 | pgAdmin, psql | — | Browser", result)
         self.assertIn("PLAN-02/plan.ncl) | 0 | — | pgAdmin |", result)
         self.assertIn("PLAN-04/plan.ncl) | ? | Browser | pgAdmin, ? |", result)
-        self.assertIn("W1 · verify](../plans/plan/PLAN-01/plan.ncl) — pgAdmin (Quiz). No prior practice", result)
+        self.assertIn("W1 · CHECK@QUIZ-01//verify](../plans/plan/PLAN-01/plan.ncl) — pgAdmin (Quiz). No prior practice", result)
         self.assertIn("pgAdmin (Assumed). No prior practice", result)
         self.assertEqual(result.count("No prior practice"), 2)
         self.assertNotIn("Prior practice unknown", result)
-        self.assertIn("W2 · verify](../plans/plan/PLAN-02/plan.ncl) — Individual practical", result)
+        self.assertIn("W2 · CHECK@LAB-02//EX-01//verify](../plans/plan/PLAN-02/plan.ncl) — Individual practical", result)
         self.assertIn("[W2](#tool-pgadmin), [W4](#tool-pgadmin) | 3 |", result)
         self.assertIn("[W1](#tool-psql) | ? | 1 |", result)
         self.assertIn("W1 · staff-tools", result)
@@ -123,7 +128,7 @@ class ToolTests(unittest.TestCase):
         result = render({"week1": first, "week2": second}, self.data)
         self.assertIn("pgAdmin (Quiz). No prior practice", result)
         self.assertIn("PLAN-02/plan.ncl) | 0 | — | — | Browser | — | — | — | — | — | — |", result)
-        del first["checks"][0]["tested-tools"]
+        del first["quiz-questions"][0]["tested-tools"]
         result = render({"week1": first}, self.data)
         self.assertIn("Tested tools unknown (Quiz)", result)
         self.assertIn("PLAN-01/plan.ncl) | 1 + ? |", result)

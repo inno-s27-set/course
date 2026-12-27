@@ -24,9 +24,6 @@ in
   environment | contracts.text,
   stack | Array contracts.tool-id | contracts.unique,
   software-requirements | optional | contracts.strings,
-  check-order | optional | not_exported,
-  check-by-id | optional | not_exported,
-  checks | optional | Array contracts.check,
   minutes | std.number.PosNat,
   routine-minutes | std.number.Nat | default = 0,
   exercises

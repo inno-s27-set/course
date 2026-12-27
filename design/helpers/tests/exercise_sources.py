@@ -18,13 +18,15 @@ LAB = """{
 }
 """
 
-EX = """let contracts = import "../../../../../design/contracts.ncl" in
+EX = """let r = import "../../../../../design/registry.ncl" in
+let contracts = import "../../../../../design/contracts.ncl" in
 {
   minutes = 100,
   student = { title = "Compare", sections = [{ heading = "Run", text = "Compare." }] },
   requires = [],
   instructor = { evidence = ["Report the verdict."] },
   capabilities = {
+    inputs = "Supply two independent replay inputs.",
     replay = "Run each candidate on a fresh pair.",
   },
   checkpoint = {
@@ -32,17 +34,21 @@ EX = """let contracts = import "../../../../../design/contracts.ncl" in
     check-by-id = {
       prediction = {
         prompt = "What did you predict?",
-        kind = "Sample",
-        evidence = "Prediction",
-        limit = "On paper",
-        no-software = "Read the prediction.",
+        kind = 'WrittenResponse,
+        guidance = "unknown",
+        operation-order = ["report"],
+        operation.report = { action = "Write the answer.", result = "The answer names the candidate." },
+        expected = "Prediction",
+        limitations = "On paper",
       },
       verdict = {
         prompt = "Which candidate passed?",
-        kind = "Sample",
-        evidence = "Counts",
-        limit = "One input",
-        software-need = "Supply two independent replay inputs.",
+        kind = 'WrittenResponse,
+        guidance = "unknown",
+        operation-order = ["report"],
+        operation.report = { action = "Write the answer.", result = "The answer names the candidate." },
+        expected = "Counts",
+        limitations = "One input",
       },
     },
   },
@@ -52,7 +58,7 @@ EX = """let contracts = import "../../../../../design/contracts.ncl" in
       minutes = 70,
       task = "Run the two candidates.",
       support = "Show the runner.",
-      operations = [{id = "run-both", action = "Run both.", result = "Two counts.", role = "guided", tools = ["TOOL@TOPIC:python//python-interpreter"]}],
+      operations = [{id = "run-both", action = "Run both.", result = "Two counts.", role = "guided", tools = [r.tools.python-interpreter]}],
     },
     {
       id = "judge",
