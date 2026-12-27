@@ -102,9 +102,41 @@ let Objectives =
     ),
   ]
 in
+let ToolList = std.contract.Sequence [Array (Direct ToolId), Unique] in
+let ClassifiedTools =
+  std.contract.Sequence [
+    {
+      supporting | optional | ToolList,
+      targeted | optional | ToolList,
+      details | optional | Array {
+        item | Direct ToolId,
+        scope | optional | Text,
+        scope_id | optional | LocalId,
+        performance | optional | Performance,
+        support | optional | Text,
+        source | optional | Text,
+        locator | optional | Text,
+      },
+    },
+    std.contract.from_predicate (fun tools =>
+      let get = fun field => std.record.get_or field [] tools in
+      let refs = get "supporting" @ get "targeted" in
+      let items = std.array.map (fun d => d.item) (get "details") in
+      (std.record.has_field "supporting" tools || std.record.has_field "targeted" tools)
+      && refs == std.array.dedup refs
+      && items == std.array.dedup items
+      && std.array.all (fun item => std.array.elem item refs) items
+    ),
+  ]
+in
+let OperationTools =
+  std.contract.custom (fun label value =>
+    std.contract.check (if std.is_record value then ClassifiedTools else ToolList) label value
+  )
+in
 let LearningTargets = {
   knowledge | optional | Objectives,
-  tools | optional | Array (Direct ToolId) | Unique,
+  tools | optional | OperationTools,
   competencies | optional | Array (Direct LevelRef) | Unique,
 }
 in

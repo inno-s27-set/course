@@ -3,7 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 
 from plans import (
-    CURRICULUM, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
+    CURRICULUM, check_tools, operation_tools, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
     export_nickel, load_plans, load_registry, knowledge_actions, operation_targets, operation_learning, operation_ref_for_step,
     operation_slug, qualify_activity, wiki_readings,
 )
@@ -66,6 +66,19 @@ def annotate(event, record, activity_support=""):
     return event
 
 
+def tool_event(op, item, role, at, guidance, support=""):
+    tools = op["tools"]
+    detail = next((d for d in tools.get("details", []) if d["item"] == item), {})
+    source = detail.get("source", at["anchor"])
+    if "locator" in detail:
+        source += " · " + detail["locator"]
+    return Event(item, role, at, source, guidance=guidance,
+                 scope=detail.get("scope", ""), scope_id=detail.get("scope_id", ""),
+                 performance=detail.get("performance", "unknown"),
+                 support=detail.get("support", op.get("support", support)),
+                 changed_case=op.get("changed-case"))
+
+
 def scheduled_events(plan):
     def emit(point, item, role):
         guidance = role if role in ("guided", "independent") else "unknown"
@@ -97,8 +110,19 @@ def scheduled_events(plan):
             learning = dict(operation_learning(op))
             demonstration = op["role"] == "introduce" or (
                 step.get("actor") == "staff" and op["role"] != "assume")
-            for tool in op.get("tools", []):
-                learning.setdefault(tool, "demonstrate" if demonstration else "mention")
+            tools = op.get("tools", [])
+            if isinstance(tools, dict):
+                at = dict(point, operation=op["id"])
+                guidance = op["role"] if op["role"] in ("guided", "independent") else "unknown"
+                target = "assume" if op["role"] == "assume" else "practise"
+                if demonstration:
+                    target = "demonstrate"
+                for tool in operation_tools(op):
+                    role = target if tool in tools.get("targeted", []) else "mention"
+                    yield tool_event(op, tool, role, at, guidance, step.get("support", ""))
+            else:
+                for tool in tools:
+                    learning.setdefault(tool, "demonstrate" if demonstration else "mention")
             for item, role in learning.items():
                 event = emit(dict(point, operation=op.get("id", "")), item, role)
                 if role == "assume" and op["role"] in ("guided", "independent"):
@@ -113,13 +137,24 @@ def scheduled_events(plan):
             if "sampling" in check and not any(op.get("competencies") for op in check["operations"]):
                 yield Event(check["competency"], "check", point, check["id"], **check["sampling"])
         guidance = check.get("guidance", "unknown")
+        assessed, _ = check_tools(check)
+        attributed = set()
         for op in check["operations"]:
             at = dict(point, operation=op["id"])
             for item in operation_targets(op):
                 yield annotate(Event(item, "check", at, check["id"], guidance=guidance), op)
-            for tool in op.get("tools", []):
-                yield Event(tool, "mention", at, check["id"], guidance=guidance)
-        for item in check.get("tested-tools", []):
+            for tool in operation_tools(op):
+                if isinstance(op["tools"], dict):
+                    role = "mention"
+                    if tool in op["tools"].get("targeted", []):
+                        role = "check"
+                        attributed.add(tool)
+                    yield tool_event(op, tool, role, at, guidance)
+                else:
+                    yield Event(tool, "mention", at, check["id"], guidance=guidance)
+        for item in assessed:
+            if item in attributed:
+                continue
             event = Event(item, "check", point, check["id"], guidance=guidance)
             yield annotate(event, check)
 
@@ -174,15 +209,25 @@ def weekly_events(plan):
             owner = tuple(at.get(k) for k in ("location", "exercise", "activity", "operation", "timing"))
         return event.evidence, event.item, event.role, owner
 
+    def practice_key(event):
+        return (event.item, event.at["location"], event.at.get("timing"), event.evidence,
+                event.source, event.scope_id, event.scope, event.guidance, event.performance)
+
     scheduled = defaultdict(list)
+    procedures = set()
     for index, event in enumerate(events):
         scheduled[link(event)].append(index)
+        if event.role == "practise" and "operation" in event.at and event.item.startswith("TOOL@"):
+            procedures.add(practice_key(event))
     for event, refines in local_evidence(plan):
         at = event.at
         position(plan, at)
         if isinstance(event.item, str) and event.item not in known:
             raise ValueError(f"Unknown evidence item {event.item} at {at}")
         if not refines:
+            # During migration a weekly claim may still cite the same procedure.
+            if event.role == "practise" and isinstance(event.item, str) and practice_key(event) in procedures:
+                continue
             events.append(event)
             continue
 

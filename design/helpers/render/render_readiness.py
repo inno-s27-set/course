@@ -8,7 +8,7 @@ import json
 import re
 
 from format_views import format_page
-from plans import check_targets, scheduled_checks, target_parts
+from plans import check_tools, check_targets, scheduled_checks, target_parts
 from plans import HELPERS, activity_operations, catalogue_title, export_nickel, generated_notice, load_plans, operation_ref_for_step, scheduled
 from render.progression import level_events
 from render.render_briefs import exercise_requirements, specification_gaps
@@ -95,7 +95,7 @@ def design_gaps(plan, profiles, root=DESIGN):
             activities.append(f"{step['id']} lacks {', '.join(missing)}")
     for check in plan.get("checks", []):
         profile = profiles.get(check["id"])
-        if profile and profile[1] in ("Sample", "Quiz") and "tested-tools" not in check:
+        if profile and profile[1] in ("Sample", "Quiz") and not check_tools(check)[1]:
             activities.append(f"{check['id']} tested-tools unknown")
 
     return [outline, learning, activities, specification_gaps(plan)]

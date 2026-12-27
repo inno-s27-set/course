@@ -9,7 +9,7 @@ import re
 
 from format_views import format_page
 from plans import (CURRICULUM, HELPERS, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
-                   load_registry, operation_ref_for_step, scheduled, validate_operation, wiki_path)
+                   check_tools, load_registry, operation_tools, operation_ref_for_step, scheduled, validate_operation, wiki_path)
 from render.render_competencies import load_competencies
 
 OUTPUT = CURRICULUM / "tools.md"
@@ -60,11 +60,15 @@ def coverage(plan, profiles, tools):
     for check in plan.get("checks", []):
         checks[check["checkpoint"]].append(check)
 
+    def record_assessment(check, category, detail):
+        refs, complete = check_tools(check)
+        if not complete:
+            uses.append(Use(category, None, check["id"]))
+            unknown.add(category)
+        record(category, refs, check["id"], detail)
+
     for question in plan.get("quiz-questions", []):
-        if "tested-tools" not in question:
-            uses.append(Use("Quiz", None, question["id"]))
-        record("Quiz", question.get("tested-tools"), question["id"],
-               f"Proposed, {question['guidance']}")
+        record_assessment(question, "Quiz", f"Proposed, {question['guidance']}")
 
     def assess(checkpoint):
         for check in checks.pop(checkpoint, []):
@@ -72,9 +76,7 @@ def coverage(plan, profiles, tools):
             status, kind = profiles[key]
             if kind in ASSESSMENT:
                 guidance = check.get("guidance", "guidance unknown")
-                if "tested-tools" not in check:
-                    uses.append(Use(ASSESSMENT[kind], None, key))
-                record(ASSESSMENT[kind], check.get("tested-tools"), key, f"{status}, {guidance}")
+                record_assessment(check, ASSESSMENT[kind], f"{status}, {guidance}")
             elif "tested-tools" in check:
                 raise ValueError(f"Unexpected tested-tools for {key}")
 
@@ -97,8 +99,10 @@ def coverage(plan, profiles, tools):
             detail = {"practise": "guidance unknown", "assume": "", "introduce": ""}.get(role, role)
             if "tools" not in op:
                 unknown.add(category)
-            for tool in op.get("tools", [None]):
-                uses.append(Use(category, tool, activity["id"], detail,
+            selection = op.get("tools")
+            for tool in operation_tools(op) if selection is not None else [None]:
+                supporting = isinstance(selection, dict) and tool in selection.get("supporting", [])
+                uses.append(Use("Mentioned" if supporting else category, tool, activity["id"], detail,
                                 f"{operation_ref_for_step(plan, activity, op)} · {op['action']}"))
         owner = activity.get("exercise")
         if ends.get(owner) == i:

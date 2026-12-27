@@ -14,7 +14,7 @@ from plans import scheduled_checks, check_format, knowledge_objectives, numbered
 from plans import export_nickel, catalogue_levels, checkpoint_lines, check_levels, check_targets, competency_page, target_parts
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, ROUTINE, PLANS,
-                   activity_operations, operation_learning, generated_notice, load_plans, scheduled, validate, validate_schedule)
+                   activity_operations, operation_learning, operation_tools, generated_notice, load_plans, scheduled, validate, validate_schedule)
 
 HEADER = generated_notice("render_scope.py",
                           "design/plans/plan/PLAN-*/plan.ncl")
@@ -354,7 +354,7 @@ def operation_table(plan):
     for step in scheduled(plan):
         links = []
         for op in activity_operations(step):
-            tools = ", ".join(catalogue_link(ref, "wiki") for ref in op.get("tools", []))
+            tools = ", ".join(catalogue_link(ref, "wiki") for ref in operation_tools(op))
             if not tools:
                 tools = "No tools" if "tools" in op else "Tools unknown"
             label = ACTIVITY_ROLES[op["role"]][0]

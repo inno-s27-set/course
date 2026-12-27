@@ -603,7 +603,7 @@ Describe each `action` and its observable `result`.
 Accept other tools, methods and orders that meet the criteria.
 Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, indicator levels in `competencies` and tools in `tools`.
 The review derives objectives from these steps.
-Use `tested-tools` for explicit tool assessment.
+Put explicitly assessed tools in `tools.targeted` on the relevant solution operation.
 Exercise questions inherit the exercise’s capabilities.
 Quiz questions can declare `software-need` or explain why none is needed in `no-software`.
 
@@ -637,7 +637,7 @@ Omit an array for unknown detail.
 An empty array means the author reviewed the field and found none.
 Keep staff demonstrations to exposure and assumptions.
 Schedule student decisions in a separate student activity.
-For paper predictions, give the expected response and set `tools = []`.
+For paper predictions, give the expected response and set `tools = { supporting = [], targeted = [] }`.
 Keep the anticipated path in the instructor material.
 The student prompt determines which steps to supply.
 
@@ -660,13 +660,43 @@ Include predictions and explanations that can be shown on paper.
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `action`, `result` | A specific action and its expected observable result                                                                                       |
 | `role`             | `assume` for a familiar action, `introduce` for a demonstration, `guided` or `independent` for practice, `practise` if guidance is unknown |
-| `tools`            | Selected tool references in this setting. Use `[]` for an action without a tool. Omit when undecided.                                      |
+| `tools`            | Classify selected tools as `supporting` or `targeted`. Omit when undecided.                                                                |
 | `requires`         | Concepts, principles or competencies needed before this action with the stated support                                                     |
 | `introduces`       | Learning the instruction makes available during this action                                                                                |
 | `knowledge`        | Concept or principle records with an `item` reference and a nonempty list of distinct `actions`                                            |
 | `competencies`     | Indicator levels exercised with the stated guidance                                                                                        |
 
-Use direct registry references.
+Use direct registry references in both tool lists on activity and check operations.
+List each tool once per operation.
+Select `supporting` when a tool merely exposes a result or enables another task.
+It counts as a mention only.
+Select `targeted` when students should learn the tool procedure or the reviewer evaluates it.
+A staff demonstration or introduction demonstrates the target, and an assumption expects prior familiarity.
+Student practice inherits the operation’s guidance.
+A solution operation assesses its targets with the check’s guidance.
+
+> **Example — Recovering a development shell.**
+> Students follow instructions to reactivate the shell and run a supplied Docker availability probe.
+> The procedure they practise is Nix reactivation.
+>
+> ```nickel
+> tools = {
+>   supporting = [r.tools.docker],
+>   targeted = [r.tools.nix],
+>   details = [{
+>     item = r.tools.nix,
+>     performance = "procedure",
+>     scope = "Reactivate the locked shell in a fresh terminal.",
+>     source = "labs/lab-01/lab/exercises/exercise-01/README.md#repeat-or-recover",
+>   }],
+> }
+> ```
+
+Use optional `tools.details` entries to specify a listed tool’s `scope`, `scope_id`, `performance`, `support`, `source` or passage `locator`.
+Give each tool at most one entry.
+A tool inherits operation or activity support unless its entry specifies other help.
+A locator narrows the source or, by default, the activity or check reference.
+
 Choose [knowledge actions](../model.md#what-students-should-retain) from `recognize`, `recall`, `explain` and `apply`.
 Give an item one role per operation.
 The operation role determines whether each objective is assumed, introduced or practised.
@@ -713,14 +743,14 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >       action = "Identify the two filters for Ana’s vote in poll 17.",
 >       result = "The lookup needs both poll and voter.",
 >       role = "assume",
->       tools = [],
+>       tools = { supporting = [], targeted = [] },
 >       knowledge = [{ item = r.concepts.composite-key, actions = ["apply"] }],
 >     },
 >     adapt-lookup = {
 >       action = "Adapt the lookup to isolate Ana’s vote before the switch.",
 >       result = "The selected row shows A in poll 17.",
 >       role = "independent",
->       tools = [r.tools.psql],
+>       tools = { supporting = [r.tools.psql], targeted = [] },
 >       competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate],
 >     },
 >   },
@@ -799,7 +829,7 @@ let r = import "../../../../../design/registry.ncl" in
           action = "Predict both tallies for a matching pair.",
           result = "The predicted counts differ.",
           role = "independent",
-          tools = [],
+          tools = { supporting = [], targeted = [] },
           requires = [r.concepts.test-oracle],
         },
         {
@@ -807,7 +837,7 @@ let r = import "../../../../../design/registry.ncl" in
           action = "Run the supplied candidates on that pair.",
           result = "Only one output agrees with the rule.",
           role = "guided",
-          tools = [r.tools.python-interpreter],
+          tools = { supporting = [r.tools.python-interpreter], targeted = [] },
           competencies = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
         },
       ],
@@ -922,9 +952,9 @@ Follow the [teaching model](../model.md) when recording support and evidence.
 Both reports use `weekly_events(plan)` to combine scheduled activities and checks with the evidence listed below.
 For [operation-based checks](fixtures/operation-checks.ncl), the index records each operation’s knowledge actions and indicator levels at the time of the check.
 The preparation report counts each target once per check and retains the operations that elicited it.
-A solution’s `requires` and `tools` describe that method.
+A solution’s `requires` and `tools.supporting` describe that method.
 They create no entry requirements or assessment targets.
-Use `tested-tools` for explicit tool assessment.
+Put explicitly assessed tools in `tools.targeted` on the relevant solution operation.
 In activities, `requires` creates an assumption and `introduces` records an introduction.
 The operation role determines whether students practise the mapped objectives and how much guidance they receive.
 A tool used incidentally earns no practice credit.
@@ -1068,15 +1098,14 @@ Each category is independent.
 - In `lecture`, use `mentioned-tools` and `demonstrated-tools` arrays of TOOL IDs.
   An omitted array means unknown.
   An empty array means reviewed with no tools in that category.
-- Select tools in each operation’s `tools` array.
-  Use an empty list for paper work and omit the field for an unresolved choice.
-  Demonstrations and assumptions give no practice credit.
-  An unmapped operation leaves the lab list incomplete.
-  Other catalogue options receive no credit.
-- For quiz questions and exercise checks classified as `Sample` in [competencies.ncl](../curriculum/competencies.ncl), list `tested-tools` using the same array convention.
-  Include only tools the question tests or the individual practical check requires students to use.
-  The [repair rubrics](../assessment/assessment.md#verify-the-first-repair) call for OpenObserve and pgAdmin at separate checkpoints.
-  Use `tested-tools = []` for paper questions that assess no tool use.
+- Classify tools on each [operation](#activity-operations).
+  Both lists contribute to the inventory.
+  Legacy flat arrays retain their previous report categories during migration.
+  They yield no new practice or assessment evidence.
+- For quiz questions and exercise checks classified as `Sample` in [competencies.ncl](../curriculum/competencies.ncl), declare `tools.targeted` on each solution operation.
+  Use `targeted = []` when the operation assesses no tool, including paper responses.
+  Missing declarations leave the assessment incomplete unless a legacy `tested-tools` list supplies the remaining information.
+  Each tool counts once per check, with evidence retained for every targeted operation.
 
 A question mark alongside named tools means the list may be incomplete.
 The report counts each newly encountered interface once per week, even when several operations use it.

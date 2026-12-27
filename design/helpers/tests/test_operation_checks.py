@@ -155,3 +155,32 @@ def test_scoped_check_references(tmp_path, owner):
 def test_quiz_rejects_obsolete_fields(tmp_path, field):
     with pytest.raises(ValueError):
         export_variant(tmp_path, "probe = sample & {", "probe = sample & { " + field + ",")
+
+
+def test_classified_operation_tools(tmp_path):
+    data = export_variant(tmp_path, "[r.tools.curl]", """{
+      supporting = [r.tools.docker],
+      targeted = [r.tools.curl],
+      details = [{ item = r.tools.curl, performance = "procedure", scope = "Retry the request.",
+                   source = "guide", locator = "retry", support = "Given URL" }],
+    }""")
+    tools = data["activity"]["operations"][0]["tools"]
+    assert tools == data["quiz"]["checks"][0]["operations"][1]["tools"]
+    assert tools == data["exercise"]["checkpoint"]["checks"][0]["operations"][1]["tools"]
+    assert tools["targeted"] == [tools["details"][0]["item"]] == ["TOOL@TOPIC:networking//curl"]
+    assert tools["supporting"][0].endswith("//docker")
+
+
+@pytest.mark.parametrize("fields", [
+    'supporting = [{ id = "TOOL@TOPIC:networking//missing" }]',
+    'targeted = [r.tools.curl, r.tools.curl & { note = "alias" }]',
+    'supporting = [r.tools.curl], targeted = [r.tools.curl]',
+    'targeted = [], details = [{ item = r.tools.curl }]',
+    'targeted = [r.tools.curl], details = [{ item = r.tools.curl }, { item = r.tools.curl }]',
+    'targeted = [r.tools.curl.id]',
+    'targeted = [], other = []',
+    '',
+])
+def test_invalid_classified_tools(tmp_path, fields):
+    with pytest.raises(ValueError):
+        export_variant(tmp_path, "[r.tools.curl]", "{ " + fields + " }")

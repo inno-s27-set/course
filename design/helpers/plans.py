@@ -417,7 +417,7 @@ def prepare_check(check, registry):
                 or not isinstance(op.get("knowledge", []), list)):
             raise ValueError(f"Invalid solution operation at {check['id']}")
         seen.add(key)
-        validate_tool_list(op, "tools")
+        validate_operation_tools(op, registry)
         validate_targets(op, registry)
     validate_tool_list(check, "tested-tools")
 
@@ -668,6 +668,56 @@ def validate_tool_list(record, field):
             raise ValueError(f"Invalid tool reference: {ref}")
 
 
+def operation_tools(op):
+    """Return the inventory in declaration order within each role."""
+    tools = op.get("tools", [])
+    if isinstance(tools, dict):
+        return tools.get("supporting", []) + tools.get("targeted", [])
+    return tools
+
+
+def validate_operation_tools(op, registry):
+    tools = op.get("tools", [])
+    if not isinstance(tools, dict):
+        validate_tool_list(op, "tools")
+        return
+    roles = {"supporting", "targeted"}
+    if not roles.intersection(tools) or tools.keys() - roles - {"details"}:
+        raise ValueError(f"Invalid tool roles at {op['id']}")
+    for role in roles:
+        validate_tool_list(tools, role)
+    refs = operation_tools(op)
+    if not distinct(refs) or registry is not None and set(refs).difference(registry["tools"].values()):
+        raise ValueError(f"Unknown or overlapping tools at {op['id']}")
+    details = tools.get("details", [])
+    fields = {"item", "scope", "scope_id", "performance", "support", "source", "locator"}
+    seen = set()
+    if not isinstance(details, list):
+        raise ValueError(f"Invalid tool details at {op['id']}")
+    for detail in details:
+        if (not isinstance(detail, dict) or detail.keys() - fields
+                or any(not isinstance(v, str) or not v.strip() for v in detail.values())
+                or detail.get("item") not in refs or detail["item"] in seen
+                or "scope_id" in detail and not SLUG.fullmatch(detail["scope_id"])
+                or detail.get("performance", "unknown") not in
+                ("recognize", "explain", "procedure", "apply", "changed-case", "unknown")):
+            raise ValueError(f"Invalid tool details at {op['id']}")
+        seen.add(detail["item"])
+
+
+def check_tools(check):
+    """Return distinct assessed tools and whether the declaration is complete."""
+    ops = check.get("operations", [])
+    classified = [op["tools"] for op in ops if isinstance(op.get("tools"), dict)]
+    targets = dict.fromkeys(ref for tools in classified for ref in tools.get("targeted", []))
+    complete = bool(ops) and len(classified) == len(ops) and all("targeted" in t for t in classified)
+    if not complete and "tested-tools" in check:
+        supporting = {ref for tools in classified for ref in tools.get("supporting", [])}
+        targets.update(dict.fromkeys(ref for ref in check["tested-tools"] if ref not in supporting))
+        complete = True
+    return list(targets), complete
+
+
 def operation_learning(op):
     """Keep assumed knowledge separate from the guidance for performing the action."""
     for field, role in (("requires", "assume"), ("introduces", "introduce")):
@@ -715,7 +765,7 @@ def validate_operation(op, actor, location, registry=None):
     if (not isinstance(role, str) or role not in ACTIVITY_ROLES
             or actor == "staff" and role not in ("introduce", "assume")):
         raise ValueError(f"Invalid operation role at {location}")
-    validate_tool_list(op, "tools")
+    validate_operation_tools(op, registry)
     if op.keys() & {"competencies", "knowledge", "support", "changed-case"}:
         validate_targets(op, registry if registry is not None else load_registry(HELPERS.parent))
     if any(not distinct(op.get(field, [])) for field in learning):
