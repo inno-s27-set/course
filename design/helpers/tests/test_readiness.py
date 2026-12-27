@@ -42,6 +42,8 @@ class ReadinessTests(unittest.TestCase):
         page = render()
         self.assertEqual(page.count("](#week-"), len(load_plans()))
         self.assertIn("| [1](#week-1) | Complete | Complete | Complete | Complete | Unknown | Unknown | pinned |", page)
+        self.assertIn("| [2](#week-2) | Complete | Gaps | Complete | Complete | Unknown | Unknown | pinned |", page)
+        self.assertIn("CHECK@QUIZ-02//q1 assessment levels unresolved", page)
         self.assertIn("| [3](#week-3) | Complete | Gaps | Complete | Gaps |", page)
         self.assertIn("EX@LAB-03//EX-01 incomplete checkpoint", page)
         self.assertIn("| [7](#week-7) | Complete | Gaps | Gaps | Complete |", page)

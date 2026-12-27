@@ -12,82 +12,66 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 
 ### EX@LAB-02//EX-01
 
-1. Run the local app · 10 min
+1. Start the baseline · 10 min
 
-Draft exercise.
-No implementation available.
+Directory in the pinned lab · `lab-02/lab/exercises/exercise-01`
 
-Check out the supplied revision and start the local app.
-Open the poll list and locate both results links.
-
-Record the revision and the two poll IDs.
-Leave the links unchanged for the trace.
+- ACT@LAB-02//EX-01//baseline · 10 min — Identify the baseline and follow both links from the list.
 
 **Required capabilities**
 
-Not specified yet.
+- CAP@LAB-02//EX-01//baseline — Run the parent of the faulty release on loopback with the SHA visible on the list and both results pages.
 
 ### EX@LAB-02//EX-02
 
-2. Trace the wrong results link · 25 min
+2. Trace the regression · 25 min
 
-Draft exercise.
-No implementation available.
+Directory in the pinned lab · `lab-02/lab/exercises/exercise-02`
 
-Start the supplied faulty revision with both polls and the full branch history.
-
-Predict the Python tally after a voter switches choices and run the test.
-Follow both poll links and trace the wrong destination through the branch history.
-
-Identify a revision where both links worked and show the change that affected the destination.
+- ACT@LAB-02//EX-02//trace · 25 min — Trace Ana’s overwrite and compare both responses with the parent and the supplied diff.
 
 **Required capabilities**
 
-Not specified yet.
+- CAP@LAB-02//EX-02//trace — Commit change.patch on top of the working parent so both labels lead to 18 while the switch check still passes.
 
 ### EX@LAB-02//EX-03
 
-3. Review the link correction · 35 min
+3. Review the correction · 35 min
 
-Draft exercise.
-No implementation available.
+Directory in the pinned lab · `lab-02/lab/exercises/exercise-03`
 
-Start from the supplied branch with the wrong results link and the two expected poll destinations.
-
-Check branch protection on main in your lab repository.
-Correct the link on a branch and test both destinations locally.
-Inspect the pull request diff and its CI run before merging after review.
-
-Record both destinations and the revision tested by CI.
-Which behavior did the workflow check?
+- ACT@LAB-02//EX-03//review · 35 min — Apply the reverse patch, test both links, review in pairs and match each push log to its commit.
 
 **Required capabilities**
 
-Not specified yet.
+- CAP@LAB-02//EX-03//review — Expose a protected fork, the reverse patch and Tally push runs for both branch and merge with checkout IDs and switch output.
 
 ### EX@LAB-02//EX-04
 
-4. Verify the deployed revision · 30 min
+4. Check staging · 30 min
 
-Draft exercise.
-No implementation available.
+Directory in the pinned lab · `lab-02/lab/exercises/exercise-04`
 
-Use the prepared repository with the fix merged into main and the old build still on staging.
-
-Compare the revision serving staging with the merged revision on main.
-Deploy main to staging and follow both links again.
-
-Show the running revision before and after deployment.
-Explain why the teacher could still see the wrong page after the merge.
+- ACT@LAB-02//EX-04//staging · 30 min — Compare the laptop responses before and after deploying the merge to the VM.
 
 **Required capabilities**
 
-Not specified yet.
+- CAP@LAB-02//EX-04//staging — Route the laptop staging URL to VM loopback port 8002 and run first the fault then the merge from the same checkout with immutable votes.
 
 ## Other requirements
 
-- Supply two results links, a small Python tally test and a branch history that reveals the wrong destination.
-  Make the deployed revision visible so students can distinguish a merged fix from a deployed fix without tracing the backend.
+- Stage README.md, polls.py, check.py, lab.py, .github/workflows/tally.yml and lab/exercises/exercise-02/change.patch with the generated pages.
+  Commit this working baseline on main, run git apply --index lab/exercises/exercise-02/change.patch and commit the regression separately.
+  Publish both commits with the fault at main and give students its full SHA.
+  The reverse patch is the only correction.
+  Provide Python 3.10+, Git, Actions, protected student forks, reviewers and an SSH-accessible VM with HTTPS routed to loopback port 8002.
+  Keep a prepared merged fork with approval and push logs for standalone staging.
+  Stop with Ctrl+C and restart either commit to reset the fixed vote histories.
+- Lecture · opening-incident — Show the two release commits and the live list SHA.
+- Lecture · trace-link — Serve the fault and run check.py beside both browser responses.
+- Lecture · prepare-change — Project the protected fork, approval, diff, two Tally logs and a skipped step.
+- Lecture · verify-deployment — Use the staging route and both deploy commands with an unchanged checkout.
+- Lecture · compare-direct-push — Print both histories with the target and reviewer fields marked.
 - Check · CHECK@QUIZ-02//q1 — Use the printed alternatives.
 - Check · CHECK@QUIZ-02//q2 — Use the printed alternatives.
 - Check · CHECK@QUIZ-02//q3 — Use the printed alternatives.
@@ -96,12 +80,5 @@ Not specified yet.
 
 ## Gaps and verification
 
-- Define activities for the scheduled exercises.
-- Specify the lecture activities and their software needs.
-- Identify the checks and their evidence.
-- EX@LAB-02//EX-01 lacks a lab implementation.
-- EX@LAB-02//EX-02 lacks a lab implementation.
-- EX@LAB-02//EX-03 lacks a lab implementation.
-- EX@LAB-02//EX-04 lacks a lab implementation.
 - Capability support remains unverified in this brief.
   Check behavior on the pinned build.

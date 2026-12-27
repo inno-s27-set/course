@@ -57,6 +57,37 @@ Without that evidence, leave the running revision unresolved.
 Even identical builds may have different settings and data.
 Run a small behavior check on the host, then repeat it from the intended [client](networking.md).
 
+## Revision identity
+
+A Git commit ID identifies a snapshot and its history.
+A branch name can move, and a merge can produce a new ID even when the files match the reviewed change.
+Compare the ID recorded at checkout in CI with the ID captured when the running code was built or started.
+A server that reads the current branch name on every request can misidentify an old process.
+
+> **Example.**
+> After a merge, a checkout advances from R to M. A process started from R can still answer requests with R until it is replaced.
+
+<a id="ci-outcome"></a>
+
+## CI check outcome
+
+A check result describes the command that ran for a particular event and revision.
+Inspect the log for the command and its outcome.
+A failed setup can prevent a test from starting.
+A skipped or absent test leaves the behavior unobserved.
+
+> **Example.**
+> A unit test passes and the deployment step is skipped. The result supports the tested calculation and leaves the staging response unknown.
+
+## Protected merge
+
+A branch rule can require an approving review before a pull request can merge into the target branch.
+Match the approved change to the final diff, check the target repository and branch, and record the resulting commit.
+Approval records participation and leaves the quality of the review open.
+
+> **Example.**
+> A reviewer approves a change to a link. The author then changes the destination again. Ask the reviewer to inspect the new diff before merging.
+
 ## Git
 
 Git is a distributed version control system.

@@ -165,8 +165,8 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Earlier weeks — Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned<br>Check · [W2 quiz · CHECK@QUIZ-02//q3](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Predict a supplied input’s result · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
     No live execution.<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned<br>Check · [W7 quiz · CHECK@QUIZ-07//q1](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Predict the valid vote branch · Printed choices under design/assessment/assessment.md#L166-L178.
     No tool execution.
-- **Unknown mapping** · `Distinguish executed checks, skips and setup failures` — Introduction · [W8 lecture · PLAN-08/lecture](../../../../lectures/lecture-08/session.ncl) · planned
-  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · [design/competencies/cmp/interpret-ci-run.md#L12-L18](../../../../design/competencies/cmp/interpret-ci-run.md#L12-L18)
+- **Unsupported in mappings** · `CONCEPT@TOPIC:integration//ci-outcome` · recognize — Introduction · [W8 lecture · PLAN-08/lecture](../../../../lectures/lecture-08/session.ncl) · planned
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:integration//ci-outcome · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · [design/competencies/cmp/interpret-ci-run.md#L12-L18](../../../../design/competencies/cmp/interpret-ci-run.md#L12-L18)
 
 ## Exercise checkpoints
 

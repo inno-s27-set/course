@@ -49,8 +49,8 @@ class TopicTests(PlanTestCase):
                 op.pop("competencies", None)
         pages = views(plans, self.root)
         self.assertIn("## Teaching links", pages[self.records / "PLAN-01/README.md"])
-        for ident in ("PLAN-02", "PLAN-07"):
-            self.assertNotIn("## Teaching links", pages[self.records / ident / "README.md"])
+        self.assertIn("## Teaching links", pages[self.records / "PLAN-02/README.md"])
+        self.assertNotIn("## Teaching links", pages[self.records / "PLAN-07/README.md"])
         self.assertIn("capture Ana’s switch to B", pages[self.records / "PLAN-07/README.md"])
 
     def test_partial_mapping_and_unspecified_help(self):

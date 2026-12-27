@@ -61,6 +61,7 @@ Each judgment applies to one action.
 | [Prepare a focused change for review](../competencies/cmp/prepare-change.md)                    | Compare local changes with the requested scope         | Pending       | Pending      | Pending      |
 | [Prepare a focused change for review](../competencies/cmp/prepare-change.md)                    | Stage only the intended edits                          | Pending       | Pending      | Pending      |
 | [Prepare a focused change for review](../competencies/cmp/prepare-change.md)                    | Justify the final staged change                        | Pending       | Pending      | Pending      |
+| [Prepare a focused change for review](../competencies/cmp/prepare-change.md)                    | Trace an approved change to its merge                  | Pending       | Pending      | Pending      |
 | [Prevent credential disclosure](../competencies/cmp/prevent-credential-disclosure.md)           | Identify sensitive fields and their audiences          | Pending       | Pending      | Pending      |
 | [Prevent credential disclosure](../competencies/cmp/prevent-credential-disclosure.md)           | Prepare a safe diagnostic excerpt                      | Pending       | Pending      | Pending      |
 | [Prevent credential disclosure](../competencies/cmp/prevent-credential-disclosure.md)           | Choose a response to possible disclosure               | Pending       | Pending      | Pending      |

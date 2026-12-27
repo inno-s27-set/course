@@ -32,6 +32,7 @@
     "ssh" = topics."ssh".concepts,
     "containers/storage" = topics."containers/storage".concepts,
     "networking" = topics."networking".concepts,
+    "integration" = topics."integration".concepts,
     "access" = topics."access".concepts,
     "testing" = topics."testing".concepts,
     "requirements" = topics."requirements".concepts,

@@ -165,14 +165,16 @@ Defer Nix authoring and independent Git recovery.
 **Implementation** · [Instructor brief](../plans/plan/PLAN-02/brief.md)
 
 **Lab exercises** · [EX@LAB-02//EX-01 · 1.
-Run the local app](../plans/plan/PLAN-02/brief.md#exlab-02ex-01), [EX@LAB-02//EX-02 · 2.
-Trace the wrong results link](../plans/plan/PLAN-02/brief.md#exlab-02ex-02), [EX@LAB-02//EX-03 · 3.
-Review the link correction](../plans/plan/PLAN-02/brief.md#exlab-02ex-03), [EX@LAB-02//EX-04 · 4.
-Verify the deployed revision](../plans/plan/PLAN-02/brief.md#exlab-02ex-04)
+Start the baseline](../plans/plan/PLAN-02/brief.md#exlab-02ex-01), [EX@LAB-02//EX-02 · 2.
+Trace the regression](../plans/plan/PLAN-02/brief.md#exlab-02ex-02), [EX@LAB-02//EX-03 · 3.
+Review the correction](../plans/plan/PLAN-02/brief.md#exlab-02ex-03), [EX@LAB-02//EX-04 · 4.
+Check staging](../plans/plan/PLAN-02/brief.md#exlab-02ex-04)
 
 [Instructor notes](../delivery/collaboration.md)
 
 Software Project — Individual contributions
+
+Did the tested merge answer both results links?
 
 **Lecture · 90 min**
 
@@ -195,13 +197,13 @@ Close by naming the running revision separately from the checkout that produced 
 Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 
 - 10 min — 1.
-  Run the local app
+  Start the baseline
 - 25 min — 2.
-  Trace the wrong results link
+  Trace the regression
 - 35 min — 3.
-  Review the link correction
+  Review the correction
 - 30 min — 4.
-  Verify the deployed revision
+  Check staging
 
 **Target Bloom level** · Apply
 

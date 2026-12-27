@@ -38,8 +38,8 @@ Git skips the private checkout during a recursive clone or default submodule upd
 Instructors must [initialize the pinned checkout](lifecycle.md#instructor-checkout) before working on weekly plans.
 
 Each private lab has exercise READMEs generated from Nickel.
-Lab 01 contains the local Python tally and Lab 07 contains the runnable application pilot.
-Labs 02–06 and 08–10 contain draft prompts based on the weekly tasks.
+Lab 01 contains the local Python tally, Lab 02 serves two poll links from a selected Git commit and Lab 07 contains the runnable application pilot.
+Labs 03–06 and 08–10 contain draft prompts based on the weekly tasks.
 Their software and fixtures are still in development.
 
 ## Repository names

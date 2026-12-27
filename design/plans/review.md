@@ -14,7 +14,7 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 |           Week | Outline  | Learning design | Activity design | Implementation specification | Instructor review | Rehearsal | Build       |
 | -------------: | -------- | --------------- | --------------- | ---------------------------- | ----------------- | --------- | ----------- |
 |   [1](#week-1) | Complete | Complete        | Complete        | Complete                     | Unknown           | Unknown   | pinned      |
-|   [2](#week-2) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [2](#week-2) | Complete | Gaps            | Complete        | Complete                     | Unknown           | Unknown   | pinned      |
 |   [3](#week-3) | Complete | Gaps            | Complete        | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [4](#week-4) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [5](#week-5) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
@@ -29,7 +29,7 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 
 [Plan](plan/PLAN-01/plan.ncl) · draft · [Brief](plan/PLAN-01/brief.md) · [Exercises](plan/PLAN-01/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `7b8fbaac3fdb5504d7e40e350fe79cac93699b824fccfeb2d26d8bebb6923527`
+Input revision `0b1115665fd52f48145633258c3b10900258e811c1aaf0298f511a643393fcc4`
 
 - Lecture · Reviewed absence of mentioned-tools.
 - **Instructor review** · Unknown.
@@ -40,7 +40,7 @@ Input revision `7b8fbaac3fdb5504d7e40e350fe79cac93699b824fccfeb2d26d8bebb6923527
 
 [Plan](plan/PLAN-02/plan.ncl) · draft · [Brief](plan/PLAN-02/brief.md) · [Exercises](plan/PLAN-02/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `a2fd1cfcb59cfa4754ee779a504145b942910594c4ca565e0f638ba420989076`
+Input revision `5001fd3c9dcf94e27faa01af2470ba7845e12276b03658ed7685cc00c2a3215c`
 
 - **Learning design** · [Plan](plan/PLAN-02/plan.ncl)
   - CHECK@QUIZ-02//q1 assessment levels unresolved
@@ -48,23 +48,7 @@ Input revision `a2fd1cfcb59cfa4754ee779a504145b942910594c4ca565e0f638ba420989076
   - CHECK@QUIZ-02//q3 assessment levels unresolved
   - CHECK@QUIZ-02//q4 assessment levels unresolved
   - CHECK@QUIZ-02//q5 assessment levels unresolved
-  - No practice mapped to indicator levels
-  - EX@LAB-02//EX-01 incomplete checkpoint
-  - EX@LAB-02//EX-02 incomplete checkpoint
-  - EX@LAB-02//EX-03 incomplete checkpoint
-  - EX@LAB-02//EX-04 incomplete checkpoint
-- **Activity design** · [Plan](plan/PLAN-02/plan.ncl)
-  - staff-tools unknown
-  - lecture activities unknown
-  - lab activities unknown
-- **Implementation specification** · [Brief](plan/PLAN-02/brief.md)
-  - Define activities for the scheduled exercises.
-  - Specify the lecture activities and their software needs.
-  - Identify the checks and their evidence.
-  - EX@LAB-02//EX-01 lacks a lab implementation.
-  - EX@LAB-02//EX-02 lacks a lab implementation.
-  - EX@LAB-02//EX-03 lacks a lab implementation.
-  - EX@LAB-02//EX-04 lacks a lab implementation.
+- Lecture · Reviewed absence of mentioned-tools.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.

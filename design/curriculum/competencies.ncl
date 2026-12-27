@@ -4,7 +4,7 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
   prerequisites = [
     { item = cmp.verify-deployment, requires = [
       {
-        item = { unresolved = "Match revision identifiers across artifacts" },
+        item = r.concepts.revision-identity.id,
         performance = "apply",
         reason = "Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct.",
         source = "design/competencies/cmp/verify-deployment.md#L12-L19",
@@ -36,7 +36,7 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
     ] },
     { item = cmp.interpret-ci-run, requires = [
       {
-        item = { unresolved = "Distinguish executed checks, skips and setup failures" },
+        item = r.concepts.ci-outcome.id,
         performance = "recognize",
         reason = "A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence.",
         source = "design/competencies/cmp/interpret-ci-run.md#L12-L18",
@@ -70,7 +70,7 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
       gap = "A running instance can come from a partner’s setup.",
     },
     revision = {
-      practice = [cmp.reproduce-discrepancy, cmp.run-known-revision, cmp.explain-transformation, cmp.verify-deployment, cmp.prepare-change, cmp.interpret-ci-run],
+      practice = [cmp.reproduce-discrepancy, cmp.run-known-revision, cmp.explain-transformation, cmp.verify-deployment, cmp.prepare-change, cmp.interpret-ci-run, cmp.trace-behavior],
       name = "Deliver a reviewed change",
       task = "Trace a contribution from a pull request to the customer’s version.",
       source = "Week 3, part 2 and week 4, parts 3–10",
@@ -159,6 +159,12 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
 
   # Classifications apply to the specific pilot checks, separate from course rules.
   checks = {
+    revision = {
+      "CHECK@LAB-02//EX-01//baseline" = ["Proposed", "Practice"],
+      "CHECK@LAB-02//EX-02//trace" = ["Proposed", "Practice"],
+      "CHECK@LAB-02//EX-03//review" = ["Proposed", "Practice"],
+      "CHECK@LAB-02//EX-04//staging" = ["Proposed", "Practice"],
+    },
     setup = {
       "CHECK@LAB-01//EX-01//restart" = ["Proposed", "Practice"],
       "CHECK@LAB-01//EX-02//overwrite" = ["Proposed", "Practice"],
@@ -205,6 +211,10 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
 
   # Map the specific action or result, which may cover only part of a problem.
   check-targets = {
+    "CHECK@LAB-02//EX-01//baseline" = [cmp.run-known-revision, cmp.reproduce-discrepancy],
+    "CHECK@LAB-02//EX-02//trace" = [cmp.explain-transformation, cmp.trace-behavior],
+    "CHECK@LAB-02//EX-03//review" = [cmp.prepare-change, cmp.interpret-ci-run],
+    "CHECK@LAB-02//EX-04//staging" = [cmp.verify-deployment],
     "CHECK@LAB-01//EX-01//restart" = [cmp.run-known-revision],
     "CHECK@LAB-01//EX-02//overwrite" = [cmp.explain-transformation],
     "CHECK@LAB-01//EX-03//classify" = [cmp.run-known-revision],
@@ -251,8 +261,8 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
       ["Guided practice", [cmp.prepare-change], "Students justify the staged tally edit and exclusion of logs. The patch and staging command are supplied."],
     ],
     revision = [
-      ["Unknown support", [cmp.reproduce-discrepancy, cmp.run-known-revision, cmp.explain-transformation], "Students predict the tally and trace the wrong link through branch history. The plan names the comparison."],
-      ["Unknown support", [cmp.verify-deployment, cmp.prepare-change, cmp.interpret-ci-run], "Students check the diff and supplied workflow, compare main with staging and explain the stale page. Independent choice of probes is unspecified."],
+      ["Guided practice", [cmp.reproduce-discrepancy, cmp.run-known-revision, cmp.explain-transformation, cmp.trace-behavior], "Students compare a supplied parent and regression, trace the overwrite and explain the wrong destination using both labels."],
+      ["Guided practice", [cmp.verify-deployment, cmp.prepare-change, cmp.interpret-ci-run], "Students use a supplied patch, review checklist, marked push logs and staging probes to distinguish approval, CI scope and serving identity."],
     ],
     persistence = [
       ["Modelling", [cmp.recover-service], "Staff model forced termination only as an emergency fallback."],

@@ -8,7 +8,7 @@ Regenerate with render_competency_records.py.
 
 ## Description
 
-Given a small supplied change and unrelated local edits, the student can prepare and verify the intended set of changes for review.
+Given a small supplied change and unrelated local edits, the student can prepare and verify the intended set of changes for review and trace the reviewed change into its target branch.
 
 ## Why it matters
 
@@ -69,3 +69,20 @@ These proposals do not change grading rules.
   When a required edit depends on an excluded change, review the staged version in isolation and explain any remaining dependency.
   **Evidence.**
   A dependency traced across the two diffs and a reasoned readiness decision.
+
+### Trace an approved change to its merge (`trace-approval`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Use a supplied checklist to match a pull request to its target, approved head and resulting merge.
+  **Evidence.**
+  Target repository and branch, reviewer, approved revision and merge ID.
+- **Intermediate.**
+  For a changed pull request, determine whether the approval covers the final edits under the stated review rule.
+  **Evidence.**
+  Revision comparison, applicable rule and justified decision to merge or seek another review.
+- **Advanced.**
+  Reconstruct which approved edits reached the target after several overlapping merges and identify remaining uncertainty.
+  **Evidence.**
+  Review history and target diffs with any unmatched edits and limits on attribution.
