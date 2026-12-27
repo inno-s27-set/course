@@ -2,7 +2,11 @@
 from collections import defaultdict
 from dataclasses import dataclass, replace
 
-from plans import CURRICULUM, activity_local, activity_ref, exercise_ends, exercise_ref, export_nickel, load_plans, operation_learning, operation_ref_for_step, operation_slug, qualify_activity
+from plans import (
+    CURRICULUM, activity_local, activity_ref, exercise_ends, exercise_ref,
+    export_nickel, load_plans, load_registry, operation_learning, operation_ref_for_step,
+    operation_slug, qualify_activity, wiki_readings,
+)
 
 
 @dataclass
@@ -116,6 +120,128 @@ def scheduled_events(plan):
             event = Event(item, "check", point, check["id"],
                           guidance=check.get("guidance", "unknown"))
             yield annotate(event, check)
+
+
+def local_evidence(plan):
+    """Yield annotations with the point and citation supplied by their owner."""
+    ident = plan["id"]
+    week = f"{plan['week']:02}"
+    plan_file = f"design/plans/plan/{ident}/plan.ncl"
+    lecture_file = f"lectures/lecture-{week}/session.ncl"
+    lab_file = f"labs/lab-{week}/lab/lab.ncl"
+
+    def rows(owner, source, location, field="teaching-evidence", **point):
+        for annotation in owner.get(field, []):
+            data = annotation.copy()
+            at = dict(plan=ident, location=location, **point)
+            for key in ("location", "anchor", "timing"):
+                if key in data:
+                    if key in point:
+                        raise ValueError(f"Conflicting {key} at {point}")
+                    at[key] = data.pop(key)
+            if "locator" in data and "source" in data:
+                raise ValueError(f"Conflicting citations at {at}")
+            citation = data.pop("source", source)
+            if "locator" in data:
+                citation += " · " + data.pop("locator")
+            if data["evidence"] == "planned":
+                guidance = owner.get("role", owner.get("guidance"))
+                if guidance in ("guided", "independent"):
+                    data.setdefault("guidance", guidance)
+            at.setdefault("anchor", at.get("check") or at.get("activity") or at.get("slide") or citation)
+            refines = data.pop("refines", False)
+            yield Event(**data, at=at, source=citation), refines
+
+    yield from rows(plan, plan_file, "lab", "check-evidence")
+    yield from rows(plan, "design/curriculum/swp-evidence.ncl", "software-project", "swp-evidence")
+    yield from rows(plan, "design/assessment/exam.ncl", "exam", "exam-evidence")
+    lecture = plan.get("lecture", {})
+    for slide in lecture.get("slides", []):
+        yield from rows(slide, lecture_file, "lecture", slide=slide["id"])
+    lab = plan.get("lab", {})
+    yield from rows(lab, lab_file, "lab")
+    sources = {}
+    for ref, exercise in plan.get("exercises", {}).items():
+        key = ref.split("//")[-1]
+        sources[ref] = f"labs/lab-{week}/lab/exercises/exercise-{key[-2:]}/exercise.ncl"
+        yield from rows(exercise, sources[ref], "lab", exercise=key)
+    for step in lecture.get("activities", []) + plan.get("activities", []):
+        point = dict(activity=activity_local(step["id"]))
+        source, location = lecture_file, "lecture"
+        if "exercise" in step:
+            ref = step["exercise"]
+            point["exercise"] = ref.split("//")[-1]
+            source, location = sources[ref], "lab"
+        yield from rows(step, source, location, **point)
+        for op in step.get("operations", []):
+            yield from rows(op, source, location, **point, operation=op["id"])
+    lab_checks = {check["id"] for check in lab.get("checks", [])}
+    for check in plan.get("checks", []):
+        source = lab_file if check["id"] in lab_checks else plan_file
+        point = dict(check=check["id"])
+        if "checkpoint" in check:
+            ref = check["checkpoint"]
+            source = sources[ref]
+            point["exercise"] = ref.split("//")[-1]
+        yield from rows(check, source, "lab", **point)
+
+    for reading in plan.get("reading-evidence", []):
+        ref = reading["assignment"]
+        if ref not in plan.get("readings", []) or ref not in wiki_readings():
+            raise ValueError(f"Unknown reading assignment {ref} in {ident}")
+        source = f"wiki/{wiki_readings()[ref]['page']} · {reading['passage']}"
+        yield from rows(reading, source, "reading", assignment=ref, timing=reading["completion"])
+
+    if quiz := plan.get("quiz"):
+        if quiz != f"QUIZ-{week}":
+            raise ValueError(f"Wrong quiz {quiz} for {ident}")
+        source = f"assessment/quizzes/quiz/{quiz}.ncl"
+        spec = export_nickel(CURRICULUM.parents[1] / source, CURRICULUM.parent / "assessment/quiz.ncl")
+        for index, question in enumerate(spec["checks"], 1):
+            if "sampling" in question:
+                at = dict(plan=ident, location="quiz", timing="quiz-start",
+                          anchor=f"{quiz} check {index}")
+                yield Event(question["competency"], "check", at, f"{source} · check {index}",
+                            **question["sampling"]), False
+
+
+def weekly_events(plan):
+    """Resolve one plan independently of the legacy weekly review files."""
+    registry = load_registry(CURRICULUM.parent)
+    known = registry["items"] | registry["levels"] | set(registry["tools"].values())
+    events = list(scheduled_events(plan))
+
+    def link(event):
+        at = event.at
+        if "check" in at:
+            owner = ("check", at["check"])
+        else:
+            owner = tuple(at.get(k) for k in ("location", "exercise", "activity", "operation", "timing"))
+        return event.evidence, event.item, event.role, owner
+
+    scheduled = defaultdict(list)
+    for index, event in enumerate(events):
+        scheduled[link(event)].append(index)
+    for event, refines in local_evidence(plan):
+        at = event.at
+        position(plan, at)
+        if isinstance(event.item, str) and event.item not in known:
+            raise ValueError(f"Unknown evidence item {event.item} at {at}")
+        if not refines:
+            events.append(event)
+            continue
+
+        # Only explicit refinements may consume a schedule link. A second
+        # prompt at the same point can elicit a different performance.
+        indices = scheduled.pop(link(event), []) if isinstance(event.item, str) else []
+        if len(indices) != 1:
+            raise ValueError(f"Expected one unrefined schedule link for {event.item} at {at}")
+        index, = indices
+        original = events[index]
+        events[index] = replace(event, actions=original.actions, changed_case=original.changed_case,
+                                support=event.support or original.support,
+                                guidance=original.guidance if event.guidance == "unknown" else event.guidance)
+    return events
 
 
 def mapped_events(review):

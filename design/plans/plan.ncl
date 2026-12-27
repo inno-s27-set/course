@@ -15,6 +15,17 @@ let Session = import "session.ncl" in
   key | optional | contracts.key,
   title | String,
   readings | optional | Array String,
+  reading-evidence
+    | optional
+    | Array {
+      assignment | contracts.text,
+      passage | contracts.text,
+      completion | contracts.timing,
+      teaching-evidence | contracts.teaching-evidence,
+    },
+  check-evidence | optional | contracts.teaching-evidence,
+  swp-evidence | optional | contracts.teaching-evidence,
+  exam-evidence | optional | contracts.teaching-evidence,
   status | optional | String,
   requires | optional | Array String,
   lecture | optional | Session,

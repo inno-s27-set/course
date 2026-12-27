@@ -1,4 +1,35 @@
+let r = import "../../../registry.ncl" in
 {
+  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").access,
+  check-evidence = [
+    {
+      item = r.competencies.diagnose-discrepancy.id,
+      role = "check",
+      evidence = "planned",
+      performance = "changed-case",
+      guidance = "unknown",
+      anchor = "Week 5 boundary",
+      timing = "week-end",
+      locator = "check",
+      scope = "Distinguish missing authentication from denied ownership",
+      support = m%"
+        Changed request and API contract.
+        Hint level unspecified.
+      "%,
+    },
+    {
+      item = { unresolved = "Match response ID to application event" },
+      role = "practise",
+      evidence = "planned",
+      performance = "apply",
+      guidance = "guided",
+      anchor = "Week 5 boundary",
+      timing = "week-end",
+      source = "design/curriculum/weeks.md#L78",
+      scope = "Match the response to its event",
+      support = "Planned browser and documented API comparison with the same identity.",
+    },
+  ],
   quiz = "QUIZ-05",
   key = "access",
   status = "draft",

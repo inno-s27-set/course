@@ -1,4 +1,6 @@
 {
+  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").defense,
+  exam-evidence = (import "../../../assessment/exam.ncl").defense,
   key = "defense",
   status = "draft",
   title = "A maintainer challenges the explanation for a defect",

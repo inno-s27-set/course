@@ -1,4 +1,20 @@
+let r = import "../../../registry.ncl" in
 {
+  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").quality,
+  check-evidence = [
+    {
+      item = r.competencies.interpret-ci-run.id,
+      role = "check",
+      evidence = "planned",
+      performance = "apply",
+      guidance = "unknown",
+      anchor = "Week 8 boundary",
+      timing = "week-end",
+      locator = "check",
+      scope = "Select the strongest supported CI claim",
+      support = "Use executed checks and name a concrete untested case.",
+    },
+  ],
   quiz = "QUIZ-08",
   key = "quality",
   status = "draft",

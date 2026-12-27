@@ -63,7 +63,31 @@ let Knowledge =
     std.record.FieldsMatch "^(CONCEPT|PRIN)@TOPIC:%{TopicPath}//%{Segment}$",
   ]
 in
+let Guidance = Choice ["guided", "independent", "unknown"] in
+let Performance = Choice ["recognize", "explain", "procedure", "apply", "changed-case", "unknown"] in
+let Timing = Choice ["before-session", "before-lecture", "quiz-start", "before-lab", "entry", "week-end", "unknown"] in
+# The enclosing owner supplies the point and file. A locator selects a passage
+# within it. An explicit source cites a different file.
+let Evidence =
+  Array {
+    location | optional | Choice ["exam", "quiz"],
+    item | std.contract.any_of [Text, { unresolved | Text }],
+    role | Choice ["mention", "introduce", "demonstrate", "practise", "assume", "check"],
+    evidence | Choice ["planned", "authored"],
+    performance | optional | Performance,
+    guidance | optional | Guidance,
+    support | optional | Text,
+    reason | optional | Text,
+    scope | optional | Text,
+    source | optional | Text,
+    locator | optional | Text,
+    anchor | optional | Text,
+    timing | optional | Timing,
+    refines | optional | Bool,
+  }
+in
 let Operation = {
+  teaching-evidence | optional | Evidence,
   # `key` is the local slug; `id` is that slug or the full OP@ identity.
   key | optional | LocalId,
   id | OperationId | default = key,
@@ -88,6 +112,7 @@ let Problem = {
 }
 in
 let Activity = {
+  teaching-evidence | optional | Evidence,
   problem | optional | Problem,
   # `key` is the local slug; `id` is that slug or the full ACT@ identity.
   key | optional | LocalId,
@@ -128,8 +153,8 @@ let SlideCoverage = {
   tradeoff | optional,
 }
 in
-let Guidance = Choice ["guided", "independent", "unknown"] in
 let Check = {
+  teaching-evidence | optional | Evidence,
   kind | doc "Form of assessment, such as a demonstration or written explanation." | Text,
   evidence | doc "Observations or artifacts a reviewer can inspect under the stated conditions." | Text,
   limit | doc "What the evidence alone cannot establish." | Text,
@@ -150,6 +175,7 @@ let WithLocalIds =
   )
 in
 let Slide = {
+  teaching-evidence | optional | Evidence,
   id | LocalId,
   teaching | Teaching | default = {},
   boppps | optional | BopppsPhase,
@@ -160,6 +186,9 @@ in
   title = Title,
   choice = Choice,
   guidance = Guidance,
+  teaching-evidence = Evidence,
+  performance = Performance,
+  timing = Timing,
   unique = Unique,
   strings = Strings,
   key = LocalId,

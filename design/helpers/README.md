@@ -837,10 +837,30 @@ The [renderer](render/render_coverage.py) uses the [course analysis](course_cove
 Maintain [wiki terms](../../wiki/README.md) and [competencies](../competencies/README.md) through the [shared registry](#shared-nickel-registry).
 Follow the [teaching model](../model.md) when recording support, evidence and review limits.
 
+During the migration, `weekly_events(plan)` in [course coverage](course_coverage.py) resolves teaching evidence directly from a loaded plan.
+The two published reports still read the weekly reviews until TASK-248 completes the comparison.
+Use the private assessment checkout to resolve the plan’s quiz ID and run the eleven-week comparison.
+
+- Put `teaching-evidence` on the slide, activity, operation or check that elicits the action.
+  A draft exercise can carry a prompt directly, with `timing = "unknown"` when its order is unclear.
+  Use `check-evidence` for the weekly summary check and `sampling` for a quiz question.
+  Plans import [exam](../assessment/exam.ncl) and [Software Project](../curriculum/swp-evidence.ncl) evidence by key.
+- Give each action its own item, role and evidence stream.
+  Record performance, guidance, support and scope where known, and give local demands a reason.
+  Use `locator` for a passage within the owner or `source` for a separate citation.
+  A planned action inherits known operation or check guidance when omitted.
+  An authored prompt establishes only the help recorded for that prompt.
+- Set `refines = true` only to add detail to one existing scheduled action with the same item and role.
+  Separate actions on the same item stay separate by default.
+  The [inventory](../curriculum/reviews/inventory.md) lists the four refinements.
+- For an assigned wiki reading, reference its ID from `readings` in `reading-evidence` as `assignment`.
+  Give the passage, completion timing and any teaching or demands in `teaching-evidence`.
+  Listing a reading alone gives no preparation credit.
+
 With the [instructor checkout](../labs/lifecycle.md#instructor-checkout), run these commands from the repository root.
 
 ```sh
-uv run pytest design/helpers/tests/test_course_coverage.py
+uv run pytest design/helpers/tests/test_course_coverage.py design/helpers/tests/test_weekly_evidence.py
 uv run python -B design/helpers/render/render_coverage.py --check
 uv run python -B design/helpers/render/render_revision.py --check
 ```

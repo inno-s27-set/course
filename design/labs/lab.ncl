@@ -19,6 +19,7 @@ let schedule = fun lab =>
   )
 in
 {
+  teaching-evidence | optional | contracts.teaching-evidence,
   problem | optional | contracts.problem,
   id | contracts.lab-id,
   environment | contracts.text,

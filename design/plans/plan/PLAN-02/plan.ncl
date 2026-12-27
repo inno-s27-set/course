@@ -1,4 +1,35 @@
+let r = import "../../../registry.ncl" in
 {
+  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").revision,
+  check-evidence = [
+    {
+      item = r.competencies.verify-deployment.id,
+      role = "check",
+      evidence = "planned",
+      performance = "apply",
+      guidance = "unknown",
+      anchor = "Week 2 boundary",
+      timing = "week-end",
+      locator = "check, limit",
+      scope = "Compare staging with main and replay both links",
+      support = m%"
+        Show merged change and explain stale page.
+        Workflow supplied.
+      "%,
+    },
+    {
+      item = r.competencies.communicate-evidence.id,
+      role = "practise",
+      evidence = "planned",
+      performance = "explain",
+      guidance = "guided",
+      anchor = "Week 2 boundary",
+      timing = "week-end",
+      source = "design/assessment/assessment.md#L694-L700",
+      scope = "Distinguish prediction, observation and interpretation",
+      support = "Example asks for the actual destination and last successful deployment revision.",
+    },
+  ],
   quiz = "QUIZ-02",
   key = "revision",
   status = "draft",

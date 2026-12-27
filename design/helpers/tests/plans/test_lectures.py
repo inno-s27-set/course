@@ -23,12 +23,14 @@ class LectureTests(PlanTestCase):
             name = path.parent.name
             with self.subTest(lecture=name):
                 session = export_nickel(path)
-                self.assertEqual(session["slides"], expected[name])
+                sequence = [{k: v for k, v in slide.items() if k != "teaching-evidence"}
+                            for slide in session["slides"]]
+                self.assertEqual(sequence, expected[name])
                 self.assertNotIn("slide-order", session)
                 self.assertNotIn("slide-by-id", session)
                 if name != "lecture-07":
                     probe.write_text(f'(import "../../lectures/{name}/session.ncl").slide-by-id')
-                    self.assertEqual(export_nickel(probe), {s["id"]: s for s in expected[name]})
+                    self.assertEqual(export_nickel(probe), {s["id"]: s for s in session["slides"]})
 
     def test_slide_order_requires_each_key_once(self):
         source = (self.root.parents[1] / "lectures/lecture-02/session.ncl").read_text()

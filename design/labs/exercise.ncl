@@ -1,5 +1,6 @@
 let contracts = import "../contracts.ncl" in
 {
+  teaching-evidence | optional | contracts.teaching-evidence,
   problem | optional | contracts.problem,
   # Standalone sources acquire these fields when scheduled.
   key | optional | contracts.lab-exercise-id,

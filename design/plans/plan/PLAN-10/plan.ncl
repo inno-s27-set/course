@@ -1,4 +1,6 @@
 {
+  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").workshop,
+  exam-evidence = (import "../../../assessment/exam.ncl").workshop,
   quiz = "QUIZ-10",
   key = "workshop",
   status = "draft",

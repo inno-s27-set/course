@@ -13,6 +13,8 @@ class PlanTestCase(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name) / "design/plans"
         copytree(PLANS, self.root)
+        for folder in ("assessment", "curriculum"):
+            (self.root.parent / folder).symlink_to(PLANS.parent / folder)
         (self.root.parent / "registry.ncl").symlink_to(PLANS.parent / "registry.ncl")
         (self.root.parent / "competencies").symlink_to(PLANS.parent / "competencies")
         (self.root.parent / "labs").symlink_to(PLANS.parent / "labs")

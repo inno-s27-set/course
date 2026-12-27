@@ -1,6 +1,9 @@
 # Weekly coverage reviews
 
-Add one optional `PLAN-NN.ncl` here per reviewed week.
+These files remain the input to both reports during the migration.
+The [inventory](inventory.md) records the baseline before moving local evidence.
+Use the [authoring guide](../../helpers/README.md#review-preparation-before-use) to attach actions to their owners.
+The following describes the legacy format for comparison with the plan traversal.
 The loader applies [the contract](../coverage.ncl) to each file.
 Use the seven arrays in the [example](../../helpers/fixtures/coverage.ncl) and the [model](../../model.md).
 Use registry identities from `import "../../registry.ncl"`.

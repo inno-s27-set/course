@@ -5,6 +5,7 @@ let { EX-01, EX-02, EX-03, .. } = LAB.exercises in
 let verify = EX-01.activity."verify-build" in
 let probe = EX-02.activity.probe in
 {
+  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").staging,
   quiz = "QUIZ-04",
   key = "staging",
   status = "draft",

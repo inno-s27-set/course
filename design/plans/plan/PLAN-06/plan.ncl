@@ -1,4 +1,38 @@
+let r = import "../../../registry.ncl" in
 {
+  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").handler,
+  check-evidence = [
+    {
+      item = r.tools.python-debugger.id,
+      role = "check",
+      evidence = "planned",
+      performance = "apply",
+      guidance = "unknown",
+      anchor = "Week 6 boundary",
+      timing = "week-end",
+      locator = "check",
+      scope = "Pause a second request and show input and caller",
+      support = m%"
+        Live observation required.
+        Passing tests cannot demonstrate debugger use.
+      "%,
+    },
+    {
+      item = { unresolved = "Trace the value that selects a branch" },
+      role = "check",
+      evidence = "planned",
+      performance = "explain",
+      guidance = "unknown",
+      anchor = "Week 6 boundary",
+      timing = "week-end",
+      locator = "check",
+      scope = "Identify the branch-selecting value",
+      support = m%"
+        Second request.
+        No guarantee of independent probe choice.
+      "%,
+    },
+  ],
   quiz = "QUIZ-06",
   key = "handler",
   status = "draft",
