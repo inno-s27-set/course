@@ -134,6 +134,14 @@
 - [ ] which concepts we skip
 - [ ] CDR about using Nickel 
 - [ ] CDR about support go to (Ctrl+click) for all identifiable (having an ID) entities
+- [ ] Make lecture-07 slides identifiable and align with other lectures that provide explicit order attribute
+- [ ] Get rid of design/curriculum/competencies.ncl?
+- [ ] What are items in outcomes.ncl?
+- [ ] array of OperationItem - avoid?
+- [ ] make checkpoints identifiable
+- [ ] we use checkpoints. How to ensure that for all students, the same competency levels are checked?
+  - TA may or may not ask questions at a checkpoint. Maybe need to ask students to write answers
+  - TA can ask about any checkpoint so you should be ready to explain without your notes
 
 ## Indicators
 
