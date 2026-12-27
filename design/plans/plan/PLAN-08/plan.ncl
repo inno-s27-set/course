@@ -1,5 +1,16 @@
+let claims = import "../../../assumptions/coverage.ncl" in
+let r = import "../../../registry.ncl" in
 {
-  coverage = import "./coverage.ncl",
+  inputs.assumed = {
+    background = [claims.inspect-workflow, claims.distinguish-tallies],
+  },
+  outcomes.expected = {
+    knowledge = [
+      { item = r.concepts.test-oracle, actions = ["apply"] },
+    ],
+    scope = "Show which incorrect tally passes and bound the claim supported by the CI run.",
+  },
+  coverage = (import "./coverage.ncl") & { assumptions = inputs.assumed.background },
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").quality,
   quiz = "QUIZ-08",
   key = "quality",

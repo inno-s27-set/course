@@ -30,6 +30,11 @@ let Point = {
 }
 in
 {
+  Assumptions = Array {
+    item | Target,
+    scope | c.text,
+    source | c.text,
+  },
   Judgments = {
     entry
       | Array {
@@ -47,12 +52,7 @@ in
         source | c.text,
         observed | c.text,
       },
-    assumptions
-      | Array {
-        item | Target,
-        scope | c.text,
-        source | c.text,
-      },
+    assumptions | Assumptions,
     reviews
       | Array {
         source | c.text,

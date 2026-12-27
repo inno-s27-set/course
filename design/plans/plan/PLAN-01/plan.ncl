@@ -1,5 +1,15 @@
+let claims = import "../../../assumptions/coverage.ncl" in
+let r = import "../../../registry.ncl" in
 {
-  coverage = import "./coverage.ncl",
+  inputs.assumed = {
+    background = [claims.prior-programming],
+  },
+  outcomes.expected = {
+    tools = [r.tools.terminal-and-shell, r.tools.nix],
+    competencies = [r.competencies.run-known-revision.indicators.start-and-check.levels.basic],
+    scope = "Use the platform guide to run the local smoke check from a fresh terminal.",
+  },
+  coverage = (import "./coverage.ncl") & { assumptions = inputs.assumed.background },
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").setup,
   key = "setup",
   status = "draft",

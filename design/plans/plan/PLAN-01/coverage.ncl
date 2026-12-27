@@ -1,4 +1,3 @@
-let claims = import "../../../assumptions/coverage.ncl" in
 let r = import "../../../registry.ncl" in
 let t = r.tools in
 let c = std.record.map (fun _ value => value.id) r.competencies in
@@ -32,7 +31,6 @@ let tools = [
 ]
 in
 {
-  assumptions = [claims.prior-programming],
   entry = [],
   diagnostics = [],
   reviews = [

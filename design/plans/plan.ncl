@@ -8,8 +8,12 @@ let Defense = {
 }
 in
 let Session = import "session.ncl" in
+let coverage-types = import "../curriculum/coverage-types.ncl" in
+let Intent = contracts.learning-targets & { scope | optional | contracts.text } in
 let Plan = {
-  coverage | optional | (import "../curriculum/coverage-types.ncl").Judgments,
+  inputs | optional | { assumed | Intent & { background | optional | coverage-types.Assumptions } },
+  outcomes | optional | { expected | Intent },
+  coverage | optional | coverage-types.Judgments,
   question | optional | contracts.text,
   problem | optional | contracts.problem,
   quiz | optional | String,

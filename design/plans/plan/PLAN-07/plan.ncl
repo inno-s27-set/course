@@ -1,3 +1,5 @@
+let claims = import "../../../assumptions/coverage.ncl" in
+let r = import "../../../registry.ncl" in
 let { resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-07/session.ncl" in
 let LAB = import "../../../../labs/lab-07/lab/lab.ncl" in
@@ -5,7 +7,18 @@ let { EX-01, EX-02, EX-03, EX-04, .. } = LAB.exercises in
 let inspect = EX-02.activity.inspect in
 let lookup = session.activity.lookup in
 {
-  coverage = import "./coverage.ncl",
+  inputs.assumed = {
+    background = [claims.correlate-request, claims.locate-handler],
+  },
+  outcomes.expected = {
+    knowledge = [
+      { item = r.principles.latest-accepted-update, actions = ["apply"] },
+      { item = r.principles.moving-preserves-total, actions = ["apply"] },
+    ],
+    competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate],
+    scope = "Predict the tally for another poll, adapt the supplied filter and explain what the original check missed.",
+  },
+  coverage = (import "./coverage.ncl") & { assumptions = inputs.assumed.background },
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").count,
   quiz = "QUIZ-07",
   key = "count",

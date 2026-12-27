@@ -102,14 +102,18 @@ let Objectives =
     ),
   ]
 in
+let LearningTargets = {
+  knowledge | optional | Objectives,
+  tools | optional | Array (Direct ToolId) | Unique,
+  competencies | optional | Array (Direct LevelRef) | Unique,
+}
+in
 let SolutionStep = {
   key | optional | LocalId,
   id | OperationId | default = key,
   action | Text,
   result | Text,
-  tools | optional | Array (Direct ToolId) | Unique,
   requires | optional | Array (Direct OperationItem) | Unique,
-  competencies | optional | Array (Direct LevelRef) | Unique,
 }
 in
 let DistinctTargets =
@@ -119,7 +123,7 @@ let DistinctTargets =
     std.array.all (fun item => !(std.array.elem item targets)) (get "requires")
   )
 in
-let Targets = SolutionStep & { knowledge | optional | Objectives } in
+let Targets = SolutionStep & LearningTargets in
 let CheckOperation = std.contract.Sequence [Targets, DistinctTargets] in
 let ActivityStep = {
   id | ActivityOperationId,
@@ -245,6 +249,7 @@ in
   local-id = LocalId,
   item-id = ItemId,
   knowledge-actions = Actions,
+  learning-targets = LearningTargets,
   operation-id = OperationId,
   operation = Operation,
   competency-id = CompetencyId,

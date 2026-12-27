@@ -1,3 +1,4 @@
+let claims = import "../../../assumptions/coverage.ncl" in
 let r = import "../../../registry.ncl" in
 let { resources, .. } = import "../../teaching.ncl" in
 let session = import "../../../../lectures/lecture-03/session.ncl" in
@@ -6,7 +7,19 @@ let { EX-01, EX-02, EX-04, .. } = LAB.exercises in
 let baseline = EX-01.activity.baseline in
 let isolate = session.activity.isolate in
 {
-  coverage = import "./coverage.ncl",
+  inputs.assumed = {
+    background = [claims.patch-application, claims.staging-deployment],
+    tools = [r.tools.terminal-and-shell],
+    scope = "Prior staging experience extends only to running a supplied command. Manual deployment remains unverified.",
+  },
+  outcomes.expected = {
+    knowledge = [
+      { item = r.principles.replacement-reuses-mounted-data, actions = ["apply"] },
+    ],
+    tools = [r.tools.docker-compose],
+    scope = "Predict and verify which votes persist under a changed mount configuration.",
+  },
+  coverage = (import "./coverage.ncl") & { assumptions = inputs.assumed.background },
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").persistence,
   quiz = "QUIZ-03",
   key = "persistence",

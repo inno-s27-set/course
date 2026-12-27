@@ -1,4 +1,3 @@
-let claims = import "../../../assumptions/coverage.ncl" in
 let r = import "../../../registry.ncl" in
 let c = std.record.map (fun _ value => value.id) r.competencies in
 let t = r.tools in
@@ -26,7 +25,6 @@ let network = [loop, port, rule, c.localize-reachability-failure, c.trace-behavi
 let tools = [t.ssh.id, t.curl.id, t.openobserve.id, t.docker-compose.id, c.verify-deployment] in
 let opening = [c.recover-service, c.inspect-stored-state, c.diagnose-discrepancy, c.prepare-change] in
 {
-  assumptions = [claims.staging-patch, claims.inspect-container],
   entry = [],
   diagnostics = [],
   reviews = [

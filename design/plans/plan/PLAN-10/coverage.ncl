@@ -1,4 +1,3 @@
-let claims = import "../../../assumptions/coverage.ncl" in
 let r = import "../../../registry.ncl" in
 let c = std.record.map (fun _ value => value.id) r.competencies in
 let t = r.tools in
@@ -26,7 +25,6 @@ let opening = [c.trace-behavior, c.reconcile-metric, c.judge-compliance, c.inter
 let diagnosis = [c.reproduce-discrepancy, c.trace-behavior, c.diagnose-discrepancy] in
 let repair = [c.evaluate-check, c.evaluate-repairs, c.judge-compliance] in
 {
-  assumptions = [claims.trace-handler, claims.compare-repairs],
   entry = [],
   diagnostics = [],
   reviews = [

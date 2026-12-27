@@ -1,4 +1,3 @@
-let claims = import "../../../assumptions/coverage.ncl" in
 let r = import "../../../registry.ncl" in
 let c = std.record.map (fun _ value => value.id) r.competencies in
 let t = r.tools in
@@ -28,7 +27,6 @@ let storage = [layer, volume, restart, reuse] in
 let probes = [t.docker-compose.id, t.curl.id, c.inspect-stored-state, c.recover-service] in
 let quiz-items = [c.prepare-change, c.interpret-ci-run, c.verify-deployment, c.run-known-revision] in
 {
-  assumptions = [claims.patch-application, claims.staging-deployment],
   entry = [],
   diagnostics = [],
   reviews = [

@@ -82,7 +82,8 @@ Define course-wide proficiency expectations in the competency records.
 Name exact indicator levels in `competencies` on activity and checkpoint operations.
 Use the activity operation’s role to distinguish assumptions, introductions and practice.
 Derive checkpoint targets from the solution operations.
-Derive weekly learning outcomes from scheduled practice.
+Declare weekly assumptions and intended outcomes in the [plan](helpers/README.md#weekly-intent).
+Derive evidence of practice and checks from the schedule.
 Give each activity and check a unique ID within the plan and classify each check by ID in `competencies.ncl`.
 Count each activity's minutes once and keep pilot totals aligned with the weekly schedule.
 

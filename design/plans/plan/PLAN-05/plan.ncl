@@ -1,5 +1,17 @@
+let claims = import "../../../assumptions/coverage.ncl" in
+let r = import "../../../registry.ncl" in
 {
-  coverage = import "./coverage.ncl",
+  inputs.assumed = {
+    background = [claims.trace-access],
+  },
+  outcomes.expected = {
+    knowledge = [
+      { item = r.concepts.authorization, actions = ["apply"] },
+    ],
+    tools = [r.tools.browser-devtools],
+    scope = "Distinguish missing authentication from denied access on a changed request.",
+  },
+  coverage = (import "./coverage.ncl") & { assumptions = inputs.assumed.background },
   swp-evidence = (import "../../../curriculum/swp-evidence.ncl").access,
   practice-evidence = [
     {

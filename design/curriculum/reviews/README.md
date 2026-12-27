@@ -3,7 +3,8 @@
 Each [weekly plan](../../plans/README.md) imports its instructor judgments from the adjacent `coverage.ncl`.
 Use the [coverage contracts](../coverage-types.ncl) for these records.
 Keep the review cutoff, evidence stream, citation, reviewed items and limits together.
-Reference [assumptions](../../assumptions/coverage.ncl) by key.
+Reference [assumptions](../../assumptions/coverage.ncl) by key in the [plan’s assumed background](../../helpers/README.md#weekly-intent).
+The plan supplies this list to the coverage review.
 Use `entry` for justified expectations and `diagnostics` for observations.
 An empty list provides no evidence of readiness.
 

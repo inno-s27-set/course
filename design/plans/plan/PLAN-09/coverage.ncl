@@ -1,4 +1,3 @@
-let claims = import "../../../assumptions/coverage.ncl" in
 let r = import "../../../registry.ncl" in
 let c = std.record.map (fun _ value => value.id) r.competencies in
 let t = r.tools in
@@ -24,7 +23,6 @@ let opening = [c.interpret-ci-run, c.evaluate-check, c.judge-compliance, c.evalu
 let trace = [t.openobserve.id, c.trace-behavior, c.reconcile-metric] in
 let load = [timing, c.judge-compliance, c.reconcile-metric] in
 {
-  assumptions = [claims.trace-timeout, claims.stale-revision, claims.stopped-service],
   entry = [],
   diagnostics = [],
   reviews = [

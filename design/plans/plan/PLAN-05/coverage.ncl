@@ -1,4 +1,3 @@
-let claims = import "../../../assumptions/coverage.ncl" in
 let r = import "../../../registry.ncl" in
 let c = std.record.map (fun _ value => value.id) r.competencies in
 let t = r.tools in
@@ -23,7 +22,6 @@ let access = [auth, c.verify-access-rule, c.diagnose-discrepancy, c.prevent-cred
 let tools = [t.browser-devtools.id, t.openobserve.id, t.python-debugger.id, t.pytest.id, c.trace-behavior] in
 let opening = [c.trace-behavior, c.localize-reachability-failure, c.verify-deployment, c.recover-service] in
 {
-  assumptions = [claims.trace-access],
   entry = [],
   diagnostics = [],
   reviews = [

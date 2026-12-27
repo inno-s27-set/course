@@ -1,4 +1,3 @@
-let claims = import "../../../assumptions/coverage.ncl" in
 let r = import "../../../registry.ncl" in
 let t = r.tools in
 let c = std.record.map (fun _ value => value.id) r.competencies in
@@ -21,7 +20,6 @@ in
 let opening = [c.run-known-revision, c.explain-transformation, c.prepare-change] in
 let workflow = [t.git.id, t.github.id, t.github-actions.id, c.interpret-ci-run, c.verify-deployment] in
 {
-  assumptions = [claims.local-startup],
   entry = [],
   diagnostics = [],
   reviews = [

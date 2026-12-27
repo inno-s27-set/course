@@ -115,7 +115,9 @@ Each competency indicator defines [course-wide expectations](curriculum/expectat
 The plan’s Bloom level describes the thinking involved in the main task.
 A proficiency level describes what students do with the available help.
 
-The [weekly learning outcomes](plans/plan/PLAN-07/README.md#weekly-learning-outcomes) group student actions by the exact indicator levels they practise.
+In each [weekly plan](helpers/README.md#weekly-intent), instructors declare the preparation they accept without verification in `inputs.assumed` and the intended performance in `outcomes.expected`.
+These decisions survive changes to the schedule.
+The generated [weekly learning outcomes](plans/plan/PLAN-07/README.md#weekly-learning-outcomes) group student actions by the exact indicator levels they practise.
 The problem and operation supply the context.
 An operation can practise several levels, introduce another skill and require prior knowledge.
 The [progression review](curriculum/progression.md) keeps these roles separate so a prerequisite or demonstration cannot count as practice.

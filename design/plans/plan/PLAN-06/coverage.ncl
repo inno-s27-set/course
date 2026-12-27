@@ -1,4 +1,3 @@
-let claims = import "../../../assumptions/coverage.ncl" in
 let r = import "../../../registry.ncl" in
 let c = std.record.map (fun _ value => value.id) r.competencies in
 let t = r.tools in
@@ -22,7 +21,6 @@ let opening = [c.verify-access-rule, c.trace-behavior, c.diagnose-discrepancy] i
 let trace = [c.trace-behavior, c.explain-transformation, c.locate-code, t.python-debugger.id] in
 let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect-stored-state] in
 {
-  assumptions = [claims.inspect-caller],
   entry = [],
   diagnostics = [],
   reviews = [

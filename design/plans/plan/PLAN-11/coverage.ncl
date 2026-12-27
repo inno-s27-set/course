@@ -1,4 +1,3 @@
-let claims = import "../../../assumptions/coverage.ncl" in
 let c = std.record.map (fun _ value => value.id) (import "../../../registry.ncl").competencies in
 let plan = "design/plans/plan/PLAN-11/plan.ncl" in
 let exam = "design/assessment/exam.md" in
@@ -24,7 +23,6 @@ let reasoning = [c.diagnose-discrepancy, c.evaluate-repairs, c.evaluate-check, c
 {
   # Existing CMP:diagnose-discrepancy and CMP:evaluate-check edges cover tracing and test oracles.
   # The replay conditions below belong to this defense only.
-  assumptions = [claims.frozen-revision, claims.separate-replay],
   entry = [],
   diagnostics = [],
   reviews = [

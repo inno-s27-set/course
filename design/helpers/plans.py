@@ -442,7 +442,7 @@ def check_levels(check):
 
 def prepare_plan(plan, registry):
     """Validate authored fields before lab assembly."""
-    if "outcomes" in plan or "targets" in plan:
+    if "targets" in plan:
         raise ValueError("Declare proficiency expectations in competency records and levels on operations and checks")
     if plan.keys() & {"lab-pin", "lab_pin", "exercises", "activities"}:
         raise ValueError("lab-pin, exercises and lab activities are derived fields")

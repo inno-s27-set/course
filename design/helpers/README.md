@@ -471,13 +471,50 @@ The uv environment supplies Python 3.13 and py-nickel.
 The scope renderer generates the register, each plan README and the [scope review](../curriculum/scope.md) using the [introduction template](../curriculum/scope-intro.template.md).
 Run `uv run pytest design/helpers/tests/plans` and the [full design checks](../AGENTS.md#validate-from-the-repository-root) after editing shared inputs.
 
+### Weekly intent
+
+Use the [weekly questions and individual evidence](../curriculum/weeks.md#weekly-plan) and [exam brief](../assessment/exam.md) to decide what the week promises.
+In `plan.ncl`, declare what staff accept without verification in `inputs.assumed` and what students should be able to do by the end in `outcomes.expected`.
+Keep these choices independent of the schedule and the course exit targets.
+Removing an exercise should leave its intended outcome visible.
+Checks come from assessment operations. Never add `inputs.checked`.
+
+Both groups accept direct registry references in `knowledge`, `tools` and `competencies`.
+Give each concept or principle one nonempty list of distinct actions from `recognize`, `recall`, `explain` and `apply`.
+Select an exact indicator level when the intended performance and help are clear.
+The plan contract exports IDs. Omit undecided categories and use `[]` only for a deliberate choice of none.
+Use `scope` to record the task, conditions and limits, including any choice of tools or supplied help.
+
+> **Example — Staging.**
+> Students may have run a supplied command without knowing how to deploy manually.
+> Keep that limit even if a later exercise asks for independent deployment.
+>
+> ```nickel
+> let r = import "../../../registry.ncl" in
+> {
+>   inputs.assumed = {
+>     tools = [r.tools.terminal-and-shell],
+>     scope = "Run a supplied staging command with the guide available.",
+>   },
+>   outcomes.expected = {
+>     knowledge = [{ item = r.principles.replacement-reuses-mounted-data, actions = ["apply"] }],
+>     competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
+>   },
+> }
+> ```
+
+Use `inputs.assumed.background` for [scoped claims](../assumptions/coverage.ncl) that do not establish an exact action or level.
+Keep each claim’s `item`, `scope` and `source` together.
+For uncatalogued experience, use `item = { unresolved = "Prior C and Java programming experience" }` as in [Week 1](../plans/plan/PLAN-01/plan.ncl).
+An assumption supplies no evidence of a check or individual attainment.
+
 ### Detailed lab plans
 
 See the [counting plan](../plans/plan/PLAN-07/plan.ncl) for the instructor guide and assessment coverage.
 Set entry, minimum and target proficiency once in the [competency records](#edit-a-competency).
 Record indicator levels where an action requires, introduces or practises them.
 For each question, identify what the prompt can reveal given its evidence and permitted help.
-The weekly learning outcomes show the knowledge students practise and group indicator practice by exact level.
+The generated weekly learning outcomes show the knowledge students practise and group indicator practice by exact level.
 Keep local criteria in the exercise’s instructor guidance.
 The [progression review](../curriculum/progression.md) compares practice with the course target and independent checks with the proposed minimum.
 It also compares each action in [knowledge.ncl](../curriculum/knowledge.ncl) with scheduled practice and checks across all weeks.
