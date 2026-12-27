@@ -11,6 +11,7 @@ See the [knowledge pilot](curriculum/reviews/knowledge-pilot.md) for worked comp
 Compare [knowledge and indicator progression](curriculum/progression.md) with course expectations and review gaps in practice and checks.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
 Review [preparation before use](coverage.md) against [weekly plans](plans/README.md) and [weekly evidence](curriculum/reviews/README.md).
+See the [weekly evidence inventory](curriculum/reviews/inventory.md) before migrating coverage records.
 Revisit [weekly material and actions](revision.md) during quiz preparation.
 See the [Week 7 pilot decisions](curriculum/week-7.md) for the scheduled exercises and remaining gaps.
 Check [exercise prerequisites](curriculum/prerequisites.md) against earlier teaching and sampled checks.
