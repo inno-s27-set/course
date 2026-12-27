@@ -40,6 +40,55 @@ Competencies can draw on other competencies.
 > [Diagnosing a discrepancy](competencies/cmp/diagnose-discrepancy.md) can draw on reproduction and tracing.
 > Students can also explain a failure from supplied traces.
 
+## What students should retain
+
+Record SET targets in [knowledge.ncl](curriculum/knowledge.ncl).
+Select the canonical `.id` of a concept or principle from the [registry](registry.ncl).
+Keep the definition in the wiki and use the existing [indicator expectations](curriculum/expectations.md) for competency proficiency.
+Track tool use on operations.
+
+Use one row per item.
+Omit an undecided item or set `expectation = "pending"` to flag it for discussion.
+Use `"excluded"` when the team has decided to use the item only as background.
+For a target, list every intended performance once in `expectation`.
+The actions are independent.
+Selecting Apply leaves Recall open.
+The [contract](curriculum/knowledge-contract.ncl) checks the list when you run `nickel export design/curriculum/knowledge.ncl` from the repository root.
+
+| Performance             | What the student contributes                                                           |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| Recognize (`recognize`) | Identify an instance or select a matching statement from supplied alternatives.        |
+| Recall (`recall`)       | Retrieve a fact, definition or rule without the answer in view.                        |
+| Explain (`explain`)     | Give a reason or describe a relationship in their own words.                           |
+| Apply (`apply`)         | Use the concept or rule to decide what to do or predict a result in a particular case. |
+
+### Worked example — container storage
+
+Suppose a container writes votes to a named volume mounted at `/data`.
+A replacement can read those votes if it mounts the same volume and reads the same file.
+These prompts illustrate each action for the concept and the principle.
+
+| Action    | Named volume                                                               | Reuse of mounted data                                                                   |
+| --------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Recognize | Point to the named volume in a mount listing.                              | Select the diagram that shows a replacement reusing the original data.                  |
+| Recall    | Define a named volume from memory.                                         | State the condition for reusing the votes without consulting the rule.                  |
+| Explain   | Explain how the volume name differs from the path inside the container.    | Explain why keeping the path alone cannot guarantee access to the votes.                |
+| Apply     | Given two mount listings, determine whether the containers share a volume. | Predict which votes a replacement sees when it mounts an empty volume at the same path. |
+
+The [hypothetical decisions](helpers/fixtures/knowledge.ncl) include these two rows.
+
+```nickel
+{ item = r.concepts.named-volume.id, expectation = ["recognize", "explain"] },
+{ item = r.principles.replacement-reuses-mounted-data.id, expectation = ["explain"] },
+```
+
+Suppose the only exercise asking students to explain reuse is removed.
+The principle still has an Explain target, now without matching practice.
+A harder check prints the rule and asks students to predict the result and justify it.
+Count both Apply and Explain for that check.
+The printed rule leaves unaided Recall untested, and the authored target stays `["explain"]`.
+The item and its actions suffice without a separate outcome ID or description.
+
 ## How teaching and assessment connect
 
 The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary.md#problem).
