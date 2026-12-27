@@ -9,7 +9,7 @@ from typing import NamedTuple
 from format_views import format_pages
 from render.progression import progression, weekly_outcomes
 from render.render_competency_records import generate as competency_records
-from plans import catalogue_levels, checkpoint_lines, check_levels, competency_page, target_parts
+from plans import export_nickel, catalogue_levels, checkpoint_lines, check_levels, competency_page, target_parts
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, ROUTINE, PLANS,
                    activity_operations, operation_learning, generated_notice, load_plans, scheduled, validate, validate_schedule)
@@ -159,7 +159,8 @@ def views(plans, root=PLANS):
                 lines.extend([f"### {exercise['title']}", "", *instructor_checkpoint(exercise), ""])
         output[root / "plan" / ident / "README.md"] = "\n".join(lines).rstrip() + "\n"
     output[root / "README.md"] = "\n".join(index) + "\n"
-    output[CURRICULUM / "progression.md"] = progression(plans, competency_records(check=True))
+    knowledge = export_nickel(CURRICULUM / "knowledge.ncl", CURRICULUM / "knowledge-contract.ncl")
+    output[CURRICULUM / "progression.md"] = progression(plans, competency_records(check=True), knowledge)
     output[CURRICULUM / "topic-coverage.md"] = topic_coverage(plans, members)
     return output
 

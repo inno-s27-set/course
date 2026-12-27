@@ -466,9 +466,14 @@ See the [counting plan](../plans/plan/PLAN-07/plan.ncl) for the instructor guide
 Set entry, minimum and target proficiency once in the [competency records](#edit-a-competency).
 Record indicator levels where an action requires, introduces or practises them.
 For each question, identify what the prompt can reveal given its evidence and permitted help.
-The weekly learning outcomes group practice by exact level and show the actions students perform in that setting.
+The weekly learning outcomes show the knowledge students practise and group indicator practice by exact level.
 Keep local criteria in the exercise’s instructor guidance.
 The [progression review](../curriculum/progression.md) compares practice with the course target and independent checks with the proposed minimum.
+It also compares each action in [knowledge.ncl](../curriculum/knowledge.ncl) with scheduled practice and checks across all weeks.
+An omitted decision stays pending. An excluded item can still have additional practice or checks.
+Follow the source links to review guidance, supplied information and changes of case.
+The preparation section looks for earlier direct matches in schedule order.
+Use the [preparation report](../coverage.md) for indirect prerequisites, review boundaries and entry assumptions.
 Review each gap before changing a plan.
 A missing mapping may reflect an incomplete draft.
 

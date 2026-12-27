@@ -94,6 +94,13 @@ See [course progression](../../../curriculum/progression.md) for introductions, 
 | [Identify agreement or divergence in a trace](../../../competencies/cmp/trace-behavior.md)                  | Basic | Guided  | Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt.                                             |
 | [Bound the failure and select a next probe](../../../competencies/cmp/localize-reachability-failure.md)     | Basic | Guided  | Explain which destinations the publication accepts.                                                                                                                            |
 
+| Knowledge                                                                                                                       | Action  | Support | What students practise                                        |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------- | ------- | ------------------------------------------------------------- |
+| [Loopback address](../../../../wiki/networking.md#loopback-address)                                                             | Unknown | Guided  | Request the poll directly over VM loopback and verify its ID. |
+| [Published port](../../../../wiki/networking.md#published-port)                                                                 | Unknown | Guided  | Explain which destinations the publication accepts.           |
+| [A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication) | Unknown | Guided  | Explain which destinations the publication accepts.           |
+| [A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication) | Unknown | Guided  | Repeat all three requests one at a time.                      |
+
 ## Instructor guide
 
 Both hosts should reach the API while the administrative viewer stays private.
