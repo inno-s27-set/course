@@ -27,7 +27,6 @@ let Plan = {
       completion | contracts.timing,
     },
   practice-evidence | optional | contracts.evidence,
-  swp-evidence | optional | contracts.evidence,
   exam-evidence | optional | contracts.evidence,
   status | optional | String,
   requires | optional | Array String,
@@ -41,6 +40,6 @@ std.contract.Sequence [
   std.contract.from_predicate (fun plan =>
     std.array.all
       (fun field => !(std.record.has_field field plan))
-      ["check", "checks", "check-order", "check-by-id", "checkpoint", "check-evidence", "quiz-questions"]
+      ["swp-evidence", "check", "checks", "check-order", "check-by-id", "checkpoint", "check-evidence", "quiz-questions"]
   ),
 ]

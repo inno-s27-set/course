@@ -20,7 +20,6 @@ let probe = EX-02.activity.probe in
     competencies = [r.competencies.run-known-revision.indicators.identify-checkout.levels.basic],
     scope = "Match the staging checkout to the intended revision and explain which path each probe tests.",
   },
-  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").staging,
   quiz = "QUIZ-04",
   key = "staging",
   status = "draft",

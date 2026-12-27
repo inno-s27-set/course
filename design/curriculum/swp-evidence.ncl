@@ -1,3 +1,4 @@
+let contracts = import "../contracts.ncl" in
 let r = import "../registry.ncl" in
 {
   defense = [
@@ -250,4 +251,4 @@ let r = import "../registry.ncl" in
       "%,
     },
   ],
-}
+} | { _ | contracts.evidence }

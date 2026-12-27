@@ -17,14 +17,14 @@ class WeeklyEvidenceTests(unittest.TestCase):
         self.plan["lecture"] = dict(activities=[dict(id="start", operations=[op])])
         self.plan["checks"] = [dict(id="demo", operations=[
             dict(id="verify", competencies=["LVL@CMP:run-known-revision//start-and-check/basic"])])]
-        for field in ("practice-evidence", "swp-evidence", "exam-evidence"):
+        for field in ("practice-evidence", "exam-evidence"):
             self.plan[field] = [dict(item=ITEM, role="practise", evidence="planned")]
         events = weekly_events(self.plan)
         self.assertEqual(events[:2], list(scheduled_events(self.plan)))
         self.assertEqual(events[0].at["operation"], "run")
         self.assertEqual(events[1].at["check"], "demo")
         self.assertEqual([event.at["location"] for event in events[2:]],
-                         ["lab", "software-project", "exam"])
+                         ["lab", "exam"])
 
     def test_weekly_practice_requires_a_known_target(self):
         action = dict(item=ITEM, role="practise", evidence="planned")
@@ -36,7 +36,7 @@ class WeeklyEvidenceTests(unittest.TestCase):
             weekly_events(self.plan)
 
     def test_supplemental_evidence_cannot_create_checks(self):
-        for field in ("practice-evidence", "swp-evidence", "exam-evidence"):
+        for field in ("practice-evidence", "exam-evidence"):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Only exercises"):
                 weekly_events({**self.plan, field: [dict(item=ITEM, role="check", evidence="planned")]})
 
@@ -54,6 +54,13 @@ class ScheduledToolTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.plans = {plan["week"]: plan for plan in load_plans().values()}
+
+    def test_software_project_evidence_is_resolved_by_plan_key(self):
+        plan = self.plans[1]
+        self.assertNotIn("swp-evidence", plan)
+        events = [e for e in weekly_events(plan) if e.at["location"] == "software-project"]
+        self.assertEqual([e.item for e in events], [ITEM, "TOOL@TOPIC:integration//github"])
+        self.assertEqual(events[0].source, "external/swp_26/Assignment_02.md#L155-L174")
 
     def test_activity_tools_are_classified(self):
         for plan in self.plans.values():

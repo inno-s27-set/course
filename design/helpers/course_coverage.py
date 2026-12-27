@@ -154,8 +154,8 @@ def local_evidence(plan):
     ident = plan["id"]
     plan_file = f"design/plans/plan/{ident}/plan.ncl"
 
-    def rows(owner, source, location, field):
-        for annotation in owner.get(field, []):
+    def rows(annotations, source, location, owner=None):
+        for annotation in annotations:
             if annotation["role"] == "check":
                 raise ValueError(f"Only exercises and quiz questions define checks in {ident}")
             data = annotation.copy()
@@ -168,7 +168,7 @@ def local_evidence(plan):
             citation = data.pop("source", source)
             if "locator" in data:
                 citation += " · " + data.pop("locator")
-            if data["evidence"] == "planned":
+            if owner and data["evidence"] == "planned":
                 guidance = owner.get("role", owner.get("guidance"))
                 if guidance in ("guided", "independent"):
                     data.setdefault("guidance", guidance)
@@ -176,9 +176,11 @@ def local_evidence(plan):
             refines = data.pop("refines", False)
             yield Event(**data, at=at, source=citation), refines
 
-    yield from rows(plan, plan_file, "lab", "practice-evidence")
-    yield from rows(plan, "design/curriculum/swp-evidence.ncl", "software-project", "swp-evidence")
-    yield from rows(plan, "design/assessment/exam.ncl", "exam", "exam-evidence")
+    yield from rows(plan.get("practice-evidence", []), plan_file, "lab", plan)
+    if "key" in plan:
+        swp = export_nickel(CURRICULUM / "swp-evidence.ncl")
+        yield from rows(swp.get(plan["key"], []), "design/curriculum/swp-evidence.ncl", "software-project")
+    yield from rows(plan.get("exam-evidence", []), "design/assessment/exam.ncl", "exam", plan)
     for reading in plan.get("reading-evidence", []):
         ref = reading["assignment"]
         if ref not in plan.get("readings", []) or ref not in wiki_readings():

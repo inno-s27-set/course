@@ -21,7 +21,6 @@ let r = import "../../../registry.ncl" in
   support-notes = "Rehearse with two accounts and a teaching VM before release. Check branch rules, runner delays, SSH access, proxy routing and reset time. Platform support and timings remain unverified.",
   assessment-notes = "These guided demonstrations carry no points. Separate observed approval from review quality and a passing tally from the two external observations. Record unavailable evidence explicitly.",
   staff-tools = [r.tools.terminal-and-shell.id, r.tools.git.id, r.tools.github.id, r.tools.github-actions.id, r.tools.ssh.id, r.tools.python-interpreter.id, r.tools.browser.id],
-  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").revision,
   practice-evidence = [
     {
       item = r.competencies.communicate-evidence.id,

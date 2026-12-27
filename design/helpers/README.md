@@ -980,7 +980,8 @@ Run `git submodule update --init --checkout -- assessment` from the repository r
   Keep the week 2 communication prompt and the unresolved week 5 response match at week end.
   Use `sampling` for a quiz question.
   Only exercise checkpoints and individual quiz questions define checks.
-  Plans import [exam](../assessment/exam.ncl) and [Software Project](../curriculum/swp-evidence.ncl) evidence by key.
+  Plans import [exam evidence](../assessment/exam.ncl) by key.
+  The coverage generator looks up [Software Project evidence](../curriculum/swp-evidence.ncl) by plan key.
 - Give each action its own item, role and evidence stream.
   Record performance, guidance, support and scope where known, and give local demands a reason.
   Use `locator` for a passage within the owner or `source` for a separate citation.

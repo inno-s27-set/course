@@ -12,7 +12,6 @@ let r = import "../../../registry.ncl" in
     competencies = [r.competencies.reconcile-metric.indicators.group-records.levels.basic],
     scope = "Separate duplicate events from failed requests and judge the load report against the requirement.",
   },
-  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").telemetry,
   quiz = "QUIZ-09",
   key = "telemetry",
   status = "draft",

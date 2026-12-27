@@ -10,7 +10,6 @@ let r = import "../../../registry.ncl" in
     competencies = [r.competencies.run-known-revision.indicators.start-and-check.levels.basic, r.competencies.explain-transformation.indicators.predict-values.levels.basic, r.competencies.run-known-revision.indicators.interpret-run.levels.basic],
     scope = "Use the supplied commands locally, predict both counts and distinguish a missing script from a completed run with stale A by citing both streams and status.",
   },
-  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").setup,
   key = "setup",
   status = "draft",
   title = "A teammate cannot start the application",

@@ -10,7 +10,6 @@ let r = import "../../../registry.ncl" in
     ],
     scope = "Show which incorrect tally passes and bound the claim supported by the CI run.",
   },
-  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").quality,
   quiz = "QUIZ-08",
   key = "quality",
   status = "draft",

@@ -8,7 +8,6 @@ let r = import "../../../registry.ncl" in
     competencies = [r.competencies.evaluate-repairs.indicators.verify-selection.levels.intermediate],
     scope = "Justify the repair choice and verify the original failure and the working comparison independently.",
   },
-  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").workshop,
   quiz = "QUIZ-10",
   key = "workshop",
   status = "draft",

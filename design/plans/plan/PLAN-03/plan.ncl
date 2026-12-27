@@ -19,7 +19,6 @@ let isolate = session.activity.isolate in
     tools = [r.tools.docker-compose],
     scope = "Predict and verify which votes persist under a changed mount configuration.",
   },
-  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").persistence,
   quiz = "QUIZ-03",
   key = "persistence",
   status = "draft",

@@ -11,7 +11,6 @@ let r = import "../../../registry.ncl" in
     tools = [r.tools.browser-devtools],
     scope = "Distinguish missing authentication from denied access on a changed request.",
   },
-  swp-evidence = (import "../../../curriculum/swp-evidence.ncl").access,
   practice-evidence = [
     {
       item = { unresolved = "Match response ID to application event" },
