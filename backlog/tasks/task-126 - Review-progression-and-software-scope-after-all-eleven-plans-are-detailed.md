@@ -4,24 +4,27 @@ title: Review progression and software scope after all eleven plans are detailed
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:37:07Z'
-updated_date: '2026-12-25T10:12:49Z'
+updated_date: '2026-12-27T21:37:15Z'
 labels:
   - curriculum
 dependencies:
   - TASK-117
   - TASK-118
+  - TASK-259
   - TASK-119
   - TASK-120
   - TASK-121
-  - TASK-122
-  - TASK-123
-  - TASK-124
+  - TASK-260
+  - TASK-262
+  - TASK-263
+  - TASK-264
   - TASK-125
 references:
   - design/curriculum/scope.md
   - design/curriculum/reviews/findings.md
 documentation:
   - doc-3
+  - doc-16
 ordinal: 87000
 ---
 
@@ -36,6 +39,7 @@ Individual weeks can look complete while relying on untaught skills or introduci
 - [ ] #1 Every active competency has a reviewed progression or an explained gap, with planned support and individual evidence distinguished.
 - [ ] #2 Tool, exercise and environment prerequisites are checked in schedule order and unresolved issues have source links and dispositions.
 - [ ] #3 All generated reports agree with the plans and identify unrehearsed weeks without claiming delivery readiness.
+- [ ] #4 Check the ten snapshots for fading guidance, supplied repair comparisons, full Compose operation by Lab 8 and practice with logs, metrics and traces before independent assessment.
 <!-- AC:END -->
 
 ## Definition of Done

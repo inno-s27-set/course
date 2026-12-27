@@ -1,18 +1,20 @@
 ---
 id: TASK-117
-title: Detail Week 1 environment setup and Python tally and its software brief
+title: Run the Lab 1 Python tally and diagnose startup failures
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:50Z'
-updated_date: '2026-12-24T19:23:49Z'
+updated_date: '2026-12-27T21:36:41Z'
 labels:
   - curriculum
 dependencies:
   - TASK-115
 references:
   - design/plans/plan/PLAN-01/plan.ncl
+  - labs/lab-01/lab/lab.ncl
 documentation:
   - doc-3
+  - doc-16
 ordinal: 78000
 ---
 
@@ -28,6 +30,8 @@ A working partner machine can hide individual setup failures. See the matching s
 - [ ] #2 Compare a working tally with a changed vote and record what each student runs locally.
 - [ ] #3 Separate setup time and recovery from Python practice.
 - [ ] #4 The Week 1 plan, scheduled exercises, instructor brief and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
+- [ ] #5 Worked commands let a beginner distinguish startup errors from wrong tally output using stdout, stderr and exit status.
+- [ ] #6 The lab runs and resets from its own snapshot. Provide a baseline and change for regressions and all candidate patches up front for repair comparisons.
 <!-- AC:END -->
 
 ## Definition of Done

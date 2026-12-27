@@ -1,18 +1,20 @@
 ---
 id: TASK-118
-title: Detail Week 2 merge and staging verification and its software brief
+title: Trace the Lab 2 merge through CI to the serving revision
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:51Z'
-updated_date: '2026-12-24T19:23:49Z'
+updated_date: '2026-12-27T21:36:42Z'
 labels:
   - curriculum
 dependencies:
   - TASK-115
 references:
   - design/plans/plan/PLAN-02/plan.ncl
+  - labs/lab-02/lab/lab.ncl
 documentation:
   - doc-3
+  - doc-16
 ordinal: 79000
 ---
 
@@ -28,6 +30,8 @@ A merged correction may leave the old code running. See the matching section in 
 - [ ] #2 Contrast a stale deployment with the corrected revision using both links.
 - [ ] #3 Separate repository evidence from running build identity.
 - [ ] #4 The Week 2 plan, scheduled exercises, instructor brief and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
+- [ ] #5 Worked commands compare the supplied change with CI logs and the live revision without assuming deployment succeeded.
+- [ ] #6 The lab runs and resets from its own snapshot. Provide a baseline and change for regressions and all candidate patches up front for repair comparisons.
 <!-- AC:END -->
 
 ## Definition of Done

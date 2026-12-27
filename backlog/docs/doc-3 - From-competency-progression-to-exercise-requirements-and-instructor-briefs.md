@@ -2,7 +2,7 @@
 id: doc-3
 title: From competency progression to exercise requirements and instructor briefs
 created_date: '2026-12-21T15:35:19Z'
-updated_date: '2026-12-26T06:51:27Z'
+updated_date: '2026-12-27T21:37:16Z'
 labels:
   - curriculum
 ---
@@ -10,9 +10,9 @@ labels:
 
 Use doc-5 and the Week 7 pilot decisions in `design/exercises/week-7.md` when reviewing these plans. TASK-107 through TASK-115 describe earlier design work. Check the current sources before using those examples. The course owns teaching requirements and support judgments. Each pinned lab owns its implementations, fixtures, checks and reset instructions. Teaching order implies no feature inheritance.
 
-## Weekly procedure for TASK-117 through TASK-125
+## Weekly procedure for the lab program and defense
 
-1. Edit design/plans/plan/PLAN-NNN/plan.ncl. Preserve the week and plan key. Review the problem, dependencies, competency targets and existing time budget.
+1. Edit design/plans/plan/PLAN-NN/plan.ncl. Preserve the week and plan key. Review the problem, dependencies, competency targets and existing time budget.
 2. Write outcomes with action, criterion and limit. For lab practice, schedule an EX belonging to this lab and budget the sum of its local activities once. Keep lecture, standalone work, routine time and assessment separate.
 3. In each EX record prompts, supplied choices, decisions, support, teaching roles, tool selections and evidence. Link the actual exercise directory in the pinned lab or mark the EX as draft. Unscheduled proposals add no coverage. Keep grading rules unchanged.
 4. Give each EX observable requirements and constraints. Describe the initial state, intervention, expected observations and reset. Keep direct lecture, standalone and assessment needs in software_need or explain no_software. Use software_requirements for shared setup and outline needs. Trace the generated brief.md to these sources and distinguish missing implementation from unverified support.
@@ -127,7 +127,7 @@ Start with `design/delivery/lab-lifecycle.md`.
 
 4. Compare results with the brief and record the tested SHA and environment. Correct discrepancies at their source and repeat affected probes. Keep the rehearsal distinct from evidence of student independence.
 
-## TASK-117 · Detail Week 1 environment setup and Python tally and its software brief
+## TASK-117 · Run the Lab 1 Python tally and diagnose startup failures
 
 Start with `design/plans/plan/PLAN-001/plan.ncl`.
 
@@ -136,7 +136,7 @@ Start with `design/plans/plan/PLAN-001/plan.ncl`.
 3. Separate setup time and recovery from Python practice. Map the prompt to a bounded criterion and identify what a passing result leaves unobserved.
 4. Check the setup budget against CDR-004 and record individual recovery separately from successful group setup.
 
-## TASK-118 · Detail Week 2 merge and staging verification and its software brief
+## TASK-118 · Trace the Lab 2 merge through CI to the serving revision
 
 Start with `design/plans/plan/PLAN-002/plan.ncl`.
 
@@ -145,7 +145,11 @@ Start with `design/plans/plan/PLAN-002/plan.ncl`.
 3. Separate repository evidence from running build identity. Map the prompt to a bounded criterion and identify what a passing result leaves unobserved.
 4. Verify that a merge alone leaves deployment unresolved. Require observations for both URLs.
 
-## TASK-119 · Detail Week 4 staging reachability and its software brief
+## TASK-259 · Explain Lab 3 vote persistence across container replacement
+
+Use the existing pilot as the starting point. Apply the Lab 3 requirements in doc-16 and check the local snapshot against the updated brief.
+
+## TASK-119 · Locate the Lab 4 reachability failure from laptop and VM
 
 Start with `design/plans/plan/PLAN-004/plan.ncl`.
 
@@ -154,7 +158,7 @@ Start with `design/plans/plan/PLAN-004/plan.ncl`.
 3. Keep running identity unknown when the identifier is absent. Map the prompt to a bounded criterion and identify what a passing result leaves unobserved.
 4. Reuse EX-002 and test the missing-build-ID case against the generated brief.
 
-## TASK-120 · Detail Week 5 poll ownership and its software brief
+## TASK-120 · Correlate Lab 5 browser requests with authorization events
 
 Start with `design/plans/plan/PLAN-005/plan.ncl`.
 
@@ -163,7 +167,7 @@ Start with `design/plans/plan/PLAN-005/plan.ncl`.
 3. Change the request and ask students to justify the distinction without supplying the diagnosis. Map the prompt to a bounded criterion and identify what a passing result leaves unobserved.
 4. Replay the same operation with the three identities and check that the control state remains unchanged after rejection.
 
-## TASK-121 · Detail Week 6 handler debugging and its software brief
+## TASK-121 · Connect Lab 6 debugger decisions to structured logs
 
 Start with `design/plans/plan/PLAN-006/plan.ncl`.
 
@@ -172,7 +176,11 @@ Start with `design/plans/plan/PLAN-006/plan.ncl`.
 3. Distinguish a supplied breakpoint from independent navigation. Map the prompt to a bounded criterion and identify what a passing result leaves unobserved.
 4. Check the guide against the formative debugger policy and confirm the report does not infer debugger use from tests.
 
-## TASK-122 · Detail Week 8 regression test adequacy and its software brief
+## TASK-260 · Trace the Lab 7 vote through Compose and PostgreSQL
+
+Use the existing pilot as the starting point. Apply the Lab 7 requirements in doc-16 and check the local snapshot against the updated brief.
+
+## TASK-262 · Verify Lab 8 regressions and interpret service metrics
 
 Start with `design/plans/plan/PLAN-008/plan.ncl`.
 
@@ -181,7 +189,7 @@ Start with `design/plans/plan/PLAN-008/plan.ncl`.
 3. Use an unfamiliar run to elicit a bounded claim and counterexample. Map the prompt to a bounded criterion and identify what a passing result leaves unobserved.
 4. Compare a weak green run with a discriminating regression case. Check that CI infrastructure does not imply direct student use.
 
-## TASK-123 · Detail Week 9 latency investigation and its software brief
+## TASK-263 · Investigate Lab 9 timeouts with logs, metrics and traces
 
 Start with `design/plans/plan/PLAN-009/plan.ncl`.
 
@@ -190,7 +198,7 @@ Start with `design/plans/plan/PLAN-009/plan.ncl`.
 3. Include failures in the verdict and retain the raw observations. Map the prompt to a bounded criterion and identify what a passing result leaves unobserved.
 4. Recalculate the verdict from raw attempts and check that duplicate events do not inflate the denominator.
 
-## TASK-124 · Detail Week 10 supervised fault investigation and its software brief
+## TASK-264 · Diagnose a Lab 10 fault across boundaries and defend a repair
 
 Start with `design/plans/plan/PLAN-010/plan.ncl`.
 

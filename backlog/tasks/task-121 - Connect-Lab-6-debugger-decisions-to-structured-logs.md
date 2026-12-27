@@ -1,18 +1,20 @@
 ---
 id: TASK-121
-title: Detail Week 6 handler debugging and its software brief
+title: Connect Lab 6 debugger decisions to structured logs
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:54Z'
-updated_date: '2026-12-24T19:23:50Z'
+updated_date: '2026-12-27T21:36:43Z'
 labels:
   - curriculum
 dependencies:
   - TASK-115
 references:
   - design/plans/plan/PLAN-06/plan.ncl
+  - labs/lab-06/lab/lab.ncl
 documentation:
   - doc-3
+  - doc-16
 ordinal: 82000
 ---
 
@@ -28,6 +30,8 @@ A passing test cannot establish live debugger use. See the matching section in d
 - [ ] #2 Capture the paused input, caller and deciding value on the second request.
 - [ ] #3 Distinguish a supplied breakpoint from independent navigation.
 - [ ] #4 The Week 6 plan, scheduled exercises, instructor brief and generated reviews reconcile time, decisions, tools, support, evidence and software needs with explicit unresolved gaps.
+- [ ] #5 Students choose evidence, add or adjust a structured event and locate it in centralized logs without exposing credentials.
+- [ ] #6 The lab runs and resets from its own snapshot. Provide a baseline and change for regressions and all candidate patches up front for repair comparisons.
 <!-- AC:END -->
 
 ## Definition of Done

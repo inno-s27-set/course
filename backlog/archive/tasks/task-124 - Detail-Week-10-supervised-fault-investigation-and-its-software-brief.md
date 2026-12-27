@@ -4,7 +4,7 @@ title: Detail Week 10 supervised fault investigation and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:57Z'
-updated_date: '2026-12-24T19:23:51Z'
+updated_date: '2026-12-27T21:37:23Z'
 labels:
   - curriculum
 dependencies:
@@ -14,6 +14,7 @@ references:
 documentation:
   - doc-3
   - doc-4
+  - doc-16
 ordinal: 85000
 ---
 
@@ -38,3 +39,9 @@ The supervised investigation needs comparable starting states and observable rea
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Superseded by TASK-264, which retains the original acceptance criteria and covers implementation under doc-16.
+<!-- SECTION:NOTES:END -->

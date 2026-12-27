@@ -4,7 +4,7 @@ title: Detail Week 8 regression test adequacy and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:55Z'
-updated_date: '2026-12-24T19:23:50Z'
+updated_date: '2026-12-27T21:37:18Z'
 labels:
   - curriculum
 dependencies:
@@ -13,6 +13,7 @@ references:
   - design/plans/plan/PLAN-08/plan.ncl
 documentation:
   - doc-3
+  - doc-16
 ordinal: 83000
 ---
 
@@ -37,3 +38,9 @@ A green run can miss a faulty tally. See the matching section in doc-3 for imple
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Superseded by TASK-262, which retains the original acceptance criteria and covers implementation under doc-16.
+<!-- SECTION:NOTES:END -->

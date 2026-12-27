@@ -4,14 +4,16 @@ title: Pilot the supervised lab 10 investigation
 status: To Do
 assignee: []
 created_date: '2026-12-21T12:29:28Z'
-updated_date: '2026-12-26T08:23:30Z'
+updated_date: '2026-12-27T21:37:16Z'
 labels: []
-dependencies: []
+dependencies:
+  - TASK-264
 references:
   - design/risks/risk/revealing_repairs.md
   - design/risks/risk/investigation_timeout.md
 documentation:
   - doc-4
+  - doc-16
 ordinal: 56000
 ---
 
@@ -26,6 +28,7 @@ Assume participants know the fault and repairs. Check whether rehearsed answers 
 - [ ] #1 Document staff shortcut attempts and beginner evidence for distinguishing causes and repairs with all patches available and a changed condition.
 - [ ] #2 Measure all phases through receipt without AI, compare 165 and 180 minutes, and test interruption recovery and supervision with and without early defenses.
 - [ ] #3 Record the responsible role, evidence, remaining gaps and next review in each referenced risk.
+- [ ] #4 Pilot the Lab 10 snapshot with all patches visible and check whether students can justify signal selection and match evidence across a boundary without procedural prompts.
 <!-- AC:END -->
 
 ## Definition of Done

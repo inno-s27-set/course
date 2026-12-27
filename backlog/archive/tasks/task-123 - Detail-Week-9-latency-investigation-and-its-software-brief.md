@@ -4,7 +4,7 @@ title: Detail Week 9 latency investigation and its software brief
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:56Z'
-updated_date: '2026-12-24T19:23:51Z'
+updated_date: '2026-12-27T21:37:20Z'
 labels:
   - curriculum
 dependencies:
@@ -13,6 +13,7 @@ references:
   - design/plans/plan/PLAN-09/plan.ncl
 documentation:
   - doc-3
+  - doc-16
 ordinal: 84000
 ---
 
@@ -37,3 +38,9 @@ Successful timings alone can conceal failures and duplicate events. See the matc
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Superseded by TASK-263, which retains the original acceptance criteria and covers implementation under doc-16.
+<!-- SECTION:NOTES:END -->
