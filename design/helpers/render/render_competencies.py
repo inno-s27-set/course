@@ -11,7 +11,7 @@ from render.render_competency_records import generate as competency_records
 from format_views import format_page
 from render.render_scope import render_pilot
 from render.progression import ROLES, level_events
-from plans import ACTIVITY_ID, OPERATION_ID, SLUG, check_levels, competency_page, target_parts
+from plans import ACTIVITY_ID, OPERATION_ID, SLUG, check_levels, check_targets, competency_page, target_parts
 from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, validate
 
 
@@ -105,9 +105,9 @@ def populate(db, plans, pilot, data, targets):
         status, evidence = classification
         if "checkpoint" in c:
             connect(c["id"], "checkpoint", [c["checkpoint"]])
-        assessed[c["id"]] = c.get("assesses")
-        limits = " · ".join(filter(None, [c.get("guidance"), c["limit"]]))
-        add(c["id"], "Check", c["kind"], c["evidence"], limits, check_levels(c),
+        assessed[c["id"]] = check_targets(c)[1]
+        limits = " · ".join(filter(None, [c.get("guidance"), c.get("limitations", c.get("limit"))]))
+        add(c["id"], "Check", c["kind"], c.get("expected", c.get("evidence")), limits, check_levels(c),
             status=status, evidence=evidence)
 
     profiles = data["profiles"]

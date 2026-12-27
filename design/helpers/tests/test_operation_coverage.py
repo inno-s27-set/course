@@ -1,0 +1,112 @@
+"""Follow the same exported solution through scheduling, review and progression."""
+import pytest
+
+from course_coverage import analyze, scheduled_events
+from plans import (HELPERS, check_targets, entry_requirements, export_nickel, load_registry,
+                   prepare_check, validate_operation)
+from render.progression import occurrences, preparation_gaps, weekly_outcomes
+from render.render_coverage import describe
+from render.render_scope import teaching_rows
+
+
+@pytest.fixture
+def example():
+    return export_nickel(HELPERS / "fixtures/operation-checks.ncl")
+
+
+def test_index_preserves_sources_and_roles(tmp_path):
+    source = tmp_path / "index.ncl"
+    source.write_text(f'''let data = import "{HELPERS}/fixtures/operation-checks.ncl" in
+        (import "{HELPERS.parent}/curriculum/knowledge-index.ncl") [] [{{
+          id = "PLAN-04",
+          spec = {{
+            lecture.activities = [data.activity],
+            lab.exercises.EX-03 = data.exercise,
+            checks = data.standalone.checks,
+          }},
+        }}]''')
+    index = export_nickel(source)
+    level, = index["levels"].values()
+    assert [use["guidance"] for use in level["practises"]] == ["guided"]
+    assert [use["timing"] for use in level["checks"]] == ["checkpoint"] * 2 + ["unknown"] * 2
+    assert level["checks"][0]["operation"] == "OP@LAB-04//EX-03//CHECK:route//match"
+    assert level["checks"][0]["source"] == "CHECK@LAB-04//EX-03//route"
+    assert [row["source"] for row in level["check-sources"]] == [
+        "CHECK@LAB-04//EX-03//route", "CHECK@LAB-04//EX-03//event", "probe", "paper"]
+    address, port, rule = (index["by-id"][key] for key in index["order"])
+    assert len(address["requires"]) == 1 and not address["checks"]
+    assert port["practises"][0]["actions"] == ["recognize", "explain"]
+    assert rule["checks"][0]["actions"] == ["apply"]
+
+
+def test_trace_operations_and_count_each_assessment_once(example):
+    activity = example["activity"]
+    op, = activity["operations"]
+    registry = load_registry(HELPERS.parent)
+    validate_operation(op, "student", "probe")
+    check = example["exercise"]["checkpoint"]["checks"][0]
+    first, last = check["operations"]
+    item = last["knowledge"][0]["item"]
+    first.update(knowledge=[dict(item=item, actions=["recall"])], competencies=op["competencies"])
+    check.update(checkpoint="EX@LAB-04//EX-03", guidance="independent")
+    prepare_check(check, registry)
+    assert check_targets(check) == ([k["item"] for k in last["knowledge"]], op["competencies"])
+    activity.update(exercise=check["checkpoint"], id="ACT@LAB-04//EX-03//probe")
+    plan = dict(id="PLAN-04", week=4, activities=[activity], checks=[check],
+                exercises={check["checkpoint"]: {}})
+    course = analyze({4: plan})
+    checks = [e for e in course.events if e.role == "check" and e.item == item]
+    assert [(e.at["operation"], e.actions) for e in checks] == [
+        (first["id"], ("recall",)), (last["id"], ("recognize", "explain"))]
+    assert all(e.guidance == "independent" and e.source == check["id"] for e in checks)
+    demands = [d for d in course.demands if d.path[0].role == "check"]
+    assert len(demands) == 3
+    assert demands[0].path[0].actions == ("recall", "recognize", "explain")
+    assert all([e.role for e in d.earlier] == ["practise"] for d in demands)
+    assert all(e.role == "mention" for e in course.events if e.item in op["tools"])
+    assert not any(d.path[0].item in op["tools"] for d in course.demands)
+    assert [e.role for e in course.events if e.item in op["requires"]] == ["assume"]
+    assert entry_requirements([activity]) == op["requires"]
+    row, = [r for r in teaching_rows(plan) if r.column == "assessment"]
+    assert len(row.refs) == 3
+    assert "recognize, explain" in "\n".join(weekly_outcomes(plan))
+    assert first["id"] in "\n".join(occurrences(course, {plan["id"]}))
+    detail = describe(demands[0].path[0])
+    assert all(step["id"] in detail for step in (first, last))
+    gaps = list(preparation_gaps(course, {plan["id"]}))
+    recall, = [gap for gap in gaps if "recall" in gap]
+    assert first["id"] in recall and last["id"] not in recall
+
+
+def test_role_and_tool_boundaries(example):
+    step = example["activity"]
+    op, = step["operations"]
+    check = example["standalone"]["checks"][0]
+    plan = dict(id="PLAN-04", week=4, lecture=dict(activities=[step]), checks=[check])
+    check["tested-tools"] = op["tools"]
+    check["kind"] = "Quiz"
+    op["role"] = "introduce"
+    course = analyze({4: plan})
+    assert [e.role for e in course.events if e.item in op["competencies"]] == ["check", "introduce"]
+    tested, = [d for d in course.demands if d.path[0].item in op["tools"]]
+    assert tested.path[0].at["timing"] == "quiz-start"
+    assert not tested.earlier
+    step["actor"] = "staff"
+    assert "No practice mapped" in "\n".join(weekly_outcomes(plan))
+    assert any(e.role == "demonstrate" and e.item in op["tools"] for e in scheduled_events(plan))
+    op["role"] = "assume"
+    assert [e.role for e in scheduled_events(plan) if e.item in op["competencies"]
+            and e.at["location"] == "lecture"] == ["assume"]
+    assert set(entry_requirements([step])) == set(op["requires"] + op["competencies"]) | {
+        row["item"] for row in op["knowledge"]}
+
+
+def test_invalid_solution_objectives(example):
+    check = example["standalone"]["checks"][0]
+    first, last = check["operations"]
+    registry = load_registry(HELPERS.parent)
+    for change in [dict(knowledge=last["knowledge"] * 2), dict(competencies=["LVL@unknown"]),
+                   dict(requires=last["competencies"]), dict(id=first["id"]),
+                   dict(knowledge=[dict(item=last["tools"][0], actions=["apply"])])]:
+        with pytest.raises(ValueError):
+            prepare_check(dict(check, operations=[first, dict(last, **change)]), registry)

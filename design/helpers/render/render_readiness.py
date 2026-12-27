@@ -8,7 +8,7 @@ import json
 import re
 
 from format_views import format_page
-from plans import target_parts
+from plans import check_targets, target_parts
 from plans import HELPERS, activity_operations, catalogue_title, export_nickel, generated_notice, load_plans, operation_ref_for_step, scheduled
 from render.progression import level_events
 from render.render_briefs import exercise_requirements, specification_gaps
@@ -53,10 +53,11 @@ def design_gaps(plan, profiles, root=DESIGN):
     if not plan.get("checks"):
         learning.append("checks")
     for check in plan.get("checks", []):
-        missing = [field for field in ("evidence", "limit") if not check.get(field)]
+        fields = ("expected",) if "operations" in check else ("evidence", "limit")
+        missing = [field for field in fields if not check.get(field)]
         if missing:
             learning.append(f"{check['id']} lacks {', '.join(missing)}")
-        if "assesses" not in check:
+        if check_targets(check)[1] is None:
             learning.append(f"{check['id']} assessment levels unresolved")
     events = list(level_events(plan))
     if not any(event.role == "practise" for event in events):

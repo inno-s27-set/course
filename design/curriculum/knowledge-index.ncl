@@ -2,16 +2,27 @@
 let get = std.record.get_or in
 let many = fun field => get field [] in
 let each = std.array.flat_map in
+let objectives = fun op =>
+  let knowledge = get "knowledge" [] op in
+  if std.is_array knowledge then knowledge else []
+in
+let targets = fun op =>
+  std.array.map (fun row => row.item) (objectives op) @ many "competencies" op
+in
 let emit = fun context kind record refs =>
+  let knowledge = get "knowledge" {} record in
+  let action-map = if std.is_array knowledge then
+    std.array.fold_left (fun acc row => acc & { "%{row.item}" = row.actions }) {} knowledge
+  else knowledge in
   std.array.map (fun ref =>
     let occurrence = context & {
-      actions = get ref [] (get "knowledge" {} record),
+      actions = get ref [] action-map,
       guidance = get "guidance" "unknown" record,
     } & (if std.record.has_field "changed-case" record then
       { changed-case = record.changed-case } else {})
     in
     { item = ref, field = kind, use = occurrence }
-  ) (std.array.filter (std.string.is_match "^(CONCEPT|PRIN)@") refs)
+  ) (std.array.filter (std.string.is_match "^(CONCEPT|PRIN|LVL)@") refs)
 in
 let guidance-for = fun role =>
   if role == "guided" || role == "independent" then { guidance = role } else {}
@@ -32,6 +43,9 @@ let activity = fun week step =>
     emit point "requires" (op & guided) (many "requires" op)
     @ emit point "introduces" op (many "introduces" op)
     @ emit point "practises" (op & guided) (many "practises" op)
+    @ emit point (if op.role == "assume" then "requires"
+        else if op.role == "introduce" then "introduces" else "practises")
+      (op & guided) (targets op)
   ) (many "operations" step)
 in
 let scheduled = fun entry =>
@@ -39,23 +53,31 @@ let scheduled = fun entry =>
   let lecture = get "lecture" {} entry.spec in
   let lab = get "lab" {} entry.spec in
   let exercises = std.record.values (get "exercises" {} lab) in
-  let checks = each (fun ex => many "checks" (get "checkpoint" {} ex)) exercises
-    @ many "checks" lab @ many "checks" entry.spec in
+  let assess = fun when-checked check =>
+    let point = { plan = week, source = check.id, timing = when-checked } in
+    if std.record.has_field "operations" check then
+      each (fun op =>
+        emit (point & { operation = op.id }) "checks"
+          (op & { guidance = check.guidance }) (targets op)
+      ) check.operations
+    else emit (point & { support = get "support" "" check }) "checks" check
+      (many "items" check @ many "assesses" check)
+  in
+  let standalone = fun check =>
+    assess (if get "kind" "" check == 'Quiz then "quiz-start" else "unknown") check
+  in
   emit { plan = week, source = "%{week}/lecture" } "introduces" {} (many "introduce" lecture)
   @ each (fun ex => emit { plan = week, source = ex.id } "requires" {} (many "requires" ex)) exercises
   @ each (activity week) (many "activities" lecture @ each (many "activities") exercises)
-  @ each (fun check =>
-    emit { plan = week, source = check.id, support = get "support" "" check }
-      "checks" check (many "items" check)
-  ) checks
+  @ each (fun ex => each (assess "checkpoint") (many "checks" (get "checkpoint" {} ex))) exercises
+  @ each standalone (many "checks" lab @ many "checks" entry.spec)
 in
 fun decisions weeks =>
   let uses = each scheduled weeks in
   let ids = std.array.dedup (std.array.map (fun row => row.item) (decisions @ uses)) in
+  let level = std.string.is_match "^LVL@" in
   let index = std.array.fold_left (fun acc key => acc & { "%{key}" = {} }) {} ids in
-  {
-    order = ids,
-    by-id = std.record.map (fun key _ =>
+  let grouped = std.record.map (fun key _ =>
       let matches = std.array.filter (fun row => row.item == key) uses in
       let group = fun name => std.array.map (fun row => row.use)
         (std.array.filter (fun row => row.field == name) matches) in
@@ -67,6 +89,13 @@ fun decisions weeks =>
         introduces = group "introduces",
         practises = group "practises",
         checks = group "checks",
+        # Multiple operations can reveal the same target in a single prompt.
+        check-sources = std.array.dedup (std.array.map
+          (fun use => { plan = use.plan, source = use.source }) checks),
       }
-    ) index,
+    ) index in
+  {
+    order = std.array.filter (fun id => !(level id)) ids,
+    by-id = std.record.filter (fun id _ => !(level id)) grouped,
+    levels = std.record.filter (fun id _ => level id) grouped,
   }

@@ -9,7 +9,7 @@ from typing import NamedTuple
 from format_views import format_pages
 from render.progression import progression, weekly_outcomes
 from render.render_competency_records import generate as competency_records
-from plans import export_nickel, catalogue_levels, checkpoint_lines, check_levels, competency_page, target_parts
+from plans import export_nickel, catalogue_levels, checkpoint_lines, check_levels, check_targets, competency_page, target_parts
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, ROUTINE, PLANS,
                    activity_operations, operation_learning, generated_notice, load_plans, scheduled, validate, validate_schedule)
@@ -246,14 +246,15 @@ def teaching_rows(plan):
                 row(step["id"], [ref], "operations-and-tools", f"{number}. {label}",
                     column, guidance, operation_ref_for_step(plan, step, op), number)
     for check in plan.get("checks", []):
-        if not check.get("items") and not check.get("assesses"):
+        items, levels = check_targets(check)
+        if not items and not levels:
             continue
         guidance = check.get("guidance", "unknown")
         if guidance not in ("guided", "independent", "unknown"):
             raise ValueError(f"Invalid guidance for {check['id']}")
-        items = check.get("items", [])
-        row(check["id"], items + check.get("assesses", []), "assessment-coverage",
-            f"Demonstration ({guidance})", "assessment", guidance)
+        label = check["kind"] if "operations" in check else "Demonstration"
+        row(check["id"], items + (levels or []), "assessment-coverage",
+            f"{label} ({guidance})", "assessment", guidance)
     return rows
 
 
@@ -391,7 +392,7 @@ def activity_table(steps, exercises):
 def instructor_checkpoint(exercise):
     lines = checkpoint_lines(exercise)
     for i, question in enumerate(exercise.get("checkpoint", {}).get("checks", []), 1):
-        evidence = " ".join(question["evidence"].splitlines())
+        evidence = " ".join((question["expected"] if "operations" in question else question["evidence"]).splitlines())
         lines.extend(["", f"**Question {i} · Expected evidence** · {evidence}"])
         if "hint" in question:
             lines.extend(["", f"**Suggested hint** · {question['hint']}"])
@@ -451,8 +452,8 @@ def render_pilot(pilot):
         "| --- | --- | --- | --- |",
     ])
     for c in checks:
-        limits = " · ".join(filter(None, [c.get("guidance"), c["limit"]]))
-        cells = [f"{c['kind']} · {c['id']}", c["evidence"],
+        limits = " · ".join(filter(None, [c.get("guidance"), c.get("limitations", c.get("limit"))]))
+        cells = [f"{c['kind']} · {c['id']}", c.get("expected", c.get("evidence")),
                  limits, check_levels(c)]
         lines.append(table_row(*cells))
     return "\n".join(lines) + "\n"

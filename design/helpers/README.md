@@ -848,7 +848,14 @@ The [renderer](render/render_coverage.py) uses the [course analysis](course_cove
 Maintain [wiki terms](../../wiki/README.md) and [competencies](../competencies/README.md) through the [shared registry](#shared-nickel-registry).
 Follow the [teaching model](../model.md) when recording support, evidence and review limits.
 
-Both reports use `weekly_events(plan)`, which resolves teaching evidence directly from a loaded plan.
+Both reports use `weekly_events(plan)` to combine scheduled activities and checks with the evidence listed below.
+For [operation-based checks](fixtures/operation-checks.ncl), the index records each operation’s knowledge actions and indicator levels at the time of the check.
+The preparation report counts each target once per check and retains the operations that elicited it.
+A solution’s `requires` and `tools` describe that method. They create no entry requirements or assessment targets.
+Use `tested-tools` for explicit tool assessment.
+In activities, `requires` creates an assumption and `introduces` records an introduction.
+The operation role determines whether students practise the mapped objectives and how much guidance they receive.
+A tool used incidentally earns no practice credit.
 The instructor report uses [course prerequisites](../curriculum/prerequisites.ncl) and each plan’s private `coverage.ncl`.
 Use `scope_id` to identify the same decision across activities and entry evidence.
 Keep the explanation in `scope`.

@@ -2,7 +2,7 @@
 from collections import defaultdict
 
 from course_coverage import analyze, scheduled_events
-from plans import (ACTIVITY_ROLES, HELPERS, competency_page, export_nickel, generated_notice,
+from plans import (ACTIVITY_ROLES, check_targets, knowledge_actions, operation_learning, HELPERS, competency_page, export_nickel, generated_notice,
                    qualify_activity, scheduled, target_parts, wiki_path, wiki_term)
 from render.render_competency_records import expectations, ordered_indicators
 
@@ -37,9 +37,11 @@ def weekly_outcomes(plan):
             if ref.startswith(KNOWLEDGE) and role in ("guided", "independent"):
                 knowledge.append(f"| {term_link(ref, '../../../')} | Unknown | {role.capitalize()} | {cell(step['task'])} |")
         for op in step.get("operations", []):
-            for ref in op.get("practises", []):
+            for ref, role in operation_learning(op):
+                if role in ("assume", "introduce"):
+                    continue
                 if ref.startswith(KNOWLEDGE):
-                    actions = ", ".join(op.get("knowledge", {}).get(ref, [])) or "Unknown"
+                    actions = ", ".join(knowledge_actions(op).get(ref, [])) or "Unknown"
                     knowledge.append(f"| {term_link(ref, '../../../')} | {actions} | "
                                      f"{op['role'].capitalize()} | {cell(op['action'])} |")
                 if ref.startswith("LVL@"):
@@ -114,7 +116,7 @@ def source_link(event, detailed, suffix=""):
     point = event.at
     anchor = ""
     if point["plan"] in detailed:
-        if "operation" in point:
+        if "operation" in point and "check" not in point:
             anchor = "#operations-and-tools"
         elif "check" in point:
             anchor = "#assessment-coverage"
@@ -176,7 +178,9 @@ def preparation_gaps(course, detailed):
             detail = f" · {ROLES[event.role]} {event.item}"
             if action:
                 detail += f" · {action}"
-            yield f"- {reason} · {source_link(event, detailed, detail)}"
+            sources = [use for use in event.occurrences if action is None or action in use.actions]
+            links = ", ".join(source_link(use, detailed, detail) for use in sources or [event])
+            yield f"- {reason} · {links}"
 
 
 def progression(plans, records, knowledge):
@@ -250,7 +254,7 @@ def progression(plans, records, knowledge):
             unknown.append(f"- Week {e.week} · {e.at['operation']} · {ROLES[e.role]} {e.item}")
     for plan in weeks:
         for check in plan.get("checks", []):
-            if "assesses" not in check:
+            if check_targets(check)[1] is None:
                 unknown.append(f"- Week {plan['week']} · {check['id']} · Assessment levels unknown")
     lines.extend(unknown or ["No unresolved operation or check mappings recorded."])
     return "\n".join(lines) + "\n"

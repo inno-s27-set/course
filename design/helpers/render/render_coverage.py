@@ -6,7 +6,7 @@ import argparse
 from collections import Counter, defaultdict
 from html import escape
 
-from course_coverage import compare, load_course
+from course_coverage import check_rollups, compare, load_course
 from catalog_records import load_records
 from format_views import format_page
 from plans import CURRICULUM, course_terms, generated_notice
@@ -23,7 +23,7 @@ See the [teaching model](model.md) and [regeneration guide](helpers/README.md#re
 
 | Role | What counts |
 | --- | --- |
-| Mention | Naming an item earns no teaching credit. |
+| Mention | Naming an item or using a tool incidentally earns no teaching credit. |
 | Introduce | Explain meaning and purpose. Legacy introductions may also represent demonstrations. |
 | Demonstrate | Model an application. |
 | Practise | Students apply the item. Guided practice supplies or supports decisions. Independent practice leaves them to students. |
@@ -81,7 +81,9 @@ def describe(event):
     plan = at["plan"]
     fields = [point(at), event.role, event.performance, event.guidance,
               event.scope, event.support, event.source, event.reason]
-    if event.actions:
+    for use in event.occurrences:
+        fields.append(" · ".join(filter(None, [use.at["operation"], ", ".join(use.actions)])))
+    if event.actions and not event.occurrences:
         fields.append("knowledge " + ", ".join(event.actions))
     if event.changed_case is not None:
         fields.append("changed case" if event.changed_case else "same case")
@@ -119,7 +121,7 @@ def render(course):
     catalogue = set(course_terms()) | load_records(
         CURRICULUM.parent / "competencies/cmp", kind="competency", prefix="CMP").keys()
     events, demands = defaultdict(list), defaultdict(list)
-    for e in course.events:
+    for e in check_rollups(course.events):
         events[e.item, e.unresolved, e.evidence].append(e)
     for d in course.demands:
         e = d.path[-1]

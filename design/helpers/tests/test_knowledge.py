@@ -23,12 +23,14 @@ class KnowledgeTests(unittest.TestCase):
         index = export_nickel(CURRICULUM / "knowledge.ncl")
         entries = index["by-id"]
         events = [e for plan in load_plans().values() for e in scheduled_events(plan)
-                  if e.item.startswith(("CONCEPT@", "PRIN@"))]
+                  if e.item.startswith(("CONCEPT@", "PRIN@", "LVL@"))]
         authored = [key for key in index["order"] if "expectation" in entries[key]]
-        self.assertEqual(index["order"], list(dict.fromkeys(authored + [e.item for e in events])))
+        terms = [e.item for e in events if not e.item.startswith("LVL@")]
+        self.assertEqual(index["order"], list(dict.fromkeys(authored + terms)))
+        self.assertEqual(set(index["levels"]), {e.item for e in events if e.item.startswith("LVL@")})
         self.assertEqual(set(entries), set(index["order"]))
         roles = {"requires": "assume", "introduces": "introduce", "practises": "practise", "checks": "check"}
-        for key, entry in entries.items():
+        for key, entry in (entries | index["levels"]).items():
             for field, role in roles.items():
                 with self.subTest(key=key, field=field):
                     self.assertEqual(
@@ -115,7 +117,7 @@ class KnowledgeDemandTests(unittest.TestCase):
         self.assertIn(basic, self.registry["levels"])
         self.assertEqual(self.checks[0]["assesses"], [])
         self.assertEqual([(e.item, e.role, e.actions) for e in course.events], [
-            (docker, "practise", ()),
+            (docker, "mention", ()),
             (restart, "assume", ("recall",)),
             (VOLUME, "introduce", ("recognize",)),
             (REUSE, "practise", ("apply", "explain")),

@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 
 from plans import (
     CURRICULUM, activity_local, activity_ref, exercise_ends, exercise_ref,
-    export_nickel, load_plans, load_registry, operation_learning, operation_ref_for_step,
+    export_nickel, load_plans, load_registry, knowledge_actions, operation_targets, operation_learning, operation_ref_for_step,
     operation_slug, qualify_activity, wiki_readings,
 )
 
@@ -26,6 +26,7 @@ class Event:
     legacy_intro: bool = False
     actions: tuple[str, ...] = ()
     changed_case: bool | None = None
+    occurrences: tuple["Event", ...] = ()
 
     @property
     def week(self):
@@ -61,7 +62,7 @@ def load_course():
 
 def annotate(event, record, activity_support=""):
     # Preparation performance has its own vocabulary and eligibility rules.
-    event.actions = tuple(record.get("knowledge", {}).get(event.item, []))
+    event.actions = tuple(knowledge_actions(record).get(event.item, []))
     event.changed_case = record.get("changed-case")
     if "knowledge" in record or event.changed_case is not None or "support" in record:
         event.support = record.get("support", activity_support)
@@ -97,11 +98,10 @@ def scheduled_events(plan):
             yield emit(point, item, role)
         for op in step.get("operations", []):
             learning = dict(operation_learning(op))
-            role = op["role"]
-            if role == "introduce" or (step.get("actor") == "staff" and role != "assume"):
-                role = "demonstrate"
+            demonstration = op["role"] == "introduce" or (
+                step.get("actor") == "staff" and op["role"] != "assume")
             for tool in op.get("tools", []):
-                learning.setdefault(tool, role)
+                learning.setdefault(tool, "demonstrate" if demonstration else "mention")
             for item, role in learning.items():
                 event = emit(dict(point, operation=op.get("id", "")), item, role)
                 if role == "assume" and op["role"] in ("guided", "independent"):
@@ -110,10 +110,20 @@ def scheduled_events(plan):
     for check in plan.get("checks", []):
         point = dict(plan=plan["id"], check=check["id"], anchor=check["id"],
                      location="assessment")
-        refs = check.get("items", []) + check.get("assesses", []) + check.get("tested-tools", [])
+        if check.get("kind") == "Quiz" and "operations" in check and "checkpoint" not in check:
+            point["timing"] = "quiz-start"
+        guidance = check.get("guidance", "unknown")
+        for op in check.get("operations", []):
+            at = dict(point, operation=op["id"])
+            for item in operation_targets(op):
+                yield annotate(Event(item, "check", at, check["id"], guidance=guidance), op)
+            for tool in op.get("tools", []):
+                yield Event(tool, "mention", at, check["id"], guidance=guidance)
+        refs = list(check.get("tested-tools", []))
+        if "operations" not in check:
+            refs = check.get("items", []) + check.get("assesses", []) + refs
         for item in dict.fromkeys(refs):
-            event = Event(item, "check", point, check["id"],
-                          guidance=check.get("guidance", "unknown"))
+            event = Event(item, "check", point, check["id"], guidance=guidance)
             yield annotate(event, check)
 
 
@@ -193,13 +203,16 @@ def weekly_events(plan):
         # Only explicit refinements may consume a schedule link. A second
         # prompt at the same point can elicit a different performance.
         indices = scheduled.pop(link(event), []) if isinstance(event.item, str) else []
-        if len(indices) != 1:
+        if not indices or (len(indices) > 1 and not all(
+                "check" in events[i].at and "operation" in events[i].at for i in indices)):
             raise ValueError(f"Expected one unrefined schedule link for {event.item} at {at}")
-        index, = indices
-        original = events[index]
-        events[index] = replace(event, actions=original.actions, changed_case=original.changed_case,
-                                support=event.support or original.support,
-                                guidance=original.guidance if event.guidance == "unknown" else event.guidance)
+        for index in indices:
+            original = events[index]
+            events[index] = replace(
+                event, at=original.at | event.at, actions=original.actions,
+                changed_case=original.changed_case, support=event.support or original.support,
+                guidance=original.guidance if event.guidance == "unknown" else event.guidance,
+            )
     return events
 
 
@@ -218,7 +231,14 @@ def position(plan, point):
         checks = {c["id"]: c for c in plan.get("checks", [])}
         if point["check"] not in checks:
             raise ValueError(f"Unknown scheduled check at {point}")
-        checkpoint = checks[point["check"]].get("checkpoint")
+        check = checks[point["check"]]
+        if "operation" in point:
+            if point["operation"] not in {op["id"] for op in check.get("operations", [])}:
+                raise ValueError(f"Unknown check operation at {point}")
+            # All solution steps share their check's position.
+            point = point.copy()
+            del point["operation"]
+        checkpoint = check.get("checkpoint")
         if checkpoint:
             if activity or "operation" in point or "timing" in point or point["location"] not in ("assessment", "lab"):
                 raise ValueError(f"Conflicting checkpoint at {point}")
@@ -399,6 +419,31 @@ def judge(path, cycle, history, boundaries, entries, diagnostics):
                   entries, diagnostics, cycle)
 
 
+def check_rollups(events):
+    """Keep individual occurrences for tracing but judge a target once per check."""
+    roots = []
+    indices = {}
+    for event in events:
+        at = event.at
+        if event.role != "check" or "operation" not in at or "check" not in at:
+            roots.append(event)
+            continue
+        key = at["plan"], at["check"], event.item, event.evidence
+        if key not in indices:
+            indices[key] = len(roots)
+            roots.append(event)
+        else:
+            index = indices[key]
+            first = roots[index]
+            point = first.at.copy()
+            point.pop("operation", None)
+            roots[index] = replace(
+                first, at=point, actions=tuple(dict.fromkeys(first.actions + event.actions)),
+                occurrences=(first.occurrences or (first,)) + (event,),
+            )
+    return roots
+
+
 def analyze(plans, intrinsic=(), *, event_source=weekly_events):
     by_id = {p["id"]: p for p in plans.values()}
     graph = defaultdict(list)
@@ -441,7 +486,7 @@ def analyze(plans, intrinsic=(), *, event_source=weekly_events):
     for opportunities in history.values():
         opportunities.sort(key=display_order)
     demands = []
-    for root in events:
+    for root in check_rollups(events):
         for path, cycle in paths((root,), graph):
             need = path[-1]
             item = None if need.unresolved else need.item
