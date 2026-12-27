@@ -48,6 +48,7 @@ Keep the definition in the wiki and use the existing [indicator expectations](cu
 Track tool use on operations.
 
 Use one row per item.
+Mark a trial expectation with `proposed = true` so the [progression review](curriculum/progression.md#knowledge) labels it until the team adopts or revises it.
 Omit an undecided item or set `expectation = "pending"` to flag it for discussion.
 Use `"excluded"` when the team has decided to use the item only as background.
 For a target, list every intended performance once in `expectation`.

@@ -40,10 +40,11 @@ class TopicTests(PlanTestCase):
         plans["count"]["lecture"].pop("activities")
         for step in plans["count"]["activities"]:
             for op in step["operations"]:
-                for key in ("requires", "introduces", "practises"):
+                for key in ("requires", "introduces", "practises", "knowledge"):
                     op.pop(key, None)
         for entry in plans["count"]["checks"]:
             entry.pop("items", None)
+            entry.pop("knowledge", None)
             entry.pop("assesses", None)
         pages = views(plans, self.root)
         for ident in ("PLAN-01", "PLAN-07"):
@@ -55,6 +56,7 @@ class TopicTests(PlanTestCase):
         plan = plans["persistence"]
         del plan["checks"][0]["guidance"]
         del plan["checks"][1]["items"]
+        del plan["checks"][1]["knowledge"]
         del plan["checks"][1]["assesses"]
         page = views(plans, self.root)[self.records / "PLAN-03/README.md"]
         self.assertIn("| CHECK@LAB-03//EX-02//recovery-demo | Demonstration (unknown) |", page)

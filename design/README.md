@@ -7,6 +7,7 @@ Start with the [target competencies](competencies/README.md) and [individual exa
 Browse the [teaching plans](plans/README.md) for lecture and lab activities in the proposed sequence.
 Record [what students should retain](model.md#what-students-should-retain) for concepts and principles.
 Review [proposed SET proficiency expectations](curriculum/expectations.md), the [evidence review](competencies/evidence-review.md), [lab practice examples](curriculum/competency-practice.md) and [individual exam evidence](assessment/competency-evidence.md) by competency.
+See the [knowledge pilot](curriculum/reviews/knowledge-pilot.md) for worked comparisons in Weeks 3, 4 and 7.
 Compare [knowledge and indicator progression](curriculum/progression.md) with course expectations and review gaps in practice and checks.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
 Review [preparation before use](coverage.md) against [weekly plans](plans/README.md) and [weekly evidence](curriculum/reviews/README.md).

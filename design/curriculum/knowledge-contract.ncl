@@ -7,4 +7,4 @@ let OnePerItem = std.contract.from_predicate (fun entries =>
   let items = std.array.map (fun entry => entry.item) entries in
   items == std.array.dedup items
 ) in
-std.contract.Sequence [Array { item | Item, expectation | Decision }, OnePerItem]
+std.contract.Sequence [Array { item | Item, expectation | Decision, proposed | optional | Bool }, OnePerItem]

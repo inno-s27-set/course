@@ -1,0 +1,108 @@
+# Knowledge pilot for Weeks 3, 4 and 7
+
+Keep the four [knowledge actions](../../model.md#what-students-should-retain) for the next review.
+The eleven targets in [knowledge.ncl](../knowledge.ncl) are proposals for discussion.
+The team has yet to decide whether conservation of the total deserves a separate target.
+No grading rule or proficiency threshold changes.
+
+Read the [comparison](../progression.md#knowledge) alongside the [scheduled occurrences](../progression.md#scheduled-occurrences).
+An exact match means that a task invites the action.
+It says nothing about a student's success or the help they received.
+An activity summary can still say unknown where a specific operation supplies the action.
+Count the operation once.
+Gaps refer only to direct mappings, including the checks represented in these plans.
+
+## Worked example — Week 3, changing the mounted volume
+
+In [the storage lab](../../plans/plan/PLAN-03/README.md#operations-and-tools), Ada saves B in poll 32.
+In `save-locally-and-replace`, the destination stays at `/data`.
+Mounting `records`, empty `spare` and then `records` gives B, no vote and B.
+The middle lookup succeeds.
+It cannot establish that the first volume was deleted.
+
+The guided prediction applies the reuse rule.
+The proposed [mount-demo](../../plans/plan/PLAN-03/README.md#assessment-coverage) asks for that prediction before hints and an explanation using source and destination.
+Staff supply the inspection command.
+The check matches Explain for the named volume and reuse, and adds Apply beyond the proposed reuse target.
+The lecture's `compare-lookups` and the local switch already practise Apply.
+Neither explicitly asks the student to explain reuse.
+Check whether students give that reason during the staging repeat before treating missing Explain practice as a teaching gap.
+
+**Retain** Apply for the writable layer and Apply and Explain for restart.
+The lecture asks which writes survive and why a restart can preserve both.
+Retain Recognize and Explain for named volumes.
+Identifying the live mount and explaining retention serve different purposes, and the demonstration does not separately test recognition.
+**Revise** the reuse proposal to include Apply if predicting visibility is a course goal.
+Keep the current Explain proposal visible until that decision.
+
+## Worked example — Week 4, explaining a failed connection
+
+In [the network probes](../../plans/plan/PLAN-04/README.md#operations-and-tools), `request-loopback` supplies a host-labelled command and a known poll ID.
+A correct response alone leaves the student's understanding of loopback unknown.
+In `predict-and-try-assigned-ip` students predict the outcome from the VM and laptop.
+In `explain-destinations` they use the binding to account for both failures before HTTP.
+Port 8080 accepts VM loopback traffic only, so neither direct request to the assigned IP can use that publication.
+
+The guided [route-demo](../../plans/plan/PLAN-04/README.md#assessment-coverage) asks whose loopback the SSH shell uses.
+This samples recognition with the diagram.
+If the VM reaches its assigned IP and only the laptop fails, a loopback-only binding no longer explains both observations.
+Applying the rule to reject that cause leaves the specific network fault open.
+
+**Retain** Explain for published ports and Apply and Explain for the publication rule.
+Both rule actions have matching guided practice and a proposed check.
+**Review** Recognize for loopback.
+The check samples it, the supplied request earns no match and explaining the failures already requires application.
+Ask students to label the originating host before running each command to see which decision they make themselves.
+
+## Worked example — Week 7, predicting a tally and selecting a row
+
+In [the database work](../../plans/plan/PLAN-07/README.md#operations-and-tools), `predict-switch-counts` asks for the tally after Ana switches from A to B in poll 17.
+Ben stays at A, giving 1/1.
+This applies the latest accepted update rule without requiring SQL.
+In `adapt-lookup` students keep poll 17 and change Ben's voter ID to Ana's.
+Using the composite key is a requirement.
+The template already names both columns.
+Even an individual attempt leaves independent choice of columns unresolved.
+
+The guided lecture operation `mark-affected-row` asks for the row and a reason when neither column alone suffices.
+The [filter-demo](../../plans/plan/PLAN-07/README.md#assessment-coverage) asks how the changed row accounts for the refreshed counts and permits a supplied lookup.
+It can sample an explanation of replacement.
+It cannot establish independent key selection or a prediction made before seeing the counts.
+
+**Retain** Apply and Explain for the composite key and the latest update, and Apply for distinguishing history from current state.
+The key has no directly mapped check.
+For the latest update, inspect whether students explain the rule during practice and record predictions before revealing results.
+Retain Apply and Explain for a test oracle, the rule used to judge a result.
+The switch-back and candidate comparisons exercise application.
+The `claim` prompt asks why a total alone can miss a wrong split, but its guidance and earlier explanation practice remain unresolved.
+**Leave open** a separate target for preserving the total.
+Ask whether students must justify the invariant or only use it while checking individual counts.
+
+## Which actions remain unresolved?
+
+Seven operation links still have no classified action.
+The earlier predictions carry their own mappings.
+
+- In Week 3, `restart-postgresql`, `replace-postgresql` and `save-and-replace-in-staging` ask students to repeat commands and compare results.
+  Look for a prediction or a reason specific to that run before crediting another application or explanation.
+- In Week 4, `request-loopback` and `repeat-requests` leave open whether the student chose a destination using the rule or followed the supplied sequence.
+  Record the choice before showing the commands.
+- In Week 7, `join-accounts` uses voter identity and `group-filtered-choices` uses poll scope.
+  Neither step alone establishes that students need both columns to identify one choice.
+  Review the existing key requirements against the query the student actually writes.
+
+## Before wider use
+
+Extend the pilot one detailed week at a time after instructors compare the actual prompts, supplied answers and student work.
+Keep changed cases and guidance separate from actions.
+No prompt here establishes unaided Recall.
+A useful revision would distinguish a reviewed procedure with no reasoning requested from an unreviewed action.
+Both currently appear as unknown and neither earns credit.
+Keep the four actions and test that distinction before expanding the vocabulary.
+
+- **TASK-192** — Use [preparation to review](../progression.md#preparation-to-review) to check the timing of the network prompts and the earlier reuse explanation.
+  Trace the Week 7 row choice from the guided lecture through the staff pgAdmin demonstration to the supplied psql query.
+  Confirm the first unaided decision and any intervening hints before claiming complete preparation.
+- **TASK-221** — Compare [indicator progression](../progression.md#indicator-progression) with the actual support.
+  The guided mount explanation samples Basic while the proposed minimum for explaining a mechanism is Intermediate.
+  Check who chose the probe and the lookup filters before using either demonstration as individual evidence.

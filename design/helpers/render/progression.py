@@ -189,7 +189,8 @@ def progression(plans, records, knowledge=()):
              "Only exact actions and levels count. Gaps concern direct mappings in these plans. A dash means no mapping or finding.",
              "See [scheduled occurrences](#scheduled-occurrences) for sources and support and the [preparation report](../coverage.md) for indirect requirements.", "",
              "## Knowledge", "",
-             "Compare [SET decisions](knowledge.ncl) with student practice and checks separately. Pending includes omitted decisions.",
+             "Compare [SET expectations](knowledge.ncl) with student practice and checks separately. Pending includes omitted decisions.",
+             "Proposed actions are under review. See the [pilot findings](reviews/knowledge-pilot.md) for Weeks 3, 4 and 7.",
              "Unknown actions earn no match. A missing check invites review only. Some targets need no individual assessment.", "",
              "| Concept or principle | Expected | Practice | Checks | Review |", "| --- | --- | --- | --- | --- |"]
     course = analyze(plans, {})
@@ -200,12 +201,15 @@ def progression(plans, records, knowledge=()):
             events[event.item.rsplit("/", 1)[0]].append(event)
         elif event.item.startswith(KNOWLEDGE):
             events[event.item].append(event)
-    decisions = {row["item"]: row["expectation"] for row in knowledge}
+    decisions = {row["item"]: row for row in knowledge}
     items = sorted(set(decisions) | {ref for ref in events if ref.startswith(KNOWLEDGE)})
     for item in items:
         uses = events[item]
-        expected = decisions.get(item, "pending")
+        decision = decisions.get(item, {})
+        expected = decision.get("expectation", "pending")
         label = expected if isinstance(expected, str) else ", ".join(expected)
+        if decision.get("proposed"):
+            label = "Proposed · " + label
         cells = [term_link(item), label]
         for role in ("practise", "check"):
             actions = (a for e in uses if e.role == role for a in (e.actions or ("unknown",)))

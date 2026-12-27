@@ -132,3 +132,44 @@ class KnowledgeProgressionTests(unittest.TestCase):
         self.assertIn("Review reduced support", progression(plans, {}, self.decisions))
         del self.op["knowledge"][self.reuse]
         self.assertIn("Earlier action unresolved", progression(plans, {}, self.decisions))
+
+
+class PilotProgressionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from plans import load_plans
+
+        decisions = export_nickel(HELPERS.parent / "curriculum/knowledge.ncl")
+        cls.rows = progression(load_plans(), {}, decisions).splitlines()
+
+    def row(self, *parts):
+        matches = [line for line in self.rows if line.startswith("| ") and all(p in line for p in parts)]
+        self.assertEqual(len(matches), 1, matches)
+        return matches[0]
+
+    def test_changed_volume_adds_a_prediction_to_the_proposed_explanation(self):
+        item = "#replacement-reuses-mounted-data)"
+        summary = self.row(item, "Proposed · explain")
+        self.assertIn("No explain practice mapped", summary)
+        self.assertIn("Check beyond expectation · apply", summary)
+        self.assertIn("| Practises | apply | guided", self.row(item, "//save-locally-and-replace]"))
+        check = self.row(item, "//mount-demo]")
+        self.assertIn("| Checks | apply, explain | guided", check)
+        self.assertIn("changed case", check)
+
+    def test_supplied_request_and_explanation_are_distinct(self):
+        self.assertIn("| Practises | unknown | guided", self.row("//request-loopback]", "#loopback-address)"))
+        item = "#loopback-only-publication)"
+        self.assertIn("| Practises | explain | guided", self.row(item, "//explain-destinations]"))
+        self.assertIn("| Checks | explain, apply | guided", self.row(item, "//route-demo]"))
+        self.assertNotIn("beyond expectation", self.row(item, "Proposed"))
+
+    def test_lookup_requirement_does_not_count_as_key_assessment(self):
+        self.assertIn("| Practises | apply | independent",
+                      self.row("//predict-switch-counts]", "#latest-accepted-update)"))
+        key = "#composite-key)"
+        lookup = self.row("//adapt-lookup]", key)
+        self.assertIn("| Requires | apply | independent", lookup)
+        self.assertIn("two-column lookup", lookup)
+        self.assertIn("No apply check mapped", self.row(key, "Proposed"))
+        self.assertIn("Expectation undecided", self.row("#moving-preserves-total)", "| pending |"))
