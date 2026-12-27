@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 from shutil import copy2
 
-from labs import load_lab
+from labs import lab_contract, load_lab
 from plans import HELPERS, checkpoint_lines, exercise_slug, export_nickel, generated_notice
 
 
@@ -35,7 +35,7 @@ def generate(checkout, check=False, release=None, include=()):
             source = checkout / path.with_name("exercise.ncl")
             # The schedule supplies IDs, so swapped imports can otherwise write
             # valid instructions beside the wrong exercise files.
-            standalone = export_nickel(source, HELPERS.parent / "labs/spec.ncl")
+            standalone = export_nickel(source, lab_contract(checkout, "spec.ncl"))
             if standalone["student"] != record["student"] or checkpoint_lines(standalone) != checkpoint_lines(record):
                 raise ValueError(f"{source} does not match scheduled exercise {record['id']}")
             pages[path] = render(record)

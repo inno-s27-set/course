@@ -27,7 +27,7 @@ def index_activities(scope, activities, registry, index):
             raise ValueError(f"{ref}: expected {ref}, found {step['id']}")
         check_refs(ref, step.get("requires", []), earlier)
         check_refs(ref, step.get("teaching", {}), registry["items"])
-        validate_activity(step, lecture=False, step_ref=ref)
+        validate_activity(step, lecture=False, step_ref=ref, registry=registry)
         for op in step["operations"]:
             check_refs(ref, (item for item, _ in operation_learning(op)), registry["items"] | registry["levels"])
             check_refs(ref, op.get("tools", []), registry["tools"].values())
@@ -36,16 +36,22 @@ def index_activities(scope, activities, registry, index):
         earlier.add(activity_slug(step))
 
 
+def lab_contract(checkout, name):
+    """Use the same import path as the lab, including in isolated checkouts."""
+    local = checkout.resolve().parents[1] / "design/labs" / name
+    return local if local.is_file() else HELPERS.parent / "labs" / name
+
+
 def load_lab(checkout):
     root = checkout / "lab"
-    lab = export_nickel(root / "lab.ncl", HELPERS.parent / "labs/lab.ncl")
+    lab = export_nickel(root / "lab.ncl", lab_contract(checkout, "lab.ncl"))
     return index_lab(checkout, lab)
 
 
-def index_lab(checkout, lab):
+def index_lab(checkout, lab, registry=None):
     """Validate and index exercises against an already evaluated schedule."""
-    design = HELPERS.parent
-    registry = load_registry(design)
+    if registry is None:
+        registry = load_registry(checkout.resolve().parents[1] / "design")
     ident = lab["id"]
     folder = checkout.absolute().name
     if re.fullmatch(r"lab-[0-9]{2}", folder) and folder != ident.lower():
@@ -84,6 +90,8 @@ def index_lab(checkout, lab):
                 raise ValueError(f"{ref}: expected {expected}, found {check['id']}")
             prepare_check(check, registry)
             add(index, expected, check)
+            for op in check.get("operations", []):
+                add(index, op["id"], op)
 
     if total != lab["minutes"]:
         raise ValueError(f"{ident}: allocated {total} of {lab['minutes']} minutes")

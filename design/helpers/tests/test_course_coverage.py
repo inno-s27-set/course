@@ -242,7 +242,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_course_judgments_dependencies_and_privacy(self):
         course = load_course()
-        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 366})
+        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 388})
         self.assertEqual(len(course.reviews), 11)
         self.assertEqual(sum(len(r["assumptions"]) for r in course.reviews.values()), 19)
         limits = [b for r in course.reviews.values() for b in r["reviews"]]
@@ -274,7 +274,8 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(len(course.plans), 11)
         self.assertTrue(any(d.path[-1].unresolved for d in course.demands))
         scheduled = [e for e in course.events if e.at.get("check") == "CHECK@LAB-03//EX-02//recovery-demo"]
-        self.assertTrue(any(e.item.startswith("TOOL@") for e in scheduled))
+        self.assertEqual({e.item for e in scheduled if e.role == "check" and e.item.startswith("TOOL@")},
+                         {"TOOL@TOPIC:containers/storage//docker-compose", "TOOL@TOPIC:networking//curl"})
         self.assertTrue(all(e.at["_position"] for e in scheduled))
 
 

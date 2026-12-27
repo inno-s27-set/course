@@ -85,7 +85,7 @@ Input revision `b7fcac29976b9bca3e0d576d24c1297dfab55c393355c473ea932c8b68122ef7
 
 [Plan](plan/PLAN-03/plan.ncl) · draft · [Brief](plan/PLAN-03/brief.md) · [Exercises](plan/PLAN-03/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `0add19e123494255dbbbefc867597545a8d9a5048c73b80149308c41d9f1383d`
+Input revision `b341eed22477f80314107d230afe54e76ed74bd7d8be28a9fa6abce257c82e04`
 
 - **Learning design** · [Plan](plan/PLAN-03/plan.ncl)
   - EX@LAB-03//EX-01 incomplete checkpoint
@@ -104,7 +104,7 @@ Input revision `0add19e123494255dbbbefc867597545a8d9a5048c73b80149308c41d9f1383d
 
 [Plan](plan/PLAN-04/plan.ncl) · draft · [Brief](plan/PLAN-04/brief.md) · [Exercises](plan/PLAN-04/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `c3824dda2668dd27afd1c57f560be8d091efc8344bf848e47115a8567940567a`
+Input revision `4b2cb9ae50726fc306f219fa116f3b99e5e44ba5682e75532a3e4465698e82b5`
 
 - **Learning design** · [Plan](plan/PLAN-04/plan.ncl)
   - EX@LAB-04//EX-02 incomplete checkpoint
@@ -186,7 +186,7 @@ Input revision `13c6e9ce3522e285f5378838cb5d77f3384008010c13dcd810943ddd8992aab9
 
 [Plan](plan/PLAN-07/plan.ncl) · draft · [Brief](plan/PLAN-07/brief.md) · [Exercises](plan/PLAN-07/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `d1dd9897d32b8a5b1c7230e27050373c88f918b04b69a2278b13bd4ca5d2f7aa`
+Input revision `ac68e162433d699164f12dde58b9c07a9e9f4afbda5d7dbd5b353c2bac382041`
 
 - **Learning design** · [Plan](plan/PLAN-07/plan.ncl)
   - quiz assessment levels unresolved

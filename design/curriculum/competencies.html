@@ -708,7 +708,7 @@ Regenerate with render_competencies.py.
               <a href="#CHECK@LAB-07//EX-04//claim"
                 >CHECK@LAB-07//EX-04//claim</a
               >
-              · Proposed · support unknown · Can assess find-escape/basic
+              · Proposed · unknown · Can assess find-escape/basic
             </li>
             <li>
               Quiz <a href="#quiz">quiz</a> · Proposed · Indicator levels
@@ -3085,13 +3085,12 @@ Regenerate with render_competencies.py.
         >W3 · Check · CHECK@LAB-03//EX-02//recovery-demo · Proposed ·
         Sample</small
       >
-      <h2>Proposed demonstration</h2>
+      <h2>Demonstration</h2>
       <p>
         Show the retry and its response, identify the running services and
         compare database uptime and the original record.
       </p>
-      <p>guided · Use the supplied probes.</p>
-      <p>A successful save alone cannot establish continuity.</p>
+      <p>guided · A successful save alone cannot establish continuity.</p>
       <p>Can assess LVL@CMP:recover-service//verify-recovery/basic</p>
       <footer>
         Targets <a href="#CMP:recover-service">CMP:recover-service</a>
@@ -3111,7 +3110,7 @@ Regenerate with render_competencies.py.
       <small
         >W3 · Check · CHECK@LAB-03//EX-04//mount-demo · Proposed · Sample</small
       >
-      <h2>Proposed demonstration</h2>
+      <h2>Demonstration</h2>
       <p>
         Given a replacement using a different empty volume at `/data`, predict
         which vote remains visible.
@@ -3120,13 +3119,18 @@ Regenerate with render_competencies.py.
         Inspect the mount and explain the result using its source and
         destination.
       </p>
-      <p>guided · Supply the inspection command.</p>
-      <p>Record predictions before hints.</p>
       <p>
-        A supplied inspection command cannot establish independent probe
-        selection.
+        guided · A supplied inspection command cannot establish independent
+        probe selection.
       </p>
       <p>An absent vote cannot establish deletion of the original volume.</p>
+      <p>
+        PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data (apply)
+      </p>
+      <p>CONCEPT@TOPIC:containers/storage//named-volume (explain)</p>
+      <p>
+        PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data (explain)
+      </p>
       <p>Can assess LVL@CMP:diagnose-discrepancy//explain-mechanism/basic</p>
       <footer>
         Targets <a href="#CMP:diagnose-discrepancy">CMP:diagnose-discrepancy</a>
@@ -3350,11 +3354,10 @@ Regenerate with render_competencies.py.
       <small
         >W4 · Check · CHECK@LAB-04//EX-01//build-demo · Proposed · Sample</small
       >
-      <h2>Proposed demonstration</h2>
+      <h2>Demonstration</h2>
       <p>Show the VM identity, checkout and running revision.</p>
       <p>Explain which observation establishes what is serving requests.</p>
-      <p>guided · Supply the commands.</p>
-      <p>A matching checkout alone is insufficient.</p>
+      <p>guided · A matching checkout alone is insufficient.</p>
       <p>Can assess LVL@CMP:verify-deployment//match-build/basic</p>
       <footer>
         Targets <a href="#CMP:verify-deployment">CMP:verify-deployment</a>
@@ -3374,7 +3377,7 @@ Regenerate with render_competencies.py.
       <small
         >W4 · Check · CHECK@LAB-04//EX-03//route-demo · Proposed · Sample</small
       >
-      <h2>Proposed demonstration</h2>
+      <h2>Demonstration</h2>
       <p>
         Identify whose loopback the SSH shell uses and explain all three initial
         results from the original binding.
@@ -3388,11 +3391,14 @@ Regenerate with render_competencies.py.
         explain why loopback alone would no longer fit and choose the next
         check.
       </p>
-      <p>guided · Provide the host diagram and prepared view.</p>
-      <p>A working tunnel cannot establish direct access.</p>
+      <p>guided · A working SSH tunnel cannot establish direct access.</p>
+      <p>CONCEPT@TOPIC:networking//loopback-address (recognize)</p>
+      <p>CONCEPT@TOPIC:networking//published-port (explain)</p>
+      <p>PRIN@TOPIC:networking//loopback-only-publication (explain)</p>
+      <p>PRIN@TOPIC:networking//loopback-only-publication (apply)</p>
       <p>
-        Can assess LVL@CMP:localize-reachability-failure//compare-probes/basic,
-        LVL@CMP:trace-behavior//match-events/basic
+        Can assess LVL@CMP:trace-behavior//match-events/basic,
+        LVL@CMP:localize-reachability-failure//compare-probes/basic
       </p>
       <footer>
         Targets
@@ -4139,13 +4145,12 @@ Regenerate with render_competencies.py.
         >W7 · Check · CHECK@LAB-07//EX-01//baseline-check · Proposed ·
         Practice</small
       >
-      <h2>Baseline demonstration</h2>
+      <h2>Demonstration</h2>
       <p>
         Show the two draft polls and match the page request to a log event for
         the recorded revision.
       </p>
       <p>guided · The revision label is supplied at startup.</p>
-      <p>Check the working copy separately.</p>
       <p>Can assess LVL@CMP:trace-behavior//match-events/basic</p>
       <footer>
         Targets <a href="#CMP:run-known-revision">CMP:run-known-revision</a>
@@ -4166,13 +4171,13 @@ Regenerate with render_competencies.py.
       <small
         >W7 · Check · CHECK@LAB-07//EX-02//filter-demo · Agreed · Sample</small
       >
-      <h2>Sampled demonstration</h2>
+      <h2>Demonstration</h2>
       <p>
-        Ask the student to match the request, changed row and refreshed 1/1
-        result, explaining the control.
+        Match the request, changed row and refreshed 1/1 result and explain the
+        unchanged control.
       </p>
-      <p>guided · Record any supplied lookup.</p>
-      <p>A guided trace cannot establish independent selection.</p>
+      <p>guided · A guided trace cannot establish independent selection.</p>
+      <p>PRIN@TOPIC:database//latest-accepted-update (explain)</p>
       <p>
         Can assess LVL@CMP:trace-behavior//match-events/basic,
         LVL@CMP:inspect-stored-state//compare-rows/basic
@@ -4198,7 +4203,7 @@ Regenerate with render_competencies.py.
         >W7 · Check · CHECK@LAB-07//EX-03//replay-demo · Proposed ·
         Sample</small
       >
-      <h2>Replay demonstration</h2>
+      <h2>Demonstration</h2>
       <p>
         Explain the extra row and contrast the faulty allocation with the
         working tally.
@@ -4227,12 +4232,15 @@ Regenerate with render_competencies.py.
       <small
         >W7 · Check · CHECK@LAB-07//EX-04//repeat-demo · Agreed · Sample</small
       >
-      <h2>Sampled demonstration</h2>
+      <h2>Demonstration</h2>
       <p>
         Show a pair on which both totals pass and only one candidate gives the
         required counts.
       </p>
-      <p>guided · The visible example can supply the input.</p>
+      <p>
+        guided · A supplied pair cannot establish independent input selection.
+      </p>
+      <p>CONCEPT@TOPIC:testing//test-oracle (apply)</p>
       <p>Can assess LVL@CMP:evaluate-check//find-escape/basic</p>
       <footer>
         Targets <a href="#CMP:evaluate-check">CMP:evaluate-check</a>
@@ -4254,10 +4262,13 @@ Regenerate with render_competencies.py.
       <small
         >W7 · Check · CHECK@LAB-07//EX-04//claim · Proposed · Practice</small
       >
-      <h2>Practice</h2>
-      <p>Which claim about the candidates is supported by the evidence?</p>
-      <p>Explain what a total-only check misses.</p>
-      <p>Report completeness cannot establish sound judgment.</p>
+      <h2>Written response</h2>
+      <p>
+        Explain how a total-only check can miss incorrect per-choice counts and
+        limit the verdict to the tested behavior.
+      </p>
+      <p>unknown · Report completeness cannot establish sound judgment.</p>
+      <p>CONCEPT@TOPIC:testing//test-oracle (explain)</p>
       <p>Can assess LVL@CMP:evaluate-check//find-escape/basic</p>
       <footer>
         Targets <a href="#CMP:evaluate-check">CMP:evaluate-check</a>

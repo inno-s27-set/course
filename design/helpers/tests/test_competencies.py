@@ -36,8 +36,8 @@ class ReviewTests(unittest.TestCase):
                     self.assertIn(wiki_path(tool), row)
 
     def test_mixed_levels_share_one_competency_mapping(self):
-        op = self.pilot["activities"][1]["operations"][1]
-        op["practises"].append("LVL@CMP:inspect-stored-state//interpret-row/basic")
+        op = next(op for op in self.pilot["activities"][1]["operations"] if op["key"] == "adapt-lookup")
+        op["competencies"].append("LVL@CMP:inspect-stored-state//interpret-row/basic")
         db = self.build()
         rows = db.execute("""SELECT detail FROM progression WHERE cmp='CMP:inspect-stored-state'
                             AND stage='Practises' AND detail LIKE '%adapt-lookup%'""").fetchall()
@@ -195,7 +195,8 @@ class ReviewTests(unittest.TestCase):
             prepare_check(check, registry)
             ref = f"CHECK@LAB-07//{owner}//{check['id']}"
             original = next(c for c in self.pilot["checks"] if c["id"] == ref)
-            original.update(check, id=ref)
+            original.clear()
+            original.update(check, id=ref, checkpoint=f"EX@LAB-07//{owner}")
         db = self.build()
         guide = render_pilot(self.pilot).split("## Assessment coverage")[1]
         multi, = checkpoints["EX-01"]["checks"]
@@ -222,7 +223,7 @@ class ReviewTests(unittest.TestCase):
         ).fetchone()[0])
 
     def test_invalid_assessed_levels(self):
-        check = self.pilot["checks"][0]
+        check = next(c for c in self.pilot["checks"] if c["id"] == "api-count")
         level = "LVL@CMP:inspect-stored-state//compare-rows/basic"
         for refs in ([level, level], ["CMP:inspect-stored-state"], [level.replace("compare-rows", "missing")]):
             check["assesses"] = refs
@@ -232,12 +233,12 @@ class ReviewTests(unittest.TestCase):
     def test_unknown_support_and_invalid_review(self):
         del self.data["progression"]["setup"]
         demo = next(c for c in self.pilot["checks"] if c["id"] == "CHECK@LAB-07//EX-02//filter-demo")
-        del demo["guidance"]
+        demo["guidance"] = "unknown"
         db = self.build()
         self.assertEqual(db.execute("""
             SELECT stage FROM progression WHERE plan='setup' AND cmp='CMP:prepare-change'
         """).fetchone()[0], "Unknown support")
-        self.assertIn("support unknown", db.execute("""
+        self.assertIn("Agreed · unknown", db.execute("""
             SELECT detail FROM progression WHERE source='CHECK@LAB-07//EX-02//filter-demo'
         """).fetchone()[0])
         self.data["progression"]["count"][0][1] = ["CMP:prevent-credential-disclosure"]
@@ -273,7 +274,7 @@ class ReviewTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid CMP reference"):
                 self.build()
             item[key] = original
-        del self.data["check-targets"]["CHECK@LAB-07//EX-03//replay-demo"]
+        del self.data["check-targets"]["api-count"]
         with self.assertRaisesRegex(ValueError, "Map every check"):
             self.build()
 

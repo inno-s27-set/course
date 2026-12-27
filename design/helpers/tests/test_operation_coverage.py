@@ -110,3 +110,54 @@ def test_invalid_solution_objectives(example):
                    dict(knowledge=[dict(item=last["tools"][0], actions=["apply"])])]:
         with pytest.raises(ValueError):
             prepare_check(dict(check, operations=[first, dict(last, **change)]), registry)
+
+
+def test_validation_uses_supplied_registry(example):
+    from plans import validate_activity
+
+    registry = load_registry(HELPERS.parent)
+    activity = example["activity"]
+    level, = activity["operations"][0]["competencies"]
+    registry["levels"].remove(level)
+    with pytest.raises(ValueError, match="Unknown or conflicting operation references"):
+        validate_activity(activity, False, "ACT@LAB-04//EX-03//probe", registry)
+
+
+def test_checkpoint_operations_resolve_by_scoped_id():
+    from labs import resolve
+
+    course = HELPERS.parents[1]
+    op = resolve(course, "OP@LAB-04//EX-03//CHECK:route-demo//match-event")
+    check = resolve(course, "CHECK@LAB-04//EX-03//route-demo")
+    assert op == next(step for step in check["operations"] if step["key"] == "match-event")
+
+
+def test_route_demo_accepts_equivalent_methods_without_testing_tools():
+    from render.render_scope import instructor_checkpoint
+
+    exercise = export_nickel(HELPERS.parents[1] / "labs/lab-04/lab/lab.ncl")["exercises"]["EX-03"]
+    route, = exercise["checkpoint"]["checks"]
+    assert route["id"] == "CHECK@LAB-04//EX-03//route-demo"
+    assert "changed-case" not in route
+    explain, verify, match, diagnose = route["operations"]
+    assert "loopback request succeeds" in explain["result"]
+    assert "VM and laptop fail to connect" in explain["result"]
+    assert "loopback and its assigned IP" in verify["result"]
+    assert "direct response contains the expected poll ID" in verify["result"]
+    assert "time, path and response status" in match["result"]
+    assert "only the laptop fails" in diagnose["action"]
+    assert "VM success rules out loopback-only publication" in diagnose["result"]
+    assert diagnose["knowledge"][0]["actions"] == ["apply"]
+    assert all(not op.get("tools") for op in (explain, diagnose))
+    assert "Accept other methods, tools and orders" in "\n".join(instructor_checkpoint(exercise))
+
+    registry = load_registry(HELPERS.parent)
+    targets = check_targets(route)
+    for tools in (verify["tools"], [registry["tools"]["browser"]]):
+        verify["tools"] = tools
+        prepare_check(route, registry)
+        assert check_targets(route) == targets
+        events = list(scheduled_events(dict(id="PLAN-04", checks=[route])))
+        uses = [e for e in events if e.item.startswith("TOOL@")]
+        assert {e.item for e in uses} == set(tools + match["tools"])
+        assert all(e.role == "mention" for e in uses)

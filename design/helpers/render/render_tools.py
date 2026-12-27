@@ -8,8 +8,8 @@ from dataclasses import dataclass
 import re
 
 from format_views import format_page
-from plans import (CURRICULUM, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
-                   operation_ref_for_step, scheduled, validate_operation, wiki_path)
+from plans import (CURRICULUM, HELPERS, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
+                   load_registry, operation_ref_for_step, scheduled, validate_operation, wiki_path)
 from render.render_competencies import load_competencies
 
 OUTPUT = CURRICULUM / "tools.md"
@@ -74,11 +74,12 @@ def coverage(plan, profiles, tools):
         unknown.update(("Practised", "Assumed"))
     assess(None)  # Without a checkpoint, only prior weeks establish practice.
     steps = scheduled(plan)
+    registry = load_registry(HELPERS.parent) if steps else None
     ends = exercise_ends(steps)
     for i, activity in enumerate(steps):
         operations = activity_operations(activity)
         for op in operations:
-            validate_operation(op, activity.get("actor", "student"), activity["id"])
+            validate_operation(op, activity.get("actor", "student"), activity["id"], registry)
             role = op["role"]
             if role == "assume":
                 category = "Assumed"

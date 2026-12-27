@@ -25,6 +25,7 @@ No implementation available.
 - CAP@LAB-04//EX-01//baseline — Use SSH to inspect the assigned VM, requested commit and checkout.
   Build and deploy there.
   Probe the embedded running revision over VM loopback before any binding repair.
+  Include a missing-ID control.
 
 ### EX@LAB-04//EX-02
 
@@ -144,19 +145,6 @@ Supply host-labelled commands and a prepared log view to fit the [exercise budge
 - The pilot lacks a running API, application events and embedded build ID.
   Rehearse the stale build, bindings, direct requests and tunnel with a student account and laptop on the university network.
   VM smoke checks leave these controls unverified.
-- Check · CHECK@LAB-04//EX-01//build-demo — Use SSH to inspect the assigned VM, requested commit and checkout.
-  Build and deploy there.
-  Probe the embedded running revision over VM loopback before any binding repair.
-  Include a missing-ID control.
-- Check · CHECK@LAB-04//EX-03//route-demo — Inspect the running loopback-only publication on VM port 8080.
-  Add the assigned IP and redeploy, preserving loopback, upstream route, application code and poll data.
-  Bypass proxies and forwarding.
-  Keep method, path and port fixed.
-  VM loopback succeeds.
-  VM and laptop requests to the assigned IP fail to connect before repair.
-  All three return the poll after repair.
-  Separate connection failure from HTTP status.
-  Match the fresh laptop response to its application event.
 
 ## Gaps and verification
 

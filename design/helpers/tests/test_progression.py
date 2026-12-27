@@ -165,23 +165,23 @@ class PilotProgressionTests(unittest.TestCase):
         self.assertIn("No explain practice mapped", summary)
         self.assertIn("Check beyond expectation · apply", summary)
         self.assertIn("| Practises | apply | guided", self.row(item, "//save-locally-and-replace]"))
-        check = self.row(item, "//mount-demo]")
-        self.assertIn("| Checks | apply, explain | guided", check)
-        self.assertIn("changed case", check)
+        self.assertIn("| Checks | apply | guided", self.row(item, "CHECK:mount-demo//predict]"))
+        self.assertIn("| Checks | explain | guided", self.row(item, "CHECK:mount-demo//inspect-mount]"))
 
     def test_supplied_request_and_explanation_are_distinct(self):
-        self.assertIn("| Practises | unknown | guided", self.row("//request-loopback]", "#loopback-address)"))
+        self.assertIn("| Practises | unknown | guided", self.row("ACT@LAB-04//EX-02//probe]", "#loopback-address)"))
         item = "#loopback-only-publication)"
         self.assertIn("| Practises | explain | guided", self.row(item, "//explain-destinations]"))
-        self.assertIn("| Checks | explain, apply | guided", self.row(item, "//route-demo]"))
+        self.assertIn("| Checks | explain | guided", self.row(item, "CHECK:route-demo//explain-results]"))
+        self.assertIn("| Checks | apply | guided", self.row(item, "CHECK:route-demo//diagnose]"))
         self.assertNotIn("beyond expectation", self.row(item, "Proposed"))
 
     def test_lookup_requirement_does_not_count_as_key_assessment(self):
         self.assertIn("| Practises | apply | independent",
                       self.row("//predict-switch-counts]", "#latest-accepted-update)"))
         key = "#composite-key)"
-        lookup = self.row("//adapt-lookup]", key)
-        self.assertIn("| Requires | apply | independent", lookup)
-        self.assertIn("two-column lookup", lookup)
+        lookup = self.row("//select-key]", key)
+        self.assertIn("| Requires | apply | unknown", lookup)
+        self.assertIn("two-column lookup", self.row("//adapt-lookup]", "compare-rows"))
         self.assertIn("No apply check mapped", self.row(key, "Proposed"))
         self.assertIn("Expectation undecided", self.row("#moving-preserves-total)", "| pending |"))

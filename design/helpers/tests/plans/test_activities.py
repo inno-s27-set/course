@@ -5,7 +5,7 @@ from labs import load_lab
 from render.render_competencies import load_competencies
 from render.render_scope import activity_table, views
 from render.render_lab_readmes import render
-from plans import export_nickel, heading_anchor, load_plans, validate
+from plans import check_format, check_targets, export_nickel, heading_anchor, load_plans, validate
 
 from .support import PlanTestCase
 
@@ -82,8 +82,9 @@ class ActivityTests(PlanTestCase):
         self.assertIn("New materials.", plan["materials"])
         self.assertIn("New hint.", plan["instructions"])
         baseline = plan["lab"]["exercises"]["EX-01"]["checkpoint"]["checks"][0]
-        self.assertIn("New seed.", baseline["software-need"])
-        self.assertNotIn("New seed.", baseline["evidence"])
+        self.assertIn("New seed.", plan["lab"]["exercises"]["EX-01"]["capabilities"]["baseline"])
+        self.assertNotIn("software-need", baseline)
+        self.assertNotIn("New seed.", baseline["expected"])
 
     def test_checks_are_addressable_by_owner_and_local_id(self):
         probe = self.root / "checks.ncl"
@@ -124,7 +125,7 @@ class ActivityTests(PlanTestCase):
         exercise.write_text(exercise.read_text().replace(
             'r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic',
             '"LVL@CMP:inspect-stored-state//missing/basic"', 1))
-        with self.assertRaisesRegex(ValueError, "filter-demo: unknown assessed levels"):
+        with self.assertRaisesRegex(ValueError, "contract"):
             load_lab(labs / "lab-07")
 
     def test_checks_follow_exercises_then_submission_then_quiz(self):
@@ -139,7 +140,7 @@ class ActivityTests(PlanTestCase):
             "api-filter", "api-count", "report", "quiz"])
         self.assertEqual(checks[1]["checkpoint"], "EX@LAB-07//EX-02")
 
-        self.assertIn("LVL@CMP:inspect-stored-state//compare-rows/basic", checks[1]["assesses"])
+        self.assertIn("LVL@CMP:inspect-stored-state//compare-rows/basic", check_targets(checks[1])[1])
         curriculum = load_competencies()
         self.assertEqual(set(curriculum["pilot"]), {c["id"] for c in checks})
         self.assertEqual(curriculum["pilot"]["CHECK@LAB-07//EX-02//filter-demo"], ["Agreed", "Sample"])
@@ -150,10 +151,10 @@ class ActivityTests(PlanTestCase):
         rows = [line for line in table.splitlines() if line.startswith("|")][2:]
         self.assertEqual(len(rows), len(checks))
         for row, check in zip(rows, checks):
-            self.assertIn(f"{check['kind']} · {check['id']}", row)
-            self.assertIn(" ".join(check["evidence"].splitlines()), row)
-            self.assertIn(" ".join(check["limit"].splitlines()), row)
-            if "assesses" not in check:
+            self.assertIn(f"{check_format(check)} · {check['id']}", row)
+            self.assertIn(" ".join(check.get("expected", check.get("evidence")).splitlines()), row)
+            self.assertIn(" ".join(check.get("limitations", check.get("limit")).splitlines()), row)
+            if check_targets(check)[1] is None:
                 self.assertIn("Indicator levels unresolved", row)
 
     def test_checkpoint_reordering_preserves_identity_and_prompt_order(self):
@@ -175,7 +176,7 @@ class ActivityTests(PlanTestCase):
         for question in questions:
             self.assertIn(question["hint"], page)
             self.assertNotIn(question["hint"], student)
-            self.assertNotIn(question["evidence"], student)
+            self.assertNotIn(question["expected"], student)
 
     def test_multiline_actions_and_support_share_a_single_row(self):
         step = dict(id="predict", minutes=5, task="Predict.\nCompare.", support="Use A | B.\nRecord help.")
@@ -203,7 +204,8 @@ class ActivityTests(PlanTestCase):
         steps = {a["id"]: a for a in plan["activities"]}
         self.assertEqual(steps["ACT@LAB-07//EX-04//choose"]["requires"], [])
         self.assertIn("TOOL@TOPIC:browser//browser-devtools", steps["ACT@LAB-07//EX-03//explain"]["operations"][-1]["tools"])
-        self.assertEqual(steps["ACT@LAB-07//EX-04//choose"]["operations"][0]["role"], "guided")
+        self.assertEqual([op["role"] for op in steps["ACT@LAB-07//EX-04//choose"]["operations"]],
+                         ["assume", "guided"])
         self.assertFalse(any(any("TOOL@TOPIC:integration//lab-script" in op["tools"] for op in a["operations"]) for a in plan["activities"]))
         self.assertEqual([c["checkpoint"] for c in plan["checks"] if "checkpoint" in c],
                          [f"EX@LAB-07//EX-0{i}" for i in (1, 2, 3, 4, 4)])

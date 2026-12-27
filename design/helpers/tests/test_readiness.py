@@ -90,7 +90,7 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(self.evaluate(self.record)[1], "Passed in 97 min")
 
     def test_unresolved_learning_links(self):
-        self.plan["checks"][0]["assesses"] = ["LVL@CMP:missing//compare-rows/basic"]
+        self.plan["checks"][0]["operations"][0]["competencies"] = ["LVL@CMP:missing//compare-rows/basic"]
         gaps = design_gaps(self.plan, {})[1]
         self.assertTrue(any("CMP:missing" in gap for gap in gaps))
         self.assertTrue(any("../curriculum/competencies.ncl" in gap for gap in gaps))

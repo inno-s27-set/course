@@ -3,7 +3,7 @@ from copy import deepcopy
 
 from render.render_competencies import load_competencies, model
 from render.render_scope import topic_coverage, topic_memberships, views
-from plans import CURRICULUM, load_plans, validate
+from plans import CURRICULUM, check_targets, load_plans, validate
 
 from .support import PlanTestCase
 
@@ -39,10 +39,14 @@ class TopicTests(PlanTestCase):
         self.assertIn("| ACT@LAB-07//EX-03//compare | 2. Guided practice |", pages[self.records / "PLAN-07/README.md"])
         plans["count"]["lecture"].pop("activities")
         for step in plans["count"]["activities"]:
+            step.pop("teaching", None)
             for op in step["operations"]:
-                for key in ("requires", "introduces", "practises", "knowledge"):
+                for key in ("requires", "introduces", "competencies", "knowledge"):
                     op.pop(key, None)
         for entry in plans["count"]["checks"]:
+            for op in entry.get("operations", []):
+                op.pop("knowledge", None)
+                op.pop("competencies", None)
             entry.pop("items", None)
             entry.pop("knowledge", None)
             entry.pop("assesses", None)
@@ -54,10 +58,10 @@ class TopicTests(PlanTestCase):
     def test_partial_mapping_and_unspecified_help(self):
         plans = load_plans(self.root)
         plan = plans["persistence"]
-        del plan["checks"][0]["guidance"]
-        del plan["checks"][1]["items"]
-        del plan["checks"][1]["knowledge"]
-        del plan["checks"][1]["assesses"]
+        plan["checks"][0]["guidance"] = "unknown"
+        for op in plan["checks"][1]["operations"]:
+            op.pop("knowledge", None)
+            op.pop("competencies", None)
         page = views(plans, self.root)[self.records / "PLAN-03/README.md"]
         self.assertIn("| CHECK@LAB-03//EX-02//recovery-demo | Demonstration (unknown) |", page)
         self.assertNotIn("| CHECK@LAB-03//EX-04//mount-demo | Demonstration", page)
@@ -79,7 +83,7 @@ class TopicTests(PlanTestCase):
         self.assertIn("Unknown | Unknown | Unknown | Unknown", rows["CONCEPT@TOPIC:containers/storage//bind-mount"])
         self.assertIn("[ACT@LAB-03//EX-04//repair]", rows["CONCEPT@TOPIC:containers/storage//named-volume"])
         inspection = "\n".join(line for line in page.splitlines() if "CMP:inspect-stored-state" in line and "PLAN-07/" in line)
-        for slug in ("adapt-lookup", "save-choices", "repeat-lookup"):
+        for slug in ("adapt-lookup", "repeat-lookup"):
             self.assertIn(f"[ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) · OP@LAB-07//EX-02//ACT:inspect//{slug}", inspection)
         self.assertIn("[lookup]", inspection)
         plan["reviewed-items"] = ["CONCEPT@TOPIC:database//unknown"]
@@ -100,7 +104,7 @@ class TopicTests(PlanTestCase):
         self.assertEqual(load_competencies()["checks"]["staging"], {
             "CHECK@LAB-04//EX-01//build-demo": ["Proposed", "Sample"], "CHECK@LAB-04//EX-03//route-demo": ["Proposed", "Sample"]})
         self.assertEqual({
-            check["id"]: (check["checkpoint"], check["assesses"], check["guidance"])
+            check["id"]: (check["checkpoint"], sorted(check_targets(check)[1]), check["guidance"])
             for check in plan["checks"]
         }, {
             "CHECK@LAB-04//EX-01//build-demo": ("EX@LAB-04//EX-01", ["LVL@CMP:verify-deployment//match-build/basic"], "guided"),
@@ -190,15 +194,19 @@ class TopicTests(PlanTestCase):
             ("activities", "teaching", {"PRIN@TOPIC:database//unknown": "guided"}, "PRIN@TOPIC:database reference"),
             ("activities", "teaching", {"CONCEPT@TOPIC:containers/storage//named-volume": "graded"}, "teaching role"),
             ("activities", "teaching", {"OP@LAB-07//EX-01//ACT:start//missing": "guided"}, "teaching item"),
-            ("checks", "items", ["CMP:missing"], "CMP reference"),
-            ("checks", "items", ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:containers/storage//named-volume"], "distinct"),
-            ("checks", "guidance", "graded", "guidance"),
+            ("checks", "guidance", "graded", "Invalid solution"),
+            ("solution", "competencies", ["CMP:missing"], "Unknown or conflicting"),
+            ("solution", "knowledge", [{"item": "CONCEPT@TOPIC:containers/storage//named-volume",
+                                        "actions": ["apply"]}] * 2, "Duplicate knowledge"),
             ("activities", "minutes", 16, "activity minutes"),
         ]:
             with self.subTest(group=group, value=value):
                 plans = deepcopy(loaded)
-                records = plans["persistence"][group]
-                record = records if group == "lecture" else records[0]
+                if group == "solution":
+                    record = plans["persistence"]["checks"][0]["operations"][0]
+                else:
+                    records = plans["persistence"][group]
+                    record = records if group == "lecture" else records[0]
                 record[field] = value
                 with self.assertRaisesRegex(ValueError, error):
                     views(plans, self.root)

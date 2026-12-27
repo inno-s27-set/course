@@ -558,7 +558,8 @@ Standalone checks can declare `software-need` or explain why none is needed in `
 Put procedural instructions in activities.
 Omit IDs, activity pointers and eligibility flags.
 The schedule derives `CHECK@LAB-NN//EX-NN//<key>` from the owner and local field name.
-All questions follow the final operation, regardless of their display order.
+Resolve an individual solution step with `OP@LAB-NN//EX-NN//CHECK:<key>//<step>` in the lab index.
+All questions follow the final activity operation, regardless of their display order.
 Drafts may omit the checkpoint and show an incomplete status until they have at least one question.
 An empty checkpoint is invalid even on a draft.
 Omit `checkpoint` for lab submission checks and weekly quizzes.
@@ -605,31 +606,26 @@ Include predictions and explanations that can be shown on paper.
 | `tools`            | Selected tool references in this setting. Use `[]` for an action without a tool. Omit when undecided.                                      |
 | `requires`         | Concepts, principles or competencies needed before this action with the stated support                                                     |
 | `introduces`       | Learning the instruction makes available during this action                                                                                |
-| `practises`        | Learning students exercise with the indicated level of help                                                                                |
+| `knowledge`        | Concept or principle records with an `item` reference and a nonempty list of distinct `actions`                                            |
+| `competencies`     | Indicator levels exercised with the stated guidance                                                                                        |
 
-The last three lists are optional.
+Use direct registry references.
+Choose [knowledge actions](../model.md#what-students-should-retain) from `recognize`, `recall`, `explain` and `apply`.
 Give an item one role per operation.
-For a competency, select the indicator and level that describe the decision students make with the available help.
-All three lists accept level records or their IDs alongside concepts and principles.
-A bare competency leaves proficiency unresolved.
+The operation role determines whether each objective is assumed, introduced or practised.
+Use `requires` and `introduces` for additional links.
+If a prerequisite has its own knowledge action, describe that action in a separate `assume` operation.
+Keep broad activity links in `teaching` when the source leaves the action or proficiency level unresolved.
 
-For each concept or principle, optionally key `knowledge` by its registry ID and list one or more distinct [actions](../model.md#what-students-should-retain) from `recognize`, `recall`, `explain` and `apply`.
-Each key must already occur in one of the three lists above, or in `items` on a check.
-Omitting a key leaves its actions unknown.
-The review counts the link once even when it has several actions.
-
-Set `changed-case` to `true` for a changed case or `false` for a repeated one.
-Omit it if the comparison is unknown.
-Describe supplied rules, references or commands in `support` on the check or operation.
-An annotated operation inherits activity support unless it specifies its own.
-Keep guidance separate from case changes and retain the preparation review’s `procedure` and `changed-case` classifications.
+Describe assistance in `support` on the activity or operation.
+An operation inherits activity support unless it specifies its own.
+Use `changed-case` on activity operations when the comparison is known.
+In checks, describe the actual scenario in the prompt and solution.
 
 > **Example — Storage.**
-> In the [worked exercise and checks](fixtures/knowledge-demands.ncl), students copy an inspection command.
-> The command alone establishes no knowledge action.
-> They then predict and explain the effect of switching volumes with a printed rule.
-> The operation records `knowledge."%{reuse.id}" = ["apply", "explain"]`.
-> The prediction check records only `knowledge."%{reuse.id}" = ["apply"]` and leaves unaided recall open.
+> In the [mount demonstration](../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl), students predict which votes a different empty volume would expose.
+> The prediction applies the principle of volume reuse.
+> Explaining the observed lookup tests a separate action on the same principle.
 
 > **Example — Lecture Polls.**
 > In the [worked activity](fixtures/operation-levels.ncl), students follow a supplied query for poll 17.
@@ -654,15 +650,21 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >
 > ```nickel
 > {
->   operation-order = ["adapt-lookup"],
+>   operation-order = ["select-key", "adapt-lookup"],
 >   operation = {
+>     select-key = {
+>       action = "Identify the two filters for Ana’s vote in poll 17.",
+>       result = "The lookup needs both poll and voter.",
+>       role = "assume",
+>       tools = [],
+>       knowledge = [{ item = r.concepts.composite-key, actions = ["apply"] }],
+>     },
 >     adapt-lookup = {
 >       action = "Adapt the lookup to isolate Ana’s vote before the switch.",
 >       result = "The selected row shows A in poll 17.",
 >       role = "independent",
->       tools = [r.tools.psql.id],
->       requires = [r.concepts.composite-key.id],
->       practises = [r.competencies.inspect-stored-state],
+>       tools = [r.tools.psql],
+>       competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate],
 >     },
 >   },
 > }
@@ -741,15 +743,15 @@ let r = import "../../../../../design/registry.ncl" in
           result = "The predicted counts differ.",
           role = "independent",
           tools = [],
-          requires = ["CONCEPT@TOPIC:testing//test-oracle"],
+          requires = [r.concepts.test-oracle],
         },
         {
           key = "run-candidates",
           action = "Run the supplied candidates on that pair.",
           result = "Only one output agrees with the rule.",
           role = "guided",
-          tools = ["TOOL@TOPIC:python//python-interpreter"],
-          practises = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
+          tools = [r.tools.python-interpreter],
+          competencies = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
         },
       ],
     },
@@ -863,7 +865,8 @@ Follow the [teaching model](../model.md) when recording support, evidence and re
 Both reports use `weekly_events(plan)` to combine scheduled activities and checks with the evidence listed below.
 For [operation-based checks](fixtures/operation-checks.ncl), the index records each operation’s knowledge actions and indicator levels at the time of the check.
 The preparation report counts each target once per check and retains the operations that elicited it.
-A solution’s `requires` and `tools` describe that method. They create no entry requirements or assessment targets.
+A solution’s `requires` and `tools` describe that method.
+They create no entry requirements or assessment targets.
 Use `tested-tools` for explicit tool assessment.
 In activities, `requires` creates an assumption and `introduces` records an introduction.
 The operation role determines whether students practise the mapped objectives and how much guidance they receive.
@@ -969,7 +972,7 @@ An unsequenced activity link cannot establish that order.
 The report shows other exercises in the same lab for context.
 They cannot satisfy an exercise’s prerequisites.
 Unscheduled proposals, stack membership and check prompts earn no teaching credit.
-Only a check’s explicit `items` appear in the last column.
+For exercise checkpoints, the last column shows targets derived from the solution operations.
 Follow its link for the prompt and limits.
 An unplaced check has unknown order.
 Guidance left unspecified stays unknown.
@@ -989,7 +992,7 @@ uv run pytest design/helpers/tests/test_prerequisites.py
 > A student matches `POST /polls/17/vote` to the FastAPI route `POST /polls/{poll_id}/vote`, then follows the handler to the write.
 > FastAPI also manages application lifespan.
 > Locating the write requires no decision about startup or shutdown.
-> The `repeat-lookup` operation of `ACT@LAB-07//EX-02//inspect` assumes [source navigation](../competencies/cmp/locate-code.md).
+> The `locate-handler` operation of `ACT@LAB-07//EX-02//inspect` assumes [source navigation](../competencies/cmp/locate-code.md).
 > Guided practice in `ACT@LAB-07//EX-02//join` comes later.
 > The filter demonstration samples stored state, leaving independent navigation untested.
 

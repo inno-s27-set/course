@@ -79,7 +79,9 @@ Change teaching order by editing the content of the affected plans.
 Each plan with a summary check needs a matching target in `competencies.ncl`, such as `key = "count"` and `targets.count`.
 Schedule prerequisites first.
 Define course-wide proficiency expectations in the competency records.
-Name exact levels on operations in `requires`, `introduces` and `practises`, and on checks in `assesses`.
+Name exact indicator levels in `competencies` on activity and checkpoint operations.
+Use the activity operation’s role to distinguish assumptions, introductions and practice.
+Derive checkpoint targets from the solution operations.
 Derive weekly learning outcomes from scheduled practice.
 Give each activity and check a unique ID within the plan and classify each check by ID in `competencies.ncl`.
 Count each activity's minutes once and keep pilot totals aligned with the weekly schedule.

@@ -82,8 +82,8 @@ class LectureTests(PlanTestCase):
             (self.root / name).symlink_to(lecture / name)
         # Keep the lecture's relative imports intact when evaluating a modified session.
         text = (lecture / "session.ncl").read_text()
-        text = text.replace(" tools = [],", ' tools = ["TOOL@TOPIC:database//psql"],', 1)
-        text = text.replace("tools = [r.tools.pgadmin.id],", "", 1)
+        text = text.replace(" tools = [],", ' tools = [r.tools.psql],', 1)
+        text = text.replace("tools = [r.tools.pgadmin],", "", 1)
         source.write_text(text)
         session = export_nickel(source)
         self.assertNotIn("tools", session["activities"][0]["operations"][0])
@@ -112,7 +112,7 @@ class LectureTests(PlanTestCase):
             for entry in entries:
                 self.assertTrue(all(entry[key] for key in ("subject", "method", "level", "slide-id")))
         self.assertEqual([e["slide-id"] for e in steps[3]["coverage"]], ["filter", "join", "refresh"])
-        self.assertEqual([op["role"] for op in steps[3]["operations"]], ["introduce"] * 3)
+        self.assertEqual([op["role"] for op in steps[3]["operations"]], ["assume"] + ["introduce"] * 3)
         self.assertIn("tradeoff", steps[4]["coverage"][-1])
         self.assertEqual(steps[-1]["teaching"]["CONCEPT@TOPIC:testing//test-oracle"], "guided")
 

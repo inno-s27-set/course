@@ -185,10 +185,13 @@ def load_plans(root=PLANS):
             raise ValueError(f"Missing {ident}/plan.ncl")
     plans = {}
     registry = load_registry(root.parent)
+    contract = root / "plan.ncl"
+    if not contract.is_file():
+        contract = PLANS / "plan.ncl"
     for week, folder in enumerate(folders, 1):
         ident = folder.name
         path = folder / "plan.ncl"
-        plan = export_nickel(path, PLANS / "plan.ncl")
+        plan = export_nickel(path, contract)
         expected_quiz = f"QUIZ-{week:02}" if 2 <= week <= 10 else None
         if plan.get("quiz") != expected_quiz:
             raise ValueError(f"{ident} expects {expected_quiz or 'no quiz'}")
@@ -200,9 +203,9 @@ def load_plans(root=PLANS):
         plan.setdefault("status", "draft")
         plan.setdefault("requires", [])
         prepare_plan(plan, registry)
-        resolve_exercises(plan, design)
+        resolve_exercises(plan, design, registry)
         plans[key] = plan
-    validate(plans)
+    validate(plans, registry)
     return plans
 
 
@@ -288,7 +291,9 @@ def export_nickel(path, contract=None):
     # Callers mutate results (load_plans, index_lab, tests), so the cached
     # pristine value is never handed out: every return is a deep copy.
     resolved = Path(path).resolve()
-    resolved_contract = Path(contract).resolve() if contract else None
+    # Nickel identifies contracts by import path. Keep the checkout’s symlink spelling
+    # so repeated imports share the same registry-to-ID conversion.
+    resolved_contract = Path(contract).absolute() if contract else None
     sources = [resolved] + ([resolved_contract] if resolved_contract else [])
     fingerprint = source_fingerprint(sources)
     key = None
@@ -450,7 +455,7 @@ def prepare_plan(plan, registry):
         prepare_check(check, registry)
 
 
-def resolve_exercises(plan, design):
+def resolve_exercises(plan, design, registry):
     """Build the weekly view from the same validated exercises as the student pages."""
     from labs import index_lab
 
@@ -463,7 +468,7 @@ def resolve_exercises(plan, design):
         raise ValueError(f"Expected {ident}, found {spec['id']}")
     course = design.parent
     lab = ident.lower()
-    index = index_lab(course / "labs" / lab, spec)
+    index = index_lab(course / "labs" / lab, spec, registry)
     tasks = []
     plan["lab"] = dict(spec, tasks=tasks, routine=bool(spec["routine-minutes"]))
     plan["software-requirements"] = spec.get("software-requirements", [])
@@ -495,7 +500,9 @@ def resolve_exercises(plan, design):
         plan["activities"] = expanded
 
 
-def validate(plans):
+def validate(plans, registry=None):
+    if registry is None:
+        registry = load_registry(HELPERS.parent)
     seen = set()
     for key, plan in plans.items():
         lecture = plan.get("lecture", {})
@@ -509,12 +516,12 @@ def validate(plans):
             validate_tool_list(lecture, field)
         for check in plan.get("checks", []):
             if "operations" in check:
-                prepare_check(check, load_registry(HELPERS.parent))
+                prepare_check(check, registry)
                 continue
             validate_knowledge(check, check.get("items", []))
             validate_tool_list(check, "tested-tools")
             if "assesses" in check:
-                validate_assesses(check, catalogue_levels())
+                validate_assesses(check, registry["levels"])
         for entry in (plan, *scheduled(plan), *plan.get("checks", [])):
             if entry.keys() & {"variant", "variants", "software-variant", "software_variant"}:
                 raise ValueError(f"{key} cannot specify a weekly software variant")
@@ -552,10 +559,11 @@ def validate(plans):
             if tasks and minutes is not None and total != minutes:
                 raise ValueError(f"{key} allocates {total} of {minutes} {kind} minutes")
         if any(field in plan for field in ("activities", "checks")) or lecture.get("activities"):
-            validate_schedule(plan)
+            validate_schedule(plan, registry)
             for entry in scheduled(plan) + plan["checks"]:
                 needs = entry.keys() & {"software-need", "no-software"}
-                if ("software" in entry or len(needs) > 1 or ("exercise" in entry and needs) or any(
+                inherits = "exercise" in entry or ("checkpoint" in entry and "operations" in entry)
+                if ("software" in entry or len(needs) > 1 or (inherits and needs) or any(
                         not isinstance(entry[k], str) or not entry[k].strip() for k in needs)):
                     raise ValueError(f"Invalid software need at {entry['id']}")
                 if "exercise" in entry and (not isinstance(entry["exercise"], str)
@@ -688,7 +696,7 @@ def catalogue_levels():
     return load_registry(HELPERS.parent)["levels"]
 
 
-def validate_operation(op, actor, location):
+def validate_operation(op, actor, location, registry=None):
     learning = ("requires", "introduces", "practises")
     ident = op.get("id") if isinstance(op, dict) else None
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
@@ -708,7 +716,7 @@ def validate_operation(op, actor, location):
     validate_tool_list(op, "tools")
     objectives = "competencies" in op or isinstance(op.get("knowledge"), list)
     if objectives:
-        validate_targets(op, load_registry(HELPERS.parent))
+        validate_targets(op, registry if registry is not None else load_registry(HELPERS.parent))
     if any(not distinct(op.get(field, [])) for field in learning):
         raise ValueError(f"Invalid learning references at {location}")
     seen = set()
@@ -718,14 +726,14 @@ def validate_operation(op, actor, location):
             raise ValueError(f"Invalid or conflicting learning item {ref} at {location}")
         if folder:
             catalogue_title(ref, folder)
-        elif ref not in catalogue_levels():
+        elif ref not in (registry["levels"] if registry is not None else catalogue_levels()):
             raise ValueError(f"Invalid level reference {ref} at {location}")
         seen.add(ref)
     if not objectives:
         validate_knowledge(op, seen)
 
 
-def validate_activity(step, lecture, step_ref):
+def validate_activity(step, lecture, step_ref, registry=None):
     ident = step["id"]
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
     if not isinstance(ident, str) or not ACTIVITY_ID.fullmatch(ident) or step.get("key", slug) != slug:
@@ -765,14 +773,16 @@ def validate_activity(step, lecture, step_ref):
     for op in ops:
         slug = operation_slug(op) if isinstance(op, dict) else None
         location = f"{ident}//{slug}" if slug else ident
-        validate_operation(op, actor, location)
+        validate_operation(op, actor, location, registry)
         if op["id"].startswith("OP@"):
             expected = operation_ref(step_ref, op)
             if op["id"] != expected:
                 raise ValueError(f"{step_ref}: expected {expected}, found {op['id']}")
 
 
-def validate_schedule(plan):
+def validate_schedule(plan, registry=None):
+    if registry is None:
+        registry = load_registry(HELPERS.parent)
     key = plan["key"]
     lecture = plan.get("lecture", {})
     lecture_steps = lecture.get("activities", [])
@@ -791,7 +801,7 @@ def validate_schedule(plan):
     for position, step in enumerate(steps_in_order):
         in_lecture = position < len(lecture_steps)
         ref = lecture_activity_ref(plan["id"], activity_slug(step)) if in_lecture else step["id"]
-        validate_activity(step, in_lecture, ref)
+        validate_activity(step, in_lecture, ref, registry)
         if in_lecture and "exercise" in step:
             raise ValueError(f"Unscheduled exercise on lecture activity at {step['id']}")
         needs = step.get("requires", [])
@@ -843,6 +853,7 @@ def verify_checkout(course):
 def check_sources(root=PLANS):
     """Validate lecture sessions and weekly plans with the pinned labs checkout."""
     course = root.parents[1]
+    registry = load_registry(root.parent)
     for source in sorted((course / "lectures").glob("lecture-*/session.ncl")):
         session = export_nickel(source)
         if type(session.get("minutes")) is not int or session["minutes"] <= 0:
@@ -875,7 +886,7 @@ def check_sources(root=PLANS):
         earlier = set()
         plan_id = "PLAN-" + source.parent.name.removeprefix("lecture-")
         for step in session["activities"]:
-            validate_activity(step, True, lecture_activity_ref(plan_id, activity_slug(step)))
+            validate_activity(step, True, lecture_activity_ref(plan_id, activity_slug(step)), registry)
             if step["id"] in earlier or set(step.get("requires", [])) - earlier:
                 raise ValueError(f"{source}: invalid activity order at {step['id']}")
             earlier.add(step["id"])
