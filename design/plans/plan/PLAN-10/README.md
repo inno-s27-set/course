@@ -22,7 +22,8 @@ Quiz — QUIZ-10
   Verify the exam workspace](brief.md#exlab-10ex-02), [EX@LAB-10//EX-03 · 3.
   Investigate the failure](brief.md#exlab-10ex-03), [EX@LAB-10//EX-04 · 4.
   Justify and submit a repair](brief.md#exlab-10ex-04)
-- [Topic notes](../../../assessment/exam.md) · Reproducible bug reports
+- [Instructor notes](../../../assessment/exam.md)
+- Software Project — Reproducible bug reports
 
 ## Lecture · 90 min
 

@@ -33,7 +33,7 @@ See the [week 7 pilot inventory](plans/plan/PLAN-07/README.md) before considerin
 
 ### Week 7 pilot
 
-Review the [paper walkthrough and draft outcomes](plans/database.md#week-7-paper-walkthrough) before expanding the inventory.
+Review the [paper walkthrough and draft outcomes](delivery/trace-vote.md#week-7-paper-walkthrough) before expanding the inventory.
 Pilot the proposed 45 and 55 minutes, including the report and simulated claim review.
 
 ### Latest decisions
@@ -53,7 +53,7 @@ Pilot the proposed 45 and 55 minutes, including the report and simulated claim r
   No live trial has taken place.
 - Questions 125–140 developed the [paired counting investigations](curriculum/weeks.md#week-7-example-to-pilot), [scoring](assessment/assessment.md#week-7-counting-checks) and formative prompts.
   Labs 2–9 now schedule independent exercises within the 100-minute work budget.
-  Introduce [OpenObserve](plans/observability.md#introducing-openobserve) hands-on in week 4.
+  Introduce [OpenObserve](delivery/evaluate-evidence.md#introducing-openobserve) hands-on in week 4.
 - Questions 96–109 set [passing and reassessment rules](assessment/assessment.md#passing-criteria).
   All component minimums together yield 59/100, one point below the provisional course pass mark.
   Distinguish reassessment of a failed component from recovery of an overall shortfall.
@@ -94,7 +94,7 @@ The checker, web interface and deployment workflows are design decisions and pro
    The [November report](../meetings/meetings/30-11-26/report.md) explains earlier decisions.
 3. [Draft syllabus](../syllabus.md) for rationale and candidate skills.
    Later interview decisions supersede conflicting draft choices.
-   The topic notes linked from the course design contain the proposed labs, examples and assessment ideas.
+   See the [weekly plans](plans/README.md) for scheduled work and the [investigation cases](README.md#teaching-and-assessment-materials) for pilot ideas.
 4. The local `external/swp_26` describes 2026 assignments.
    The adjacent `external/swp-2026` contains a technology inventory for 47 teams.
    Neither establishes the 2027 rules or which skills students struggled with.
@@ -198,7 +198,7 @@ Question 52 assigned technical credit to verified behavior and configuration.
 TA spot checks are formative.
 Question 54 confirmed both student deployments in week 2 on a basic VM.
 Students clone their own fork and run the commands.
-Question 55 confirmed public lab forks and [HTTPS checkout on staging](plans/integration.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
+Question 55 confirmed public lab forks and [HTTPS checkout on staging](delivery/verify-release.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
 The shared Thursday deadline clarified during question 177 supersedes the original next-session deadline.
 Question 56 requires [short reports](assessment/assessment.md#required-lab-reports) with automatic completeness checks and occasional TA feedback.
 Question 57 allocates 90% of each graded lab to technical results and 10% to report completeness.
@@ -323,10 +323,10 @@ Provide progressive hints for request inspection, log lookup and source navigati
 
 ### Earlier observability practice · Questions 129–130
 
-Question 129 introduces [hands-on OpenObserve use](plans/observability.md#introducing-openobserve) in week 4 over an SSH tunnel after a week 1 demonstration and week 3 Compose logs.
+Question 129 introduces [hands-on OpenObserve use](delivery/evaluate-evidence.md#introducing-openobserve) in week 4 over an SSH tunnel after a week 1 demonstration and week 3 Compose logs.
 Introduce request correlation in week 5 and reuse it in week 7.
 Keep dashboard evaluation, traces and load evidence in week 9.
-Question 130 adopts a [guided comparison](plans/networking.md#worked-example) of VM and laptop requests with application logs before and after repair.
+Question 130 adopts a [guided comparison](delivery/verify-release.md#locate-a-failed-connection-from-the-laptop) of VM and laptop requests with application logs before and after repair.
 Use a successful request to check log visibility and inspect the published address to explain the failure.
 
 ### Week 7 verification · Questions 131–134
@@ -374,7 +374,7 @@ Student timings remain unverified.
 
 ### Live pilot readiness · Question 142
 
-Question 142 requires a fully working teaching application before the [live pilot](plans/database.md#week-7-live-pilot-prerequisites).
+Question 142 requires a fully working teaching application before the [live pilot](delivery/trace-vote.md#week-7-live-pilot-prerequisites).
 The instructor will discuss requirements separately and then build the product.
 Verify the working revision before introducing the teaching faults in the week 7 lab copy.
 
@@ -411,7 +411,7 @@ Existing deadlines, quiz scoring and formative follow-up still apply.
 
 ### Week 7 outcome inventory · Question 154
 
-Question 154 formalizes [five provisional outcomes](plans/database.md#provisional-outcomes-after-the-walkthrough) before the live pilot.
+Question 154 formalizes [five provisional outcomes](delivery/trace-vote.md#provisional-outcomes-after-the-walkthrough) before the live pilot.
 Each specifies prerequisites, practice, depth limits, satisfactory evidence and assessment coverage under shared rules for assistance.
 Keep the two investigation estimates provisional and count each activity once.
 

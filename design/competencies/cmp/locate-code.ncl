@@ -5,7 +5,7 @@
   description = "Given a user action and a component map, the student can find the code that makes a specified decision.",
   rationale = m%"
     A maintainer who can read a supplied function may still change the display when the shared calculation needs attention.
-    See the [architecture example](../../plans/architecture.md#proposed-teaching-and-assessment-for-agreed-outcomes).
+    See the [architecture example](../../delivery/trace-vote.md#find-the-first-wrong-value-on-the-return-path).
   "%,
   indicator-order = ["find-handler", "follow-calls", "show-responsibility"],
   indicators = {

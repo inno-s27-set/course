@@ -13,7 +13,7 @@ Use the [glossary](glossary.md) to look up a term.
 Students distinguish [concepts](glossary.md#concept) and use [principles](glossary.md#principle) to make predictions.
 
 > **Example.**
-> In the [Containers guide](plans/containers.md#worked-example), students distinguish a named volume from a container’s writable layer.
+> In the [replacement investigation](delivery/verify-release.md#check-what-survives-container-replacement), students distinguish a named volume from a container’s writable layer.
 > Students use the lifetime of each kind of storage to predict which files survive container replacement.
 > They inspect the running container to check the assumptions behind their prediction.
 
@@ -103,7 +103,7 @@ The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary
 
 > **Example — Lecture Polls.**
 > [A changed vote leaves the tally unchanged](../lectures/lecture-07/session.ncl).
-> The [browser comparison](plans/browser.md#proposal--compare-the-vote-exchange-with-the-results-page) asks whether the page agrees with the server.
+> The [browser comparison](delivery/trace-vote.md#compare-the-vote-exchange-with-the-results-page) asks whether the page agrees with the server.
 > The [stored vote investigation](plans/plan/PLAN-07/brief.md#exlab-07ex-02) asks what the stored choices imply.
 > Either question could also help investigate a different problem.
 
@@ -540,7 +540,7 @@ Describe supplied choices in the activity’s task or support text.
 | Exercise requires capability                                                                    | Specify any behavior, control or observation needed to complete the task.                    | Local `capabilities` record in the lab exercise                                                                     | Exercises affected by a gap                     |
 | Exercise requires prior learning                                                                | Explicit entry requirements apply before any of its activities.                              | Lab exercise `requires` plus review of its ordered actions                                                          | Exercises relying on an item                    |
 | Plan schedules activities and checks                                                            | Combine the lecture and lab schedules with the quiz link.                                    | Plan, lecture session, lab and exercise records                                                                     | Owning week                                     |
-| Plan recommends reading                                                                         | A page supplies background.                                                                  | Existing `notes` path, required with a target `level`                                                               | Plans pointing to a page                        |
+| Plan recommends reading                                                                         | A page supplies background.                                                                  | Optional instructor `notes` path and wiki `readings`                                                                 | Plans pointing to a page                        |
 | Week identifies plan                                                                            | Each teaching week has one plan.                                                             | `PLAN-NN` uses the two-digit week number.                                                                           | Weekly plan                                     |
 | Principle relates concepts                                                                      | The rule depends on these distinctions.                                                      | Existing concept links in the principle statement                                                                   | Principles using a concept                      |
 | Problem motivates teaching                                                                      | Use the observations available to students at this point.                                    | [Local problem](helpers/README.md#define-a-problem) in a plan, session, exercise or activity                        | Evaluated occurrences and their locations       |

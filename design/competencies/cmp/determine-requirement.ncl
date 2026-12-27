@@ -5,7 +5,7 @@
   description = "Given versioned rules and a concrete case, the student can identify the applicable expectation or explain why the rules cannot yield a unique answer.",
   rationale = m%"
     A reviewer can run a precise test against an obsolete rule or approve a change by silently choosing between incompatible requirements.
-    See the [quality example](../../plans/quality.md#instructor-example--a-requirement-changes).
+    See the [quality example](../../delivery/evaluate-evidence.md#instructor-example--a-requirement-changes).
   "%,
   indicator-order = ["match-scope", "derive-result", "resolve-conflict"],
   indicators = {

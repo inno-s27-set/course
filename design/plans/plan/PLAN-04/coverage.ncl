@@ -25,7 +25,6 @@ let rule = r.principles.loopback-only-publication.id in
 let network = [loop, port, rule, c.localize-reachability-failure, c.trace-behavior] in
 let tools = [t.ssh.id, t.curl.id, t.openobserve.id, t.docker-compose.id, c.verify-deployment] in
 let opening = [c.recover-service, c.inspect-stored-state, c.diagnose-discrepancy, c.prepare-change] in
-let guide = "design/plans/networking.md" in
 {
   assumptions = [claims.staging-patch, claims.inspect-container],
   entry = [],
@@ -57,7 +56,7 @@ let guide = "design/plans/networking.md" in
       "Scenario and intended coverage available. No slide sequence or worked lecture transcript.",
     review
       end
-      (guide ++ "#L3-L4")
+      "design/delivery/verify-release.md#L214-L215"
       "authored"
       "partial"
       network
@@ -81,7 +80,7 @@ let guide = "design/plans/networking.md" in
       "Connection trace identifies a laptop proxy while the VM reaches its assigned IP. No guaranteed preparation before route-demo.",
     review
       end
-      (guide ++ "#L20-L49")
+      "design/delivery/verify-release.md#L231-L260"
       "planned"
       "partial"
       network
@@ -89,7 +88,7 @@ let guide = "design/plans/networking.md" in
       "Worked example includes the laptop-only variant. Timing relative to the practical check is unclear.",
     review
       end
-      (guide ++ "#L54-L64")
+      "design/delivery/verify-release.md#L265-L268"
       "planned"
       "partial"
       network

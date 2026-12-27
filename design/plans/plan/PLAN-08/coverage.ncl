@@ -21,7 +21,6 @@ in
 let oracle = r.concepts.test-oracle.id in
 let latest = r.principles.latest-accepted-update.id in
 let total = r.principles.moving-preserves-total.id in
-let testing = "design/plans/testing.md" in
 let grading = "design/assessment/grading.md" in
 let opening = [c.inspect-stored-state, c.reconcile-metric, c.diagnose-discrepancy, c.evaluate-check, c.explain-transformation] in
 let ci = [c.interpret-ci-run, c.judge-compliance, t.github-actions.id] in
@@ -57,7 +56,7 @@ let checks = [oracle, total, latest, c.evaluate-check, c.evaluate-repairs] in
       "No slide sequence, workflow report or unit and browser demonstration beyond the focus.",
     review
       end
-      (testing ++ "#L3-L4")
+      "design/delivery/evaluate-evidence.md#L13-L14"
       "authored"
       "partial"
       checks
@@ -81,7 +80,7 @@ let checks = [oracle, total, latest, c.evaluate-check, c.evaluate-repairs] in
       "Requires comparing file contents and counting qualifying outcomes. Timely HTTP success alone misses a wrong file.",
     review
       end
-      (testing ++ "#L8-L32")
+      "design/delivery/evaluate-evidence.md#L18-L42"
       "planned"
       "partial"
       checks
@@ -97,7 +96,7 @@ let checks = [oracle, total, latest, c.evaluate-check, c.evaluate-repairs] in
       "Reverse order separates greatest from latest. Expected counts are calibration evidence. No student execution established.",
     review
       end
-      (testing ++ "#L36-L43")
+      "design/delivery/evaluate-evidence.md#L46-L53"
       "planned"
       "partial"
       checks

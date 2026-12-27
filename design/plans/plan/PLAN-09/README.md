@@ -22,7 +22,7 @@ Quiz — QUIZ-09
   Trace two requests](brief.md#exlab-09ex-02), [EX@LAB-09//EX-03 · 3.
   Count failed requests](brief.md#exlab-09ex-03), [EX@LAB-09//EX-04 · 4.
   Evaluate the results report](brief.md#exlab-09ex-04)
-- [Topic notes](../../../plans/observability.md) · Customer trial support
+- Software Project — Customer trial support
 
 ## Lecture · 90 min
 

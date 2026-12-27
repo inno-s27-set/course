@@ -11,7 +11,6 @@ let lookup = session.activity.lookup in
   key = "count",
   status = "draft",
   title = "Why does Ana’s vote still count for A after the total is fixed?",
-  notes = "../plans/database",
   swp = "Changed acceptance criteria",
   requires = ["handler", "persistence"],
   level = "Analyze",

@@ -100,33 +100,33 @@ Further uses may be missing.
 
 ### FastAPI
 
-- [W6 · lecture](../plans/plan/PLAN-06/plan.ncl#L13) — Mentioned
+- [W6 · lecture](../plans/plan/PLAN-06/plan.ncl#L12) — Mentioned
 
 <a id="tool-python-debugger"></a>
 
 ### Python debugger
 
-- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L27) — Demonstrated
-- [W6 · lecture](../plans/plan/PLAN-06/plan.ncl#L13) — Demonstrated
+- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L26) — Demonstrated
+- [W6 · lecture](../plans/plan/PLAN-06/plan.ncl#L12) — Demonstrated
 
 <a id="tool-browser"></a>
 
 ### Browser
 
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L28) — Mentioned
-- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L27) — Mentioned
+- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L26) — Mentioned
 - [W7 · ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · OP@LAB-07//EX-02//ACT:inspect//capture-switch · Preserve the Network log and capture Ana’s switch to B in poll 17.
 - [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · OP@LAB-07//EX-02//ACT:page//refresh-personal-choice · Refresh as Ana before closure and check her personal choice.
 - [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · OP@LAB-07//EX-02//ACT:page//close-and-switch-user · Close poll 17 as Mira and switch back to Ana.
 - [W7 · ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts · Refresh poll 17, identify the response that supplied the displayed counts and compare both sets of counts with the prediction. · guided
 - [W7 · ACT@LAB-07//EX-03//explain](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay · Refresh as Ana and compare the live results response with the replay. · guided
-- [W9 · lecture](../plans/plan/PLAN-09/plan.ncl#L13) — Mentioned
+- [W9 · lecture](../plans/plan/PLAN-09/plan.ncl#L12) — Mentioned
 
 <a id="tool-browser-devtools"></a>
 
 ### Browser DevTools
 
-- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L27) — Mentioned
+- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L26) — Mentioned
 - [W7 · ACT@LAB-07//EX-01//start](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-01//ACT:start//reload-and-match · Reload as Mira, check both polls and match the response ID to the logged request and revision. · guided
 - [W7 · ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) — Assumed · OP@LAB-07//EX-02//ACT:inspect//capture-switch · Preserve the Network log and capture Ana’s switch to B in poll 17.
 - [W7 · ACT@LAB-07//EX-02//join](../plans/plan/PLAN-07/README.md#operations-and-tools) — Practised · OP@LAB-07//EX-02//ACT:join//match-request-id · Match the vote response’s X-Request-ID to the server event. · guided
@@ -137,7 +137,7 @@ Further uses may be missing.
 
 ### Docker Compose
 
-- [W3 · staff-tools](../plans/plan/PLAN-03/plan.ncl#L27) — Staff supply
+- [W3 · staff-tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
 - [W3 · ACT@LAB-03//EX-01//baseline](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//record-baseline · Record both container IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//restart-hung-app · Inspect the project and logs and restart only the hung application. · guided
@@ -163,7 +163,7 @@ Further uses may be missing.
 
 ### pgAdmin
 
-- [W7 · lecture](../plans/plan/PLAN-07/plan.ncl#L27) — Demonstrated
+- [W7 · lecture](../plans/plan/PLAN-07/plan.ncl#L26) — Demonstrated
 - [W7 · keys](../../lectures/lecture-07/session.ncl#L35) — Demonstrated · OP@PLAN-07//ACT:keys//match-voter-account · Browse the choices and match a voter to an account.
 - [W7 · lookup](../../lectures/lecture-07/session.ncl#L79) — Demonstrated · OP@PLAN-07//ACT:lookup//filter-choices · Filter the choices by poll and voter.
 - [W7 · lookup](../../lectures/lecture-07/session.ncl#L79) — Demonstrated · OP@PLAN-07//ACT:lookup//join-accounts · Join accounts by voter ID.
@@ -234,20 +234,20 @@ Further uses may be missing.
 
 ### GitHub Actions
 
-- [W8 · lecture](../plans/plan/PLAN-08/plan.ncl#L13) — Mentioned
+- [W8 · lecture](../plans/plan/PLAN-08/plan.ncl#L12) — Mentioned
 
 <a id="tool-lab-script"></a>
 
 ### Course script (./lab)
 
-- [W3 · staff-tools](../plans/plan/PLAN-03/plan.ncl#L27) — Staff supply
+- [W3 · staff-tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
 - [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Assumed · OP@LAB-03//EX-04//ACT:repair//deploy-patch · Deploy the patched revision and verify its identity.
 
 <a id="tool-curl"></a>
 
 ### curl
 
-- [W3 · staff-tools](../plans/plan/PLAN-03/plan.ncl#L27) — Staff supply
+- [W3 · staff-tools](../plans/plan/PLAN-03/plan.ncl#L26) — Staff supply
 - [W3 · ACT@LAB-03//EX-01//baseline](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//record-baseline · Record both container IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//submit-save · Submit the prepared save for Bo. · guided
@@ -282,8 +282,8 @@ Further uses may be missing.
   Refresh the stream after each attempt. · guided
 - [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-03//ACT:retest//match-events · Match the responses to fresh application events. · guided
 - [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-03//ACT:retest//recheck-publication · Recheck the viewer publication and refresh it through SSH. · guided
-- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L27) — Mentioned
-- [W9 · lecture](../plans/plan/PLAN-09/plan.ncl#L13) — Demonstrated
+- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L26) — Mentioned
+- [W9 · lecture](../plans/plan/PLAN-09/plan.ncl#L12) — Demonstrated
 - [W10 · lecture](../plans/plan/PLAN-10/plan.ncl#L13) — Mentioned
 
 <a id="tool-python-interpreter"></a>
@@ -333,4 +333,4 @@ Further uses may be missing.
 
 ### pytest
 
-- [W8 · lecture](../plans/plan/PLAN-08/plan.ncl#L13) — Demonstrated
+- [W8 · lecture](../plans/plan/PLAN-08/plan.ncl#L12) — Demonstrated

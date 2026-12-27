@@ -46,9 +46,12 @@ def summary(plan, prefix, *, sections=False):
     else:
         lines = [f"**Implementation** · {brief}", "", f"**Lab exercises** · {exercises}"]
     if "notes" in plan:
-        topic = normpath(prefix + plan["notes"] + ".md")
-        notes = f"[Topic notes]({topic}) · {plan.get('swp', '')}"
+        notes_path = normpath(prefix + plan["notes"] + ".md")
+        notes = f"[Instructor notes]({notes_path})"
         lines.extend([f"- {notes}"] if sections else ["", notes])
+    if plan.get("swp"):
+        project = f"Software Project — {plan['swp']}"
+        lines.extend([f"- {project}"] if sections else ["", project])
     if plan.get("readings"):
         links = ", ".join(reading_link(ref, base) for ref in plan["readings"])
         lines.extend([f"- Wiki readings — {links}"] if sections else ["", f"**Wiki readings** · {links}"])

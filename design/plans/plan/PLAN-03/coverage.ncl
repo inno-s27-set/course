@@ -58,7 +58,7 @@ let quiz-items = [c.prepare-change, c.interpret-ci-run, c.verify-deployment, c.r
       "Schedule describes a timeline, diagrams and transcripts. Separate presentation materials unavailable.",
     review
       end
-      "design/plans/containers.md#L3-L4"
+      "design/delivery/verify-release.md#L180-L181"
       "authored"
       "partial"
       storage
@@ -82,7 +82,7 @@ let quiz-items = [c.prepare-change, c.interpret-ci-run, c.verify-deployment, c.r
       "Greenhouse example compares sources at one destination and introduces a two-part lookup key. No scheduled deadline.",
     review
       end
-      "design/plans/containers.md#worked-example"
+      "design/delivery/verify-release.md#check-what-survives-container-replacement"
       "planned"
       "partial"
       storage

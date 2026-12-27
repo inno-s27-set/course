@@ -536,14 +536,14 @@ def validate(plans, registry=None):
         if "check" in plan or "check-evidence" in plan:
             raise ValueError(f"{key} cannot define weekly checks")
         if "level" in plan:
-            required = ("notes", "swp", "level", "limit")
+            required = ("swp", "level", "limit")
             focus = (plan.get("lecture") or plan.get("lab", {})).get("focus")
             if not all(plan.get(k) for k in required) or not focus or not plan.get("lab", {}).get("tasks"):
                 raise ValueError(f"{key} needs a complete problem and scope")
         if "level" in plan and plan["level"] not in LEVELS:
             raise ValueError(f"Invalid level for {key}")
         if "notes" in plan and not (CURRICULUM / (plan["notes"] + ".md")).is_file():
-            raise ValueError(f"Invalid topic link for {key}")
+            raise ValueError(f"Invalid instructor notes link for {key}")
         readings = plan.get("readings", [])
         if not distinct(readings) or any(ref not in wiki_readings() for ref in readings):
             raise ValueError(f"Invalid wiki readings for {key}: {readings}")

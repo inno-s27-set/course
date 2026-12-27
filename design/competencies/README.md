@@ -10,7 +10,7 @@ They can learn agent workflows in SWP.
 
 ## When to add a competency
 
-Use these proposed rules when reviewing a [topic outcome](../curriculum/topic-outcomes.md#boundaries-by-topic).
+Use these proposed rules when deciding whether an operation needs its own competency.
 Give an outcome its own CMP when all four answers are yes.
 
 1. **Use.**
@@ -25,7 +25,7 @@ Give an outcome its own CMP when all four answers are yes.
 
 Keep prescribed steps in the exercise instructions.
 If only the tool changes, add an example to the existing record.
-Use the topic review for guided work, background knowledge and deferred outcomes.
+Use [weekly operations](../plans/README.md) to distinguish guided practice from independent decisions.
 Decide separately whether every student will be assessed.
 
 > **Example.**
@@ -77,7 +77,7 @@ Regenerate with render_competency_records.py.
 
 ## How the targets fit together
 
-Each [independent action in the topic review](../curriculum/topic-outcomes.md#independent-actions) has a record, including skills that the exam may never sample.
+The records include skills that the exam may never sample.
 The same exercise can reveal different needs for practice.
 
 > **Example — Lecture Polls.**
@@ -90,8 +90,7 @@ The same exercise can reveal different needs for practice.
 
 We recommend adopting the 14 proposed competencies outside the six required exam targets as explicit learning targets.
 Instructors still need to review the proposed scope and decide where to collect individual evidence.
-The [topic review](../curriculum/topic-outcomes.md#what-the-topic-review-changes) explains which practice the six newest proposals would replace and why each needs separate feedback.
-They add no mandatory visits or passing requirements.
+These proposals add no mandatory visits or passing requirements.
 
 **Recommend adopting CMP:judge-compliance and CMP:evaluate-check as separate targets.**
 A compliance verdict (CMP:judge-compliance) concerns the system’s behavior.

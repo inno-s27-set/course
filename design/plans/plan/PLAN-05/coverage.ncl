@@ -22,7 +22,6 @@ let auth = r.concepts.authorization.id in
 let access = [auth, c.verify-access-rule, c.diagnose-discrepancy, c.prevent-credential-disclosure] in
 let tools = [t.browser-devtools.id, t.openobserve.id, t.python-debugger.id, t.pytest.id, c.trace-behavior] in
 let opening = [c.trace-behavior, c.localize-reachability-failure, c.verify-deployment, c.recover-service] in
-let security = "design/plans/security.md" in
 {
   assumptions = [claims.trace-access],
   entry = [],
@@ -54,7 +53,7 @@ let security = "design/plans/security.md" in
       "No walkthrough, code trace or slides beyond the session focus.",
     review
       end
-      "design/plans/browser.md#L3-L4"
+      "design/delivery/trace-vote.md#L146-L147"
       "authored"
       "partial"
       tools
@@ -78,7 +77,7 @@ let security = "design/plans/security.md" in
       "Same-second requests require ID matching. No scheduled completion.",
     review
       end
-      (security ++ "#L3-L4")
+      "design/delivery/trace-vote.md#L15-L16"
       "authored"
       "partial"
       access
@@ -102,7 +101,7 @@ let security = "design/plans/security.md" in
       "Separate signed-in clients and expected file contents matter even when status indicates success.",
     review
       end
-      (security ++ "#L8-L34")
+      "design/delivery/trace-vote.md#L20-L46"
       "planned"
       "partial"
       access

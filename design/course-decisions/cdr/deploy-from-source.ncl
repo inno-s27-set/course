@@ -18,7 +18,7 @@
         Students connect over SSH, update the checkout from [their practice fork](#practice-forks) and run Docker Compose on the VM.
         They verify the deployed revision and troubleshoot failures.
 
-        The [lab plan](../../plans/integration.md#early-staging-exercises-proposal) introduces a supplied command before students perform the steps manually.
+        The [lab plan](../../delivery/verify-release.md#early-staging-exercises-proposal) introduces a supplied command before students perform the steps manually.
         Measure build time and test [retry behavior](../../delivery/lab-lifecycle.md#repeatable-staging-deployment-proposal) within the [lab budget](../../constraints/con/investigation-time.md).
       "%,
     },
@@ -26,7 +26,7 @@
       heading = "Practice forks",
       text = m%"
         Students fork [practice repositories](../../labs/lifecycle.md#repository-isolation) into personal GitHub accounts.
-        A public fork lets the VM [clone over HTTPS](../../plans/integration.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
+        A public fork lets the VM [clone over HTTPS](../../delivery/verify-release.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
         Keep unreleased incidents and solutions out of public forks.
         The [exam](../../assessment/exam.md#lab-10) uses an assigned repository.
       "%,

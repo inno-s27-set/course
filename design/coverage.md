@@ -1843,13 +1843,13 @@ Mount source, destination and write path
 - authored · partial · lab · Week 3 boundary · timing week-end · Lecture · Schedule describes a timeline, diagrams and transcripts.
   Separate presentation materials unavailable. · lectures/lecture-03/session.ncl · isolate through predict-source
 - authored · partial · lab · Week 3 boundary · timing week-end · Reading · Student reading identified without a completion point.
-  No earlier teaching credit. · design/plans/containers.md#L3-L4
+  No earlier teaching credit. · design/delivery/verify-release.md#L180-L181
 - authored · partial · lab · Week 3 boundary · timing week-end · Storage passage · Explains layers, volume reuse and bind mounts.
   Examples require comparing paths and IDs. · wiki/containers/storage.md#L5-L70
 - authored · partial · lab · Week 3 boundary · timing week-end · Worked investigation · Greenhouse example compares sources at one destination and introduces a two-part lookup key.
   No scheduled deadline. · wiki/examples/data-loss-after-redeployment.md#L8-L32
 - planned · partial · lab · Week 3 boundary · timing week-end · Transfer · The changed host directory asks about a bind mount.
-  Named-volume practice alone cannot establish familiarity with host paths. · design/plans/containers.md#worked-example
+  Named-volume practice alone cannot establish familiarity with host paths. · design/delivery/verify-release.md#check-what-survives-container-replacement
 - authored · unavailable · lab · Week 3 boundary · timing week-end · Pilot implementation · No runnable fixture, patch or keyed lookup in the lab.
   Exit codes, failure control and replacement command remain open. · labs/lab-03/lab/lab.ncl · software-requirements
 - authored · partial · lab · Week 3 boundary · timing week-end · Lab prompts · Project listing command present.
@@ -1876,14 +1876,14 @@ Mount source, destination and write path
 - authored · partial · lab · Week 4 boundary · timing week-end · Lecture · Scenario and intended coverage available.
   No slide sequence or worked lecture transcript. · lectures/lecture-04/session.ncl · problem, focus, introduce
 - authored · partial · lab · Week 4 boundary · timing week-end · Reading · Student reading and example linked without a completion point.
-  No prior teaching credit. · design/plans/networking.md#L3-L4
+  No prior teaching credit. · design/delivery/verify-release.md#L214-L215
 - authored · partial · lab · Week 4 boundary · timing week-end · Proxy and tunnel passages · Following the upstream requires URL components.
   Local forwarding requires distinguishing both loopback endpoints. · wiki/networking.md#L46-L78
 - authored · partial · lab · Week 4 boundary · timing week-end · Worked investigation · Connection trace identifies a laptop proxy while the VM reaches its assigned IP.
   No guaranteed preparation before route-demo. · wiki/examples/unreachable-forecast.md#L7-L29
 - planned · partial · lab · Week 4 boundary · timing week-end · Three-request comparison · Worked example includes the laptop-only variant.
-  Timing relative to the practical check is unclear. · design/plans/networking.md#L20-L49
-- planned · partial · lab · Week 4 boundary · timing week-end · Other proposals · Moving the client into a container and diagnosing port conflicts are proposed checks without scheduled prompts. · design/plans/networking.md#L54-L64
+  Timing relative to the practical check is unclear. · design/delivery/verify-release.md#L231-L260
+- planned · partial · lab · Week 4 boundary · timing week-end · Other proposals · Moving the client into a container and diagnosing port conflicts are proposed checks without scheduled prompts. · design/delivery/verify-release.md#L265-L268
 - authored · partial · lab · Week 4 boundary · timing week-end · Draft commands · Drafts specify probes and evidence.
   Host-labelled curl, deployment and build commands are promised without runnable lab invocations. · labs/lab-04/lab/exercises/exercise-02/exercise.ncl · capabilities.requests
 - authored · unavailable · lab · Week 4 boundary · timing week-end · Starter and rehearsal · No running API, application events, embedded build ID or binding patch to inspect.
@@ -1908,18 +1908,18 @@ Mount source, destination and write path
   Actual evidence and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-05.md · Draft coverage
 - authored · unavailable · lab · Week 5 boundary · timing week-end · Lecture · No walkthrough, code trace or slides beyond the session focus. · lectures/lecture-05/session.ncl · focus
 - authored · partial · lab · Week 5 boundary · timing week-end · Browser reading · No completion deadline.
-  The results-page example does not establish prior ownership practice. · design/plans/browser.md#L3-L4
+  The results-page example does not establish prior ownership practice. · design/delivery/trace-vote.md#L146-L147
 - authored · partial · lab · Week 5 boundary · timing week-end · Network panel · Demonstrates isolating one exchange and checking fresh state.
   Requires identifying method, URL and payload. · wiki/browser.md#L20-L30
 - authored · partial · lab · Week 5 boundary · timing week-end · Event correlation · Same-second requests require ID matching.
   No scheduled completion. · wiki/examples/wrong-temperature.md#L9-L22
 - authored · partial · lab · Week 5 boundary · timing week-end · Security reading · Linked without a deadline.
-  No prior teaching credit. · design/plans/security.md#L3-L4
+  No prior teaching credit. · design/delivery/trace-vote.md#L15-L16
 - authored · partial · lab · Week 5 boundary · timing week-end · Ownership and session passage · Explains identity, resource permission and session expiry.
   Status interpretation requires the API contract. · wiki/access.md#L3-L46
 - authored · partial · lab · Week 5 boundary · timing week-end · Download example · Separate signed-in clients and expected file contents matter even when status indicates success. · wiki/examples/wrong-file.md#L3-L16
 - planned · partial · lab · Week 5 boundary · timing week-end · Worked comparison · Expired session and voter readback extend the draft.
-  No scheduled order or guaranteed rehearsal. · design/plans/security.md#L8-L34
+  No scheduled order or guaranteed rehearsal. · design/delivery/trace-vote.md#L20-L46
 - authored · partial · lab · Week 5 boundary · timing week-end · Draft prompts · No activity IDs, API contract, runnable patch, debugger launch or authorization test command.
   The stack alone cannot establish pytest practice. · design/plans/plan/PLAN-05/brief.md · EX@LAB-05//EX-01–04
 - authored · unavailable · lab · Week 5 boundary · timing week-end · Starter · Running sessions, close action and state lookup missing.
@@ -1950,15 +1950,15 @@ Mount source, destination and write path
 - authored · unavailable · lab · Week 6 boundary · timing week-end · Lecture · Only a focus statement.
   No code walkthrough or ordered activities. · lectures/lecture-06/session.ncl · focus
 - authored · partial · lab · Week 6 boundary · timing week-end · Student reading · No scheduled completion point identified.
-  Linked passages receive no prior teaching credit. · design/plans/backend.md#L3-L4
+  Linked passages receive no prior teaching credit. · design/delivery/trace-vote.md#L227-L228
 - authored · partial · lab · Week 6 boundary · timing week-end · Debugger passage · Explains repeatable requests, frame selection and separate committed reads.
   Assumes route matching and target process identification. · wiki/backend.md#L3-L36
 - authored · partial · lab · Week 6 boundary · timing week-end · Worked trace · Compare predicted and observed service values on a private replay with its own ID.
   Requires matching builds and inputs. · wiki/examples/wrong-temperature.md#L29-L42
 - planned · partial · lab · Week 6 boundary · timing week-end · Local workflow · Proposed single-worker launch and staging log comparison use a count example.
-  No confirmed Week 6 launch configuration. · design/plans/backend.md#L38-L55
+  No confirmed Week 6 launch configuration. · design/delivery/trace-vote.md#L262-L279
 - planned · partial · lab · Week 6 boundary · timing week-end · Transfer limit · Wrong-choice diagnosis is separate from the status decision.
-  Its proposed branch cannot identify the Week 6 defect. · design/plans/backend.md#L63-L72
+  Its proposed branch cannot identify the Week 6 defect. · design/delivery/trace-vote.md#L287-L296
 - authored · partial · lab · Week 6 boundary · timing week-end · Draft prompts · No implementation, API contract, patch, seed reset, test command or assertions.
   Exercise sections do not establish operation order. · design/plans/plan/PLAN-06/brief.md · EX@LAB-06//EX-01–04
 - planned · partial · lab · Week 6 boundary · timing week-end · Starter requirements · Handler, staging events and resettable tests requested.
@@ -1986,7 +1986,7 @@ Mount source, destination and write path
 - authored · unavailable · quiz · QUIZ-07 · timing quiz-start · Quiz items · Blueprint only.
   Actual stimuli and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-07.md · Draft coverage
 - authored · partial · lab · Week 7 boundary · timing week-end · Reading · Prediction before exercise 2 proposed.
-  No completion deadline for the linked passages. · design/plans/database.md#L3-L14
+  No completion deadline for the linked passages. · design/delivery/trace-vote.md#L321-L332
 - authored · partial · lab · Week 7 boundary · timing week-end · Database passage · Keys, state and replacement require distinguishing identity and accepted order.
   No scheduled reading credit. · wiki/database.md#L5-L66
 - authored · partial · lab · Week 7 boundary · timing week-end · Meal example · Correct total and wrong allocation require checking the passenger within the flight. · wiki/examples/meal-counts.md#L3-L15
@@ -2027,19 +2027,19 @@ Mount source, destination and write path
   Actual inputs and alternatives unavailable. · assessment/quizzes/quiz/QUIZ-08.md · Draft coverage
 - authored · unavailable · lab · Week 8 boundary · timing week-end · Lecture · No slide sequence, workflow report or unit and browser demonstration beyond the focus. · lectures/lecture-08/session.ncl · focus
 - authored · partial · lab · Week 8 boundary · timing week-end · Reading · Student passages linked without a scheduled completion point.
-  No prior teaching credit. · design/plans/testing.md#L3-L4
+  No prior teaching credit. · design/delivery/evaluate-evidence.md#L13-L14
 - authored · partial · lab · Week 8 boundary · timing week-end · Test boundaries · Explains static checks, test scope and skipped execution.
   Assumes revision matching and reading expected values. · wiki/testing.md#L52-L86
 - authored · partial · lab · Week 8 boundary · timing week-end · Worked investigation · Requires comparing file contents and counting qualifying outcomes.
   Timely HTTP success alone misses a wrong file. · wiki/examples/wrong-file.md#L20-L28
 - planned · partial · lab · Week 8 boundary · timing week-end · Assertion comparison · Four runs proposed.
   Appended vote is prediction only.
-  Correct counts can still hide a change to the wrong voter. · design/plans/testing.md#L8-L32
+  Correct counts can still hide a change to the wrong voter. · design/delivery/evaluate-evidence.md#L18-L42
 - authored · partial · lab · Week 8 boundary · timing week-end · Practice repair table · Reverse order separates greatest from latest.
   Expected counts are calibration evidence.
   No student execution established. · design/assessment/grading.md#L95-L109
 - planned · partial · lab · Week 8 boundary · timing week-end · Support and order · Proposal asks for independent prediction and a no-switch control.
-  Draft EX-04 supplies directions and omits that control. · design/plans/testing.md#L36-L43
+  Draft EX-04 supplies directions and omits that control. · design/delivery/evaluate-evidence.md#L46-L53
 - authored · partial · lab · Week 8 boundary · timing week-end · Draft prompts · No implementation, commands, actual workflow, reports, patches or reset instructions.
   Within-exercise timing unresolved. · design/plans/plan/PLAN-08/brief.md · EX@LAB-08//EX-01–04
 - planned · partial · lab · Week 8 boundary · timing week-end · Starter · Browser journey, staging events and two repairs requested.
@@ -2070,13 +2070,13 @@ Mount source, destination and write path
 - authored · unavailable · lab · Week 9 boundary · timing week-end · Lecture · Focus statement only.
   No dashboard, log extract or trace timeline to inspect. · lectures/lecture-09/session.ncl · focus
 - authored · partial · lab · Week 9 boundary · timing week-end · Reading · Linked passages lack a scheduled completion point.
-  No earlier teaching credit. · design/plans/observability.md#L3-L4
+  No earlier teaching credit. · design/delivery/evaluate-evidence.md#L121-L122
 - authored · partial · lab · Week 9 boundary · timing week-end · Telemetry passage · Explains pre-dispatch IDs, ingestion delay, repeated errors and nested spans.
   Requires matching deployment and time window. · wiki/observability.md#L10-L43
 - authored · partial · lab · Week 9 boundary · timing week-end · Worked correlation · Two same-second requests distinguished by response ID.
   Timeout without response requires a different ID source. · wiki/examples/wrong-temperature.md#L9-L25
 - authored · partial · lab · Week 9 boundary · timing week-end · Quality reading · Linked examples have no deadline.
-  The latency target is illustrative. · design/plans/quality.md#L3-L10
+  The latency target is illustrative. · design/delivery/evaluate-evidence.md#L237-L244
 - authored · partial · lab · Week 9 boundary · timing week-end · Workload passage · Compares bursts with spaced starts and includes timeouts.
   Requires checking missing starts and computing fractions. · wiki/quality.md#L25-L48
 - authored · partial · lab · Week 9 boundary · timing week-end · Timing passage · Client transfer and handler duration use different endpoints.
@@ -2086,7 +2086,7 @@ Mount source, destination and write path
 - planned · partial · lab · Week 9 boundary · timing week-end · Closed-poll report · Illustration only.
   Ten sessions, 100 ms spacing and 1,000 measured starts.
   Correct complete bodies within 500 ms qualify. 989 falls short of 990.
-  Omitting two timeouts reverses the verdict. · design/plans/quality.md#L12-L47
+  Omitting two timeouts reverses the verdict. · design/delivery/evaluate-evidence.md#L246-L281
 - authored · partial · lab · Week 9 boundary · timing week-end · Draft prompts · No implementation, query, client invocation, dashboard snapshots or dispatch log.
   Within-exercise order unresolved. · design/plans/plan/PLAN-09/brief.md · EX@LAB-09//EX-01–04
 - planned · partial · lab · Week 9 boundary · timing week-end · Starter requirements · Shared identifiers, events, filters and dispatch times requested.
@@ -2103,9 +2103,9 @@ Mount source, destination and write path
   No specified staging latency target or prior proficiency inferred. · external/swp_26/Assignment_06.md#L181-L206
 - assumptions · CMP:trace-behavior · Prior staging and handler work expected.
   Timeout correlation without a response remains unverified. · design/plans/plan/PLAN-09/plan.ncl · requires
-- assumptions · TOOL@TOPIC:integration//git · Select a revision check only if evidence suggests stale deployment. · design/plans/observability.md#L111-L115
+- assumptions · TOOL@TOPIC:integration//git · Select a revision check only if evidence suggests stale deployment. · design/delivery/evaluate-evidence.md#L202-L206
 - assumptions · TOOL@TOPIC:containers/storage//docker · Select a service check if evidence suggests a stopped service.
-  No universal Docker requirement. · design/plans/observability.md#L111-L115
+  No universal Docker requirement. · design/delivery/evaluate-evidence.md#L202-L206
 
 ### PLAN-10
 

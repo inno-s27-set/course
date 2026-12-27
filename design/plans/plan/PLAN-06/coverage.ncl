@@ -18,7 +18,6 @@ let review = fun pos src kind extent targets topic note =>
     limits = note
   }
 in
-let backend = "design/plans/backend.md" in
 let opening = [c.verify-access-rule, c.trace-behavior, c.diagnose-discrepancy] in
 let trace = [c.trace-behavior, c.explain-transformation, c.locate-code, t.python-debugger.id] in
 let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect-stored-state] in
@@ -53,7 +52,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect-stored-state
       "Only a focus statement. No code walkthrough or ordered activities.",
     review
       end
-      (backend ++ "#L3-L4")
+      "design/delivery/trace-vote.md#L227-L228"
       "authored"
       "partial"
       trace
@@ -77,7 +76,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect-stored-state
       "Compare predicted and observed service values on a private replay with its own ID. Requires matching builds and inputs.",
     review
       end
-      (backend ++ "#L38-L55")
+      "design/delivery/trace-vote.md#L262-L279"
       "planned"
       "partial"
       trace
@@ -85,7 +84,7 @@ let stack = [t.fastapi.id, t.openobserve.id, t.pytest.id, c.inspect-stored-state
       "Proposed single-worker launch and staging log comparison use a count example. No confirmed Week 6 launch configuration.",
     review
       end
-      (backend ++ "#L63-L72")
+      "design/delivery/trace-vote.md#L287-L296"
       "planned"
       "partial"
       trace

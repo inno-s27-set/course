@@ -70,7 +70,7 @@ Supplied walkthroughs alone cannot establish changed-case practice.
 TASK-192 tracks evidence verification, including two planned introduction-only warnings outside the demand counts.
 
 - [Week 7 pgAdmin](../../coverage.md#item-43) models lookup.
-  The [local exercise uses psql](../../plans/database.md).
+  The [local exercise uses psql](../../delivery/trace-vote.md#find-the-changed-row-and-explain-both-counts).
   Verify whether students must operate pgAdmin before requiring practice in that tool.
 - [Week 9 aggregate, log event and trace span](../../coverage.md#item-71) groups three forms of evidence under an unresolved label.
   [Dashboard reconciliation and request tracing](../../plans/plan/PLAN-09/coverage.ncl) use different identities.

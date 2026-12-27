@@ -5,7 +5,6 @@
   key = "telemetry",
   status = "draft",
   title = "Poll results time out on staging",
-  notes = "../plans/observability",
   swp = "Customer trial support",
   requires = ["staging", "handler", "quality"],
   level = "Evaluate",

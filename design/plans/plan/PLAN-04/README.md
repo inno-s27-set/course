@@ -14,7 +14,7 @@ Prerequisites — [PLAN-02](../PLAN-02/README.md), [PLAN-03](../PLAN-03/README.m
 
 Quiz — QUIZ-04
 
-Use the [Networking example](../../../plans/networking.md#worked-example) to separate the client location from the destination address.
+Use the [Networking example](../../../delivery/verify-release.md#locate-a-failed-connection-from-the-laptop) to separate the client location from the destination address.
 
 See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [weekly learning outcomes](#weekly-learning-outcomes) and [assessment coverage](#assessment-coverage).
 
@@ -25,7 +25,7 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
   Verify the running build](brief.md#exlab-04ex-01), [EX@LAB-04//EX-02 · 2.
   Trace the unreachable request](brief.md#exlab-04ex-02), [EX@LAB-04//EX-03 · 3.
   Retest the route](brief.md#exlab-04ex-03)
-- [Topic notes](../../../plans/networking.md) · Release verification
+- Software Project — Release verification
 
 ## Lecture · 90 min
 
@@ -103,7 +103,7 @@ See [course progression](../../../curriculum/progression.md) for introductions, 
 Both hosts should reach the API while the administrative viewer stays private.
 Inspect the running loopback-only publication on VM port 8080.
 Compare it with the Caddy upstream route.
-Keep the [viewer tunnel](../../../plans/networking.md#staging-access-paths) separate from direct application requests.
+Keep the [viewer tunnel](../../../delivery/verify-release.md#staging-access-paths) separate from direct application requests.
 The 180-minute lab includes 100 minutes for the 3 exercises and 80 minutes for the shared routine.
 Send one direct HTTP request at a time.
 Bypass proxies and forwarding.

@@ -14,7 +14,7 @@ Prepare first-year students to work on a customer product in a summer Software P
 Students should be able to take responsibility for changes, including agent-generated changes, and explain what evidence supports their quality claims.
 
 Use individual practice instances with seeded voters and teachers.
-See [operating scenarios](../plans/security.md#two-operating-scenarios) for the limits of an individual deployment.
+See [operating scenarios](../delivery/trace-vote.md#two-operating-scenarios) for the limits of an individual deployment.
 
 The handoff succeeds when another instructor can select the intended starting state, teach the relevant concepts, run and reset the exercise, and grade an unfamiliar submission consistently with the course author.
 The instructor should know what help is allowed and which details students can look up.
@@ -124,7 +124,7 @@ The supervised exam frees the five independent hours previously reserved for pro
 
 - [AI assistance is prohibited](../constraints/con/ai-assistance.md) during all labs and exams.
   Follow the [rules for references, tools and human help](../delivery/independent-work.md) for each setting.
-  Use a [supplied patch and claim](../plans/quality.md#proposed-patch-review-exercise) to practice verification.
+  Use a [supplied patch and claim](../delivery/evaluate-evidence.md#proposed-patch-review-exercise) to practice verification.
   Operating a coding agent is outside the assessed scope.
 - [Lab grades](../assessment/assessment.md#evidence-for-each-component) allocate 90% to technical results and 10% to report completeness.
   Each student submits a [required mini-report](../assessment/assessment.md#required-lab-reports) checked automatically for completeness.
@@ -158,13 +158,13 @@ Students may already know which component causes the failure.
 If tests or patches are themselves under investigation, say so in the brief.
 Verification remains useful even with a trusted patch because students must establish what changed in their running instance.
 
-See [architecture outcomes and quiz examples](../plans/architecture.md) for the scope of documentation use and conflict recognition.
+See [request trace and quiz examples](../delivery/trace-vote.md#find-the-first-wrong-value-on-the-return-path) for the scope of documentation use and conflict recognition.
 
 ## Software quality
 
 Students interpret examples of quality requirements, run provided tests and judge whether the evidence supports a claim.
 Course staff supply both requirements and tests.
-See [quality outcomes A–H and proposed assessment](../plans/quality.md).
+See [latency criteria and sample verdicts](../delivery/evaluate-evidence.md#decide-whether-the-results-meet-a-latency-target).
 
 ## Lab conditions and prior knowledge
 
@@ -249,24 +249,14 @@ Treat the [conditional Git topics](../delivery/collaboration.md#conditional-git-
 
 Introduce users and permissions when needed and provide [early troubleshooting and a linked reference](../delivery/reference.md) from the first setup task.
 
+GitHub Actions builds and tests changes.
+Students [verify the deployed revision](../delivery/verify-release.md) after deploying from their fork over SSH with Docker Compose.
 Staging uses the VM IP address and port without a course domain.
-See [networking outcomes and investigation](../plans/networking.md).
+Staff supply the configuration and patches.
 
-See [Docker and containerization](../plans/containers.md) for supplied configurations, patch-based practice and checks.
-
-[GitHub Actions builds and tests changes](../plans/integration.md).
-Students deploy from their fork over SSH using Docker Compose on the staging VM.
-
-See [database inspection](../plans/database.md) for the introductory PostgreSQL and SQL scope.
-
-See [browser investigation](../plans/browser.md) for the scope of developer tools and browser automation.
-
-See [FastAPI debugging](../plans/backend.md) for a proposed local workflow and its connection to observability.
-
-Use a modular monolith for the proposed lab walkthrough.
-See [observability](../plans/observability.md) for the proposed OpenObserve investigation and lecture scope.
-
-See [security cases](../plans/security.md) for the proposed deployment and access control examples.
+In the proposed modular monolith, students [trace a vote](../delivery/trace-vote.md) from a browser request through FastAPI to PostgreSQL.
+They check permissions, inspect the stored choice and compare the response with the page.
+They can then [evaluate a repair](../delivery/evaluate-evidence.md) using tests, OpenObserve events and workload reports.
 
 See [assessment and passing criteria](../assessment/assessment.md) for the lab and quiz requirements, provisional weights and open exam minimums.
 The overall pass mark is provisionally 60%.

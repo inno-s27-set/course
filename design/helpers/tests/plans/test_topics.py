@@ -26,6 +26,7 @@ class TopicTests(PlanTestCase):
             self.assertIn(ref, row)
             if source == "CHECK@LAB-03//EX-04//mount-demo":
                 self.assertNotIn("PRIN@TOPIC:containers/storage//restart-preserves-writable-layer", row)
+        self.assertIn("Software Project — Reproducible configuration", page)
         self.assertIn("Lecture · 90 min", page)
         self.assertIn("Lab · 180 min", page)
         self.assertEqual([m for m, _ in plans["persistence"]["lab"]["tasks"]], [5, 10, 35, 50])
@@ -34,7 +35,6 @@ class TopicTests(PlanTestCase):
 
     def test_reading_and_actions_alone_do_not_imply_roles(self):
         plans = load_plans(self.root)
-        plans["setup"]["notes"] = "../plans/containers"
         pages = views(plans, self.root)
         self.assertIn("| ACT@LAB-07//EX-03//compare | 2. Guided practice |", pages[self.records / "PLAN-07/README.md"])
         plans["count"]["lecture"].pop("activities")
@@ -65,7 +65,6 @@ class TopicTests(PlanTestCase):
 
     def test_topic_evidence_and_gaps(self):
         plans = load_plans(self.root)
-        plans["setup"]["notes"] = "../plans/containers"
         plan = plans["persistence"]
         plan["reviewed-items"] = ["CONCEPT@TOPIC:containers/storage//container-writable-layer"]
         page = views(plans, self.root)[CURRICULUM / "topic-coverage.md"]

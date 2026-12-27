@@ -43,10 +43,8 @@ See the [lab authoring guide](labs/README.md) for ownership and specifications a
 
 The TA workload study cannot establish timings for Lecture Polls.
 
-- Find teaching scope, guided cases and proposed checks for [containers](plans/containers.md), [networking](plans/networking.md), [database inspection](plans/database.md) and [integration](plans/integration.md).
-- Follow a request through the [browser](plans/browser.md), [architecture](plans/architecture.md), [backend](plans/backend.md) and [observability](plans/observability.md) teaching plans.
-- Compare the proposed cases and checks for [quality](plans/quality.md), [security](plans/security.md) and [testing](plans/testing.md).
-- Review [which topic outcomes students should perform independently](curriculum/topic-outcomes.md) and the estimated practice time.
+- Rehearse how to [verify a release](delivery/verify-release.md), [trace a vote](delivery/trace-vote.md) and [evaluate evidence for a repair](delivery/evaluate-evidence.md).
+- Review [competency expectations](curriculum/expectations.md) and [weekly progression](curriculum/progression.md).
 - Compare the [teaching notes](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
 - Check the [assumptions about incoming students](assumptions/asm/prior-tool-experience.md) when sizing [independent work](delivery/independent-work.md#what-students-change).
 - Consult the [assessment handoff](handoff.md) for open assessment questions.
@@ -61,10 +59,10 @@ Use `members` to include a term defined elsewhere.
 Put short illustrations in the section’s `examples` array.
 Give a [worked investigation](../wiki/CONTRIBUTING.md#writing-a-worked-investigation) its own page when readers should be able to find it independently.
 
-Describe scope, expected independence and the relevant competencies in the [topic outcomes](curriculum/topic-outcomes.md).
+Describe what students can do independently in the [competency records](competencies/README.md).
 Maintain professional task mappings and evidence gaps in [competencies.ncl](curriculum/competencies.ncl).
-Record guided cases and teaching proposals in the relevant teaching plan, such as the [storage plan](plans/containers.md).
-Label unscheduled proposals.
+Link each operation to the concepts and principles students use and the competency levels they practise.
+Use the generated [topic coverage review](curriculum/topic-coverage.md) to see where those links occur.
 Record lab activities and checks in [lab specifications](labs/README.md#lab-owned-nickel-specifications) and grading rules in [assessment](assessment/assessment.md).
 Only explicit teaching and check records establish [coverage](helpers/README.md#review-topic-coverage-by-week).
 Topic membership and reading links alone establish none.
@@ -83,7 +81,7 @@ Topic membership and reading links alone establish none.
 | What changed?                                            | Where to record it                                                                                                                                          |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A term or abbreviation needs clarification               | Update the [glossary](glossary.md). Update the [model](model.md) when relationships change.                                                                 |
-| A subject needs its own scope and worked example         | Follow the [topic and teaching plan guidance](#topics-and-teaching-plans).                                                                                  |
+| A new investigation needs a worked example              | Follow the [topic and teaching plan guidance](#topics-and-teaching-plans).                                                                                  |
 | Students use another client for the same action          | Follow the [tool rules](helpers/README.md#edit-a-tool) and list the client in the activity operation’s `tools` array.                                       |
 | Students perform an action within an activity            | Follow the [operation rules](helpers/README.md#activity-operations). Keep session instructions with the [activity](helpers/README.md#schedule-an-exercise). |
 | A student task has a distinct goal and observable result | [Write an exercise for its lab](helpers/README.md#schedule-an-exercise) and schedule it in the lab plan.                                                    |

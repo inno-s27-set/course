@@ -280,7 +280,7 @@ Use `r.tools.docker-compose.title` for a label and `r.tools.docker-compose.id` f
 Lab contracts also accept term records in tool and learning item lists and export their IDs.
 Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
 List them in a plan’s optional `readings` array to link them from the weekly plan and scope review.
-Keep the plan’s `notes` path for the instructor guide.
+Use the optional `notes` path for additional instructor guidance.
 
 > **Example.**
 > With `r` bound to the registry, add `readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment.id]` to a plan.

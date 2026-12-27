@@ -140,6 +140,6 @@ done
 
 After a move, search the repository for the old path and filename.
 Check incoming links and resolve outgoing links and heading anchors from each document's new location, including generated Markdown and HTML.
-In `plan.ncl`, write `notes` relative to `curriculum/scope.md` and omit the `.md` suffix.
+In `plan.ncl`, write optional instructor `notes` relative to `curriculum/scope.md` and omit the `.md` suffix.
 Resolve links embedded in pilot data or renderer text relative to the plan’s generated README.
 Fix links at the source and regenerate.

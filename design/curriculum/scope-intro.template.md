@@ -17,11 +17,11 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Students inspect a deployment in the staging lab and trace module calls in the handler lab.
   Staff supply infrastructure, diagrams and decision records.
 - **What gives way if labs run long?**
-  Measure both builds in [the revision lab](../plans/integration.md#early-staging-exercises-proposal), including SSH login and cloning the public fork over HTTPS on a basic VM.
+  Measure both builds in [the revision lab](../delivery/verify-release.md#early-staging-exercises-proposal), including SSH login and cloning the public fork over HTTPS on a basic VM.
   Students use a [supplied command](../course-decisions/cdr/deploy-from-source.md) in the revision and persistence labs, deploy manually in the staging lab and resume the command in subsequent practice labs.
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
-  In the staging lab, time the first [OpenObserve lookup](../plans/observability.md#introducing-openobserve) alongside the network checks.
+  In the staging lab, time the first [OpenObserve lookup](../delivery/evaluate-evidence.md#introducing-openobserve) alongside the network checks.
   See the [counting plan](../plans/plan/PLAN-07/README.md) for the timed steps and assessment coverage.
   See the [800-minute budget and pilot checkpoints](weeks.md#practice-budget) for proposed cuts and timing risks.
   In the telemetry lab, supply the dashboard filters if setup runs long.

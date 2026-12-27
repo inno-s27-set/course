@@ -13,7 +13,7 @@ The student can determine which checks ran for a change, where execution stopped
 ## Why it matters
 
 A release reviewer can match the right revision to staging yet mistake a missing API result for a failing assertion.
-See the [integration example](../../plans/integration.md#proposed-practice-and-checks).
+See the [integration example](../../delivery/verify-release.md#match-a-passing-run-to-the-deployed-revision).
 
 ## Proficiency by indicator
 

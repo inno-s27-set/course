@@ -13,7 +13,7 @@ Given versioned rules and a concrete case, the student can identify the applicab
 ## Why it matters
 
 A reviewer can run a precise test against an obsolete rule or approve a change by silently choosing between incompatible requirements.
-See the [quality example](../../plans/quality.md#instructor-example--a-requirement-changes).
+See the [quality example](../../delivery/evaluate-evidence.md#instructor-example--a-requirement-changes).
 
 ## Proficiency by indicator
 

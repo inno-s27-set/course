@@ -13,7 +13,7 @@ The student can check whether an aggregate counts the events or entities named i
 ## Why it matters
 
 A team can apply a threshold correctly and still overstate customer impact by counting several messages for one failure.
-See the [observability example](../../plans/observability.md#proposed-lab-and-individual-evidence).
+See the [observability example](../../delivery/evaluate-evidence.md#guidance-in-week-9).
 
 ## Proficiency by indicator
 

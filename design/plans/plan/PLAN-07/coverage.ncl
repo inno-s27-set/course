@@ -48,7 +48,7 @@ let repairs = [c.evaluate-check, c.evaluate-repairs, c.judge-compliance] in
       "Blueprint only. Actual stimuli and alternatives unavailable.",
     review
       end
-      "design/plans/database.md#L3-L14"
+      "design/delivery/trace-vote.md#L321-L332"
       "authored"
       "partial"
       counts

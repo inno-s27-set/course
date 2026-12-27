@@ -16,7 +16,8 @@ Prerequisites — [PLAN-10](../PLAN-10/README.md)
 
 - Implementation — [Instructor brief](brief.md)
 - Lab exercises — No exercises linked yet
-- [Topic notes](../../../assessment/exam.md) · Technical handover
+- [Instructor notes](../../../assessment/exam.md)
+- Software Project — Technical handover
 
 ## Defense · 180 min
 

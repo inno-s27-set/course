@@ -8,7 +8,7 @@ Follow the [rules for independent work](independent-work.md) when choosing refer
 
 ## Counting current votes
 
-Use the [current votes view](../plans/database.md#worked-example) with one row per poll and voter.
+Use the [current votes view](../delivery/trace-vote.md#find-the-changed-row-and-explain-both-counts) with one row per poll and voter.
 Filter by poll before grouping by choice.
 Count an absent choice as zero.
 If the source stores every change, select the latest accepted choice for each voter in that poll first.
@@ -39,7 +39,7 @@ Across labs, give fewer diagnostic hints and expect students to choose previousl
 Keep routine setup instructions and wiki access available throughout.
 
 For each investigation, identify the new operation, the earlier practice students can draw on and the decision they must make unaided.
-See the [week 9 example](../plans/observability.md#guidance-in-week-9).
+See the [week 9 example](../delivery/evaluate-evidence.md#guidance-in-week-9).
 
 ### Example from container recovery
 

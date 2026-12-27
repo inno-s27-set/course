@@ -23,11 +23,11 @@ They establish neither the 2027 requirements nor how often students struggled wi
   Students inspect a deployment in the staging lab and trace module calls in the handler lab.
   Staff supply infrastructure, diagrams and decision records.
 - **What gives way if labs run long?**
-  Measure both builds in [the revision lab](../plans/integration.md#early-staging-exercises-proposal), including SSH login and cloning the public fork over HTTPS on a basic VM.
+  Measure both builds in [the revision lab](../delivery/verify-release.md#early-staging-exercises-proposal), including SSH login and cloning the public fork over HTTPS on a basic VM.
   Students use a [supplied command](../course-decisions/cdr/deploy-from-source.md) in the revision and persistence labs, deploy manually in the staging lab and resume the command in subsequent practice labs.
   Budget the starting deployment within setup where needed and the repaired version within verification.
   Measure both on a VM still running the preceding lab before relying on these estimates.
-  In the staging lab, time the first [OpenObserve lookup](../plans/observability.md#introducing-openobserve) alongside the network checks.
+  In the staging lab, time the first [OpenObserve lookup](../delivery/evaluate-evidence.md#introducing-openobserve) alongside the network checks.
   See the [counting plan](../plans/plan/PLAN-07/README.md) for the timed steps and assessment coverage.
   See the [800-minute budget and pilot checkpoints](weeks.md#practice-budget) for proposed cuts and timing risks.
   In the telemetry lab, supply the dashboard filters if setup runs long.
@@ -123,7 +123,9 @@ Check your development environment](../plans/plan/PLAN-01/brief.md#exlab-01ex-01
 Run the vote counter](../plans/plan/PLAN-01/brief.md#exlab-01ex-02), [EX@LAB-01//EX-03 · 3.
 Review a patch and repeat the check](../plans/plan/PLAN-01/brief.md#exlab-01ex-03)
 
-[Topic notes](../delivery/lab-lifecycle.md) · Runnable foundation
+[Instructor notes](../delivery/lab-lifecycle.md)
+
+Software Project — Runnable foundation
 
 **Lecture · 90 min**
 
@@ -166,7 +168,9 @@ Trace the wrong results link](../plans/plan/PLAN-02/brief.md#exlab-02ex-02), [EX
 Review the link correction](../plans/plan/PLAN-02/brief.md#exlab-02ex-03), [EX@LAB-02//EX-04 · 4.
 Verify the deployed revision](../plans/plan/PLAN-02/brief.md#exlab-02ex-04)
 
-[Topic notes](../delivery/collaboration.md) · Individual contributions
+[Instructor notes](../delivery/collaboration.md)
+
+Software Project — Individual contributions
 
 **Lecture · 90 min**
 
@@ -214,7 +218,7 @@ Recover a stalled save](../plans/plan/PLAN-03/brief.md#exlab-03ex-02), [EX@LAB-0
 Compare restart and replacement](../plans/plan/PLAN-03/brief.md#exlab-03ex-03), [EX@LAB-03//EX-04 · 4.
 Verify the storage repair](../plans/plan/PLAN-03/brief.md#exlab-03ex-04)
 
-[Topic notes](../plans/containers.md) · Reproducible configuration
+Software Project — Reproducible configuration
 
 **Lecture · 90 min**
 
@@ -259,7 +263,7 @@ Verify the running build](../plans/plan/PLAN-04/brief.md#exlab-04ex-01), [EX@LAB
 Trace the unreachable request](../plans/plan/PLAN-04/brief.md#exlab-04ex-02), [EX@LAB-04//EX-03 · 3.
 Retest the route](../plans/plan/PLAN-04/brief.md#exlab-04ex-03)
 
-[Topic notes](../plans/networking.md) · Release verification
+Software Project — Release verification
 
 **Lecture · 90 min**
 
@@ -305,7 +309,7 @@ Trace a teacher session](../plans/plan/PLAN-05/brief.md#exlab-05ex-02), [EX@LAB-
 Inspect the ownership check](../plans/plan/PLAN-05/brief.md#exlab-05ex-03), [EX@LAB-05//EX-04 · 4.
 Check both teachers](../plans/plan/PLAN-05/brief.md#exlab-05ex-04)
 
-[Topic notes](../plans/browser.md) · Customer access
+Software Project — Customer access
 
 **Lecture · 90 min**
 
@@ -352,7 +356,7 @@ Trace a vote change](../plans/plan/PLAN-06/brief.md#exlab-06ex-02), [EX@LAB-06//
 Check the status repair](../plans/plan/PLAN-06/brief.md#exlab-06ex-03), [EX@LAB-06//EX-04 · 4.
 Test a switch after closure](../plans/plan/PLAN-06/brief.md#exlab-06ex-04)
 
-[Topic notes](../plans/backend.md) · Maintenance and architecture
+Software Project — Maintenance and architecture
 
 **Lecture · 90 min**
 
@@ -397,7 +401,7 @@ Change a vote](../plans/plan/PLAN-07/brief.md#exlab-07ex-02), [EX@LAB-07//EX-03 
 Explain two wrong results](../plans/plan/PLAN-07/brief.md#exlab-07ex-03), [EX@LAB-07//EX-04 · 4.
 Compare two repairs](../plans/plan/PLAN-07/brief.md#exlab-07ex-04)
 
-[Topic notes](../plans/database.md) · Changed acceptance criteria
+Software Project — Changed acceptance criteria
 
 Can the total be right when the choices are wrong?
 
@@ -445,7 +449,7 @@ Read the passing workflow](../plans/plan/PLAN-08/brief.md#exlab-08ex-02), [EX@LA
 Test each choice](../plans/plan/PLAN-08/brief.md#exlab-08ex-03), [EX@LAB-08//EX-04 · 4.
 Compare the candidate repairs](../plans/plan/PLAN-08/brief.md#exlab-08ex-04)
 
-[Topic notes](../plans/testing.md) · Release acceptance
+Software Project — Release acceptance
 
 **Lecture · 90 min**
 
@@ -492,7 +496,7 @@ Trace two requests](../plans/plan/PLAN-09/brief.md#exlab-09ex-02), [EX@LAB-09//E
 Count failed requests](../plans/plan/PLAN-09/brief.md#exlab-09ex-03), [EX@LAB-09//EX-04 · 4.
 Evaluate the results report](../plans/plan/PLAN-09/brief.md#exlab-09ex-04)
 
-[Topic notes](../plans/observability.md) · Customer trial support
+Software Project — Customer trial support
 
 **Lecture · 90 min**
 
@@ -537,7 +541,9 @@ Verify the exam workspace](../plans/plan/PLAN-10/brief.md#exlab-10ex-02), [EX@LA
 Investigate the failure](../plans/plan/PLAN-10/brief.md#exlab-10ex-03), [EX@LAB-10//EX-04 · 4.
 Justify and submit a repair](../plans/plan/PLAN-10/brief.md#exlab-10ex-04)
 
-[Topic notes](../assessment/exam.md) · Reproducible bug reports
+[Instructor notes](../assessment/exam.md)
+
+Software Project — Reproducible bug reports
 
 **Lecture · 90 min**
 
@@ -576,7 +582,9 @@ No AI assistance, peer help or sharing exam work.
 
 **Lab exercises** · No exercises linked yet
 
-[Topic notes](../assessment/exam.md) · Technical handover
+[Instructor notes](../assessment/exam.md)
+
+Software Project — Technical handover
 
 **Defense · 180 min**
 

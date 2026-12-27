@@ -22,7 +22,8 @@ Quiz — QUIZ-02
   Trace the wrong results link](brief.md#exlab-02ex-02), [EX@LAB-02//EX-03 · 3.
   Review the link correction](brief.md#exlab-02ex-03), [EX@LAB-02//EX-04 · 4.
   Verify the deployed revision](brief.md#exlab-02ex-04)
-- [Topic notes](../../../delivery/collaboration.md) · Individual contributions
+- [Instructor notes](../../../delivery/collaboration.md)
+- Software Project — Individual contributions
 
 ## Lecture · 90 min
 

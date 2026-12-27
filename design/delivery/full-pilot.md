@@ -38,7 +38,7 @@ Rehearse the stale build comparison on the assigned VM.
 
 **Missing — inspect revision-specific check results for a changed vote.**
 The specification supplies no executable changed-vote test for the workflow.
-Supply contrasting runs before using [the release comparison](../plans/integration.md#proposal--compare-a-passing-run-with-a-running-build).
+Supply contrasting runs before using [the release comparison](../delivery/verify-release.md#proposal--compare-a-passing-run-with-a-running-build).
 
 **Missing — inspect a decision across a call boundary.**
 The specification has no executable voting rule or repair patch.
@@ -68,6 +68,30 @@ Confirm the proposed diagram against the implementation, including teacher acces
 **Missing — account for every scheduled request in a timed run.**
 The pilot lacks an executable results endpoint, seeded workload and test.
 Verify the closed poll tally and check every response against it before evaluating timing.
+
+## Rehearse a changed case
+
+Time the guided attempt and the repeat separately with first-year students.
+Record which decisions staff supplied and how much time went to setup, resets, deployment, the debugger, the checker and TA waits.
+On the repeat, remove decision prompts and ask students to explain their choice of evidence.
+
+If the two attempts exceed the investigation budget, try prepared snapshots or prebuilt candidates first.
+Keep separate replays for the comparison and verification.
+If students still need prompts, reduce the number of decisions and repeat the trial.
+
+### Worked example — Lecture Polls
+
+Choose one substitution for a repeat within the existing investigation budget.
+These are trial options for instructors.
+
+| Decision | Changed case | How to make room |
+| --- | --- | --- |
+| Select the applicable rule | Change which release is active and ask whether the rules agree on a vote switch. | Replace a second voter ordering with two release cards. |
+| Interpret CI results | Compare a build failure with a test setup failure. Identify which checks never ran. | Use saved logs during deployment. |
+| Locate a decision | After finding the tally, find where voting closes. | Replace diagram annotation with source navigation. |
+| Verify recovery | Recover the API and then the web service. Check the original vote after each recovery. | Prepare both failures and time the readiness waits. |
+| Respond to credential exposure | Compare a draft containing a session cookie with a screenshot already shared. | Use synthetic excerpts instead of another session replay. |
+| Reconcile a metric | Count one request and then two from event lists that include duplicate records. | Use saved rows while the workload runs. |
 
 ## Environment checks
 
@@ -112,7 +136,7 @@ Check the database identity and refresh after a separate writer commits.
 ### Browser investigation
 
 **Unverified — inspect a vote acknowledgement and a results response.**
-On a student laptop, keep the owner and voter signed in separately for [the browser comparison](../plans/browser.md#proposal--compare-the-vote-exchange-with-the-results-page).
+On a student laptop, keep the owner and voter signed in separately for [the browser comparison](../delivery/trace-vote.md#compare-the-vote-exchange-with-the-results-page).
 Use the voter’s Network panel to read the vote acknowledgement and, after the owner closes voting, match a fresh results response to the poll on the refreshed page.
 
 ### Account separation
@@ -130,7 +154,7 @@ Confirm fixture reset, revision and test selection, and distinguish a failed ass
 ### Results trace
 
 **Unverified — trace one result across component boundaries.**
-On a student laptop, disable automatic retries and trace one owner request for [poll 17](../plans/architecture.md#worked-example) per run.
+On a student laptop, disable automatic retries and trace one owner request for [poll 17](../delivery/trace-vote.md#find-the-first-wrong-value-on-the-return-path) per run.
 Use the [local debugger](#local-debugging) to show the handler frame, service arguments, branch taken for each choice and returned counts.
 Inspect the encoded body, resume before timeout and match the fresh HTTP response to the settled page.
 Start with a correct build, restore the same closed poll and repeat at the same breakpoints with only the supplied response mapping defect enabled.

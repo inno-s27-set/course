@@ -68,12 +68,12 @@ let r = import "../registry.ncl" in
   stale-revision = {
     item = r.tools.git.id,
     scope = "Select a revision check only if evidence suggests stale deployment.",
-    source = "design/plans/observability.md#L111-L115",
+    source = "design/delivery/evaluate-evidence.md#L202-L206",
   },
   stopped-service = {
     item = r.tools.docker.id,
     scope = "Select a service check if evidence suggests a stopped service. No universal Docker requirement.",
-    source = "design/plans/observability.md#L111-L115",
+    source = "design/delivery/evaluate-evidence.md#L202-L206",
   },
   trace-handler = {
     item = r.competencies.trace-behavior.id,

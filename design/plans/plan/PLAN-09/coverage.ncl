@@ -19,8 +19,6 @@ let review = fun pos src kind extent targets topic note =>
   }
 in
 let timing = r.concepts.measurement-boundary.id in
-let obs = "design/plans/observability.md" in
-let quality = "design/plans/quality.md" in
 let trial = "external/swp_26/Assignment_06.md" in
 let opening = [c.interpret-ci-run, c.evaluate-check, c.judge-compliance, c.evaluate-repairs, c.inspect-stored-state] in
 let trace = [t.openobserve.id, c.trace-behavior, c.reconcile-metric] in
@@ -56,7 +54,7 @@ let load = [timing, c.judge-compliance, c.reconcile-metric] in
       "Focus statement only. No dashboard, log extract or trace timeline to inspect.",
     review
       end
-      (obs ++ "#L3-L4")
+      "design/delivery/evaluate-evidence.md#L121-L122"
       "authored"
       "partial"
       trace
@@ -80,7 +78,7 @@ let load = [timing, c.judge-compliance, c.reconcile-metric] in
       "Two same-second requests distinguished by response ID. Timeout without response requires a different ID source.",
     review
       end
-      (quality ++ "#L3-L10")
+      "design/delivery/evaluate-evidence.md#L237-L244"
       "authored"
       "partial"
       load
@@ -112,7 +110,7 @@ let load = [timing, c.judge-compliance, c.reconcile-metric] in
       "Timely status alone misses incorrect bodies. The download example has a different workload.",
     review
       end
-      (quality ++ "#L12-L47")
+      "design/delivery/evaluate-evidence.md#L246-L281"
       "planned"
       "partial"
       load

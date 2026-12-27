@@ -5,7 +5,6 @@
   key = "quality",
   status = "draft",
   title = "CI passes while a changed vote counts for the wrong choice",
-  notes = "../plans/testing",
   swp = "Release acceptance",
   requires = ["revision", "count"],
   level = "Evaluate",

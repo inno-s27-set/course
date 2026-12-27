@@ -22,7 +22,7 @@ Quiz — QUIZ-08
   Read the passing workflow](brief.md#exlab-08ex-02), [EX@LAB-08//EX-03 · 3.
   Test each choice](brief.md#exlab-08ex-03), [EX@LAB-08//EX-04 · 4.
   Compare the candidate repairs](brief.md#exlab-08ex-04)
-- [Topic notes](../../../plans/testing.md) · Release acceptance
+- Software Project — Release acceptance
 
 ## Lecture · 90 min
 

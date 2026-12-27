@@ -22,7 +22,7 @@ Quiz — QUIZ-05
   Trace a teacher session](brief.md#exlab-05ex-02), [EX@LAB-05//EX-03 · 3.
   Inspect the ownership check](brief.md#exlab-05ex-03), [EX@LAB-05//EX-04 · 4.
   Check both teachers](brief.md#exlab-05ex-04)
-- [Topic notes](../../../plans/browser.md) · Customer access
+- Software Project — Customer access
 
 ## Lecture · 90 min
 

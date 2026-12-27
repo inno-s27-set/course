@@ -14,7 +14,7 @@ Prerequisites — [PLAN-01](../PLAN-01/README.md), [PLAN-02](../PLAN-02/README.m
 
 Quiz — QUIZ-03
 
-Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../../plans/containers.md#worked-example) students use.
+Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../../delivery/verify-release.md#check-what-survives-container-replacement) students use.
 
 See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [weekly learning outcomes](#weekly-learning-outcomes) and [assessment coverage](#assessment-coverage).
 
@@ -26,7 +26,7 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
   Recover a stalled save](brief.md#exlab-03ex-02), [EX@LAB-03//EX-03 · 3.
   Compare restart and replacement](brief.md#exlab-03ex-03), [EX@LAB-03//EX-04 · 4.
   Verify the storage repair](brief.md#exlab-03ex-04)
-- [Topic notes](../../../plans/containers.md) · Reproducible configuration
+- Software Project — Reproducible configuration
 
 ## Lecture · 90 min
 

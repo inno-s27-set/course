@@ -29,7 +29,7 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
   Change a vote](brief.md#exlab-07ex-02), [EX@LAB-07//EX-03 · 3.
   Explain two wrong results](brief.md#exlab-07ex-03), [EX@LAB-07//EX-04 · 4.
   Compare two repairs](brief.md#exlab-07ex-04)
-- [Topic notes](../../../plans/database.md) · Changed acceptance criteria
+- Software Project — Changed acceptance criteria
 
 Can the total be right when the choices are wrong?
 
