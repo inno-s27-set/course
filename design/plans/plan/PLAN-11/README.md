@@ -34,3 +34,46 @@ Respond to a changed input, requirement or observation under the same independen
 Students may consult all diffs and choose their tools.
 Students who pass early in lab 10 are excused.
 Slot length remains provisional.
+
+## Weekly intent and evidence
+
+Compare the [plan](plan.ncl) with mapped opportunities.
+Only exact actions and levels match.
+Assumptions and checks establish no individual attainment.
+Missing checks invite review only.
+
+### Assumed on entry
+
+Undecided — knowledge, competencies, tools.
+
+- Background · CMP:run-known-revision — Have the frozen Week 10 revision and fixture ready before the individual slot.
+  No incoming diagnostic. ([design/assessment/exam.md#lab-11-timing-sheet](../../../../design/assessment/exam.md#lab-11-timing-sheet)).
+  Earlier weeks — Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned<br>Check · [W2 quiz · CHECK@QUIZ-02//q1](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · recognize · Identify the requested revision in a checkout log · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+  No live execution.<br>Check · [W2 quiz · CHECK@QUIZ-02//q2](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Select a checkout command for a supplied revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+  No live execution.<br>Check · [W2 quiz · CHECK@QUIZ-02//q5](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Select evidence of a clean run at the requested revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+  No live execution.<br>Check · [W3 quiz · CHECK@QUIZ-03//q5](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize · Identify the requested revision in a checkout log · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+- Background · Keep replay edits separate from the frozen submission — Use original inputs and both repairs while preserving submitted work. ([design/plans/plan/PLAN-11/plan.ncl · software-requirements](../../../../design/plans/plan/PLAN-11/plan.ncl)).
+  Earlier weeks — None mapped
+
+### Expected and scheduled outcomes
+
+Reproduce decisive evidence with tools of your choice.
+Predict both repairs on a changed case and choose a distinguishing check.
+Undecided — knowledge, competencies.
+None selected — tools.
+
+Introductions include demonstrations.
+Incidental tool use earns no practice credit.
+
+No outcomes or teaching mapped.
+
+### Preparation before use
+
+Compare the first use of each demand under the stated guidance.
+Unordered uses remain separate.
+Checks never supply preparation.
+Unsupported means no suitable preparation or assumption is mapped.
+Actual coverage remains unknown outside the [review limits](../../../coverage.md#plan-11).
+
+No requirements mapped.

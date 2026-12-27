@@ -67,6 +67,544 @@ Adapt supplied filters and interpret a supplied join.
 Keep the replay local.
 No patch deployment, debugger inspection or schema design is scheduled.
 
+## Weekly intent and evidence
+
+Compare the [plan](plan.ncl) with mapped opportunities.
+Only exact actions and levels match.
+Assumptions and checks establish no individual attainment.
+Missing checks invite review only.
+
+### Assumed on entry
+
+Undecided — knowledge, competencies, tools.
+
+- Background · CMP:trace-behavior — Prior request correlation and persistence practice expected. ([design/plans/plan/PLAN-07/plan.ncl · background](../../../../design/plans/plan/PLAN-07/plan.ncl)).
+  Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W5 quiz · CHECK@QUIZ-05//q1](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Check · [W6 quiz · CHECK@QUIZ-06//q2](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.<br>Check · [W6 quiz · CHECK@QUIZ-06//q5](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
+- Background · CMP:locate-code — First attempt before hints.
+  Week 6 asks for handler location without verifying unaided route matching. ([design/curriculum/week-7.md#L18-L36](../../../../design/curriculum/week-7.md#L18-L36)).
+  Earlier weeks — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
+
+### Expected and scheduled outcomes
+
+Predict the tally for another poll, adapt the supplied filter and explain what the original check missed.
+Undecided — tools.
+
+Introductions include demonstrations.
+Incidental tool use earns no practice credit.
+
+- **[Expected](plan.ncl)** · `PRIN@TOPIC:database//latest-accepted-update` · apply · No mapped introduction or check
+  - Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+  - Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · Attempt individually.
+    Record progress at ten minutes or the first hint.
+- **[Expected](plan.ncl)** · `PRIN@TOPIC:database//moving-preserves-total` · apply · No mapped introduction or check
+  - Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **[Expected](plan.ncl)** · `LVL@CMP:inspect-stored-state//compare-rows/intermediate` · No mapped introduction or check
+  - Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · changed case · Supply the two-column lookup for Ben in poll 17 and ask for Ana’s row.
+  - Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//repeat-lookup](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · Attempt individually.
+    Record progress at ten minutes or the first hint.
+- **Unknown mapping** · `CMP:explain-transformation` · level unknown
+  - Check · [W7 quiz · CHECK@QUIZ-07//q1](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Predict the valid vote branch · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:locate-code` · level unknown
+  - Check · [W7 quiz · CHECK@QUIZ-07//q2](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:trace-behavior` · level unknown
+  - Check · [W7 quiz · CHECK@QUIZ-07//q3](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Trace handler to service · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:diagnose-discrepancy` · level unknown
+  - Check · [W7 quiz · CHECK@QUIZ-07//q4](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+  - Practice · [W7 lecture · ACT@PLAN-07//forecast-counts](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Unknown mapping** · `CMP:verify-access-rule` · level unknown
+  - Check · [W7 quiz · CHECK@QUIZ-07//q5](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Apply an ownership rule · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Undecided** · `TOOL@TOPIC:database//pgadmin`
+  - Demonstration · [W7 lecture · PLAN-07/lecture](../../../../lectures/lecture-07/session.ncl) · planned
+  - Demonstration · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.
+  - Demonstration · [W7 lecture · OP@PLAN-07//ACT:lookup//filter-choices](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+    Show how to refresh after a committed change.
+  - Demonstration · [W7 lecture · OP@PLAN-07//ACT:lookup//join-accounts](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+    Show how to refresh after a committed change.
+  - Demonstration · [W7 lecture · OP@PLAN-07//ACT:lookup//rerun-after-switch](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+    Show how to refresh after a committed change.
+  - Demonstration · [W7 lecture · OP@PLAN-07//ACT:group//group-before-after](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
+    Ask which records would settle a dispute about an earlier vote.
+- **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown
+  - Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.
+  - Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
+- **Additional** · `CONCEPT@TOPIC:database//composite-key` · explain
+  - Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.
+  - Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
+- **Additional** · `CONCEPT@TOPIC:database//composite-key` · apply
+  - Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
+- **Unknown mapping** · `CONCEPT@TOPIC:database//current-state-and-event-history` · action unknown
+  - Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+  - Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
+    Ask which records would settle a dispute about an earlier vote.
+- **Unknown mapping** · `PRIN@TOPIC:database//latest-accepted-update` · action unknown
+  - Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+- **Additional** · `CONCEPT@TOPIC:database//current-state-and-event-history` · apply
+  - Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+- **Unknown mapping** · `CMP:inspect-stored-state` · level unknown
+  - Introduction · [W7 lecture · ACT@PLAN-07//lookup](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+    Show how to refresh after a committed change.
+  - Introduction · [W7 lecture · OP@PLAN-07//ACT:lookup//join-accounts](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+    Show how to refresh after a committed change.
+  - Practice · [W7 lab · ACT@LAB-07//EX-02//inspect](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · Attempt individually.
+    Record progress at ten minutes or the first hint.
+- **Additional** · `LVL@CMP:inspect-stored-state//select-record/basic`
+  - Introduction · [W7 lecture · OP@PLAN-07//ACT:lookup//filter-choices](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+    Show how to refresh after a committed change.
+- **Additional** · `LVL@CMP:inspect-stored-state//compare-rows/basic`
+  - Introduction · [W7 lecture · OP@PLAN-07//ACT:lookup//rerun-after-switch](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+    Show how to refresh after a committed change.
+  - Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//join-accounts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.
+  - Check · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//compare-choices](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Unknown mapping** · `CMP:reconcile-metric` · level unknown
+  - Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
+    Ask which records would settle a dispute about an earlier vote.
+- **Unknown mapping** · `PRIN@TOPIC:database//moving-preserves-total` · action unknown
+  - Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
+    Ask which records would settle a dispute about an earlier vote.
+  - Practice · [W7 lecture · ACT@PLAN-07//forecast-counts](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Additional** · `LVL@CMP:reconcile-metric//match-population/basic`
+  - Introduction · [W7 lecture · OP@PLAN-07//ACT:group//group-before-after](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
+    Ask which records would settle a dispute about an earlier vote.
+  - Practice · [W7 lab · OP@LAB-07//EX-03//ACT:compare//group-filtered-choices](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the grouping query and replay.
+    Ask for predictions before revealing output.
+  - Check · [W7 lab checkpoint · OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Unknown mapping** · `CONCEPT@TOPIC:testing//test-oracle` · action unknown
+  - Practice · [W7 lecture · ACT@PLAN-07//forecast-counts](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Additional** · `CONCEPT@TOPIC:testing//test-oracle` · apply
+  - Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+  - Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+  - Practice · [W7 lab · OP@LAB-07//EX-04//ACT:choose//choose-pair-predict](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Record whether the two-B example supplied the decision.
+  - Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:repeat-demo//predict-counts](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Additional** · `LVL@CMP:diagnose-discrepancy//explain-mechanism/basic`
+  - Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//trace-divergence](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+  - Practice · [W7 lab · OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Ask for a reason to revise the preferred explanation.
+  - Check · [W7 lab checkpoint · OP@LAB-07//EX-03//CHECK:replay-demo//compare-tallies](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Additional** · `LVL@CMP:evaluate-check//find-escape/basic`
+  - Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+  - Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:repeat-demo//compare-candidates](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:claim//bound-claim](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guidance unknown
+- **Additional** · `LVL@CMP:run-known-revision//start-and-check/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-01//ACT:start//start-and-launch](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply startup and reset commands.
+  - Practice · [W7 lab · OP@LAB-07//EX-01//ACT:start//reload-and-match](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply startup and reset commands.
+- **Incidental only** · `TOOL@TOPIC:integration//git`
+  - Incidental use · [W7 lab · OP@LAB-07//EX-01//ACT:start//start-and-launch](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-04//ACT:judge//run-both-functions](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-04//ACT:vary//predict-partner-output](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned
+- **Incidental only** · `TOOL@TOPIC:containers/storage//docker-compose`
+  - Incidental use · [W7 lab · OP@LAB-07//EX-01//ACT:start//start-and-launch](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned
+- **Incidental only** · `TOOL@TOPIC:python//uv`
+  - Incidental use · [W7 lab · OP@LAB-07//EX-01//ACT:start//start-and-launch](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-04//ACT:judge//run-both-functions](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-04//ACT:vary//predict-partner-output](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned
+- **Incidental only** · `TOOL@TOPIC:devshell//pnpm`
+  - Incidental use · [W7 lab · OP@LAB-07//EX-01//ACT:start//start-and-launch](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned
+- **Additional** · `LVL@CMP:trace-behavior//match-events/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-01//ACT:start//reload-and-match](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply startup and reset commands.
+  - Check · [W7 lab checkpoint · OP@LAB-07//EX-01//CHECK:baseline-check//match-request](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+  - Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//match-request-id](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.
+  - Check · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//match-switch](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Incidental only** · `TOOL@TOPIC:browser//browser-devtools`
+  - Incidental use · [W7 lab · OP@LAB-07//EX-01//ACT:start//reload-and-match](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned
+  - Incidental use · [W7 lab checkpoint · OP@LAB-07//EX-01//CHECK:baseline-check//match-request](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//capture-switch](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:join//match-request-id](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//match-switch](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Incidental use · [W7 lab · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned
+- **Incidental only** · `TOOL@TOPIC:shell//terminal-and-shell`
+  - Incidental use · [W7 lab · OP@LAB-07//EX-01//ACT:start//reload-and-match](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned
+  - Incidental use · [W7 lab checkpoint · OP@LAB-07//EX-01//CHECK:baseline-check//match-request](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:join//match-request-id](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//match-switch](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Incidental only** · `TOOL@TOPIC:browser//browser`
+  - Incidental use · [W7 lab checkpoint · OP@LAB-07//EX-01//CHECK:baseline-check//show-polls](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//capture-switch](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:page//refresh-personal-choice](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:page//close-and-switch-user](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned
+- **Undecided** · `TOOL@TOPIC:database//psql`
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · changed case · Supply the two-column lookup for Ben in poll 17 and ask for Ana’s row.
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//save-choices](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//repeat-lookup](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:join//join-accounts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//compare-choices](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Check · [W7 lab checkpoint · CHECK@LAB-07//EX-02//filter-demo](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Incidental use · [W7 lab · OP@LAB-07//EX-03//ACT:compare//group-filtered-choices](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W7 lab checkpoint · OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Check · [W7 lab checkpoint · CHECK@LAB-07//EX-03//replay-demo](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Incidental only** · `TOOL@TOPIC:devshell//vs-code`
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//locate-handler](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:join//trace-handler-write](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-02//ACT:page//follow-results-handler](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned
+- **Additional** · `LVL@CMP:locate-code//find-handler/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//trace-handler-write](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.
+- **Additional** · `LVL@CMP:locate-code//follow-calls/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-02//ACT:page//follow-results-handler](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Check the active account and closure state before interpreting the display.
+- **Additional** · `LVL@CMP:reconcile-metric//recompute-metric/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Check the active account and closure state before interpreting the display.
+  - Practice · [W7 lab · OP@LAB-07//EX-03//ACT:compare//predict-faulty-counts](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the grouping query and replay.
+    Ask for predictions before revealing output.
+  - Practice · [W7 lab · OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Ask for a reason to revise the preferred explanation.
+- **Additional** · `PRIN@TOPIC:database//latest-accepted-update` · explain
+  - Check · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//explain-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Additional** · `LVL@CMP:diagnose-discrepancy//compare-causes/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-03//ACT:predict//predict-stored-choice](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · independent · Collect the competing predictions before the replay.
+- **Additional** · `LVL@CMP:trace-behavior//compare-trace/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the grouping query and replay.
+    Ask for predictions before revealing output.
+- **Undecided** · `TOOL@TOPIC:python//python-interpreter`
+  - Incidental use · [W7 lab · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W7 lab checkpoint · OP@LAB-07//EX-03//CHECK:replay-demo//compare-tallies](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Check · [W7 lab checkpoint · CHECK@LAB-07//EX-03//replay-demo](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Incidental use · [W7 lab · OP@LAB-07//EX-04//ACT:judge//run-both-functions](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned
+  - Incidental use · [W7 lab · OP@LAB-07//EX-04//ACT:vary//predict-partner-output](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned
+  - Incidental use · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:repeat-demo//compare-candidates](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Check · [W7 lab checkpoint · CHECK@LAB-07//EX-04//repeat-demo](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Additional** · `LVL@CMP:diagnose-discrepancy//challenge-explanation/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Ask for a reason to revise the preferred explanation.
+- **Additional** · `LVL@CMP:evaluate-repairs//predict-patches/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-04//ACT:choose//choose-pair-predict](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Record whether the two-B example supplied the decision.
+- **Additional** · `LVL@CMP:evaluate-repairs//compare-runs/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-04//ACT:judge//run-both-functions](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Ask for a verdict against the rule for each candidate.
+- **Additional** · `LVL@CMP:evaluate-repairs//judge-criteria/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Ask for a verdict against the rule for each candidate.
+- **Additional** · `LVL@CMP:judge-compliance//judge-observations/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Ask for a verdict against the rule for each candidate.
+- **Additional** · `LVL@CMP:evaluate-check//strengthen-check/basic`
+  - Practice · [W7 lab · OP@LAB-07//EX-04//ACT:vary//predict-partner-output](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Record any suggestion that supplied the check.
+- **Additional** · `CONCEPT@TOPIC:testing//test-oracle` · explain
+  - Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:claim//bound-claim](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guidance unknown
+
+### Preparation before use
+
+Compare the first use of each demand under the stated guidance.
+Unordered uses remain separate.
+Checks never supply preparation.
+Unsupported means no suitable preparation or assumption is mapped.
+Actual coverage remains unknown outside the [review limits](../../../coverage.md#plan-07).
+
+- **Unknown mapping** · `CMP:explain-transformation` · level unknown — Check · [W7 quiz · CHECK@QUIZ-07//q1](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Predict the valid vote branch · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned<br>Check · [W2 quiz · CHECK@QUIZ-02//q3](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Predict a supplied input’s result · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+    No live execution.<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
+- **Unknown mapping** · `CMP:locate-code` · level unknown — Check · [W7 quiz · CHECK@QUIZ-07//q2](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
+- **Unknown mapping** · `Follow calls from an entry point to the responsible operation` — Check · [W7 quiz · CHECK@QUIZ-07//q2](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · [design/competencies/cmp/locate-code.md#L12-L18](../../../../design/competencies/cmp/locate-code.md#L12-L18)
+- **Unknown mapping** · `CMP:trace-behavior` · level unknown — Check · [W7 quiz · CHECK@QUIZ-07//q3](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Trace handler to service · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W5 quiz · CHECK@QUIZ-05//q1](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Check · [W6 quiz · CHECK@QUIZ-06//q2](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Check · [W6 quiz · CHECK@QUIZ-06//q5](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
+- **Unknown mapping** · `CMP:diagnose-discrepancy` · level unknown — Check · [W7 quiz · CHECK@QUIZ-07//q4](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Check · [W4 quiz · CHECK@QUIZ-04//q3](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Check · [W6 quiz · CHECK@QUIZ-06//q3](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:trace-behavior` · level unknown — Check · [W7 quiz · CHECK@QUIZ-07//q4](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · [design/competencies/cmp/diagnose-discrepancy.md#L12-L18](../../../../design/competencies/cmp/diagnose-discrepancy.md#L12-L18)
+  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W5 quiz · CHECK@QUIZ-05//q1](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Check · [W6 quiz · CHECK@QUIZ-06//q2](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Check · [W6 quiz · CHECK@QUIZ-06//q5](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
+- **Unknown mapping** · `CMP:verify-access-rule` · level unknown — Check · [W7 quiz · CHECK@QUIZ-07//q5](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Apply an ownership rule · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Check · [W6 quiz · CHECK@QUIZ-06//q1](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Apply ownership to a request · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Check · [W6 quiz · CHECK@QUIZ-06//q4](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Select a case exposing excessive access · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown earlier action** · `CONCEPT@TOPIC:access//authorization` · apply — Check · [W7 quiz · CHECK@QUIZ-07//q5](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Apply an ownership rule · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · [design/competencies/cmp/verify-access-rule.md#L12-L18](../../../../design/competencies/cmp/verify-access-rule.md#L12-L18)
+  - Action unknown — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+- **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown — Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+  Ask for a reason before revealing the key.
+  - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.
+- **Unknown earlier action** · `CONCEPT@TOPIC:database//composite-key` · apply — Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+  Ask for a reason before revealing the key.
+  - Action unknown — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
+- **Earlier in week** · `CONCEPT@TOPIC:database//composite-key` · explain — Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+  Ask for a reason before revealing the key.
+  - Earlier this week — Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.
+- **Unknown mapping** · `CONCEPT@TOPIC:database//current-state-and-event-history` · action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+  Ask what information would be missing without the order.
+- **Unknown mapping** · `PRIN@TOPIC:database//latest-accepted-update` · action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+  Ask what information would be missing without the order.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+  Ask what information would be missing without the order.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · [wiki/database.md#latest-accepted-update](../../../../wiki/database.md#latest-accepted-update)
+- **Unknown earlier action** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+  Ask what information would be missing without the order.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · [wiki/database.md#latest-accepted-update](../../../../wiki/database.md#latest-accepted-update)
+  - Action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+- **Unknown earlier action** · `CONCEPT@TOPIC:database//current-state-and-event-history` · apply — Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+  Ask what information would be missing without the order.
+  - Action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+- **Unknown earlier action** · `PRIN@TOPIC:database//latest-accepted-update` · apply — Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+  Ask what information would be missing without the order.
+  - Action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+- **Earlier in week** · `CONCEPT@TOPIC:database//composite-key` · apply — Requirement · [W7 lecture · OP@PLAN-07//ACT:lookup//identify-filters](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+  Show how to refresh after a committed change.
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
+- **Unknown mapping** · `Identify the counting unit and group its records by ID` — Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
+  Ask which records would settle a dispute about an earlier vote.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · [design/competencies/cmp/reconcile-metric.md#L12-L18](../../../../design/competencies/cmp/reconcile-metric.md#L12-L18)
+- **Unknown mapping** · `CMP:diagnose-discrepancy` · level unknown — Practice · [W7 lecture · ACT@PLAN-07//forecast-counts](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+  Keep the post-assessment individual: no neighbour discussion before answers are committed.
+  - Earlier weeks — Check · [W4 quiz · CHECK@QUIZ-04//q3](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Check · [W6 quiz · CHECK@QUIZ-06//q3](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+  - Earlier this week — Check · [W7 quiz · CHECK@QUIZ-07//q4](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Identify the incorrect decision in a breakpoint trace · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CONCEPT@TOPIC:testing//test-oracle` · action unknown — Practice · [W7 lecture · ACT@PLAN-07//forecast-counts](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+  Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Unknown mapping** · `PRIN@TOPIC:database//moving-preserves-total` · action unknown — Practice · [W7 lecture · ACT@PLAN-07//forecast-counts](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+  Keep the post-assessment individual: no neighbour discussion before answers are committed.
+  - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
+    Ask which records would settle a dispute about an earlier vote.
+- **Unknown earlier action** · `PRIN@TOPIC:database//moving-preserves-total` · apply — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+  Keep the post-assessment individual: no neighbour discussion before answers are committed.
+  - Action unknown — Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
+    Ask which records would settle a dispute about an earlier vote.<br>Practice · [W7 lecture · ACT@PLAN-07//forecast-counts](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Unknown earlier action** · `CONCEPT@TOPIC:testing//test-oracle` · apply — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+  Keep the post-assessment individual: no neighbour discussion before answers are committed.
+  - Action unknown — Practice · [W7 lecture · ACT@PLAN-07//forecast-counts](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Prior weeks** · `LVL@CMP:diagnose-discrepancy//explain-mechanism/basic` — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//trace-divergence](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+  Keep the post-assessment individual: no neighbour discussion before answers are committed.
+  - Earlier weeks — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Unknown case transfer** · `CONCEPT@TOPIC:testing//test-oracle` · apply — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
+  Keep the post-assessment individual: no neighbour discussion before answers are committed.
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Unsupported in mappings** · `LVL@CMP:evaluate-check//find-escape/basic` — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
+  Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-02](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · entry · planned
+  - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
+- **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-03](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · entry · planned
+  - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
+- **Unknown mapping** · `CMP:locate-code` · level unknown — Requirement · [W7 lab · EX@LAB-07//EX-02](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · entry · planned
+  - Earlier weeks — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
+  - Earlier this week — Check · [W7 quiz · CHECK@QUIZ-07//q2](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `PRIN@TOPIC:database//latest-accepted-update` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-03](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · entry · planned
+  - Earlier this week — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+- **Unknown mapping** · `PRIN@TOPIC:database//moving-preserves-total` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-04](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · entry · planned
+  - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
+    Ask which records would settle a dispute about an earlier vote.<br>Practice · [W7 lecture · ACT@PLAN-07//forecast-counts](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Unsupported in mappings** · `LVL@CMP:run-known-revision//start-and-check/basic` — Practice · [W7 lab · OP@LAB-07//EX-01//ACT:start//start-and-launch](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply startup and reset commands.
+- **Prior weeks** · `LVL@CMP:trace-behavior//match-events/basic` — Practice · [W7 lab · OP@LAB-07//EX-01//ACT:start//reload-and-match](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply startup and reset commands.
+  - Earlier weeks — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.<br>Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+    The results alone cannot identify a particular firewall or VPN fault.<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Order unknown — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//match-request-id](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//match-switch](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Prior weeks** · `LVL@CMP:trace-behavior//match-events/basic` — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//match-request-id](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.
+  - Earlier weeks — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.<br>Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+    The results alone cannot identify a particular firewall or VPN fault.<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Order unknown — Practice · [W7 lab · OP@LAB-07//EX-01//ACT:start//reload-and-match](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply startup and reset commands.<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-01//CHECK:baseline-check//match-request](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+- **Earlier in week** · `LVL@CMP:trace-behavior//match-events/basic` — Check · [W7 lab checkpoint · OP@LAB-07//EX-01//CHECK:baseline-check//match-request](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+  - Earlier weeks — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.<br>Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+    The results alone cannot identify a particular firewall or VPN fault.<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W7 lab · OP@LAB-07//EX-01//ACT:start//reload-and-match](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply startup and reset commands.
+  - Order unknown — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//match-request-id](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//match-switch](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Earlier in week** · `LVL@CMP:trace-behavior//match-events/basic` — Check · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//match-switch](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Earlier weeks — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.<br>Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+    The results alone cannot identify a particular firewall or VPN fault.<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//match-request-id](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.
+  - Order unknown — Practice · [W7 lab · OP@LAB-07//EX-01//ACT:start//reload-and-match](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply startup and reset commands.<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-01//CHECK:baseline-check//match-request](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+- **Unknown mapping** · `CMP:inspect-stored-state` · level unknown — Practice · [W7 lab · ACT@LAB-07//EX-02//inspect](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · Attempt individually.
+  Record progress at ten minutes or the first hint.
+  - Earlier weeks — Practice · [W3 lab · ACT@LAB-03//EX-03//compare](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.<br>Check · [W4 quiz · CHECK@QUIZ-04//q2](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Select a query separating missing data from display failure · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+  - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//lookup](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+    Show how to refresh after a committed change.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:lookup//join-accounts](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+    Show how to refresh after a committed change.
+- **Unknown earlier action** · `PRIN@TOPIC:database//latest-accepted-update` · apply — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · Attempt individually.
+  Record progress at ten minutes or the first hint.
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+  - Action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+- **Earlier in week** · `CONCEPT@TOPIC:database//composite-key` · apply — Requirement · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//select-key](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · Attempt individually.
+  Record progress at ten minutes or the first hint.
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
+- **Unsupported in mappings** · `LVL@CMP:inspect-stored-state//compare-rows/intermediate` — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · changed case · Supply the two-column lookup for Ben in poll 17 and ask for Ana’s row.
+- **Earlier in week** · `LVL@CMP:inspect-stored-state//compare-rows/intermediate` — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//repeat-lookup](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · Attempt individually.
+  Record progress at ten minutes or the first hint.
+  - Earlier this week — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · changed case · Supply the two-column lookup for Ben in poll 17 and ask for Ana’s row.
+- **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown — Requirement · [W7 lab · OP@LAB-07//EX-02//ACT:join//join-accounts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.
+  - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
+- **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown — Requirement · [W7 lab · OP@LAB-07//EX-03//ACT:compare//group-filtered-choices](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the grouping query and replay.
+  Ask for predictions before revealing output.
+  - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
+- **Earlier in week** · `LVL@CMP:inspect-stored-state//compare-rows/basic` — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//join-accounts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.
+  - Earlier weeks — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Earlier this week — Introduction · [W7 lecture · OP@PLAN-07//ACT:lookup//rerun-after-switch](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+    Show how to refresh after a committed change.
+- **Unsupported in mappings** · `LVL@CMP:locate-code//find-handler/basic` — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//trace-handler-write](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.
+- **Unsupported in mappings** · `LVL@CMP:locate-code//follow-calls/basic` — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:page//follow-results-handler](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Check the active account and closure state before interpreting the display.
+- **Unknown order** · `LVL@CMP:reconcile-metric//recompute-metric/basic` — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Check the active account and closure state before interpreting the display.
+  - Order unknown — Practice · [W7 lab · OP@LAB-07//EX-03//ACT:compare//predict-faulty-counts](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the grouping query and replay.
+    Ask for predictions before revealing output.<br>Practice · [W7 lab · OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Ask for a reason to revise the preferred explanation.
+- **Unknown order** · `LVL@CMP:reconcile-metric//recompute-metric/basic` — Practice · [W7 lab · OP@LAB-07//EX-03//ACT:compare//predict-faulty-counts](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the grouping query and replay.
+  Ask for predictions before revealing output.
+  - Order unknown — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:page//compare-displayed-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Check the active account and closure state before interpreting the display.
+- **Earlier in week** · `LVL@CMP:inspect-stored-state//compare-rows/basic` — Check · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//compare-choices](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Earlier weeks — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Earlier this week — Introduction · [W7 lecture · OP@PLAN-07//ACT:lookup//rerun-after-switch](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
+    Show how to refresh after a committed change.<br>Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//join-accounts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.
+- **Unknown earlier action** · `PRIN@TOPIC:database//latest-accepted-update` · explain — Check · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//explain-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+- **Unsupported in mappings** · `TOOL@TOPIC:database//psql` — Check · [W7 lab checkpoint · CHECK@LAB-07//EX-02//filter-demo](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Order unknown — Check · [W7 lab checkpoint · CHECK@LAB-07//EX-03//replay-demo](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `TOOL@TOPIC:database//psql` — Check · [W7 lab checkpoint · CHECK@LAB-07//EX-03//replay-demo](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Order unknown — Check · [W7 lab checkpoint · CHECK@LAB-07//EX-02//filter-demo](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Earlier in week** · `PRIN@TOPIC:database//latest-accepted-update` · apply — Requirement · [W7 lab · OP@LAB-07//EX-03//ACT:predict//identify-latest](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · Collect the competing predictions before the replay.
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+  - Order unknown — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · Attempt individually.
+    Record progress at ten minutes or the first hint.
+- **Unsupported in mappings** · `LVL@CMP:diagnose-discrepancy//compare-causes/basic` — Practice · [W7 lab · OP@LAB-07//EX-03//ACT:predict//predict-stored-choice](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · independent · Collect the competing predictions before the replay.
+- **Earlier in week** · `LVL@CMP:reconcile-metric//match-population/basic` — Practice · [W7 lab · OP@LAB-07//EX-03//ACT:compare//group-filtered-choices](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the grouping query and replay.
+  Ask for predictions before revealing output.
+  - Earlier this week — Introduction · [W7 lecture · OP@PLAN-07//ACT:group//group-before-after](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
+    Ask which records would settle a dispute about an earlier vote.
+- **Prior weeks** · `LVL@CMP:trace-behavior//compare-trace/basic` — Practice · [W7 lab · OP@LAB-07//EX-03//ACT:compare//record-replay-inputs](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the grouping query and replay.
+  Ask for predictions before revealing output.
+  - Earlier weeks — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Unsupported in mappings** · `LVL@CMP:diagnose-discrepancy//challenge-explanation/basic` — Practice · [W7 lab · OP@LAB-07//EX-03//ACT:explain//compare-live-with-replay](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Ask for a reason to revise the preferred explanation.
+- **Earlier in week** · `LVL@CMP:reconcile-metric//match-population/basic` — Check · [W7 lab checkpoint · OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Earlier this week — Introduction · [W7 lecture · OP@PLAN-07//ACT:group//group-before-after](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
+    Ask which records would settle a dispute about an earlier vote.<br>Practice · [W7 lab · OP@LAB-07//EX-03//ACT:compare//group-filtered-choices](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the grouping query and replay.
+    Ask for predictions before revealing output.
+- **Earlier in week** · `LVL@CMP:diagnose-discrepancy//explain-mechanism/basic` — Check · [W7 lab checkpoint · OP@LAB-07//EX-03//CHECK:replay-demo//compare-tallies](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Earlier weeks — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//trace-divergence](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lab · OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Ask for a reason to revise the preferred explanation.
+- **Unsupported in mappings** · `TOOL@TOPIC:python//python-interpreter` — Check · [W7 lab checkpoint · CHECK@LAB-07//EX-03//replay-demo](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Earlier weeks — Demonstration · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
+  - Order unknown — Check · [W7 lab checkpoint · CHECK@LAB-07//EX-04//repeat-demo](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `TOOL@TOPIC:python//python-interpreter` — Check · [W7 lab checkpoint · CHECK@LAB-07//EX-04//repeat-demo](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Earlier weeks — Demonstration · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
+  - Order unknown — Check · [W7 lab checkpoint · CHECK@LAB-07//EX-03//replay-demo](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Earlier in week** · `PRIN@TOPIC:database//moving-preserves-total` · apply — Requirement · [W7 lab · OP@LAB-07//EX-04//ACT:choose//fix-total](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · Record whether the two-B example supplied the decision.
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Earlier in week** · `CONCEPT@TOPIC:testing//test-oracle` · apply — Practice · [W7 lab · OP@LAB-07//EX-04//ACT:choose//choose-pair-predict](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Record whether the two-B example supplied the decision.
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Unsupported in mappings** · `LVL@CMP:evaluate-repairs//predict-patches/basic` — Practice · [W7 lab · OP@LAB-07//EX-04//ACT:choose//choose-pair-predict](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Record whether the two-B example supplied the decision.
+- **Earlier in week** · `CONCEPT@TOPIC:testing//test-oracle` · apply — Requirement · [W7 lab · OP@LAB-07//EX-04//ACT:judge//set-oracle](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · Ask for a verdict against the rule for each candidate.
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lab · OP@LAB-07//EX-04//ACT:choose//choose-pair-predict](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Record whether the two-B example supplied the decision.
+- **Unsupported in mappings** · `LVL@CMP:evaluate-repairs//compare-runs/basic` — Practice · [W7 lab · OP@LAB-07//EX-04//ACT:judge//run-both-functions](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Ask for a verdict against the rule for each candidate.
+- **Unsupported in mappings** · `LVL@CMP:evaluate-repairs//judge-criteria/basic` — Practice · [W7 lab · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Ask for a verdict against the rule for each candidate.
+- **Unsupported in mappings** · `LVL@CMP:judge-compliance//judge-observations/basic` — Practice · [W7 lab · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Ask for a verdict against the rule for each candidate.
+- **Unsupported in mappings** · `LVL@CMP:evaluate-check//strengthen-check/basic` — Practice · [W7 lab · OP@LAB-07//EX-04//ACT:vary//predict-partner-output](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Record any suggestion that supplied the check.
+- **Earlier in week** · `CONCEPT@TOPIC:testing//test-oracle` · apply — Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:repeat-demo//predict-counts](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lab · OP@LAB-07//EX-04//ACT:choose//choose-pair-predict](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Record whether the two-B example supplied the decision.
+- **Earlier in week** · `LVL@CMP:evaluate-check//find-escape/basic` — Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:repeat-demo//compare-candidates](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+- **Unknown guidance** · `CONCEPT@TOPIC:testing//test-oracle` · explain — Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:claim//bound-claim](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guidance unknown
+- **Unknown guidance** · `LVL@CMP:evaluate-check//find-escape/basic` — Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:claim//bound-claim](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guidance unknown
+  - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.
+
 ## Curriculum inventory
 
 Assume prior practice with persistence and request correlation.

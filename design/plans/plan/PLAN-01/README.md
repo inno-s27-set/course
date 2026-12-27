@@ -53,6 +53,53 @@ Finish by running a known revision from a fresh checkout and recording any step 
 Use the platform guide.
 Defer Nix authoring and independent Git recovery.
 
+## Weekly intent and evidence
+
+Compare the [plan](plan.ncl) with mapped opportunities.
+Only exact actions and levels match.
+Assumptions and checks establish no individual attainment.
+Missing checks invite review only.
+
+### Assumed on entry
+
+Undecided — knowledge, competencies, tools.
+
+- Background · Prior C and Java programming experience — Running Java programs is expected background.
+  No Python fluency or measured setup proficiency follows. ([design/curriculum/overview.md#L179-L185](../../../../design/curriculum/overview.md#L179-L185)).
+  Earlier weeks — None mapped
+
+### Expected and scheduled outcomes
+
+Use the platform guide to run the local smoke check from a fresh terminal.
+Undecided — knowledge.
+
+Introductions include demonstrations.
+Incidental tool use earns no practice credit.
+
+- **[Expected](plan.ncl)** · `LVL@CMP:run-known-revision//start-and-check/basic` · No mapped introduction or practice or check
+- **[Expected](plan.ncl)** · `TOOL@TOPIC:shell//terminal-and-shell` · No mapped introduction or practice or check
+  - Incidental use · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
+- **[Expected](plan.ncl)** · `TOOL@TOPIC:devshell//nix` · No mapped practice or check
+  - Demonstration · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
+- **Unknown mapping** · `CMP:run-known-revision` · level unknown
+  - Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
+- **Unknown mapping** · `CMP:explain-transformation` · level unknown
+  - Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
+- **Incidental only** · `TOOL@TOPIC:devshell//direnv`
+  - Incidental use · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
+- **Additional** · `TOOL@TOPIC:python//python-interpreter`
+  - Demonstration · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
+
+### Preparation before use
+
+Compare the first use of each demand under the stated guidance.
+Unordered uses remain separate.
+Checks never supply preparation.
+Unsupported means no suitable preparation or assumption is mapped.
+Actual coverage remains unknown outside the [review limits](../../../coverage.md#plan-01).
+
+No requirements mapped.
+
 ## Exercise checkpoints
 
 ### 1. Check your development environment

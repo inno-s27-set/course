@@ -2194,5 +2194,5 @@ Mount source, destination and write path
 - planned · partial · exam · Scheduled defense completed · timing week-end · Technical handover · Customer confirmation and handover scope extend beyond the defense.
   No prior student proficiency inferred. · external/swp_26/Assignment_06.md#L255-L263
 - assumptions · CMP:run-known-revision · Have the frozen Week 10 revision and fixture ready before the individual slot.
-  No incoming diagnostic. · design/assessment/exam.md#L109-L112
+  No incoming diagnostic. · design/assessment/exam.md#lab-11-timing-sheet
 - assumptions · Keep replay edits separate from the frozen submission · Use original inputs and both repairs while preserving submitted work. · design/plans/plan/PLAN-11/plan.ncl · software-requirements

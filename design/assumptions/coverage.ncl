@@ -88,7 +88,7 @@ let r = import "../registry.ncl" in
   frozen-revision = {
     item = r.competencies.run-known-revision.id,
     scope = "Have the frozen Week 10 revision and fixture ready before the individual slot. No incoming diagnostic.",
-    source = "design/assessment/exam.md#L109-L112",
+    source = "design/assessment/exam.md#lab-11-timing-sheet",
   },
   separate-replay = {
     item = { unresolved = "Keep replay edits separate from the frozen submission" },

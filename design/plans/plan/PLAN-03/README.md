@@ -62,6 +62,357 @@ Inspect supplied images and mounts.
 Explain automatic cleanup.
 Defer full manual teardown, orchestration and backup administration.
 
+## Weekly intent and evidence
+
+Compare the [plan](plan.ncl) with mapped opportunities.
+Only exact actions and levels match.
+Assumptions and checks establish no individual attainment.
+Missing checks invite review only.
+
+### Assumed on entry
+
+Prior staging experience extends only to running a supplied command.
+Manual deployment remains unverified.
+Undecided — knowledge, competencies.
+
+- `TOOL@TOPIC:shell//terminal-and-shell` · Earlier weeks — None mapped
+- Background · CMP:prepare-change — Prior patch application, without evidence of independent patch design. ([design/plans/plan/PLAN-03/plan.ncl · background](../../../../design/plans/plan/PLAN-03/plan.ncl)).
+  Earlier weeks — Check · [W2 quiz · CHECK@QUIZ-02//q4](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Select files for a focused change · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+  No live execution.<br>Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
+- Background · CMP:verify-deployment — Previous staging deployment expected.
+  No individual diagnostic supplied. ([design/plans/plan/PLAN-03/plan.ncl · background, requires](../../../../design/plans/plan/PLAN-03/plan.ncl)).
+  Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
+
+### Expected and scheduled outcomes
+
+Predict and verify which votes persist under a changed mount configuration.
+Undecided — competencies.
+
+Introductions include demonstrations.
+Incidental tool use earns no practice credit.
+
+- **[Expected](plan.ncl)** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply · No mapped introduction
+  - Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.
+  - Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//predict](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **[Expected](plan.ncl)** · `TOOL@TOPIC:containers/storage//docker-compose` · No mapped introduction or practice
+  - Incidental use · [W3 lab · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup](../../../../labs/lab-03/lab/exercises/exercise-01/exercise.ncl) · planned
+  - Incidental use · [W3 lab · OP@LAB-03//EX-02//ACT:recover//record-baseline](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W3 lab · OP@LAB-03//EX-02//ACT:recover//restart-hung-app](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Incidental use · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+  - Incidental use · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+  - Incidental use · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+  - Incidental use · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Incidental use · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · changed case · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Incidental use · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Incidental use · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Unknown mapping** · `CMP:prepare-change` · level unknown
+  - Check · [W3 quiz · CHECK@QUIZ-03//q1](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:interpret-ci-run` · level unknown
+  - Check · [W3 quiz · CHECK@QUIZ-03//q2](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize · Identify the tested revision · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:verify-deployment` · level unknown
+  - Check · [W3 quiz · CHECK@QUIZ-03//q3](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+  - Check · [W3 quiz · CHECK@QUIZ-03//q4](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:run-known-revision` · level unknown
+  - Check · [W3 quiz · CHECK@QUIZ-03//q5](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize · Identify the requested revision in a checkout log · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · action unknown
+  - Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unknown mapping** · `CONCEPT@TOPIC:containers/storage//named-volume` · action unknown
+  - Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unknown mapping** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · action unknown
+  - Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unknown mapping** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · action unknown
+  - Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Additional** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · explain
+  - Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
+    Separate container identity from process uptime.
+- **Additional** · `CONCEPT@TOPIC:containers/storage//named-volume` · explain
+  - Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
+    Separate container identity from process uptime.
+  - Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//explain-retained-state](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Additional** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · apply
+  - Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
+    Reveal only the container IDs first.
+  - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//predict-outcomes](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+  - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+- **Additional** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · explain
+  - Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
+    Reveal only the container IDs first.
+- **Undecided** · `LVL@CMP:recover-service//capture-baseline/basic`
+  - Practice · [W3 lab · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup](../../../../labs/lab-03/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply a keyed lookup and uptime probe.
+  - Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//record-baseline](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
+    A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
+    Deleting volumes destroys evidence.
+- **Additional** · `TOOL@TOPIC:networking//curl`
+  - Incidental use · [W3 lab · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup](../../../../labs/lab-03/lab/exercises/exercise-01/exercise.ncl) · planned
+  - Incidental use · [W3 lab · OP@LAB-03//EX-02//ACT:recover//record-baseline](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W3 lab · OP@LAB-03//EX-02//ACT:recover//submit-save](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//retry](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Incidental use · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+  - Incidental use · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+  - Incidental use · [W3 lab · OP@LAB-03//EX-03//ACT:compare//run-unavailable-control](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Incidental use · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · changed case · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Incidental use · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Incidental use · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Undecided** · `LVL@CMP:recover-service//isolate-restart/basic`
+  - Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//restart-hung-app](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
+    A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
+    Deleting volumes destroys evidence.
+- **Undecided** · `LVL@CMP:recover-service//verify-recovery/basic`
+  - Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
+    A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
+    Deleting volumes destroys evidence.
+  - Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Unknown mapping** · `CMP:inspect-stored-state` · level unknown
+  - Practice · [W3 lab · ACT@LAB-03//EX-03//compare](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+- **Additional** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · apply
+  - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//predict-outcomes](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+  - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+- **Undecided** · `LVL@CMP:inspect-stored-state//compare-rows/basic`
+  - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+  - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+  - Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+- **Additional** · `CONCEPT@TOPIC:containers/storage//named-volume` · apply
+  - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+- **Undecided** · `LVL@CMP:diagnose-discrepancy//explain-mechanism/basic`
+  - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+  - Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Incidental only** · `TOOL@TOPIC:integration//git`
+  - Incidental use · [W3 lab · OP@LAB-03//EX-04//ACT:repair//apply-mount-patch](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned
+- **Additional** · `CONCEPT@TOPIC:containers/storage//named-volume` · recognize
+  - Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+- **Incidental only** · `TOOL@TOPIC:integration//lab-script`
+  - Incidental use · [W3 lab · OP@LAB-03//EX-04//ACT:repair//deploy-patch](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned
+- **Additional** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · explain
+  - Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+
+### Preparation before use
+
+Compare the first use of each demand under the stated guidance.
+Unordered uses remain separate.
+Checks never supply preparation.
+Unsupported means no suitable preparation or assumption is mapped.
+Actual coverage remains unknown outside the [review limits](../../../coverage.md#plan-03).
+
+- **Unknown mapping** · `CMP:prepare-change` · level unknown — Check · [W3 quiz · CHECK@QUIZ-03//q1](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Check · [W2 quiz · CHECK@QUIZ-02//q4](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Select files for a focused change · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+    No live execution.<br>Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
+- **Unknown mapping** · `CMP:interpret-ci-run` · level unknown — Check · [W3 quiz · CHECK@QUIZ-03//q2](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize · Identify the tested revision · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+- **Unknown mapping** · `Distinguish executed checks, skips and setup failures` — Check · [W3 quiz · CHECK@QUIZ-03//q2](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize · Identify the tested revision · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Distinguish executed checks, skips and setup failures · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · [design/competencies/cmp/interpret-ci-run.md#L12-L18](../../../../design/competencies/cmp/interpret-ci-run.md#L12-L18)
+- **Unknown mapping** · `CMP:verify-deployment` · level unknown — Check · [W3 quiz · CHECK@QUIZ-03//q3](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
+- **Unknown mapping** · `Match revision identifiers across artifacts` — Check · [W3 quiz · CHECK@QUIZ-03//q3](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · [design/competencies/cmp/verify-deployment.md#L12-L19](../../../../design/competencies/cmp/verify-deployment.md#L12-L19)
+- **Unknown mapping** · `Match revision identifiers across artifacts` — Check · [W3 quiz · CHECK@QUIZ-03//q4](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · [design/competencies/cmp/verify-deployment.md#L12-L19](../../../../design/competencies/cmp/verify-deployment.md#L12-L19)
+- **Unknown mapping** · `CMP:verify-deployment` · level unknown — Check · [W3 quiz · CHECK@QUIZ-03//q4](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
+- **Unknown mapping** · `CMP:run-known-revision` · level unknown — Check · [W3 quiz · CHECK@QUIZ-03//q5](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize · Identify the requested revision in a checkout log · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned<br>Check · [W2 quiz · CHECK@QUIZ-02//q1](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · recognize · Identify the requested revision in a checkout log · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+    No live execution.<br>Check · [W2 quiz · CHECK@QUIZ-02//q2](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Select a checkout command for a supplied revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+    No live execution.<br>Check · [W2 quiz · CHECK@QUIZ-02//q5](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Select evidence of a clean run at the requested revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+    No live execution.
+- **Unknown order** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · explain — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:containers/storage//container-writable-layer · explain · The restart guarantee concerns writes in the retained container layer. · [wiki/containers/storage.md#restart-preserves-writable-layer](../../../../wiki/containers/storage.md#restart-preserves-writable-layer)
+  - Order unknown — Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
+    Separate container identity from process uptime.
+- **Earlier in week** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · explain — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
+  Reveal only the container IDs first.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:containers/storage//container-writable-layer · explain · The restart guarantee concerns writes in the retained container layer. · [wiki/containers/storage.md#restart-preserves-writable-layer](../../../../wiki/containers/storage.md#restart-preserves-writable-layer)
+  - Earlier this week — Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
+    Separate container identity from process uptime.
+- **Unknown mapping** · `Mount source, destination and write path` — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Mount source, destination and write path · explain · A repeated destination alone cannot identify the retained source.
+    A named volume and a host directory are alternatives. · [wiki/containers/storage.md#replacement-reuses-mounted-data](../../../../wiki/containers/storage.md#replacement-reuses-mounted-data)
+- **Unknown mapping** · `Mount source, destination and write path` — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Mount source, destination and write path · explain · A repeated destination alone cannot identify the retained source.
+    A named volume and a host directory are alternatives. · [wiki/containers/storage.md#replacement-reuses-mounted-data](../../../../wiki/containers/storage.md#replacement-reuses-mounted-data)
+- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · apply — Requirement · [W3 lecture · OP@PLAN-03//ACT:predict-storage//locate-writes](../../../../lectures/lecture-03/session.ncl) · planned · Collect individual predictions before pair discussion.
+  Reveal only the container IDs first.
+  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//named-volume` · apply — Requirement · [W3 lecture · OP@PLAN-03//ACT:predict-storage//locate-writes](../../../../lectures/lecture-03/session.ncl) · planned · Collect individual predictions before pair discussion.
+  Reveal only the container IDs first.
+  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unknown earlier action** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · apply — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
+  Reveal only the container IDs first.
+  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unknown earlier action** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · explain — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
+  Reveal only the container IDs first.
+  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//named-volume` · recognize — Requirement · [W3 lecture · OP@PLAN-03//ACT:predict-source//identify-volume](../../../../lectures/lecture-03/session.ncl) · planned · Ask what evidence would distinguish a disconnected volume from deletion.
+  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unknown earlier action** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.
+  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unknown mapping** · `CONCEPT@TOPIC:containers/storage//named-volume` · action unknown — Requirement · [W3 lab · EX@LAB-03//EX-04](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · entry · planned
+  - Earlier this week — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unknown mapping** · `CMP:verify-deployment` · level unknown — Requirement · [W3 lab · EX@LAB-03//EX-04](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · entry · planned
+  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
+  - Earlier this week — Check · [W3 quiz · CHECK@QUIZ-03//q3](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Check · [W3 quiz · CHECK@QUIZ-03//q4](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown order** · `LVL@CMP:recover-service//capture-baseline/basic` — Practice · [W3 lab · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup](../../../../labs/lab-03/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply a keyed lookup and uptime probe.
+  - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//record-baseline](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
+    A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
+    Deleting volumes destroys evidence.
+- **Unknown order** · `LVL@CMP:recover-service//capture-baseline/basic` — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//record-baseline](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
+  A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
+  Deleting volumes destroys evidence.
+  - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup](../../../../labs/lab-03/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Supply a keyed lookup and uptime probe.
+- **Unsupported in mappings** · `LVL@CMP:recover-service//isolate-restart/basic` — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//restart-hung-app](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
+  A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
+  Deleting volumes destroys evidence.
+- **Unsupported in mappings** · `LVL@CMP:recover-service//verify-recovery/basic` — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
+  A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
+  Deleting volumes destroys evidence.
+- **Earlier in week** · `LVL@CMP:recover-service//verify-recovery/basic` — Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If the hang recurs after every restart, ask when to redeploy a corrected revision.
+    A [restart](https://docs.docker.com/reference/cli/docker/compose/restart/) leaves the old configuration in place.
+    Deleting volumes destroys evidence.
+- **Unsupported in mappings** · `TOOL@TOPIC:containers/storage//docker-compose` — Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+  - Order unknown — Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `TOOL@TOPIC:containers/storage//docker-compose` — Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Order unknown — Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `TOOL@TOPIC:networking//curl` — Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Unknown mapping** · `CMP:inspect-stored-state` · level unknown — Practice · [W3 lab · ACT@LAB-03//EX-03//compare](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+  Ask why a successful restart test concealed the missing mount.
+- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · apply — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//predict-outcomes](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+  Ask why a successful restart test concealed the missing mount.
+  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Earlier in week** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · apply — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//predict-outcomes](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+  Ask why a successful restart test concealed the missing mount.
+  - Earlier this week — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
+    Reveal only the container IDs first.
+- **Unknown order** · `LVL@CMP:inspect-stored-state//compare-rows/basic` — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+  Ask why a successful restart test concealed the missing mount.
+  - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//named-volume` · apply — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+  Ask why a successful restart test concealed the missing mount.
+  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unsupported in mappings** · `LVL@CMP:diagnose-discrepancy//explain-mechanism/basic` — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+  Ask why a successful restart test concealed the missing mount.
+  - Order unknown — Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//named-volume` · recognize — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+  Compare mount source and destination before and after replacement.
+  The patch cannot restore discarded data.
+  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Earlier in week** · `CONCEPT@TOPIC:containers/storage//named-volume` · recognize — Requirement · [W3 lab · OP@LAB-03//EX-04//ACT:repair//identify-source](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · Provide the staging procedure.
+  Compare mount source and destination before and after replacement.
+  The patch cannot restore discarded data.
+  - Earlier this week — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+- **Earlier in week** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case · Provide the staging procedure.
+  Compare mount source and destination before and after replacement.
+  The patch cannot restore discarded data.
+  - Earlier this week — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.
+- **Unknown order** · `LVL@CMP:inspect-stored-state//compare-rows/basic` — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case · Provide the staging procedure.
+  Compare mount source and destination before and after replacement.
+  The patch cannot restore discarded data.
+  - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+- **Earlier in week** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+  Compare mount source and destination before and after replacement.
+  The patch cannot restore discarded data.
+  - Earlier this week — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+- **Earlier in week** · `LVL@CMP:inspect-stored-state//compare-rows/basic` — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+  Compare mount source and destination before and after replacement.
+  The patch cannot restore discarded data.
+  - Earlier this week — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+  - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+- **Earlier in week** · `CONCEPT@TOPIC:containers/storage//named-volume` · explain — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//explain-retained-state](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+  Compare mount source and destination before and after replacement.
+  The patch cannot restore discarded data.
+  - Earlier this week — Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
+    Separate container identity from process uptime.
+- **Earlier in week** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//predict](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+- **Unsupported in mappings** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · explain — Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Earlier in week** · `CONCEPT@TOPIC:containers/storage//named-volume` · explain — Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Earlier this week — Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
+    Separate container identity from process uptime.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//explain-retained-state](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · Provide the staging procedure.
+    Compare mount source and destination before and after replacement.
+    The patch cannot restore discarded data.
+- **Unknown order** · `LVL@CMP:diagnose-discrepancy//explain-mechanism/basic` — Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+  - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+
 ## Curriculum inventory
 
 Students have already applied a patch and deployed a revision to staging.

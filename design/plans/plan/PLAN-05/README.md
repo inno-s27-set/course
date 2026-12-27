@@ -59,6 +59,97 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 Inspect the browser and API with disposable accounts.
 Defer frontend development and implementing authentication.
 
+## Weekly intent and evidence
+
+Compare the [plan](plan.ncl) with mapped opportunities.
+Only exact actions and levels match.
+Assumptions and checks establish no individual attainment.
+Missing checks invite review only.
+
+### Assumed on entry
+
+Undecided — knowledge, competencies, tools.
+
+- Background · CMP:trace-behavior — Staging precedes this investigation.
+  Prior request tracing does not establish session or ownership knowledge. ([design/plans/plan/PLAN-05/plan.ncl · requires, limit](../../../../design/plans/plan/PLAN-05/plan.ncl)).
+  Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
+
+### Expected and scheduled outcomes
+
+Distinguish missing authentication from denied access on a changed request.
+Undecided — competencies.
+
+Introductions include demonstrations.
+Incidental tool use earns no practice credit.
+
+- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:access//authorization` · apply · No mapped introduction or practice or check
+- **[Expected](plan.ncl)** · `TOOL@TOPIC:browser//browser-devtools` · No mapped introduction or practice or check
+  - Incidental use · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+- **Unknown mapping** · `CMP:trace-behavior` · level unknown
+  - Check · [W5 quiz · CHECK@QUIZ-05//q1](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+  - Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+- **Unknown mapping** · `CMP:localize-reachability-failure` · level unknown
+  - Check · [W5 quiz · CHECK@QUIZ-05//q2](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Identify the first failed hop from two probes · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+  - Check · [W5 quiz · CHECK@QUIZ-05//q4](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Distinguish binding from routing failure · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:verify-deployment` · level unknown
+  - Check · [W5 quiz · CHECK@QUIZ-05//q3](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Match a staging response to its build · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:recover-service` · level unknown
+  - Check · [W5 quiz · CHECK@QUIZ-05//q5](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Predict survival after replacement · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CONCEPT@TOPIC:access//authorization` · action unknown
+  - Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+- **Unknown mapping** · `CMP:verify-access-rule` · level unknown
+  - Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+- **Unknown mapping** · `CMP:locate-code` · level unknown
+  - Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+- **Incidental only** · `TOOL@TOPIC:observability//openobserve`
+  - Incidental use · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+- **Incidental only** · `TOOL@TOPIC:browser//browser`
+  - Incidental use · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+- **Additional** · `TOOL@TOPIC:backend//python-debugger`
+  - Demonstration · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+- **Unknown mapping** · `Match response ID to application event`
+  - Practice · [W5 lab · Week 5 boundary](../../../../design/curriculum/weeks.md#L78) · week-end · planned · guided · apply · Match the response to its event · Planned browser and documented API comparison with the same identity.
+
+### Preparation before use
+
+Compare the first use of each demand under the stated guidance.
+Unordered uses remain separate.
+Checks never supply preparation.
+Unsupported means no suitable preparation or assumption is mapped.
+Actual coverage remains unknown outside the [review limits](../../../coverage.md#plan-05).
+
+- **Unknown mapping** · `CMP:trace-behavior` · level unknown — Check · [W5 quiz · CHECK@QUIZ-05//q1](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
+- **Unknown mapping** · `CMP:localize-reachability-failure` · level unknown — Check · [W5 quiz · CHECK@QUIZ-05//q2](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Identify the first failed hop from two probes · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+- **Unknown mapping** · `CMP:verify-deployment` · level unknown — Check · [W5 quiz · CHECK@QUIZ-05//q3](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Match a staging response to its build · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W3 quiz · CHECK@QUIZ-03//q3](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Check · [W3 quiz · CHECK@QUIZ-03//q4](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `Match revision identifiers across artifacts` — Check · [W5 quiz · CHECK@QUIZ-05//q3](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Match a staging response to its build · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · [design/competencies/cmp/verify-deployment.md#L12-L19](../../../../design/competencies/cmp/verify-deployment.md#L12-L19)
+- **Unknown mapping** · `CMP:localize-reachability-failure` · level unknown — Check · [W5 quiz · CHECK@QUIZ-05//q4](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Distinguish binding from routing failure · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+- **Unknown mapping** · `CMP:recover-service` · level unknown — Check · [W5 quiz · CHECK@QUIZ-05//q5](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Predict survival after replacement · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Check · [W4 quiz · CHECK@QUIZ-04//q1](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Predict survival after container replacement · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Check · [W4 quiz · CHECK@QUIZ-04//q4](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Select recovery preserving the volume · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown earlier action** · `CONCEPT@TOPIC:access//authorization` · apply — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · [design/competencies/cmp/verify-access-rule.md#L12-L18](../../../../design/competencies/cmp/verify-access-rule.md#L12-L18)
+  - Action unknown — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+- **Unknown mapping** · `Follow calls from an entry point to the responsible operation` — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · [design/competencies/cmp/locate-code.md#L12-L18](../../../../design/competencies/cmp/locate-code.md#L12-L18)
+- **Unknown mapping** · `Match response ID to application event` — Practice · [W5 lab · Week 5 boundary](../../../../design/curriculum/weeks.md#L78) · week-end · planned · guided · apply · Match the response to its event · Planned browser and documented API comparison with the same identity.
+
 ## Exercise checkpoints
 
 ### 1. Start the local teacher session

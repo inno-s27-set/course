@@ -26,6 +26,7 @@ The [quiz contract](../assessment/quiz.ncl) defines the fields for each question
   - [Reference format](#reference-format)
 - [Define a problem](#define-a-problem)
 - [Edit a teaching plan](#edit-a-teaching-plan)
+  - [Weekly intent](#weekly-intent)
   - [Detailed lab plans](#detailed-lab-plans)
   - [Scheduling activities](#scheduling-activities)
   - [Activity operations](#activity-operations)
@@ -507,6 +508,23 @@ Use `inputs.assumed.background` for [scoped claims](../assumptions/coverage.ncl)
 Keep each claim’s `item`, `scope` and `source` together.
 For uncatalogued experience, use `item = { unresolved = "Prior C and Java programming experience" }` as in [Week 1](../plans/plan/PLAN-01/plan.ncl).
 An assumption supplies no evidence of a check or individual attainment.
+
+Regenerate with `uv run python -B design/helpers/render/render_scope.py` and review [weekly intent and evidence](../plans/plan/PLAN-03/README.md#weekly-intent-and-evidence).
+Start with the expected outcomes and follow each source to the lecture, exercise or scheduled quiz.
+“Additional” means the schedule includes an action or level outside a decided category.
+“Undecided” keeps omitted categories open.
+An incidental tool use earns no practice credit, and a check without a matching target still appears.
+
+For each requirement, inspect the earliest uses under the recorded guidance, including [intrinsic prerequisites](../curriculum/prerequisites.ncl).
+Earlier weeks and earlier work within the week appear separately.
+An opening quiz can show what was checked before the lab.
+It cannot prepare students for that lab or for itself.
+Only practice with matching guidance can support an independent check.
+Review the scope of assumptions and support before drawing conclusions.
+Planned and authored evidence stay separate.
+“Unsupported” describes a gap in the mappings.
+Unknown order, action, level or guidance needs further review.
+Check [source limits](../coverage.md) before inferring an absence of teaching.
 
 ### Detailed lab plans
 

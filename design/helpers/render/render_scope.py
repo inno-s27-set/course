@@ -8,6 +8,7 @@ from typing import NamedTuple
 
 from format_views import format_pages
 from render.progression import progression, weekly_outcomes
+from render.weekly_intent import teaching_course, weekly_review
 from render.render_competency_records import generate as competency_records
 from plans import scheduled_checks, check_format, knowledge_objectives, numbered_text
 from plans import export_nickel, catalogue_levels, checkpoint_lines, check_levels, check_targets, competency_page, target_parts
@@ -118,6 +119,9 @@ def render(plans):
 def views(plans, root=PLANS):
     members = topic_memberships()
     output = {CURRICULUM / "scope.md": render(plans)}
+    # Validate detailed schedules before resolving evidence against their positions.
+    guides = {p["id"]: render_pilot(p) for p in plans.values() if "activities" in p}
+    course = teaching_course(plans)
     index = [HEADER, "", "# Teaching plans", "",
              "These drafts follow a vote from Python rules through HTTP and SQL to an individual investigation.",
              "See [Lecture Polls](../course-decisions/cdr/evaluate-lecture-polls.md) for the proposed teaching application.", "",
@@ -155,8 +159,9 @@ def views(plans, root=PLANS):
                 "See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [weekly learning outcomes](#weekly-learning-outcomes) and [assessment coverage](#assessment-coverage).", "",
             ])
         lines.extend(summary(plan, "../../../curriculum/", sections=True))
+        lines.extend(weekly_review(plan, course))
         if "activities" in plan:
-            lines.append(render_pilot(plan))
+            lines.append(guides[ident])
         elif plan.get("exercises"):
             lines.extend(["## Exercise checkpoints", ""])
             for exercise in plan["exercises"].values():

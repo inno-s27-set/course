@@ -61,6 +61,287 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 Use the assigned IP and port.
 Defer DNS administration, TLS provisioning and production operations.
 
+## Weekly intent and evidence
+
+Compare the [plan](plan.ncl) with mapped opportunities.
+Only exact actions and levels match.
+Assumptions and checks establish no individual attainment.
+Missing checks invite review only.
+
+### Assumed on entry
+
+Prior staging experience extends only to running a supplied command.
+Manual deployment remains unverified.
+Undecided — knowledge, competencies.
+
+- `TOOL@TOPIC:shell//terminal-and-shell` · Earlier weeks — None mapped
+- Background · CMP:verify-deployment — Prior staging use and patch application expected.
+  No individual verification supplied. ([design/plans/plan/PLAN-04/plan.ncl · background](../../../../design/plans/plan/PLAN-04/plan.ncl)).
+  Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W3 quiz · CHECK@QUIZ-03//q3](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.<br>Check · [W3 quiz · CHECK@QUIZ-03//q4](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+- Background · TOOL@TOPIC:containers/storage//docker-compose — Inspect a running container before interpreting its publication. ([labs/lab-04/lab/exercises/exercise-02/exercise.ncl · Assume](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl)).
+  Earlier weeks — Check · [W3 lab checkpoint · CHECK@LAB-03//EX-02//recovery-demo](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Check · [W3 lab checkpoint · CHECK@LAB-03//EX-04//mount-demo](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+
+### Expected and scheduled outcomes
+
+Match the staging checkout to the intended revision and explain which path each probe tests.
+
+Introductions include demonstrations.
+Incidental tool use earns no practice credit.
+
+- **[Expected](plan.ncl)** · `PRIN@TOPIC:networking//loopback-only-publication` · apply · No mapped introduction
+  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+  - Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Repeat the supplied probes after redeployment and verify the known poll ID.
+  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//diagnose](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **[Expected](plan.ncl)** · `LVL@CMP:run-known-revision//identify-checkout/basic` · No mapped introduction or practice or check
+- **[Expected](plan.ncl)** · `TOOL@TOPIC:ssh//ssh` · No mapped introduction or practice or check
+  - Incidental use · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned
+  - Incidental use · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned
+  - Incidental use · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//identify-host](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+  - Incidental use · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//probe-build](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+  - Incidental use · [W4 lab · OP@LAB-04//EX-02//ACT:probe//check-viewer-binding](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W4 lab · OP@LAB-04//EX-03//ACT:retest//advance-checkout](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W4 lab · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W4 lab · OP@LAB-04//EX-03//ACT:retest//recheck-publication](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
+- **Unknown mapping** · `CMP:recover-service` · level unknown
+  - Check · [W4 quiz · CHECK@QUIZ-04//q1](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Predict survival after container replacement · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+  - Check · [W4 quiz · CHECK@QUIZ-04//q4](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Select recovery preserving the volume · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:inspect-stored-state` · level unknown
+  - Check · [W4 quiz · CHECK@QUIZ-04//q2](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Select a query separating missing data from display failure · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:diagnose-discrepancy` · level unknown
+  - Check · [W4 quiz · CHECK@QUIZ-04//q3](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CMP:prepare-change` · level unknown
+  - Check · [W4 quiz · CHECK@QUIZ-04//q5](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `CONCEPT@TOPIC:networking//loopback-address` · action unknown
+  - Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+  - Practice · [W4 lab · ACT@LAB-04//EX-02//probe](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Unknown mapping** · `CONCEPT@TOPIC:networking//published-port` · action unknown
+  - Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unknown mapping** · `PRIN@TOPIC:networking//loopback-only-publication` · action unknown
+  - Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Incidental only** · `TOOL@TOPIC:integration//git`
+  - Incidental use · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned
+  - Incidental use · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//identify-host](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+  - Incidental use · [W4 lab · OP@LAB-04//EX-03//ACT:retest//advance-checkout](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
+- **Additional** · `LVL@CMP:verify-deployment//match-build/basic`
+  - Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Run the identity probe on the VM so it works before the repair.
+    Missing build metadata blocks verification.
+    A checkout alone cannot identify the running build.
+  - Check · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//probe-build](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+  - Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+    The results alone cannot identify a particular firewall or VPN fault.
+- **Incidental only** · `TOOL@TOPIC:networking//curl`
+  - Incidental use · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned
+  - Incidental use · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//probe-build](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+  - Incidental use · [W4 lab · OP@LAB-04//EX-02//ACT:probe//request-loopback](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · Supply the host-labelled curl command and expected poll ID.
+  - Incidental use · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+  - Incidental use · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W4 lab · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · Repeat the supplied probes after redeployment and verify the known poll ID.
+  - Incidental use · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//verify-route](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Incidental only** · `TOOL@TOPIC:observability//openobserve`
+  - Incidental use · [W4 lab · OP@LAB-04//EX-02//ACT:probe//check-viewer-binding](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+  - Incidental use · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W4 lab · OP@LAB-04//EX-03//ACT:retest//recheck-publication](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Additional** · `LVL@CMP:trace-behavior//match-events/basic`
+  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+  - Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+    The results alone cannot identify a particular firewall or VPN fault.
+  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Additional** · `LVL@CMP:localize-reachability-failure//compare-probes/basic`
+  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+  - Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Repeat the supplied probes after redeployment and verify the known poll ID.
+  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//diagnose](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Additional** · `LVL@CMP:trace-behavior//compare-trace/basic`
+  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Incidental only** · `TOOL@TOPIC:containers/storage//docker-compose`
+  - Incidental use · [W4 lab · OP@LAB-04//EX-02//ACT:probe//inspect-publication-route](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned
+  - Incidental use · [W4 lab · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
+  - Incidental use · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//verify-route](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Additional** · `CONCEPT@TOPIC:networking//published-port` · explain
+  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Additional** · `PRIN@TOPIC:networking//loopback-only-publication` · explain
+  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Additional** · `LVL@CMP:localize-reachability-failure//bound-failure/basic`
+  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Additional** · `CONCEPT@TOPIC:networking//loopback-address` · recognize
+  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+
+### Preparation before use
+
+Compare the first use of each demand under the stated guidance.
+Unordered uses remain separate.
+Checks never supply preparation.
+Unsupported means no suitable preparation or assumption is mapped.
+Actual coverage remains unknown outside the [review limits](../../../coverage.md#plan-04).
+
+- **Unknown mapping** · `CMP:recover-service` · level unknown — Check · [W4 quiz · CHECK@QUIZ-04//q1](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Predict survival after container replacement · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+- **Unknown mapping** · `CMP:inspect-stored-state` · level unknown — Check · [W4 quiz · CHECK@QUIZ-04//q2](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Select a query separating missing data from display failure · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Practice · [W3 lab · ACT@LAB-03//EX-03//compare](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the replacement command.
+    Ask why a successful restart test concealed the missing mount.
+- **Unknown mapping** · `CMP:diagnose-discrepancy` · level unknown — Check · [W4 quiz · CHECK@QUIZ-04//q3](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+- **Unknown mapping** · `CMP:trace-behavior` · level unknown — Check · [W4 quiz · CHECK@QUIZ-04//q3](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · [design/competencies/cmp/diagnose-discrepancy.md#L12-L18](../../../../design/competencies/cmp/diagnose-discrepancy.md#L12-L18)
+  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
+- **Unknown mapping** · `CMP:recover-service` · level unknown — Check · [W4 quiz · CHECK@QUIZ-04//q4](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Select recovery preserving the volume · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+- **Unknown mapping** · `CMP:prepare-change` · level unknown — Check · [W4 quiz · CHECK@QUIZ-04//q5](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
+  No tool execution.
+  - Earlier weeks — Check · [W2 quiz · CHECK@QUIZ-02//q4](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Select files for a focused change · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
+    No live execution.<br>Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W3 quiz · CHECK@QUIZ-03//q1](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select the smallest reviewable diff · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown earlier action** · `CONCEPT@TOPIC:networking//loopback-address` · explain — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:networking//loopback-address · explain · Whether the destination is local depends on where the client runs. · [wiki/networking.md#loopback-only-publication](../../../../wiki/networking.md#loopback-only-publication)
+  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unknown earlier action** · `CONCEPT@TOPIC:networking//published-port` · explain — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:networking//published-port · explain · The host address of the publication determines which direct requests can use it. · [wiki/networking.md#loopback-only-publication](../../../../wiki/networking.md#loopback-only-publication)
+  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unknown mapping** · `CONCEPT@TOPIC:networking//loopback-address` · action unknown — Requirement · [W4 lab · EX@LAB-04//EX-02](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · entry · planned
+  - Earlier this week — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unknown mapping** · `CMP:verify-deployment` · level unknown — Requirement · [W4 lab · EX@LAB-04//EX-03](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · entry · planned
+  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W3 quiz · CHECK@QUIZ-03//q3](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.<br>Check · [W3 quiz · CHECK@QUIZ-03//q4](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
+- **Unknown mapping** · `Match revision identifiers across artifacts` — Requirement · [W4 lab · EX@LAB-04//EX-03](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · entry · planned
+  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Match revision identifiers across artifacts · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · [design/competencies/cmp/verify-deployment.md#L12-L19](../../../../design/competencies/cmp/verify-deployment.md#L12-L19)
+- **Unknown mapping** · `CONCEPT@TOPIC:networking//published-port` · action unknown — Requirement · [W4 lab · EX@LAB-04//EX-03](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · entry · planned
+  - Earlier this week — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unknown order** · `LVL@CMP:verify-deployment//match-build/basic` — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Run the identity probe on the VM so it works before the repair.
+  Missing build metadata blocks verification.
+  A checkout alone cannot identify the running build.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+    The results alone cannot identify a particular firewall or VPN fault.
+- **Unknown order** · `LVL@CMP:verify-deployment//match-build/basic` — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+  The results alone cannot identify a particular firewall or VPN fault.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Run the identity probe on the VM so it works before the repair.
+    Missing build metadata blocks verification.
+    A checkout alone cannot identify the running build.<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//probe-build](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+- **Earlier in week** · `LVL@CMP:verify-deployment//match-build/basic` — Check · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//probe-build](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Run the identity probe on the VM so it works before the repair.
+    Missing build metadata blocks verification.
+    A checkout alone cannot identify the running build.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+    The results alone cannot identify a particular firewall or VPN fault.
+- **Unknown mapping** · `CONCEPT@TOPIC:networking//loopback-address` · action unknown — Practice · [W4 lab · ACT@LAB-04//EX-02//probe](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+  If the control event is missing, check the stream, filters, time window and ingestion delay.
+  Repeat the successful control before interpreting silence.
+  - Earlier this week — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unknown order** · `LVL@CMP:trace-behavior//match-events/basic` — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+  If the control event is missing, check the stream, filters, time window and ingestion delay.
+  Repeat the successful control before interpreting silence.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+    The results alone cannot identify a particular firewall or VPN fault.<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Unknown order** · `LVL@CMP:trace-behavior//match-events/basic` — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+  The results alone cannot identify a particular firewall or VPN fault.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Unknown order** · `PRIN@TOPIC:networking//loopback-only-publication` · apply — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+  If the control event is missing, check the stream, filters, time window and ingestion delay.
+  Repeat the successful control before interpreting silence.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Repeat the supplied probes after redeployment and verify the known poll ID.<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//diagnose](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Unknown order** · `LVL@CMP:localize-reachability-failure//compare-probes/basic` — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+  If the control event is missing, check the stream, filters, time window and ingestion delay.
+  Repeat the successful control before interpreting silence.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Repeat the supplied probes after redeployment and verify the known poll ID.<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//diagnose](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `LVL@CMP:trace-behavior//compare-trace/basic` — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+  If the control event is missing, check the stream, filters, time window and ingestion delay.
+  Repeat the successful control before interpreting silence.
+- **Unknown earlier action** · `CONCEPT@TOPIC:networking//loopback-address` · apply — Requirement · [W4 lab · OP@LAB-04//EX-02//ACT:probe//locate-loopback](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · If several events match, pause other traffic and repeat the request in a fresh time window.
+  If the control event is missing, check the stream, filters, time window and ingestion delay.
+  Repeat the successful control before interpreting silence.
+  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned<br>Practice · [W4 lab · ACT@LAB-04//EX-02//probe](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Unknown earlier action** · `CONCEPT@TOPIC:networking//published-port` · explain — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+  If the control event is missing, check the stream, filters, time window and ingestion delay.
+  Repeat the successful control before interpreting silence.
+  - Order unknown — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unknown earlier action** · `PRIN@TOPIC:networking//loopback-only-publication` · explain — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+  If the control event is missing, check the stream, filters, time window and ingestion delay.
+  Repeat the successful control before interpreting silence.
+  - Order unknown — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unsupported in mappings** · `LVL@CMP:localize-reachability-failure//bound-failure/basic` — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+  If the control event is missing, check the stream, filters, time window and ingestion delay.
+  Repeat the successful control before interpreting silence.
+- **Unknown earlier action** · `CONCEPT@TOPIC:networking//published-port` · recognize — Requirement · [W4 lab · OP@LAB-04//EX-03//ACT:retest//read-port](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+  The results alone cannot identify a particular firewall or VPN fault.
+  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unknown order** · `PRIN@TOPIC:networking//loopback-only-publication` · apply — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Repeat the supplied probes after redeployment and verify the known poll ID.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Unknown order** · `LVL@CMP:localize-reachability-failure//compare-probes/basic` — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Repeat the supplied probes after redeployment and verify the known poll ID.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Unknown earlier action** · `CONCEPT@TOPIC:networking//loopback-address` · recognize — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Action unknown — Practice · [W4 lab · ACT@LAB-04//EX-02//probe](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Unknown order** · `CONCEPT@TOPIC:networking//published-port` · explain — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Unknown order** · `PRIN@TOPIC:networking//loopback-only-publication` · explain — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Earlier in week** · `PRIN@TOPIC:networking//loopback-only-publication` · apply — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//diagnose](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Repeat the supplied probes after redeployment and verify the known poll ID.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Earlier in week** · `LVL@CMP:trace-behavior//match-events/basic` — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · If the VM can now use its assigned IP but the laptop still fails, check the laptop’s network path and access rules.
+    The results alone cannot identify a particular firewall or VPN fault.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+- **Earlier in week** · `LVL@CMP:localize-reachability-failure//compare-probes/basic` — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//diagnose](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+  - Earlier this week — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Repeat the supplied probes after redeployment and verify the known poll ID.
+  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided · If several events match, pause other traffic and repeat the request in a fresh time window.
+    If the control event is missing, check the stream, filters, time window and ingestion delay.
+    Repeat the successful control before interpreting silence.
+
 ## Curriculum inventory
 
 Students have applied a patch and used staging in the persistence investigation.
