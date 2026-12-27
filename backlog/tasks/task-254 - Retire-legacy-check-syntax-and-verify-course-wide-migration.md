@@ -4,7 +4,7 @@ title: Retire legacy check syntax and verify course-wide migration
 status: To Do
 assignee: []
 created_date: '2026-12-27T16:47:57Z'
-updated_date: '2026-12-27T16:53:47Z'
+updated_date: '2026-12-27T18:35:39Z'
 labels:
   - design
   - assessment
@@ -29,6 +29,7 @@ Retire transitional support and verify that all check owners use the same docume
 - [ ] #1 All production sources, examples, fixtures and author guides use doc-14. Negative tests reject obsolete check fields, free-text kinds and ID-keyed knowledge maps in migrated contexts.
 - [ ] #2 Every check is accounted for by owner and ID. Verify teaching-evidence is absent course-wide and validate outputs against remaining sources. No reconciliation or backfill of discarded annotations is required.
 - [ ] #3 Full design validation, helper tests, regeneration and applicable Markdown and link checks pass. A second generation produces no changes and the course references the matching labs revision.
+- [ ] #4 Remove support for defining checks outside exercises and quizzes. Negative tests reject lab-level and weekly plan check definitions while allowing references to exercises and quizzes.
 <!-- AC:END -->
 
 ## Definition of Done
