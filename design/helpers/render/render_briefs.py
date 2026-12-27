@@ -96,8 +96,11 @@ def direct_entries(plan):
     for label, group in (("Lecture", plan.get("lecture", {}).get("activities", [])),
                          ("Lab", plan.get("activities", [])), ("Check", plan.get("checks", []))):
         for entry in group:
-            if label != "Lab" or "exercise" not in entry:
-                yield label, entry
+            if label == "Lab" and "exercise" in entry:
+                continue
+            if "checkpoint" in entry and "operations" in entry:
+                continue
+            yield label, entry
 
 
 def generate(root=DESIGN, check=False):

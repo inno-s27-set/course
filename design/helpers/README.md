@@ -534,19 +534,21 @@ A TA may ask any question published there.
 Nest `check-order` and `check-by-id` inside the exercise’s single `checkpoint` record.
 Supply a student-facing `prompt` for each question.
 Only the prompt appears on student pages alongside the student instructions.
-Put a suggested hint in `hint`.
-Keep evidence, hints, limits and guidance private.
+Keep multiline prompts in display order.
+Put administration notes in `ta-instructions`, help available on request in `hint` and limits on what a response demonstrates in `limitations`.
+All three fields are optional and private.
 
-Name the assessment format in `kind`.
-Describe the observations or artifacts for this question in `evidence` and the conclusions they leave open in `limit`.
-List only the `items` the question samples and use `assesses` for specific indicator levels.
-Use [the same knowledge actions as operations](#activity-operations) to record what the prompt elicits for each sampled concept or principle.
-Omit `assesses` when the prompt or permitted help is unclear.
-Use `assesses = []` after reviewing a check that supplies no individual proficiency evidence, such as a knowledge-only question or an automatic API result.
-
-Set `guidance` to `guided` when instructions supply the key decisions or `independent` when students make them.
-Omitted guidance counts as `unknown`.
-Reference the required capability in `software-need` or explain why none is needed in `no-software`.
+Choose a format in `kind` from `'Demonstration`, `'OralExplanation`, `'WrittenResponse`, `'ArtifactInspection` and `'Quiz`.
+State the acceptance criteria in `expected`.
+Set `guidance` to `guided` when instructions supply the key decisions, `independent` when students make them or `unknown` when undecided.
+Give one valid method in `operation-order` and `operation`.
+Describe each `action` and its observable `result`.
+Accept other tools, methods and orders that meet the criteria.
+Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, indicator levels in `competencies` and tools in `tools`.
+The review derives objectives from these steps.
+Use `tested-tools` for explicit tool assessment.
+Exercise questions inherit the exercise’s capabilities.
+Standalone checks can declare `software-need` or explain why none is needed in `no-software`.
 
 > **Example — Lecture Polls.**
 > The student must judge whether the run reports the requested revision and is ready for the vote trace.
@@ -703,12 +705,24 @@ let r = import "../../../../../design/registry.ncl" in
     check-order = ["compare-counts"],
     check-by-id.compare-counts = {
       prompt = "Which input separates the candidates, and how do the counts show it?",
-      kind = "Demonstration",
-      assesses = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic],
+      kind = 'Demonstration,
+      guidance = "independent",
       hint = "Try predicting the counts before running either candidate.",
-      evidence = "Compare the predicted counts with the two observed results.",
-      limit = "One example cannot establish correctness on other inputs.",
-      software-need = capabilities.replay,
+      expected = "Identify a distinguishing input and justify the verdict with both counts.",
+      limitations = "One example cannot establish correctness on other inputs.",
+      operation-order = ["predict", "compare"],
+      operation = {
+        predict = {
+          action = "Choose a matching pair and predict both tallies.",
+          result = "The predicted counts differ.",
+          competencies = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic],
+        },
+        compare = {
+          action = "Run both candidates on the pair and compare the counts.",
+          result = "Only one output agrees with the rule.",
+          competencies = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
+        },
+      },
     },
   },
   activities = [
@@ -750,7 +764,7 @@ Scheduling it in Lab 07 gives the question the ID `CHECK@LAB-07//EX-04//compare-
 
 Give each exercise the sum of its activity minutes.
 The exercise budgets and `routine-minutes` must fill the lab total.
-Put lecture and grading requirements in `software-need` on the corresponding activity or check.
+Put lecture and standalone grading requirements in `software-need` on the corresponding activity or check.
 Use `no-software` with a reason for work that needs none.
 Use `software-requirements` in `lab.ncl` for a list of shared setup needs or remaining outline requirements.
 Move outline requirements to the relevant exercise, activity or check as the plan becomes detailed.
@@ -776,10 +790,8 @@ Membership and reading links never supply teaching roles.
   Record narrower links on the [operation](#activity-operations) where they apply.
   Activity `requires` orders earlier activities.
   Operation `requires` names prior learning.
-- On a check, list the concepts, principles or broad competencies the prompt samples in `items`.
-  Use `assesses` for resolved indicator levels.
-  Use `guidance` for `guided` or `independent` work.
-  Omitted guidance stays unknown.
+- Record the concepts, principles and indicator levels each check samples on its solution operations.
+  Choose `guided`, `independent` or `unknown` for the check’s `guidance`.
   Classify checks in [competencies.ncl](../curriculum/competencies.ncl) under `checks.<plan key>`.
   The counting pilot retains `pilot` and remains the detailed example in the HTML review.
 
@@ -1058,18 +1070,17 @@ The [template](review.template.html) contains the offline controls and course-wi
 - Keep the stable plan keys in [teaching plans](../plans/README.md) and [competencies.ncl](../curriculum/competencies.ncl) aligned.
   Each plan supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
-  List registry references such as `cmp.trace-behavior` in each target’s `practice` array and map each check ID in `check-targets` to the narrower action or result it covers.
+  List registry references such as `cmp.trace-behavior` in each target’s `practice` array and use `check-targets` for legacy checks and additional broad competency links.
   In `gaps`, use keys such as `"%{cmp.trace-behavior}"` to describe each competency’s remaining limit, including those with no scheduled practice.
   The automatic-only warning considers agreed checks alone so proposals cannot hide a gap.
   The routine profile sets the intended autonomy and permitted aids unless the plan has its own profile.
   Practice can include more help.
 - Edit local actions, prerequisites, checkpoints and evidence limits in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).
   Classify each check in the competency file by agreement and evidence type.
-  List the levels its prompt can reveal in `assesses`.
-  Use named references as in the [two worked checks](fixtures/check-levels.ncl).
-  For each level, describe what to look for in `evidence`.
-  Classify support in `guidance` and explain in `limit` how supplied help affects what the check can establish.
-  Omit `assesses` when the prompt or permitted help is unclear.
+  List the levels each solution operation can reveal in `competencies`, as in the [worked checks](fixtures/operation-checks.ncl).
+  Describe what to look for in `expected`.
+  Classify support in `guidance` and explain in `limitations` how supplied help affects what the check can establish.
+  Missing levels remain unresolved.
   The progression review compares scheduled practice and assessment opportunities with course expectations.
   The competency review combines the owners of these levels with `check-targets` and marks any remaining broad links unresolved.
   Neither review awards credit or establishes individual attainment.

@@ -11,6 +11,7 @@ from render.render_competency_records import generate as competency_records
 from format_views import format_page
 from render.render_scope import render_pilot
 from render.progression import ROLES, level_events
+from plans import check_format, knowledge_objectives
 from plans import ACTIVITY_ID, OPERATION_ID, SLUG, check_levels, check_targets, competency_page, target_parts
 from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, validate
 
@@ -107,7 +108,9 @@ def populate(db, plans, pilot, data, targets):
             connect(c["id"], "checkpoint", [c["checkpoint"]])
         assessed[c["id"]] = check_targets(c)[1]
         limits = " · ".join(filter(None, [c.get("guidance"), c.get("limitations", c.get("limit"))]))
-        add(c["id"], "Check", c["kind"], c.get("expected", c.get("evidence")), limits, check_levels(c),
+        objectives = [detail for op in c.get("operations", []) for detail in knowledge_objectives(op)]
+        add(c["id"], "Check", check_format(c), c.get("expected", c.get("evidence")), limits,
+            *objectives, check_levels(c),
             status=status, evidence=evidence)
 
     profiles = data["profiles"]
@@ -218,9 +221,15 @@ def populate(db, plans, pilot, data, targets):
         practised = {target_parts(e.item)[0] for e in level_events(plans[key]) if e.role == "practise"}
         map_item(key, target["practice"] + sorted(practised.difference(target["practice"])))
     checks = {row[0] for row in db.execute("SELECT id FROM item WHERE kind='Check'")}
-    if data["check-targets"].keys() != checks:
+    # Operation levels supply their own owners. Keep explicit mappings for legacy
+    # checks and broader review judgments without requiring duplicate declarations.
+    derived = {c["id"] for plan in plans.values() for c in plan.get("checks", []) if "operations" in c}
+    if data["check-targets"].keys() | derived != checks:
         raise ValueError("Map every check to CMP records exactly once")
-    for key, refs in data["check-targets"].items():
+    for key in sorted(checks):
+        refs = data["check-targets"].get(key, [])
+        if key in derived and not refs and not assessed[key]:
+            continue
         owners = {target_parts(level)[0] for level in assessed.get(key) or []}
         map_item(key, refs + sorted(owners.difference(refs)))
 

@@ -170,6 +170,23 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(results, [(ref, "Result", "Agreed · Student method unobserved · No individual proficiency evidence")
                                    for ref in ("CMP:judge-compliance", "CMP:reconcile-metric")])
 
+    def test_operation_check_drives_review_without_manual_target(self):
+        check = export_nickel(HELPERS / "fixtures/operation-checks.ncl")["standalone"]["checks"][0]
+        check["kind"] = "OralExplanation"
+        key = check["id"]
+        self.pilot["checks"].append(check)
+        self.data["pilot"][key] = ["Proposed", "Sample"]
+        db = self.build()
+        title, body = db.execute("SELECT title,body FROM item WHERE id=?", (key,)).fetchone()
+        self.assertEqual(title, "Oral explanation")
+        self.assertIn("recognize, explain", body)
+        self.assertIn(check["operations"][1]["competencies"][0], body)
+        self.assertEqual([r[0] for r in db.execute("SELECT cmp FROM mapping WHERE item=?", (key,))],
+                         ["CMP:trace-behavior"])
+        guide = render_pilot(self.pilot)
+        self.assertIn("Oral explanation · probe", guide)
+        self.assertIn(check["ta-instructions"], guide)
+
     def test_checks_only_claim_explicit_levels(self):
         checkpoints = export_nickel(HELPERS / "fixtures/check-levels.ncl")
         registry = load_registry(HELPERS.parent)

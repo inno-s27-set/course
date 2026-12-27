@@ -39,12 +39,29 @@ def exercise_ends(activities):
     return {step["exercise"]: i for i, step in enumerate(activities) if "exercise" in step}
 
 
+def numbered_text(number, text):
+    """Keep continuation lines and paragraphs inside the Markdown list item."""
+    prefix = f"{number}. "
+    lines = text.splitlines()
+    return "\n".join([prefix + lines[0], *(" " * len(prefix) + line if line else "" for line in lines[1:])])
+
+
+def check_format(check):
+    return {"OralExplanation": "Oral explanation", "WrittenResponse": "Written response",
+            "ArtifactInspection": "Artifact inspection"}.get(check["kind"], check["kind"])
+
+
+def knowledge_objectives(operation):
+    for item, actions in knowledge_actions(operation).items():
+        yield f"{item} ({', '.join(actions)})"
+
+
 def checkpoint_lines(exercise):
     questions = exercise.get("checkpoint", {}).get("checks", [])
     if not questions:
         return ["Incomplete checkpoint.", "This draft has no questions yet."]
     return ["**Check your understanding**", "", "A TA may ask any of these questions.", "",
-            *(f"{i}. {q['prompt']}" for i, q in enumerate(questions, 1))]
+            *(numbered_text(i, q["prompt"]) for i, q in enumerate(questions, 1))]
 
 
 def activity_ref(exercise, activity):
