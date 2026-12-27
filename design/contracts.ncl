@@ -49,6 +49,20 @@ let Ordered = fun order entries =>
   in
   std.array.map (fun name => entries."%{name}") keys
 in
+let Actions =
+  std.contract.Sequence [
+    Array (Choice ["recognize", "recall", "explain", "apply"]),
+    std.array.NonEmpty,
+    Unique,
+  ]
+in
+# Keys annotate existing direct links. Plan and lab validation check membership.
+let Knowledge =
+  std.contract.Sequence [
+    { _ : Actions },
+    std.record.FieldsMatch "^(CONCEPT|PRIN)@TOPIC:%{TopicPath}//%{Segment}$",
+  ]
+in
 let Operation = {
   # `key` is the local slug; `id` is that slug or the full OP@ identity.
   key | optional | LocalId,
@@ -60,6 +74,9 @@ let Operation = {
   requires | optional | Array OperationItem | Unique,
   introduces | optional | Array OperationItem | Unique,
   practises | optional | Array OperationItem | Unique,
+  knowledge | optional | Knowledge,
+  changed-case | optional | Bool,
+  support | optional | Text,
 }
 in
 let Problem = {
@@ -119,6 +136,9 @@ let Check = {
   assesses | doc "Indicator levels the prompt can reveal. Omit if unknown. Use [] for a reviewed check that establishes no individual level." | optional | Array LevelRef | Unique,
   items | doc "Concepts, principles and competencies sampled by this prompt." | optional | Array ItemId | Unique,
   guidance | doc "Who makes the key decisions. Guided work supplies direction, independent work leaves decisions to students and omitted guidance is unknown." | optional | Guidance,
+  knowledge | optional | Knowledge,
+  changed-case | optional | Bool,
+  support | optional | Text,
   tested-tools | doc "Tools whose use is assessed, beyond tools needed to complete the task." | optional | Array ToolId | Unique,
   software-need | doc "Software behavior needed to collect evidence. Reference an exercise capability when possible." | optional | Text,
   no-software | doc "Why the check needs no software. Use instead of software-need." | optional | Text,
@@ -151,6 +171,7 @@ in
   lab-exercise-ref = std.string.Matches "^(EX-[0-9]{2}|EX@LAB-[0-9]{2}//EX-[0-9]{2})$",
   local-id = LocalId,
   item-id = ItemId,
+  knowledge-actions = Actions,
   operation-id = OperationId,
   operation = Operation,
   competency-id = CompetencyId,

@@ -1,11 +1,14 @@
-"""Validate SET knowledge decisions independently of weekly plans."""
+"""Validate SET knowledge decisions and their independent use in weekly plans."""
 
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from plans import HELPERS, export_nickel
+from course_coverage import analyze
+from labs import index_activities
+from plans import HELPERS, activity_ref, export_nickel, load_registry, prepare_check, validate_activity, validate_operation
+from render.render_coverage import describe
 
 
 CURRICULUM = HELPERS.parent / "curriculum"
@@ -54,3 +57,83 @@ class KnowledgeTests(unittest.TestCase):
             ]:
                 with self.subTest(rows=rows), self.assertRaises(ValueError):
                     validate(*rows)
+
+
+class KnowledgeDemandTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.registry = load_registry(HELPERS.parent)
+        fixture = export_nickel(HELPERS / "fixtures/knowledge-demands.ncl")
+        cls.activity = fixture["activity"]
+        cls.checks = fixture["checks"]
+
+    def test_mixed_roles_and_partial_checks(self):
+        validate_activity(self.activity, True, "ACT@PLAN-03//compare-mounts")
+        for check in self.checks:
+            prepare_check(check, self.registry)
+        plan = dict(id="PLAN-03", week=3, lecture=dict(activities=[self.activity]),
+                    checks=self.checks)
+        course = analyze({3: plan}, {})
+        restart = self.registry["principles"]["restart-preserves-writable-layer"]
+        docker = self.registry["tools"]["docker"]
+        basic, = self.checks[1]["assesses"]
+        self.assertIn(basic, self.registry["levels"])
+        self.assertEqual(self.checks[0]["assesses"], [])
+        self.assertEqual([(e.item, e.role, e.actions) for e in course.events], [
+            (docker, "practise", ()),
+            (restart, "assume", ("recall",)),
+            (VOLUME, "introduce", ("recognize",)),
+            (REUSE, "practise", ("apply", "explain")),
+            (basic, "practise", ()),
+            (REUSE, "check", ("apply",)),
+            (REUSE, "check", ("explain",)),
+            (VOLUME, "check", ()),
+            (basic, "check", ()),
+        ])
+        supplied, _, _, practice, _, prediction, _, legacy, _ = course.events
+        self.assertIsNone(supplied.changed_case)
+        self.assertEqual(supplied.support, "Copy the supplied command verbatim.")
+        self.assertEqual(legacy.performance, "unknown")
+        self.assertEqual(practice.support, self.activity["support"])
+        self.assertEqual(prediction.support, self.checks[0]["support"])
+        for event in (practice, prediction):
+            self.assertEqual((event.guidance, event.changed_case), ("guided", True))
+            self.assertEqual(event.performance, "unknown")
+        self.assertIn("knowledge apply, explain", describe(practice))
+        self.assertIn("changed case", describe(prediction))
+
+    def test_lab_and_checkpoint(self):
+        ref = "EX@LAB-03//EX-01"
+        index_activities(ref, [self.activity], self.registry, {})
+        step = dict(self.activity, exercise=ref, id=activity_ref(ref, self.activity["id"]))
+        plan = dict(id="PLAN-03", week=3, activities=[step], exercises={ref: {}},
+                    checks=[dict(self.checks[0], checkpoint=ref)])
+        course = analyze({3: plan}, {})
+        practice, check = [e for e in course.events if e.item == REUSE]
+        demand, = [d for d in course.demands if d.path[0] is check]
+        self.assertEqual(demand.earlier, [practice])
+        self.assertEqual(practice.at["location"], "lab")
+        self.assertEqual(practice.actions, ("apply", "explain"))
+        self.assertEqual(check.actions, ("apply",))
+
+    def test_only_linked_knowledge_can_be_annotated(self):
+        op = self.activity["operations"][1]
+        for item in (self.registry["tools"]["docker"], self.checks[1]["assesses"][0],
+                     self.registry["concepts"]["bind-mount"]):
+            with self.subTest(item=item), self.assertRaisesRegex(ValueError, "knowledge"):
+                validate_operation(dict(op, knowledge={item: ["apply"]}), "student", "predict")
+        with self.assertRaisesRegex(ValueError, "knowledge"):
+            prepare_check(dict(self.checks[0], knowledge={VOLUME: ["apply"]}), self.registry)
+
+    def test_invalid_actions_in_nickel(self):
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "check.ncl"
+            for actions in (["apply"], [], ["apply", "apply"], ["procedure"], ["changed-case"], ["unknown"]):
+                source.write_text(f'''let c = import "{HELPERS.parent}/contracts.ncl" in
+                    {{ id = "test", kind = "oral", evidence = "answer", limit = "guided",
+                       items = ["{REUSE}"], knowledge."{REUSE}" = {json.dumps(actions)} }} | c.check''')
+                if actions == ["apply"]:
+                    export_nickel(source)
+                else:
+                    with self.subTest(actions=actions), self.assertRaises(ValueError):
+                        export_nickel(source)

@@ -19,6 +19,8 @@ class Event:
     reason: str = ""
     unresolved: bool = False
     legacy_intro: bool = False
+    actions: tuple[str, ...] = ()
+    changed_case: bool | None = None
 
     @property
     def week(self):
@@ -56,6 +58,15 @@ def load_course(directory=CURRICULUM / "reviews"):
             raise ValueError(f"Unexpected weekly review {file}")
         reviews[file.stem] = export_nickel(file, CURRICULUM / "coverage.ncl")
     return analyze(plans, reviews)
+
+
+def annotate(event, record, activity_support=""):
+    # Preparation performance has its own vocabulary and eligibility rules.
+    event.actions = tuple(record.get("knowledge", {}).get(event.item, []))
+    event.changed_case = record.get("changed-case")
+    if "knowledge" in record or event.changed_case is not None or "support" in record:
+        event.support = record.get("support", activity_support)
+    return event
 
 
 def scheduled_events(plan):
@@ -96,14 +107,15 @@ def scheduled_events(plan):
                 event = emit(dict(point, operation=op.get("id", "")), item, role)
                 if role == "assume" and op["role"] in ("guided", "independent"):
                     event.guidance = op["role"]
-                yield event
+                yield annotate(event, op, step.get("support", ""))
     for check in plan.get("checks", []):
         point = dict(plan=plan["id"], check=check["id"], anchor=check["id"],
                      location="assessment")
         refs = check.get("items", []) + check.get("assesses", []) + check.get("tested-tools", [])
         for item in dict.fromkeys(refs):
-            yield Event(item, "check", point, check["id"],
-                        guidance=check.get("guidance", "unknown"))
+            event = Event(item, "check", point, check["id"],
+                          guidance=check.get("guidance", "unknown"))
+            yield annotate(event, check)
 
 
 def mapped_events(review):

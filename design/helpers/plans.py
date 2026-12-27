@@ -314,7 +314,22 @@ def load_registry(design):
     return registry
 
 
+def validate_knowledge(record, links):
+    """Actions refine direct links without adding a second occurrence."""
+    knowledge = record.get("knowledge", {})
+    support = record.get("support", "")
+    if (not isinstance(knowledge, dict) or not isinstance(record.get("changed-case", False), bool)
+            or "support" in record and (not isinstance(support, str) or not support.strip())):
+        raise ValueError(f"Invalid knowledge context at {record['id']}")
+    for item, actions in knowledge.items():
+        if (item not in links or not item.startswith(("CONCEPT@", "PRIN@"))
+                or not actions or not distinct(actions)
+                or set(actions) - {"recognize", "recall", "explain", "apply"}):
+            raise ValueError(f"Invalid knowledge annotation for {item} at {record['id']}")
+
+
 def prepare_check(check, registry):
+    validate_knowledge(check, check.get("items", []))
     if "assesses" in check:
         validate_assesses(check, registry["levels"])
     missing = set(check.get("items", [])) - registry["items"]
@@ -415,6 +430,7 @@ def validate(plans):
         for field in ("mentioned-tools", "demonstrated-tools"):
             validate_tool_list(lecture, field)
         for check in plan.get("checks", []):
+            validate_knowledge(check, check.get("items", []))
             validate_tool_list(check, "tested-tools")
             if "assesses" in check:
                 validate_assesses(check, catalogue_levels())
@@ -591,7 +607,8 @@ def validate_operation(op, actor, location):
     learning = ("requires", "introduces", "practises")
     ident = op.get("id") if isinstance(op, dict) else None
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
-    if (not isinstance(op, dict) or op.keys() - {"id", "key", "action", "result", "role", "tools", *learning}
+    allowed = {"id", "key", "action", "result", "role", "tools", "knowledge", "changed-case", "support", *learning}
+    if (not isinstance(op, dict) or op.keys() - allowed
             or not isinstance(ident, str)
             or not OPERATION_ID.fullmatch(ident)
             or op.get("key", slug) != slug
@@ -616,6 +633,7 @@ def validate_operation(op, actor, location):
         elif ref not in catalogue_levels():
             raise ValueError(f"Invalid level reference {ref} at {location}")
         seen.add(ref)
+    validate_knowledge(op, seen)
 
 
 def validate_activity(step, lecture, step_ref):

@@ -520,8 +520,9 @@ Keep evidence, hints, limits and guidance private.
 Name the assessment format in `kind`.
 Describe the observations or artifacts for this question in `evidence` and the conclusions they leave open in `limit`.
 List only the `items` the question samples and use `assesses` for specific indicator levels.
+Use [the same knowledge actions as operations](#activity-operations) to record what the prompt elicits for each sampled concept or principle.
 Omit `assesses` when the prompt or permitted help is unclear.
-Use `assesses = []` after reviewing a check that supplies no individual proficiency evidence, such as an automatic API result.
+Use `assesses = []` after reviewing a check that supplies no individual proficiency evidence, such as a knowledge-only question or an automatic API result.
 
 Set `guidance` to `guided` when instructions supply the key decisions or `independent` when students make them.
 Omitted guidance counts as `unknown`.
@@ -589,7 +590,24 @@ Give an item one role per operation.
 For a competency, select the indicator and level that describe the decision students make with the available help.
 All three lists accept level records or their IDs alongside concepts and principles.
 A bare competency leaves proficiency unresolved.
-A broader competency alone leaves the level unresolved.
+
+For each concept or principle, optionally key `knowledge` by its registry ID and list one or more distinct [actions](../model.md#what-students-should-retain) from `recognize`, `recall`, `explain` and `apply`.
+Each key must already occur in one of the three lists above, or in `items` on a check.
+Omitting a key leaves its actions unknown.
+The review counts the link once even when it has several actions.
+
+Set `changed-case` to `true` for a changed case or `false` for a repeated one.
+Omit it if the comparison is unknown.
+Describe supplied rules, references or commands in `support` on the check or operation.
+An annotated operation inherits activity support unless it specifies its own.
+Keep guidance separate from case changes and retain the preparation review’s `procedure` and `changed-case` classifications.
+
+> **Example — Storage.**
+> In the [worked exercise and checks](fixtures/knowledge-demands.ncl), students copy an inspection command.
+> The command alone establishes no knowledge action.
+> They then predict and explain the effect of switching volumes with a printed rule.
+> The operation records `knowledge."%{reuse.id}" = ["apply", "explain"]`.
+> The prediction check records only `knowledge."%{reuse.id}" = ["apply"]` and leaves unaided recall open.
 
 > **Example — Lecture Polls.**
 > In the [worked activity](fixtures/operation-levels.ncl), students follow a supplied query for poll 17.

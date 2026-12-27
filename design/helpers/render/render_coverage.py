@@ -81,6 +81,10 @@ def describe(event):
     plan = at["plan"]
     fields = [point(at), event.role, event.performance, event.guidance,
               event.scope, event.support, event.source, event.reason]
+    if event.actions:
+        fields.append("knowledge " + ", ".join(event.actions))
+    if event.changed_case is not None:
+        fields.append("changed case" if event.changed_case else "same case")
     if event.item.startswith("CMP:") and "operation" in at:
         fields.append("proficiency unresolved")
     if event.legacy_intro:
