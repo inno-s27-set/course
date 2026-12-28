@@ -75,7 +75,8 @@ The examples require the local external checkout.
 
 End each exercise with one [checkpoint](../assessment/assessment.md#exercise-checkpoints).
 Publish one or more [questions](../assessment/assessment.md#placement-in-lab-tasks) there under “Check your understanding”.
-A TA may ask any of them. Keep simpler prompts that only guide the work in the activity instructions.
+A TA may ask any of them.
+Keep simpler prompts that only guide the work in the activity instructions.
 Use the same checkpoint heading in the instructor guide for expected responses and TA hints.
 Keep investigation hints available to students separately.
 

@@ -54,15 +54,15 @@ If time runs short, supply the browser trace and CI reports and retain the indep
 
 ### Choose a check and explain its limits
 
-| Check       | Proposed practice in Lecture Polls                                        | Limit to identify                                |
-| ----------- | ------------------------------------------------------------------------- | ------------------------------------------------ |
-| Unit        | Run a counting rule on supplied in-memory records.                        | The database query may return different records. |
-| Integration | Run the repository against a seeded database.                             | The service may request the wrong poll.          |
-| API         | Request the count for one poll and compare the response with the fixture. | The page may render another field.               |
-| End-to-end  | Change a vote, close voting and inspect both counts through the browser.  | Other workflows remain untested.                 |
-| Regression  | Run a supplied changed-vote case before and after the patch.              | A different counting defect can still pass.      |
-| Load        | Run the [results check](../delivery/evaluate-evidence.md#decide-whether-the-results-meet-a-latency-target) under the specified workload.         | Higher loads remain untested.                    |
-| Smoke       | Check that the deployed version starts and serves a known page.           | The voting workflow may still fail.              |
+| Check       | Proposed practice in Lecture Polls                                                                                                       | Limit to identify                                |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Unit        | Run a counting rule on supplied in-memory records.                                                                                       | The database query may return different records. |
+| Integration | Run the repository against a seeded database.                                                                                            | The service may request the wrong poll.          |
+| API         | Request the count for one poll and compare the response with the fixture.                                                                | The page may render another field.               |
+| End-to-end  | Change a vote, close voting and inspect both counts through the browser.                                                                 | Other workflows remain untested.                 |
+| Regression  | Run a supplied changed-vote case before and after the patch.                                                                             | A different counting defect can still pass.      |
+| Load        | Run the [results check](../delivery/evaluate-evidence.md#decide-whether-the-results-meet-a-latency-target) under the specified workload. | Higher loads remain untested.                    |
+| Smoke       | Check that the deployed version starts and serves a known page.                                                                          | The voting workflow may still fail.              |
 
 Teach these as overlapping descriptions.
 One API test can exercise real component integration and guard against a regression.

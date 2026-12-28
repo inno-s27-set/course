@@ -84,14 +84,14 @@ If students still need prompts, reduce the number of decisions and repeat the tr
 Choose one substitution for a repeat within the existing investigation budget.
 These are trial options for instructors.
 
-| Decision | Changed case | How to make room |
-| --- | --- | --- |
-| Select the applicable rule | Change which release is active and ask whether the rules agree on a vote switch. | Replace a second voter ordering with two release cards. |
-| Interpret CI results | Compare a build failure with a test setup failure. Identify which checks never ran. | Use saved logs during deployment. |
-| Locate a decision | After finding the tally, find where voting closes. | Replace diagram annotation with source navigation. |
-| Verify recovery | Recover the API and then the web service. Check the original vote after each recovery. | Prepare both failures and time the readiness waits. |
-| Respond to credential exposure | Compare a draft containing a session cookie with a screenshot already shared. | Use synthetic excerpts instead of another session replay. |
-| Reconcile a metric | Count one request and then two from event lists that include duplicate records. | Use saved rows while the workload runs. |
+| Decision                       | Changed case                                                                           | How to make room                                          |
+| ------------------------------ | -------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Select the applicable rule     | Change which release is active and ask whether the rules agree on a vote switch.       | Replace a second voter ordering with two release cards.   |
+| Interpret CI results           | Compare a build failure with a test setup failure. Identify which checks never ran.    | Use saved logs during deployment.                         |
+| Locate a decision              | After finding the tally, find where voting closes.                                     | Replace diagram annotation with source navigation.        |
+| Verify recovery                | Recover the API and then the web service. Check the original vote after each recovery. | Prepare both failures and time the readiness waits.       |
+| Respond to credential exposure | Compare a draft containing a session cookie with a screenshot already shared.          | Use synthetic excerpts instead of another session replay. |
+| Reconcile a metric             | Count one request and then two from event lists that include duplicate records.        | Use saved rows while the workload runs.                   |
 
 ## Environment checks
 

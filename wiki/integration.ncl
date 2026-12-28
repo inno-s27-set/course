@@ -14,7 +14,14 @@ let r = import "registry.ncl" in
         Compare the ID recorded at checkout in CI with the ID captured when the running code was built or started.
         A server that reads the current branch name on every request can misidentify an old process.
       "%,
-      examples = [{ body = "After a merge, a checkout advances from R to M. A process started from R can still answer requests with R until it is replaced." }],
+      examples = [
+        {
+          body = m%"
+            After a merge, a checkout advances from R to M.
+            A process started from R can still answer requests with R until it is replaced.
+          "%,
+        },
+      ],
     },
     ci-outcome = {
       kind = "concept",
@@ -26,7 +33,14 @@ let r = import "registry.ncl" in
         A failed setup can prevent a test from starting.
         A skipped or absent test leaves the behavior unobserved.
       "%,
-      examples = [{ body = "A unit test passes and the deployment step is skipped. The result supports the tested calculation and leaves the staging response unknown." }],
+      examples = [
+        {
+          body = m%"
+            A unit test passes and the deployment step is skipped.
+            The result supports the tested calculation and leaves the staging response unknown.
+          "%,
+        },
+      ],
     },
     protected-merge = {
       kind = "concept",
@@ -37,7 +51,15 @@ let r = import "registry.ncl" in
         Match the approved change to the final diff, check the target repository and branch, and record the resulting commit.
         Approval records participation and leaves the quality of the review open.
       "%,
-      examples = [{ body = "A reviewer approves a change to a link. The author then changes the destination again. Ask the reviewer to inspect the new diff before merging." }],
+      examples = [
+        {
+          body = m%"
+            A reviewer approves a change to a link.
+            The author then changes the destination again.
+            Ask the reviewer to inspect the new diff before merging.
+          "%,
+        },
+      ],
     },
   },
 

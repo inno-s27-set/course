@@ -21,15 +21,17 @@ in
 {
   problem | optional | contracts.problem,
   id | contracts.lab-id,
-  instructor | optional | {
-    reference | optional | contracts.text,
-    materials | optional | contracts.text,
-    help | optional | contracts.text,
-    instructions | optional | contracts.text,
-    delivery | optional | contracts.text,
-    assessment | optional | contracts.text,
-    staff-tools | optional | { _ : Array contracts.tool-id },
-  },
+  instructor
+    | optional
+    | {
+      reference | optional | contracts.text,
+      materials | optional | contracts.text,
+      help | optional | contracts.text,
+      instructions | optional | contracts.text,
+      delivery | optional | contracts.text,
+      assessment | optional | contracts.text,
+      staff-tools | optional | { _ : Array contracts.tool-id },
+    },
   environment | contracts.text,
   stack | Array contracts.tool-id | contracts.unique,
   software-requirements | optional | contracts.strings,

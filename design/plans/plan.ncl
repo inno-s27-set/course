@@ -12,7 +12,8 @@ let Session = import "session.ncl" in
 let coverage-types = import "../curriculum/coverage-types.ncl" in
 let Intent = contracts.learning-targets & { scope | optional | contracts.text } in
 let Plan = {
-  inputs | optional | { assumed | Intent & { background | optional | coverage-types.Assumptions } },
+  inputs | optional | { assumed | Intent
+        & { background | optional | coverage-types.Assumptions } },
   outcomes | optional | { expected | Intent },
   problem | optional | contracts.problem,
   quiz | optional | String,
@@ -39,7 +40,28 @@ std.contract.Sequence [
   std.contract.from_predicate (fun plan =>
     std.array.all
       (fun field => !(std.record.has_field field plan))
-      ["title", "notes", "swp", "level", "limit", "question", "materials", "background", "instructions",
-       "help", "support-notes", "assessment-notes", "staff-tools", "swp-evidence", "check", "checks", "check-order", "check-by-id", "checkpoint", "check-evidence", "quiz-questions"]
+      [
+        "title",
+        "notes",
+        "swp",
+        "level",
+        "limit",
+        "question",
+        "materials",
+        "background",
+        "instructions",
+        "help",
+        "support-notes",
+        "assessment-notes",
+        "staff-tools",
+        "swp-evidence",
+        "check",
+        "checks",
+        "check-order",
+        "check-by-id",
+        "checkpoint",
+        "check-evidence",
+        "quiz-questions"
+      ]
   ),
 ]

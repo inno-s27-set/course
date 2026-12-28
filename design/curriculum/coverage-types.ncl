@@ -18,11 +18,12 @@ let Requirement = {
 }
 in
 {
-  Assumptions = Array {
-    item | Target,
-    scope | c.text,
-    source | c.text,
-  },
+  Assumptions =
+    Array {
+      item | Target,
+      scope | c.text,
+      source | c.text,
+    },
   Dependencies = {
     intrinsic
       | Array {

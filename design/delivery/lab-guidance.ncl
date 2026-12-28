@@ -13,7 +13,8 @@
     Model [forced termination](https://docs.docker.com/reference/cli/docker/compose/kill/) only as an emergency fallback.
     The default signal leaves no opportunity for application cleanup.
   "%,
-  lab-04 = fun EX-02 => m%"
+  lab-04 = fun EX-02 =>
+    m%"
     Send one direct HTTP request at a time.
     %{EX-02.capabilities.requests} %{EX-02.capabilities.events}
   "%,

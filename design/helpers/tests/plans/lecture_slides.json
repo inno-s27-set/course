@@ -1,79 +1,258 @@
 {
   "lecture-01": [
-    {"id": "predict-latest-choice", "teaching": {"CMP:explain-transformation": "introduce"}},
-    {"id": "dict-prediction", "teaching": {"CMP:explain-transformation": "guided"}},
-    {"id": "shell-versus-host", "teaching": {}},
-    {"id": "fresh-checkout", "teaching": {"CMP:run-known-revision": "introduce"}}
+    {
+      "id": "predict-latest-choice",
+      "teaching": { "CMP:explain-transformation": "introduce" }
+    },
+    {
+      "id": "dict-prediction",
+      "teaching": { "CMP:explain-transformation": "guided" }
+    },
+    { "id": "shell-versus-host", "teaching": {} },
+    {
+      "id": "fresh-checkout",
+      "teaching": { "CMP:run-known-revision": "introduce" }
+    }
   ],
   "lecture-02": [
-    {"id": "opening-incident", "teaching": {}},
-    {"id": "trace-link", "teaching": {"CMP:trace-behavior": "introduce"}},
-    {"id": "prepare-change", "teaching": {"CMP:prepare-change": "introduce"}},
-    {"id": "verify-deployment", "teaching": {"CMP:verify-deployment": "introduce"}},
-    {"id": "compare-direct-push", "teaching": {"CMP:prepare-change": "guided"}}
+    { "id": "opening-incident", "teaching": {} },
+    { "id": "trace-link", "teaching": { "CMP:trace-behavior": "introduce" } },
+    {
+      "id": "prepare-change",
+      "teaching": { "CMP:prepare-change": "introduce" }
+    },
+    {
+      "id": "verify-deployment",
+      "teaching": { "CMP:verify-deployment": "introduce" }
+    },
+    {
+      "id": "compare-direct-push",
+      "teaching": { "CMP:prepare-change": "guided" }
+    }
   ],
   "lecture-03": [
-    {"id": "isolate", "teaching": {}},
-    {"id": "layers", "teaching": {"CONCEPT@TOPIC:containers/storage//container-writable-layer": "introduce", "CONCEPT@TOPIC:containers/storage//named-volume": "introduce"}},
-    {"id": "predict-storage", "teaching": {"PRIN@TOPIC:containers/storage//restart-preserves-writable-layer": "guided"}},
-    {"id": "predict-source", "teaching": {"PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data": "guided"}}
+    { "id": "isolate", "teaching": {} },
+    {
+      "id": "layers",
+      "teaching": {
+        "CONCEPT@TOPIC:containers/storage//container-writable-layer": "introduce",
+        "CONCEPT@TOPIC:containers/storage//named-volume": "introduce"
+      }
+    },
+    {
+      "id": "predict-storage",
+      "teaching": {
+        "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer": "guided"
+      }
+    },
+    {
+      "id": "predict-source",
+      "teaching": {
+        "PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data": "guided"
+      }
+    }
   ],
   "lecture-04": [
-    {"id": "source-versus-image", "teaching": {}},
-    {"id": "laptop-path", "teaching": {"CONCEPT@TOPIC:networking//published-port": "introduce"}},
-    {"id": "predict-destinations", "teaching": {"CONCEPT@TOPIC:networking//loopback-address": "introduce", "PRIN@TOPIC:networking//loopback-only-publication": "introduce"}},
-    {"id": "exam-format", "teaching": {}}
+    { "id": "source-versus-image", "teaching": {} },
+    {
+      "id": "laptop-path",
+      "teaching": { "CONCEPT@TOPIC:networking//published-port": "introduce" }
+    },
+    {
+      "id": "predict-destinations",
+      "teaching": {
+        "CONCEPT@TOPIC:networking//loopback-address": "introduce",
+        "PRIN@TOPIC:networking//loopback-only-publication": "introduce"
+      }
+    },
+    { "id": "exam-format", "teaching": {} }
   ],
   "lecture-05": [
-    {"id": "owner-refused", "teaching": {"CONCEPT@TOPIC:access//authorization": "introduce"}},
-    {"id": "session-lookup", "teaching": {"CMP:locate-code": "introduce", "CMP:trace-behavior": "introduce"}},
-    {"id": "revocation-comparison", "teaching": {"CONCEPT@TOPIC:access//authorization": "guided"}},
-    {"id": "vary-one-thing", "teaching": {"CMP:verify-access-rule": "introduce"}}
+    {
+      "id": "owner-refused",
+      "teaching": { "CONCEPT@TOPIC:access//authorization": "introduce" }
+    },
+    {
+      "id": "session-lookup",
+      "teaching": {
+        "CMP:locate-code": "introduce",
+        "CMP:trace-behavior": "introduce"
+      }
+    },
+    {
+      "id": "revocation-comparison",
+      "teaching": { "CONCEPT@TOPIC:access//authorization": "guided" }
+    },
+    {
+      "id": "vary-one-thing",
+      "teaching": { "CMP:verify-access-rule": "introduce" }
+    }
   ],
   "lecture-06": [
-    {"id": "paused-request", "teaching": {"CMP:trace-behavior": "introduce"}},
-    {"id": "handler-versus-service", "teaching": {"CMP:locate-code": "introduce"}},
-    {"id": "branch-value", "teaching": {"CMP:explain-transformation": "introduce"}}
+    {
+      "id": "paused-request",
+      "teaching": { "CMP:trace-behavior": "introduce" }
+    },
+    {
+      "id": "handler-versus-service",
+      "teaching": { "CMP:locate-code": "introduce" }
+    },
+    {
+      "id": "branch-value",
+      "teaching": { "CMP:explain-transformation": "introduce" }
+    }
   ],
   "lecture-07": [
-    {"boppps": "Bridge", "id": "opening", "teaching": {}},
-    {"boppps": "Objective", "id": "objectives", "teaching": {}},
-    {"boppps": "Pre-assessment", "id": "preassess", "teaching": {}},
-    {"boppps": "Participatory", "id": "connections", "teaching": {}},
-    {"boppps": "Participatory", "id": "accounts", "teaching": {"CONCEPT@TOPIC:database//composite-key": "introduce"}},
-    {"boppps": "Participatory", "id": "mark", "teaching": {"CONCEPT@TOPIC:database//composite-key": "guided"}},
-    {"boppps": "Participatory", "id": "key", "teaching": {"CONCEPT@TOPIC:database//composite-key": "guided"}},
-    {"boppps": "Participatory", "id": "events", "teaching": {"CONCEPT@TOPIC:database//current-state-and-event-history": "guided", "PRIN@TOPIC:database//latest-accepted-update": "guided"}},
-    {"boppps": "Participatory", "id": "latest", "teaching": {"CONCEPT@TOPIC:database//current-state-and-event-history": "guided", "PRIN@TOPIC:database//latest-accepted-update": "guided"}},
-    {"boppps": "Participatory", "id": "order", "teaching": {"PRIN@TOPIC:database//latest-accepted-update": "guided"}},
-    {"boppps": "Participatory", "id": "filter", "teaching": {"CMP:inspect-stored-state": "introduce"}},
-    {"boppps": "Participatory", "id": "join", "teaching": {"CMP:inspect-stored-state": "introduce"}},
-    {"boppps": "Participatory", "id": "refresh", "teaching": {"CMP:inspect-stored-state": "introduce"}},
-    {"boppps": "Participatory", "id": "aggregate", "teaching": {"CMP:reconcile-metric": "introduce"}},
-    {"boppps": "Participatory", "id": "scope", "teaching": {"PRIN@TOPIC:database//moving-preserves-total": "introduce"}},
-    {"boppps": "Participatory", "id": "storage", "teaching": {"CONCEPT@TOPIC:database//current-state-and-event-history": "introduce"}},
-    {"boppps": "Participatory", "id": "predict", "teaching": {"CONCEPT@TOPIC:testing//test-oracle": "guided", "PRIN@TOPIC:database//moving-preserves-total": "guided"}},
-    {"boppps": "Participatory", "id": "zero", "teaching": {"CONCEPT@TOPIC:testing//test-oracle": "guided"}},
-    {"boppps": "Participatory", "id": "investigate", "teaching": {"CMP:diagnose-discrepancy": "guided"}},
-    {"boppps": "Participatory", "id": "transfer", "teaching": {"CONCEPT@TOPIC:testing//test-oracle": "guided"}},
-    {"boppps": "Post-assessment", "id": "postassess", "teaching": {}},
-    {"boppps": "Summary", "id": "summary", "teaching": {}}
+    { "boppps": "Bridge", "id": "opening", "teaching": {} },
+    { "boppps": "Objective", "id": "objectives", "teaching": {} },
+    { "boppps": "Pre-assessment", "id": "preassess", "teaching": {} },
+    { "boppps": "Participatory", "id": "connections", "teaching": {} },
+    {
+      "boppps": "Participatory",
+      "id": "accounts",
+      "teaching": { "CONCEPT@TOPIC:database//composite-key": "introduce" }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "mark",
+      "teaching": { "CONCEPT@TOPIC:database//composite-key": "guided" }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "key",
+      "teaching": { "CONCEPT@TOPIC:database//composite-key": "guided" }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "events",
+      "teaching": {
+        "CONCEPT@TOPIC:database//current-state-and-event-history": "guided",
+        "PRIN@TOPIC:database//latest-accepted-update": "guided"
+      }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "latest",
+      "teaching": {
+        "CONCEPT@TOPIC:database//current-state-and-event-history": "guided",
+        "PRIN@TOPIC:database//latest-accepted-update": "guided"
+      }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "order",
+      "teaching": { "PRIN@TOPIC:database//latest-accepted-update": "guided" }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "filter",
+      "teaching": { "CMP:inspect-stored-state": "introduce" }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "join",
+      "teaching": { "CMP:inspect-stored-state": "introduce" }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "refresh",
+      "teaching": { "CMP:inspect-stored-state": "introduce" }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "aggregate",
+      "teaching": { "CMP:reconcile-metric": "introduce" }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "scope",
+      "teaching": { "PRIN@TOPIC:database//moving-preserves-total": "introduce" }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "storage",
+      "teaching": {
+        "CONCEPT@TOPIC:database//current-state-and-event-history": "introduce"
+      }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "predict",
+      "teaching": {
+        "CONCEPT@TOPIC:testing//test-oracle": "guided",
+        "PRIN@TOPIC:database//moving-preserves-total": "guided"
+      }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "zero",
+      "teaching": { "CONCEPT@TOPIC:testing//test-oracle": "guided" }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "investigate",
+      "teaching": { "CMP:diagnose-discrepancy": "guided" }
+    },
+    {
+      "boppps": "Participatory",
+      "id": "transfer",
+      "teaching": { "CONCEPT@TOPIC:testing//test-oracle": "guided" }
+    },
+    { "boppps": "Post-assessment", "id": "postassess", "teaching": {} },
+    { "boppps": "Summary", "id": "summary", "teaching": {} }
   ],
   "lecture-08": [
-    {"id": "wrong-split", "teaching": {"CONCEPT@TOPIC:testing//test-oracle": "introduce"}},
-    {"id": "choose-a-check", "teaching": {"CMP:evaluate-check": "introduce"}},
-    {"id": "ci-claim", "teaching": {"CMP:interpret-ci-run": "introduce", "CONCEPT@TOPIC:testing//measurement-boundary": "introduce"}}
+    {
+      "id": "wrong-split",
+      "teaching": { "CONCEPT@TOPIC:testing//test-oracle": "introduce" }
+    },
+    {
+      "id": "choose-a-check",
+      "teaching": { "CMP:evaluate-check": "introduce" }
+    },
+    {
+      "id": "ci-claim",
+      "teaching": {
+        "CMP:interpret-ci-run": "introduce",
+        "CONCEPT@TOPIC:testing//measurement-boundary": "introduce"
+      }
+    }
   ],
   "lecture-09": [
-    {"id": "two-requests", "teaching": {"CMP:trace-behavior": "introduce"}},
-    {"id": "dashboard-versus-logs", "teaching": {"CONCEPT@TOPIC:testing//measurement-boundary": "introduce"}},
-    {"id": "reconcile-count", "teaching": {"CMP:reconcile-metric": "introduce"}}
+    { "id": "two-requests", "teaching": { "CMP:trace-behavior": "introduce" } },
+    {
+      "id": "dashboard-versus-logs",
+      "teaching": { "CONCEPT@TOPIC:testing//measurement-boundary": "introduce" }
+    },
+    {
+      "id": "reconcile-count",
+      "teaching": { "CMP:reconcile-metric": "introduce" }
+    }
   ],
   "lecture-10": [
-    {"id": "incident-review", "teaching": {}},
-    {"id": "reproduce", "teaching": {"CMP:reproduce-discrepancy": "introduce", "PRIN@TOPIC:database//latest-accepted-update": "introduce"}},
-    {"id": "diagnose", "teaching": {"CMP:diagnose-discrepancy": "introduce"}},
-    {"id": "distinguish-repairs", "teaching": {"CMP:evaluate-repairs": "introduce"}},
-    {"id": "verify-and-report", "teaching": {"CMP:communicate-evidence": "introduce", "CMP:evaluate-check": "introduce", "CMP:judge-compliance": "introduce"}}
+    { "id": "incident-review", "teaching": {} },
+    {
+      "id": "reproduce",
+      "teaching": {
+        "CMP:reproduce-discrepancy": "introduce",
+        "PRIN@TOPIC:database//latest-accepted-update": "introduce"
+      }
+    },
+    {
+      "id": "diagnose",
+      "teaching": { "CMP:diagnose-discrepancy": "introduce" }
+    },
+    {
+      "id": "distinguish-repairs",
+      "teaching": { "CMP:evaluate-repairs": "introduce" }
+    },
+    {
+      "id": "verify-and-report",
+      "teaching": {
+        "CMP:communicate-evidence": "introduce",
+        "CMP:evaluate-check": "introduce",
+        "CMP:judge-compliance": "introduce"
+      }
+    }
   ]
 }

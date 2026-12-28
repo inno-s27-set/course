@@ -75,7 +75,8 @@ let Competency = {
   indicator-order
     | doc "Indicator keys in display order. Defaults to alphabetical order."
     | Array contracts.key
-    | default = std.record.fields indicators,
+    | default
+    = std.record.fields indicators,
 }
 in
 std.contract.Sequence [
@@ -86,13 +87,21 @@ std.contract.Sequence [
     && std.array.all (fun key => std.array.elem key cmp.indicator-order) keys
   ),
   std.contract.custom (fun _ cmp =>
-    let indicators = std.record.map (fun key indicator =>
-      let path = "%{cmp.id}//%{key}" in
-      let levels = std.record.map (fun name level =>
-        level & { id = "LVL@%{path}/%{name}" }
-      ) indicator.levels in
-      (std.record.update "levels" levels indicator) & { id = "IND@%{path}" }
-    ) cmp.indicators in
+    let indicators =
+      std.record.map
+        (fun key indicator =>
+          let path = "%{cmp.id}//%{key}" in
+          let levels =
+            std.record.map
+              (fun name level =>
+                level & { id = "LVL@%{path}/%{name}" }
+              )
+              indicator.levels
+          in
+          (std.record.update "levels" levels indicator) & { id = "IND@%{path}" }
+        )
+        cmp.indicators
+    in
     'Ok (std.record.update "indicators" indicators cmp)
   ),
 ]

@@ -30,7 +30,8 @@ let TermContract =
         performance | Text,
         reason | Text,
         source | Text,
-      } | std.array.NonEmpty,
+      }
+      | std.array.NonEmpty,
     aliases | optional | Array Text | Unique,
     question | optional | Text,
     target | optional | Text,

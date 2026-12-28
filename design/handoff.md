@@ -440,7 +440,8 @@ Timings remain unverified.
 ### Practical check questions and requests · Questions 161–168
 
 The [exercise checkpoint policy](assessment/assessment.md#exercise-checkpoints) supersedes the distinction in Question 161.
-Each exercise ends with one checkpoint. A TA may ask any published question there.
+Each exercise ends with one checkpoint.
+A TA may ask any published question there.
 The TA chooses the question and guided demonstrations count.
 
 Question 162 adopts a [request queue on the SET site](assessment/assessment.md#requesting-a-practical-check).

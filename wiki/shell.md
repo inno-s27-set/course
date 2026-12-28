@@ -49,7 +49,9 @@ Both usually appear in the same terminal.
 A warning on stderr can accompany a valid result.
 
 > **Example.**
-> In an empty scratch directory, run `ls . missing >out 2>err` in Bash. Read `cat out` for the directory listing and `cat err` for the missing path. Repeating the command replaces both files.
+> In an empty scratch directory, run `ls . missing >out 2>err` in Bash.
+> Read `cat out` for the directory listing and `cat err` for the missing path.
+> Repeating the command replaces both files.
 
 ## Exit status
 
@@ -59,7 +61,8 @@ In Bash, save `status=$?` immediately because another command replaces the statu
 Compare the result with the requirement even when the program reports success.
 
 > **Example.**
-> Run `printf 'total=3\n'` followed by `echo "$?"`. A zero means the print succeeded even if the expected total was four.
+> Run `printf 'total=3\n'` followed by `echo "$?"`.
+> A zero means the print succeeded even if the expected total was four.
 
 ## Read a command that copies a workspace
 

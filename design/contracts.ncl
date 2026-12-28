@@ -102,21 +102,23 @@ let Objectives =
     ),
   ]
 in
-let ToolList = std.contract.Sequence [Array (Direct ToolId), Unique] in
+let ToolList = std.contract.Sequence [ Array (Direct ToolId), Unique] in
 let ClassifiedTools =
   std.contract.Sequence [
     {
       supporting | optional | ToolList,
       targeted | optional | ToolList,
-      details | optional | Array {
-        item | Direct ToolId,
-        scope | optional | Text,
-        scope_id | optional | LocalId,
-        performance | optional | Performance,
-        support | optional | Text,
-        source | optional | Text,
-        locator | optional | Text,
-      },
+      details
+        | optional
+        | Array {
+          item | Direct ToolId,
+          scope | optional | Text,
+          scope_id | optional | LocalId,
+          performance | optional | Performance,
+          support | optional | Text,
+          source | optional | Text,
+          locator | optional | Text,
+        },
     },
     std.contract.from_predicate (fun tools =>
       let get = fun field => std.record.get_or field [] tools in

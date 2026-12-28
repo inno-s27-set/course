@@ -13,7 +13,15 @@ let r = import "registry.ncl" in
         Both usually appear in the same terminal.
         A warning on stderr can accompany a valid result.
       "%,
-      examples = [{ body = m%"In an empty scratch directory, run `ls . missing >out 2>err` in Bash. Read `cat out` for the directory listing and `cat err` for the missing path. Repeating the command replaces both files."% }],
+      examples = [
+        {
+          body = m%"
+            In an empty scratch directory, run `ls . missing >out 2>err` in Bash.
+            Read `cat out` for the directory listing and `cat err` for the missing path.
+            Repeating the command replaces both files.
+          "%,
+        },
+      ],
     },
     exit-status = {
       kind = "concept",
@@ -25,7 +33,14 @@ let r = import "registry.ncl" in
         In Bash, save `status=$?` immediately because another command replaces the status.
         Compare the result with the requirement even when the program reports success.
       "%,
-      examples = [{ body = m%"Run `printf 'total=3\n'` followed by `echo "$?"`. A zero means the print succeeded even if the expected total was four."% }],
+      examples = [
+        {
+          body = m%"
+            Run `printf 'total=3\n'` followed by `echo "$?"`.
+            A zero means the print succeeded even if the expected total was four.
+          "%,
+        },
+      ],
     },
     shell-session = {
       course-term = true,
