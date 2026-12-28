@@ -19,7 +19,7 @@ let emit = fun context kind record refs =>
         context
         & {
           actions = if get "actor" "" context == "staff" then [] else get ref [] action-map,
-          guidance = get "guidance" "unknown" record,
+          guidance | default = "unknown",
         }
         & (
           if std.record.has_field "changed-case" record then
@@ -47,17 +47,17 @@ let activity = fun week step =>
       else if role == "introduce" then
         emit context "introduces" {} [ref]
       else
-        emit context "practises" (guidance-for role) [ref]
+        emit (context & guidance-for role) "practises" {} [ref]
     )
     (std.record.fields teaching)
   @ each
     (fun op =>
       let point = context & { operation = op.id, support = get "support" (get "support" "" step) op } in
-      let guided = guidance-for op.role in
+      let guided = point & guidance-for op.role in
       let exposure = if get "actor" "student" step == "staff" then point & { actor = "staff" } else point in
-      emit point "requires" (op & guided) (many "requires" op)
+      emit guided "requires" op (many "requires" op)
       @ emit exposure "introduces" op (many "introduces" op)
-      @ emit point "practises" (op & guided) (many "practises" op)
+      @ emit guided "practises" op (many "practises" op)
     )
     (many "operations" step)
 in
@@ -70,10 +70,9 @@ let scheduled = fun entry =>
     let point = { plan = week, source = check.id, timing = when-checked } in
     each
       (fun op =>
-        let at = point & { operation = op.id } in
-        let guided = op & { guidance = check.guidance } in
-        emit at "requires" guided op.requires
-        @ emit at "checks" guided op.assesses
+        let at = point & { operation = op.id, guidance = check.guidance } in
+        emit at "requires" op op.requires
+        @ emit at "checks" op op.assesses
       )
       (many "operations" check)
   in

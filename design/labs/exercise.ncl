@@ -1,5 +1,5 @@
 let contracts = import "../contracts.ncl" in
-{
+let Fields = {
   problem | optional | contracts.problem,
   # Standalone sources acquire these fields when scheduled.
   key | optional | contracts.lab-exercise-id,
@@ -12,8 +12,10 @@ let contracts = import "../contracts.ncl" in
   activities-order | contracts.order activities,
   activities
     | contracts.lab-activities activity-scope
-    | { _ : contracts.activity-fields }
+    | { _ : contracts.lab-activity-fields }
     | { _ : contracts.activity-actor },
   capabilities | contracts.capabilities,
   instructor | { evidence | Array contracts.text | std.array.NonEmpty, notes | optional | contracts.text },
 }
+in
+std.contract.Sequence [Fields, contracts.student-section-order]

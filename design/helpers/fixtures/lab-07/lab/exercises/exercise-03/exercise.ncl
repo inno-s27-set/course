@@ -11,6 +11,9 @@ let concept = r.concepts.composite-key.id in
       guidance = "guided",
       operations-order = ["compare"],
       operations.compare = { requires = {}, assesses = { concepts = [r.concepts.current-state-and-event-history] }, action = "Compare the choices with the events.", result = "Each voter has one final choice." },
+      hint = "Compare the two events for Ana.",
+      follow-ups = ["What if Ana voted in another poll?", "Which columns distinguish those rows?"],
+      limitations = "This example does not test concurrent votes.",
       expected = "Match voter keys to their current choices.",
       ta-instructions = "Use the supplied example.",
     },
@@ -47,6 +50,9 @@ let concept = r.concepts.composite-key.id in
       operations-order = ["sketch-current-rows"],
       operations = {
         sketch-current-rows = {
+          student-section = "Predict",
+          guidance.student = "Start with an empty table.",
+          troubleshooting.instructor = "If they keep both choices, ask which row changed.",
           action = "Sketch the current rows.",
           result = "Ana has B and Ben has A.",
           role = "guided",
@@ -61,15 +67,30 @@ let concept = r.concepts.composite-key.id in
       teaching = { "%{concept}" = "assume" },
     },
     inspect = {
-      operations-order = ["run-poll-query"],
+      operations-order = ["run-poll-query", "record-evidence"],
       operations = {
         run-poll-query = {
+          student-section = "Verify",
+          guidance = {
+            student = "Check which database you are connected to.",
+            instructor = "Ask for the prediction before offering help.",
+          },
+          troubleshooting.student = "If no rows appear, check the poll number.",
           action = "Run the poll 7 query.",
           result = "The stored votes match the sketch.",
           role = "guided",
           requires = {},
           practises = {},
           tools.supporting = [r.tools.psql],
+        },
+        record-evidence = {
+          student-section = "Evidence",
+          guidance.instructor = "Leave the explanation to the student.",
+          action = "Record the comparison.",
+          result = "The explanation accounts for the overwritten choice.",
+          role = "independent",
+          requires = {},
+          practises = {},
         },
       },
       minutes = 30,

@@ -237,7 +237,18 @@ let Problem = {
   stakes | Text,
 }
 in
-let Activity = {
+let AudienceSupport = {
+  student | optional | Text,
+  instructor | optional | Text,
+}
+in
+let LabStep = {
+  student-section | optional | Title,
+  guidance | optional | AudienceSupport,
+  troubleshooting | optional | AudienceSupport,
+}
+in
+let ActivityFields = fun extra => {
   problem | optional | Problem,
   # `key` is the local slug; `id` is that slug or the full ACT@ identity.
   key | optional | LocalId,
@@ -258,9 +269,25 @@ let Activity = {
   operations-order | Order operations,
   operations
     | Operations operation-scope
-    | { _ : (Targets & ActivityStep) }
+    | { _ : (Targets & ActivityStep & extra) }
     | { _ : Relationships },
 }
+in
+let Activity = ActivityFields {} in
+# The links must be a subsequence of the unique public headings. Filtering
+# also rejects repeated and unknown links without requiring every step to link.
+let StudentSectionOrder = std.contract.from_predicate (fun exercise =>
+  if !(std.record.has_field "activities" exercise) then true else
+  let steps = std.array.flat_map
+    (fun activity => Ordered activity.operations-order activity.operations)
+    (Ordered exercise.activities-order exercise.activities)
+  in
+  let links = std.array.flat_map (fun step =>
+    if std.record.has_field "student-section" step then [step.student-section] else []
+  ) steps in
+  let headings = std.array.map (fun section => section.heading) exercise.student.sections in
+  links == std.array.filter (fun heading => std.array.elem heading links) headings
+)
 in
 let Activities = fun kind scope =>
   Named (fun name =>
@@ -390,6 +417,8 @@ in
   problem = Problem,
   activity = std.contract.Sequence [Activity, ActivityActor],
   activity-fields = Activity,
+  lab-activity-fields = ActivityFields LabStep,
+  student-section-order = StudentSectionOrder,
   paired-activities =
     std.contract.from_predicate (fun owner =>
       std.record.has_field "activities" owner == std.record.has_field "activities-order" owner
@@ -418,6 +447,6 @@ in
     checks
       | doc "Questions keyed by local ID for one end-of-exercise checkpoint."
       | Checks 'Checkpoint scope
-      | { _ : (Check & { key | LocalId, id | String }) },
+      | { _ : (Check & { key | LocalId, id | String, follow-ups | optional | Array Text | std.array.NonEmpty }) },
   },
 }

@@ -817,6 +817,8 @@ def validate_operation(op, actor, location, registry=None):
     ident = op.get("id") if isinstance(op, dict) else None
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
     allowed = {"id", "key", "action", "result", "role", "tools", "knowledge", "changed-case", "support", *learning}
+    if isinstance(ident, str) and ident.startswith("OP@LAB-"):
+        allowed.update({"student-section", "guidance", "troubleshooting"})
     if actor == "staff":
         allowed.remove("practises")
         allowed.add("observations")

@@ -13,13 +13,13 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 
 |           Week | Outline  | Learning design | Activity design | Implementation specification | Instructor review | Rehearsal | Build       |
 | -------------: | -------- | --------------- | --------------- | ---------------------------- | ----------------- | --------- | ----------- |
-|   [1](#week-1) | Complete | Complete        | Complete        | Complete                     | Unknown           | Unknown   | unverified  |
-|   [2](#week-2) | Complete | Gaps            | Complete        | Complete                     | Unknown           | Unknown   | unverified  |
+|   [1](#week-1) | Complete | Complete        | Complete        | Complete                     | Unknown           | Unknown   | pinned      |
+|   [2](#week-2) | Complete | Gaps            | Complete        | Complete                     | Unknown           | Unknown   | pinned      |
 |   [3](#week-3) | Complete | Gaps            | Complete        | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [4](#week-4) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [5](#week-5) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [6](#week-6) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
-|   [7](#week-7) | Complete | Gaps            | Gaps            | Complete                     | Unknown           | Unknown   | unverified  |
+|   [7](#week-7) | Complete | Gaps            | Gaps            | Complete                     | Unknown           | Unknown   | pinned      |
 |   [8](#week-8) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [9](#week-9) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 | [10](#week-10) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
@@ -40,7 +40,7 @@ Input revision `7a8bc3541c1121c8baf5b228955ddefe242d2efb1456c39aed3f9d31fe2fb6d7
 
 [Plan](plan/PLAN-02/plan.ncl) · draft · [Brief](plan/PLAN-02/brief.md) · [Exercises](plan/PLAN-02/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `b212061cf0289dad1ed68987e387696d7109e257d21ae29c6cb0f1c397af3dda`
+Input revision `624867be8ad3a1c651da3b1df40fc72a01d203acb1bd24287cc74b51b9c21348`
 
 - **Learning design** · [Plan](plan/PLAN-02/plan.ncl)
   - CHECK@QUIZ-02//q1 assessment levels unresolved

@@ -15,9 +15,9 @@ let Fields = {
   activities
     | optional
     | contracts.lab-activities activity-scope
-    | { _ : contracts.activity-fields }
+    | { _ : contracts.lab-activity-fields }
     | { _ : contracts.activity-actor },
   student | { title | contracts.title, sections | contracts.sections },
 }
 in
-std.contract.Sequence [Fields, contracts.paired-activities]
+std.contract.Sequence [Fields, contracts.paired-activities, contracts.student-section-order]

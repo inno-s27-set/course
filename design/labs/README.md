@@ -203,3 +203,50 @@ Replace `design/helpers/fixtures/lab-07` with a lab checkout that uses these con
 uv run python -B design/helpers/labs.py design/helpers/fixtures/lab-07
 uv run pytest design/helpers/tests/test_labs.py
 ```
+
+### Link instructions to operations
+
+Write each student instruction once in `student.sections`.
+On the corresponding activity operation, set `student-section` to the exact section heading.
+Update the link when renaming the heading.
+Read the links in `activities-order`, then in each activity’s `operations-order`.
+They must follow the section order and each heading can appear at most once.
+Split a section when two attempts need separate help.
+Leave introductory sections unlinked and omit the link on private solution steps.
+Never use an operation’s `action` or `result` as fallback student text.
+
+Use `guidance` for help before the attempt and `troubleshooting` for recovery afterwards.
+Each accepts `student`, `instructor` or both.
+Omit any field you do not need.
+Keep private prompts under `instructor` and attach student help to a linked operation.
+These fields are optional in drafts and complete exercises.
+
+> **Example — Lecture Polls.**
+> The [stored votes exercise](../helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) links two operations in the same activity.
+> The first points to the query in “Verify” and the second to the submission instructions in “Evidence”.
+> These are the relevant fields inside each operation.
+>
+> ```nickel
+> operations-order = ["run-poll-query", "record-evidence"],
+> operations.run-poll-query = {
+>   student-section = "Verify",
+>   guidance.student = "Check which database you are connected to.",
+>   guidance.instructor = "Ask for the prediction before offering help.",
+>   troubleshooting.student = "If no rows appear, check the poll number.",
+> },
+> operations.record-evidence = {
+>   student-section = "Evidence",
+>   guidance.instructor = "Leave the explanation to the student.",
+> },
+> ```
+
+For a checkpoint question, keep the public task in `prompt`.
+Add optional private `follow-ups` as a nonempty list of questions in the order a TA might ask them.
+Keep the answer in `expected`, a hint in `hint` and the limits of the evidence in `limitations`.
+
+> **Example — Lecture Polls.**
+> After a student explains the stored rows, the TA can probe how the key works across polls.
+>
+> ```nickel
+> follow-ups = ["What if Ana voted in another poll?", "Which columns distinguish those rows?"],
+> ```

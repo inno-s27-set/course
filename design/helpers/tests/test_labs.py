@@ -90,6 +90,62 @@ class LabTests(unittest.TestCase):
                 with self.subTest(new=new, load=load), self.assertRaises(ValueError):
                     load()
 
+    def test_operation_support_and_private_follow_ups(self):
+        index = load_lab(self.lab)
+        legacy = index["EX@LAB-07//EX-01"]
+        self.assertNotIn("guidance", legacy["activities"][0]["operations"][0])
+        self.assertNotIn("follow-ups", legacy["checkpoint"]["checks"][0])
+        for exercise in (export_nickel(self.exercise), index["EX@LAB-07//EX-03"]):
+            predict, inspect = exercise["activities"]
+            sketch, = predict["operations"]
+            query, evidence = inspect["operations"]
+            self.assertEqual([op["student-section"] for op in (sketch, query, evidence)],
+                             [section["heading"] for section in exercise["student"]["sections"]])
+            self.assertEqual(set(sketch["guidance"]), {"student"})
+            self.assertEqual(set(sketch["troubleshooting"]), {"instructor"})
+            self.assertEqual(set(query["guidance"]), {"student", "instructor"})
+            self.assertEqual(set(query["troubleshooting"]), {"student"})
+            self.assertEqual(set(evidence["guidance"]), {"instructor"})
+            self.assertNotIn("troubleshooting", evidence)
+            self.assertEqual(exercise["checkpoint"]["checks"][0]["follow-ups"],
+                             ["What if Ana voted in another poll?", "Which columns distinguish those rows?"])
+
+    def test_draft_can_skip_private_steps_and_unlinked_sections(self):
+        source = self.exercise.read_text().replace("labs/exercise.ncl", "labs/draft.ncl")
+        source = source.replace("minutes = 45,", "draft = true, minutes = 45,")
+        source = source[:source.index("  instructor = { evidence")] + "} | Exercise"
+        self.exercise.write_text(source.replace('student-section = "Evidence",', ''))
+        draft = load_lab(self.lab)["EX@LAB-07//EX-03"]
+        private = draft["activities"][1]["operations"][1]
+        self.assertNotIn("student-section", private)
+        self.assertIn("instructor", private["guidance"])
+        generate(self.lab)
+        self.assertNotIn(private["action"], self.exercise.with_name("README.md").read_text())
+        self.replace(self.exercise, 'student-section = "Verify"', 'student-section = "Missing"')
+        with self.assertRaises(ValueError):
+            load_lab(self.lab)
+
+    def test_operation_support_contract(self):
+        source = self.exercise.read_text()
+        for old, new in [
+            ('student-section = "Verify"', 'student-section = "Unknown"'),
+            ('student-section = "Verify"', 'student-section = "Predict"'),
+            ('["run-poll-query", "record-evidence"]', '["record-evidence", "run-poll-query"]'),
+            ('["predict", "inspect"]', '["inspect", "predict"]'),
+            ('guidance.student', 'guidance.staff'),
+            ('troubleshooting.instructor', 'troubleshooting.other'),
+            ('"Start with an empty table."', '" "'),
+            ('follow-ups = [', 'follow-ups = [" ", '),
+            ('["What if Ana voted in another poll?", "Which columns distinguish those rows?"]', '[]'),
+        ]:
+            with self.subTest(new=new):
+                self.assertIn(old, source)
+                self.exercise.write_text(source.replace(old, new, 1))
+                with self.assertRaises(ValueError):
+                    export_nickel(self.exercise)
+                with self.assertRaises(ValueError):
+                    load_lab(self.lab)
+
     def test_named_members_and_orders_are_required(self):
         source = self.exercise.read_text()
         for old, new in [
@@ -288,7 +344,8 @@ class LabTests(unittest.TestCase):
         sql, = re.findall(r"`(SELECT [^`]+)`", page)
         self.assertCountEqual(database.execute(sql), [("Ana", "B"), ("Ben", "A")])
 
-        for private in ("Ana has only B", "Identify the row replaced", "Discuss the overwritten",
+        for private in ("What if Ana voted", "Leave the explanation", "Ask for the prediction",
+                        "If they keep both choices", "Record the comparison.", "Ana has only B", "Identify the row replaced", "Discuss the overwritten",
                         "Supply a read-only connection", "CONCEPT@TOPIC:database//composite-key", "exercise.ncl"):
             self.assertNotIn(private, page)
 
