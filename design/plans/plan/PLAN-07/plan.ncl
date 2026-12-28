@@ -25,5 +25,5 @@ let LAB = import "../../../../labs/lab-07/lab/lab.ncl" in
   requires = ["handler", "persistence"],
   context = "Exercises 1 and 2 verify the app and trace a vote. Exercise 3 models two faults without changing it. Exercise 4 compares functions on independent inputs. See the [pilot decisions and gaps](../../../curriculum/week-7.md).",
   lecture = session,
-  lab = LAB & { instructor = (import "../../../labs/instructor/lab-07.ncl") session LAB },
+  lab = LAB,
 }

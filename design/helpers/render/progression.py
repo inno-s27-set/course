@@ -124,7 +124,7 @@ def source_link(event, detailed, suffix=""):
         elif "check" in point:
             anchor = "#assessment-coverage"
         elif "activity" in point:
-            anchor = "#instructor-guide"
+            anchor = "#activity-schedule"
     source = point.get("operation") or event.source
     return f"[Week {event.week} · {source}{suffix}](../plans/plan/{point['plan']}/README.md{anchor})"
 

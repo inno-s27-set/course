@@ -10,13 +10,6 @@ Trace how a changed choice affects the tally and stored votes.
 
 [Student lab](README.md) · **170 minutes total** including 80 minutes for the shared routine.
 
-> [!NOTE]
-> **TA · Checkpoint selection**
->
-> Ask “What have you done so far?”
-> For a required check, choose a question from a completed checkpoint that demonstrates the skill for this period.
-> If none is ready, offer guidance, use an earlier lab in the same period or return later.
-
 For the database exercise, use the seeded PostgreSQL database with a read-only account.
 
 ## Exercises

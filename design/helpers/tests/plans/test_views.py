@@ -47,18 +47,15 @@ class PlanViewTests(PlanTestCase):
             self.assertNotIn("Target Bloom level", page)
             self.assertIn(plan["outcomes"]["expected"]["scope"], page)
         setup = pages[self.records / "PLAN-01/README.md"]
-        for detail in ("Lab 0 shares", "local retry", "with no points", "Docker", "Nix authoring",
-                       "Did the tally start", "delivery/lab-lifecycle.md"):
+        for detail in ("Docker", "Nix authoring", "Did the tally start"):
             self.assertIn(detail, setup)
+        for week in range(1, 11):
+            page = pages[self.records / f"PLAN-{week:02}/README.md"]
+            self.assertIn(f"[Private TA guide](../../../../labs/lab-{week:02}/TA.md)", page)
 
-    def test_guidance_survives_an_incomplete_lab_schedule(self):
+    def test_draft_schedule_keeps_checkpoints(self):
         plans = load_plans(self.root)
-        plans["access"]["lab"]["instructor"] = {
-            "materials": "Prepare accounts.", "assessment": "Record any hints."}
         page = views(plans, self.root)[self.records / "PLAN-05/README.md"]
-        self.assertIn("## Instructor guide", page)
-        self.assertIn("Prepare accounts.", page)
-        self.assertIn("Record any hints.", page)
         self.assertIn("## Exercise checkpoints", page)
 
     def test_week_numbers_across_reviews(self):

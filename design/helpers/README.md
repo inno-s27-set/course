@@ -465,12 +465,12 @@ Put depth limits in `outcomes.expected.scope` and cognitive actions on the indiv
 Put a lecture’s optional `question` in its [session](../../lectures/lecture-01/session.ncl) and describe the [problem](#define-a-problem) where students investigate it.
 A lecture may have its own title.
 
-Merge the lab with its instructor guidance under `lab.instructor`.
-Keep preparation, interventions and delivery instructions in [the lab guide](../labs/instructor/lab-01.ncl).
-Use the [Week 3 guide](../labs/instructor/lab-03.ncl) to see how a guide can reuse the lecture and lab records.
-Import [rehearsal and staffing guidance](../delivery/lab-guidance.ncl) and [assessment rules](../assessment/lab-guidance.ncl) there.
-Use the scheduled activity budgets for timing.
-Write `reference` as a Markdown file path relative to `design/` and resolve inline links from the generated weekly README.
+Import the private lab schedule directly as `lab`.
+Weekly pages link to its generated `TA.md`, including draft previews.
+Keep the [shared routine](../../labs/README.md) in the private checkout and write [interventions and evidence limits](../labs/README.md#link-instructions-to-operations) in the exercise.
+Use activity support to describe the conditions of practice for curriculum review.
+Keep [release rehearsals](../labs/lifecycle.md#release-rehearsals) and [assessment rules](../assessment/assessment.md) in the course.
+The supervised lab and defense link to the exam rules with `exam-reference` relative to `design/`.
 
 The default status is `draft`.
 The directory ID doubles as the plan key until you set `key` in the plan.
@@ -545,7 +545,7 @@ Check [source limits](../coverage.md) before inferring an absence of teaching.
 
 ### Detailed lab plans
 
-See the [counting plan](../plans/plan/PLAN-07/plan.ncl) for the instructor guide and assessment coverage.
+See the [counting plan](../plans/plan/PLAN-07/plan.ncl) for the lab schedule and assessment coverage.
 Set entry, minimum and target proficiency once in the [competency records](#edit-a-competency).
 Record indicator levels where an action requires, introduces or practises them.
 For each question, identify what the prompt can reveal given its evidence and permitted help.
@@ -1162,7 +1162,7 @@ Keep `lecture` and each literal `id` assignment on separate lines so evidence li
 Keep tool IDs in the teaching records.
 Each category is independent.
 
-- In the [lab instructor guide](../labs/instructor/lab-01.ncl), map each fully qualified lab activity ID to the interfaces staff provision under `staff-tools`.
+- In the [private lab schedule](../../labs/lab-01/lab/lab.ncl), map each fully qualified lab activity ID to the interfaces staff provision under `staff-tools`.
   Use an empty array for a reviewed activity that needs none.
   A missing activity entry leaves staff supply unknown for that activity.
   The weekly report lists known tools and marks supply incomplete when an entry is missing or a scheduled exercise has no activities yet.

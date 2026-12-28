@@ -22,6 +22,7 @@ Quiz — QUIZ-06
   Trace a vote change](brief.md#exlab-06ex-02), [EX@LAB-06//EX-03 · 3.
   Check the status repair](brief.md#exlab-06ex-03), [EX@LAB-06//EX-04 · 4.
   Test a switch after closure](brief.md#exlab-06ex-04)
+- [Private TA guide](../../../../labs/lab-06/TA.md)
 
 ## Lecture · 90 min
 

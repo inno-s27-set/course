@@ -157,7 +157,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 
 ## Follow-up after the week 7 paper pilot
 
-1. Review the [inventory](plans/plan/PLAN-07/README.md#curriculum-inventory), [instructor guide](plans/plan/PLAN-07/README.md#instructor-guide) and [assessment coverage](plans/plan/PLAN-07/README.md#assessment-coverage) before expanding to other weeks.
+1. Review the [inventory](plans/plan/PLAN-07/README.md#curriculum-inventory), [activity schedule](plans/plan/PLAN-07/README.md#activity-schedule) and [assessment coverage](plans/plan/PLAN-07/README.md#assessment-coverage) before expanding to other weeks.
    The generator already checks IDs, references, prerequisites, coverage, checkpoints, shared activity minutes and output freshness.
 2. When Lecture Polls is ready, pilot both investigations with a first-year student.
    Measure TA time separately and compare actual queues with the [simulated scenarios](studies/ta-workload/README.md).
@@ -433,7 +433,7 @@ Question 159 includes both practical check statuses in the weekly Moodle export 
 
 ### Structured inventory · Question 160
 
-Question 160 pilots a [curriculum inventory](plans/plan/PLAN-07/README.md#curriculum-inventory), [instructor guide](plans/plan/PLAN-07/README.md#instructor-guide) and [assessment coverage](plans/plan/PLAN-07/README.md#assessment-coverage) for week 7 only.
+Question 160 pilots a [curriculum inventory](plans/plan/PLAN-07/README.md#curriculum-inventory), [activity schedule](plans/plan/PLAN-07/README.md#activity-schedule) and [assessment coverage](plans/plan/PLAN-07/README.md#assessment-coverage) for week 7 only.
 Review the structure before expanding to other weeks.
 Timings remain unverified.
 

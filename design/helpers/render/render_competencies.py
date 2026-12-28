@@ -12,7 +12,7 @@ from format_views import format_page
 from render.render_scope import render_pilot
 from render.progression import ROLES, level_events
 from plans import check_format, knowledge_objectives
-from plans import instructor, ACTIVITY_ID, OPERATION_ID, SLUG, check_levels, check_targets, competency_page, target_parts
+from plans import ACTIVITY_ID, OPERATION_ID, SLUG, check_levels, check_targets, competency_page, target_parts
 from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, validate
 
 
@@ -238,7 +238,7 @@ def add_progression(db, plans, data, assessed):
                 reviewed.add(ref)
         for ref in sorted(practice - reviewed):
             add(ref, key, "Unknown support", "Decision ownership has not been reviewed.")
-        help_text = instructor(plan).get("help") or data["profiles"].get(key)
+        help_text = data["profiles"].get(key)
         if help_text:
             for ref in sorted(practice):
                 add(ref, key, "Plan support", help_text)
@@ -390,7 +390,6 @@ def html(db, pilot):
     return ((HELPERS / "review.template.html").read_text().replace("@notice@", notice)
             .replace("@schedule@", nav)
             .replace("@pilot-week@", str(number)).replace("@options@", options)
-            .replace("@help@", clean(instructor(pilot).get("help", "")))
             .replace("@cards@", "\n".join(cards)))
 
 

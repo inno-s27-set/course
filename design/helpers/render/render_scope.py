@@ -10,7 +10,7 @@ from format_views import format_pages
 from render.progression import progression, weekly_outcomes
 from render.weekly_intent import teaching_course, weekly_review
 from render.render_competency_records import generate as competency_records
-from plans import assessed_levels, check_requirements, instructor, scheduled_checks, check_format, knowledge_objectives, numbered_text
+from plans import assessed_levels, check_requirements, scheduled_checks, check_format, knowledge_objectives, numbered_text
 from plans import export_nickel, catalogue_levels, checkpoint_lines, check_levels, check_targets, competency_page, target_parts
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, ROUTINE, PLANS,
@@ -46,9 +46,12 @@ def summary(plan, prefix, *, sections=False):
                  f"- Lab exercises — {exercises}"]
     else:
         lines = [f"**Implementation** · {brief}", "", f"**Lab exercises** · {exercises}"]
-    reference = instructor(plan).get("reference")
+    if plan.get("exercises"):
+        guide = f"[Private TA guide]({base}../labs/lab-{plan['week']:02}/TA.md)"
+        lines.extend([f"- {guide}"] if sections else ["", guide])
+    reference = plan.get("exam-reference")
     if reference:
-        notes = f"[Instructor notes]({base}{reference})"
+        notes = f"[Exam instructions]({base}{reference})"
         lines.extend([f"- {notes}"] if sections else ["", notes])
     if plan.get("readings"):
         links = ", ".join(reading_link(ref, base) for ref in plan["readings"])
@@ -149,18 +152,12 @@ def views(plans, root=PLANS):
             if plan.get("context"):
                 lines.extend([plan["context"], ""])
             lines.extend([
-                "See the [instructor guide](#instructor-guide), [operations and tools](#operations-and-tools), [weekly learning outcomes](#weekly-learning-outcomes) and [assessment coverage](#assessment-coverage).", "",
+                "See the [activity schedule](#activity-schedule), [operations and tools](#operations-and-tools), [weekly learning outcomes](#weekly-learning-outcomes) and [assessment coverage](#assessment-coverage).", "",
             ])
         lines.extend(summary(plan, "../../../curriculum/", sections=True))
         lines.extend(weekly_review(plan, course))
         if "activities" in plan:
             lines.append(guides[ident])
-        else:
-            guide = instructor(plan)
-            guidance = [guide[field] for field in ("materials", "help", "instructions", "delivery", "assessment")
-                        if guide.get(field)]
-            if guidance:
-                lines.extend(["## Instructor guide", "", *guidance, ""])
         if "activities" not in plan and plan.get("exercises"):
             lines.extend(["## Exercise checkpoints", ""])
             for exercise in plan["exercises"].values():
@@ -244,7 +241,7 @@ def teaching_rows(plan):
         for ref, role in teaching.items():
             grouped.setdefault(role, []).append(ref)
         for role, refs in grouped.items():
-            row(step["id"], refs, "instructor-guide", *ACTIVITY_ROLES[role])
+            row(step["id"], refs, "activity-schedule", *ACTIVITY_ROLES[role])
         for number, op in enumerate(activity_operations(step), 1):
             for ref, role in operation_learning(op):
                 label, column, guidance = ACTIVITY_ROLES[role]
@@ -436,15 +433,11 @@ def render_pilot(pilot):
         timing = (f"The {pilot['lab']['minutes']}-minute lab includes {sum(totals)} minutes "
                   f"for the {len(totals)} exercises and {routine} minutes for the shared routine.")
 
-    guide = instructor(pilot)
     lines = [
         "## Curriculum inventory", "",
-        guide.get("materials", ""), guide.get("help", ""), "",
         *weekly_outcomes(pilot),
-        "## Instructor guide", "",
-        guide.get("instructions", ""),
-        timing,
-        guide.get("delivery", ""), "",
+        "## Activity schedule", "",
+        timing, "",
     ]
     lecture = pilot.get("lecture", {})
     if lecture.get("activities"):
@@ -473,7 +466,6 @@ def render_pilot(pilot):
         *teaching_links(pilot),
         *operation_table(pilot), "",
         "## Assessment coverage", "",
-        guide.get("assessment", ""), "",
         "Levels describe what the prompt can reveal. Individual attainment depends on the response and help received.", "",
         "| Check | What to check | Guidance and limits | Indicator levels |",
         "| --- | --- | --- | --- |",

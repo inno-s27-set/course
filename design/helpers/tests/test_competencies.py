@@ -80,11 +80,11 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing lecture.*access"):
             self.build()
 
-    def test_instructor_reference_must_link_to_design_markdown(self):
-        guide = self.plans["setup"]["lab"]["instructor"]
+    def test_exam_reference_must_link_to_design_markdown(self):
+        guide = self.plans["defense"]
         for path in ("../README.md", "plans/plan.ncl", "delivery/missing.md"):
-            guide["reference"] = path
-            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "Invalid instructor reference"):
+            guide["exam-reference"] = path
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "Invalid exam reference"):
                 self.build()
 
     def test_schedule_and_links(self):

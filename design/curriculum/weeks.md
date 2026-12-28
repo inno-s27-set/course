@@ -171,7 +171,7 @@ Staff use the last two columns for follow-up and help.
 This earlier sequential repair proposal remains unscheduled.
 Use the [current pilot](../curriculum/week-7.md) for the working app and local replays.
 
-Use the [paper walkthrough](../delivery/trace-vote.md#week-7-paper-walkthrough) and [timed guide](../plans/plan/PLAN-07/README.md#instructor-guide).
+Use the [paper walkthrough](../delivery/trace-vote.md#week-7-paper-walkthrough) and [timed guide](../plans/plan/PLAN-07/README.md#activity-schedule).
 Teach the SQL lookup on a different voter first.
 Provide the working source, fault changes, repairs and reference lookup together.
 Students may read every diff before the opening prompt.

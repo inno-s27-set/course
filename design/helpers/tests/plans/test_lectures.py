@@ -57,7 +57,6 @@ class LectureTests(PlanTestCase):
             self.assertEqual(source.read_text().count(f'import "../../../../{lab}"'), 1)
             self.assertNotIn("/exercise.ncl", source.read_text())
             composed = export_nickel(source)["lab"]
-            composed.pop("instructor", None)
             self.assertEqual(composed, export_nickel(self.root.parents[1] / lab))
             session = export_nickel(self.root.parents[1] / path)
             self.assertEqual("activities" in session, week in (1, 2, 3, 7))
@@ -178,7 +177,7 @@ class LectureTests(PlanTestCase):
                 validate(plans)
         pages = views(plans, self.root)
         page = pages[self.records / "PLAN-07/README.md"]
-        guide = page.split("## Instructor guide")[1]
+        guide = page.split("## Activity schedule")[1]
         self.assertIn("The 180-minute lab includes 100 minutes for the 4 exercises "
                       "and 80 minutes for the shared routine.", guide)
         self.assertLess(guide.index("· model —"), guide.index("· forecast —"))

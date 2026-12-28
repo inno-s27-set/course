@@ -4,7 +4,6 @@ let Lab = import "../labs/lab.ncl" in
 let Defense = {
   minutes | std.number.PosNat,
   focus | String,
-  instructor | optional | { reference | contracts.text },
   tasks | Array (Array Dyn),
 }
 in
@@ -32,6 +31,7 @@ let Plan = {
       completion | contracts.timing,
     },
   practice-evidence | optional | contracts.evidence,
+  exam-reference | optional | contracts.text,
   exam-evidence | optional | contracts.evidence,
   status | optional | String,
   requires | optional | Array String,

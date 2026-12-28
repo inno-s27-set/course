@@ -143,7 +143,7 @@ What if neither response carries an ID?
 Time, path and status leave the two events ambiguous.
 Repeat in isolation or obtain a shared identifier before attributing either event.
 
-[Week 4](../plans/plan/PLAN-04/README.md#instructor-guide) practises only the isolated, read-only version in [the staging investigation](../plans/plan/PLAN-04/brief.md#exlab-04ex-02).
+[Week 4](../plans/plan/PLAN-04/README.md#activity-schedule) practises only the isolated, read-only version in [the staging investigation](../plans/plan/PLAN-04/brief.md#exlab-04ex-02).
 The guided probe and retest share the [Week 4 route demonstration](../plans/plan/PLAN-04/README.md#assessment-coverage) with Networking.
 They establish application reachability.
 The vote investigation remains a proposal.

@@ -124,7 +124,7 @@ Check your development environment](../plans/plan/PLAN-01/brief.md#exlab-01ex-01
 Run the vote counter](../plans/plan/PLAN-01/brief.md#exlab-01ex-02), [EX@LAB-01//EX-03 · 3.
 Diagnose a failed run](../plans/plan/PLAN-01/brief.md#exlab-01ex-03)
 
-[Instructor notes](../delivery/lab-lifecycle.md)
+[Private TA guide](../../labs/lab-01/TA.md)
 
 **Lecture · 90 min**
 
@@ -170,7 +170,7 @@ Trace the regression](../plans/plan/PLAN-02/brief.md#exlab-02ex-02), [EX@LAB-02/
 Review the correction](../plans/plan/PLAN-02/brief.md#exlab-02ex-03), [EX@LAB-02//EX-04 · 4.
 Check staging](../plans/plan/PLAN-02/brief.md#exlab-02ex-04)
 
-[Instructor notes](../delivery/collaboration.md)
+[Private TA guide](../../labs/lab-02/TA.md)
 
 **Lecture · 90 min**
 
@@ -221,6 +221,8 @@ Recover a stalled save](../plans/plan/PLAN-03/brief.md#exlab-03ex-02), [EX@LAB-0
 Compare restart and replacement](../plans/plan/PLAN-03/brief.md#exlab-03ex-03), [EX@LAB-03//EX-04 · 4.
 Verify the storage repair](../plans/plan/PLAN-03/brief.md#exlab-03ex-04)
 
+[Private TA guide](../../labs/lab-03/TA.md)
+
 **Lecture · 90 min**
 
 > **Problem.**
@@ -264,6 +266,8 @@ Defer full manual teardown, orchestration and backup administration.
 Verify the running build](../plans/plan/PLAN-04/brief.md#exlab-04ex-01), [EX@LAB-04//EX-02 · 2.
 Trace the unreachable request](../plans/plan/PLAN-04/brief.md#exlab-04ex-02), [EX@LAB-04//EX-03 · 3.
 Retest the route](../plans/plan/PLAN-04/brief.md#exlab-04ex-03)
+
+[Private TA guide](../../labs/lab-04/TA.md)
 
 **Lecture · 90 min**
 
@@ -309,6 +313,8 @@ Start the local teacher session](../plans/plan/PLAN-05/brief.md#exlab-05ex-01), 
 Trace a teacher session](../plans/plan/PLAN-05/brief.md#exlab-05ex-02), [EX@LAB-05//EX-03 · 3.
 Inspect the ownership check](../plans/plan/PLAN-05/brief.md#exlab-05ex-03), [EX@LAB-05//EX-04 · 4.
 Check both teachers](../plans/plan/PLAN-05/brief.md#exlab-05ex-04)
+
+[Private TA guide](../../labs/lab-05/TA.md)
 
 **Lecture · 90 min**
 
@@ -356,6 +362,8 @@ Trace a vote change](../plans/plan/PLAN-06/brief.md#exlab-06ex-02), [EX@LAB-06//
 Check the status repair](../plans/plan/PLAN-06/brief.md#exlab-06ex-03), [EX@LAB-06//EX-04 · 4.
 Test a switch after closure](../plans/plan/PLAN-06/brief.md#exlab-06ex-04)
 
+[Private TA guide](../../labs/lab-06/TA.md)
+
 **Lecture · 90 min**
 
 > **Problem.**
@@ -399,6 +407,8 @@ Run and verify the application](../plans/plan/PLAN-07/brief.md#exlab-07ex-01), [
 Change a vote](../plans/plan/PLAN-07/brief.md#exlab-07ex-02), [EX@LAB-07//EX-03 · 3.
 Explain two wrong results](../plans/plan/PLAN-07/brief.md#exlab-07ex-03), [EX@LAB-07//EX-04 · 4.
 Compare two repairs](../plans/plan/PLAN-07/brief.md#exlab-07ex-04)
+
+[Private TA guide](../../labs/lab-07/TA.md)
 
 **Lecture · 90 min**
 
@@ -447,6 +457,8 @@ Read the passing workflow](../plans/plan/PLAN-08/brief.md#exlab-08ex-02), [EX@LA
 Test each choice](../plans/plan/PLAN-08/brief.md#exlab-08ex-03), [EX@LAB-08//EX-04 · 4.
 Compare the candidate repairs](../plans/plan/PLAN-08/brief.md#exlab-08ex-04)
 
+[Private TA guide](../../labs/lab-08/TA.md)
+
 **Lecture · 90 min**
 
 > **Problem.**
@@ -493,6 +505,8 @@ Trace two requests](../plans/plan/PLAN-09/brief.md#exlab-09ex-02), [EX@LAB-09//E
 Count failed requests](../plans/plan/PLAN-09/brief.md#exlab-09ex-03), [EX@LAB-09//EX-04 · 4.
 Evaluate the results report](../plans/plan/PLAN-09/brief.md#exlab-09ex-04)
 
+[Private TA guide](../../labs/lab-09/TA.md)
+
 **Lecture · 90 min**
 
 > **Problem.**
@@ -537,7 +551,9 @@ Verify the exam workspace](../plans/plan/PLAN-10/brief.md#exlab-10ex-02), [EX@LA
 Investigate the failure](../plans/plan/PLAN-10/brief.md#exlab-10ex-03), [EX@LAB-10//EX-04 · 4.
 Justify and submit a repair](../plans/plan/PLAN-10/brief.md#exlab-10ex-04)
 
-[Instructor notes](../assessment/exam.md)
+[Private TA guide](../../labs/lab-10/TA.md)
+
+[Exam instructions](../assessment/exam.md)
 
 **Lecture · 90 min**
 
@@ -577,7 +593,7 @@ No AI assistance, peer help or sharing exam work.
 
 **Lab exercises** · No exercises linked yet
 
-[Instructor notes](../assessment/exam.md)
+[Exam instructions](../assessment/exam.md)
 
 **Defense · 180 min**
 

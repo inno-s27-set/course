@@ -551,7 +551,7 @@ def validate(plans, registry=None, design=HELPERS.parent):
             records = group.get(field, [])
             if not isinstance(records, list) or any(not isinstance(r, dict) for r in records):
                 raise ValueError(f"Invalid {field} in {key}")
-        supplies = instructor(plan).get("staff-tools", {})
+        supplies = plan.get("lab", {}).get("staff-tools", {})
         if supplies.keys() - {a["id"] for a in plan.get("activities", [])}:
             raise ValueError(f"Unknown staff-tools activity in {key}")
         for name in supplies:
@@ -574,11 +574,11 @@ def validate(plans, registry=None, design=HELPERS.parent):
                 raise ValueError(f"Missing session focus in {key}")
             if not plan.get("outcomes", {}).get("expected", {}).get("scope"):
                 raise ValueError(f"Missing expected scope in {key}")
-        reference = instructor(plan).get("reference")
+        reference = plan.get("exam-reference")
         if reference:
             path = Path(reference)
             if path.is_absolute() or ".." in path.parts or path.suffix != ".md" or not (design / path).is_file():
-                raise ValueError(f"Invalid instructor reference for {key}: {reference}")
+                raise ValueError(f"Invalid exam reference for {key}: {reference}")
         readings = plan.get("readings", [])
         if not distinct(readings) or any(ref not in wiki_readings() for ref in readings):
             raise ValueError(f"Invalid wiki readings for {key}: {readings}")
@@ -685,13 +685,9 @@ def activity_operations(step):
     return step.get("operations", [])
 
 
-def instructor(plan):
-    return plan.get("lab", {}).get("instructor", {})
-
-
 def staff_supply(plan):
     """Keep incomplete exercises visible alongside known activity supplies."""
-    supplies = instructor(plan).get("staff-tools", {})
+    supplies = plan.get("lab", {}).get("staff-tools", {})
     activities = plan.get("activities", [])
     if not activities:
         yield plan["id"], None

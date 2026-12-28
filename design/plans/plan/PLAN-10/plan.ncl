@@ -17,5 +17,6 @@ let r = import "../../../registry.ncl" in
   status = "draft",
   requires = ["handler", "count", "quality"],
   lecture = import "../../../../lectures/lecture-10/session.ncl",
-  lab = (import "../../../../labs/lab-10/lab/lab.ncl") & { instructor.reference = "assessment/exam.md" },
+  exam-reference = "assessment/exam.md",
+  lab = import "../../../../labs/lab-10/lab/lab.ncl",
 }

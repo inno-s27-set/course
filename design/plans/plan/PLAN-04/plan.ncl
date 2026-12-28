@@ -26,5 +26,5 @@ let LAB = import "../../../../labs/lab-04/lab/lab.ncl" in
   requires = ["revision", "persistence"],
   context = "Use the [Networking example](../../../delivery/verify-release.md#locate-a-failed-connection-from-the-laptop) to separate the client location from the destination address.",
   lecture = session,
-  lab = LAB & { instructor = (import "../../../labs/instructor/lab-04.ncl") session LAB },
+  lab = LAB,
 }

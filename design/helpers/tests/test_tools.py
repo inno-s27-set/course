@@ -98,11 +98,11 @@ class ToolTests(unittest.TestCase):
     def week(self, number, roles=(), kind=None):
         key = f"week{number}"
         plan = {"week": number, "key": key, "id": f"PLAN-{number:02}",
-                "lab": {"instructor": {"staff-tools": {}}},
+                "lab": {"staff-tools": {}},
                 "lecture": {"mentioned-tools": [], "demonstrated-tools": []},
                 "activities": [], "checks": []}
         for i, role in enumerate(roles):
-            plan["lab"]["instructor"]["staff-tools"][f"step{i}"] = ["TOOL@TOPIC:browser//browser"]
+            plan["lab"]["staff-tools"][f"step{i}"] = ["TOOL@TOPIC:browser//browser"]
             staff = role == "introduce"
             targets = dict(introduces=["CMP:inspect-stored-state"]) if staff else dict(practises=[])
             op = dict(id="query", action="Query.", result="One row.", role=role, requires=[],
@@ -129,7 +129,7 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(supply, {"github", "docker", "nix", "git", "terminal-and-shell", "python-interpreter"})
         targets = {ref.split("//")[-1] for ref in plan["outcomes"]["expected"]["tools"]}
         self.assertFalse({"github", "docker"} & targets)
-        tools = plan["lab"]["instructor"]["staff-tools"]
+        tools = plan["lab"]["staff-tools"]
         tools["ACT@LAB-01//EX-01//recover"] = []
         self.assertNotIn("Staff supply", coverage(plan, self.data["checks"]["setup"], self.tools)[1])
         del tools["ACT@LAB-01//EX-01//recover"]
@@ -162,7 +162,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("W2 · CHECK@LAB-02//EX-01//verify](../plans/plan/PLAN-02/plan.ncl) — Individual practical", result)
         self.assertIn("[W2](#tool-pgadmin), [W4](#tool-pgadmin) | 3 |", result)
         self.assertIn("[W1](#tool-psql) | ? | 1 |", result)
-        self.assertIn("W1 · step0](../labs/instructor/lab-01.ncl)", result)
+        self.assertIn("W1 · step0](../../labs/lab-01/lab/lab.ncl)", result)
 
     def test_practice_must_precede_assumption_within_activity(self):
         plan = self.week(1, ["guided"])

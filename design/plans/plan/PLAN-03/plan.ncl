@@ -26,5 +26,5 @@ let LAB = import "../../../../labs/lab-03/lab/lab.ncl" in
   requires = ["setup", "revision"],
   context = "Follow the [teaching links](#teaching-links) to see which parts of the [worked example](../../../delivery/verify-release.md#check-what-survives-container-replacement) students use.",
   lecture = session,
-  lab = LAB & { instructor = (import "../../../labs/instructor/lab-03.ncl") session LAB },
+  lab = LAB,
 }

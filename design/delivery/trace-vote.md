@@ -202,7 +202,7 @@ The browser comparison is part of the scheduled trace.
 Count its minutes only once.
 
 Use the existing page check when rehearsing the full trace.
-[ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#instructor-guide) now covers this comparison in Lab 07.
+[ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#activity-schedule) now covers this comparison in Lab 07.
 Keep the poll, voter and build fixed for the comparison.
 Record Ana’s change while voting is open and compare the fresh results response with the page after closure.
 Identify the first observed discrepancy.
@@ -398,7 +398,7 @@ Writing a join independently and repairing an incorrect join are outside the req
 ### Week 7 paper walkthrough
 
 These are planning estimates for a prepared first-year student, with no measured timings yet.
-Follow the [instructor guide](../plans/plan/PLAN-07/README.md#instructor-guide) for nine timed activities.
+Follow the [private TA guide](../../labs/lab-07/TA.md) for the timed exercises.
 The working trace uses 45 minutes.
 The read-only replay and candidate comparison use 30 and 25 minutes respectively.
 Record setup time separately, then measure each reset and the help needed to complete each activity.

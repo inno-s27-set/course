@@ -165,7 +165,7 @@ def render(plans, data, root=None):
             anchor = f"#L{anchors[use.source]}" if use.source in anchors else ""
             link = f"[W{number} · {use.source}](../plans/{path}{anchor})"
             if use.category == "Staff supply":
-                link = f"[W{number} · {use.source}](../labs/instructor/lab-{number:02}.ncl)"
+                link = f"[W{number} · {use.source}](../../labs/lab-{number:02}/lab/lab.ncl)"
             elif use.source.startswith("ACT@") and exercise_part(use.source) in plan.get("exercises", {}):
                 link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#operations-and-tools)"
             elif root and not anchor and any(c["id"] == use.source for c in plan.get("checks", [])):
@@ -173,7 +173,7 @@ def render(plans, data, root=None):
             elif use.source in lecture_lines and not anchor:
                 link = f"[W{number} · {use.source}](../../{session}#L{lecture_lines[use.source]})"
             elif root and not anchor and any(a["id"] == use.source for a in plan.get("activities", [])):
-                link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#instructor-guide)"
+                link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#activity-schedule)"
             ref = use.tool
             if ref is None:
                 issue = (f"Missing tool selection for {use.operation}" if use.operation

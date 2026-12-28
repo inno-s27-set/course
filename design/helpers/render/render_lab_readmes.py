@@ -107,10 +107,6 @@ def overview(lab, ta):
         if lab["routine-minutes"]:
             timing += f" including {lab['routine-minutes']} minutes for the shared routine."
         blocks.append(timing)
-        blocks.append(callout("Checkpoint selection", 'Ask “What have you done so far?”\n'
-                              'For a required check, choose a question from a completed checkpoint '
-                              'that demonstrates the skill for this period.\n'
-                              'If none is ready, offer guidance, use an earlier lab in the same period or return later.'))
     if "setup" in info:
         blocks.append(info["setup"])
     blocks.append("## Exercises")

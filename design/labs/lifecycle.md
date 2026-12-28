@@ -152,16 +152,22 @@ Use the [instructor checkout](#instructor-checkout) to prepare each lab.
   Publish instructions for existing forks, which do not receive updates automatically.
   Apply corrections to other labs only after checking their relevance separately.
 
+## Release rehearsals
+
+Release owners verify the published instructions, services and starting data from a fresh fork.
+Include the platform guide and release commit with Lab 01.
+Time setup and recovery separately on each platform, including downloads and concurrent support demand.
+For Lab 02, rehearse with two accounts and a teaching VM.
+Verify branch rules, runner delays, the fallback fork, SSH access, staging URL, proxy routing and reset time.
+For Lab 07, time setup, resets, waiting and help as part of TASK-116.
+Treat allocations as estimates until verified.
+
 ## Conduct and review a session
 
-Before each group starts, open the published README from a fresh fork and verify the required services and starting data.
-Check that the group has the intended release and explain how to save evidence before resetting an exercise.
-During the session, record setup delays and steps where students need help.
-Follow the [assessment guidance](../assessment/assessment.md) for student evidence and the [VM cleanup procedure](../delivery/lab-lifecycle.md#vm-lifecycle) for staging.
-
-Afterwards, review timing and recurring difficulties against the release used by that group.
-Keep student records in approved assessment systems.
-Decide which observations call for a correction to the current release and which should inform future teaching.
+Follow the [private session routine](../../labs/README.md) and the lab’s generated TA guide.
+The [assessment policy](../assessment/assessment.md) governs student evidence.
+VM operators follow the [VM lifecycle](../delivery/lab-lifecycle.md#vm-lifecycle) for cleanup.
+Release owners review recurring difficulties against the published revision when deciding on corrections.
 
 ## Selective corrections
 

@@ -75,12 +75,11 @@ class ActivityTests(PlanTestCase):
         labs = self.copy_lab_sources("07")
         setup = labs / "lab-07/lab/exercises/exercise-01/exercise.ncl"
         trace = labs / "lab-07/lab/exercises/exercise-02/exercise.ncl"
-        setup.write_text(setup.read_text().replace('baseline = "', 'baseline = "New seed. ', 1)
-                         .replace('supplied = ["', 'supplied = ["New materials. ', 1))
-        trace.write_text(trace.read_text().replace('Attempt individually.', 'New hint. Attempt individually.', 1))
+        setup.write_text(setup.read_text().replace('baseline = "', 'baseline = "New seed. ', 1))
+        trace.write_text(trace.read_text().replace('Leave the first trace', 'New hint. Leave the first trace', 1))
         plan = export_nickel(self.records / "PLAN-07/plan.ncl")
-        self.assertIn("New materials.", plan["lab"]["instructor"]["materials"])
-        self.assertIn("New hint.", plan["lab"]["instructor"]["instructions"])
+        step = plan["lab"]["exercises"]["EX-02"]["activities"][0]
+        self.assertIn("New hint.", step["operations"][0]["guidance"]["instructor"])
         baseline = plan["lab"]["exercises"]["EX-01"]["checkpoint"]["checks"][0]
         self.assertIn("New seed.", plan["lab"]["exercises"]["EX-01"]["capabilities"]["baseline"])
         self.assertNotIn("software-need", baseline)

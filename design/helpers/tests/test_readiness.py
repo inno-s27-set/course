@@ -52,7 +52,7 @@ class ReadinessTests(unittest.TestCase):
         self.assertIn("Inapplicable to the defense", page)
 
     def test_staff_supply_can_be_known_empty(self):
-        tools = self.plan["lab"]["instructor"]["staff-tools"]
+        tools = self.plan["lab"]["staff-tools"]
         tools["ACT@LAB-03//EX-02//recover"] = []
         self.assertNotIn("staff-tools unknown", design_gaps(self.plan, self.profiles)[2])
         del tools["ACT@LAB-03//EX-02//recover"]
@@ -140,7 +140,7 @@ class ReadinessTests(unittest.TestCase):
                 (root / path).write_text("{}")
                 paths.append(path)
             previous = input_revision(self.plan, self.profiles, {}, root)
-            self.plan["lab"]["instructor"]["delivery"] = "Rehearse the reset."
+            self.plan["lab"]["staff-tools"]["ACT@LAB-03//EX-02//recover"] = []
             changed = input_revision(self.plan, self.profiles, {}, root)
             self.assertNotEqual(previous, changed)
             previous = changed
