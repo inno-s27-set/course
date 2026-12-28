@@ -6,69 +6,32 @@ let wiki = import "../wiki/registry.ncl" in
   topics = wiki.topics,
   examples = std.record.map (fun key example => example & { id = "EXAMPLE:%{key}" }) wiki.examples,
   concepts = {
-    authorization = wiki.concepts.access.authorization,
-    bind-mount = wiki.concepts."containers/storage".bind-mount,
-    container-writable-layer = wiki.concepts."containers/storage".container-writable-layer,
-    named-volume = wiki.concepts."containers/storage".named-volume,
-    composite-key = wiki.concepts.database.composite-key,
-    current-state-and-event-history = wiki.concepts.database.current-state-and-event-history,
-    devshell = wiki.concepts.devshell.devshell,
-    ci-outcome = wiki.concepts.integration.ci-outcome,
-    protected-merge = wiki.concepts.integration.protected-merge,
-    revision-identity = wiki.concepts.integration.revision-identity,
-    loopback-address = wiki.concepts.networking.loopback-address,
-    published-port = wiki.concepts.networking.published-port,
-    dictionary = wiki.concepts.python.dictionary,
-    exit-status = wiki.concepts.shell.exit-status,
-    path = wiki.concepts.shell.path,
-    shell-session = wiki.concepts.shell.shell-session,
-    standard-streams = wiki.concepts.shell.standard-streams,
     measurement-boundary = wiki.concepts.testing.measurement-boundary,
     test-oracle = wiki.concepts.testing.test-oracle,
-  },
-  principles = {
-    replacement-reuses-mounted-data = wiki.principles."containers/storage".replacement-reuses-mounted-data,
-    restart-preserves-writable-layer = wiki.principles."containers/storage".restart-preserves-writable-layer,
-    latest-accepted-update = wiki.principles.database.latest-accepted-update,
-    moving-preserves-total = wiki.principles.database.moving-preserves-total,
-    loopback-only-publication = wiki.principles.networking.loopback-only-publication,
-  },
-  tools = {
-    fastapi = wiki.tools.backend.fastapi,
-    python-debugger = wiki.tools.backend.python-debugger,
-    swagger-ui = wiki.tools.backend.swagger-ui,
-    browser = wiki.tools.browser.browser,
-    browser-devtools = wiki.tools.browser.browser-devtools,
-    docker = wiki.tools."containers/storage".docker,
-    docker-compose = wiki.tools."containers/storage".docker-compose,
-    pgadmin = wiki.tools.database.pgadmin,
-    postgresql = wiki.tools.database.postgresql,
-    psql = wiki.tools.database.psql,
-    direnv = wiki.tools.devshell.direnv,
-    gitlens = wiki.tools.devshell.gitlens,
-    nickel = wiki.tools.devshell.nickel,
-    nix = wiki.tools.devshell.nix,
-    pnpm = wiki.tools.devshell.pnpm,
-    vs-code = wiki.tools.devshell.vs-code,
-    git = wiki.tools.integration.git,
-    github = wiki.tools.integration.github,
-    github-actions = wiki.tools.integration.github-actions,
-    lab-script = wiki.tools.integration.lab-script,
-    curl = wiki.tools.networking.curl,
-    openobserve = wiki.tools.observability.openobserve,
-    poe = wiki.tools.python.poe,
-    pyright = wiki.tools.python.pyright,
-    python-interpreter = wiki.tools.python.python-interpreter,
-    ruff = wiki.tools.python.ruff,
-    ty = wiki.tools.python.ty,
-    uv = wiki.tools.python.uv,
-    jq = wiki.tools.shell.jq,
-    ripgrep = wiki.tools.shell.ripgrep,
-    terminal-and-shell = wiki.tools.shell.terminal-and-shell,
-    ssh = wiki.tools.ssh.ssh,
-    playwright = wiki.tools.testing.playwright,
-    pytest = wiki.tools.testing.pytest,
-  },
+  }
+    & wiki.concepts.access
+    & wiki.concepts."containers/storage"
+    & wiki.concepts.database
+    & wiki.concepts.devshell
+    & wiki.concepts.integration
+    & wiki.concepts.networking
+    & wiki.concepts.python
+    & wiki.concepts.shell,
+  principles = wiki.principles."containers/storage"
+    & wiki.principles.database
+    & wiki.principles.networking,
+  tools = wiki.tools.backend
+    & wiki.tools.browser
+    & wiki.tools."containers/storage"
+    & wiki.tools.database
+    & wiki.tools.devshell
+    & wiki.tools.integration
+    & wiki.tools.networking
+    & wiki.tools.observability
+    & wiki.tools.python
+    & wiki.tools.shell
+    & wiki.tools.ssh
+    & wiki.tools.testing,
   competencies = {
     communicate-evidence = import "competencies/cmp/communicate-evidence.ncl",
     determine-requirement = import "competencies/cmp/determine-requirement.ncl",

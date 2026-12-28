@@ -17,20 +17,24 @@ def generate(design, check):
              "{"]
     wiki = build.load(design.parent / "wiki")
     terms = wiki["course-terms"]
-    paths = {}
-    for entry in wiki["entries"]:
-        group, topic, key = entry["path"]
-        if "/" in topic:
-            topic = json.dumps(topic)
-        paths[entry["id"]] = f"{group}.{topic}.{key}"
     lines.append("  topics = wiki.topics,")
     lines.append('  examples = std.record.map (fun key example => example & { id = "EXAMPLE:%{key}" }) wiki.examples,')
-    for kind in ("concept", "principle", "tool"):
-        lines.append(f"  {kind}s = {{")
-        for ref, term in sorted(terms.items()):
-            if term["kind"] == kind:
-                lines.append(f'    {term["key"]} = wiki.{paths[ref]},')
-        lines.append("  },")
+    for group in ("concepts", "principles", "tools"):
+        # Merging whole records lets nls follow fields to their wiki definitions.
+        # Mixed topics still need explicit aliases to exclude non-course terms.
+        sources = []
+        aliases = []
+        for topic, entries in sorted(wiki["registry"][group].items()):
+            name = json.dumps(topic) if "/" in topic else topic
+            source = f"wiki.{group}.{name}"
+            keys = sorted(key for key, entry in entries.items() if entry["id"] in terms)
+            if keys and len(keys) == len(entries):
+                sources.append(source)
+            else:
+                aliases.extend(f"    {key} = {source}.{key}," for key in keys)
+        if aliases or not sources:
+            sources.insert(0, "\n".join(["{", *aliases, "  }"]))
+        lines.append(f"  {group} = " + "\n    & ".join(sources) + ",")
     lines.append("  competencies = {")
     # Keep the ID index independent of the competency imports. Those records
     # use contracts.ncl, which needs to validate operation references.

@@ -6,24 +6,23 @@ let Unique = std.contract.from_predicate (fun xs => xs == std.array.dedup xs) in
 let prefixes = { concept = "CONCEPT", principle = "PRIN", tool = "TOOL" } in
 let Kind = std.contract.from_predicate (fun k => std.record.has_field k prefixes) in
 let Content = {
-  title | Text,
-  heading | optional | Text,
-  introduction | optional | Text,
-  examples | optional | Array { body | Text, context | optional | Text },
-  body | optional | Text,
-  continue-paragraph | optional | Bool,
-  related | optional | Array Text | Unique,
+  title | doc "Name used in links and as the default heading." | Text,
+  heading | doc "Override the heading shown on the wiki page." | optional | Text,
+  introduction | doc "Text shown before the examples." | optional | Text,
+  examples | doc "Inline examples in reading order." | optional | Array { body | Text, context | optional | Text },
+  body | doc "Additional explanation after the examples." | optional | Text,
+  continue-paragraph | doc "Append the body to the preceding paragraph when there are no examples." | optional | Bool,
+  related | doc "Term IDs to link under See also." | optional | Array Text | Unique,
 }
 in
-let TermContract =
+let TermFields =
   Content
   & {
-    id | Text,
-    key | Name,
-    course-term | optional | Bool,
-    kind | String | Kind,
-    definition | Text,
+    course-term | doc "Expose this term in the course registry." | optional | Bool,
+    kind | doc "Classify the term as a concept, principle or tool." | String | Kind,
+    definition | doc "Short explanation shown immediately below the heading." | Text,
     prerequisites
+      | doc "Prior knowledge needed to use the term and why it matters."
       | optional
       | Array {
         item | std.contract.any_of [Text, { unresolved | Text }],
@@ -32,11 +31,12 @@ let TermContract =
         source | Text,
       }
       | std.array.NonEmpty,
-    aliases | optional | Array Text | Unique,
-    question | optional | Text,
-    target | optional | Text,
+    aliases | doc "Other names for this term." | optional | Array Text | Unique,
+    question | doc "Question this term helps the reader answer." | optional | Text,
+    target | doc "Link to this page anchor instead of the term key." | optional | Text,
   }
 in
+let TermContract = TermFields & { id | Text, key | Name } in
 let SectionContract = std.contract.any_of [Content, TermContract] in
 let Page = {
   members | optional | Array Text,
@@ -86,6 +86,7 @@ let WikiContract = {
 }
 in
 {
+  TermSource = TermFields,
   Term = TermContract,
   Section = SectionContract,
   Article = ArticleContract,

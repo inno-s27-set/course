@@ -313,6 +313,12 @@ uv run python -B design/helpers/render/render_registry.py --check
 uv run pytest design/helpers/tests/test_registry.py
 ```
 
+In Lab 1 exercise 1, hover over `r.concepts.shell-session` to see `TermSource`.
+Go to Definition opens the declaration in [shell.ncl](../../wiki/shell.ncl), where hovering over individual fields shows their documentation.
+The renderer merges a topic's fields directly when every entry in that group is a course term.
+Mixed groups keep explicit aliases to filter out other entries, so navigation can stop in the generated registry.
+Run `uv run pytest design/helpers/tests/test_navigation.py` with `nls` on PATH and the labs checkout initialized to test the prototype.
+
 ### Reference format
 
 Declare each identity once in the source that owns it.

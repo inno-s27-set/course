@@ -91,19 +91,18 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate key bind-mount"):
             generate(self.design, check=False)
 
-    def test_course_bindings_match_wiki_ids(self):
-        wiki = export(self.course / "wiki/registry.ncl")["concepts"]
-        concepts = export(self.output)["concepts"]
-        self.assertEqual(concepts["bind-mount"], wiki["containers/storage"]["bind-mount"])
-        self.assertEqual(concepts["composite-key"], wiki["database"]["composite-key"])
-        self.assertNotIn("server", concepts)
-
-    def test_course_principles_match_wiki_ids(self):
-        wiki = export(self.course / "wiki/registry.ncl")["principles"]
-        principles = export(self.output)["principles"]
-        for group in (wiki["containers/storage"], wiki["networking"], wiki["database"]):
-            for key, ref in group.items():
-                self.assertEqual(principles[key], ref)
+    def test_course_bindings_match_wiki_terms(self):
+        wiki = export(self.course / "wiki/registry.ncl")
+        registry = export(self.output)
+        for group in ("concepts", "principles", "tools"):
+            with self.subTest(group=group):
+                expected = {
+                    key: term
+                    for topic in wiki[group].values()
+                    for key, term in topic.items()
+                    if term.get("course-term")
+                }
+                self.assertEqual(registry[group], expected)
 
     def test_reading_bindings_match_wiki_paths(self):
         wiki = export(self.course / "wiki/registry.ncl")
@@ -125,10 +124,10 @@ class RegistryTests(unittest.TestCase):
             generate(self.design, check=True)
 
     def test_stale_registry(self):
-        self.output.write_text(self.output.read_text().replace("wiki.concepts.database.composite-key", "wiki.concepts.database.unknown"))
+        self.output.write_text(self.output.read_text().replace("wiki.concepts.database", "wiki.concepts.unknown"))
         with self.assertRaisesRegex(ValueError, "Stale"):
             generate(self.design, check=True)
-        self.assertIn("wiki.concepts.database.unknown", self.output.read_text())
+        self.assertIn("wiki.concepts.unknown", self.output.read_text())
 
     def test_stack_and_client(self):
         self.assertNotIn("operations", export(self.output))

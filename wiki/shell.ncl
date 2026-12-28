@@ -1,4 +1,4 @@
-let terms = (import "contracts.ncl").terms in
+let { terms, TermSource, .. } = import "contracts.ncl" in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:shell",
@@ -42,7 +42,7 @@ let r = import "registry.ncl" in
         },
       ],
     },
-    shell-session = {
+    shell-session | TermSource = {
       course-term = true,
       kind = "concept",
       target = "shell-sessions",
