@@ -1,7 +1,7 @@
 # Shared contract for a CMP record. Adoption and exam coverage are independent.
 let contracts = import "../contracts.ncl" in
 let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n]+$"] in
-let Level = {
+let CompetencyLevel = {
   id | optional | String,
   performance | doc "Conditions, guidance and the action the student performs." | contracts.text,
   evidence | doc "Work an observer can inspect at this level." | contracts.text,
@@ -29,9 +29,9 @@ let Indicator = {
   levels
     | std.contract.Sequence [
       {
-        basic | Level,
-        intermediate | Level,
-        advanced | Level,
+        basic | CompetencyLevel,
+        intermediate | CompetencyLevel,
+        advanced | CompetencyLevel,
       },
       std.contract.from_predicate (fun levels =>
         let performances =
