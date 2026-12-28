@@ -4,7 +4,7 @@
   status = "current",
   description = "Given an input, the student can follow its effects across a relevant boundary in the system.",
   rationale = "A teammate using an architecture diagram needs to connect the responsibilities shown there to what the running system actually does.",
-  indicator-order = ["predict-boundary", "match-events", "compare-trace"],
+  indicators-order = ["predict-boundary", "match-events", "compare-trace"],
   indicators = {
     predict-boundary = {
       action = "Predict a visible state change",

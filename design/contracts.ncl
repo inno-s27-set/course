@@ -41,14 +41,28 @@ let LevelPattern = "^LVL@CMP:%{Segment}//%{Segment}/(basic|intermediate|advanced
 let LevelRef = Reference LevelPattern in
 let OperationItem = Reference "(%{ItemPattern})|(%{LevelPattern})" in
 # Compare the sorted order with the unique record fields. This also rejects duplicates.
+let Order = fun entries =>
+  std.contract.Sequence [
+    Array LocalId,
+    std.array.NonEmpty,
+    std.contract.from_predicate (fun xs => std.array.sort std.string.compare xs == std.record.fields entries),
+  ]
+in
 let Ordered = fun order entries =>
-  let keys =
-    order
-      | Array LocalId
-      | std.array.NonEmpty
-      | std.contract.from_predicate (fun xs => std.array.sort std.string.compare xs == std.record.fields entries)
-  in
-  std.array.map (fun name => entries."%{name}") keys
+  std.array.map (fun name => entries."%{name}") (order | Order entries)
+in
+let Named = fun derive =>
+  std.contract.Sequence [
+    { _ : std.contract.from_predicate (fun member =>
+      !(std.record.has_field "id" member || std.record.has_field "key" member)
+    ) },
+    std.contract.custom (fun _ entries =>
+      'Ok (std.record.map (fun key body => body & derive key) entries)
+    ),
+  ]
+in
+let Operations = fun scope =>
+  Named (fun slug => { key = slug, id = if scope == null then slug else "OP@%{scope}//%{slug}" })
 in
 let Actions =
   std.contract.Sequence [
@@ -145,8 +159,8 @@ in
 let SolutionStep = {
   key | optional | LocalId,
   id | OperationId | default = key,
-  action | Text,
-  result | Text,
+  action | doc "What the learner or demonstrator does." | Text,
+  result | doc "Observable outcome of the action." | Text,
   requires | optional | Array (Direct OperationItem) | Unique,
 }
 in
@@ -172,21 +186,21 @@ let ActivityActor = std.contract.from_predicate (fun step =>
   let staff = std.record.get_or "actor" "student" step == "staff" in
   std.array.all
     (ActorMatches staff)
-    (std.record.get_or "operations" [] step)
+    (std.record.values step.operations)
 )
 in
 let Targets = SolutionStep & { knowledge | optional | Objectives, tools | optional | ClassifiedTools } in
 let AssessmentStep = Targets & { assesses | optional | Array (Direct OperationItem) } in
 let ActivityStep = {
   id | ActivityOperationId,
-  action | Title,
-  result | Title,
-  role | Role,
+  action | doc "What the learner or demonstrator does." | Title,
+  result | doc "Observable outcome of the action." | Title,
+  role | doc "How this operation contributes to learning." | Role,
   introduces | optional | Array (Direct OperationItem),
   practises | optional | Array (Direct OperationItem),
   observations | optional | Array Text | std.array.NonEmpty,
   changed-case | optional | Bool,
-  support | optional | Text,
+  support | doc "Guidance or materials available for the task." | optional | Text,
 }
 in
 let ActivityOperation =
@@ -212,17 +226,28 @@ let Activity = {
     | default
     = key,
   actor | optional | Choice ["student", "staff"],
-  minutes | std.number.PosNat,
+  minutes | doc "Time allocated to this activity in minutes." | std.number.PosNat,
   requires | optional | Strings,
-  task | Text,
-  support | Text,
+  task | doc "What participants do during this activity." | Text,
+  support | doc "Guidance or materials available for the task." | Text,
   supplied | optional | Strings,
   decisions | optional | Strings,
   results | optional | Strings,
   teaching | optional | Teaching,
-  operation | optional | not_exported,
-  operations | Array ActivityOperation | std.array.NonEmpty,
+  operation-scope | not_exported | default = null,
+  operations-order | Order operations,
+  operations | Operations operation-scope | { _ : (Targets & ActivityStep) }
+    | { _ : Relationships },
 }
+in
+let Activities = fun kind scope =>
+  Named (fun name =>
+    let identity =
+      if kind == 'Lecture then { id = name }
+      else { key = name, id = if scope == null then name else "ACT@%{scope}//%{name}" }
+    in
+    identity & { operation-scope = if scope == null then null else "%{scope}//ACT:%{name}" }
+  )
 in
 let BopppsPhase =
   Choice [
@@ -246,34 +271,35 @@ let SlideCoverage = {
 in
 let Check = {
   kind | [| 'Demonstration, 'OralExplanation, 'WrittenResponse, 'ArtifactInspection, 'Quiz |],
-  prompt | Text,
-  expected | Text,
+  prompt | doc "Question or instruction presented to the student." | Text,
+  expected | doc "What a successful response must show." | Text,
   guidance | Guidance,
   ta-instructions | optional | Text,
   hint | optional | Text,
   limitations | optional | Text,
-  operation-order | not_exported | Array LocalId,
-  operation | not_exported,
-  operations | Array AssessmentOperation =
-    Ordered
-      operation-order
-      (
-        std.record.map
-          (fun slug step =>
-            step
-            & {
-              key = slug,
-              id = if operation-scope == null then slug else "OP@%{operation-scope}//%{slug}",
-            }
-          )
-          operation
-      ),
   operation-scope | not_exported | default = null,
+  operations-order | Order operations,
+  operations | Operations operation-scope | { _ : AssessmentStep } | { _ : Relationships },
 }
+in
+let Checks = fun kind scope =>
+  Named (fun slug =>
+    let identity = if kind == 'Quiz then {} else { key = slug } in
+    identity & {
+      id = if scope == null then slug else "CHECK@%{scope}//%{slug}",
+      operation-scope = if scope == null then null else "%{scope}//CHECK:%{slug}",
+    }
+  )
 in
 let Software = {
   software-need | optional | Text,
   no-software | optional | Text,
+}
+in
+let LectureActivity = Activity & Software & {
+  actor | Choice ["student", "staff"],
+  stage | optional | Text,
+  coverage | optional | Array (SlideCoverage & { slide-id | LocalId }),
 }
 in
 let WithLocalIds =
@@ -335,59 +361,21 @@ in
   sections = Sections,
   problem = Problem,
   activity = std.contract.Sequence [Activity, ActivityActor],
+  activity-fields = Activity,
+  paired-activities = std.contract.from_predicate (fun owner =>
+    std.record.has_field "activities" owner == std.record.has_field "activities-order" owner
+  ),
   ordered = Ordered,
-  # Named records stay available to Nickel callers. Only the scheduled arrays
-  # cross the export boundary used by the renderers.
-  named-activities = fun kind scope =>
-    std.record.map (fun name step =>
-      let named =
-        std.record.map
-          (fun slug op =>
-            op
-            & { key = slug }
-            & (if scope == null then { id = slug } else { id = "OP@%{scope}//ACT:%{name}//%{slug}" })
-          )
-          step.operation
-      in
-      let body = std.record.remove "operation" (std.record.remove "operation-order" step) in
-      body
-      & (
-        if kind == 'Lecture then
-          { id = name }
-        else
-          { key = name, id = if scope == null then name else "ACT@%{scope}//%{name}" }
-      )
-      & {
-        operation | not_exported = named,
-        operations = Ordered step.operation-order named,
-      }
-    ),
-  # Keep the literal record visible to NLS while deriving identities at evaluation.
-  activity-definitions = fun kind scope =>
-    std.contract.custom (fun _ steps => 'Ok (named-activities kind scope steps)),
-  # Keyed steps get their full identity from the enclosing schedule.
-  # Local-only IDs are also used in standalone material.
-  scoped-activities = fun scope =>
-    std.array.map (fun step =>
-      let slug = std.record.get_or "key" step.id step in
-      let activity =
-        if std.record.has_field "key" step then
-          step & { id = "ACT@%{scope}//%{slug}" }
-        else
-          step
-      in
-      let operations =
-        std.array.map
-          (fun op =>
-            if std.record.has_field "key" op then
-              op & { id = "OP@%{scope}//ACT:%{slug}//%{op.key}" }
-            else
-              op
-          )
-          step.operations
-      in
-      std.record.update "operations" operations activity
-    ),
+  order = Order,
+  lab-activities = Activities 'Lab,
+  lecture-activity = LectureActivity,
+  lecture = {
+    plan | not_exported | std.string.Matches "^PLAN-[0-9]{2}$",
+    activities-order | Order activities,
+    activities | Activities 'Lecture plan | { _ : LectureActivity } | { _ : ActivityActor },
+    ..
+  },
+  quiz-checks = Checks 'Quiz,
   quiz-question = Check & Software,
   check-ref = std.string.Matches "^(%{Segment}|CHECK@(LAB-[0-9]{2}//EX-[0-9]{2}|QUIZ-[0-9]{2})//%{Segment})$",
   checkpoint = {
@@ -397,29 +385,10 @@ in
       | std.contract.from_predicate (fun value => value == null || std.string.is_match "^LAB-[0-9]{2}//EX-[0-9]{2}$" value)
       | default
       = null,
-    check-order | doc "Each question key exactly once in display order." | not_exported | Array LocalId,
-    check-by-id
+    checks-order | doc "Each question key exactly once in display order." | Order checks,
+    checks
       | doc "Questions keyed by local ID for one end-of-exercise checkpoint."
-      | not_exported
-      | { _ : Check },
-    checks | doc "Ordered questions with IDs derived from the schedule and local keys." =
-      let definitions =
-        std.record.map
-          (fun slug question =>
-            question
-            & (
-              if scope == null then
-                {}
-              else
-                { operation-scope = "%{scope}//CHECK:%{slug}" }
-            )
-            & {
-              key = slug,
-              id = if scope == null then slug else "CHECK@%{scope}//%{slug}",
-            }
-          )
-          check-by-id
-      in
-      Ordered check-order definitions,
+      | Checks 'Checkpoint scope
+      | { _ : (Check & { key | LocalId, id | String }) },
   },
 }

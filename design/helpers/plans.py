@@ -309,6 +309,16 @@ def source_fingerprint(paths):
     return tuple(sorted((str(path), *marker) for path, marker in seen.items()))
 
 
+def ordered_collections(record):
+    """Project named Nickel records to the arrays consumed by renderers."""
+    for field in ("activities", "operations", "checks"):
+        order = field + "-order"
+        if field in record and isinstance(record.get(order), list):
+            entries = record[field]
+            record[field] = [entries[key] for key in record.pop(order)]
+    return record
+
+
 def export_nickel(path, contract=None):
     # Callers mutate results (load_plans, index_lab, tests), so the cached
     # pristine value is never handed out: every return is a deep copy.
@@ -331,7 +341,7 @@ def export_nickel(path, contract=None):
     cwd = Path.cwd()
     try:
         os.chdir(resolved.parent)
-        result = json.loads(nickel_run(expression))
+        result = json.loads(nickel_run(expression), object_hook=ordered_collections)
     except NickelException as error:
         raise ValueError(f"{path}: {nickel_error_text(error)}") from error
     finally:
@@ -482,7 +492,7 @@ def prepare_plan(plan, registry):
 
 
 def reject_check_definitions(owner):
-    if owner.keys() & {"check", "checks", "check-by-id", "check-order", "checkpoint", "check-evidence", "quiz-questions"}:
+    if owner.keys() & {"check", "checks", "check-by-id", "check-order", "checks-order", "checkpoint", "check-evidence", "quiz-questions"}:
         raise ValueError("Only exercises and quizzes can define checks")
 
 

@@ -65,6 +65,23 @@ class LectureTests(PlanTestCase):
                 self.assertTrue(step["operations"])
                 self.assertNotIn("outcomes", step)
 
+    def test_lecture_requires_an_order_and_closed_activities(self):
+        source = self.root.parents[1] / "lectures/lecture-02/session.ncl"
+        target = self.root / "invalid-session.ncl"
+        text = source.read_text()
+        for old, new in [
+            ('activities-order =', 'unused ='),
+            ('opening-incident = {\n      minutes', 'opening-incident = { unexpected = true,\n      minutes'),
+            ('minutes = 10,', ''),
+            ('minutes = 10,', 'minutes = false,'),
+            ('actor = "staff",', ''),
+        ]:
+            with self.subTest(old=old, new=new):
+                self.assertIn(old, text)
+                target.write_text(text.replace(old, new, 1))
+                with self.assertRaises(ValueError):
+                    export_nickel(target)
+
     def test_public_session_and_missing_private_schedule(self):
         labs = self.root.parents[1] / "labs"
         labs.unlink()  # Remove only the temporary symlink.

@@ -7,7 +7,7 @@
     A release reviewer can match the right revision to staging yet mistake a missing API result for a failing assertion.
     See the [integration example](../../delivery/verify-release.md#match-a-passing-run-to-the-deployed-revision).
   "%,
-  indicator-order = ["match-run", "locate-stop", "interpret-results"],
+  indicators-order = ["match-run", "locate-stop", "interpret-results"],
   indicators = {
     match-run = {
       action = "Match a CI run to a change",

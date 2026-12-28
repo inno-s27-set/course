@@ -8,7 +8,7 @@ The [authoring guide](helpers/README.md#activity-operations) shows how to schedu
 
 ## Field reference
 
-Each parent lists its local operation keys once in `operation-order` and defines them in `operation`.
+Each parent lists its local operation keys once in `operations-order` and defines them in `operations`.
 The loader supplies `key` and the scoped `id` and exports the ordered `operations`.
 Use the resolved activity actor (lectures specify it explicitly, labs default to student).
 A check always selects the assessment column, including a check whose own kind is `'Demonstration`.

@@ -8,7 +8,7 @@
     Editing the report cannot invalidate copies already seen.
     See the [security example](../../delivery/trace-vote.md#deployment-and-secrets).
   "%,
-  indicator-order = ["map-exposure", "redact-excerpt", "respond-to-disclosure"],
+  indicators-order = ["map-exposure", "redact-excerpt", "respond-to-disclosure"],
   indicators = {
     map-exposure = {
       action = "Identify sensitive fields and their audiences",

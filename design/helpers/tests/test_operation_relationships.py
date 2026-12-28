@@ -205,18 +205,18 @@ def test_exposure_prediction_and_support(tmp_path, registry):
       let reuse = r.principles.replacement-reuses-mounted-data in
       let base = {{ minutes = 5, task = "Trace.", support = "Diagram." }} in
       [
-        (base & {{ id = "model", actor = "staff", operations = [{{
-          id = "show", action = "Trace.", result = "Diagram.", role = "introduce",
+        (base & {{ id = "model", actor = "staff", operations-order = ["show"], operations.show = {{
+          action = "Trace.", result = "Diagram.", role = "introduce",
           requires = [], introduces = [volume], observations = ["The volume survives."],
           knowledge = [{{ item = volume, actions = ["explain"] }}],
-        }}] }}) | c.activity,
-        (base & {{ id = "predict", actor = "student", operations = [
-          {{ id = "locate", action = "Locate.", result = "Found.", role = "assume",
+        }} }}) | c.activity,
+        (base & {{ id = "predict", actor = "student", operations-order = ["locate", "mark"], operations = {{
+          locate = {{ action = "Locate.", result = "Found.", role = "assume",
              requires = [volume], practises = [], tools.targeted = [r.tools.docker] }},
-          {{ id = "mark", action = "Mark.", result = "Marked.", role = "guided",
+          mark = {{ action = "Mark.", result = "Marked.", role = "guided",
              requires = [volume], practises = [reuse],
              knowledge = [{{ item = reuse, actions = ["apply"] }}] }},
-        ] }}) | c.activity,
+        }} }}) | c.activity,
       ]'''
     path.write_text(source)
     steps = export_nickel(path)

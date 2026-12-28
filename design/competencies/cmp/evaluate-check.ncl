@@ -4,7 +4,7 @@
   status = "proposed",
   description = "Given a requirement and a passing check, the student can show which violations the check would catch and which could escape.",
   rationale = "A team relying on a passing suite needs to know which regressions could still reach users.",
-  indicator-order = ["read-check", "find-escape", "strengthen-check"],
+  indicators-order = ["read-check", "find-escape", "strengthen-check"],
   indicators = {
     read-check = {
       action = "Identify what a check observes",

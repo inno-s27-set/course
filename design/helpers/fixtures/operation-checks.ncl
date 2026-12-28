@@ -23,8 +23,8 @@ let question = {
   ta-instructions = "Prepare the event view.",
   hint = "Compare request IDs.",
   limitations = "A tunnel cannot establish direct access.",
-  operation-order = ["send", "match"],
-  operation = {
+  operations-order = ["send", "match"],
+  operations = {
     send = { requires = [], assesses = [r.concepts.published-port], action = "Request the page.", result = "The server returns the page." },
     "match" = step,
   },
@@ -39,8 +39,8 @@ in
       capabilities.request-log = "Record a request ID.",
       checkpoint = {
         scope = "LAB-04//EX-03",
-        check-order = ["route", "event"],
-        check-by-id = {
+        checks-order = ["route", "event"],
+        checks = {
           route = question,
           event = std.record.update "prompt" "Repeat the probe and identify the new event." question,
         },
@@ -58,8 +58,8 @@ in
     in
     {
       id = "QUIZ-04",
-      check-order = ["probe", "paper"],
-      check-by-id = {
+      checks-order = ["probe", "paper"],
+      checks = {
         probe = sample & { software-need = "Record a request ID." },
         paper = sample & { no-software = "Use a printed trace." },
       },
@@ -70,6 +70,7 @@ in
       minutes = 5,
       task = "Match the request.",
       support = "Supply the event view.",
-      operations = [(std.record.remove "assesses" step) & { practises = step.assesses, id = "match", role = "guided" }],
+      operations-order = ["match"],
+      operations."match" = (std.record.remove "assesses" step) & { practises = step.assesses, role = "guided" },
     } | c.activity,
 }

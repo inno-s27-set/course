@@ -4,7 +4,7 @@
   status = "proposed",
   description = "The student can choose and inspect the stored data that would test a prediction about an application action.",
   rationale = "A maintainer needs to distinguish a lost update from a display problem before changing the storage code.",
-  indicator-order = ["select-record", "compare-rows", "interpret-row"],
+  indicators-order = ["select-record", "compare-rows", "interpret-row"],
   indicators = {
     select-record = {
       action = "Choose a record that distinguishes outcomes",

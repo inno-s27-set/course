@@ -4,7 +4,7 @@
   status = "proposed",
   description = "Given a small supplied change and unrelated local edits, the student can prepare and verify the intended set of changes for review and trace the reviewed change into its target branch.",
   rationale = "A focused diff lets a teammate review the intended fix without accidentally publishing local configuration.",
-  indicator-order = ["compare-scope", "stage-edits", "review-diff", "trace-approval"],
+  indicators-order = ["compare-scope", "stage-edits", "review-diff", "trace-approval"],
   indicators = {
     compare-scope = {
       action = "Compare local changes with the requested scope",

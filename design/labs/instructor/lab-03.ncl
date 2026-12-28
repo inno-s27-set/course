@@ -2,13 +2,13 @@ let r = import "../../registry.ncl" in
 let { resources, .. } = import "../../plans/teaching.ncl" in
 fun session lab =>
   let { EX-01, EX-02, EX-04, .. } = lab.exercises in
-  let baseline = EX-01.activity.baseline in
-  let isolate = session.activity.isolate in
+  let baseline = EX-01.activities.baseline in
+  let isolate = session.activities.isolate in
   {
     materials = m%"
     %{lab.environment}.
-    %{resources EX-02.activity.recover}.
-    %{resources EX-04.activity.repair}.
+    %{resources EX-02.activities.recover}.
+    %{resources EX-04.activities.repair}.
   "%,
     help = "%{baseline.support} Each student operates their own instance with wiki syntax and TA help available.",
     instructions = "Lecture — %{isolate.support} Lab — %{baseline.task} Record PostgreSQL uptime before intervention.",

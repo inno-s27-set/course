@@ -7,7 +7,7 @@
     A demo can come back online after a full reset while the customer’s original data has disappeared.
     See the [containers example](../../plans/plan/PLAN-03/README.md#instructor-guide).
   "%,
-  indicator-order = ["capture-baseline", "isolate-restart", "verify-recovery"],
+  indicators-order = ["capture-baseline", "isolate-restart", "verify-recovery"],
   indicators = {
     capture-baseline = {
       action = "Establish a recovery baseline",

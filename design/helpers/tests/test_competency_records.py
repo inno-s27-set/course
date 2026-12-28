@@ -70,8 +70,8 @@ class CompetencyTests(unittest.TestCase):
             self.assertTrue(sections)
             actions = [row.split(" | ")[1].strip() for row in rows if f"cmp/{record['key']}.md)" in row]
             self.assertEqual(actions, [record["indicators"][key]["action"].replace("|", r"\|")
-                                       for key in record["indicator-order"]])
-            for key, section in zip(record["indicator-order"], sections, strict=True):
+                                       for key in record["indicators-order"]])
+            for key, section in zip(record["indicators-order"], sections, strict=True):
                 indicator = record["indicators"][key]
                 self.assertNotIn("key", indicator)
                 path = f"{record['id']}//{key}"
@@ -145,16 +145,16 @@ class CompetencyTests(unittest.TestCase):
     def test_indicator_order(self):
         source = self.source.with_name("diagnose-discrepancy.ncl")
         original = source.read_text()
-        start = original.index("  indicator-order")
-        end = original.index("  indicators")
+        start = original.index("  indicators-order")
+        end = original.index("  indicators =")
         unordered = original[:start] + original[end:]
         before = export_nickel(source)
         source.write_text(unordered.replace('action = "', 'action = "Revised ', 1)
                           .replace('evidence = "', 'evidence = "Revised ', 1))
         record = export_nickel(source)
         keys = sorted(record["indicators"])
-        self.assertEqual(record["indicator-order"], keys)
-        self.assertNotEqual(before["indicator-order"], keys)
+        self.assertEqual(record["indicators-order"], keys)
+        self.assertNotEqual(before["indicators-order"], keys)
         for key in keys:
             old, new = before["indicators"][key], record["indicators"][key]
             self.assertEqual(old["id"], new["id"])
@@ -163,14 +163,14 @@ class CompetencyTests(unittest.TestCase):
         for order in ([], keys[:-1], keys + keys[:1], keys[:-1] + ["unknown"]):
             with self.subTest(order=order):
                 values = ", ".join(f'"{key}"' for key in order)
-                source.write_text(original[:start] + f"  indicator-order = [{values}],\n" + original[end:])
+                source.write_text(original[:start] + f"  indicators-order = [{values}],\n" + original[end:])
                 with self.assertRaisesRegex(ValueError, "diagnose-discrepancy.ncl"):
                     export_nickel(source)
 
     def test_indicator_contract(self):
         original = self.source.read_text()
         before, after = original.index("  description"), original.index("} | (import")
-        rationale = original[original.index("  rationale"):original.index("  indicator-order")]
+        rationale = original[original.index("  rationale"):original.index("  indicators-order")]
         levels = {name: f'performance = "Act at {name}", evidence = "Result"'
                   for name in ("basic", "intermediate", "advanced")}
 

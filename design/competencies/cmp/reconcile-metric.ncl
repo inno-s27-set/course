@@ -7,7 +7,7 @@
     A team can apply a threshold correctly and still overstate customer impact by counting several messages for one failure.
     See the [observability example](../../delivery/evaluate-evidence.md#guidance-in-week-9).
   "%,
-  indicator-order = ["match-population", "group-records", "recompute-metric"],
+  indicators-order = ["match-population", "group-records", "recompute-metric"],
   indicators = {
     match-population = {
       action = "Match source records to the claim",

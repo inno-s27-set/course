@@ -57,6 +57,7 @@ std.contract.Sequence [
         "swp-evidence",
         "check",
         "checks",
+        "checks-order",
         "check-order",
         "check-by-id",
         "checkpoint",

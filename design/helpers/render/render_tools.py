@@ -119,14 +119,18 @@ def coverage(plan, profiles, tools):
 def source_lines(path, activities=()):
     """Locate the authored plan fields for GitHub line links."""
     lines = {}
+    activity_indent = None
     for number, line in enumerate(path.read_text().splitlines(), 1):
         if re.match(r"^\s*lecture\s*=", line):
             lines["lecture"] = number
         elif match := re.match(r"""^\s*id\s*=\s*["']([^"']+)["']""", line):
             lines[match[1]] = number
-        elif match := re.match(r"^\s*([a-z][a-z0-9-]*)\s*=\s*\{", line):
-            if match[1] in activities:
-                lines[match[1]] = number
+        elif match := re.match(r"^(\s*)activities(?:\s*\|[^=]+)?\s*=\s*\{", line):
+            # Only direct children are activities. Nested operations may reuse their keys.
+            activity_indent = len(match[1]) + 2
+        elif match := re.match(r"^(\s*)([a-z][a-z0-9-]*)\s*=\s*\{", line):
+            if len(match[1]) == activity_indent and match[2] in activities:
+                lines[match[2]] = number
     return lines
 
 

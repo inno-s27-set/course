@@ -4,7 +4,7 @@
   status = "proposed",
   description = "Given an access rule, the student can establish whether the permitted actor can perform an action and the restricted actor is prevented from changing state.",
   rationale = "A release reviewer needs to check both that unauthorized changes are blocked and that legitimate users can still work.",
-  indicator-order = ["choose-sessions", "compare-attempts", "judge-enforcement"],
+  indicators-order = ["choose-sessions", "compare-attempts", "judge-enforcement"],
   indicators = {
     choose-sessions = {
       action = "Choose comparable authorized and restricted sessions",

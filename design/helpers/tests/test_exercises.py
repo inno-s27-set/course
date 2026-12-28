@@ -42,9 +42,9 @@ class ExerciseTests(unittest.TestCase):
         for old, new in (
             ('prediction', 'BadKey'),
             ('replay =', 'replay--case ='),
-            ('id = "run"', 'id = "ACT@LAB-01//EX-01//run-"'),
-            ('id = "run"', 'id = "ACT@LAB-01//run"'),
-            ('id = "run-both"', 'id = "OP@LAB-01//EX-01//ACT:run--case//run-both"'),
+            ('"run"', '"ACT@LAB-01//EX-01//run-"'),
+            ('"run"', '"ACT@LAB-01//run"'),
+            ('"run-both"', '"OP@LAB-01//EX-01//ACT:run--case//run-both"'),
         ):
             with self.subTest(new=new), self.assertRaisesRegex(ValueError, "contract"):
                 self.exercise.write_text(EX.replace(old, new))
@@ -192,7 +192,7 @@ class ExerciseTests(unittest.TestCase):
             ('minutes = 100', 'minutes = 100, id = "EX-02"', "merge"),
             ('["run"]', '["judge"]', "out-of-order"),
             ('["run"]', '["missing"]', "out-of-order"),
-            ('id = "judge"', 'id = "run"', "Duplicate ID"),
+            ('["run", "judge"]', '["run", "run"]', "contract"),
         ):
             with self.subTest(new=new), self.assertRaisesRegex(ValueError, message):
                 self.exercise.write_text(EX.replace(old, new))
@@ -207,7 +207,7 @@ class ExerciseTests(unittest.TestCase):
         lecture = PLAN + '& { lecture.activities = [{ id = "ACT@LAB-01//EX-99//fake" }] }'
         for source in (standalone, lecture):
             self.source.write_text(source)
-            with self.assertRaisesRegex(ValueError, "reserved|derived fields"):
+            with self.assertRaisesRegex(ValueError, "reserved|derived fields|contract"):
                 self.plan()
 
     def test_standalone_outline_without_catalogues(self):

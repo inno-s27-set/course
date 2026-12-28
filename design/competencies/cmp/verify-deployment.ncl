@@ -4,7 +4,7 @@
   status = "proposed",
   description = "The student can decide whether a specified endpoint serves the reviewed and tested revision and whether the required behavior is visible there.",
   rationale = "A customer may still be using an older build after the reviewed change passes CI.",
-  indicator-order = ["match-build", "replay-endpoint", "report-findings"],
+  indicators-order = ["match-build", "replay-endpoint", "report-findings"],
   indicators = {
     match-build = {
       action = "Match the served build to the reviewed revision",

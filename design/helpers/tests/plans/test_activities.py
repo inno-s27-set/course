@@ -29,11 +29,11 @@ class ActivityTests(PlanTestCase):
             let session = import "../../lectures/lecture-07/session.ncl" in
             let exercise = import "../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl" in
             let lab = import "../../labs/lab-07/lab/lab.ncl" in
-            let ids = fun step => [step.id, step.operation.adapt-lookup.id] in
+            let ids = fun step => [step.id, step.operations.adapt-lookup.id] in
             {
-              local = ids exercise.activity.inspect,
-              scheduled = ids lab.exercises.EX-02.activity.inspect,
-              lecture = [session.activity.lookup.id, session.activity.lookup.operation.filter-choices.id],
+              local = ids exercise.activities.inspect,
+              scheduled = ids lab.exercises.EX-02.activities.inspect,
+              lecture = [session.activities.lookup.id, session.activities.lookup.operations.filter-choices.id],
             }
         """)
         self.assertEqual(export_nickel(probe), {
@@ -46,8 +46,8 @@ class ActivityTests(PlanTestCase):
         labs = self.copy_lab_sources("07")
         path = labs / "lab-07/lab/exercises/exercise-02/exercise.ncl"
         source = path.read_text()
-        for field, key, second in [("activity-order", "inspect", "join"),
-                                   ("operation-order", "predict-switch-counts", "adapt-lookup")]:
+        for field, key, second in [("activities-order", "inspect", "join"),
+                                   ("operations-order", "predict-switch-counts", "adapt-lookup")]:
             start = source.index(field)
             position = source.index(f'"{key}",', start)
             for case, replacement in [("missing", ""), ("duplicate", f'"{second}",'),
@@ -92,7 +92,7 @@ class ActivityTests(PlanTestCase):
             let plan = import "plan/PLAN-07/plan.ncl" in
             {
               quiz = plan.quiz,
-              demo = plan.lab.exercises.EX-02.checkpoint.check-by-id.filter-demo.guidance,
+              demo = plan.lab.exercises.EX-02.checkpoint.checks.filter-demo.guidance,
             }
         """)
         self.assertEqual(export_nickel(probe), {

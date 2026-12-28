@@ -1,6 +1,10 @@
 # Follow the weekly schedule, including unannotated uses with unknown actions.
 let get = std.record.get_or in
-let many = fun field => get field [] in
+let ordered = (import "../contracts.ncl").ordered in
+let many = fun field owner =>
+  let entries = get field [] owner in
+  if std.is_record entries then ordered owner."%{field}-order" entries else entries
+in
 let each = std.array.flat_map in
 let emit = fun context kind record refs =>
   let action-map =
@@ -71,7 +75,7 @@ let scheduled = fun entry =>
         emit at "requires" guided op.requires
         @ emit at "checks" guided op.assesses
       )
-      check.operations
+      (many "operations" check)
   in
   emit { plan = week, source = "%{week}/lecture" } "introduces" {} (many "introduce" lecture)
   @ each (fun ex => emit { plan = week, source = ex.id } "requires" {} (many "requires" ex)) exercises

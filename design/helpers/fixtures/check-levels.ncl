@@ -3,16 +3,16 @@ let c = import "../../contracts.ncl" in
 {
   EX-01 = {
     scope = "LAB-07//EX-01",
-    check-order = ["baseline-check"],
-    check-by-id.baseline-check = {
+    checks-order = ["baseline-check"],
+    checks.baseline-check = {
       prompt = "How did you verify startup and match the request to the write?",
       kind = 'Demonstration,
       guidance = "unknown",
-      operation-order = ["trace"],
-      operation.trace.action = "Run the smoke test and follow the request ID.",
-      operation.trace.result = "The request ID matches the write.",
-      operation.trace.requires = [],
-      operation.trace.assesses = [
+      operations-order = ["trace"],
+      operations.trace.action = "Run the smoke test and follow the request ID.",
+      operations.trace.result = "The request ID matches the write.",
+      operations.trace.requires = [],
+      operations.trace.assesses = [
         r.competencies.run-known-revision.indicators.start-and-check.levels.basic,
         r.competencies.trace-behavior.indicators.match-events.levels.basic,
       ],
@@ -22,15 +22,15 @@ let c = import "../../contracts.ncl" in
   },
   EX-02 = {
     scope = "LAB-07//EX-02",
-    check-order = ["filter-demo"],
-    check-by-id.filter-demo = {
+    checks-order = ["filter-demo"],
+    checks.filter-demo = {
       prompt = "How did you identify the changed row and verify both choices?",
       kind = 'Demonstration,
-      operation-order = ["trace"],
-      operation.trace.action = "Compare the rows by key.",
-      operation.trace.result = "The choice changed for the same key.",
-      operation.trace.requires = [],
-      operation.trace.assesses = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
+      operations-order = ["trace"],
+      operations.trace.action = "Compare the rows by key.",
+      operations.trace.result = "The choice changed for the same key.",
+      operations.trace.requires = [],
+      operations.trace.assesses = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
       expected = "Run the lookup before and after the vote. Match the keys and explain both choices.",
       guidance = "guided",
       limitations = "Supply the query and filter.\nNo adaptation is required.",

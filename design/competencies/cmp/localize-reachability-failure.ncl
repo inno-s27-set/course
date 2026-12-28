@@ -4,7 +4,7 @@
   status = "proposed",
   description = "The student can choose where to probe an unreachable service and narrow the part of the request path that still needs investigation.",
   rationale = "A team preparing a demo needs to know where to investigate when a service works only on the host.",
-  indicator-order = ["map-endpoints", "compare-probes", "bound-failure"],
+  indicators-order = ["map-endpoints", "compare-probes", "bound-failure"],
   indicators = {
     map-endpoints = {
       action = "Map a service address from two locations",

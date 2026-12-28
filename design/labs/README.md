@@ -152,7 +152,7 @@ The recommended order follows ascending IDs regardless of field order.
 The lab owns its environment, software requirements, stack, total time and shared routine.
 Each `exercise.ncl` owns its minutes, student instructions, teaching material and checks.
 Define one [checkpoint](../helpers/README.md#worked-example--compare-two-repairs) per exercise.
-Put each question under `checkpoint.check-by-id` and list every local key once in `checkpoint.check-order`.
+Put each question under `checkpoint.checks` and list every local key once in `checkpoint.checks-order`.
 Write the public question in `prompt` and keep answers, hints and assessment limits in instructor fields.
 Every question is available to the TA after the final activity.
 A draft may omit the checkpoint until questions are ready.

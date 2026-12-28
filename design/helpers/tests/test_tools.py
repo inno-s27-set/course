@@ -6,7 +6,27 @@ import unittest
 
 from plans import PLANS, load_plans, operation_tools, wiki_path
 from render.render_competencies import load_competencies
-from render.render_tools import coverage, generate, Use, inventory, render
+from render.render_tools import coverage, generate, Use, inventory, render, source_lines
+
+
+def test_activity_link_ignores_matching_slide_and_operation(tmp_path):
+    path = tmp_path / "session.ncl"
+    path.write_text("""{
+  slide-by-id = {
+    trace = {},
+  },
+  activities-order = ["trace"],
+  activities = {
+    trace = {
+      operations-order = ["trace"],
+      operations = {
+        trace = {},
+      },
+    },
+  },
+}
+""")
+    assert source_lines(path, ["trace"]) == {"trace": 7}
 
 
 class ToolTests(unittest.TestCase):

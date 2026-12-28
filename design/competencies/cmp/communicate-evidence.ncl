@@ -4,7 +4,7 @@
   status = "proposed",
   description = "The student can select and explain enough evidence for a teammate to repeat a check and judge the scope of the conclusion.",
   rationale = "A teammate deciding whether to release a change needs to distinguish what was measured from what was assumed.",
-  indicator-order = ["specify-replay", "support-recommendation", "state-uncertainty"],
+  indicators-order = ["specify-replay", "support-recommendation", "state-uncertainty"],
   indicators = {
     specify-replay = {
       action = "Specify how to repeat the check",

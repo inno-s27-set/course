@@ -22,7 +22,7 @@ def test_index_preserves_sources_and_roles(tmp_path):
           spec = {{
             lecture.activities = [data.activity],
             lab.exercises.EX-03 = data.exercise,
-            quiz-questions = data.quiz.checks,
+            quiz-questions = (import "{HELPERS.parent}/contracts.ncl").ordered data.quiz.checks-order data.quiz.checks,
           }},
         }}]''')
     index = export_nickel(source)

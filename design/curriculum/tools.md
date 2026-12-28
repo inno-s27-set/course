@@ -112,9 +112,9 @@ Further uses may be missing.
 - [W2 · ACT@LAB-02//EX-03//review](../labs/instructor/lab-02.ncl) — Staff supply
 - [W2 · ACT@LAB-02//EX-04//staging](../labs/instructor/lab-02.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
-- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L52) — Demonstrated · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
-- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L72) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L92) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L54) — Demonstrated · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
+- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L76) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L98) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
 - [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
 - [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-02//ACT:trace//trace · Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. · guided
 - [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
@@ -205,8 +205,8 @@ Further uses may be missing.
 - [W1 · ACT@LAB-01//EX-01//checkout](../labs/instructor/lab-01.ncl) — Staff supply
 - [W1 · ACT@LAB-01//EX-01//recover](../labs/instructor/lab-01.ncl) — Staff supply
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
-- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L78) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L98) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L84) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 
@@ -231,8 +231,8 @@ Further uses may be missing.
 - [W1 · ACT@LAB-01//EX-01//checkout](../labs/instructor/lab-01.ncl) — Staff supply
 - [W1 · ACT@LAB-01//EX-03//compare](../labs/instructor/lab-01.ncl) — Staff supply
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L98) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L98) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
 - [W2 · ACT@LAB-02//EX-01//baseline](../labs/instructor/lab-02.ncl) — Staff supply
@@ -241,9 +241,9 @@ Further uses may be missing.
 - [W2 · ACT@LAB-02//EX-04//staging](../labs/instructor/lab-02.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
 - [W2 · opening-incident](../../lectures/lecture-02/session.ncl#L32) — Demonstrated · OP@PLAN-02//ACT:opening-incident//opening-incident · Mark the parent, fault and branch tip on the incident timeline.
-- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L52) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
-- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L72) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L92) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L54) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
+- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L76) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L98) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
 - [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
 - [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-02//ACT:trace//trace · Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. · guided
 - [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
@@ -267,8 +267,8 @@ Further uses may be missing.
 - [W2 · ACT@LAB-02//EX-03//review](../labs/instructor/lab-02.ncl) — Staff supply
 - [W2 · ACT@LAB-02//EX-04//staging](../labs/instructor/lab-02.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
-- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L72) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L92) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L76) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L98) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
 - [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
 - [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
 
@@ -279,8 +279,8 @@ Further uses may be missing.
 - [W2 · ACT@LAB-02//EX-03//review](../labs/instructor/lab-02.ncl) — Staff supply
 - [W2 · ACT@LAB-02//EX-04//staging](../labs/instructor/lab-02.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
-- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L72) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L92) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L76) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L98) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
 - [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
 - [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
 - [W8 · lecture](../plans/plan/PLAN-08/plan.ncl#L21) — Mentioned
@@ -348,8 +348,8 @@ Further uses may be missing.
 - [W1 · ACT@LAB-01//EX-03//capture](../labs/instructor/lab-01.ncl) — Staff supply
 - [W1 · ACT@LAB-01//EX-03//compare](../labs/instructor/lab-01.ncl) — Staff supply
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
-- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L78) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L98) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L84) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 - [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
@@ -360,9 +360,9 @@ Further uses may be missing.
 - [W2 · ACT@LAB-02//EX-03//review](../labs/instructor/lab-02.ncl) — Staff supply
 - [W2 · ACT@LAB-02//EX-04//staging](../labs/instructor/lab-02.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
-- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L52) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
-- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L72) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L92) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L54) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
+- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L76) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L98) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
 - [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
 - [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-02//ACT:trace//trace · Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. · guided
 - [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
@@ -394,9 +394,9 @@ Further uses may be missing.
 - [W1 · ACT@LAB-01//EX-03//capture](../labs/instructor/lab-01.ncl) — Staff supply
 - [W1 · ACT@LAB-01//EX-03//compare](../labs/instructor/lab-01.ncl) — Staff supply
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
-- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L78) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L98) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L98) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L84) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 - [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
@@ -408,9 +408,9 @@ Further uses may be missing.
 - [W2 · ACT@LAB-02//EX-04//staging](../labs/instructor/lab-02.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
 - [W2 · opening-incident](../../lectures/lecture-02/session.ncl#L32) — Mentioned · OP@PLAN-02//ACT:opening-incident//opening-incident · Mark the parent, fault and branch tip on the incident timeline.
-- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L52) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
-- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L72) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L92) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · trace-link](../../lectures/lecture-02/session.ncl#L54) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
+- [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L76) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L98) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
 - [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided
 - [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-02//ACT:trace//trace · Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. · guided
 - [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-03//ACT:review//review · Apply the reverse patch, test both links, review in pairs and match each push log to its commit. · guided
@@ -424,7 +424,7 @@ Further uses may be missing.
 
 - [W2 · ACT@LAB-02//EX-04//staging](../labs/instructor/lab-02.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
-- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L92) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
+- [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L98) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
 - [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided
 - [W4 · ACT@LAB-04//EX-01//verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout · Connect to the assigned VM and compare the checkout with the requested commit. · guided
 - [W4 · ACT@LAB-04//EX-01//verify-build](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · Build and deploy the checkout.

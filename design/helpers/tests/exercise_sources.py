@@ -28,14 +28,14 @@ let contracts = import "../../../../../design/contracts.ncl" in
     replay = "Run each candidate on a fresh pair.",
   },
   checkpoint = {
-    check-order = ["prediction", "verdict"],
-    check-by-id = {
+    checks-order = ["prediction", "verdict"],
+    checks = {
       prediction = {
         prompt = "What did you predict?",
         kind = 'WrittenResponse,
         guidance = "unknown",
-        operation-order = ["report"],
-        operation.report = { requires = [], assesses = [r.competencies.evaluate-repairs], action = "Write the answer.", result = "The answer names the candidate." },
+        operations-order = ["report"],
+        operations.report = { requires = [], assesses = [r.competencies.evaluate-repairs], action = "Write the answer.", result = "The answer names the candidate." },
         expected = "Prediction",
         limitations = "On paper",
       },
@@ -43,29 +43,30 @@ let contracts = import "../../../../../design/contracts.ncl" in
         prompt = "Which candidate passed?",
         kind = 'WrittenResponse,
         guidance = "unknown",
-        operation-order = ["report"],
-        operation.report = { requires = [], assesses = [r.competencies.evaluate-repairs], action = "Write the answer.", result = "The answer names the candidate." },
+        operations-order = ["report"],
+        operations.report = { requires = [], assesses = [r.competencies.evaluate-repairs], action = "Write the answer.", result = "The answer names the candidate." },
         expected = "Counts",
         limitations = "One input",
       },
     },
   },
-  activities = [
-    {
-      id = "run",
+  activities-order = ["run", "judge"],
+  activities = {
+    run = {
       minutes = 70,
       task = "Run the two candidates.",
       support = "Show the runner.",
-      operations = [{id = "run-both", action = "Run both.", result = "Two counts.", role = "guided", requires = [], practises = [], tools.supporting = [r.tools.python-interpreter]}],
+      operations-order = ["run-both"],
+      operations.run-both = {action = "Run both.", result = "Two counts.", role = "guided", requires = [], practises = [], tools.supporting = [r.tools.python-interpreter]},
     },
-    {
-      id = "judge",
+    judge = {
       minutes = 30,
       requires = ["run"],
       task = "Give each verdict.",
       support = "Ask about totals.",
-      operations = [{id = "compare-counts", action = "Compare counts.", result = "A verdict.", role = "guided", requires = [], practises = [], tools.supporting = []}],
+      operations-order = ["compare-counts"],
+      operations.compare-counts = {action = "Compare counts.", result = "A verdict.", role = "guided", requires = [], practises = [], tools.supporting = []},
     },
-  ],
+  },
 }
 """

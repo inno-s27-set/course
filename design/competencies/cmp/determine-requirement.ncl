@@ -7,7 +7,7 @@
     A reviewer can run a precise test against an obsolete rule or approve a change by silently choosing between incompatible requirements.
     See the [quality example](../../delivery/evaluate-evidence.md#instructor-example--a-requirement-changes).
   "%,
-  indicator-order = ["match-scope", "derive-result", "resolve-conflict"],
+  indicators-order = ["match-scope", "derive-result", "resolve-conflict"],
   indicators = {
     match-scope = {
       action = "Match a case to the scope of a rule",

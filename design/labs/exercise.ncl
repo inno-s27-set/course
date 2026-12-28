@@ -8,10 +8,11 @@ let contracts = import "../contracts.ncl" in
   minutes | std.number.PosNat,
   student | { title | contracts.title, sections | contracts.sections },
   requires | Array contracts.item-id | contracts.unique,
-  activity-scope | optional | not_exported,
-  activity-order | optional | not_exported,
-  activity | optional | not_exported,
-  activities | Array contracts.activity | std.array.NonEmpty,
+  activity-scope | not_exported | default = null,
+  activities-order | contracts.order activities,
+  activities | contracts.lab-activities activity-scope
+    | { _ : contracts.activity-fields }
+    | { _ : contracts.activity-actor },
   capabilities | contracts.capabilities,
   instructor | { evidence | Array contracts.text | std.array.NonEmpty, notes | optional | contracts.text },
 }

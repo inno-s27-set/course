@@ -64,6 +64,11 @@ let Competency = {
   rationale
     | doc "Why this skill matters in software engineering practice."
     | contracts.text,
+  indicators-order
+    | doc "Indicator keys in display order. Defaults to alphabetical order."
+    | contracts.order indicators
+    | default
+    = std.record.fields indicators,
   indicators
     | doc "Observable progressions judged separately, keyed by local name."
     | contracts.key-fields
@@ -72,20 +77,10 @@ let Competency = {
       let actions = std.array.map (fun indicator => indicator.action) (std.record.values items) in
       actions != [] && actions == std.array.dedup actions
     ),
-  indicator-order
-    | doc "Indicator keys in display order. Defaults to alphabetical order."
-    | Array contracts.key
-    | default
-    = std.record.fields indicators,
 }
 in
 std.contract.Sequence [
   Competency,
-  std.contract.from_predicate (fun cmp =>
-    let keys = std.record.fields cmp.indicators in
-    std.array.length cmp.indicator-order == std.array.length keys
-    && std.array.all (fun key => std.array.elem key cmp.indicator-order) keys
-  ),
   std.contract.custom (fun _ cmp =>
     let indicators =
       std.record.map

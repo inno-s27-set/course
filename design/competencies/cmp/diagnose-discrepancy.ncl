@@ -7,7 +7,7 @@
     During maintenance, the same symptom can originate in different components.
     A diagnosis helps the team decide where a change belongs.
   "%,
-  indicator-order = [
+  indicators-order = [
     "compare-causes",
     "choose-observation",
     "explain-mechanism",

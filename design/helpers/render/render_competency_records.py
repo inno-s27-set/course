@@ -17,7 +17,7 @@ def expectations(indicator):
 
 
 def ordered_indicators(record):
-    for key in record["indicator-order"]:
+    for key in record["indicators-order"]:
         yield key, record["indicators"][key]
 
 

@@ -13,9 +13,9 @@ let basic = r.competencies.diagnose-discrepancy.indicators.explain-mechanism.lev
       minutes = 10,
       task = "Compare a restart with a replacement using an empty volume.",
       support = "Supply the inspection command and the rule for mounted data.",
-      operations = [
-        {
-          id = "inspect",
+      operations-order = ["inspect", "predict"],
+      operations = {
+        inspect = {
           role = "guided",
           action = "Run the supplied inspection command.",
           result = "The mount list appears.",
@@ -24,8 +24,7 @@ let basic = r.competencies.diagnose-discrepancy.indicators.explain-mechanism.lev
           tools.supporting = [r.tools.docker],
           support = "Copy the supplied command verbatim.",
         },
-        {
-          id = "predict",
+        predict = {
           role = "guided",
           action = "State the restart rule, identify the volume and explain your prediction for a different volume.",
           result = "The old votes remain on the original volume.",
@@ -35,13 +34,13 @@ let basic = r.competencies.diagnose-discrepancy.indicators.explain-mechanism.lev
           knowledge = [{ item = reuse, actions = ["apply", "explain"] }],
           changed-case = true,
         },
-      ],
+      },
     } | c.activity,
   checkpoint =
     {
       scope = "LAB-03//EX-01",
-      check-order = ["predict-only", "explain-result"],
-      check-by-id = {
+      checks-order = ["predict-only", "explain-result"],
+      checks = {
         predict-only = {
           kind = 'WrittenResponse,
           prompt = "Which votes will appear with another empty volume?",
@@ -49,8 +48,8 @@ let basic = r.competencies.diagnose-discrepancy.indicators.explain-mechanism.lev
           limitations = "The prediction leaves recall and explanation open.",
           ta-instructions = "Print the rule and identify the new volume.",
           guidance = "guided",
-          operation-order = ["predict"],
-          operation.predict = {
+          operations-order = ["predict"],
+          operations.predict = {
             action = "Apply the mount rule to the empty volume.",
             result = "No votes are present.",
             requires = [],
@@ -64,8 +63,8 @@ let basic = r.competencies.diagnose-discrepancy.indicators.explain-mechanism.lev
           expected = "The original volume still contains the votes.",
           limitations = "The prompt supplies the observation.",
           guidance = "guided",
-          operation-order = ["explain"],
-          operation.explain = {
+          operations-order = ["explain"],
+          operations.explain = {
             action = "Identify the volume and explain the change.",
             result = "The replacement uses a different volume.",
             knowledge = [

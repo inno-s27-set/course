@@ -4,7 +4,7 @@
   status = "proposed",
   description = "Given a prepared checkout and a requested revision, the student can establish which code is running and whether it is ready for a repeatable check.",
   rationale = "A teammate needs to know which version produced a result before trying to reproduce it.",
-  indicator-order = ["identify-checkout", "start-and-check", "interpret-run", "judge-readiness"],
+  indicators-order = ["identify-checkout", "start-and-check", "interpret-run", "judge-readiness"],
   indicators = {
     identify-checkout = {
       action = "Match a checkout to the requested revision",

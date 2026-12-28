@@ -4,7 +4,7 @@
   status = "proposed",
   description = "Given a short function and a changed input, the student can predict the result and explain which operations produce it.",
   rationale = "A reviewer can explain the effect of changing an assignment even when the current program behaves correctly.",
-  indicator-order = ["find-operation", "predict-values", "check-execution"],
+  indicators-order = ["find-operation", "predict-values", "check-execution"],
   indicators = {
     find-operation = {
       action = "Identify the operation that determines the result",

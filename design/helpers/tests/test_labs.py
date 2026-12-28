@@ -64,9 +64,9 @@ class LabTests(unittest.TestCase):
     def test_missing_checkpoint_blocks_promotion(self):
         source = self.exercise.read_text()
         self.exercise.write_text(source[:source.index("  checkpoint =")] + source[source.index("  student ="):])
-        with self.assertRaisesRegex(ValueError, "checkpoint|check-order"):
+        with self.assertRaisesRegex(ValueError, "checkpoint|checks-order"):
             export_nickel(self.exercise)
-        with self.assertRaisesRegex(ValueError, "checkpoint|check-order"):
+        with self.assertRaisesRegex(ValueError, "checkpoint|checks-order"):
             load_lab(self.lab)
 
     def test_checkpoint_contract(self):
@@ -79,7 +79,7 @@ class LabTests(unittest.TestCase):
             ('prompt =', 'missing ='),
             ('"Which stored rows explain the result?"', '" "'),
             ('checkpoint = {', 'checkpoint = { eligible = false,'),
-            ('check-by-id.observe = {', 'check-by-id.observe = { key = "other",'),
+            ('checks.observe = {', 'checks.observe = { key = "other",'),
             ('prompt =', 'eligible = false, prompt ='),
             ('prompt =', 'id = "CHECK@LAB-07//EX-03//observe", prompt ='),
             ('prompt =', 'checkpoint = "inspect", prompt ='),
@@ -90,14 +90,35 @@ class LabTests(unittest.TestCase):
                 with self.subTest(new=new, load=load), self.assertRaises(ValueError):
                     load()
 
+    def test_named_members_and_orders_are_required(self):
+        source = self.exercise.read_text()
+        for old, new in [
+            ('activities-order = ["predict", "inspect"],', ''),
+            ('checks-order = ["observe"],', ''),
+            ('operations-order = ["compare"],', ''),
+            ('operations-order = ["sketch-current-rows"],', ''),
+            ('predict = {', 'predict = { unexpected = true,'),
+            ('minutes = 15,', ''),
+            ('minutes = 15,', 'minutes = "15",'),
+            ('sketch-current-rows = {', 'sketch-current-rows = { unexpected = true,'),
+            ('action = "Sketch the current rows.",', ''),
+            ('action = "Sketch the current rows.",', 'action = false,'),
+            ('operations.compare = {', 'operations.compare = { unexpected = true,'),
+            ('action = "Compare the choices with the events.",', ''),
+            ('action = "Compare the choices with the events.",', 'action = 1,'),
+        ]:
+            with self.subTest(old=old, new=new):
+                self.assertIn(old, source)
+                self.exercise.write_text(source.replace(old, new, 1))
+                with self.assertRaises(ValueError):
+                    export_nickel(self.exercise)
+
     def test_fixture_matches_checkout(self):
         self.assertEqual(load_lab(self.fixture), load_lab(self.lab))
 
     def test_schedule_qualifies_keys_and_preserves_operation_order(self):
-        self.replace(self.exercise, 'id = "predict"', 'key = "predict"')
-        self.replace(self.exercise, 'id = "inspect"', 'key = "inspect"')
-        self.replace(self.exercise, 'id = "run-poll-query"', 'key = "observe"')
-        self.replace(self.exercise, 'id = "sketch-current-rows"', 'key = "observe"')
+        self.exercise.write_text(self.exercise.read_text().replace("run-poll-query", "observe")
+                                 .replace("sketch-current-rows", "observe"))
         standalone = export_nickel(self.exercise, self.course / "design/labs/spec.ncl")
         self.assertNotIn("id", standalone)
         self.assertEqual(standalone["activities"][0]["operations"][0]["key"], "observe")
@@ -109,13 +130,15 @@ class LabTests(unittest.TestCase):
         self.assertEqual(moved["activities"][0]["id"], "ACT@LAB-07//EX-05//predict")
         self.schedule.write_text(schedule)
 
-        operation = '{ key = "%s", action = "Look.", result = "Rows.", role = "guided", requires = [], practises = [], tools.supporting = [] }'
+        operation = '%s = { action = "Look.", result = "Rows.", role = "guided", requires = [], practises = [], tools.supporting = [] }'
         source = self.exercise.read_text()
         for keys in (["first", "second"], ["second", "first"], ["first", "first"]):
-            ops = ", ".join(operation % key for key in keys)
-            self.exercise.write_text(source.replace("operations = [", f"operations = [{ops},", 1))
+            ops = ", ".join(operation % key for key in ("first", "second"))
+            order = f'["{keys[0]}", "{keys[1]}", "observe"]'
+            self.exercise.write_text(source.replace('operations-order = ["observe"]', f'operations-order = {order}', 1)
+                                     .replace("operations = {", f"operations = {{{ops},", 1))
             if keys[0] == keys[1]:
-                with self.assertRaisesRegex(ValueError, "Duplicate operation slug"):
+                with self.assertRaisesRegex(ValueError, "contract"):
                     load_lab(self.lab)
                 continue
             index = load_lab(self.lab)
@@ -198,9 +221,9 @@ class LabTests(unittest.TestCase):
             export_nickel(self.schedule)
 
     def test_operation_must_belong_to_its_activity(self):
-        self.replace(self.exercise, 'id = "run-poll-query"',
-                     'id = "OP@LAB-07//EX-03//ACT:predict//run-poll-query"')
-        with self.assertRaisesRegex(ValueError, "expected OP@LAB-07//EX-03//ACT:inspect"):
+        self.replace(self.exercise, 'run-poll-query = {',
+                     'run-poll-query = { id = "OP@LAB-07//EX-03//ACT:predict//run-poll-query",')
+        with self.assertRaisesRegex(ValueError, "contract"):
             load_lab(self.lab)
 
     def test_readme_drift(self):
@@ -290,7 +313,7 @@ class LabTests(unittest.TestCase):
             (self.exercise, 'minutes = 45', 'key = "EX-04", minutes = 45', "merge"),
             (self.exercise, 'minutes = 45', 'id = "EX@LAB-07//EX-04", minutes = 45', "merge"),
             (self.exercise, 'minutes = 45', 'id = "EX-04", minutes = 45', "merge"),
-            (self.exercise, 'id = "inspect"', 'id = "predict"', "Duplicate ID"),
+            (self.exercise, '["predict", "inspect"]', '["predict", "predict"]', "contract"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
             (self.exercise, 'guidance = "guided"', 'guidance = "guided", assesses = ["absent"]', "contract"),
             (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@database//composite-key"]', "contract"),

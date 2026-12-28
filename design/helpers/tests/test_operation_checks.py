@@ -24,7 +24,7 @@ def test_ordered_solution_and_software_ownership():
     assert route["id"] == "CHECK@LAB-04//EX-03//route"
     assert "\n" in route["prompt"] and route["guidance"] == "unknown"
     assert all(route[field] for field in ("expected", "ta-instructions", "hint", "limitations"))
-    assert not {"software-need", "no-software", "operation", "operation-order"} & route.keys()
+    assert not {"software-need", "no-software", "operation", "operations-order"} & route.keys()
     assert [op["key"] for op in route["operations"]] == ["send", "match"]
     step = route["operations"][1]
     assert step["id"] == "OP@LAB-04//EX-03//CHECK:route//match"
@@ -64,7 +64,7 @@ def test_formats(tmp_path, kind):
     ('hint =', 'support = "Old", hint ='),
     ('"match" = step,', '"match" = std.record.update "knowledge" { "CONCEPT@TOPIC:networking//published-port" = ["apply"] } step,'),
     (LEARNING_SOURCE, f'(std.record.update "knowledge" {{}} {LEARNING_SOURCE})'),
-    ('id = "match"', 'id = "OP@PLAN-04//CHECK:probe//match"'),
+    ('practises = step.assesses', 'id = "OP@PLAN-04//CHECK:probe//match", practises = step.assesses'),
     ('r.concepts.published-port', '{ id = "CONCEPT@TOPIC:networking//missing" }'),
     ('r.tools.curl', '{ id = "TOOL@TOPIC:networking//missing" }'),
     ('r.concepts.loopback-address', '{ id = "CMP:missing" }'),
@@ -78,6 +78,10 @@ def test_formats(tmp_path, kind):
     ('hint =', 'no-software ='),
     ('probe = sample & {', 'probe = sample & { no-software = "Paper",'),
     ('["route", "event"]', '["route"]'),
+    ('checks-order = ["probe", "paper"],', ''),
+    ('week = 3,', ''),
+    ('week = 3,', 'week = "3",'),
+    ('expected = "Establish that the laptop reached the server and identify the matching event."', 'expected = 1'),
     ('["send", "match"]', '[]'),
     ('["send", "match"]', '["match"]'),
     ('["send", "match"]', '["send", "send"]'),
@@ -125,7 +129,7 @@ def test_lab_schedule_qualifies_exercise_checks(tmp_path):
     assert route["operations"][0]["id"] == "OP@LAB-05//EX-02//CHECK:route//send"
 
 
-@pytest.mark.parametrize("field", ["check", "checks", "checkpoint", "check-order", "check-by-id", "quiz-questions"])
+@pytest.mark.parametrize("field", ["check", "checks", "checkpoint", "checks-order", "check-order", "check-by-id", "quiz-questions"])
 @pytest.mark.parametrize("owner", ["plans/plan", "labs/lab"])
 def test_only_exercises_and_quizzes_define_checks(tmp_path, owner, field):
     path = tmp_path / "owner.ncl"

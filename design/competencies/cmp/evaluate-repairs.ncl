@@ -4,7 +4,7 @@
   status = "current",
   description = "The student can compare supplied changes against mandatory requirements and explain tradeoffs using the priorities staff provide.",
   rationale = "A reviewer must be able to spot a change that passes existing tests while violating a requirement on an uncovered case.",
-  indicator-order = [
+  indicators-order = [
     "predict-patches",
     "compare-runs",
     "judge-criteria",

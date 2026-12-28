@@ -31,7 +31,7 @@ def test_question_order_and_scope(tmp_path):
     path = tmp_path / "quiz.ncl"
     contract = HELPERS.parent / "assessment/quiz.ncl"
     source = (QUIZZES / "QUIZ-07.ncl").read_text().replace(
-        "../../../design/registry.ncl", str(HELPERS.parent / "registry.ncl"))
+        "../../../design/", f"{HELPERS.parent}/")
     path.write_text(source.replace('"q1", "q2"', '"q2", "q1"'))
     first = export_nickel(path, contract)["checks"][0]
     assert first["id"] == "CHECK@QUIZ-07//q2"

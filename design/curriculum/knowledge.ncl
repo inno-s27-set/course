@@ -23,7 +23,7 @@ let Quiz = import "../assessment/quiz.ncl" in
 let with-quiz = fun plan quiz =>
   let questions = quiz | Quiz in
   if plan.quiz == questions.id then
-    plan & { quiz-questions = questions.checks }
+    plan & { quiz-questions = (import "../contracts.ncl").ordered questions.checks-order questions.checks }
   else
     std.fail_with "Quiz does not match the weekly plan"
 in

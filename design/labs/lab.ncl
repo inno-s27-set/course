@@ -10,10 +10,8 @@ let schedule = fun lab =>
       else
         owner
     in
-    if std.record.has_field "activity" spec then
+    if std.record.has_field "activities" spec then
       spec & { activity-scope = scope }
-    else if std.record.has_field "activities" spec then
-      std.record.update "activities" (contracts.scoped-activities scope spec.activities) spec
     else
       spec
   )

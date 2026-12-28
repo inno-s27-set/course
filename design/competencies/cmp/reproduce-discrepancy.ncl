@@ -4,7 +4,7 @@
   status = "current",
   description = "Given a report of unexpected behavior, the student can show when the system departs from a requirement.",
   rationale = "During a customer trial, a teammate needs a repeatable example to investigate a report and a working case to check for regressions.",
-  indicator-order = ["predict-result", "replay-symptom", "find-control"],
+  indicators-order = ["predict-result", "replay-symptom", "find-control"],
   indicators = {
     predict-result = {
       action = "Justify the expected result",

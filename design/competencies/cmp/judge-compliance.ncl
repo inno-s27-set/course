@@ -4,7 +4,7 @@
   status = "proposed",
   description = "Given a scenario, starting state, metric and acceptance threshold, the student can decide whether the observed system meets the criterion under the stated conditions.",
   rationale = "A reviewer can accept a change for a specified workload while leaving performance at higher loads open.",
-  indicator-order = ["plan-measurement", "judge-observations", "bound-decision"],
+  indicators-order = ["plan-measurement", "judge-observations", "bound-decision"],
   indicators = {
     plan-measurement = {
       action = "Choose a measurement and predict acceptance",

@@ -121,7 +121,7 @@ Use `description` to summarize the capability.
 Judge each indicator separately and leave unobserved actions unclassified.
 Every competency requires a nonempty `indicators` record.
 Use a local lowercase kebab-case key as each indicator’s field name.
-List each key once in `indicator-order` to set the order on the competency page and in the expectations table.
+List each key once in `indicators-order` to set the order on the competency page and in the expectations table.
 Omit the array for alphabetical order.
 Keep the key stable when rewording actions.
 Other CMPs may reuse it.
@@ -328,8 +328,7 @@ Array position never determines identity.
 | Plans and assessment | Exercise and quiz question IDs                                           | Check keys belong to their exercise or quiz.                                                                          |
 
 Lab and topic IDs identify independently imported records.
-Local-only steps and checks use their ID as their sole name.
-Keep those IDs explicit, including when a title or presentation order changes.
+Keep local activity, operation and check keys stable when a title or presentation order changes.
 Existing references, quiz filenames and records without IDs need no extra identity fields.
 
 A reference to an entity that has an owning namespace and a local key always leads with the entity type.
@@ -348,7 +347,7 @@ A lone segment is a complete reference without `@`, because its tag already lead
 Use the defining topic in a term reference; membership in another topic is a relation, not another identity for the term.
 Competencies use `CMP:<key>`, such as `CMP:evaluate-repairs`.
 Weekly plans retain numbered IDs such as `PLAN-07`.
-The operation example assumes an operation carries a local slug; until operations gain one, they are still referenced by 1-based position within their activity.
+Operation references use the parent key and the local operation key.
 
 ## Define a problem
 
@@ -415,8 +414,8 @@ Only exercises and individual quiz questions define checks.
 Write exercise questions in the checkpoint in `exercise.ncl`.
 Keep quiz questions in the private `assessment/quizzes/quiz/QUIZ-NN.ncl` record.
 The plan schedules that quiz once with `quiz = "QUIZ-NN"`.
-Use `check-by-id` and list every local key once in `check-order`.
-The [quiz contract](../assessment/quiz.ncl) derives the ordered checks, quiz format, guidance and scoped IDs.
+Use `checks` and list every local key once in `checks-order`.
+Apply the [quiz contract](../assessment/quiz.ncl) to the whole source to derive the quiz format, guidance and scoped IDs.
 Keep the source week in `week`, the Bloom level in `level` and the broad competency reference in `competency`.
 Describe what the question samples in `sampling`.
 A broad competency and Bloom level leave the exact indicator level unresolved.
@@ -425,7 +424,7 @@ Use the full scheduled check ID in competency mappings and coverage reviews.
 Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
 The [operation-based check fixture](fixtures/operation-checks.ncl) shows both an exercise checkpoint and a quiz.
-Use `expected` for the overall acceptance criteria and `operation-order` for one valid solution.
+Use `expected` for the overall acceptance criteria and `operations-order` for one valid solution.
 Attach knowledge actions and competency levels to the step that reveals them.
 Write prerequisites in `requires` and tools used in `tools`.
 Keep `ta-instructions`, `hint` and `limitations` private.
@@ -560,7 +559,7 @@ A missing mapping may reflect an incomplete draft.
 The lecture session and its materials own demonstrations, prompts and timing.
 The lab owns the environment, stack, shared requirements, schedule and routine minutes.
 Each exercise owns its budget, prerequisites, tasks, supplied resources, support, results, capabilities and distinct evidence prompts.
-Select an activity by key with `source.activity.inspect` and join its supplied resources with `teaching.resources`.
+Select an activity by key with `source.activities.inspect` and join its supplied resources with `teaching.resources`.
 Keep weekly context and sequencing in the plan.
 Record evidence limits on the check and classify tools on each solution operation.
 
@@ -590,13 +589,12 @@ Use `uv run python design/helpers/render/render_scope.py --check` to detect stal
 List timed lecture work in `lecture.activities`.
 Define lab activities in each exercise’s `exercise.ncl`.
 The loader expands the lab’s `exercises` record in ascending key order and uses qualified activity and question IDs in reports.
-Omit the lecture list when the breakdown is unknown.
-Use `activities = []` under `lecture` for a reviewed lecture with no individually scheduled activities.
+Omit both `activities` and `activities-order` when a lecture has no individually scheduled activities.
 A nonempty list must fill the lecture budget.
 Lab activities must fill their own exercise budget.
 Each exercise ends with one [checkpoint](../assessment/assessment.md#exercise-checkpoints).
 A TA may ask any question published there.
-Nest `check-order` and `check-by-id` inside the exercise’s single `checkpoint` record.
+Nest `checks-order` and `checks` inside the exercise’s single `checkpoint` record.
 Supply a student-facing `prompt` for each question.
 Only the prompt appears on student pages alongside the student instructions.
 Keep multiline prompts in display order.
@@ -606,7 +604,7 @@ All three fields are optional and private.
 Choose a format in `kind` from `'Demonstration`, `'OralExplanation`, `'WrittenResponse`, `'ArtifactInspection` and `'Quiz`.
 State the acceptance criteria in `expected`.
 Set `guidance` to `guided` when instructions supply the key decisions, `independent` when students make them or `unknown` when undecided.
-Give one valid method in `operation-order` and `operation`.
+Give one valid method in `operations-order` and `operations`.
 Describe each `action` and its observable `result`.
 Accept other tools, methods and orders that meet the criteria.
 Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, targets in `assesses` and tools in `tools`.
@@ -630,9 +628,10 @@ An empty checkpoint is invalid even on a draft.
 Quiz questions use the opening quiz time and have no exercise checkpoint.
 
 Give each activity positive integer `minutes`, a `task`, `support` and an ordered list of `operations`.
-Define each step as a field of `activity` using a local kebab-case name.
-Put `activity-order` immediately above that record and list every field name exactly once in teaching order.
-Use `contracts.ordered activity-order activity` to export the ordered `activities` array.
+Define each step as a field of `activities` using a local kebab-case name.
+Put `activities-order` immediately above that record and list every field name exactly once in teaching order.
+The Python export helper turns `activities`, `operations` and `checks` into arrays in the specified order.
+Nickel callers can use `contracts.ordered source.activities-order source.activities` when they need an array.
 The lab contract derives `ACT@LAB-NN//EX-NN//<key>`.
 Lecture activities keep the slug in `id`.
 Set `actor` to `"staff"` or `"student"` in lectures.
@@ -677,8 +676,8 @@ Only exact levels count towards level coverage.
 The `competencies` field belongs to weekly intent and is invalid on operations.
 Use `contracts.demonstration`, `contracts.learning-operation` or `contracts.assessment-operation` to check a new record strictly in isolation.
 
-Define a nonempty `operation` record in the [activity source](#scheduling-activities).
-List every field name exactly once in `operation-order` immediately above that record.
+Define a nonempty `operations` record in the [activity source](#scheduling-activities).
+List every field name exactly once in `operations-order` immediately above that record.
 The helper exports the `operations` array in that order.
 The activity supplies the actor, task, time budget and support.
 Keep an action separate when its result, required knowledge, tools or guidance matter for review.
@@ -758,12 +757,12 @@ In checks, describe the actual scenario in the prompt and solution.
 > The second query requires `compare-rows/intermediate`, so the earlier practice leaves a gap to investigate.
 
 Use the [registry](../registry.ncl) for these learning references and tools.
-Select an operation directly with `source.activity.inspect.operation.adapt-lookup`.
-Assign the record literal directly to `activity` so the Nickel language server can follow its fields.
-For example, Ctrl+click `inspect` in `EX-02.activity.inspect` in [PLAN-07](../plans/plan/PLAN-07/plan.ncl) to open its definition in the exercise.
-In a lab exercise, declare `activity | not_exported | contracts.activity-definitions 'Lab activity-scope = { … }`.
-The scope defaults to `null` for local IDs and the lab schedule supplies the exercise scope.
-In a lecture session, declare `activity | not_exported | contracts.activity-definitions 'Lecture "PLAN-NN" = { … }`.
+Select an operation directly with `source.activities.inspect.operations.adapt-lookup`.
+Write nested record literals so the Nickel language server can follow the keys and show field documentation.
+With lab 02 exercise 04 imported as `ex`, Ctrl+click the last `staging` in `ex.activities.staging.operations.staging` to open that operation.
+Hover over `action` in its definition to read the field documentation.
+The exercise contract supplies local IDs and the lab schedule qualifies them automatically.
+For a lecture with scheduled activities, set `plan = "PLAN-NN"` and apply `| contracts.lecture` to the whole session.
 The contract derives `OP@PLAN-NN//ACT:<activity>//<key>` from the session scope, activity ID and operation key.
 Reviews and generated views reference operations by that full `OP@…` identity.
 
@@ -774,8 +773,8 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >
 > ```nickel
 > {
->   operation-order = ["select-key", "adapt-lookup"],
->   operation = {
+>   operations-order = ["select-key", "adapt-lookup"],
+>   operations = {
 >     select-key = {
 >       action = "Identify the two filters for Ana’s vote in poll 17.",
 >       result = "The lookup needs both poll and voter.",
@@ -814,7 +813,7 @@ Keep instructor notes and required capabilities with the exercise, including det
 Split activities when the decision, support, working state or expected evidence changes.
 Use one local key per required behavior in the `capabilities` record.
 An empty record means the exercise requires no software.
-Give each `activities` entry a local `key` slug.
+Use the local slug as the field name in `activities`.
 Use lowercase kebab-case for activity and capability keys.
 Start each key with a letter and separate words with a single hyphen.
 Keep `requires` inside the exercise local and in teaching order.
@@ -831,43 +830,45 @@ let r = import "../../../../../design/registry.ncl" in
     replay = "Run each candidate on the same chosen pair of votes and read both counts.",
   },
   checkpoint = {
-    check-order = ["compare-counts"],
-    check-by-id.compare-counts = {
-      prompt = "Which input separates the candidates, and how do the counts show it?",
-      kind = 'Demonstration,
-      guidance = "independent",
-      hint = "Try predicting the counts before running either candidate.",
-      expected = "Identify a distinguishing input and justify the verdict with both counts.",
-      limitations = "One example cannot establish correctness on other inputs.",
-      operation-order = ["predict", "compare"],
-      operation = {
-        predict = {
-          action = "Choose a matching pair and predict both tallies.",
-          result = "The predicted counts differ.",
-          requires = [],
-          assesses = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic],
-        },
-        compare = {
-          action = "Run both candidates on the pair and compare the counts.",
-          result = "Only one output agrees with the rule.",
-          requires = [],
-          assesses = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
+    checks-order = ["compare-counts"],
+    checks = {
+      compare-counts = {
+        prompt = "Which input separates the candidates, and how do the counts show it?",
+        kind = 'Demonstration,
+        guidance = "independent",
+        hint = "Try predicting the counts before running either candidate.",
+        expected = "Identify a distinguishing input and justify the verdict with both counts.",
+        limitations = "One example cannot establish correctness on other inputs.",
+        operations-order = ["predict", "compare"],
+        operations = {
+          predict = {
+            action = "Choose a matching pair and predict both tallies.",
+            result = "The predicted counts differ.",
+            requires = [],
+            assesses = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic],
+          },
+          compare = {
+            action = "Run both candidates on the pair and compare the counts.",
+            result = "Only one output agrees with the rule.",
+            requires = [],
+            assesses = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
+          },
         },
       },
     },
   },
-  activities = [
-    {
-      key = "compare",
+  activities-order = ["compare"],
+  activities = {
+    compare = {
       minutes = 15,
       task = "Choose a pair that distinguishes the candidates and compare their results.",
       support = "Supply a runner.",
       supplied = ["Original case and two candidates"],
       decisions = ["Which input separates the candidates?"],
       results = ["A verdict for each candidate supported by predicted and observed counts"],
-      operations = [
-        {
-          key = "predict-tallies",
+      operations-order = ["predict-tallies", "run-candidates"],
+      operations = {
+        predict-tallies = {
           action = "Predict both tallies for a matching pair.",
           result = "The predicted counts differ.",
           role = "independent",
@@ -875,8 +876,7 @@ let r = import "../../../../../design/registry.ncl" in
           requires = [r.concepts.test-oracle],
           practises = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic],
         },
-        {
-          key = "run-candidates",
+        run-candidates = {
           action = "Run the supplied candidates on that pair.",
           result = "Only one output agrees with the rule.",
           role = "guided",
@@ -884,9 +884,9 @@ let r = import "../../../../../design/registry.ncl" in
           requires = [],
           practises = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
         },
-      ],
+      },
     },
-  ],
+  },
 }
 ```
 
