@@ -657,6 +657,9 @@ An instructor can use this path to check feasibility and preparation.
 Students may choose a different path or stop early.
 Only a check or observation can establish what actually happened.
 
+The rules below describe the transitional validators.
+See the [operation field reference](../operations.md) for the three contracts planned for migration.
+
 The parent selects the contract. Omit `kind` on operations.
 Every new operation must declare `requires`. Write `requires = []` when no prior learning is needed.
 Activity `requires` orders earlier activities and exercise dependencies belong to the exercise.

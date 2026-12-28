@@ -24,6 +24,7 @@ Each operation describes an action, its expected result and any [tools](glossary
 Students can take another path.
 A successful result alone cannot establish which path they took.
 
+Use the [operation contracts](operations.md) to distinguish staff demonstrations, student learning and checks.
 For each operation, distinguish what students already need from what instruction introduces and what they practise.
 All three roles can apply to concepts, principles and specific indicator levels of [competencies](glossary.md#competency).
 A competency alone leaves proficiency unresolved.
@@ -146,7 +147,8 @@ Submission grading is specified separately.
 > Scheduling `recovery-demo` in Lab 03, exercise 02 gives it the ID `CHECK@LAB-03//EX-02//recovery-demo`.
 > Reordering the questions leaves this ID unchanged.
 
-List the indicator levels each solution operation can reveal in `competencies`.
+In the [target contracts](operations.md#field-reference), list what each solution operation can reveal in `assesses`.
+Legacy sources use `competencies` for exact levels.
 Without an explicit level, proficiency remains unresolved.
 Judging individual attainment requires the student’s response and a record of help received.
 
@@ -522,7 +524,7 @@ Describe supplied choices in the activity’s task or support text.
 | Activity uses concept, principle or competency                                                  | Give a role for learning that spans the activity.                                            | Optional `activities[].teaching`                                                                                    | Activities by role                              |
 | Activity defines operation                                                                      | One expected sequence per activity. Each action belongs to that activity alone.              | Ordered [operations](helpers/README.md#activity-operations) in `activities[].operations`                            | Owning activity and position                    |
 | Operation requires, introduces or practises a concept, principle, competency or indicator level | Separate prior learning from planned teaching and practice.                                  | Local `requires`, `introduces` and `practises` lists                                                                | Scheduled actions by learning item and role     |
-| Check assesses indicator level                                                                  | The prompt can reveal this performance under the stated conditions.                          | Solution operations with explicit `competencies`, guidance and limitations                                          | Checks by indicator level                       |
+| Check assesses indicator level                                                                  | The prompt can reveal this performance under the stated conditions.                          | Solution operations with explicit `assesses`, guidance and limitations                                              | Checks by indicator level                       |
 | Check elicits evidence                                                                          | A student may produce observations or explanations.                                          | The question’s `expected` field describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation              |
 | Criterion evaluates evidence                                                                    | Decide which part of the standard the observation meets.                                     | Judgment against the indicator descriptor and the task conditions                                                   | Evidence considered for a criterion             |
 | Evidence informs competency                                                                     | Decide what the student demonstrated with the help received.                                 | Judgment using the CMP's expectations and the observed work                                                         | Evidence supporting a competency judgment       |

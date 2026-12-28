@@ -6,6 +6,7 @@ Start with the [target competencies](competencies/README.md) and [individual exa
 [Define and find engineering problems](helpers/README.md#define-a-problem) in the teaching materials that use them.
 Browse the [teaching plans](plans/README.md) for lecture and lab activities in the proposed sequence.
 See the [editing guide](helpers/README.md#edit-a-teaching-plan) for lecture prompts, lab instructor guidance, delivery and assessment sources.
+Use the [operation field reference](operations.md) to separate instructor demonstrations, student practice and assessment.
 Record [what students should retain](model.md#what-students-should-retain) for concepts and principles.
 Review [proposed SET proficiency expectations](curriculum/expectations.md), the [evidence review](competencies/evidence-review.md), [lab practice examples](curriculum/competency-practice.md) and [individual exam evidence](assessment/competency-evidence.md) by competency.
 See the [knowledge pilot](curriculum/reviews/knowledge-pilot.md) for worked comparisons in Weeks 3, 4 and 7.
