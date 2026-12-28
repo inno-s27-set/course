@@ -1,7 +1,6 @@
-let terms = (import "contracts.ncl").terms in
 {
   id = "TOPIC:requirements",
-  concepts | terms id = {
+  concepts = {
     functional-requirement = {
       kind = "concept",
       title = "Functional requirement",
@@ -46,7 +45,7 @@ let terms = (import "contracts.ncl").terms in
       "%,
     },
   },
-  principles | terms id = {
+  principles = {
     independent-expectation = {
       kind = "principle",
       title = "Derive the expected result independently of the implementation",
@@ -66,4 +65,4 @@ let terms = (import "contracts.ncl").terms in
       principles.independent-expectation,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

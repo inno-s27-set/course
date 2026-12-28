@@ -35,6 +35,11 @@ class NavigationTests(unittest.IsolatedAsyncioTestCase):
                     return response["result"]
 
         source = EXERCISE.read_text()
+        # Add field accesses to the editor buffer only. Keep the lab reference intact.
+        source = source.replace("let Exercise =", (
+            "let fields = [r.concepts.shell-session.definition, r.tools.terminal-and-shell.title] in\n"
+            "let Exercise ="
+        ), 1)
         document = {"uri": EXERCISE.as_uri()}
         try:
             async with asyncio.timeout(30):
@@ -44,12 +49,24 @@ class NavigationTests(unittest.IsolatedAsyncioTestCase):
                     **document, "languageId": "nickel", "version": 1, "text": source,
                 }})
                 line, text = next((i, row) for i, row in enumerate(source.splitlines())
-                                  if "r.concepts.shell-session" in row)
+                                  if "r.concepts.shell-session," in row)
                 position = {"line": line, "character": text.index("shell-session") + 1}
                 location = {"textDocument": document, "position": position}
-                hover = await send("textDocument/hover", location, 2)
                 definition = await send("textDocument/definition", location, 3)
-                await send("shutdown", None, 4)
+                line, text = next((i, row) for i, row in enumerate(source.splitlines())
+                                  if row.startswith("let fields ="))
+                for request_id, (field, doc) in enumerate([
+                    ("definition", "Short explanation shown immediately below the heading."),
+                    ("title", "Name used in links and as the default heading."),
+                ], 4):
+                    with self.subTest(field=field):
+                        position = {"line": line, "character": text.index("." + field) + 1}
+                        hover = await send("textDocument/hover", {
+                            "textDocument": document, "position": position,
+                        }, request_id)
+                        self.assertIn({"language": "nickel", "value": "Text"}, hover["contents"])
+                        self.assertIn(doc, hover["contents"])
+                await send("shutdown", None, 6)
                 await send("exit", None)
                 self.assertEqual(await server.wait(), 0)
         finally:
@@ -57,7 +74,6 @@ class NavigationTests(unittest.IsolatedAsyncioTestCase):
                 server.kill()
                 await server.wait()
 
-        self.assertIn({"language": "nickel", "value": "TermSource"}, hover["contents"])
         wiki = ROOT / "wiki/shell.ncl"
         self.assertEqual(definition["uri"], wiki.as_uri())
         start = definition["range"]["start"]

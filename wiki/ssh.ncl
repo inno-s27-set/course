@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:ssh",
 
-  concepts | terms id = {
+  concepts = {
     ssh-keys = {
       kind = "concept",
       target = "ssh-keys",
@@ -18,7 +17,7 @@ let r = import "registry.ncl" in
     },
   },
 
-  tools | terms id = {
+  tools = {
     ssh = {
       kind = "tool",
       course-term = true,
@@ -80,4 +79,4 @@ let r = import "registry.ncl" in
       tools.ssh,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

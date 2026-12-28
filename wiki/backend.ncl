@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:backend",
 
-  tools | terms id = {
+  tools = {
     python-debugger = {
       kind = "tool",
       course-term = true,
@@ -82,4 +81,4 @@ let r = import "registry.ncl" in
       tools.fastapi,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

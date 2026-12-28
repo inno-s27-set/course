@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:python",
 
-  concepts | terms id = {
+  concepts = {
     dictionary = {
       kind = "concept",
       course-term = true,
@@ -16,7 +15,7 @@ let r = import "registry.ncl" in
     },
   },
 
-  tools | terms id = {
+  tools = {
     uv = {
       kind = "tool",
       course-term = true,
@@ -87,4 +86,4 @@ let r = import "registry.ncl" in
       tools.ty,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:infrastructure",
 
-  concepts | terms id = {
+  concepts = {
     server = {
       kind = "concept",
       title = "Server (machine)",
@@ -26,4 +25,4 @@ let r = import "registry.ncl" in
       concepts.server,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

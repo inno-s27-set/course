@@ -1,7 +1,6 @@
-let terms = (import "contracts.ncl").terms in
 {
   id = "TOPIC:experiments",
-  concepts | terms id = {
+  concepts = {
     test-fixture = {
       kind = "concept",
       title = "Test fixture",
@@ -45,7 +44,7 @@ let terms = (import "contracts.ncl").terms in
       "%,
     },
   },
-  principles | terms id = {
+  principles = {
     isolate-runs = {
       kind = "principle",
       title = "State left by one run can change the next result",
@@ -67,4 +66,4 @@ let terms = (import "contracts.ncl").terms in
       concepts.repeatability,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

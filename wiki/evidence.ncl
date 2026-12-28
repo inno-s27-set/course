@@ -1,7 +1,6 @@
-let terms = (import "contracts.ncl").terms in
 {
   id = "TOPIC:evidence",
-  concepts | terms id = {
+  concepts = {
     prediction = {
       kind = "concept",
       title = "Prediction",
@@ -44,7 +43,7 @@ let terms = (import "contracts.ncl").terms in
       "%,
     },
   },
-  principles | terms id = {
+  principles = {
     scope-of-evidence = {
       kind = "principle",
       title = "Evidence supports a claim only under the observed conditions",
@@ -69,4 +68,4 @@ let terms = (import "contracts.ncl").terms in
       principles.scope-of-evidence,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

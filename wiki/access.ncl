@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:access",
 
-  concepts | terms id = {
+  concepts = {
     authorization = {
       kind = "concept",
       course-term = true,
@@ -106,4 +105,4 @@ let r = import "registry.ncl" in
       },
     ],
   },
-}
+} | (import "contracts.ncl").Topic

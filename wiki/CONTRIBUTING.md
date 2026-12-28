@@ -62,16 +62,16 @@ If you add `containers.ncl`, its ID is available as `r.topics.containers.id`.
 Import the registry directly so Nickel’s Go to Definition can follow references to the original fields.
 Use `../registry.ncl` from a subdirectory such as `containers` or `examples`.
 Declare each term under `concepts`, `principles` or `tools` using the field name as its key.
-Apply the `terms` contract to each group using its topic ID.
+Apply `Topic` once to the whole record.
+It validates each group and derives term IDs from the kind, topic ID and field name.
 List the terms in reading order in `article.sections` alongside ordinary sections.
 
 ```nickel
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:architecture",
 
-  concepts | terms id = {
+  concepts = {
     server = {
       kind = "concept",
       title = "Server",
@@ -83,7 +83,7 @@ let r = import "registry.ncl" in
     title = "Client-server architecture",
     sections = [concepts.server],
   },
-}
+} | (import "contracts.ncl").Topic
 ```
 
 Write each complete sentence on its own line in Nickel strings that contain Markdown prose.

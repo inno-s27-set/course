@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:browser",
 
-  tools | terms id = {
+  tools = {
     browser = {
       kind = "tool",
       course-term = true,
@@ -105,4 +104,4 @@ let r = import "registry.ncl" in
       tools.browser-devtools,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

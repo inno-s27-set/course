@@ -85,23 +85,33 @@ let WikiContract = {
   assets | Array Text | Unique,
 }
 in
+# Terms that double as articles can also carry page fields.
+# ArticleContract checks the complete record after key and ID generation.
+let TermSource = TermFields & { .. } in
+let terms = fun topic =>
+  std.contract.custom (fun _ entries =>
+    'Ok (
+      std.record.map
+        (fun name term =>
+          let prefix = prefixes."%{term.kind}" in
+          term & { key = name, id = "%{prefix}@%{topic}//%{name}" }
+        )
+        entries
+    )
+  )
+in
 {
-  TermSource = TermFields,
+  Topic = {
+    id | Text,
+    concepts | optional | { _ | TermSource } | terms id,
+    principles | optional | { _ | TermSource } | terms id,
+    tools | optional | { _ | TermSource } | terms id,
+    article | ArticleContract,
+  },
   Term = TermContract,
   Section = SectionContract,
   Article = ArticleContract,
   Example = { title | Text, body | Text, topics | References, terms | References },
   Wiki = WikiContract,
   Prefixes = prefixes,
-  terms = fun topic =>
-    std.contract.custom (fun _ entries =>
-      'Ok (
-        std.record.map
-          (fun name term =>
-            let prefix = prefixes."%{term.kind}" in
-            term & { key = name, id = "%{prefix}@%{topic}//%{name}" }
-          )
-          entries
-      )
-    ),
 }

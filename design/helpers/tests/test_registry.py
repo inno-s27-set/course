@@ -86,7 +86,7 @@ class RegistryTests(unittest.TestCase):
         duplicate = """{kind = "concept", course-term = true,
                         title = "Bind mount", definition = "Duplicate course key."},"""
         self.concept.write_text(self.concept.read_text().replace(
-            "concepts | terms id = {", "concepts | terms id = {bind-mount = " + duplicate, 1
+            "concepts = {", "concepts = {bind-mount = " + duplicate, 1
         ).replace("sections = [", "sections = [concepts.bind-mount,", 1))
         with self.assertRaisesRegex(ValueError, "duplicate key bind-mount"):
             generate(self.design, check=False)

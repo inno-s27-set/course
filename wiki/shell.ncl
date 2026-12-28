@@ -1,9 +1,8 @@
-let { terms, TermSource, .. } = import "contracts.ncl" in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:shell",
 
-  concepts | terms id = {
+  concepts = {
     standard-streams = {
       kind = "concept",
       course-term = true,
@@ -42,7 +41,7 @@ let r = import "registry.ncl" in
         },
       ],
     },
-    shell-session | TermSource = {
+    shell-session = {
       course-term = true,
       kind = "concept",
       target = "shell-sessions",
@@ -96,7 +95,7 @@ let r = import "registry.ncl" in
     },
   },
 
-  tools | terms id = {
+  tools = {
     ripgrep = {
       kind = "tool",
       course-term = true,
@@ -166,4 +165,4 @@ let r = import "registry.ncl" in
       tools.jq,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

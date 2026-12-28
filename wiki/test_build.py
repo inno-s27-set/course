@@ -79,12 +79,12 @@ class WikiTest(unittest.TestCase):
         source = """
             {
               id = "TOPIC:architecture",
-              concepts | (import "contracts.ncl").terms id = {server = {title = "Web server", kind = "concept",
+              concepts = {server = {title = "Web server", kind = "concept",
                  definition = "A server responds to requests.",
                  continue-paragraph = true,
                  body = "Subsequent explanation."}},
               article = {title = "Architecture", sections = [{title = "Client"}, concepts.server]},
-            }
+            } | (import "contracts.ncl").Topic
         """
         article.write_text(source)
         before, registry = build.render(build.load(root))
@@ -223,7 +223,7 @@ Subsequent explanation.""")
         root = self.checkout()
         article = root / "database.ncl"
         article.write_text(article.read_text().replace(
-            'tools | terms id = {', 'tools | terms id = {client = {kind = "tool", '
+            'tools = {', 'tools = {client = {kind = "tool", '
             'course-term = true, title = "Client", definition = "A database client."},'
         ).replace('sections = [', 'sections = [tools.client,'))
         self.assertEqual(build.load(root)["course-terms"]["TOOL@TOPIC:database//client"]["kind"], "tool")
@@ -324,14 +324,14 @@ Subsequent explanation.""")
         (root / "networking/http.ncl").write_text('''
             let r = import "../registry.ncl" in {
               id = "TOPIC:networking/http",
-              concepts | (import "../contracts.ncl").terms id = {server = {title = "Server", kind = "concept",
+              concepts = {server = {title = "Server", kind = "concept",
                  definition = "An HTTP server responds to HTTP requests.",
                  related = [r.concepts.architecture.server.id]}},
               article = {title = "HTTP", sections = [
                 concepts.server,
                 {title = "Troubleshooting", body = "Check the status code."},
               ]},
-            }
+            } | (import "../contracts.ncl").Topic
         ''')
         with patch.object(build, "ROOT", root):
             pages, bindings = build.render(build.load())

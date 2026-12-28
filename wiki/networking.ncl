@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:networking",
 
-  concepts | terms id = {
+  concepts = {
     loopback-address = {
       kind = "concept",
       course-term = true,
@@ -41,7 +40,7 @@ let r = import "registry.ncl" in
     },
   },
 
-  principles | terms id = {
+  principles = {
     loopback-only-publication = {
       prerequisites = [
         {
@@ -74,7 +73,7 @@ let r = import "registry.ncl" in
     },
   },
 
-  tools | terms id = {
+  tools = {
     curl = {
       kind = "tool",
       course-term = true,
@@ -141,4 +140,4 @@ let r = import "registry.ncl" in
       tools.curl,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

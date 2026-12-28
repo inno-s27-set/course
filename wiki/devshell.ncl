@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:devshell",
 
-  tools | terms id = {
+  tools = {
     vs-code = {
       kind = "tool",
       course-term = true,
@@ -56,7 +55,7 @@ let r = import "registry.ncl" in
     },
   },
 
-  concepts | terms id = {
+  concepts = {
     devshell = {
       course-term = true,
       kind = "concept",
@@ -147,4 +146,4 @@ let r = import "registry.ncl" in
         tools.gitlens,
       ],
     },
-}
+} | (import "contracts.ncl").Topic

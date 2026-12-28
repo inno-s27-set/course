@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:testing",
 
-  concepts | terms id = {
+  concepts = {
     test-oracle = {
       kind = "concept",
       course-term = true,
@@ -63,7 +62,7 @@ let r = import "registry.ncl" in
     },
   },
 
-  tools | terms id = {
+  tools = {
     pytest = {
       kind = "tool",
       course-term = true,
@@ -158,4 +157,4 @@ let r = import "registry.ncl" in
       tools.playwright,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:observability",
 
-  tools | terms id = {
+  tools = {
     openobserve = {
       kind = "tool",
       course-term = true,
@@ -77,4 +76,4 @@ let r = import "registry.ncl" in
       tools.openobserve,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

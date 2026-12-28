@@ -1,9 +1,8 @@
-let terms = (import "../contracts.ncl").terms in
 let r = import "../registry.ncl" in
 {
   id = "TOPIC:containers/storage",
 
-  concepts | terms id = {
+  concepts = {
     container-writable-layer = {
       kind = "concept",
       course-term = true,
@@ -60,7 +59,7 @@ let r = import "../registry.ncl" in
     },
   },
 
-  principles | terms id = {
+  principles = {
     restart-preserves-writable-layer = {
       prerequisites = [
         {
@@ -116,7 +115,7 @@ let r = import "../registry.ncl" in
     },
   },
 
-  tools | terms id = {
+  tools = {
     docker = {
       kind = "tool",
       course-term = true,
@@ -214,4 +213,4 @@ let r = import "../registry.ncl" in
       tools.docker-compose,
     ],
   },
-}
+} | (import "../contracts.ncl").Topic

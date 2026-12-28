@@ -69,4 +69,4 @@ let r = import "registry.ncl" in
       },
     ],
   },
-}
+} | (import "contracts.ncl").Topic

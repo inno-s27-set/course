@@ -1,7 +1,6 @@
-let terms = (import "contracts.ncl").terms in
 {
   id = "TOPIC:investigation",
-  concepts | terms id = {
+  concepts = {
     failure = {
       kind = "concept",
       title = "Failure",
@@ -47,7 +46,7 @@ let terms = (import "contracts.ncl").terms in
       "%,
     },
   },
-  principles | terms id = {
+  principles = {
     shared-prediction = {
       kind = "principle",
       title = "A shared prediction cannot distinguish two explanations",
@@ -68,4 +67,4 @@ let terms = (import "contracts.ncl").terms in
       concepts.fault-localization,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

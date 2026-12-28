@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:integration",
 
-  concepts | terms id = {
+  concepts = {
     revision-identity = {
       kind = "concept",
       course-term = true,
@@ -63,7 +62,7 @@ let r = import "registry.ncl" in
     },
   },
 
-  tools | terms id = {
+  tools = {
     git = {
       kind = "tool",
       course-term = true,
@@ -174,4 +173,4 @@ let r = import "registry.ncl" in
       tools.lab-script,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

@@ -1,7 +1,6 @@
-let terms = (import "contracts.ncl").terms in
 {
   id = "TOPIC:patches",
-  concepts | terms id = {
+  concepts = {
     working-tree = {
       kind = "concept",
       title = "Working tree",
@@ -76,4 +75,4 @@ let terms = (import "contracts.ncl").terms in
       concepts.patch,
     ],
   },
-}
+} | (import "contracts.ncl").Topic

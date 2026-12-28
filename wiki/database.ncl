@@ -1,9 +1,8 @@
-let terms = (import "contracts.ncl").terms in
 let r = import "registry.ncl" in
 {
   id = "TOPIC:database",
 
-  concepts | terms id = {
+  concepts = {
     composite-key = {
       kind = "concept",
       course-term = true,
@@ -58,7 +57,7 @@ let r = import "registry.ncl" in
     },
   },
 
-  principles | terms id = {
+  principles = {
     latest-accepted-update = {
       prerequisites = [
         {
@@ -112,7 +111,7 @@ let r = import "registry.ncl" in
     },
   },
 
-  tools | terms id = {
+  tools = {
     psql = {
       kind = "tool",
       course-term = true,
@@ -186,4 +185,4 @@ let r = import "registry.ncl" in
       tools.postgresql,
     ],
   },
-}
+} | (import "contracts.ncl").Topic
