@@ -113,9 +113,9 @@ class KnowledgeDemandTests(unittest.TestCase):
         course = analyze({3: plan})
         restart = self.registry["principles"]["restart-preserves-writable-layer"]
         docker = self.registry["tools"]["docker"]
-        basic, = self.checks[1]["operations"][0]["competencies"]
+        basic = self.checks[1]["operations"][0]["assesses"][-1]
         self.assertIn(basic, self.registry["levels"])
-        self.assertNotIn("competencies", self.checks[0]["operations"][0])
+        self.assertEqual(self.checks[0]["operations"][0]["assesses"], [REUSE])
         self.assertEqual([(e.item, e.role, e.actions) for e in course.events], [
             (docker, "mention", ()),
             (restart, "assume", ()),
@@ -155,7 +155,7 @@ class KnowledgeDemandTests(unittest.TestCase):
 
     def test_knowledge_maps_are_rejected(self):
         op = self.activity["operations"][1]
-        for item in (self.registry["tools"]["docker"], self.checks[1]["operations"][0]["competencies"][0],
+        for item in (self.registry["tools"]["docker"], self.checks[1]["operations"][0]["assesses"][-1],
                      self.registry["concepts"]["bind-mount"]):
             with self.subTest(item=item), self.assertRaisesRegex(ValueError, "knowledge"):
                 validate_operation(dict(op, knowledge={item: ["apply"]}), "student", "predict")
@@ -169,6 +169,7 @@ class KnowledgeDemandTests(unittest.TestCase):
                 source.write_text(f'''let c = import "{HELPERS.parent}/contracts.ncl" in
                     let r = import "{HELPERS.parent}/registry.ncl" in
                     {{ id = "test", action = "Explain.", result = "Explained.", role = "guided",
+                       requires = [], practises = [r.principles.replacement-reuses-mounted-data],
                        knowledge = [{{ item = r.principles.replacement-reuses-mounted-data,
                                        actions = {json.dumps(actions)} }}] }} | c.operation''')
                 if actions == ["apply"]:

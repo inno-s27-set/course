@@ -32,7 +32,9 @@ def edge(item):
 class CoverageTests(unittest.TestCase):
     def setUp(self):
         self.plan = dict(id=PLAN, week=1, exercises={EX: {}}, activities=[
-            dict(id="ACT@LAB-01//EX-01//run", exercise=EX, operations=[dict(id=f"op-{name}", role="guided") for name in ("one", "two", "three", "four")])])
+            dict(id="ACT@LAB-01//EX-01//run", exercise=EX, operations=[
+                dict(id=f"op-{name}", role="guided", requires=[], practises=[])
+                for name in ("one", "two", "three", "four")])])
         self.first = point(activity="run", operation="op-one")
         self.second = point(activity="run", operation="op-two")
         self.end = point(timing="week-end")
@@ -68,7 +70,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_checkpoints_follow_their_exercise(self):
         level = "LVL@CMP:run-known-revision//start-and-check/basic"
-        self.plan["checks"] = [dict(id="test", checkpoint=EX, operations=[dict(id="verify", competencies=[level])])]
+        self.plan["checks"] = [dict(id="test", checkpoint=EX, operations=[dict(id="verify", requires=[], assesses=[level])])]
         practical, = self.run_events(event("introduce", point(activity="run", operation="op-four"), level))
         self.assertEqual(practical.introduction, "earlier")
         whole, = self.run_events(event("introduce", point(activity="run"), level))
@@ -221,7 +223,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_one_operation_creates_one_demand(self):
         operation = self.plan["activities"][0]["operations"][0]
-        operation.update(competencies=["LVL@CMP:run-known-revision//start-and-check/basic"])
+        operation.update(practises=["LVL@CMP:run-known-revision//start-and-check/basic"])
         self.plan.update(title="Revisions", key="revisions")
         with patch("course_coverage.load_plans", return_value={PLAN: self.plan}):
             course = load_course()
@@ -241,7 +243,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_course_dependencies_and_background_privacy(self):
         course = load_course()
-        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 546})
+        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 551})
         for plan in course.plans.values():
             allowed = {q["id"] for q in plan.get("quiz-questions", [])}
             allowed.update(q["id"] for ex in plan.get("exercises", {}).values()

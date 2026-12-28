@@ -5,6 +5,7 @@ from plans import HELPERS, export_nickel
 
 
 FIXTURE = HELPERS / "fixtures/operation-checks.ncl"
+LEARNING_SOURCE = '(std.record.remove "assesses" step)'
 
 
 def export_variant(tmp_path, old, new):
@@ -32,13 +33,14 @@ def test_ordered_solution_and_software_ownership():
     assert probe["software-need"] and paper["no-software"]
     assert probe["operations"][0]["id"] == "OP@QUIZ-04//CHECK:probe//send"
     activity, = data["activity"]["operations"]
-    for field in ("knowledge", "competencies", "requires", "tools"):
+    for field in ("knowledge", "requires", "tools"):
         assert activity[field] == step[field]
     assert step["knowledge"][0]["item"] == "CONCEPT@TOPIC:networking//published-port"
     assert step["knowledge"][1]["item"].startswith("PRIN@")
-    assert step["competencies"] == ["LVL@CMP:trace-behavior//match-events/basic"]
+    assert step["assesses"] == activity["practises"]
+    assert step["assesses"][-1:] == ["LVL@CMP:trace-behavior//match-events/basic"]
     assert step["requires"] == ["CONCEPT@TOPIC:networking//loopback-address"]
-    assert step["tools"] == ["TOOL@TOPIC:networking//curl"]
+    assert step["tools"]["supporting"] == ["TOOL@TOPIC:networking//curl"]
 
 
 @pytest.mark.parametrize("kind", ["Demonstration", "WrittenResponse", "OralExplanation",
@@ -61,16 +63,15 @@ def test_formats(tmp_path, kind):
     ('hint =', 'limit = "Old", hint ='),
     ('hint =', 'support = "Old", hint ='),
     ('"match" = step,', '"match" = std.record.update "knowledge" { "CONCEPT@TOPIC:networking//published-port" = ["apply"] } step,'),
-    ('step & { id = "match"', '(std.record.update "knowledge" {} step) & { id = "match"'),
+    (LEARNING_SOURCE, f'(std.record.update "knowledge" {{}} {LEARNING_SOURCE})'),
     ('id = "match"', 'id = "OP@PLAN-04//CHECK:probe//match"'),
     ('r.concepts.published-port', '{ id = "CONCEPT@TOPIC:networking//missing" }'),
     ('r.tools.curl', '{ id = "TOOL@TOPIC:networking//missing" }'),
     ('r.concepts.loopback-address', '{ id = "CMP:missing" }'),
     ('r.competencies.trace-behavior.indicators.match-events.levels.basic',
      '{ id = "LVL@CMP:trace-behavior//missing/basic" }'),
-    ('step & { id = "match"', '(std.record.update "action" "First.\\nSecond." step) & { id = "match"'),
-    ('step & { id = "match"',
-     '{ action = "Try", result = "Done", tools = [{ id = "TOOL@TOPIC:networking//missing" }], id = "match"'),
+    (LEARNING_SOURCE, f'(std.record.update "action" "First.\\nSecond." {LEARNING_SOURCE})'),
+    (LEARNING_SOURCE, f'(std.record.update "tools" [r.tools.curl] {LEARNING_SOURCE})'),
     ('expected = "Establish', 'unexpected = "Establish'),
     ('guidance = "unknown",', ''),
     ('hint =', 'software-need ='),
@@ -94,9 +95,9 @@ def test_formats(tmp_path, kind):
     ('[r.concepts.loopback-address]', '[r.tools.curl]'),
     ('[r.concepts.loopback-address]', '[r.concepts.published-port]'),
     ('indicators.match-events.levels.basic', 'indicators.match-events'),
-    ('step & { id = "match"', '(std.record.update "competencies" [r.tools.curl] step) & { id = "match"'),
-    ('step & { id = "match"', '(std.record.update "requires" [r.tools.curl] step) & { id = "match"'),
-    ('step & { id = "match"', '(std.record.update "knowledge" (step.knowledge @ step.knowledge) step) & { id = "match"'),
+    (LEARNING_SOURCE, f'(std.record.update "competencies" [r.tools.curl] {LEARNING_SOURCE})'),
+    (LEARNING_SOURCE, f'(std.record.update "requires" [r.tools.curl] {LEARNING_SOURCE})'),
+    (LEARNING_SOURCE, f'(std.record.update "knowledge" (step.knowledge @ step.knowledge) {LEARNING_SOURCE})'),
 ])
 def test_invalid_contracts(tmp_path, old, new):
     with pytest.raises(ValueError):
@@ -159,7 +160,7 @@ def test_quiz_rejects_obsolete_fields(tmp_path, field):
 
 
 def test_classified_operation_tools(tmp_path):
-    data = export_variant(tmp_path, "[r.tools.curl]", """{
+    data = export_variant(tmp_path, "tools.supporting = [r.tools.curl]", """tools = {
       supporting = [r.tools.docker],
       targeted = [r.tools.curl],
       details = [{ item = r.tools.curl, performance = "procedure", scope = "Retry the request.",
@@ -184,4 +185,4 @@ def test_classified_operation_tools(tmp_path):
 ])
 def test_invalid_classified_tools(tmp_path, fields):
     with pytest.raises(ValueError):
-        export_variant(tmp_path, "[r.tools.curl]", "{ " + fields + " }")
+        export_variant(tmp_path, "tools.supporting = [r.tools.curl]", "tools = { " + fields + " }")

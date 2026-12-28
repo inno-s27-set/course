@@ -31,11 +31,11 @@ def check(op):
                 guidance="independent", operations=[op])
 
 
-def validate(op, learning, registry, strict):
+def validate(op, learning, registry):
     if learning:
-        validate_operation(op, "student", "compare", registry, allow_legacy=not strict)
+        validate_operation(op, "student", "compare", registry)
     else:
-        prepare_check(check(op), registry, allow_legacy=not strict)
+        prepare_check(check(op), registry)
 
 
 def nickel(tmp_path, learning, fields):
@@ -69,9 +69,8 @@ def test_invalid_relationships(tmp_path, registry, learning, case):
     }[case]
     with pytest.raises(ValueError):
         nickel(tmp_path, learning, fields)
-    for strict in (True, False):
-        with pytest.raises(ValueError):
-            validate(operation(learning, fields), learning, registry, strict)
+    with pytest.raises(ValueError):
+        validate(operation(learning, fields), learning, registry)
 
 
 @pytest.mark.parametrize("fields", [
@@ -83,7 +82,7 @@ def test_invalid_introductions(tmp_path, registry, fields):
     with pytest.raises(ValueError):
         nickel(tmp_path, True, fields)
     with pytest.raises(ValueError):
-        validate(operation(True, fields), True, registry, False)
+        validate(operation(True, fields), True, registry)
 
 
 @pytest.mark.parametrize("learning,fields", [
@@ -95,45 +94,38 @@ def test_invalid_introductions(tmp_path, registry, fields):
 def test_distinct_levels(tmp_path, registry, learning, fields):
     exported = nickel(tmp_path, learning, fields)
     assert fields.items() <= exported.items()
-    validate(operation(learning, fields), learning, registry, True)
+    validate(operation(learning, fields), learning, registry)
 
 
 @pytest.mark.parametrize("role", ["assume", "introduce", "guided", "independent", "practise"])
 def test_evidence_parity(tmp_path, registry, role):
-    def evidence(explicit):
-        target = {"assume": "requires", "introduce": "introduces"}.get(role, "practises")
-        fields = {"requires": [], target: [BASIC]} if explicit else {"competencies": [BASIC]}
-        # Fold a legacy prerequisite-only step into the demonstration that uses it.
-        if role == "assume":
-            fields = dict(requires=[BASIC], introduces=[NEXT]) if explicit else fields
-        op = dict(operation(True, fields), role=role)
-        validate(op, True, registry, explicit)
-        step = dict(id="rows", operations=[op])
-        if role == "assume" and not explicit:
-            demo = dict(operation(True, dict(competencies=[NEXT])), role="introduce", id="model")
-            validate(demo, True, registry, False)
-            step["operations"].append(demo)
-        solution = operation(False, {"requires": [BASIC], "assesses" if explicit else "competencies": [NEXT]})
-        validate(solution, False, registry, explicit)
-        question = check(solution)
-        plan = dict(id="PLAN-07", week=7, lecture=dict(activities=[step]), checks=[question])
-        events = [(e.item, e.role, e.guidance) for e in scheduled_events(plan)]
-        spec = dict(lecture=plan["lecture"], lab=dict(exercises=dict(rows=dict(
-            id="EX@LAB-07//EX-01", checkpoint=dict(checks=[question])))))
-        (tmp_path / "weeks.json").write_text(json.dumps([dict(id=plan["id"], spec=spec)]))
-        source = tmp_path / "index.ncl"
-        source.write_text(f'(import "{DESIGN}/curriculum/knowledge-index.ncl") [] (import "weeks.json")')
-        levels = export_nickel(source)["levels"]
-        assert levels[NEXT]["checks"][0]["guidance"] == "independent"
-        assert levels[BASIC]["requires"][-1]["source"] == CHECK
-        assert any(use.source == CHECK for _, use, _, _ in trace({7: plan}, {}))
-        if role == "assume":
-            # Instruction moved to the combined operation. Its evidence must otherwise match.
-            intro, = levels[NEXT]["introduces"]
-            assert intro.pop("operation") == ("compare" if explicit else "model")
-        return events, entry_requirements([step]), check_targets(question), levels
-
-    assert evidence(True) == evidence(False)
+    target = {"assume": "requires", "introduce": "introduces"}.get(role, "practises")
+    fields = {"requires": [], target: [BASIC]}
+    if role == "assume":
+        fields["practises"] = []
+    op = dict(operation(True, fields), role=role)
+    validate(op, True, registry)
+    step = dict(id="rows", operations=[op])
+    solution = operation(False, dict(requires=[BASIC], assesses=[NEXT]))
+    validate(solution, False, registry)
+    question = check(solution)
+    plan = dict(id="PLAN-07", week=7, lecture=dict(activities=[step]), checks=[question])
+    events = [(e.item, e.role, e.guidance) for e in scheduled_events(plan)]
+    spec = dict(lecture=plan["lecture"], lab=dict(exercises=dict(rows=dict(
+        id="EX@LAB-07//EX-01", checkpoint=dict(checks=[question])))))
+    (tmp_path / "weeks.json").write_text(json.dumps([dict(id=plan["id"], spec=spec)]))
+    source = tmp_path / "index.ncl"
+    source.write_text(f'(import "{DESIGN}/curriculum/knowledge-index.ncl") [] (import "weeks.json")')
+    levels = export_nickel(source)["levels"]
+    assert levels[NEXT]["checks"][0]["guidance"] == "independent"
+    assert levels[BASIC]["requires"][-1]["source"] == CHECK
+    assert any(use.source == CHECK for _, use, _, _ in trace({7: plan}, {}))
+    guidance = role if role in ("guided", "independent") else "unknown"
+    assert events[0] == (BASIC, {"requires": "assume", "introduces": "introduce",
+                                 "practises": "practise"}[target], guidance)
+    assert levels[BASIC][target][0]["guidance"] == guidance
+    assert entry_requirements([step]) == ([BASIC] if role == "assume" else [])
+    assert check_targets(question) == ([], [NEXT])
 
 
 @pytest.mark.parametrize("learning", [True, False])
@@ -142,36 +134,29 @@ def test_strict_contracts_require_a_target(tmp_path, registry, learning, fields)
     with pytest.raises(ValueError):
         nickel(tmp_path, learning, fields)
     with pytest.raises(ValueError):
-        validate(operation(learning, fields), learning, registry, True)
+        validate(operation(learning, fields), learning, registry)
 
 
 def test_empty_targets(tmp_path, registry):
     support = nickel(tmp_path, True, dict(requires=[], practises=[]))
-    validate(support, True, registry, True)
+    validate(support, True, registry)
     fields = dict(requires=[], assesses=[])
     with pytest.raises(ValueError):
         nickel(tmp_path, False, fields)
-    for strict in (True, False):
-        with pytest.raises(ValueError):
-            validate(operation(False, fields), False, registry, strict)
+    with pytest.raises(ValueError):
+        validate(operation(False, fields), False, registry)
 
 
 def test_parent_selects_relationships(tmp_path, registry):
     path = tmp_path / "parents.ncl"
     fixture = (HELPERS / "fixtures/operation-checks.ncl").read_text()
-    source = fixture.replace("../../", f"{DESIGN}/").replace("  competencies =", "  assesses =")
-    source = source.replace("assesses = [r.competencies",
-                            "assesses = [r.concepts.published-port, r.principles.loopback-only-publication, r.competencies")
-    source = source.replace("tools = [r.tools.curl]", "tools.targeted = [r.tools.curl]")
-    source = source.replace('send = { action', '''send = {
-        requires = [], assesses = step.assesses, action''').replace(
-        'step & { id = "match"', '(std.record.remove "assesses" step) & { practises = step.assesses, id = "match"')
+    source = fixture.replace("../../", f"{DESIGN}/")
     path.write_text(source)
     data = export_nickel(path)
     op, = data["activity"]["operations"]
     question = data["exercise"]["checkpoint"]["checks"][0]
-    validate(op, True, registry, True)
-    prepare_check(question, registry, allow_legacy=False)
+    validate(op, True, registry)
+    prepare_check(question, registry)
     items, levels = check_targets(question)
     assert items + levels == op["practises"]
     assert question["operations"][1]["knowledge"] == op["knowledge"]
@@ -209,7 +194,7 @@ def test_demonstration_restrictions(tmp_path, registry, change):
     else:
         op[key] = json.loads(value)
     with pytest.raises(ValueError):
-        validate_operation(op, "staff", "model", registry, allow_legacy=False)
+        validate_operation(op, "staff", "model", registry)
 
 
 def test_exposure_prediction_and_support(tmp_path, registry):
@@ -237,7 +222,7 @@ def test_exposure_prediction_and_support(tmp_path, registry):
     steps = export_nickel(path)
     for step in steps:
         for op in step["operations"]:
-            validate_operation(op, step["actor"], step["id"], registry, allow_legacy=False)
+            validate_operation(op, step["actor"], step["id"], registry)
     volume = registry["concepts"]["named-volume"]
     reuse = registry["principles"]["replacement-reuses-mounted-data"]
     plan = dict(id="PLAN-03", week=3, lecture=dict(activities=steps))
@@ -264,12 +249,12 @@ def test_exposure_prediction_and_support(tmp_path, registry):
 def test_broad_quiz_solution(tmp_path, registry):
     path = tmp_path / "quiz.ncl"
     fixture = (HELPERS / "fixtures/operation-checks.ncl").read_text().replace("../../", f"{DESIGN}/")
-    path.write_text(fixture.replace('send = { action', '''send = {
+    path.write_text(fixture.replace('send = { requires = [], assesses = [r.concepts.published-port], action', '''send = {
         requires = [r.concepts.named-volume], assesses = [r.competencies.trace-behavior],
         knowledge = [{ item = r.concepts.named-volume, actions = ["recall"] }], action''')
         .replace('["send", "match"]', '["send"]').replace('    "match" = step,', ''))
     quiz = export_nickel(path)["quiz"]["checks"][0]
-    prepare_check(quiz, registry, allow_legacy=False)
+    prepare_check(quiz, registry)
     assert check_targets(quiz) == ([quiz["competency"]], None)
     plan = dict(id="PLAN-04", week=4, **{"quiz-questions": [quiz]})
     demand, sample = scheduled_events(plan)
@@ -281,7 +266,7 @@ def test_broad_quiz_solution(tmp_path, registry):
     # A principle-only solution cannot inherit a competency or actions from sampling.
     rule = registry["principles"]["replacement-reuses-mounted-data"]
     quiz["operations"][0]["assesses"] = [rule]
-    prepare_check(quiz, registry, allow_legacy=False)
+    prepare_check(quiz, registry)
     demand, sample = scheduled_events(plan)
     assert sample.item == rule and sample.actions == () and sample.performance == "unknown"
     (tmp_path / "weeks.json").write_text(json.dumps([dict(id=plan["id"], spec=plan)]))

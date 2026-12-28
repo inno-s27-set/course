@@ -11,7 +11,8 @@ let c = import "../../contracts.ncl" in
       operation-order = ["trace"],
       operation.trace.action = "Run the smoke test and follow the request ID.",
       operation.trace.result = "The request ID matches the write.",
-      operation.trace.competencies = [
+      operation.trace.requires = [],
+      operation.trace.assesses = [
         r.competencies.run-known-revision.indicators.start-and-check.levels.basic,
         r.competencies.trace-behavior.indicators.match-events.levels.basic,
       ],
@@ -28,7 +29,8 @@ let c = import "../../contracts.ncl" in
       operation-order = ["trace"],
       operation.trace.action = "Compare the rows by key.",
       operation.trace.result = "The choice changed for the same key.",
-      operation.trace.competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
+      operation.trace.requires = [],
+      operation.trace.assesses = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
       expected = "Run the lookup before and after the vote. Match the keys and explain both choices.",
       guidance = "guided",
       limitations = "Supply the query and filter.\nNo adaptation is required.",

@@ -83,9 +83,14 @@ class ToolTests(unittest.TestCase):
                 "activities": [], "checks": []}
         for i, role in enumerate(roles):
             plan["lab"]["instructor"]["staff-tools"][f"step{i}"] = ["TOOL@TOPIC:browser//browser"]
-            plan["activities"].append(dict(id=f"step{i}", exercise=f"EX@LAB-{number:02}//EX-{i+1:02}", operations=[
-                dict(id="query", action="Query.", result="One row.", role=role, tools=["TOOL@TOPIC:database//pgadmin"])]))
-        operations = [dict(id="verify", tools=dict(targeted=["TOOL@TOPIC:database//pgadmin"]))]
+            staff = role == "introduce"
+            targets = dict(introduces=["CMP:inspect-stored-state"]) if staff else dict(practises=[])
+            op = dict(id="query", action="Query.", result="One row.", role=role, requires=[],
+                      tools=dict(targeted=["TOOL@TOPIC:database//pgadmin"]), **targets)
+            plan["activities"].append(dict(id=f"step{i}", exercise=f"EX@LAB-{number:02}//EX-{i+1:02}",
+                                           actor="staff" if staff else "student", operations=[op]))
+        operations = [dict(id="verify", requires=[], assesses=["CMP:inspect-stored-state"],
+                           tools=dict(targeted=["TOOL@TOPIC:database//pgadmin"]))]
         if kind == "Quiz":
             plan["quiz-questions"] = [{"id": f"CHECK@QUIZ-{number:02}//verify", "guidance": "independent",
                                        "operations": operations}]

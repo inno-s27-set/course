@@ -7,9 +7,9 @@ let step = {
     { item = r.concepts.published-port, actions = ["recognize", "explain"] },
     { item = r.principles.loopback-only-publication, actions = ["apply"] },
   ],
-  competencies = [r.competencies.trace-behavior.indicators.match-events.levels.basic],
+  assesses = [r.concepts.published-port, r.principles.loopback-only-publication, r.competencies.trace-behavior.indicators.match-events.levels.basic],
   requires = [r.concepts.loopback-address],
-  tools = [r.tools.curl],
+  tools.supporting = [r.tools.curl],
 }
 in
 let question = {
@@ -25,7 +25,7 @@ let question = {
   limitations = "A tunnel cannot establish direct access.",
   operation-order = ["send", "match"],
   operation = {
-    send = { action = "Request the page.", result = "The server returns the page." },
+    send = { requires = [], assesses = [r.concepts.published-port], action = "Request the page.", result = "The server returns the page." },
     "match" = step,
   },
 }
@@ -70,6 +70,6 @@ in
       minutes = 5,
       task = "Match the request.",
       support = "Supply the event view.",
-      operations = [step & { id = "match", role = "guided" }],
+      operations = [(std.record.remove "assesses" step) & { practises = step.assesses, id = "match", role = "guided" }],
     } | c.activity,
 }

@@ -41,16 +41,16 @@ class TopicTests(PlanTestCase):
         for step in plans["count"]["activities"]:
             step.pop("teaching", None)
             for op in step["operations"]:
-                for key in ("requires", "introduces", "competencies", "knowledge"):
-                    op.pop(key, None)
-        for entry in plans["count"]["checks"]:
-            for op in entry.get("operations", []):
+                op.update(requires=[], practises=[])
+                op.pop("introduces", None)
                 op.pop("knowledge", None)
-                op.pop("competencies", None)
         pages = views(plans, self.root)
         self.assertIn("## Teaching links", pages[self.records / "PLAN-01/README.md"])
         self.assertIn("## Teaching links", pages[self.records / "PLAN-02/README.md"])
-        self.assertNotIn("## Teaching links", pages[self.records / "PLAN-07/README.md"])
+        page = pages[self.records / "PLAN-07/README.md"]
+        links = page.split("## Teaching links")[1].split("\n## ")[0]
+        self.assertNotIn("| ACT@LAB-07", links)
+        self.assertIn("| CHECK@LAB-07", links)
         self.assertIn("capture Ana’s switch to B", pages[self.records / "PLAN-07/README.md"])
 
     def test_partial_mapping_and_unspecified_help(self):
@@ -59,10 +59,12 @@ class TopicTests(PlanTestCase):
         plan["checks"][0]["guidance"] = "unknown"
         for op in plan["checks"][1]["operations"]:
             op.pop("knowledge", None)
-            op.pop("competencies", None)
+            op["assesses"] = ["CMP:recover-service"]
         page = views(plans, self.root)[self.records / "PLAN-03/README.md"]
         self.assertIn("| CHECK@LAB-03//EX-02//recovery-demo | Demonstration (unknown) |", page)
-        self.assertNotIn("| CHECK@LAB-03//EX-04//mount-demo | Demonstration", page)
+        row = next(line for line in page.splitlines() if line.startswith("| CHECK@LAB-03//EX-04//mount-demo | Demonstration"))
+        self.assertIn("CMP:recover-service", row)
+        self.assertNotIn("LVL@", row)
 
     def test_topic_evidence_and_gaps(self):
         plans = load_plans(self.root)
@@ -134,7 +136,7 @@ class TopicTests(PlanTestCase):
             source.write('& { lecture = { introduce = ["CONCEPT@TOPIC:containers/storage//named-volume"] } }\n')
         members = {"TOPIC:containers/storage": ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:containers/storage//container-writable-layer"], "TOPIC:networking": ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:networking//published-port"]}
         page = topic_coverage(load_plans(self.root), members)
-        self.assertEqual(page.count("[Week 3](../plans/plan/PLAN-03/README.md) · 175 min"), 1)
+        self.assertEqual(page.count("[Week 3](../plans/plan/PLAN-03/README.md) · 190 min"), 1)
         self.assertEqual(page.count("[ACT@LAB-03//EX-02//recover]"), 3)
         rows = [
             line for line in page.splitlines() if line.startswith("| [CONCEPT@TOPIC:containers/storage//named-volume")
@@ -192,7 +194,7 @@ class TopicTests(PlanTestCase):
             ("activities", "teaching", {"CONCEPT@TOPIC:containers/storage//named-volume": "graded"}, "teaching role"),
             ("activities", "teaching", {"OP@LAB-07//EX-01//ACT:start//missing": "guided"}, "teaching item"),
             ("checks", "guidance", "graded", "Invalid solution"),
-            ("solution", "competencies", ["CMP:missing"], "Unknown or conflicting"),
+            ("solution", "assesses", ["CMP:missing"], "Invalid CMP reference: CMP:missing"),
             ("solution", "knowledge", [{"item": "CONCEPT@TOPIC:containers/storage//named-volume",
                                         "actions": ["apply"]}] * 2, "Duplicate knowledge"),
             ("activities", "minutes", 16, "activity minutes"),

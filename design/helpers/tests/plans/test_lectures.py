@@ -114,7 +114,8 @@ class LectureTests(PlanTestCase):
             for entry in entries:
                 self.assertTrue(all(entry[key] for key in ("subject", "method", "level", "slide-id")))
         self.assertEqual([e["slide-id"] for e in steps[3]["coverage"]], ["filter", "join", "refresh"])
-        self.assertEqual([op["role"] for op in steps[3]["operations"]], ["assume"] + ["introduce"] * 3)
+        self.assertEqual([op["role"] for op in steps[3]["operations"]], ["introduce"] * 3)
+        self.assertEqual(steps[3]["operations"][0]["requires"], ["CONCEPT@TOPIC:database//composite-key"])
         self.assertIn("tradeoff", steps[4]["coverage"][-1])
         self.assertEqual(steps[-1]["teaching"]["CONCEPT@TOPIC:testing//test-oracle"], "guided")
 
@@ -129,7 +130,8 @@ class LectureTests(PlanTestCase):
                 "task": "Show the stored choices.",
                 "support": "Project the query.",
                 "teaching": {"CONCEPT@TOPIC:database//composite-key": "introduce"},
-                "operations": [dict(id="query-stored-choices", action="Query.", result="Rows.", role="introduce", tools=["TOOL@TOPIC:database//pgadmin"])],
+                "operations": [dict(id="query-stored-choices", action="Query.", result="Rows.", role="introduce", requires=[],
+                                    introduces=["CMP:inspect-stored-state"], tools=dict(targeted=["TOOL@TOPIC:database//pgadmin"]))],
                 "supplied": ["Poll ID"],
             },
             {
@@ -141,7 +143,8 @@ class LectureTests(PlanTestCase):
                 "support": "Leave the rows visible.",
                 "requires": ["model"],
                 "teaching": {"CONCEPT@TOPIC:containers/storage//container-writable-layer": "guided", "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer": "independent"},
-                "operations": [dict(id="predict-next-count", action="Predict.", result="One vote per voter.", role="guided", tools=[])],
+                "operations": [dict(id="predict-next-count", action="Predict.", result="One vote per voter.", role="guided", requires=[],
+                                    practises=[], tools=dict(targeted=[]))],
                 "decisions": ["Which rows count?"],
                 "supplied": [],
                 "results": ["One vote per voter."],

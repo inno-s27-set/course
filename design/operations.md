@@ -4,8 +4,7 @@ Choose the parent first. If the instructor models a task, use a staff activity.
 If students try it, use a student activity. If someone will judge their response, use a check.
 A change of actor or a move from practice to judgment needs a separate parent.
 
-The [current authoring guide](helpers/README.md#activity-operations) describes the transitional validators.
-TASK-272 migrates existing sources and removes legacy operation fields.
+The [authoring guide](helpers/README.md#activity-operations) shows how to schedule and validate these operations.
 
 ## Field reference
 
@@ -137,7 +136,19 @@ In `reload-and-match`, students manually reload, verify both draft polls and mat
 Record broad practice of running a known revision and [tracing behavior](competencies/cmp/trace-behavior.md).
 Matching a page request to a log event leaves the request-to-write explanation in Basic `match-events` unverified.
 
-Review the existing Basic `start-and-check` annotations together during migration.
+The [exercise](../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) records the first step as follows.
+
+```nickel
+start-and-launch = {
+  requires = [],
+  practises = [r.competencies.run-known-revision],
+  action = "Check the checkout, start the database, build the client and launch the server with the revision label.",
+  result = "The local page loads from the labelled run.",
+  role = "guided",
+  tools = { supporting = [r.tools.git, r.tools.docker-compose, r.tools.uv, r.tools.pnpm], targeted = [] },
+},
+```
+
 The fresh-data procedure is conditional, an existing run can be reused, and the instructions omit an explanation of what the smoke check exercises.
 Neither step warrants full Basic credit. No automated test is specified.
 Keep the instructions and split unchanged for broad practice. If Basic is intended, require the start, reset, smoke check, recorded output and explanation before claiming it.

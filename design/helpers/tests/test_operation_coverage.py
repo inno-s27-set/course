@@ -35,7 +35,7 @@ def test_index_preserves_sources_and_roles(tmp_path):
         "CHECK@QUIZ-04//probe", "CHECK@QUIZ-04//paper",
         "CHECK@LAB-04//EX-03//route", "CHECK@LAB-04//EX-03//event"]
     address, port, rule = (index["by-id"][key] for key in index["order"])
-    assert len(address["requires"]) == 1 and not address["checks"]
+    assert len(address["requires"]) == 5 and not address["checks"]
     assert port["practises"][0]["actions"] == ["recognize", "explain"]
     assert rule["checks"][0]["actions"] == ["apply"]
 
@@ -48,10 +48,10 @@ def test_trace_operations_and_count_each_assessment_once(example):
     check = example["exercise"]["checkpoint"]["checks"][0]
     first, last = check["operations"]
     item = last["knowledge"][0]["item"]
-    first.update(knowledge=[dict(item=item, actions=["recall"])], competencies=op["competencies"])
+    first.update(knowledge=[dict(item=item, actions=["recall"])], assesses=[item, op["practises"][-1]])
     check.update(checkpoint="EX@LAB-04//EX-03", guidance="independent")
     prepare_check(check, registry)
-    assert check_targets(check) == ([k["item"] for k in last["knowledge"]], op["competencies"])
+    assert check_targets(check) == ([k["item"] for k in last["knowledge"]], op["practises"][-1:])
     activity.update(exercise=check["checkpoint"], id="ACT@LAB-04//EX-03//probe")
     plan = dict(id="PLAN-04", week=4, activities=[activity], checks=[check],
                 exercises={check["checkpoint"]: {}})
@@ -64,9 +64,9 @@ def test_trace_operations_and_count_each_assessment_once(example):
     assert len(demands) == 3
     assert demands[0].path[0].actions == ("recall", "recognize", "explain")
     assert all([e.role for e in d.earlier] == ["practise"] for d in demands)
-    assert all(e.role == "mention" for e in course.events if e.item in op["tools"])
-    assert not any(d.path[0].item in op["tools"] for d in course.demands)
-    assert [e.role for e in course.events if e.item in op["requires"]] == ["assume"]
+    assert all(e.role == "mention" for e in course.events if e.item in operation_tools(op))
+    assert not any(d.path[0].item in operation_tools(op) for d in course.demands)
+    assert [e.role for e in course.events if e.item in op["requires"]] == ["assume", "assume"]
     assert entry_requirements([activity]) == op["requires"]
     row, = [r for r in teaching_rows(plan) if r.column == "assessment"]
     assert len(row.refs) == 3
@@ -84,22 +84,27 @@ def test_role_and_tool_boundaries(example):
     op, = step["operations"]
     check = example["quiz"]["checks"][0]
     plan = dict(id="PLAN-04", week=4, lecture=dict(activities=[step]), **{"quiz-questions": [check]})
-    check["operations"][0]["tools"] = dict(targeted=op["tools"])
+    check["operations"][0]["tools"] = dict(targeted=operation_tools(op))
     check["kind"] = "Quiz"
     op["role"] = "introduce"
+    op["introduces"] = op.pop("practises")
+    level = op["introduces"][-1]
     course = analyze({4: plan})
-    assert [e.role for e in course.events if e.item in op["competencies"]] == ["check", "introduce"]
-    tested, = [d for d in course.demands if d.path[0].item in op["tools"]]
+    assert [e.role for e in course.events if e.item == level] == ["check", "introduce"]
+    tested, = [d for d in course.demands if d.path[0].item in operation_tools(op)]
     assert tested.path[0].at["timing"] == "quiz-start"
     assert not tested.earlier
     step["actor"] = "staff"
+    op["tools"] = dict(targeted=operation_tools(op))
     assert "No practice mapped" in "\n".join(weekly_outcomes(plan))
-    assert any(e.role == "demonstrate" and e.item in op["tools"] for e in scheduled_events(plan))
+    assert any(e.role == "demonstrate" and e.item in operation_tools(op) for e in scheduled_events(plan))
+    step["actor"] = "student"
     op["role"] = "assume"
-    assert [e.role for e in scheduled_events(plan) if e.item in op["competencies"]
+    op["requires"].extend(op.pop("introduces"))
+    op["practises"] = []
+    assert [e.role for e in scheduled_events(plan) if e.item == level
             and e.at["location"] == "lecture"] == ["assume"]
-    assert set(entry_requirements([step])) == set(op["requires"] + op["competencies"]) | {
-        row["item"] for row in op["knowledge"]}
+    assert set(entry_requirements([step])) == set(op["requires"])
 
 
 def test_invalid_solution_objectives(example):
@@ -107,8 +112,8 @@ def test_invalid_solution_objectives(example):
     first, last = check["operations"]
     registry = load_registry(HELPERS.parent)
     for change in [dict(knowledge=last["knowledge"] * 2), dict(competencies=["LVL@unknown"]),
-                   dict(requires=last["competencies"]), dict(id=first["id"]),
-                   dict(knowledge=[dict(item=last["tools"][0], actions=["apply"])])]:
+                   dict(requires=last["assesses"]), dict(id=first["id"]),
+                   dict(knowledge=[dict(item=operation_tools(last)[0], actions=["apply"])])]:
         with pytest.raises(ValueError):
             prepare_check(dict(check, operations=[first, dict(last, **change)]), registry)
 
@@ -118,7 +123,7 @@ def test_validation_uses_supplied_registry(example):
 
     registry = load_registry(HELPERS.parent)
     activity = example["activity"]
-    level, = activity["operations"][0]["competencies"]
+    level = activity["operations"][0]["practises"][-1]
     registry["levels"].remove(level)
     with pytest.raises(ValueError, match="Unknown or conflicting operation references"):
         validate_activity(activity, False, "ACT@LAB-04//EX-03//probe", registry)
@@ -154,7 +159,7 @@ def test_route_demo_accepts_equivalent_methods_without_testing_tools():
 
     registry = load_registry(HELPERS.parent)
     targets = check_targets(route)
-    for tools in (verify["tools"], [registry["tools"]["browser"]]):
+    for tools in (verify["tools"], dict(supporting=[registry["tools"]["browser"]])):
         verify["tools"] = tools
         prepare_check(route, registry)
         assert check_targets(route) == targets
@@ -177,10 +182,12 @@ def test_tool_roles(example, actor, role, expected, guidance):
     step = example["activity"]
     step.update(actor=actor, support="Activity instructions")
     op, = step["operations"]
-    curl, = op["tools"]
+    curl, = operation_tools(op)
     docker = load_registry(HELPERS.parent)["tools"]["docker"]
     detail = dict(item=curl, scope="Retry", performance="procedure", source="guide", locator="step 2")
     op.update(role=role, tools=dict(supporting=[docker], targeted=[curl], details=[detail]))
+    if actor == "staff":
+        op["introduces"] = op.pop("practises")
     assert operation_tools(op) == [docker, curl]
     plan = dict(id="PLAN-04", key="probe", week=4, lecture=dict(activities=[step]), activities=[])
     uses, _ = coverage(plan, {}, inventory())
@@ -221,14 +228,14 @@ def test_assessed_tool_occurrences(example, quiz):
     assert (events[1].scope, events[1].source, events[1].support) == ("Send", "prompt", "URL")
     _, root = check_rollups(events)
     assert [e.at["operation"] for e in root.occurrences] == [first["id"], last["id"]]
-    assert check_tools(dict(operations=[dict(tools=dict(targeted=[]))])) == ([], True)
+    assert check_tools(dict(operations=[dict(first, tools=dict(targeted=[]))])) == ([], True)
 
 
 def test_reject_invalid_tool_roles(example):
     op, = example["activity"]["operations"]
     check = example["exercise"]["checkpoint"]["checks"][0]
     registry = load_registry(HELPERS.parent)
-    curl, = op["tools"]
+    curl, = operation_tools(op)
     for tools in [dict(targeted=[curl, curl]), dict(supporting=[curl], targeted=[curl]),
                   dict(supporting=["TOOL@TOPIC:networking//missing"]), dict(targeted=curl),
                   dict(targeted=[], details=[dict(item=curl)]), dict(targeted=[], typo=[])]:
@@ -245,7 +252,7 @@ def test_weekly_claim_does_not_duplicate_migrated_procedure(example):
     step = example["activity"]
     step.update(exercise="EX@LAB-04//EX-03", id="ACT@LAB-04//EX-03//probe")
     op, = step["operations"]
-    curl, = op["tools"]
+    curl, = operation_tools(op)
     detail = dict(item=curl, source="instructions", performance="procedure", scope="Retry")
     op["tools"] = dict(targeted=[curl], details=[detail])
     claim = dict(detail, role="practise", guidance="guided", evidence="planned")

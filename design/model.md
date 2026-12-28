@@ -147,8 +147,7 @@ Submission grading is specified separately.
 > Scheduling `recovery-demo` in Lab 03, exercise 02 gives it the ID `CHECK@LAB-03//EX-02//recovery-demo`.
 > Reordering the questions leaves this ID unchanged.
 
-In the [target contracts](operations.md#field-reference), list what each solution operation can reveal in `assesses`.
-Legacy sources use `competencies` for exact levels.
+List what each [solution operation](operations.md#field-reference) can reveal in `assesses`.
 Without an explicit level, proficiency remains unresolved.
 Judging individual attainment requires the student’s response and a record of help received.
 

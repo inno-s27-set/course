@@ -109,7 +109,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(moved["activities"][0]["id"], "ACT@LAB-07//EX-05//predict")
         self.schedule.write_text(schedule)
 
-        operation = '{ key = "%s", action = "Look.", result = "Rows.", role = "guided", tools = [] }'
+        operation = '{ key = "%s", action = "Look.", result = "Rows.", role = "guided", requires = [], practises = [], tools.supporting = [] }'
         source = self.exercise.read_text()
         for keys in (["first", "second"], ["second", "first"], ["first", "first"]):
             ops = ", ".join(operation % key for key in keys)
@@ -149,7 +149,7 @@ class LabTests(unittest.TestCase):
         exercise = index["EX@LAB-07//EX-03"]
         self.assertEqual(lab["stack"], ["TOOL@TOPIC:backend//fastapi", "TOOL@TOPIC:database//postgresql"])
         self.assertEqual(exercise["requires"], ["CONCEPT@TOPIC:database//composite-key"])
-        self.assertEqual(index["ACT@LAB-07//EX-03//inspect"]["operations"][0]["tools"], ["TOOL@TOPIC:database//psql"])
+        self.assertEqual(index["ACT@LAB-07//EX-03//inspect"]["operations"][0]["tools"]["supporting"], ["TOOL@TOPIC:database//psql"])
         self.assertEqual(index["ACT@LAB-07//EX-01//orient"]["minutes"], 5)
         self.assertEqual(sum(a["minutes"] for a in exercise["activities"]), 45)
         self.assertEqual(exercise["minutes"], 45)
@@ -298,8 +298,8 @@ class LabTests(unittest.TestCase):
             (self.exercise, "requires = [concept]", "requires = [r.tools.fastapi]", "contract"),
             (self.exercise, "r.tools.psql", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),
             (self.exercise, "r.tools.psql", "concept", "contract"),
-            (self.exercise, 'role = "guided"', 'role = "guided", requires = ["OP@LAB-07//EX-03//ACT:inspect//missing"]', "contract"),
-            (self.exercise, 'role = "guided"', 'role = "guided", requires = ["CMP:missing"]', "CMP:missing"),
+            (self.exercise, 'requires = []', 'requires = ["OP@LAB-07//EX-03//ACT:inspect//missing"]', "contract"),
+            (self.exercise, 'requires = []', 'requires = ["CMP:missing"]', "CMP:missing"),
             (self.exercise, 'role = "guided"', 'role = "guided", practises = [concept, concept]', "contract"),
             (self.exercise, "minutes = 15", "minutes = -1", "contract"),
         ]:

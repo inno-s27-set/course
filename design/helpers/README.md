@@ -657,11 +657,10 @@ An instructor can use this path to check feasibility and preparation.
 Students may choose a different path or stop early.
 Only a check or observation can establish what actually happened.
 
-The rules below describe the transitional validators.
 See the [operation field reference](../operations.md) for the three contracts and worked examples.
 
 The parent selects the contract. Omit `kind` on operations.
-Every new operation must declare `requires`. Write `requires = []` when no prior learning is needed.
+Every operation must declare `requires`. Write `requires = []` when no prior learning is needed.
 Activity `requires` orders earlier activities and exercise dependencies belong to the exercise.
 
 - A staff activity contains `Demonstration` records. Set `role = "introduce"` and supply nonempty `introduces`.
@@ -675,9 +674,7 @@ Use direct registry records for concepts, principles, whole competencies and exa
 List each reference once across relationships. Requiring Basic and practising Intermediate on one indicator is valid.
 Only exact levels count towards level coverage.
 
-Older examples and pinned sources still use `competencies` with the activity role or check context.
-Do not combine that field with explicit level targets.
-During migration the loaders also accept older steps without targets and demonstrations with implicit prerequisites.
+The `competencies` field belongs to weekly intent and is invalid on operations.
 Use `contracts.demonstration`, `contracts.learning-operation` or `contracts.assessment-operation` to check a new record strictly in isolation.
 
 Define a nonempty `operation` record in the [activity source](#scheduling-activities).
@@ -847,12 +844,14 @@ let r = import "../../../../../design/registry.ncl" in
         predict = {
           action = "Choose a matching pair and predict both tallies.",
           result = "The predicted counts differ.",
-          competencies = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic],
+          requires = [],
+          assesses = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic],
         },
         compare = {
           action = "Run both candidates on the pair and compare the counts.",
           result = "Only one output agrees with the rule.",
-          competencies = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
+          requires = [],
+          assesses = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
         },
       },
     },
@@ -874,6 +873,7 @@ let r = import "../../../../../design/registry.ncl" in
           role = "independent",
           tools = { supporting = [], targeted = [] },
           requires = [r.concepts.test-oracle],
+          practises = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic],
         },
         {
           key = "run-candidates",
@@ -881,7 +881,8 @@ let r = import "../../../../../design/registry.ncl" in
           result = "Only one output agrees with the rule.",
           role = "guided",
           tools = { supporting = [r.tools.python-interpreter], targeted = [] },
-          competencies = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
+          requires = [],
+          practises = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
         },
       ],
     },
@@ -1149,8 +1150,7 @@ Each category is independent.
   An empty array means reviewed with no tools in that category.
 - Classify tools on each [operation](#activity-operations).
   Both lists contribute to the inventory.
-  Legacy flat arrays retain their previous report categories during migration.
-  They yield no new practice or assessment evidence.
+  Flat tool arrays are invalid on operations.
 - For quiz questions and exercise checks classified as `Sample` in [competencies.ncl](../curriculum/competencies.ncl), declare `tools.targeted` on each solution operation.
   Use `targeted = []` when the operation assesses no tool, including paper responses.
   Omitting `targeted` leaves the assessment incomplete, even when the operation lists supporting tools.

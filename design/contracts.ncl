@@ -151,30 +151,13 @@ let SolutionStep = {
 }
 in
 # Compare IDs after Direct has resolved registry records, including aliases.
-let Legacy = fun op =>
-  let has = fun field => std.record.has_field field op in
-  !(has "practises" || has "assesses" || has "observations")
-  && (if has "introduces" then
-        op.introduces != []
-        && (if has "competencies" then
-              std.array.all (fun ref => !(std.string.is_match "^LVL@" ref)) op.introduces
-            else !(has "requires") && op.role == "introduce")
-      else has "competencies" || !(has "requires")
-        || (op.requires != [] && (std.record.get_or "role" "" op == "assume"
-            || (has "tools" && std.is_array op.tools))))
-in
-let Relationships = fun allow-legacy =>
+let Relationships =
   std.contract.from_predicate (fun op =>
     let get = fun field => std.record.get_or field [] op in
     let has = fun field => std.record.has_field field op in
     let refs = get "requires" @ get "introduces" @ get "practises" @ get "assesses" in
     let annotations = std.array.map (fun entry => entry.item) (get "knowledge") in
-    if allow-legacy && Legacy op then
-      let all = refs @ get "competencies" @ annotations in
-      all == std.array.dedup all
-    else
-      has "requires" && !(has "competencies")
-      && (!(has "tools") || std.is_record op.tools)
+    has "requires"
       && (!(has "introduces") || op.introduces != [])
       && (if has "role" then has "introduces" || has "practises" else get "assesses" != [])
       && refs == std.array.dedup refs
@@ -188,11 +171,11 @@ in
 let ActivityActor = std.contract.from_predicate (fun step =>
   let staff = std.record.get_or "actor" "student" step == "staff" in
   std.array.all
-    (fun op => ActorMatches staff op || (staff && Legacy op && op.role == "assume"))
+    (ActorMatches staff)
     (std.record.get_or "operations" [] step)
 )
 in
-let Targets = SolutionStep & LearningTargets in
+let Targets = SolutionStep & { knowledge | optional | Objectives, tools | optional | ClassifiedTools } in
 let AssessmentStep = Targets & { assesses | optional | Array (Direct OperationItem) } in
 let ActivityStep = {
   id | ActivityOperationId,
@@ -206,11 +189,11 @@ let ActivityStep = {
   support | optional | Text,
 }
 in
-let ActivityOperation = fun allow-legacy =>
-  std.contract.Sequence [Targets & ActivityStep, Relationships allow-legacy]
+let ActivityOperation =
+  std.contract.Sequence [Targets & ActivityStep, Relationships]
 in
-let AssessmentOperation = fun allow-legacy =>
-  std.contract.Sequence [AssessmentStep, Relationships allow-legacy]
+let AssessmentOperation =
+  std.contract.Sequence [AssessmentStep, Relationships]
 in
 let Problem = {
   kind | [| 'Problem |] | default = 'Problem,
@@ -238,7 +221,7 @@ let Activity = {
   results | optional | Strings,
   teaching | optional | Teaching,
   operation | optional | not_exported,
-  operations | Array (ActivityOperation true) | std.array.NonEmpty,
+  operations | Array ActivityOperation | std.array.NonEmpty,
 }
 in
 let BopppsPhase =
@@ -271,7 +254,7 @@ let Check = {
   limitations | optional | Text,
   operation-order | not_exported | Array LocalId,
   operation | not_exported,
-  operations | Array (AssessmentOperation true) =
+  operations | Array AssessmentOperation =
     Ordered
       operation-order
       (
@@ -326,11 +309,11 @@ in
   knowledge-actions = Actions,
   learning-targets = LearningTargets,
   operation-id = OperationId,
-  operation = ActivityOperation true,
+  operation = ActivityOperation,
   activity-actor = ActivityActor,
-  demonstration = std.contract.Sequence [ActivityOperation false, std.contract.from_predicate (ActorMatches true)],
-  learning-operation = std.contract.Sequence [ActivityOperation false, std.contract.from_predicate (ActorMatches false)],
-  assessment-operation = AssessmentOperation false,
+  demonstration = std.contract.Sequence [ActivityOperation, std.contract.from_predicate (ActorMatches true)],
+  learning-operation = std.contract.Sequence [ActivityOperation, std.contract.from_predicate (ActorMatches false)],
+  assessment-operation = AssessmentOperation,
   competency-id = CompetencyId,
   assumption-id = std.string.Matches "^ASM:%{Segment}$",
   constraint-id = std.string.Matches "^CON:%{Segment}$",

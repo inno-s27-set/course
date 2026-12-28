@@ -27,7 +27,7 @@ def test_student_prompts_and_private_method(example):
     for op in (first, last):
         for field in ("action", "result"):
             assert op[field] in guide and op[field] not in student
-    assert "recognize, explain" in guide and last["competencies"][0] in guide
+    assert "recognize, explain" in guide and last["assesses"][-1] in guide
 
 
 def test_brief_inherits_once_and_preserves_quiz_needs(example):
@@ -65,5 +65,5 @@ def test_checkpoint_without_optional_assistance(example, kind, label):
     assert check["prompt"] in guide.replace("\n   ", "\n") and check["expected"] in guide
     assert label in guide and "unknown" in guide
     assert all(title not in guide for title in ("Hint on request", "TA instructions", "Limitations"))
-    row, = teaching_rows(plan)
+    row, = [row for row in teaching_rows(plan) if row.column == "assessment"]
     assert row.label == f"{label} (unknown)"

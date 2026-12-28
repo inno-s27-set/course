@@ -3,7 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 
 from plans import (
-    check_requirements, demonstrates_tool,
+    check_requirements,
     CURRICULUM, operation_tools, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
     export_nickel, load_plans, load_registry, knowledge_actions, operation_targets, operation_learning, operation_ref_for_step,
     operation_slug, qualify_activity, wiki_readings,
@@ -108,23 +108,17 @@ def scheduled_events(plan):
         for item, role in step.get("teaching", {}).items():
             yield emit(point, item, role)
         for op in step.get("operations", []):
-            learning = dict(operation_learning(op))
             staff = step.get("actor") == "staff"
-            demonstration = demonstrates_tool(step, op)
-            tools = op.get("tools", [])
-            if isinstance(tools, dict):
+            if "tools" in op:
                 at = dict(point, operation=op["id"])
                 guidance = op["role"] if op["role"] in ("guided", "independent") else "unknown"
                 target = "assume" if op["role"] == "assume" else "practise"
-                if demonstration:
+                if staff:
                     target = "demonstrate"
                 for tool in operation_tools(op):
-                    role = target if tool in tools.get("targeted", []) else "mention"
+                    role = target if tool in op["tools"].get("targeted", []) else "mention"
                     yield tool_event(op, tool, role, at, guidance, step.get("support", ""))
-            else:
-                for tool in tools:
-                    learning.setdefault(tool, "demonstrate" if demonstration else "mention")
-            for item, role in learning.items():
+            for item, role in operation_learning(op):
                 event = emit(dict(point, operation=op.get("id", "")), item, role)
                 if role == "assume" and op["role"] in ("guided", "independent"):
                     event.guidance = op["role"]
@@ -138,9 +132,6 @@ def scheduled_events(plan):
                      location="assessment")
         if check.get("kind") == "Quiz" and "checkpoint" not in check:
             point.update(timing="quiz-start", location="quiz")
-            # Draft blueprints identify a broad competency, not an indicator level.
-            if "sampling" in check and not any("assesses" in op or op.get("competencies") for op in check["operations"]):
-                yield Event(check["competency"], "check", point, check["id"], **check["sampling"])
         guidance = check.get("guidance", "unknown")
         for op in check["operations"]:
             at = dict(point, operation=op["id"])
@@ -150,11 +141,8 @@ def scheduled_events(plan):
                 details = check["sampling"] if item == check.get("competency") and "sampling" in check else {"guidance": guidance}
                 yield annotate(Event(item, "check", at, check["id"], **details), op)
             for tool in operation_tools(op):
-                if isinstance(op["tools"], dict):
-                    role = "check" if tool in op["tools"].get("targeted", []) else "mention"
-                    yield tool_event(op, tool, role, at, guidance)
-                else:
-                    yield Event(tool, "mention", at, check["id"], guidance=guidance)
+                role = "check" if tool in op["tools"].get("targeted", []) else "mention"
+                yield tool_event(op, tool, role, at, guidance)
 
 
 def local_evidence(plan):

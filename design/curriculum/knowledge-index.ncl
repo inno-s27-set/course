@@ -2,12 +2,6 @@
 let get = std.record.get_or in
 let many = fun field => get field [] in
 let each = std.array.flat_map in
-let targets = fun op =>
-  if std.record.has_field "assesses" op || std.record.has_field "practises" op
-    || (std.record.has_field "introduces" op && std.record.has_field "requires" op
-        && !(std.record.has_field "competencies" op)) then []
-  else std.array.map (fun row => row.item) (many "knowledge" op) @ many "competencies" op
-in
 let emit = fun context kind record refs =>
   let action-map =
     std.array.fold_left
@@ -59,15 +53,6 @@ let activity = fun week step =>
       let exposure = if get "actor" "student" step == "staff" then point & { actor = "staff" } else point in
       emit point "requires" (op & guided) (many "requires" op)
       @ emit exposure "introduces" op (many "introduces" op)
-      @ emit
-        (if op.role == "introduce" then exposure else point)
-        (
-          if op.role == "assume" then
-            "requires"
-          else if op.role == "introduce" then "introduces" else "practises"
-        )
-        (op & guided)
-        (targets op)
       @ emit point "practises" (op & guided) (many "practises" op)
     )
     (many "operations" step)
@@ -83,10 +68,8 @@ let scheduled = fun entry =>
       (fun op =>
         let at = point & { operation = op.id } in
         let guided = op & { guidance = check.guidance } in
-        emit at "requires" guided
-          (if std.record.has_field "assesses" op then op.requires
-           else std.array.filter (std.string.is_match "^LVL@") (many "requires" op))
-        @ emit at "checks" guided (targets op @ many "assesses" op)
+        emit at "requires" guided op.requires
+        @ emit at "checks" guided op.assesses
       )
       check.operations
   in

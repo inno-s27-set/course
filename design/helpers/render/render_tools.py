@@ -9,7 +9,7 @@ import re
 
 from format_views import format_page
 from plans import (staff_supply, CURRICULUM, HELPERS, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
-                   assessed_tool_operations, check_tools, demonstrates_tool, load_registry, operation_tools, operation_ref_for_step, scheduled, validate_operation, wiki_path)
+                   assessed_tool_operations, check_tools, load_registry, operation_tools, operation_ref_for_step, scheduled, validate_operation, wiki_path)
 from render.render_competencies import load_competencies
 
 OUTPUT = CURRICULUM / "tools.md"
@@ -96,7 +96,7 @@ def coverage(plan, profiles, tools):
             role = op["role"]
             if role == "assume":
                 category = "Assumed"
-            elif demonstrates_tool(activity, op):
+            elif activity.get("actor") == "staff":
                 category = "Demonstrated"
             else:
                 category = "Practised"

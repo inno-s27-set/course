@@ -13,10 +13,13 @@ def week(number, *ops):
 
 
 def operation(name, role="guided", action="apply"):
-    return dict(id=name, role=role, knowledge=[dict(item=ITEM, actions=[action])])
+    return dict(id=name, role=role, requires=[], **{"introduces" if role == "introduce" else "practises": [ITEM]}, knowledge=[dict(item=ITEM, actions=[action])])
 
 
 def quiz(op):
+    if "role" in op:
+        op.pop("role")
+        op["assesses"] = op.pop("practises")
     return dict(id="question", kind="Quiz", guidance="independent", operations=[op])
 
 
@@ -37,9 +40,9 @@ def test_removing_practice_leaves_expected_action_and_additional_introduction():
 
 
 def test_harder_quiz_does_not_match_target_or_use_later_preparation():
-    plan = week(2, dict(id="later", role="independent", competencies=[HIGH]))
+    plan = week(2, dict(id="later", role="independent", requires=[], practises=[HIGH]))
     plan["outcomes"] = dict(expected=dict(competencies=[BASIC]))
-    plan["quiz-questions"] = [quiz(dict(id="hard", competencies=[HIGH]))]
+    plan["quiz-questions"] = [quiz(dict(id="hard", requires=[], assesses=[HIGH]))]
     result = page(plan)
     assert f"`{BASIC}` · No mapped introduction or practice or check" in result
     assert f"**Additional** · `{HIGH}`" in result
@@ -69,7 +72,7 @@ def test_guidance_and_earlier_checks_are_distinct_from_practice():
 
 
 def test_prerequisites_and_within_week_order():
-    plan = week(1, operation("first"), dict(id="use", role="guided", competencies=[BASIC]))
+    plan = week(1, operation("first"), dict(id="use", role="guided", requires=[], practises=[BASIC]))
     graph = [dict(item=BASIC, requires=[dict(item=ITEM, performance="apply", source="article",
                                             reason="Interpret rows")])]
     result = page(plan, graph=graph)
@@ -80,7 +83,7 @@ def test_prerequisites_and_within_week_order():
 
 def test_unmapped_check_unknown_action_and_authored_evidence():
     plan = week(2)
-    plan["quiz-questions"] = [quiz(dict(id="unmapped"))]
+    plan["quiz-questions"] = [quiz(dict(id="unmapped", requires=[], assesses=["CMP:inspect-stored-state"]))]
     assert "**Unknown indicator level**" in page(plan)
     plan["quiz-questions"] = [quiz(operation("now"))]
     earlier = week(1)
@@ -103,7 +106,7 @@ def test_unmapped_check_unknown_action_and_authored_evidence():
 def test_incomparable_evidence_cannot_prepare_itself_or_another_use():
     plan = week(1, operation("try"))
     plan["lecture"]["activities"][0]["teaching"] = {BASIC: "guided"}
-    plan["lecture"]["activities"][0]["operations"][0]["competencies"] = [BASIC]
+    plan["lecture"]["activities"][0]["operations"][0]["practises"].append(BASIC)
     result = page(plan).split("### Preparation before use")[1]
     assert result.count("**Unknown order**") == 2
     assert "Earlier this week" not in result
