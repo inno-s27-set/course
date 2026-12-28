@@ -50,6 +50,8 @@ class LabTests(unittest.TestCase):
                 (root / "wiki").symlink_to(HELPERS.parents[1] / "wiki")
                 isolated = root / "labs" / name
                 copytree(labs / name / "lab", isolated / "lab", symlinks=True)
+                for page in ("README.md", "TA.md"):
+                    (isolated / page).write_bytes((labs / name / page).read_bytes())
                 for path in isolated.rglob("*"):
                     self.assertFalse(path.is_symlink(), path)
                 generate(isolated, check=True)
@@ -246,6 +248,8 @@ class LabTests(unittest.TestCase):
             }} }}''')
         generate(self.lab)
         generate(self.lab, check=True)
+        self.assertIn("Incomplete checkpoint", self.exercise.with_name("TA.md").read_text())
+        self.assertIn("Incomplete checkpoint", (self.lab / "TA.md").read_text())
         self.assertEqual(self.exercise.with_name("README.md").read_text(),
                          "<!--\nThis file is generated. Do not edit it directly.\n"
                          "Edit labs/lab-07/lab/exercises/exercise-03/exercise.ncl or its imports instead.\n"
@@ -282,6 +286,70 @@ class LabTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "contract"):
             load_lab(self.lab)
 
+    def test_guide_order_and_privacy(self):
+        guide = self.exercise.with_name("TA.md").read_text()
+        public = self.exercise.with_name("README.md").read_text()
+        shared = ["Start with an empty table", "Predict the current", "Check which database",
+                  "In psql run", "If no rows appear", "Submit your predicted", "Which stored rows"]
+        private = ["Ana has B and Ben has A.", "If they keep both", "Ask for the prediction",
+                   "The stored votes match", "Leave the explanation", "The explanation accounts",
+                   "Use the supplied example", "Match voter keys", "Compare the two events",
+                   "What if Ana voted", "Which columns distinguish", "does not test concurrent"]
+        for page in (public, guide):
+            self.assertEqual(sorted(page.index(t) for t in shared), [page.index(t) for t in shared])
+            self.assertTrue(page.rstrip().endswith("to the autochecker."))
+        positions = [guide.index(t) for t in private]
+        self.assertEqual(positions, sorted(positions))
+        self.assertLess(positions[2], guide.index("In psql run"))
+        self.assertLess(guide.index("In psql run"), positions[3])
+        self.assertIn("> [!NOTE]\n> **TA · Guidance**", guide)
+        for marker in private + ["TA.md", "TA ·"]:
+            self.assertNotIn(marker, public)
+        self.replace(self.exercise, "autochecker-eligible = true", "autochecker-eligible = false")
+        generate(self.lab)
+        for page in self.lab.rglob("*.md"):
+            self.assertNotIn("autochecker", page.read_text())
+
+    def test_lab_navigation_and_drift(self):
+        guide = (self.lab / "TA.md").read_text()
+        self.assertIn("170 minutes total", guide)
+        self.assertEqual(guide.count("45 min"), 2)
+        self.assertLess(guide.index("exercise-01"), guide.index("exercise-03"))
+        self.assertEqual(guide.count("TA.md#exercise-checkpoint"), 2)
+        for page in self.lab.rglob("*.md"):
+            if page.name == "README.md":
+                self.assertNotIn("TA.md", page.read_text())
+            for link in re.findall(r"\]\(([^)]+)\)", page.read_text()):
+                target, _, anchor = link.partition("#")
+                destination = page.parent / target
+                self.assertTrue(destination.is_file(), link)
+                if anchor:
+                    self.assertEqual(anchor, "exercise-checkpoint")
+                    self.assertIn("## Exercise checkpoint", destination.read_text())
+        for page in (self.lab / "README.md", self.lab / "TA.md", self.exercise.with_name("TA.md")):
+            original = page.read_bytes()
+            page.write_text("out of date")
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                generate(self.lab, check=True)
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                generate(self.lab, release=self.course / "release")
+            self.assertFalse((self.course / "release").exists())
+            page.write_bytes(original)
+
+    def test_included_markdown_cannot_link_to_a_guide_or_copy_its_callouts(self):
+        release = self.course / "release"
+        path = Path("lab/help.md")
+        for body in ("[Answers](../TA.md#help)", self.exercise.with_name("TA.md").read_text().split("-->")[1]):
+            (self.lab / path).write_text(body)
+            with self.assertRaisesRegex(ValueError, "Private file reference"):
+                generate(self.lab, release=release, include=[path])
+            self.assertFalse(release.exists())
+
+    def test_private_link_in_student_source(self):
+        self.replace(self.exercise, "Predict the current", "[Guide](TA.md) Predict the current")
+        with self.assertRaisesRegex(ValueError, "Private file reference"):
+            generate(self.lab)
+
     def test_readme_drift(self):
         generate(self.lab, check=True)
         page = self.exercise.with_name("README.md")
@@ -310,7 +378,12 @@ class LabTests(unittest.TestCase):
         release = self.course / "release"
         generate(self.lab, release=release, include=[trace / "events.csv"])
         self.assertEqual({p.relative_to(release) for p in release.rglob("*") if p.is_file()},
-                         {trace / "README.md", trace / "events.csv", query / "README.md"})
+                         {Path("README.md"), trace / "README.md", trace / "events.csv", query / "README.md"})
+
+        for path in release.rglob("*.md"):
+            for marker in ("TA.md", "TA ·", ".ncl", "Ask for the prediction", "Acceptable answer"):
+                self.assertNotIn(marker, path.read_text())
+        self.assertIn("autochecker", (release / query / "README.md").read_text())
 
         # Remove access to the course imports and expose only the documented command.
         (self.course / "design").unlink()
@@ -352,7 +425,10 @@ class LabTests(unittest.TestCase):
     def test_release_rejects_private_paths(self):
         release = self.course / "release"
         (self.lab / "alias").symlink_to(self.exercise)
-        for path in (Path("alias"), Path("lab/lab.ncl"), Path("lab/exercises"), Path("../lab-07/alias")):
+        nested = Path("lab/exercises/exercise-03/extra/ta.MD")
+        (self.lab / nested).parent.mkdir()
+        (self.lab / nested).write_text("Private")
+        for path in (Path("TA.md"), Path("lab/exercises/exercise-03/TA.md"), nested, Path("alias"), Path("lab/lab.ncl"), Path("lab/exercises"), Path("../lab-07/alias")):
             with self.subTest(path=path), self.assertRaisesRegex(ValueError, "regular student file"):
                 generate(self.lab, release=release, include=[path])
             self.assertFalse(release.exists())

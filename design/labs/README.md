@@ -40,7 +40,9 @@ Each `lab-NN/` directory owns every file it ships.
 Git skips the private checkout during a recursive clone or default submodule update.
 Instructors must [initialize the pinned checkout](lifecycle.md#instructor-checkout) before working on weekly plans.
 
-Each private lab has exercise READMEs generated from Nickel.
+Each private lab and exercise has two pages generated from Nickel.
+Open `README.md` for the student preview or `TA.md` for the private guide.
+The TA overview links to both views and to each checkpoint.
 Lab 01 contains the local Python tally, Lab 02 serves two poll links from a selected Git commit and Lab 07 contains the runnable application pilot.
 Labs 03–06 and 08–10 contain draft prompts based on the weekly tasks.
 Their software and fixtures are still in development.
@@ -150,6 +152,11 @@ The [public fixture](../helpers/fixtures/lab-07/lab/lab.ncl) shows how to author
 For Labs 01–10, the `exercises` record in `lab/lab.ncl` maps local IDs to imported specs.
 The recommended order follows ascending IDs regardless of field order.
 The lab owns its environment, software requirements, stack, total time and shared routine.
+To generate pages, define `overview.title` and `overview.purpose` in `lab/lab.ncl`.
+Put shared Markdown before the exercise list in `overview.setup` and after it in `overview.closing`.
+Use these fields for setup, deployment and recovery instructions, with links relative to the lab root.
+For an optional evidence reminder next to a link, set a field such as `overview.evidence."EX-03"`.
+The renderer reads exercise titles, order and timings from the schedule.
 Each `exercise.ncl` owns its minutes, student instructions, teaching material and checks.
 Define one [checkpoint](../helpers/README.md#worked-example--compare-two-repairs) per exercise.
 Put each question under `checkpoint.checks` and list every local key once in `checkpoint.checks-order`.
@@ -157,6 +164,9 @@ Write the public question in `prompt` and keep answers, hints and assessment lim
 Every question is available to the TA after the final activity.
 A draft may omit the checkpoint until questions are ready.
 Its preview and planning review flag the omission, and promotion requires a nonempty checkpoint.
+Set `autochecker-eligible = true` on an exercise only when its assessment requires an autochecker submission.
+Both pages then end with a submission reminder.
+Omit the field or set it to `false` for exercises with no such submission, including checkpoint-only practice.
 Keep submission grading in the [assessment guide](../assessment/assessment.md).
 Weekly plans link to the private quiz specifications.
 Weekly plans import the schedule as `lab`.

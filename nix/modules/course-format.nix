@@ -27,6 +27,11 @@ courseInputs:
       "assessment/backlog/**"
       "TODO.md"
       "labs/backlog/**"
+      # The lab renderer checks these pages byte for byte, including GitHub alerts.
+      "labs/lab-??/{README,TA}.md"
+      "labs/lab-??/lab/exercises/exercise-??/{README,TA}.md"
+      "design/helpers/fixtures/lab-??/{README,TA}.md"
+      "design/helpers/fixtures/lab-??/lab/exercises/exercise-??/{README,TA}.md"
       "inno-se-toolkit/**"
     ];
   };

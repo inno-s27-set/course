@@ -53,11 +53,14 @@ Follow the [environment guidance](../delivery/lab-lifecycle.md) for setup and st
 
 ## Generate and stage student instructions
 
+Edit the lab title, purpose and shared instructions in the `overview` of `lab/lab.ncl`.
 Edit `student.title` and the ordered `student.sections` in each scheduled `exercise.ncl`.
 Write the prompts, commands and requests for evidence as Markdown in each section’s `text`.
 Resolve links from the exercise directory.
 The renderer appends each question’s `prompt` in checkpoint order after the last section.
-Keep answers, grading criteria and teaching notes out of both `student` and `prompt`.
+Keep answers, grading criteria and teaching notes out of all public fields, including operation support for students.
+Use the [operation links](README.md#link-instructions-to-operations) to place guidance before a step and troubleshooting after it.
+Private steps without a link appear in the TA guide before the next linked step or just before the checkpoint.
 Review the rendered text for accidental disclosures before publishing.
 
 For all ten [lab directories](#instructor-checkout), run these commands from the course root with Nickel available.
@@ -70,7 +73,7 @@ done
 ```
 
 For one lab, set `lab` to its checkout or the public fixture.
-Generate and commit the READMEs alongside the specs in that repository.
+Generate and commit both `README.md` and `TA.md` at the lab root and beside each exercise spec.
 Run the second command before publication to detect missing or changed output without rewriting it.
 
 ```sh
@@ -80,9 +83,9 @@ uv run python -B design/helpers/render/render_lab_readmes.py "$lab" --check
 ```
 
 To prepare a [student release](#prepare-and-publish-a-lab), choose a new directory outside the private checkout.
-The renderer checks the READMEs and stages them at their original paths without the header that names the private Nickel source.
-Repeat `--include` for each reviewed file students need, including the root README, application, scripts, patches and fixtures.
-Directories, symlinks and Nickel sources are rejected.
+The renderer checks both views and stages only the READMEs at their original paths without the header that names the private Nickel source.
+Repeat `--include` for each reviewed file students need, including the application, scripts, patches and fixtures.
+Directories, symlinks, Nickel sources and `TA.md` files at any depth are rejected.
 Review every included file for staff material.
 
 ### Worked example — Trace a changed choice

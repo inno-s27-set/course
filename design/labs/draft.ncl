@@ -5,6 +5,7 @@ let Fields = {
   key | optional | contracts.lab-exercise-id,
   id | optional | contracts.lab-exercise-ref,
   checkpoint | optional | contracts.checkpoint,
+  autochecker-eligible | optional | Bool,
   minutes | std.number.PosNat,
   draft | contracts.choice [ true ],
   instructor | optional | contracts.sections,

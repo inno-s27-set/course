@@ -3,6 +3,7 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
 let concept = r.concepts.composite-key.id in
 {
   minutes = 45,
+  autochecker-eligible = true,
   checkpoint = {
     checks-order = ["observe"],
     checks.observe = {

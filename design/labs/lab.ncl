@@ -30,6 +30,15 @@ in
       assessment | optional | contracts.text,
       staff-tools | optional | { _ : Array contracts.tool-id },
     },
+  overview
+    | optional
+    | {
+      title | contracts.title,
+      purpose | contracts.text,
+      setup | optional | contracts.text,
+      closing | optional | contracts.text,
+      evidence | optional | { _ : contracts.text },
+    },
   environment | contracts.text,
   stack | Array contracts.tool-id | contracts.unique,
   software-requirements | optional | contracts.strings,
