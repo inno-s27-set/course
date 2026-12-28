@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-09/plan.ncl or its imports instead.
 Regenerate with render_scope.py.
 -->
 
-# PLAN-09 · Poll results time out on staging
+# PLAN-09 · Week 9
 
 [Week 9](../../README.md) · [Edit plan](plan.ncl)
 
@@ -22,7 +22,6 @@ Quiz — QUIZ-09
   Trace two requests](brief.md#exlab-09ex-02), [EX@LAB-09//EX-03 · 3.
   Count failed requests](brief.md#exlab-09ex-03), [EX@LAB-09//EX-04 · 4.
   Evaluate the results report](brief.md#exlab-09ex-04)
-- Software Project — Customer trial support
 
 ## Lecture · 90 min
 
@@ -49,13 +48,6 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
   Count failed requests
 - 25 min — 4.
   Evaluate the results report
-
-**Target Bloom level** · Evaluate
-
-## Depth limit
-
-Use staff instrumentation and seeded activity.
-Defer alert configuration, tracing setup and load generation.
 
 ## Weekly intent and evidence
 
@@ -84,6 +76,8 @@ Undecided — knowledge, competencies, tools.
 ### Expected and scheduled outcomes
 
 Separate duplicate events from failed requests and judge the load report against the requirement.
+Use staff instrumentation and seeded activity.
+Defer alert configuration, tracing setup and load generation.
 
 Introductions include demonstrations.
 Incidental tool use earns no practice credit.

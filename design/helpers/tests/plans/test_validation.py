@@ -35,7 +35,15 @@ class PlanValidationTests(PlanTestCase):
         path = self.records / "PLAN-01/plan.ncl"
         for field in ('key = "old_key"', 'staff_tools = []', 'lecture.mentioned_tools = []'):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "PLAN-01"):
-                path.write_text('{ title = "Draft", question = "Why?", ' + field + ' }')
+                path.write_text('{ ' + field + ' }')
+                load_plans(self.root)
+
+    def test_retired_fields_are_rejected(self):
+        path = self.records / "PLAN-01/plan.ncl"
+        for field in ("title", "notes", "swp", "level", "limit", "question", "materials", "background",
+                      "instructions", "help", "support-notes", "assessment-notes", "staff-tools"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "PLAN-01"):
+                path.write_text("{ " + field + ' = "old" }')
                 load_plans(self.root)
 
     def test_quiz_matches_administration_week(self):
@@ -48,7 +56,7 @@ class PlanValidationTests(PlanTestCase):
         plans = self.draft()
         pages = views(plans, self.root)
         self.assertIn("Which vote counts?", pages[self.records / self.draft_id / "README.md"])
-        self.assertIn("Voting | draft | — | —", pages[self.root / "README.md"])
+        self.assertIn("README.md) | draft | — | —", pages[self.root / "README.md"])
         self.assertIn("Which vote counts?", pages[CURRICULUM / "scope.md"])
         db = model(plans, plans["count"], load_competencies())
         self.addCleanup(db.close)
@@ -68,7 +76,7 @@ class PlanValidationTests(PlanTestCase):
 
     def test_plan_contract_reports_source_for_invalid_session(self):
         path = self.records / "PLAN-01/plan.ncl"
-        path.write_text('{ title = "Draft", question = "Which vote counts?", lecture = 90 }')
+        path.write_text('{ lecture = 90 }')
         with self.assertRaisesRegex(ValueError, r"PLAN-01/plan\.ncl:"):
             load_plans(self.root)
 
@@ -83,6 +91,8 @@ class PlanValidationTests(PlanTestCase):
         for kind in ("lecture", "lab"):
             plans = deepcopy(loaded)
             session = plans[self.draft_id][kind] = {"minutes": 20, "tasks": [[20, "Predict"]]}
+            plans[self.draft_id]["lecture"]["focus"] = "Predict"
+            plans[self.draft_id]["outcomes"] = {"expected": {"scope": "Predict"}}
             page = views(plans, self.root)[self.records / self.draft_id / "README.md"]
             self.assertIn("20 min — Predict", page)
             session["minutes"] = 15

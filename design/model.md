@@ -112,7 +112,7 @@ Each activity can ask a different question about the same observations.
 The plan schedules the exercises students will work on.
 
 Each competency indicator defines [course-wide expectations](curriculum/expectations.md) for entry, minimum and target proficiency.
-The plan’s Bloom level describes the thinking involved in the main task.
+Each expected knowledge item names the cognitive actions students should perform.
 A proficiency level describes what students do with the available help.
 
 In each [weekly plan](helpers/README.md#weekly-intent), instructors declare the preparation they accept without verification in `inputs.assumed` and the intended performance in `outcomes.expected`.
@@ -387,7 +387,7 @@ Catalogue backlinks, index entries and incidental mentions help readers navigate
 
 ### Plans and assessment
 
-A plan can pose a `question` and describe a `problem` shared across the week.
+A lecture can pose a `question` and a plan can describe a `problem` shared across the week.
 Keep cases specific to a session, activity or exercise with that material.
 The directory ID (`PLAN-NN`) gives the teaching week as a two-digit number.
 Prerequisites and the Software Project mapping use the plan’s `key`, which defaults to the directory ID.

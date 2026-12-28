@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-07/plan.ncl or its imports instead.
 Regenerate with render_scope.py.
 -->
 
-# PLAN-07 · Why does Ana’s vote still count for A after the total is fixed?
+# PLAN-07 · Week 7
 
 [Week 7](../../README.md) · [Edit plan](plan.ncl)
 
@@ -29,11 +29,10 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
   Change a vote](brief.md#exlab-07ex-02), [EX@LAB-07//EX-03 · 3.
   Explain two wrong results](brief.md#exlab-07ex-03), [EX@LAB-07//EX-04 · 4.
   Compare two repairs](brief.md#exlab-07ex-04)
-- Software Project — Changed acceptance criteria
-
-Can the total be right when the choices are wrong?
 
 ## Lecture · 90 min
+
+Can the total be right when the choices are wrong?
 
 > **Problem.**
 > In poll 41, voter 8 chose A and voter 9 chose B.
@@ -59,14 +58,6 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 25 min — 4.
   Compare two repairs
 
-**Target Bloom level** · Analyze
-
-## Depth limit
-
-Adapt supplied filters and interpret a supplied join.
-Keep the replay local.
-No patch deployment, debugger inspection or schema design is scheduled.
-
 ## Weekly intent and evidence
 
 Compare the [plan](plan.ncl) with mapped opportunities.
@@ -78,7 +69,7 @@ Missing checks invite review only.
 
 Undecided — knowledge, competencies, tools.
 
-- Background · CMP:trace-behavior — Prior request correlation and persistence practice expected. ([design/plans/plan/PLAN-07/plan.ncl · background](../../../../design/plans/plan/PLAN-07/plan.ncl)).
+- Background · CMP:trace-behavior — Prior request correlation and persistence practice expected. ([design/plans/plan/PLAN-07/plan.ncl · inputs.assumed.background](../../../../design/plans/plan/PLAN-07/plan.ncl)).
   Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W5 quiz · CHECK@QUIZ-05//q1](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution.<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Check · [W6 quiz · CHECK@QUIZ-06//q2](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution.<br>Check · [W6 quiz · CHECK@QUIZ-06//q5](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
@@ -90,6 +81,9 @@ Undecided — knowledge, competencies, tools.
 ### Expected and scheduled outcomes
 
 Predict the tally for another poll, adapt the supplied filter and explain what the original check missed.
+Adapt supplied filters and interpret a supplied join.
+Keep the replay local.
+No patch deployment, debugger inspection or schema design is scheduled.
 Undecided — tools.
 
 Introductions include demonstrations.
@@ -639,9 +633,6 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
 ## Curriculum inventory
 
-Assume prior practice with persistence and request correlation.
-[Finding the vote handler](../../../curriculum/week-7.md#finding-the-vote-handler) is required on the first attempt.
-Earlier practice remains unverified.
 Local Lecture Polls, PostgreSQL, browser, psql and locked Python environment.
 Locked dependencies and a seeded database.
 Read-only SQL and the account join.
@@ -696,6 +687,8 @@ See [course progression](../../../curriculum/progression.md) for introductions, 
 
 ## Instructor guide
 
+[Finding the vote handler](../../../curriculum/week-7.md#finding-the-vote-handler) is required on the first attempt.
+Earlier practice remains unverified.
 Run Lecture Polls locally and verify the starting state.
 Attempt individually.
 Record progress at ten minutes or the first hint.

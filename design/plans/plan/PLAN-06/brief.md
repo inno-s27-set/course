@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-06/plan.ncl or its imports instead.
 Regenerate with render_briefs.py.
 -->
 
-# Week 6 · A valid vote change gets the wrong status
+# Week 6 · PLAN-06
 
 Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)
 

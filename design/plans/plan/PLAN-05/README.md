@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-05/plan.ncl or its imports instead.
 Regenerate with render_scope.py.
 -->
 
-# PLAN-05 · A teacher cannot close their own poll
+# PLAN-05 · Week 5
 
 [Week 5](../../README.md) · [Edit plan](plan.ncl)
 
@@ -22,7 +22,6 @@ Quiz — QUIZ-05
   Trace a teacher session](brief.md#exlab-05ex-02), [EX@LAB-05//EX-03 · 3.
   Inspect the ownership check](brief.md#exlab-05ex-03), [EX@LAB-05//EX-04 · 4.
   Check both teachers](brief.md#exlab-05ex-04)
-- Software Project — Customer access
 
 ## Lecture · 90 min
 
@@ -52,13 +51,6 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 40 min — 4.
   Check both teachers
 
-**Target Bloom level** · Analyze
-
-## Depth limit
-
-Inspect the browser and API with disposable accounts.
-Defer frontend development and implementing authentication.
-
 ## Weekly intent and evidence
 
 Compare the [plan](plan.ncl) with mapped opportunities.
@@ -71,12 +63,14 @@ Missing checks invite review only.
 Undecided — knowledge, competencies, tools.
 
 - Background · CMP:trace-behavior — Staging precedes this investigation.
-  Prior request tracing does not establish session or ownership knowledge. ([design/plans/plan/PLAN-05/plan.ncl · requires, limit](../../../../design/plans/plan/PLAN-05/plan.ncl)).
+  Prior request tracing does not establish session or ownership knowledge. ([design/plans/plan/PLAN-05/plan.ncl · requires, outcomes.expected.scope](../../../../design/plans/plan/PLAN-05/plan.ncl)).
   Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
 
 ### Expected and scheduled outcomes
 
 Distinguish missing authentication from denied access on a changed request.
+Inspect the browser and API with disposable accounts.
+Defer frontend development and implementing authentication.
 Undecided — competencies.
 
 Introductions include demonstrations.

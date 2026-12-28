@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-02/plan.ncl or its imports instead.
 Regenerate with render_briefs.py.
 -->
 
-# Week 2 · The teacher still sees the wrong poll results after a merge
+# Week 2 · PLAN-02
 
 Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)
 

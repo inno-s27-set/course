@@ -34,7 +34,7 @@ class ProblemTests(unittest.TestCase):
             course = Path(folder)
             plan = course / "design/plans/plan/PLAN-01/plan.ncl"
             plan.parent.mkdir(parents=True)
-            plan.write_text('{ title = "Vote", problem = ' + CASE
+            plan.write_text('{ problem = ' + CASE
                             + ', lab = import "../../../../labs/lab-01/lab/lab.ncl" }')
             with self.assertRaisesRegex(ValueError, "lab-01/lab/lab.ncl"):
                 discover(course)

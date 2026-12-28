@@ -75,6 +75,18 @@ class ReviewTests(unittest.TestCase):
             self.assertIn(criterion["criterion"], db.execute(
                 "SELECT body FROM item WHERE id=?", (criterion["target"],)).fetchone()[0])
 
+    def test_scheduled_lab_without_lecture_reports_missing_source(self):
+        del self.plans["access"]["lecture"]
+        with self.assertRaisesRegex(ValueError, "Missing lecture.*access"):
+            self.build()
+
+    def test_instructor_reference_must_link_to_design_markdown(self):
+        guide = self.plans["setup"]["lab"]["instructor"]
+        for path in ("../README.md", "plans/plan.ncl", "delivery/missing.md"):
+            guide["reference"] = path
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "Invalid instructor reference"):
+                self.build()
+
     def test_schedule_and_links(self):
         db = self.build()
         self.assertEqual(db.execute(

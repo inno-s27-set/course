@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-03/plan.ncl or its imports instead.
 Regenerate with render_briefs.py.
 -->
 
-# Week 3 · Votes disappear when a container is replaced
+# Week 3 · PLAN-03
 
 Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)
 

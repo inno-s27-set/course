@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-07/plan.ncl or its imports instead.
 Regenerate with render_briefs.py.
 -->
 
-# Week 7 · Why does Ana’s vote still count for A after the total is fixed?
+# Week 7 · PLAN-07
 
 Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)
 

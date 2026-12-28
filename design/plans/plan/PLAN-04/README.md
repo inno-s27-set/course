@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-04/plan.ncl or its imports instead.
 Regenerate with render_scope.py.
 -->
 
-# PLAN-04 · The service responds on the VM but the laptop cannot reach it
+# PLAN-04 · Week 4
 
 [Week 4](../../README.md) · [Edit plan](plan.ncl)
 
@@ -25,7 +25,6 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
   Verify the running build](brief.md#exlab-04ex-01), [EX@LAB-04//EX-02 · 2.
   Trace the unreachable request](brief.md#exlab-04ex-02), [EX@LAB-04//EX-03 · 3.
   Retest the route](brief.md#exlab-04ex-03)
-- Software Project — Release verification
 
 ## Lecture · 90 min
 
@@ -54,13 +53,6 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 30 min — 3.
   Retest the route
 
-**Target Bloom level** · Analyze
-
-## Depth limit
-
-Use the assigned IP and port.
-Defer DNS administration, TLS provisioning and production operations.
-
 ## Weekly intent and evidence
 
 Compare the [plan](plan.ncl) with mapped opportunities.
@@ -76,7 +68,7 @@ Undecided — knowledge, competencies.
 
 - `TOOL@TOPIC:shell//terminal-and-shell` · Earlier weeks — Demonstration · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned<br>Demonstration · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.<br>Practice · [W1 lab · OP@LAB-01//EX-03//ACT:capture//capture](../../../../labs/lab-01/lab/exercises/exercise-03/README.md#capture-each-run) · planned · guided · procedure · Redirect the streams and save the status before printing either file. · Model immediate status capture.<br>Demonstration · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
 - Background · CMP:verify-deployment — Prior staging use and patch application expected.
-  No individual verification supplied. ([design/plans/plan/PLAN-04/plan.ncl · background](../../../../design/plans/plan/PLAN-04/plan.ncl)).
+  No individual verification supplied. ([design/plans/plan/PLAN-04/plan.ncl · inputs.assumed.background](../../../../design/plans/plan/PLAN-04/plan.ncl)).
   Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W3 quiz · CHECK@QUIZ-03//q3](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Compare deployed and merged revisions · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution.<br>Check · [W3 quiz · CHECK@QUIZ-03//q4](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply · Select a check covering both deployed links · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution.
@@ -101,6 +93,8 @@ Undecided — knowledge, competencies.
 ### Expected and scheduled outcomes
 
 Match the staging checkout to the intended revision and explain which path each probe tests.
+Use the assigned IP and port.
+Defer DNS administration, TLS provisioning and production operations.
 
 Introductions include demonstrations.
 Incidental tool use earns no practice credit.
@@ -460,7 +454,6 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
 ## Curriculum inventory
 
-Students have applied a patch and used staging in the persistence investigation.
 Assigned staging VM and laptop.
 Host, requested commit, SSH, build and identity commands.
 Host-labelled curl commands, known poll ID, diagram and filtered viewer.

@@ -1,5 +1,6 @@
 let contracts = import "../contracts.ncl" in
 {
+  question | optional | contracts.text,
   problem | optional | contracts.problem,
   minutes | optional | std.number.PosNat,
   focus | optional | String,

@@ -9,7 +9,11 @@ let r = import "../../../registry.ncl" in
       { item = r.concepts.authorization, actions = ["apply"] },
     ],
     tools = [r.tools.browser-devtools],
-    scope = "Distinguish missing authentication from denied access on a changed request.",
+    scope = m%"
+      Distinguish missing authentication from denied access on a changed request.
+      Inspect the browser and API with disposable accounts.
+      Defer frontend development and implementing authentication.
+    "%,
   },
   practice-evidence = [
     {
@@ -28,11 +32,7 @@ let r = import "../../../registry.ncl" in
   quiz = "QUIZ-05",
   key = "access",
   status = "draft",
-  title = "A teacher cannot close their own poll",
-  swp = "Customer access",
   requires = ["staging"],
-  level = "Analyze",
-  limit = "Inspect the browser and API with disposable accounts. Defer frontend development and implementing authentication.",
   lecture = import "../../../../lectures/lecture-05/session.ncl",
   lab = import "../../../../labs/lab-05/lab/lab.ncl",
 }

@@ -12,7 +12,7 @@ from format_views import format_page
 from render.render_scope import render_pilot
 from render.progression import ROLES, level_events
 from plans import check_format, knowledge_objectives
-from plans import ACTIVITY_ID, OPERATION_ID, SLUG, check_levels, check_targets, competency_page, target_parts
+from plans import instructor, ACTIVITY_ID, OPERATION_ID, SLUG, check_levels, check_targets, competency_page, target_parts
 from plans import CURRICULUM, HELPERS, export_nickel, generated_notice, load_plans, validate
 
 
@@ -34,9 +34,11 @@ def model(plans, pilot, data):
     validate(plans)
     render_pilot(pilot)
     targets = data["targets"]
-    if targets.keys() != {k for k, w in plans.items() if "level" in w}:
+    if targets.keys() != {k for k, w in plans.items() if w.get("lab", {}).get("tasks")}:
         raise ValueError("Each scheduled problem needs one exit target")
     for key, plan in plans.items():
+        if key in targets and key != "defense" and not plan.get("lecture"):
+            raise ValueError(f"Missing lecture for scheduled lab in {key}")
         if "checks" not in plan:
             continue
         profiles = data["pilot"] if key == pilot["key"] else data.get("checks", {}).get(key, {})
@@ -122,15 +124,14 @@ def populate(db, plans, pilot, data, targets):
         number = plan["week"]
         db.execute("INSERT INTO session VALUES(?,?)", (number, plan.get("lab", {}).get("minutes")))
         if key not in targets:
-            add(key, "Draft", plan["title"], plan.get("question") or plan["problem"]["observed"])
+            add(key, "Draft", plan["id"], plan.get("lecture", {}).get("question") or plan.get("problem", {}).get("observed") or plan["status"])
             continue
         t = targets[key]
         focus = (plan.get("lecture") or plan["lab"])["focus"]
         add(key, "Competency", t["name"], t["task"], t["why"],
-            "SWP 2026 · " + t["source"], plan["title"], "Session focus · " + focus,
+            "SWP 2026 · " + t["source"], "Session focus · " + focus,
             profiles.get(key, profiles["routine"]),
-            plan["limit"], *criteria.get(key, []), "Gap · " + t["gap"],
-            level=plan["level"])
+            plan["outcomes"]["expected"]["scope"], *criteria.get(key, []), "Gap · " + t["gap"])
         connect(key, "requires", plan["requires"])
         if plan.get("activities"):
             for ref, exercise in plan["exercises"].items():
@@ -237,7 +238,7 @@ def add_progression(db, plans, data, assessed):
                 reviewed.add(ref)
         for ref in sorted(practice - reviewed):
             add(ref, key, "Unknown support", "Decision ownership has not been reviewed.")
-        help_text = plan.get("help") or data["profiles"].get(key)
+        help_text = instructor(plan).get("help") or data["profiles"].get(key)
         if help_text:
             for ref in sorted(practice):
                 add(ref, key, "Plan support", help_text)
@@ -389,7 +390,7 @@ def html(db, pilot):
     return ((HELPERS / "review.template.html").read_text().replace("@notice@", notice)
             .replace("@schedule@", nav)
             .replace("@pilot-week@", str(number)).replace("@options@", options)
-            .replace("@help@", clean(pilot["help"]))
+            .replace("@help@", clean(instructor(pilot).get("help", "")))
             .replace("@cards@", "\n".join(cards)))
 
 

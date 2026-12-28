@@ -17,8 +17,6 @@ See the [quiz guide](assessment/assessment.md#quiz-weights) and [worked practice
 
 ## Week 1
 
-A teammate cannot start the application
-
 Quiz 1 in session 2 covers week 1 only.
 
 | Where   | Material to revisit                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Action to review                                                                                         |
@@ -43,8 +41,6 @@ Quiz 1 in session 2 covers week 1 only.
 
 ## Week 2
 
-The teacher still sees the wrong poll results after a merge
-
 Quiz 2 in session 3 draws four questions from week 2’s lecture and lab and one from any earlier week ([week 1](#week-1)).
 
 | Where   | Material to revisit                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Action to review                                                                                  |
@@ -67,8 +63,6 @@ Quiz 2 in session 3 draws four questions from week 2’s lecture and lab and one
 | Lab     | [Communicate evidence for a decision](competencies/cmp/communicate-evidence.md)                                                                                                                                                                                                                                                                                                                                                                                                                   | Distinguish prediction, observation and interpretation                                            |
 
 ## Week 3
-
-Votes disappear when a container is replaced
 
 Quiz 3 in session 4 draws four questions from week 3’s lecture and lab and one from any earlier week ([week 1](#week-1), [week 2](#week-2)).
 
@@ -94,8 +88,6 @@ Quiz 3 in session 4 draws four questions from week 3’s lecture and lab and one
 
 ## Week 4
 
-The service responds on the VM but the laptop cannot reach it
-
 Quiz 4 in session 5 draws four questions from week 4’s lecture and lab and one from any earlier week ([week 1](#week-1), [week 2](#week-2), [week 3](#week-3)).
 
 | Where   | Material to revisit                                                                                                                                                                                                                                                                                                            | Action to review                                                                                                                                                                                                                                                                                                                                                               |
@@ -115,8 +107,6 @@ Quiz 4 in session 5 draws four questions from week 4’s lecture and lab and one
 
 ## Week 5
 
-A teacher cannot close their own poll
-
 Quiz 5 in session 6 draws four questions from week 5’s lecture and lab and one from any earlier week ([week 1](#week-1), [week 2](#week-2), [week 3](#week-3), [week 4](#week-4)).
 
 | Where   | Material to revisit                                                                                                                                                                                                                              | Action to review               |
@@ -126,8 +116,6 @@ Quiz 5 in session 6 draws four questions from week 5’s lecture and lab and one
 
 ## Week 6
 
-A valid vote change gets the wrong status
-
 Quiz 6 in session 7 draws four questions from week 6’s lecture and lab and one from any earlier week ([week 1](#week-1), [week 2](#week-2), [week 3](#week-3), [week 4](#week-4), [week 5](#week-5)).
 
 | Where   | Material to revisit                                                                                                                                                                                               | Action to review               |
@@ -136,8 +124,6 @@ Quiz 6 in session 7 draws four questions from week 6’s lecture and lab and one
 | Lecture | [Python debugger](../wiki/backend.md#python-debugger)                                                                                                                                                             | Trace the demonstrated steps   |
 
 ## Week 7
-
-Why does Ana’s vote still count for A after the total is fixed?
 
 Quiz 7 in session 8 draws four questions from week 7’s lecture and lab and one from any earlier week ([week 1](#week-1), [week 2](#week-2), [week 3](#week-3), [week 4](#week-4), [week 5](#week-5), [week 6](#week-6)).
 
@@ -185,8 +171,6 @@ Quiz 7 in session 8 draws four questions from week 7’s lecture and lab and one
 
 ## Week 8
 
-CI passes while a changed vote counts for the wrong choice
-
 Quiz 8 in session 9 draws four questions from week 8’s lecture and lab and one from any earlier week ([week 1](#week-1), [week 2](#week-2), [week 3](#week-3), [week 4](#week-4), [week 5](#week-5), [week 6](#week-6), [week 7](#week-7)).
 
 | Where   | Material to revisit                                                                                                                                                                                                                                            | Action to review               |
@@ -195,8 +179,6 @@ Quiz 8 in session 9 draws four questions from week 8’s lecture and lab and one
 | Lecture | [pytest](../wiki/testing.md#pytest)                                                                                                                                                                                                                            | Trace the demonstrated steps   |
 
 ## Week 9
-
-Poll results time out on staging
 
 Quiz 9 in session 10 draws four questions from week 9’s lecture and lab and one from any earlier week ([week 1](#week-1), [week 2](#week-2), [week 3](#week-3), [week 4](#week-4), [week 5](#week-5), [week 6](#week-6), [week 7](#week-7), [week 8](#week-8)).
 
@@ -207,8 +189,6 @@ Quiz 9 in session 10 draws four questions from week 9’s lecture and lab and on
 
 ## Week 10
 
-Investigate a fault and justify a repair
-
 There is no further regular quiz.
 
 | Where   | Material to revisit                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Action to review                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
@@ -217,8 +197,6 @@ There is no further regular quiz.
 | Review  | [Week 6](#week-6), [Week 7](#week-7), [Week 8](#week-8)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Revisit one incident and compare two earlier choices under changed constraints. Explain which benefit is lost and which cost remains. Reproduce the failure and the single-A comparison case from the same faulty revision and seed, match the response to its log event by request ID, and predict what each candidate repair returns before running it. Choose an input that distinguishes the candidates -- a lone A vote separates the correct tally from a repair that special-cases two votes -- then verify the chosen repair against FR-005 on both original cases and report predictions, observations and limits. |
 
 ## Week 11
-
-A maintainer challenges the explanation for a defect
 
 There is no further regular quiz.
 

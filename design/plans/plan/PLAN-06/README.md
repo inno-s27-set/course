@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-06/plan.ncl or its imports instead.
 Regenerate with render_scope.py.
 -->
 
-# PLAN-06 · A valid vote change gets the wrong status
+# PLAN-06 · Week 6
 
 [Week 6](../../README.md) · [Edit plan](plan.ncl)
 
@@ -22,7 +22,6 @@ Quiz — QUIZ-06
   Trace a vote change](brief.md#exlab-06ex-02), [EX@LAB-06//EX-03 · 3.
   Check the status repair](brief.md#exlab-06ex-03), [EX@LAB-06//EX-04 · 4.
   Test a switch after closure](brief.md#exlab-06ex-04)
-- Software Project — Maintenance and architecture
 
 ## Lecture · 90 min
 
@@ -50,13 +49,6 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 35 min — 4.
   Test a switch after closure
 
-**Target Bloom level** · Apply
-
-## Depth limit
-
-Navigate supplied code and make a small change.
-Defer designing a new architecture and writing ADRs.
-
 ## Weekly intent and evidence
 
 Compare the [plan](plan.ncl) with mapped opportunities.
@@ -75,6 +67,8 @@ Undecided — knowledge, competencies, tools.
 ### Expected and scheduled outcomes
 
 Pause a second request and explain the result from the caller and the value at the decision.
+Navigate supplied code and make a small change.
+Defer designing a new architecture and writing ADRs.
 Undecided — knowledge, competencies.
 
 Introductions include demonstrations.

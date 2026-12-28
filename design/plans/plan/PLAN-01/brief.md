@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-01/plan.ncl or its imports instead.
 Regenerate with render_briefs.py.
 -->
 
-# Week 1 · A teammate cannot start the application
+# Week 1 · PLAN-01
 
 Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)
 

@@ -17,6 +17,9 @@ Use the [instructor lifecycle](lifecycle.md) to check out sources, prepare a rel
 | Course design  | Shared [lab](lab.ncl) and [exercise](exercise.ncl) contracts, authoring conventions and instructor procedures                       |
 | Course tooling | Validation, rendering, release staging and [tests of those operations](../helpers/tests/test_labs.py), including the public fixture |
 
+Keep course-wide instructor procedures and per-lab preparation in the course.
+See the [Lab 01 guide](instructor/lab-01.ncl) for activity-specific staff tools and the [plan authoring guide](../helpers/README.md#edit-a-teaching-plan) for delivery and assessment sources.
+
 Students start at the root README of the published lab repository.
 Explain the purpose, prerequisites, setup and verification there.
 Link each exercise and show how to reset the environment, submit evidence and get help.

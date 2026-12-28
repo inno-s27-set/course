@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-11/plan.ncl or its imports instead.
 Regenerate with render_scope.py.
 -->
 
-# PLAN-11 · A maintainer challenges the explanation for a defect
+# PLAN-11 · Week 11
 
 [Week 11](../../README.md) · [Edit plan](plan.ncl)
 
@@ -17,7 +17,6 @@ Prerequisites — [PLAN-10](../PLAN-10/README.md)
 - Implementation — [Instructor brief](brief.md)
 - Lab exercises — No exercises linked yet
 - [Instructor notes](../../../assessment/exam.md)
-- Software Project — Technical handover
 
 ## Defense · 180 min
 
@@ -26,14 +25,6 @@ Respond to a changed input, requirement or observation under the same independen
 
 - 150 min — Time 25 individual slots of six minutes each, including scoring and transitions
 - 30 min — Allow for delays and overruns
-
-**Target Bloom level** · Analyze
-
-## Depth limit
-
-Students may consult all diffs and choose their tools.
-Students who pass early in lab 10 are excused.
-Slot length remains provisional.
 
 ## Weekly intent and evidence
 
@@ -60,6 +51,9 @@ Undecided — knowledge, competencies, tools.
 
 Reproduce decisive evidence with tools of your choice.
 Predict both repairs on a changed case and choose a distinguishing check.
+Students may consult all diffs and choose their tools.
+Students who pass early in lab 10 are excused.
+Slot length remains provisional.
 Undecided — knowledge, competencies.
 None selected — tools.
 

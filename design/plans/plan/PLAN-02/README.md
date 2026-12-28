@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-02/plan.ncl or its imports instead.
 Regenerate with render_scope.py.
 -->
 
-# PLAN-02 · The teacher still sees the wrong poll results after a merge
+# PLAN-02 · Week 2
 
 [Week 2](../../README.md) · [Edit plan](plan.ncl)
 
@@ -25,11 +25,10 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
   Review the correction](brief.md#exlab-02ex-03), [EX@LAB-02//EX-04 · 4.
   Check staging](brief.md#exlab-02ex-04)
 - [Instructor notes](../../../delivery/collaboration.md)
-- Software Project — Individual contributions
-
-Did the tested merge answer both results links?
 
 ## Lecture · 90 min
+
+Did the tested merge answer both results links?
 
 > **Problem.**
 > In poll 17 Ana switches from A to B.
@@ -58,13 +57,6 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 30 min — 4.
   Check staging
 
-**Target Bloom level** · Apply
-
-## Depth limit
-
-Read a supplied workflow.
-Defer advanced history repair and grading written reviews.
-
 ## Weekly intent and evidence
 
 Compare the [plan](plan.ncl) with mapped opportunities.
@@ -88,6 +80,8 @@ Undecided — competencies.
 ### Expected and scheduled outcomes
 
 Use the supplied correction and commands to match approval, branch and main checks and both external responses to their revisions before and after deployment.
+Read a supplied workflow.
+Defer advanced history repair and grading written reviews.
 
 Introductions include demonstrations.
 Incidental tool use earns no practice credit.
@@ -365,7 +359,6 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
 ## Curriculum inventory
 
-Repeat Week 1 startup and the latest-choice rule before comparing Git and process IDs.
 Provide the two-commit release, reviewer, marked Actions logs, staging URL, SSH access and evidence columns.
 Model a response row and mark the checkout step.
 Arrange a replacement reviewer or prepared fork and record missing individual steps.
@@ -402,8 +395,8 @@ See [course progression](../../../curriculum/progression.md) for introductions, 
 
 ## Instructor guide
 
-Reserve 80 minutes for routine work including fork and VM access, quiz and submission.
-Use 10 minutes for the control, 25 for the regression, 35 for review and 30 for staging.
+Repeat Week 1 startup and the latest-choice rule before comparing Git and process IDs.
+Include fork and VM access, the quiz and submission in the shared routine.
 The 180-minute lab includes 100 minutes for the 4 exercises and 80 minutes for the shared routine.
 Rehearse with two accounts and a teaching VM before release.
 Check branch rules, runner delays, SSH access, proxy routing and reset time.

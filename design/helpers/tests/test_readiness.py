@@ -51,6 +51,17 @@ class ReadinessTests(unittest.TestCase):
         self.assertIn("Reviewed absence", page)
         self.assertIn("Inapplicable to the defense", page)
 
+    def test_staff_supply_can_be_known_empty(self):
+        tools = self.plan["lab"]["instructor"]["staff-tools"]
+        tools["ACT@LAB-03//EX-02//recover"] = []
+        self.assertNotIn("staff-tools unknown", design_gaps(self.plan, self.profiles)[2])
+        del tools["ACT@LAB-03//EX-02//recover"]
+        self.assertIn("staff-tools unknown", design_gaps(self.plan, self.profiles)[2])
+
+    def test_staff_supply_is_unknown_for_an_exercise_without_activities(self):
+        self.plan["exercises"]["EX@LAB-03//EX-05"] = dict(implementation="draft")
+        self.assertIn("staff-tools unknown", design_gaps(self.plan, self.profiles)[2])
+
     def test_paper_question_and_partial_checkpoint(self):
         question = self.plan["quiz-questions"][0]
         check = self.plan["checks"][0]
@@ -129,6 +140,10 @@ class ReadinessTests(unittest.TestCase):
                 (root / path).write_text("{}")
                 paths.append(path)
             previous = input_revision(self.plan, self.profiles, {}, root)
+            self.plan["lab"]["instructor"]["delivery"] = "Rehearse the reset."
+            changed = input_revision(self.plan, self.profiles, {}, root)
+            self.assertNotEqual(previous, changed)
+            previous = changed
             self.profiles["CHECK@LAB-03//EX-04//mount-demo"] = ["Agreed", "Sample"]
             changed = input_revision(self.plan, self.profiles, {}, root)
             self.assertNotEqual(previous, changed)

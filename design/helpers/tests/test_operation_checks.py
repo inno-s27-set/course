@@ -129,7 +129,7 @@ def test_lab_schedule_qualifies_exercise_checks(tmp_path):
 def test_only_exercises_and_quizzes_define_checks(tmp_path, owner, field):
     path = tmp_path / "owner.ncl"
     if owner == "plans/plan":
-        body = 'title = "Trace", quiz = "QUIZ-04", candidates = ["EX@LAB-04//EX-03"]'
+        body = 'quiz = "QUIZ-04", candidates = ["EX@LAB-04//EX-03"]'
     else:
         body = f'''id = "LAB-04", minutes = 10, environment = "Local", stack = [],
                    exercises.EX-03 = (import "{FIXTURE}").exercise'''

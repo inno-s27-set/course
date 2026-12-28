@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-09/plan.ncl or its imports instead.
 Regenerate with render_briefs.py.
 -->
 
-# Week 9 · Poll results time out on staging
+# Week 9 · PLAN-09
 
 Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)
 

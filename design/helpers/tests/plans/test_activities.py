@@ -79,8 +79,8 @@ class ActivityTests(PlanTestCase):
                          .replace('supplied = ["', 'supplied = ["New materials. ', 1))
         trace.write_text(trace.read_text().replace('Attempt individually.', 'New hint. Attempt individually.', 1))
         plan = export_nickel(self.records / "PLAN-07/plan.ncl")
-        self.assertIn("New materials.", plan["materials"])
-        self.assertIn("New hint.", plan["instructions"])
+        self.assertIn("New materials.", plan["lab"]["instructor"]["materials"])
+        self.assertIn("New hint.", plan["lab"]["instructor"]["instructions"])
         baseline = plan["lab"]["exercises"]["EX-01"]["checkpoint"]["checks"][0]
         self.assertIn("New seed.", plan["lab"]["exercises"]["EX-01"]["capabilities"]["baseline"])
         self.assertNotIn("software-need", baseline)

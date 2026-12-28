@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-10/plan.ncl or its imports instead.
 Regenerate with render_briefs.py.
 -->
 
-# Week 10 · Investigate a fault and justify a repair
+# Week 10 · PLAN-10
 
 Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)
 

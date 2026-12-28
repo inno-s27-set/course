@@ -69,7 +69,7 @@ def render(course):
              "[worked practice question](assessment/assessment.md#practice-example-for-session-8).", ""]
     for plan in plans:
         week = plan["week"]
-        lines.extend([f"## Week {week}", "", plan["title"], ""])
+        lines.extend([f"## Week {week}", ""])
         if week == 1:
             lines.append("Quiz 1 in session 2 covers week 1 only.")
         elif week <= 9:

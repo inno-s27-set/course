@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-01/plan.ncl or its imports instead.
 Regenerate with render_scope.py.
 -->
 
-# PLAN-01 · A teammate cannot start the application
+# PLAN-01 · Week 1
 
 [Week 1](../../README.md) · [Edit plan](plan.ncl)
 
@@ -22,11 +22,10 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
   Run the vote counter](brief.md#exlab-01ex-02), [EX@LAB-01//EX-03 · 3.
   Diagnose a failed run](brief.md#exlab-01ex-03)
 - [Instructor notes](../../../delivery/lab-lifecycle.md)
-- Software Project — Runnable foundation
-
-Did the tally start, and did it count the latest vote?
 
 ## Lecture · 90 min
+
+Did the tally start, and did it count the latest vote?
 
 > **Problem.**
 > A teammate clones Lecture Polls and tries to run the vote counter for one voter who switches from A to B.
@@ -50,13 +49,6 @@ Finish by running a known revision from a fresh checkout and recording any step 
 - 45 min — 3.
   Diagnose a failed run
 
-**Target Bloom level** · Apply
-
-## Depth limit
-
-Use the platform guide.
-Defer Nix authoring and independent Git recovery.
-
 ## Weekly intent and evidence
 
 Compare the [plan](plan.ncl) with mapped opportunities.
@@ -75,6 +67,8 @@ Undecided — knowledge, competencies, tools.
 ### Expected and scheduled outcomes
 
 Use the supplied commands locally, predict both counts and distinguish a missing script from a completed run with stale A by citing both streams and status.
+Use the platform guide.
+Defer Nix authoring and independent Git recovery.
 
 Introductions include demonstrations.
 Incidental tool use earns no practice credit.
@@ -276,8 +270,6 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
 ## Curriculum inventory
 
-Assume prior programming only.
-Model Bash lookup and dictionary assignment before practice.
 Supply a platform guide, release SHA, fork URL, locked shell, tally, capture commands and reversible change.
 Staff guide installation and patch application.
 A blocked learner may trace on paper or observe a partner while awaiting a local retry.
@@ -315,9 +307,8 @@ See [course progression](../../../curriculum/progression.md) for introductions, 
 
 ## Instructor guide
 
-Reserve 65 minutes for checkout and 45 for recovery under the [setup allocation](../../../course-decisions/cdr/allocate-lab-time.md).
-Lab 0 shares that allowance.
-Protect 25 minutes for Python and 45 for diagnosis, review and reset.
+Model Bash lookup and dictionary assignment before practice.
+Lab 0 shares the [setup allocation](../../../course-decisions/cdr/allocate-lab-time.md) with checkout and recovery.
 Allow 180 minutes for the 3 exercises.
 Record setup and recovery time separately per machine.
 Check the platform guide, download delays and concurrent support demand before release.

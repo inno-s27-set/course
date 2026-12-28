@@ -8,7 +8,7 @@ from dataclasses import dataclass
 import re
 
 from format_views import format_page
-from plans import (CURRICULUM, HELPERS, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
+from plans import (staff_supply, CURRICULUM, HELPERS, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
                    assessed_tool_operations, check_tools, load_registry, operation_tools, operation_ref_for_step, scheduled, validate_operation, wiki_path)
 from render.render_competencies import load_competencies
 
@@ -47,7 +47,8 @@ def coverage(plan, profiles, tools):
             operations = ", ".join(op["id"] for op in evidence[ref]) if evidence else ""
             uses.append(Use(category, ref, source, detail, operations))
 
-    record("Staff supply", plan.get("staff-tools"), "staff-tools")
+    for activity, refs in staff_supply(plan):
+        record("Staff supply", refs, activity)
     lecture = plan.get("lecture", {})
     for category in ("Mentioned", "Demonstrated"):
         record(category, lecture.get(category.lower() + "-tools"), "lecture")
@@ -121,8 +122,6 @@ def source_lines(path, activities=()):
     for number, line in enumerate(path.read_text().splitlines(), 1):
         if re.match(r"^\s*lecture\s*=", line):
             lines["lecture"] = number
-        elif re.match(r"^\s*staff-tools\s*=", line):
-            lines["staff-tools"] = number
         elif match := re.match(r"""^\s*id\s*=\s*["']([^"']+)["']""", line):
             lines[match[1]] = number
         elif match := re.match(r"^\s*([a-z][a-z0-9-]*)\s*=\s*\{", line):
@@ -161,7 +160,9 @@ def render(plans, data, root=None):
         for use in uses:
             anchor = f"#L{anchors[use.source]}" if use.source in anchors else ""
             link = f"[W{number} · {use.source}](../plans/{path}{anchor})"
-            if use.source.startswith("ACT@") and exercise_part(use.source) in plan.get("exercises", {}):
+            if use.category == "Staff supply":
+                link = f"[W{number} · {use.source}](../labs/instructor/lab-{number:02}.ncl)"
+            elif use.source.startswith("ACT@") and exercise_part(use.source) in plan.get("exercises", {}):
                 link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#operations-and-tools)"
             elif root and not anchor and any(c["id"] == use.source for c in plan.get("checks", [])):
                 link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#assessment-coverage)"

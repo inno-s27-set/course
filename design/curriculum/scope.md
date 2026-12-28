@@ -63,7 +63,8 @@ Measure [marking and preparation time](../assessment/grading.md#pilot-before-set
 
 ## How to read the weekly checks
 
-Each weekly summary gives a target Bloom level and a depth limit.
+Each weekly summary gives the expected scope.
+See the weekly plan for the actions students should perform with each knowledge item.
 Exercise checkpoints and individual quiz questions define the checks.
 Compare the [indicator progression](progression.md) from detailed plans with the [course expectations](expectations.md).
 Students can consult the wiki and discuss lab work in pairs.
@@ -112,7 +113,7 @@ The provisional [passing criteria](../assessment/assessment.md#passing-criteria)
 Confirm whether SET is pass/fail or awards a grade and whether the university permits this threshold.
 Keep exam minimums provisional pending [timing, TA agreement and institutional review](../assessment/grading.md#pilot-before-setting-policy).
 
-## Week 1 — A teammate cannot start the application
+## Week 1
 
 [PLAN-01](../plans/plan/PLAN-01/README.md) · draft · Prerequisite weeks — none
 
@@ -125,11 +126,9 @@ Diagnose a failed run](../plans/plan/PLAN-01/brief.md#exlab-01ex-03)
 
 [Instructor notes](../delivery/lab-lifecycle.md)
 
-Software Project — Runnable foundation
+**Lecture · 90 min**
 
 Did the tally start, and did it count the latest vote?
-
-**Lecture · 90 min**
 
 > **Problem.**
 > A teammate clones Lecture Polls and tries to run the vote counter for one voter who switches from A to B.
@@ -153,12 +152,13 @@ Finish by running a known revision from a fresh checkout and recording any step 
 - 45 min — 3.
   Diagnose a failed run
 
-**Target Bloom level** · Apply
+**Expected scope**
 
-**Depth limit** — Use the platform guide.
+Use the supplied commands locally, predict both counts and distinguish a missing script from a completed run with stale A by citing both streams and status.
+Use the platform guide.
 Defer Nix authoring and independent Git recovery.
 
-## Week 2 — The teacher still sees the wrong poll results after a merge
+## Week 2
 
 [PLAN-02](../plans/plan/PLAN-02/README.md) · draft · Prerequisite weeks — 1
 
@@ -172,11 +172,9 @@ Check staging](../plans/plan/PLAN-02/brief.md#exlab-02ex-04)
 
 [Instructor notes](../delivery/collaboration.md)
 
-Software Project — Individual contributions
+**Lecture · 90 min**
 
 Did the tested merge answer both results links?
-
-**Lecture · 90 min**
 
 > **Problem.**
 > In poll 17 Ana switches from A to B.
@@ -205,12 +203,13 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 30 min — 4.
   Check staging
 
-**Target Bloom level** · Apply
+**Expected scope**
 
-**Depth limit** — Read a supplied workflow.
+Use the supplied correction and commands to match approval, branch and main checks and both external responses to their revisions before and after deployment.
+Read a supplied workflow.
 Defer advanced history repair and grading written reviews.
 
-## Week 3 — Votes disappear when a container is replaced
+## Week 3
 
 [PLAN-03](../plans/plan/PLAN-03/README.md) · draft · Prerequisite weeks — 1, 2
 
@@ -221,8 +220,6 @@ Start the recovery environment](../plans/plan/PLAN-03/brief.md#exlab-03ex-01), [
 Recover a stalled save](../plans/plan/PLAN-03/brief.md#exlab-03ex-02), [EX@LAB-03//EX-03 · 3.
 Compare restart and replacement](../plans/plan/PLAN-03/brief.md#exlab-03ex-03), [EX@LAB-03//EX-04 · 4.
 Verify the storage repair](../plans/plan/PLAN-03/brief.md#exlab-03ex-04)
-
-Software Project — Reproducible configuration
 
 **Lecture · 90 min**
 
@@ -250,13 +247,14 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 50 min — 4.
   Verify the storage repair
 
-**Target Bloom level** · Analyze
+**Expected scope**
 
-**Depth limit** — Inspect supplied images and mounts.
+Predict and verify which votes persist under a changed mount configuration.
+Inspect supplied images and mounts.
 Explain automatic cleanup.
 Defer full manual teardown, orchestration and backup administration.
 
-## Week 4 — The service responds on the VM but the laptop cannot reach it
+## Week 4
 
 [PLAN-04](../plans/plan/PLAN-04/README.md) · draft · Prerequisite weeks — 2, 3
 
@@ -266,8 +264,6 @@ Defer full manual teardown, orchestration and backup administration.
 Verify the running build](../plans/plan/PLAN-04/brief.md#exlab-04ex-01), [EX@LAB-04//EX-02 · 2.
 Trace the unreachable request](../plans/plan/PLAN-04/brief.md#exlab-04ex-02), [EX@LAB-04//EX-03 · 3.
 Retest the route](../plans/plan/PLAN-04/brief.md#exlab-04ex-03)
-
-Software Project — Release verification
 
 **Lecture · 90 min**
 
@@ -296,12 +292,13 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 30 min — 3.
   Retest the route
 
-**Target Bloom level** · Analyze
+**Expected scope**
 
-**Depth limit** — Use the assigned IP and port.
+Match the staging checkout to the intended revision and explain which path each probe tests.
+Use the assigned IP and port.
 Defer DNS administration, TLS provisioning and production operations.
 
-## Week 5 — A teacher cannot close their own poll
+## Week 5
 
 [PLAN-05](../plans/plan/PLAN-05/README.md) · draft · Prerequisite weeks — 4
 
@@ -312,8 +309,6 @@ Start the local teacher session](../plans/plan/PLAN-05/brief.md#exlab-05ex-01), 
 Trace a teacher session](../plans/plan/PLAN-05/brief.md#exlab-05ex-02), [EX@LAB-05//EX-03 · 3.
 Inspect the ownership check](../plans/plan/PLAN-05/brief.md#exlab-05ex-03), [EX@LAB-05//EX-04 · 4.
 Check both teachers](../plans/plan/PLAN-05/brief.md#exlab-05ex-04)
-
-Software Project — Customer access
 
 **Lecture · 90 min**
 
@@ -343,12 +338,13 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 40 min — 4.
   Check both teachers
 
-**Target Bloom level** · Analyze
+**Expected scope**
 
-**Depth limit** — Inspect the browser and API with disposable accounts.
+Distinguish missing authentication from denied access on a changed request.
+Inspect the browser and API with disposable accounts.
 Defer frontend development and implementing authentication.
 
-## Week 6 — A valid vote change gets the wrong status
+## Week 6
 
 [PLAN-06](../plans/plan/PLAN-06/README.md) · draft · Prerequisite weeks — 5
 
@@ -359,8 +355,6 @@ Prepare the vote change](../plans/plan/PLAN-06/brief.md#exlab-06ex-01), [EX@LAB-
 Trace a vote change](../plans/plan/PLAN-06/brief.md#exlab-06ex-02), [EX@LAB-06//EX-03 · 3.
 Check the status repair](../plans/plan/PLAN-06/brief.md#exlab-06ex-03), [EX@LAB-06//EX-04 · 4.
 Test a switch after closure](../plans/plan/PLAN-06/brief.md#exlab-06ex-04)
-
-Software Project — Maintenance and architecture
 
 **Lecture · 90 min**
 
@@ -388,12 +382,13 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 35 min — 4.
   Test a switch after closure
 
-**Target Bloom level** · Apply
+**Expected scope**
 
-**Depth limit** — Navigate supplied code and make a small change.
+Pause a second request and explain the result from the caller and the value at the decision.
+Navigate supplied code and make a small change.
 Defer designing a new architecture and writing ADRs.
 
-## Week 7 — Why does Ana’s vote still count for A after the total is fixed?
+## Week 7
 
 [PLAN-07](../plans/plan/PLAN-07/README.md) · draft · Prerequisite weeks — 6, 3
 
@@ -405,11 +400,9 @@ Change a vote](../plans/plan/PLAN-07/brief.md#exlab-07ex-02), [EX@LAB-07//EX-03 
 Explain two wrong results](../plans/plan/PLAN-07/brief.md#exlab-07ex-03), [EX@LAB-07//EX-04 · 4.
 Compare two repairs](../plans/plan/PLAN-07/brief.md#exlab-07ex-04)
 
-Software Project — Changed acceptance criteria
+**Lecture · 90 min**
 
 Can the total be right when the choices are wrong?
-
-**Lecture · 90 min**
 
 > **Problem.**
 > In poll 41, voter 8 chose A and voter 9 chose B.
@@ -435,13 +428,14 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 25 min — 4.
   Compare two repairs
 
-**Target Bloom level** · Analyze
+**Expected scope**
 
-**Depth limit** — Adapt supplied filters and interpret a supplied join.
+Predict the tally for another poll, adapt the supplied filter and explain what the original check missed.
+Adapt supplied filters and interpret a supplied join.
 Keep the replay local.
 No patch deployment, debugger inspection or schema design is scheduled.
 
-## Week 8 — CI passes while a changed vote counts for the wrong choice
+## Week 8
 
 [PLAN-08](../plans/plan/PLAN-08/README.md) · draft · Prerequisite weeks — 2, 7
 
@@ -452,8 +446,6 @@ Run the baseline tests](../plans/plan/PLAN-08/brief.md#exlab-08ex-01), [EX@LAB-0
 Read the passing workflow](../plans/plan/PLAN-08/brief.md#exlab-08ex-02), [EX@LAB-08//EX-03 · 3.
 Test each choice](../plans/plan/PLAN-08/brief.md#exlab-08ex-03), [EX@LAB-08//EX-04 · 4.
 Compare the candidate repairs](../plans/plan/PLAN-08/brief.md#exlab-08ex-04)
-
-Software Project — Release acceptance
 
 **Lecture · 90 min**
 
@@ -483,12 +475,13 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 35 min — 4.
   Compare the candidate repairs
 
-**Target Bloom level** · Evaluate
+**Expected scope**
 
-**Depth limit** — Run and critique supplied tests.
+Show which incorrect tally passes and bound the claim supported by the CI run.
+Run and critique supplied tests.
 Defer building a test suite and designing CI from scratch.
 
-## Week 9 — Poll results time out on staging
+## Week 9
 
 [PLAN-09](../plans/plan/PLAN-09/README.md) · draft · Prerequisite weeks — 4, 6, 8
 
@@ -499,8 +492,6 @@ Check the staging client](../plans/plan/PLAN-09/brief.md#exlab-09ex-01), [EX@LAB
 Trace two requests](../plans/plan/PLAN-09/brief.md#exlab-09ex-02), [EX@LAB-09//EX-03 · 3.
 Count failed requests](../plans/plan/PLAN-09/brief.md#exlab-09ex-03), [EX@LAB-09//EX-04 · 4.
 Evaluate the results report](../plans/plan/PLAN-09/brief.md#exlab-09ex-04)
-
-Software Project — Customer trial support
 
 **Lecture · 90 min**
 
@@ -528,12 +519,13 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 - 25 min — 4.
   Evaluate the results report
 
-**Target Bloom level** · Evaluate
+**Expected scope**
 
-**Depth limit** — Use staff instrumentation and seeded activity.
+Separate duplicate events from failed requests and judge the load report against the requirement.
+Use staff instrumentation and seeded activity.
 Defer alert configuration, tracing setup and load generation.
 
-## Week 10 — Investigate a fault and justify a repair
+## Week 10
 
 [PLAN-10](../plans/plan/PLAN-10/README.md) · draft · Prerequisite weeks — 6, 7, 8
 
@@ -546,8 +538,6 @@ Investigate the failure](../plans/plan/PLAN-10/brief.md#exlab-10ex-03), [EX@LAB-
 Justify and submit a repair](../plans/plan/PLAN-10/brief.md#exlab-10ex-04)
 
 [Instructor notes](../assessment/exam.md)
-
-Software Project — Reproducible bug reports
 
 **Lecture · 90 min**
 
@@ -573,12 +563,13 @@ Choose an input that distinguishes the candidates -- a lone A vote separates the
 - 75 min — 4.
   Justify and submit a repair
 
-**Target Bloom level** · Evaluate
+**Expected scope**
 
-**Depth limit** — Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools.
+Justify the repair choice and verify the original failure and the working comparison independently.
+Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools.
 No AI assistance, peer help or sharing exam work.
 
-## Week 11 — A maintainer challenges the explanation for a defect
+## Week 11
 
 [PLAN-11](../plans/plan/PLAN-11/README.md) · draft · Prerequisite weeks — 10
 
@@ -588,8 +579,6 @@ No AI assistance, peer help or sharing exam work.
 
 [Instructor notes](../assessment/exam.md)
 
-Software Project — Technical handover
-
 **Defense · 180 min**
 
 Reproduce decisive evidence from the frozen submission.
@@ -598,8 +587,10 @@ Respond to a changed input, requirement or observation under the same independen
 - 150 min — Time 25 individual slots of six minutes each, including scoring and transitions
 - 30 min — Allow for delays and overruns
 
-**Target Bloom level** · Analyze
+**Expected scope**
 
-**Depth limit** — Students may consult all diffs and choose their tools.
+Reproduce decisive evidence with tools of your choice.
+Predict both repairs on a changed case and choose a distinguishing check.
+Students may consult all diffs and choose their tools.
 Students who pass early in lab 10 are excused.
 Slot length remains provisional.

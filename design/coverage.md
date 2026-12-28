@@ -2240,16 +2240,16 @@ These scoped assumptions supply no evidence of teaching, checks or individual re
 
 [Plan source](plans/plan/PLAN-03/plan.ncl)
 
-- CMP:prepare-change · Prior patch application, without evidence of independent patch design. · design/plans/plan/PLAN-03/plan.ncl · background
+- CMP:prepare-change · Prior patch application, without evidence of independent patch design. · design/plans/plan/PLAN-03/plan.ncl · inputs.assumed.background
 - CMP:verify-deployment · Previous staging deployment expected.
-  No individual diagnostic supplied. · design/plans/plan/PLAN-03/plan.ncl · background, requires
+  No individual diagnostic supplied. · design/plans/plan/PLAN-03/plan.ncl · inputs.assumed.background, requires
 
 ### PLAN-04
 
 [Plan source](plans/plan/PLAN-04/plan.ncl)
 
 - CMP:verify-deployment · Prior staging use and patch application expected.
-  No individual verification supplied. · design/plans/plan/PLAN-04/plan.ncl · background
+  No individual verification supplied. · design/plans/plan/PLAN-04/plan.ncl · inputs.assumed.background
 - TOOL@TOPIC:containers/storage//docker-compose · Inspect a running container before interpreting its publication. · labs/lab-04/lab/exercises/exercise-02/exercise.ncl · Assume
 
 ### PLAN-05
@@ -2257,7 +2257,7 @@ These scoped assumptions supply no evidence of teaching, checks or individual re
 [Plan source](plans/plan/PLAN-05/plan.ncl)
 
 - CMP:trace-behavior · Staging precedes this investigation.
-  Prior request tracing does not establish session or ownership knowledge. · design/plans/plan/PLAN-05/plan.ncl · requires, limit
+  Prior request tracing does not establish session or ownership knowledge. · design/plans/plan/PLAN-05/plan.ncl · requires, outcomes.expected.scope
 
 ### PLAN-06
 
@@ -2270,7 +2270,7 @@ These scoped assumptions supply no evidence of teaching, checks or individual re
 
 [Plan source](plans/plan/PLAN-07/plan.ncl)
 
-- CMP:trace-behavior · Prior request correlation and persistence practice expected. · design/plans/plan/PLAN-07/plan.ncl · background
+- CMP:trace-behavior · Prior request correlation and persistence practice expected. · design/plans/plan/PLAN-07/plan.ncl · inputs.assumed.background
 - CMP:locate-code · First attempt before hints.
   Week 6 asks for handler location without verifying unaided route matching. · design/curriculum/week-7.md#L18-L36
 
@@ -2300,7 +2300,7 @@ These scoped assumptions supply no evidence of teaching, checks or individual re
 - CMP:trace-behavior · Prior handler investigation expected.
   No diagnostic of independent boundary selection. · design/plans/plan/PLAN-10/plan.ncl · requires, check
 - CMP:evaluate-repairs · Earlier counting and quality practice precede the workshop.
-  Supplied examples do not establish independent case design. · design/plans/plan/PLAN-10/plan.ncl · requires, limit
+  Supplied examples do not establish independent case design. · design/plans/plan/PLAN-10/plan.ncl · requires, outcomes.expected.scope
 
 ### PLAN-11
 

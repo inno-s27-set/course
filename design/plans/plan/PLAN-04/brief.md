@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-04/plan.ncl or its imports instead.
 Regenerate with render_briefs.py.
 -->
 
-# Week 4 · The service responds on the VM but the laptop cannot reach it
+# Week 4 · PLAN-04
 
 Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)
 

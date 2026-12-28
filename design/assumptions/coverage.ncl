@@ -13,17 +13,17 @@ let r = import "../registry.ncl" in
   patch-application = {
     item = r.competencies.prepare-change.id,
     scope = "Prior patch application, without evidence of independent patch design.",
-    source = "design/plans/plan/PLAN-03/plan.ncl · background",
+    source = "design/plans/plan/PLAN-03/plan.ncl · inputs.assumed.background",
   },
   staging-deployment = {
     item = r.competencies.verify-deployment.id,
     scope = "Previous staging deployment expected. No individual diagnostic supplied.",
-    source = "design/plans/plan/PLAN-03/plan.ncl · background, requires",
+    source = "design/plans/plan/PLAN-03/plan.ncl · inputs.assumed.background, requires",
   },
   staging-patch = {
     item = r.competencies.verify-deployment.id,
     scope = "Prior staging use and patch application expected. No individual verification supplied.",
-    source = "design/plans/plan/PLAN-04/plan.ncl · background",
+    source = "design/plans/plan/PLAN-04/plan.ncl · inputs.assumed.background",
   },
   inspect-container = {
     item = r.tools.docker-compose.id,
@@ -33,7 +33,7 @@ let r = import "../registry.ncl" in
   trace-access = {
     item = r.competencies.trace-behavior.id,
     scope = "Staging precedes this investigation. Prior request tracing does not establish session or ownership knowledge.",
-    source = "design/plans/plan/PLAN-05/plan.ncl · requires, limit",
+    source = "design/plans/plan/PLAN-05/plan.ncl · requires, outcomes.expected.scope",
   },
   inspect-caller = {
     item = r.tools.python-debugger.id,
@@ -43,7 +43,7 @@ let r = import "../registry.ncl" in
   correlate-request = {
     item = r.competencies.trace-behavior.id,
     scope = "Prior request correlation and persistence practice expected.",
-    source = "design/plans/plan/PLAN-07/plan.ncl · background",
+    source = "design/plans/plan/PLAN-07/plan.ncl · inputs.assumed.background",
   },
   locate-handler = {
     item = r.competencies.locate-code.id,
@@ -83,7 +83,7 @@ let r = import "../registry.ncl" in
   compare-repairs = {
     item = r.competencies.evaluate-repairs.id,
     scope = "Earlier counting and quality practice precede the workshop. Supplied examples do not establish independent case design.",
-    source = "design/plans/plan/PLAN-10/plan.ncl · requires, limit",
+    source = "design/plans/plan/PLAN-10/plan.ncl · requires, outcomes.expected.scope",
   },
   frozen-revision = {
     item = r.competencies.run-known-revision.id,

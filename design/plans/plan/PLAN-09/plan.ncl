@@ -10,16 +10,16 @@ let r = import "../../../registry.ncl" in
     ],
     tools = [r.tools.openobserve],
     competencies = [r.competencies.reconcile-metric.indicators.group-records.levels.basic],
-    scope = "Separate duplicate events from failed requests and judge the load report against the requirement.",
+    scope = m%"
+      Separate duplicate events from failed requests and judge the load report against the requirement.
+      Use staff instrumentation and seeded activity.
+      Defer alert configuration, tracing setup and load generation.
+    "%,
   },
   quiz = "QUIZ-09",
   key = "telemetry",
   status = "draft",
-  title = "Poll results time out on staging",
-  swp = "Customer trial support",
   requires = ["staging", "handler", "quality"],
-  level = "Evaluate",
-  limit = "Use staff instrumentation and seeded activity. Defer alert configuration, tracing setup and load generation.",
   lecture = import "../../../../lectures/lecture-09/session.ncl",
   lab = import "../../../../labs/lab-09/lab/lab.ncl",
 }

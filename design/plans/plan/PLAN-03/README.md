@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-03/plan.ncl or its imports instead.
 Regenerate with render_scope.py.
 -->
 
-# PLAN-03 · Votes disappear when a container is replaced
+# PLAN-03 · Week 3
 
 [Week 3](../../README.md) · [Edit plan](plan.ncl)
 
@@ -26,7 +26,6 @@ See the [instructor guide](#instructor-guide), [operations and tools](#operation
   Recover a stalled save](brief.md#exlab-03ex-02), [EX@LAB-03//EX-03 · 3.
   Compare restart and replacement](brief.md#exlab-03ex-03), [EX@LAB-03//EX-04 · 4.
   Verify the storage repair](brief.md#exlab-03ex-04)
-- Software Project — Reproducible configuration
 
 ## Lecture · 90 min
 
@@ -54,14 +53,6 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 50 min — 4.
   Verify the storage repair
 
-**Target Bloom level** · Analyze
-
-## Depth limit
-
-Inspect supplied images and mounts.
-Explain automatic cleanup.
-Defer full manual teardown, orchestration and backup administration.
-
 ## Weekly intent and evidence
 
 Compare the [plan](plan.ncl) with mapped opportunities.
@@ -76,16 +67,19 @@ Manual deployment remains unverified.
 Undecided — knowledge, competencies.
 
 - `TOOL@TOPIC:shell//terminal-and-shell` · Earlier weeks — Demonstration · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned<br>Demonstration · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.<br>Practice · [W1 lab · OP@LAB-01//EX-03//ACT:capture//capture](../../../../labs/lab-01/lab/exercises/exercise-03/README.md#capture-each-run) · planned · guided · procedure · Redirect the streams and save the status before printing either file. · Model immediate status capture.<br>Demonstration · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
-- Background · CMP:prepare-change — Prior patch application, without evidence of independent patch design. ([design/plans/plan/PLAN-03/plan.ncl · background](../../../../design/plans/plan/PLAN-03/plan.ncl)).
+- Background · CMP:prepare-change — Prior patch application, without evidence of independent patch design. ([design/plans/plan/PLAN-03/plan.ncl · inputs.assumed.background](../../../../design/plans/plan/PLAN-03/plan.ncl)).
   Earlier weeks — Check · [W2 quiz · CHECK@QUIZ-02//q4](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Select files for a focused change · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
   No live execution.<br>Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
 - Background · CMP:verify-deployment — Previous staging deployment expected.
-  No individual diagnostic supplied. ([design/plans/plan/PLAN-03/plan.ncl · background, requires](../../../../design/plans/plan/PLAN-03/plan.ncl)).
+  No individual diagnostic supplied. ([design/plans/plan/PLAN-03/plan.ncl · inputs.assumed.background, requires](../../../../design/plans/plan/PLAN-03/plan.ncl)).
   Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
 
 ### Expected and scheduled outcomes
 
 Predict and verify which votes persist under a changed mount configuration.
+Inspect supplied images and mounts.
+Explain automatic cleanup.
+Defer full manual teardown, orchestration and backup administration.
 Undecided — competencies.
 
 Introductions include demonstrations.
@@ -542,7 +536,6 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
 ## Curriculum inventory
 
-Students have already applied a patch and deployed a revision to staging.
 Disposable local Compose project and staging database.
 Compose project and logs, timed curl save, keyed lookup and database uptime probe.
 Git patch, staging procedure, replacement and volume controls.

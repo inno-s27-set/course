@@ -13,7 +13,7 @@ class PlanTestCase(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name) / "design/plans"
         copytree(PLANS, self.root)
-        for folder in ("assessment", "assumptions", "curriculum"):
+        for folder in ("assessment", "assumptions", "curriculum", "delivery"):
             (self.root.parent / folder).symlink_to(PLANS.parent / folder)
         (self.root.parent / "registry.ncl").symlink_to(PLANS.parent / "registry.ncl")
         (self.root.parent / "competencies").symlink_to(PLANS.parent / "competencies")
@@ -31,5 +31,5 @@ class PlanTestCase(unittest.TestCase):
     def draft(self):
         folder = self.records / self.draft_id
         folder.mkdir()
-        (folder / "plan.ncl").write_text('{ title = "Voting", question = "Which vote counts?" }\n')
+        (folder / "plan.ncl").write_text('{ lecture.question = "Which vote counts?" }\n')
         return load_plans(self.root)

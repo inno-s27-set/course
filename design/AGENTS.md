@@ -76,7 +76,7 @@ Regenerate and commit every changed output alongside its inputs.
 
 Keep each plan ID tied to its week.
 Change teaching order by editing the content of the affected plans.
-Each plan with a target level needs a matching target in `competencies.ncl`, such as `key = "count"` and `targets.count`.
+Each plan with a scheduled lab or defense needs a matching target in `competencies.ncl`, such as `key = "count"` and `targets.count`.
 Schedule prerequisites first.
 Define course-wide proficiency expectations in the competency records.
 Name exact indicator levels in `competencies` on activity and checkpoint operations.
@@ -141,6 +141,6 @@ done
 
 After a move, search the repository for the old path and filename.
 Check incoming links and resolve outgoing links and heading anchors from each document's new location, including generated Markdown and HTML.
-In `plan.ncl`, write optional instructor `notes` relative to `curriculum/scope.md` and omit the `.md` suffix.
+In a lab instructor guide, write `reference` relative to `design/` and include the `.md` suffix.
 Resolve links embedded in pilot data or renderer text relative to the plan’s generated README.
 Fix links at the source and regenerate.

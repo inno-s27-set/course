@@ -3,7 +3,7 @@ from collections import Counter
 import unittest
 
 from course_coverage import normalize, scheduled_events, weekly_events
-from plans import load_plans, wiki_readings
+from plans import CURRICULUM, export_nickel, load_plans, wiki_readings
 
 ITEM = "CMP:run-known-revision"
 
@@ -61,6 +61,16 @@ class ScheduledToolTests(unittest.TestCase):
         events = [e for e in weekly_events(plan) if e.at["location"] == "software-project"]
         self.assertEqual([e.item for e in events], [ITEM, "TOOL@TOPIC:integration//github"])
         self.assertEqual(events[0].source, "external/swp_26/Assignment_02.md#L155-L174")
+
+    def test_all_project_citations_reach_their_scheduled_week(self):
+        evidence = export_nickel(CURRICULUM / "swp-evidence.ncl")
+        self.assertLessEqual(evidence.keys(), {p["key"] for p in self.plans.values()})
+        for plan in self.plans.values():
+            events = weekly_events(plan)
+            self.assertCountEqual(
+                [(e.item, e.source) for e in events if e.at["location"] == "software-project"],
+                [(row["item"], row["source"]) for row in evidence.get(plan["key"], [])],
+                plan["id"])
 
     def test_activity_tools_are_classified(self):
         for plan in self.plans.values():

@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-08/plan.ncl or its imports instead.
 Regenerate with render_scope.py.
 -->
 
-# PLAN-08 · CI passes while a changed vote counts for the wrong choice
+# PLAN-08 · Week 8
 
 [Week 8](../../README.md) · [Edit plan](plan.ncl)
 
@@ -22,7 +22,6 @@ Quiz — QUIZ-08
   Read the passing workflow](brief.md#exlab-08ex-02), [EX@LAB-08//EX-03 · 3.
   Test each choice](brief.md#exlab-08ex-03), [EX@LAB-08//EX-04 · 4.
   Compare the candidate repairs](brief.md#exlab-08ex-04)
-- Software Project — Release acceptance
 
 ## Lecture · 90 min
 
@@ -52,13 +51,6 @@ Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-a
 - 35 min — 4.
   Compare the candidate repairs
 
-**Target Bloom level** · Evaluate
-
-## Depth limit
-
-Run and critique supplied tests.
-Defer building a test suite and designing CI from scratch.
-
 ## Weekly intent and evidence
 
 Compare the [plan](plan.ncl) with mapped opportunities.
@@ -81,6 +73,8 @@ Undecided — knowledge, competencies, tools.
 ### Expected and scheduled outcomes
 
 Show which incorrect tally passes and bound the claim supported by the CI run.
+Run and critique supplied tests.
+Defer building a test suite and designing CI from scratch.
 Undecided — competencies, tools.
 
 Introductions include demonstrations.

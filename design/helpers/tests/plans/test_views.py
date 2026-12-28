@@ -35,15 +35,31 @@ class PlanViewTests(PlanTestCase):
                 "-->",
             ])
             self.assertIn("## Overview\n", page)
+            prior = [plans[key]["id"] for key in plan["requires"]]
+            links = ", ".join(f"[{ref}](../{ref}/README.md)" for ref in prior)
+            self.assertIn("Prerequisites — " + (links or "none") + "\n", page)
             for kind in ("lecture", "lab"):
                 if kind in plan:
                     label = "Defense" if plan["key"] == "defense" else kind.title()
                     self.assertIn(f"## {label} · {plan[kind]['minutes']} min\n", page)
             self.assertNotIn("## Check · ", page)
-            if "level" in plan:
-                self.assertIn(f"**Target Bloom level** · {plan['level']}", page)
-            if "limit" in plan:
-                self.assertIn("## Depth limit\n", page)
+            self.assertIn(f"# {plan['id']} · Week {plan['week']}", page)
+            self.assertNotIn("Target Bloom level", page)
+            self.assertIn(plan["outcomes"]["expected"]["scope"], page)
+        setup = pages[self.records / "PLAN-01/README.md"]
+        for detail in ("Lab 0 shares", "local retry", "with no points", "Docker", "Nix authoring",
+                       "Did the tally start", "delivery/lab-lifecycle.md"):
+            self.assertIn(detail, setup)
+
+    def test_guidance_survives_an_incomplete_lab_schedule(self):
+        plans = load_plans(self.root)
+        plans["access"]["lab"]["instructor"] = {
+            "materials": "Prepare accounts.", "assessment": "Record any hints."}
+        page = views(plans, self.root)[self.records / "PLAN-05/README.md"]
+        self.assertIn("## Instructor guide", page)
+        self.assertIn("Prepare accounts.", page)
+        self.assertIn("Record any hints.", page)
+        self.assertIn("## Exercise checkpoints", page)
 
     def test_week_numbers_across_reviews(self):
         plans = self.draft()
@@ -52,7 +68,7 @@ class PlanViewTests(PlanTestCase):
         self.assertIn(f"| {number} | [PLAN-07](plan/PLAN-07/README.md)", pages[self.root / "README.md"])
         self.assertIn(f"[Week {number}](../../README.md)", pages[self.records / "PLAN-07/README.md"])
         self.assertIn("[PLAN-07](../PLAN-07/README.md)", pages[self.records / "PLAN-08/README.md"])
-        self.assertIn(f"## Week {number} — " + plans["count"]["title"], pages[CURRICULUM / "scope.md"])
+        self.assertIn(f"## Week {number}\n", pages[CURRICULUM / "scope.md"])
         data = load_competencies()
         db = model(plans, plans["count"], data)
         self.addCleanup(db.close)

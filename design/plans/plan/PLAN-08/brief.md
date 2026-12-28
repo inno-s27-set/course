@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-08/plan.ncl or its imports instead.
 Regenerate with render_briefs.py.
 -->
 
-# Week 8 · CI passes while a changed vote counts for the wrong choice
+# Week 8 · PLAN-08
 
 Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)
 

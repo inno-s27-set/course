@@ -78,10 +78,11 @@ class ToolTests(unittest.TestCase):
     def week(self, number, roles=(), kind=None):
         key = f"week{number}"
         plan = {"week": number, "key": key, "id": f"PLAN-{number:02}",
-                "staff-tools": ["TOOL@TOPIC:browser//browser"],
+                "lab": {"instructor": {"staff-tools": {}}},
                 "lecture": {"mentioned-tools": [], "demonstrated-tools": []},
                 "activities": [], "checks": []}
         for i, role in enumerate(roles):
+            plan["lab"]["instructor"]["staff-tools"][f"step{i}"] = ["TOOL@TOPIC:browser//browser"]
             plan["activities"].append(dict(id=f"step{i}", exercise=f"EX@LAB-{number:02}//EX-{i+1:02}", operations=[
                 dict(id="query", action="Query.", result="One row.", role=role, tools=["TOOL@TOPIC:database//pgadmin"])]))
         operations = [dict(id="verify", tools=dict(targeted=["TOOL@TOPIC:database//pgadmin"]))]
@@ -94,6 +95,27 @@ class ToolTests(unittest.TestCase):
             plan["checks"].append({"id": ref, "checkpoint": owner, "operations": operations})
             self.data["checks"][key] = {ref: ["Proposed", kind]}
         return plan
+
+    def test_staff_supply_is_independent_of_student_targets(self):
+        plan = load_plans()["setup"]
+        uses, unknown = coverage(plan, self.data["checks"]["setup"], self.tools)
+        self.assertNotIn("Staff supply", unknown)
+        supply = {u.tool.split("//")[-1] for u in uses if u.category == "Staff supply"}
+        self.assertEqual(supply, {"github", "docker", "nix", "git", "terminal-and-shell", "python-interpreter"})
+        targets = {ref.split("//")[-1] for ref in plan["outcomes"]["expected"]["tools"]}
+        self.assertFalse({"github", "docker"} & targets)
+        tools = plan["lab"]["instructor"]["staff-tools"]
+        tools["ACT@LAB-01//EX-01//recover"] = []
+        self.assertNotIn("Staff supply", coverage(plan, self.data["checks"]["setup"], self.tools)[1])
+        del tools["ACT@LAB-01//EX-01//recover"]
+        self.assertIn("Staff supply", coverage(plan, self.data["checks"]["setup"], self.tools)[1])
+
+    def test_unspecified_exercise_keeps_known_staff_supply_partial(self):
+        plan = self.week(1, ["guided"])
+        plan["exercises"] = {"EX@LAB-01//EX-01": {}, "EX@LAB-01//EX-02": {}}
+        uses, unknown = coverage(plan, {}, self.tools)
+        self.assertIn("Staff supply", unknown)
+        self.assertIn(Use("Staff supply", "TOOL@TOPIC:browser//browser", "step0"), uses)
 
     def test_mixed_weeks(self):
         first = self.week(1, ["introduce"], "Quiz")
@@ -115,7 +137,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("W2 · CHECK@LAB-02//EX-01//verify](../plans/plan/PLAN-02/plan.ncl) — Individual practical", result)
         self.assertIn("[W2](#tool-pgadmin), [W4](#tool-pgadmin) | 3 |", result)
         self.assertIn("[W1](#tool-psql) | ? | 1 |", result)
-        self.assertIn("W1 · staff-tools", result)
+        self.assertIn("W1 · step0](../labs/instructor/lab-01.ncl)", result)
 
     def test_practice_must_precede_assumption_within_activity(self):
         plan = self.week(1, ["guided"])
@@ -141,7 +163,7 @@ class ToolTests(unittest.TestCase):
         second = self.week(2)
         result = render({"week1": first, "week2": second}, self.data)
         self.assertIn("pgAdmin (Quiz). No prior practice", result)
-        self.assertIn("PLAN-02/plan.ncl) | 0 | — | — | Browser | — | — | — | — | — | — |", result)
+        self.assertIn("PLAN-02/plan.ncl) | 0 | — | — | ? | — | — | — | — | — | — |", result)
         del first["quiz-questions"][0]["operations"][0]["tools"]["targeted"]
         result = render({"week1": first}, self.data)
         self.assertIn("Tested tools unknown (Quiz)", result)

@@ -281,7 +281,6 @@ Use `r.tools.docker-compose.title` for a label and `r.tools.docker-compose.id` f
 Lab contracts also accept term records in tool and learning item lists and export their IDs.
 Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
 List them in a plan’s optional `readings` array to link them from the weekly plan and scope review.
-Use the optional `notes` path for additional instructor guidance.
 
 > **Example.**
 > With `r` bound to the registry, add `readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment.id]` to a plan.
@@ -442,8 +441,8 @@ Keep directory names, plan keys and evidence IDs stable.
 
 ```nickel
 {
-  title = "Count votes",
-  question = "What happens when a student changes their vote?",
+  requires = [],
+  outcomes.expected.scope = "Predict which choice counts after a voter switches.",
 }
 ```
 
@@ -454,8 +453,17 @@ To check one source, run `nickel export --apply-contract design/plans/plan.ncl d
 Use [exercise links](#schedule-an-exercise) for lab exercises.
 Check assumed operations against earlier practice in the [tool review](../curriculum/tools.md).
 
-Use `question` for a prompt and [`problem`](#define-a-problem) for the situation students investigate.
-A draft without a target level needs at least one of these fields.
+Identify each plan by week and directory ID.
+Put depth limits in `outcomes.expected.scope` and cognitive actions on the individual knowledge items.
+Put a lecture’s optional `question` in its [session](../../lectures/lecture-01/session.ncl) and describe the [problem](#define-a-problem) where students investigate it.
+A lecture may have its own title.
+
+Merge the lab with its instructor guidance under `lab.instructor`.
+Keep preparation, interventions and delivery instructions in [the lab guide](../labs/instructor/lab-01.ncl).
+Use the [Week 3 guide](../labs/instructor/lab-03.ncl) to see how a guide can reuse the lecture and lab records.
+Import [rehearsal and staffing guidance](../delivery/lab-guidance.ncl) and [assessment rules](../assessment/lab-guidance.ncl) there.
+Use the scheduled activity budgets for timing.
+Write `reference` as a Markdown file path relative to `design/` and resolve inline links from the generated weekly README.
 
 The default status is `draft`.
 The directory ID doubles as the plan key until you set `key` in the plan.
@@ -464,7 +472,7 @@ Use [the setup plan](../plans/plan/PLAN-01/plan.ncl) as a complete example.
 Lecture summaries and the defense session accept a `focus`, a budget in `minutes` and a `tasks` list of pairs such as `[[15, "Predict the result"], [75, "Compare implementations"]]`.
 Timed tasks must fill the budget.
 Labs 02–09 reserve 80 minutes for the shared routine.
-A draft without a `level` needs no competency target.
+Each scheduled lab or defense needs a matching competency target.
 The [earlier teaching notes](../curriculum/weeks.md) preserve the original examples and numbering.
 
 Run `uv run python -B design/helpers/render/render_scope.py` from the repository root.
@@ -564,7 +572,7 @@ Keep instructor criteria out of `student` sections.
 Students only need the generated pages.
 
 Use unique local keys within each activity or question collection.
-Enter minutes once per activity and keep the Bloom process in the plan’s `level`.
+Enter minutes once per activity and record the intended actions in `outcomes.expected.knowledge`.
 Write one ordered [operation list](#activity-operations) in each activity.
 Put selected tools on each action.
 
@@ -903,7 +911,7 @@ Keep editorial status, build availability and observed support separate.
 
 | Level                        | Evidence to inspect                                                                                                               |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Outline                      | Title, depth limit, target level and time budgets                                                                                 |
+| Outline                      | Expected scope and time budgets                                                                                                   |
 | Learning design              | Practice mapped to indicator levels. Checks have evidence, limits, a classification and a reviewed proficiency mapping.           |
 | Activity design              | Scheduled work with support, supplied choices, decisions, results and tools for operations and sampled checks                     |
 | Implementation specification | Scheduled exercise implementations and direct software needs for lectures, draft exercises and checks                             |
@@ -1102,11 +1110,14 @@ uv run pytest design/helpers/tests/test_prerequisites.py
 ## Review planned tool exposure
 
 The [matrix and weekly summary](../curriculum/tools.md) cover all plans in week order.
-Keep `lecture`, `staff-tools` and each literal `id` assignment on separate lines so evidence links can point to the corresponding source lines.
+Keep `lecture` and each literal `id` assignment on separate lines so evidence links can point to the corresponding source lines.
 Keep tool IDs in the teaching records.
 Each category is independent.
 
-- Use the top-level `staff-tools` array for interfaces staff provision.
+- In the [lab instructor guide](../labs/instructor/lab-01.ncl), map each fully qualified lab activity ID to the interfaces staff provision under `staff-tools`.
+  Use an empty array for a reviewed activity that needs none.
+  A missing activity entry leaves staff supply unknown for that activity.
+  The weekly report lists known tools and marks supply incomplete when an entry is missing or a scheduled exercise has no activities yet.
   Supply alone gives no student exposure or practice credit.
 - In `lecture`, use `mentioned-tools` and `demonstrated-tools` arrays of TOOL IDs.
   An omitted array means unknown.
@@ -1173,7 +1184,7 @@ The generator builds an in-memory SQLite database, prints coverage by plan and c
 The [template](review.template.html) contains the offline controls and course-wide grading explanation.
 
 - Keep the stable plan keys in [teaching plans](../plans/README.md) and [competencies.ncl](../curriculum/competencies.ncl) aligned.
-  Each plan supplies a summary outcome through its level, candidate performance, depth limit and scheduled tasks.
+  Each plan supplies expected outcomes, scope and scheduled tasks.
   Add a professional task, reason, [2026 assignment reference](../curriculum/swp-evidence.md) or explicit assumption, and a concrete counterexample to full proficiency.
   List registry references such as `cmp.trace-behavior` in each target’s `practice` array and use `check-targets` for additional broad competency links.
   In `gaps`, use keys such as `"%{cmp.trace-behavior}"` to describe each competency’s remaining limit, including those with no scheduled practice.

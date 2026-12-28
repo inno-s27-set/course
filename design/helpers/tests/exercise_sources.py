@@ -1,8 +1,6 @@
 """Nickel sources for a temporary course with one scheduled exercise."""
 
 PLAN = """{
-  title = "Pilot",
-  question = "Which input would distinguish the repairs?",
   candidates = ["EX@LAB-01//EX-99"],
   lab = import "../../../../labs/lab-01/lab/lab.ncl",
 }

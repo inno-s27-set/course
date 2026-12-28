@@ -4,6 +4,7 @@ let Lab = import "../labs/lab.ncl" in
 let Defense = {
   minutes | std.number.PosNat,
   focus | String,
+  instructor | optional | { reference | contracts.text },
   tasks | Array (Array Dyn),
 }
 in
@@ -13,11 +14,9 @@ let Intent = contracts.learning-targets & { scope | optional | contracts.text } 
 let Plan = {
   inputs | optional | { assumed | Intent & { background | optional | coverage-types.Assumptions } },
   outcomes | optional | { expected | Intent },
-  question | optional | contracts.text,
   problem | optional | contracts.problem,
   quiz | optional | String,
   key | optional | contracts.key,
-  title | String,
   readings | optional | Array String,
   reading-evidence
     | optional
@@ -40,6 +39,7 @@ std.contract.Sequence [
   std.contract.from_predicate (fun plan =>
     std.array.all
       (fun field => !(std.record.has_field field plan))
-      ["swp-evidence", "check", "checks", "check-order", "check-by-id", "checkpoint", "check-evidence", "quiz-questions"]
+      ["title", "notes", "swp", "level", "limit", "question", "materials", "background", "instructions",
+       "help", "support-notes", "assessment-notes", "staff-tools", "swp-evidence", "check", "checks", "check-order", "check-by-id", "checkpoint", "check-evidence", "quiz-questions"]
   ),
 ]

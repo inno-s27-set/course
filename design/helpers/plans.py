@@ -207,7 +207,7 @@ def load_plans(root=PLANS):
         if expected_quiz:
             plan["quiz-questions"] = quiz_questions(expected_quiz, registry)
         plans[key] = plan
-    validate(plans, registry)
+    validate(plans, registry, design)
     return plans
 
 
@@ -507,7 +507,7 @@ def resolve_exercises(plan, design, registry):
         plan["activities"] = expanded
 
 
-def validate(plans, registry=None):
+def validate(plans, registry=None, design=HELPERS.parent):
     if registry is None:
         registry = load_registry(HELPERS.parent)
     seen = set()
@@ -518,7 +518,11 @@ def validate(plans, registry=None):
             records = group.get(field, [])
             if not isinstance(records, list) or any(not isinstance(r, dict) for r in records):
                 raise ValueError(f"Invalid {field} in {key}")
-        validate_tool_list(plan, "staff-tools")
+        supplies = instructor(plan).get("staff-tools", {})
+        if supplies.keys() - {a["id"] for a in plan.get("activities", [])}:
+            raise ValueError(f"Unknown staff-tools activity in {key}")
+        for name in supplies:
+            validate_tool_list(supplies, name)
         for field in ("mentioned-tools", "demonstrated-tools"):
             validate_tool_list(lecture, field)
         for check in plan.get("checks", []):
@@ -530,19 +534,18 @@ def validate(plans, registry=None):
         if missing:
             raise ValueError(f"{key} needs earlier plans for {sorted(missing)}")
         seen.add(key)
-        if not plan.get("title") or not (plan.get("question") or plan.get("problem") or plan.get("level")):
-            raise ValueError(f"{key} needs a title and a question, problem or target level")
         if "check" in plan or "check-evidence" in plan:
             raise ValueError(f"{key} cannot define weekly checks")
-        if "level" in plan:
-            required = ("swp", "level", "limit")
-            focus = (plan.get("lecture") or plan.get("lab", {})).get("focus")
-            if not all(plan.get(k) for k in required) or not focus or not plan.get("lab", {}).get("tasks"):
-                raise ValueError(f"{key} needs a complete problem and scope")
-        if "level" in plan and plan["level"] not in LEVELS:
-            raise ValueError(f"Invalid level for {key}")
-        if "notes" in plan and not (CURRICULUM / (plan["notes"] + ".md")).is_file():
-            raise ValueError(f"Invalid instructor notes link for {key}")
+        if plan.get("lab", {}).get("tasks") and (lecture or key == "defense"):
+            if not (lecture or plan["lab"]).get("focus"):
+                raise ValueError(f"Missing session focus in {key}")
+            if not plan.get("outcomes", {}).get("expected", {}).get("scope"):
+                raise ValueError(f"Missing expected scope in {key}")
+        reference = instructor(plan).get("reference")
+        if reference:
+            path = Path(reference)
+            if path.is_absolute() or ".." in path.parts or path.suffix != ".md" or not (design / path).is_file():
+                raise ValueError(f"Invalid instructor reference for {key}: {reference}")
         readings = plan.get("readings", [])
         if not distinct(readings) or any(ref not in wiki_readings() for ref in readings):
             raise ValueError(f"Invalid wiki readings for {key}: {readings}")
@@ -550,7 +553,7 @@ def validate(plans, registry=None):
             session = plan.get(kind, {})
             tasks = session.get("tasks", [])
             minutes = session.get("minutes")
-            if "level" in plan and kind in plan and minutes is None:
+            if session.get("tasks") and minutes is None:
                 raise ValueError(f"Missing {kind} budget in {key}")
             if minutes is not None and (type(minutes) is not int or minutes <= 0):
                 raise ValueError(f"Invalid {kind} budget in {key}")
@@ -647,6 +650,26 @@ ACTIVITY_ROLES = {
 
 def activity_operations(step):
     return step.get("operations", [])
+
+
+def instructor(plan):
+    return plan.get("lab", {}).get("instructor", {})
+
+
+def staff_supply(plan):
+    """Keep incomplete exercises visible alongside known activity supplies."""
+    supplies = instructor(plan).get("staff-tools", {})
+    activities = plan.get("activities", [])
+    if not activities:
+        yield plan["id"], None
+        return
+    scheduled_exercises = set()
+    for step in activities:
+        scheduled_exercises.add(step.get("exercise"))
+        yield step["id"], supplies.get(step["id"])
+    for ref in plan.get("exercises", {}):
+        if ref not in scheduled_exercises:
+            yield ref, None
 
 
 def scheduled(plan):

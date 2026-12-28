@@ -11,16 +11,12 @@ let r = import "../../../registry.ncl" in
     knowledge = [{ item = r.concepts.revision-identity, actions = ["apply"] }, { item = r.concepts.protected-merge, actions = ["apply"] }, { item = r.concepts.ci-outcome, actions = ["apply"] }],
     tools = [r.tools.git, r.tools.github, r.tools.github-actions, r.tools.browser],
     competencies = [r.competencies.prepare-change.indicators.review-diff.levels.basic, r.competencies.prepare-change.indicators.trace-approval.levels.basic, r.competencies.interpret-ci-run.indicators.match-run.levels.basic, r.competencies.verify-deployment.indicators.match-build.levels.basic, r.competencies.verify-deployment.indicators.replay-endpoint.levels.basic, r.competencies.verify-deployment.indicators.report-findings.levels.basic, r.competencies.trace-behavior.indicators.compare-trace.levels.basic],
-    scope = "Use the supplied correction and commands to match approval, branch and main checks and both external responses to their revisions before and after deployment.",
+    scope = m%"
+      Use the supplied correction and commands to match approval, branch and main checks and both external responses to their revisions before and after deployment.
+      Read a supplied workflow.
+      Defer advanced history repair and grading written reviews.
+    "%,
   },
-  question = "Did the tested merge answer both results links?",
-  materials = "Provide the two-commit release, reviewer, marked Actions logs, staging URL, SSH access and evidence columns.",
-  background = "Repeat Week 1 startup and the latest-choice rule before comparing Git and process IDs.",
-  instructions = "Reserve 80 minutes for routine work including fork and VM access, quiz and submission. Use 10 minutes for the control, 25 for the regression, 35 for review and 30 for staging.",
-  help = "Model a response row and mark the checkout step. Arrange a replacement reviewer or prepared fork and record missing individual steps.",
-  support-notes = "Rehearse with two accounts and a teaching VM before release. Check branch rules, runner delays, SSH access, proxy routing and reset time. Platform support and timings remain unverified.",
-  assessment-notes = "These guided demonstrations carry no points. Separate observed approval from review quality and a passing tally from the two external observations. Record unavailable evidence explicitly.",
-  staff-tools = [r.tools.terminal-and-shell.id, r.tools.git.id, r.tools.github.id, r.tools.github-actions.id, r.tools.ssh.id, r.tools.python-interpreter.id, r.tools.browser.id],
   practice-evidence = [
     {
       item = r.competencies.communicate-evidence.id,
@@ -38,12 +34,7 @@ let r = import "../../../registry.ncl" in
   quiz = "QUIZ-02",
   key = "revision",
   status = "draft",
-  title = "The teacher still sees the wrong poll results after a merge",
-  notes = "../delivery/collaboration",
-  swp = "Individual contributions",
   requires = ["setup"],
-  level = "Apply",
-  limit = "Read a supplied workflow. Defer advanced history repair and grading written reviews.",
   lecture = import "../../../../lectures/lecture-02/session.ncl",
-  lab = import "../../../../labs/lab-02/lab/lab.ncl",
+  lab = (import "../../../../labs/lab-02/lab/lab.ncl") & { instructor = import "../../../labs/instructor/lab-02.ncl" },
 }

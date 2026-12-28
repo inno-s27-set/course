@@ -26,7 +26,7 @@ class TopicTests(PlanTestCase):
             self.assertIn(ref, row)
             if source == "CHECK@LAB-03//EX-04//mount-demo":
                 self.assertNotIn("PRIN@TOPIC:containers/storage//restart-preserves-writable-layer", row)
-        self.assertIn("Software Project — Reproducible configuration", page)
+        self.assertNotIn("Software Project —", page)
         self.assertIn("Lecture · 90 min", page)
         self.assertIn("Lab · 180 min", page)
         self.assertEqual([m for m, _ in plans["persistence"]["lab"]["tasks"]], [5, 10, 35, 50])

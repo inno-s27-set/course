@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-05/plan.ncl or its imports instead.
 Regenerate with render_briefs.py.
 -->
 
-# Week 5 · A teacher cannot close their own poll
+# Week 5 · PLAN-05
 
 Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)
 

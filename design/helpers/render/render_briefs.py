@@ -45,7 +45,7 @@ def specification_gaps(plan):
 
 def render(plan):
     lines = [generated_notice("render_briefs.py", f"design/plans/plan/{plan['id']}/plan.ncl"), "",
-             f"# Week {plan['week']} · {plan['title']}", "",
+             f"# Week {plan['week']} · {plan['id']}", "",
              "Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](README.md)", "",
              "## Scheduled lab exercises", ""]
     if not plan["exercises"]:

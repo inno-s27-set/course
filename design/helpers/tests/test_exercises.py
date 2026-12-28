@@ -69,8 +69,6 @@ class ExerciseTests(unittest.TestCase):
               competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
             } in
             {
-              title = "Draft",
-              question = "Which vote counts?",
               inputs.assumed = intent,
               outcomes.expected = intent,
             }
@@ -213,7 +211,7 @@ class ExerciseTests(unittest.TestCase):
                 self.plan()
 
     def test_standalone_outline_without_catalogues(self):
-        self.source.write_text('{ title = "Standalone", question = "What happened?" }\n')
+        self.source.write_text('{ lecture.question = "What happened?" }\n')
         self.assertIn("No exercises scheduled", render(self.plan()))
         self.assertNotIn("SV-", views(load_plans(self.plans), self.plans)[self.plans / "README.md"])
 

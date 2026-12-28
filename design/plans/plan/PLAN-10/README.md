@@ -4,7 +4,7 @@ Edit design/plans/plan/PLAN-10/plan.ncl or its imports instead.
 Regenerate with render_scope.py.
 -->
 
-# PLAN-10 · Investigate a fault and justify a repair
+# PLAN-10 · Week 10
 
 [Week 10](../../README.md) · [Edit plan](plan.ncl)
 
@@ -23,7 +23,6 @@ Quiz — QUIZ-10
   Investigate the failure](brief.md#exlab-10ex-03), [EX@LAB-10//EX-04 · 4.
   Justify and submit a repair](brief.md#exlab-10ex-04)
 - [Instructor notes](../../../assessment/exam.md)
-- Software Project — Reproducible bug reports
 
 ## Lecture · 90 min
 
@@ -49,13 +48,6 @@ Choose an input that distinguishes the candidates -- a lone A vote separates the
 - 75 min — 4.
   Justify and submit a repair
 
-**Target Bloom level** · Evaluate
-
-## Depth limit
-
-Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools.
-No AI assistance, peer help or sharing exam work.
-
 ## Weekly intent and evidence
 
 Compare the [plan](plan.ncl) with mapped opportunities.
@@ -75,13 +67,15 @@ Undecided — knowledge, competencies, tools.
   No tool execution.<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned<br>Check · [W7 quiz · CHECK@QUIZ-07//q3](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Trace handler to service · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution.<br>Introduction · [W9 lecture · PLAN-09/lecture](../../../../lectures/lecture-09/session.ncl) · planned
 - Background · CMP:evaluate-repairs — Earlier counting and quality practice precede the workshop.
-  Supplied examples do not establish independent case design. ([design/plans/plan/PLAN-10/plan.ncl · requires, limit](../../../../design/plans/plan/PLAN-10/plan.ncl)).
+  Supplied examples do not establish independent case design. ([design/plans/plan/PLAN-10/plan.ncl · requires, outcomes.expected.scope](../../../../design/plans/plan/PLAN-10/plan.ncl)).
   Earlier weeks — Check · [W9 quiz · CHECK@QUIZ-09//q4](../../../../assessment/quizzes/quiz/QUIZ-09.ncl) · quiz-start · planned · independent · apply · Select the repair supported by the tests · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution.
 
 ### Expected and scheduled outcomes
 
 Justify the repair choice and verify the original failure and the working comparison independently.
+Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools.
+No AI assistance, peer help or sharing exam work.
 Undecided — knowledge, tools.
 
 Introductions include demonstrations.
