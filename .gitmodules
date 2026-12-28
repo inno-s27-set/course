@@ -7,7 +7,7 @@
 	url = https://github.com/inno-s27-set/lab-vms.git
 [submodule "assessment"]
 	path = assessment
-	url = https://github.com/inno-s27-set/private.git
+	url = https://github.com/inno-s27-set/assessment.git
 	update = none
 [submodule "lab-sources"]
 	path = labs
