@@ -45,7 +45,7 @@ def weekly_outcomes(plan):
                     knowledge.append(f"| {term_link(ref, '../../../')} | {actions} | "
                                      f"{op['role'].capitalize()} | {cell(op['action'])} |")
                 if ref.startswith("LVL@"):
-                    practice[ref, op["role"]].append(op["action"])
+                    practice[ref, role].append(op["action"])
     lines = ["## Weekly learning outcomes", "",
              "These actions come from scheduled student practice. The levels describe the task with the available help.",
              "See [course progression](../../../curriculum/progression.md) for introductions, prerequisites and checks.", ""]

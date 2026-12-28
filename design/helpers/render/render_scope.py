@@ -10,7 +10,7 @@ from format_views import format_pages
 from render.progression import progression, weekly_outcomes
 from render.weekly_intent import teaching_course, weekly_review
 from render.render_competency_records import generate as competency_records
-from plans import instructor, scheduled_checks, check_format, knowledge_objectives, numbered_text
+from plans import assessed_levels, required_levels, instructor, scheduled_checks, check_format, knowledge_objectives, numbered_text
 from plans import export_nickel, catalogue_levels, checkpoint_lines, check_levels, check_targets, competency_page, target_parts
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, ROUTINE, PLANS,
@@ -262,6 +262,10 @@ def teaching_rows(plan):
             raise ValueError(f"Invalid guidance for {check['id']}")
         label = check_format(check)
         anchor = "overview" if check.get("kind") == "Quiz" else "assessment-coverage"
+        for number, op in enumerate(check["operations"], 1):
+            if required := required_levels(op):
+                row(check["id"], required, anchor, f"{number}. Assumed prerequisite ({guidance})",
+                    "assume", guidance, op["id"], number)
         row(check["id"], items + (levels or []), anchor,
             f"{label} ({guidance})", "assessment", guidance)
     return rows
@@ -409,7 +413,7 @@ def instructor_check(question):
                   "Accept other methods, tools and orders that establish the expected outcome.", ""])
     for i, op in enumerate(question["operations"], 1):
         detail = f"{op['action']} {op['result']}"
-        if objectives := [*knowledge_objectives(op), *op.get("competencies", [])]:
+        if objectives := [*knowledge_objectives(op), *assessed_levels(op)]:
             detail += " · " + " · ".join(objectives)
         lines.append(numbered_text(i, detail))
     return lines

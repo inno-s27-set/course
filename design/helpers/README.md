@@ -420,7 +420,7 @@ The [quiz contract](../assessment/quiz.ncl) derives the ordered checks, quiz for
 Keep the source week in `week`, the Bloom level in `level` and the broad competency reference in `competency`.
 Describe what the question samples in `sampling`.
 A broad competency and Bloom level leave the exact indicator level unresolved.
-Use the operation’s `competencies` only when the prompt supports that level.
+Use the operation’s `assesses` only when the prompt supports that level.
 Use the full scheduled check ID in competency mappings and coverage reviews.
 Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
@@ -609,7 +609,7 @@ Set `guidance` to `guided` when instructions supply the key decisions, `independ
 Give one valid method in `operation-order` and `operation`.
 Describe each `action` and its observable `result`.
 Accept other tools, methods and orders that meet the criteria.
-Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, indicator levels in `competencies` and tools in `tools`.
+Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, indicator levels in `assesses` and tools in `tools`.
 The review derives objectives from these steps.
 Put explicitly assessed tools in `tools.targeted` on the relevant solution operation.
 Exercise questions inherit the exercise’s capabilities.
@@ -657,6 +657,25 @@ An instructor can use this path to check feasibility and preparation.
 Students may choose a different path or stop early.
 Only a check or observation can establish what actually happened.
 
+The parent selects the contract. Omit `kind` on operations.
+Every new operation must declare `requires`. Write `requires = []` when no prior learning is needed.
+Activity `requires` orders earlier activities and exercise dependencies belong to the exercise.
+
+- An activity contains `LearningOperation` records. Give at least one exact indicator level in `introduces` or `practises`.
+  Use both when instruction models one level and students apply another. A first guided attempt counts as practice.
+- A check contains `AssessmentOperation` records. Give a nonempty `assesses` list of levels the prompt elicits.
+  The check supplies guidance. Keep `introduces` and `practises` on activities.
+
+Use each exact level once per operation. Requiring Basic and practising Intermediate on one indicator is valid.
+Split demonstration and practice of the same level into separate operations.
+Guidance describes the help available. It does not change an explicit competency relationship.
+Keep registry paths under `r.competencies`.
+
+Older examples and pinned sources still use `competencies` with the activity role or check context.
+Do not combine that field with explicit level targets.
+During migration the loaders also accept older steps without targets and demonstrations with implicit prerequisites.
+Use `contracts.learning-operation` or `contracts.assessment-operation` to check a new record strictly in isolation.
+
 Define a nonempty `operation` record in the [activity source](#scheduling-activities).
 List every field name exactly once in `operation-order` immediately above that record.
 The helper exports the `operations` array in that order.
@@ -670,9 +689,9 @@ Include predictions and explanations that can be shown on paper.
 | `role`             | `assume` for a familiar action, `introduce` for a demonstration, `guided` or `independent` for practice, `practise` if guidance is unknown |
 | `tools`            | Classify selected tools as `supporting` or `targeted`. Omit when undecided.                                                                |
 | `requires`         | Concepts, principles or competencies needed before this action with the stated support                                                     |
-| `introduces`       | Learning the instruction makes available during this action                                                                                |
+| `introduces`       | Indicator levels explained or modelled during this action                                                                                  |
 | `knowledge`        | Concept or principle records with an `item` reference and a nonempty list of distinct `actions`                                            |
-| `competencies`     | Indicator levels exercised with the stated guidance                                                                                        |
+| `practises`        | Indicator levels exercised with the stated guidance                                                                                        |
 
 Use direct registry references in both tool lists on activity and check operations.
 List each tool once per operation.
@@ -718,7 +737,7 @@ A locator narrows the source or, by default, the activity or check reference.
 Choose [knowledge actions](../model.md#what-students-should-retain) from `recognize`, `recall`, `explain` and `apply`.
 Give an item one role per operation.
 The operation role determines whether each objective is assumed, introduced or practised.
-Use `requires` and `introduces` for additional links.
+Use `requires` for additional prerequisites.
 If a prerequisite has its own knowledge action, describe that action in a separate `assume` operation.
 Keep broad activity links in `teaching` when the source leaves the action or proficiency level unresolved.
 
@@ -1193,7 +1212,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   Practice can include more help.
 - Edit local actions, prerequisites, checkpoints and evidence limits in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).
   Classify each check in the competency file by agreement and evidence type.
-  List the levels each solution operation can reveal in `competencies`, as in the [worked checks](fixtures/operation-checks.ncl).
+  List the levels each solution operation can reveal in `assesses`.
   Describe what to look for in `expected`.
   Classify support in `guidance` and explain in `limitations` how supplied help affects what the check can establish.
   Missing levels remain unresolved.

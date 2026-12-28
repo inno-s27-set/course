@@ -2,7 +2,7 @@
 from collections import defaultdict
 
 from course_coverage import Event, analyze, compare, weekly_events
-from plans import CURRICULUM, export_nickel, qualify_activity, scheduled, scheduled_checks
+from plans import assessed_levels, CURRICULUM, export_nickel, qualify_activity, scheduled, scheduled_checks
 from render.progression import KNOWLEDGE, cell
 
 CATEGORIES = ("knowledge", "competencies", "tools")
@@ -200,7 +200,7 @@ def outcome_rows(plan, plans, expected, by_target):
             lines.append(f"  - {ROLES[event.role]} · {material(event, plans)}")
 
     for check in scheduled_checks(plan):
-        if not any(op.get("competencies") for op in check["operations"]) and "sampling" not in check:
+        if not any(assessed_levels(op) for op in check["operations"]) and "sampling" not in check:
             location = "quiz" if check.get("kind") == "Quiz" else "assessment"
             at = dict(plan=plan["id"], location=location, check=check["id"], anchor=check["id"])
             event = Event("", "check", at, check["id"], guidance=check.get("guidance", "unknown"))

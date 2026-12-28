@@ -150,26 +150,46 @@ let SolutionStep = {
   requires | optional | Array (Direct OperationItem) | Unique,
 }
 in
-let DistinctTargets =
+# Compare IDs after Direct has resolved registry records, including aliases.
+let Relationships = fun allow-legacy =>
   std.contract.from_predicate (fun op =>
     let get = fun field => std.record.get_or field [] op in
-    let targets = get "competencies" @ std.array.map (fun entry => entry.item) (get "knowledge") in
-    std.array.all (fun item => !(std.array.elem item targets)) (get "requires")
+    let has = fun field => std.record.has_field field op in
+    let levels = std.array.all (std.string.is_match "^LVL@") in
+    let targets = get "introduces" @ get "practises" @ get "assesses" in
+    let refs = get "requires" @ targets @ get "competencies"
+      @ std.array.map (fun entry => entry.item) (get "knowledge") in
+    # Older sources also use introduces for knowledge and staff demonstrations.
+    let legacy = allow-legacy && !(has "practises" || has "assesses")
+      && (if has "introduces" then
+            get "introduces" != []
+            && (std.array.all (fun ref => !(std.string.is_match "^LVL@" ref)) targets
+                || (!(has "competencies" || has "requires") && op.role == "introduce"))
+          else
+            has "competencies" || !(has "requires") || get "requires" != []) in
+    refs == std.array.dedup refs
+    && (legacy || (has "requires" && !(has "competencies") && targets != [] && levels targets))
   )
 in
 let Targets = SolutionStep & LearningTargets in
-let CheckOperation = std.contract.Sequence [Targets, DistinctTargets] in
+let AssessmentStep = Targets & { assesses | optional | Array (Direct LevelRef) } in
 let ActivityStep = {
   id | ActivityOperationId,
   action | Title,
   result | Title,
   role | Role,
-  introduces | optional | Array (Direct OperationItem) | Unique,
+  introduces | optional | Array (Direct OperationItem),
+  practises | optional | Array (Direct LevelRef),
   changed-case | optional | Bool,
   support | optional | Text,
 }
 in
-let Operation = std.contract.Sequence [Targets & ActivityStep, DistinctTargets] in
+let LearningOperation = fun allow-legacy =>
+  std.contract.Sequence [Targets & ActivityStep, Relationships allow-legacy]
+in
+let AssessmentOperation = fun allow-legacy =>
+  std.contract.Sequence [AssessmentStep, Relationships allow-legacy]
+in
 let Problem = {
   kind | [| 'Problem |] | default = 'Problem,
   context | Text,
@@ -196,7 +216,7 @@ let Activity = {
   results | optional | Strings,
   teaching | optional | Teaching,
   operation | optional | not_exported,
-  operations | Array Operation | std.array.NonEmpty,
+  operations | Array (LearningOperation true) | std.array.NonEmpty,
 }
 in
 let BopppsPhase =
@@ -229,7 +249,7 @@ let Check = {
   limitations | optional | Text,
   operation-order | not_exported | Array LocalId,
   operation | not_exported,
-  operations | Array CheckOperation =
+  operations | Array (AssessmentOperation true) =
     Ordered
       operation-order
       (
@@ -284,7 +304,9 @@ in
   knowledge-actions = Actions,
   learning-targets = LearningTargets,
   operation-id = OperationId,
-  operation = Operation,
+  operation = LearningOperation true,
+  learning-operation = LearningOperation false,
+  assessment-operation = AssessmentOperation false,
   competency-id = CompetencyId,
   assumption-id = std.string.Matches "^ASM:%{Segment}$",
   constraint-id = std.string.Matches "^CON:%{Segment}$",

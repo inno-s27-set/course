@@ -367,9 +367,17 @@ def knowledge_actions(record):
     raise ValueError(f"Invalid knowledge objectives at {record['id']}")
 
 
+def assessed_levels(op):
+    return op.get("assesses", op.get("competencies", []))
+
+
+def required_levels(op):
+    return [ref for ref in op.get("requires", []) if ref.startswith("LVL@")]
+
+
 def operation_targets(op):
     yield from knowledge_actions(op)
-    yield from op.get("competencies", [])
+    yield from assessed_levels(op)
 
 
 def check_targets(check):
@@ -393,7 +401,7 @@ def validate_knowledge(record, links):
             raise ValueError(f"Invalid knowledge annotation for {item} at {record['id']}")
 
 
-def prepare_check(check, registry):
+def prepare_check(check, registry, *, allow_legacy=True):
     obsolete = check.keys() & {"items", "assesses", "knowledge", "changed-case", "support", "limit", "evidence", "tested-tools"}
     if obsolete:
         raise ValueError(f"Obsolete check fields {sorted(obsolete)} at {check['id']}")
@@ -412,23 +420,42 @@ def prepare_check(check, registry):
         if (not isinstance(key, str) or not SLUG.fullmatch(key) or key in seen
                 or not isinstance(op.get("id"), str)
                 or not re.fullmatch(rf"OP@{prefix}//CHECK:{re.escape(name)}//{key}", op.get("id", ""))
-                or op.keys() - {"key", "id", "action", "result", "requires", "knowledge", "competencies", "tools"}
+                or op.keys() - {"key", "id", "action", "result", "requires", "knowledge", "competencies", "assesses", "tools"}
                 or any(not isinstance(op.get(k), str) or not op[k].strip() for k in ("action", "result"))
                 or not isinstance(op.get("knowledge", []), list)):
             raise ValueError(f"Invalid solution operation at {check['id']}")
         seen.add(key)
         validate_operation_tools(op, registry)
-        validate_targets(op, registry)
+        validate_targets(op, registry, allow_legacy=allow_legacy)
 
 
-def validate_targets(op, registry):
-    if not distinct(op.get("competencies", [])) or not distinct(op.get("requires", [])):
+def validate_targets(op, registry, *, allow_legacy=True):
+    fields = ("requires", "competencies", "introduces", "practises", "assesses")
+    if any(not distinct(op.get(field, [])) for field in fields):
         raise ValueError(f"Invalid operation references at {op['id']}")
-    targets = set(operation_targets(op))
     validate_knowledge(op, registry["items"])
-    if (set(op.get("competencies", [])) - registry["levels"]
-            or set(op.get("requires", [])) - registry["levels"] - registry["items"]
-            or targets.intersection(op.get("requires", []))):
+    requires = op.get("requires", [])
+    introductions = op.get("introduces", [])
+    targets = introductions + op.get("practises", []) + op.get("assesses", [])
+    # Legacy introductions can name knowledge or a demonstration without requires.
+    legacy = allow_legacy and not op.keys() & {"practises", "assesses"}
+    if "introduces" in op:
+        legacy = legacy and bool(introductions) and (
+            not any(ref.startswith("LVL@") for ref in introductions)
+            or not op.keys() & {"competencies", "requires"} and op.get("role") == "introduce")
+    else:
+        legacy = legacy and ("competencies" in op or "requires" not in op or bool(requires))
+    if not legacy and ("requires" not in op or "competencies" in op or not targets):
+        raise ValueError(f"Missing or mixed operation references at {op['id']}")
+    levels = registry["levels"]
+    items = registry["items"] | levels
+    for ref in requires + introductions:
+        if folder := item_folder(ref):
+            catalogue_title(ref, folder)
+    refs = requires + targets + list(knowledge_actions(op)) + op.get("competencies", [])
+    if (set(op.get("competencies", [])) - levels
+            or set(requires) - items or set(targets) - (items if legacy else levels)
+            or len(refs) != len(set(refs))):
         raise ValueError(f"Unknown or conflicting operation references at {op['id']}")
 
 
@@ -755,6 +782,8 @@ def operation_learning(op):
             yield ref, role
     for ref in operation_targets(op):
         yield ref, op["role"]
+    for ref in op.get("practises", []):
+        yield ref, op["role"] if op["role"] in ("guided", "independent") else "practise"
 
 
 def entry_requirements(activities):
@@ -779,8 +808,8 @@ def catalogue_levels():
     return load_registry(HELPERS.parent)["levels"]
 
 
-def validate_operation(op, actor, location, registry=None):
-    learning = ("requires", "introduces")
+def validate_operation(op, actor, location, registry=None, *, allow_legacy=True):
+    learning = ("requires", "introduces", "practises")
     ident = op.get("id") if isinstance(op, dict) else None
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
     allowed = {"id", "key", "action", "result", "role", "tools", "knowledge", "changed-case", "support", "competencies", *learning}
@@ -796,20 +825,8 @@ def validate_operation(op, actor, location, registry=None):
             or actor == "staff" and role not in ("introduce", "assume")):
         raise ValueError(f"Invalid operation role at {location}")
     validate_operation_tools(op, registry)
-    if op.keys() & {"competencies", "knowledge", "support", "changed-case"}:
-        validate_targets(op, registry if registry is not None else load_registry(HELPERS.parent))
-    if any(not distinct(op.get(field, [])) for field in learning):
-        raise ValueError(f"Invalid learning references at {location}")
-    seen = set()
-    for ref, _ in operation_learning(op):
-        folder = item_folder(ref)
-        if ref in seen or not (folder or ref.startswith("LVL@")):
-            raise ValueError(f"Invalid or conflicting learning item {ref} at {location}")
-        if folder:
-            catalogue_title(ref, folder)
-        elif ref not in (registry["levels"] if registry is not None else catalogue_levels()):
-            raise ValueError(f"Invalid level reference {ref} at {location}")
-        seen.add(ref)
+    validate_targets(op, registry if registry is not None else load_registry(HELPERS.parent),
+                     allow_legacy=allow_legacy)
 
 
 def validate_activity(step, lecture, step_ref, registry=None):

@@ -3,6 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 
 from plans import (
+    assessed_levels, required_levels,
     CURRICULUM, operation_tools, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
     export_nickel, load_plans, load_registry, knowledge_actions, operation_targets, operation_learning, operation_ref_for_step,
     operation_slug, qualify_activity, wiki_readings,
@@ -134,11 +135,13 @@ def scheduled_events(plan):
         if check.get("kind") == "Quiz" and "checkpoint" not in check:
             point.update(timing="quiz-start", location="quiz")
             # Draft blueprints identify a broad competency, not an indicator level.
-            if "sampling" in check and not any(op.get("competencies") for op in check["operations"]):
+            if "sampling" in check and not any(assessed_levels(op) for op in check["operations"]):
                 yield Event(check["competency"], "check", point, check["id"], **check["sampling"])
         guidance = check.get("guidance", "unknown")
         for op in check["operations"]:
             at = dict(point, operation=op["id"])
+            for item in required_levels(op):
+                yield Event(item, "assume", at, check["id"], guidance=guidance)
             for item in operation_targets(op):
                 yield annotate(Event(item, "check", at, check["id"], guidance=guidance), op)
             for tool in operation_tools(op):

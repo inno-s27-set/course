@@ -72,9 +72,11 @@ def trace(plans, labs):
         checks = {check["id"]: check for check in scheduled_checks(plan)}
         for row in teaching_rows(dict(plan, activities=steps)):
             source = row.source
-            if row.column == "assessment":
+            if source in checks:
                 checkpoint = checks[source].get("checkpoint", "")
                 position = ends[checkpoint] + 1 if checkpoint in ends else None
+                if row.column == "assume" and position is None:
+                    position = 0
             else:
                 position = 0 if source == "Lecture" else order[source]
                 if source in lecture_ids:

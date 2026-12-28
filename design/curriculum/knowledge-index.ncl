@@ -64,6 +64,7 @@ let activity = fun week step =>
         )
         (op & guided)
         (targets op)
+      @ emit point "practises" (op & guided) (many "practises" op)
     )
     (many "operations" step)
 in
@@ -76,11 +77,10 @@ let scheduled = fun entry =>
     let point = { plan = week, source = check.id, timing = when-checked } in
     each
       (fun op =>
-        emit
-          (point & { operation = op.id })
-          "checks"
-          (op & { guidance = check.guidance })
-          (targets op)
+        let at = point & { operation = op.id } in
+        let guided = op & { guidance = check.guidance } in
+        emit at "requires" guided (std.array.filter (std.string.is_match "^LVL@") (many "requires" op))
+        @ emit at "checks" guided (targets op @ many "assesses" op)
       )
       check.operations
   in
