@@ -108,7 +108,8 @@ def knowledge_findings(expected, entry):
                 yield f"{extra} · {action}"
     if any(use["guidance"] == "unknown" for use in entry["practises"] + entry["checks"]):
         yield "Support unresolved"
-    if any(not use["actions"] for field in ("requires", "introduces", "practises", "checks") for use in entry[field]):
+    if any(not use["actions"] and use.get("actor") != "staff"
+           for field in ("requires", "introduces", "practises", "checks") for use in entry[field]):
         yield "Action unresolved"
 
 
@@ -138,7 +139,7 @@ def occurrences(course, detailed):
         performance = "unknown"
         if item.startswith(KNOWLEDGE):
             item = term_link(item)
-            performance = ", ".join(event.actions) or "unknown"
+            performance = "Exposure" if event.at.get("actor") == "staff" else ", ".join(event.actions) or "unknown"
         elif item.startswith("LVL@"):
             item, performance = item.rsplit("/", 1)
         help_text = [event.guidance, event.support or support.get(event.source)]

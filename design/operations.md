@@ -4,10 +4,8 @@ Choose the parent first. If the instructor models a task, use a staff activity.
 If students try it, use a student activity. If someone will judge their response, use a check.
 A change of actor or a move from practice to judgment needs a separate parent.
 
-This reference describes the migration target agreed in DOC-19 and specified here for TASK-273.
 The [current authoring guide](helpers/README.md#activity-operations) describes the transitional validators.
-TASK-274 adds validation and reporting. TASK-272 migrates sources and removes legacy operation fields.
-The excerpts below show the intended syntax.
+TASK-272 migrates existing sources and removes legacy operation fields.
 
 ## Field reference
 

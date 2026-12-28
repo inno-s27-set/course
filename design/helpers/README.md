@@ -420,7 +420,7 @@ The [quiz contract](../assessment/quiz.ncl) derives the ordered checks, quiz for
 Keep the source week in `week`, the Bloom level in `level` and the broad competency reference in `competency`.
 Describe what the question samples in `sampling`.
 A broad competency and Bloom level leave the exact indicator level unresolved.
-Use the operation’s `assesses` only when the prompt supports that level.
+Name the whole competency in `assesses` for broad sampling. Use an exact level only when the prompt supports it.
 Use the full scheduled check ID in competency mappings and coverage reviews.
 Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
@@ -609,7 +609,7 @@ Set `guidance` to `guided` when instructions supply the key decisions, `independ
 Give one valid method in `operation-order` and `operation`.
 Describe each `action` and its observable `result`.
 Accept other tools, methods and orders that meet the criteria.
-Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, indicator levels in `assesses` and tools in `tools`.
+Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, targets in `assesses` and tools in `tools`.
 The review derives objectives from these steps.
 Put explicitly assessed tools in `tools.targeted` on the relevant solution operation.
 Exercise questions inherit the exercise’s capabilities.
@@ -658,26 +658,27 @@ Students may choose a different path or stop early.
 Only a check or observation can establish what actually happened.
 
 The rules below describe the transitional validators.
-See the [operation field reference](../operations.md) for the three contracts planned for migration.
+See the [operation field reference](../operations.md) for the three contracts and worked examples.
 
 The parent selects the contract. Omit `kind` on operations.
 Every new operation must declare `requires`. Write `requires = []` when no prior learning is needed.
 Activity `requires` orders earlier activities and exercise dependencies belong to the exercise.
 
-- An activity contains `LearningOperation` records. Give at least one exact indicator level in `introduces` or `practises`.
-  Use both when instruction models one level and students apply another. A first guided attempt counts as practice.
-- A check contains `AssessmentOperation` records. Give a nonempty `assesses` list of levels the prompt elicits.
-  The check supplies guidance. Keep `introduces` and `practises` on activities.
+- A staff activity contains `Demonstration` records. Set `role = "introduce"` and supply nonempty `introduces`.
+  Optional `observations` describe what students should notice. Record student responses in a separate activity or check.
+- A student activity contains `LearningOperation` records. Declare `practises`, nonempty `introduces` or both.
+  Write `practises = []` for supporting work with no learning target. Its prerequisites and tools still count.
+- A check contains `AssessmentOperation` records, including when a student demonstrates a procedure.
+  Give a nonempty `assesses` list. The check supplies guidance.
 
-Use each exact level once per operation. Requiring Basic and practising Intermediate on one indicator is valid.
-Split demonstration and practice of the same level into separate operations.
-Guidance describes the help available. It does not change an explicit competency relationship.
-Keep registry paths under `r.competencies`.
+Use direct registry records for concepts, principles, whole competencies and exact indicator levels.
+List each reference once across relationships. Requiring Basic and practising Intermediate on one indicator is valid.
+Only exact levels count towards level coverage.
 
 Older examples and pinned sources still use `competencies` with the activity role or check context.
 Do not combine that field with explicit level targets.
 During migration the loaders also accept older steps without targets and demonstrations with implicit prerequisites.
-Use `contracts.learning-operation` or `contracts.assessment-operation` to check a new record strictly in isolation.
+Use `contracts.demonstration`, `contracts.learning-operation` or `contracts.assessment-operation` to check a new record strictly in isolation.
 
 Define a nonempty `operation` record in the [activity source](#scheduling-activities).
 List every field name exactly once in `operation-order` immediately above that record.
@@ -691,17 +692,17 @@ Include predictions and explanations that can be shown on paper.
 | `action`, `result` | A specific action and its expected observable result                                                                                       |
 | `role`             | `assume` for a familiar action, `introduce` for a demonstration, `guided` or `independent` for practice, `practise` if guidance is unknown |
 | `tools`            | Classify selected tools as `supporting` or `targeted`. Omit when undecided.                                                                |
-| `requires`         | Concepts, principles or competencies needed before this action with the stated support                                                     |
-| `introduces`       | Indicator levels explained or modelled during this action                                                                                  |
+| `requires`         | Prior knowledge, competencies or levels needed for this action                                                     |
+| `introduces`       | Material modelled by staff or discovered by students                                                                                  |
 | `knowledge`        | Concept or principle records with an `item` reference and a nonempty list of distinct `actions`                                            |
-| `practises`        | Indicator levels exercised with the stated guidance                                                                                        |
+| `practises`        | Targets students apply with the stated guidance                                                                                        |
 
 Use direct registry references in both tool lists on activity and check operations.
 List each tool once per operation.
 Select `supporting` when a tool merely exposes a result or enables another task.
 It counts as a mention only.
 Select `targeted` when students should learn the tool procedure or the reviewer evaluates it.
-A staff demonstration or introduction demonstrates the target, and an assumption expects prior familiarity.
+Staff model targeted tools. An assumption expects prior familiarity.
 Student practice inherits the operation’s guidance.
 A solution operation assesses its targets with the check’s guidance.
 
@@ -739,9 +740,8 @@ A locator narrows the source or, by default, the activity or check reference.
 
 Choose [knowledge actions](../model.md#what-students-should-retain) from `recognize`, `recall`, `explain` and `apply`.
 Give an item one role per operation.
-The operation role determines whether each objective is assumed, introduced or practised.
-Use `requires` for additional prerequisites.
-If a prerequisite has its own knowledge action, describe that action in a separate `assume` operation.
+Each `knowledge` entry refines an item already listed in a relationship.
+An annotated prerequisite remains a demand. Instructor explanations count as exposure.
 Keep broad activity links in `teaching` when the source leaves the action or proficiency level unresolved.
 
 Describe assistance in `support` on the activity or operation.
@@ -784,6 +784,8 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >       result = "The lookup needs both poll and voter.",
 >       role = "assume",
 >       tools = { supporting = [], targeted = [] },
+>       requires = [r.concepts.composite-key],
+>       practises = [],
 >       knowledge = [{ item = r.concepts.composite-key, actions = ["apply"] }],
 >     },
 >     adapt-lookup = {
@@ -791,7 +793,8 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >       result = "The selected row shows A in poll 17.",
 >       role = "independent",
 >       tools = { supporting = [r.tools.psql], targeted = [] },
->       competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate],
+>       requires = [],
+>       practises = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate],
 >     },
 >   },
 > }
@@ -992,11 +995,11 @@ Follow the [teaching model](../model.md) when recording support and evidence.
 Both reports use `weekly_events(plan)` to combine scheduled activities and checks with the evidence listed below.
 For [operation-based checks](fixtures/operation-checks.ncl), the index records each operation’s knowledge actions and indicator levels at the time of the check.
 The preparation report counts each target once per check and retains the operations that elicited it.
-A solution’s `requires` and `tools.supporting` describe that method.
-They create no entry requirements or assessment targets.
+A solution’s `requires` records prior learning needed at the check.
+Supporting tools count as mentions. Neither field awards assessment credit.
 Put explicitly assessed tools in `tools.targeted` on the relevant solution operation.
 In activities, `requires` creates an assumption and `introduces` records an introduction.
-The operation role determines whether students practise the mapped objectives and how much guidance they receive.
+Only `practises` records student application. The role describes guidance.
 A tool used incidentally earns no practice credit.
 The instructor report uses [course prerequisites](../curriculum/prerequisites.ncl) and scoped background from `inputs.assumed.background`.
 Keep claims and their sources out of student revision.
@@ -1215,7 +1218,7 @@ The [template](review.template.html) contains the offline controls and course-wi
   Practice can include more help.
 - Edit local actions, prerequisites, checkpoints and evidence limits in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).
   Classify each check in the competency file by agreement and evidence type.
-  List the levels each solution operation can reveal in `assesses`.
+  List the targets each solution operation can reveal in `assesses`.
   Describe what to look for in `expected`.
   Classify support in `guidance` and explain in `limitations` how supplied help affects what the check can establish.
   Missing levels remain unresolved.

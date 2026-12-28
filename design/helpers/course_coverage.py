@@ -3,7 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 
 from plans import (
-    assessed_levels, required_levels,
+    check_requirements, demonstrates_tool,
     CURRICULUM, operation_tools, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
     export_nickel, load_plans, load_registry, knowledge_actions, operation_targets, operation_learning, operation_ref_for_step,
     operation_slug, qualify_activity, wiki_readings,
@@ -109,8 +109,8 @@ def scheduled_events(plan):
             yield emit(point, item, role)
         for op in step.get("operations", []):
             learning = dict(operation_learning(op))
-            demonstration = op["role"] == "introduce" or (
-                step.get("actor") == "staff" and op["role"] != "assume")
+            staff = step.get("actor") == "staff"
+            demonstration = demonstrates_tool(step, op)
             tools = op.get("tools", [])
             if isinstance(tools, dict):
                 at = dict(point, operation=op["id"])
@@ -128,22 +128,27 @@ def scheduled_events(plan):
                 event = emit(dict(point, operation=op.get("id", "")), item, role)
                 if role == "assume" and op["role"] in ("guided", "independent"):
                     event.guidance = op["role"]
-                yield annotate(event, op, step.get("support", ""))
+                annotate(event, op, step.get("support", ""))
+                if staff and role == "introduce":
+                    event.at["actor"] = "staff"
+                    event.actions = ()
+                yield event
     for check in scheduled_checks(plan):
         point = dict(plan=plan["id"], check=check["id"], anchor=check["id"],
                      location="assessment")
         if check.get("kind") == "Quiz" and "checkpoint" not in check:
             point.update(timing="quiz-start", location="quiz")
             # Draft blueprints identify a broad competency, not an indicator level.
-            if "sampling" in check and not any(assessed_levels(op) for op in check["operations"]):
+            if "sampling" in check and not any("assesses" in op or op.get("competencies") for op in check["operations"]):
                 yield Event(check["competency"], "check", point, check["id"], **check["sampling"])
         guidance = check.get("guidance", "unknown")
         for op in check["operations"]:
             at = dict(point, operation=op["id"])
-            for item in required_levels(op):
-                yield Event(item, "assume", at, check["id"], guidance=guidance)
+            for item in check_requirements(op):
+                yield annotate(Event(item, "assume", at, check["id"], guidance=guidance), op)
             for item in operation_targets(op):
-                yield annotate(Event(item, "check", at, check["id"], guidance=guidance), op)
+                details = check["sampling"] if item == check.get("competency") and "sampling" in check else {"guidance": guidance}
+                yield annotate(Event(item, "check", at, check["id"], **details), op)
             for tool in operation_tools(op):
                 if isinstance(op["tools"], dict):
                     role = "check" if tool in op["tools"].get("targeted", []) else "mention"

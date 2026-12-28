@@ -122,9 +122,10 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   No tool execution.
   - Earlier weeks — Check · [W3 quiz · CHECK@QUIZ-03//q2](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize · Identify the tested revision · Printed choices under design/assessment/assessment.md#L166-L178.
     No tool execution.<br>Introduction · [W8 lecture · PLAN-08/lecture](../../../../lectures/lecture-08/session.ncl) · planned
-- **Unsupported in mappings** · `CONCEPT@TOPIC:integration//ci-outcome` · recognize — Check · [W9 quiz · CHECK@QUIZ-09//q1](../../../../assessment/quizzes/quiz/QUIZ-09.ncl) · quiz-start · planned · independent · apply · Determine which journeys ran · Printed choices under design/assessment/assessment.md#L166-L178.
+- **Unknown earlier action** · `CONCEPT@TOPIC:integration//ci-outcome` · recognize — Check · [W9 quiz · CHECK@QUIZ-09//q1](../../../../assessment/quizzes/quiz/QUIZ-09.ncl) · quiz-start · planned · independent · apply · Determine which journeys ran · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution.
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:integration//ci-outcome · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · [design/competencies/cmp/interpret-ci-run.md#L12-L18](../../../../design/competencies/cmp/interpret-ci-run.md#L12-L18)
+  - Action unknown — Introduction · [W2 lecture · OP@PLAN-02//ACT:prepare-change//prepare-change](../../../../lectures/lecture-02/session.ncl) · planned · Mark event, ref, checkout and executed command.
 - **Unknown mapping** · `CMP:evaluate-check` · level unknown — Check · [W9 quiz · CHECK@QUIZ-09//q2](../../../../assessment/quizzes/quiz/QUIZ-09.ncl) · quiz-start · planned · independent · apply · Identify a violation missed by passing tests · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution.
   - Earlier weeks — Check · [W8 quiz · CHECK@QUIZ-08//q4](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply · Select an input distinguishing two counting rules · Printed choices under design/assessment/assessment.md#L166-L178.

@@ -89,7 +89,9 @@ def describe(event):
         fields.append("changed case" if event.changed_case else "same case")
     if event.item.startswith("CMP:") and ("operation" in at or at["location"] == "quiz"):
         fields.append("proficiency unresolved")
-    if event.legacy_intro:
+    if at.get("actor") == "staff":
+        fields.append("instructor demonstration")
+    elif event.legacy_intro:
         fields.append("form unspecified")
     return (f"[W{event.week}](plans/plan/{plan}/README.md) · {fields[0]} · "
             + " · ".join(plain(s) for s in fields[1:] if s))

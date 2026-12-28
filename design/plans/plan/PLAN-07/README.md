@@ -135,15 +135,15 @@ Incidental tool use earns no practice credit.
   - Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
     Ask students to explain how the same rule applies to the lab polls.
     Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.
-  - Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
-    Ask for a reason before revealing the key.
-- **Additional** · `CONCEPT@TOPIC:database//composite-key` · explain
   - Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
     Ask students to explain how the same rule applies to the lab polls.
     Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.
-  - Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+  - Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
     Ask for a reason before revealing the key.
 - **Additional** · `CONCEPT@TOPIC:database//composite-key` · apply
+  - Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
+- **Additional** · `CONCEPT@TOPIC:database//composite-key` · explain
   - Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
     Ask for a reason before revealing the key.
 - **Unknown mapping** · `CONCEPT@TOPIC:database//current-state-and-event-history` · action unknown
@@ -354,37 +354,47 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   Ask for a reason before revealing the key.
   - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
     Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
     Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.
 - **Unknown earlier action** · `CONCEPT@TOPIC:database//composite-key` · apply — Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
   Ask for a reason before revealing the key.
   - Action unknown — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
     Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
     Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
     Ask for a reason before revealing the key.
-- **Earlier in week** · `CONCEPT@TOPIC:database//composite-key` · explain — Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+- **Unknown earlier action** · `CONCEPT@TOPIC:database//composite-key` · explain — Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
   Ask for a reason before revealing the key.
-  - Earlier this week — Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+  - Action unknown — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
     Ask students to explain how the same rule applies to the lab polls.
-    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
+    Ask for a reason before revealing the key.
 - **Unknown mapping** · `CONCEPT@TOPIC:database//current-state-and-event-history` · action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
   Ask what information would be missing without the order.
+  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
 - **Unknown mapping** · `PRIN@TOPIC:database//latest-accepted-update` · action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
   Ask what information would be missing without the order.
-- **Prior weeks** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
+- **Unknown earlier action** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
   Ask what information would be missing without the order.
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · [wiki/database.md#latest-accepted-update](../../../../wiki/database.md#latest-accepted-update)
-  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
-- **Prior weeks** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
+- **Unknown earlier action** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
   Ask what information would be missing without the order.
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · [wiki/database.md#latest-accepted-update](../../../../wiki/database.md#latest-accepted-update)
-  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
+  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.<br>Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
 - **Unknown earlier action** · `CONCEPT@TOPIC:database//current-state-and-event-history` · apply — Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
   Ask what information would be missing without the order.
-  - Action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.<br>Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
     Ask what information would be missing without the order.
 - **Prior weeks** · `PRIN@TOPIC:database//latest-accepted-update` · apply — Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
   Ask what information would be missing without the order.
-  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.<br>Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.<br>Practice · [W1 lab · OP@LAB-01//EX-02//ACT:trace//trace](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Collect the trace before revealing the worked output.<br>Check · [W1 lab checkpoint · OP@LAB-01//EX-02//CHECK:overwrite//show](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Point to LINKS and the latest assignment.
+  - Earlier weeks — Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.<br>Practice · [W1 lab · OP@LAB-01//EX-02//ACT:trace//trace](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Collect the trace before revealing the worked output.<br>Check · [W1 lab checkpoint · OP@LAB-01//EX-02//CHECK:overwrite//show](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Point to LINKS and the latest assignment.
 - **Earlier in week** · `CONCEPT@TOPIC:database//composite-key` · apply — Requirement · [W7 lecture · OP@PLAN-07//ACT:lookup//identify-filters](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
   Show how to refresh after a committed change.
   - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:identify//mark-affected-row](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
@@ -427,10 +437,14 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 - **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-02](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · entry · planned
   - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
     Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
     Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
     Ask for a reason before revealing the key.
 - **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-03](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · entry · planned
   - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
     Ask students to explain how the same rule applies to the lab polls.
     Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
     Ask for a reason before revealing the key.
@@ -439,6 +453,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Earlier this week — Check · [W7 quiz · CHECK@QUIZ-07//q2](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
     No tool execution.
 - **Unknown mapping** · `PRIN@TOPIC:database//latest-accepted-update` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-03](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · entry · planned
+  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
   - Earlier this week — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
     Ask what information would be missing without the order.
 - **Unknown mapping** · `PRIN@TOPIC:database//moving-preserves-total` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-04](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · entry · planned
@@ -481,10 +496,12 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//lookup](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
     Show how to refresh after a committed change.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:lookup//join-accounts](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
     Show how to refresh after a committed change.
-- **Unknown guidance** · `PRIN@TOPIC:database//latest-accepted-update` · apply — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · Attempt individually.
+- **Unknown earlier action** · `PRIN@TOPIC:database//latest-accepted-update` · apply — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · Attempt individually.
   Record progress at ten minutes or the first hint.
-  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.<br>Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.<br>Practice · [W1 lab · OP@LAB-01//EX-02//ACT:trace//trace](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Collect the trace before revealing the worked output.<br>Check · [W1 lab checkpoint · OP@LAB-01//EX-02//CHECK:overwrite//show](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Point to LINKS and the latest assignment.
+  - Earlier weeks — Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.<br>Practice · [W1 lab · OP@LAB-01//EX-02//ACT:trace//trace](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Collect the trace before revealing the worked output.<br>Check · [W1 lab checkpoint · OP@LAB-01//EX-02//CHECK:overwrite//show](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Point to LINKS and the latest assignment.
   - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
+  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.<br>Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
     Ask what information would be missing without the order.
 - **Earlier in week** · `CONCEPT@TOPIC:database//composite-key` · apply — Requirement · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//select-key](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · Attempt individually.
   Record progress at ten minutes or the first hint.
@@ -515,11 +532,15 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 - **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown — Requirement · [W7 lab · OP@LAB-07//EX-02//ACT:join//join-accounts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Offer missing steps after recording the first attempt.
   - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
     Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
     Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
     Ask for a reason before revealing the key.
 - **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown — Requirement · [W7 lab · OP@LAB-07//EX-03//ACT:compare//group-filtered-choices](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · Supply the grouping query and replay.
   Ask for predictions before revealing output.
   - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
+    Ask students to explain how the same rule applies to the lab polls.
+    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
     Ask students to explain how the same rule applies to the lab polls.
     Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
     Ask for a reason before revealing the key.
@@ -567,7 +588,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
     Ask what information would be missing without the order.
 - **Earlier in week** · `PRIN@TOPIC:database//latest-accepted-update` · apply — Requirement · [W7 lab · OP@LAB-07//EX-03//ACT:predict//identify-latest](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · Collect the competing predictions before the replay.
-  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.<br>Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.<br>Practice · [W1 lab · OP@LAB-01//EX-02//ACT:trace//trace](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Collect the trace before revealing the worked output.<br>Check · [W1 lab checkpoint · OP@LAB-01//EX-02//CHECK:overwrite//show](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Point to LINKS and the latest assignment.
+  - Earlier weeks — Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.<br>Practice · [W1 lab · OP@LAB-01//EX-02//ACT:trace//trace](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Collect the trace before revealing the worked output.<br>Check · [W1 lab checkpoint · OP@LAB-01//EX-02//CHECK:overwrite//show](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided · Point to LINKS and the latest assignment.
   - Earlier this week — Practice · [W7 lecture · OP@PLAN-07//ACT:history//tally-updates-separately](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
     Ask what information would be missing without the order.
   - Order unknown — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · Attempt individually.

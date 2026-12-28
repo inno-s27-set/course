@@ -8,10 +8,17 @@ let contracts = import "../contracts.ncl" in
   slides | optional | Array { .. },
   activities
     | optional
-    | Array {
-      problem | optional | contracts.problem,
-      operations | optional | Array contracts.operation,
-      ..
-    },
+    | Array (std.contract.Sequence [
+      {
+        actor | optional | contracts.choice ["student", "staff"],
+        problem | optional | contracts.problem,
+        operations | optional | Array contracts.operation,
+        ..
+      },
+      std.contract.from_predicate (fun step =>
+        !(std.record.has_field "operations" step) || std.record.has_field "actor" step
+      ),
+      contracts.activity-actor,
+    ]),
   ..
 }

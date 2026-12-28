@@ -3,7 +3,10 @@ let get = std.record.get_or in
 let many = fun field => get field [] in
 let each = std.array.flat_map in
 let targets = fun op =>
-  std.array.map (fun row => row.item) (many "knowledge" op) @ many "competencies" op
+  if std.record.has_field "assesses" op || std.record.has_field "practises" op
+    || (std.record.has_field "introduces" op && std.record.has_field "requires" op
+        && !(std.record.has_field "competencies" op)) then []
+  else std.array.map (fun row => row.item) (many "knowledge" op) @ many "competencies" op
 in
 let emit = fun context kind record refs =>
   let action-map =
@@ -17,7 +20,7 @@ let emit = fun context kind record refs =>
       let occurrence =
         context
         & {
-          actions = get ref [] action-map,
+          actions = if get "actor" "" context == "staff" then [] else get ref [] action-map,
           guidance = get "guidance" "unknown" record,
         }
         & (
@@ -53,10 +56,11 @@ let activity = fun week step =>
     (fun op =>
       let point = context & { operation = op.id, support = get "support" (get "support" "" step) op } in
       let guided = guidance-for op.role in
+      let exposure = if get "actor" "student" step == "staff" then point & { actor = "staff" } else point in
       emit point "requires" (op & guided) (many "requires" op)
-      @ emit point "introduces" op (many "introduces" op)
+      @ emit exposure "introduces" op (many "introduces" op)
       @ emit
-        point
+        (if op.role == "introduce" then exposure else point)
         (
           if op.role == "assume" then
             "requires"
@@ -79,7 +83,9 @@ let scheduled = fun entry =>
       (fun op =>
         let at = point & { operation = op.id } in
         let guided = op & { guidance = check.guidance } in
-        emit at "requires" guided (std.array.filter (std.string.is_match "^LVL@") (many "requires" op))
+        emit at "requires" guided
+          (if std.record.has_field "assesses" op then op.requires
+           else std.array.filter (std.string.is_match "^LVL@") (many "requires" op))
         @ emit at "checks" guided (targets op @ many "assesses" op)
       )
       check.operations

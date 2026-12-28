@@ -151,40 +151,62 @@ let SolutionStep = {
 }
 in
 # Compare IDs after Direct has resolved registry records, including aliases.
+let Legacy = fun op =>
+  let has = fun field => std.record.has_field field op in
+  !(has "practises" || has "assesses" || has "observations")
+  && (if has "introduces" then
+        op.introduces != []
+        && (if has "competencies" then
+              std.array.all (fun ref => !(std.string.is_match "^LVL@" ref)) op.introduces
+            else !(has "requires") && op.role == "introduce")
+      else has "competencies" || !(has "requires")
+        || (op.requires != [] && (std.record.get_or "role" "" op == "assume"
+            || (has "tools" && std.is_array op.tools))))
+in
 let Relationships = fun allow-legacy =>
   std.contract.from_predicate (fun op =>
     let get = fun field => std.record.get_or field [] op in
     let has = fun field => std.record.has_field field op in
-    let levels = std.array.all (std.string.is_match "^LVL@") in
-    let targets = get "introduces" @ get "practises" @ get "assesses" in
-    let refs = get "requires" @ targets @ get "competencies"
-      @ std.array.map (fun entry => entry.item) (get "knowledge") in
-    # Older sources also use introduces for knowledge and staff demonstrations.
-    let legacy = allow-legacy && !(has "practises" || has "assesses")
-      && (if has "introduces" then
-            get "introduces" != []
-            && (std.array.all (fun ref => !(std.string.is_match "^LVL@" ref)) targets
-                || (!(has "competencies" || has "requires") && op.role == "introduce"))
-          else
-            has "competencies" || !(has "requires") || get "requires" != []) in
-    refs == std.array.dedup refs
-    && (legacy || (has "requires" && !(has "competencies") && targets != [] && levels targets))
+    let refs = get "requires" @ get "introduces" @ get "practises" @ get "assesses" in
+    let annotations = std.array.map (fun entry => entry.item) (get "knowledge") in
+    if allow-legacy && Legacy op then
+      let all = refs @ get "competencies" @ annotations in
+      all == std.array.dedup all
+    else
+      has "requires" && !(has "competencies")
+      && (!(has "tools") || std.is_record op.tools)
+      && (!(has "introduces") || op.introduces != [])
+      && (if has "role" then has "introduces" || has "practises" else get "assesses" != [])
+      && refs == std.array.dedup refs
+      && std.array.all (fun item => std.array.elem item refs) annotations
   )
 in
+let ActorMatches = fun staff op =>
+  if staff then op.role == "introduce" && !(std.record.has_field "practises" op)
+  else !(std.record.has_field "observations" op)
+in
+let ActivityActor = std.contract.from_predicate (fun step =>
+  let staff = std.record.get_or "actor" "student" step == "staff" in
+  std.array.all
+    (fun op => ActorMatches staff op || (staff && Legacy op && op.role == "assume"))
+    (std.record.get_or "operations" [] step)
+)
+in
 let Targets = SolutionStep & LearningTargets in
-let AssessmentStep = Targets & { assesses | optional | Array (Direct LevelRef) } in
+let AssessmentStep = Targets & { assesses | optional | Array (Direct OperationItem) } in
 let ActivityStep = {
   id | ActivityOperationId,
   action | Title,
   result | Title,
   role | Role,
   introduces | optional | Array (Direct OperationItem),
-  practises | optional | Array (Direct LevelRef),
+  practises | optional | Array (Direct OperationItem),
+  observations | optional | Array Text | std.array.NonEmpty,
   changed-case | optional | Bool,
   support | optional | Text,
 }
 in
-let LearningOperation = fun allow-legacy =>
+let ActivityOperation = fun allow-legacy =>
   std.contract.Sequence [Targets & ActivityStep, Relationships allow-legacy]
 in
 let AssessmentOperation = fun allow-legacy =>
@@ -216,7 +238,7 @@ let Activity = {
   results | optional | Strings,
   teaching | optional | Teaching,
   operation | optional | not_exported,
-  operations | Array (LearningOperation true) | std.array.NonEmpty,
+  operations | Array (ActivityOperation true) | std.array.NonEmpty,
 }
 in
 let BopppsPhase =
@@ -304,8 +326,10 @@ in
   knowledge-actions = Actions,
   learning-targets = LearningTargets,
   operation-id = OperationId,
-  operation = LearningOperation true,
-  learning-operation = LearningOperation false,
+  operation = ActivityOperation true,
+  activity-actor = ActivityActor,
+  demonstration = std.contract.Sequence [ActivityOperation false, std.contract.from_predicate (ActorMatches true)],
+  learning-operation = std.contract.Sequence [ActivityOperation false, std.contract.from_predicate (ActorMatches false)],
   assessment-operation = AssessmentOperation false,
   competency-id = CompetencyId,
   assumption-id = std.string.Matches "^ASM:%{Segment}$",
@@ -327,7 +351,7 @@ in
   boppps-phase = BopppsPhase,
   sections = Sections,
   problem = Problem,
-  activity = Activity,
+  activity = std.contract.Sequence [Activity, ActivityActor],
   ordered = Ordered,
   # Named records stay available to Nickel callers. Only the scheduled arrays
   # cross the export boundary used by the renderers.
