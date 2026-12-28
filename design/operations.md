@@ -37,14 +37,16 @@ Neither help nor role supplies a missing target.
 
 ## References and coverage
 
-Use direct [registry](registry.ncl) records in all four relationship lists.
-Each accepts concepts (`r.concepts`), principles (`r.principles`), whole competencies (`r.competencies`) and exact levels (`r.competencies.<key>.indicators.<indicator>.levels.<level>`).
+Write each relationship as a record with optional lists named `concepts`, `principles`, `competencies` and `levels`.
+Put direct [registry](registry.ncl) references in the matching list. Omit unused groups.
+Nickel exports a flat list of IDs in that group order, preserving order within each list.
+Use concepts (`r.concepts`), principles (`r.principles`), whole competencies (`r.competencies`) and exact levels (`r.competencies.<key>.indicators.<indicator>.levels.<level>`).
 Exclude bare indicators, topics, strings, tool records and activity IDs.
 Keep activity ordering and exercise dependencies on their owners.
 
 | Relationship | What the review may count |
 | --- | --- |
-| `requires` | Earlier preparation needed even to follow a demonstration. Use `[]` for none. No teaching credit. |
+| `requires` | Earlier preparation needed even to follow a demonstration. Use `{}` for none. No teaching credit. |
 | `introduces` | Exposure through instruction or discovery. No student practice or judgment. |
 | `practises` | Student application, including a first guided attempt. Only named targets count. |
 | `assesses` | A planned opportunity to judge the named performance under the check’s conditions. Actual attainment needs a response and a record of help. |
@@ -56,9 +58,9 @@ Never expand it into levels, infer a level from guidance or count a level for a 
 Only explicit exact levels feed exact-level coverage. Derive a check’s targets from the union of its solution targets and count the check once.
 
 For student work, `introduces` alone records discovery. Combine it with `practises` for application of a different item.
-With no learning target, write `practises = []` and omit `introduces`.
+With no learning target, write `practises = {}` and omit `introduces`.
 This preserves prerequisites, order and tools with zero introduction or practice credit.
-Omitting both fields or supplying `introduces = []` is invalid.
+Omitting both fields or supplying `introduces = {}` is invalid.
 
 - **Knowledge.** For each concept or principle whose action matters, add one `knowledge` entry with the same `item` as its relationship and a nonempty list of distinct `actions` from `recognize`, `recall`, `explain` and `apply`.
   This annotation refines the relationship. It supplies no target by itself.
@@ -69,7 +71,7 @@ Omitting both fields or supplying `introduces = []` is invalid.
   Supply at least one of the two lists, each with direct `r.tools` records. List a tool once across both.
   Optional `details` may refine each listed tool once.
   Supporting use is a mention. For targeted tools record modelling, assumed familiarity, practice or judgment from the actor, role and check guidance.
-  Tool evidence survives an empty practice list. It cannot satisfy a required introduction or assessment target.
+  Tool evidence survives an empty practice record. It cannot satisfy a required introduction or assessment target.
   For a proposed tool-only check, identify the actual procedure to judge and review its catalogue fit before scheduling it.
 - **Incidental solution steps.** Keep setup, navigation and cleanup in the parent instructions or the action of the judged step.
   Retain relevant prerequisites and tools there. Split off a solution operation only when its result is independently judged.
@@ -85,8 +87,8 @@ trace-writes = {
   action = "Trace a write inside the mount and another outside it.",
   result = "The diagram connects only the mounted write to the volume.",
   role = "introduce",
-  requires = [],
-  introduces = [r.concepts.container-writable-layer, r.concepts.named-volume],
+  requires = {},
+  introduces = { concepts = [r.concepts.container-writable-layer, r.concepts.named-volume] },
   observations = ["The unmounted write stays in the container’s writable layer."],
   knowledge = [
     { item = r.concepts.container-writable-layer, actions = ["explain"] },
@@ -104,8 +106,8 @@ mark-surviving-records = {
   action = "Mark surviving records after restart and after replacement with the same volume.",
   result = "Both survive restart. Only the mounted record survives replacement.",
   role = "guided",
-  requires = [r.concepts.container-writable-layer, r.concepts.named-volume],
-  practises = [r.principles.restart-preserves-writable-layer, r.principles.replacement-reuses-mounted-data],
+  requires = { concepts = [r.concepts.container-writable-layer, r.concepts.named-volume] },
+  practises = { principles = [r.principles.restart-preserves-writable-layer, r.principles.replacement-reuses-mounted-data] },
   knowledge = [
     { item = r.principles.restart-preserves-writable-layer, actions = ["apply"] },
     { item = r.principles.replacement-reuses-mounted-data, actions = ["apply"] },
@@ -123,15 +125,15 @@ locate-handler = {
   action = "Locate the vote handler in source.",
   result = "The handler matches the captured request.",
   role = "assume",
-  requires = [r.competencies.locate-code],
-  practises = [],
+  requires = { competencies = [r.competencies.locate-code] },
+  practises = {},
   tools = { supporting = [], targeted = [r.tools.vs-code] },
 },
 ```
 
 Exercise 1 deliberately practises [running a known revision](competencies/cmp/run-known-revision.md).
 Keep the two guided steps and supplied startup and reset instructions.
-Use `practises = [r.competencies.run-known-revision]` for the startup work in `start-and-launch`.
+Use `practises = { competencies = [r.competencies.run-known-revision] }` for the startup work in `start-and-launch`.
 In `reload-and-match`, students manually reload, verify both draft polls and match a request ID and logged revision to the checkout.
 Record broad practice of running a known revision and [tracing behavior](competencies/cmp/trace-behavior.md).
 Matching a page request to a log event leaves the request-to-write explanation in Basic `match-events` unverified.
@@ -140,8 +142,8 @@ The [exercise](../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) records th
 
 ```nickel
 start-and-launch = {
-  requires = [],
-  practises = [r.competencies.run-known-revision],
+  requires = {},
+  practises = { competencies = [r.competencies.run-known-revision] },
   action = "Check the checkout, start the database, build the client and launch the server with the revision label.",
   result = "The local page loads from the labelled run.",
   role = "guided",
@@ -163,8 +165,8 @@ Expect the HTTP method, path and matching handler. Opening the editor is inciden
 identify-handler = {
   action = "Show the route registration and explain the match.",
   result = "The student matches the method and path to the registered handler.",
-  requires = [],
-  assesses = [r.competencies.locate-code.indicators.find-handler.levels.basic],
+  requires = {},
+  assesses = { levels = [r.competencies.locate-code.indicators.find-handler.levels.basic] },
 },
 ```
 

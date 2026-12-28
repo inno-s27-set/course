@@ -39,7 +39,6 @@ let Sections =
 in
 let LevelPattern = "^LVL@CMP:%{Segment}//%{Segment}/(basic|intermediate|advanced)$" in
 let LevelRef = Reference LevelPattern in
-let OperationItem = Reference "(%{ItemPattern})|(%{LevelPattern})" in
 # Compare the sorted order with the unique record fields. This also rejects duplicates.
 let Order = fun entries =>
   std.contract.Sequence [
@@ -156,12 +155,28 @@ let LearningTargets = {
   competencies | optional | Array (Direct LevelRef) | Unique,
 }
 in
+# Keep the evidence collectors' flat ID arrays after checking each group.
+let OperationItems =
+  std.contract.Sequence [
+    {
+      concepts | optional | Array (Direct (Reference "^CONCEPT@TOPIC:%{TopicPath}//%{Segment}$")),
+      principles | optional | Array (Direct (Reference "^PRIN@TOPIC:%{TopicPath}//%{Segment}$")),
+      competencies | optional | Array (Direct (Reference "^CMP:%{Segment}$")),
+      levels | optional | Array (Direct LevelRef),
+    },
+    std.contract.custom (fun _ groups =>
+      let get = fun field => std.record.get_or field [] groups in
+      'Ok (get "concepts" @ get "principles" @ get "competencies" @ get "levels")
+    ),
+    Unique,
+  ]
+in
 let SolutionStep = {
   key | optional | LocalId,
   id | OperationId | default = key,
   action | doc "What the learner or demonstrator does." | Text,
   result | doc "Observable outcome of the action." | Text,
-  requires | optional | Array (Direct OperationItem) | Unique,
+  requires | optional | OperationItems,
 }
 in
 # Compare IDs after Direct has resolved registry records, including aliases.
@@ -190,14 +205,14 @@ let ActivityActor = std.contract.from_predicate (fun step =>
 )
 in
 let Targets = SolutionStep & { knowledge | optional | Objectives, tools | optional | ClassifiedTools } in
-let AssessmentStep = Targets & { assesses | optional | Array (Direct OperationItem) } in
+let AssessmentStep = Targets & { assesses | optional | OperationItems } in
 let ActivityStep = {
   id | ActivityOperationId,
   action | doc "What the learner or demonstrator does." | Title,
   result | doc "Observable outcome of the action." | Title,
   role | doc "How this operation contributes to learning." | Role,
-  introduces | optional | Array (Direct OperationItem),
-  practises | optional | Array (Direct OperationItem),
+  introduces | optional | OperationItems,
+  practises | optional | OperationItems,
   observations | optional | Array Text | std.array.NonEmpty,
   changed-case | optional | Bool,
   support | doc "Guidance or materials available for the task." | optional | Text,

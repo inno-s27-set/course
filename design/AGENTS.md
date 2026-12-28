@@ -79,9 +79,9 @@ Change teaching order by editing the content of the affected plans.
 Each plan with a scheduled lab or defense needs a matching target in `competencies.ncl`, such as `key = "count"` and `targets.count`.
 Schedule prerequisites first.
 Define course-wide proficiency expectations in the competency records.
-Declare learning prerequisites in `requires` on every [operation](helpers/README.md#activity-operations), using `[]` for none.
+Declare learning prerequisites in `requires` on every [operation](helpers/README.md#activity-operations), using `{}` for none.
 Use `introduces` for demonstrations, `practises` or `introduces` for student learning and `assesses` for checks.
-Use exact levels only for a supported performance and `practises = []` for supporting actions.
+Use exact levels only for a supported performance and `practises = {}` for supporting actions.
 Derive checkpoint targets from the solution operations.
 Declare weekly assumptions and intended outcomes in the [plan](helpers/README.md#weekly-intent).
 Derive evidence of practice and checks from the schedule.

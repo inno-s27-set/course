@@ -7,8 +7,8 @@ let step = {
     { item = r.concepts.published-port, actions = ["recognize", "explain"] },
     { item = r.principles.loopback-only-publication, actions = ["apply"] },
   ],
-  assesses = [r.concepts.published-port, r.principles.loopback-only-publication, r.competencies.trace-behavior.indicators.match-events.levels.basic],
-  requires = [r.concepts.loopback-address],
+  assesses = { concepts = [r.concepts.published-port], principles = [r.principles.loopback-only-publication], levels = [r.competencies.trace-behavior.indicators.match-events.levels.basic] },
+  requires = { concepts = [r.concepts.loopback-address] },
   tools.supporting = [r.tools.curl],
 }
 in
@@ -25,7 +25,7 @@ let question = {
   limitations = "A tunnel cannot establish direct access.",
   operations-order = ["send", "match"],
   operations = {
-    send = { requires = [], assesses = [r.concepts.published-port], action = "Request the page.", result = "The server returns the page." },
+    send = { requires = {}, assesses = { concepts = [r.concepts.published-port] }, action = "Request the page.", result = "The server returns the page." },
     "match" = step,
   },
 }

@@ -42,11 +42,14 @@ def nickel(tmp_path, learning, fields):
     contract = "learning-operation" if learning else "assessment-operation"
     role = 'role = "guided",' if learning else ""
     values = {BASIC: "rows.basic", NEXT: "rows.intermediate"}
-    lists = ", ".join(f"{key} = [{', '.join(values[v] for v in refs)}]" for key, refs in fields.items())
+    groups = ", ".join(
+        f"{key} = {{ levels = [{', '.join(values[v] for v in refs)}] }}"
+        for key, refs in fields.items()
+    )
     path = tmp_path / "operation.ncl"
     path.write_text(f'''let r = import "{DESIGN}/registry.ncl" in
         let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
-        {{ id = "compare", action = "Compare.", result = "Rows differ.", {role} {lists} }}
+        {{ id = "compare", action = "Compare.", result = "Rows differ.", {role} {groups} }}
         | (import "{DESIGN}/contracts.ncl").{contract}''')
     return export_nickel(path)
 
@@ -161,8 +164,8 @@ def test_parent_selects_relationships(tmp_path, registry):
     assert items + levels == op["practises"]
     assert question["operations"][1]["knowledge"] == op["knowledge"]
     for invalid in (source.replace("practises =", "assesses ="),
-                    source.replace("requires = [], assesses =", "requires = [], introduces ="),
-                    source.replace("requires = [], assesses =", "assesses ="),
+                    source.replace("requires = {}, assesses =", "requires = {}, introduces ="),
+                    source.replace("requires = {}, assesses =", "assesses ="),
                     source.replace("practises =", "kind = 'Learning, practises =")):
         path.write_text(invalid)
         with pytest.raises(ValueError):
@@ -170,13 +173,13 @@ def test_parent_selects_relationships(tmp_path, registry):
 
 
 @pytest.mark.parametrize("change", [
-    'introduces = []', 'practises = []', 'assesses = []', 'observations = []',
+    'introduces = {}', 'practises = {}', 'assesses = {}', 'observations = []',
     'observations = [" "]', 'role = "assume"', 'role = "guided"', 'actor = "student"',
-    'requires = [r.concepts.named-volume]', 'knowledge = [{ item = r.concepts.published-port, actions = ["apply"] }]',
+    'requires = { concepts = [r.concepts.named-volume] }', 'knowledge = [{ item = r.concepts.published-port, actions = ["apply"] }]',
 ])
 def test_demonstration_restrictions(tmp_path, registry, change):
     path = tmp_path / "staff.ncl"
-    fields = dict(role='"introduce"', requires='[]', introduces='[r.concepts.named-volume]')
+    fields = dict(role='"introduce"', requires='{}', introduces='{ concepts = [r.concepts.named-volume] }')
     key, value = change.split(" = ", 1)
     fields[key] = value
     body = ", ".join(f"{k} = {v}" for k, v in fields.items())
@@ -192,7 +195,7 @@ def test_demonstration_restrictions(tmp_path, registry, change):
     elif key == "requires":
         op[key] = [volume]
     else:
-        op[key] = json.loads(value)
+        op[key] = [] if value == "{}" else json.loads(value)
     with pytest.raises(ValueError):
         validate_operation(op, "staff", "model", registry)
 
@@ -207,14 +210,14 @@ def test_exposure_prediction_and_support(tmp_path, registry):
       [
         (base & {{ id = "model", actor = "staff", operations-order = ["show"], operations.show = {{
           action = "Trace.", result = "Diagram.", role = "introduce",
-          requires = [], introduces = [volume], observations = ["The volume survives."],
+          requires = {{}}, introduces = {{ concepts = [volume] }}, observations = ["The volume survives."],
           knowledge = [{{ item = volume, actions = ["explain"] }}],
         }} }}) | c.activity,
         (base & {{ id = "predict", actor = "student", operations-order = ["locate", "mark"], operations = {{
           locate = {{ action = "Locate.", result = "Found.", role = "assume",
-             requires = [volume], practises = [], tools.targeted = [r.tools.docker] }},
+             requires = {{ concepts = [volume] }}, practises = {{}}, tools.targeted = [r.tools.docker] }},
           mark = {{ action = "Mark.", result = "Marked.", role = "guided",
-             requires = [volume], practises = [reuse],
+             requires = {{ concepts = [volume] }}, practises = {{ principles = [reuse] }},
              knowledge = [{{ item = reuse, actions = ["apply"] }}] }},
         }} }}) | c.activity,
       ]'''
@@ -240,7 +243,7 @@ def test_exposure_prediction_and_support(tmp_path, registry):
     assert terms[reuse]["practises"][0]["actions"] == ["apply"]
     for invalid in (source.replace('actor = "student"', 'actor = "staff"'),
                     source.replace('actor = "staff"', 'actor = "student"'),
-                    source.replace('practises = [],', '').replace('role = "assume"', 'role = "guided"')):
+                    source.replace('practises = {},', '').replace('role = "assume"', 'role = "guided"')):
         path.write_text(invalid)
         with pytest.raises(ValueError):
             export_nickel(path)
@@ -249,8 +252,8 @@ def test_exposure_prediction_and_support(tmp_path, registry):
 def test_broad_quiz_solution(tmp_path, registry):
     path = tmp_path / "quiz.ncl"
     fixture = (HELPERS / "fixtures/operation-checks.ncl").read_text().replace("../../", f"{DESIGN}/")
-    path.write_text(fixture.replace('send = { requires = [], assesses = [r.concepts.published-port], action', '''send = {
-        requires = [r.concepts.named-volume], assesses = [r.competencies.trace-behavior],
+    path.write_text(fixture.replace('send = { requires = {}, assesses = { concepts = [r.concepts.published-port] }, action', '''send = {
+        requires = { concepts = [r.concepts.named-volume] }, assesses = { competencies = [r.competencies.trace-behavior] },
         knowledge = [{ item = r.concepts.named-volume, actions = ["recall"] }], action''')
         .replace('["send", "match"]', '["send"]').replace('    "match" = step,', ''))
     quiz = export_nickel(path)["quiz"]["checks"][0]
@@ -277,3 +280,21 @@ def test_broad_quiz_solution(tmp_path, registry):
     assert knowledge["by-id"][demand.item]["requires"][0]["actions"] == ["recall"]
     assert not knowledge["by-id"][demand.item]["checks"]
     assert knowledge["by-id"][rule]["checks"][0]["timing"] == "quiz-start"
+
+
+@pytest.mark.parametrize("target", [
+    "[r.concepts.named-volume]",
+    "{ concepts = [r.principles.restart-preserves-writable-layer] }",
+    "{ principles = [r.concepts.named-volume] }",
+    "{ levels = [r.competencies.trace-behavior] }",
+    "{ competencies = [r.competencies.trace-behavior.indicators.match-events.levels.basic] }",
+    "{ topics = [] }",
+])
+def test_reject_invalid_relationship_groups(tmp_path, target):
+    path = tmp_path / "operation.ncl"
+    path.write_text(f'''let r = import "{DESIGN}/registry.ncl" in
+        {{ id = "model", action = "Trace.", result = "Diagram.", role = "introduce",
+           requires = {{}}, introduces = {target} }}
+        | (import "{DESIGN}/contracts.ncl").demonstration''')
+    with pytest.raises(ValueError):
+        export_nickel(path)

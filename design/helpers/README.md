@@ -666,21 +666,22 @@ Only a check or observation can establish what actually happened.
 See the [operation field reference](../operations.md) for the three contracts and worked examples.
 
 The parent selects the contract. Omit `kind` on operations.
-Every operation must declare `requires`. Write `requires = []` when no prior learning is needed.
+Every operation must declare `requires`. Write `requires = {}` when no prior learning is needed.
 Activity `requires` orders earlier activities and exercise dependencies belong to the exercise.
 
 - A staff activity contains `Demonstration` records. Set `role = "introduce"` and supply nonempty `introduces`.
   Optional `observations` describe what students should notice. Record student responses in a separate activity or check.
 - A student activity contains `LearningOperation` records. Declare `practises`, nonempty `introduces` or both.
-  Write `practises = []` for supporting work with no learning target. Its prerequisites and tools still count.
+  Write `practises = {}` for supporting work with no learning target. Its prerequisites and tools still count.
 - A check contains `AssessmentOperation` records, including when a student demonstrates a procedure.
-  Give a nonempty `assesses` list. The check supplies guidance.
+  Give a nonempty `assesses` record. The check supplies guidance.
 
-Use direct registry records for concepts, principles, whole competencies and exact indicator levels.
+Group direct registry references under `concepts`, `principles`, `competencies` and `levels` inside each relationship record.
+Each group takes a list. Use `levels` for exact indicator levels and omit unused groups.
 List each reference once across relationships. Requiring Basic and practising Intermediate on one indicator is valid.
 Only exact levels count towards level coverage.
 
-The `competencies` field belongs to weekly intent and is invalid on operations.
+The top-level `competencies` field belongs to weekly intent and is invalid on operations.
 Use `contracts.demonstration`, `contracts.learning-operation` or `contracts.assessment-operation` to check a new record strictly in isolation.
 
 Define a nonempty `operations` record in the [activity source](#scheduling-activities).
@@ -787,8 +788,8 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >       result = "The lookup needs both poll and voter.",
 >       role = "assume",
 >       tools = { supporting = [], targeted = [] },
->       requires = [r.concepts.composite-key],
->       practises = [],
+>       requires = { concepts = [r.concepts.composite-key] },
+>       practises = {},
 >       knowledge = [{ item = r.concepts.composite-key, actions = ["apply"] }],
 >     },
 >     adapt-lookup = {
@@ -796,8 +797,8 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >       result = "The selected row shows A in poll 17.",
 >       role = "independent",
 >       tools = { supporting = [r.tools.psql], targeted = [] },
->       requires = [],
->       practises = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate],
+>       requires = {},
+>       practises = { levels = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate] },
 >     },
 >   },
 > }
@@ -851,14 +852,14 @@ let r = import "../../../../../design/registry.ncl" in
           predict = {
             action = "Choose a matching pair and predict both tallies.",
             result = "The predicted counts differ.",
-            requires = [],
-            assesses = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic],
+            requires = {},
+            assesses = { levels = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic] },
           },
           compare = {
             action = "Run both candidates on the pair and compare the counts.",
             result = "Only one output agrees with the rule.",
-            requires = [],
-            assesses = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
+            requires = {},
+            assesses = { levels = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic] },
           },
         },
       },
@@ -880,16 +881,16 @@ let r = import "../../../../../design/registry.ncl" in
           result = "The predicted counts differ.",
           role = "independent",
           tools = { supporting = [], targeted = [] },
-          requires = [r.concepts.test-oracle],
-          practises = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic],
+          requires = { concepts = [r.concepts.test-oracle] },
+          practises = { levels = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic] },
         },
         run-candidates = {
           action = "Run the supplied candidates on that pair.",
           result = "Only one output agrees with the rule.",
           role = "guided",
           tools = { supporting = [r.tools.python-interpreter], targeted = [] },
-          requires = [],
-          practises = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic],
+          requires = {},
+          practises = { levels = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic] },
         },
       },
     },

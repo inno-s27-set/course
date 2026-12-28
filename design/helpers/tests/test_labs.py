@@ -130,7 +130,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(moved["activities"][0]["id"], "ACT@LAB-07//EX-05//predict")
         self.schedule.write_text(schedule)
 
-        operation = '%s = { action = "Look.", result = "Rows.", role = "guided", requires = [], practises = [], tools.supporting = [] }'
+        operation = '%s = { action = "Look.", result = "Rows.", role = "guided", requires = {}, practises = {}, tools.supporting = [] }'
         source = self.exercise.read_text()
         for keys in (["first", "second"], ["second", "first"], ["first", "first"]):
             ops = ", ".join(operation % key for key in ("first", "second"))
@@ -321,9 +321,9 @@ class LabTests(unittest.TestCase):
             (self.exercise, "requires = [concept]", "requires = [r.tools.fastapi]", "contract"),
             (self.exercise, "r.tools.psql", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),
             (self.exercise, "r.tools.psql", "concept", "contract"),
-            (self.exercise, 'requires = []', 'requires = ["OP@LAB-07//EX-03//ACT:inspect//missing"]', "contract"),
-            (self.exercise, 'requires = []', 'requires = ["CMP:missing"]', "CMP:missing"),
-            (self.exercise, 'role = "guided"', 'role = "guided", practises = [concept, concept]', "contract"),
+            (self.exercise, 'requires = {}', 'requires = { concepts = ["OP@LAB-07//EX-03//ACT:inspect//missing"] }', "contract"),
+            (self.exercise, 'requires = {}', 'requires = { competencies = ["CMP:missing"] }', "CMP:missing"),
+            (self.exercise, 'practises = {}', 'practises = { concepts = [r.concepts.composite-key, r.concepts.composite-key] }', "contract"),
             (self.exercise, "minutes = 15", "minutes = -1", "contract"),
         ]:
             with self.subTest(old=old, new=new):

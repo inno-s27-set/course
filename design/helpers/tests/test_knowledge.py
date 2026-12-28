@@ -123,11 +123,11 @@ class KnowledgeDemandTests(unittest.TestCase):
             (REUSE, "practise", ("apply", "explain")),
             (basic, "practise", ()),
             (REUSE, "check", ("apply",)),
-            (REUSE, "check", ("explain",)),
             (VOLUME, "check", ("recognize",)),
+            (REUSE, "check", ("explain",)),
             (basic, "check", ()),
         ])
-        supplied, _, _, practice, _, prediction, _, recognition, _ = course.events
+        supplied, _, _, practice, _, prediction, recognition, _, _ = course.events
         self.assertIsNone(supplied.changed_case)
         self.assertEqual(supplied.support, "Copy the supplied command verbatim.")
         self.assertEqual(recognition.performance, "unknown")
@@ -169,7 +169,7 @@ class KnowledgeDemandTests(unittest.TestCase):
                 source.write_text(f'''let c = import "{HELPERS.parent}/contracts.ncl" in
                     let r = import "{HELPERS.parent}/registry.ncl" in
                     {{ id = "test", action = "Explain.", result = "Explained.", role = "guided",
-                       requires = [], practises = [r.principles.replacement-reuses-mounted-data],
+                       requires = {{}}, practises = {{ principles = [r.principles.replacement-reuses-mounted-data] }},
                        knowledge = [{{ item = r.principles.replacement-reuses-mounted-data,
                                        actions = {json.dumps(actions)} }}] }} | c.operation''')
                 if actions == ["apply"]:
