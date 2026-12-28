@@ -52,9 +52,11 @@ let Ordered = fun order entries =>
 in
 let Named = fun derive =>
   std.contract.Sequence [
-    { _ : std.contract.from_predicate (fun member =>
-      !(std.record.has_field "id" member || std.record.has_field "key" member)
-    ) },
+    {
+      _ : std.contract.from_predicate (fun member =>
+        !(std.record.has_field "id" member || std.record.has_field "key" member)
+      )
+    },
     std.contract.custom (fun _ entries =>
       'Ok (std.record.map (fun key body => body & derive key) entries)
     ),
@@ -187,22 +189,25 @@ let Relationships =
     let refs = get "requires" @ get "introduces" @ get "practises" @ get "assesses" in
     let annotations = std.array.map (fun entry => entry.item) (get "knowledge") in
     has "requires"
-      && (!(has "introduces") || op.introduces != [])
-      && (if has "role" then has "introduces" || has "practises" else get "assesses" != [])
-      && refs == std.array.dedup refs
-      && std.array.all (fun item => std.array.elem item refs) annotations
+    && (!(has "introduces") || op.introduces != [])
+    && (if has "role" then has "introduces" || has "practises" else get "assesses" != [])
+    && refs == std.array.dedup refs
+    && std.array.all (fun item => std.array.elem item refs) annotations
   )
 in
 let ActorMatches = fun staff op =>
-  if staff then op.role == "introduce" && !(std.record.has_field "practises" op)
-  else !(std.record.has_field "observations" op)
+  if staff then
+    op.role == "introduce" && !(std.record.has_field "practises" op)
+  else
+    !(std.record.has_field "observations" op)
 in
-let ActivityActor = std.contract.from_predicate (fun step =>
-  let staff = std.record.get_or "actor" "student" step == "staff" in
-  std.array.all
-    (ActorMatches staff)
-    (std.record.values step.operations)
-)
+let ActivityActor =
+  std.contract.from_predicate (fun step =>
+    let staff = std.record.get_or "actor" "student" step == "staff" in
+    std.array.all
+      (ActorMatches staff)
+      (std.record.values step.operations)
+  )
 in
 let Targets = SolutionStep & { knowledge | optional | Objectives, tools | optional | ClassifiedTools } in
 let AssessmentStep = Targets & { assesses | optional | OperationItems } in
@@ -251,15 +256,19 @@ let Activity = {
   teaching | optional | Teaching,
   operation-scope | not_exported | default = null,
   operations-order | Order operations,
-  operations | Operations operation-scope | { _ : (Targets & ActivityStep) }
+  operations
+    | Operations operation-scope
+    | { _ : (Targets & ActivityStep) }
     | { _ : Relationships },
 }
 in
 let Activities = fun kind scope =>
   Named (fun name =>
     let identity =
-      if kind == 'Lecture then { id = name }
-      else { key = name, id = if scope == null then name else "ACT@%{scope}//%{name}" }
+      if kind == 'Lecture then
+        { id = name }
+      else
+        { key = name, id = if scope == null then name else "ACT@%{scope}//%{name}" }
     in
     identity & { operation-scope = if scope == null then null else "%{scope}//ACT:%{name}" }
   )
@@ -300,7 +309,8 @@ in
 let Checks = fun kind scope =>
   Named (fun slug =>
     let identity = if kind == 'Quiz then {} else { key = slug } in
-    identity & {
+    identity
+    & {
       id = if scope == null then slug else "CHECK@%{scope}//%{slug}",
       operation-scope = if scope == null then null else "%{scope}//CHECK:%{slug}",
     }
@@ -311,11 +321,14 @@ let Software = {
   no-software | optional | Text,
 }
 in
-let LectureActivity = Activity & Software & {
-  actor | Choice ["student", "staff"],
-  stage | optional | Text,
-  coverage | optional | Array (SlideCoverage & { slide-id | LocalId }),
-}
+let LectureActivity =
+  Activity
+  & Software
+  & {
+    actor | Choice ["student", "staff"],
+    stage | optional | Text,
+    coverage | optional | Array (SlideCoverage & { slide-id | LocalId }),
+  }
 in
 let WithLocalIds =
   std.contract.custom (fun _ definitions =>
@@ -377,9 +390,10 @@ in
   problem = Problem,
   activity = std.contract.Sequence [Activity, ActivityActor],
   activity-fields = Activity,
-  paired-activities = std.contract.from_predicate (fun owner =>
-    std.record.has_field "activities" owner == std.record.has_field "activities-order" owner
-  ),
+  paired-activities =
+    std.contract.from_predicate (fun owner =>
+      std.record.has_field "activities" owner == std.record.has_field "activities-order" owner
+    ),
   ordered = Ordered,
   order = Order,
   lab-activities = Activities 'Lab,

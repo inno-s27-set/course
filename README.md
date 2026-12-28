@@ -41,7 +41,8 @@ git submodule update --init --checkout -- lectures
 
 The formatter runs ESLint to put each sentence on its own line, then Prettier, then ESLint again.
 
-In the repository root, run `nix fmt` to format `Markdown`.
+Run `nix fmt` from the repository root to format the course and any initialized `assessment`, `labs`, and `lectures` submodules.
+To format only Markdown and Nickel, run `nix fmt -- --formatters=markdown,nickel`.
 
 For VS Code diagnostics and format-on-save:
 

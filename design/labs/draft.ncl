@@ -12,7 +12,9 @@ let Fields = {
   requires | optional | Array contracts.item-id | contracts.unique,
   activity-scope | not_exported | default = null,
   activities-order | optional | contracts.order activities,
-  activities | optional | contracts.lab-activities activity-scope
+  activities
+    | optional
+    | contracts.lab-activities activity-scope
     | { _ : contracts.activity-fields }
     | { _ : contracts.activity-actor },
   student | { title | contracts.title, sections | contracts.sections },

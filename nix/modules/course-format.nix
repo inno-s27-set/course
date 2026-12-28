@@ -3,7 +3,7 @@
 # Dogfoods mdFormat for this repo and adds the course-only pieces:
 # packages.md-tools (the pinned tools lab-vms reads from this flake),
 # the nixfmt/Nickel formatters, and the `format-course` wrapper the
-# labs submodule traversal needs. The devShell stays in ../../flake.nix.
+# course submodule traversal needs. The devShell stays in ../../flake.nix.
 # Consumer flakes import only md-format.nix (re-exported as
 # flakeModules.default); this factory is wired up solely by
 # ../../flake.nix. Like md-format.nix it takes course's flake inputs
@@ -23,8 +23,8 @@ courseInputs:
       "backlog/**"
       "lab-vms/**"
       "meetings/**"
-      "lectures/**"
-      "assessment/**"
+      "lectures/backlog/**"
+      "assessment/backlog/**"
       "TODO.md"
       "labs/backlog/**"
       "inno-se-toolkit/**"
@@ -50,22 +50,25 @@ courseInputs:
       treefmt.settings.formatter.nixfmt.excludes = [ "labs/**" ];
       treefmt.settings.formatter.prettier-code.excludes = [ "labs/**" ];
 
-      # Git traversal stops at submodules. Give treefmt both roots for
+      # Git traversal stops at submodules. Include initialized submodules in
       # whole-course runs, preserving explicit file and directory arguments.
       treefmt.flakeFormatter = false;
       formatter = pkgs.writeShellApplication {
         name = "format-course";
         runtimeInputs = [ config.treefmt.build.wrapper ];
         text = ''
-          if [[ -e labs/.git ]]; then
-            for arg in "$@"; do
-              case "$arg" in
-                --ci|--no-cache|--fail-on-change|-v|-vv|--verbose|-q|--quiet) ;;
-                *) exec treefmt "$@" ;;
-              esac
-            done
-            set -- "$@" . labs
-          fi
+          for arg in "$@"; do
+            case "$arg" in
+              --ci|--no-cache|--fail-on-change|-v|-vv|--verbose|-q|--quiet|--formatters=*) ;;
+              *) exec treefmt "$@" ;;
+            esac
+          done
+          set -- "$@" .
+          for dir in assessment labs lectures; do
+            if [[ -e "$dir/.git" ]]; then
+              set -- "$@" "$dir"
+            fi
+          done
           exec treefmt "$@"
         '';
       };

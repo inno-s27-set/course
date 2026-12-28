@@ -10,7 +10,8 @@ let contracts = import "../contracts.ncl" in
   requires | Array contracts.item-id | contracts.unique,
   activity-scope | not_exported | default = null,
   activities-order | contracts.order activities,
-  activities | contracts.lab-activities activity-scope
+  activities
+    | contracts.lab-activities activity-scope
     | { _ : contracts.activity-fields }
     | { _ : contracts.activity-actor },
   capabilities | contracts.capabilities,

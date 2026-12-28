@@ -5,10 +5,11 @@ let wiki = import "../wiki/registry.ncl" in
 {
   topics = wiki.topics,
   examples = std.record.map (fun key example => example & { id = "EXAMPLE:%{key}" }) wiki.examples,
-  concepts = {
-    measurement-boundary = wiki.concepts.testing.measurement-boundary,
-    test-oracle = wiki.concepts.testing.test-oracle,
-  }
+  concepts =
+    {
+      measurement-boundary = wiki.concepts.testing.measurement-boundary,
+      test-oracle = wiki.concepts.testing.test-oracle,
+    }
     & wiki.concepts.access
     & wiki.concepts."containers/storage"
     & wiki.concepts.database
@@ -17,10 +18,12 @@ let wiki = import "../wiki/registry.ncl" in
     & wiki.concepts.networking
     & wiki.concepts.python
     & wiki.concepts.shell,
-  principles = wiki.principles."containers/storage"
+  principles =
+    wiki.principles."containers/storage"
     & wiki.principles.database
     & wiki.principles.networking,
-  tools = wiki.tools.backend
+  tools =
+    wiki.tools.backend
     & wiki.tools.browser
     & wiki.tools."containers/storage"
     & wiki.tools.database

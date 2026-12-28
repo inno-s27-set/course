@@ -12,8 +12,13 @@ let Session = import "session.ncl" in
 let coverage-types = import "../curriculum/coverage-types.ncl" in
 let Intent = contracts.learning-targets & { scope | optional | contracts.text } in
 let Plan = {
-  inputs | optional | { assumed | Intent
-        & { background | optional | coverage-types.Assumptions } },
+  inputs
+    | optional
+    | {
+      assumed
+        | Intent
+        & { background | optional | coverage-types.Assumptions }
+    },
   outcomes | optional | { expected | Intent },
   problem | optional | contracts.problem,
   quiz | optional | String,

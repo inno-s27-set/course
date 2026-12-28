@@ -5,6 +5,7 @@ if not __package__:
 import argparse
 import sys
 
+from format_views import format_pages
 from plans import HELPERS, LEVELS, generated_notice, load_plans
 from render.render_competencies import load_competencies
 
@@ -46,15 +47,16 @@ def main():
         parser.error("Initialize the private assessment submodule to render quizzes.")
     plans = list(load_plans().values())
     targets = load_competencies()["targets"]
-    for plan in plans:
-        if "quiz" in plan:
-            path = QUIZZES / (plan["quiz"] + ".md")
-            content = render(plan, plans, targets)
-            if args.check:
-                if path.read_text() != content:
-                    sys.exit(f"Regenerate {path.name}")
-            else:
-                path.write_text(content)
+    pages = {
+        QUIZZES / (plan["quiz"] + ".md"): render(plan, plans, targets)
+        for plan in plans if "quiz" in plan
+    }
+    for path, content in format_pages(pages).items():
+        if args.check:
+            if path.read_text() != content:
+                sys.exit(f"Regenerate {path.name}")
+        else:
+            path.write_text(content)
 
 
 if __name__ == "__main__":
