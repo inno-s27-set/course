@@ -52,7 +52,11 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
           result = "The trace shows the order of changes.",
           role = "guided",
           requires = {},
-          practises = { concepts = [r.concepts.current-state-and-event-history] },
+          practises = {
+            concepts = [
+              r.concepts.current-state-and-event-history
+            ]
+          },
           tools.supporting = [],
         },
       },

@@ -30,7 +30,14 @@ let basic = r.competencies.diagnose-discrepancy.indicators.explain-mechanism.lev
           result = "The old votes remain on the original volume.",
           requires = { principles = [restart] },
           introduces = { concepts = [volume] },
-          practises = { principles = [reuse], levels = [basic] },
+          practises = {
+            principles = [
+              reuse
+            ],
+            levels = [
+              basic
+            ]
+          },
           knowledge = [{ item = reuse, actions = ["apply", "explain"] }],
           changed-case = true,
         },

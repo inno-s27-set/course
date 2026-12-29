@@ -22,7 +22,14 @@ let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
       role = "guided",
       tools.supporting = [r.tools.psql],
       requires = {},
-      practises = { principles = [r.principles.latest-accepted-update], levels = [rows.basic] },
+      practises = {
+        principles = [
+          r.principles.latest-accepted-update
+        ],
+        levels = [
+          rows.basic
+        ]
+      },
       knowledge = [{ item = r.principles.latest-accepted-update, actions = ["apply"] }],
     },
     check-other-poll = {
