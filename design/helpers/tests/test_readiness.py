@@ -24,8 +24,8 @@ class ReadinessTests(unittest.TestCase):
         for exercise in self.plan["exercises"].values():
             exercise["implementation"] = "implemented"
         self.plan["lab-pin"] = "a" * 40
-        self.plan["lab"]["environment"] = "laptop-and-staging-v1"
         self.record = {
+            "expected-environment": "laptop-and-staging-v1",
             "review": {"reviewer": "Instructor", "revision": "current", "verdict": "accepted",
                        "decisions": "Prediction precedes help", "evidence": "Control distinguishes absence"},
             "rehearsal": {"revision": "current", "build": "a" * 40, "environment": "laptop-and-staging-v1",
@@ -82,6 +82,14 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(self.evaluate(self.record)[0], "Incomplete")
         self.record["review"]["revision"] = "old"
         self.assertEqual(self.evaluate(self.record)[0], "Stale")
+
+    def test_missing_environment_evidence(self):
+        for owner, key in ((self.record, "expected-environment"), (self.record["rehearsal"], "environment")):
+            saved = owner.pop(key)
+            self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
+            owner[key] = " "
+            self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
+            owner[key] = saved
 
     def test_timed_walkthrough(self):
         self.assertEqual(self.evaluate(self.record), ("Accepted", "Passed in 97 min", []))

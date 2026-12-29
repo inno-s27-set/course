@@ -260,8 +260,9 @@ Define the tool or stack component in the relevant [wiki article](../../wiki/CON
 Set `kind = "tool"` and `course-term = true`.
 Use a unique field name under `tools` and supply the kind, title and definition.
 Rebuild the wiki with `uv run python -B wiki/build.py`, then regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
-Use the same binding in a lab’s `stack` and in operations where students use that tool.
-Listing a component in the stack alone gives no practice credit.
+Declare targeted and supporting tools on the operations where students use them.
+A deployed service alone earns no practice credit.
+Draft exercises without activities leave tool coverage unknown.
 
 ## Shared Nickel registry
 
@@ -401,7 +402,7 @@ Import the lab once and read its exercise records by ID, as in [PLAN-07](../plan
 Open the [register](../plans/README.md) and follow the source link for a plan.
 Weeks 1–10 import `lab` from `labs/lab-NN/lab/lab.ncl`.
 The loader derives `LAB-NN` from the imported directory and checks that it matches the week.
-Edit the shared `intro`, exercise imports and software requirements there.
+Edit the shared `intro`, setup instructions and exercise imports there.
 The recommended order follows ascending exercise IDs.
 Edit each budget in its exercise.
 Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
@@ -566,7 +567,7 @@ Review each gap before changing a plan.
 A missing mapping may reflect an incomplete draft.
 
 The lecture session and its materials own demonstrations, prompts and timing.
-The lab owns the environment, stack, shared requirements, schedule and routine minutes.
+The schedule owns the session budget, routine minutes and exercise imports.
 Each exercise owns its budget, prerequisites, tasks, supplied resources, support, results, capabilities and distinct evidence prompts.
 Select an activity by key with `source.activities.inspect` and join its supplied resources with `teaching.resources`.
 Keep weekly context and sequencing in the plan.
@@ -920,8 +921,9 @@ Give each exercise the sum of its activity minutes.
 The exercise budgets and `routine-minutes` must fill the lab total.
 Put lecture requirements in `software-need` on the activity and quiz requirements on the question.
 Use `no-software` with a reason for work that needs none.
-Use `software-requirements` in `lab.ncl` for a list of shared setup needs or remaining outline requirements.
-Move outline requirements to the relevant exercise, activity or check as the plan becomes detailed.
+Describe deployment in application configuration and shared setup.
+Record starting conditions and reset steps in the relevant exercise.
+Keep private preparation in instructor notes and track unfinished work in Backlog.
 
 Run the renderers below.
 The implementation brief is `brief.md` beside `plan.ncl`.
@@ -995,10 +997,13 @@ Repeat the affected review or walkthrough before updating the revision.
 
 - In the `review` record, record `revision`, `reviewer`, the judgment of decision quality in `decisions`, and the judgment of evidence sufficiency in `evidence`.
   Use `verdict = "accepted"` or `"revise"`.
-- For an exercise schedule, use the lab commit pinned in the course and set `environment` under `lab` to the exact tested configuration.
+- Before rehearsal, set top-level `expected-environment` in `review.ncl` to the required configuration, including platform and deployment details.
+  Use the lab commit pinned in the course.
   Report each activity’s observed `result` in a record such as `rehearsal.observations."ACT@LAB-07//EX-04//compare" = { result = "Matched the expected count" }`.
   Include draft activities by their report ID and qualify capability keys as `"CAP@LAB-07//EX-04//replay"`.
-- In the `rehearsal` record, record `revision`, `observer`, matching `build` and `environment`, measured `minutes` and unresolved `deviations`.
+- In the `rehearsal` record, record `revision`, `observer`, the tested `build` and observed `environment`, measured `minutes` and unresolved `deviations`.
+  Keep the actual configuration even when it differs from the target.
+  A mismatch makes the run stale and missing configuration leaves it incomplete.
   The budget covers the scheduled investigation or defense work excluding the shared routine.
   Use `deviations = []` only after checking for discrepancies.
   Record a successful run as `verdict = "passed"`.
@@ -1131,7 +1136,7 @@ Only earlier operations can prepare a later operation within the same activity.
 An unsequenced activity link cannot establish that order.
 The report shows other exercises in the same lab for context.
 They cannot satisfy an exercise’s prerequisites.
-Unscheduled proposals, stack membership and check prompts earn no teaching credit.
+Unscheduled proposals, deployed services and check prompts earn no teaching credit.
 For exercise checkpoints, the last column shows targets derived from the solution operations.
 Follow its link for the prompt and limits.
 An unplaced check has unknown order.

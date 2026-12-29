@@ -22,6 +22,11 @@ Run its Python tests locally with the original fixture.
 
 Match the local revision to the workflow commit and record the voting test result before editing any assertions.
 
+**Starting conditions**
+
+Provide repeatable switches in both directions, a total-only check and a per-choice assertion.
+Include the CI workflow, a browser replay through closure, staging events and two candidate repairs.
+
 **Required capabilities**
 
 Not specified yet.
@@ -87,9 +92,6 @@ Not specified yet.
 
 ## Other requirements
 
-- Run a total-only check and a per-choice assertion against repeatable switches in both directions.
-  Include the workflow, browser replay through closure, staging events and two candidate repairs.
-  Supply the fixtures so students can focus on what each check detects.
 - Check · CHECK@QUIZ-08//q1 — Use the printed alternatives.
 - Check · CHECK@QUIZ-08//q2 — Use the printed alternatives.
 - Check · CHECK@QUIZ-08//q3 — Use the printed alternatives.

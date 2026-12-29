@@ -22,6 +22,12 @@ Open the staging event stream in OpenObserve.
 
 Check the target host, poll ID and event time range before sending the two measured requests.
 
+**Starting conditions**
+
+Serve a known closed poll under a repeatable workload.
+Have the supplied client record request IDs and dispatch times before sending requests and retain timeouts in its report.
+Expose matching events and dashboard filters.
+
 **Required capabilities**
 
 Not specified yet.
@@ -84,9 +90,6 @@ Not specified yet.
 
 ## Other requirements
 
-- Serve a known closed poll under a repeatable workload.
-  Record request IDs before dispatch and expose events, dashboard filters and dispatch times.
-  Include timeouts in the report so students can evaluate the target without building a load generator.
 - Check · CHECK@QUIZ-09//q1 — Use the printed alternatives.
 - Check · CHECK@QUIZ-09//q2 — Use the printed alternatives.
 - Check · CHECK@QUIZ-09//q3 — Use the printed alternatives.

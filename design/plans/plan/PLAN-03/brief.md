@@ -17,6 +17,11 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 Draft exercise.
 No implementation available.
 
+**Starting conditions**
+
+Save edits and evidence before resetting the disposable local Compose project.
+Restore the recovery fixture with PostgreSQL running and Ada’s A in poll 31.
+
 - ACT@LAB-03//EX-01//baseline · 5 min — Start the project and verify Ada’s A in poll 31.
 
 **Required capabilities**
@@ -105,6 +110,11 @@ Predict what [restart preserves](../../../../wiki/containers/storage.md#restart-
 Draft exercise.
 No implementation available.
 
+**Starting conditions**
+
+Start staging separately with the patched revision, a healthy application and an empty project-local `records` volume mounted at `/data`.
+Verify the serving revision on each host and preserve both volumes throughout the comparisons.
+
 **Goal**
 
 Verify a mount repair locally and on staging.
@@ -160,14 +170,6 @@ Predict the lookup result and use the volume source to explain why an absent vot
 
 ## Other requirements
 
-- Save evidence and edits before resetting.
-  Restore the local recovery fixture.
-  Start staging separately with the patched revision, healthy application and empty project-local records at /data.
-  Verify serving revisions and preserve both volumes during comparisons.
-- The pilot lacks an executable keyed lookup.
-  Choose exit codes, the failure control and the replacement command.
-  Rehearse all container and mount checks as a student.
-  Record platform, revision, observations and time separately for laptop and staging.
 - Lecture · isolate — Project the supplied timeline.
 - Lecture · layers — Use annotated diagrams of two containers and a named volume.
 - Lecture · predict-storage — Use paper diagrams and lookup transcripts.

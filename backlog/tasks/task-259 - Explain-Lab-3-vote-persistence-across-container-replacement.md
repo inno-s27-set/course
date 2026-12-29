@@ -4,7 +4,7 @@ title: Explain Lab 3 vote persistence across container replacement
 status: To Do
 assignee: []
 created_date: '2026-12-27T21:31:53Z'
-updated_date: '2026-12-27T21:36:42Z'
+updated_date: '2026-12-29T12:06:35Z'
 labels:
   - curriculum
   - labs
@@ -12,6 +12,7 @@ dependencies: []
 references:
   - labs/lab-03/lab/lab.ncl
   - design/plans/plan/PLAN-03/plan.ncl
+  - labs/lab-03/lab/exercises/exercise-04/exercise.ncl
 documentation:
   - doc-16
   - doc-3
@@ -39,3 +40,9 @@ A vote can disappear after replacement even when a restart appears safe. Student
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From TASK-285, implement the missing executable keyed lookup and define exit codes, a failure control and the replacement command. Rehearse container and mount checks as a student. Record platform, revision, observations and time separately for laptop and staging.
+<!-- SECTION:NOTES:END -->

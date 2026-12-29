@@ -23,6 +23,11 @@ Select the supplied owner account and open the practice poll.
 Verify that voting is open and you can view local events in OpenObserve.
 Keep the poll open and credentials private.
 
+**Starting conditions**
+
+Provide an open, resettable poll and disposable owner and non-owner sessions before the investigation.
+Expose session lookup and the ownership check in the local debugger and correlate request IDs with events.
+
 **Required capabilities**
 
 Not specified yet.
@@ -89,9 +94,6 @@ Not specified yet.
 
 ## Other requirements
 
-- Expose session lookup and the ownership check in a local debugger.
-  Supply owner and non-owner sessions, request IDs, matching events and a resettable open poll.
-  Keep account provisioning outside the investigation.
 - Check · CHECK@QUIZ-05//q1 — Use the printed alternatives.
 - Check · CHECK@QUIZ-05//q2 — Use the printed alternatives.
 - Check · CHECK@QUIZ-05//q3 — Use the printed alternatives.

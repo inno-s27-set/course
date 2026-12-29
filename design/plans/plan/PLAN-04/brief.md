@@ -17,6 +17,11 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 Draft exercise.
 No implementation available.
 
+**Starting conditions**
+
+Save evidence and student edits before each reset.
+Restore the original release, loopback-only publication and the same poll on the assigned VM before repeating the laptop and VM probes.
+
 - ACT@LAB-04//EX-01//verify-build · 35 min — Connect to the assigned VM over SSH.
   Check the host and checkout, build and deploy, then compare the running revision with the requested one.
 
@@ -140,11 +145,6 @@ Supply host-labelled commands and a prepared log view to fit the [exercise budge
 
 ## Other requirements
 
-- Restore the original release and loopback-only publication with the same poll before each comparison.
-  Save evidence and student edits first.
-- The pilot lacks a running API, application events and embedded build ID.
-  Rehearse the stale build, bindings, direct requests and tunnel with a student account and laptop on the university network.
-  VM smoke checks leave these controls unverified.
 - Check · CHECK@QUIZ-04//q1 — Use the printed alternatives.
 - Check · CHECK@QUIZ-04//q2 — Use the printed alternatives.
 - Check · CHECK@QUIZ-04//q3 — Use the printed alternatives.

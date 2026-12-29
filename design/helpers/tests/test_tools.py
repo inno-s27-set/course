@@ -46,6 +46,15 @@ class ToolTests(unittest.TestCase):
     def collect(self):
         return coverage(self.pilot, self.profiles, self.tools)
 
+    def test_deployment_and_partial_draft(self):
+        plan = load_plans()["persistence"]
+        plan["exercises"]["EX@LAB-03//EX-05"] = {"implementation": "draft"}
+        uses, unknown = coverage(plan, self.data["checks"]["persistence"], self.tools)
+        self.assertTrue({"Practised", "Assumed"} <= unknown)
+        practice = {u.tool for u in uses if u.category == "Practised" and u.source.startswith("ACT@LAB-03")}
+        self.assertIn("TOOL@TOPIC:containers/storage//docker-compose", practice)
+        self.assertNotIn("TOOL@TOPIC:database//postgresql", practice)
+
     def test_selected_tools_and_checks(self):
         uses, unknown = self.collect()
         self.assertFalse(unknown)

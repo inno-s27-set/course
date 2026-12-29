@@ -222,7 +222,10 @@ class ActivityTests(PlanTestCase):
             page = pages[self.records / plan["id"] / "README.md"]
             self.assertIn("Implementation — [Instructor brief]", page)
             self.assertNotIn("SV-", page)
-            if not plan["exercises"]:
+            if plan["exercises"]:
+                self.assertFalse({"environment", "stack", "software-requirements"} & plan["lab"].keys())
+                self.assertNotIn("software-requirements", plan)
+            else:
                 self.assertTrue(plan["software-requirements"])
         pilot = plans["persistence"]
         for entry in (pilot, pilot["activities"][0], pilot["checks"][0]):

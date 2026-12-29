@@ -245,7 +245,7 @@ class LabTests(unittest.TestCase):
         index = load_lab(self.lab)
         lab = index["LAB-07"]
         exercise = index["EX@LAB-07//EX-03"]
-        self.assertEqual(lab["stack"], ["TOOL@TOPIC:backend//fastapi", "TOOL@TOPIC:database//postgresql"])
+        self.assertFalse({"environment", "stack", "software-requirements"} & lab.keys())
         self.assertEqual(exercise["requires"], ["CONCEPT@TOPIC:database//composite-key"])
         self.assertEqual(index["ACT@LAB-07//EX-03//inspect"]["operations"][0]["tools"]["supporting"], ["TOOL@TOPIC:database//psql"])
         self.assertEqual(index["ACT@LAB-07//EX-01//orient"]["minutes"], 5)
@@ -462,7 +462,9 @@ class LabTests(unittest.TestCase):
             (self.exercise, "minutes = 45", "minutes = 46", "exercise budget"),
             (self.exercise, "minutes = 45", "minutes = 0", "contract"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["ACT@LAB-07//EX-01//trace"]', "out-of-order"),
-            (self.schedule, "r.tools.fastapi", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),
+            (self.schedule, "intro =", 'environment = "Local", intro =', "contract"),
+            (self.schedule, "intro =", "stack = [], intro =", "contract"),
+            (self.schedule, "intro =", 'software-requirements = ["Local"], intro =', "contract"),
             (self.exercise, 'minutes = 45', 'key = "EX-04", minutes = 45', "merge"),
             (self.exercise, 'minutes = 45', 'id = "EX@LAB-07//EX-04", minutes = 45', "merge"),
             (self.exercise, 'minutes = 45', 'id = "EX-04", minutes = 45', "merge"),

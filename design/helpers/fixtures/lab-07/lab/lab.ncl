@@ -1,4 +1,3 @@
-let r = import "../../../../registry.ncl" in
 let Lab = import "../../../../labs/lab.ncl" in
 {
   intro = m%"
@@ -6,8 +5,6 @@ let Lab = import "../../../../labs/lab.ncl" in
     How can you tell whether her new choice counted?
   "%,
   setup = "For the database exercise, use the seeded PostgreSQL database with a read-only account.",
-  environment = "Local Lecture Polls with the two-voter seed and a read-only database account.",
-  stack = [r.tools.fastapi, r.tools.postgresql],
   minutes = 170,
   routine-minutes = 80,
   exercises = {

@@ -4,7 +4,7 @@ title: Locate the Lab 4 reachability failure from laptop and VM
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:36:52Z'
-updated_date: '2026-12-27T21:36:43Z'
+updated_date: '2026-12-29T12:06:35Z'
 labels:
   - curriculum
 dependencies:
@@ -12,6 +12,7 @@ dependencies:
 references:
   - design/plans/plan/PLAN-04/plan.ncl
   - labs/lab-04/lab/lab.ncl
+  - labs/lab-04/lab/exercises/exercise-01/exercise.ncl
 documentation:
   - doc-3
   - doc-16
@@ -41,3 +42,9 @@ The existing EX-002 plan needs the same implementation detail as the pilots. See
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From TASK-285, supply the missing running API, application events and embedded build ID. Verify stale builds, bindings, direct requests and the tunnel with a student account and laptop on the university network. VM smoke checks alone leave these controls unverified.
+<!-- SECTION:NOTES:END -->

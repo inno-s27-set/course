@@ -152,7 +152,7 @@ Before publication, [verify every patch in the student release](lifecycle.md#pre
 The [public fixture](../helpers/fixtures/lab-07/lab/lab.ncl) shows how to author a lab in the course checkout.
 For Labs 01–10, the `exercises` record in `lab/lab.ncl` maps local IDs to imported specs.
 The recommended order follows ascending IDs regardless of field order.
-The lab owns its environment, software requirements, stack, total time and shared routine.
+The schedule sets the total time and shared routine budget.
 The loader derives `LAB-NN` from the directory `lab-NN` before [qualifying exercise references](schedule.ncl).
 Both the student and TA pages start with `Lab NN` and the same required `intro`.
 Give students a situation and a question to investigate.
@@ -181,10 +181,10 @@ For a draft, use the [draft contract](draft.ncl) and set `draft = true`.
 Drafts generate preview pages and cannot be staged for release.
 When the exercise is ready, remove the draft field and complete the full contract below.
 
-1. Import the [lab contract](lab.ncl) and [registry](../registry.ncl) in `lab/lab.ncl`.
-   In a pinned checkout, use `../../../design/labs/lab.ncl` and `../../../design/registry.ncl` from `lab/lab.ncl`.
-   Exercise specs need two more `../` segments.
-   Write the introduction, describe the environment and list the stack.
+1. Import the [lab contract](lab.ncl) in `lab/lab.ncl`.
+   In a pinned checkout, use `../../../design/labs/lab.ncl` from `lab/lab.ncl`.
+   Exercise specs need two more `../` segments to import shared contracts and the [registry](../registry.ncl).
+   Write the introduction and any shared setup instructions.
    Import each spec under its matching ID, as in `EX-01 = import "exercises/exercise-01/exercise.ncl"`.
 2. Put each [exercise spec](../helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
    The loader derives the exercise key and full ID from the schedule.
@@ -207,7 +207,8 @@ When the exercise is ready, remove the draft field and complete the full contrac
 > The fixture runs FastAPI and PostgreSQL.
 > Students need the composite key concept to predict the rows.
 > They use psql for the read-only query.
-> Both `stack` and `operations[].tools` use the same tool registry.
+> Declare psql in `operations[].tools`.
+> Running PostgreSQL alone gives no practice credit.
 > Refer to the prediction as `ACT@LAB-07//EX-03//predict` outside the lab.
 > Another lab can have its own `EX-03`.
 

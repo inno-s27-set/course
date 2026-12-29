@@ -552,7 +552,6 @@ def resolve_exercises(plan, design, registry):
     index = index_lab(course / "labs" / lab, spec, registry)
     tasks = []
     plan["lab"] = dict(spec, tasks=tasks, routine=bool(spec["routine-minutes"]))
-    plan["software-requirements"] = spec.get("software-requirements", [])
     expanded = []
     checks = []
     for key in spec["exercises"]:

@@ -50,11 +50,6 @@ Directory in the pinned lab · `lab-01/lab/exercises/exercise-03`
 
 ## Other requirements
 
-- Expose the dictionary that keeps each voter’s latest choice and a smoke check for a switch from A to B.
-  Run it inside the pinned shell from a fresh checkout.
-  Ship README.md, flake.nix, flake.lock, tally.py and lab/exercises/exercise-03/change.patch with the generated exercise pages.
-  Check Docker separately for later labs.
-  Rehearse downloads, shell lookup and recovery on student platforms before release.
 - Lecture · predict-latest-choice — Draw the two writes on paper.
 - Lecture · dict-prediction — Print the marked loop and before and after rows.
 - Lecture · shell-versus-host — Use the Lab 1 shell, absent script and Bash capture commands with a clean checkout.

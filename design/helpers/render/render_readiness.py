@@ -132,8 +132,10 @@ def evidence(plan, requirements, revision, record):
         issues.append("Missing observer.")
     if not nonempty(run.get("environment")):
         issues.append("Missing environment.")
-    elif run["environment"] != plan["lab"].get("environment"):
-        issues.append("Stale or unpinned environment.")
+    elif not nonempty(record.get("expected-environment")):
+        issues.append("Missing expected environment.")
+    elif run["environment"] != record["expected-environment"]:
+        issues.append("Stale environment. The observed configuration differs from the review target.")
     minutes = run.get("minutes")
     budget = sum(m for m, _ in plan.get("lab", {}).get("tasks", []))
     if type(minutes) not in (int, float) or not 0 < minutes <= budget:

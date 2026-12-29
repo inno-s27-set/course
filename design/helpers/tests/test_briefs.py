@@ -41,7 +41,9 @@ class BriefTests(unittest.TestCase):
             self.assertEqual(page.count(cap), 1)
         for detail in ("one-shot", "(31, Ada)", "unavailable-storage", "poll 32", "empty spare", "staging"):
             self.assertIn(detail, page)
-        self.assertIn("lacks an executable keyed lookup", page)
+        self.assertIn("Restore the recovery fixture with PostgreSQL running", page)
+        self.assertIn("empty project-local `records` volume", page)
+        self.assertNotIn("lacks an executable keyed lookup", page)
         self.assertIn("CAP@LAB-07//EX-02//rows", render(self.plan))
         data = load_competencies()
         uses, unknown = coverage(plan, data["checks"]["persistence"], inventory())
@@ -89,7 +91,7 @@ class BriefTests(unittest.TestCase):
         page = render(plan)
         self.assertIn("Define activities for the scheduled exercises.", page)
         self.assertIn("EX@LAB-01//EX-01", page)
-        self.assertIn("pinned shell", page)
+        self.assertIn("locked shell with LAB_PYTHON", page)
 
     def test_determinism_and_drift(self):
         with TemporaryDirectory() as directory:

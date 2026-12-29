@@ -22,6 +22,11 @@ Locate the corresponding staging logs.
 
 Check that Ana has an existing vote and record the poll ID and choice before switching.
 
+**Starting conditions**
+
+Expose the FastAPI handler, service branch and stored choice for the same switch before and after closure.
+Supply resettable local tests and staging events so students can compare the HTTP response with the stored choice.
+
 **Required capabilities**
 
 Not specified yet.
@@ -89,8 +94,6 @@ Not specified yet.
 
 ## Other requirements
 
-- Expose the FastAPI handler, service branch and poll state for the same switch before and after closure.
-  Supply staging events and resettable local tests so students can compare the HTTP status with the stored choice without implementing a client.
 - Check · CHECK@QUIZ-06//q1 — Use the printed alternatives.
 - Check · CHECK@QUIZ-06//q2 — Use the printed alternatives.
 - Check · CHECK@QUIZ-06//q3 — Use the printed alternatives.

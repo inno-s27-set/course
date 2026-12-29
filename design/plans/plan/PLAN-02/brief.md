@@ -60,13 +60,6 @@ Directory in the pinned lab · `lab-02/lab/exercises/exercise-04`
 
 ## Other requirements
 
-- Stage README.md, polls.py, check.py, lab.py, .github/workflows/tally.yml and lab/exercises/exercise-02/change.patch with the generated pages.
-  Commit this working baseline on main, run git apply --index lab/exercises/exercise-02/change.patch and commit the regression separately.
-  Publish both commits with the fault at main and give students its full SHA.
-  The reverse patch is the only correction.
-  Provide Python 3.10+, Git, Actions, protected student forks, reviewers and an SSH-accessible VM with HTTPS routed to loopback port 8002.
-  Keep a prepared merged fork with approval and push logs for standalone staging.
-  Stop with Ctrl+C and restart either commit to reset the fixed vote histories.
 - Lecture · opening-incident — Show the two release commits and the live list SHA.
 - Lecture · trace-link — Serve the fault and run check.py beside both browser responses.
 - Lecture · prepare-change — Project the protected fork, approval, diff, two Tally logs and a skipped step.

@@ -22,10 +22,12 @@ Use the poll and seeded voter as its key and the latest choice as its value.
 On a working build, save a vote and repeat a supplied lookup before and after each intervention.
 Check that the lookup reports a missing vote separately from an unavailable database.
 A total alone could hide a different choice.
+[TASK-259](../../backlog/tasks/task-259%20-%20Explain-Lab-3-vote-persistence-across-container-replacement.md) tracks the keyed lookup, failure control and container replacement procedure for Lab 03.
 
 **Missing — serve a recognizable application response and match a request to an application event.**
 The same specification has no running API or request events for [the staging investigation](../plans/plan/PLAN-04/brief.md#exlab-04ex-02).
 On a working build, select a read-only poll path, verify a known poll identifier and match two successive requests to distinct application events in the lab viewer.
+[TASK-119](../../backlog/tasks/task-119%20-%20Locate-the-Lab-4-reachability-failure-from-laptop-and-VM.md) tracks the API, build identifier and network rehearsal for Lab 04.
 
 **Missing — distinguish concurrent requests by identifier.**
 The pilot specification supplies no executable handler or ID propagation.

@@ -49,7 +49,6 @@ def index_lab(checkout, lab, registry=None):
     ident = lab["id"]
     if lab_identity(checkout) != ident:
         raise ValueError(f"{checkout}: unexpected lab ID {ident}")
-    check_refs(ident, lab["stack"], registry["tools"].values())
     index = {ident: lab}
     reject_check_definitions(lab)
     total = lab["routine-minutes"]

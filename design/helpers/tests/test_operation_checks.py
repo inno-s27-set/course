@@ -119,8 +119,6 @@ def test_lab_schedule_qualifies_exercise_checks(tmp_path):
     lab.write_text(f'''{{
       intro = "Which route answered?",
       minutes = 10,
-      environment = "Local",
-      stack = [],
       exercises.EX-02 = (import "../../variant.ncl").exercise,
     }} | (import "{HELPERS.parent}/labs/lab.ncl")''')
     scheduled = export_nickel(lab)["exercises"]["EX-02"]
@@ -137,7 +135,7 @@ def test_only_exercises_and_quizzes_define_checks(tmp_path, owner, field):
     if owner == "plans/plan":
         body = 'quiz = "QUIZ-04", candidates = ["EX@LAB-04//EX-03"]'
     else:
-        body = f'''intro = "Which route answered?", minutes = 10, environment = "Local", stack = [],
+        body = f'''intro = "Which route answered?", minutes = 10,
                    exercises.EX-03 = (import "{FIXTURE}").exercise'''
     contract = HELPERS.parent / f"{owner}.ncl"
     path.write_text("{" + body + "}")

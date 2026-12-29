@@ -156,10 +156,18 @@ Use the [instructor checkout](#instructor-checkout) to prepare each lab.
 ## Release rehearsals
 
 Release owners verify the published instructions, services and starting data from a fresh fork.
-Include the platform guide and release commit with Lab 01.
+For Lab 01, ship the platform guide, release commit, generated pages, `flake.nix`, `flake.lock`, `tally.py` and `lab/exercises/exercise-03/change.patch`.
+Check the A-to-B switch in the pinned shell and test Docker separately.
 Time setup and recovery separately on each platform, including downloads and concurrent support demand.
-For Lab 02, rehearse with two accounts and a teaching VM.
+
+For Lab 02, commit the generated pages, `polls.py`, `check.py`, `lab.py`, `.github/workflows/tally.yml` and `lab/exercises/exercise-02/change.patch` as the working baseline on `main`.
+Run `git apply --index lab/exercises/exercise-02/change.patch` and commit the regression separately.
+Publish both commits with the fault at the tip and provide its full SHA.
+Verify that reversing the patch is the only correction.
+Prepare a merged fallback fork with approval and push logs.
+Rehearse with two accounts and an SSH-accessible teaching VM with HTTPS routed to loopback port 8002.
 Verify branch rules, runner delays, the fallback fork, SSH access, staging URL, proxy routing and reset time.
+
 For Lab 07, time setup, resets, waiting and help as part of TASK-116.
 Treat allocations as estimates until verified.
 

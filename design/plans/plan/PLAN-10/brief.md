@@ -41,6 +41,12 @@ Check the supplied revision and seed in your own working copy.
 Confirm that you can start the application and have separate copies for both repairs.
 Preserve the starting state for comparison.
 
+**Starting conditions**
+
+Supply the working source, fault changes, both candidate repairs and a comparison input.
+Keep observations of the same request traceable across the boundary.
+Save edits and evidence before restoring the same faulty revision and seed in separate copies for each candidate.
+
 **Required capabilities**
 
 Not specified yet.
@@ -92,11 +98,6 @@ Not specified yet.
 
 ## Other requirements
 
-- Supply working source, fault changes, both candidate repairs and a comparison input.
-  Support matching observations across a boundary for the same request.
-- Restore the same faulty revision and seed in separate copies for each candidate.
-  Students justify a distinguishing input and verify the chosen repair on the failure and comparison cases.
-  Preserve their edits and evidence.
 - Check · CHECK@QUIZ-10//q1 — Use the printed alternatives.
 - Check · CHECK@QUIZ-10//q2 — Use the printed alternatives.
 - Check · CHECK@QUIZ-10//q3 — Use the printed alternatives.
