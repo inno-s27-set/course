@@ -51,10 +51,8 @@ def index_lab(checkout, lab, registry=None):
         raise ValueError(f"{checkout}: unexpected lab ID {ident}")
     index = {ident: lab}
     reject_check_definitions(lab)
-    total = lab["routine-minutes"]
-    shared = sum(minutes for minutes, _ in ROUTINE)
-    if total not in (0, shared):
-        raise ValueError(f"{ident}: shared routine must be 0 or {shared} minutes")
+    total = sum(minutes for minutes, _ in ROUTINE) if lab["routine"] else 0
+    lab["routine-minutes"] = total
     lab["exercises"] = dict(sorted(lab["exercises"].items()))
     for key, exercise in lab["exercises"].items():
         ref = exercise_ref(ident, key)

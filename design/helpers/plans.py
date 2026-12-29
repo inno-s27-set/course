@@ -551,7 +551,7 @@ def resolve_exercises(plan, design, registry):
     lab = ident.lower()
     index = index_lab(course / "labs" / lab, spec, registry)
     tasks = []
-    plan["lab"] = dict(spec, tasks=tasks, routine=bool(spec["routine-minutes"]))
+    plan["lab"] = dict(spec, tasks=tasks)
     expanded = []
     checks = []
     for key in spec["exercises"]:

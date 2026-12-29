@@ -8,7 +8,7 @@ from pathlib import Path
 from shutil import copy2
 
 from labs import load_lab
-from plans import HELPERS, checkpoint_lines, exercise_slug, export_nickel, generated_notice, lab_contract, numbered_text
+from plans import HELPERS, ROUTINE, checkpoint_lines, exercise_slug, export_nickel, generated_notice, lab_contract, numbered_text
 
 
 def callout(label, text):
@@ -105,6 +105,7 @@ def overview(lab, ta):
         timing = f"[Student lab](README.md) · **{lab['minutes']} minutes total**"
         if lab["routine-minutes"]:
             timing += f" including {lab['routine-minutes']} minutes for the shared routine."
+            timing += "\nAllow " + ", ".join(f"{m} minutes for {name}" for m, name in ROUTINE) + "."
         blocks.append(timing)
     if "setup" in lab:
         blocks.append(lab["setup"])

@@ -200,8 +200,10 @@ When the exercise is ready, remove the draft field and complete the full contrac
    Give each activity a local `key` unique within the exercise and each operation a `key` unique within its activity.
    The schedule qualifies both IDs, so reordering steps preserves their identities.
 4. When activities are defined, their minutes must add up to the exercise budget.
-   Add all exercise budgets and `routine-minutes` to get the lab total.
-   Reserve 80 minutes for the shared routine or use zero when the exercises cover the full session.
+   Set the session budget independently in `minutes`.
+   Exercise estimates plus the [shared routine](#compare-planned-and-observed-minutes) must fill it exactly.
+   Labs 02–09 include the routine by default.
+   Labs 01 and 10 set `routine = false` because exercises fill the session.
 
 > **Example — Lecture Polls.**
 > The fixture runs FastAPI and PostgreSQL.
@@ -266,3 +268,30 @@ Keep the answer in `expected`, a hint in `hint` and the limits of the evidence i
 > ```nickel
 > follow-ups = ["What if Ana voted in another poll?", "Which columns distinguish those rows?"],
 > ```
+
+## Compare planned and observed minutes
+
+For TASK-93, save the course commit and its pinned labs revision with each trial.
+At that revision, take exercise estimates from the scheduled exercises and routine estimates from `ROUTINE` in [plans.py](../helpers/plans.py) only when the lab includes it.
+Keep a separate observation per attempt with the revision pair, lab, qualified exercise ID or routine name, elapsed minutes, completion, help and delays.
+Match on the revision pair, lab and exact ID or name.
+Flag unmatched observations for review and leave missing observations blank.
+Keep repeated attempts separate and preserve the original estimates.
+
+### Worked example
+
+These synthetic Lab 02 observations use A and B for different revision pairs.
+Only A has a saved plan here.
+Elapsed minutes include waits.
+Subtract planned minutes from elapsed minutes only for matched, completed attempts.
+
+| Revision | Attempt | Item               | Planned | Elapsed | Difference | Outcome                                |
+| -------- | ------- | ------------------ | ------: | ------: | ---------: | -------------------------------------- |
+| A        | 1       | `EX@LAB-02//EX-01` |      10 |      13 |         +3 | Completed unaided                      |
+| A        | 2       | `EX@LAB-02//EX-01` |      10 |       8 |          — | Stopped after a hint                   |
+| A        | 1       | fork and setup     |      20 |      27 |         +7 | Completed with a 6-minute access delay |
+| B        | 1       | `EX@LAB-02//EX-01` |       — |      12 |          — | Completed, revision unmatched          |
+
+Keep the delayed setup in the session total and report the wait separately.
+The unfinished attempt gives no completion time.
+Compare revision B only after retrieving its plan.

@@ -9,7 +9,6 @@ PLAN = """{
 LAB = """{
   intro = "Which replay agrees with the votes?",
   minutes = 180,
-  routine-minutes = 80,
   exercises = { EX-01 = import "exercises/exercise-01/exercise.ncl" },
 }
 """

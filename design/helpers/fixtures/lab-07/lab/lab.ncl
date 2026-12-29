@@ -6,7 +6,6 @@ let Lab = import "../../../../labs/lab.ncl" in
   "%,
   setup = "For the database exercise, use the seeded PostgreSQL database with a read-only account.",
   minutes = 170,
-  routine-minutes = 80,
   exercises = {
     EX-01 = import "exercises/exercise-01/exercise.ncl",
     EX-03 = import "exercises/exercise-03/exercise.ncl",

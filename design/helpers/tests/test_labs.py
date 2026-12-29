@@ -330,6 +330,8 @@ class LabTests(unittest.TestCase):
     def test_lab_navigation_and_drift(self):
         guide = (self.lab / "TA.md").read_text()
         self.assertIn("170 minutes total", guide)
+        self.assertIn("80 minutes for the shared routine", guide)
+        self.assertIn("25 minutes for peer review", guide)
         self.assertEqual(guide.count("45 min"), 2)
         self.assertLess(guide.index("exercise-01"), guide.index("exercise-03"))
         self.assertEqual(guide.count("TA.md#exercise-checkpoint"), 2)
@@ -459,6 +461,7 @@ class LabTests(unittest.TestCase):
             (self.schedule, "exercise-01", "exercise-02", "exercise-02"),
             (self.schedule, "EX-01", "orient", "contract"),
             (self.schedule, "170", "169", "allocated 170 of 169"),
+            (self.schedule, "170", "170, routine-minutes = 80", "contract"),
             (self.exercise, "minutes = 45", "minutes = 46", "exercise budget"),
             (self.exercise, "minutes = 45", "minutes = 0", "contract"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["ACT@LAB-07//EX-01//trace"]', "out-of-order"),

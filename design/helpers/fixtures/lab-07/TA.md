@@ -10,6 +10,7 @@ Ana changes her vote, but the total stays the same.
 How can you tell whether her new choice counted?
 
 [Student lab](README.md) · **170 minutes total** including 80 minutes for the shared routine.
+Allow 15 minutes for the quiz, 20 minutes for fork and setup, 25 minutes for peer review, 20 minutes for recovery and debrief.
 
 For the database exercise, use the seeded PostgreSQL database with a read-only account.
 

@@ -567,7 +567,7 @@ Review each gap before changing a plan.
 A missing mapping may reflect an incomplete draft.
 
 The lecture session and its materials own demonstrations, prompts and timing.
-The schedule owns the session budget, routine minutes and exercise imports.
+The schedule owns the session budget, any routine opt-out and exercise imports.
 Each exercise owns its budget, prerequisites, tasks, supplied resources, support, results, capabilities and distinct evidence prompts.
 Select an activity by key with `source.activities.inspect` and join its supplied resources with `teaching.resources`.
 Keep weekly context and sequencing in the plan.
@@ -918,7 +918,8 @@ Scheduling it in Lab 07 gives the question the ID `CHECK@LAB-07//EX-04//compare-
 #### Check a schedule
 
 Give each exercise the sum of its activity minutes.
-The exercise budgets and `routine-minutes` must fill the lab total.
+The exercise budgets plus the [shared routine](../labs/README.md#compare-planned-and-observed-minutes) must fill the independent session budget.
+Omit `routine` to include it or set `routine = false` to opt out.
 Put lecture requirements in `software-need` on the activity and quiz requirements on the question.
 Use `no-software` with a reason for work that needs none.
 Describe deployment in application configuration and shared setup.

@@ -163,10 +163,14 @@ class ExerciseTests(unittest.TestCase):
         self.assertEqual(build_status(plan), "unavailable")
         self.assertIn("Reset · 10 min", render(plan))
 
-    def test_shared_routine_requires_the_full_time_allocation(self):
-        self.lab.write_text(LAB.replace("180", "170").replace("= 80", "= 70"))
-        with self.assertRaisesRegex(ValueError, "shared routine"):
-            self.plan()
+    def test_shared_routine_and_independent_budget(self):
+        self.assertEqual(self.plan()["lab"]["routine-minutes"], 80)
+        for budget in (179, 181):
+            self.lab.write_text(LAB.replace("180", str(budget)))
+            with self.subTest(budget=budget), self.assertRaisesRegex(ValueError, f"allocated 180 of {budget}"):
+                self.plan()
+        self.lab.write_text(LAB.replace("180", "100, routine = false"))
+        self.assertEqual(self.plan()["lab"]["routine-minutes"], 0)
 
     def test_mixed_competency_model(self):
         plans = load_plans()

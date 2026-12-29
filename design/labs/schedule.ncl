@@ -16,7 +16,8 @@ let schedule = fun lab =>
       spec
   )
 in
-fun identity source =>
+fun identity raw =>
+  let source = raw | (import "lab.ncl") in
   let lab = identity | contracts.lab-id in
   let exercises = schedule lab source.exercises | { _ : Spec } in
   std.record.update "exercises" exercises source & { id = lab }

@@ -6,7 +6,7 @@ let contracts = import "../contracts.ncl" in
   closing | optional | contracts.text,
   evidence | optional | { _ : contracts.text },
   minutes | std.number.PosNat,
-  routine-minutes | std.number.Nat | default = 0,
+  routine | Bool | default = true,
   exercises
     | std.contract.from_predicate (fun specs => std.record.fields specs != []),
 }
