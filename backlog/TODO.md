@@ -37,6 +37,8 @@
 - [x] Use inline quotation in generated files so that it's visible in rendered markdown to readers?
   - No, looks ugly
 - [x] Add Nickel to tools
+- [x] `introduces` operation may happen not only during lectures
+- [x] add repo with feedback
 - [ ] GitHub Actions - use repository variables to compose a .env for GitHub Actions
 - [ ] dev, build, staging - no prod because no users
 - [ ] consider dns for VM
@@ -142,6 +144,32 @@
 - [ ] we use checkpoints. How to ensure that for all students, the same competency levels are checked?
   - TA may or may not ask questions at a checkpoint. Maybe need to ask students to write answers
   - TA can ask about any checkpoint so you should be ready to explain without your notes
+- [ ] State weekly outcomes in plans?
+- [ ] Move more logic from Python to Nickel
+- [ ] Refactor Nickel to extract rendering logic
+- [ ] Support changed scenarios in checks to support knowledge transfer?
+- [ ] Add competencies for tools?
+- [ ] What is reading-evidence?
+- [ ] We agreed that assigned reading may count to provide prerequisite knowledge but how do we express assigned reading?
+- [ ] Get rid of registry-ids.ncl assuming lazy evaluation will work
+- [ ] Implement labs
+      
+    | Lab | Task     | Focus                                                      |
+    | --- | -------- | ---------------------------------------------------------- |
+    | 1   | TASK-117 | Python execution and startup failures                      |
+    | 2   | TASK-118 | Git, CI and deployed revisions                             |
+    | 3   | TASK-259 | Containers, volumes and persistence                        |
+    | 4   | TASK-119 | Networking and reachability                                |
+    | 5   | TASK-120 | HTTP, authorization and request correlation                |
+    | 6   | TASK-121 | Debugging and structured logs                              |
+    | 7   | TASK-260 | Compose, PostgreSQL and query timing                       |
+    | 8   | TASK-262 | Full containerization, regression checks and metrics       |
+    | 9   | TASK-263 | Guided investigation using logs, metrics and traces        |
+    | 10  | TASK-264 | Independent cross-boundary diagnosis and repair evaluation |
+- [ ] doc-20
+- [ ] need to show students how much time we expect each exercise to take
+- [ ] students write reports for checkpoints?
+- [ ] We define expectations about knowledge and competencies for each lab?
 
 ## Indicators
 
