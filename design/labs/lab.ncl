@@ -19,7 +19,6 @@ in
 {
   problem | optional | contracts.problem,
   id | contracts.lab-id,
-  staff-tools | optional | { _ : Array contracts.tool-id },
   overview
     | optional
     | {

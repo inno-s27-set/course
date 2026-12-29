@@ -551,11 +551,6 @@ def validate(plans, registry=None, design=HELPERS.parent):
             records = group.get(field, [])
             if not isinstance(records, list) or any(not isinstance(r, dict) for r in records):
                 raise ValueError(f"Invalid {field} in {key}")
-        supplies = plan.get("lab", {}).get("staff-tools", {})
-        if supplies.keys() - {a["id"] for a in plan.get("activities", [])}:
-            raise ValueError(f"Unknown staff-tools activity in {key}")
-        for name in supplies:
-            validate_tool_list(supplies, name)
         for field in ("mentioned-tools", "demonstrated-tools"):
             validate_tool_list(lecture, field)
         for check in plan.get("checks", []):
@@ -683,22 +678,6 @@ ACTIVITY_ROLES = {
 
 def activity_operations(step):
     return step.get("operations", [])
-
-
-def staff_supply(plan):
-    """Keep incomplete exercises visible alongside known activity supplies."""
-    supplies = plan.get("lab", {}).get("staff-tools", {})
-    activities = plan.get("activities", [])
-    if not activities:
-        yield plan["id"], None
-        return
-    scheduled_exercises = set()
-    for step in activities:
-        scheduled_exercises.add(step.get("exercise"))
-        yield step["id"], supplies.get(step["id"])
-    for ref in plan.get("exercises", {}):
-        if ref not in scheduled_exercises:
-            yield ref, None
 
 
 def scheduled(plan):

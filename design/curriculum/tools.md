@@ -11,25 +11,24 @@ A question mark marks incomplete records.
 First recorded lists the earliest evidence available, even when earlier weeks are unknown.
 New interfaces counts distinct first exposures only when earlier coverage is complete.
 Reuse requires a positive record in an earlier week.
-Staff supply counts toward neither.
 Individual practical checks sample students.
 They do not establish use by everyone.
 
 ## Weekly summary
 
-| Week                                 | New interfaces | First recorded                                                   | Reused                                                                                    | Staff supply                                                                      | Mentioned                                                                                                 | Demonstrated                                                                      | Practised                                        | Assumed                    | Quiz | Individual practical     |
-| ------------------------------------ | -------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------- | ---- | ------------------------ |
-| [1](../plans/plan/PLAN-01/plan.ncl)  | 6              | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell | —                                                                                         | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell                  | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell                                          | Git, Nix, Python interpreter, Terminal and shell                                  | Git, Nix, Python interpreter, Terminal and shell | —                          | —    | —                        |
-| [2](../plans/plan/PLAN-02/plan.ncl)  | 3              | Browser, GitHub Actions, SSH                                     | Git, GitHub, Python interpreter, Terminal and shell                                       | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell                         | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell | Browser, Git, GitHub, GitHub Actions             | —                          | —    | —                        |
-| [3](../plans/plan/PLAN-03/plan.ncl)  | 3              | Course script (./lab), Docker Compose, curl                      | Git                                                                                       | Course script (./lab), Docker Compose, curl                                       | curl                                                                                                      | —                                                                                 | Docker Compose, curl                             | Course script (./lab), Git | —    | Docker Compose, curl     |
-| [4](../plans/plan/PLAN-04/plan.ncl)  | 1 + ?          | OpenObserve, ?                                                   | Docker Compose, Git, SSH, curl, ?                                                         | ?                                                                                 | Git, OpenObserve, SSH, curl, ?                                                                            | ?                                                                                 | OpenObserve, SSH                                 | Docker Compose, Git        | —    | ?                        |
-| [5](../plans/plan/PLAN-05/plan.ncl)  | ?              | Browser DevTools, Python debugger, ?                             | Browser, OpenObserve, ?                                                                   | ?                                                                                 | Browser, Browser DevTools, OpenObserve                                                                    | Python debugger                                                                   | ?                                                | ?                          | —    | ?                        |
-| [6](../plans/plan/PLAN-06/plan.ncl)  | ?              | FastAPI, ?                                                       | Python debugger, ?                                                                        | ?                                                                                 | FastAPI                                                                                                   | Python debugger                                                                   | ?                                                | ?                          | —    | ?                        |
-| [7](../plans/plan/PLAN-07/plan.ncl)  | ?              | VS Code, pgAdmin, pnpm, psql, uv                                 | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, ? | ?                                                                                 | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, VS Code, pnpm, uv | pgAdmin                                                                           | psql                                             | Browser DevTools, VS Code  | —    | Python interpreter, psql |
-| [8](../plans/plan/PLAN-08/plan.ncl)  | ?              | pytest, ?                                                        | GitHub Actions, ?                                                                         | ?                                                                                 | GitHub Actions                                                                                            | pytest                                                                            | ?                                                | ?                          | —    | ?                        |
-| [9](../plans/plan/PLAN-09/plan.ncl)  | ?              | ?                                                                | Browser, OpenObserve, ?                                                                   | ?                                                                                 | Browser                                                                                                   | OpenObserve                                                                       | ?                                                | ?                          | —    | ?                        |
-| [10](../plans/plan/PLAN-10/plan.ncl) | ?              | ?                                                                | Docker Compose, Git, OpenObserve, psql, ?                                                 | ?                                                                                 | Docker Compose, Git, OpenObserve, psql                                                                    | —                                                                                 | ?                                                | ?                          | —    | ?                        |
-| [11](../plans/plan/PLAN-11/plan.ncl) | ?              | ?                                                                | ?                                                                                         | ?                                                                                 | ?                                                                                                         | ?                                                                                 | ?                                                | ?                          | ?    | ?                        |
+| Week                                 | New interfaces | First recorded                                                   | Reused                                                                                    | Mentioned                                                                                                 | Demonstrated                                                                      | Practised                                        | Assumed                    | Quiz | Individual practical     |
+| ------------------------------------ | -------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------- | ---- | ------------------------ |
+| [1](../plans/plan/PLAN-01/plan.ncl)  | 6              | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell | —                                                                                         | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell                                          | Git, Nix, Python interpreter, Terminal and shell                                  | Git, Nix, Python interpreter, Terminal and shell | —                          | —    | —                        |
+| [2](../plans/plan/PLAN-02/plan.ncl)  | 3              | Browser, GitHub Actions, SSH                                     | Git, GitHub, Python interpreter, Terminal and shell                                       | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell                         | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell | Browser, Git, GitHub, GitHub Actions             | —                          | —    | —                        |
+| [3](../plans/plan/PLAN-03/plan.ncl)  | 3              | Course script (./lab), Docker Compose, curl                      | Git                                                                                       | curl                                                                                                      | —                                                                                 | Docker Compose, curl                             | Course script (./lab), Git | —    | Docker Compose, curl     |
+| [4](../plans/plan/PLAN-04/plan.ncl)  | 1 + ?          | OpenObserve, ?                                                   | Docker Compose, Git, SSH, curl, ?                                                         | Git, OpenObserve, SSH, curl, ?                                                                            | ?                                                                                 | OpenObserve, SSH                                 | Docker Compose, Git        | —    | ?                        |
+| [5](../plans/plan/PLAN-05/plan.ncl)  | ?              | Browser DevTools, Python debugger, ?                             | Browser, OpenObserve, ?                                                                   | Browser, Browser DevTools, OpenObserve                                                                    | Python debugger                                                                   | ?                                                | ?                          | —    | ?                        |
+| [6](../plans/plan/PLAN-06/plan.ncl)  | ?              | FastAPI, ?                                                       | Python debugger, ?                                                                        | FastAPI                                                                                                   | Python debugger                                                                   | ?                                                | ?                          | —    | ?                        |
+| [7](../plans/plan/PLAN-07/plan.ncl)  | ?              | VS Code, pgAdmin, pnpm, psql, uv                                 | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, ? | Browser, Browser DevTools, Docker Compose, Git, Python interpreter, Terminal and shell, VS Code, pnpm, uv | pgAdmin                                                                           | psql                                             | Browser DevTools, VS Code  | —    | Python interpreter, psql |
+| [8](../plans/plan/PLAN-08/plan.ncl)  | ?              | pytest, ?                                                        | GitHub Actions, ?                                                                         | GitHub Actions                                                                                            | pytest                                                                            | ?                                                | ?                          | —    | ?                        |
+| [9](../plans/plan/PLAN-09/plan.ncl)  | ?              | ?                                                                | Browser, OpenObserve, ?                                                                   | Browser                                                                                                   | OpenObserve                                                                       | ?                                                | ?                          | —    | ?                        |
+| [10](../plans/plan/PLAN-10/plan.ncl) | ?              | ?                                                                | Docker Compose, Git, OpenObserve, psql, ?                                                 | Docker Compose, Git, OpenObserve, psql                                                                    | —                                                                                 | ?                                                | ?                          | —    | ?                        |
+| [11](../plans/plan/PLAN-11/plan.ncl) | ?              | ?                                                                | ?                                                                                         | ?                                                                                                         | ?                                                                                 | ?                                                | ?                          | ?    | ?                        |
 
 ## Selections and prerequisites
 
@@ -107,10 +106,6 @@ Further uses may be missing.
 
 ### Browser
 
-- [W2 · ACT@LAB-02//EX-01//baseline](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-02//trace](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-03//review](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-04//staging](../../labs/lab-02/lab/lab.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
 - [W2 · trace-link](../../lectures/lecture-02/session.ncl#L54) — Demonstrated · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
 - [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L75) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
@@ -142,17 +137,12 @@ Further uses may be missing.
 
 ### Docker
 
-- [W1 · ACT@LAB-01//EX-01//recover](../../labs/lab-01/lab/lab.ncl) — Staff supply
 - [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 
 <a id="tool-docker-compose"></a>
 
 ### Docker Compose
 
-- [W3 · ACT@LAB-03//EX-01//baseline](../../labs/lab-03/lab/lab.ncl) — Staff supply
-- [W3 · ACT@LAB-03//EX-02//recover](../../labs/lab-03/lab/lab.ncl) — Staff supply
-- [W3 · ACT@LAB-03//EX-03//compare](../../labs/lab-03/lab/lab.ncl) — Staff supply
-- [W3 · ACT@LAB-03//EX-04//repair](../../labs/lab-03/lab/lab.ncl) — Staff supply
 - [W3 · ACT@LAB-03//EX-01//baseline](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//record-baseline · Record both container IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//restart-hung-app · Inspect the project and logs and restart only the hung application. · guided
@@ -202,8 +192,6 @@ Further uses may be missing.
 
 ### Nix
 
-- [W1 · ACT@LAB-01//EX-01//checkout](../../labs/lab-01/lab/lab.ncl) — Staff supply
-- [W1 · ACT@LAB-01//EX-01//recover](../../labs/lab-01/lab/lab.ncl) — Staff supply
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
 - [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L84) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
 - [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
@@ -228,17 +216,11 @@ Further uses may be missing.
 
 ### Git
 
-- [W1 · ACT@LAB-01//EX-01//checkout](../../labs/lab-01/lab/lab.ncl) — Staff supply
-- [W1 · ACT@LAB-01//EX-03//compare](../../labs/lab-01/lab/lab.ncl) — Staff supply
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
 - [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
 - [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
-- [W2 · ACT@LAB-02//EX-01//baseline](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-02//trace](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-03//review](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-04//staging](../../labs/lab-02/lab/lab.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
 - [W2 · opening-incident](../../lectures/lecture-02/session.ncl#L32) — Demonstrated · OP@PLAN-02//ACT:opening-incident//opening-incident · Mark the parent, fault and branch tip on the incident timeline.
 - [W2 · trace-link](../../lectures/lecture-02/session.ncl#L54) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
@@ -262,10 +244,7 @@ Further uses may be missing.
 
 ### GitHub
 
-- [W1 · ACT@LAB-01//EX-01//checkout](../../labs/lab-01/lab/lab.ncl) — Staff supply
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
-- [W2 · ACT@LAB-02//EX-03//review](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-04//staging](../../labs/lab-02/lab/lab.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
 - [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L75) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
 - [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L97) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
@@ -276,8 +255,6 @@ Further uses may be missing.
 
 ### GitHub Actions
 
-- [W2 · ACT@LAB-02//EX-03//review](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-04//staging](../../labs/lab-02/lab/lab.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
 - [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L75) — Demonstrated · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
 - [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L97) — Mentioned · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
@@ -289,17 +266,12 @@ Further uses may be missing.
 
 ### Course script (./lab)
 
-- [W3 · ACT@LAB-03//EX-04//repair](../../labs/lab-03/lab/lab.ncl) — Staff supply
 - [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Assumed · OP@LAB-03//EX-04//ACT:repair//deploy-patch · Deploy the patched revision and verify its identity.
 
 <a id="tool-curl"></a>
 
 ### curl
 
-- [W3 · ACT@LAB-03//EX-01//baseline](../../labs/lab-03/lab/lab.ncl) — Staff supply
-- [W3 · ACT@LAB-03//EX-02//recover](../../labs/lab-03/lab/lab.ncl) — Staff supply
-- [W3 · ACT@LAB-03//EX-03//compare](../../labs/lab-03/lab/lab.ncl) — Staff supply
-- [W3 · ACT@LAB-03//EX-04//repair](../../labs/lab-03/lab/lab.ncl) — Staff supply
 - [W3 · ACT@LAB-03//EX-01//baseline](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup · Start the services, inspect their IDs and database uptime and look up Ada’s choice. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-02//ACT:recover//record-baseline · Record both container IDs and uptimes and look up Ada in poll 31. · guided
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Mentioned · OP@LAB-03//EX-02//ACT:recover//submit-save · Submit the prepared save for Bo. · guided
@@ -342,11 +314,6 @@ Further uses may be missing.
 
 ### Python interpreter
 
-- [W1 · ACT@LAB-01//EX-01//checkout](../../labs/lab-01/lab/lab.ncl) — Staff supply
-- [W1 · ACT@LAB-01//EX-01//recover](../../labs/lab-01/lab/lab.ncl) — Staff supply
-- [W1 · ACT@LAB-01//EX-02//trace](../../labs/lab-01/lab/lab.ncl) — Staff supply
-- [W1 · ACT@LAB-01//EX-03//capture](../../labs/lab-01/lab/lab.ncl) — Staff supply
-- [W1 · ACT@LAB-01//EX-03//compare](../../labs/lab-01/lab/lab.ncl) — Staff supply
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
 - [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L84) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
 - [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
@@ -355,10 +322,6 @@ Further uses may be missing.
 - [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
 - [W1 · ACT@LAB-01//EX-03//capture](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-03//ACT:capture//capture · Capture a working switch and a missing script with separate streams and status. · guided
 - [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
-- [W2 · ACT@LAB-02//EX-01//baseline](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-02//trace](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-03//review](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-04//staging](../../labs/lab-02/lab/lab.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
 - [W2 · trace-link](../../lectures/lecture-02/session.ncl#L54) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
 - [W2 · prepare-change](../../lectures/lecture-02/session.ncl#L75) — Mentioned · OP@PLAN-02//ACT:prepare-change//prepare-change · Model a blocked merge, approval and separate branch and main push logs.
@@ -388,11 +351,6 @@ Further uses may be missing.
 
 ### Terminal and shell
 
-- [W1 · ACT@LAB-01//EX-01//checkout](../../labs/lab-01/lab/lab.ncl) — Staff supply
-- [W1 · ACT@LAB-01//EX-01//recover](../../labs/lab-01/lab/lab.ncl) — Staff supply
-- [W1 · ACT@LAB-01//EX-02//trace](../../labs/lab-01/lab/lab.ncl) — Staff supply
-- [W1 · ACT@LAB-01//EX-03//capture](../../labs/lab-01/lab/lab.ncl) — Staff supply
-- [W1 · ACT@LAB-01//EX-03//compare](../../labs/lab-01/lab/lab.ncl) — Staff supply
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
 - [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L84) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
 - [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
@@ -402,10 +360,6 @@ Further uses may be missing.
 - [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
 - [W1 · ACT@LAB-01//EX-03//capture](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:capture//capture · Capture a working switch and a missing script with separate streams and status. · guided
 - [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
-- [W2 · ACT@LAB-02//EX-01//baseline](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-02//trace](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-03//review](../../labs/lab-02/lab/lab.ncl) — Staff supply
-- [W2 · ACT@LAB-02//EX-04//staging](../../labs/lab-02/lab/lab.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
 - [W2 · opening-incident](../../lectures/lecture-02/session.ncl#L32) — Mentioned · OP@PLAN-02//ACT:opening-incident//opening-incident · Mark the parent, fault and branch tip on the incident timeline.
 - [W2 · trace-link](../../lectures/lecture-02/session.ncl#L54) — Mentioned · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels and compare returned IDs with Ana’s latest choice.
@@ -422,7 +376,6 @@ Further uses may be missing.
 
 ### SSH
 
-- [W2 · ACT@LAB-02//EX-04//staging](../../labs/lab-02/lab/lab.ncl) — Staff supply
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
 - [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L97) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Compare the merge with each laptop response before and after VM replacement.
 - [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Mentioned · OP@LAB-02//EX-04//ACT:staging//staging · Compare the laptop responses before and after deploying the merge to the VM. · guided

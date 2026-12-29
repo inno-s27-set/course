@@ -8,12 +8,12 @@ from dataclasses import dataclass
 import re
 
 from format_views import format_page
-from plans import (staff_supply, CURRICULUM, HELPERS, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
+from plans import (CURRICULUM, HELPERS, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
                    assessed_tool_operations, check_tools, load_registry, operation_tools, operation_ref_for_step, scheduled, validate_operation, wiki_path)
 from render.render_competencies import load_competencies
 
 OUTPUT = CURRICULUM / "tools.md"
-CATEGORIES = ("Staff supply", "Mentioned", "Demonstrated", "Practised", "Assumed",
+CATEGORIES = ("Mentioned", "Demonstrated", "Practised", "Assumed",
               "Quiz", "Individual practical")
 ASSESSMENT = {"Quiz": "Quiz", "Sample": "Individual practical"}
 
@@ -47,8 +47,6 @@ def coverage(plan, profiles, tools):
             operations = ", ".join(op["id"] for op in evidence[ref]) if evidence else ""
             uses.append(Use(category, ref, source, detail, operations))
 
-    for activity, refs in staff_supply(plan):
-        record("Staff supply", refs, activity)
     lecture = plan.get("lecture", {})
     for category in ("Mentioned", "Demonstrated"):
         record(category, lecture.get(category.lower() + "-tools"), "lecture")
@@ -84,7 +82,7 @@ def coverage(plan, profiles, tools):
             elif check_tools(check)[0]:
                 raise ValueError(f"Unexpected assessed tools for {key}")
 
-    if "activities" not in plan:
+    if "activities" not in plan or any(not ex.get("activities") for ex in plan.get("exercises", {}).values()):
         unknown.update(("Practised", "Assumed"))
     steps = scheduled(plan)
     registry = load_registry(HELPERS.parent) if steps else None
@@ -160,13 +158,11 @@ def render(plans, data, root=None):
         steps = {step["id"] for step in plan.get("lecture", {}).get("activities", [])}
         lecture_lines = source_lines(source, steps) if source and source.is_file() else {}
         by_category = defaultdict(set)
-        prior_gap = incomplete - {"Staff supply"}
+        prior_gap = bool(incomplete)
         for use in uses:
             anchor = f"#L{anchors[use.source]}" if use.source in anchors else ""
             link = f"[W{number} · {use.source}](../plans/{path}{anchor})"
-            if use.category == "Staff supply":
-                link = f"[W{number} · {use.source}](../../labs/lab-{number:02}/lab/lab.ncl)"
-            elif use.source.startswith("ACT@") and exercise_part(use.source) in plan.get("exercises", {}):
+            if use.source.startswith("ACT@") and exercise_part(use.source) in plan.get("exercises", {}):
                 link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#operations-and-tools)"
             elif root and not anchor and any(c["id"] == use.source for c in plan.get("checks", [])):
                 link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/README.md#assessment-coverage)"
@@ -192,16 +188,15 @@ def render(plans, data, root=None):
             detail = " · ".join(filter(None, (use.category, use.operation, use.detail)))
             evidence[ref].append(f"- {link} — {detail}")
 
-        current = {u.tool for u in uses if u.tool and u.category != "Staff supply"}
+        current = {u.tool for u in uses if u.tool}
         for ref in current:
             appearances[ref].append(number)
-        partial = unknown - {"Staff supply"}
         new = current - seen
         count = "?"
-        if not prior_gap and (new or not partial):
-            count = str(len(new)) + (" + ?" if partial else "")
-        cells = [f"[{number}](../plans/{path})", count, names(new, bool(partial)),
-                 names(current & seen, bool(partial or (prior_gap and new)))]
+        if not prior_gap and (new or not unknown):
+            count = str(len(new)) + (" + ?" if unknown else "")
+        cells = [f"[{number}](../plans/{path})", count, names(new, bool(unknown)),
+                 names(current & seen, bool(unknown or (prior_gap and new)))]
         cells.extend(names(by_category[c], c in unknown) for c in CATEGORIES)
         weekly.append("| " + " | ".join(cells) + " |")
         seen.update(current)
@@ -217,7 +212,7 @@ def render(plans, data, root=None):
         "A dash means reviewed and empty. A question mark marks incomplete records.",
         "First recorded lists the earliest evidence available, even when earlier weeks are unknown.",
         "New interfaces counts distinct first exposures only when earlier coverage is complete.",
-        "Reuse requires a positive record in an earlier week. Staff supply counts toward neither.",
+        "Reuse requires a positive record in an earlier week.",
         "Individual practical checks sample students. They do not establish use by everyone.", "",
         "## Weekly summary", "",
         "| " + " | ".join(columns) + " |", "|" + " --- |" * len(columns), *weekly, "",
@@ -234,7 +229,7 @@ def render(plans, data, root=None):
     for ref, name in tools.items():
         weeks = appearances[ref]
         links = [f"[W{n}](#{anchors[ref]})" for n in weeks]
-        missing = "?" if incomplete - {"Staff supply"} else "—"
+        missing = "?" if incomplete else "—"
         first = links[0] if links else missing
         later = ", ".join(links[1:]) or missing
         lines.append(f"| [{name}](../{wiki_path(ref)}) | {first} | {later} | {len(weeks)} |")

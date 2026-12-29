@@ -19,7 +19,7 @@ Use the [instructor lifecycle](lifecycle.md) to check out sources, prepare a rel
 
 Keep the [session routine](../../labs/README.md) and lab-specific TA guidance in the private labs checkout.
 Write [operation prompts and checkpoint limits](#link-instructions-to-operations) beside the task.
-Use the [plan authoring guide](../helpers/README.md#edit-a-teaching-plan) for scheduling and staff tool reporting.
+Use the [plan authoring guide](../helpers/README.md#edit-a-teaching-plan) for scheduling and tool exposure reporting.
 
 Students start at the root README of the published lab repository.
 Explain the purpose, prerequisites, setup and verification there.

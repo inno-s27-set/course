@@ -977,7 +977,7 @@ Use `no-software` to explain why an activity needs no software.
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | What did the student decide?                  | Predict which vote survives a storage change before revealing the result. A supplied lookup leaves probe selection untested. | Select poll and voter filters before hints. Record which decisions a hint supplied.    |
 | What would discriminate between explanations? | Compare absence with failed access and reattach the original volume.                                                         | Check voter identity and the control poll even when the total agrees.                  |
-| What still needs evidence?                    | The pilot lacks an executable lookup. Verify laptop and staging separately.                                                  | Staff tool supply is unknown. Time the local trace, reset and both replays at the pin. |
+| What still needs evidence?                    | The pilot lacks an executable lookup. Verify laptop and staging separately.                                                  | Time the local trace, reset and both replays at the pin.                               |
 
 For other weeks, identify a changed case and record which decisions remain independent.
 Schedule each exercise once and identify the software required for each decision.
@@ -1162,16 +1162,12 @@ Keep `lecture` and each literal `id` assignment on separate lines so evidence li
 Keep tool IDs in the teaching records.
 Each category is independent.
 
-- In the [private lab schedule](../../labs/lab-01/lab/lab.ncl), map each fully qualified lab activity ID to the interfaces staff provision under `staff-tools`.
-  Use an empty array for a reviewed activity that needs none.
-  A missing activity entry leaves staff supply unknown for that activity.
-  The weekly report lists known tools and marks supply incomplete when an entry is missing or a scheduled exercise has no activities yet.
-  Supply alone gives no student exposure or practice credit.
 - In `lecture`, use `mentioned-tools` and `demonstrated-tools` arrays of TOOL IDs.
   An omitted array means unknown.
   An empty array means reviewed with no tools in that category.
 - Classify tools on each [operation](#activity-operations).
   Both lists contribute to the inventory.
+  An exercise without activities leaves practice and assumptions unknown.
   Flat tool arrays are invalid on operations.
 - For quiz questions and exercise checks classified as `Sample` in [competencies.ncl](../curriculum/competencies.ncl), declare `tools.targeted` on each solution operation.
   Use `targeted = []` when the operation assesses no tool, including paper responses.

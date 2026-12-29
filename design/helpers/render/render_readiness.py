@@ -8,7 +8,7 @@ import json
 import re
 
 from format_views import format_page
-from plans import staff_supply, check_tools, check_targets, scheduled_checks, target_parts
+from plans import check_tools, check_targets, scheduled_checks, target_parts
 from plans import HELPERS, activity_operations, catalogue_title, export_nickel, generated_notice, load_plans, operation_ref_for_step, scheduled
 from render.progression import level_events
 from render.render_briefs import exercise_requirements, specification_gaps
@@ -34,7 +34,7 @@ def input_revision(plan, profiles, target, root=DESIGN):
     for event in level_events(plan):
         owner, _ = target_parts(event.item)
         paths.add(f"competencies/cmp/{owner.removeprefix('CMP:')}.ncl")
-    digest = sha256(json.dumps([profiles, target, list(staff_supply(plan))], sort_keys=True).encode())
+    digest = sha256(json.dumps([profiles, target], sort_keys=True).encode())
     for path in sorted(paths):
         source = root / path
         content = sha256(source.read_bytes()).digest() if source.is_file() else b"missing"
@@ -72,8 +72,6 @@ def design_gaps(plan, profiles, root=DESIGN):
     for ref, exercise in plan.get("exercises", {}).items():
         if "checkpoint" not in exercise:
             learning.append(f"{ref} incomplete checkpoint")
-    if any(refs is None for _, refs in staff_supply(plan)):
-        activities.append("staff-tools unknown")
     if plan["key"] != "defense":
         lecture = plan.get("lecture", {})
         for field in ("activities", "mentioned-tools", "demonstrated-tools"):
