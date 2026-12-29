@@ -6,6 +6,8 @@ A student can explain a supplied trace yet fail to capture one.
 A successful diff review says little about restoring a checkout.
 This review applies Backlog doc-22 to the [operation contracts](../operations.md).
 It proposes no changes to grading, expectations or the scheduled targets.
+See the [catalogue review](tool-indicators.md) for decisions on all nine candidates and three gaps.
+The tables here preserve the original pilot inputs.
 
 ## Review of scheduled targets
 
@@ -154,7 +156,7 @@ Never infer introduction from mention, preparation from use, practice from model
 
 ## Migration recommendation
 
-1. Review the candidates with catalogue owners, including the three gaps above.
+1. Use the [catalogue decisions](tool-indicators.md) to review each proposed binding with catalogue owners.
    Check real examples, changed cases and available time.
    Keep an unlevelled procedure in a review queue with its operation, evidence and proposed relationship until a level is justified.
    Keep bare indicators out of the current contracts.
