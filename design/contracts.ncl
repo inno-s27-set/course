@@ -213,8 +213,8 @@ let Targets = SolutionStep & { knowledge | optional | Objectives, tools | option
 let AssessmentStep = Targets & { assesses | optional | OperationItems } in
 let ActivityStep = {
   id | ActivityOperationId,
-  action | doc "What the learner or demonstrator does." | Title,
-  result | doc "Observable outcome of the action." | Title,
+  action | doc "What the learner or demonstrator does." | Text,
+  result | doc "Observable outcome of the action." | Text,
   role | doc "How this operation contributes to learning." | Role,
   introduces | optional | OperationItems,
   practises | optional | OperationItems,

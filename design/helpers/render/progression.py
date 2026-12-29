@@ -59,7 +59,7 @@ def weekly_outcomes(plan):
         action = catalogue[owner.removeprefix("CMP:")]["indicators"][indicator]["action"].replace("|", r"\|")
         link = f"[{action}](../../../competencies/cmp/{competency_page(owner)})"
         guidance = ACTIVITY_ROLES[role][2].capitalize()
-        detail = "<br>".join(dict.fromkeys(actions)).replace("|", r"\|")
+        detail = cell("<br>".join(dict.fromkeys(actions)))
         lines.append(f"| {link} | {level.capitalize()} | {guidance} | {detail} |")
     if knowledge:
         lines.extend(["", "| Knowledge | Action | Support | What students practise |",

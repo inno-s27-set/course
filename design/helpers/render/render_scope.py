@@ -359,7 +359,7 @@ def operation_table(plan):
             ref = operation_ref_for_step(plan, step, op)
             links.append(f"{ref} · {op['action']} {op['result']} ({label} · {tools})")
         detail = "<br>".join(links)
-        lines.append(f"| {step['id']} | {detail} |")
+        lines.append(table_row(step["id"], detail))
     return lines
 
 

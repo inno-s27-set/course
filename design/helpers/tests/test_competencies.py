@@ -31,7 +31,8 @@ class ReviewTests(unittest.TestCase):
         for step in self.pilot["activities"]:
             row = next(line for line in guide.splitlines() if line.startswith(f"| {step['id']} |"))
             for op in activity_operations(step):
-                self.assertIn(f"{operation_ref(step['id'], op)} · {op['action']} {op['result']}", row)
+                prose = " ".join(f"{op['action']} {op['result']}".splitlines())
+                self.assertIn(f"{operation_ref(step['id'], op)} · {prose}", row)
                 for tool in operation_tools(op):
                     self.assertIn(wiki_path(tool), row)
 

@@ -836,7 +836,7 @@ def validate_operation(op, actor, location, registry=None):
             or not isinstance(ident, str)
             or not OPERATION_ID.fullmatch(ident)
             or op.get("key", slug) != slug
-            or any(not isinstance(op.get(k), str) or not op[k].strip() or "\n" in op[k] or "\r" in op[k]
+            or any(not isinstance(op.get(k), str) or not op[k].strip()
                    for k in ("action", "result"))):
         raise ValueError(f"Invalid operation at {location}")
     role = op.get("role")

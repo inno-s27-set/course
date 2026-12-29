@@ -105,7 +105,7 @@ def coverage(plan, profiles, tools):
             for tool in operation_tools(op) if selection is not None else [None]:
                 supporting = isinstance(selection, dict) and tool in selection.get("supporting", [])
                 uses.append(Use("Mentioned" if supporting else category, tool, activity["id"], detail,
-                                f"{operation_ref_for_step(plan, activity, op)} · {op['action']}"))
+                                f"{operation_ref_for_step(plan, activity, op)} · {' '.join(op['action'].splitlines())}"))
         owner = activity.get("exercise")
         if ends.get(owner) == i:
             assess(owner)

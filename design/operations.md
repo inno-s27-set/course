@@ -29,7 +29,8 @@ A check always selects the assessment column, including a check whose own kind i
 | `kind`, `actor`, `guidance`, `competencies` | Forbidden                               | Forbidden                                 | Forbidden                     |
 
 A forbidden field is invalid even when empty.
-Give a nonblank action and an observable result, each on one line for activities.
+Give a nonblank action and an observable result.
+Use a multiline string for either field when it contains several sentences.
 Use one nonblank string per intended observation.
 A presenter’s diagram can be a result.
 Record what viewers should notice separately from any response they produce.

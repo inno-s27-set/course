@@ -71,7 +71,7 @@ def test_formats(tmp_path, kind):
     ('r.concepts.loopback-address', '{ id = "CMP:missing" }'),
     ('r.competencies.trace-behavior.indicators.match-events.levels.basic',
      '{ id = "LVL@CMP:trace-behavior//missing/basic" }'),
-    (LEARNING_SOURCE, f'(std.record.update "action" "First.\\nSecond." {LEARNING_SOURCE})'),
+    (LEARNING_SOURCE, f'(std.record.update "action" " \\n " {LEARNING_SOURCE})'),
     (LEARNING_SOURCE, f'(std.record.update "tools" [r.tools.curl] {LEARNING_SOURCE})'),
     ('expected = "Establish', 'unexpected = "Establish'),
     ('guidance = "unknown",', ''),

@@ -54,6 +54,25 @@ def nickel(tmp_path, learning, fields):
     return export_nickel(path)
 
 
+def test_multiline_activity_prose(tmp_path, registry):
+    path = tmp_path / "activity.ncl"
+    path.write_text(f'''{{
+        id = "compare", role = "guided", requires = {{}}, practises = {{}},
+        action = m%"
+          Read the rows.
+          Compare them.
+        "%,
+        result = m%"
+          The IDs match.
+          The votes differ.
+        "%,
+    }} | (import "{DESIGN}/contracts.ncl").learning-operation''')
+    op = export_nickel(path)
+    assert op["action"] == "Read the rows.\nCompare them."
+    assert op["result"] == "The IDs match.\nThe votes differ."
+    validate_operation(op, "student", "compare", registry)
+
+
 @pytest.mark.parametrize("learning", [True, False])
 @pytest.mark.parametrize("case", ["missing", "omitted", "duplicate", "conflict", "mixed",
                                   "wrong", "wrong-empty"])

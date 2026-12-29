@@ -6,6 +6,7 @@ import unittest
 
 from plans import HELPERS, check_levels, export_nickel
 from render.progression import progression, weekly_outcomes
+from render.render_scope import operation_table
 
 
 class ProgressionTests(unittest.TestCase):
@@ -23,6 +24,12 @@ class ProgressionTests(unittest.TestCase):
 
     def report(self):
         return progression({"count": self.plan}, {self.owner: self.record}, {"order": [], "by-id": {}})
+
+    def test_multiline_operations_stay_in_one_table_row(self):
+        self.step["operations"][1].update(action="Read A | B.\nCompare.", result="IDs match.\nVotes differ.")
+        action = r"Read A \| B. Compare."
+        self.assertIn(action, "\n".join(weekly_outcomes(self.plan)))
+        self.assertIn(action + " IDs match. Votes differ.", operation_table(self.plan)[-1])
 
     def test_only_student_practice_generates_weekly_outcomes(self):
         self.solution["assesses"] = [self.intermediate]
