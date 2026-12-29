@@ -170,10 +170,10 @@ Further uses may be missing.
 
 - [W7 · lecture](../plans/plan/PLAN-07/plan.ncl#L27) — Demonstrated
 - [W7 · keys](../../lectures/lecture-07/session.ncl#L36) — Demonstrated · OP@PLAN-07//ACT:keys//match-voter-account · Browse the choices and match a voter to an account.
-- [W7 · lookup](../../lectures/lecture-07/session.ncl#L86) — Demonstrated · OP@PLAN-07//ACT:lookup//filter-choices · Identify the two key columns and filter the choices by poll and voter.
-- [W7 · lookup](../../lectures/lecture-07/session.ncl#L86) — Demonstrated · OP@PLAN-07//ACT:lookup//join-accounts · Join accounts by voter ID.
-- [W7 · lookup](../../lectures/lecture-07/session.ncl#L86) — Demonstrated · OP@PLAN-07//ACT:lookup//rerun-after-switch · After voter 8 switches to A in poll 41, rerun the lookup in a separate session.
-- [W7 · group](../../lectures/lecture-07/session.ncl#L119) — Demonstrated · OP@PLAN-07//ACT:group//group-before-after · Group choices before and after filtering to poll 41.
+- [W7 · lookup](../../lectures/lecture-07/session.ncl#L97) — Demonstrated · OP@PLAN-07//ACT:lookup//filter-choices · Identify the two key columns and filter the choices by poll and voter.
+- [W7 · lookup](../../lectures/lecture-07/session.ncl#L97) — Demonstrated · OP@PLAN-07//ACT:lookup//join-accounts · Join accounts by voter ID.
+- [W7 · lookup](../../lectures/lecture-07/session.ncl#L97) — Demonstrated · OP@PLAN-07//ACT:lookup//rerun-after-switch · After voter 8 switches to A in poll 41, rerun the lookup in a separate session.
+- [W7 · group](../../lectures/lecture-07/session.ncl#L130) — Demonstrated · OP@PLAN-07//ACT:group//group-before-after · Group choices before and after filtering to poll 41.
 
 <a id="tool-psql"></a>
 
@@ -193,8 +193,8 @@ Further uses may be missing.
 ### Nix
 
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
-- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L84) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L94) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L116) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 
@@ -217,8 +217,8 @@ Further uses may be missing.
 ### Git
 
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L116) — Demonstrated · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L116) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
@@ -315,8 +315,8 @@ Further uses may be missing.
 ### Python interpreter
 
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
-- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L84) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L94) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L116) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 - [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
@@ -352,9 +352,9 @@ Further uses may be missing.
 ### Terminal and shell
 
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
-- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L84) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
-- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L106) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
+- [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L94) — Demonstrated · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L116) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
+- [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L116) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
 - [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 - [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
