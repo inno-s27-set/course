@@ -469,7 +469,7 @@ A lecture may have its own title.
 Import the private lab schedule directly as `lab`.
 Weekly pages link to its generated `TA.md`, including draft previews.
 Keep the [shared routine](../../labs/README.md) in the private checkout and write [interventions and evidence limits](../labs/README.md#link-instructions-to-operations) in the exercise.
-Use lab operation support to describe the conditions of practice for curriculum review.
+Describe supplied materials in the student instructions and record teaching prompts in `guidance.instructor`.
 Keep [release rehearsals](../labs/lifecycle.md#release-rehearsals) and [assessment rules](../assessment/assessment.md) in the course.
 The supervised lab and defense link to the exam rules with `exam-reference` relative to `design/`.
 
@@ -568,7 +568,7 @@ A missing mapping may reflect an incomplete draft.
 The lecture session and its materials own demonstrations, prompts and timing.
 The schedule owns the session budget, any routine opt-out and exercise imports.
 Each exercise owns its budget, instructions, activities and checkpoint questions.
-Select an activity by key with `source.activities.inspect` and read its ordered operations for support and expected results.
+Select an activity by key with `source.activities.inspect` and read its ordered operations for guidance and expected results.
 Keep weekly context and sequencing in the plan.
 Record evidence limits on the check and classify tools on each solution operation.
 
@@ -649,7 +649,8 @@ Follow the [splitting guidance](#schedule-an-exercise) when the decision or supp
 
 For labs, put the optional `problem` on the exercise.
 Describe supplied materials in the instructions and decisions in the relevant actions.
-Record each operation’s `result`, learning relationships and optional `support`.
+Record each operation’s `result` and learning relationships.
+Use `guidance` and `troubleshooting` for audience-specific help in labs.
 
 Lecture activities require `support`.
 In lectures, use arrays of short descriptions for `supplied` choices, `decisions` left to students and expected `results`.
@@ -745,7 +746,7 @@ A solution operation assesses its targets with the check’s guidance.
 
 Use optional `tools.details` entries to specify a listed tool’s `scope`, `scope_id`, `performance`, `support`, `source` or passage `locator`.
 Give each tool at most one entry.
-A tool inherits operation or lecture activity support unless its entry specifies other help.
+In lectures, a tool inherits operation or activity support unless its entry specifies other help.
 A locator narrows the source or, by default, the activity or check reference.
 
 > **Example — Reading the weekly tool reports.**
@@ -765,7 +766,6 @@ An annotated prerequisite remains a demand.
 Instructor explanations count as exposure.
 Keep broad lecture activity links in `teaching` when the source leaves the action or proficiency level unresolved.
 
-Describe assistance in `support` on the operation.
 Lecture operations inherit activity support unless they specify their own.
 Use `changed-case` on activity operations when the comparison is known.
 In checks, describe the actual scenario in the prompt and solution.
@@ -895,7 +895,6 @@ let r = import "../../../../../design/registry.ncl" in
           practises = { levels = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic] },
         },
         run-candidates = {
-          support = "Supply a runner.",
           action = "Run the supplied candidates on that pair.",
           result = "Only one output agrees with the rule.",
           role = "guided",

@@ -368,11 +368,13 @@ def table_row(*cells):
     return "| " + " | ".join(" ".join(cell.splitlines()).replace("|", r"\|") for cell in cells) + " |"
 
 
-def activity_table(steps, exercises):
+def activity_table(steps, exercises, *, lab=False):
     lines = [
         "| Minutes | Action and expected observation | Support and pilot notes |",
         "| ---: | --- | --- |",
     ]
+    if lab:
+        lines = ["| Minutes | Action |", "| ---: | --- |"]
     for step in steps:
         if step.get("actor") == "staff":
             label = "**Staff demonstration**"
@@ -382,10 +384,12 @@ def activity_table(steps, exercises):
             ref = step["exercise"]
             label += " · " + exercise_link(ref, exercises[ref])
         action = f"{label} · {step['id']} — {step['task']}"
-        support = step.get("support") or " · ".join(
-            op["support"] for op in step["operations"] if op.get("support"))
         if step.get("requires"):
             action += "<br>After " + ", ".join(step["requires"])
+        if lab:
+            lines.append(table_row(str(step["minutes"]), action))
+            continue
+        support = step["support"]
         for field, title in (("decisions", "Student decisions"), ("results", "Expected results"),
                              ("supplied", "Supplied choices")):
             if field in step:
@@ -450,7 +454,7 @@ def render_pilot(pilot):
         steps = [a for a in activities if a["exercise"] == ref]
         lines.extend([f"### {title} · {minutes} minutes", ""])
         if steps:
-            lines.extend(activity_table(steps, pilot["exercises"]))
+            lines.extend(activity_table(steps, pilot["exercises"], lab=True))
         else:
             lines.extend(["Draft exercise. Activities have yet to be defined.", ""])
         guidance = exercise.get("instructor")

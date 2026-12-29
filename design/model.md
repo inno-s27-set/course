@@ -20,7 +20,7 @@ Students distinguish [concepts](glossary.md#concept) and use [principles](glossa
 An [activity](glossary.md#activity) organizes a stage of work.
 Its [operations](helpers/README.md#activity-operations) describe one expected path through that work.
 The activity supplies the situation and actor.
-Lab operations describe the support available at each step.
+Lab operations can include guidance and troubleshooting for students and instructors.
 Each operation describes an action, its expected result and any [tools](glossary.md#tool) used.
 Students can take another path.
 A successful result alone cannot establish which path they took.
@@ -208,7 +208,7 @@ A first guided attempt can teach one item while assuming another.
 Even an explanation can require prior knowledge.
 
 For practice and checks, distinguish [guided practice](glossary.md#guided-practice) from [independent work](glossary.md#independent-work).
-Use the lab operation’s or lecture activity’s `support` and the check's limits to describe planned help.
+Describe planned help in lab instructions and guidance, lecture activity `support` and the limits of each check.
 Record actual hints when judging a demonstration.
 Leave unspecified guidance unknown.
 Bloom level, grades and the presence of a check cannot establish independence.
@@ -408,7 +408,7 @@ An implemented exercise identifies its directory in the lab revision pinned by t
 
 The [lab exercise specification](helpers/README.md#schedule-an-exercise) owns the goal and locally identified activities.
 Each activity gives a duration estimate, a task and an ordered list of operations.
-Each operation describes an action, its observable result and any support.
+Each operation describes an action and its observable result.
 Distinguish choices supplied by the instructor from those students make, including who selects the evidence.
 The lab maps exercise IDs to specs.
 Ascending IDs give the recommended order.
@@ -509,7 +509,7 @@ Derive the reverse lookup in the last column from that source, even when an inde
 
 Keep the starting situation, goal, decisions, observable result and variations in the [exercise record](helpers/README.md#schedule-an-exercise).
 Record minutes, prompts, support and evidence choices in the exercise specification for lab work and in the [lecture session](../lectures/lecture-07/session.ncl) and its material for lecture activities.
-Describe supplied choices in the activity’s task or the relevant operation’s support text.
+Describe supplied choices in the activity’s task or the exercise instructions.
 [Split activities](helpers/README.md#schedule-an-exercise) when the decision, support, working state or expected evidence changes.
 
 - **Existing** describes current records, including draft plans and proposed catalogue entries.

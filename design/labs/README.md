@@ -196,7 +196,8 @@ When the exercise is ready, remove the draft field and complete the full contrac
    Use registry references to identify the levels each operation practises and each check can assess.
    The [weekly review](../helpers/README.md#detailed-lab-plans) derives learning outcomes from practice.
    Estimate minutes per activity.
-   Record the learning role, expected result and any support on each operation.
+   Record the learning role and expected result on each operation.
+   Add [guidance and troubleshooting](#link-instructions-to-operations) where needed.
    An activity’s `requires` names earlier activity keys in the same exercise.
    Use unique record names for activities within each exercise and operations within each activity.
    The contract derives each `key` from its record name.

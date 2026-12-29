@@ -59,7 +59,7 @@ Edit `student.title` and the ordered `student.sections` in each scheduled `exerc
 Write the prompts, commands and requests for evidence as Markdown in each section’s `text`.
 Resolve links from the exercise directory.
 The renderer appends each question’s `prompt` in checkpoint order after the last section.
-Keep answers, grading criteria and teaching notes out of all public fields, including operation support for students.
+Keep answers, grading criteria and teaching notes out of all public fields, including student guidance and troubleshooting.
 Use the [operation links](README.md#link-instructions-to-operations) to place guidance before a step and troubleshooting after it.
 Private steps without a link appear in the TA guide before the next linked step or just before the checkpoint.
 Review the rendered text for accidental disclosures before publishing.

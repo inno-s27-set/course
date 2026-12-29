@@ -192,6 +192,6 @@ class PilotProgressionTests(unittest.TestCase):
         key = "#composite-key)"
         lookup = self.row("//select-key]", key)
         self.assertIn("| Requires | apply | unknown", lookup)
-        self.assertIn("two-column lookup", self.row("//adapt-lookup]", "compare-rows"))
+        self.assertIn("| Practises | intermediate | independent · changed case |", self.row("//adapt-lookup]", "compare-rows"))
         self.assertIn("No apply check mapped", self.row(key, "Proposed"))
         self.assertIn("Expectation undecided", self.row("#moving-preserves-total)", "| pending |"))

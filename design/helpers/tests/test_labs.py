@@ -148,6 +148,15 @@ class LabTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     load_lab(self.lab)
 
+    def test_lab_operation_rejects_support(self):
+        step = export_nickel(self.exercise)["activities"][0]
+        step["operations"][0]["support"] = "Diagram."
+        with self.assertRaisesRegex(ValueError, "Invalid operation at"):
+            validate_activity(step, False, step["id"])
+        self.replace(self.exercise, 'student-section = "Predict"', 'student-section = "Predict", support = "Diagram."')
+        with self.assertRaises(ValueError):
+            export_nickel(self.exercise)
+
     def test_lab_activity_rejects_lecture_fields(self):
         source = self.exercise.read_text()
         step = export_nickel(self.exercise)["activities"][0]
@@ -456,7 +465,7 @@ class LabTests(unittest.TestCase):
 
         for private in ("What if Ana voted", "Leave the explanation", "Ask for the prediction",
                         "If they keep both choices", "Record the comparison.", "Ana has only B", "Identify the row replaced", "Discuss the overwritten",
-                        "Supply a read-only connection", "CONCEPT@TOPIC:database//composite-key", "exercise.ncl"):
+                        "CONCEPT@TOPIC:database//composite-key", "exercise.ncl"):
             self.assertNotIn(private, page)
 
     def test_release_rejects_private_paths(self):

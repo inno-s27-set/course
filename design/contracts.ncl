@@ -220,11 +220,14 @@ let ActivityStep = {
   practises | optional | OperationItems,
   observations | optional | Array Text | std.array.NonEmpty,
   changed-case | optional | Bool,
+}
+in
+let LectureStep = ActivityStep & {
   support | doc "Guidance or materials available for the task." | optional | Text,
 }
 in
 let ActivityOperation =
-  std.contract.Sequence [Targets & ActivityStep, Relationships]
+  std.contract.Sequence [Targets & LectureStep, Relationships]
 in
 let AssessmentOperation =
   std.contract.Sequence [AssessmentStep, Relationships]
@@ -369,7 +372,7 @@ let LectureActivityFields = {
   operations-order | Order operations,
   operations
     | Operations operation-scope
-    | { _ : (Targets & ActivityStep) }
+    | { _ : (Targets & LectureStep) }
     | { _ : Relationships },
 }
 in
