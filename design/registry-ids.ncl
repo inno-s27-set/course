@@ -24,6 +24,7 @@
   "CMP:verify-deployment",
   "CONCEPT@TOPIC:access//authorization",
   "CONCEPT@TOPIC:containers/storage//bind-mount",
+  "CONCEPT@TOPIC:containers/storage//container-mount",
   "CONCEPT@TOPIC:containers/storage//container-writable-layer",
   "CONCEPT@TOPIC:containers/storage//named-volume",
   "CONCEPT@TOPIC:database//composite-key",

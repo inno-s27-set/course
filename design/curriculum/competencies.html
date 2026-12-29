@@ -458,6 +458,13 @@ Regenerate with render_competencies.py.
               OP@LAB-03//EX-03//ACT:compare//compare-mount · guided
             </li>
             <li>
+              Practice prompt
+              <a href="#CHECK@LAB-03//EX-03//storage"
+                >CHECK@LAB-03//EX-03//storage</a
+              >
+              · Proposed · guided · Can assess explain-mechanism/basic
+            </li>
+            <li>
               Sample
               <a href="#CHECK@LAB-03//EX-04//mount-demo"
                 >CHECK@LAB-03//EX-04//mount-demo</a
@@ -592,6 +599,7 @@ Regenerate with render_competencies.py.
       </details>
       <footer>
         Practice · <a href="#persistence">persistence</a>
+        <a href="#CHECK@LAB-03//EX-03//storage">CHECK@LAB-03//EX-03//storage</a>
         <a href="#access">access</a> <a href="#handler">handler</a>
         <a href="#count">count</a>
       </footer>
@@ -2010,6 +2018,13 @@ Regenerate with render_competencies.py.
               OP@LAB-03//EX-02//ACT:recover//retry-and-verify · guided
             </li>
             <li>
+              Practice prompt
+              <a href="#CHECK@LAB-03//EX-01//baseline"
+                >CHECK@LAB-03//EX-01//baseline</a
+              >
+              · Proposed · guided · Can assess capture-baseline/basic
+            </li>
+            <li>
               Sample
               <a href="#CHECK@LAB-03//EX-02//recovery-demo"
                 >CHECK@LAB-03//EX-02//recovery-demo</a
@@ -2061,7 +2076,12 @@ Regenerate with render_competencies.py.
           <a href="../plans/plan/PLAN-11/README.md">Week 11</a> · No mapping
         </footer>
       </details>
-      <footer>Practice · <a href="#persistence">persistence</a></footer>
+      <footer>
+        Practice · <a href="#persistence">persistence</a>
+        <a href="#CHECK@LAB-03//EX-01//baseline"
+          >CHECK@LAB-03//EX-01//baseline</a
+        >
+      </footer>
       <footer>
         Lab observation · guidance allowed ·
         <a href="#CHECK@LAB-03//EX-02//recovery-demo"
@@ -3531,8 +3551,14 @@ Regenerate with render_competencies.py.
         Predict and verify which votes persist under a changed mount
         configuration.
       </p>
-      <p>Inspect supplied images and mounts.</p>
-      <p>Explain automatic cleanup.</p>
+      <p>
+        Relate the image, service logs, container IDs and mount paths to a keyed
+        vote before and after replacement.
+      </p>
+      <p>
+        Distinguish a failed read from an empty result and explain the scope of
+        reset.
+      </p>
       <p>
         Defer full manual teardown, orchestration and backup administration.
       </p>
@@ -3555,9 +3581,13 @@ Regenerate with render_competencies.py.
       </footer>
       <footer>
         Evidence
+        <a href="#CHECK@LAB-03//EX-01//baseline"
+          >CHECK@LAB-03//EX-01//baseline</a
+        >
         <a href="#CHECK@LAB-03//EX-02//recovery-demo"
           >CHECK@LAB-03//EX-02//recovery-demo</a
         >
+        <a href="#CHECK@LAB-03//EX-03//storage">CHECK@LAB-03//EX-03//storage</a>
         <a href="#CHECK@LAB-03//EX-04//mount-demo"
           >CHECK@LAB-03//EX-04//mount-demo</a
         >
@@ -3575,6 +3605,23 @@ Regenerate with render_competencies.py.
       </footer>
     </article>
     <article
+      id="EX@LAB-03//EX-01"
+      data-week="3"
+      data-kind="Exercise"
+      data-evidence=""
+      data-status=""
+    >
+      <small>W3 · Exercise · EX@LAB-03//EX-01</small>
+      <h2>1. Start the recovery environment</h2>
+      <p>Questions follow the final operation.</p>
+      <footer>
+        Exercise question
+        <a href="#CHECK@LAB-03//EX-01//baseline"
+          >CHECK@LAB-03//EX-01//baseline</a
+        >
+      </footer>
+    </article>
+    <article
       id="EX@LAB-03//EX-02"
       data-week="3"
       data-kind="Exercise"
@@ -3589,6 +3636,21 @@ Regenerate with render_competencies.py.
         <a href="#CHECK@LAB-03//EX-02//recovery-demo"
           >CHECK@LAB-03//EX-02//recovery-demo</a
         >
+      </footer>
+    </article>
+    <article
+      id="EX@LAB-03//EX-03"
+      data-week="3"
+      data-kind="Exercise"
+      data-evidence=""
+      data-status=""
+    >
+      <small>W3 · Exercise · EX@LAB-03//EX-03</small>
+      <h2>3. Compare restart and replacement</h2>
+      <p>Questions follow the final operation.</p>
+      <footer>
+        Exercise question
+        <a href="#CHECK@LAB-03//EX-03//storage">CHECK@LAB-03//EX-03//storage</a>
       </footer>
     </article>
     <article
@@ -3616,7 +3678,12 @@ Regenerate with render_competencies.py.
       data-status=""
     >
       <small>W3 · Activity · ACT@LAB-03//EX-01//baseline · 5 min</small>
-      <h2>Start the project and verify Ada’s A in poll 31.</h2>
+      <h2>
+        Restore the recovery fixture with PostgreSQL running. Seed Ada’s A in
+        poll 31 once and verify it through a separate lookup. Supply the faulty
+        snapshot, reversible mount patch and isolated rehearsal in
+        `lab-03/check.sh`.
+      </h2>
       <footer>Practises <a href="#persistence">persistence</a></footer>
     </article>
     <article
@@ -3645,10 +3712,14 @@ Regenerate with render_competencies.py.
     >
       <small>W3 · Activity · ACT@LAB-03//EX-03//compare · 35 min</small>
       <h2>
-        Predict what survives each test. Restart the database, then replace it.
-        Compare IDs and look up the same vote after each step. Inspect the
-        mounts and trace the write to `/data` outside the mount at `/backup`.
-        Compare the successful empty result with the supplied failed lookup.
+        Predict what survives each test. Preserve logs, IDs, uptime and lookup
+        output before replacement or reset. Restart the database, then replace
+        it. Compare image IDs, container IDs and startup logs and look up the
+        same vote after each step. Inspect the mounts and trace the write to
+        `/data` outside the mount at `/backup`. Compare the named volume and
+        mount with the write path. Predict what restart preserves and when
+        replacement reuses data. Require exit 0 for a choice or `absent` and
+        exit 2 for failed access.
       </h2>
       <footer>Practises <a href="#persistence">persistence</a></footer>
     </article>
@@ -3666,10 +3737,42 @@ Regenerate with render_competencies.py.
         vote is still absent. Save a fresh vote locally, replace only the
         database and verify the same record and volume. Predict the result with
         an empty volume, change the source and reattach the first one. Use
-        `./lab deploy`, verify the patched staging revision and repeat both
-        tests with a fresh staging vote. Explain what automatic cleanup retains.
+        `./poll deploy LAPTOP_SHA`, verify the patched staging revision and
+        repeat both tests with a fresh staging vote. Explain the scope of
+        deployment and explicit reset. Start staging independently with an empty
+        project-local `records` volume at `/data`. Record platform, revision,
+        observations and elapsed time separately for laptop and staging.
+        Rehearse on the university network with two CPUs and 4 GB on the VM.
       </h2>
       <footer>Practises <a href="#persistence">persistence</a></footer>
+    </article>
+    <article
+      id="CHECK@LAB-03//EX-01//baseline"
+      data-week="3"
+      data-kind="Check"
+      data-evidence="Practice"
+      data-status="Proposed"
+    >
+      <small
+        >W3 · Check · CHECK@LAB-03//EX-01//baseline · Proposed · Practice</small
+      >
+      <h2>Demonstration</h2>
+      <p>
+        Show A for Ada in poll 31 with exit 0 and identify both running
+        containers.
+      </p>
+      <p>
+        guided · The supplied procedure leaves independent probe selection
+        untested.
+      </p>
+      <p>Can assess LVL@CMP:recover-service//capture-baseline/basic</p>
+      <footer>
+        Targets <a href="#CMP:recover-service">CMP:recover-service</a>
+      </footer>
+      <footer>Checks <a href="#persistence">persistence</a></footer>
+      <footer>
+        At exercise end <a href="#EX@LAB-03//EX-01">EX@LAB-03//EX-01</a>
+      </footer>
     </article>
     <article
       id="CHECK@LAB-03//EX-02//recovery-demo"
@@ -3697,6 +3800,34 @@ Regenerate with render_competencies.py.
       <footer>Checks <a href="#persistence">persistence</a></footer>
       <footer>
         At exercise end <a href="#EX@LAB-03//EX-02">EX@LAB-03//EX-02</a>
+      </footer>
+    </article>
+    <article
+      id="CHECK@LAB-03//EX-03//storage"
+      data-week="3"
+      data-kind="Check"
+      data-evidence="Practice"
+      data-status="Proposed"
+    >
+      <small
+        >W3 · Check · CHECK@LAB-03//EX-03//storage · Proposed · Practice</small
+      >
+      <h2>Demonstration</h2>
+      <p>
+        Match the unchanged image and changed database ID to the write outside
+        the mount and distinguish absence from failed access.
+      </p>
+      <p>
+        guided · The supplied procedure leaves independent probe selection
+        untested.
+      </p>
+      <p>Can assess LVL@CMP:diagnose-discrepancy//explain-mechanism/basic</p>
+      <footer>
+        Targets <a href="#CMP:diagnose-discrepancy">CMP:diagnose-discrepancy</a>
+      </footer>
+      <footer>Checks <a href="#persistence">persistence</a></footer>
+      <footer>
+        At exercise end <a href="#EX@LAB-03//EX-03">EX@LAB-03//EX-03</a>
       </footer>
     </article>
     <article

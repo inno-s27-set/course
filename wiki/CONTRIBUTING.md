@@ -47,7 +47,7 @@ List the public article path in `wiki.ncl`.
 Each article generates Markdown beside its Nickel file.
 Use lowercase kebab-case for directory names, file stems and local keys.
 Keep related explanations together.
-For example, [container storage](containers/storage.md) covers three concepts and two principles.
+For example, [container storage](containers/storage.md) covers four concepts and two principles.
 
 The [topic index](README.md#topics) lists each registered article once.
 Declare the topic ID at the top level of the document.

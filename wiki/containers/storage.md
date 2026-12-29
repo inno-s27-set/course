@@ -17,6 +17,21 @@ Each container has its own layer, even when two containers use the same image.
 
 See also · [Named volume](storage.md#named-volume)
 
+## Container mount
+
+A mount makes a storage source visible at a destination path inside a container.
+To find where a write goes, compare the actual write path with the mount destinations.
+The most specific mounted directory containing the file determines which source receives the write.
+A write outside every mount goes to the container’s writable layer.
+
+> **Example.**
+> A database reports its data directory as `/data`.
+> A volume at `/backup` and a volume at `/var/lib/postgresql/data` both miss that directory.
+> Mount `records` at `/data` and a write to `/data/base/42` goes to `records`.
+> Check the live mount type, source and destination again after replacement.
+
+See also · [Named volume](storage.md#named-volume) · [Bind mount](storage.md#bind-mount)
+
 ## Named volume
 
 A named volume is storage Docker manages under a name on a Docker host.

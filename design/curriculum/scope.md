@@ -252,8 +252,8 @@ Allow 80 minutes for the [shared routine](scope.md#student-and-staff-time).
 **Expected scope**
 
 Predict and verify which votes persist under a changed mount configuration.
-Inspect supplied images and mounts.
-Explain automatic cleanup.
+Relate the image, service logs, container IDs and mount paths to a keyed vote before and after replacement.
+Distinguish a failed read from an empty result and explain the scope of reset.
 Defer full manual teardown, orchestration and backup administration.
 
 ## Week 4

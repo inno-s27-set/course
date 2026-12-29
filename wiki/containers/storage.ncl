@@ -21,6 +21,28 @@ let r = import "../registry.ncl" in
       ],
       related = [r.concepts."containers/storage".named-volume.id],
     },
+    container-mount = {
+      kind = "concept",
+      course-term = true,
+      title = "Container mount",
+      definition = m%"
+        A mount makes a storage source visible at a destination path inside a container.
+        To find where a write goes, compare the actual write path with the mount destinations.
+        The most specific mounted directory containing the file determines which source receives the write.
+        A write outside every mount goes to the container’s writable layer.
+      "%,
+      examples = [
+        {
+          body = m%"
+            A database reports its data directory as `/data`.
+            A volume at `/backup` and a volume at `/var/lib/postgresql/data` both miss that directory.
+            Mount `records` at `/data` and a write to `/data/base/42` goes to `records`.
+            Check the live mount type, source and destination again after replacement.
+          "%,
+        }
+      ],
+      related = [r.concepts."containers/storage".named-volume.id, r.concepts."containers/storage".bind-mount.id],
+    },
     named-volume = {
       kind = "concept",
       course-term = true,
@@ -91,7 +113,7 @@ let r = import "../registry.ncl" in
     replacement-reuses-mounted-data = {
       prerequisites = [
         {
-          item = { unresolved = "Mount source, destination and write path" },
+          item = concepts.container-mount.id,
           performance = "explain",
           reason = "A repeated destination alone cannot identify the retained source. A named volume and a host directory are alternatives.",
           source = "wiki/containers/storage.md#replacement-reuses-mounted-data",
@@ -141,6 +163,7 @@ let r = import "../registry.ncl" in
     members = [r.concepts.networking.published-port.id],
     sections = [
       concepts.container-writable-layer,
+      concepts.container-mount,
       concepts.named-volume,
       concepts.bind-mount,
       principles.restart-preserves-writable-layer,

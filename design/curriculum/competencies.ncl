@@ -192,7 +192,9 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
       "CHECK@LAB-01//EX-03//classify" = ["Proposed", "Practice"],
     },
     persistence = {
+      "CHECK@LAB-03//EX-01//baseline" = ["Proposed", "Practice"],
       "CHECK@LAB-03//EX-02//recovery-demo" = ["Proposed", "Sample"],
+      "CHECK@LAB-03//EX-03//storage" = ["Proposed", "Practice"],
       "CHECK@LAB-03//EX-04//mount-demo" = ["Proposed", "Sample"],
     },
     staging = {
@@ -239,7 +241,9 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
     "CHECK@LAB-01//EX-01//restart" = [cmp.run-known-revision],
     "CHECK@LAB-01//EX-02//overwrite" = [cmp.explain-transformation],
     "CHECK@LAB-01//EX-03//classify" = [cmp.run-known-revision],
+    "CHECK@LAB-03//EX-01//baseline" = [cmp.recover-service],
     "CHECK@LAB-03//EX-02//recovery-demo" = [cmp.recover-service],
+    "CHECK@LAB-03//EX-03//storage" = [cmp.diagnose-discrepancy],
     "CHECK@LAB-03//EX-04//mount-demo" = [cmp.diagnose-discrepancy, cmp.inspect-stored-state],
     "CHECK@LAB-04//EX-01//build-demo" = [cmp.verify-deployment],
     "CHECK@LAB-04//EX-03//route-demo" = [cmp.trace-behavior, cmp.localize-reachability-failure],

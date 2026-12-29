@@ -15,8 +15,8 @@ let LAB = import "../../../../labs/lab-03/lab/lab.ncl" in
     tools = [r.tools.docker-compose],
     scope = m%"
       Predict and verify which votes persist under a changed mount configuration.
-      Inspect supplied images and mounts.
-      Explain automatic cleanup.
+      Relate the image, service logs, container IDs and mount paths to a keyed vote before and after replacement.
+      Distinguish a failed read from an empty result and explain the scope of reset.
       Defer full manual teardown, orchestration and backup administration.
     "%,
   },

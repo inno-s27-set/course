@@ -36,6 +36,7 @@
       "id": "layers",
       "teaching": {
         "CONCEPT@TOPIC:containers/storage//container-writable-layer": "introduce",
+        "CONCEPT@TOPIC:containers/storage//container-mount": "introduce",
         "CONCEPT@TOPIC:containers/storage//named-volume": "introduce"
       }
     },

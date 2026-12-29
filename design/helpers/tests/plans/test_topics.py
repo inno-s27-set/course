@@ -31,7 +31,10 @@ class TopicTests(PlanTestCase):
         self.assertIn("Lab · 180 min", page)
         self.assertEqual([m for m, _ in plans["persistence"]["lab"]["tasks"]], [5, 10, 35, 50])
         self.assertEqual(load_competencies()["checks"]["persistence"], {
-            "CHECK@LAB-03//EX-02//recovery-demo": ["Proposed", "Sample"], "CHECK@LAB-03//EX-04//mount-demo": ["Proposed", "Sample"]})
+            "CHECK@LAB-03//EX-01//baseline": ["Proposed", "Practice"],
+            "CHECK@LAB-03//EX-02//recovery-demo": ["Proposed", "Sample"],
+            "CHECK@LAB-03//EX-03//storage": ["Proposed", "Practice"],
+            "CHECK@LAB-03//EX-04//mount-demo": ["Proposed", "Sample"]})
 
     def test_reading_and_actions_alone_do_not_imply_roles(self):
         plans = load_plans(self.root)
@@ -56,8 +59,9 @@ class TopicTests(PlanTestCase):
     def test_partial_mapping_and_unspecified_help(self):
         plans = load_plans(self.root)
         plan = plans["persistence"]
-        plan["checks"][0]["guidance"] = "unknown"
-        for op in plan["checks"][1]["operations"]:
+        checks = {check["id"]: check for check in plan["checks"]}
+        checks["CHECK@LAB-03//EX-02//recovery-demo"]["guidance"] = "unknown"
+        for op in checks["CHECK@LAB-03//EX-04//mount-demo"]["operations"]:
             op.pop("knowledge", None)
             op["assesses"] = ["CMP:recover-service"]
         page = views(plans, self.root)[self.records / "PLAN-03/README.md"]

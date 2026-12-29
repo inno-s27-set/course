@@ -192,16 +192,25 @@ A vote survives a database container restart but disappears when the container i
 Why did the restart give us false confidence?
 
 Inspecting the running container reveals a mismatch.
-The database writes to `/data`, but the only mount, `records:/backup`, puts the [named volume](../../wiki/containers/storage.md#named-volume) at `/backup`.
+PostgreSQL reports `/data` as its data directory.
+The [named volume](../../wiki/containers/storage.md#named-volume) `records` is mounted at `/backup`.
+The initialization script and the image’s default volume also appear in the inspection output.
+None of these [mounts](../../wiki/containers/storage.md#container-mount) covers `/data`.
 The vote therefore lands in the [container’s writable layer](../../wiki/containers/storage.md#container-writable-layer).
 
 After a restart, the container ID stays the same and the vote is still readable.
 That result is consistent with either storage location because [a restart preserves the writable layer](../../wiki/containers/storage.md#restart-preserves-writable-layer).
-A replacement has a new ID and a fresh writable layer, so the vote is gone.
+The replacement uses the same image but has a new container ID and a fresh writable layer.
+The logs show PostgreSQL accepting connections.
+A lookup for Ada in poll 31 returns `absent` with exit 0.
+With PostgreSQL stopped, the same lookup exits 2.
+Only the successful read establishes that the vote is missing.
 
 The supplied patch mounts `records` at `/data`.
 A fresh vote now survives replacement because the new container [reuses the same volume](../../wiki/containers/storage.md#replacement-reuses-mounted-data).
 The patch cannot recover the vote from the discarded layer.
+Switch to an empty volume at the same destination and the fresh vote disappears from view.
+Reattach `records` and the vote returns without another save.
 
 What if `/data` is a [bind mount](../../wiki/containers/storage.md#bind-mount) and the replacement points to a different, empty host directory?
 Does a missing vote prove deletion?

@@ -40,8 +40,8 @@ class ReadinessTests(unittest.TestCase):
         self.assertIn("| [1](#week-1) | Complete | Complete | Complete | Complete | Unknown | Unknown | pinned |", page)
         self.assertIn("| [2](#week-2) | Complete | Gaps | Complete | Complete | Unknown | Unknown | pinned |", page)
         self.assertIn("CHECK@QUIZ-02//q1 assessment levels unresolved", page)
-        self.assertIn("| [3](#week-3) | Complete | Gaps | Complete | Gaps |", page)
-        self.assertIn("EX@LAB-03//EX-01 incomplete checkpoint", page)
+        self.assertIn("| [3](#week-3) | Complete | Gaps | Complete | Complete | Unknown | Unknown | pinned |", page)
+        self.assertNotIn("EX@LAB-03//EX-01 incomplete checkpoint", page)
         self.assertIn("| [7](#week-7) | Complete | Gaps | Complete | Complete |", page)
         self.assertNotIn("staff-tools unknown", page)
         self.assertIn("Reviewed absence", page)
@@ -53,7 +53,7 @@ class ReadinessTests(unittest.TestCase):
 
     def test_paper_question_and_partial_checkpoint(self):
         question = self.plan["quiz-questions"][0]
-        check = self.plan["checks"][0]
+        check = next(c for c in self.plan["checks"] if c["id"].endswith("//recovery-demo"))
 
         def gaps():
             return [gap for gap in design_gaps(self.plan, self.profiles)[2] if "assessed tools" in gap]

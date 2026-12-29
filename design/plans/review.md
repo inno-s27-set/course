@@ -15,7 +15,7 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 | -------------: | -------- | --------------- | --------------- | ---------------------------- | ----------------- | --------- | ----------- |
 |   [1](#week-1) | Complete | Complete        | Complete        | Complete                     | Unknown           | Unknown   | pinned      |
 |   [2](#week-2) | Complete | Gaps            | Complete        | Complete                     | Unknown           | Unknown   | pinned      |
-|   [3](#week-3) | Complete | Gaps            | Complete        | Gaps                         | Unknown           | Unknown   | unavailable |
+|   [3](#week-3) | Complete | Gaps            | Complete        | Complete                     | Unknown           | Unknown   | pinned      |
 |   [4](#week-4) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [5](#week-5) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
 |   [6](#week-6) | Complete | Gaps            | Gaps            | Gaps                         | Unknown           | Unknown   | unavailable |
@@ -57,7 +57,7 @@ Input revision `29566214c299169a2ab9ae8668b832055cade6fc3d69126011e915e44f3d5915
 
 [Plan](plan/PLAN-03/plan.ncl) · draft · [Brief](plan/PLAN-03/brief.md) · [Exercises](plan/PLAN-03/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `17eae631ee03154b916f9ebff887f2e3e27996681811b61ed0156417d34aa84e`
+Input revision `83269ab856a9059826d7ae53cb7ae9935545ae40a70f1f54b9debde56da22686`
 
 - **Learning design** · [Plan](plan/PLAN-03/plan.ncl)
   - CHECK@QUIZ-03//q1 assessment levels unresolved
@@ -65,13 +65,6 @@ Input revision `17eae631ee03154b916f9ebff887f2e3e27996681811b61ed0156417d34aa84e
   - CHECK@QUIZ-03//q3 assessment levels unresolved
   - CHECK@QUIZ-03//q4 assessment levels unresolved
   - CHECK@QUIZ-03//q5 assessment levels unresolved
-  - EX@LAB-03//EX-01 incomplete checkpoint
-  - EX@LAB-03//EX-03 incomplete checkpoint
-- **Implementation specification** · [Brief](plan/PLAN-03/brief.md)
-  - EX@LAB-03//EX-01 lacks a lab implementation.
-  - EX@LAB-03//EX-02 lacks a lab implementation.
-  - EX@LAB-03//EX-03 lacks a lab implementation.
-  - EX@LAB-03//EX-04 lacks a lab implementation.
 - Lecture · Reviewed absence of mentioned-tools, demonstrated-tools.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.
