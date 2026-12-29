@@ -409,10 +409,6 @@ The 180-minute lab includes 100 minutes for the 4 exercises and 80 minutes for t
 | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 |      10 | **Student practice** · [EX@LAB-02//EX-01 · 1. Start the baseline](brief.md#exlab-02ex-01) · ACT@LAB-02//EX-01//baseline — Identify the baseline and follow both links from the list.<br>**Student decisions** · Do both links return the intended poll on the parent?<br>**Expected results** · Two matching destinations and counts with the parent SHA. | One worked evidence row.<br>**Supplied choices** · Release SHA, parent command and expected counts |
 
-**Exercise criteria**
-
-- Match the parent SHA and show 17 returning only B and 18 returning only A.
-
 **Exercise checkpoint**
 
 **Check your understanding**
@@ -453,10 +449,6 @@ Accept other methods, tools and orders that establish the expected outcome.
 | Minutes | Action and expected observation                                                                                                                                                                                                                                                                                                                                                                     | Support and pilot notes                                                                                              |
 | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 |      25 | **Student practice** · [EX@LAB-02//EX-02 · 2. Trace the regression](brief.md#exlab-02ex-02) · ACT@LAB-02//EX-02//trace — Trace Ana’s overwrite and compare both responses with the parent and the supplied diff.<br>**Student decisions** · Did the tally or the destination change?<br>**Expected results** · The second write keeps B but the changed link takes 17 to 18 while 18 stays correct. | Hints about LINKS and the latest assignment.<br>**Supplied choices** · Parent and fault SHAs, vote history and probe |
-
-**Exercise criteria**
-
-- Show the 17 to 18 mapping in the fault diff, the unchanged control and the second assignment that leaves B for Ana.
 
 **Exercise checkpoint**
 
@@ -499,10 +491,6 @@ Accept other methods, tools and orders that establish the expected outcome.
 | ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 |      35 | **Student practice** · [EX@LAB-02//EX-03 · 3. Review the correction](brief.md#exlab-02ex-03) · ACT@LAB-02//EX-03//review — Apply the reverse patch, test both links, review in pairs and match each push log to its commit.<br>**Student decisions** · Is the approved change on main and which behavior did CI exercise?<br>**Expected results** · Only the mapping changes, the note stays local and each push checks the tally alone. | Diff checklist and marked checkout step.<br>**Supplied choices** · Correction, local note, protected fork and workflow |
 
-**Exercise criteria**
-
-- Exclude the note, show the link edit, target fork, approved head, reviewer and merge, then match each push SHA to its tally result.
-
 **Exercise checkpoint**
 
 **Check your understanding**
@@ -543,11 +531,6 @@ Accept other methods, tools and orders that establish the expected outcome.
 | Minutes | Action and expected observation                                                                                                                                                                                                                                                                                                                                                                                                   | Support and pilot notes                                                                                                      |
 | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 |      30 | **Student practice** · [EX@LAB-02//EX-04 · 4. Check staging](brief.md#exlab-02ex-04) · ACT@LAB-02//EX-04//staging — Compare the laptop responses before and after deploying the merge to the VM.<br>**Student decisions** · Does each response identify the tested merge and satisfy the poll requirement?<br>**Expected results** · The stale build sends both links to 18 and the tested merge restores 17 without changing 18. | VM route, restart commands and evidence columns.<br>**Supplied choices** · Approved head, merge and run IDs plus both labels |
-
-**Exercise criteria**
-
-- Match review and main CI to the merge, contrast the stale SHA and both 18 responses with the merge SHA and distinct 17 and 18 results.
-  Without IDs only behavior is known.
 
 **Exercise checkpoint**
 

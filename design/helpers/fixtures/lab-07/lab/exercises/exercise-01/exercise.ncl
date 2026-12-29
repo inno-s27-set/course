@@ -28,7 +28,6 @@ let state = r.concepts.current-state-and-event-history.id in
       },
     ],
   },
-  requires = [],
   activities-order = ["orient", "trace"],
   activities = {
     orient = {
@@ -65,6 +64,4 @@ let state = r.concepts.current-state-and-event-history.id in
       teaching = { "%{state}" = "guided" },
     }
   },
-  capabilities = { trace = "Provide an ordered list of vote events." },
-  instructor = { evidence = ["Check that the student crosses out the superseded choice."] },
 } | Exercise

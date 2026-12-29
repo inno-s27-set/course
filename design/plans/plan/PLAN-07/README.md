@@ -423,32 +423,6 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     Keep the post-assessment individual: no neighbour discussion before answers are committed.
 - **Unsupported in mappings** · `LVL@CMP:evaluate-check//find-escape/basic` — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
   Keep the post-assessment individual: no neighbour discussion before answers are committed.
-- **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-02](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · entry · planned
-  - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
-    Ask students to explain how the same rule applies to the lab polls.
-    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
-    Ask students to explain how the same rule applies to the lab polls.
-    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
-    Ask for a reason before revealing the key.
-- **Unknown mapping** · `CONCEPT@TOPIC:database//composite-key` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-03](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · entry · planned
-  - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//keys](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
-    Ask students to explain how the same rule applies to the lab polls.
-    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:keys//match-voter-account](../../../../lectures/lecture-07/session.ncl) · planned · Use polls 41 and 42 throughout the lecture.
-    Ask students to explain how the same rule applies to the lab polls.
-    Keep the pre-assessment individual and ungraded; revisit the same predictions in the post-assessment.<br>Practice · [W7 lecture · ACT@PLAN-07//identify](../../../../lectures/lecture-07/session.ncl) · planned · guided · Show two accounts with the same display name.
-    Ask for a reason before revealing the key.
-- **Unknown mapping** · `CMP:locate-code` · level unknown — Requirement · [W7 lab · EX@LAB-07//EX-02](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · entry · planned
-  - Earlier weeks — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
-  - Earlier this week — Check · [W7 quiz · OP@QUIZ-07//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-- **Unknown mapping** · `PRIN@TOPIC:database//latest-accepted-update` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-03](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · entry · planned
-  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
-  - Earlier this week — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
-    Ask what information would be missing without the order.
-- **Unknown mapping** · `PRIN@TOPIC:database//moving-preserves-total` · action unknown — Requirement · [W7 lab · EX@LAB-07//EX-04](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · entry · planned
-  - Earlier this week — Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
-    Ask which records would settle a dispute about an earlier vote.<br>Practice · [W7 lecture · ACT@PLAN-07//forecast-counts](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
-    Keep the post-assessment individual: no neighbour discussion before answers are committed.
 - **Unknown mapping** · `CMP:run-known-revision` · level unknown — Practice · [W7 lab · OP@LAB-07//EX-01//ACT:start//start-and-launch](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided · Startup and reset commands.
   - Earlier weeks — Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned<br>Check · [W2 quiz · OP@QUIZ-02//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · recognize · Identify the requested revision in a checkout log · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
     No live execution.<br>Check · [W2 quiz · OP@QUIZ-02//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Select a checkout command for a supplied revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
@@ -501,6 +475,10 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 - **Earlier in week** · `LVL@CMP:inspect-stored-state//compare-rows/intermediate` — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//repeat-lookup](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · Individual attempt until ten minutes or the first hint.
   - Earlier this week — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · changed case · Supply the two-column lookup for Ben in poll 17 and ask for Ana’s row.
 - **Unsupported in mappings** · `TOOL@TOPIC:devshell//vs-code` — Requirement · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//locate-handler](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · Individual attempt until ten minutes or the first hint.
+- **Unknown mapping** · `CMP:locate-code` · level unknown — Requirement · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//locate-handler](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · Individual attempt until ten minutes or the first hint.
+  - Earlier weeks — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
+  - Earlier this week — Check · [W7 quiz · OP@QUIZ-07//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Choose a caller argument inspection point · Printed choices under design/assessment/assessment.md#L166-L178.
+    No tool execution.
 - **Earlier in week** · `TOOL@TOPIC:database//psql` — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//join-accounts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided · procedure · Missing steps available after the first attempt.
   - Earlier this week — Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · procedure · changed case · Supply the two-column lookup for Ben in poll 17 and ask for Ana’s row.<br>Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//save-choices](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · procedure · Individual attempt until ten minutes or the first hint.<br>Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//repeat-lookup](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent · procedure · Individual attempt until ten minutes or the first hint.
   - Order unknown — Practice · [W7 lab · OP@LAB-07//EX-03//ACT:compare//group-filtered-choices](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided · procedure · Grouping query and replay provided.<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs](../../../../labs/lab-07/lab/exercises/exercise-03/exercise.ncl) · planned · guided
@@ -666,10 +644,6 @@ The 180-minute lab includes 100 minutes for the 4 exercises and 80 minutes for t
 | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 |      10 | **Student practice** · [EX@LAB-07//EX-01 · 1. Run and verify the application](brief.md#exlab-07ex-01) · ACT@LAB-07//EX-01//start — Run Lecture Polls locally and verify the starting state.<br>**Student decisions** · Can the current run be used for the trace?<br>**Expected results** · Show both draft polls and a matching request ID and revision. | Startup and reset commands.<br>**Supplied choices** · Locked dependencies and a seeded database |
 
-**Exercise criteria**
-
-- Two draft polls and a request matched to the expected run
-
 Accept an existing run that passes the checks.
 
 **Exercise checkpoint**
@@ -716,11 +690,6 @@ Accept other methods, tools and orders that establish the expected outcome.
 |      10 | **Student practice** · [EX@LAB-07//EX-02 · 2. Change a vote](brief.md#exlab-07ex-02) · ACT@LAB-07//EX-02//inspect — Predict the counts, save the starting rows, capture the switch and try to isolate the affected choice.<br>**Student decisions** · Which filters identify the same choice across the switch?<br>**Expected results** · Record the prediction, filters, elapsed time and last unaided step, including any unfinished work.                                                         | Individual attempt until ten minutes or the first hint.<br>**Supplied choices** · Lookup for a different voter and the working application |
 |      15 | **Student practice** · [EX@LAB-07//EX-02 · 2. Change a vote](brief.md#exlab-07ex-02) · ACT@LAB-07//EX-02//join — Complete the lookup and explain which accounts and rows contribute. Match the request to the event and locate the write.<br>After ACT@LAB-07//EX-02//inspect<br>**Student decisions** · Which IDs connect these observations? Which row is a control?<br>**Expected results** · Show Ana A then B in 17, Ben A and Ana A in 18 unchanged, and the event and handler for the switch. | Missing steps available after the first attempt.<br>**Supplied choices** · Account join and trace hints                                    |
 |      10 | **Student practice** · [EX@LAB-07//EX-02 · 2. Change a vote](brief.md#exlab-07ex-02) · ACT@LAB-07//EX-02//page — Compare the refreshed counts with the results response and the earlier prediction.<br>After ACT@LAB-07//EX-02//join<br>**Student decisions** · Which request supplied this page? Why does the other poll contribute nothing?<br>**Expected results** · Match the fresh 1/1 result to the selected choices. Record any discrepancy before continuing.                                | Account and poll state prompts.<br>**Supplied choices** · Owner and voter roles                                                            |
-
-**Exercise criteria**
-
-- Show Ana moving from A to B in 17 while Ben and poll 18 stay unchanged.
-  Justify 1/1 from the selected rows.
 
 Distinguish the student’s unaided steps from the hints they used.
 
@@ -771,11 +740,6 @@ Accept other methods, tools and orders that establish the expected outcome.
 |      12 | **Student practice** · [EX@LAB-07//EX-03 · 3. Explain two wrong results](brief.md#exlab-07ex-03) · ACT@LAB-07//EX-03//compare — Compare grouped SQL with the inputs to both faulty counts.<br>After ACT@LAB-07//EX-03//predict<br>**Student decisions** · Which row explains the extra vote?<br>**Expected results** · Poll 18 adds Ana’s A. Restricting to 17 changes 3/0 to 2/0 while retaining a B.                                                                                | Grouping query and replay provided.<br>**Supplied choices** · Grouping query, two patches and a read-only Python replay   |
 |      10 | **Student practice** · [EX@LAB-07//EX-03 · 3. Explain two wrong results](brief.md#exlab-07ex-03) · ACT@LAB-07//EX-03//explain — Reconcile the working result and the faulty output on identical choices.<br>After ACT@LAB-07//EX-03//compare<br>**Student decisions** · What can the replay establish about the live application?<br>**Expected results** · The faulty tally credits both votes to A. The working API and tally give 1/1. Identify which observations came from each. | Prompt to reconsider the explanation.<br>**Supplied choices** · Grouping query, two patches and a read-only Python replay |
 
-**Exercise criteria**
-
-- Identify the row from 18 and predict 3/0 across polls versus 2/0 within 17 under the faulty tally.
-- Show that B persists and that the faulty replay gives 2/0 where SQL and the working tally give 1/1.
-
 Distinguish the replay from a live incident.
 
 **Exercise checkpoint**
@@ -818,11 +782,6 @@ Accept other methods, tools and orders that establish the expected outcome.
 |       7 | **Student practice** · [EX@LAB-07//EX-04 · 4. Compare two repairs](brief.md#exlab-07ex-04) · ACT@LAB-07//EX-04//choose — Choose a pair that separates the candidates. Predict the rule and both outputs.<br>**Student decisions** · Which input exposes an even split that preserves the total?<br>**Expected results** · Either matching pair exposes the split. The student can choose a pair or use the supplied case.                                           | Worked two-B case available.<br>**Supplied choices** · Faulty tally, two candidate patches, the original 1/1 result and a worked two-B case |
 |      10 | **Student practice** · [EX@LAB-07//EX-04 · 4. Compare two repairs](brief.md#exlab-07ex-04) · ACT@LAB-07//EX-04//judge — Compare observed and expected counts for each function and rerun the selected candidate.<br>After ACT@LAB-07//EX-04//choose<br>**Student decisions** · Which result passes the total check and fails the per-choice check?<br>**Expected results** · The even split fails on a matching pair. The working function passes the tested cases. | Counting rule supplied for both verdicts.<br>**Supplied choices** · Supplied lab example                                                    |
 |       8 | **Student practice** · [EX@LAB-07//EX-04 · 4. Compare two repairs](brief.md#exlab-07ex-04) · ACT@LAB-07//EX-04//vary — Predict both outputs for a partner’s changed input and justify a check.<br>After ACT@LAB-07//EX-04//judge<br>**Student decisions** · What does another passing example leave open?<br>**Expected results** · Explain the observed counts and the limits of the sample. Exclude claims about API behavior.                                    | Partner-selected input and optional suggestions.<br>**Supplied choices** · A partner-selected input                                         |
-
-**Exercise criteria**
-
-- Show a compliant count and a violation that preserves the total.
-- Predict both outputs for a new pair, compare with the observations and explain what remains untested.
 
 A suggested input leaves independent selection untested.
 

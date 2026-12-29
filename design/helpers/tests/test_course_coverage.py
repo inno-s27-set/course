@@ -59,12 +59,12 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(recognize.preparation, "sufficient")
 
     def test_entry_and_operations(self):
-        self.plan["exercises"][EX]["requires"] = [ITEM]
-        entry, use = self.run_events(event("demonstrate", self.first),
+        assumption = event("assume", point(timing="entry"))
+        entry, use = self.run_events(assumption, event("demonstrate", self.first),
                                      event("assume", self.second, performance="procedure"))
         self.assertEqual((entry.introduction, entry.severity), ("unknown", "unknown"))
         self.assertEqual(use.preparation, "sufficient")
-        entry, = self.run_events(event("introduce", self.first))
+        entry, = self.run_events(assumption, event("introduce", self.first))
         self.assertEqual(entry.introduction, "unknown")
         self.assertEqual(len(entry.later), 1)
 
@@ -243,7 +243,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_course_dependencies_and_background_privacy(self):
         course = load_course()
-        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 551})
+        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 542})
         for plan in course.plans.values():
             allowed = {q["id"] for q in plan.get("quiz-questions", [])}
             allowed.update(q["id"] for ex in plan.get("exercises", {}).values()

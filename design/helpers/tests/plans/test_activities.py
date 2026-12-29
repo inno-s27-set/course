@@ -76,15 +76,14 @@ class ActivityTests(PlanTestCase):
         labs = self.copy_lab_sources("07")
         setup = labs / "lab-07/lab/exercises/exercise-01/exercise.ncl"
         trace = labs / "lab-07/lab/exercises/exercise-02/exercise.ncl"
-        setup.write_text(setup.read_text().replace('baseline = "', 'baseline = "New seed. ', 1))
+        setup.write_text(setup.read_text().replace('expected = "', 'expected = "New seed. ', 1))
         trace.write_text(trace.read_text().replace('Leave the first trace', 'New hint. Leave the first trace', 1))
         plan = export_nickel(self.records / "PLAN-07/plan.ncl")
         step = plan["lab"]["exercises"]["EX-02"]["activities"][0]
         self.assertIn("New hint.", step["operations"][0]["guidance"]["instructor"])
         baseline = plan["lab"]["exercises"]["EX-01"]["checkpoint"]["checks"][0]
-        self.assertIn("New seed.", plan["lab"]["exercises"]["EX-01"]["capabilities"]["baseline"])
         self.assertNotIn("software-need", baseline)
-        self.assertNotIn("New seed.", baseline["expected"])
+        self.assertIn("New seed.", baseline["expected"])
 
     def test_checks_are_addressable_by_owner_and_local_id(self):
         probe = self.root / "checks.ncl"
@@ -167,11 +166,12 @@ class ActivityTests(PlanTestCase):
         plans = load_plans(self.root)
         exercise = plans["staging"]["exercises"]["EX@LAB-04//EX-02"]
         self.assertIn("Locate the failed hop", exercise["instructor"][0]["text"])
-        evidence = plans["count"]["exercises"]["EX@LAB-07//EX-03"]["instructor"]["evidence"]
-        self.assertIn("3/0 across polls", evidence[0])
-        self.assertIn("B persists", evidence[1])
+        record = plans["count"]["exercises"]["EX@LAB-07//EX-03"]
+        evidence = [check["expected"] for check in record["checkpoint"]["checks"]]
         guide = views(plans, self.root)[self.records / "PLAN-07/README.md"]
         student = render(plans["count"]["exercises"]["EX@LAB-07//EX-03"]).decode()
+        self.assertIn(record["instructor"]["notes"], guide)
+        self.assertNotIn("**Exercise criteria**", guide)
         for criterion in evidence:
             self.assertIn(criterion, guide)
             self.assertNotIn(criterion, student)

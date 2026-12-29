@@ -30,7 +30,7 @@ def test_student_prompts_and_private_method(example):
     assert "recognize, explain" in guide and last["assesses"][-1] in guide
 
 
-def test_brief_inherits_once_and_preserves_quiz_needs(example):
+def test_brief_shows_draft_instructions_and_preserves_quiz_needs(example):
     exercise = example["exercise"]
     ref = "EX@LAB-04//EX-03"
     exercise.update(title="Trace", implementation="draft")
@@ -41,7 +41,7 @@ def test_brief_inherits_once_and_preserves_quiz_needs(example):
                 checks=questions)
     plan["quiz-questions"] = [probe, paper]
     brief = render_briefs.render(plan)
-    assert brief.count("Record a request ID.") == 1
+    assert brief.count("Send a request.") == 1
     assert all(q["id"] not in brief for q in questions)
     assert probe["software-need"] in brief and paper["no-software"] in brief
     assert "Specify software needs" not in brief

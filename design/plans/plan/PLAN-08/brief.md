@@ -27,10 +27,6 @@ Match the local revision to the workflow commit and record the voting test resul
 Provide repeatable switches in both directions, a total-only check and a per-choice assertion.
 Include the CI workflow, a browser replay through closure, staging events and two candidate repairs.
 
-**Required capabilities**
-
-Not specified yet.
-
 ### EX@LAB-08//EX-02
 
 2. Read the passing workflow · 20 min
@@ -44,10 +40,6 @@ Match the voting requirement to the workflow steps and static reports.
 Replay a switch and check how the total-only assertion handles A=2, B=0 when the expected counts are 1/1.
 
 Explain what the green run establishes and give a case it leaves untested.
-
-**Required capabilities**
-
-Not specified yet.
 
 ### EX@LAB-08//EX-03
 
@@ -66,10 +58,6 @@ Run the updated workflow against the faulty behavior.
 Show the failing assertion and the matching request.
 Which difference was invisible to the original check?
 
-**Required capabilities**
-
-Not specified yet.
-
 ### EX@LAB-08//EX-04
 
 4. Compare the candidate repairs · 35 min
@@ -85,10 +73,6 @@ Use the same per-choice checks for both candidates.
 
 Compare expected and observed counts for every run.
 Justify which repair to keep and describe a remaining gap.
-
-**Required capabilities**
-
-Not specified yet.
 
 ## Other requirements
 
@@ -107,5 +91,5 @@ Not specified yet.
 - EX@LAB-08//EX-02 lacks a lab implementation.
 - EX@LAB-08//EX-03 lacks a lab implementation.
 - EX@LAB-08//EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief.
+- Software behavior remains unverified in this brief.
   Check behavior on the pinned build.

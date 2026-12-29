@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from plans import check_directory, check_sources, load_plans, validate
-from render.render_briefs import exercise_requirements, generate, render
+from render.render_briefs import generate, render
 from render.render_competencies import load_competencies, model
 from render.render_readiness import build_status, evidence, input_revision
 from render.render_scope import views
@@ -41,7 +41,6 @@ class ExerciseTests(unittest.TestCase):
     def test_local_and_qualified_keys_follow_the_same_contract(self):
         for old, new in (
             ('prediction', 'BadKey'),
-            ('replay =', 'replay--case ='),
             ('"run"', '"ACT@LAB-01//EX-01//run-"'),
             ('"run"', '"ACT@LAB-01//run"'),
             ('"run-both"', '"OP@LAB-01//EX-01//ACT:run--case//run-both"'),
@@ -119,6 +118,12 @@ class ExerciseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate ID"):
             validate({"PLAN-01": plan})
 
+    def test_removed_exercise_fields_are_rejected(self):
+        for field in ("requires = []", "capabilities = {}", 'instructor.evidence = ["Compare."]'):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "contract"):
+                self.exercise.write_text(EX.replace("minutes = 100,", f"minutes = 100, {field},"))
+                self.plan()
+
     def test_shared_schedule(self):
         plans = load_plans(self.plans)
         plan = plans["PLAN-01"]
@@ -132,34 +137,28 @@ class ExerciseTests(unittest.TestCase):
         generate(self.design, check=True)
         brief = self.source.with_name("brief.md").read_text()
         self.assertNotIn("EX@LAB-01//EX-99", guide + brief)
-        self.assertEqual(brief.count("Run each candidate on a fresh pair."), 1)
-        self.assertIn("Supply two independent", brief)
+        self.assertEqual(brief.count("Run the two candidates."), 1)
         self.assertIn("unverified", brief)
-        requirements = exercise_requirements(plan)
-        self.assertEqual(list(requirements), ["EX@LAB-01//EX-01"])
         self.assertEqual(build_status(plan), "unverified")
-        self.assertEqual(evidence(plan, requirements, "x", {})[:2], ("Unknown", "Unknown"))
+        self.assertEqual(evidence(plan, "x", {})[:2], ("Unknown", "Unknown"))
         revision = input_revision(plan, {}, {}, self.design)
-        self.exercise.write_text(EX.replace("fresh pair", "new input"))
+        self.exercise.write_text(EX.replace("two candidates", "new input"))
         self.assertNotEqual(revision, input_revision(plan, {}, {}, self.design))
         profiles = {c["id"]: ["Proposed", "Sample"] for c in plan["checks"]}
         tools = tool_review(plans, {"checks": {"PLAN-01": profiles}}, self.plans)
         self.assertIn("[W1 · ACT@LAB-01//EX-01//run](../plans/plan/PLAN-01/README.md#operations-and-tools)", tools)
 
-    def test_mixed_schedule_retains_draft_budget_and_capabilities(self):
+    def test_mixed_schedule_retains_draft_budget(self):
         self.lab.write_text(LAB.replace("180", "190").replace(
             'exercises = {', 'exercises = { EX-02 = import "exercises/exercise-02/exercise.ncl",'))
         draft = self.exercise.parent.parent / "exercise-02/exercise.ncl"
         draft.parent.mkdir()
         draft.write_text("""{
           draft = true, minutes = 10,
-          capabilities = { reset = "Supply a fresh poll." },
           student = { title = "Reset", sections = [{ heading = "Try", text = "Reset." }] },
         }""")
         plan = self.plan()
         self.assertEqual(plan["lab"]["tasks"][-1], [10, "Reset"])
-        self.assertEqual(exercise_requirements(plan)["EX@LAB-01//EX-02"],
-                         ([], ["CAP@LAB-01//EX-02//reset"]))
         self.assertEqual(build_status(plan), "unavailable")
         self.assertIn("Reset · 10 min", render(plan))
 

@@ -27,10 +27,6 @@ Check that Ana has an existing vote and record the poll ID and choice before swi
 Expose the FastAPI handler, service branch and stored choice for the same switch before and after closure.
 Supply resettable local tests and staging events so students can compare the HTTP response with the stored choice.
 
-**Required capabilities**
-
-Not specified yet.
-
 ### EX@LAB-06//EX-02
 
 2. Trace a vote change · 25 min
@@ -47,10 +43,6 @@ Compare the branch with the staging event for the same case.
 
 Identify the value that selected the branch and compare the returned status with the API contract.
 
-**Required capabilities**
-
-Not specified yet.
-
 ### EX@LAB-06//EX-03
 
 3. Check the status repair · 30 min
@@ -66,10 +58,6 @@ Replay the valid switch, then pause a second request.
 
 Show the status and stored choice before and after the patch.
 Explain what the second request reveals about the caller and input.
-
-**Required capabilities**
-
-Not specified yet.
 
 ### EX@LAB-06//EX-04
 
@@ -88,10 +76,6 @@ Inspect the caller and open flag, then revert your change, reset and repeat.
 Compare the two responses and stored choices.
 Show whether the restored version rejected the switch without changing the vote.
 
-**Required capabilities**
-
-Not specified yet.
-
 ## Other requirements
 
 - Check · CHECK@QUIZ-06//q1 — Use the printed alternatives.
@@ -109,5 +93,5 @@ Not specified yet.
 - EX@LAB-06//EX-02 lacks a lab implementation.
 - EX@LAB-06//EX-03 lacks a lab implementation.
 - EX@LAB-06//EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief.
+- Software behavior remains unverified in this brief.
   Check behavior on the pinned build.

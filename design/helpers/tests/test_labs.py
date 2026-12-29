@@ -115,7 +115,7 @@ class LabTests(unittest.TestCase):
     def test_draft_can_skip_private_steps_and_unlinked_sections(self):
         source = self.exercise.read_text().replace("labs/exercise.ncl", "labs/draft.ncl")
         source = source.replace("minutes = 45,", "draft = true, minutes = 45,")
-        source = source[:source.index("  instructor = { evidence")] + "} | Exercise"
+        source = source[:source.index("  instructor = { notes")] + "} | Exercise"
         self.exercise.write_text(source.replace('student-section = "Evidence",', ''))
         draft = load_lab(self.lab)["EX@LAB-07//EX-03"]
         private = draft["activities"][1]["operations"][1]
@@ -246,13 +246,13 @@ class LabTests(unittest.TestCase):
         lab = index["LAB-07"]
         exercise = index["EX@LAB-07//EX-03"]
         self.assertFalse({"environment", "stack", "software-requirements"} & lab.keys())
-        self.assertEqual(exercise["requires"], ["CONCEPT@TOPIC:database//composite-key"])
+        self.assertFalse({"requires", "capabilities"} & exercise.keys())
         self.assertEqual(index["ACT@LAB-07//EX-03//inspect"]["operations"][0]["tools"]["supporting"], ["TOOL@TOPIC:database//psql"])
         self.assertEqual(index["ACT@LAB-07//EX-01//orient"]["minutes"], 5)
         self.assertEqual(sum(a["minutes"] for a in exercise["activities"]), 45)
         self.assertEqual(exercise["minutes"], 45)
         self.assertEqual(set(exercise["student"]), {"title", "sections"})
-        self.assertTrue(exercise["instructor"]["evidence"])
+        self.assertEqual(set(exercise["instructor"]), {"notes"})
 
     def test_draft_has_own_budget_and_cannot_be_released(self):
         entry = 'EX-02 = import "exercises/exercise-02/exercise.ncl", '
@@ -474,9 +474,6 @@ class LabTests(unittest.TestCase):
             (self.exercise, '["predict", "inspect"]', '["predict", "predict"]', "contract"),
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
             (self.exercise, 'guidance = "guided"', 'guidance = "guided", assesses = ["absent"]', "contract"),
-            (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@database//composite-key"]', "contract"),
-            (self.exercise, "requires = [concept]", 'requires = ["CONCEPT@TOPIC:database//unknown"]', "CONCEPT@TOPIC:database//unknown"),
-            (self.exercise, "requires = [concept]", "requires = [r.tools.fastapi]", "contract"),
             (self.exercise, "r.tools.psql", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),
             (self.exercise, "r.tools.psql", "concept", "contract"),
             (self.exercise, 'requires = {}', 'requires = { concepts = ["OP@LAB-07//EX-03//ACT:inspect//missing"] }', "contract"),

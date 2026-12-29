@@ -18,10 +18,6 @@ Directory in the pinned lab · `lab-02/lab/exercises/exercise-01`
 
 - ACT@LAB-02//EX-01//baseline · 10 min — Identify the baseline and follow both links from the list.
 
-**Required capabilities**
-
-- CAP@LAB-02//EX-01//baseline — Run the parent of the faulty release on loopback with the SHA visible on the list and both results pages.
-
 ### EX@LAB-02//EX-02
 
 2. Trace the regression · 25 min
@@ -29,10 +25,6 @@ Directory in the pinned lab · `lab-02/lab/exercises/exercise-01`
 Directory in the pinned lab · `lab-02/lab/exercises/exercise-02`
 
 - ACT@LAB-02//EX-02//trace · 25 min — Trace Ana’s overwrite and compare both responses with the parent and the supplied diff.
-
-**Required capabilities**
-
-- CAP@LAB-02//EX-02//trace — Commit change.patch on top of the working parent so both labels lead to 18 while the switch check still passes.
 
 ### EX@LAB-02//EX-03
 
@@ -42,10 +34,6 @@ Directory in the pinned lab · `lab-02/lab/exercises/exercise-03`
 
 - ACT@LAB-02//EX-03//review · 35 min — Apply the reverse patch, test both links, review in pairs and match each push log to its commit.
 
-**Required capabilities**
-
-- CAP@LAB-02//EX-03//review — Expose a protected fork, the reverse patch and Tally push runs for both branch and merge with checkout IDs and switch output.
-
 ### EX@LAB-02//EX-04
 
 4. Check staging · 30 min
@@ -53,10 +41,6 @@ Directory in the pinned lab · `lab-02/lab/exercises/exercise-03`
 Directory in the pinned lab · `lab-02/lab/exercises/exercise-04`
 
 - ACT@LAB-02//EX-04//staging · 30 min — Compare the laptop responses before and after deploying the merge to the VM.
-
-**Required capabilities**
-
-- CAP@LAB-02//EX-04//staging — Route the laptop staging URL to VM loopback port 8002 and run first the fault then the merge from the same checkout with immutable votes.
 
 ## Other requirements
 
@@ -73,5 +57,5 @@ Directory in the pinned lab · `lab-02/lab/exercises/exercise-04`
 
 ## Gaps and verification
 
-- Capability support remains unverified in this brief.
+- Software behavior remains unverified in this brief.
   Check behavior on the pinned build.

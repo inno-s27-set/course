@@ -8,15 +8,13 @@ let Fields = {
   autochecker-eligible | optional | Bool,
   minutes | std.number.PosNat,
   student | { title | contracts.title, sections | contracts.sections },
-  requires | Array contracts.item-id | contracts.unique,
   activity-scope | not_exported | default = null,
   activities-order | contracts.order activities,
   activities
     | contracts.lab-activities activity-scope
     | { _ : contracts.lab-activity-fields }
     | { _ : contracts.activity-actor },
-  capabilities | contracts.capabilities,
-  instructor | { evidence | Array contracts.text | std.array.NonEmpty, notes | optional | contracts.text },
+  instructor | optional | { notes | contracts.text },
 }
 in
 std.contract.Sequence [Fields, contracts.student-section-order]

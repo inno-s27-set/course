@@ -36,7 +36,6 @@ in
       draft = true,
       minutes = 10,
       student = { title = "Trace a request", sections = [{ heading = "Probe", text = "Send a request." }] },
-      capabilities.request-log = "Record a request ID.",
       checkpoint = {
         scope = "LAB-04//EX-03",
         checks-order = ["route", "event"],

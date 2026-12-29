@@ -328,10 +328,6 @@ Allow 180 minutes for the 3 exercises.
 |      65 | **Student practice** · [EX@LAB-01//EX-01 · 1. Check your development environment](brief.md#exlab-01ex-01) · ACT@LAB-01//EX-01//checkout — Fork the release, verify a clean clone, activate the shell and run the first vote.<br>**Student decisions** · Does the checkout match and which interpreter ran?<br>**Expected results** · Local path, matching SHA, Bash version, Python paths and first tally with status.                         | Platform guide and installation help.<br>**Supplied choices** · Release SHA, clone URL and commands                                    |
 |      45 | **Student practice** · [EX@LAB-01//EX-01 · 1. Check your development environment](brief.md#exlab-01ex-01) · ACT@LAB-01//EX-01//recover — Repeat activation in a fresh terminal and record recovery and Docker availability separately.<br>**Student decisions** · Which steps still fail locally after help?<br>**Expected results** · Individual retry or open blocker, time, partner-only steps and separate client and server observations. | Paper trace or partner observation while local setup is blocked.<br>**Supplied choices** · Repeat commands and a separate Docker probe |
 
-**Exercise criteria**
-
-- Show Bash, matching interpreter paths and the first A with status zero after reactivation.
-
 **Exercise checkpoint**
 
 **Check your understanding**
@@ -372,10 +368,6 @@ Accept other methods, tools and orders that establish the expected outcome.
 | Minutes | Action and expected observation                                                                                                                                                                                                                                                                                                                                                        | Support and pilot notes                                                                                         |
 | ------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 |      25 | **Student practice** · [EX@LAB-01//EX-02 · 2. Run the vote counter](brief.md#exlab-01ex-02) · ACT@LAB-01//EX-02//trace — Predict both writes to Ana’s key and compare the first and switch runs.<br>**Student decisions** · Which write survives and why does the total stay one?<br>**Expected results** · Before and after values, key count, predictions and both observed tallies. | Worked output after the individual trace.<br>**Supplied choices** · Marked dictionary update and ordered inputs |
-
-**Exercise criteria**
-
-- Trace A to B at the same key and explain why A falls to zero while B rises to one.
 
 **Exercise checkpoint**
 
@@ -418,10 +410,6 @@ Accept other methods, tools and orders that establish the expected outcome.
 | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 |      15 | **Student practice** · [EX@LAB-01//EX-03 · 3. Diagnose a failed run](brief.md#exlab-01ex-03) · ACT@LAB-01//EX-03//capture — Capture a working switch and a missing script with separate streams and status.<br>**Student decisions** · Did the script run?<br>**Expected results** · Two labelled transcripts and a successful filename correction.                                                                                                             | Immediate status capture example.<br>**Supplied choices** · Bash function and missing filename                           |
 |      30 | **Student practice** · [EX@LAB-01//EX-03 · 3. Diagnose a failed run](brief.md#exlab-01ex-03) · ACT@LAB-01//EX-03//compare — Review the staged change, compare both cases and reverse the patch.<br>After ACT@LAB-01//EX-03//capture<br>**Student decisions** · Which result violates the rule despite success and what belongs in the diff?<br>**Expected results** · Staged update excluding logs, wrong counts, status, diagnostic comparison and restored B. | Supplied patch, review checklist and reversal commands.<br>**Supplied choices** · Working baseline and first-write patch |
-
-**Exercise criteria**
-
-- Use empty stdout, the missing file diagnostic and status 2 versus stale A on stdout, empty stderr and status 0 when B was required.
 
 **Exercise checkpoint**
 

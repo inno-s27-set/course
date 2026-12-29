@@ -403,11 +403,6 @@ in
   risk-id = std.string.Matches "^RISK:%{Segment}$",
   decision-id = std.string.Matches "^CDR:%{Segment}$",
   tool-id = ToolId,
-  capabilities =
-    std.contract.Sequence [
-      key-fields,
-      { _ : Text },
-    ],
   teaching = Teaching,
   slide = Slide,
   slide-definitions = std.contract.Sequence [WithLocalIds, { _ : Slide }],

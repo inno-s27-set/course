@@ -77,7 +77,6 @@ let scheduled = fun entry =>
       (many "operations" check)
   in
   emit { plan = week, source = "%{week}/lecture" } "introduces" {} (many "introduce" lecture)
-  @ each (fun ex => emit { plan = week, source = ex.id } "requires" {} (many "requires" ex)) exercises
   @ each (activity week) (many "activities" lecture @ each (many "activities") exercises)
   @ each (assess "quiz-start") (many "quiz-questions" entry.spec)
   @ each (fun ex => each (assess "checkpoint") (many "checks" (get "checkpoint" {} ex))) exercises

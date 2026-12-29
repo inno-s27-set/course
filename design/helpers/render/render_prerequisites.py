@@ -7,7 +7,8 @@ from collections import defaultdict
 from typing import NamedTuple
 
 from format_views import format_page
-from plans import CURRICULUM, scheduled_checks, activity_ref, activity_slug, exercise_ends, exercise_part, exercise_ref, item_folder, generated_notice, lecture_activity_ref, load_plans
+from plans import (CURRICULUM, activity_ref, activity_slug, entry_requirements, exercise_ends, exercise_part,
+                   exercise_ref, generated_notice, item_folder, lecture_activity_ref, load_plans, scheduled_checks)
 from render.render_scope import catalogue_link, teaching_rows
 
 
@@ -40,7 +41,7 @@ def lab_steps(plan, index):
     for key in sorted(index[lab]["exercises"]):
         scope = exercise_ref(lab, key)
         exercise = index[scope]
-        entries.append((len(steps), scope, exercise.get("requires", [])))
+        entries.append((len(steps), scope, entry_requirements(exercise.get("activities", []))))
         for step in exercise.get("activities", []):
             steps.append(dict(step, exercise=scope, id=activity_ref(scope, activity_slug(step))))
     return steps, entries

@@ -47,7 +47,7 @@ See [how teaching and assessment connect](model.md#how-teaching-and-assessment-c
 
 Something the application or lab environment must let students do or observe.
 An [operation](#operation) describes the student's action.
-Each exercise states its own requirements so reviewers can check them against its implementation.
+Reviewers use the task and expected observations to check what the implementation supports.
 
 > **Example — Lecture Polls.**
 > A vote records a voter’s choice for a poll.

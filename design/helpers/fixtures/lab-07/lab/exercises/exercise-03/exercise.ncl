@@ -44,7 +44,6 @@ let concept = r.concepts.composite-key.id in
       },
     ],
   },
-  requires = [concept],
   activities-order = ["predict", "inspect"],
   activities = {
     predict = {
@@ -100,6 +99,5 @@ let concept = r.concepts.composite-key.id in
       support = "Supply a read-only connection and the query.",
     },
   },
-  capabilities = { seed = "Replay the three votes for poll 7." },
-  instructor = { evidence = ["Ana has only B and Ben has only A. Ask which columns identify a vote."], notes = "Discuss the overwritten row after collection." },
+  instructor = { notes = "Discuss the overwritten row after collection." },
 } | Exercise

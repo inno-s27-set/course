@@ -18,12 +18,6 @@ let contracts = import "../../../../../design/contracts.ncl" in
 {
   minutes = 100,
   student = { title = "Compare", sections = [{ heading = "Run", text = "Compare." }] },
-  requires = [],
-  instructor = { evidence = ["Report the verdict."] },
-  capabilities = {
-    inputs = "Supply two independent replay inputs.",
-    replay = "Run each candidate on a fresh pair.",
-  },
   checkpoint = {
     checks-order = ["prediction", "verdict"],
     checks = {

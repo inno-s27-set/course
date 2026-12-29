@@ -79,12 +79,6 @@ def lecture_activity_ref(plan_id, activity):
     return f"ACT@{plan_id}//{activity}"
 
 
-def capability_ref(exercise, key):
-    if not exercise.startswith("EX@"):
-        raise ValueError(f"Invalid exercise reference: {exercise}")
-    return f"CAP@{exercise[3:]}//{key}"
-
-
 def exercise_slug(exercise):
     """Local key of an exercise: its `key`, else the last segment of its `id`."""
     if not isinstance(exercise, dict):
@@ -146,13 +140,13 @@ def operation_ref_for_step(plan, step, operation):
 
 
 def exercise_part(ref):
-    """Return the EX@ reference carried by an exercise, activity, capability, operation or check reference."""
+    """Return the EX@ reference carried by an exercise, activity, operation or check reference."""
     if not isinstance(ref, str):
         return None
     if ref.startswith("EX@"):
         return ref
     parts = ref.split("//")
-    if len(parts) >= 3 and parts[0].startswith(("ACT@", "CAP@", "OP@", "CHECK@")) \
+    if len(parts) >= 3 and parts[0].startswith(("ACT@", "OP@", "CHECK@")) \
             and parts[0].split("@", 1)[1].startswith("LAB-"):
         return f"EX@{parts[0].split('@', 1)[1]}//{parts[1]}"
     return None

@@ -25,13 +25,6 @@ Restore the original release, loopback-only publication and the same poll on the
 - ACT@LAB-04//EX-01//verify-build · 35 min — Connect to the assigned VM over SSH.
   Check the host and checkout, build and deploy, then compare the running revision with the requested one.
 
-**Required capabilities**
-
-- CAP@LAB-04//EX-01//baseline — Use SSH to inspect the assigned VM, requested commit and checkout.
-  Build and deploy there.
-  Probe the embedded running revision over VM loopback before any binding repair.
-  Include a missing-ID control.
-
 ### EX@LAB-04//EX-02
 
 2. Trace the unreachable request · 35 min
@@ -65,25 +58,6 @@ Supply host-labelled commands and a prepared log view to fit the [exercise budge
   Predict and try the assigned VM IP from the VM, then the laptop.
   Refresh after each attempt.
   Identify the running container and inspect the published address and Caddy route to explain the two failures.
-
-**Required capabilities**
-
-- CAP@LAB-04//EX-02//binding — Inspect the running loopback-only publication on VM port 8080.
-  Compare it with the Caddy upstream route.
-- CAP@LAB-04//EX-02//events — Isolate the student’s application and path in OpenObserve.
-  Match successive successful requests to distinct events by time, path and status.
-  Allow for ingestion delay and repeat a successful control before interpreting silence.
-- CAP@LAB-04//EX-02//requests — Bypass proxies and forwarding.
-  Keep method, path and port fixed.
-  VM loopback succeeds.
-  VM and laptop requests to the assigned IP fail to connect before repair.
-  Separate connection failure from HTTP status.
-- CAP@LAB-04//EX-02//response — Serve a known poll ID on one read-only path through Caddy.
-  A fixed body suffices.
-  Exclude writes, database access and login.
-  A default proxy page must fail the check.
-- CAP@LAB-04//EX-02//viewer — Refresh the viewer through SSH while probing the application directly.
-  Verify the viewer binds only to VM loopback.
 
 ### EX@LAB-04//EX-03
 
@@ -120,29 +94,6 @@ Supply host-labelled commands and a prepared log view to fit the [exercise budge
   Verify the poll ID each time and match each response to a distinct new application event.
   Check the viewer still binds only to loopback.
 
-**Required capabilities**
-
-- CAP@LAB-04//EX-03//binding — Inspect the running loopback-only publication on VM port 8080.
-  Add the assigned IP and redeploy, preserving loopback, upstream route, application code and poll data.
-- CAP@LAB-04//EX-03//events — Isolate the student’s application and path in OpenObserve.
-  Match successive successful requests to distinct events by time, path and status.
-  Allow for ingestion delay and repeat a successful control before interpreting silence.
-- CAP@LAB-04//EX-03//requests — Bypass proxies and forwarding.
-  Keep method, path and port fixed.
-  VM loopback succeeds.
-  VM and laptop requests to the assigned IP fail to connect before repair.
-  All three return the poll after repair.
-  Separate connection failure from HTTP status.
-- CAP@LAB-04//EX-03//response — Serve a known poll ID on one read-only path through Caddy.
-  A fixed body suffices.
-  Exclude writes, database access and login.
-  A default proxy page must fail the check.
-- CAP@LAB-04//EX-03//revision — Advance only the checkout to the binding patch.
-  The loopback probe must still identify the old build until redeployment, then the patched commit.
-  A missing embedded ID leaves identity unresolved.
-- CAP@LAB-04//EX-03//viewer — Refresh the viewer through SSH while probing the application directly.
-  Verify the viewer binds only to VM loopback before and after redeployment.
-
 ## Other requirements
 
 - Check · CHECK@QUIZ-04//q1 — Use the printed alternatives.
@@ -157,5 +108,5 @@ Supply host-labelled commands and a prepared log view to fit the [exercise budge
 - EX@LAB-04//EX-01 lacks a lab implementation.
 - EX@LAB-04//EX-02 lacks a lab implementation.
 - EX@LAB-04//EX-03 lacks a lab implementation.
-- Capability support remains unverified in this brief.
+- Software behavior remains unverified in this brief.
   Check behavior on the pinned build.

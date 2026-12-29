@@ -22,10 +22,6 @@ Do not use AI assistance, consult peers or share exam work.
 
 Submit your answers before starting the investigation.
 
-**Required capabilities**
-
-Not specified yet.
-
 ### EX@LAB-10//EX-02
 
 2. Verify the exam workspace · 15 min
@@ -47,10 +43,6 @@ Supply the working source, fault changes, both candidate repairs and a compariso
 Keep observations of the same request traceable across the boundary.
 Save edits and evidence before restoring the same faulty revision and seed in separate copies for each candidate.
 
-**Required capabilities**
-
-Not specified yet.
-
 ### EX@LAB-10//EX-03
 
 3. Investigate the failure · 75 min
@@ -68,10 +60,6 @@ Match observations across a component boundary for the same request and test com
 
 Record the revision, inputs and observations.
 Explain which evidence distinguishes the causes.
-
-**Required capabilities**
-
-Not specified yet.
 
 ### EX@LAB-10//EX-04
 
@@ -92,10 +80,6 @@ Choose an input that distinguishes them and verify your chosen repair on both or
 Submit your report and applied repair before leaving.
 Include the predictions, observations and reason for your choice.
 
-**Required capabilities**
-
-Not specified yet.
-
 ## Other requirements
 
 - Check · CHECK@QUIZ-10//q1 — Use the printed alternatives.
@@ -113,5 +97,5 @@ Not specified yet.
 - EX@LAB-10//EX-02 lacks a lab implementation.
 - EX@LAB-10//EX-03 lacks a lab implementation.
 - EX@LAB-10//EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief.
+- Software behavior remains unverified in this brief.
   Check behavior on the pinned build.

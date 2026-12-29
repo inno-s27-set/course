@@ -190,8 +190,8 @@ When the exercise is ready, remove the draft field and complete the full contrac
    The loader derives the exercise key and full ID from the schedule.
    Omit both fields in the standalone source.
    Use the [exercise contract](exercise.ncl).
-   Put publishable instructions in `student` and private evidence in `instructor`.
-3. List prior concepts, principles and competencies in the exercise’s `requires`.
+   Put publishable instructions in `student` and private acceptance criteria in each checkpoint question’s `expected`.
+3. List prior learning in the `requires` of the operation that needs it.
    Give each activity one ordered list of [expected operations](../helpers/README.md#activity-operations) with the learning needed, introduced or practised at each step.
    Use registry references to identify the levels each operation practises and each check can assess.
    The [weekly review](../helpers/README.md#detailed-lab-plans) derives learning outcomes from practice.

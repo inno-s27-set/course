@@ -9,8 +9,6 @@ let Fields = {
   minutes | std.number.PosNat,
   draft | contracts.choice [ true ],
   instructor | optional | contracts.sections,
-  capabilities | optional | contracts.capabilities,
-  requires | optional | Array contracts.item-id | contracts.unique,
   activity-scope | not_exported | default = null,
   activities-order | optional | contracts.order activities,
   activities

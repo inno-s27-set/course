@@ -5,7 +5,6 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from plans import HELPERS, load_plans
-from render.render_briefs import exercise_requirements
 from render.render_competencies import load_competencies
 from render.render_readiness import design_gaps, evidence, input_revision, render
 
@@ -15,12 +14,10 @@ class ReadinessTests(unittest.TestCase):
     def setUpClass(cls):
         cls._plan = load_plans()["persistence"]
         cls._profiles = load_competencies()["checks"]["persistence"]
-        cls._requirements = exercise_requirements(cls._plan)
 
     def setUp(self):
         self.plan = deepcopy(self._plan)
         self.profiles = deepcopy(self._profiles)
-        self.requirements = deepcopy(self._requirements)
         for exercise in self.plan["exercises"].values():
             exercise["implementation"] = "implemented"
         self.plan["lab-pin"] = "a" * 40
@@ -30,13 +27,12 @@ class ReadinessTests(unittest.TestCase):
                        "decisions": "Prediction precedes help", "evidence": "Control distinguishes absence"},
             "rehearsal": {"revision": "current", "build": "a" * 40, "environment": "laptop-and-staging-v1",
                           "observer": "Tester", "minutes": 97, "deviations": [], "verdict": "passed",
-                          "capabilities": {cap: "provided" for _, caps in self.requirements.values() for cap in caps},
                           "observations": {step["id"]: {"result": "Synthetic measurement"}
                                            for step in self.plan["activities"]}},
         }
 
     def evaluate(self, record):
-        return evidence(self.plan, self.requirements, "current", record)
+        return evidence(self.plan, "current", record)
 
     def test_summary_and_pilot_comparison(self):
         page = render()
@@ -98,23 +94,16 @@ class ReadinessTests(unittest.TestCase):
             run["rehearsal"][key] = value
             self.assertEqual(self.evaluate(run)[1], "Stale")
         for key, value in (("minutes", 101), ("minutes", True), ("minutes", 0), ("deviations", ["lost vote"]),
-                           ("observations", {}), ("capabilities", {}), ("observer", ""), ("verdict", "failed")):
+                           ("observations", {}), ("observer", ""), ("verdict", "failed")):
             run = deepcopy(self.record)
             run["rehearsal"][key] = value
             self.assertEqual(self.evaluate(run)[1], "Incomplete")
-        self.record["rehearsal"]["capabilities"]["CAP@LAB-03//EX-03//lookup"] = "missing"
-        self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
 
-    def test_repeated_observations_and_absent_capabilities(self):
+    def test_repeated_observations(self):
         run = self.record["rehearsal"]
         self.plan["activities"].append({"id": "repeat"})
         self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
         run["observations"]["repeat"] = run["observations"]["ACT@LAB-03//EX-04//repair"]
-        self.assertEqual(self.evaluate(self.record)[1], "Passed in 97 min")
-        self.requirements.clear()
-        del run["capabilities"]
-        self.assertEqual(self.evaluate(self.record)[1], "Incomplete")
-        run["capabilities"] = {}
         self.assertEqual(self.evaluate(self.record)[1], "Passed in 97 min")
 
     def test_unresolved_learning_links(self):

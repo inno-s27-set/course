@@ -28,10 +28,6 @@ Serve a known closed poll under a repeatable workload.
 Have the supplied client record request IDs and dispatch times before sending requests and retain timeouts in its report.
 Expose matching events and dashboard filters.
 
-**Required capabilities**
-
-Not specified yet.
-
 ### EX@LAB-09//EX-02
 
 2. Trace two requests · 25 min
@@ -48,10 +44,6 @@ For the timeout, use the ID the client recorded before dispatch to search for ev
 Record both request IDs and matching events.
 What can you conclude if a request has no matching event?
 
-**Required capabilities**
-
-Not specified yet.
-
 ### EX@LAB-09//EX-03
 
 3. Count failed requests · 40 min
@@ -67,10 +59,6 @@ Group error records by request ID and compare them with failed client attempts.
 Report the number of distinct failed requests and the number of error records.
 Explain any difference.
 
-**Required capabilities**
-
-Not specified yet.
-
 ### EX@LAB-09//EX-04
 
 4. Evaluate the results report · 25 min
@@ -83,10 +71,6 @@ Identify where timing starts and ends, then evaluate the closed-poll report agai
 
 Show your denominator and how you handled timeouts and other failures.
 State which workload your verdict covers.
-
-**Required capabilities**
-
-Not specified yet.
 
 ## Other requirements
 
@@ -105,5 +89,5 @@ Not specified yet.
 - EX@LAB-09//EX-02 lacks a lab implementation.
 - EX@LAB-09//EX-03 lacks a lab implementation.
 - EX@LAB-09//EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief.
+- Software behavior remains unverified in this brief.
   Check behavior on the pinned build.

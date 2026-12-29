@@ -5,22 +5,9 @@ if not __package__:
 import argparse
 
 from format_views import format_pages
-from plans import HELPERS, capability_ref, load_plans, generated_notice
+from plans import HELPERS, load_plans, generated_notice
 
 DESIGN = HELPERS.parent
-
-
-def exercise_requirements(plan):
-    """Read each scheduled lab exercise once. Candidate exercises have no effect."""
-    activities = {ref: [] for ref in plan["exercises"]}
-    for step in plan.get("activities", []):
-        if ref := step.get("exercise"):
-            activities[ref].append(step["id"])
-    requirements = {}
-    for ref, ids in activities.items():
-        caps = plan["exercises"][ref].get("capabilities", {})
-        requirements[ref] = (ids, [capability_ref(ref, key) for key in caps])
-    return requirements
 
 
 def specification_gaps(plan):
@@ -71,14 +58,6 @@ def render(plan):
             lines.append(f"- {step['id']} · {step['minutes']} min — {step['task']}")
         if steps:
             lines.append("")
-        lines.extend(["**Required capabilities**", ""])
-        for key, value in record.get("capabilities", {}).items():
-            lines.append(f"- {capability_ref(ref, key)} — {value}")
-        if "capabilities" not in record:
-            lines.append("Not specified yet.")
-        elif not record["capabilities"]:
-            lines.append("None required.")
-        lines.append("")
     lines.extend(["## Other requirements", ""])
     lines.extend(f"- {need}" for need in plan.get("software-requirements", []))
     for label, group in direct_entries(plan):
@@ -88,7 +67,7 @@ def render(plan):
         lines.append("No direct requirements recorded.")
     lines.extend(["", "## Gaps and verification", ""])
     lines.extend(f"- {gap}" for gap in specification_gaps(plan))
-    lines.append("- Capability support remains unverified in this brief. Check behavior on the pinned build.")
+    lines.append("- Software behavior remains unverified in this brief. Check behavior on the pinned build.")
     return "\n".join(lines) + "\n"
 
 

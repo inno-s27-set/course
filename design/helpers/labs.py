@@ -63,7 +63,6 @@ def index_lab(checkout, lab, registry=None):
         validate_exercise(exercise)
         add(index, ref, exercise)
         total += exercise["minutes"]
-        check_refs(ref, exercise.get("requires", []), registry["items"])
         steps = exercise.get("activities", [])
         if steps and sum(step["minutes"] for step in steps) != exercise["minutes"]:
             raise ValueError(f"{ref}: activity minutes disagree with exercise budget")

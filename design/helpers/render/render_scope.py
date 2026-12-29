@@ -455,12 +455,8 @@ def render_pilot(pilot):
         else:
             lines.extend(["Draft exercise. Activities have yet to be defined.", ""])
         guidance = exercise.get("instructor")
-        if isinstance(guidance, dict):
-            lines.extend(["**Exercise criteria**", ""])
-            lines.extend(f"- {criterion}" for criterion in guidance["evidence"])
-            lines.append("")
-            if guidance.get("notes"):
-                lines.extend([guidance["notes"], ""])
+        if isinstance(guidance, dict) and guidance.get("notes"):
+            lines.extend([guidance["notes"], ""])
         lines.extend(["**Exercise checkpoint**", "", *instructor_checkpoint(exercise), ""])
     lines.extend([
         *teaching_links(pilot),

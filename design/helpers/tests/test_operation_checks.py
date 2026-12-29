@@ -18,7 +18,6 @@ def export_variant(tmp_path, old, new):
 
 def test_ordered_solution_and_software_ownership():
     data = export_nickel(FIXTURE)
-    assert data["exercise"]["capabilities"] == {"request-log": "Record a request ID."}
     route, event = data["exercise"]["checkpoint"]["checks"]
     assert [route["key"], event["key"]] == ["route", "event"]
     assert route["id"] == "CHECK@LAB-04//EX-03//route"
@@ -51,6 +50,8 @@ def test_formats(tmp_path, kind):
 
 
 @pytest.mark.parametrize(("old", "new"), [
+    ('draft = true,', 'draft = true, capabilities = {},'),
+    ('draft = true,', 'draft = true, requires = [],'),
     ("'Demonstration", "'Draft"),
     ('scope = "LAB-04//EX-03"', 'scope = "PLAN-04"'),
     ("'Demonstration", '"Demonstration"'),
@@ -122,7 +123,6 @@ def test_lab_schedule_qualifies_exercise_checks(tmp_path):
       exercises.EX-02 = (import "../../variant.ncl").exercise,
     }} | (import "{HELPERS.parent}/labs/lab.ncl")''')
     scheduled = export_nickel(lab)["exercises"]["EX-02"]
-    assert scheduled["capabilities"] == data["exercise"]["capabilities"]
     route = scheduled["checkpoint"]["checks"][0]
     assert route["id"] == "CHECK@LAB-05//EX-02//route"
     assert route["operations"][0]["id"] == "OP@LAB-05//EX-02//CHECK:route//send"

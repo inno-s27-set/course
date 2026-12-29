@@ -23,5 +23,5 @@ No exercises scheduled.
 
 - Schedule the exercises and define their activities.
 - Identify the checks and their evidence.
-- Capability support remains unverified in this brief.
+- Software behavior remains unverified in this brief.
   Check behavior on the pinned build.

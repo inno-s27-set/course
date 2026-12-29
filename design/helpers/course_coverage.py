@@ -96,10 +96,6 @@ def scheduled_events(plan):
         yield emit(base, item, "mention")
     for item in lecture.get("demonstrated-tools", []):
         yield emit(base, item, "demonstrate")
-    for ref, exercise in plan.get("exercises", {}).items():
-        for item in exercise.get("requires", []):
-            yield emit(dict(base, location="lab", exercise=ref.split("//")[-1],
-                            timing="entry", anchor=ref), item, "assume")
     for step in lecture.get("activities", []) + plan.get("activities", []):
         anchor = qualify_activity(plan, step)
         point = dict(base, activity=activity_local(anchor), anchor=anchor)

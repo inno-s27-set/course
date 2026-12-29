@@ -11,7 +11,7 @@ from format_views import format_page
 from plans import check_tools, check_targets, scheduled_checks, target_parts
 from plans import HELPERS, activity_operations, catalogue_title, export_nickel, generated_notice, load_plans, operation_ref_for_step, scheduled
 from render.progression import level_events
-from render.render_briefs import exercise_requirements, specification_gaps
+from render.render_briefs import specification_gaps
 from render.render_competencies import load_competencies
 
 DESIGN = HELPERS.parent
@@ -103,7 +103,7 @@ def nonempty(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def evidence(plan, requirements, revision, record):
+def evidence(plan, revision, record):
     """Assess instructor judgment and a timed investigation independently."""
     judgment = record.get("review", {})
     if not judgment:
@@ -142,10 +142,6 @@ def evidence(plan, requirements, revision, record):
         issues.append(f"Require measured time within the {budget}-minute work budget.")
     if run.get("deviations") != []:
         issues.append("Missing deviation review or unresolved deviations.")
-    results = run.get("capabilities")
-    caps = {cap for _, refs in requirements.values() for cap in refs}
-    if not isinstance(results, dict) or results.keys() != caps or any(v != "provided" for v in results.values()):
-        issues.append("Missing, extra or unsuccessful capability results.")
     observations = run.get("observations", {})
     activities = {step["id"] for step in plan.get("activities", [])}
     if not activities or not isinstance(observations, dict) or observations.keys() != activities:
@@ -188,7 +184,6 @@ def render(root=DESIGN):
         week = plan["week"]
         folder = f"plan/{plan['id']}"
         status = build_status(plan)
-        requirements = exercise_requirements(plan)
         profiles = data["pilot"] if plan["key"] == "count" else data["checks"].get(plan["key"], {})
         target = data["targets"].get(plan["key"])
         gaps = design_gaps(plan, profiles, root)
@@ -197,7 +192,7 @@ def render(root=DESIGN):
         revision = input_revision(plan, profiles, target, root)
         path = root / "plans" / folder / "review.ncl"
         record = export_nickel(path) if path.exists() else {}
-        review, rehearsal, issues = evidence(plan, requirements, revision, record)
+        review, rehearsal, issues = evidence(plan, revision, record)
         if not issues and (any(gaps) or review != "Accepted"):
             rehearsal = "Pending review"
             issues.append("Timed run recorded. Close design gaps and obtain instructor acceptance.")

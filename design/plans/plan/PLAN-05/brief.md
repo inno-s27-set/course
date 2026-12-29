@@ -28,10 +28,6 @@ Keep the poll open and credentials private.
 Provide an open, resettable poll and disposable owner and non-owner sessions before the investigation.
 Expose session lookup and the ownership check in the local debugger and correlate request IDs with events.
 
-**Required capabilities**
-
-Not specified yet.
-
 ### EX@LAB-05//EX-02
 
 2. Trace a teacher session · 20 min
@@ -48,10 +44,6 @@ Match the response ID to an OpenObserve event.
 Use the API contract and event to explain whether the teacher was signed in.
 Keep session credentials out of your notes.
 
-**Required capabilities**
-
-Not specified yet.
-
 ### EX@LAB-05//EX-03
 
 3. Inspect the ownership check · 30 min
@@ -65,10 +57,6 @@ Reproduce the owner’s failed close request through the API.
 Locate the ownership comparison, inspect its inputs and apply the supplied fix.
 
 Show which IDs were compared and explain how the comparison affected the response.
-
-**Required capabilities**
-
-Not specified yet.
 
 ### EX@LAB-05//EX-04
 
@@ -88,10 +76,6 @@ Run the authorization tests.
 Compare the two responses and resulting poll states.
 How does denial differ from a missing session?
 
-**Required capabilities**
-
-Not specified yet.
-
 ## Other requirements
 
 - Check · CHECK@QUIZ-05//q1 — Use the printed alternatives.
@@ -109,5 +93,5 @@ Not specified yet.
 - EX@LAB-05//EX-02 lacks a lab implementation.
 - EX@LAB-05//EX-03 lacks a lab implementation.
 - EX@LAB-05//EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief.
+- Software behavior remains unverified in this brief.
   Check behavior on the pinned build.

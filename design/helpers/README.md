@@ -112,7 +112,7 @@ The renderer checks that the key matches the filename stem and the ID suffix, an
 Each record applies the [shared contract](../competencies/competency.ncl), which documents and validates its fields.
 Explain why the capability matters in `rationale` immediately after the description.
 Keep [practice examples](../curriculum/competency-practice.md), [permitted support](../delivery/independent-work.md#support-by-competency) and [exam coverage and evidence limits](../assessment/competency-evidence.md) in their respective guides.
-Record prerequisites in the exercise that requires them.
+Record prerequisites on the operations that need them.
 Write Markdown links relative to the generated page beside the source.
 When a link names a competency by ID, match the destination filename to the ID suffix.
 
@@ -438,7 +438,6 @@ Use `expected` for the overall acceptance criteria and `operations-order` for on
 Attach knowledge actions and competency levels to the step that reveals them.
 Write prerequisites in `requires` and tools used in `tools`.
 Keep `ta-instructions`, `hint` and `limitations` private.
-Exercise checks inherit capabilities from the exercise.
 Quiz questions may specify `software-need` or explain in `no-software` why the printed material suffices.
 
 Run `uv run python -B design/helpers/plans.py` to check lecture sessions, the labs pin, Nickel sources and all weekly plans.
@@ -552,7 +551,7 @@ Set entry, minimum and target proficiency once in the [competency records](#edit
 Record indicator levels where an action requires, introduces or practises them.
 For each question, identify what the prompt can reveal given its evidence and permitted help.
 The generated weekly learning outcomes show the knowledge students practise and group indicator practice by exact level.
-Keep local criteria in the exercise’s instructor guidance.
+Keep local criteria in each checkpoint question’s `expected` field.
 The [progression review](../curriculum/progression.md) compares practice with the course target and independent checks with the proposed minimum.
 It also compares each action in [knowledge.ncl](../curriculum/knowledge.ncl) with scheduled practice and checks across all weeks.
 When adding a week, include its plan in the import list in `knowledge.ncl` in week order.
@@ -568,13 +567,13 @@ A missing mapping may reflect an incomplete draft.
 
 The lecture session and its materials own demonstrations, prompts and timing.
 The schedule owns the session budget, any routine opt-out and exercise imports.
-Each exercise owns its budget, prerequisites, tasks, supplied resources, support, results, capabilities and distinct evidence prompts.
+Each exercise owns its budget, tasks, supplied resources, support, results and checkpoint questions.
 Select an activity by key with `source.activities.inspect` and join its supplied resources with `teaching.resources`.
 Keep weekly context and sequencing in the plan.
 Record evidence limits on the check and classify tools on each solution operation.
 
 > **Example.**
-> In [Week 7](../plans/plan/PLAN-07/README.md#assessment-coverage), the first exercise’s baseline demonstration uses `capabilities.baseline` for its software requirement.
+> In [Week 7](../plans/plan/PLAN-07/README.md#assessment-coverage), the baseline demonstration checks the starting state and request ID.
 > The filter demonstration tests psql at the end of the exercise.
 
 Keep instructor criteria out of `student` sections.
@@ -620,7 +619,6 @@ Accept other tools, methods and orders that meet the criteria.
 Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, targets in `assesses` and tools in `tools`.
 The review derives objectives from these steps.
 Put explicitly assessed tools in `tools.targeted` on the relevant solution operation.
-Exercise questions inherit the exercise’s capabilities.
 Quiz questions can declare `software-need` or explain why none is needed in `no-software`.
 
 > **Example — Lecture Polls.**
@@ -672,7 +670,7 @@ The parent selects the contract.
 Omit `kind` on operations.
 Every operation must declare `requires`.
 Write `requires = {}` when no prior learning is needed.
-Activity `requires` orders earlier activities and exercise dependencies belong to the exercise.
+Activity `requires` names earlier activities in the same exercise or lecture.
 
 - A staff activity contains `Demonstration` records.
   Set `role = "introduce"` and supply nonempty `introduces`.
@@ -831,26 +829,23 @@ Give the exercise its own problem, starting state, time budget and observable re
 Share setup instructions and provide a fresh fixture when another exercise could have changed the state.
 An exercise can require prior learning.
 It must work without completing another exercise.
-Keep instructor notes and required capabilities with the exercise, including detailed drafts.
+Keep optional instructor notes in `instructor.notes` and acceptance criteria in each checkpoint question’s `expected`.
+Drafts can include private sections in `instructor`.
 Split activities when the decision, support, working state or expected evidence changes.
-Use one local key per required behavior in the `capabilities` record.
-An empty record means the exercise requires no software.
+Describe the software behavior students need in the task and its expected results.
 Use the local slug as the field name in `activities`.
-Use lowercase kebab-case for activity and capability keys.
+Use lowercase kebab-case for activity keys.
 Start each key with a letter and separate words with a single hyphen.
-Keep `requires` inside the exercise local and in teaching order.
+List activity dependencies in teaching order.
 Standalone lab validation checks the referenced items and levels against the registry.
 
 #### Worked example — Compare two repairs
 
-This excerpt from a possible `exercise.ncl` shows the capabilities and activities for a repair comparison.
+This excerpt from a possible `exercise.ncl` shows the checkpoint and activities for a repair comparison.
 
 ```nickel
 let r = import "../../../../../design/registry.ncl" in
 {
-  capabilities = {
-    replay = "Run each candidate on the same chosen pair of votes and read both counts.",
-  },
   checkpoint = {
     checks-order = ["compare-counts"],
     checks = {
@@ -959,13 +954,13 @@ Run `uv run python -B design/helpers/render/render_readiness.py` after changing 
 Use `--check` to detect drift.
 Keep editorial status, build availability and observed support separate.
 
-| Level                        | Evidence to inspect                                                                                                               |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Outline                      | Expected scope and time budgets                                                                                                   |
-| Learning design              | Practice mapped to indicator levels. Checks have evidence, limits, a classification and a reviewed proficiency mapping.           |
-| Activity design              | Scheduled work with support, supplied choices, decisions, results and tools for operations and sampled checks                     |
-| Implementation specification | Scheduled exercise implementations and direct software needs for lectures, draft exercises and checks                             |
-| Rehearsal                    | Instructor acceptance and a timed walkthrough on the matching build and environment with all observations and capability verdicts |
+| Level                        | Evidence to inspect                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Outline                      | Expected scope and time budgets                                                                                          |
+| Learning design              | Practice mapped to indicator levels. Checks have evidence, limits, a classification and a reviewed proficiency mapping.  |
+| Activity design              | Scheduled work with support, supplied choices, decisions, results and tools for operations and sampled checks            |
+| Implementation specification | Scheduled exercise implementations and direct software needs for lectures, draft exercises and checks                    |
+| Rehearsal                    | Instructor acceptance and a timed walkthrough on the matching build and environment with observations for every activity |
 
 Inspect fixtures, reset steps and observable results in each [lab exercise directory](../labs/README.md#exercise-layout).
 The first four levels report fields independently.
@@ -1001,16 +996,14 @@ Repeat the affected review or walkthrough before updating the revision.
 - Before rehearsal, set top-level `expected-environment` in `review.ncl` to the required configuration, including platform and deployment details.
   Use the lab commit pinned in the course.
   Report each activity’s observed `result` in a record such as `rehearsal.observations."ACT@LAB-07//EX-04//compare" = { result = "Matched the expected count" }`.
-  Include draft activities by their report ID and qualify capability keys as `"CAP@LAB-07//EX-04//replay"`.
+  Include draft activities by their report ID.
 - In the `rehearsal` record, record `revision`, `observer`, the tested `build` and observed `environment`, measured `minutes` and unresolved `deviations`.
   Keep the actual configuration even when it differs from the target.
   A mismatch makes the run stale and missing configuration leaves it incomplete.
   The budget covers the scheduled investigation or defense work excluding the shared routine.
   Use `deviations = []` only after checking for discrepancies.
   Record a successful run as `verdict = "passed"`.
-- In `rehearsal.capabilities`, record each scheduled capability as `"provided"`, `"missing"` or `"unverified"`.
-  If there are no required capabilities, set `rehearsal.capabilities = {}` to record that review.
-  Only a complete run within budget with all capabilities provided can pass.
+  A passing run must cover every activity within budget and leave no unresolved deviations.
   Retain sensitive traces in the private repository.
 
 ## Review preparation before use
@@ -1129,9 +1122,8 @@ The additional rows in weeks 3, 4 and 7 record unknown roles and add no teaching
 
 ### Trace exercise prerequisites
 
-Open the [prerequisite review](../curriculum/prerequisites.md) to compare each scheduled exercise’s `requires` with earlier teaching.
-The exercise pages derive prior learning by walking operations in order, first within each activity and then across the exercise.
-Explicit lab entry requirements still apply independently.
+Open the [prerequisite review](../curriculum/prerequisites.md) to compare each exercise’s inferred entry requirements with earlier teaching.
+The review walks activities and operations in order, counting a requirement at entry when no earlier step in the exercise introduces or practises it.
 The report also shows activity assumptions and each operation’s `requires` at the point of use.
 Only earlier operations can prepare a later operation within the same activity.
 An unsequenced activity link cannot establish that order.

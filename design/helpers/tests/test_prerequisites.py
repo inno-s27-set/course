@@ -93,7 +93,9 @@ class PrerequisiteTests(unittest.TestCase):
         self.assertIn("OP@LAB-07//EX-03//ACT:inspect//run-poll-query · assume", render(self.plans, self.labs))
 
     def test_first_activity_cannot_supply_its_own_entry_requirement(self):
-        self.labs[7]["ACT@LAB-07//EX-03//predict"]["teaching"][ITEM] = "practise"
+        step = self.labs[7]["ACT@LAB-07//EX-03//predict"]
+        step["operations"][0]["requires"] = [ITEM]
+        step["teaching"][ITEM] = "practise"
         self.assertEqual(self.entry()[2], "Late")
         self.assertIn("guidance unknown", render(self.plans, self.labs))
 

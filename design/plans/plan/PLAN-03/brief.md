@@ -24,10 +24,6 @@ Restore the recovery fixture with PostgreSQL running and Ada’s A in poll 31.
 
 - ACT@LAB-03//EX-01//baseline · 5 min — Start the project and verify Ada’s A in poll 31.
 
-**Required capabilities**
-
-- CAP@LAB-03//EX-01//seed — Supply a healthy Compose project with Ada’s A in poll 31 and a keyed lookup.
-
 ### EX@LAB-03//EX-02
 
 2. Recover a stalled save · 10 min
@@ -39,16 +35,6 @@ No implementation available.
   Identify the project and service with `docker compose ps` and inspect recent service logs.
   Stop and start only the application normally.
   Retry the supplied curl save and verify the original record and database uptime.
-
-**Required capabilities**
-
-- CAP@LAB-03//EX-02//baseline — In a disposable local Compose project start with empty records at /backup and no mount covering /data.
-  Seed poll 31 with Ada’s A.
-  Capture IDs, uptimes and a successful lookup.
-  Inject a one-shot application hang on Bo’s B save.
-  Log the timeout.
-  Normal application stop and start resets its uptime.
-  Retry must save B while PostgreSQL keeps its ID, uninterrupted uptime and Ada’s A.
 
 ### EX@LAB-03//EX-03
 
@@ -88,20 +74,6 @@ Predict what [restart preserves](../../../../wiki/containers/storage.md#restart-
   Compare IDs and look up the same vote after each step.
   Inspect the mounts and trace the write to `/data` outside the mount at `/backup`.
   Compare the successful empty result with the supplied failed lookup.
-
-**Required capabilities**
-
-- CAP@LAB-03//EX-03//lookup — Save a distinctive vote and read the latest choice by poll and voter after each intervention.
-  Distinguish successful absence from an access error with no value.
-  Supply probes without exposing SQL, schema or accounts.
-- CAP@LAB-03//EX-03//replace — Replace only PostgreSQL with the same configuration and a fresh writable layer.
-  Only its ID changes and its uptime resets.
-  After readiness (31, Ada) is absent.
-  A separate unavailable-storage probe for the same key fails without changing the project.
-- CAP@LAB-03//EX-03//restart — From the healthy seed, restart only PostgreSQL.
-  Its uptime resets with the same ID.
-  After readiness (31, Ada) still returns A.
-  Application ID and uptime continue.
 
 ### EX@LAB-03//EX-04
 
@@ -154,20 +126,6 @@ Predict the lookup result and use the volume source to explain why an absent vot
   Use `./lab deploy`, verify the patched staging revision and repeat both tests with a fresh staging vote.
   Explain what automatic cleanup retains.
 
-**Required capabilities**
-
-- CAP@LAB-03//EX-04//lookup — Save a distinctive vote and read the latest choice by poll and voter after each intervention.
-  Distinguish successful absence from an access error with no value.
-  Supply probes without exposing SQL, schema or accounts.
-- CAP@LAB-03//EX-04//path — Expose effective PostgreSQL writes at /data, initially uncovered even by implicit volumes.
-  Inspect the project’s records source at /backup.
-  Patch it to /data and recreate PostgreSQL.
-  The discarded vote stays absent locally.
-- CAP@LAB-03//EX-04//retain — Save B for Ada in poll 32 locally, then repeat the full repaired comparison on independent staging.
-  After database replacement with records at /data, verify B and the same source.
-  With empty spare at /data verify absence, then reattach records and retrieve B.
-  Each replacement changes the database ID and resets its uptime while application ID and uptime continue.
-
 ## Other requirements
 
 - Lecture · isolate — Project the supplied timeline.
@@ -186,5 +144,5 @@ Predict the lookup result and use the volume source to explain why an absent vot
 - EX@LAB-03//EX-02 lacks a lab implementation.
 - EX@LAB-03//EX-03 lacks a lab implementation.
 - EX@LAB-03//EX-04 lacks a lab implementation.
-- Capability support remains unverified in this brief.
+- Software behavior remains unverified in this brief.
   Check behavior on the pinned build.
