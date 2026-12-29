@@ -122,7 +122,8 @@ def test_validation_uses_supplied_registry(example):
     from plans import validate_activity
 
     registry = load_registry(HELPERS.parent)
-    activity = example["activity"]
+    activity = example["activity"].copy()
+    del activity["support"]
     level = activity["operations"][0]["practises"][-1]
     registry["levels"].remove(level)
     with pytest.raises(ValueError, match="Unknown or conflicting operation references"):

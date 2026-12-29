@@ -160,7 +160,7 @@ def populate(db, plans, pilot, data, targets):
             for a in pilot["activities"]:
                 staff = a.get("actor") == "staff"
                 add(a["id"], "Demonstration" if staff else "Activity", a["task"],
-                    "Guidance · " + a["support"], minutes=a["minutes"])
+                    minutes=a["minutes"])
                 if staff:
                     continue
                 connect(key, "practice", [a["id"]])

@@ -74,8 +74,6 @@ def summary(plan, prefix, *, sections=False):
         if kind == "lab":
             for exercise in plan["exercises"].values():
                 lines += problem_lines(exercise)
-                for activity in exercise.get("activities", []):
-                    lines += problem_lines(activity)
         if "focus" in session:
             lines += [session["focus"], ""]
         if session.get("routine"):
@@ -384,7 +382,8 @@ def activity_table(steps, exercises):
             ref = step["exercise"]
             label += " · " + exercise_link(ref, exercises[ref])
         action = f"{label} · {step['id']} — {step['task']}"
-        support = step["support"]
+        support = step.get("support") or " · ".join(
+            op["support"] for op in step["operations"] if op.get("support"))
         if step.get("requires"):
             action += "<br>After " + ", ".join(step["requires"])
         for field, title in (("decisions", "Student decisions"), ("results", "Expected results"),

@@ -141,8 +141,9 @@ class KnowledgeDemandTests(unittest.TestCase):
 
     def test_lab_and_checkpoint(self):
         ref = "EX@LAB-03//EX-01"
-        index_activities(ref, [self.activity], self.registry, {})
         step = dict(self.activity, exercise=ref, id=activity_ref(ref, self.activity["id"]))
+        del step["support"]
+        index_activities(ref, [step], self.registry, {})
         plan = dict(id="PLAN-03", week=3, activities=[step], exercises={ref: {}},
                     checks=[dict(self.checks[0], checkpoint=ref)])
         course = analyze({3: plan})

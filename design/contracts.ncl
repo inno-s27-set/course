@@ -248,8 +248,7 @@ let LabStep = {
   troubleshooting | optional | AudienceSupport,
 }
 in
-let ActivityFields = fun extra => {
-  problem | optional | Problem,
+let LabActivity = {
   # `key` is the local slug; `id` is that slug or the full ACT@ identity.
   key | optional | LocalId,
   id
@@ -260,34 +259,36 @@ let ActivityFields = fun extra => {
   minutes | doc "Time allocated to this activity in minutes." | std.number.PosNat,
   requires | optional | Strings,
   task | doc "What participants do during this activity." | Text,
-  support | doc "Guidance or materials available for the task." | Text,
-  supplied | optional | Strings,
-  decisions | optional | Strings,
-  results | optional | Strings,
-  teaching | optional | Teaching,
   operation-scope | not_exported | default = null,
   operations-order | Order operations,
   operations
     | Operations operation-scope
-    | { _ : (Targets & ActivityStep & extra) }
+    | { _ : (Targets & ActivityStep & LabStep) }
     | { _ : Relationships },
 }
 in
-let Activity = ActivityFields {} in
 # The links must be a subsequence of the unique public headings. Filtering
 # also rejects repeated and unknown links without requiring every step to link.
-let StudentSectionOrder = std.contract.from_predicate (fun exercise =>
-  if !(std.record.has_field "activities" exercise) then true else
-  let steps = std.array.flat_map
-    (fun activity => Ordered activity.operations-order activity.operations)
-    (Ordered exercise.activities-order exercise.activities)
-  in
-  let links = std.array.flat_map (fun step =>
-    if std.record.has_field "student-section" step then [step.student-section] else []
-  ) steps in
-  let headings = std.array.map (fun section => section.heading) exercise.student.sections in
-  links == std.array.filter (fun heading => std.array.elem heading links) headings
-)
+let StudentSectionOrder =
+  std.contract.from_predicate (fun exercise =>
+    if !(std.record.has_field "activities" exercise) then
+      true
+    else
+      let steps =
+        std.array.flat_map
+          (fun activity => Ordered activity.operations-order activity.operations)
+          (Ordered exercise.activities-order exercise.activities)
+      in
+      let links =
+        std.array.flat_map
+          (fun step =>
+            if std.record.has_field "student-section" step then [step.student-section] else []
+          )
+          steps
+      in
+      let headings = std.array.map (fun section => section.heading) exercise.student.sections in
+      links == std.array.filter (fun heading => std.array.elem heading links) headings
+  )
 in
 let Activities = fun kind scope =>
   Named (fun name =>
@@ -348,8 +349,32 @@ let Software = {
   no-software | optional | Text,
 }
 in
+let LectureActivityFields = {
+  problem | optional | Problem,
+  key | optional | LocalId,
+  id
+    | std.string.Matches "^(%{Segment}|ACT@%{Scope}%{Segment})$"
+    | default
+    = key,
+  actor | optional | Choice ["student", "staff"],
+  minutes | doc "Time allocated to this activity in minutes." | std.number.PosNat,
+  requires | optional | Strings,
+  task | doc "What participants do during this activity." | Text,
+  support | doc "Guidance or materials available for the task." | Text,
+  supplied | optional | Strings,
+  decisions | optional | Strings,
+  results | optional | Strings,
+  teaching | optional | Teaching,
+  operation-scope | not_exported | default = null,
+  operations-order | Order operations,
+  operations
+    | Operations operation-scope
+    | { _ : (Targets & ActivityStep) }
+    | { _ : Relationships },
+}
+in
 let LectureActivity =
-  Activity
+  LectureActivityFields
   & Software
   & {
     actor | Choice ["student", "staff"],
@@ -410,9 +435,8 @@ in
   boppps-phase = BopppsPhase,
   sections = Sections,
   problem = Problem,
-  activity = std.contract.Sequence [Activity, ActivityActor],
-  activity-fields = Activity,
-  lab-activity-fields = ActivityFields LabStep,
+  activity = std.contract.Sequence [LectureActivityFields, ActivityActor],
+  lab-activity-fields = LabActivity,
   student-section-order = StudentSectionOrder,
   paired-activities =
     std.contract.from_predicate (fun owner =>

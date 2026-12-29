@@ -19,7 +19,8 @@ Students distinguish [concepts](glossary.md#concept) and use [principles](glossa
 
 An [activity](glossary.md#activity) organizes a stage of work.
 Its [operations](helpers/README.md#activity-operations) describe one expected path through that work.
-The activity supplies the situation, actor and support.
+The activity supplies the situation and actor.
+Lab operations describe the support available at each step.
 Each operation describes an action, its expected result and any [tools](glossary.md#tool) used.
 Students can take another path.
 A successful result alone cannot establish which path they took.
@@ -207,7 +208,7 @@ A first guided attempt can teach one item while assuming another.
 Even an explanation can require prior knowledge.
 
 For practice and checks, distinguish [guided practice](glossary.md#guided-practice) from [independent work](glossary.md#independent-work).
-Use the activity's `support` and the check's limits to describe planned help.
+Use the lab operation’s or lecture activity’s `support` and the check's limits to describe planned help.
 Record actual hints when judging a demonstration.
 Leave unspecified guidance unknown.
 Bloom level, grades and the presence of a check cannot establish independence.
@@ -406,7 +407,8 @@ A draft explicitly lacks an implementation.
 An implemented exercise identifies its directory in the lab revision pinned by the course.
 
 The [lab exercise specification](helpers/README.md#schedule-an-exercise) owns the goal and locally identified activities.
-Each activity gives a duration estimate, prompt, support, decisions, expected evidence and an ordered list of operations.
+Each activity gives a duration estimate, a task and an ordered list of operations.
+Each operation describes an action, its observable result and any support.
 Distinguish choices supplied by the instructor from those students make, including who selects the evidence.
 The lab maps exercise IDs to specs.
 Ascending IDs give the recommended order.
@@ -423,7 +425,7 @@ Assessment criteria and checker materials own grading requirements and cases.
 
 Review what students must understand to complete the task.
 Compare the exercise’s assumptions with earlier teaching and practice.
-Keep new learning in the activity’s teaching roles and explain which details the supplied interface hides.
+Record new learning on the relevant operations and explain which details the supplied interface hides.
 An assumption adds no teaching coverage.
 Remove complexity that serves no required capability or learning goal.
 
@@ -507,7 +509,7 @@ Derive the reverse lookup in the last column from that source, even when an inde
 
 Keep the starting situation, goal, decisions, observable result and variations in the [exercise record](helpers/README.md#schedule-an-exercise).
 Record minutes, prompts, support and evidence choices in the exercise specification for lab work and in the [lecture session](../lectures/lecture-07/session.ncl) and its material for lecture activities.
-Describe supplied choices in the activity’s task or support text.
+Describe supplied choices in the activity’s task or the relevant operation’s support text.
 [Split activities](helpers/README.md#schedule-an-exercise) when the decision, support, working state or expected evidence changes.
 
 - **Existing** describes current records, including draft plans and proposed catalogue entries.
@@ -517,7 +519,7 @@ Describe supplied choices in the activity’s task or support text.
 | Link                                                                                            | Meaning                                                                                      | Source                                                                                                              | Derived inverse                                |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | Lab schedules exercise                                                                          | A scheduled exercise supplies its local activities and checkpoint once.                      | [Schedule entry](helpers/README.md#schedule-an-exercise) in `lab.ncl`                                               | Order and exercise-owned time budget           |
-| Activity uses concept, principle or competency                                                  | Give a role for learning that spans the activity.                                            | Optional `activities[].teaching`                                                                                    | Activities by role                             |
+| Lecture activity uses concept, principle or competency                                          | Give a role for learning that spans the activity.                                            | Optional `activities[].teaching`                                                                                    | Activities by role                             |
 | Activity defines operation                                                                      | One expected sequence per activity. Each action belongs to that activity alone.              | Ordered [operations](helpers/README.md#activity-operations) in `activities[].operations`                            | Owning activity and position                   |
 | Operation requires, introduces or practises a concept, principle, competency or indicator level | Separate prior learning from planned teaching and practice.                                  | Local `requires`, `introduces` and `practises` lists                                                                | Scheduled actions by learning item and role    |
 | Check assesses indicator level                                                                  | The prompt can reveal this performance under the stated conditions.                          | Solution operations with explicit `assesses`, guidance and limitations                                              | Checks by indicator level                      |
@@ -530,7 +532,7 @@ Describe supplied choices in the activity’s task or support text.
 | Plan recommends reading                                                                         | A page supplies background.                                                                  | Optional instructor `notes` path and wiki `readings`                                                                | Plans pointing to a page                       |
 | Week identifies plan                                                                            | Each teaching week has one plan.                                                             | `PLAN-NN` uses the two-digit week number.                                                                           | Weekly plan                                    |
 | Principle relates concepts                                                                      | The rule depends on these distinctions.                                                      | Existing concept links in the principle statement                                                                   | Principles using a concept                     |
-| Problem motivates teaching                                                                      | Use the observations available to students at this point.                                    | [Local problem](helpers/README.md#define-a-problem) in a plan, session, exercise or activity                        | Evaluated occurrences and their locations      |
+| Problem motivates teaching                                                                      | Use the observations available to students at this point.                                    | [Local problem](helpers/README.md#define-a-problem) in a plan, session, exercise or lecture activity                | Evaluated occurrences and their locations      |
 | Lecture activity or check requires software                                                     | State what the activity needs or why it needs none.                                          | `software-need` or `no-software` on the activity                                                                    | Demonstrations and draft exercises to rehearse |
 | Check requires software                                                                         | Keep grading cases with the assessment or checker.                                           | `software-need` or `no-software` on the check                                                                       | Checks affected by a change                    |
 | Rehearsal tests an activity                                                                     | Evidence applies to the tested revision and environment.                                     | `rehearsal.observations` in the plan’s review, keyed by activity ID                                                 | Missing activity results                       |

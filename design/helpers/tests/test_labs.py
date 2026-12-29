@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from labs import load_lab, resolve
-from plans import HELPERS, export_nickel
+from plans import HELPERS, export_nickel, validate_activity
 from render.render_lab_readmes import generate
 
 
@@ -147,6 +147,24 @@ class LabTests(unittest.TestCase):
                     export_nickel(self.exercise)
                 with self.assertRaises(ValueError):
                     load_lab(self.lab)
+
+    def test_lab_activity_rejects_lecture_fields(self):
+        source = self.exercise.read_text()
+        step = export_nickel(self.exercise)["activities"][0]
+        for field in (
+            'support = "Diagram."',
+            'supplied = ["Script"]',
+            'decisions = ["Which row?"]',
+            'results = ["Two rows"]',
+            'teaching = {}',
+            'problem = { context = "Poll", observed = "A", expected = "B", stakes = "Wrong vote" }',
+        ):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(ValueError, "Invalid lab activity fields"):
+                    validate_activity({**step, field.split()[0]: None}, False, step["id"])
+                self.exercise.write_text(source.replace("predict = {", "predict = { " + field + ",", 1))
+                with self.assertRaises(ValueError):
+                    export_nickel(self.exercise)
 
     def test_named_members_and_orders_are_required(self):
         source = self.exercise.read_text()
@@ -475,7 +493,7 @@ class LabTests(unittest.TestCase):
             (self.exercise, 'requires = ["predict"]', 'requires = ["later"]', "later"),
             (self.exercise, 'guidance = "guided"', 'guidance = "guided", assesses = ["absent"]', "contract"),
             (self.exercise, "r.tools.psql", '"TOOL@TOPIC:database//unknown"', "TOOL@TOPIC:database//unknown"),
-            (self.exercise, "r.tools.psql", "concept", "contract"),
+            (self.exercise, "r.tools.psql", "r.concepts.composite-key", "contract"),
             (self.exercise, 'requires = {}', 'requires = { concepts = ["OP@LAB-07//EX-03//ACT:inspect//missing"] }', "contract"),
             (self.exercise, 'requires = {}', 'requires = { competencies = ["CMP:missing"] }', "CMP:missing"),
             (self.exercise, 'practises = {}', 'practises = { concepts = [r.concepts.composite-key, r.concepts.composite-key] }', "contract"),

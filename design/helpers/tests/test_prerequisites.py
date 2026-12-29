@@ -22,7 +22,7 @@ class PrerequisiteTests(unittest.TestCase):
         return next(row for row in trace(self.plans, self.labs) if row[1].role == "entry")
 
     def test_assumption_stack_and_unscheduled_proposal_give_no_credit(self):
-        self.labs[7]["EX@LAB-07//EX-99"] = {"activities": [{"teaching": {ITEM: "guided"}}]}
+        self.labs[7]["EX@LAB-07//EX-99"] = {"activities": [{"operations": [{"practises": [ITEM], "role": "guided"}]}]}
         self.plan["lecture"] = {"focus": "Composite keys", "mentioned-tools": ["TOOL@TOPIC:backend//fastapi"]}
         item, use, status, events = self.entry()
         self.assertEqual((item, use.source, use.order, status), (ITEM, "EX@LAB-07//EX-03", 3, "Missing"))
@@ -38,14 +38,15 @@ class PrerequisiteTests(unittest.TestCase):
     def test_draft_before_implemented_exercise(self):
         self.labs[7]["EX@LAB-07//EX-01"] = {
             "draft": True,
-            "activities": [{"id": "demo", "teaching": {ITEM: "introduce"}}],
+            "activities": [{"id": "demo", "operations": [{"id": "show", "introduces": [ITEM]}]}],
         }
         _, use, status, events = self.entry()
         self.assertEqual((use.order, status), (2, "Missing"))
         self.assertEqual(events[0].source, "ACT@LAB-07//EX-01//demo")
 
     def test_sibling_exercise_cannot_supply_required_learning(self):
-        self.labs[7]["ACT@LAB-07//EX-01//trace"]["teaching"][ITEM] = "independent"
+        op = self.labs[7]["ACT@LAB-07//EX-01//trace"]["operations"][0]
+        op.update(practises=[ITEM], role="independent")
         self.assertEqual(self.entry()[2], "Missing")
         self.lab["exercises"] = dict(reversed(self.lab["exercises"].items()))
         _, use, status, events = self.entry()
@@ -94,8 +95,7 @@ class PrerequisiteTests(unittest.TestCase):
 
     def test_first_activity_cannot_supply_its_own_entry_requirement(self):
         step = self.labs[7]["ACT@LAB-07//EX-03//predict"]
-        step["operations"][0]["requires"] = [ITEM]
-        step["teaching"][ITEM] = "practise"
+        step["operations"].append(dict(id="use-key", requires=[], practises=[ITEM], role="practise"))
         self.assertEqual(self.entry()[2], "Late")
         self.assertIn("guidance unknown", render(self.plans, self.labs))
 

@@ -26,7 +26,6 @@ def index_activities(scope, activities, registry, index):
         if isinstance(step["id"], str) and step["id"].startswith("ACT@") and step["id"] != ref:
             raise ValueError(f"{ref}: expected {ref}, found {step['id']}")
         check_refs(ref, step.get("requires", []), earlier)
-        check_refs(ref, step.get("teaching", {}), registry["items"])
         validate_activity(step, lecture=False, step_ref=ref, registry=registry)
         for op in step["operations"]:
             check_refs(ref, (item for item, _ in operation_learning(op)), registry["items"] | registry["levels"])

@@ -21,7 +21,9 @@ class OperationLevelTests(unittest.TestCase):
     def test_worked_activity(self):
         registry = load_registry(HELPERS.parent)
         registry["items"] = set(registry["concepts"].values()) | set(registry["principles"].values())
-        index_activities("EX@LAB-07//EX-01", [self.step], registry, {})
+        lab_step = self.step.copy()
+        del lab_step["support"]
+        index_activities("EX@LAB-07//EX-01", [lab_step], registry, {})
         self.assertEqual(entry_requirements([self.step]), [INTERMEDIATE])
         course = analyze(self.plans)
         expected = [("LVL@CMP:inspect-stored-state//select-record/basic", "introduce", "unknown"),

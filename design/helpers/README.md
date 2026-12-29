@@ -381,7 +381,7 @@ Use a Nickel import if two activities need exactly the same observations.
 > ```
 
 The [contract](../contracts.ncl) adds `kind = 'Problem` on export.
-The lab exercise and activity contracts apply it to the optional `problem` field automatically.
+The lab exercise and lecture activity contracts apply it to the optional `problem` field automatically.
 For a different field in an open record, apply `contracts.problem` explicitly.
 
 Run `uv run python -B design/helpers/problems.py` from the course root to list cases as JSON.
@@ -469,7 +469,7 @@ A lecture may have its own title.
 Import the private lab schedule directly as `lab`.
 Weekly pages link to its generated `TA.md`, including draft previews.
 Keep the [shared routine](../../labs/README.md) in the private checkout and write [interventions and evidence limits](../labs/README.md#link-instructions-to-operations) in the exercise.
-Use activity support to describe the conditions of practice for curriculum review.
+Use lab operation support to describe the conditions of practice for curriculum review.
 Keep [release rehearsals](../labs/lifecycle.md#release-rehearsals) and [assessment rules](../assessment/assessment.md) in the course.
 The supervised lab and defense link to the exam rules with `exam-reference` relative to `design/`.
 
@@ -567,8 +567,8 @@ A missing mapping may reflect an incomplete draft.
 
 The lecture session and its materials own demonstrations, prompts and timing.
 The schedule owns the session budget, any routine opt-out and exercise imports.
-Each exercise owns its budget, tasks, supplied resources, support, results and checkpoint questions.
-Select an activity by key with `source.activities.inspect` and join its supplied resources with `teaching.resources`.
+Each exercise owns its budget, instructions, activities and checkpoint questions.
+Select an activity by key with `source.activities.inspect` and read its ordered operations for support and expected results.
 Keep weekly context and sequencing in the plan.
 Record evidence limits on the check and classify tools on each solution operation.
 
@@ -635,7 +635,7 @@ Drafts may omit the checkpoint and show an incomplete status until they have at 
 An empty checkpoint is invalid even on a draft.
 Quiz questions use the opening quiz time and have no exercise checkpoint.
 
-Give each activity positive integer `minutes`, a `task`, `support` and an ordered list of `operations`.
+Give each activity positive integer `minutes`, a `task` and an ordered list of `operations`.
 Define each step as a field of `activities` using a local kebab-case name.
 Put `activities-order` immediately above that record and list every field name exactly once in teaching order.
 The Python export helper turns `activities`, `operations` and `checks` into arrays in the specified order.
@@ -647,7 +647,12 @@ Existing lab entries default to students.
 Optional `requires` lists earlier activity keys within the same lecture or exercise.
 Follow the [splitting guidance](#schedule-an-exercise) when the decision or support changes.
 
-Use arrays of short descriptions for `supplied` choices, `decisions` left to students and expected `results`.
+For labs, put the optional `problem` on the exercise.
+Describe supplied materials in the instructions and decisions in the relevant actions.
+Record each operation’s `result`, learning relationships and optional `support`.
+
+Lecture activities require `support`.
+In lectures, use arrays of short descriptions for `supplied` choices, `decisions` left to students and expected `results`.
 Omit an array for unknown detail.
 An empty array means the author reviewed the field and found none.
 Keep staff demonstrations to exposure and assumptions.
@@ -697,7 +702,7 @@ Use `contracts.demonstration`, `contracts.learning-operation` or `contracts.asse
 Define a nonempty `operations` record in the [activity source](#scheduling-activities).
 List every field name exactly once in `operations-order` immediately above that record.
 The helper exports the `operations` array in that order.
-The activity supplies the actor, task, time budget and support.
+The activity supplies the actor, task and time budget.
 Keep an action separate when its result, required knowledge, tools or guidance matter for review.
 Include predictions and explanations that can be shown on paper.
 
@@ -740,7 +745,7 @@ A solution operation assesses its targets with the check’s guidance.
 
 Use optional `tools.details` entries to specify a listed tool’s `scope`, `scope_id`, `performance`, `support`, `source` or passage `locator`.
 Give each tool at most one entry.
-A tool inherits operation or activity support unless its entry specifies other help.
+A tool inherits operation or lecture activity support unless its entry specifies other help.
 A locator narrows the source or, by default, the activity or check reference.
 
 > **Example — Reading the weekly tool reports.**
@@ -758,10 +763,10 @@ Give an item one role per operation.
 Each `knowledge` entry refines an item already listed in a relationship.
 An annotated prerequisite remains a demand.
 Instructor explanations count as exposure.
-Keep broad activity links in `teaching` when the source leaves the action or proficiency level unresolved.
+Keep broad lecture activity links in `teaching` when the source leaves the action or proficiency level unresolved.
 
-Describe assistance in `support` on the activity or operation.
-An operation inherits activity support unless it specifies its own.
+Describe assistance in `support` on the operation.
+Lecture operations inherit activity support unless they specify their own.
 Use `changed-case` on activity operations when the comparison is known.
 In checks, describe the actual scenario in the prompt and solution.
 
@@ -879,10 +884,6 @@ let r = import "../../../../../design/registry.ncl" in
     compare = {
       minutes = 15,
       task = "Choose a pair that distinguishes the candidates and compare their results.",
-      support = "Supply a runner.",
-      supplied = ["Original case and two candidates"],
-      decisions = ["Which input separates the candidates?"],
-      results = ["A verdict for each candidate supported by predicted and observed counts"],
       operations-order = ["predict-tallies", "run-candidates"],
       operations = {
         predict-tallies = {
@@ -894,6 +895,7 @@ let r = import "../../../../../design/registry.ncl" in
           practises = { levels = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic] },
         },
         run-candidates = {
+          support = "Supply a runner.",
           action = "Run the supplied candidates on that pair.",
           result = "Only one output agrees with the rule.",
           role = "guided",
@@ -938,7 +940,7 @@ Use CONCEPT, PRIN and CMP IDs from the catalogues.
 Membership and reading links never supply teaching roles.
 
 - List lecture exposure in `lecture.introduce`.
-- For learning across an activity, use `teaching`, for example `teaching = { "%{r.principles.replacement-reuses-mounted-data.id}" = "guided" }`.
+- For learning across a lecture activity, use `teaching`, for example `teaching = { "%{r.principles.replacement-reuses-mounted-data.id}" = "guided" }`.
   Record narrower links on the [operation](#activity-operations) where they apply.
   Activity `requires` orders earlier activities.
   Operation `requires` names prior learning.
@@ -958,7 +960,7 @@ Keep editorial status, build availability and observed support separate.
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | Outline                      | Expected scope and time budgets                                                                                          |
 | Learning design              | Practice mapped to indicator levels. Checks have evidence, limits, a classification and a reviewed proficiency mapping.  |
-| Activity design              | Scheduled work with support, supplied choices, decisions, results and tools for operations and sampled checks            |
+| Activity design              | Scheduled work, lecture activity details and tools for operations and sampled checks                                     |
 | Implementation specification | Scheduled exercise implementations and direct software needs for lectures, draft exercises and checks                    |
 | Rehearsal                    | Instructor acceptance and a timed walkthrough on the matching build and environment with observations for every activity |
 

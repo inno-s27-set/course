@@ -847,19 +847,9 @@ def validate_operation(op, actor, location, registry=None):
     validate_targets(op, registry if registry is not None else load_registry(HELPERS.parent))
 
 
-def validate_activity(step, lecture, step_ref, registry=None):
-    ident = step["id"]
-    slug = ident.split("//")[-1] if isinstance(ident, str) else ""
-    if not isinstance(ident, str) or not ACTIVITY_ID.fullmatch(ident) or step.get("key", slug) != slug:
-        raise ValueError(f"Invalid activity key at {ident}")
-    actor = step.get("actor", None if lecture else "student")
-    if actor not in ("staff", "student"):
-        raise ValueError(f"Invalid actor at {ident}")
-    if type(step.get("minutes")) is not int or step["minutes"] <= 0:
-        raise ValueError(f"Invalid duration at {ident}")
-    for field in ("task", "support"):
-        if not isinstance(step.get(field), str) or not step[field].strip():
-            raise ValueError(f"Missing {field} at {ident}")
+def validate_lecture_details(step, actor, ident):
+    if not isinstance(step.get("support"), str) or not step["support"].strip():
+        raise ValueError(f"Missing support at {ident}")
     for field in ("decisions", "supplied", "results"):
         if field in step and not distinct(step[field]):
             raise ValueError(f"Invalid {field} at {ident}")
@@ -877,6 +867,26 @@ def validate_activity(step, lecture, step_ref, registry=None):
             if (not isinstance(role, str) or role not in ACTIVITY_ROLES
                     or actor == "staff" and role not in ("introduce", "assume")):
                 raise ValueError(f"Invalid teaching role at {ident}: {role}")
+
+
+def validate_activity(step, lecture, step_ref, registry=None):
+    ident = step["id"]
+    slug = ident.split("//")[-1] if isinstance(ident, str) else ""
+    if not isinstance(ident, str) or not ACTIVITY_ID.fullmatch(ident) or step.get("key", slug) != slug:
+        raise ValueError(f"Invalid activity key at {ident}")
+    actor = step.get("actor", None if lecture else "student")
+    if actor not in ("staff", "student"):
+        raise ValueError(f"Invalid actor at {ident}")
+    if type(step.get("minutes")) is not int or step["minutes"] <= 0:
+        raise ValueError(f"Invalid duration at {ident}")
+    if not isinstance(step.get("task"), str) or not step["task"].strip():
+        raise ValueError(f"Missing task at {ident}")
+    if lecture:
+        validate_lecture_details(step, actor, ident)
+    else:
+        removed = {"problem", "support", "supplied", "decisions", "results", "teaching"} & step.keys()
+        if removed:
+            raise ValueError(f"Invalid lab activity fields at {ident}: {sorted(removed)}")
     ops = activity_operations(step)
     legacy = {"no-operation", "operation-tools", "no_operation", "operation_tools"}
     if not isinstance(ops, list) or not ops or legacy & step.keys():

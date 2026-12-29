@@ -1,6 +1,5 @@
 let r = import "../../../../../../registry.ncl" in
 let Exercise = import "../../../../../../labs/exercise.ncl" in
-let state = r.concepts.current-state-and-event-history.id in
 {
   minutes = 45,
   checkpoint = {
@@ -34,6 +33,7 @@ let state = r.concepts.current-state-and-event-history.id in
       operations-order = ["read-starting-poll"],
       operations = {
         read-starting-poll = {
+          support = "Display the starting page.",
           action = "Read the starting poll aloud.",
           result = "The group identifies the seeded poll.",
           role = "guided",
@@ -44,24 +44,22 @@ let state = r.concepts.current-state-and-event-history.id in
       },
       minutes = 5,
       task = "Read the seeded poll aloud.",
-      support = "Display the starting page.",
     },
     trace = {
       operations-order = ["annotate-events"],
       operations = {
         annotate-events = {
+          support = "Model the first change.",
           action = "Annotate the printed events.",
           result = "The trace shows the order of changes.",
           role = "guided",
           requires = {},
-          practises = {},
+          practises = { concepts = [r.concepts.current-state-and-event-history] },
           tools.supporting = [],
         },
       },
       minutes = 40,
       task = "Annotate each event.",
-      support = "Model the first change.",
-      teaching = { "%{state}" = "guided" },
     }
   },
 } | Exercise

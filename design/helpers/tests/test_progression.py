@@ -172,7 +172,7 @@ class PilotProgressionTests(unittest.TestCase):
         self.assertIn("| Checks | explain | guided", self.row(item, "CHECK:mount-demo//inspect-mount]"))
 
     def test_supplied_request_and_explanation_are_distinct(self):
-        self.assertIn("| Practises | unknown | guided", self.row("ACT@LAB-04//EX-02//probe]", "#loopback-address)"))
+        self.assertIn("| Practises | unknown | guided", self.row("//explain-destinations]", "#loopback-address)"))
         item = "#loopback-only-publication)"
         self.assertIn("| Practises | explain | guided", self.row(item, "//explain-destinations]"))
         self.assertIn("| Checks | explain | guided", self.row(item, "CHECK:route-demo//explain-results]"))

@@ -42,7 +42,6 @@ class TopicTests(PlanTestCase):
         self.assertIn("| ACT@LAB-07//EX-03//compare | 2. Guided practice |", pages[self.records / "PLAN-07/README.md"])
         plans["count"]["lecture"].pop("activities")
         for step in plans["count"]["activities"]:
-            step.pop("teaching", None)
             for op in step["operations"]:
                 op.update(requires=[], practises=[])
                 op.pop("introduces", None)
@@ -194,9 +193,9 @@ class TopicTests(PlanTestCase):
         loaded = load_plans(self.root)
         for group, field, value, error in [
             ("lecture", "introduce", ["CONCEPT@TOPIC:database//unknown"], "CONCEPT@TOPIC:database reference"),
-            ("activities", "teaching", {"PRIN@TOPIC:database//unknown": "guided"}, "PRIN@TOPIC:database reference"),
-            ("activities", "teaching", {"CONCEPT@TOPIC:containers/storage//named-volume": "graded"}, "teaching role"),
-            ("activities", "teaching", {"OP@LAB-07//EX-01//ACT:start//missing": "guided"}, "teaching item"),
+            ("lecture-step", "teaching", {"PRIN@TOPIC:database//unknown": "guided"}, "PRIN@TOPIC:database reference"),
+            ("lecture-step", "teaching", {"CONCEPT@TOPIC:containers/storage//named-volume": "graded"}, "teaching role"),
+            ("lecture-step", "teaching", {"OP@LAB-07//EX-01//ACT:start//missing": "guided"}, "teaching item"),
             ("checks", "guidance", "graded", "Invalid solution"),
             ("solution", "assesses", ["CMP:missing"], "Invalid CMP reference: CMP:missing"),
             ("solution", "knowledge", [{"item": "CONCEPT@TOPIC:containers/storage//named-volume",
@@ -205,7 +204,9 @@ class TopicTests(PlanTestCase):
         ]:
             with self.subTest(group=group, value=value):
                 plans = deepcopy(loaded)
-                if group == "solution":
+                if group == "lecture-step":
+                    record = plans["persistence"]["lecture"]["activities"][0]
+                elif group == "solution":
                     record = plans["persistence"]["checks"][0]["operations"][0]
                 else:
                     records = plans["persistence"][group]

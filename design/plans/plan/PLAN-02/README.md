@@ -405,9 +405,9 @@ The 180-minute lab includes 100 minutes for the 4 exercises and 80 minutes for t
 
 ### 1. Start the baseline · 10 minutes
 
-| Minutes | Action and expected observation                                                                                                                                                                                                                                                                                                                           | Support and pilot notes                                                                            |
-| ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-|      10 | **Student practice** · [EX@LAB-02//EX-01 · 1. Start the baseline](brief.md#exlab-02ex-01) · ACT@LAB-02//EX-01//baseline — Identify the baseline and follow both links from the list.<br>**Student decisions** · Do both links return the intended poll on the parent?<br>**Expected results** · Two matching destinations and counts with the parent SHA. | One worked evidence row.<br>**Supplied choices** · Release SHA, parent command and expected counts |
+| Minutes | Action and expected observation                                                                                                                                                      | Support and pilot notes  |
+| ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ |
+|      10 | **Student practice** · [EX@LAB-02//EX-01 · 1. Start the baseline](brief.md#exlab-02ex-01) · ACT@LAB-02//EX-01//baseline — Identify the baseline and follow both links from the list. | One worked evidence row. |
 
 **Exercise checkpoint**
 
@@ -446,9 +446,9 @@ Accept other methods, tools and orders that establish the expected outcome.
 
 ### 2. Trace the regression · 25 minutes
 
-| Minutes | Action and expected observation                                                                                                                                                                                                                                                                                                                                                                     | Support and pilot notes                                                                                              |
-| ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-|      25 | **Student practice** · [EX@LAB-02//EX-02 · 2. Trace the regression](brief.md#exlab-02ex-02) · ACT@LAB-02//EX-02//trace — Trace Ana’s overwrite and compare both responses with the parent and the supplied diff.<br>**Student decisions** · Did the tally or the destination change?<br>**Expected results** · The second write keeps B but the changed link takes 17 to 18 while 18 stays correct. | Hints about LINKS and the latest assignment.<br>**Supplied choices** · Parent and fault SHAs, vote history and probe |
+| Minutes | Action and expected observation                                                                                                                                                                                  | Support and pilot notes                      |
+| ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+|      25 | **Student practice** · [EX@LAB-02//EX-02 · 2. Trace the regression](brief.md#exlab-02ex-02) · ACT@LAB-02//EX-02//trace — Trace Ana’s overwrite and compare both responses with the parent and the supplied diff. | Hints about LINKS and the latest assignment. |
 
 **Exercise checkpoint**
 
@@ -487,9 +487,9 @@ Accept other methods, tools and orders that establish the expected outcome.
 
 ### 3. Review the correction · 35 minutes
 
-| Minutes | Action and expected observation                                                                                                                                                                                                                                                                                                                                                                                                          | Support and pilot notes                                                                                                |
-| ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-|      35 | **Student practice** · [EX@LAB-02//EX-03 · 3. Review the correction](brief.md#exlab-02ex-03) · ACT@LAB-02//EX-03//review — Apply the reverse patch, test both links, review in pairs and match each push log to its commit.<br>**Student decisions** · Is the approved change on main and which behavior did CI exercise?<br>**Expected results** · Only the mapping changes, the note stays local and each push checks the tally alone. | Diff checklist and marked checkout step.<br>**Supplied choices** · Correction, local note, protected fork and workflow |
+| Minutes | Action and expected observation                                                                                                                                                                                             | Support and pilot notes                  |
+| ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+|      35 | **Student practice** · [EX@LAB-02//EX-03 · 3. Review the correction](brief.md#exlab-02ex-03) · ACT@LAB-02//EX-03//review — Apply the reverse patch, test both links, review in pairs and match each push log to its commit. | Diff checklist and marked checkout step. |
 
 **Exercise checkpoint**
 
@@ -528,9 +528,9 @@ Accept other methods, tools and orders that establish the expected outcome.
 
 ### 4. Check staging · 30 minutes
 
-| Minutes | Action and expected observation                                                                                                                                                                                                                                                                                                                                                                                                   | Support and pilot notes                                                                                                      |
-| ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-|      30 | **Student practice** · [EX@LAB-02//EX-04 · 4. Check staging](brief.md#exlab-02ex-04) · ACT@LAB-02//EX-04//staging — Compare the laptop responses before and after deploying the merge to the VM.<br>**Student decisions** · Does each response identify the tested merge and satisfy the poll requirement?<br>**Expected results** · The stale build sends both links to 18 and the tested merge restores 17 without changing 18. | VM route, restart commands and evidence columns.<br>**Supplied choices** · Approved head, merge and run IDs plus both labels |
+| Minutes | Action and expected observation                                                                                                                                                                  | Support and pilot notes                          |
+| ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+|      30 | **Student practice** · [EX@LAB-02//EX-04 · 4. Check staging](brief.md#exlab-02ex-04) · ACT@LAB-02//EX-04//staging — Compare the laptop responses before and after deploying the merge to the VM. | VM route, restart commands and evidence columns. |
 
 **Exercise checkpoint**
 

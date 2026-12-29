@@ -35,7 +35,8 @@ A presenter’s diagram can be a result.
 Record what viewers should notice separately from any response they produce.
 
 For students, use `assume` for familiar work, `introduce` for discovery, `guided` or `independent` for the conditions of practice and `practise` when help is unknown.
-An operation can refine activity support with nonblank text and flag a changed case with a Boolean.
+An operation can describe support with nonblank text and flag a changed case with a Boolean.
+Lecture operations inherit support from their activity unless they specify their own.
 Checks supply their own guidance, expected response and limits.
 Neither help nor role supplies a missing target.
 

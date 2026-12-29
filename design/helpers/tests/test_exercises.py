@@ -49,14 +49,12 @@ class ExerciseTests(unittest.TestCase):
                 self.exercise.write_text(EX.replace(old, new))
                 self.plan()
 
-    def test_exercise_and_activity_problems_render_once(self):
+    def test_exercise_problem_renders_once(self):
         case = 'problem = { context = "Poll", observed = "%s", expected = "Tie", stakes = "Vote" },'
-        self.exercise.write_text(EX.replace("minutes = 100,", "minutes = 100," + case % "Wrong split")
-                                 .replace("minutes = 70,", "minutes = 70," + case % "Wrong total"))
+        self.exercise.write_text(EX.replace("minutes = 100,", "minutes = 100," + case % "Wrong split"))
         plans = load_plans(self.plans)
         page = views(plans, self.plans)[self.source.with_name("README.md")]
-        for observation in ("Wrong split", "Wrong total"):
-            self.assertEqual(page.count(observation), 1)
+        self.assertEqual(page.count("Wrong split"), 1)
 
     def test_weekly_intent_is_independent_of_scheduled_practice(self):
         self.assertNotIn("outcomes", self.plan())

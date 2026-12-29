@@ -195,9 +195,11 @@ When the exercise is ready, remove the draft field and complete the full contrac
    Give each activity one ordered list of [expected operations](../helpers/README.md#activity-operations) with the learning needed, introduced or practised at each step.
    Use registry references to identify the levels each operation practises and each check can assess.
    The [weekly review](../helpers/README.md#detailed-lab-plans) derives learning outcomes from practice.
-   Record teaching roles, support and estimated minutes.
+   Estimate minutes per activity.
+   Record the learning role, expected result and any support on each operation.
    An activity’s `requires` names earlier activity keys in the same exercise.
-   Give each activity a local `key` unique within the exercise and each operation a `key` unique within its activity.
+   Use unique record names for activities within each exercise and operations within each activity.
+   The contract derives each `key` from its record name.
    The schedule qualifies both IDs, so reordering steps preserves their identities.
 4. When activities are defined, their minutes must add up to the exercise budget.
    Set the session budget independently in `minutes`.

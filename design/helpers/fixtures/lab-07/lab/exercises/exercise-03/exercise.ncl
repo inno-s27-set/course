@@ -1,6 +1,5 @@
 let r = import "../../../../../../registry.ncl" in
 let Exercise = import "../../../../../../labs/exercise.ncl" in
-let concept = r.concepts.composite-key.id in
 {
   minutes = 45,
   autochecker-eligible = true,
@@ -50,26 +49,26 @@ let concept = r.concepts.composite-key.id in
       operations-order = ["sketch-current-rows"],
       operations = {
         sketch-current-rows = {
+          support = "Supply the column names.",
           student-section = "Predict",
           guidance.student = "Start with an empty table.",
           troubleshooting.instructor = "If they keep both choices, ask which row changed.",
           action = "Sketch the current rows.",
           result = "Ana has B and Ben has A.",
           role = "guided",
-          requires = {},
+          requires = { concepts = [r.concepts.composite-key] },
           practises = {},
           tools.supporting = [],
         },
       },
       minutes = 15,
       task = "Sketch the final rows.",
-      support = "Supply the column names.",
-      teaching = { "%{concept}" = "assume" },
     },
     inspect = {
       operations-order = ["run-poll-query", "record-evidence"],
       operations = {
         run-poll-query = {
+          support = "Supply a read-only connection and the query.",
           student-section = "Verify",
           guidance = {
             student = "Check which database you are connected to.",
@@ -96,7 +95,6 @@ let concept = r.concepts.composite-key.id in
       minutes = 30,
       requires = ["predict"],
       task = "Run the query and explain the rows.",
-      support = "Supply a read-only connection and the query.",
     },
   },
   instructor = { notes = "Discuss the overwritten row after collection." },
