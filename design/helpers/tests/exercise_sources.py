@@ -47,14 +47,14 @@ let contracts = import "../../../../../design/contracts.ncl" in
       minutes = 70,
       task = "Run the two candidates.",
       operations-order = ["run-both"],
-      operations.run-both = {action = "Run both.", result = "Two counts.", role = "guided", requires = {}, practises = {}, tools.supporting = [r.tools.python-interpreter]},
+      operations.run-both = {action = "Run both.", result = "Two counts.", role = "guided", requires = {}, practises = {}, tools.environment = [r.tools.python-interpreter]},
     },
     judge = {
       minutes = 30,
       requires = ["run"],
       task = "Give each verdict.",
       operations-order = ["compare-counts"],
-      operations.compare-counts = {action = "Compare counts.", result = "A verdict.", role = "guided", requires = {}, practises = {}, tools.supporting = []},
+      operations.compare-counts = {action = "Compare counts.", result = "A verdict.", role = "guided", requires = {}, practises = {}, tools.environment = []},
     },
   },
 }

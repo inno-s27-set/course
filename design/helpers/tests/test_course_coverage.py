@@ -111,6 +111,16 @@ class CoverageTests(unittest.TestCase):
             other = dict(use, scope="Original", scope_id=key)
             self.assertNotEqual(self.run_events(demo, other)[0].preparation, "sufficient")
 
+    def test_tool_preparation_requires_the_same_level(self):
+        tool = "TOOL@TOPIC:devshell//nix"
+        level = "LVL@CMP:run-known-revision//activate-shell/basic"
+        use = event("assume", dict(self.second, level=level), tool, performance="procedure")
+        for previous, expected in [(level, "sufficient"), (level.replace("/basic", "/advanced"), "unknown"),
+                                   (None, "unknown")]:
+            demo = event("demonstrate", dict(self.first, level=previous), tool)
+            demand, = self.run_events(demo, use)
+            self.assertEqual(demand.preparation, expected)
+
     def test_cross_week_indirect_demand_preserves_unknown_evidence(self):
         second = dict(id="PLAN-02", week=2)
         use = event("check", dict(plan="PLAN-02", location="exam", timing="week-end", anchor="Final"), "A")
@@ -243,7 +253,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_course_dependencies_and_background_privacy(self):
         course = load_course()
-        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 549})
+        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 565})
         for plan in course.plans.values():
             allowed = {q["id"] for q in plan.get("quiz-questions", [])}
             allowed.update(q["id"] for ex in plan.get("exercises", {}).values()
@@ -277,7 +287,7 @@ class CoverageTests(unittest.TestCase):
         prefix = "OP@LAB-03//EX-02//CHECK:recovery-demo//"
         self.assertCountEqual(
             [(e.at["operation"], e.item, e.role, e.guidance) for e in scheduled if e.item.startswith("TOOL@")],
-            [(prefix + "retry", "TOOL@TOPIC:networking//curl", "check", "guided"),
+            [(prefix + "retry", "TOOL@TOPIC:networking//curl", "mention", "guided"),
              (prefix + "compare-services", "TOOL@TOPIC:containers/storage//docker-compose", "check", "guided")])
         self.assertTrue(all(e.at["_position"] for e in scheduled))
 

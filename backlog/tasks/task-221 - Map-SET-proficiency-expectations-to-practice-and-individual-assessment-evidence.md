@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26T10:48:03Z'
+updated_date: '2026-12-29T21:54:42Z'
 labels:
   - curriculum
 dependencies:
@@ -40,3 +41,9 @@ A scheduled exercise can supply the very decision students are expected to make.
 - [ ] #3 Relevant checks pass, results and skipped checks are recorded, and affected documentation and generated files are current.
 - [ ] #4 Final summary states what changed and any remaining limitations or follow-ups.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-292 handoff. Review the seven pending indicators in design/curriculum/tool-indicators.md and expectations.md. Five have guided Basic opportunities in Labs 1 and 3. Changed cases are untimed, patch preservation and join multiplicity remain unresolved, and none has a new individual judgment. The sampled recovery comparison uses Compose as an example. The mount explanation, saved rows and supplied runners judge interpretation. Check the level, assistance and individual evidence before setting minimums. Grading is unchanged.
+<!-- SECTION:NOTES:END -->

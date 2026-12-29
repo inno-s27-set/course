@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 
 from plans import (
     check_requirements,
-    CURRICULUM, operation_tools, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
+    CURRICULUM, operation_tools, tool_claims, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
     export_nickel, load_plans, load_registry, knowledge_actions, operation_targets, operation_learning, operation_ref_for_step,
     operation_slug, qualify_activity, wiki_readings,
 )
@@ -68,8 +68,8 @@ def annotate(event, record, activity_support=""):
 
 
 def tool_event(op, item, role, at, guidance, support=""):
-    tools = op["tools"]
-    detail = next((d for d in tools.get("details", []) if d["item"] == item), {})
+    tools = op.get("tools", {})
+    detail = next((d for d in tools.get("evidence", []) if d["item"] == item), {})
     source = detail.get("source", at["anchor"])
     if "locator" in detail:
         source += " · " + detail["locator"]
@@ -78,6 +78,19 @@ def tool_event(op, item, role, at, guidance, support=""):
                  performance=detail.get("performance", "unknown"),
                  support=detail.get("support", op.get("support", support)),
                  changed_case=op.get("changed-case"))
+
+
+def tool_events(op, at, guidance, support="", staff=False):
+    roles = {"requires": "assume", "introduces": "demonstrate" if staff else "introduce",
+             "practises": "practise", "assesses": "check"}
+    claims = [c for c in tool_claims(op) if len(c.choices) == 1]
+    bound = {c.choices[0] for c in claims}
+    for tool in operation_tools(op) + op.get("tools", {}).get("optional", []):
+        if tool not in bound:
+            yield tool_event(op, tool, "mention", at, guidance, support)
+    for claim in claims:
+        point = dict(at, level=claim.level, relationship=claim.relationship)
+        yield tool_event(op, claim.choices[0], roles[claim.relationship], point, guidance, support)
 
 
 def scheduled_events(plan):
@@ -105,15 +118,9 @@ def scheduled_events(plan):
             yield emit(point, item, role)
         for op in step.get("operations", []):
             staff = step.get("actor") == "staff"
-            if "tools" in op:
-                at = dict(point, operation=op["id"])
-                guidance = op["role"] if op["role"] in ("guided", "independent") else "unknown"
-                target = "assume" if op["role"] == "assume" else "practise"
-                if staff:
-                    target = "demonstrate"
-                for tool in operation_tools(op):
-                    role = target if tool in op["tools"].get("targeted", []) else "mention"
-                    yield tool_event(op, tool, role, at, guidance, step.get("support", ""))
+            at = dict(point, operation=op["id"])
+            guidance = op["role"] if op["role"] in ("guided", "independent") else "unknown"
+            yield from tool_events(op, at, guidance, step.get("support", ""), staff)
             for item, role in operation_learning(op):
                 event = emit(dict(point, operation=op.get("id", "")), item, role)
                 if role == "assume" and op["role"] in ("guided", "independent"):
@@ -136,9 +143,7 @@ def scheduled_events(plan):
             for item in operation_targets(op):
                 details = check["sampling"] if item == check.get("competency") and "sampling" in check else {"guidance": guidance}
                 yield annotate(Event(item, "check", at, check["id"], **details), op)
-            for tool in operation_tools(op):
-                role = "check" if tool in op["tools"].get("targeted", []) else "mention"
-                yield tool_event(op, tool, role, at, guidance)
+            yield from tool_events(op, at, guidance)
 
 
 def local_evidence(plan):
@@ -373,6 +378,8 @@ def judge(path, cycle, history):
     need = path[-1]
     earlier, later, uncertain = [], [], []
     for event in history:
+        if need.item.startswith("TOOL@") and need.at.get("level") and event.at.get("level") != need.at["level"]:
+            continue
         if event is path[0] or event.evidence != need.evidence:
             continue
         order = compare(event.at, need.at)
@@ -405,7 +412,7 @@ def check_rollups(events):
         if event.role != "check" or "operation" not in at or "check" not in at:
             roots.append(event)
             continue
-        key = at["plan"], at["check"], event.item, event.evidence
+        key = at["plan"], at["check"], event.item, event.evidence, at.get("level")
         if key not in indices:
             indices[key] = len(roots)
             roots.append(event)

@@ -4,7 +4,7 @@
   status = "proposed",
   description = "Given a small supplied change and unrelated local edits, the student can prepare and verify the intended set of changes for review and trace the reviewed change into its target branch.",
   rationale = "A focused diff lets a teammate review the intended fix without accidentally publishing local configuration.",
-  indicators-order = ["compare-scope", "stage-edits", "review-diff", "trace-approval"],
+  indicators-order = ["compare-scope", "stage-edits", "review-diff", "trace-approval", "apply-and-reverse-patch"],
   indicators = {
     compare-scope = {
       action = "Compare local changes with the requested scope",
@@ -75,6 +75,25 @@
         advanced = {
           performance = "Reconstruct which approved edits reached the target after several overlapping merges and identify remaining uncertainty.",
           evidence = "Review history and target diffs with any unmatched edits and limits on attribution.",
+        },
+      },
+    },
+    apply-and-reverse-patch = {
+      action = "Apply or reverse a patch within the intended scope while preserving other work",
+      intrinsic = "TOOL@TOPIC:integration//git",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Follow a supplied round trip and explain the changes.",
+          evidence = "Show both checks and the two diffs at start, after application and after reversal, including empty results.",
+        },
+        intermediate = {
+          performance = "Choose direction and layers for a changed request among unrelated edits.",
+          evidence = "Annotate the before and after diffs to justify the exact hunks changed and preserved.",
+        },
+        advanced = {
+          performance = "Handle overlapping edits.",
+          evidence = "Show the conflicting context, a safe stop or verified partial result, both final diffs and which requested changes remain outstanding.",
         },
       },
     },

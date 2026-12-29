@@ -19,7 +19,7 @@ See the [Week 7 pilot decisions](curriculum/week-7.md) for the scheduled exercis
 Check [exercise prerequisites](curriculum/prerequisites.md) against earlier teaching and sampled checks.
 Use the [shared Nickel registry](helpers/README.md#shared-nickel-registry) to reference catalog records from lectures and labs.
 Review [planned tool exposure](curriculum/tools.md) across all weeks.
-See [which tool procedures students learn](curriculum/tool-procedures.md) for the pilot and the [indicator catalogue review](curriculum/tool-indicators.md) for adoption decisions.
+See the [indicator catalogue review](curriculum/tool-indicators.md) for tool decisions, the migration comparison and unresolved procedures.
 See how [data loss after redeployment](../wiki/examples/data-loss-after-redeployment.md) connects [concepts](../wiki/README.md#concepts) and [principles](../wiki/README.md#principles).
 Browse the [topics](../wiki/README.md#topics) and [tools](../wiki/README.md#tools) used in practice.
 Compare the [storage exercise requirements](plans/plan/PLAN-03/brief.md#exlab-03ex-03) with the [full pilot assessment](delivery/full-pilot.md).

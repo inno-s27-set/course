@@ -21,7 +21,7 @@ let basic = r.competencies.diagnose-discrepancy.indicators.explain-mechanism.lev
           result = "The mount list appears.",
           requires = {},
           practises = {},
-          tools.supporting = [r.tools.docker],
+          tools.environment = [r.tools.docker],
           support = "Copy the supplied command verbatim.",
         },
         predict = {

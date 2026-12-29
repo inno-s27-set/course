@@ -79,7 +79,7 @@ def first(events):
 def describe(event):
     at = event.at
     plan = at["plan"]
-    fields = [point(at), event.role, event.performance, event.guidance,
+    fields = [point(at), event.role, at.get("level"), event.performance, event.guidance,
               event.scope, event.support, event.source, event.reason]
     for use in event.occurrences:
         fields.append(" · ".join(filter(None, [use.at["operation"], ", ".join(use.actions)])))

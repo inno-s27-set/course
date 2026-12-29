@@ -1,6 +1,7 @@
 """Read the ordered teaching plans shared by the design reviews."""
 import copy
 from functools import cache
+from typing import NamedTuple
 import hashlib
 import json
 import os
@@ -387,12 +388,19 @@ def export_nickel(path, contract=None):
 def load_registry(design):
     path = design / "registry.ncl"
     registry = export_nickel(path if path.is_file() else HELPERS.parent / "registry.ncl")
-    registry["levels"] = {
-        level["id"]
-        for competency in registry["competencies"].values()
-        for indicator in competency["indicators"].values()
-        for level in indicator["levels"].values()
-    }
+    registry["levels"] = set()
+    registry["intrinsic"] = {}
+    tools = {term["id"] for term in registry["tools"].values()}
+    for competency in registry["competencies"].values():
+        for indicator in competency["indicators"].values():
+            levels = [level["id"] for level in indicator["levels"].values()]
+            registry["levels"].update(levels)
+            examples = indicator.get("examples", [])
+            if set(examples) - tools or "intrinsic" in indicator and (
+                    examples or indicator["intrinsic"] not in tools):
+                raise ValueError(f"Invalid indicator interfaces at {indicator['id']}")
+            if "intrinsic" in indicator:
+                registry["intrinsic"].update(dict.fromkeys(levels, indicator["intrinsic"]))
     for group in ("concepts", "principles", "tools", "competencies", "examples"):
         registry[group] = {key: term["id"] for key, term in registry[group].items()}
     registry["items"] = {ref for group in ("concepts", "principles", "competencies")
@@ -731,27 +739,67 @@ def validate_tool_list(record, field):
             raise ValueError(f"Invalid tool reference: {ref}")
 
 
+class ToolClaim(NamedTuple):
+    relationship: str
+    level: str
+    kind: str
+    choices: tuple[str, ...]
+
+
+@cache
+def intrinsic_tools():
+    return load_registry(HELPERS.parent)["intrinsic"]
+
+
+def tool_claims(op, registry=None):
+    """Yield one claim per bound performance, including evidence without a client."""
+    intrinsic = intrinsic_tools() if registry is None else registry["intrinsic"]
+    bindings = {b["level"]: tuple(b["choices"]) for b in op.get("tools", {}).get("bindings", [])}
+    for relationship in ("requires", "introduces", "practises", "assesses"):
+        for level in op.get(relationship, []):
+            if not level.startswith("LVL@"):
+                continue
+            if level in intrinsic:
+                yield ToolClaim(relationship, level, "intrinsic", (intrinsic[level],))
+            elif level in bindings:
+                choices = bindings[level]
+                kind = "one of" if len(choices) > 1 else "example" if choices else "supplied or saved"
+                yield ToolClaim(relationship, level, kind, choices)
+
+
 def operation_tools(op):
-    """Return the inventory in declaration order within each role."""
-    tools = op.get("tools", {})
-    return tools.get("supporting", []) + tools.get("targeted", [])
+    """Definite environment needs, independent of the evidence a learner supplies."""
+    return op.get("tools", {}).get("environment", [])
 
 
 def validate_operation_tools(op, registry):
     if "tools" not in op:
         return
     tools = op["tools"]
-    if not isinstance(tools, dict):
-        raise ValueError(f"Invalid tool roles at {op['id']}")
-    roles = {"supporting", "targeted"}
-    if not roles.intersection(tools) or tools.keys() - roles - {"details"}:
-        raise ValueError(f"Invalid tool roles at {op['id']}")
-    for role in roles:
-        validate_tool_list(tools, role)
-    refs = operation_tools(op)
-    if not distinct(refs) or registry is not None and set(refs).difference(registry["tools"].values()):
+    if (not isinstance(tools, dict) or "environment" not in tools
+            or tools.keys() - {"environment", "optional", "bindings", "evidence"}):
+        raise ValueError(f"Invalid tool selection at {op['id']}")
+    registry = registry if registry is not None else load_registry(HELPERS.parent)
+    known = set(registry["tools"].values())
+    for field in ("environment", "optional"):
+        validate_tool_list(tools, field)
+    refs = operation_tools(op) + tools.get("optional", [])
+    if not distinct(refs) or set(refs) - known:
         raise ValueError(f"Unknown or overlapping tools at {op['id']}")
-    details = tools.get("details", [])
+    bindings = tools.get("bindings", [])
+    available = {ref for rel in ("requires", "introduces", "practises", "assesses")
+                 for ref in op.get(rel, []) if isinstance(ref, str)} & registry["levels"]
+    available.difference_update(registry["intrinsic"])
+    if not isinstance(bindings, list):
+        raise ValueError(f"Invalid bindings at {op['id']}")
+    for binding in bindings:
+        if (not isinstance(binding, dict) or binding.keys() != {"level", "choices"}
+                or not isinstance(binding["level"], str) or binding["level"] not in available
+                or not distinct(binding["choices"]) or set(binding["choices"]) - known
+                or len(binding["choices"]) > 1 and set(binding["choices"]) & set(operation_tools(op))):
+            raise ValueError(f"Invalid tool binding at {op['id']}")
+        available.remove(binding["level"])
+    details = tools.get("evidence", [])
     fields = {"item", "scope", "scope_id", "performance", "support", "source", "locator"}
     seen = set()
     if not isinstance(details, list):
@@ -773,12 +821,11 @@ def assessed_tool_operations(check):
     complete = bool(ops)
     evidence = {}
     for op in ops:
-        tools = op.get("tools")
-        if not isinstance(tools, dict) or "targeted" not in tools:
+        if "tools" not in op:
             complete = False
-            continue
-        for ref in tools["targeted"]:
-            evidence.setdefault(ref, []).append(op)
+        for claim in tool_claims(op):
+            if claim.relationship == "assesses" and len(claim.choices) == 1:
+                evidence.setdefault(claim.choices[0], []).append(op)
     return evidence, complete
 
 

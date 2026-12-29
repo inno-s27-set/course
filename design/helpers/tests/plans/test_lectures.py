@@ -102,12 +102,12 @@ class LectureTests(PlanTestCase):
             (self.root / name).symlink_to(lecture / name)
         # Keep the lecture's relative imports intact when evaluating a modified session.
         text = (lecture / "session.ncl").read_text()
-        text = text.replace(" tools = { supporting = [], targeted = [] },", ' tools = { supporting = [], targeted = [r.tools.psql] },', 1)
-        text = text.replace("tools = { supporting = [], targeted = [r.tools.pgadmin] },", "", 1)
+        text = text.replace(" tools = { environment = [] },", ' tools = { environment = [r.tools.psql] },', 1)
+        text = text.replace("tools = { environment = [r.tools.pgadmin] },", "", 1)
         source.write_text(text)
         session = export_nickel(source)
         self.assertNotIn("tools", session["activities"][0]["operations"][0])
-        self.assertEqual(session["activities"][1]["operations"][0]["tools"]["targeted"], ["TOOL@TOPIC:database//psql"])
+        self.assertEqual(session["activities"][1]["operations"][0]["tools"]["environment"], ["TOOL@TOPIC:database//psql"])
         self.assertEqual(session["demonstrated-tools"], ["TOOL@TOPIC:database//pgadmin"])
 
     def test_lecture_slide_coverage(self):
@@ -149,7 +149,7 @@ class LectureTests(PlanTestCase):
                 "support": "Project the query.",
                 "teaching": {"CONCEPT@TOPIC:database//composite-key": "introduce"},
                 "operations": [dict(id="query-stored-choices", action="Query.", result="Rows.", role="introduce", requires=[],
-                                    introduces=["CMP:inspect-stored-state"], tools=dict(targeted=["TOOL@TOPIC:database//pgadmin"]))],
+                                    introduces=["CMP:inspect-stored-state"], tools=dict(environment=["TOOL@TOPIC:database//pgadmin"]))],
                 "supplied": ["Poll ID"],
             },
             {
@@ -162,7 +162,7 @@ class LectureTests(PlanTestCase):
                 "requires": ["model"],
                 "teaching": {"CONCEPT@TOPIC:containers/storage//container-writable-layer": "guided", "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer": "independent"},
                 "operations": [dict(id="predict-next-count", action="Predict.", result="One vote per voter.", role="guided", requires=[],
-                                    practises=[], tools=dict(targeted=[]))],
+                                    practises=[], tools=dict(environment=[]))],
                 "decisions": ["Which rows count?"],
                 "supplied": [],
                 "results": ["One vote per voter."],
@@ -202,7 +202,7 @@ class LectureTests(PlanTestCase):
         self.assertEqual(db.execute("SELECT sum(minutes) FROM item WHERE week=7").fetchone()[0], 100)
         uses, _ = coverage(plan, load_competencies()["pilot"], inventory())
         self.assertEqual([(u.category, u.source) for u in uses if u.tool == "TOOL@TOPIC:database//pgadmin"],
-                         [("Demonstrated", "lecture"), ("Demonstrated", "model")])
+                         [("Demonstrated", "lecture"), ("Mentioned", "model")])
 
     def test_empty_and_omitted_lecture(self):
         plans = load_plans(self.root)

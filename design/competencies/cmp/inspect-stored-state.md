@@ -69,3 +69,22 @@ These proposals do not change grading rules.
   When a read may lag, contrast successive observations and explain what they establish about storage and display.
   **Evidence.**
   Timed reads, supported predictions and limits on inferring what the user saw.
+
+### Join records on the intended keys and verify the number of matches per source record (`join-records`)
+
+**Example interfaces** TOOL@TOPIC:database//pgadmin, TOOL@TOPIC:database//psql
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Run a supplied join and explain the expected match count.
+  **Evidence.**
+  Show the predicate, original keys and matching right-hand IDs for each key.
+- **Intermediate.**
+  Select the predicate for a changed population and justify the expected cardinality.
+  **Evidence.**
+  Show the query and a per-key comparison that includes unmatched inputs.
+- **Advanced.**
+  Investigate missing or repeated matches despite an unchanged total.
+  **Evidence.**
+  Show unmatched keys, duplicate groups and a revised query, identifying any ambiguous associations the data cannot resolve.

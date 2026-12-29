@@ -70,3 +70,41 @@ These proposals do not change grading rules.
   When the request succeeds despite a reset uptime, reconcile the checks and explain what survived and what cannot be claimed.
   **Evidence.**
   Separate verdicts for availability, database continuity and vote preservation with evidence for each.
+
+### Restart or recreate the selected container and verify its lifecycle (`change-container`)
+
+**Example interfaces** TOOL@TOPIC:containers/storage//docker-compose
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Follow the specified operation and explain whether it replaced the instance.
+  **Evidence.**
+  Show both services’ IDs and start times before and after.
+- **Intermediate.**
+  Choose an operation for a changed configuration.
+  **Evidence.**
+  Justify it with the effective setting, identity transition and unaffected service’s start time.
+- **Advanced.**
+  Investigate unexpected dependency restarts.
+  **Evidence.**
+  Reconstruct affected instances from timestamps, events and IDs and identify gaps in continuity evidence.
+
+### Identify the live storage backing a service’s write path (`inspect-mount`)
+
+**Example interfaces** TOOL@TOPIC:containers/storage//docker-compose
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Inspect the supplied instance and explain whether its mount covers the write path.
+  **Evidence.**
+  Show instance ID, source, destination and write directory.
+- **Intermediate.**
+  Choose among mounts after a source change.
+  **Evidence.**
+  Justify the active store with resolved paths, the live source and a keyed readback.
+- **Advanced.**
+  Reconcile conflicting declarations and live mounts across replacements.
+  **Evidence.**
+  Align source history with instance IDs and readbacks and explain which missing data may still exist elsewhere.

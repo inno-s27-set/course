@@ -13,7 +13,10 @@ class CompetencyTests(unittest.TestCase):
     def setUp(self):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.design = Path(directory.name)
+        root = Path(directory.name)
+        (root / "wiki").symlink_to(HELPERS.parents[1] / "wiki")
+        self.design = root / "design"
+        self.design.mkdir()
         copy(HELPERS.parent / "contracts.ncl", self.design)
         copy(HELPERS.parent / "registry-ids.ncl", self.design)
         (self.design / "curriculum").mkdir()
@@ -207,6 +210,10 @@ class CompetencyTests(unittest.TestCase):
             overview.replace('action = "Choose a check", ', ""),
             overview.replace("Choose a check", " "),
             overview.replace("Act at advanced", "Act at basic"),
+            overview.replace(item, item + ', intrinsic = "TOOL@TOPIC:database//unknown"'),
+            overview.replace(item, item + ', examples = ["TOOL@TOPIC:database//unknown"]'),
+            overview.replace(item, item + ', intrinsic = "TOOL@TOPIC:database//psql", '
+                             'examples = ["TOOL@TOPIC:database//pgadmin"]'),
             overview.replace(item, item + ', support = "Hint"'),
             overview.replace(item, item + ', evidence = "Shared"'),
         ]

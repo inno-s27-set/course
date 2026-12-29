@@ -234,7 +234,7 @@ def test_exposure_prediction_and_support(tmp_path, registry):
         }} }}) | c.activity,
         (base & {{ id = "predict", actor = "student", operations-order = ["locate", "mark"], operations = {{
           locate = {{ action = "Locate.", result = "Found.", role = "assume",
-             requires = {{ concepts = [volume] }}, practises = {{}}, tools.targeted = [r.tools.docker] }},
+             requires = {{ concepts = [volume] }}, practises = {{}}, tools.environment = [r.tools.docker] }},
           mark = {{ action = "Mark.", result = "Marked.", role = "guided",
              requires = {{ concepts = [volume] }}, practises = {{ principles = [reuse] }},
              knowledge = [{{ item = reuse, actions = ["apply"] }}] }},
@@ -249,7 +249,7 @@ def test_exposure_prediction_and_support(tmp_path, registry):
     reuse = registry["principles"]["replacement-reuses-mounted-data"]
     plan = dict(id="PLAN-03", week=3, lecture=dict(activities=steps))
     assert [(e.item, e.role, e.actions) for e in scheduled_events(plan)] == [
-        (volume, "introduce", ()), (registry["tools"]["docker"], "assume", ()),
+        (volume, "introduce", ()), (registry["tools"]["docker"], "mention", ()),
         (volume, "assume", ()), (volume, "assume", ()), (reuse, "practise", ("apply",))]
     assert [(item, status) for item, _, status, _ in trace({3: plan}, {})] == [(volume, "Covered")] * 2
     index = tmp_path / "index.ncl"

@@ -44,6 +44,7 @@ class TopicTests(PlanTestCase):
         for step in plans["count"]["activities"]:
             for op in step["operations"]:
                 op.update(requires=[], practises=[])
+                op.get("tools", {}).pop("bindings", None)
                 op.pop("introduces", None)
                 op.pop("knowledge", None)
         pages = views(plans, self.root)
@@ -63,6 +64,7 @@ class TopicTests(PlanTestCase):
         for op in checks["CHECK@LAB-03//EX-04//mount-demo"]["operations"]:
             op.pop("knowledge", None)
             op["assesses"] = ["CMP:recover-service"]
+            op.get("tools", {}).pop("bindings", None)
         page = views(plans, self.root)[self.records / "PLAN-03/README.md"]
         self.assertIn("| CHECK@LAB-03//EX-02//recovery-demo | Demonstration (unknown) |", page)
         row = next(line for line in page.splitlines() if line.startswith("| CHECK@LAB-03//EX-04//mount-demo | Demonstration"))

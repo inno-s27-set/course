@@ -86,3 +86,22 @@ These proposals do not change grading rules.
   Reconstruct which approved edits reached the target after several overlapping merges and identify remaining uncertainty.
   **Evidence.**
   Review history and target diffs with any unmatched edits and limits on attribution.
+
+### Apply or reverse a patch within the intended scope while preserving other work (`apply-and-reverse-patch`)
+
+**Intrinsic interface** TOOL@TOPIC:integration//git
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Follow a supplied round trip and explain the changes.
+  **Evidence.**
+  Show both checks and the two diffs at start, after application and after reversal, including empty results.
+- **Intermediate.**
+  Choose direction and layers for a changed request among unrelated edits.
+  **Evidence.**
+  Annotate the before and after diffs to justify the exact hunks changed and preserved.
+- **Advanced.**
+  Handle overlapping edits.
+  **Evidence.**
+  Show the conflicting context, a safe stop or verified partial result, both final diffs and which requested changes remain outstanding.

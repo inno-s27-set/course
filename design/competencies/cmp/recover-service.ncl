@@ -7,7 +7,7 @@
     A demo can come back online after a full reset while the customer’s original data has disappeared.
     See the [containers example](../../plans/plan/PLAN-03/README.md#activity-schedule).
   "%,
-  indicators-order = ["capture-baseline", "isolate-restart", "verify-recovery"],
+  indicators-order = ["capture-baseline", "isolate-restart", "verify-recovery", "change-container", "inspect-mount"],
   indicators = {
     capture-baseline = {
       action = "Establish a recovery baseline",
@@ -60,6 +60,44 @@
         advanced = {
           performance = "When the request succeeds despite a reset uptime, reconcile the checks and explain what survived and what cannot be claimed.",
           evidence = "Separate verdicts for availability, database continuity and vote preservation with evidence for each.",
+        },
+      },
+    },
+    change-container = {
+      action = "Restart or recreate the selected container and verify its lifecycle",
+      examples = ["TOOL@TOPIC:containers/storage//docker-compose"],
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Follow the specified operation and explain whether it replaced the instance.",
+          evidence = "Show both services’ IDs and start times before and after.",
+        },
+        intermediate = {
+          performance = "Choose an operation for a changed configuration.",
+          evidence = "Justify it with the effective setting, identity transition and unaffected service’s start time.",
+        },
+        advanced = {
+          performance = "Investigate unexpected dependency restarts.",
+          evidence = "Reconstruct affected instances from timestamps, events and IDs and identify gaps in continuity evidence.",
+        },
+      },
+    },
+    inspect-mount = {
+      action = "Identify the live storage backing a service’s write path",
+      examples = ["TOOL@TOPIC:containers/storage//docker-compose"],
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Inspect the supplied instance and explain whether its mount covers the write path.",
+          evidence = "Show instance ID, source, destination and write directory.",
+        },
+        intermediate = {
+          performance = "Choose among mounts after a source change.",
+          evidence = "Justify the active store with resolved paths, the live source and a keyed readback.",
+        },
+        advanced = {
+          performance = "Reconcile conflicting declarations and live mounts across replacements.",
+          evidence = "Align source history with instance IDs and readbacks and explain which missing data may still exist elsewhere.",
         },
       },
     },

@@ -215,7 +215,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(moved["activities"][0]["id"], "ACT@LAB-07//EX-05//predict")
         self.schedule.write_text(schedule)
 
-        operation = '%s = { action = "Look.", result = "Rows.", role = "guided", requires = {}, practises = {}, tools.supporting = [] }'
+        operation = '%s = { action = "Look.", result = "Rows.", role = "guided", requires = {}, practises = {}, tools.environment = [] }'
         source = self.exercise.read_text()
         for keys in (["first", "second"], ["second", "first"], ["first", "first"]):
             ops = ", ".join(operation % key for key in ("first", "second"))
@@ -274,7 +274,7 @@ class LabTests(unittest.TestCase):
         exercise = index["EX@LAB-07//EX-03"]
         self.assertFalse({"environment", "stack", "software-requirements"} & lab.keys())
         self.assertFalse({"requires", "capabilities"} & exercise.keys())
-        self.assertEqual(index["ACT@LAB-07//EX-03//inspect"]["operations"][0]["tools"]["supporting"], ["TOOL@TOPIC:database//psql"])
+        self.assertEqual(index["ACT@LAB-07//EX-03//inspect"]["operations"][0]["tools"]["environment"], ["TOOL@TOPIC:database//psql"])
         self.assertEqual(index["ACT@LAB-07//EX-01//orient"]["minutes"], 5)
         self.assertEqual(sum(a["minutes"] for a in exercise["activities"]), 45)
         self.assertEqual(exercise["minutes"], 45)

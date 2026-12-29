@@ -118,12 +118,13 @@ let Objectives =
   ]
 in
 let ToolList = std.contract.Sequence [ Array (Direct ToolId), Unique] in
-let ClassifiedTools =
+let ToolSelection =
   std.contract.Sequence [
     {
-      supporting | optional | ToolList,
-      targeted | optional | ToolList,
-      details
+      environment | ToolList,
+      optional | optional | ToolList,
+      bindings | optional | Array { level | Direct LevelRef, choices | ToolList },
+      evidence
         | optional
         | Array {
           item | Direct ToolId,
@@ -137,18 +138,23 @@ let ClassifiedTools =
     },
     std.contract.from_predicate (fun tools =>
       let get = fun field => std.record.get_or field [] tools in
-      let refs = get "supporting" @ get "targeted" in
-      let items = std.array.map (fun d => d.item) (get "details") in
-      (std.record.has_field "supporting" tools || std.record.has_field "targeted" tools)
-      && refs == std.array.dedup refs
+      let levels = std.array.map (fun b => b.level) (get "bindings") in
+      let items = std.array.map (fun d => d.item) (get "evidence") in
+      let inventory = tools.environment @ get "optional" in
+      inventory == std.array.dedup inventory
+      && levels == std.array.dedup levels
       && items == std.array.dedup items
-      && std.array.all (fun item => std.array.elem item refs) items
+      && std.array.all (fun item => std.array.elem item inventory) items
+      && std.array.all (fun b =>
+        std.array.length b.choices < 2
+        || std.array.all (fun item => !(std.array.elem item tools.environment)) b.choices
+      ) (get "bindings")
     ),
   ]
 in
 let OperationTools =
   std.contract.custom (fun label value =>
-    std.contract.check (if std.is_record value then ClassifiedTools else ToolList) label value
+    std.contract.check (if std.is_record value then ToolSelection else ToolList) label value
   )
 in
 let LearningTargets = {
@@ -188,7 +194,9 @@ let Relationships =
     let has = fun field => std.record.has_field field op in
     let refs = get "requires" @ get "introduces" @ get "practises" @ get "assesses" in
     let annotations = std.array.map (fun entry => entry.item) (get "knowledge") in
-    has "requires"
+    let bindings = std.record.get_or "bindings" [] (std.record.get_or "tools" {} op) in
+    std.array.all (fun b => std.array.elem b.level refs) bindings
+    && has "requires"
     && (!(has "introduces") || op.introduces != [])
     && (if has "role" then has "introduces" || has "practises" else get "assesses" != [])
     && refs == std.array.dedup refs
@@ -209,7 +217,7 @@ let ActivityActor =
       (std.record.values step.operations)
   )
 in
-let Targets = SolutionStep & { knowledge | optional | Objectives, tools | optional | ClassifiedTools } in
+let Targets = SolutionStep & { knowledge | optional | Objectives, tools | optional | ToolSelection } in
 let AssessmentStep = Targets & { assesses | optional | OperationItems } in
 let ActivityStep = {
   id | ActivityOperationId,

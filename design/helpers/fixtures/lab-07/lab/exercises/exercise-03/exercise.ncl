@@ -57,7 +57,7 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
           role = "guided",
           requires = { concepts = [r.concepts.composite-key] },
           practises = {},
-          tools.supporting = [],
+          tools.environment = [],
         },
       },
       minutes = 15,
@@ -78,7 +78,7 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
           role = "guided",
           requires = {},
           practises = {},
-          tools.supporting = [r.tools.psql],
+          tools.environment = [r.tools.psql],
         },
         record-evidence = {
           student-section = "Evidence",

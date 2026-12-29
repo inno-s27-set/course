@@ -84,7 +84,7 @@ def material(event, plans):
     if citation.startswith(("design/", "labs/", "lectures/", "assessment/", "wiki/")):
         path = citation
     source = at.get("operation") or at.get("check") or at["anchor"]
-    context = [at.get("timing"), event.evidence]
+    context = [at.get("timing"), event.evidence, at.get("level")]
     if event.role in ("practise", "check") or event.guidance != "unknown":
         context.append(event.guidance if event.guidance != "unknown" else "guidance unknown")
     if event.performance != "unknown":

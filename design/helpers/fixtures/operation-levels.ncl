@@ -20,7 +20,7 @@ let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
       action = "Run the supplied query before and after the switch and explain the change.",
       result = "Ana’s choice changes from A to B for the same key.",
       role = "guided",
-      tools.supporting = [r.tools.psql],
+      tools.environment = [r.tools.psql],
       requires = {},
       practises = {
         principles = [
@@ -36,7 +36,7 @@ let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
       action = "Adapt the filter for poll 18 without hints and justify why its rows rule out a second update.",
       result = "The comparison isolates poll 18 and shows no change.",
       role = "independent",
-      tools.supporting = [r.tools.psql],
+      tools.environment = [r.tools.psql],
       practises = {},
       requires = { levels = [rows.intermediate], concepts = [r.concepts.composite-key] },
     },

@@ -59,7 +59,7 @@ class ReadinessTests(unittest.TestCase):
             return [gap for gap in design_gaps(self.plan, self.profiles)[2] if "assessed tools" in gap]
 
         self.assertEqual(gaps(), [])
-        del question["operations"][0]["tools"]["targeted"]
+        del question["operations"][0]["tools"]
         del check["operations"][0]["tools"]
         self.assertEqual(gaps(), [f"{question['id']} assessed tools unknown", f"{check['id']} assessed tools unknown"])
         self.profiles[check["id"]] = ["Proposed", "Practice"]

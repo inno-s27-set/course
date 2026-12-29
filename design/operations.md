@@ -81,17 +81,13 @@ Omitting both fields or supplying `introduces = {}` is invalid.
   Keep instructor actions out of student performance counts in the knowledge index.
   A prerequisite remains a demand even if its action is specified.
 - **Tools.**
-  Use [tool classifications](helpers/README.md#activity-operations) independently.
-  Omit `tools` when undecided.
-  Use `{ supporting = [], targeted = [] }` for no tools.
-  Supply at least one of the two lists, each with direct `r.tools` records.
-  List a tool once across both.
-  Optional `details` may refine each listed tool once.
-  Supporting use is a mention.
-  For targeted tools record modelling, assumed familiarity, practice or judgment from the actor, role and check guidance.
-  Tool evidence survives an empty practice record.
-  It cannot satisfy a required introduction or assessment target.
-  For a proposed tool-only check, identify the actual procedure to judge and review its catalogue fit before scheduling it.
+  Follow the [tool selection guide](helpers/README.md#activity-operations).
+  Omit `tools` when undecided and write `tools.environment = []` for a reviewed empty inventory.
+  List definite needs in `environment` and optional probes in `optional`.
+  Only exact levels in the four learning relationships can carry an interface claim.
+  An intrinsic interface follows the indicator automatically.
+  Use `bindings` for a local example, acceptable alternatives or supplied evidence.
+  An inventory entry, a broad competency or an evidence annotation alone confers no credit.
 - **Incidental solution steps.**
   Keep setup, navigation and cleanup in the parent instructions or the action of the judged step.
   Retain relevant prerequisites and tools there.
@@ -144,7 +140,8 @@ mark-surviving-records = {
 Keep Exercise 2’s `locate-handler` in sequence.
 Finding the handler enables the investigation.
 The student already needs code navigation.
-VS Code remains targeted with assumed familiarity.
+VS Code is the local editor.
+The broad prerequisite leaves editor proficiency unresolved.
 
 ```nickel
 locate-handler = {
@@ -153,7 +150,7 @@ locate-handler = {
   role = "assume",
   requires = { competencies = [r.competencies.locate-code] },
   practises = {},
-  tools = { supporting = [], targeted = [r.tools.vs-code] },
+  tools = { environment = [r.tools.vs-code] },
 },
 ```
 
@@ -173,7 +170,7 @@ start-and-launch = {
   action = "Check the checkout, start the database, build the client and launch the server with the revision label.",
   result = "The local page loads from the labelled run.",
   role = "guided",
-  tools = { supporting = [r.tools.git, r.tools.docker-compose, r.tools.uv, r.tools.pnpm], targeted = [] },
+  tools = { environment = [r.tools.git, r.tools.docker-compose, r.tools.uv, r.tools.pnpm] },
 },
 ```
 

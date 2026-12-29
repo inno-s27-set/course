@@ -9,7 +9,7 @@ let step = {
   ],
   assesses = { concepts = [r.concepts.published-port], principles = [r.principles.loopback-only-publication], levels = [r.competencies.trace-behavior.indicators.match-events.levels.basic] },
   requires = { concepts = [r.concepts.loopback-address] },
-  tools.supporting = [r.tools.curl],
+  tools.environment = [r.tools.curl],
 }
 in
 let question = {

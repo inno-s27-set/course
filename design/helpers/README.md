@@ -260,7 +260,7 @@ Define the tool or stack component in the relevant [wiki article](../../wiki/CON
 Set `kind = "tool"` and `course-term = true`.
 Use a unique field name under `tools` and supply the kind, title and definition.
 Rebuild the wiki with `uv run python -B wiki/build.py`, then regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
-Declare targeted and supporting tools on the operations where students use them.
+List environment needs on the operations where they occur.
 A deployed service alone earns no practice credit.
 Draft exercises without activities leave tool coverage unknown.
 
@@ -276,6 +276,7 @@ Students can read generated instructions without Nickel or the course checkout.
 [The registry](../registry.ncl) exposes `topics`, `examples`, `concepts`, `principles`, `tools` and `competencies`.
 The same renderer generates the [ID index](../registry-ids.ncl) used by operation contracts.
 This lets Nickel reject unknown references without importing competency records back into their own contracts.
+Competency indicators validate tools directly against wiki entries marked for course use so the registry can be rebuilt even when the ID index is stale.
 All bindings expose records.
 Use `.id` where a string reference is required.
 Use `r.tools.docker-compose.title` for a label and `r.tools.docker-compose.id` for a string reference.
@@ -570,7 +571,7 @@ The schedule owns the session budget, any routine opt-out and exercise imports.
 Each exercise owns its budget, instructions, activities and checkpoint questions.
 Select an activity by key with `source.activities.inspect` and read its ordered operations for guidance and expected results.
 Keep weekly context and sequencing in the plan.
-Record evidence limits on the check and classify tools on each solution operation.
+Record evidence limits on the check and review the environment for each solution operation.
 
 > **Example.**
 > In [Week 7](../plans/plan/PLAN-07/README.md#assessment-coverage), the baseline demonstration checks the starting state and request ID.
@@ -618,7 +619,7 @@ Describe each `action` and its observable `result`.
 Accept other tools, methods and orders that meet the criteria.
 Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, targets in `assesses` and tools in `tools`.
 The review derives objectives from these steps.
-Put explicitly assessed tools in `tools.targeted` on the relevant solution operation.
+Bind an assessed interface to an exact level in the solution operation’s `assesses`.
 Quiz questions can declare `software-need` or explain why none is needed in `no-software`.
 
 > **Example — Lecture Polls.**
@@ -658,7 +659,7 @@ Omit an array for unknown detail.
 An empty array means the author reviewed the field and found none.
 Keep staff demonstrations to exposure and assumptions.
 Schedule student decisions in a separate student activity.
-For paper predictions, give the expected response and set `tools = { supporting = [], targeted = [] }`.
+For paper predictions, give the expected response and set `tools = { environment = [] }`.
 Keep the anticipated path in the instructor material.
 The student prompt determines which steps to supply.
 
@@ -711,51 +712,58 @@ Include predictions and explanations that can be shown on paper.
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `action`, `result` | A specific action and its expected observable result                                                                                       |
 | `role`             | `assume` for a familiar action, `introduce` for a demonstration, `guided` or `independent` for practice, `practise` if guidance is unknown |
-| `tools`            | Classify selected tools as `supporting` or `targeted`. Omit when undecided.                                                                |
+| `tools`            | Record environment needs and local evidence bindings. Omit when undecided.                                                                 |
 | `requires`         | Prior knowledge, competencies or levels needed for this action                                                                             |
 | `introduces`       | Material modelled by staff or discovered by students                                                                                       |
 | `knowledge`        | Concept or principle records with an `item` reference and a nonempty list of distinct `actions`                                            |
 | `practises`        | Targets students apply with the stated guidance                                                                                            |
 
-Use direct registry references in both tool lists on activity and check operations.
-List each tool once per operation.
-Select `supporting` when a tool merely exposes a result or enables another task.
-It counts as a mention only.
-Select `targeted` when students should learn the tool procedure or the reviewer evaluates it.
-Staff model targeted tools.
-An assumption expects prior familiarity.
-Student practice inherits the operation’s guidance.
-A solution operation assesses its targets with the check’s guidance.
+Use direct `r.tools` records for each definite need in `tools.environment`.
+Include setup, clients and wrappers even when students follow supplied instructions.
+Use `tools.optional` for availability probes that need no installation.
+Keep the lists disjoint.
+An absent `tools` means unknown.
+An empty environment is a reviewed selection.
 
-> **Example — Recovering a development shell.**
-> Students follow instructions to reactivate the shell and run a supplied Docker availability probe.
-> The procedure they practise is Nix reactivation.
+A catalogue indicator can name one registered `intrinsic` tool ID or list registered `examples`.
+Only the intrinsic interface follows every exact level automatically.
+Catalogue examples never select a local client.
+For a portable performance, add one entry to `tools.bindings` with the same `level` record used in `requires`, `introduces`, `practises` or `assesses`.
+The relationship comes from that reference.
+A broad competency has no implicit interface.
+Guidance and the student’s actual result still limit what a planned opportunity demonstrates.
+
+> **Example — Comparing rows.**
+> With either query client available, the student can perform the comparison using one of them.
+> Neither client belongs in the required installation list.
 >
 > ```nickel
+> practises.levels = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
 > tools = {
->   supporting = [r.tools.docker],
->   targeted = [r.tools.nix],
->   details = [{
->     item = r.tools.nix,
->     performance = "procedure",
->     scope = "Reactivate the locked shell in a fresh terminal.",
->     source = "labs/lab-01/lab/exercises/exercise-01/README.md#repeat-or-recover",
+>   environment = [],
+>   bindings = [{
+>     level = r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic,
+>     choices = [r.tools.psql, r.tools.pgadmin],
 >   }],
-> }
+> },
 > ```
+>
+> Use `choices = [r.tools.psql]` for a local example and add psql to the environment if the exercise needs it.
+> Use `choices = []` when supplied or saved rows suffice.
+> Omitting the binding makes no client claim.
 
-Use optional `tools.details` entries to specify a listed tool’s `scope`, `scope_id`, `performance`, `support`, `source` or passage `locator`.
+Use optional `tools.evidence` entries to specify an inventory item’s local `scope`, `scope_id`, `performance`, `support`, `source` or passage `locator`.
 Give each tool at most one entry.
 In lectures, a tool inherits operation or activity support unless its entry specifies other help.
 A locator narrows the source or, by default, the activity or check reference.
 
 > **Example — Reading the weekly tool reports.**
-> In weeks 1 and 2, the eight guided procedures now occur at their lab operations, so reviewers can order them against later actions and checkpoints.
+> In weeks 1 and 2, the eight local evidence records remain at their lab operations, so reviewers can order them against later actions and checkpoints.
 > The Docker availability probe only records whether Docker is available.
 > In week 3, students use Compose to establish service identities, isolate a restart and verify which mount survives replacement.
 > The prepared curl request only exposes a timeout.
 > The retry requires students to repeat the request and verify the saved state against the original vote.
-> In week 4, students connect to the assigned host, open and recheck the forwarded viewer over SSH, and use OpenObserve to filter and match fresh events.
+> In week 4, students connect to the assigned host, open and recheck the forwarded viewer over SSH, and match fresh events in a prepared OpenObserve view.
 > In week 7, students adapt a psql lookup and repeat it against saved rows independently, then interpret the supplied join and compare grouped counts with guidance.
 > Running a supplied replay script provides no evidence of practising the Python interpreter.
 
@@ -804,7 +812,7 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >       action = "Identify the two filters for Ana’s vote in poll 17.",
 >       result = "The lookup needs both poll and voter.",
 >       role = "assume",
->       tools = { supporting = [], targeted = [] },
+>       tools = { environment = [] },
 >       requires = { concepts = [r.concepts.composite-key] },
 >       practises = {},
 >       knowledge = [{ item = r.concepts.composite-key, actions = ["apply"] }],
@@ -813,7 +821,7 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >       action = "Adapt the lookup to isolate Ana’s vote before the switch.",
 >       result = "The selected row shows A in poll 17.",
 >       role = "independent",
->       tools = { supporting = [r.tools.psql], targeted = [] },
+>       tools = { environment = [r.tools.psql] },
 >       requires = {},
 >       practises = { levels = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate] },
 >     },
@@ -890,7 +898,7 @@ let r = import "../../../../../design/registry.ncl" in
           action = "Predict both tallies for a matching pair.",
           result = "The predicted counts differ.",
           role = "independent",
-          tools = { supporting = [], targeted = [] },
+          tools = { environment = [] },
           requires = { concepts = [r.concepts.test-oracle] },
           practises = { levels = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic] },
         },
@@ -898,7 +906,7 @@ let r = import "../../../../../design/registry.ncl" in
           action = "Run the supplied candidates on that pair.",
           result = "Only one output agrees with the rule.",
           role = "guided",
-          tools = { supporting = [r.tools.python-interpreter], targeted = [] },
+          tools = { environment = [r.tools.python-interpreter] },
           requires = {},
           practises = { levels = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic] },
         },
@@ -1018,9 +1026,9 @@ Both reports use `weekly_events(plan)` to combine scheduled activities and check
 For [operation-based checks](fixtures/operation-checks.ncl), the index records each operation’s knowledge actions and indicator levels at the time of the check.
 The preparation report counts each target once per check and retains the operations that elicited it.
 A solution’s `requires` records prior learning needed at the check.
-Supporting tools count as mentions.
+Incidental tools count as mentions.
 Neither field awards assessment credit.
-Put explicitly assessed tools in `tools.targeted` on the relevant solution operation.
+Bind an assessed interface to an exact level in the solution operation’s `assesses`.
 In activities, `requires` creates an assumption and `introduces` records an introduction.
 Only `practises` records student application.
 The role describes guidance.
@@ -1165,14 +1173,14 @@ Each category is independent.
 - In `lecture`, use `mentioned-tools` and `demonstrated-tools` arrays of TOOL IDs.
   An omitted array means unknown.
   An empty array means reviewed with no tools in that category.
-- Classify tools on each [operation](#activity-operations).
-  Both lists contribute to the inventory.
-  An exercise without activities leaves practice and assumptions unknown.
+- Review each [operation](#activity-operations), including quiz questions and exercise checks.
   Flat tool arrays are invalid on operations.
-- For quiz questions and exercise checks classified as `Sample` in [competencies.ncl](../curriculum/competencies.ncl), declare `tools.targeted` on each solution operation.
-  Use `targeted = []` when the operation assesses no tool, including paper responses.
-  Omitting `targeted` leaves the assessment incomplete, even when the operation lists supporting tools.
-  Each tool counts once per check, with evidence retained for every targeted operation.
+  A missing selection leaves completeness unknown.
+  An exercise without activities leaves practice and assumptions unknown.
+- Only `Sample` profiles contribute individual practical assessments.
+  Keep private quiz solutions in the assessment checkout.
+  The tool review exposes only their completeness.
+  Read the operation evidence for distinct levels and relationships behind each weekly total.
 
 A question mark alongside named tools means the list may be incomplete.
 The report counts each newly encountered interface once per week, even when several operations use it.

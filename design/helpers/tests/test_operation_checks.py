@@ -39,7 +39,7 @@ def test_ordered_solution_and_software_ownership():
     assert step["assesses"] == activity["practises"]
     assert step["assesses"][-1:] == ["LVL@CMP:trace-behavior//match-events/basic"]
     assert step["requires"] == ["CONCEPT@TOPIC:networking//loopback-address"]
-    assert step["tools"]["supporting"] == ["TOOL@TOPIC:networking//curl"]
+    assert step["tools"]["environment"] == ["TOOL@TOPIC:networking//curl"]
 
 
 @pytest.mark.parametrize("kind", ["Demonstration", "WrittenResponse", "OralExplanation",
@@ -163,29 +163,29 @@ def test_quiz_rejects_obsolete_fields(tmp_path, field):
 
 
 def test_classified_operation_tools(tmp_path):
-    data = export_variant(tmp_path, "tools.supporting = [r.tools.curl]", """tools = {
-      supporting = [r.tools.docker],
-      targeted = [r.tools.curl],
-      details = [{ item = r.tools.curl, performance = "procedure", scope = "Retry the request.",
+    data = export_variant(tmp_path, "tools.environment = [r.tools.curl]", """tools = {
+      environment = [r.tools.docker, r.tools.curl],
+      bindings = [{ level = r.competencies.trace-behavior.indicators.match-events.levels.basic, choices = [r.tools.curl] }],
+      evidence = [{ item = r.tools.curl, performance = "procedure", scope = "Retry the request.",
                    source = "guide", locator = "retry", support = "Given URL" }],
     }""")
     tools = data["activity"]["operations"][0]["tools"]
     assert tools == data["quiz"]["checks"][0]["operations"][1]["tools"]
     assert tools == data["exercise"]["checkpoint"]["checks"][0]["operations"][1]["tools"]
-    assert tools["targeted"] == [tools["details"][0]["item"]] == ["TOOL@TOPIC:networking//curl"]
-    assert tools["supporting"][0].endswith("//docker")
+    assert tools["environment"][1:] == [tools["evidence"][0]["item"]] == ["TOOL@TOPIC:networking//curl"]
+    assert tools["environment"][0].endswith("//docker")
 
 
 @pytest.mark.parametrize("fields", [
-    'supporting = [{ id = "TOOL@TOPIC:networking//missing" }]',
-    'targeted = [r.tools.curl, r.tools.curl & { note = "alias" }]',
-    'supporting = [r.tools.curl], targeted = [r.tools.curl]',
-    'targeted = [], details = [{ item = r.tools.curl }]',
-    'targeted = [r.tools.curl], details = [{ item = r.tools.curl }, { item = r.tools.curl }]',
-    'targeted = [r.tools.curl.id]',
-    'targeted = [], other = []',
+    'environment = [{ id = "TOOL@TOPIC:networking//missing" }]',
+    'environment = [r.tools.curl, r.tools.curl & { note = "alias" }]',
+    'environment = [r.tools.curl], optional = [r.tools.curl]',
+    'environment = [], evidence = [{ item = r.tools.curl }]',
+    'environment = [r.tools.curl], evidence = [{ item = r.tools.curl }, { item = r.tools.curl }]',
+    'environment = [r.tools.curl.id]',
+    'environment = [], other = []',
     '',
 ])
 def test_invalid_classified_tools(tmp_path, fields):
     with pytest.raises(ValueError):
-        export_variant(tmp_path, "tools.supporting = [r.tools.curl]", "tools = { " + fields + " }")
+        export_variant(tmp_path, "tools.environment = [r.tools.curl]", "tools = { " + fields + " }")

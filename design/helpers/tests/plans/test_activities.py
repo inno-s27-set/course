@@ -183,7 +183,7 @@ class ActivityTests(PlanTestCase):
                          ["ACT@LAB-07//EX-03//compare", "ACT@LAB-07//EX-04//judge", "ACT@LAB-07//EX-04//vary"])
         steps = {a["id"]: a for a in plan["activities"]}
         self.assertEqual(steps["ACT@LAB-07//EX-04//choose"]["requires"], [])
-        self.assertIn("TOOL@TOPIC:browser//browser-devtools", steps["ACT@LAB-07//EX-03//explain"]["operations"][-1]["tools"]["supporting"])
+        self.assertIn("TOOL@TOPIC:browser//browser-devtools", steps["ACT@LAB-07//EX-03//explain"]["operations"][-1]["tools"]["environment"])
         self.assertEqual([op["role"] for op in steps["ACT@LAB-07//EX-04//choose"]["operations"]],
                          ["assume", "guided"])
         self.assertFalse(any(any("TOOL@TOPIC:integration//lab-script" in operation_tools(op) for op in a["operations"]) for a in plan["activities"]))
@@ -245,14 +245,14 @@ class ActivityTests(PlanTestCase):
     def test_container_inspection_precedes_staging(self):
         plans = load_plans(self.root)
         repair = plans["persistence"]["activities"][-1]["operations"]
-        self.assertEqual(repair[0]["tools"]["targeted"], ["TOOL@TOPIC:integration//git"])
+        self.assertEqual(repair[0]["tools"]["environment"], ["TOOL@TOPIC:integration//git"])
         self.assertIn("Recreate", repair[1]["action"])
         self.assertEqual(repair[1]["role"], "guided")
-        self.assertIn("TOOL@TOPIC:containers/storage//docker-compose", repair[1]["tools"]["targeted"])
+        self.assertIn("TOOL@TOPIC:containers/storage//docker-compose", repair[1]["tools"]["environment"])
         probe, retest = plans["staging"]["activities"][1:]
         inspection = next(op for op in probe["operations"] if "TOOL@TOPIC:containers/storage//docker-compose" in operation_tools(op))
         self.assertEqual(inspection["role"], "assume")
         patch, stale, deploy = retest["operations"][:3]
-        self.assertIn("TOOL@TOPIC:integration//git", patch["tools"]["targeted"])
+        self.assertIn("TOOL@TOPIC:integration//git", patch["tools"]["environment"])
         self.assertIn("old build", stale["result"])
         self.assertIn("patched commit", deploy["result"])

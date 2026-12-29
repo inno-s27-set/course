@@ -4,7 +4,7 @@
   status = "proposed",
   description = "The student can choose and inspect the stored data that would test a prediction about an application action.",
   rationale = "A maintainer needs to distinguish a lost update from a display problem before changing the storage code.",
-  indicators-order = ["select-record", "compare-rows", "interpret-row"],
+  indicators-order = ["select-record", "compare-rows", "interpret-row", "join-records"],
   indicators = {
     select-record = {
       action = "Choose a record that distinguishes outcomes",
@@ -57,6 +57,25 @@
         advanced = {
           performance = "When a read may lag, contrast successive observations and explain what they establish about storage and display.",
           evidence = "Timed reads, supported predictions and limits on inferring what the user saw.",
+        },
+      },
+    },
+    join-records = {
+      action = "Join records on the intended keys and verify the number of matches per source record",
+      examples = ["TOOL@TOPIC:database//pgadmin", "TOOL@TOPIC:database//psql"],
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Run a supplied join and explain the expected match count.",
+          evidence = "Show the predicate, original keys and matching right-hand IDs for each key.",
+        },
+        intermediate = {
+          performance = "Select the predicate for a changed population and justify the expected cardinality.",
+          evidence = "Show the query and a per-key comparison that includes unmatched inputs.",
+        },
+        advanced = {
+          performance = "Investigate missing or repeated matches despite an unchanged total.",
+          evidence = "Show unmatched keys, duplicate groups and a revised query, identifying any ambiguous associations the data cannot resolve.",
         },
       },
     },

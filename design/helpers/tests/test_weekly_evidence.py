@@ -77,7 +77,7 @@ class ScheduledToolTests(unittest.TestCase):
             for step in plan.get("lecture", {}).get("activities", []) + plan.get("activities", []):
                 for op in step.get("operations", []):
                     self.assertIsInstance(op["tools"], dict, op["id"])
-                    self.assertIn("targeted", op["tools"], op["id"])
+                    self.assertIn("environment", op["tools"], op["id"])
 
     def test_guided_procedures_belong_to_their_operations(self):
         self.assertNotIn("practice-evidence", self.plans[1])
@@ -112,13 +112,13 @@ class ScheduledToolTests(unittest.TestCase):
         actual = []
         for week in (1, 2):
             for event in weekly_events(self.plans[week]):
-                if event.at["location"] != "lab" or event.role != "practise" or not event.item.startswith("TOOL@"):
+                if event.at["location"] != "lab" or not event.scope or not event.item.startswith("TOOL@"):
                     continue
                 self.assertEqual((event.evidence, event.guidance, event.performance),
                                  ("planned", "guided", "procedure"))
                 actual.append((week, event.item.split("//")[-1], event.at["exercise"],
                                event.at["operation"].split("//")[-1], event.source, event.scope))
-        self.assertCountEqual(actual, expected)
+        self.assertCountEqual(set(actual), expected)
         probe, = [event for event in scheduled_events(self.plans[1])
                   if event.item.endswith("//docker") and event.at.get("activity") == "recover"]
         self.assertEqual(probe.role, "mention")
@@ -131,11 +131,9 @@ class ScheduledToolTests(unittest.TestCase):
             if event.role == "practise" and event.item.startswith("TOOL@")
         )
         self.assertEqual(practice, {
-            (3, "docker-compose", "guided"): 10,
-            (3, "curl", "guided"): 1,
-            (4, "ssh", "guided"): 3,
-            (4, "openobserve", "guided"): 4,
-            (7, "psql", "independent"): 3,
+            (3, "docker-compose", "guided"): 13,
+            (4, "openobserve", "guided"): 2,
+            (7, "psql", "independent"): 2,
             (7, "psql", "guided"): 2,
         })
 

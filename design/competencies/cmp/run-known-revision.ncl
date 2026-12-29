@@ -4,7 +4,7 @@
   status = "proposed",
   description = "Given a prepared checkout and a requested revision, the student can establish which code is running and whether it is ready for a repeatable check.",
   rationale = "A teammate needs to know which version produced a result before trying to reproduce it.",
-  indicators-order = ["identify-checkout", "start-and-check", "interpret-run", "judge-readiness"],
+  indicators-order = ["identify-checkout", "start-and-check", "interpret-run", "judge-readiness", "activate-shell", "verify-runtime", "capture-process"],
   indicators = {
     identify-checkout = {
       action = "Match a checkout to the requested revision",
@@ -75,6 +75,63 @@
         advanced = {
           performance = "When a command exits successfully despite skipped work, inspect the output and explain which readiness claims remain open.",
           evidence = "Evidence of skipped work, identity comparison and a qualified decision.",
+        },
+      },
+    },
+    activate-shell = {
+      action = "Activate the locked project shell in the intended session",
+      intrinsic = "TOOL@TOPIC:devshell//nix",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Enter the designated shell in a fresh terminal and explain the change in command lookup.",
+          evidence = "Show the project directory, activation result and both paths.",
+        },
+        intermediate = {
+          performance = "Choose the shell for another checkout.",
+          evidence = "Show how the chosen directory, lock file and resolved executable agree.",
+        },
+        advanced = {
+          performance = "Investigate a nested shell that already exposes the expected path.",
+          evidence = "Compare a clean retry with the nested session and explain what matching paths leave unknown about dependencies.",
+        },
+      },
+    },
+    verify-runtime = {
+      action = "Verify which interpreter executes the case",
+      examples = ["TOOL@TOPIC:python//python-interpreter"],
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Resolve the supplied command and explain which Python ran the first case.",
+          evidence = "Show the lookup, running executable, version and output.",
+        },
+        intermediate = {
+          performance = "Select between two runtimes for a changed project.",
+          evidence = "Match the observed version to the project constraint and show the selected executable and test result.",
+        },
+        advanced = {
+          performance = "Investigate disagreement between a launcher and direct invocation.",
+          evidence = "Show both runtime identities and a controlled rerun, separating the effect of runtime selection from unresolved environment differences.",
+        },
+      },
+    },
+    capture-process = {
+      action = "Capture a command’s output, diagnostics and exit status separately",
+      intrinsic = "TOOL@TOPIC:shell//terminal-and-shell",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          performance = "Redirect both streams and save the status immediately.",
+          evidence = "Label the invocation, two files and code and explain an empty stream.",
+        },
+        intermediate = {
+          performance = "Adapt the capture to a different command.",
+          evidence = "Compare two labelled sets of streams and codes and identify which invocation failed and why.",
+        },
+        advanced = {
+          performance = "Investigate a pipeline that hides a failure.",
+          evidence = "Show stage statuses and an isolated rerun and bound which stage the evidence implicates.",
         },
       },
     },

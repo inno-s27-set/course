@@ -86,3 +86,60 @@ These proposals do not change grading rules.
   When a command exits successfully despite skipped work, inspect the output and explain which readiness claims remain open.
   **Evidence.**
   Evidence of skipped work, identity comparison and a qualified decision.
+
+### Activate the locked project shell in the intended session (`activate-shell`)
+
+**Intrinsic interface** TOOL@TOPIC:devshell//nix
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Enter the designated shell in a fresh terminal and explain the change in command lookup.
+  **Evidence.**
+  Show the project directory, activation result and both paths.
+- **Intermediate.**
+  Choose the shell for another checkout.
+  **Evidence.**
+  Show how the chosen directory, lock file and resolved executable agree.
+- **Advanced.**
+  Investigate a nested shell that already exposes the expected path.
+  **Evidence.**
+  Compare a clean retry with the nested session and explain what matching paths leave unknown about dependencies.
+
+### Verify which interpreter executes the case (`verify-runtime`)
+
+**Example interfaces** TOOL@TOPIC:python//python-interpreter
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Resolve the supplied command and explain which Python ran the first case.
+  **Evidence.**
+  Show the lookup, running executable, version and output.
+- **Intermediate.**
+  Select between two runtimes for a changed project.
+  **Evidence.**
+  Match the observed version to the project constraint and show the selected executable and test result.
+- **Advanced.**
+  Investigate disagreement between a launcher and direct invocation.
+  **Evidence.**
+  Show both runtime identities and a controlled rerun, separating the effect of runtime selection from unresolved environment differences.
+
+### Capture a command’s output, diagnostics and exit status separately (`capture-process`)
+
+**Intrinsic interface** TOOL@TOPIC:shell//terminal-and-shell
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Redirect both streams and save the status immediately.
+  **Evidence.**
+  Label the invocation, two files and code and explain an empty stream.
+- **Intermediate.**
+  Adapt the capture to a different command.
+  **Evidence.**
+  Compare two labelled sets of streams and codes and identify which invocation failed and why.
+- **Advanced.**
+  Investigate a pipeline that hides a failure.
+  **Evidence.**
+  Show stage statuses and an isolated rerun and bound which stage the evidence implicates.

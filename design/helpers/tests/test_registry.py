@@ -122,6 +122,8 @@ class RegistryTests(unittest.TestCase):
         index.write_text("[]")
         with self.assertRaisesRegex(ValueError, "Stale registry-ids"):
             generate(self.design, check=True)
+        generate(self.design, check=False)
+        self.assertEqual(export(index), sorted(ids))
 
     def test_stale_registry(self):
         self.output.write_text(self.output.read_text().replace("wiki.concepts.database", "wiki.concepts.unknown"))
