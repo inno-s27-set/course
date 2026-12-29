@@ -17,3 +17,6 @@
 	path = lectures
 	url = https://github.com/inno-s27-set/lectures.git
 	update = none
+[submodule "feedback"]
+	path = feedback
+	url = ./feedback
