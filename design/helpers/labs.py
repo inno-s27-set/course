@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from plans import HELPERS, ROUTINE, activity_ref, activity_slug, exercise_ref, exercise_slug, export_nickel, load_registry, operation_learning, operation_tools, operation_ref, prepare_check, reject_check_definitions, validate_activity, validate_exercise
+from plans import ROUTINE, activity_ref, activity_slug, exercise_ref, exercise_slug, export_nickel, lab_contract, lab_identity, load_registry, operation_learning, operation_tools, operation_ref, prepare_check, reject_check_definitions, validate_activity, validate_exercise
 
 
 def check_refs(owner, refs, known):
@@ -36,12 +36,6 @@ def index_activities(scope, activities, registry, index):
         earlier.add(activity_slug(step))
 
 
-def lab_contract(checkout, name):
-    """Use the same import path as the lab, including in isolated checkouts."""
-    local = checkout.resolve().parents[1] / "design/labs" / name
-    return local if local.is_file() else HELPERS.parent / "labs" / name
-
-
 def load_lab(checkout):
     root = checkout / "lab"
     lab = export_nickel(root / "lab.ncl", lab_contract(checkout, "lab.ncl"))
@@ -53,8 +47,7 @@ def index_lab(checkout, lab, registry=None):
     if registry is None:
         registry = load_registry(checkout.resolve().parents[1] / "design")
     ident = lab["id"]
-    folder = checkout.absolute().name
-    if re.fullmatch(r"lab-[0-9]{2}", folder) and folder != ident.lower():
+    if lab_identity(checkout) != ident:
         raise ValueError(f"{checkout}: unexpected lab ID {ident}")
     check_refs(ident, lab["stack"], registry["tools"].values())
     index = {ident: lab}

@@ -148,7 +148,7 @@ class ExerciseTests(unittest.TestCase):
 
     def test_mixed_schedule_retains_draft_budget_and_capabilities(self):
         self.lab.write_text(LAB.replace("180", "190").replace(
-            'exercises = {', 'exercises = { "EX-02" = import "exercises/exercise-02/exercise.ncl",'))
+            'exercises = {', 'exercises = { EX-02 = import "exercises/exercise-02/exercise.ncl",'))
         draft = self.exercise.parent.parent / "exercise-02/exercise.ncl"
         draft.parent.mkdir()
         draft.write_text("""{
@@ -178,8 +178,14 @@ class ExerciseTests(unittest.TestCase):
         minutes, = db.execute("SELECT minutes FROM item WHERE id='ACT@LAB-07//EX-01//start'").fetchone()
         self.assertEqual(minutes, step["minutes"])
 
+    def test_inline_schedule_has_no_directory_identity(self):
+        self.source.write_text('{ lab = ' + LAB.replace('import "exercises/', 'import "../../../../labs/lab-01/lab/exercises/') + '}')
+        with self.assertRaisesRegex(ValueError, "import the schedule"):
+            self.plan()
+
     def test_wrong_lab_week(self):
-        self.lab.write_text(LAB.replace("LAB-01", "LAB-02"))
+        self.lab.parents[1].rename(self.course / "labs/lab-02")
+        self.source.write_text(PLAN.replace("lab-01", "lab-02"))
         with self.assertRaisesRegex(ValueError, "Expected LAB-01, found LAB-02"):
             self.plan()
 

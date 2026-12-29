@@ -319,6 +319,33 @@ def ordered_collections(record):
     return record
 
 
+def lab_contract(checkout, name):
+    """Keep the import spelling used by the lab, including symlinked checkouts."""
+    local = checkout.absolute().parents[1] / "design/labs" / name
+    return local if local.is_file() else HELPERS.parent / "labs" / name
+
+
+def lab_identity(checkout):
+    name = checkout.absolute().name
+    if not re.fullmatch(r"lab-[0-9]{2}", name):
+        raise ValueError(f"Invalid lab directory {checkout}, expected lab-NN")
+    return name.upper()
+
+
+def lab_source(path):
+    """Find the schedule itself or the weekly plan's direct schedule import."""
+    if path.parts[-2:] == ("lab", "lab.ncl"):
+        return path
+    if path.name == "plan.ncl" and path.is_file():
+        imports = [path.parent / ref for ref in NICKEL_IMPORT.findall(path.read_text())
+                   if Path(ref).parts[-2:] == ("lab", "lab.ncl")]
+        if len(imports) > 1:
+            raise ValueError(f"{path}: expected one lab import")
+        if imports:
+            return Path(os.path.abspath(imports[0]))
+    return None
+
+
 def export_nickel(path, contract=None):
     # Callers mutate results (load_plans, index_lab, tests), so the cached
     # pristine value is never handed out: every return is a deep copy.
@@ -327,6 +354,11 @@ def export_nickel(path, contract=None):
     # so repeated imports share the same registry-to-ID conversion.
     resolved_contract = Path(contract).absolute() if contract else None
     sources = [resolved] + ([resolved_contract] if resolved_contract else [])
+    lab = lab_source(resolved)
+    if lab:
+        identity = lab_identity(lab.parents[1])
+        schedule = lab_contract(lab.parents[1], "schedule.ncl")
+        sources.append(schedule)
     fingerprint = source_fingerprint(sources)
     key = None
     if fingerprint is not None:
@@ -336,6 +368,12 @@ def export_nickel(path, contract=None):
     expression = f"import {json.dumps(str(resolved))}"
     if contract:
         expression = f"({expression}) | (import {json.dumps(str(resolved_contract))})"
+    if lab:
+        qualify = f'(import {json.dumps(str(schedule))}) "{identity}"'
+        if lab == resolved:
+            expression = f"let source = {expression} in {qualify} source"
+        else:
+            expression = f'let plan = {expression} in std.record.update "lab" ({qualify} plan.lab) plan'
     # py-nickel searches the process cwd before nested relative imports;
     # run from the file's directory so same-directory imports win.
     cwd = Path.cwd()
@@ -503,6 +541,8 @@ def resolve_exercises(plan, design, registry):
     exercises = plan["exercises"] = {}
     spec = plan.get("lab", {})
     if "id" not in spec:
+        if "exercises" in spec:
+            raise ValueError(f"{plan['id']}: import the schedule from lab-NN/lab/lab.ncl")
         return
     ident = f"LAB-{plan['week']:02}"
     if spec["id"] != ident:

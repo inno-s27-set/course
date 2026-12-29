@@ -7,8 +7,8 @@ import re
 from pathlib import Path
 from shutil import copy2
 
-from labs import lab_contract, load_lab
-from plans import HELPERS, checkpoint_lines, exercise_slug, export_nickel, generated_notice, numbered_text
+from labs import load_lab
+from plans import HELPERS, checkpoint_lines, exercise_slug, export_nickel, generated_notice, lab_contract, numbered_text
 
 
 def callout(label, text):
@@ -98,8 +98,7 @@ def exercise_dir(record):
 
 
 def overview(lab, ta):
-    info = lab["overview"]
-    blocks = [f"# {info['title']}", info["purpose"]]
+    blocks = [f"# Lab {lab['id'][4:]}", lab["intro"]]
     if any(ex.get("draft") for ex in lab["exercises"].values()):
         blocks.append("This lab contains draft exercises.\nThe lab materials are still in preparation.")
     if ta:
@@ -107,8 +106,8 @@ def overview(lab, ta):
         if lab["routine-minutes"]:
             timing += f" including {lab['routine-minutes']} minutes for the shared routine."
         blocks.append(timing)
-    if "setup" in info:
-        blocks.append(info["setup"])
+    if "setup" in lab:
+        blocks.append(lab["setup"])
     blocks.append("## Exercises")
     links = []
     for key, ex in lab["exercises"].items():
@@ -120,12 +119,12 @@ def overview(lab, ta):
                      f"Checkpoint · {count} question" + ("s" if count > 1 else ""))
             link += (f" · {ex['minutes']} min · [TA guide]({directory}/TA.md)"
                      f" · [{label}]({directory}/TA.md#exercise-checkpoint)")
-        if key in info.get("evidence", {}):
-            link += " — " + info["evidence"][key]
+        if key in lab.get("evidence", {}):
+            link += " — " + lab["evidence"][key]
         links.append(link)
     blocks.append("\n".join(links))
-    if "closing" in info:
-        blocks.append(info["closing"])
+    if "closing" in lab:
+        blocks.append(lab["closing"])
     return ("\n\n".join(blocks) + "\n").encode()
 
 
@@ -141,8 +140,6 @@ def generate(checkout, check=False, release=None, include=()):
     else:
         lab = Path("labs") / checkout.name
     schedule = next(iter(load_lab(checkout).values()))
-    if "overview" not in schedule:
-        raise ValueError("Missing lab overview in lab/lab.ncl")
     pages = {Path("README.md"): overview(schedule, False), Path("TA.md"): overview(schedule, True)}
     for record in schedule["exercises"].values():
         if release is not None and record.get("draft"):

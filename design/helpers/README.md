@@ -330,7 +330,7 @@ Array position never determines identity.
 | -------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | Design catalogues    | A stable filename stem in `key`                                          | The contract prefixes it with `ASM:`, `CON:`, `CMP:`, `PP:`, `RISK:`, `TOS:` or `CDR:`                                |
 | Wiki                 | The standalone topic ID, then a field name and kind per term             | The term key and its `CONCEPT`, `PRIN` or `TOOL` ID within the topic. Worked example IDs come from the manifest path. |
-| Labs                 | The standalone lab ID and an `EX-NN` field per exercise                  | The scheduled exercise key and ID, and qualified IDs for activities, operations and exercise questions                |
+| Labs                 | A `lab-NN` directory and an `EX-NN` field per exercise                   | The lab ID, scheduled exercise key and ID, and qualified IDs for activities, operations and exercise questions        |
 | Lectures             | A plan scope per detailed session, local activity IDs and operation keys | Qualified operation IDs. Slides keep their own IDs or use the slide names in the material.                            |
 | Plans and assessment | Exercise and quiz question IDs                                           | Check keys belong to their exercise or quiz.                                                                          |
 
@@ -400,7 +400,8 @@ Instructors author plans with the [private labs checkout](../labs/lifecycle.md#i
 Import the lab once and read its exercise records by ID, as in [PLAN-07](../plans/plan/PLAN-07/plan.ncl).
 Open the [register](../plans/README.md) and follow the source link for a plan.
 Weeks 1–10 import `lab` from `labs/lab-NN/lab/lab.ncl`.
-Edit exercise imports and shared software requirements there.
+The loader derives `LAB-NN` from the imported directory and checks that it matches the week.
+Edit the shared `intro`, exercise imports and software requirements there.
 The recommended order follows ascending exercise IDs.
 Edit each budget in its exercise.
 Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
@@ -640,7 +641,7 @@ Define each step as a field of `activities` using a local kebab-case name.
 Put `activities-order` immediately above that record and list every field name exactly once in teaching order.
 The Python export helper turns `activities`, `operations` and `checks` into arrays in the specified order.
 Nickel callers can use `contracts.ordered source.activities-order source.activities` when they need an array.
-The lab contract derives `ACT@LAB-NN//EX-NN//<key>`.
+The schedule derives `ACT@LAB-NN//EX-NN//<key>`.
 Lecture activities keep the slug in `id`.
 Set `actor` to `"staff"` or `"student"` in lectures.
 Existing lab entries default to students.
@@ -824,7 +825,7 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 Edit [student instructions](../labs/README.md#lab-owned-nickel-specifications) in the private lab.
 Import the spec under its local `EX-NN` key in the `exercises` record of `lab/lab.ncl`.
 Leave `key` and `id` out of the exercise source.
-The lab contract supplies both fields when it evaluates the schedule.
+The [schedule function](../labs/schedule.ncl) supplies both fields when the loader evaluates the lab.
 Give the exercise its own problem, starting state, time budget and observable result.
 Share setup instructions and provide a fresh fixture when another exercise could have changed the state.
 An exercise can require prior learning.
@@ -910,7 +911,7 @@ let r = import "../../../../../design/registry.ncl" in
 }
 ```
 
-In `lab/lab.ncl`, import the exercise under `"EX-04"` in the `exercises` record.
+In `lab/lab.ncl`, import the exercise under `EX-04` in the `exercises` record.
 Scheduling it in Lab 07 gives the question the ID `CHECK@LAB-07//EX-04//compare-counts`.
 
 #### Check a schedule
@@ -973,11 +974,11 @@ Use `no-software` to explain why an activity needs no software.
 
 ### Review the two pilots together
 
-| Question                                      | [Week 3](../plans/review.md#week-3)                                                                                          | [Week 7](../plans/review.md#week-7)                                                    |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| What did the student decide?                  | Predict which vote survives a storage change before revealing the result. A supplied lookup leaves probe selection untested. | Select poll and voter filters before hints. Record which decisions a hint supplied.    |
-| What would discriminate between explanations? | Compare absence with failed access and reattach the original volume.                                                         | Check voter identity and the control poll even when the total agrees.                  |
-| What still needs evidence?                    | The pilot lacks an executable lookup. Verify laptop and staging separately.                                                  | Time the local trace, reset and both replays at the pin.                               |
+| Question                                      | [Week 3](../plans/review.md#week-3)                                                                                          | [Week 7](../plans/review.md#week-7)                                                 |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| What did the student decide?                  | Predict which vote survives a storage change before revealing the result. A supplied lookup leaves probe selection untested. | Select poll and voter filters before hints. Record which decisions a hint supplied. |
+| What would discriminate between explanations? | Compare absence with failed access and reattach the original volume.                                                         | Check voter identity and the control poll even when the total agrees.               |
+| What still needs evidence?                    | The pilot lacks an executable lookup. Verify laptop and staging separately.                                                  | Time the local trace, reset and both replays at the pin.                            |
 
 For other weeks, identify a changed case and record which decisions remain independent.
 Schedule each exercise once and identify the software required for each decision.

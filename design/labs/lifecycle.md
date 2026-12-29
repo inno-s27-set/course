@@ -27,7 +27,7 @@ Keep the old checkout until you have accounted for local branches, edits and unt
 
 ## Repository isolation
 
-Use `lab-NN` for the lab ID and private source directory, where `NN` is the two-digit [week number](../constraints/con/course-workload.md).
+The private source directory `lab-NN` supplies the lab ID `LAB-NN`, where `NN` is the two-digit [week number](../constraints/con/course-workload.md).
 When publishing a lab, use a separate repository named `inno-s27-set/inno-s27-set-lab-NN` so student forks retain the course and semester.
 Each student forks that lab's repository and works in their own fork.
 Each lab ships a runnable version of the code needed for that investigation.
@@ -53,7 +53,8 @@ Follow the [environment guidance](../delivery/lab-lifecycle.md) for setup and st
 
 ## Generate and stage student instructions
 
-Edit the lab title, purpose and shared instructions in the `overview` of `lab/lab.ncl`.
+Write the shared `intro` and any `setup`, `evidence` and `closing` instructions in [the lab specification](README.md#lab-owned-nickel-specifications).
+The directory name supplies the lab number for both pages.
 Edit `student.title` and the ordered `student.sections` in each scheduled `exercise.ncl`.
 Write the prompts, commands and requests for evidence as Markdown in each section’s `text`.
 Resolve links from the exercise directory.

@@ -182,7 +182,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(standalone["activities"][0]["operations"][0]["key"], "observe")
 
         schedule = self.schedule.read_text()
-        self.schedule.write_text(schedule.replace('"EX-03"', '"EX-05"'))
+        self.schedule.write_text(schedule.replace("EX-03", "EX-05"))
         moved = load_lab(self.lab)["EX@LAB-07//EX-05"]
         self.assertEqual(moved["key"], "EX-05")
         self.assertEqual(moved["activities"][0]["id"], "ACT@LAB-07//EX-05//predict")
@@ -206,17 +206,34 @@ class LabTests(unittest.TestCase):
             self.assertEqual(index["ACT@LAB-07//EX-03//inspect"]["operations"][0]["id"],
                              "OP@LAB-07//EX-03//ACT:inspect//observe")
 
+    def test_invalid_lab_directory(self):
+        for name in ("lab-7", "LAB-07", "lab-aa", "lab-007"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Invalid lab directory"):
+                load_lab(self.lab.with_name(name))
+
+    def test_shared_intro_and_release(self):
+        self.replace(self.schedule, "Ana changes her vote", "Ben changes his vote")
+        release = self.course / "release"
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            generate(self.lab, release=release)
+        generate(self.lab)
+        generate(self.lab, release=release)
+        for page in (self.lab / "README.md", self.lab / "TA.md", release / "README.md"):
+            self.assertIn("# Lab 07\n\nBen changes his vote", page.read_text())
+        self.replace(self.schedule, "Ben changes his vote", "[Answer](TA.md)")
+        with self.assertRaisesRegex(ValueError, "Private file reference"):
+            generate(self.lab)
+
     def test_two_lab_directories_and_reordering(self):
         other = self.course / "labs/lab-08"
         copytree(self.lab, other)
-        self.replace(other / "lab/lab.ncl", "LAB-07", "LAB-08")
         self.replace(other / self.exercise.relative_to(self.lab), "Sketch the final", "Draw the final")
         ref = "ACT@LAB-07//EX-03//predict"
         before = resolve(self.course, ref)
         self.assertEqual(before["task"], "Sketch the final rows.")
         self.assertEqual(resolve(self.course, "ACT@LAB-08//EX-03//predict")["task"], "Draw the final rows.")
         lines = self.schedule.read_text().splitlines(keepends=True)
-        entries = [line for line in lines if '"EX-' in line]
+        entries = [line for line in lines if "EX-" in line]
         self.replace(self.schedule, "".join(entries), "".join(reversed(entries)))
         self.assertEqual(list(load_lab(self.lab)["LAB-07"]["exercises"]), ["EX-01", "EX-03"])
         self.replace(self.exercise, "Check the stored votes", "Read the rows")
@@ -238,8 +255,8 @@ class LabTests(unittest.TestCase):
         self.assertTrue(exercise["instructor"]["evidence"])
 
     def test_draft_has_own_budget_and_cannot_be_released(self):
-        entry = '"EX-02" = import "exercises/exercise-02/exercise.ncl", '
-        self.replace(self.schedule, '"EX-03"', entry + '"EX-03"')
+        entry = 'EX-02 = import "exercises/exercise-02/exercise.ncl", '
+        self.replace(self.schedule, "EX-03", entry + "EX-03")
         for number in ("02", "03"):
             spec = self.exercise.parent.parent / f"exercise-{number}/exercise.ncl"
             spec.parent.mkdir(exist_ok=True)
@@ -435,7 +452,10 @@ class LabTests(unittest.TestCase):
 
     def test_invalid_sources(self):
         for path, old, new, error in [
-            (self.schedule, "LAB-07", "LAB-08", "unexpected lab ID"),
+            (self.schedule, "intro =", 'id = "LAB-07", intro =', "contract"),
+            (self.schedule, "intro =", 'id = "LAB-08", intro =', "contract"),
+            (self.schedule, "intro =", 'overview = { title = "Lab", purpose = "Why" }, intro =', "contract"),
+            (self.schedule, "intro =", "missing =", "contract"),
             (self.schedule, "exercise-01", "exercise-02", "exercise-02"),
             (self.schedule, "EX-01", "orient", "contract"),
             (self.schedule, "170", "169", "allocated 170 of 169"),

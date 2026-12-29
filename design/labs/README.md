@@ -153,10 +153,14 @@ The [public fixture](../helpers/fixtures/lab-07/lab/lab.ncl) shows how to author
 For Labs 01–10, the `exercises` record in `lab/lab.ncl` maps local IDs to imported specs.
 The recommended order follows ascending IDs regardless of field order.
 The lab owns its environment, software requirements, stack, total time and shared routine.
-To generate pages, define `overview.title` and `overview.purpose` in `lab/lab.ncl`.
-Put shared Markdown before the exercise list in `overview.setup` and after it in `overview.closing`.
+The loader derives `LAB-NN` from the directory `lab-NN` before [qualifying exercise references](schedule.ncl).
+Both the student and TA pages start with `Lab NN` and the same required `intro`.
+Give students a situation and a question to investigate.
+Leave the cause and repair open and let the exercise links describe the sequence.
+Keep private guidance out of all shared fields.
+Put shared Markdown before the exercise list in `setup` and after it in `closing`.
 Use these fields for setup, deployment and recovery instructions, with links relative to the lab root.
-For an optional evidence reminder next to a link, set a field such as `overview.evidence."EX-03"`.
+For an optional evidence reminder next to a link, set a field such as `evidence.EX-03`.
 The renderer reads exercise titles, order and timings from the schedule.
 Each `exercise.ncl` owns its minutes, student instructions, teaching material and checks.
 Define one [checkpoint](../helpers/README.md#worked-example--compare-two-repairs) per exercise.
@@ -180,10 +184,10 @@ When the exercise is ready, remove the draft field and complete the full contrac
 1. Import the [lab contract](lab.ncl) and [registry](../registry.ncl) in `lab/lab.ncl`.
    In a pinned checkout, use `../../../design/labs/lab.ncl` and `../../../design/registry.ncl` from `lab/lab.ncl`.
    Exercise specs need two more `../` segments.
-   Give the lab a stable `LAB-NN` ID, describe its environment and list its stack.
-   Import each spec under its matching ID, as in `"EX-01" = import "exercises/exercise-01/exercise.ncl"`.
+   Write the introduction, describe the environment and list the stack.
+   Import each spec under its matching ID, as in `EX-01 = import "exercises/exercise-01/exercise.ncl"`.
 2. Put each [exercise spec](../helpers/fixtures/lab-07/lab/exercises/exercise-03/exercise.ncl) in `lab/exercises/exercise-NN/exercise.ncl`.
-   The lab contract derives the exercise key and full ID from the schedule.
+   The loader derives the exercise key and full ID from the schedule.
    Omit both fields in the standalone source.
    Use the [exercise contract](exercise.ncl).
    Put publishable instructions in `student` and private evidence in `instructor`.

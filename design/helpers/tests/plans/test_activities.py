@@ -28,7 +28,8 @@ class ActivityTests(PlanTestCase):
         probe.write_text("""
             let session = import "../../lectures/lecture-07/session.ncl" in
             let exercise = import "../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl" in
-            let lab = import "../../labs/lab-07/lab/lab.ncl" in
+            let schedule = import "../labs/schedule.ncl" in
+            let lab = schedule "LAB-07" (import "../../labs/lab-07/lab/lab.ncl") in
             let ids = fun step => [step.id, step.operations.adapt-lookup.id] in
             {
               local = ids exercise.activities.inspect,

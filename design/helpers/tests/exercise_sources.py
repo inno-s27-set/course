@@ -7,12 +7,12 @@ PLAN = """{
 """
 
 LAB = """{
-  id = "LAB-01",
+  intro = "Which replay agrees with the votes?",
   minutes = 180,
   routine-minutes = 80,
   environment = "Local replay",
   stack = ["TOOL@TOPIC:python//python-interpreter"],
-  exercises = { "EX-01" = import "exercises/exercise-01/exercise.ncl" },
+  exercises = { EX-01 = import "exercises/exercise-01/exercise.ncl" },
 }
 """
 
