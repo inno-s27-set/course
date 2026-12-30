@@ -8,7 +8,7 @@ from render.render_competencies import html, load_competencies, model
 from render.render_scope import views
 from plans import CURRICULUM, check_sources, load_plans
 
-from .support import PlanTestCase
+from .support import PlanTestCase, unchanged_plans
 
 
 class PublicSessionTests(unittest.TestCase):
@@ -31,6 +31,15 @@ class PublicSessionTests(unittest.TestCase):
 
 
 class PlanValidationTests(PlanTestCase):
+    def test_unchanged_plans_isolate_nested_mutations_and_source_edits(self):
+        plans = unchanged_plans()
+        question = plans["count"]["lecture"].pop("question")
+        path = self.records / "PLAN-02/plan.ncl"
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing PLAN-02/plan.ncl"):
+            load_plans(self.root)
+        self.assertEqual(unchanged_plans()["count"]["lecture"]["question"], question)
+
     def test_legacy_plan_keys_and_optional_fields_are_rejected(self):
         path = self.records / "PLAN-01/plan.ncl"
         for field in ('key = "old_key"', 'staff_tools = []', 'lecture.mentioned_tools = []'):

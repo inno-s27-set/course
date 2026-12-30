@@ -7,7 +7,7 @@ from render.render_scope import activity_table, views
 from render.render_lab_readmes import render
 from plans import check_format, check_targets, export_nickel, heading_anchor, load_plans, operation_tools, validate
 
-from .support import PlanTestCase
+from .support import PlanTestCase, unchanged_plans
 
 
 class ActivityTests(PlanTestCase):
@@ -113,7 +113,7 @@ class ActivityTests(PlanTestCase):
         self.assertNotIn("checks", source["lab"])
         trace = source["lab"]["exercises"]["EX-02"]["checkpoint"]["checks"][0]
         self.assertEqual(trace["id"], "CHECK@LAB-07//EX-02//filter-demo")
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         checks = plans["count"]["checks"]
         self.assertEqual([c["id"] for c in checks], [
             "CHECK@LAB-07//EX-01//baseline-check", "CHECK@LAB-07//EX-02//filter-demo", "CHECK@LAB-07//EX-03//replay-demo", "CHECK@LAB-07//EX-04//repeat-demo", "CHECK@LAB-07//EX-04//claim"])
@@ -164,7 +164,7 @@ class ActivityTests(PlanTestCase):
         self.assertIn(r"| Use A \| B. Record help. |", row)
 
     def test_exercises_own_their_goals_and_evidence(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         exercise = plans["staging"]["exercises"]["EX@LAB-04//EX-02"]
         self.assertIn("Locate the failed hop", exercise["instructor"][0]["text"])
         record = plans["count"]["exercises"]["EX@LAB-07//EX-03"]
@@ -178,7 +178,7 @@ class ActivityTests(PlanTestCase):
             self.assertNotIn(criterion, student)
 
     def test_changed_vote_scenarios(self):
-        plan = load_plans(self.root)["count"]
+        plan = unchanged_plans()["count"]
         self.assertEqual(list(plan["exercises"]), ["EX@LAB-07//EX-01", "EX@LAB-07//EX-02", "EX@LAB-07//EX-03", "EX@LAB-07//EX-04"])
         self.assertFalse(any("tools" in op for step in plan["activities"] for op in step["operations"]))
         steps = {a["id"]: a for a in plan["activities"]}
@@ -191,7 +191,7 @@ class ActivityTests(PlanTestCase):
                          [f"EX@LAB-07//EX-0{i}" for i in (1, 2, 3, 4, 4)])
 
     def test_direct_software_needs(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         plan = plans["persistence"]
         for entry in (plan["activities"][0], plan["checks"][0]):
             for field, value in (("software", ["unknown"]), ("software-need", " "), ("no-software", "Paper")):
@@ -200,7 +200,7 @@ class ActivityTests(PlanTestCase):
                         validate(plans)
 
     def test_required_exercise_links(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         steps = plans["persistence"]["activities"]
         page = self.records / "PLAN-03/README.md"
         linked = views(plans, self.root)
@@ -216,7 +216,7 @@ class ActivityTests(PlanTestCase):
                 views(plans, self.root)
 
     def test_all_weeks_use_local_briefs(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         pages = views(plans, self.root)
         for plan in plans.values():
             page = pages[self.records / plan["id"] / "README.md"]
@@ -243,7 +243,7 @@ class ActivityTests(PlanTestCase):
         self.assertNotIn("SV-", page)
 
     def test_container_inspection_precedes_staging(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         repair = plans["persistence"]["activities"][-1]["operations"]
         self.assertEqual(repair[0]["practises"], {})
         self.assertIn("Recreate", repair[1]["action"])

@@ -1,10 +1,22 @@
-"""Create an isolated copy of the plan register for each test."""
+"""Share validated plans while isolating test data and source edits."""
+from copy import deepcopy
+from functools import cache
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 import unittest
 
 from plans import PLANS, load_plans
+
+
+@cache
+def _baseline():
+    return load_plans()
+
+
+def unchanged_plans():
+    """Return a mutable copy. Use load_plans(self.root) for local source edits."""
+    return deepcopy(_baseline())
 
 
 class PlanTestCase(unittest.TestCase):

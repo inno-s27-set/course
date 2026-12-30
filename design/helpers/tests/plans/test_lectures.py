@@ -9,7 +9,7 @@ from render.render_tools import coverage, inventory
 from simulate_workload import schedule
 from plans import CURRICULUM, check_sources, export_nickel, load_plans, validate
 
-from .support import PlanTestCase
+from .support import PlanTestCase, unchanged_plans
 
 
 class LectureTests(PlanTestCase):
@@ -43,7 +43,7 @@ class LectureTests(PlanTestCase):
                     export_nickel(probe)
 
     def test_lecture_ownership_and_defense(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         for plan in plans.values():
             week = plan["week"]
             if week == 11:
@@ -110,7 +110,7 @@ class LectureTests(PlanTestCase):
         self.assertEqual(session["demonstrated-tools"], ["TOOL@TOPIC:database//pgadmin"])
 
     def test_lecture_slide_coverage(self):
-        lecture = load_plans(self.root)["count"]["lecture"]
+        lecture = unchanged_plans()["count"]["lecture"]
         session = export_nickel(self.root.parents[1] / "lectures/lecture-07/session.ncl")
         steps = lecture["activities"]
         self.assertEqual(steps, session["activities"])
@@ -137,7 +137,7 @@ class LectureTests(PlanTestCase):
         self.assertEqual(steps[-1]["teaching"]["CONCEPT@TOPIC:testing//test-oracle"], "guided")
 
     def lecture_plan(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         plans["count"]["lecture"]["activities"] = [
             {
                 "id": "model",
@@ -204,7 +204,7 @@ class LectureTests(PlanTestCase):
                          [("Demonstrated", "lecture"), ("Demonstrated", "model")])
 
     def test_empty_and_omitted_lecture(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         page = self.records / "PLAN-03/activities.md"
         plans["persistence"]["lecture"].pop("activities", None)
         plans["persistence"]["activities"][0].pop("requires", None)

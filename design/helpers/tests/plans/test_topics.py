@@ -5,12 +5,12 @@ from render.render_competencies import load_competencies, model
 from render.render_scope import topic_coverage, topic_memberships, views
 from plans import CURRICULUM, check_targets, load_plans, validate
 
-from .support import PlanTestCase
+from .support import PlanTestCase, unchanged_plans
 
 
 class TopicTests(PlanTestCase):
     def test_teaching_links(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         pages = views(plans, self.root)
         page = pages[self.records / "PLAN-03/evidence.md"]
         self.assertIn("CONCEPT@TOPIC:containers/storage//bind-mount", topic_memberships()["TOPIC:containers/storage"])
@@ -38,7 +38,7 @@ class TopicTests(PlanTestCase):
             "CHECK@LAB-03//EX-04//mount-demo": ["Proposed", "Sample"]})
 
     def test_reading_and_actions_alone_do_not_imply_roles(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         pages = views(plans, self.root)
         self.assertIn("| ACT@LAB-07//EX-03//compare | 2. Guided practice |", pages[self.records / "PLAN-07/evidence.md"])
         plans["count"]["lecture"].pop("activities")
@@ -56,7 +56,7 @@ class TopicTests(PlanTestCase):
         self.assertIn("capture Ana’s switch to B", pages[self.records / "PLAN-07/evidence.md"])
 
     def test_partial_mapping_and_unspecified_help(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         plan = plans["persistence"]
         checks = {check["id"]: check for check in plan["checks"]}
         checks["CHECK@LAB-03//EX-02//recovery-demo"]["guidance"] = "unknown"
@@ -69,7 +69,7 @@ class TopicTests(PlanTestCase):
         self.assertNotIn("LVL@", row)
 
     def test_topic_evidence_and_gaps(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         plan = plans["persistence"]
         plan["reviewed-items"] = ["CONCEPT@TOPIC:containers/storage//container-writable-layer"]
         page = views(plans, self.root)[CURRICULUM / "topic-coverage.md"]
@@ -92,7 +92,7 @@ class TopicTests(PlanTestCase):
             views(plans, self.root)
 
     def test_staging_exercise_and_checks(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         plan = plans["staging"]
         self.assertEqual([
             (step["id"], step["minutes"], step.get("exercise"))
@@ -115,7 +115,7 @@ class TopicTests(PlanTestCase):
         self.assertEqual(page.count("(brief.md#exlab-04ex-02)"), 1)
 
     def test_networking_across_weeks(self):
-        page = views(load_plans(self.root), self.root)[CURRICULUM / "topic-coverage.md"]
+        page = views(unchanged_plans(), self.root)[CURRICULUM / "topic-coverage.md"]
         networking = page.split("](../../wiki/networking.md)", 1)[1].split("\n## ", 1)[0]
         requests = [line for line in networking.splitlines() if line.startswith("| [PRIN@TOPIC:networking//loopback-only-publication")]
         recovery = next(line for line in requests if "PLAN-03/" in line)
@@ -151,7 +151,7 @@ class TopicTests(PlanTestCase):
         self.assertIn("[Week 3](../plans/plan/PLAN-03/README.md)", lab)
 
     def test_missing_check_classification(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         data = load_competencies()
         del data["checks"]["persistence"]["CHECK@LAB-03//EX-04//mount-demo"]
         with self.assertRaisesRegex(ValueError, "Classify every check in persistence"):
@@ -182,14 +182,14 @@ class TopicTests(PlanTestCase):
         self.assertEqual(evidence(before), evidence(ungrouped))
 
     def test_invalid_wiki_readings(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         for ref in ("TOPIC:missing", "EXAMPLE:missing", "CONCEPT@TOPIC:networking//published-port"):
             plans["setup"]["readings"] = [ref]
             with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "Invalid wiki readings"):
                 validate(plans)
 
     def test_invalid_teaching_links(self):
-        loaded = load_plans(self.root)
+        loaded = unchanged_plans()
         for group, field, value, error in [
             ("lecture", "introduce", ["CONCEPT@TOPIC:database//unknown"], "CONCEPT@TOPIC:database reference"),
             ("lecture-step", "teaching", {"PRIN@TOPIC:database//unknown": "guided"}, "PRIN@TOPIC:database reference"),

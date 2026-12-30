@@ -2,14 +2,14 @@
 from render.render_competencies import html, load_competencies, model
 from render.render_scope import schedule, views
 from render.render_tools import render as render_tools
-from plans import CURRICULUM, heading_anchor, load_plans, scheduled
+from plans import CURRICULUM, heading_anchor, scheduled
 
-from .support import PlanTestCase
+from .support import PlanTestCase, unchanged_plans
 
 
 class PlanViewTests(PlanTestCase):
     def test_schedule_matches_all_weeks(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         pages = views(plans, self.root)
         page = pages[self.root.parent / "views/schedule.md"]
         self.assertIn("[Lab 0 checklist]", page)
@@ -50,7 +50,7 @@ class PlanViewTests(PlanTestCase):
                 self.assertIn("No lab checks mapped yet", checks)
 
     def test_changed_lecture_reaches_schedule_and_week(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         lecture = plans["setup"]["lecture"]
         before = schedule(plans)
         original = lecture["question"]
@@ -81,7 +81,7 @@ class PlanViewTests(PlanTestCase):
                 self.assertIn(case["observed"], view)
 
     def test_weekly_sections_and_source_notice(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         pages = views(plans, self.root)
         for plan in plans.values():
             page = pages[self.records / plan["id"] / "README.md"]
@@ -117,7 +117,7 @@ class PlanViewTests(PlanTestCase):
         self.assertIn("## Exercise checkpoints", page)
 
     def test_weekly_navigation_and_check_identity(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         pages = views(plans, self.root)
         for plan in plans.values():
             folder = self.records / plan["id"]
