@@ -9,6 +9,10 @@
   Try a [skill and compare your evidence](skills.md) with the example.
 - **Do I need to remember a definition or use it?**
   Find the [knowledge actions](knowledge.md) for a term and return to the week to practise.
+- **Where did we cover this term?**
+  Find the [topic and its weekly practice](topics.md).
+- **Where can I use a tool again?**
+  Look up [tool operations and reuse](tools.md).
 - **What do I revise?**
   Find the [quiz scope](../quizzes.md#what-to-revise) and open [weekly revision](../revision.md).
 - **Can I explain a repair on my own?**

@@ -442,7 +442,9 @@ The same command regenerates the [student roadmap](../../students/schedule.md) a
 It also builds [skills](../../students/views/skills.md) and [knowledge](../../students/views/knowledge.md) from the competency records, knowledge decisions and scheduled practice.
 Match practice to the exact level or action and show guided and independent opportunities separately.
 Keep staff demonstrations, assessment prompts and proposed pass rules out of practice evidence.
-Run it with `--check` to detect drift in all four pages.
+It also joins [topics](../../students/views/topics.md) and [tools](../../students/views/tools.md) to scheduled operations and wiki entries.
+Use student-facing language in operation actions and keep the procedure headings in `student_lookup.py` aligned with the wiki.
+Run it with `--check` to detect drift in all six pages.
 Keep the first line of each expected outcome and the motivating problem suitable for students.
 The guide uses direct prerequisites, public exercise titles, expected behavior and wiki terms.
 Check for private content before publishing.
