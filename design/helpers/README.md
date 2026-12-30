@@ -1206,7 +1206,10 @@ uv run pytest design/helpers/tests/test_prerequisites.py
 
 ## Review planned tool exposure
 
-The [matrix and weekly summary](../curriculum/tools.md) cover all plans in week order.
+Start with [first tool exposure and reuse](../views/tools.md) to find the weeks with the most first records and interfaces with no later mapped use.
+Open a week for the exact operations and the [tool matrix](../curriculum/tools.md#tool-matrix) for each interface across weeks.
+Both reports use the same occurrences and classifications.
+Setup and staff provisioning alone supply no evidence of practice.
 Keep `lecture` and each literal `id` assignment on separate lines so evidence links can point to the corresponding source lines.
 Use the wiki tool references on each exact level.
 Each category is independent.
@@ -1236,7 +1239,7 @@ Regenerate after changing the inputs, including operation links or tool titles, 
 ```sh
 uv run python -B design/helpers/render/render_tools.py
 uv run python -B design/helpers/render/render_tools.py --check
-uv run pytest design/helpers/tests/test_tools.py
+uv run pytest design/helpers/tests/test_tools.py design/helpers/tests/test_tool_claims.py
 ```
 
 ## Review exit competencies

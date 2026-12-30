@@ -1,12 +1,14 @@
 """Regression checks for the tool exposure review."""
+from collections import Counter
 from copy import deepcopy
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from plans import PLANS, load_plans, wiki_path
+from plans import PLANS, heading_anchor, load_plans, wiki_path
 from render.render_competencies import load_competencies
-from render.render_tools import coverage, generate, Use, inventory, render, source_lines
+from render.render_tools import VIEW, coverage, generate, Use, inventory, render, reports, source_lines
 
 
 def test_activity_link_ignores_matching_slide_and_operation(tmp_path):
@@ -230,11 +232,65 @@ class ToolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.collect()
 
+    def test_weekly_view_reconciles_each_occurrence_and_summary(self):
+        plans = load_plans()
+        matrix, page = reports(plans, self.data, PLANS)
+
+        def rows(text):
+            return [[cell.strip() for cell in line.split("|")[2:-1]]
+                    for line in text.splitlines() if re.match(r"^\| \[\d+\]", line)]
+
+        expected = [[*row[:3], row[5], row[8]] for row in rows(matrix)]
+        self.assertEqual(len(expected), 11)
+        self.assertEqual(rows(page), expected)
+        self.assertEqual(expected[6], ["?", "pgAdmin, psql", "?", "psql", "—"])
+
+        def occurrences(text):
+            return Counter(line[line.index("[W"):] for line in text.splitlines()
+                           if line.startswith("- ") and "](.." in line and "[W" in line)
+
+        self.assertEqual(occurrences(page), occurrences(matrix))
+        self.assertIn("[Week 1](#week-1) · 5 · Docker", page)
+        self.assertIn("[pgAdmin](#week-7)", page)
+        self.assertNotIn("[psql](#week-7)", page)
+        self.assertIn("//docker-version · Only if Docker is installed", page)
+        self.assertRegex(page, r"\*\*pgAdmin\*\* .*Demonstrated .*staff · introduces .*query-pgadmin/basic")
+        self.assertRegex(page, r"\*\*psql\*\* .*Practised .*independent · student .*query-psql/intermediate")
+        self.assertRegex(page, r"//compare-choices .*assesses .*compare-rows/basic · tool-free")
+        self.assertIn("Quiz target mapping needs review.", page)
+        for plan in plans.values():
+            for quiz in plan.get("quiz-questions", []):
+                self.assertNotIn(quiz["id"], page)
+        for link in set(re.findall(r"\]\(([^)]+)\)", page)):
+            path, _, anchor = link.partition("#")
+            target = VIEW.parent / path
+            if path:
+                self.assertTrue(target.is_file(), link)
+            if anchor:
+                lines = (target.read_text() if path else page).splitlines()
+                if anchor.startswith("L"):
+                    self.assertTrue(1 <= int(anchor[1:]) <= len(lines), link)
+                else:
+                    self.assertIn(anchor, {heading_anchor(line.lstrip("# ")) for line in lines
+                                           if line.startswith("#")}, link)
+
+    def test_missing_week_leaves_new_count_open(self):
+        first = self.week(1, ["guided"])
+        third = self.week(3, ["guided"])
+        third["lecture"]["mentioned-tools"] = ["TOOL@TOPIC:database//psql"]
+        _, page = reports({"first": first, "third": third}, self.data)
+        self.assertIn("[3](#week-3) | ? | psql | pgAdmin, ? | pgAdmin", page)
+
     def test_drift(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "tools.md"
-            generate(path, False)
-            generate(path, True)
+            view = Path(directory) / "review.md"
+            generate(path, False, view)
+            generate(path, True, view)
+            view.write_text("stale")
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                generate(path, True, view)
+            self.assertEqual(view.read_text(), "stale")
             path.write_text("obsolete")
             with self.assertRaisesRegex(ValueError, "Stale"):
                 generate(path, True)
