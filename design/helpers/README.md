@@ -1140,6 +1140,15 @@ npm --prefix design/helpers/explorer run build -- /tmp/course.json
 npm --prefix design/helpers/explorer run build -- /tmp/course.json --check
 ```
 
+Build the [student explorer](../../students/views/explorer.html) with the separate student export from the same section.
+Use `uv` for its validator and keep the matching wiki checkout available when building.
+The [student browser test](explorer/student.test.mjs) copies the published file to a temporary directory and verifies keyboard searches, linked activities, recovery and the embedded payload.
+
+```sh
+npm --prefix design/helpers/explorer run build -- /tmp/student.json --student
+npm --prefix design/helpers/explorer run build -- /tmp/student.json --student --check
+```
+
 The build validates the input with the Python contract before embedding it.
 Anyone with the file can inspect the full JSON.
 Use only reviewed public exports.

@@ -1,5 +1,10 @@
 # Find a student guide
 
+Download the [student explorer](explorer.html) and open the file in a browser with JavaScript enabled.
+Search weeks, topics, terms, skills and tools offline.
+Links to Markdown and wiki pages need a matching checkout.
+Use the guides below directly on GitHub without JavaScript.
+
 - **What is coming up?**
   Open the [semester roadmap](../schedule.md) for the problem, preparation, submission and quiz in each session.
 - **How much time should I allow?**
