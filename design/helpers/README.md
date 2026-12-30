@@ -38,6 +38,7 @@ The [quiz contract](../assessment/quiz.ncl) defines the fields for each question
   - [Review the two pilots together](#review-the-two-pilots-together)
   - [Record a judgment or rehearsal](#record-a-judgment-or-rehearsal)
 - [Export the public curriculum dataset](#export-the-public-curriculum-dataset)
+- [Build the offline explorer](#build-the-offline-explorer)
 - [Compare course evidence](#compare-course-evidence)
 - [Review preparation before use](#review-preparation-before-use)
 - [Review topic coverage by week](#review-topic-coverage-by-week)
@@ -1059,6 +1060,37 @@ Keep private quiz operations, answer keys, sampling notes, staff instructions, s
 A quiz contributes its public check ID, classification and target metadata with a generic title.
 Teaching support comes only from lectures and labs.
 The [export tests](tests/test_explorer_export.py) check private-field isolation, reference integrity and agreement with the analyses.
+
+## Build the offline explorer
+
+Enter `nix develop` at the course root for Node, npm and Python.
+Install the locked packages and Chromium once with network access.
+The public fixture and browser test need no private checkouts.
+
+```sh
+cd design/helpers/explorer
+npm ci
+npx playwright install chromium --only-shell
+npm run check
+npm test
+npm run build -- fixture.json --output /tmp/fixture.html
+cd ../../..
+```
+
+For publication, [export the current public snapshot](#export-the-public-curriculum-dataset) to `/tmp/course.json`.
+From the repository root, build and commit [the single HTML file](../views/explorer.html).
+For drift checks, export a fresh snapshot and run only the second command to compare without overwriting the page.
+
+```sh
+npm --prefix design/helpers/explorer run build -- /tmp/course.json
+npm --prefix design/helpers/explorer run build -- /tmp/course.json --check
+```
+
+The build validates the input with the Python contract before embedding it.
+Anyone with the file can inspect the full JSON.
+Use only reviewed public exports.
+Open the downloaded file directly with JavaScript enabled.
+The page needs no server or network connection.
 
 ## Compare course evidence
 

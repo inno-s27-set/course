@@ -21,6 +21,10 @@ courseInputs:
     enable = true;
     excludes = [
       "backlog/**"
+      # Preserve the exact bytes produced by the explorer build and exporter.
+      "design/views/explorer.html"
+      "design/helpers/explorer/dataset.ts"
+      "design/helpers/explorer/package-lock.json"
       "lab-vms/**"
       "meetings/**"
       "lectures/backlog/**"

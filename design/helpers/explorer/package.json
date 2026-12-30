@@ -1,0 +1,17 @@
+{
+  "name": "course-explorer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "node --test *.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "svelte": "5.64.0",
+    "svelte-check": "4.8.2",
+    "typescript": "5.9.3"
+  }
+}

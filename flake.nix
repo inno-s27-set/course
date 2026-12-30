@@ -83,6 +83,7 @@
               config.packages.md-lint
               config.packages.md-shell-hook
               pkgs.nodejs_26
+              pkgs.python313
               pkgs.nickel
               pkgs.uv
             ];

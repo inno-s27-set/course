@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "id": "concept:storage",
+      "kind": "concept",
+      "title": "Storage \"A & B\" </script><script>window.injected=true</script><b>test</b>",
+      "source": "design/README.md"
+    }
+  ],
+  "relations": [],
+  "decisions": [],
+  "weeks": [],
+  "mappings": [],
+  "checks": [],
+  "events": [],
+  "findings": []
+}
