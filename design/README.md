@@ -5,6 +5,7 @@ See [what still needs checking](checks.md) before scheduling student sessions.
 Start with the [curriculum guide](curriculum/README.md), [target competencies](competencies/README.md) and [individual exam](assessment/exam.md).
 [Define and find engineering problems](helpers/README.md#define-a-problem) in the teaching materials that use them.
 Follow the [proposed course schedule](views/schedule.md) to see how sessions build on earlier weeks.
+Check [weekly readiness](views/readiness.md) for missing design work, builds, instructor reviews and timed walkthroughs.
 Open a week in the [teaching plans](plans/README.md) for its overview, [activities](plans/plan/PLAN-03/activities.md), [evidence](plans/plan/PLAN-03/evidence.md) and [implementation brief](plans/plan/PLAN-03/brief.md).
 See the [editing guide](helpers/README.md#edit-a-teaching-plan) for lecture prompts, lab instructor guidance, delivery and assessment sources.
 Use the [operation field reference](operations.md) to separate instructor demonstrations, student practice and assessment.

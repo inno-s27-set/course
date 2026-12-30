@@ -7,12 +7,12 @@ from hashlib import sha256
 import json
 import re
 
-from format_views import format_page
+from format_views import format_pages
 from plans import check_tools, check_targets, scheduled_checks, target_parts
 from plans import HELPERS, catalogue_title, export_nickel, generated_notice, load_plans
 from render.progression import level_events
 from render.render_briefs import specification_gaps
-from render.render_competencies import load_competencies
+from competency_model import load_competencies
 
 DESIGN = HELPERS.parent
 LEVELS = ("Outline", "Learning design", "Activity design", "Implementation specification")
@@ -166,7 +166,27 @@ def build_status(plan):
     return "available" if plan.get("lab-pin") else "unverified"
 
 
-def render(root=DESIGN):
+def findings(plan, gaps, review, rehearsal, issues, folder):
+    details = []
+    for level, missing in zip(LEVELS, gaps):
+        if missing:
+            link = f"[Brief]({folder}/brief.md)" if level == LEVELS[-1] else f"[Plan]({folder}/plan.ncl)"
+            details.append(f"- **{level}** · {link}")
+            details.extend(f"  - {gap}" for gap in missing)
+    if "lecture" not in plan and plan["key"] == "defense":
+        details.append("- Lecture · Inapplicable to the defense.")
+    lecture = plan.get("lecture", {})
+    empty = [key for key in ("mentioned-tools", "demonstrated-tools", "activities") if lecture.get(key) == []]
+    if empty:
+        details.append("- Lecture · Reviewed absence of " + ", ".join(empty) + ".")
+    details.append(f"- **Instructor review** · {review}.")
+    details.append(f"- **Rehearsal** · {rehearsal}.")
+    details.extend(f"  - {issue}" for issue in issues)
+    return details
+
+
+def views(root=DESIGN):
+    """Calculate each week once for both the original review and instructor view."""
     data = load_competencies(root / "curriculum")
     notice = generated_notice("render_readiness.py",
                               "design/plans/plan/PLAN-*/plan.ncl",
@@ -178,7 +198,14 @@ def render(root=DESIGN):
              "See the [review guide](../helpers/README.md#weekly-planning-review) for evidence and revision rules.", "",
              "| Week | " + " | ".join(LEVELS) + " | Instructor review | Rehearsal | Build |",
              "| ---: | --- | --- | --- | --- | --- | --- | --- |"]
-    details = []
+    readiness = [notice, "", "# What remains before we can teach each week?", "",
+                 "Open a week for the exact gaps and the input revision to review.",
+                 "A pinned build identifies a revision. It does not verify the environment.",
+                 "Even complete records never grant release approval.", "",
+                 "| Week | Design gaps | Build | Instructor review | Timed walkthrough |",
+                 "| ---: | --- | --- | --- | --- |"]
+    outstanding, complete = [], []
+    weekly, sections = [], []
     for plan in load_plans(root / "plans").values():
         week = plan["week"]
         folder = f"plan/{plan['id']}"
@@ -200,38 +227,66 @@ def render(root=DESIGN):
             status = "pinned"
         lines.append(f"| [{week}](#week-{week}) | " + " | ".join(fields)
                      + f" | {review} | {rehearsal} | {status} |")
+        missing_levels = [level for level, missing in zip(LEVELS, gaps) if missing]
+        rows = outstanding if missing_levels or status != "pinned" or review != "Accepted" or issues else complete
+        rows.append(f"| [{week}](#week-{week}) | {', '.join(missing_levels) or 'None'} | "
+                    f"{status} | {review} | {rehearsal} |")
+
         source = f"[Plan]({folder}/plan.ncl)"
         brief = f"[Brief]({folder}/brief.md)"
         exercises = f"[Exercises]({folder}/brief.md#scheduled-lab-exercises)"
         evidence_link = f"[Evidence]({folder}/{path.name})" if path.exists() else "[Evidence guide](../helpers/README.md#weekly-planning-review)"
-        details.extend(["", f"## Week {week}", "",
-                        f"{source} · {plan['status']} · {brief} · {exercises} · {evidence_link}", "",
-                        f"Input revision `{revision}`", ""])
-        for level, missing in zip(LEVELS, gaps):
-            if missing:
-                link = brief if level == LEVELS[-1] else source
-                details.append(f"- **{level}** · {link}")
-                details.extend(f"  - {gap}" for gap in missing)
-        if "lecture" not in plan and plan["key"] == "defense":
-            details.append("- Lecture · Inapplicable to the defense.")
-        lecture = plan.get("lecture", {})
-        empty = [key for key in ("mentioned-tools", "demonstrated-tools", "activities") if lecture.get(key) == []]
-        if empty:
-            details.append("- Lecture · Reviewed absence of " + ", ".join(empty) + ".")
-        details.append(f"- **Instructor review** · {review}.")
-        details.append(f"- **Rehearsal** · {rehearsal}.")
-        details.extend(f"  - {issue}" for issue in issues)
-    return "\n".join(lines + details).rstrip() + "\n"
+        weekly.extend(["", f"## Week {week}", "",
+                       f"{source} · {plan['status']} · {brief} · {exercises} · {evidence_link}", "",
+                       f"Input revision `{revision}`", ""])
+        weekly.extend(findings(plan, gaps, review, rehearsal, issues, folder))
+
+        base = f"../plans/{folder}"
+        links = (f"[Overview]({base}/README.md) · [Plan]({base}/plan.ncl) · {plan['status']} · "
+                 f"[Brief]({base}/brief.md) · [Exercises]({base}/brief.md#scheduled-lab-exercises) · "
+                 f"[Evidence]({base}/evidence.md)")
+        if path.exists():
+            links += f" · [Review record]({base}/review.ncl)"
+        procedure = ("[Exam pilot and grading](../checks.md#exam-pilot-and-grading)" if week >= 10
+                     else "[Questions for students](../checks.md#questions-for-students)")
+        sections.extend(["", f"## Week {week}", "", links, "",
+                          f"[Check preparation](../checks.md#check-preparation-before-use) · "
+                          f"[Check the build and environment](../checks.md#before-involving-students) · {procedure}", "",
+                          " · ".join(f"{level} **{field}**" for level, field in zip(LEVELS, fields)), "",
+                          f"- **Build** · {status}."])
+        sections.extend(findings(plan, gaps, review, rehearsal, issues, base))
+        sections.extend(["", f"Input revision `{revision}`"])
+    readiness += [*outstanding, *complete, "",
+                  "The table lists unfinished design levels. Weeks with outstanding work come first.",
+                  "Unknown means no judgment or timed run was recorded. "
+                  "Use the [review guide](../helpers/README.md#record-a-judgment-or-rehearsal) "
+                  "to record or repeat a review in `review.ncl`.", "",
+                  "## What a walkthrough can establish", "",
+                  "A staff walkthrough can expose a shortcut. Its timing cannot establish how long students need.",
+                  "Use the [questions for students](../checks.md#questions-for-students) separately. "
+                  "A pilot covers a whole activity with representative students under the intended conditions.",
+                  "The [Week 7 local trace and replays](../curriculum/week-7.md#what-the-pilot-leaves-open) "
+                  "do not cover the proposed staged investigation or the [exam pilot](../checks.md#exam-pilot-and-grading).",
+                  "See the [Week 7 rehearsal task](<../../backlog/tasks/task-116 - "
+                  "Rehearse-the-Week-7-brief-against-a-pinned-private-build.md>) for its scope.",
+                  "Review the [course sequence and software scope](<../../backlog/tasks/task-126 - "
+                  "Review-progression-and-software-scope-after-all-eleven-plans-are-detailed.md>) separately."]
+    return {root / "plans/review.md": "\n".join(lines + weekly).rstrip() + "\n",
+            root / "views/readiness.md": "\n".join(readiness + sections).rstrip() + "\n"}
+
+
+def render(root=DESIGN):
+    return views(root)[root / "plans/review.md"]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    output = DESIGN / "plans/review.md"
-    page = format_page(output, render())
-    if args.check:
-        if not output.is_file() or output.read_text() != page:
-            parser.error("Stale plans/review.md. Run render_readiness.py")
-    else:
-        output.write_text(page)
+    for output, page in format_pages(views()).items():
+        if args.check:
+            if not output.is_file() or output.read_text() != page:
+                parser.error(f"Stale {output}. Run render_readiness.py")
+        else:
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(page)

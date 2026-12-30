@@ -956,7 +956,8 @@ Membership and reading links never supply teaching roles.
 
 ## Weekly planning review
 
-Open the [weekly review](../plans/review.md) before scheduling a new pilot.
+Open [weekly readiness](../views/readiness.md) before scheduling a new pilot.
+The same command updates the [weekly review](../plans/review.md) and the readiness view.
 Run `uv run python -B design/helpers/render/render_readiness.py` after changing the sources.
 Use `--check` to detect drift.
 Keep editorial status, build availability and observed support separate.

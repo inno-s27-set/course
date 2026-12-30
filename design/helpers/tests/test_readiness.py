@@ -1,12 +1,14 @@
 """Test weekly review coverage using synthetic evidence, never a live build."""
 from copy import deepcopy
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from plans import HELPERS, load_plans
 from render.render_competencies import load_competencies
-from render.render_readiness import design_gaps, evidence, input_revision, render
+from render.render_readiness import design_gaps, evidence, input_revision, render, views, LEVELS
 
 
 class ReadinessTests(unittest.TestCase):
@@ -47,6 +49,61 @@ class ReadinessTests(unittest.TestCase):
         self.assertNotIn("staff-tools unknown", page)
         self.assertIn("Reviewed absence", page)
         self.assertIn("Inapplicable to the defense", page)
+
+    def test_readiness_matches_review_for_every_week(self):
+        pages = views()
+        review = pages[HELPERS.parent / "plans/review.md"]
+        page = pages[HELPERS.parent / "views/readiness.md"]
+        self.assertEqual(page.count("](#week-"), len(load_plans()))
+        for line in review.splitlines():
+            if not line.startswith("| ["):
+                continue
+            week, *levels, judgment, run, build = line.strip("| ").split(" | ")
+            missing = ", ".join(name for name, state in zip(LEVELS, levels) if state == "Gaps")
+            self.assertIn(f"| {week} | {missing or 'None'} | {build} | {judgment} | {run} |", page)
+        for line in review.splitlines():
+            if line.startswith(("Input revision", "  - ", "- Lecture")):
+                self.assertEqual(review.count(line), page.count(line))
+        self.assertIn("staff walkthrough", page)
+        self.assertIn("representative students", page)
+        self.assertIn("never grant release approval", page)
+
+    def test_review_record_follows_input_revision_and_outstanding_work(self):
+        first, second = list(load_plans().values())[:2]
+        first, second = deepcopy(first), deepcopy(second)
+        second["outcomes"]["expected"].pop("scope")
+        next(iter(second["exercises"].values()))["implementation"] = "draft"
+        data = load_competencies()
+        first["lab-pin"] = self.record["rehearsal"]["build"]
+        self.record["rehearsal"]["minutes"] = 1
+        self.record["rehearsal"]["observations"] = {
+            step["id"]: {"result": "Observed"} for step in first["activities"]}
+        with (
+            TemporaryDirectory() as directory,
+            patch("render.render_readiness.load_plans", return_value={p["key"]: p for p in (first, second)}),
+            patch("render.render_readiness.load_competencies", return_value=data),
+        ):
+            root = Path(directory)
+            (root / "competencies").symlink_to(HELPERS.parent / "competencies")
+            folder = root / "plans/plan/PLAN-01"
+            folder.mkdir(parents=True)
+            source = folder / "plan.ncl"
+            source.write_text("{}")
+            key = first["key"]
+            revision = input_revision(first, data["checks"][key], data["targets"][key], root)
+            for field in ("review", "rehearsal"):
+                self.record[field]["revision"] = revision
+            (folder / "record.json").write_text(json.dumps(self.record))
+            (folder / "review.ncl").write_text("""import "record.json" as 'Json""")
+            path = root / "views/readiness.md"
+            page = views(root)[path]
+            self.assertIn("None | pinned | Accepted | Passed in 1 min", page)
+            self.assertIn("PLAN-01/review.ncl", page)
+            self.assertLess(page.index("](#week-2)"), page.index("](#week-1)"))
+            self.assertIn("expected scope", page)
+            self.assertIn("unavailable | Unknown | Unknown", page)
+            source.write_text("{ changed = true }")
+            self.assertIn("pinned | Stale | Stale", views(root)[path])
 
     def test_draft_exercise_without_activities(self):
         self.plan["exercises"]["EX@LAB-03//EX-05"] = dict(implementation="draft")
