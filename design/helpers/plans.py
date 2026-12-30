@@ -260,47 +260,31 @@ def nickel_error_text(error):
 
 NICKEL_IMPORT = re.compile(r'import\s+"([^"\n]+)"')
 EXPORT_CACHE = {}
-SOURCE_CACHE = {}
+IMPORTS_BY_DIGEST = {}
 
 
 def source_fingerprint(paths):
-    """Stat/hash the export and its transitive static imports.
-
-    Callers (and tests) rewrite .ncl files in place, including imported
-    files, so the resolved path alone would serve stale results. Changed
-    files are re-read and re-parsed; unchanged ones reuse the cached hash.
-    Returns None when a source cannot be read, disabling the cache.
-    """
+    """Fingerprint source bytes and the ordered targets of static imports."""
     seen = {}
     pending = list(paths)
     while pending:
         path = pending.pop()
         if path in seen:
             continue
+        # A same-size rewrite can preserve mtime. Only reuse the import scan
+        # after checking the current contents.
         try:
-            stat = path.stat()
-        except OSError:
-            seen[path] = (None, None, None)
-            continue
-        cached = SOURCE_CACHE.get(str(path))
-        if cached and cached[:2] == (stat.st_mtime_ns, stat.st_size):
-            digest, imports = cached[2], cached[3]
-        else:
-            try:
-                data = path.read_bytes()
-                text = data.decode()
-            except (OSError, UnicodeDecodeError):
-                return None
+            data = path.read_bytes()
             digest = hashlib.sha256(data).digest()
-            imports = tuple(NICKEL_IMPORT.findall(text))
-            SOURCE_CACHE[str(path)] = (stat.st_mtime_ns, stat.st_size, digest, imports)
-        seen[path] = (stat.st_mtime_ns, stat.st_size, digest)
-        for reference in imports:
-            dependency = Path(reference)
-            if not dependency.is_absolute():
-                dependency = path.parent / dependency
-            pending.append(dependency.resolve())
-    return tuple(sorted((str(path), *marker) for path, marker in seen.items()))
+            if digest not in IMPORTS_BY_DIGEST:
+                IMPORTS_BY_DIGEST[digest] = tuple(NICKEL_IMPORT.findall(data.decode()))
+        except (OSError, UnicodeDecodeError):
+            return None
+        # Two links can trade targets without changing the set of files.
+        targets = tuple((path.parent / ref).resolve() for ref in IMPORTS_BY_DIGEST[digest])
+        seen[path] = (digest, targets)
+        pending.extend(targets)
+    return tuple(sorted(seen.items()))
 
 
 def ordered_collections(record):
