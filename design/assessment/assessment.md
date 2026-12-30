@@ -364,6 +364,7 @@ Students below 24/30 who also missed a check must satisfy both requirements.
 
 ## Lab submission web interface
 
+Share the [student submission guide](../../students/submissions.md) for labs 1–9, including [corrections](../../students/submissions.md#fix-a-problem-and-try-again) and [outages](../../students/submissions.md#if-the-site-or-checker-is-down).
 Students use a course web interface to request official checks and view their results for labs 1–9.
 The same interface handles [requests for individual practical checks](#requesting-a-practical-check).
 The [exam submission](exam.md#lab-10) is separate from lab checking.

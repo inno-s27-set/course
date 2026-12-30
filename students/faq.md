@@ -34,11 +34,15 @@ Compare all files changed since approval with the [report-only exception](labs.m
 
 ### Did I submit the right revision?
 
-Match your commit ID and the server time on the [official receipt](../design/assessment/assessment.md#deadline-for-official-checks) to the revision you intended and the deadline.
+[Confirm your attempt](submissions.md#confirm-your-attempt) by checking the commit ID and server time where a receipt is available.
+
+### I fixed my report or a failed check. What now?
+
+[Check whether you need a review or redeployment](submissions.md#fix-a-problem-and-try-again) and submit the corrected revision before the deadline.
 
 ### What if the checker or submission site is down?
 
-Check Moodle for a revised deadline and follow the [outage instructions](../design/assessment/assessment.md#submission-outages) if you have no receipt.
+Check Moodle for a revised deadline and follow the [outage instructions](submissions.md#if-the-site-or-checker-is-down) for your receipt status.
 
 ## Missed work
 

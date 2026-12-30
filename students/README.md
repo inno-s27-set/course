@@ -23,9 +23,8 @@ Remove passwords, tokens and private keys before sharing anything.
 
 ## Submit work
 
-Complete the [lab report](../design/assessment/assessment.md#required-lab-reports) in your own fork.
-Follow the submission instructions for the released lab and check the deadline in Moodle.
-See the [submission schedule](../design/assessment/assessment.md#submission-schedule) for how the final investigation differs from a regular lab.
+[Prepare and submit your lab](submissions.md), [confirm the revision](submissions.md#confirm-your-attempt) or [correct a failed check](submissions.md#fix-a-problem-and-try-again).
+Check Moodle for official deadlines and read the [separate exam submission instructions](submissions.md#lab-10-and-the-defense).
 
 ## Prepare for assessment
 

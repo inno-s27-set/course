@@ -24,7 +24,7 @@ Have one person explain an observation and the other predict the next result, th
 2. **As reviewer**, inspect your partner’s changes together, discuss questions and approve their PR when ready.
    You don’t need a transcript or a written review comment.
 3. **As author**, check that the approval still covers your changes, merge and verify the result on `main`.
-   Complete your own [required report](../design/assessment/assessment.md#required-lab-reports).
+   [Submit your changes and report](submissions.md#prepare-one-revision) together.
 
 ### Changes after approval
 
