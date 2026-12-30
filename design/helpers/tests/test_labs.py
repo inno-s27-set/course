@@ -15,22 +15,30 @@ from render.render_lab_readmes import generate
 
 
 class LabTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        directory = TemporaryDirectory()
+        cls.addClassCleanup(directory.cleanup)
+        cls.template = Path(directory.name)
+        (cls.template / "design").symlink_to(HELPERS.parent, target_is_directory=True)
+        (cls.template / "wiki").symlink_to(HELPERS.parents[1] / "wiki")
+        lab = cls.template / "labs/lab-07"
+        cls.fixture = HELPERS / "fixtures/lab-07"
+        copytree(cls.fixture, lab)
+        # The fixture lives under design/helpers/fixtures, while checkouts live under labs.
+        for source in lab.rglob("*.ncl"):
+            original = cls.fixture / source.relative_to(lab)
+            old = relpath(HELPERS.parent, original.parent)
+            new = relpath(cls.template / "design", source.parent)
+            source.write_text(source.read_text().replace(f'import "{old}/', f'import "{new}/'))
+        generate(lab)  # The copied fixture now has a labs/ source path.
+
     def setUp(self):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.course = Path(directory.name)
-        (self.course / "design").symlink_to(HELPERS.parent, target_is_directory=True)
-        (self.course / "wiki").symlink_to(HELPERS.parents[1] / "wiki")
+        # Copy writable lab files while preserving the design and wiki links.
+        self.course = copytree(self.template, Path(directory.name) / "course", symlinks=True)
         self.lab = self.course / "labs/lab-07"
-        self.fixture = HELPERS / "fixtures/lab-07"
-        copytree(self.fixture, self.lab)
-        # The fixture lives under design/helpers/fixtures, while checkouts live under labs.
-        for source in self.lab.rglob("*.ncl"):
-            original = self.fixture / source.relative_to(self.lab)
-            old = relpath(HELPERS.parent, original.parent)
-            new = relpath(self.course / "design", source.parent)
-            source.write_text(source.read_text().replace(f'import "{old}/', f'import "{new}/'))
-        generate(self.lab)  # The copied fixture now has a labs/ source path.
         self.schedule = self.lab / "lab/lab.ncl"
         self.exercise = self.lab / "lab/exercises/exercise-03/exercise.ncl"
 

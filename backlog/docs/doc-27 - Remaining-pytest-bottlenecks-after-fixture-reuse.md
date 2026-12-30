@@ -2,7 +2,7 @@
 id: doc-27
 title: Remaining pytest bottlenecks after fixture reuse
 created_date: '2026-12-30T16:25:33Z'
-updated_date: '2026-12-30T16:35:24Z'
+updated_date: '2026-12-30T16:46:11Z'
 labels:
   - performance
   - testing
@@ -60,3 +60,18 @@ From the root, use `.venv/bin/python` with the evaluator timer above and time `p
 A two-instance check wrapped the real `build.load` and observed one call. After `test_server_namespaces` changed a nested section, the first instance differed from the original snapshot. The class baseline and a fresh instance still matched it. Separate pytest runs passed for that test, `test_invalid_investigation_references`, `test_missing_field_cannot_resolve_from_stale_registry` and `test_title_change_keeps_bindings_and_guide_heading`. Edited checkouts still load from disk.
 
 The serial run after the change (`.venv/bin/python -m pytest -q --durations=12`) passed 554 tests and 734 subtests in 279.23 s. The earlier serial profile used different instrumentation, so use the paired module runs to assess this change.
+
+## TASK-312 Lab 7 fixture results
+
+On 2026-12-30, I compared `3108a0e` with the same checkout after changing only the LabTests fixture. Both runs passed 28 tests and 99 subtests. Each row is one run on the same machine, so the median is the single observation.
+
+| Fixture | Initial renders | Setup Nickel calls | Setup Nickel (s) | All Nickel calls | All Nickel (s) | Module wall (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Per method | 28 | 89 | 10.46 | 259 | 29.27 | 32.67 |
+| Per class with file copies | 1 | 8 | 0.99 | 205 | 22.58 | 25.00 |
+
+From the root, use `.venv/bin/python` with the evaluator timer above and time `pytest.main(["-q", "design/helpers/tests/test_labs.py"])`. Count every call with a `test_labs.py` frame named `setUp` or `setUpClass` as setup. This includes five calls beyond the three per initial render. Setup saved 81 calls and the module saved 54. Calls outside setup rose from 170 to 197, consistent with the export cache using resolved paths. Rendering the template leaves each new checkout’s paths uncached.
+
+A two-instance check wrapped the real generator and counted one initial render. After overwriting an exercise and README and unlinking design in the first checkout, all lab files in the second matched the template byte for byte and had distinct file identities from both other trees. The second checkout passed `generate(check=True)` and cleanup removed all three trees.
+
+Separate pytest invocations passed for missing checkpoints, swapped imports, README drift, student release and private instructions without sibling labs. The last test checked all ten private labs. The serial suite (`.venv/bin/python -m pytest -q --durations=12`) passed 554 tests and 734 subtests in 242.53 s. Individual checks overlapped part of that run. Use the paired module measurements for timing comparisons.
