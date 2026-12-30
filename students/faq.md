@@ -6,11 +6,11 @@
 
 ### Why does a command work in only one terminal?
 
-Check which terminal started the development shell and [compare command lookup](../wiki/devshell.md#compare-command-lookup) before installing anything.
+Check which terminal entered the [project shell](setup.md#in-class) and [compare command lookup](../wiki/devshell.md#compare-command-lookup) before installing anything.
 
 ### What if setup still fails?
 
-Look up the [symptom in the wiki](../wiki/README.md#symptoms) and [show a TA the first error safely](README.md#get-unstuck).
+Look up the [symptom in the wiki](../wiki/README.md#symptoms) and [show a TA the first error safely](setup.md#what-to-bring-if-blocked).
 
 ## Lab partners and help
 

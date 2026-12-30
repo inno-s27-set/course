@@ -11,13 +11,10 @@ The same checklist continues in class so students who finish early can proceed w
 
 ### Proposed preparation checklist
 
-1. Identify the development platform and consult the matching Linux, macOS or WSL instructions.
-   Provide a separate installation guide for students choosing dual boot.
-2. Check GitHub access, Git, an editor, Nix and Docker using the supplied platform guide.
-3. Run a read-only prerequisite check from a terminal.
-   It should distinguish missing commands, inaccessible services and missing project dependencies.
-   Provide equivalent manual checks in the wiki so the script can be diagnosed too.
-4. Bring the check results and a short description of any failure, excluding credentials.
+Share the [Week 1 setup and recovery checklist](../../../../students/setup.md) with students.
+Provide platform-specific installation instructions, including a separate guide for dual boot.
+If a read-only prerequisite script becomes available, check that it distinguishes missing commands, inaccessible services and missing project dependencies.
+Keep the manual checks available so students can diagnose the script too.
 
 ### Lecture 1 opening demonstration (proposed 15 minutes)
 

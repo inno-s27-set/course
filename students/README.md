@@ -5,8 +5,7 @@
 ## Start here
 
 See [what you’ll investigate in SET](course.md) and how it helps in Software Project.
-Before Week 1, check that you can sign in to GitHub and open a terminal.
-Use the [development shell guide](../wiki/devshell.md) to understand how the lab makes its tools available.
+Follow the [Week 1 setup checklist](setup.md) before class and [verify your local setup](setup.md#in-class) in the lab.
 
 ## Find my week
 
