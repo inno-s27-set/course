@@ -2,7 +2,7 @@
 id: doc-26
 title: Pytest runtime baseline and optimization plan
 created_date: '2026-12-30T14:06:32Z'
-updated_date: '2026-12-30T16:01:12Z'
+updated_date: '2026-12-30T20:43:49Z'
 labels:
   - performance
   - testing
@@ -163,3 +163,76 @@ Comparing calls by test, parent directory and digest or error marker showed only
 The remaining 72 repeats include 12 in shared topic teaching, 11 each in draft setup, wiki readings and brief drift, 10 each in checkpoint reordering and forward prerequisites, and seven single repeats.
 The topic test loads its editable draft before and after adding a teaching reference.
 Tests changing sources, imports or contracts keep their local loaders and production cache boundaries.
+
+## Pytest memory and two workers (TASK-308)
+
+The project now runs `uv run pytest` with two workers and `--dist loadfile` to keep each file’s fixtures together.
+Use `uv run pytest -n 0` for debugging, focused tests or limited resources.
+For full parallel runs, allow two free cores and preferably 11 GiB of available memory.
+The 11 GiB guideline rounds up the observed aggregate peak plus a 3 GiB reserve. It is a conservative starting point, not a tested minimum.
+Stay serial with less or unknown headroom, on one core, or when diagnosing order dependence.
+Focused runs and higher worker counts were not benchmarked.
+
+One full run per configuration at `d47e1b9` on 2026-12-30, serial first, on Linux with 8 available CPUs and 31 GiB RAM.
+Both used Python 3.13.12, pytest 9.2.0 and py-nickel 1.19.0.
+
+| Run | Wall time | Peak aggregate RSS | Nickel calls | Result |
+| --- | ---: | ---: | ---: | --- |
+| Serial | 197.73 s | 4.07 GiB | 1,273 | 601 tests and 734 subtests passed |
+| Two workers | 146.75 s | 7.17 GiB | 1,350 | 601 tests and 734 subtests passed |
+
+Two workers saved 50.98 s (1.35× speedup) and made 77 extra evaluator calls.
+Both traces contained the same 601 test IDs exactly once. No isolation failures appeared in this pair.
+One pair cannot establish typical speedup or rule out intermittent failures.
+
+Counting only pytest processes, including the controller, gives peaks of 4.04 GiB serial and 4.93 GiB parallel.
+At the parallel process-tree peak, a child showed the same 2.12 GiB RSS as its parent, consistent with a fork sharing pages.
+Host available memory stayed above 8.6 GiB throughout both runs.
+
+### Where serial memory grew
+
+| Elapsed seconds | 30 | 60 | 90 | 120 | 150 | 180 | 197 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Aggregate RSS (GiB) | 0.97 | 1.31 | 1.72 | 2.32 | 2.79 | 3.44 | 4.07 |
+
+The pytest process alone grew from 0.04 GiB at the first test to 4.04 GiB at the last evaluation.
+Summing signed RSS changes across `nickel.run` calls accounts for 3.91 GiB of that growth.
+The largest contributions came from plan activities (0.88 GiB), wiki builds (0.63), labs (0.60) and registry tests (0.55).
+This locates when memory grew. RSS cannot distinguish live allocations from allocator retention or identify a leak.
+The earlier 10.8 GiB observation predates fixture changes and was not reproduced here.
+
+### Reproduce
+
+Run from the repository root in fresh processes. The original comparison used a temporary installation of pytest-xdist 3.9.0. The current lockfile includes it.
+
+```sh
+uv run --frozen python -m pytest -q -n 0
+uv run --frozen python -m pytest -q -n 2 --dist loadfile
+```
+
+For the instrumented comparison, add a temporary directory to `PYTHONPATH` and load a module there with `-p measure308` in both commands.
+At module import, wrap `nickel.run` before helper imports. Log the current test from `pytest_runtest_setup` and record resident pages from `/proc/self/statm` before each call and in `finally`, separately per PID.
+Time each command from launch through exit using a monotonic clock.
+Every 200 ms, recursively follow `/proc/<pid>/task/*/children` from uv and sum resident pages across distinct live PIDs, including the controller, workers and subprocesses.
+Multiply by the page size (4 KiB here) and take the largest simultaneous sum.
+Sampling can miss short peaks and summed RSS can double-count shared pages.
+Stop the process group if host `MemAvailable` falls below 3 GiB. Check any container limit separately.
+
+### Proportional memory follow-up
+
+In a second pair at the same revision, two workers used about 0.93 GiB more peak proportional set size (PSS), a 23% increase.
+PSS divides shared pages among the processes mapping them, so the sum estimates the test tree’s share of resident RAM.
+
+| Run | Peak PSS | RSS at that sample | Time of peak | Wall time |
+| --- | ---: | ---: | ---: | ---: |
+| Serial | 4.067 GiB | 4.071 GiB | 240.22 s | 241.22 s |
+| Two workers | 4.994 GiB | 5.035 GiB | 171.25 s | 181.06 s |
+
+Both runs passed the same 601 tests and 734 subtests. RSS and PSS peaked together in each run.
+The earlier 7.17 GiB RSS spike did not recur. Its PSS is unknown.
+
+Repeat the instrumented commands above, reading `Pss`, `Rss` and `SwapPss` together from each PID’s `/proc/<pid>/smaps_rollup` every 200 ms.
+Sum each field across the tree in KiB and divide by 1,048,576 for GiB.
+Keep samples with all reads successful and identical PID sets before and after traversal (1,173 of 1,205 serial and 856 of 903 parallel).
+Including the other readings did not change either peak. No retained sample showed swap use by the tree.
+Reads are sequential and took 58 ms and 82 ms at the respective peaks. Brief spikes may go unobserved.

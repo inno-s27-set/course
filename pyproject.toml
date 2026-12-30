@@ -10,11 +10,14 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest",
+    "pytest-xdist",
 ]
 
 [tool.uv]
 package = false
 
 [tool.pytest.ini_options]
+# Keep each file on one worker for fixture reuse. Use pytest -n 0 for serial runs.
+addopts = "-n 2 --dist loadfile"
 testpaths = ["design/helpers/tests", "wiki"]
 pythonpath = ["design/helpers", "wiki"]
