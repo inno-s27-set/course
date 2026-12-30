@@ -1042,12 +1042,17 @@ Investigate differences against the original sources before accepting a new base
 
 ## Review preparation before use
 
-Use the [instructor report](../coverage.md) to trace introductions and practice before each direct or indirect demand.
+Open the [weekly preparation review](../views/preparation.md) to inspect each demand and its earlier opportunities.
+Use the numbered links to compare decisions, performance and support.
+The [renderer](render/render_preparation.py) runs the [exercise trace](#trace-exercise-prerequisites) and the demand analysis on the same plans.
+An exercise can have earlier teaching while preparation for a particular decision remains unknown.
+Take unresolved assessment paths to [the existing review](../curriculum/reviews/README.md).
+Use the [item catalogue](../coverage.md) to trace introductions and practice before each direct or indirect demand.
 The [renderer](render/render_coverage.py) uses the [course analysis](course_coverage.py), [weekly plans](../plans/README.md) and [evidence sources](../curriculum/reviews/README.md) governed by the [coverage contracts](../curriculum/coverage-types.ncl).
 Maintain [wiki terms](../../wiki/README.md) and [competencies](../competencies/README.md) through the [shared registry](#shared-nickel-registry).
 Follow the [teaching model](../model.md) when recording support and evidence.
 
-Both reports use `weekly_events(plan)` to combine scheduled activities and checks with the evidence listed below.
+The preparation views and revision guide use `weekly_events(plan)` to combine scheduled activities and checks with the evidence listed below.
 For [operation-based checks](fixtures/relationship-actions.ncl), the index records the required and assessed actions and exact levels separately at the time of the check.
 The preparation report counts each target once per check and retains the operations that elicited it.
 A solution’s `requires` records prior learning needed at the check.
@@ -1061,7 +1066,7 @@ Keep claims and their sources out of student revision.
 Missing materials leave coverage unknown.
 Use `scope_id` to identify the same decision across activities and requirements.
 Keep the explanation in `scope`.
-Both renderers need the private assessment checkout to resolve each scheduled quiz ID.
+These renderers need the private assessment checkout to resolve each scheduled quiz ID.
 Run `git submodule update --init --checkout -- assessment` from the repository root.
 
 - Reserve `practice-evidence` for practice without an equivalent scheduled operation.
@@ -1082,19 +1087,21 @@ Run `git submodule update --init --checkout -- assessment` from the repository r
 With the [instructor checkout](../labs/lifecycle.md#instructor-checkout), run these commands from the repository root.
 
 ```sh
-uv run pytest design/helpers/tests/test_course_coverage.py design/helpers/tests/test_weekly_evidence.py
+uv run pytest design/helpers/tests/test_course_coverage.py design/helpers/tests/test_weekly_evidence.py design/helpers/tests/test_preparation.py design/helpers/tests/test_prerequisites.py
+uv run python -B design/helpers/render/render_preparation.py --check
 uv run python -B design/helpers/render/render_coverage.py --check
 uv run python -B design/helpers/render/render_revision.py --check
 ```
 
-Both checks compare the formatted result with the saved page without writing it.
-A missing or stale [instructor report](../coverage.md) or [student revision table](../revision.md) fails its check.
+Each check compares the formatted result with the saved page without writing it.
+A missing or stale preparation view or [student revision table](../revision.md) fails its check.
 Invalid references such as a nonexistent lab operation fail analysis.
 Curriculum findings remain advisory.
 
-After changing the evidence, regenerate both pages, review the diff and repeat the checks.
+After changing the evidence, regenerate all three pages, review the diff and repeat the checks.
 
 ```sh
+uv run python -B design/helpers/render/render_preparation.py
 uv run python -B design/helpers/render/render_coverage.py
 uv run python -B design/helpers/render/render_revision.py
 ```

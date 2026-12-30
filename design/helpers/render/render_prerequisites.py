@@ -48,6 +48,11 @@ def lab_steps(plan, index):
     return steps, entries
 
 
+def lab_indexes(plans):
+    return {p["week"]: {p["lab"]["id"]: p["lab"], **p["exercises"]}
+            for p in plans.values() if "id" in p.get("lab", {})}
+
+
 def trace(plans, labs):
     evidence = defaultdict(list)
     needs = {}
@@ -143,8 +148,7 @@ if __name__ == "__main__":
         plans = load_plans()
     except ValueError as error:
         parser.error(str(error))
-    labs = {p["week"]: {p["lab"]["id"]: p["lab"], **p["exercises"]}
-            for p in plans.values() if "id" in p.get("lab", {})}
+    labs = lab_indexes(plans)
     path = CURRICULUM / "prerequisites.md"
     result = format_page(path, render(plans, labs))
     if args.check:

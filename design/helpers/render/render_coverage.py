@@ -76,13 +76,19 @@ def first(events):
     return f"W{week}" + (f" × {count}" if count > 1 else "")
 
 
-def describe(event):
+def describe(event, prefix="", *, labels=False):
     at = event.at
     plan = at["plan"]
-    fields = [point(at), event.role, at.get("relationship"), at.get("level"), event.performance, event.guidance]
+    fields = [point(at), event.role, at.get("relationship"), at.get("level")]
+    if labels:
+        fields.extend([f"performance {event.performance}", f"guidance {event.guidance}"])
+    else:
+        fields.extend([event.performance, event.guidance])
     if at["location"] != "quiz":
         fields.extend([event.scope, event.support])
-    fields.extend([event.source, event.reason])
+    if not labels or event.source != at["anchor"]:
+        fields.append(event.source)
+    fields.append(event.reason)
     for use in event.occurrences:
         fields.append(" · ".join(filter(None, [use.at["operation"], ", ".join(use.actions)])))
     if event.actions and not event.occurrences:
@@ -93,7 +99,7 @@ def describe(event):
         fields.append("instructor demonstration")
     elif event.legacy_intro:
         fields.append("form unspecified")
-    return (f"[W{event.week}](plans/plan/{plan}/README.md) · {fields[0]} · "
+    return (f"[W{event.week}]({prefix}plans/plan/{plan}/README.md) · {fields[0]} · "
             + " · ".join(plain(s) for s in fields[1:] if s))
 
 
