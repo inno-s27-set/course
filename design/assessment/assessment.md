@@ -686,7 +686,7 @@ In labs 1–9, stay until the session ends unless a TA confirms that you may lea
 Ask the TA to check your status on the assessment site before leaving early.
 All required technical checks must pass and the report must be complete in the same official attempt.
 Obtain approval on your PR and review another student’s PR for this lab.
-If your partner is absent or still working, [arrange a replacement review](../delivery/collaboration.md#when-a-partner-is-absent-or-still-working) yourself.
+If your partner is absent or still working, [arrange a replacement review](../../students/labs.md#when-a-partner-is-absent-or-still-working) yourself.
 Before leaving early, complete every practical check due today or overdue from an earlier lab.
 
 > **Example.**
@@ -756,33 +756,14 @@ If a student needs help, guide them through the demonstration and record it as g
 
 ### Requesting a practical check
 
-Use the SET site for all student requests for a practical check, even when the TA is nearby.
+Show students [how to request a practical check](../../students/labs.md#request-a-practical-check).
 During an [assessment site outage](#offline-practical-checks), the TA works from the group roster.
-Raise your hand for questions or technical help.
-A raised hand does not reserve a place in the check queue.
 
 On the SET site, show each student their own scheduled lab and completion status for each period.
 List the current lab’s checkpoints with their published questions.
-You can request a check before your scheduled lab within the same period (weeks 2–5 or weeks 6–9).
-
-> **Example.**
-> If you are scheduled for week 5 and complete the check in week 3, you do not need another check in week 5.
-> Your weeks 6–9 check remains separate.
-
-If the TA cannot fit in your early request, keep your original scheduled lab.
-
-1. When you reach a checkpoint, select it and choose **Request TA check**.
-2. Check that the site shows **Queued** alongside your selected checkpoint.
-   Continue working while you wait.
-3. If you reach another checkpoint, you can select it and choose **Update checkpoint**.
-   You keep your place in the queue.
-4. When the TA visits, demonstrate the step and respond to the question they choose.
-   The site shows **Complete** once the TA records the demonstration.
-
-If you need a break, you can select **Cancel request** before leaving.
-If you are away when the TA visits, the TA removes your request and moves to the next student.
-In either case, select **Request TA check** when you return to join the back of your queue section.
-Your check remains pending and you lose no points.
+Allow early requests within the same period.
+For example, a completed week 3 demonstration replaces a scheduled week 5 check while the weeks 6–9 check remains separate.
+If a student is away when the TA visits, remove the request and move to the next student.
 
 A queued request leaves the check pending for the [weekly Moodle export](#moodle-grade-export).
 An optional early request does not make a future check due today for [early departure](#attendance-and-early-departure).

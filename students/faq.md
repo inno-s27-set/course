@@ -16,15 +16,19 @@ Look up the [symptom in the wiki](../wiki/README.md#symptoms) and [show a TA the
 
 ### My partner is absent. Who can review my work?
 
-Ask another student working on the same lab and follow the [replacement reviewer steps](../design/delivery/collaboration.md#when-a-partner-is-absent-or-still-working).
+Ask another student working on the same lab and follow the [replacement reviewer steps](labs.md#when-a-partner-is-absent-or-still-working).
 
 ### Can I use AI, ask a TA or read a supplied patch?
 
-Disable AI assistance for labs and exams and check the [allowed tools and help for your activity](../design/delivery/independent-work.md#references-tools-and-human-help).
+Disable AI assistance for labs and exams and check the [allowed tools and help for your activity](independent-work.md#references-tools-and-human-help).
 
 ### I pushed changes after approval. Do I need another review?
 
-Compare all files changed since approval with the [report-only exception](../design/delivery/collaboration.md#repeat-in-each-lab) before merging.
+Compare all files changed since approval with the [report-only exception](labs.md#changes-after-approval) before merging.
+
+### How do I get a TA to check my work?
+
+[Request a practical check](labs.md#request-a-practical-check) on the SET site and keep working while you wait.
 
 ## Submission
 
@@ -44,7 +48,7 @@ Find the [slides and published lab](README.md#find-my-week), then choose that we
 
 ### I missed a practical check. What happens next?
 
-Check [how to catch up on a pending demonstration](../design/assessment/assessment.md#missed-practical-checks) and the [attendance rules](../design/assessment/assessment.md#attendance-and-early-departure) before leaving early.
+Check [how to catch up on a pending demonstration](../design/assessment/assessment.md#missed-practical-checks) and the [attendance rules](labs.md#attendance-and-early-departure) before leaving early.
 
 ### How does a missed quiz affect my grade?
 

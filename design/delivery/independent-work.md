@@ -1,21 +1,11 @@
 # Independent work in SET labs and exams
 
-[CON:ai-assistance](../constraints/con/ai-assistance.md) prohibits AI assistance throughout labs and exams.
-Disable AI completion and chat in editors and other tools.
-Do not use AI to generate, explain or review code, interpret output or draft answers.
-A claim printed in a staff exercise is material to evaluate.
+Apply [CON:ai-assistance](../constraints/con/ai-assistance.md) throughout labs and exams.
 
 ## References, tools and human help
 
-During computer work, students may look up course examples and syntax, use ordinary symbol completion, step through code in a debugger, run tests and queries, and use supplied workload runners and automated checks.
-Students choose which observation to collect and explain what it means.
-
-| Setting                                                             | References and tools                                                            | Human help                                                                                                                                                                                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Practice in labs 1–9                                                | Lab guide, wiki, troubleshooting steps and conventional tools                   | Partners may discuss observations and review changes. Students may ask TAs for help and use [hints or a complete repair sequence](reference.md#help-at-the-point-of-failure) without penalty.                                      |
-| Individual practical check                                          | Keep the lab references and tools available.                                    | Each student demonstrates the operation. The TA may give hints and must [record a guided demonstration](../assessment/assessment.md#exercise-checkpoints) as guided. A partner cannot demonstrate for them.                        |
-| Paper quizzes                                                       | Closed book, no electronic devices                                              | Answer individually.                                                                                                                                                                                                               |
-| [Exam investigation and live defense](../assessment/exam.md#lab-10) | Supplied requirements, course references, tests, patches and conventional tools | Work individually. No peer help or sharing exam work. Staff may clarify instructions. In the defense, [record any hints](../assessment/grading.md#mark-the-live-defense) and credit only decisions the student made independently. |
+Share the [student guide to permitted help](../../students/independent-work.md#references-tools-and-human-help) before switching activities.
+Offer [practice help](reference.md#help-at-the-point-of-failure), [record guided demonstrations](../assessment/assessment.md#exercise-checkpoints) and [record hints during the defense](../assessment/grading.md#mark-the-live-defense).
 
 ## Conditions for independent work
 
@@ -24,10 +14,8 @@ Students know the application and its ordinary behavior from practice.
 > **Example — Lecture Polls.**
 > Students first explain why [changing a vote](../course-decisions/cdr/evaluate-lecture-polls.md#teaching-project) moves one count between choices while the total stays the same.
 
-In labs and the [individual exam](../assessment/exam.md), students can read the [working implementation, fault changes and every repair](../course-decisions/cdr/release-changes-together.md) at any time.
+Students can [inspect supplied repairs](../../students/independent-work.md#reading-a-repair-and-making-your-own-decision) under the [release decision](../course-decisions/cdr/release-changes-together.md).
 They may already know the cause.
-They can use requirements, documentation, conventional development tools and tests.
-For independent work, students choose what to inspect, predict results and defend their conclusions without AI assistance or another person supplying those decisions.
 
 Record which choices the materials or a hint supplied.
 A student who follows a supplied trace can still match observations for one input and explain their significance.

@@ -1,48 +1,22 @@
 # Pair collaboration in individual forks
 
-Students sit together and work in pairs in labs 1–9.
-Each student owns a fork and takes both roles, author and reviewer.
-The main purpose is to help partners explain what they observe and resolve confusion together.
-Use the PR to practice collaboration without requiring a written account of the investigation.
+Use the [student lab routine](../../students/labs.md) for pair work in labs 1–9.
+The aim is to help partners explain observations and resolve confusion together.
 
 ## Set up a fresh fork for each lab
 
-Each student creates a public GitHub fork of the assigned lab repository and gives their partner write access.
-Tell students before the first fork that commits, issues and reviews are public.
-Use synthetic data and keep credentials, private logs and personal information out of all three.
-Protect `main`, require one approving review and apply the rule to administrators.
+Walk through [public fork safety and branch protection](../../students/labs.md#set-up-your-fork) before the first push.
 Demonstrate once that merging is blocked before approval.
 
 ## Repeat in each lab
 
-1. Work through the investigation together.
-   At a useful stopping point, one partner explains an observation and the other predicts what the next check will show.
-   Swap roles during the lab.
-2. Each student creates a topic branch, applies the supplied patch, checks the diff, runs the relevant checks and pushes the commit.
-3. Open a PR into the same fork's `main`.
-   A short title such as “Lab 7 — Fix the vote count” is sufficient.
-   Leave the description optional.
-4. Look at each other's changes together, discuss questions aloud, approve when ready and merge.
-   Verify the result on `main`.
-
-If you push changes after approval, request another review before merging unless all differences from the approved revision are confined to the lab’s designated report files.
-For example, correcting a designated `REPORT.md` preserves approval.
-Editing a Compose file alongside the report requires a new approval.
-
+Use the [author and reviewer steps](../../students/labs.md#take-both-roles) and [approval rules after edits](../../students/labs.md#changes-after-approval).
 For example, when the API already returns the wrong count, ask the partner what this rules out and what they would inspect next.
 Use the question to start a conversation.
-The [required lab report](../assessment/assessment.md#required-lab-reports) covers the investigation.
-Students need no transcript or written review comment.
 
 ## When a partner is absent or still working
 
-Arrange a review with another available student working on the same lab.
-Give the replacement reviewer the access needed to approve your PR under the existing branch protection rule.
-Review another student’s PR yourself and approve it when ready.
-The student who reviews your PR and the student whose PR you review can be different people.
-
-Both roles count toward [early departure](../assessment/assessment.md#attendance-and-early-departure) regardless of the original pairing.
-Once you approve a classmate’s PR, your review still counts if the author later changes the code.
+Point students to the [replacement review procedure](../../students/labs.md#when-a-partner-is-absent-or-still-working) before checking [early departure](../assessment/assessment.md#attendance-and-early-departure).
 
 ## Outcomes and evidence
 
