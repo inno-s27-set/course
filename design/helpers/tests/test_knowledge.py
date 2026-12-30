@@ -1,11 +1,14 @@
 """Validate SET knowledge decisions and their independent use in weekly plans."""
 
+from contextlib import closing
 import json
+import sqlite3
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from course_coverage import analyze, scheduled_events
+from course_evidence import CourseEvidence, export_events
 from labs import index_activities
 from plans import (HELPERS, activity_ref, check_targets, export_nickel, knowledge_objectives,
                    load_registry, prepare_check, resolve_exercises, validate_activity, validate_operation)
@@ -270,3 +273,67 @@ class KnowledgeDemandTests(unittest.TestCase):
                                        actions = {json.dumps(actions)} }}] }} | c.operation''')
                 with self.subTest(actions=actions), self.assertRaises(ValueError):
                     export_nickel(source)
+
+
+def test_shared_schedule_queries():
+    plan = relationship_plan()
+    _, gap = plan["quiz-questions"]
+    checkpoint, = plan["checks"]
+    plan["reviewed-items"] = [VOLUME]
+    plan["inputs"] = {"assumed": {"knowledge": {"recall": [KEY]}}}
+    plan["practice-evidence"] = [
+        dict(item={"unresolved": "unclassified"}, role="practise", evidence="authored",
+             timing="unknown", source="fixture", scope_id="decision", scope="select a row"),
+    ]
+    # The same item may be listed under two topics. Neither adds teaching time.
+    course = CourseEvidence({7: plan})
+    course.members = {"first": [RULE], "second": [RULE]}
+    assert course.coverage(plan, VOLUME, "practice") == "gap"
+    assert course.coverage(plan, REUSE, "practice") == "unknown"
+    assert course.coverage(plan, RULE, "practice") == "mapped"
+    assert course.teaching_minutes(plan) == 10
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.row_factory = sqlite3.Row
+        course.index_schedule(db)
+        assert db.execute("SELECT count(*) FROM membership WHERE item=?", (RULE,)).fetchone()[0] == 2
+        assert db.execute("SELECT sum(minutes) FROM activity").fetchone()[0] == 10
+        assert db.execute("SELECT count(*) FROM prompt").fetchone()[0] == 3
+        assert db.execute("SELECT review_gap FROM operation WHERE owner=?", (gap["id"],)).fetchone()[0]
+        assert json.loads(db.execute("SELECT assumptions FROM plan").fetchone()[0]) == plan["inputs"]["assumed"]
+        rows = list(export_events(db))
+    assert len(rows) == len(course.preparation.events)
+    assert all(r["operation_order"] for r in rows if r["operation"])
+    assert {r["actor"] for r in rows if r["role"] == "introduce"} == {"staff"}
+    assert {r["item"] for r in rows if r["anchor"] == checkpoint["id"] and r["role"] == "check"} == {
+        KEY, RULE, "LVL@CMP:inspect-stored-state//compare-rows/basic"}
+    assert not any(r["role"] == "check" and r["anchor"] == gap["id"] for r in rows)
+    unresolved, = [r for r in rows if r["unresolved"]]
+    assert unresolved["position"] is None and unresolved["evidence"] == "authored"
+    assert (unresolved["source"], unresolved["scope_id"], unresolved["scope"]) == (
+        "fixture", "decision", "select a row")
+    assert all(e.evidence == "planned" for e in course.scheduled.events)
+
+
+def test_schedule_edit_reaches_markdown_and_export():
+    plan = relationship_plan()
+    step = plan["lecture"]["activities"][1]
+    for guidance in ("guided", "independent"):
+        step["operations"][0]["role"] = guidance
+        snapshot = CourseEvidence({7: plan})
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.row_factory = sqlite3.Row
+            snapshot.index_schedule(db)
+            practice, = [r for r in export_events(db) if r["item"] == RULE and r["role"] == "practise"]
+        assert practice["guidance"] == guidance
+        assert practice["actions"] == ["explain", "apply"]
+        assert practice["actor"] == "student" and practice["changed_case"]
+        line, = [line for line in occurrences(snapshot.scheduled, set())
+                 if practice["operation"] in line and "explain, apply" in line]
+        assert f"{guidance} · Marked rows." in line
+
+    del step["minutes"]
+    snapshot = CourseEvidence({7: plan})
+    assert snapshot.teaching_minutes(plan) == 7
+    with closing(sqlite3.connect(":memory:")) as db:
+        snapshot.index_schedule(db)
+        assert db.execute("SELECT count(*) FROM activity WHERE minutes IS NULL").fetchone()[0] == 1

@@ -1,23 +1,15 @@
 """Compare authored weekly decisions with the ordered evidence in teaching plans."""
 from collections import defaultdict
 
-from course_coverage import Event, analyze, check_rollups, compare, weekly_events
-from plans import assessed_levels, CURRICULUM, export_nickel, qualify_activity, scheduled, scheduled_checks
+from course_coverage import Event, check_rollups, compare
+from course_evidence import schedule_source
+from plans import assessed_levels, qualify_activity, scheduled, scheduled_checks
 from render.progression import KNOWLEDGE, cell
 
 CATEGORIES = {"knowledge": "knowledge", "levels": "competencies", "tools": "tools"}
 ROLES = {"introduce": "Introduction", "demonstrate": "Demonstration",
          "practise": "Practice", "check": "Check", "assume": "Requirement",
          "mention": "Incidental use"}
-
-
-def teaching_course(plans):
-    def teaching(plan):
-        # External project and exam expectations are not weekly teaching.
-        return (e for e in weekly_events(plan) if e.at["location"] not in ("software-project", "exam"))
-
-    return analyze(plans, export_nickel(CURRICULUM / "prerequisites.ncl")["intrinsic"],
-                   event_source=teaching)
 
 
 def targets(group):
@@ -81,10 +73,8 @@ def material(event, plans):
     path = f"design/plans/plan/{plan['id']}/plan.ncl"
     if location == "quiz":
         path = f"assessment/quizzes/quiz/QUIZ-{event.week:02}.ncl"
-    elif exercise:
-        path = f"labs/lab-{event.week:02}/lab/exercises/exercise-{exercise[3:]}/exercise.ncl"
-    elif location == "lecture":
-        path = f"lectures/lecture-{event.week:02}/session.ncl"
+    elif exercise or location == "lecture":
+        path = schedule_source(event.week, exercise)
     citation = event.source.split(" · ")[0]
     if citation.startswith(("design/", "labs/", "lectures/", "assessment/", "wiki/")):
         path = citation

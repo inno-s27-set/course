@@ -1,0 +1,38 @@
+{
+  "coverage": [
+    11,
+    "be4819fa3555f9ad0c329875e153ea4e9667d139b414a2c511b4d73f2a9b54cd"
+  ],
+  "findings": [
+    363,
+    "c922930804db666685ad36248f7836ef65ae9ae441342ba69ae997c2cf94e359"
+  ],
+  "mapping": [
+    101,
+    "8768c879524762988f26597cd6731384f24f6ec597a563ed0cb832e99f97a862"
+  ],
+  "membership": [
+    27,
+    "8d35f089b9b432782f5e39e42ec69cbab31f56c591808f9166e5ec1798156eeb"
+  ],
+  "preparation": [
+    422,
+    "f0aedde5345f983ae8dd79398c29551e7a068426bd24fe847ad39e5a690810e0"
+  ],
+  "progression": [
+    242,
+    "83fb035b9a70ef5c001acf43b8c2537ed42fd037ef51bcd8aab8060418b01eb6"
+  ],
+  "reports": [
+    2,
+    "9b0fcea86bf356633679d0b5d2ddc53aae095262cc51d13ca46eb30b8d4aff2d"
+  ],
+  "scheduled": [
+    403,
+    "9bfcd0b83d84180733644cd4e9b1b65ae0d45d2b429c70f3435bb06f33a8b4c6"
+  ],
+  "teaching": [
+    269,
+    "2895ba0041cc92d631693bf6c70c4938a42fa790854a2a39e23f6ecfb1f95246"
+  ]
+}

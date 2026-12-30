@@ -37,6 +37,7 @@ The [quiz contract](../assessment/quiz.ncl) defines the fields for each question
 - [Weekly planning review](#weekly-planning-review)
   - [Review the two pilots together](#review-the-two-pilots-together)
   - [Record a judgment or rehearsal](#record-a-judgment-or-rehearsal)
+- [Compare course evidence](#compare-course-evidence)
 - [Review preparation before use](#review-preparation-before-use)
 - [Review topic coverage by week](#review-topic-coverage-by-week)
   - [Mapping changes from design guides](#mapping-changes-from-design-guides)
@@ -1005,6 +1006,32 @@ Repeat the affected review or walkthrough before updating the revision.
   Record a successful run as `verdict = "passed"`.
   A passing run must cover every activity within budget and leave no unresolved deviations.
   Retain sensitive traces in the private repository.
+
+## Compare course evidence
+
+Use [`CourseEvidence.load()`](course_evidence.py) with the [pinned checkouts](../AGENTS.md#validate-from-the-repository-root) to read the eleven plans and their imported schedules.
+Build a new snapshot after editing a source.
+Use `snapshot.teaching` and `snapshot.coverage(plan, item, column)` for broad teaching links and reviewed gaps.
+Use `snapshot.scheduled` for exact scheduled actions and levels, `snapshot.weekly` for weekly teaching and `snapshot.preparation` for the full prerequisite analysis.
+The weekly analysis omits external project and exam evidence.
+
+Open `with snapshot.database() as db` to query the [competency model](competency_model.py), catalogue, expectations, schedules and evidence in memory.
+Count minutes from `activity` and checks from `prompt` before joining to targets or topics.
+Use `export_events(db)` for individual occurrences and the analysis objects for findings and prerequisite paths.
+The database and these internal rows contain private material.
+Select approved fields explicitly before publishing anything.
+
+To compare a migration with the report inputs at course revision `56e267b`, use the same pinned sources and run these commands from the repository root.
+
+```sh
+uv run python -B design/helpers/compare_evidence.py > /tmp/course-evidence.json
+diff -u design/helpers/fixtures/evidence-56e267b.json /tmp/course-evidence.json
+```
+
+Each pair gives a row count and a SHA-256 digest of the sorted rows, including duplicates.
+The comparison covers evidence identities, preparation findings, topic membership, teaching links, competency mappings, coverage, progression and the unformatted topic and progression reports.
+A change to wording alone can affect the report digest.
+Investigate differences against the original sources before accepting a new baseline.
 
 ## Review preparation before use
 

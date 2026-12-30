@@ -4,6 +4,7 @@ import re
 import unittest
 
 from course_coverage import scheduled_events
+from course_evidence import CourseEvidence, export_events
 from render.render_scope import HELPERS, activity_operations, render_pilot
 from plans import export_nickel, load_plans, load_registry, prepare_check, operation_ref, operation_tools, wiki_path
 from render.render_competencies import html, load_competencies, model
@@ -24,6 +25,25 @@ class ReviewTests(unittest.TestCase):
         db = model(self.plans, self.pilot, self.data)
         self.addCleanup(db.close)
         return db
+
+    def test_course_evidence_joins(self):
+        course = CourseEvidence(self.plans)
+        with course.database() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM plan").fetchone()[0], 11)
+            self.assertEqual(list(db.execute("PRAGMA foreign_key_check")), [])
+            self.assertEqual({r[0] for r in db.execute("SELECT id FROM level")},
+                             load_registry(HELPERS.parent)["levels"])
+            self.assertEqual({r[0] for r in db.execute("SELECT item FROM knowledge")},
+                             set(course.knowledge["order"]))
+            self.assertEqual({r[0] for r in db.execute("SELECT id FROM prompt")},
+                             {r[0] for r in db.execute("SELECT id FROM item WHERE kind='Check'")})
+            rows = list(export_events(db))
+            self.assertEqual(len(rows), len(course.preparation.events))
+            for row in rows:
+                if row["operation"]:
+                    self.assertIsNotNone(row["operation_order"], row["operation"])
+                    self.assertIn(row["actor"], ("student", "staff"))
+                    self.assertTrue((HELPERS.parents[1] / row["schedule_source"]).is_file())
 
     def test_pilot_mappings(self):
         guide = render_pilot(self.pilot)

@@ -186,7 +186,7 @@ def preparation_gaps(course, detailed):
             yield f"- {reason} · {links}"
 
 
-def progression(plans, records, knowledge):
+def progression(plans, records, knowledge, *, course=None):
     notice = generated_notice("render_scope.py", "design/curriculum/knowledge.ncl",
                               "design/competencies/cmp/*.ncl", "design/plans/plan/PLAN-*/plan.ncl")
     lines = [notice, "", "# Course progression", "",
@@ -200,7 +200,7 @@ def progression(plans, records, knowledge):
              "Proposed actions are under review. See the [pilot findings](reviews/knowledge-pilot.md) for Weeks 3, 4 and 7.",
              "Unknown actions earn no match. A missing check invites review only. Some targets need no individual assessment.", "",
              "| Concept or principle | Expected | Practice | Checks | Review |", "| --- | --- | --- | --- | --- |"]
-    course = analyze(plans, event_source=scheduled_events)
+    course = course or analyze(plans, event_source=scheduled_events)
     weeks = [p for p in plans.values() if scheduled(p) or scheduled_checks(p)]
     events = defaultdict(list)
     for event in course.events:
