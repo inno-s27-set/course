@@ -1,13 +1,10 @@
 # Software Engineering Toolkit (SET) · Spring 2027
 
-In the Software Project (SWP) course in Summer semester, students are grouped into teams, and each team builds a product for a customer.
+In SET you investigate how a software system works, compare repairs and justify engineering decisions.
+You’ll use these skills when your Software Project team delivers a product to a customer.
 
-A team starts with requirements elicitation, proceeds with designing, building, and testing the product in an iterative and incremental manner, and finishes with a handoff to the customer.
-The team is responsible and accountable for the quality of the product they deliver.
-
-We believe that in SWP, to mange the quality of a system (the product), it's necessary to understand the system sufficiently well.
-The SET course teaches how to analyze a full-stack software system, decide between ways to implement given requirements based on tradeoffs, and to justify the decisions.
-The system stack primarily consists of software most commonly used in the SWP.
+- **Students** — Open the [student handbook](students/README.md) for setup, weekly work, help, submission and assessment.
+- **Instructors** — [Prepare a session](#prepare-a-session) or [update teaching materials](#update-teaching-materials).
 
 ## Prepare a session
 
@@ -33,6 +30,7 @@ For background, see the [syllabus](syllabus.md), [course design](design/README.m
 
 ## Update teaching materials
 
+See [how to maintain the student handbook](design/helpers/README.md#maintain-the-student-handbook) when moving instructions out of course design.
 Use the [teaching plan editing guide](design/helpers/README.md#edit-a-teaching-plan) and [lab authoring guide](design/labs/README.md) to find the source files for generated pages.
 
 Before validating weekly plans or building slides, check out the pinned revision of the private [lectures repository](https://github.com/inno-s27-set/lectures).

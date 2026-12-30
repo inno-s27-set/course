@@ -18,6 +18,7 @@ The [quiz contract](../assessment/quiz.ncl) defines the fields for each question
 
 <h2>Table of contents</h2>
 
+- [Maintain the student handbook](#maintain-the-student-handbook)
 - [Edit a concept](#edit-a-concept)
 - [Edit a principle](#edit-a-principle)
 - [Edit a competency](#edit-a-competency)
@@ -48,6 +49,22 @@ The [quiz contract](../assessment/quiz.ncl) defines the fields for each question
 - [Review planned tool exposure](#review-planned-tool-exposure)
 - [Review exit competencies](#review-exit-competencies)
 - [TA workload](#ta-workload)
+
+## Maintain the student handbook
+
+- Put recurring student instructions in the [handbook](../../students/README.md).
+  Lab authors keep runnable steps, checkpoints and report templates in the published lab.
+  Put reusable technical explanations and troubleshooting in the [wiki](../../wiki/README.md).
+- Assessment authors maintain confirmed rules in the [assessment policy](../assessment/assessment.md) or their shared policy records.
+  Link to or render those values in the handbook.
+  Keep proposals, teaching rationale and staff procedures in design.
+  Moodle owns official dates and grades.
+- For generated views, edit the shared sources or renderer named in the generated file.
+  Regenerate affected pages and run the renderer’s checks.
+- When moving instructions, replace the old text with a link and update inbound links, fragments, generated navigation and checks in the same change.
+  Check links from pinned repositories too.
+  Leave a forwarding link under the old heading if a reader still depends on it.
+  Follow the student route from the course README without private checkouts or JavaScript.
 
 ## Edit a concept
 
