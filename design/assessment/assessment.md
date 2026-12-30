@@ -584,7 +584,7 @@ These API results cannot establish which voter's row changed.
 > With only the filter repaired, the combined case gives 2/0 for poll 17.
 > With only the tally repaired, the same request includes the other poll’s A and gives 2/1.
 
-The [repository test and runtime inspection](../curriculum/weeks.md#verify-the-first-repair) guide the investigation.
+The [repository test and runtime inspection](../curriculum/week-7.md#verify-the-first-repair) guide the investigation.
 Official technical credit depends on the observed API results.
 Award filtering and combined credit independently when both polls match in the corresponding row.
 Add 10 points for a [complete report](#required-lab-reports) from the same attempt.
@@ -661,7 +661,7 @@ A student repairs the results links for two closed polls in Lecture Polls.
 Ana and Ben voted A in poll 17.
 Ana then switched to B.
 Poll 18 has one A.
-Complete this entry in `REPORT.md` after [verifying the first repair](../curriculum/weeks.md#verify-the-first-repair) and before investigating the remaining discrepancy.
+Complete this entry in `REPORT.md` after [verifying the first repair](../curriculum/week-7.md#verify-the-first-repair) and before investigating the remaining discrepancy.
 Keep each answer brief.
 You may use the diffs and state a cause you already know.
 
@@ -817,12 +817,12 @@ They also ask what evidence shows whether the backend is responding.
 
 #### Verify the first repair
 
-Use the [week 7 checkpoint](../curriculum/weeks.md#verify-the-first-repair) before inspecting the service calculation.
+Use the [week 7 checkpoint](../curriculum/week-7.md#verify-the-first-repair) before inspecting the service calculation.
 The student matches the fresh request to its event and states what remains wrong.
 
 #### Verify the second repair
 
-Use the [fresh switch checkpoint](../curriculum/weeks.md#verify-the-second-repair) before reset.
+Use the [fresh switch checkpoint](../curriculum/week-7.md#verify-the-second-repair) before reset.
 The student shows the changed row and the closed results for both polls.
 
 ### Placement in lab tasks

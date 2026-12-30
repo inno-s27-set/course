@@ -1,8 +1,8 @@
 """Check weekly pages and week numbers across reviews."""
-from render.render_competencies import html, load_competencies, model
+from competency_model import load_competencies, model
 from render.render_scope import schedule, views
 from render.render_tools import render as render_tools
-from plans import CURRICULUM, heading_anchor, scheduled
+from plans import heading_anchor, scheduled
 
 from .support import PlanTestCase, unchanged_plans
 
@@ -66,7 +66,7 @@ class PlanViewTests(PlanTestCase):
         plans = self.unchanged_draft()
         pages = views(plans, self.root)
         self.assertIn("Which vote counts?", pages[self.records / self.draft_id / "README.md"])
-        draft = pages[self.root.parent / "views/schedule.md"].splitlines()[-1]
+        draft = pages[self.root.parent / "views/schedule.md"].split("## Linked teaching minutes")[0].strip().splitlines()[-1]
         for detail in (self.draft_id, "draft", "Which vote counts?", "Undecided", "Scope undecided.",
                        "No lab checks mapped yet"):
             self.assertIn(detail, draft)
@@ -77,8 +77,7 @@ class PlanViewTests(PlanTestCase):
             case = session.get("problem") or next(
                 a["problem"] for a in session["activities"] if "problem" in a)
             self.assertEqual(case["kind"], "Problem")
-            for view in (page, pages[CURRICULUM / "scope.md"]):
-                self.assertIn(case["observed"], view)
+            self.assertIn(case["observed"], page)
 
     def test_weekly_sections_and_source_notice(self):
         plans = unchanged_plans()
@@ -172,12 +171,10 @@ class PlanViewTests(PlanTestCase):
         self.assertIn(f"| {number} | [PLAN-07](plan/PLAN-07/README.md)", pages[self.root / "README.md"])
         self.assertIn(f"[Week {number}](../../README.md)", pages[self.records / "PLAN-07/README.md"])
         self.assertIn("[PLAN-07](../PLAN-07/README.md)", pages[self.records / "PLAN-08/README.md"])
-        self.assertIn(f"## Week {number}\n", pages[CURRICULUM / "scope.md"])
+        self.assertIn(f"[Week {number}](../plans/plan/PLAN-07/README.md)", pages[self.root.parent / "views/schedule.md"])
         data = load_competencies()
         db = model(plans, plans["count"], data)
         self.addCleanup(db.close)
-        page = html(db, plans["count"])
-        self.assertRegex(page, rf"""field\(["']pilot["']\)\.onclick\s*=\s*\(\)\s*=>\s*select\(["']{number}["']\)""")
-        self.assertIn(f'id="CHECK@LAB-07//EX-03//replay-demo" data-week="{number}"', page)
+        self.assertEqual(db.execute("SELECT week FROM item WHERE id=?", ("CHECK@LAB-07//EX-03//replay-demo",)).fetchone()[0], number)
         tools = render_tools(plans, data)
-        self.assertIn(f"[W{number}](#tool-pgadmin)", tools)
+        self.assertIn(f"[pgAdmin](#week-{number})", tools)

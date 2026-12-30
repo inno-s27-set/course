@@ -1,11 +1,10 @@
 """Render knowledge decisions, weekly learning and alignment with scheduled evidence."""
 from collections import defaultdict
 
-from course_coverage import analyze, scheduled_events
-from plans import (ACTIVITY_ROLES, KNOWLEDGE_ACTIONS, check_targets, course_terms, operation_learning,
+from course_coverage import scheduled_events
+from plans import (ACTIVITY_ROLES, KNOWLEDGE_ACTIONS, course_terms, operation_learning,
                    HELPERS, competency_page, export_nickel, generated_notice,
-                   qualify_activity, scheduled, scheduled_checks, target_parts, wiki_path, wiki_term)
-from render.render_competency_records import expectations, ordered_indicators
+                   qualify_activity, scheduled, target_parts, wiki_path, wiki_term)
 
 
 def level_events(plan):
@@ -36,7 +35,7 @@ def knowledge_page(index):
              "Proposed targets await review. Adopted targets are agreed.",
              "Pending flags an open question. Omitted means no decision was recorded.",
              "Excluded items serve as background only.", "",
-             "Edit [knowledge.ncl](knowledge.ncl). Compare [scheduled practice and checks](progression.md#knowledge)",
+             "Edit [knowledge.ncl](knowledge.ncl). Compare [scheduled practice and checks](../views/progression.md#knowledge)",
              "separately from [proficiency expectations](expectations.md) and [grading rules](../assessment/assessment.md)."]
     for prefix, heading in (("CONCEPT@", "Concepts"), ("PRIN@", "Principles")):
         lines.extend(["", f"## {heading}", "",
@@ -79,7 +78,7 @@ def weekly_outcomes(plan):
                     practice[ref, role].append(op["action"])
     lines = ["## Weekly learning outcomes", "",
              "These actions come from scheduled student practice. The levels describe the task with the available help.",
-             "See [course progression](../../../curriculum/progression.md) for introductions, prerequisites and checks.", ""]
+             "See [course progression](../../../views/progression.md) for introductions, prerequisites and checks.", ""]
     if not practice:
         lines.extend(["No practice mapped to specific indicator levels.", ""])
     else:
@@ -222,78 +221,3 @@ def preparation_gaps(course, detailed):
             sources = [use for use in event.occurrences if action is None or action in use.actions]
             links = ", ".join(source_link(use, detailed, detail) for use in sources or [event])
             yield f"- {reason} · {links}"
-
-
-def progression(plans, records, knowledge, *, course=None):
-    notice = generated_notice("render_scope.py", "design/curriculum/knowledge.ncl",
-                              "design/competencies/cmp/*.ncl", "design/plans/plan/PLAN-*/plan.ncl")
-    lines = [notice, "", "# Course progression", "",
-             "Compare the [proposed course expectations](expectations.md) with scheduled operations and checks.",
-             "Each cell shows what students need, encounter, practise or can demonstrate. Support and proficiency are separate.",
-             "A check is an opportunity. Even an independent prompt does not guarantee individual evidence or change grading.", "",
-             "Only exact actions and levels count. Gaps concern direct mappings in these plans. A dash means no mapping or finding.",
-             "See [scheduled occurrences](#scheduled-occurrences) for sources and support and the [preparation report](../coverage.md) for indirect requirements.", "",
-             "## Knowledge", "",
-             "Compare [SET expectations](knowledge.md) with student practice and checks separately. Pending includes omitted decisions.",
-             "Proposed actions are under review. See the [pilot findings](reviews/knowledge-pilot.md) for Weeks 3, 4 and 7.",
-             "Unknown actions earn no match. A missing check invites review only. Some targets need no individual assessment.", "",
-             "| Concept or principle | Expected | Practice | Checks | Review |", "| --- | --- | --- | --- | --- |"]
-    course = course or analyze(plans, event_source=scheduled_events)
-    weeks = [p for p in plans.values() if scheduled(p) or scheduled_checks(p)]
-    events = defaultdict(list)
-    for event in course.events:
-        if event.item.startswith("LVL@"):
-            events[event.item.rsplit("/", 1)[0]].append(event)
-    for item in knowledge["order"]:
-        decision = knowledge["by-id"][item]
-        expected = decision.get("expectation", "pending")
-        label = expected if isinstance(expected, str) else ", ".join(expected)
-        if decision.get("proposed"):
-            label = "Proposed · " + label
-        cells = [term_link(item), label]
-        for role in ("practises", "checks"):
-            actions = (a for use in decision[role] for a in (use["actions"] or ("unknown",)))
-            cells.append(", ".join(dict.fromkeys(actions)) or "—")
-        cells.append("<br>".join(knowledge_findings(expected, decision)) or "—")
-        lines.append("| " + " | ".join(cells) + " |")
-    lines.extend(["", "## Indicator progression", "",
-                  "Compare practice with the target and independent checks with the minimum. Higher levels cannot fill missing exact matches.", ""])
-    headers = ["Indicator", "Entry", "Minimum", "Target",
-               *(f"[Week {p['week']}](../plans/plan/{p['id']}/README.md)" for p in weeks), "Review"]
-    lines.extend(["| " + " | ".join(headers) + " |", "|" + " --- |" * len(headers)])
-    for owner, record in records.items():
-        for key, indicator in ordered_indicators(record):
-            uses = events[f"LVL@{owner}//{key}"]
-            action = indicator["action"].replace("|", r"\|")
-            cells = [f"[{action}](../competencies/cmp/{competency_page(owner)})", *expectations(indicator)]
-            for plan in weeks:
-                roles = []
-                for event in uses:
-                    if event.week == plan["week"]:
-                        label = f"{ROLES[event.role]} {event.item.rsplit('/', 1)[1]}"
-                        if event.role in ("practise", "check"):
-                            label += f" ({event.guidance})"
-                        roles.append(label)
-                cells.append("<br>".join(dict.fromkeys(roles)) or "—")
-            cells.append("<br>".join(alignment(indicator, uses)) or "—")
-            lines.append("| " + " | ".join(cells) + " |")
-
-    detailed = {p["id"] for p in plans.values() if "activities" in p}
-    lines.extend(["", "## Scheduled occurrences", "",
-                  "Follow the week and source ID to inspect the operation, requirement or prompt. Unknown means the mapping is incomplete.", "",
-                  "| Source | Item | Role | Performance | Guidance and support |", "| --- | --- | --- | --- | --- |",
-                  *occurrences(course, detailed), "",
-                  "## Preparation to review", "",
-                  "Look for earlier practice of the exact knowledge action or level. Exposure alone supplies no knowledge action.",
-                  "An introduction to an exact level can prepare a requirement. Checks need earlier practice.",
-                  "Review entry assumptions, timing and changes in help before drawing conclusions.", ""])
-    lines.extend(list(preparation_gaps(course, detailed)) or ["No unmatched requirements or checks at a specified performance."])
-    lines.extend(["", "## Unresolved mappings", "",
-                  "Checks with only knowledge targets or a review gap provide no exact indicator level.", ""])
-    unknown = []
-    for plan in weeks:
-        for check in scheduled_checks(plan):
-            if check_targets(check)[1] is None:
-                unknown.append(f"- Week {plan['week']} · {check['id']} · Assessment levels unknown")
-    lines.extend(unknown or ["No unresolved operation or check mappings recorded."])
-    return "\n".join(lines) + "\n"

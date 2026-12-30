@@ -121,7 +121,7 @@ Missing sessions remain reserved. Check individual weeks for overruns even when 
 ## Student minutes by week
 
 Open a week to inspect the estimates. The lab includes the routine and exercises.
-The [shared routine](../curriculum/scope.md#student-and-staff-time) includes {routine}.
+The shared routine includes {routine}.
 The quiz column shows time already inside the routine or the first Week 10 task.
 Week 10 work excludes that quiz and includes submission in class.
 Week 11 reserves the group session for [defenses](#defense-capacity). Each eligible student has one slot.
@@ -132,10 +132,10 @@ The last column flags deviations from session lengths and lab allocations. A fit
 | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | --- |
 {chr(10).join(student_row(w, weeks.get(w, {})) for w in range(1, 12))}
 
-The [independent allowance](../curriculum/weeks.md#timing-assumptions) reserves {10 * CATCH_UP / 60:g} hours for setup and catch-up, including [Lab 0](../curriculum/weeks.md#lab-0-and-the-first-meeting) in Week 1.
-Splitting the [revision budget](../curriculum/scope.md#student-and-staff-time) equally gives {REVISION} minutes before each of nine quizzes ({9 * REVISION / 60:g} hours).
+The [independent allowance](../delivery/rehearsal.md#timing-assumptions) reserves {10 * CATCH_UP / 60:g} hours for setup and catch-up, including [Lab 0](../plans/plan/PLAN-01/setup.md) in Week 1.
+Splitting the revision budget equally gives {REVISION} minutes before each of nine quizzes ({9 * REVISION / 60:g} hours).
 That leaves {reserve / 60:g} unallocated hours across the course.
-No observed student durations are available here. Time [setup and verification](../curriculum/weeks.md#practice-budget) with first-year students before relying on the estimates.
+No observed student durations are available here. Time [setup and verification](../delivery/rehearsal.md#practice-budget) with first-year students before relying on the estimates.
 
 ## Staff minutes per group
 

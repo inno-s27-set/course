@@ -107,7 +107,7 @@ Compare the first use of each demand under the stated guidance.
 Unordered uses remain separate.
 Checks never supply preparation.
 Unsupported means no suitable preparation or assumption is mapped.
-Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
+Missing evidence leaves [preparation](../../../views/preparation.md) unknown.
 
 - **Unknown decision scope** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Check · [W4 quiz · OP@QUIZ-04//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
   - Earlier weeks — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//predict](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
@@ -191,7 +191,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
 These actions come from scheduled student practice.
 The levels describe the task with the available help.
-See [course progression](../../../curriculum/progression.md) for introductions, prerequisites and checks.
+See [course progression](../../../views/progression.md) for introductions, prerequisites and checks.
 
 | Performance                                                                                                 | Level | Support | What students practise                                                                                                                                                                                                                                 |
 | ----------------------------------------------------------------------------------------------------------- | ----- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

@@ -1,19 +1,18 @@
-"""Generate the proposed scope review with Python 3.11+."""
+"""Generate weekly plans, the course schedule and curriculum alignment."""
 if not __package__:
     import _bootstrap
 
 import argparse
-from posixpath import normpath
 
-from course_evidence import CourseEvidence, teaching_rows, topic_memberships
+from course_evidence import CourseEvidence, teaching_rows
 from format_views import format_pages
 from render.progression_view import progression_view
-from render.progression import weekly_section, knowledge_page, progression, weekly_outcomes
+from render.progression import knowledge_page, weekly_outcomes
 from render.weekly_intent import weekly_review
 from plans import assessed_levels, check_format, knowledge_objectives, numbered_text
 from plans import catalogue_levels, checkpoint_lines, check_levels, competency_page, target_parts
 from plans import catalogue_title as read_title
-from plans import (wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, ROUTINE, PLANS,
+from plans import (wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, PLANS,
                    activity_operations, operation_tools, generated_notice, load_plans, scheduled, validate, validate_schedule)
 
 HEADER = generated_notice("render_scope.py",
@@ -38,32 +37,24 @@ def session_heading(label, session):
     return f"{label} activities{budget}"
 
 
-def summary(plan, prefix, *, sections=False):
-    base = normpath(prefix + "..") + "/"
-    path = "brief.md" if sections else f"{base}plans/plan/{plan['id']}/brief.md"
-    brief = f"[Instructor brief]({path})"
-    links = ", ".join(dict.fromkeys(
-        exercise_link(ref, record, path) for ref, record in plan["exercises"].items()
-    ))
-    exercises = links or "No exercises linked yet"
-    if sections:
-        lines = ["### Teaching materials", "", f"- Implementation — {brief}"]
-        if plan["week"] <= 10 and "lecture" in plan:
-            lines.append(f"- [Lecture session]({base}../lectures/lecture-{plan['week']:02}/session.ncl)")
-        if links:
-            lines.append(f"- Lab exercises — {exercises}")
-    else:
-        lines = [f"**Implementation** · {brief}", "", f"**Lab exercises** · {exercises}"]
-    if plan.get("exercises"):
+def summary(plan):
+    base = "../../../"
+    path = "brief.md"
+    lines = ["### Teaching materials", "", f"- Implementation — [Instructor brief]({path})"]
+    if plan["week"] <= 10 and "lecture" in plan:
+        lines.append(f"- [Lecture session]({base}../lectures/lecture-{plan['week']:02}/session.ncl)")
+    if plan["exercises"]:
+        links = ", ".join(exercise_link(ref, record) for ref, record in plan["exercises"].items())
+        lines.append(f"- Lab exercises — {links}")
         guide = f"[Private TA guide]({base}../labs/lab-{plan['week']:02}/TA.md)"
-        lines.extend([f"- {guide}"] if sections else ["", guide])
+        lines.append(f"- {guide}")
     reference = plan.get("exam-reference")
     if reference:
         notes = f"[Exam instructions]({base}{reference})"
-        lines.extend([f"- {notes}"] if sections else ["", notes])
+        lines.append(f"- {notes}")
     if plan.get("readings"):
         links = ", ".join(reading_link(ref, base) for ref in plan["readings"])
-        lines.extend([f"- Wiki readings — {links}"] if sections else ["", f"**Wiki readings** · {links}"])
+        lines.append(f"- Wiki readings — {links}")
     lines.append("")
     lines += problem_lines(plan)
     for kind in ("lecture", "lab"):
@@ -73,10 +64,9 @@ def summary(plan, prefix, *, sections=False):
         label = "Defense" if plan["key"] == "defense" else kind.title()
         budget = f" · {session['minutes']} min" if "minutes" in session else ""
         heading = f"{label}{budget}"
-        lines += [f"## {heading}" if sections else f"**{heading}**", ""]
-        if sections:
-            anchor = heading_anchor(session_heading(label, session))
-            lines += [f"[Run the {label.lower()}](activities.md#{anchor})", ""]
+        lines += [f"## {heading}", ""]
+        anchor = heading_anchor(session_heading(label, session))
+        lines += [f"[Run the {label.lower()}](activities.md#{anchor})", ""]
         if session.get("question"):
             lines += [session["question"], ""]
         lines += problem_lines(session)
@@ -85,41 +75,14 @@ def summary(plan, prefix, *, sections=False):
         if kind == "lab":
             for exercise in plan["exercises"].values():
                 lines += problem_lines(exercise)
-        if "focus" in session and (not sections or not (session.get("problem") or session.get("activities"))):
+        if "focus" in session and not (session.get("problem") or session.get("activities")):
             lines += [session["focus"], ""]
         if session.get("routine"):
-            lines += [f"Allow {session['routine-minutes']} minutes for the [shared routine]({prefix}scope.md#student-and-staff-time).", ""]
-        if "tasks" in session and not (sections and plan["exercises"]):
+            lines += [f"Allow {session['routine-minutes']} minutes for the [shared routine](../../../views/workload.md#student-minutes-by-week).", ""]
+        if "tasks" in session and not plan["exercises"]:
             lines += [f"- {m} min — {task}" for m, task in session["tasks"]]
             lines.append("")
-    if not sections:
-        scope = plan.get("outcomes", {}).get("expected", {}).get("scope")
-        if scope:
-            lines += ["**Expected scope**", "", scope, ""]
     return lines
-
-
-def render(plans):
-    validate(plans)
-    sections = []
-    contact = 0
-    for plan in plans.values():
-        contact += sum(plan.get(k, {}).get("minutes", 0) for k in ("lecture", "lab"))
-        prior = ", ".join(str(plans[p]["week"]) for p in plan["requires"]) or "none"
-        ident = plan["id"]
-        sections.extend([
-            f"## Week {plan['week']}", "",
-            f"[{ident}](../plans/plan/{ident}/README.md) · {plan['status']} · Prerequisite weeks — {prior}", "",
-            *summary(plan, ""),
-        ])
-    intro = (CURRICULUM / "scope-intro.template.md").read_text().format(
-        routine=", ".join(f"{m} for {name}" for m, name in ROUTINE),
-        contact_hours=contact / 60, reserve=81 - contact / 60 - 20 - 4.5,
-    )
-    notice = generated_notice("render_scope.py",
-                              "design/plans/plan/PLAN-*/plan.ncl",
-                              "design/curriculum/scope-intro.template.md")
-    return notice + "\n\n" + intro + "\n" + "\n".join(sections)
 
 
 def schedule_row(plan, plans):
@@ -168,22 +131,35 @@ def schedule_row(plan, plans):
     )
 
 
-def schedule(plans):
+def schedule(plans, evidence=None):
+    evidence = evidence or CourseEvidence(plans)
+    totals = []
+    for plan in plans.values():
+        if "reviewed-items" in plan:
+            item_links(plan["reviewed-items"])
+        minutes = evidence.teaching_minutes(plan)
+        totals.append(f"- [Week {plan['week']}](../plans/plan/{plan['id']}/README.md) · {minutes} min")
     return "\n".join([
         HEADER, "", "# Proposed course schedule", "",
-        "Before Week 1, use the [Lab 0 checklist](../curriculum/weeks.md#lab-0-and-the-first-meeting).",
+        "Before Week 1, use the [Lab 0 checklist](../plans/plan/PLAN-01/setup.md).",
         "This preparation counts toward Week 1 independent work and has no separate session.", "",
         "Open a week for the full outcomes and checks. Session links lead to the activities.",
         "Prerequisites list the earlier weeks required directly by each plan.", "",
         "| Week and status | Motivating problem | Lecture | Lab or defense | First intended outcome | Checks | Prerequisites |",
         "| --- | --- | --- | --- | --- | --- | --- |",
         *(schedule_row(plan, plans) for plan in plans.values()), "",
+        "## Linked teaching minutes", "",
+        "Each timed activity with explicit introduction or practice counts once across all topics.",
+        "Summary budgets and assumptions alone earn no minutes. Zero can reflect incomplete mapping.",
+        "Filter by topic in the [offline explorer](explorer.html) to inspect individual roles.", "",
+        *totals, "",
     ])
 
 
 def views(plans, root=PLANS):
     evidence = CourseEvidence(plans)
-    output = {CURRICULUM / "scope.md": render(plans)}
+    validate(plans)
+    output = {}
     # Validate detailed schedules before resolving evidence against their positions.
     for plan in plans.values():
         if "activities" in plan:
@@ -217,13 +193,10 @@ def views(plans, root=PLANS):
         folder = root / "plan" / ident
         for name, lines in weekly_pages(plan, prior, course).items():
             output[folder / name] = "\n".join(lines).rstrip() + "\n"
-    output[root.parent / "views/schedule.md"] = schedule(plans)
+    output[root.parent / "views/schedule.md"] = schedule(plans, evidence)
     output[root.parent / "views/progression.md"] = progression_view(evidence)
     output[root / "README.md"] = "\n".join(index) + "\n"
     output[CURRICULUM / "knowledge.md"] = knowledge_page(evidence.knowledge)
-    output[CURRICULUM / "progression.md"] = progression(
-        plans, evidence.records, evidence.knowledge, course=evidence.scheduled)
-    output[CURRICULUM / "topic-coverage.md"] = topic_coverage(plans, evidence.members, snapshot=evidence)
     return output
 
 
@@ -238,7 +211,7 @@ def weekly_pages(plan, prior, course):
     if plan.get("context"):
         overview.extend([plan["context"], ""])
     if plan["key"] == "setup":
-        overview.extend(["Use the proposed [Lab 0 checklist](../../../curriculum/weeks.md#lab-0-and-the-first-meeting) "
+        overview.extend(["Use the proposed [Lab 0 checklist](setup.md) "
                          "for Git, Nix and Docker. Ask students to bring their first unresolved error.", ""])
     for row in plan.get("inputs", {}).get("assumed", {}).get("background", []):
         overview.extend([row["scope"], ""])
@@ -256,7 +229,7 @@ def weekly_pages(plan, prior, course):
     if not plan.get("checks"):
         overview.append("[Individual defense](activities.md#activity-schedule)" if plan["key"] == "defense"
                         else "No lab checks mapped yet.")
-    overview.extend(["", *summary(plan, "../../../curriculum/", sections=True)])
+    overview.extend(["", *summary(plan)])
 
     activities = [notice, "", title + " · Activities", "", nav, "", *activity_schedule(plan)]
     evidence = [notice, "", title + " · Evidence", "", nav, "", *weekly_review(plan, course),
@@ -311,76 +284,9 @@ def teaching_links(plan):
         return []
     return ["## Teaching links", "",
             "Demonstrations show what a prompt asks for. Actual performance and help received can vary.",
-            "See [topic coverage](../../../curriculum/topic-coverage.md) for reviewed gaps."
+            "See [topic coverage](../../../views/explorer.html) for reviewed gaps."
             if plan.get("reviewed-items") else "Unlisted items have unknown coverage.", "",
             "| Source | Role | Item |", "| --- | --- | --- |", *rows, ""]
-
-
-def topic_coverage(plans, members, *, snapshot=None):
-    snapshot = snapshot or CourseEvidence(plans)
-    notice = generated_notice("render_scope.py",
-                              "design/plans/plan/PLAN-*/plan.ncl",
-                              "wiki/wiki.ncl")
-    lines = [notice, "", "# Topic coverage by week", "",
-             "Only explicit teaching links count. Topic membership and readings, including worked examples, provide no evidence of teaching.",
-             "Unknown means the mapping is incomplete. Gap means the item was reviewed for that week and the role is absent.",
-             "Assumptions give context only. Assessment shows what a prompt requests, without guaranteeing performance.", ""]
-    mapped = {}
-    totals = []
-    unassigned = set()
-    assigned = {ref for refs in members.values() for ref in refs}
-    for plan in plans.values():
-        number = plan["week"]
-        reviewed = plan.get("reviewed-items", [])
-        if "reviewed-items" in plan:
-            item_links(reviewed)
-        evidence = {ref: {} for ref in reviewed}
-        path = f"../plans/plan/{plan['id']}/README.md"
-        week = f"[Week {number}]({path})"
-        for row in snapshot.teaching[plan["id"]]:
-            item_links(row.refs)
-            page = weekly_section(row.anchor)
-            destination = f"../plans/plan/{plan['id']}/{page}#{row.anchor}"
-            link = f"[{row.source}]({destination})"
-            if row.operation:
-                link += f" · {row.operation}"
-            if row.guidance:
-                link += f" ({row.guidance})"
-            for ref in row.refs:
-                evidence.setdefault(ref, {}).setdefault(row.column, []).append(link)
-        if not evidence:
-            continue
-        mapped[week] = evidence, plan
-        unassigned.update(evidence.keys() - assigned)
-        minutes = snapshot.teaching_minutes(plan)
-        totals.append(f"- {week} · {minutes} min")
-
-    lines += ["## Activity time", "",
-              "Each activity with an explicit item introduction or practice link counts once across all items and topics.",
-              "Only timed activities count. Summary budgets and activities with only assumed prerequisites are excluded.", "",
-              *totals, "", "Weeks omitted below have unknown coverage for every item.", ""]
-    groups = [(reading_link(ref, "../"), members[ref]) for ref in sorted(members)]
-    if unassigned:
-        groups.append(("Other learning items", sorted(unassigned)))
-    for title, refs in groups:
-        lines += [f"## {title}", "",
-                  "| Item | Week | Exposure | Practice | Assessment | Assumed by |",
-                  "| --- | --- | --- | --- | --- | --- |"]
-        for ref in refs:
-            item = catalogue_link(ref, item_folder(ref), prefix="../")
-            for week, (evidence, plan) in mapped.items():
-                roles = evidence.get(ref, {})
-                cells = []
-                for column in ("introduce", "practice", "assessment", "assume"):
-                    if column in roles:
-                        cells.append("<br>".join(roles[column]))
-                    elif snapshot.coverage(plan, ref, column) == "gap":
-                        cells.append("—" if column == "assume" else "Gap")
-                    else:
-                        cells.append("Unknown")
-                lines.append("| " + " | ".join([item, week, *cells]) + " |")
-        lines.append("")
-    return "\n".join(lines)
 
 
 def operation_table(plan):

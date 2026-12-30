@@ -4,9 +4,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from render.render_competencies import html, load_competencies, model
+from competency_model import load_competencies, model
 from render.render_scope import views
-from plans import CURRICULUM, check_sources, load_plans
+from plans import check_sources, load_plans
 
 from .support import PlanTestCase, unchanged_plans
 
@@ -74,10 +74,11 @@ class PlanValidationTests(PlanTestCase):
         pages = views(plans, self.root)
         self.assertIn("Which vote counts?", pages[self.records / self.draft_id / "README.md"])
         self.assertIn("README.md) | draft | — | —", pages[self.root / "README.md"])
-        self.assertIn("Which vote counts?", pages[CURRICULUM / "scope.md"])
+        self.assertIn("Which vote counts?", pages[self.root.parent / "views/schedule.md"])
         db = model(plans, plans["count"], load_competencies())
         self.addCleanup(db.close)
-        self.assertIn("Which vote counts?", html(db, plans["count"]))
+        self.assertTrue(any("Which vote counts?" in title + body
+                            for title, body in db.execute("SELECT title,body FROM item WHERE kind='Draft'")))
 
     def test_invalid_week_directories(self):
         folder = self.records / "PLAN-03"

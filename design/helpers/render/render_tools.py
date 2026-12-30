@@ -9,10 +9,9 @@ import re
 
 from format_views import format_pages
 from plans import (CURRICULUM, HELPERS, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
-                   tool_claims, validate_targets, load_registry, operation_ref_for_step, scheduled, validate_operation, wiki_path)
-from render.render_competencies import load_competencies
+                   tool_claims, validate_targets, load_registry, operation_ref_for_step, scheduled, validate_operation)
+from competency_model import load_competencies
 
-OUTPUT = CURRICULUM / "tools.md"
 VIEW = CURRICULUM.parent / "views/tools.md"
 CATEGORIES = ("Mentioned", "Demonstrated", "Practised", "Assumed",
               "Quiz", "Individual practical")
@@ -148,7 +147,7 @@ def source_lines(path, activities=()):
 
 
 def instructor_view(notice, tools, appearances, weeks, warnings):
-    """Summarize the same public occurrences as the matrix, grouped by week."""
+    """Group public occurrences by week and identify repeat use."""
     first = defaultdict(list)
     singles = []
     for ref, numbers in appearances.items():
@@ -162,9 +161,9 @@ def instructor_view(notice, tools, appearances, weeks, warnings):
         if len(names) == peak:
             lines.append(f"- **Largest group of first exposures** · [Week {number}](#week-{number}) · {peak} · {', '.join(sorted(names))}")
     lines.extend(["- **No later mapped use** · " + (", ".join(sorted(singles)) or "None recorded."), "",
-                  "Compare the [tool matrix](../curriculum/tools.md#tool-matrix) for later weeks. "
+                  "Search the [explorer](explorer.html) for later weeks. "
                   "Missing records can hide earlier exposure or later reuse.",
-                  "Check [Lab 0 setup](../curriculum/weeks.md#lab-0-and-the-first-meeting) and "
+                  "Check [Lab 0 setup](../plans/plan/PLAN-01/setup.md) and "
                   "[staff provisioning](../delivery/lab-lifecycle.md#environment-responsibilities) separately. "
                   "Installing software or supplying a VM alone earns no practice credit.",
                   "Week 1 Docker practice depends on installation. A failed shell lookup gives no Docker evidence.", "",
@@ -189,11 +188,10 @@ def instructor_view(notice, tools, appearances, weeks, warnings):
     return "\n".join(lines) + "\n"
 
 
-def reports(plans, data, root=None):
+def render(plans, data, root=None):
     tools = inventory()
-    weekly, warnings, other = [], [], []
+    warnings = []
     weeks = []
-    evidence = defaultdict(list)
     appearances = defaultdict(list)
     practised = set()
     incomplete = set()
@@ -237,8 +235,7 @@ def reports(plans, data, root=None):
                 link = f"[W{number} · {use.source}](../plans/plan/{plan['id']}/activities.md#activity-schedule)"
             ref = use.tool
             if use.category == "Evidence":
-                other.append(f"- {link} — {use.operation} · {use.detail}")
-                details.append(other[-1])
+                details.append(f"- {link} — {use.operation} · {use.detail}")
                 continue
             if ref is None:
                 warnings.append(f"- {link} — Tested tools unknown ({use.category}).")
@@ -251,7 +248,6 @@ def reports(plans, data, root=None):
                 practised.add((ref, use.level))
             by_category[use.category].add(ref)
             detail = " · ".join(filter(None, (use.category, use.operation, use.detail)))
-            evidence[ref].append(f"- {link} — {detail}")
             details.append(f"- **{tools[ref]}** · {link} — {detail}")
 
         current = {u.tool for u in uses if u.tool}
@@ -261,68 +257,24 @@ def reports(plans, data, root=None):
         count = "?"
         if not prior_gap and (new or not unknown):
             count = str(len(new)) + (" + ?" if unknown else "")
-        cells = [f"[{number}](../plans/{path})", count, names(new, bool(unknown)),
-                 names(current & seen, bool(unknown or (prior_gap and new)))]
-        categories = {c: names(by_category[c], c in unknown) for c in CATEGORIES}
-        cells.extend(categories.values())
-        weekly.append("| " + " | ".join(cells) + " |")
-        weeks.append((number, [*cells[1:4], categories["Practised"], categories["Individual practical"]], details))
+        weeks.append((number, [count, names(new, bool(unknown)),
+                               names(current & seen, bool(unknown or (prior_gap and new))),
+                               names(by_category["Practised"], "Practised" in unknown),
+                               names(by_category["Individual practical"], "Individual practical" in unknown)], details))
         seen.update(current)
         incomplete.update(unknown)
 
-    columns = ("Week", "New interfaces", "First recorded", "Reused", *CATEGORIES)
     notice = generated_notice("render_tools.py",
                               "design/plans/plan/PLAN-*/plan.ncl",
                               "design/curriculum/competencies.ncl",
                               "design/competencies/cmp/*.ncl",
                               "wiki/wiki.ncl")
-    lines = [
-        notice, "", "# Planned tool exposure", "",
-        "A dash means reviewed and empty. A question mark marks incomplete records.",
-        "First recorded lists the earliest evidence available, even when earlier weeks are unknown.",
-        "New interfaces counts distinct first exposures only when earlier coverage is complete.",
-        "Reuse requires a positive record in an earlier week.",
-        "Each exact level contributes every tool it declares. Lecture summaries record exposure only. Provisioning earns no learning credit.",
-        "Week 1 Docker practice is conditional on installation. A shell lookup failure gives no Docker evidence. Individual practical checks sample students. They do not establish use by everyone.", "",
-        "## Weekly summary", "",
-        "| " + " | ".join(columns) + " |", "|" + " --- |" * len(columns), *weekly, "",
-        "## Practice checks and tool-free evidence", "",
-        "Practice checks do not count as individual samples. Tool-free levels require no interface.", "",
-        *(other or ["None recorded."]), "",
-        "## Checks and prerequisites", "",
-        "Warnings look for earlier practice with the same interface and exact level. Quiz solutions are private.",
-        "Exercise questions follow the final operation in their exercise. Quizzes take place before the week’s activities.", "",
-        *(warnings or ["No warnings."]), "",
-        "## Tool matrix", "",
-        "One recorded week means a single known appearance. Further uses may be missing.", "",
-        "| Tool | First recorded | Later weeks | Recorded weeks |",
-        "| --- | --- | --- | --- |",
-    ]
-    anchors = {ref: "tool-" + ref.rsplit("//", 1)[-1] for ref in tools}
-    for ref, name in tools.items():
-        recorded = appearances.get(ref, [])
-        links = [f"[W{n}](#{anchors[ref]})" for n in recorded]
-        missing = "?" if incomplete else "—"
-        first = links[0] if links else missing
-        later = ", ".join(links[1:]) or missing
-        lines.append(f"| [{name}](../{wiki_path(ref)}) | {first} | {later} | {len(recorded)} |")
-    lines += ["", "## Evidence"]
-    for ref in sorted(evidence):
-        lines += ["", f'<a id="{anchors[ref]}"></a>', "", f"### {tools[ref]}", "", *evidence[ref]]
-    return "\n".join(lines) + "\n", instructor_view(notice, tools, appearances, weeks, warnings)
+    return instructor_view(notice, tools, appearances, weeks, warnings)
 
 
-def render(plans, data, root=None):
-    return reports(plans, data, root)[0]
-
-
-def generate(output, check, view=None):
-    plans = load_plans()
-    matrix, review = reports(plans, load_competencies(), PLANS)
-    pages = {output: matrix}
-    if view is not None:
-        pages[view] = review
-    for path, result in format_pages(pages).items():
+def generate(output, check):
+    review = render(load_plans(), load_competencies(), PLANS)
+    for path, result in format_pages({output: review}).items():
         if check:
             if not path.exists() or path.read_text() != result:
                 raise ValueError(f"Stale {path}. Regenerate with uv run python design/helpers/render/render_tools.py")
@@ -335,6 +287,6 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true", help="Fail if the view is stale")
     args = parser.parse_args()
     try:
-        generate(OUTPUT, args.check, VIEW)
+        generate(VIEW, args.check)
     except ValueError as error:
         parser.error(str(error))

@@ -11,9 +11,9 @@ Regenerate with render_tools.py.
 - **Largest group of first exposures** · [Week 1](#week-1) · 5 · Docker, Git, Nix, Python interpreter, Terminal and shell
 - **No later mapped use** · [Browser DevTools](#week-5), [FastAPI](#week-6), [GitHub](#week-2), [Nix](#week-1), [Python interpreter](#week-1), [SSH](#week-4), [curl](#week-4), [pgAdmin](#week-7), [pytest](#week-8)
 
-Compare the [tool matrix](../curriculum/tools.md#tool-matrix) for later weeks.
+Search the [explorer](explorer.html) for later weeks.
 Missing records can hide earlier exposure or later reuse.
-Check [Lab 0 setup](../curriculum/weeks.md#lab-0-and-the-first-meeting) and [staff provisioning](../delivery/lab-lifecycle.md#environment-responsibilities) separately.
+Check [Lab 0 setup](../plans/plan/PLAN-01/setup.md) and [staff provisioning](../delivery/lab-lifecycle.md#environment-responsibilities) separately.
 Installing software or supplying a VM alone earns no practice credit.
 Week 1 Docker practice depends on installation.
 A failed shell lookup gives no Docker evidence.

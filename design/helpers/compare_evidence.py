@@ -3,8 +3,8 @@ import hashlib
 import json
 
 from course_evidence import CourseEvidence
-from render.progression import progression
-from render.render_scope import topic_coverage
+from render.progression_view import progression_view
+from render.render_scope import schedule
 
 
 def digest(rows):
@@ -31,8 +31,8 @@ def comparison(snapshot):
                         for d in snapshot.preparation.demands),
         teaching=digest((ident, *row) for ident, rows in snapshot.teaching.items() for row in rows),
         reports=digest([
-            (topic_coverage(plans, snapshot.members, snapshot=snapshot),),
-            (progression(plans, snapshot.records, snapshot.knowledge, course=snapshot.scheduled),),
+            (schedule(plans, snapshot),),
+            (progression_view(snapshot),),
         ]),
     )
     return result

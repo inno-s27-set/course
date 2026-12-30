@@ -21,7 +21,7 @@
     Keep the earlier 85% ambition provisionally as a limit on how many students SET can leave unprepared.
     At the planned size of 250 this requires 213 demonstrations and leaves at most 37 students short.
     An 80% floor would allow two whole groups of 25 to fall short.
-    The [eight practice labs](../../curriculum/weeks.md#timing-assumptions), familiar system and supplied repairs make rehearsal possible.
+    The [eight practice labs](../../delivery/rehearsal.md#timing-assumptions), familiar system and supplied repairs make rehearsal possible.
     The earlier reports give no attainment baseline.
     Check the proposed tolerance with SWP instructors and trial the complete sequence with first-year students before adoption.
   "%,

@@ -1,16 +1,11 @@
 """Trace lab entry requirements and activity assumptions against scheduled evidence."""
-if not __package__:
-    import _bootstrap
-
-import argparse
 from collections import defaultdict
 from typing import NamedTuple
 
-from format_views import format_page
-from plans import (CURRICULUM, activity_ref, activity_slug, entry_requirements, exercise_ends, exercise_part,
-                   exercise_ref, generated_notice, item_folder, lecture_activity_ref, load_plans, scheduled_checks)
+from course_evidence import teaching_rows
+from plans import (activity_ref, activity_slug, entry_requirements, exercise_ends, exercise_part,
+                   exercise_ref, lecture_activity_ref, scheduled_checks)
 from render.progression import weekly_section
-from render.render_scope import catalogue_link, teaching_rows
 
 
 class Event(NamedTuple):
@@ -112,47 +107,3 @@ def trace(plans, labs):
         else:
             status = "Missing" if complete and not teaching else "Unknown"
         yield item, use, status, events
-
-
-def render(plans, labs):
-    notice = generated_notice("render_prerequisites.py",
-                              "design/plans/plan/PLAN-*/plan.ncl",
-                              "labs/lab-*/lab/lab.ncl")
-    lines = [
-        notice, "", "# Exercise prerequisites", "",
-        "Entry requirements apply before the first exercise activity. Assumptions apply at the named step.",
-        "Numbers follow lecture then lab order within each week. #0 denotes a lecture summary.",
-        "Only earlier planned introduction or practice counts, including earlier operations in the same activity. Covered does not establish proficiency.",
-        "Practice in another exercise of the same lab is shown for context and cannot satisfy entry requirements.",
-        "Missing requires an explicit item review in every week through use. Otherwise absence is unknown.",
-        "Checks show only explicitly sampled items. A checkpoint follows the last operation of the numbered activity.",
-        "A dash means no mapped evidence. See [topic coverage](topic-coverage.md) for the weekly context.", "",
-        "| Item | Needed at | Prior teaching | Introduction and practice | Checks |",
-        "| --- | --- | --- | --- | --- |",
-    ]
-    for item, use, status, events in trace(plans, labs):
-        link = catalogue_link(item, item_folder(item), "../")
-        if item.startswith("CMP:"):
-            link += " (proficiency unresolved)"
-        teaching = [e.describe() for e in events if e.role in ("introduce", "practice")]
-        checks = [e.describe() for e in events if e.role == "assessment"]
-        lines.append(f"| {link} | {use.describe()} | {status} | {'<br>'.join(teaching) or '—'} | {'<br>'.join(checks) or '—'} |")
-    return "\n".join(lines) + "\n"
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Fail if the review is stale")
-    args = parser.parse_args()
-    try:
-        plans = load_plans()
-    except ValueError as error:
-        parser.error(str(error))
-    labs = lab_indexes(plans)
-    path = CURRICULUM / "prerequisites.md"
-    result = format_page(path, render(plans, labs))
-    if args.check:
-        if not path.exists() or path.read_text() != result:
-            parser.error(f"Stale {path}. Run render_prerequisites.py")
-    else:
-        path.write_text(result)

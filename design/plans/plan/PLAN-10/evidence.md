@@ -75,7 +75,7 @@ Compare the first use of each demand under the stated guidance.
 Unordered uses remain separate.
 Checks never supply preparation.
 Unsupported means no suitable preparation or assumption is mapped.
-Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
+Missing evidence leaves [preparation](../../../views/preparation.md) unknown.
 
 - **Unknown decision scope** · `LVL@CMP:trace-behavior//match-events/basic` — Check · [W10 quiz · OP@QUIZ-10//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply
   - Earlier weeks — Check · [W6 quiz · OP@QUIZ-06//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply<br>Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//match-request-id](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//match-switch](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided

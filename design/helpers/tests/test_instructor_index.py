@@ -48,3 +48,35 @@ def test_priorities_match_the_reports():
     scenarios = {r[1]: r[-1] for r in rows("workload.md") if r[0] == "3" and len(r) == 5}
     assert scenarios == {"Late rush": "6/9", "Six earlier checks": "9/9"}
     assert "6 of 9" in INDEX and "9 of 9" in INDEX
+
+
+def test_pinned_consumers_reach_the_replacements():
+    from plans import heading_anchor
+
+    def follow(source, destination):
+        assert f"]({destination})" in source.read_text()
+        path, _, fragment = destination.partition("#")
+        target = (source.parent / path).resolve()
+        assert target.is_file()
+        if fragment:
+            assert fragment in {heading_anchor(line.lstrip("# ")) for line in target.read_text().splitlines()
+                                if line.startswith("#")}
+        return target
+
+    lecture = DESIGN.parent / "lectures/lecture-07/README.md"
+    route = follow(lecture, "../../design/curriculum/topic-coverage.md")
+    follow(route, "../views/explorer.html")
+    follow(route, "../views/schedule.md#linked-teaching-minutes")
+    assessment = DESIGN.parent / "assessment/practical-checks.md"
+    for ordinal in ("first", "second"):
+        anchor = f"#verify-the-{ordinal}-repair"
+        route = follow(assessment, "../design/curriculum/weeks.md" + anchor)
+        follow(route, "week-7.md" + anchor)
+
+
+def test_access_case_citation_identifies_the_proposed_scenario():
+    source = (DESIGN / "plans/plan/PLAN-05/plan.ncl").read_text()
+    match = re.search(r'design/curriculum/scenarios\.md#L(\d+)', source)
+    assert match
+    row = (DESIGN / "curriculum/scenarios.md").read_text().splitlines()[int(match[1]) - 1]
+    assert row.startswith("| 5 ") and "access failure" in row

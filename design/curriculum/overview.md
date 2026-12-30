@@ -28,11 +28,11 @@ Check the [weekly plans](../plans/README.md) for opportunities to practise and t
 - **What can we cut?**
   Preserve prediction, a changed case and verification.
   Time [both builds on the previous lab's VM](../delivery/verify-release.md#early-staging-exercises-proposal), including login and cloning, and the [first OpenObserve lookup](../delivery/evaluate-evidence.md#introducing-openobserve) alongside network checks.
-  Try the [proposed cuts](weeks.md#practice-budget) and repeat novice trials before adopting a budget.
+  Try the [proposed cuts](../delivery/rehearsal.md#practice-budget) and repeat novice trials before adopting a budget.
 - **What can staff verify individually?**
   A workflow verifies its runner and a deployment check can verify behavior.
   To establish who can operate a debugger, observe the student choosing a breakpoint and inspecting the caller.
-  Test whether staff can fit that observation into the [proposed visits](weeks.md#proposed-three-period-pilot).
+  Test whether staff can fit that observation into the [proposed visits](../delivery/rehearsal.md#proposed-three-period-pilot).
 
 ## Purpose and handoff
 
@@ -116,7 +116,7 @@ Each of the first ten weeks includes a 90-minute lecture and a 180-minute lab.
 Session 10 includes the last quiz and the supervised investigation.
 Session 11 reserves three hours per group for individual defenses, subject to timetable and staffing confirmation.
 Weeks 2–10 begin the lab with a quiz.
-[Lab 0](weeks.md#lab-0-and-the-first-meeting) gives students a head start on setup.
+[Lab 0](../plans/plan/PLAN-01/setup.md) gives students a head start on setup.
 Most of the first scheduled lab is reserved for completing setup and resolving problems.
 Lab 0 shares the week 1 independent work allocation.
 A tutorial after the lecture is optional in the design and has no time allocation yet.

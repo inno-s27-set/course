@@ -16,7 +16,7 @@ def review():
     return plans, config, render(plans, config)
 
 
-def test_course_budget_matches_constraint_and_scope(review):
+def test_course_budget_matches_constraint(review):
     plans, _, page = review
     constraint = export_nickel(CURRICULUM.parent / "constraints/con/course-workload.ncl")["body"]
     assert "108 academic hours of 45 minutes, or 81 clock hours" in constraint
@@ -25,9 +25,6 @@ def test_course_budget_matches_constraint_and_scope(review):
     assert sum(p.get(kind, {}).get("minutes", 0) for p in plans.values()
                for kind in ("lecture", "lab")) == 48 * 60
     assert "total 48 hours" in page and "33 for independent work" in page
-    scope = (CURRICULUM / "scope.md").read_text()
-    assert "Allow 20 for setup and catch-up including Lab 0 and 4.5 for nine quiz reviews" in scope
-    assert "8.5 hours in reserve" in scope
     assert "20 hours for setup and catch-up" in page and "nine quizzes (4.5 hours)" in page
     assert "8.5 unallocated hours" in page
 

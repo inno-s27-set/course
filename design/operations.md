@@ -213,5 +213,5 @@ Do not infer a knowledge action from the sampling label alone.
 If no target fits, record the missing evidence in a private `review-gap` beside `assesses = {}`.
 The question still counts once for scoring.
 Keep the reasoning for each mapping in the instructor checkout.
-Use [the preparation review](coverage.md) to identify demands that need an earlier opportunity under comparable guidance.
+Use [the preparation review](views/preparation.md) to identify demands that need an earlier opportunity under comparable guidance.
 Review individual evidence separately before drawing conclusions about proficiency.

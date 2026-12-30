@@ -22,7 +22,7 @@ let r = import "../../../registry.ncl" in
       guidance = "guided",
       anchor = "Week 5 boundary",
       timing = "week-end",
-      source = "design/curriculum/weeks.md#L78",
+      source = "design/curriculum/scenarios.md#L20",
       scope = "Match the response to its event",
       support = "Planned browser and documented API comparison with the same identity.",
     },

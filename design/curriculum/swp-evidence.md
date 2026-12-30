@@ -18,3 +18,8 @@ The [technology inventory](../../external/swp-2026/technologies.md) covers 47 te
 Repository evidence confirms GitHub Actions for 33 teams, Docker for 32, Compose for 28, PostgreSQL for 26 and FastAPI for 23.
 These counts support using familiar examples.
 They do not establish that all five occurred together or rank the difficulty of using each tool.
+
+## Limits on course interpretation
+
+The 2026 assignments motivate professional tasks. The 2027 requirements remain unconfirmed.
+The earlier counting pilot specified checks for exercise filtering and aggregation. See the [Week 7 investigation](week-7.md) for the separate evidence about changes of vote.

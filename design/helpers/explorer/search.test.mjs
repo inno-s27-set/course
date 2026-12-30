@@ -79,6 +79,14 @@ test("published offline catalogue, exact timelines and keyboard history", async 
     await page.locator(".result").count(),
     data.catalogue.filter((r) => r.item.startsWith("CMP:")).length,
   );
+  await open("CMP:inspect-stored-state");
+  const weeks = await article.locator("section h4 a").evaluateAll((links) =>
+    links.map((link) => new URLSearchParams(link.hash.slice(1)).get("item")),
+  );
+  assert.deepEqual(weeks, [...new Set(weeks)].sort());
+  assert.ok(weeks.includes("PLAN-03") && weeks.includes("PLAN-07"));
+  assert.match(await article.innerText(), /Staff supply the lookup/);
+  await back();
   await page.getByText("Weekly problems").click();
   assert.equal(await page.locator(".result").count(), 11);
   await page.getByText("Week 7 pilot").click();

@@ -4,6 +4,7 @@ title: Organize instructor reviews and build the offline curriculum explorer
 status: To Do
 assignee: []
 created_date: '2026-12-30T12:48:21Z'
+updated_date: '2026-12-30T18:57:34Z'
 labels:
   - design
   - curriculum
@@ -14,10 +15,11 @@ references:
   - design/AGENTS.md
   - design/plans/README.md
   - design/helpers/README.md
-  - design/helpers/render/render_competencies.py
+  - design/helpers/export_explorer.py
   - TASK-126
   - TASK-192
   - TASK-221
+  - design/helpers/competency_model.py
 documentation:
   - doc-25
 type: feature

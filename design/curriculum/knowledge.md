@@ -18,7 +18,7 @@ Omitted means no decision was recorded.
 Excluded items serve as background only.
 
 Edit [knowledge.ncl](knowledge.ncl).
-Compare [scheduled practice and checks](progression.md#knowledge) separately from [proficiency expectations](expectations.md) and [grading rules](../assessment/assessment.md).
+Compare [scheduled practice and checks](../views/progression.md#knowledge) separately from [proficiency expectations](expectations.md) and [grading rules](../assessment/assessment.md).
 
 ## Concepts
 

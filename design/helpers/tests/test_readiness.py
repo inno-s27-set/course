@@ -7,8 +7,8 @@ import unittest
 from unittest.mock import patch
 
 from plans import HELPERS, load_plans
-from render.render_competencies import load_competencies
-from render.render_readiness import design_gaps, evidence, input_revision, render, views, LEVELS
+from competency_model import load_competencies
+from render.render_readiness import design_gaps, evidence, input_revision, views, LEVELS
 
 
 class ReadinessTests(unittest.TestCase):
@@ -37,33 +37,27 @@ class ReadinessTests(unittest.TestCase):
         return evidence(self.plan, "current", record)
 
     def test_summary_and_pilot_comparison(self):
-        page = render()
+        page = views()[HELPERS.parent / "views/readiness.md"]
         self.assertEqual(page.count("](#week-"), len(load_plans()))
-        self.assertIn("| [1](#week-1) | Complete | Complete | Complete | Complete | Unknown | Unknown | pinned |", page)
-        self.assertIn("| [2](#week-2) | Complete | Gaps | Complete | Complete | Unknown | Unknown | pinned |", page)
+        self.assertIn("| [1](#week-1) | None | pinned | Unknown | Unknown |", page)
+        self.assertIn("| [2](#week-2) | Learning design | pinned | Unknown | Unknown |", page)
         self.assertNotIn("CHECK@QUIZ-02//q1 assessment levels unresolved", page)
         self.assertIn("CHECK@QUIZ-02//q2 target needs review", page)
-        self.assertIn("| [3](#week-3) | Complete | Gaps | Complete | Complete | Unknown | Unknown | pinned |", page)
+        self.assertIn("| [3](#week-3) | Learning design | pinned | Unknown | Unknown |", page)
         self.assertNotIn("EX@LAB-03//EX-01 incomplete checkpoint", page)
-        self.assertIn("| [7](#week-7) | Complete | Gaps | Complete | Complete |", page)
+        self.assertIn("| [7](#week-7) | Learning design |", page)
         self.assertNotIn("staff-tools unknown", page)
         self.assertIn("Reviewed absence", page)
         self.assertIn("Inapplicable to the defense", page)
 
-    def test_readiness_matches_review_for_every_week(self):
-        pages = views()
-        review = pages[HELPERS.parent / "plans/review.md"]
-        page = pages[HELPERS.parent / "views/readiness.md"]
-        self.assertEqual(page.count("](#week-"), len(load_plans()))
-        for line in review.splitlines():
-            if not line.startswith("| ["):
-                continue
-            week, *levels, judgment, run, build = line.strip("| ").split(" | ")
-            missing = ", ".join(name for name, state in zip(LEVELS, levels) if state == "Gaps")
-            self.assertIn(f"| {week} | {missing or 'None'} | {build} | {judgment} | {run} |", page)
-        for line in review.splitlines():
-            if line.startswith(("Input revision", "  - ", "- Lecture")):
-                self.assertEqual(review.count(line), page.count(line))
+    def test_readiness_matches_detail_for_every_week(self):
+        page = views()[HELPERS.parent / "views/readiness.md"]
+        for plan in load_plans().values():
+            week = plan["week"]
+            section = page.split(f"## Week {week}\n")[1].split("## Week ")[0]
+            missing = ", ".join(level for level in LEVELS if level + " **Gaps**" in section)
+            self.assertIn(f"| [{week}](#week-{week}) | {missing or 'None'} |", page)
+            self.assertIn("Input revision", section)
         self.assertIn("staff walkthrough", page)
         self.assertIn("representative students", page)
         self.assertIn("never grant release approval", page)

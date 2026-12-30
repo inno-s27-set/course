@@ -117,7 +117,7 @@ If build identity is unavailable, follow the [limits on revision claims](../deli
 Use the first recurring setup problem to teach why a script is useful.
 Show the manual checks once, then let students inspect which commands the script runs and what a failed exit status means.
 
-Within a single task using the [mixed investigation structure](../curriculum/weeks.md#investigation-structure), first try shipping the intended defects together.
+Within a single task using the [mixed investigation structure](../delivery/rehearsal.md#investigation-structure), first try shipping the intended defects together.
 Use one cumulative branch where repairs are compatible and check each transition separately.
 Reserve scenario switching for cases that need conflicting starting states.
 For several independent investigations, identify the starting revision and seed data for each.

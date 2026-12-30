@@ -12,7 +12,7 @@ from explorer.contract import typescript, validate
 from plans import (HELPERS, check_format, competency_page, qualify_activity, scheduled,
                    scheduled_checks, wiki_path)
 from render.render_assessment import classification, comparison
-from render.render_prerequisites import lab_indexes, trace
+from exercise_trace import lab_indexes, trace
 from render.weekly_intent import keys
 from render.progression import KNOWLEDGE, alignment, knowledge_findings
 

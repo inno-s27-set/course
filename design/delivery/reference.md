@@ -117,7 +117,7 @@ Which of the three rows belongs to poll 18?
 </details>
 
 In the released lab, follow these hints with the tested query and the full repair sequence.
-The [counting investigation](../curriculum/weeks.md#week-7-example-to-pilot) specifies the intermediate checks.
+The [counting investigation](../curriculum/week-7.md#week-7-example-to-pilot) specifies the intermediate checks.
 After filtering, 2/0 is the right total but the wrong tally.
 Verify the returned rows before investigating the calculation.
 
@@ -176,3 +176,7 @@ Use a failed write to a supplied lab directory.
 Ask students to identify the process user, compare it with the directory permissions and predict which change would allow the intended write.
 Verify the repair under the original identity.
 For an individual quiz, give a case where the student can write but a service cannot and ask which identity and directory evidence would explain the difference.
+
+## Rehearse the exercises
+
+Check the [starting states and resets](rehearsal.md#investigation-structure), [practice budget](rehearsal.md#practice-budget) and [deployment timing](rehearsal.md#deployment-and-reporting) before a trial.

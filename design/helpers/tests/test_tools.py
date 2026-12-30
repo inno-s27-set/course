@@ -1,14 +1,13 @@
 """Regression checks for the tool exposure review."""
-from collections import Counter
 from copy import deepcopy
 import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from plans import PLANS, heading_anchor, load_plans, wiki_path
-from render.render_competencies import load_competencies
-from render.render_tools import VIEW, coverage, generate, Use, inventory, render, reports, source_lines
+from plans import PLANS, heading_anchor, load_plans
+from competency_model import load_competencies
+from render.render_tools import VIEW, coverage, generate, Use, inventory, render, source_lines
 
 
 def test_activity_link_ignores_matching_slide_and_operation(tmp_path):
@@ -162,16 +161,16 @@ class ToolTests(unittest.TestCase):
         last = self.week(4, ["assume", "independent"], "Quiz")
         last["lecture"]["mentioned-tools"] = ["TOOL@TOPIC:browser//browser"]
         result = render({p["key"]: p for p in (last, second, first, third)}, self.data)
-        self.assertIn("PLAN-01/plan.ncl) | 2 | pgAdmin, psql | — | pgAdmin, psql", result)
-        self.assertIn("PLAN-02/plan.ncl) | 0 | — | pgAdmin |", result)
-        self.assertIn("PLAN-04/plan.ncl) | ? | Browser | pgAdmin, ? |", result)
+        self.assertIn("#week-1) | 2 | pgAdmin, psql | — |", result)
+        self.assertIn("#week-2) | 0 | — | pgAdmin |", result)
+        self.assertIn("#week-4) | ? | Browser | pgAdmin, ? |", result)
         self.assertNotIn("CHECK@QUIZ-01//verify", result)
         self.assertIn("pgAdmin (Assumed). No prior practice", result)
         self.assertEqual(result.count("No prior practice"), 1)
         self.assertNotIn("Prior practice unknown", result)
         self.assertIn("W2 · CHECK@LAB-02//EX-01//verify](../plans/plan/PLAN-02/plan.ncl) — Individual practical", result)
-        self.assertIn("[W2](#tool-pgadmin), [W4](#tool-pgadmin) | 3 |", result)
-        self.assertIn("[W1](#tool-psql) | ? | 1 |", result)
+        self.assertIn("[psql](#week-1)", result)
+        self.assertNotIn("[pgAdmin](#week-1)", result)
         self.assertNotIn("Staff supply", result)
 
     def test_practice_must_precede_assumption_within_activity(self):
@@ -198,22 +197,17 @@ class ToolTests(unittest.TestCase):
         second = self.week(2)
         result = render({"week1": first, "week2": second}, self.data)
         self.assertNotIn("pgAdmin (Quiz)", result)
-        self.assertIn("PLAN-02/plan.ncl) | 0 | — | — | — | — | — | — | — | — |", result)
+        self.assertIn("#week-2) | 0 | — | — | — | — |", result)
         first["quiz-questions"][0]["operations"] = []
         result = render({"week1": first}, self.data)
         self.assertIn("Tested tools unknown (Quiz)", result)
-        self.assertIn("PLAN-01/plan.ncl) | 1 + ? |", result)
+        self.assertIn("#week-1) | 1 + ? |", result)
 
     def test_schedule_and_links(self):
         plans = load_plans()
         result = render(plans, self.data, PLANS)
         for plan in plans.values():
-            self.assertIn(f"| [{plan['week']}](../plans/plan/{plan['id']}/plan.ncl)", result)
-        for ref in self.tools:
-            self.assertEqual(result.count(f"](../{wiki_path(ref)})"), 1)
-        self.assertIn("[W7](#tool-pgadmin)", result)
-        self.assertIn('id="tool-pgadmin"', result)
-        self.assertIn("### pgAdmin", result)
+            self.assertIn(f"[Weekly evidence](../plans/plan/{plan['id']}/evidence.md)", result)
         self.assertIn("[W7 · CHECK@LAB-07//EX-02//filter-demo](../plans/plan/PLAN-07/evidence.md#assessment-coverage)", result)
         session = "lectures/lecture-07/session.ncl"
         lines = (PLANS.parents[1] / session).read_text().splitlines()
@@ -234,22 +228,20 @@ class ToolTests(unittest.TestCase):
 
     def test_weekly_view_reconciles_each_occurrence_and_summary(self):
         plans = load_plans()
-        matrix, page = reports(plans, self.data, PLANS)
+        page = render(plans, self.data, PLANS)
 
         def rows(text):
             return [[cell.strip() for cell in line.split("|")[2:-1]]
                     for line in text.splitlines() if re.match(r"^\| \[\d+\]", line)]
 
-        expected = [[*row[:3], row[5], row[8]] for row in rows(matrix)]
-        self.assertEqual(len(expected), 11)
-        self.assertEqual(rows(page), expected)
-        self.assertEqual(expected[6], ["?", "pgAdmin, psql", "?", "psql", "—"])
-
-        def occurrences(text):
-            return Counter(line[line.index("[W"):] for line in text.splitlines()
-                           if line.startswith("- ") and "](.." in line and "[W" in line)
-
-        self.assertEqual(occurrences(page), occurrences(matrix))
+        self.assertEqual(len(rows(page)), 11)
+        self.assertEqual(rows(page)[6], ["?", "pgAdmin, psql", "?", "psql", "—"])
+        for plan in plans.values():
+            profiles = self.data["pilot"] if plan["key"] == "count" else self.data["checks"].get(plan["key"], {})
+            uses, _ = coverage(plan, profiles, self.tools)
+            section = page.split(f"## Week {plan['week']}\n")[1].split("## Week ")[0]
+            self.assertEqual(section.count("- [W") + section.count("- **"),
+                             sum(u.tool is not None or u.category == "Evidence" for u in uses))
         self.assertIn("[Week 1](#week-1) · 5 · Docker", page)
         self.assertIn("[pgAdmin](#week-7)", page)
         self.assertNotIn("[psql](#week-7)", page)
@@ -278,19 +270,14 @@ class ToolTests(unittest.TestCase):
         first = self.week(1, ["guided"])
         third = self.week(3, ["guided"])
         third["lecture"]["mentioned-tools"] = ["TOOL@TOPIC:database//psql"]
-        _, page = reports({"first": first, "third": third}, self.data)
+        page = render({"first": first, "third": third}, self.data)
         self.assertIn("[3](#week-3) | ? | psql | pgAdmin, ? | pgAdmin", page)
 
     def test_drift(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "tools.md"
-            view = Path(directory) / "review.md"
-            generate(path, False, view)
-            generate(path, True, view)
-            view.write_text("stale")
-            with self.assertRaisesRegex(ValueError, "Stale"):
-                generate(path, True, view)
-            self.assertEqual(view.read_text(), "stale")
+            generate(path, False)
+            generate(path, True)
             path.write_text("obsolete")
             with self.assertRaisesRegex(ValueError, "Stale"):
                 generate(path, True)

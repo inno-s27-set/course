@@ -18,16 +18,16 @@ Record [what students should retain](model.md#what-students-should-retain) for c
 Review [proposed SET proficiency expectations](curriculum/expectations.md), the [evidence review](competencies/evidence-review.md), [lab practice examples](curriculum/competency-practice.md) and [individual exam evidence](assessment/competency-evidence.md) by competency.
 See the [knowledge pilot](curriculum/reviews/knowledge-pilot.md) for worked comparisons in Weeks 3, 4 and 7.
 Compare [knowledge and indicator progression](views/progression.md) with course expectations and review gaps in practice and checks.
-Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
+Trace [topic coverage by week](views/explorer.html) from individual items to activities and checks.
 Check [what each assessment can establish about individual work](views/assessment.md).
 Review [preparation before use](views/preparation.md) against [weekly plans](plans/README.md) and [weekly evidence](curriculum/reviews/README.md).
 See the [weekly evidence comparison](curriculum/reviews/inventory.md#results-after-migration) for the changes to both reports.
 Revisit [weekly material and actions](revision.md) during quiz preparation.
 See the [Week 7 pilot decisions](curriculum/week-7.md) for the scheduled exercises and remaining gaps.
-Check [exercise prerequisites](curriculum/prerequisites.md) against earlier teaching and sampled checks.
+Check [exercise prerequisites](views/preparation.md) against earlier teaching and sampled checks.
 Use the [shared Nickel registry](helpers/README.md#shared-nickel-registry) to reference catalog records from lectures and labs.
 Use the [competency catalogue](competencies/README.md) to see which tools each level requires.
-Review [first tool exposure and reuse](views/tools.md) by week and trace each interface in the [tool matrix](curriculum/tools.md#tool-matrix).
+Review [first tool exposure and reuse](views/tools.md) by week and trace each interface in the [explorer](views/explorer.html).
 See how [data loss after redeployment](../wiki/examples/data-loss-after-redeployment.md) connects [concepts](../wiki/README.md#concepts) and [principles](../wiki/README.md#principles).
 Browse the [topics](../wiki/README.md#topics) and [tools](../wiki/README.md#tools) used in practice.
 Compare the [storage exercise requirements](plans/plan/PLAN-03/brief.md#exlab-03ex-03) with the [full pilot assessment](delivery/full-pilot.md).
@@ -55,8 +55,8 @@ See the [lab authoring guide](labs/README.md) for ownership and specifications a
 The TA workload study cannot establish timings for Lecture Polls.
 
 - Rehearse how to [verify a release](delivery/verify-release.md), [trace a vote](delivery/trace-vote.md) and [evaluate evidence for a repair](delivery/evaluate-evidence.md).
-- Review [competency expectations](curriculum/expectations.md) and [weekly progression](curriculum/progression.md).
-- Compare the [teaching notes](curriculum/weeks.md), [scope review](curriculum/scope.md) and [competency catalogue](curriculum/competencies.html) with the current targets.
+- Review [competency expectations](curriculum/expectations.md) and [weekly progression](views/progression.md).
+- Compare the [teaching notes](curriculum/scenarios.md), [schedule](views/schedule.md) and [competency catalogue](views/explorer.html) with the current targets.
 - Check the [assumptions about incoming students](assumptions/asm/prior-tool-experience.md) when sizing [independent work](delivery/independent-work.md#what-students-change).
 - Consult the [assessment handoff](handoff.md) for open assessment questions.
 - Review the [grading baseline](assessment/assessment.md), [TA grading guide](assessment/grading.md) and [comparison of exam formats](course-decisions/cdr/supervised-investigation.md).
@@ -73,7 +73,7 @@ Give a [worked investigation](../wiki/CONTRIBUTING.md#writing-a-worked-investiga
 Describe what students can do independently in the [competency records](competencies/README.md).
 Maintain professional task mappings and evidence gaps in [competencies.ncl](curriculum/competencies.ncl).
 Link each operation to the concepts and principles students use and the competency levels they practise.
-Use the generated [topic coverage review](curriculum/topic-coverage.md) to see where those links occur.
+Use the [offline explorer](views/explorer.html) to see where those links occur.
 Record lab activities and checks in [lab specifications](labs/README.md#lab-owned-nickel-specifications) and grading rules in [assessment](assessment/assessment.md).
 Only explicit teaching and check records establish [coverage](helpers/README.md#review-topic-coverage-by-week).
 Topic membership and reading links alone establish none.

@@ -60,7 +60,7 @@ Quiz — QUIZ-04
 
 [Run the lab](activities.md#lab-activities--180-minutes)
 
-Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
+Allow 80 minutes for the [shared routine](../../../views/workload.md#student-minutes-by-week).
 
 ## Section links
 

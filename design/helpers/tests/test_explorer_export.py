@@ -149,7 +149,7 @@ def test_paths_and_assessment_use_report_judgments(export):
     from competency_model import load_competencies
     from course_coverage import prepares
     from render.render_assessment import classification, comparison
-    from render.render_prerequisites import lab_indexes, trace
+    from exercise_trace import lab_indexes, trace
     from render.weekly_intent import keys
 
     course, _, data = export

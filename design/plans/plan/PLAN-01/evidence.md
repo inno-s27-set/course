@@ -142,7 +142,7 @@ Compare the first use of each demand under the stated guidance.
 Unordered uses remain separate.
 Checks never supply preparation.
 Unsupported means no suitable preparation or assumption is mapped.
-Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
+Missing evidence leaves [preparation](../../../views/preparation.md) unknown.
 
 - **Unsupported in mappings** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · [wiki/database.md#latest-accepted-update](../../../../wiki/database.md#latest-accepted-update)
@@ -235,7 +235,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
 These actions come from scheduled student practice.
 The levels describe the task with the available help.
-See [course progression](../../../curriculum/progression.md) for introductions, prerequisites and checks.
+See [course progression](../../../views/progression.md) for introductions, prerequisites and checks.
 
 | Performance                                                                                                           | Level | Support | What students practise                                                                                                                                                                                                                        |
 | --------------------------------------------------------------------------------------------------------------------- | ----- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

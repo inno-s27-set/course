@@ -57,7 +57,7 @@ Incidental tool use earns no practice credit.
 - **Additional** · `TOOL@TOPIC:backend//python-debugger`
   - Demonstration · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
 - **Unknown mapping** · `Match response ID to application event`
-  - Practice · [W5 lab · Week 5 boundary](../../../../design/curriculum/weeks.md#L78) · week-end · planned · guided · apply · Match the response to its event · Planned browser and documented API comparison with the same identity.
+  - Practice · [W5 lab · Week 5 boundary](../../../../design/curriculum/scenarios.md#L20) · week-end · planned · guided · apply · Match the response to its event · Planned browser and documented API comparison with the same identity.
 - **Unknown indicator level** · [W5 quiz · CHECK@QUIZ-05//q2](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · planned · independent
 - **Unknown indicator level** · [W5 quiz · CHECK@QUIZ-05//q4](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · planned · independent
 
@@ -67,7 +67,7 @@ Compare the first use of each demand under the stated guidance.
 Unordered uses remain separate.
 Checks never supply preparation.
 Unsupported means no suitable preparation or assumption is mapped.
-Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
+Missing evidence leaves [preparation](../../../views/preparation.md) unknown.
 
 - **Unknown decision scope** · `CONCEPT@TOPIC:networking//published-port` · apply — Check · [W5 quiz · OP@QUIZ-05//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply
 - **Unknown decision scope** · `LVL@CMP:verify-deployment//compare-release/basic` — Check · [W5 quiz · OP@QUIZ-05//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply
@@ -81,7 +81,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · [design/competencies/cmp/verify-access-rule.md#L12-L18](../../../../design/competencies/cmp/verify-access-rule.md#L12-L18)
 - **Unknown mapping** · `Follow calls from an entry point to the responsible operation` — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · [design/competencies/cmp/locate-code.md#L12-L18](../../../../design/competencies/cmp/locate-code.md#L12-L18)
-- **Unknown mapping** · `Match response ID to application event` — Practice · [W5 lab · Week 5 boundary](../../../../design/curriculum/weeks.md#L78) · week-end · planned · guided · apply · Match the response to its event · Planned browser and documented API comparison with the same identity.
+- **Unknown mapping** · `Match response ID to application event` — Practice · [W5 lab · Week 5 boundary](../../../../design/curriculum/scenarios.md#L20) · week-end · planned · guided · apply · Match the response to its event · Planned browser and documented API comparison with the same identity.
 
 ## Teaching links
 

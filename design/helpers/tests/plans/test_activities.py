@@ -2,7 +2,7 @@
 from unittest.mock import patch
 
 from labs import load_lab
-from render.render_competencies import load_competencies
+from competency_model import load_competencies
 from render.render_scope import activity_table, views
 from render.render_lab_readmes import render
 from plans import check_format, check_targets, export_nickel, heading_anchor, load_plans, operation_tools, validate

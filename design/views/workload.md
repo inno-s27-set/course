@@ -17,7 +17,7 @@ Check individual weeks for overruns even when the totals agree.
 
 Open a week to inspect the estimates.
 The lab includes the routine and exercises.
-The [shared routine](../curriculum/scope.md#student-and-staff-time) includes 15 for the quiz, 20 for fork and setup, 25 for peer review, 20 for recovery and debrief.
+The shared routine includes 15 for the quiz, 20 for fork and setup, 25 for peer review, 20 for recovery and debrief.
 The quiz column shows time already inside the routine or the first Week 10 task.
 Week 10 work excludes that quiz and includes submission in class.
 Week 11 reserves the group session for [defenses](#defense-capacity).
@@ -41,11 +41,11 @@ A fit covers the budget only.
 | [10](../plans/plan/PLAN-10/activities.md) |      90 | 180 |       0 |   15 | 15 + 75 + 75 = 165                     |                120 |       30 | Fits         |
 | [11](../plans/plan/PLAN-11/activities.md) |       0 | 180 |       0 |    0 | 150 + 30 (slots and buffer) = 180      |                  0 |        0 | Fits         |
 
-The [independent allowance](../curriculum/weeks.md#timing-assumptions) reserves 20 hours for setup and catch-up, including [Lab 0](../curriculum/weeks.md#lab-0-and-the-first-meeting) in Week 1.
-Splitting the [revision budget](../curriculum/scope.md#student-and-staff-time) equally gives 30 minutes before each of nine quizzes (4.5 hours).
+The [independent allowance](../delivery/rehearsal.md#timing-assumptions) reserves 20 hours for setup and catch-up, including [Lab 0](../plans/plan/PLAN-01/setup.md) in Week 1.
+Splitting the revision budget equally gives 30 minutes before each of nine quizzes (4.5 hours).
 That leaves 8.5 unallocated hours across the course.
 No observed student durations are available here.
-Time [setup and verification](../curriculum/weeks.md#practice-budget) with first-year students before relying on the estimates.
+Time [setup and verification](../delivery/rehearsal.md#practice-budget) with first-year students before relying on the estimates.
 
 ## Staff minutes per group
 

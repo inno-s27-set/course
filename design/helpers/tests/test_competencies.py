@@ -1,13 +1,14 @@
 """Regression checks for the curriculum review."""
 from copy import deepcopy
-import re
+import json
 import unittest
 
 from course_coverage import scheduled_events
+from export_explorer import build
 from course_evidence import CourseEvidence, export_events
 from render.render_scope import HELPERS, activity_operations, render_pilot
 from plans import export_nickel, load_plans, load_registry, prepare_check, operation_ref, operation_tools, wiki_path
-from render.render_competencies import html, load_competencies, model
+from competency_model import load_competencies, model
 
 
 class ReviewTests(unittest.TestCase):
@@ -115,20 +116,8 @@ class ReviewTests(unittest.TestCase):
             (list(self.plans).index("count") + 1,)).fetchone()[0], 100)
         self.assertEqual(db.execute("SELECT sum(minutes) FROM item").fetchone()[0],
                          11 * 180 - 8 * 80)
-        page = html(db, self.pilot)
-        buttons = re.findall(r'<button value="(\d+)">([^<]+)</button>', page)
-        self.assertEqual(len(buttons), len(self.plans))
-        for (week, title), plan in zip(buttons, self.plans.values()):
-            self.assertEqual(int(week), plan["week"])
-            self.assertTrue(title.endswith(f" · {plan['lab']['minutes']} min"), title)
-        ids = re.findall(r'\bid="([^"]+)"', page)
-        self.assertEqual(len(ids), len(set(ids)))
-        for ref in re.findall(r'href="#([^"]+)"', page):
-            self.assertIn(ref, ids)
-        for src, dst in db.execute("SELECT src,dst FROM link"):
-            for a, b in [(src, dst), (dst, src)]:
-                card = page.split(f'<article id="{a}"')[1].split("</article>")[0]
-                self.assertIn(f'href="#{b}"', card)
+        self.assertEqual([tuple(r) for r in db.execute("SELECT * FROM session ORDER BY week")],
+                         [(p["week"], p["lab"]["minutes"]) for p in self.plans.values()])
 
     def test_evidence(self):
         db = self.build()
@@ -141,44 +130,22 @@ class ReviewTests(unittest.TestCase):
                          {"defense": 0})
 
     def test_cmp_review(self):
-        db = self.build()
-        page = html(db, self.pilot)
+        data = json.loads(build(CourseEvidence(self.plans)))
         records = {f"CMP:{p.stem}" for p in (HELPERS.parent / "competencies/cmp").glob("*.md")}
-        self.assertEqual(set(re.findall(r'<article id="(CMP:[a-z0-9-]+)"', page)), records)
-        for ref in records:
-            card = page.split(f'<article id="{ref}"')[1].split("</article>")[0]
-            self.assertIn(f'href="../competencies/cmp/{ref.removeprefix('CMP:')}.md"', card)
-            self.assertIn("Practice ·", card)
-            self.assertIn("Gap ·", card)
-            self.assertNotIn("Individual exam pilot ·", card)
-            self.assertNotIn("Automatic results only", card)
-        for ref, key in db.execute("SELECT cmp,item FROM mapping"):
-            for src, dst in ((ref, key), (key, ref)):
-                card = page.split(f'<article id="{src}"')[1].split("</article>")[0]
-                self.assertIn(f'href="#{dst}"', card)
-        self.assertIn("earlier counting pilot", page)
-        self.assertIn("planned opportunities", page)
+        self.assertEqual({e["id"] for e in data["entities"] if e["kind"] == "competency"}, records)
+        for e in data["entities"]:
+            if e["kind"] == "competency":
+                self.assertTrue(e["source"].endswith(e["id"].removeprefix("CMP:") + ".md"))
+        self.assertEqual({row["item"] for row in data["catalogue"] if row["gap"] and row["item"] in records}, records)
 
-    def test_progression_in_teaching_order(self):
-        page = html(self.build(), self.pilot)
-        for ref in self.data["gaps"]:
-            card = page.split(f'<article id="{ref}"')[1].split("</article>")[0]
-            self.assertNotIn("Dependencies ·", card)
-            self.assertEqual(re.findall(r'PLAN-(\d+)/README.md">Week (\d+)', card),
-                             [(f"{w:02}", str(w)) for w in range(1, 12)])
-        gap = page.split('<article id="CMP:prevent-credential-disclosure"')[1].split("</article>")[0]
-        self.assertEqual(gap.count("No mapping"), 11)
-        lookup = page.split('<article id="CMP:inspect-stored-state"')[1].split("</details>")[0]
-        self.assertIn("Guided practice · Staff supply the lookup", lookup)
-        self.assertIn("Practises · compare-rows/basic · OP@LAB-03//EX-03//ACT:compare//restart-postgresql", lookup)
-        self.assertIn("Practises · compare-rows/basic · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace", lookup)
-        self.assertIn("Independent attempt · Before hints", lookup)
-        self.assertIn("select poll and voter filters", lookup)
-        self.assertIn("Practises · query-psql/intermediate · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup", lookup)
-        self.assertIn("local server event", lookup)
-        later = lookup.split("Week 8</a>")[1]
-        self.assertNotIn("CHECK@QUIZ-", later)
-        self.assertEqual(later.count("No mapping"), 4)
+    def test_progression_keeps_week_and_support(self):
+        data = json.loads(build(CourseEvidence(self.plans)))
+        lookup = [row for row in data["progression"] if row["item"] == "CMP:inspect-stored-state"]
+        self.assertEqual({p["week"] for p in lookup}, {"PLAN-03", "PLAN-07"})
+        details = " ".join(row["detail"] for row in lookup)
+        for phrase in ("Staff supply the lookup", "restart-postgresql", "save-locally-and-replace",
+                       "select poll and voter filters", "adapt-lookup", "local server event"):
+            self.assertIn(phrase, details)
 
     def test_quiz_targets_come_only_from_operations(self):
         quiz = self.pilot["quiz-questions"][0]
@@ -195,7 +162,7 @@ class ReviewTests(unittest.TestCase):
             self.build()
 
     def test_quiz_review_keeps_solutions_private(self):
-        page = html(self.build(), self.pilot)
+        page = build(CourseEvidence(self.plans))
         for question in self.pilot["quiz-questions"]:
             self.assertIn(question["id"], page)
             self.assertNotIn(question["expected"], page)
@@ -238,7 +205,7 @@ class ReviewTests(unittest.TestCase):
         for ref in multi["operations"][0]["assesses"]["levels"]:
             self.assertIn(ref, row)
         row = next(line for line in guide.splitlines() if "· CHECK@LAB-07//EX-02//filter-demo" in line)
-        card = html(db, self.pilot).split('<article id="CHECK@LAB-07//EX-02//filter-demo"')[1].split("</article>")[0]
+        card, = db.execute("SELECT body FROM item WHERE id='CHECK@LAB-07//EX-02//filter-demo'").fetchone()
         for text in (row, card):
             for phrase in ("guided", "Supply the query", "Can assess LVL@CMP:inspect-stored-state//compare-rows/basic"):
                 self.assertIn(phrase, text)

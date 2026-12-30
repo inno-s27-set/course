@@ -51,7 +51,7 @@ Keep the definition in the wiki and use the existing [indicator expectations](cu
 Derive tool use from the exact indicator levels on each operation.
 
 Use one row per item in the `decisions` array.
-Mark a trial expectation with `proposed = true` so the [progression review](curriculum/progression.md#knowledge) labels it until the team adopts or revises it.
+Mark a trial expectation with `proposed = true` so the [progression review](views/progression.md#knowledge) labels it until the team adopts or revises it.
 Omit an undecided item or set `expectation = "pending"` to flag it for discussion.
 Use `"excluded"` when the team has decided to use the item only as background.
 For a target, list every intended performance once in `expectation`.
@@ -115,7 +115,7 @@ The item and its actions suffice without a separate outcome ID or description.
 
 ## How teaching and assessment connect
 
-The [weekly plan](curriculum/scope.md) organizes time around [problems](glossary.md#problem).
+The [weekly plan](views/schedule.md) organizes time around [problems](glossary.md#problem).
 
 > **Example — Lecture Polls.**
 > [A changed vote leaves the tally unchanged](../lectures/lecture-07/session.ncl).
@@ -136,7 +136,7 @@ These decisions survive changes to the schedule.
 The generated [weekly learning outcomes](plans/plan/PLAN-07/evidence.md#weekly-learning-outcomes) group student actions by the exact indicator levels they practise.
 The problem and operation supply the context.
 An operation can practise several levels, introduce another skill and require prior knowledge.
-The [progression review](curriculum/progression.md) keeps these roles separate so a prerequisite or demonstration cannot count as practice.
+The [progression review](views/progression.md) keeps these roles separate so a prerequisite or demonstration cannot count as practice.
 
 A [check](glossary.md#check) gives someone a chance to observe a performance or inspect a result.
 Choose its levels independently from the operation using the prompt, permitted help and [evidence](glossary.md#evidence).
@@ -236,7 +236,7 @@ An activity can draw on several topics at once.
 Count its duration once because the same minutes cover all those topics.
 A passing check alone cannot establish which steps students performed independently.
 See [how to trace coverage across plans](helpers/README.md#trace-coverage-across-plans).
-Compare [exercise prerequisites](curriculum/prerequisites.md) with earlier teaching and [trace a handler lookup](helpers/README.md#trace-exercise-prerequisites) from the lab schedule.
+Compare [exercise prerequisites](views/preparation.md) with earlier teaching and [trace a handler lookup](helpers/README.md#trace-exercise-prerequisites) from the lab schedule.
 
 ### Where and when teaching counts
 
@@ -573,3 +573,26 @@ See the [setup example](#worked-example--setup-delays).
 | CDR shapes plan, delivery or assessment      | Identify where the choice takes effect.                                           | Decision consequences                                           | Decisions behind a plan, procedure or assessment rule |
 | CON cites PP                                 | Explain why the limit matters alongside its binding basis.                        | [Constraint](constraints/README.md) rationale                   | Constraints informed by a difficulty                  |
 | CON derives from CDR                         | A chosen allocation determines a limit.                                           | Derived constraint's premises                                   | Limits to reconsider if the choice changes            |
+
+## Counting teaching evidence
+
+| Role        | What counts                                                                                                            |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Mention     | Naming an item or using a tool incidentally earns no teaching credit.                                                  |
+| Introduce   | Explain meaning and purpose. Legacy introductions may also represent demonstrations.                                   |
+| Demonstrate | Model an application.                                                                                                  |
+| Practise    | Students apply the item. Guided practice supplies or supports decisions. Independent practice leaves them to students. |
+| Assume      | Require prior knowledge without teaching it.                                                                           |
+| Check       | Elicit evidence only for the sampled action.                                                                           |
+
+### Locations
+
+| Location         | How to count evidence                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| Wiki             | Availability, membership and links alone earn no credit.                                                      |
+| Assigned reading | Count the assigned explanation or demonstration at scheduled completion and trace its prerequisites.          |
+| Lecture or lab   | Either can teach. Respect exercise entry and ordered operations. Unordered links cannot establish precedence. |
+| Outside class    | Finishing an exercise continues it. Revision revisits earlier work.                                           |
+| Exercise or quiz | Match prior opportunities to the reasoning and tools each question checks.                                    |
+| Exam             | Record assumptions separately from grading criteria.                                                          |
+| Software Project | Separate justified expectations from observations within their recorded scope.                                |

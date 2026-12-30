@@ -14,7 +14,9 @@ Use the [target competencies](competencies/README.md) and [decision on diagnosis
   Regenerate the Markdown records, [SET expectations](curriculum/expectations.md) and [index table](competencies/README.md) before the registry and reviews.
 - Edit course plans in `plans/plan/PLAN-NN/plan.ncl`, imported lecture schedules in `../lectures/lecture-NN/session.ncl` and lab schedules in `../labs/lab-NN/lab/lab.ncl` and individual budgets in the corresponding `exercise.ncl`.
   Use the two-digit week number for `NN`.
-  Keep course-wide reviews, proficiency expectations and Software Project evidence in `curriculum/`.
+  Keep teaching intent, proficiency expectations, dated studies and Software Project evidence in `curriculum/`.
+  Put cross-course findings in [instructor views](views/README.md).
+  Edit the index by hand and check its priorities against the generated reviews.
   Keep grading rules and the individual exam in `assessment/`.
 - Follow the [lab ownership rules](labs/README.md#ownership).
   Keep student guidance in each lab, shared contracts and instructor procedures in `design/labs/`, and renderers and their tests in `design/helpers/`.
@@ -55,29 +57,31 @@ Edit authored Markdown directly.
 The reviews below are generated.
 Regenerate and commit every changed output alongside its inputs.
 
-| Renderer                                                                             | Editable inputs relative to this directory                                                                                                                              | Generated outputs                                                                                                                     |
-| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| [`render_constraint_records.py`](helpers/README.md#edit-a-constraint)                | `constraints/con/<key>.ncl`                                                                                                                                             | `constraints/con/<key>.md` and the topic index in `constraints/README.md`                                                             |
-| [`render_competency_records.py`](helpers/README.md#edit-a-competency)                | `competencies/cmp/<key>.ncl`                                                                                                                                            | `competencies/cmp/<key>.md`, `curriculum/expectations.md` and the table in `competencies/README.md`                                   |
-| [`render_pain_point_records.py`](helpers/README.md#edit-a-pain-point)                | `pain-points/pp/<key>.ncl`                                                                                                                                              | `pain-points/pp/<key>.md` and the table in `pain-points/README.md`                                                                    |
-| [`render_risk_records.py`](helpers/README.md#edit-a-risk)                            | `risks/risk/<key>.ncl`                                                                                                                                                  | `risks/risk/<key>.md` and the table in `risks/README.md`                                                                              |
-| [`render_tos_records.py`](helpers/README.md#edit-a-threshold-of-success-goal)        | `threshold-of-success/tos/<key>.ncl`                                                                                                                                    | `threshold-of-success/tos/<key>.md` and the table in `threshold-of-success/README.md`                                                 |
-| [`render_decision_records.py`](helpers/README.md#edit-a-course-decision)             | `course-decisions/cdr/<key>.ncl`                                                                                                                                        | `course-decisions/cdr/<key>.md` and the table in `course-decisions/README.md`                                                         |
-| [`render_registry.py`](helpers/README.md#shared-nickel-registry)                     | Wiki topics, worked examples, concepts, principles and tools marked for course use, competency records and indexes                                                      | `registry.ncl`, `registry-ids.ncl`                                                                                                    |
-| [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab overviews, exercises, operation guidance and checkpoints                                                                                                            | Lab and exercise `README.md` and `TA.md` files                                                                                        |
-| `render_scope.py`                                                                    | `curriculum/knowledge.ncl` and course concepts and principles in the wiki                                                                                               | `curriculum/knowledge.md`                                                                                                             |
-| `render_scope.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/scope-intro.template.md`, wiki article membership and readings and linked catalogue titles, local problems and lab schedules | `views/schedule.md`, `views/progression.md`, `curriculum/scope.md`, `curriculum/topic-coverage.md`, `curriculum/progression.md`, `plans/README.md`, `plans/plan/PLAN-NN/{README,activities,evidence}.md` |
-| `render_prerequisites.py`                                                            | Weekly teaching and check links, lab schedules and exercise requirements                                                                                                | `curriculum/prerequisites.md`                                                                                                         |
-| [`export_explorer.py`](helpers/README.md#export-the-public-curriculum-dataset)          | Public export contract, catalogue, competencies, weekly plans, prerequisites and check classifications                                                                 | `helpers/explorer/dataset.ts`                                                                                                         |
-| `render_preparation.py`                                                              | Weekly plans, prerequisites, teaching evidence and quiz specifications                                                                                                  | `views/preparation.md`                                                                                                                |
-| `render_assessment.py`                                                               | Weekly plans, quiz specifications, knowledge expectations, competency records and check classifications                                                                 | `views/assessment.md`                                                                                                                 |
-| `render_workload.py`                                                                 | Weekly plans, exercise budgets, shared lab routine, time constraints and TA workload scenarios                                                                          | `views/workload.md`                                                                                                                   |
-| [`render_coverage.py`](helpers/README.md#review-preparation-before-use)              | Weekly plans, imported teaching evidence, quiz specifications and catalogue records                                                                                     | `coverage.md`                                                                                                                         |
-| [`render_revision.py`](helpers/README.md#review-preparation-before-use)              | Weekly plans, imported teaching evidence, quiz specifications and catalogue records                                                                                     | `revision.md`                                                                                                                         |
-| `render_readiness.py`                                                                | Plans, optional weekly `review.ncl`, check classifications and software brief inputs                                                                                    | `plans/review.md`, `views/readiness.md`                                                                                               |
-| `render_briefs.py`                                                                   | Weekly plans, scheduled exercises and their requirements                                                                                                                | `plans/plan/PLAN-NN/brief.md`                                                                                                         |
-| `render_tools.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, activity operations and wiki tools                                                                        | `curriculum/tools.md`, `views/tools.md`                                                                                               |
-| `render_competencies.py`                                                             | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, `competencies/cmp/<key>.ncl`, `helpers/review.template.html`                                              | `curriculum/competencies.html`                                                                                                        |
+| Renderer                                                                             | Editable inputs relative to this directory                                                                                        | Generated outputs                                                                                                    |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [`render_constraint_records.py`](helpers/README.md#edit-a-constraint)                | `constraints/con/<key>.ncl`                                                                                                       | `constraints/con/<key>.md` and the topic index in `constraints/README.md`                                            |
+| [`render_competency_records.py`](helpers/README.md#edit-a-competency)                | `competencies/cmp/<key>.ncl`                                                                                                      | `competencies/cmp/<key>.md`, `curriculum/expectations.md` and the table in `competencies/README.md`                  |
+| [`render_pain_point_records.py`](helpers/README.md#edit-a-pain-point)                | `pain-points/pp/<key>.ncl`                                                                                                        | `pain-points/pp/<key>.md` and the table in `pain-points/README.md`                                                   |
+| [`render_risk_records.py`](helpers/README.md#edit-a-risk)                            | `risks/risk/<key>.ncl`                                                                                                            | `risks/risk/<key>.md` and the table in `risks/README.md`                                                             |
+| [`render_tos_records.py`](helpers/README.md#edit-a-threshold-of-success-goal)        | `threshold-of-success/tos/<key>.ncl`                                                                                              | `threshold-of-success/tos/<key>.md` and the table in `threshold-of-success/README.md`                                |
+| [`render_decision_records.py`](helpers/README.md#edit-a-course-decision)             | `course-decisions/cdr/<key>.ncl`                                                                                                  | `course-decisions/cdr/<key>.md` and the table in `course-decisions/README.md`                                        |
+| [`render_registry.py`](helpers/README.md#shared-nickel-registry)                     | Wiki topics, worked examples, concepts, principles and tools marked for course use, competency records and indexes                | `registry.ncl`, `registry-ids.ncl`                                                                                   |
+| [`render_lab_readmes.py`](labs/lifecycle.md#generate-and-stage-student-instructions) | Lab overviews, exercises, operation guidance and checkpoints                                                                      | Lab and exercise `README.md` and `TA.md` files                                                                       |
+| `render_scope.py`                                                                    | `curriculum/knowledge.ncl` and course concepts and principles in the wiki                                                         | `curriculum/knowledge.md`                                                                                            |
+| `render_scope.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, wiki article membership and readings and linked catalogue titles, local problems and lab schedules | `views/schedule.md`, `views/progression.md`, `plans/README.md`, `plans/plan/PLAN-NN/{README,activities,evidence}.md` |
+| [`export_explorer.py`](helpers/README.md#export-the-public-curriculum-dataset)       | Public export contract, catalogue, competencies, weekly plans, prerequisites and check classifications                            | `helpers/explorer/dataset.ts`                                                                                        |
+| `render_preparation.py`                                                              | Weekly plans, prerequisites, teaching evidence and quiz specifications                                                            | `views/preparation.md`                                                                                               |
+| `render_assessment.py`                                                               | Weekly plans, quiz specifications, knowledge expectations, competency records and check classifications                           | `views/assessment.md`                                                                                                |
+| `render_workload.py`                                                                 | Weekly plans, exercise budgets, shared lab routine, time constraints and TA workload scenarios                                    | `views/workload.md`                                                                                                  |
+| [`render_revision.py`](helpers/README.md#review-preparation-before-use)              | Weekly plans, imported teaching evidence, quiz specifications and catalogue records                                               | `revision.md`                                                                                                        |
+| `render_readiness.py`                                                                | Plans, optional weekly `review.ncl`, check classifications and software brief inputs                                              | `views/readiness.md`                                                                                                 |
+| `render_briefs.py`                                                                   | Weekly plans, scheduled exercises and their requirements                                                                          | `plans/plan/PLAN-NN/brief.md`                                                                                        |
+| `render_tools.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, activity operations and wiki tools                                  | `views/tools.md`                                                                                                     |
+
+The [explorer build](helpers/README.md#build-the-offline-explorer) bundles `helpers/explorer/` and the [public export](helpers/README.md#export-the-public-curriculum-dataset) in `views/explorer.html`.
+Treat every embedded field as public.
+Keep quiz bodies, solutions and private staff details out of the export.
+Keep the [two compatibility routes](curriculum/reviews/instructor-views.md#remaining-consumers) until both private consumers have moved.
 
 Keep each plan ID tied to its week.
 Change teaching order by editing the content of the affected plans.
@@ -94,15 +98,18 @@ Derive evidence of practice and checks from the schedule.
 Give each activity and check a unique ID within the plan and classify each check by ID in `competencies.ncl`.
 Count each activity's minutes once and keep pilot totals aligned with the weekly schedule.
 
-When [passing rules](assessment/assessment.md#passing-criteria), the [exam](assessment/exam.md) or [TA grading guide](assessment/grading.md) change, review the evidence mappings, gap explanations, HTML template and test expectations together.
+When [passing rules](assessment/assessment.md#passing-criteria), the [exam](assessment/exam.md) or [TA grading guide](assessment/grading.md) change, review the evidence mappings, gap explanations, explorer and test expectations together.
 
 ## Validate from the repository root
 
 Instructors author and validate weekly plans with the [private labs checkout](labs/lifecycle.md#instructor-checkout) and the private lectures checkout (`git submodule update --init --checkout -- lectures`, see [CDR:private-lectures-repository](course-decisions/cdr/private-lectures-repository.md)) at the revisions pinned by the course.
 Plan records may import lab and exercise definitions directly.
-Coverage and revision also require the private quiz specifications from `git submodule update --init --checkout -- assessment`.
+Preparation, assessment, the explorer and revision also require the private quiz specifications from `git submodule update --init --checkout -- assessment`.
 Students read the generated pages without those checkouts.
 
+Enter `nix develop` for Node and npm.
+Install the locked explorer packages with `npm ci --prefix design/helpers/explorer`.
+Install the test browser once with `(cd design/helpers/explorer && npx playwright install chromium --only-shell)`.
 Use the uv-managed Python 3.13 environment (`uv sync` at the repository root; Nickel evaluation comes from py-nickel).
 Run all renderers after changing shared inputs.
 Review the generated diffs, then run the drift checks and tests.
@@ -118,14 +125,12 @@ uv run python -B design/helpers/render/render_tos_records.py
 uv run python -B design/helpers/render/render_decision_records.py
 uv run python -B design/helpers/render/render_registry.py
 uv run python -B design/helpers/render/render_scope.py
-uv run python -B design/helpers/render/render_prerequisites.py
 uv run python -B design/helpers/render/render_preparation.py
-uv run python -B design/helpers/export_explorer.py
+uv run python -B design/helpers/export_explorer.py --output /tmp/course.json
+npm --prefix design/helpers/explorer run build -- /tmp/course.json
 uv run python -B design/helpers/render/render_assessment.py
 uv run python -B design/helpers/render/render_workload.py
-uv run python -B design/helpers/render/render_coverage.py
 uv run python -B design/helpers/render/render_revision.py
-uv run python -B design/helpers/render/render_competencies.py
 uv run python -B design/helpers/render/render_tools.py
 uv run python -B design/helpers/render/render_briefs.py
 uv run python -B design/helpers/render/render_readiness.py
@@ -137,14 +142,14 @@ uv run python -B design/helpers/render/render_tos_records.py --check
 uv run python -B design/helpers/render/render_decision_records.py --check
 uv run python -B design/helpers/render/render_registry.py --check
 uv run python -B design/helpers/render/render_scope.py --check
-uv run python -B design/helpers/render/render_prerequisites.py --check
 uv run python -B design/helpers/render/render_preparation.py --check
-uv run python -B design/helpers/export_explorer.py --check
+uv run python -B design/helpers/export_explorer.py --output /tmp/course.json --check
+npm --prefix design/helpers/explorer run build -- /tmp/course.json --check
+npm --prefix design/helpers/explorer run check
+npm --prefix design/helpers/explorer test
 uv run python -B design/helpers/render/render_assessment.py --check
 uv run python -B design/helpers/render/render_workload.py --check
-uv run python -B design/helpers/render/render_coverage.py --check
 uv run python -B design/helpers/render/render_revision.py --check
-uv run python -B design/helpers/render/render_competencies.py --check
 uv run python -B design/helpers/render/render_tools.py --check
 uv run python -B design/helpers/render/render_briefs.py --check
 uv run python -B design/helpers/render/render_readiness.py --check

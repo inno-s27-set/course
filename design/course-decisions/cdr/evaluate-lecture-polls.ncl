@@ -39,7 +39,7 @@
         Reuse the skill of comparing stored records with a displayed count, but change the question.
         Counting distinct voters can confirm the total while missing a vote credited to the wrong choice.
         Lecture Polls keeps the first investigation within a single voting rule.
-        The cost is that we need to [adapt the earlier teaching plan](../../curriculum/weeks.md) and recheck its workload estimates.
+        The cost is that we need to [adapt the earlier teaching plan](../../curriculum/scenarios.md) and recheck its workload estimates.
       "%,
     },
     {

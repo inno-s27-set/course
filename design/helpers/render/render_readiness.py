@@ -186,18 +186,12 @@ def findings(plan, gaps, review, rehearsal, issues, folder):
 
 
 def views(root=DESIGN):
-    """Calculate each week once for both the original review and instructor view."""
+    """Summarize unfinished work and link each week to its evidence."""
     data = load_competencies(root / "curriculum")
     notice = generated_notice("render_readiness.py",
                               "design/plans/plan/PLAN-*/plan.ncl",
                               "design/plans/plan/PLAN-*/review.ncl",
                               "design/curriculum/competencies.ncl")
-    lines = [notice, "", "# Weekly planning review", "",
-             "The first four columns after the week check authored fields independently. "
-             "Instructor review and rehearsal require separate records. No column grants release approval.",
-             "See the [review guide](../helpers/README.md#weekly-planning-review) for evidence and revision rules.", "",
-             "| Week | " + " | ".join(LEVELS) + " | Instructor review | Rehearsal | Build |",
-             "| ---: | --- | --- | --- | --- | --- | --- | --- |"]
     readiness = [notice, "", "# What remains before we can teach each week?", "",
                  "Open a week for the exact gaps and the input revision to review.",
                  "A pinned build identifies a revision. It does not verify the environment.",
@@ -205,7 +199,7 @@ def views(root=DESIGN):
                  "| Week | Design gaps | Build | Instructor review | Timed walkthrough |",
                  "| ---: | --- | --- | --- | --- |"]
     outstanding, complete = [], []
-    weekly, sections = [], []
+    sections = []
     for plan in load_plans(root / "plans").values():
         week = plan["week"]
         folder = f"plan/{plan['id']}"
@@ -225,21 +219,10 @@ def views(root=DESIGN):
         fields = ["Gaps" if missing else "Complete" for missing in gaps]
         if status == "available":
             status = "pinned"
-        lines.append(f"| [{week}](#week-{week}) | " + " | ".join(fields)
-                     + f" | {review} | {rehearsal} | {status} |")
         missing_levels = [level for level, missing in zip(LEVELS, gaps) if missing]
         rows = outstanding if missing_levels or status != "pinned" or review != "Accepted" or issues else complete
         rows.append(f"| [{week}](#week-{week}) | {', '.join(missing_levels) or 'None'} | "
                     f"{status} | {review} | {rehearsal} |")
-
-        source = f"[Plan]({folder}/plan.ncl)"
-        brief = f"[Brief]({folder}/brief.md)"
-        exercises = f"[Exercises]({folder}/brief.md#scheduled-lab-exercises)"
-        evidence_link = f"[Evidence]({folder}/{path.name})" if path.exists() else "[Evidence guide](../helpers/README.md#weekly-planning-review)"
-        weekly.extend(["", f"## Week {week}", "",
-                       f"{source} · {plan['status']} · {brief} · {exercises} · {evidence_link}", "",
-                       f"Input revision `{revision}`", ""])
-        weekly.extend(findings(plan, gaps, review, rehearsal, issues, folder))
 
         base = f"../plans/{folder}"
         links = (f"[Overview]({base}/README.md) · [Plan]({base}/plan.ncl) · {plan['status']} · "
@@ -271,12 +254,7 @@ def views(root=DESIGN):
                   "Rehearse-the-Week-7-brief-against-a-pinned-private-build.md>) for its scope.",
                   "Review the [course sequence and software scope](<../../backlog/tasks/task-126 - "
                   "Review-progression-and-software-scope-after-all-eleven-plans-are-detailed.md>) separately."]
-    return {root / "plans/review.md": "\n".join(lines + weekly).rstrip() + "\n",
-            root / "views/readiness.md": "\n".join(readiness + sections).rstrip() + "\n"}
-
-
-def render(root=DESIGN):
-    return views(root)[root / "plans/review.md"]
+    return {root / "views/readiness.md": "\n".join(readiness + sections).rstrip() + "\n"}
 
 
 if __name__ == "__main__":

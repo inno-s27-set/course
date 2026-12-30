@@ -7,7 +7,7 @@ import sys
 
 from format_views import format_pages
 from plans import HELPERS, LEVELS, generated_notice, load_plans, relationship_targets
-from render.render_competencies import load_competencies
+from competency_model import load_competencies
 
 
 QUIZZES = HELPERS.parents[1] / "assessment/quizzes/quiz"

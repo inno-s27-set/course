@@ -152,7 +152,7 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Gaps** · 
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `a60fa644a69b87b086dcfc570ce63cac6f28ea430f08ce84ff246897c1c0df3b`
+Input revision `1d0cad1b8e3864918f0833bdbef47ff205851440d377ab5f1c6360ec27d1cedf`
 
 ## Week 6
 

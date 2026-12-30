@@ -1,7 +1,7 @@
 # Preparation review for TASK-126
 
 TASK-191.18 snapshot, 25 December 2026.
-Read the [instructor report](../../coverage.md) alongside the [revision tables](../../revision.md).
+Read the [instructor report](../../views/preparation.md) alongside the [revision tables](../../revision.md).
 Under doc-9, **no curriculum gap is confirmed**.
 The evidence also cannot certify readiness for independent assessment.
 

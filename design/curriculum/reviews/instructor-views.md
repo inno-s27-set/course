@@ -128,3 +128,25 @@ The publication test marks private quiz fields before rendering the weekly pages
 It compares the entire embedded JSON with that marked-input export.
 Public lab teaching prompts remain visible by design.
 Private input text and comparison files stay outside this review.
+
+## Remaining consumers
+
+The [Week 7 lecture](../../../lectures/lecture-07/README.md) still uses the [topic route](../topic-coverage.md).
+The lecture maintainers can link to the [explorer instructions](../../views/README.md#search-across-weeks-offline) when changing that pin.
+The [practical check guide](../../../assessment/practical-checks.md) still uses the [first](../weeks.md#verify-the-first-repair) and [second](../weeks.md#verify-the-second-repair) repair anchors.
+The assessment maintainers can switch to the [first](../week-7.md#verify-the-first-repair) and [second](../week-7.md#verify-the-second-repair) pilot checkpoints when changing their pin.
+Remove each compatibility page only after checking its replacement in the pinned checkout.
+
+The [Week 5 scenario](../scenarios.md#weekly-plan), [Week 1 setup](../../plans/plan/PLAN-01/setup.md), [rehearsal guidance](../../delivery/rehearsal.md) and [linked teaching minutes](../../views/schedule.md#linked-teaching-minutes) now have permanent destinations.
+The Week 5 citation change updates its input revision.
+It leaves scheduled operations unchanged.
+
+## After retirement
+
+The [aggregate comparison](../../helpers/README.md#compare-course-evidence) still counts 422 events and 363 paths.
+The changed Week 5 citation affects the preparation and findings fingerprints.
+Restoring just that citation in memory reproduced every evidence fingerprint at `56e267b`.
+Only the rendered report fingerprint then differed because it now covers the schedule and current progression view.
+The [schedule](../../views/schedule.md#linked-teaching-minutes) preserves 940 linked minutes.
+The [policy](../../assessment/assessment.md) changed only the destinations of its Week 7 links.
+The [student revision page](../../revision.md) was unchanged.

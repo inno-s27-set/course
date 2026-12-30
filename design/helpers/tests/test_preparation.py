@@ -5,9 +5,9 @@ from urllib.parse import unquote
 
 from course_coverage import Event, analyze
 from course_evidence import CourseEvidence
-from render.render_coverage import plain
+from render.evidence_text import plain
 from render.render_preparation import OUTPUT, render
-from render.render_prerequisites import trace
+from exercise_trace import trace
 
 
 def test_all_paths_and_exercise_findings_survive_the_weekly_grouping():

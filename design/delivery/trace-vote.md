@@ -390,7 +390,7 @@ Ask which key distinguishes two people with the same name.
 After filtering, compare SQL with the read-only replay.
 Keep the poll fixed while grouping by choice.
 
-The [history join](../curriculum/weeks.md#optional-history-join) is optional.
+The [history join](../curriculum/week-7.md#optional-history-join) is optional.
 In the full pilot, require students to run and interpret a supplied join.
 If timing requires supplying the joined rows, record only interpretation as practised.
 Writing a join independently and repairing an incorrect join are outside the required scope.

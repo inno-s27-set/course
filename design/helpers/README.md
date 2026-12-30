@@ -62,7 +62,7 @@ Check [shared membership](../../wiki/CONTRIBUTING.md#writing-a-topic-article) wh
 
 Run `uv run python -B wiki/build.py` and `uv run python -B wiki/build.py --check` before regenerating the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
 
-Trace the wiki ID through [topic coverage](../curriculum/topic-coverage.md) and [exercise prerequisites](../curriculum/prerequisites.md).
+Trace the wiki ID through [topic coverage](../views/explorer.html) and [exercise prerequisites](../views/preparation.md).
 Follow the activity to the lecture or lab and the check to its assessment.
 An entry requirement or an `assume` operation expects prior knowledge.
 Look for an earlier introduction or practice activity to see where students learn it.
@@ -194,7 +194,7 @@ Only [assessment policy](../assessment/assessment.md#passing-criteria) determine
 > For the mechanism, set both minimum and target to `"intermediate"`.
 > Students must independently explain why one case fails and a similar case succeeds.
 
-The registry and HTML review check the generated pages, [SET overview](../curriculum/expectations.md) and index table against the Nickel sources before using them.
+The registry and explorer check the generated pages, [SET overview](../curriculum/expectations.md) and index table against the Nickel sources before using them.
 
 From the course root, run the following commands.
 
@@ -300,7 +300,7 @@ Use `.id` where a string reference is required.
 Use `r.tools.docker-compose.title` for a label and `r.tools.docker-compose.id` for a string reference.
 Lab contracts also accept term records in tool and learning item lists and export their IDs.
 Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
-List them in a plan’s optional `readings` array to link them from the weekly plan and scope review.
+List them in a plan’s optional `readings` array to link them from the weekly plan.
 
 > **Example.**
 > With `r` bound to the registry, add `readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment.id]` to a plan.
@@ -488,7 +488,7 @@ The [plan contract](../plans/plan.ncl) checks its structure before Python resolv
 To check one source, run `nickel export --apply-contract design/plans/plan.ncl design/plans/plan/PLAN-01/plan.ncl` from the repository root.
 
 Use [exercise links](#schedule-an-exercise) for lab exercises.
-Check assumed operations against earlier practice in the [tool review](../curriculum/tools.md).
+Check assumed operations against earlier practice in the [tool review](../views/tools.md).
 
 Identify each plan by week and directory ID.
 Put depth limits in `outcomes.expected.scope` and group knowledge by action.
@@ -510,16 +510,16 @@ Lecture summaries and the defense session accept a `focus`, a budget in `minutes
 Timed tasks must fill the budget.
 Labs 02–09 reserve 80 minutes for the shared routine.
 Each scheduled lab or defense needs a matching competency target.
-The [earlier teaching notes](../curriculum/weeks.md) preserve the original examples and numbering.
+The [earlier teaching notes](../curriculum/scenarios.md) preserve the original examples and numbering.
 
 Run `uv run python -B design/helpers/render/render_scope.py` from the repository root.
 The uv environment supplies Python 3.13 and py-nickel.
-The scope renderer generates the register, each plan README and the [scope review](../curriculum/scope.md) using the [introduction template](../curriculum/scope-intro.template.md).
+The scope renderer generates the register, weekly overviews, activities, evidence, [schedule](../views/schedule.md), [progression](../views/progression.md) and [knowledge decisions](../curriculum/knowledge.md).
 Run `uv run pytest design/helpers/tests/plans` and the [full design checks](../AGENTS.md#validate-from-the-repository-root) after editing shared inputs.
 
 ### Weekly intent
 
-Use the [weekly questions and individual evidence](../curriculum/weeks.md#weekly-plan) and [exam brief](../assessment/exam.md) to decide what the week promises.
+Use the [weekly questions and individual evidence](../curriculum/scenarios.md) and [exam brief](../assessment/exam.md) to decide what the week promises.
 In `plan.ncl`, declare what staff accept without verification in `inputs.assumed` and what students should be able to do by the end in `outcomes.expected`.
 Keep these choices independent of the schedule and the course exit targets.
 Removing an exercise should leave its intended outcome visible.
@@ -572,7 +572,7 @@ Review the scope of assumptions and support before drawing conclusions.
 Planned and authored evidence stay separate.
 “Unsupported” describes a gap in the mappings.
 Unknown order, action, level or guidance needs further review.
-Check [source limits](../coverage.md) before inferring an absence of teaching.
+Check [source limits](../views/preparation.md) before inferring an absence of teaching.
 
 ### Detailed lab plans
 
@@ -589,13 +589,13 @@ The [Nickel collector](../curriculum/knowledge-index.ncl) derives occurrences fr
 The knowledge tests compare them with the preparation analysis across all plan directories.
 The [knowledge page](../curriculum/knowledge.md) distinguishes omitted decisions from explicit pending decisions.
 The review groups each item’s introductions, requirements, practice and checks in week order.
-Compare the weekly totals with the [direct occurrence table](../curriculum/progression.md#scheduled-occurrences).
+Compare the weekly totals with the [direct occurrence table](../views/progression.md#direct-occurrences-by-week).
 Both pending and omitted decisions remain unresolved.
 After editing the decisions, regenerate the knowledge and progression pages with `uv run python -B design/helpers/render/render_scope.py` and repeat with `--check`.
 An excluded item can still have additional practice or checks.
 Follow the source links to review guidance, supplied information and changes of case.
 The preparation section looks for earlier direct matches in schedule order.
-Use the [preparation report](../coverage.md) for indirect prerequisites, review boundaries and entry assumptions.
+Use the [preparation report](../views/preparation.md) for indirect prerequisites, review boundaries and entry assumptions.
 Review each gap before changing a plan.
 A missing mapping may reflect an incomplete draft.
 
@@ -956,12 +956,11 @@ Membership and reading links never supply teaching roles.
 - Record the concepts, principles and indicator levels each check samples on its solution operations.
   Choose `guided`, `independent` or `unknown` for the check’s `guidance`.
   Classify checks in [competencies.ncl](../curriculum/competencies.ncl) under `checks.<plan key>`.
-  The counting pilot retains `pilot` and remains the detailed example in the HTML review.
+  Use `pilot` for the counting week and the **Week 7 pilot** shortcut to review its published checks.
 
 ## Weekly planning review
 
 Open [weekly readiness](../views/readiness.md) before scheduling a new pilot.
-The same command updates the [weekly review](../plans/review.md) and the readiness view.
 Run `uv run python -B design/helpers/render/render_readiness.py` after changing the sources.
 Use `--check` to detect drift.
 Keep editorial status, build availability and observed support separate.
@@ -984,7 +983,7 @@ Use `no-software` to explain why an activity needs no software.
 
 ### Review the two pilots together
 
-| Question                                      | [Week 3](../plans/review.md#week-3)                                                                                          | [Week 7](../plans/review.md#week-7)                                                 |
+| Question                                      | [Week 3](../views/readiness.md#week-3)                                                                                       | [Week 7](../views/readiness.md#week-7)                                              |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | What did the student decide?                  | Predict which vote survives a storage change before revealing the result. A supplied lookup leaves probe selection untested. | Select poll and voter filters before hints. Record which decisions a hint supplied. |
 | What would discriminate between explanations? | Compare absence with failed access and reattach the original volume.                                                         | Check voter identity and the control poll even when the total agrees.               |
@@ -1072,6 +1071,12 @@ The [export tests](tests/test_explorer_export.py) check private-field isolation,
 
 ## Build the offline explorer
 
+The [instructor index](../views/README.md) is authored Markdown.
+Update the selected findings with the evidence and run `uv run pytest design/helpers/tests/test_instructor_index.py`.
+Use the [output table and complete check sequence](../AGENTS.md#edit-the-sources) for generated pages in `design/views/`.
+Edit the [Week 1 setup](../plans/plan/PLAN-01/setup.md), [rehearsal notes](../delivery/rehearsal.md), [scenarios](../curriculum/scenarios.md) and [Week 7 pilot](../curriculum/week-7.md) directly.
+Run the [publication tests](tests/test_public_views.py) after changing shared inputs or the export contract.
+
 Enter `nix develop` at the course root for Node, npm and Python.
 Install the locked packages and Chromium once with network access.
 The public fixture and browser test need no private checkouts.
@@ -1123,8 +1128,11 @@ diff -u design/helpers/fixtures/evidence-56e267b.json /tmp/course-evidence.json
 ```
 
 Each pair gives a row count and a SHA-256 digest of the sorted rows, including duplicates.
-The comparison covers evidence identities, preparation findings, topic membership, teaching links, competency mappings, coverage, progression and the unformatted topic and progression reports.
-A change to wording alone can affect the report digest.
+The comparison covers evidence identities, preparation findings, topic membership, teaching links, competency mappings, coverage, progression and the unformatted schedule and progression views.
+The historical baseline fingerprints the retired topic and progression reports.
+Expect a different report digest after the migration.
+The Week 5 citation now points to [the preserved access scenario](../curriculum/scenarios.md).
+That change affects the preparation and findings digests as [verified after retirement](../curriculum/reviews/instructor-views.md#after-retirement).
 Investigate differences against the original sources before accepting a new baseline.
 
 ## Review preparation before use
@@ -1141,8 +1149,8 @@ Keep checkpoint classifications in [competencies.ncl](../curriculum/competencies
 Only publish quiz identifiers, eligibility metadata, guidance, mapped targets and review status.
 Keep prompts, solutions, sampling details and instructor notes private.
 
-Use the [item catalogue](../coverage.md) to trace introductions and practice before each direct or indirect demand.
-The [renderer](render/render_coverage.py) uses the [course analysis](course_coverage.py), [weekly plans](../plans/README.md) and [evidence sources](../curriculum/reviews/README.md) governed by the [coverage contracts](../curriculum/coverage-types.ncl).
+Use the [item catalogue](../views/explorer.html) to trace introductions and practice before each direct or indirect demand.
+The [renderer](render/render_preparation.py) uses the [course analysis](course_coverage.py), [weekly plans](../plans/README.md) and [evidence sources](../curriculum/reviews/README.md) governed by the [coverage contracts](../curriculum/coverage-types.ncl).
 Maintain [wiki terms](../../wiki/README.md) and [competencies](../competencies/README.md) through the [shared registry](#shared-nickel-registry).
 Follow the [teaching model](../model.md) when recording support and evidence.
 
@@ -1184,7 +1192,6 @@ With the [instructor checkout](../labs/lifecycle.md#instructor-checkout), run th
 uv run pytest design/helpers/tests/test_course_coverage.py design/helpers/tests/test_weekly_evidence.py design/helpers/tests/test_preparation.py design/helpers/tests/test_assessment_view.py design/helpers/tests/test_prerequisites.py
 uv run python -B design/helpers/render/render_preparation.py --check
 uv run python -B design/helpers/render/render_assessment.py --check
-uv run python -B design/helpers/render/render_coverage.py --check
 uv run python -B design/helpers/render/render_revision.py --check
 ```
 
@@ -1193,33 +1200,30 @@ A missing or stale assessment view, preparation view or [student revision table]
 Invalid references such as a nonexistent lab operation fail analysis.
 Curriculum findings remain advisory.
 
-After changing the evidence, regenerate all four pages, review the diff and repeat the checks.
+After changing the evidence, regenerate all three pages, review the diff and repeat the checks.
 
 ```sh
 uv run python -B design/helpers/render/render_preparation.py
 uv run python -B design/helpers/render/render_assessment.py
-uv run python -B design/helpers/render/render_coverage.py
 uv run python -B design/helpers/render/render_revision.py
 ```
 
 ## Review topic coverage by week
 
-Open [topic coverage](../curriculum/topic-coverage.md) to follow an item across scheduled weeks.
-The report groups course concepts and principles by the [wiki articles](../../wiki/CONTRIBUTING.md#writing-a-topic-article) that define or explicitly include them.
-It skips topics with no course terms.
+Open [topic coverage](../views/explorer.html) to follow an item across scheduled weeks.
+Filter concepts and principles by the [wiki articles](../../wiki/CONTRIBUTING.md#writing-a-topic-article) that define or explicitly include them.
 A shared item appears under each of its topics.
-Items with teaching links but no recorded membership appear separately.
-The time total counts each activity with explicit exposure or practice once, even when several items share it.
+Clear the topic filter to find items without a topic.
+The [linked teaching time](../views/schedule.md#linked-teaching-minutes) counts each activity with explicit exposure or practice once, even when several items share it.
 
 By default, missing roles are unknown.
 After reviewing **all** lectures, activities, operations and checks for an item in a week, add its ID to a top-level list such as `reviewed-items = ["CONCEPT@TOPIC:containers/storage//named-volume"]` in the plan record.
-The review then marks missing exposure, practice or assessment as **Gap** for that item in that week.
-A dash means no prerequisite link was found in the reviewed plan.
+Select **Show reviewed gaps and unknown roles** on the item to inspect missing roles.
 Revisit the list when editing the plan.
 Topic and worked example readings alone establish no teaching roles.
 
 Regenerate after changing topic members, catalogue titles, teaching links or weekly plans.
-Run from the repository root and commit the review with its inputs.
+Run these commands from the repository root, then [rebuild the explorer](#build-the-offline-explorer) and commit the views with their inputs.
 
 ```sh
 uv run python -B design/helpers/render/render_scope.py
@@ -1257,7 +1261,7 @@ The additional rows in weeks 3, 4 and 7 record unknown roles and add no teaching
 
 ### Trace exercise prerequisites
 
-Open the [prerequisite review](../curriculum/prerequisites.md) to compare each exercise’s inferred entry requirements with earlier teaching.
+Open the [prerequisite review](../views/preparation.md) to compare each exercise’s inferred entry requirements with earlier teaching.
 The review walks activities and operations in order, counting a requirement at entry when no earlier step in the exercise introduces or practises it.
 The report also shows activity assumptions and each operation’s `requires` at the point of use.
 Only earlier operations can prepare a later operation within the same activity.
@@ -1276,8 +1280,8 @@ A later role can still be visible when earlier coverage is unknown.
 Generating the prerequisite review requires the same pinned labs checkout as weekly plan validation.
 
 ```sh
-uv run python -B design/helpers/render/render_prerequisites.py
-uv run python -B design/helpers/render/render_prerequisites.py --check
+uv run python -B design/helpers/render/render_preparation.py
+uv run python -B design/helpers/render/render_preparation.py --check
 uv run pytest design/helpers/tests/test_prerequisites.py
 ```
 
@@ -1292,8 +1296,9 @@ uv run pytest design/helpers/tests/test_prerequisites.py
 ## Review planned tool exposure
 
 Start with [first tool exposure and reuse](../views/tools.md) to find the weeks with the most first records and interfaces with no later mapped use.
-Open a week for the exact operations and the [tool matrix](../curriculum/tools.md#tool-matrix) for each interface across weeks.
-Both reports use the same occurrences and classifications.
+Open a week for the exact operations and the [explorer](../views/explorer.html) for each interface across weeks.
+The tool review covers scheduled teaching.
+The explorer also includes Software Project expectations.
 Setup and staff provisioning alone supply no evidence of practice.
 Keep `lecture` and each literal `id` assignment on separate lines so evidence links can point to the corresponding source lines.
 Use the wiki tool references on each exact level.
@@ -1329,9 +1334,9 @@ uv run pytest design/helpers/tests/test_tools.py design/helpers/tests/test_tool_
 
 ## Review exit competencies
 
-Open the generated [competency catalogue](../curriculum/competencies.html) locally in a browser.
+Open the generated [competency catalogue](../views/explorer.html) locally in a browser.
 The file works offline with no server or database installation.
-Open **Progression by week** on a target for the initial review across all plans.
+Choose **CMP targets** and open a target for its timeline across all plans.
 The catalogue reads descriptions from CMP sources and prerequisites from the plans.
 In `progression`, give each plan key a list of rows with the stage, applicable CMP IDs from its `practice` list and a decision review.
 Use `Modelling`, `Guided practice`, `Independent attempt`, `Independent assessment`, `Assumed` or `Unknown support`.
@@ -1347,21 +1352,12 @@ Review these judgments after changing a prompt or its support.
 Start with **CMP targets** to compare practice, guided observations, automatic results and proposed individual evidence.
 Use **Weekly problems** to review each session’s professional task and limits.
 Choose **Week 7** and compare `CHECK@LAB-07//EX-03//replay-demo` with the [API grading rules](../assessment/assessment.md#week-7-counting-checks).
-Links open the destination week and clear filters.
+Return to the results to keep the same filters.
 Use **Evidence gaps** to compare individual targets with the minimum performance guaranteed by [passing rules](../assessment/assessment.md#passing-criteria) and distinguish it from the proposed [exam evidence](../assessment/grading.md).
 
-Run these commands from the repository root.
-The uv environment supplies Python 3.13 and py-nickel.
-
-```sh
-uv run python -B design/helpers/render/render_competencies.py
-uv run python -B design/helpers/render/render_competencies.py --check
-uv run pytest design/helpers/tests/test_competencies.py
-```
-
-Commit the regenerated HTML with its inputs.
-The generator builds an in-memory SQLite database, prints coverage by plan and checks the saved page for drift with `--check`.
-The [template](review.template.html) contains the offline controls and course-wide grading explanation.
+[Export and rebuild the explorer](#build-the-offline-explorer), run `uv run pytest design/helpers/tests/test_competencies.py` and commit the regenerated HTML with its inputs.
+The [catalogue model](competency_model.py) builds an in-memory database.
+Edit the [interface](explorer/App.svelte) and [path review](explorer/Paths.svelte) for presentation changes.
 
 - Keep the stable plan keys in [teaching plans](../plans/README.md) and [competencies.ncl](../curriculum/competencies.ncl) aligned.
   Each plan supplies expected outcomes, scope and scheduled tasks.
@@ -1402,7 +1398,7 @@ The [template](review.template.html) contains the offline controls and course-wi
 
 Open the [weekly workload review](../views/workload.md) for student budgets, TA scenarios and defense capacity.
 The [renderer](render/render_workload.py) counts each session once and compares the tasks inside it with the available minutes.
-If the [time constraint](../constraints/con/course-workload.md), [independent allowance](../curriculum/scope.md#student-and-staff-time) or [defense pilot](../assessment/competency-evidence.md#what-the-exam-can-establish) changes, update the numeric assumptions in the renderer and rerun `uv run pytest design/helpers/tests/test_workload_view.py`.
+If the [time constraint](../constraints/con/course-workload.md), [independent allowance](../views/workload.md#student-minutes-by-week) or [defense pilot](../assessment/competency-evidence.md#what-the-exam-can-establish) changes, update the numeric assumptions in the renderer and rerun `uv run pytest design/helpers/tests/test_workload_view.py`.
 
 Regenerate the review after changing schedules or scenario inputs, then check for drift.
 

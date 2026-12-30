@@ -3,11 +3,11 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-from render.render_competencies import load_competencies, model
+from competency_model import load_competencies, model
 from render.render_scope import views
 from render.render_tools import coverage, inventory
 from simulate_workload import schedule
-from plans import CURRICULUM, check_sources, export_nickel, load_plans, validate
+from plans import check_sources, export_nickel, load_plans, validate
 
 from .support import PlanTestCase, unchanged_plans
 
@@ -194,7 +194,7 @@ class LectureTests(PlanTestCase):
         self.assertIn("| model | Exposure |", page)
         self.assertIn("TOOL@TOPIC:database//pgadmin", next(r for r in page.splitlines() if r.startswith("| model | OP@PLAN-07//ACT:model//")))
         self.assertIn("TOOL@TOPIC:database//psql", next(r for r in page.splitlines() if r.startswith("| ACT@LAB-07//EX-02//inspect | OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts")))
-        self.assertIn("PLAN-07/README.md) · 190 min", pages[CURRICULUM / "topic-coverage.md"])
+        self.assertIn("PLAN-07/README.md) · 190 min", pages[self.root.parent / "views/schedule.md"])
         self.assertEqual(schedule(plan, 5, 10), schedule(load_plans()["count"], 5, 10))
         db = model(plans, plan, load_competencies())
         self.addCleanup(db.close)

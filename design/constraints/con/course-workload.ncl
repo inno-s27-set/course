@@ -11,7 +11,7 @@
 
     In weeks 1–10, each week has one lecture and one lab.
     Both use the week number, so lecture 1 pairs with lab 1 and the sequence continues through lecture 10 and lab 10.
-    [Lab 0](../../curriculum/weeks.md#lab-0-and-the-first-meeting) is setup work for week 1.
+    [Lab 0](../../plans/plan/PLAN-01/setup.md) is setup work for week 1.
     Week 11 has only lab 11, reserved for individual defenses.
   "%,
 } | (import "../constraint.ncl")

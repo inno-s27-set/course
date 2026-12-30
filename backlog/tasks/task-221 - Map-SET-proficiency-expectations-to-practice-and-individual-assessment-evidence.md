@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26T10:48:03Z'
-updated_date: '2026-12-30T09:23:46Z'
+updated_date: '2026-12-30T18:57:34Z'
 labels:
   - curriculum
 dependencies:
@@ -19,7 +19,9 @@ references:
   - design/curriculum/expectations.md
   - design/competencies/README.md
   - design/assessment/competency-evidence.md
-  - design/curriculum/tools.md
+  - design/views/tools.md
+  - design/views/assessment.md
+  - design/views/progression.md
 documentation:
   - doc-10
 ordinal: 142000
@@ -50,7 +52,7 @@ A scheduled exercise can supply the very decision students are expected to make.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-TASK-298 individual evidence handoff. Compare design/curriculum/expectations.md and design/competencies/cmp with the sampled operations in design/plans, design/curriculum/tools.md and design/assessment/competency-evidence.md. Entry, minimum and target remain pending for activate-shell, verify-runtime, capture-process, apply-and-reverse-patch, change-container, inspect-mount and join-records. Verify independent execution beyond guided Labs 1 and 3 and the runtime practice check. Look for preservation in both patch directions, live collection beyond supplied mount readings and per-key join counts beyond saved comparisons. TASK-298 records each evidence gap and untested substitution. No trial establishes a minimum or changes grading.
+TASK-298 individual evidence handoff. Compare design/curriculum/expectations.md and design/competencies/cmp with the sampled operations in design/plans, design/views/tools.md and design/assessment/competency-evidence.md. Entry, minimum and target remain pending for activate-shell, verify-runtime, capture-process, apply-and-reverse-patch, change-container, inspect-mount and join-records. Verify independent execution beyond guided Labs 1 and 3 and the runtime practice check. Look for preservation in both patch directions, live collection beyond supplied mount readings and per-key join counts beyond saved comparisons. TASK-298 records each evidence gap and untested substitution. No trial establishes a minimum or changes grading.
 
 TASK-295 evidence review (labs 7286747, lectures b844a22). The ten new indicators have pending expectations. Week 2 samples explanations, not individual browser, Git, GitHub or Actions execution. Lab 4 samples checkout and running ID, direct route and event correlation by time/path/status with equivalent methods. Host identification does not test opening SSH. Seek a second independently verified host, fresh forward with changed port, local-edit preservation across checkout, named live route procedure and independently filtered event search before inferring wider proficiency. The laptop-only follow-up does not demand two competing predictions. See TASK-295 and design/curriculum/expectations.md.
 

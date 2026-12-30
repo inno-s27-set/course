@@ -5,7 +5,7 @@ The eleven targets in [knowledge.ncl](../knowledge.ncl) are proposals for discus
 The team has yet to decide whether conservation of the total deserves a separate target.
 No grading rule or proficiency threshold changes.
 
-Read the [comparison](../progression.md#knowledge) alongside the [scheduled occurrences](../progression.md#scheduled-occurrences).
+Read the [comparison](../../views/progression.md#knowledge) alongside the [scheduled occurrences](../../views/progression.md#direct-occurrences-by-week).
 An exact match means that a task invites the action.
 It says nothing about a student's success or the help they received.
 An activity summary can still say unknown where a specific operation supplies the action.
@@ -134,9 +134,9 @@ Keep changed cases and guidance separate from actions.
 No prompt here establishes unaided Recall.
 Record why a reviewed procedure supplies no evidence so the next reviewer can distinguish it from a prompt awaiting review.
 
-- **TASK-192** — Use [preparation to review](../progression.md#preparation-to-review) to check the timing of the network prompts and the earlier reuse explanation.
+- **TASK-192** — Use [preparation to review](../../views/preparation.md) to check the timing of the network prompts and the earlier reuse explanation.
   Trace the Week 7 row choice from the guided lecture through the staff pgAdmin demonstration to the supplied psql query.
   Confirm the first unaided decision and any intervening hints before claiming complete preparation.
-- **TASK-221** — Compare [indicator progression](../progression.md#indicator-progression) with the actual support.
+- **TASK-221** — Compare [indicator progression](../../views/progression.md#indicators) with the actual support.
   The guided mount explanation samples Basic while the proposed minimum for explaining a mechanism is Intermediate.
   Check who chose the probe and the lookup filters before using either demonstration as individual evidence.

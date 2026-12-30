@@ -3,7 +3,7 @@ import unittest
 
 from labs import load_lab
 from plans import HELPERS, entry_requirements
-from render.render_prerequisites import render, trace
+from exercise_trace import trace
 
 
 ITEM = "CONCEPT@TOPIC:database//composite-key"
@@ -27,7 +27,7 @@ class PrerequisiteTests(unittest.TestCase):
         item, use, status, events = self.entry()
         self.assertEqual((item, use.source, use.order, status), (ITEM, "EX@LAB-07//EX-03", 3, "Missing"))
         self.assertEqual([e.role for e in events], ["assume"])
-        self.assertNotIn("TOOL@", render(self.plans, self.labs))
+        self.assertFalse(any(row[0].startswith("TOOL@") for row in trace(self.plans, self.labs)))
         del self.plans[2]["reviewed-items"]
         self.assertEqual(self.entry()[2], "Unknown")
 
@@ -68,7 +68,7 @@ class PrerequisiteTests(unittest.TestCase):
         self.assertNotIn("query", [e.source for e in events])
         self.plans[6]["lecture"] = {"activities": [{"id": "keys", "teaching": {ITEM: "introduce"}}]}
         self.assertEqual(self.entry()[2], "Covered")
-        self.assertIn("W6 #1 · ACT@PLAN-06//keys", render(self.plans, self.labs))
+        self.assertIn("W6 #1 · ACT@PLAN-06//keys", self.entry()[3][0].describe())
 
     def test_entry_learning_is_derived_in_order(self):
         level = "LVL@CMP:inspect-stored-state//compare-rows/basic"
@@ -91,13 +91,13 @@ class PrerequisiteTests(unittest.TestCase):
         self.assertEqual(requirement()[1].operation_index, 2)
         step["operations"].reverse()
         self.assertTrue(requirement()[2].startswith("Late"))
-        self.assertIn("OP@LAB-07//EX-03//ACT:inspect//run-poll-query · assume", render(self.plans, self.labs))
+        self.assertIn("OP@LAB-07//EX-03//ACT:inspect//run-poll-query · assume", " ".join(e.describe() for e in requirement()[3]))
 
     def test_first_activity_cannot_supply_its_own_entry_requirement(self):
         step = self.labs[7]["ACT@LAB-07//EX-03//predict"]
         step["operations"].append(dict(id="use-key", requires={}, practises=dict(knowledge=dict(apply=[ITEM])), role="practise"))
         self.assertEqual(self.entry()[2], "Late")
-        self.assertIn("guidance unknown", render(self.plans, self.labs))
+        self.assertTrue(any(e.guidance == "guidance unknown" for e in self.entry()[3]))
 
 
 if __name__ == "__main__":

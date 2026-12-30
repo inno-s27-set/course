@@ -9,7 +9,7 @@ import unittest
 
 from plans import check_directory, check_sources, load_plans, load_registry, validate
 from render.render_briefs import generate, render
-from render.render_competencies import load_competencies, model
+from competency_model import load_competencies, model
 from render.render_readiness import build_status, evidence, input_revision
 from render.render_scope import views
 from render.render_tools import render as tool_review

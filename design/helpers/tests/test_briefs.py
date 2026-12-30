@@ -7,7 +7,7 @@ import unittest
 
 from plans import HELPERS, load_plans
 from render.render_briefs import generate, render, specification_gaps
-from render.render_competencies import load_competencies
+from competency_model import load_competencies
 from render.render_tools import coverage, inventory
 
 

@@ -38,7 +38,7 @@ def test_publication_boundary(monkeypatch):
         render_preparation.render(course.preparation),
         render_revision.render(course.preparation),
         render_workload.render(plans, export_nickel(STUDY / "scenarios.ncl")),
-        *render_tools.reports(plans, policy, PLANS),
+        render_tools.render(plans, policy, PLANS),
     ]
     for page in pages:
         assert sentinel not in page

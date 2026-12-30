@@ -4,7 +4,7 @@ title: Review progression and software scope after all eleven plans are detailed
 status: To Do
 assignee: []
 created_date: '2026-12-21T15:37:07Z'
-updated_date: '2026-12-27T21:37:15Z'
+updated_date: '2026-12-30T18:57:32Z'
 labels:
   - curriculum
 dependencies:
@@ -20,8 +20,10 @@ dependencies:
   - TASK-264
   - TASK-125
 references:
-  - design/curriculum/scope.md
+  - design/views/schedule.md
   - design/curriculum/reviews/findings.md
+  - design/views/readiness.md
+  - design/views/progression.md
 documentation:
   - doc-3
   - doc-16

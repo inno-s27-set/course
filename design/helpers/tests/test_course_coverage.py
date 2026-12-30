@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from render import render_coverage
+from render import render_preparation
 from render import render_revision
 from course_coverage import Event, analyze, load_course, scheduled_events
 from plans import HELPERS, export_nickel, load_plans
@@ -196,15 +196,16 @@ class CoverageTests(unittest.TestCase):
         self.plan.update(title="Requests", key="requests")
         course = analyze({PLAN: self.plan}, event_source=lambda plan: [Event(**check)])
         self.assertEqual(course.demands[0].severity, "unknown")
-        for module in (render_coverage, render_revision):
+        for module in (render_preparation, render_revision):
             with self.subTest(report=module.OUTPUT.name), TemporaryDirectory() as directory:
                 output = Path(directory, module.OUTPUT.name)
                 with (
                     patch.object(module, "OUTPUT", output),
-                    patch.object(module, "load_course", return_value=course),
-                    patch.object(render_coverage, "course_terms", return_value=[]),
+                    patch.object(render_revision, "load_course", return_value=course),
+                    patch.object(render_preparation.CourseEvidence, "load") as snapshot,
                     patch.object(module, "format_page", return_value="formatted"),
                 ):
+                    snapshot.return_value.preparation = course
                     module.main([])
                     self.assertEqual(output.read_text(), "formatted")
                     module.main(["--check"])
@@ -238,8 +239,8 @@ class CoverageTests(unittest.TestCase):
             course = load_course()
             self.assertEqual(len(course.events), 1)
             self.assertEqual(len(course.demands), 1)
-            instructor = render_coverage.render(course)
-            self.assertIn("unknown / unknown", instructor)
+            instructor = render_preparation.render(course)
+            self.assertIn("Preparation unknown", instructor)
             self.assertEqual(course.demands[0].introduction, "unknown")
 
     def test_private_assessment_material_is_excluded_from_revision(self):
@@ -247,7 +248,7 @@ class CoverageTests(unittest.TestCase):
         private = event("demonstrate", self.first, scope="PRIVATE SOLUTION")
         private["source"] = "assessment/exam.md"
         course = analyze({PLAN: self.plan}, event_source=lambda plan: [Event(**private)])
-        self.assertIn("PRIVATE SOLUTION", render_coverage.render(course))
+        self.assertIn("PRIVATE SOLUTION", render_preparation.render(course))
         self.assertNotIn("PRIVATE SOLUTION", render_revision.render(course))
 
     def test_course_dependencies_and_background_privacy(self):
@@ -276,7 +277,7 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(any(len(d.path) > 1 and d.path[-1].source.startswith("wiki/")
                             for d in course.demands))
         claims[0].update(scope="PRIVATE CLAIM", source="PRIVATE SOURCE")
-        instructor = render_coverage.render(course)
+        instructor = render_preparation.render(course)
         student = render_revision.render(course)
         for text in ("PRIVATE CLAIM", "PRIVATE SOURCE"):
             self.assertIn(text, instructor)

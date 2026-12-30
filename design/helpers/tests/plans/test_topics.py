@@ -1,9 +1,10 @@
 """Check teaching links and topic evidence across weeks."""
 from copy import deepcopy
 
-from render.render_competencies import load_competencies, model
-from render.render_scope import topic_coverage, topic_memberships, views
-from plans import CURRICULUM, check_targets, load_plans, validate
+from competency_model import load_competencies, model
+from course_evidence import CourseEvidence, topic_memberships
+from render.render_scope import views
+from plans import check_targets, load_plans, validate
 
 from .support import PlanTestCase, unchanged_plans, write_draft
 
@@ -72,21 +73,13 @@ class TopicTests(PlanTestCase):
         plans = unchanged_plans()
         plan = plans["persistence"]
         plan["reviewed-items"] = ["CONCEPT@TOPIC:containers/storage//container-writable-layer"]
-        page = views(plans, self.root)[CURRICULUM / "topic-coverage.md"]
-        self.assertIn("[predict-latest-choice](../plans/plan/PLAN-01/evidence.md#operations-and-tools)", page)
-        rows = {
-            line[3:line.index(" · ")]: line for line in page.splitlines()
-            if line.startswith("| [") and "PLAN-03/" in line
-        }
-        self.assertIn("(guided) | Gap | [predict-storage]", rows["CONCEPT@TOPIC:containers/storage//container-writable-layer"])
-        self.assertNotIn("CHECK@LAB-03//EX-04//mount-demo", rows["PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"])
-        self.assertIn("[CHECK@LAB-03//EX-04//mount-demo]", rows["PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"])
-        self.assertIn("Unknown | Unknown | Unknown | Unknown", rows["CONCEPT@TOPIC:containers/storage//bind-mount"])
-        self.assertIn("[ACT@LAB-03//EX-04//repair]", rows["CONCEPT@TOPIC:containers/storage//named-volume"])
-        inspection = "\n".join(line for line in page.splitlines() if "CMP:inspect-stored-state" in line and "PLAN-07/" in line)
-        for slug in ("adapt-lookup", "repeat-lookup"):
-            self.assertIn(f"[ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/evidence.md#operations-and-tools) · OP@LAB-07//EX-02//ACT:inspect//{slug}", inspection)
-        self.assertIn("[lookup]", inspection)
+        evidence = CourseEvidence(plans)
+        item, = plan["reviewed-items"]
+        self.assertEqual(evidence.coverage(plan, item, "introduce"), "mapped")
+        self.assertEqual(evidence.coverage(plan, item, "assessment"), "gap")
+        self.assertEqual(evidence.coverage(plan, "CONCEPT@TOPIC:containers/storage//bind-mount", "practice"), "unknown")
+        self.assertEqual(evidence.teaching_minutes(plan), 190)
+        self.assertEqual(evidence.teaching_minutes(plans["count"]), 190)
         plan["reviewed-items"] = ["CONCEPT@TOPIC:database//unknown"]
         with self.assertRaisesRegex(ValueError, "CONCEPT@TOPIC:database reference"):
             views(plans, self.root)
@@ -115,21 +108,14 @@ class TopicTests(PlanTestCase):
         self.assertEqual(page.count("(brief.md#exlab-04ex-02)"), 1)
 
     def test_networking_across_weeks(self):
-        page = views(unchanged_plans(), self.root)[CURRICULUM / "topic-coverage.md"]
-        networking = page.split("](../../wiki/networking.md)", 1)[1].split("\n## ", 1)[0]
-        requests = [line for line in networking.splitlines() if line.startswith("| [PRIN@TOPIC:networking//loopback-only-publication")]
-        recovery = next(line for line in requests if "PLAN-03/" in line)
-        staging = next(line for line in requests if "PLAN-04/" in line)
-        self.assertNotIn("[CHECK@LAB-03//EX-02//recovery-demo]", recovery)
-        self.assertNotIn("[CHECK@LAB-04//EX-03//route-demo]", recovery)
-        for label in ("[ACT@LAB-04//EX-02//probe]", "[ACT@LAB-04//EX-03//retest]", "[CHECK@LAB-04//EX-03//route-demo]"):
-            self.assertIn(label, staging)
-        containers = page.split("](../../wiki/containers/storage.md)", 1)[1].split("\n## ", 1)[0]
-        for section in (containers, networking):
-            binding = next(line for line in section.splitlines()
-                           if line.startswith("| [CONCEPT@TOPIC:networking//published-port") and "PLAN-04/" in line)
-            self.assertIn("[CHECK@LAB-04//EX-03//route-demo]", binding)
-        self.assertEqual(page.count("[Week 4](../plans/plan/PLAN-04/README.md) · 100 min"), 1)
+        evidence = CourseEvidence(unchanged_plans())
+        item = "PRIN@TOPIC:networking//loopback-only-publication"
+        self.assertNotIn(("PLAN-03", item, "assessment"), evidence.mapped)
+        self.assertIn(("PLAN-04", item, "assessment"), evidence.mapped)
+        sources = {row.source for row in evidence.teaching["PLAN-04"] if item in row.refs}
+        self.assertTrue({"ACT@LAB-04//EX-02//probe", "ACT@LAB-04//EX-03//retest",
+                         "CHECK@LAB-04//EX-03//route-demo"} <= sources)
+        self.assertEqual(evidence.teaching_minutes(evidence.plans["staging"]), 100)
 
     def test_shared_topics_and_repeated_teaching(self):
         folder = self.records / self.draft_id
@@ -137,19 +123,11 @@ class TopicTests(PlanTestCase):
         self.assertNotIn("introduce", load_plans(self.root)[self.draft_id]["lecture"])
         with (folder / "plan.ncl").open("a") as source:
             source.write('& { lecture = { introduce = ["CONCEPT@TOPIC:containers/storage//named-volume"] } }\n')
-        members = {"TOPIC:containers/storage": ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:containers/storage//container-writable-layer"], "TOPIC:networking": ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:networking//published-port"]}
-        page = topic_coverage(load_plans(self.root), members)
-        self.assertEqual(page.count("[Week 3](../plans/plan/PLAN-03/README.md) · 190 min"), 1)
-        self.assertEqual(page.count("[ACT@LAB-03//EX-02//recover]"), 6)
-        rows = [
-            line for line in page.splitlines() if line.startswith("| [CONCEPT@TOPIC:containers/storage//named-volume")
-            and ("PLAN-03/" in line or f"{self.draft_id}/" in line)
-        ]
-        self.assertEqual(len(rows), 4)
-        self.assertEqual(rows[:2], rows[2:])
-        lab, lecture = rows[:2]
-        self.assertIn(f"[Week {self.next_week}](../plans/plan/{self.draft_id}/README.md) | [Lecture]", lecture)
-        self.assertIn("[Week 3](../plans/plan/PLAN-03/README.md)", lab)
+        evidence = CourseEvidence(load_plans(self.root))
+        item = "CONCEPT@TOPIC:containers/storage//named-volume"
+        self.assertIn((self.draft_id, item, "introduce"), evidence.mapped)
+        self.assertIn(("PLAN-03", item, "practice"), evidence.mapped)
+        self.assertEqual(evidence.teaching_minutes(evidence.plans["persistence"]), 190)
 
     def test_missing_check_classification(self):
         plans = unchanged_plans()
@@ -164,23 +142,17 @@ class TopicTests(PlanTestCase):
         for topic in ("TOPIC:networking", "TOPIC:containers/storage"):
             self.assertEqual(members[topic].count(port), 1)
         plans = load_plans(self.root)
-        before = topic_coverage(plans, members)
+        before = CourseEvidence(plans)
         path = self.records / "PLAN-01/plan.ncl"
         path.write_text('let r = import "../../../registry.ncl" in ' + path.read_text()
                         + '& {readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment.id]}')
         pages = views(load_plans(self.root), self.root)
-        self.assertEqual(pages[CURRICULUM / "topic-coverage.md"], before)
-        for page, prefix in [(pages[CURRICULUM / "scope.md"], "../../"),
-                             (pages[path.with_name("README.md")], "../../../../")]:
-            self.assertIn(f"({prefix}wiki/containers/storage.md)", page)
-            self.assertIn(f"({prefix}wiki/examples/data-loss-after-redeployment.md)", page)
-        # Regrouping cannot change minutes or any distinct evidence row.
-        ungrouped = topic_coverage(plans, {})
-        def evidence(page):
-            return {line for line in page.splitlines() if line.startswith(("- [Week", "| ["))
-                    and not line.endswith("Unknown | Unknown | Unknown | Unknown |")}
-
-        self.assertEqual(evidence(before), evidence(ungrouped))
+        after = CourseEvidence(load_plans(self.root))
+        self.assertEqual(before.mapped, after.mapped)
+        self.assertEqual(before.teaching, after.teaching)
+        page = pages[path.with_name("README.md")]
+        self.assertIn("(../../../../wiki/containers/storage.md)", page)
+        self.assertIn("(../../../../wiki/examples/data-loss-after-redeployment.md)", page)
 
     def test_invalid_wiki_readings(self):
         plans = unchanged_plans()

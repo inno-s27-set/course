@@ -5,8 +5,17 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from plans import HELPERS, check_levels, export_nickel
-from render.progression import progression, weekly_outcomes
+from course_evidence import CourseEvidence
+from render.progression import occurrences, preparation_gaps, weekly_outcomes
+from render.progression_view import progression_view
 from render.render_scope import operation_table
+
+
+def review(plans, records, knowledge):
+    evidence = CourseEvidence(plans)
+    evidence.knowledge = knowledge
+    evidence.records = records
+    return "\n".join([progression_view(evidence), *preparation_gaps(evidence.scheduled, set(plans))])
 
 
 class ProgressionTests(unittest.TestCase):
@@ -23,7 +32,7 @@ class ProgressionTests(unittest.TestCase):
         self.plan = dict(id="PLAN-07", week=7, lecture=dict(activities=[self.step]), checks=[self.check])
 
     def report(self):
-        return progression({"count": self.plan}, {self.owner: self.record}, {"order": [], "by-id": {}})
+        return review({"count": self.plan}, {self.owner: self.record}, {"order": [], "by-id": {}})
 
     def test_multiline_operations_stay_in_one_table_row(self):
         self.step["operations"][1].update(action="Read A | B.\nCompare.", result="IDs match.\nVotes differ.")
@@ -46,8 +55,8 @@ class ProgressionTests(unittest.TestCase):
 
     def test_requirements_and_prompts_cannot_supply_missing_practice(self):
         text = self.report()
-        for phrase in ("Introduces basic", "Practises basic (guided)", "Requires intermediate",
-                       "Checks basic (guided)", "No intermediate practice mapped",
+        for phrase in ("Introduces · basic", "Practises · basic · guided", "Requires · intermediate",
+                       "Checks · basic · guided", "No intermediate practice mapped",
                        "No independent basic check mapped", f"check-other-poll · Requires {self.intermediate}"):
             self.assertIn(phrase, text)
         self.check["guidance"] = "independent"
@@ -59,7 +68,7 @@ class ProgressionTests(unittest.TestCase):
 
     def test_missing_levels_remain_unresolved(self):
         self.solution["assesses"] = dict(knowledge=dict(apply=["CONCEPT@TOPIC:database//composite-key"]))
-        self.assertIn("filter-demo · Assessment levels unknown", self.report())
+        self.assertIn("filter-demo](../plans/plan/PLAN-07/evidence.md) · Assessment levels unknown", self.report())
         self.assertIn("unresolved", check_levels(self.check))
 
     def test_unsupported_check_and_pending_expectations(self):
@@ -104,7 +113,7 @@ class KnowledgeProgressionTests(unittest.TestCase):
             source = root / "review.ncl"
             source.write_text(f'(import "{HELPERS.parent}/curriculum/knowledge-index.ncl") '
                               '(import "decisions.json") (import "weeks.json")')
-            return progression(plans, {}, export_nickel(source))
+            return review(plans, {}, export_nickel(source))
 
     def test_only_practice_in_weekly_knowledge(self):
         weekly = "\n".join(weekly_outcomes(self.plan))
@@ -123,9 +132,8 @@ class KnowledgeProgressionTests(unittest.TestCase):
         self.plan["checks"].pop()
         text = self.report()
         for phrase in ("No explain check mapped", "Check beyond expectation · apply",
-                       "No recognize practice mapped", "Introduces | Exposure", "Requires | recall",
+                       "No recognize practice mapped", "Introduces · exposure", "Requires · recall",
                        "Week 3 · OP@LAB-03//EX-01//CHECK:predict-only//predict", "#assessment-coverage", "#operations-and-tools",
-                       self.step["support"], "guided · Supply the inspection command and the rule for mounted data. · changed case",
                        "Assessment levels unknown", "Order unresolved"):
             self.assertIn(phrase, text)
         self.plan["lecture"]["activities"] = []
@@ -137,12 +145,12 @@ class KnowledgeProgressionTests(unittest.TestCase):
         del self.op["practises"]["knowledge"]["explain"]
         text = self.report()
         for phrase in ("No recall practice mapped", "No recall check mapped", "Additional practice · apply",
-                       "Check beyond expectation · apply", "Expectation undecided", "Requires | recall",
-                       "Checks | recognize"):
+                       "Check beyond expectation · apply", "Pending", "Requires · recall",
+                       "Checks · recognize"):
             self.assertIn(phrase, text)
         self.assertEqual(self.decisions[0]["expectation"], ["recall"])
         self.decisions[0]["expectation"] = "excluded"
-        self.assertIn("| excluded | apply |", self.report())
+        self.assertIn("Excluded", self.report())
         self.assertIn("Check beyond expectation · explain", self.report())
 
     def test_independent_check_after_guided_practice(self):
@@ -161,8 +169,14 @@ class PilotProgressionTests(unittest.TestCase):
     def setUpClass(cls):
         from plans import load_plans
 
-        decisions = export_nickel(HELPERS.parent / "curriculum/knowledge.ncl")
-        cls.rows = progression(load_plans(), {}, decisions).splitlines()
+        evidence = CourseEvidence(load_plans())
+        cls.page = progression_view(evidence)
+        cls.rows = list(occurrences(evidence.scheduled, set()))
+
+    def section(self, item, decision):
+        section = self.page.split(item, 1)[1].split("\n### ", 1)[0]
+        self.assertIn(decision, section)
+        return section
 
     def row(self, *parts):
         matches = [line for line in self.rows if line.startswith("| ") and all(p in line for p in parts)]
@@ -171,7 +185,7 @@ class PilotProgressionTests(unittest.TestCase):
 
     def test_changed_volume_adds_a_prediction_to_the_proposed_explanation(self):
         item = "#replacement-reuses-mounted-data)"
-        summary = self.row(item, "Proposed · explain")
+        summary = self.section(item, "Proposed · explain")
         self.assertIn("No explain practice mapped", summary)
         self.assertIn("Check beyond expectation · apply", summary)
         self.assertIn("| Practises | apply | guided", self.row(item, "//save-locally-and-replace]"))
@@ -184,7 +198,7 @@ class PilotProgressionTests(unittest.TestCase):
         self.assertIn("| Practises | explain | guided", self.row(item, "//explain-destinations]"))
         self.assertIn("| Checks | explain | guided", self.row(item, "CHECK:route-demo//explain-results]"))
         self.assertIn("| Checks | apply | guided", self.row(item, "CHECK:route-demo//diagnose]"))
-        self.assertNotIn("beyond expectation", self.row(item, "Proposed"))
+        self.assertNotIn("beyond expectation", self.section(item, "Proposed"))
 
     def test_lookup_requirement_does_not_count_as_key_assessment(self):
         self.assertIn("| Practises | apply | independent",
@@ -199,5 +213,5 @@ class PilotProgressionTests(unittest.TestCase):
         lookup = self.row("//select-key]", key)
         self.assertIn("| Requires | apply | unknown", lookup)
         self.assertIn("| Practises | intermediate | independent · changed case |", self.row("//adapt-lookup]", "query-psql"))
-        self.assertIn("No apply check mapped", self.row(key, "Proposed"))
-        self.assertIn("Expectation undecided", self.row("#moving-preserves-total)", "| pending |"))
+        self.assertIn("No apply check mapped", self.section(key, "Proposed"))
+        self.assertIn("Expectation undecided", self.section("#moving-preserves-total)", "Pending"))

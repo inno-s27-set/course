@@ -6,7 +6,7 @@ Regenerate with render_scope.py.
 
 # Proposed course schedule
 
-Before Week 1, use the [Lab 0 checklist](../curriculum/weeks.md#lab-0-and-the-first-meeting).
+Before Week 1, use the [Lab 0 checklist](../plans/plan/PLAN-01/setup.md).
 This preparation counts toward Week 1 independent work and has no separate session.
 
 Open a week for the full outcomes and checks.
@@ -26,3 +26,22 @@ Prerequisites list the earlier weeks required directly by each plan.
 | [Week 9](../plans/plan/PLAN-09/README.md) · draft · [Brief](../plans/plan/PLAN-09/brief.md)  | The dashboard counts failures, but repeated events for one timed-out request make the count hard to read.                                                   | [Lecture · 90 min](../plans/plan/PLAN-09/activities.md#lecture-activities--90-minutes) · Trace two requests for the same closed poll 17 result, one successful and one timed out, recording the ID the client saw before dispatch.                   | [Lab · 180 min](../plans/plan/PLAN-09/activities.md#lab-activities--180-minutes) · 1. Check the staging client · 2. Trace two requests · 3. Count failed requests · 4. Evaluate the results report                   | Separate duplicate events from failed requests and judge the load report against the requirement. [Evidence](../plans/plan/PLAN-09/evidence.md)                                                              | [QUIZ-09 · No lab checks mapped yet](../plans/plan/PLAN-09/README.md#key-checks) | [Week 4](../plans/plan/PLAN-04/README.md), [Week 6](../plans/plan/PLAN-06/README.md), [Week 8](../plans/plan/PLAN-08/README.md) |
 | [Week 10](../plans/plan/PLAN-10/README.md) · draft · [Brief](../plans/plan/PLAN-10/brief.md) | The result reports two A and zero B instead of one each, although the stored choices show the latest choice of Ana as B.                                    | [Lecture · 90 min](../plans/plan/PLAN-10/activities.md#lecture-activities--90-minutes) · Revisit one incident and compare two earlier choices under changed constraints.                                                                             | [Lab · 180 min](../plans/plan/PLAN-10/activities.md#lab-activities--180-minutes) · 1. Complete the final quiz · 2. Verify the exam workspace · 3. Investigate the failure · 4. Justify and submit a repair           | Justify the repair choice and verify the original failure and the working comparison independently. [Evidence](../plans/plan/PLAN-10/evidence.md)                                                            | [QUIZ-10 · No lab checks mapped yet](../plans/plan/PLAN-10/README.md#key-checks) | [Week 6](../plans/plan/PLAN-06/README.md), [Week 7](../plans/plan/PLAN-07/README.md), [Week 8](../plans/plan/PLAN-08/README.md) |
 | [Week 11](../plans/plan/PLAN-11/README.md) · draft · [Brief](../plans/plan/PLAN-11/brief.md) | Reproduce decisive evidence from the frozen submission. Respond to a changed input, requirement or observation under the same independence rules as lab 10. | —                                                                                                                                                                                                                                                    | [Defense · 180 min](../plans/plan/PLAN-11/activities.md#defense-activities--180-minutes)                                                                                                                             | Reproduce decisive evidence with tools of your choice. [Evidence](../plans/plan/PLAN-11/evidence.md)                                                                                                         | [Individual defense](../plans/plan/PLAN-11/README.md#key-checks)                 | [Week 10](../plans/plan/PLAN-10/README.md)                                                                                      |
+
+## Linked teaching minutes
+
+Each timed activity with explicit introduction or practice counts once across all topics.
+Summary budgets and assumptions alone earn no minutes.
+Zero can reflect incomplete mapping.
+Filter by topic in the [offline explorer](explorer.html) to inspect individual roles.
+
+- [Week 1](../plans/plan/PLAN-01/README.md) · 270 min
+- [Week 2](../plans/plan/PLAN-02/README.md) · 190 min
+- [Week 3](../plans/plan/PLAN-03/README.md) · 190 min
+- [Week 4](../plans/plan/PLAN-04/README.md) · 100 min
+- [Week 5](../plans/plan/PLAN-05/README.md) · 0 min
+- [Week 6](../plans/plan/PLAN-06/README.md) · 0 min
+- [Week 7](../plans/plan/PLAN-07/README.md) · 190 min
+- [Week 8](../plans/plan/PLAN-08/README.md) · 0 min
+- [Week 9](../plans/plan/PLAN-09/README.md) · 0 min
+- [Week 10](../plans/plan/PLAN-10/README.md) · 0 min
+- [Week 11](../plans/plan/PLAN-11/README.md) · 0 min

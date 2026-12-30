@@ -6,7 +6,7 @@ import pytest
 from course_coverage import scheduled_events
 from plans import (HELPERS, check_targets, entry_requirements, export_nickel, load_registry,
                    prepare_check, relationship_targets, validate_operation)
-from render.render_prerequisites import trace
+from exercise_trace import trace
 
 DESIGN = HELPERS.parent
 ROWS = "LVL@CMP:inspect-stored-state//compare-rows/"

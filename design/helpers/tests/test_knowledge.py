@@ -13,7 +13,7 @@ from labs import index_activities
 from plans import (HELPERS, activity_ref, check_targets, export_nickel, knowledge_objectives,
                    load_registry, prepare_check, resolve_exercises, validate_activity, validate_operation)
 from render.progression import knowledge_page, occurrences, weekly_outcomes
-from render.render_coverage import describe
+from render.evidence_text import describe
 from render.render_quizzes import render as render_quiz
 from render.render_scope import teaching_rows
 from render.weekly_intent import weekly_review

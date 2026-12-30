@@ -50,7 +50,7 @@ def test_question_order_and_scope(tmp_path):
 def test_printed_evidence_and_repeated_targets():
     from course_coverage import analyze
     from render.progression import occurrences
-    from render.render_coverage import describe
+    from render.evidence_text import describe
     from render.weekly_intent import material
 
     question = export_nickel(HELPERS / "fixtures/operation-checks.ncl")["quiz"]["checks"][1]

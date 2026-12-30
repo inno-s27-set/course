@@ -12,7 +12,7 @@ Regenerate with render_scope.py.
 
 Prerequisites — none
 
-Use the proposed [Lab 0 checklist](../../../curriculum/weeks.md#lab-0-and-the-first-meeting) for Git, Nix and Docker.
+Use the proposed [Lab 0 checklist](setup.md) for Git, Nix and Docker.
 Ask students to bring their first unresolved error.
 
 Running Java programs is expected background.

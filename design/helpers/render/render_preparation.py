@@ -9,8 +9,8 @@ from course_coverage import prepares
 from course_evidence import CourseEvidence
 from format_views import format_page
 from plans import CURRICULUM, generated_notice
-from render.render_coverage import describe, first, plain
-from render.render_prerequisites import lab_indexes, trace
+from render.evidence_text import describe, first, plain
+from exercise_trace import lab_indexes, trace
 
 OUTPUT = CURRICULUM.parent / "views/preparation.md"
 INTRO = """# What preparation precedes each demand?

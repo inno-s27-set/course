@@ -51,7 +51,7 @@ Pilot the proposed 45 and 55 minutes, including the report and simulated claim r
   See [the decision log](#interview-decisions) for the review rules and infrastructure exception.
 - Questions 141–143 produced the week 7 paper walkthrough and provisional outcomes.
   No live trial has taken place.
-- Questions 125–140 developed the [paired counting investigations](curriculum/weeks.md#week-7-example-to-pilot), [scoring](assessment/assessment.md#week-7-counting-checks) and formative prompts.
+- Questions 125–140 developed the [paired counting investigations](curriculum/week-7.md#week-7-example-to-pilot), [scoring](assessment/assessment.md#week-7-counting-checks) and formative prompts.
   Labs 2–9 now schedule independent exercises within the 100-minute work budget.
   Introduce [OpenObserve](delivery/evaluate-evidence.md#introducing-openobserve) hands-on in week 4.
 - Questions 96–109 set [passing and reassessment rules](assessment/assessment.md#passing-criteria).
@@ -65,7 +65,7 @@ Pilot the proposed 45 and 55 minutes, including the report and simulated claim r
 
 ## Current state and editing workflow
 
-Start with the [generated scope review](curriculum/scope.md), [assessment design](assessment/assessment.md) and [question log](#interview-decisions).
+Start with the [generated schedule](views/schedule.md), [assessment design](assessment/assessment.md) and [question log](#interview-decisions).
 The instructor chose breadth first.
 The scope covers ten lectures and eleven three-hour sessions, including the project workshop in session 10 and defenses in session 11.
 The 81-hour budget balances arithmetically.
@@ -75,9 +75,9 @@ The checker, web interface and deployment workflows are design decisions and pro
 - Run `git status --short` before editing.
   Preserve the existing index and unrelated local changes in `syllabus.md`, `meetings`, `lab-vms`, `TODO.md`, `external/` and `labs/`.
   Local external references may be absent in another checkout.
-- Edit [teaching plans](plans/README.md) for weekly records and [scope-intro.template.md](curriculum/scope-intro.template.md) for the review introduction.
+- Edit [teaching plans](plans/README.md) for weekly records and [teaching rationale](curriculum/overview.md) for scope decisions.
   Update the relevant handwritten notes alongside them.
-  Regenerate [scope.md](curriculum/scope.md) from the repository root with `uv run python design/helpers/render/render_scope.py` (the uv environment supplies Python 3.13).
+  Regenerate [schedule.md](views/schedule.md) from the repository root with `uv run python design/helpers/render/render_scope.py` (the uv environment supplies Python 3.13).
   The same command generates [counting guide](plans/plan/PLAN-07/README.md) from [plan.ncl](plans/plan/PLAN-07/plan.ncl) and the weekly schedule.
   Keep both generated files with their inputs.
 - Run `uv run python design/helpers/render/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
@@ -88,7 +88,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 
 ## Reading order
 
-1. [Course design](README.md), [eleven-session plan](curriculum/weeks.md), [assessment](assessment/assessment.md) and [final](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md).
+1. [Course design](README.md), [eleven-session plan](curriculum/scenarios.md), [assessment](assessment/assessment.md) and [final](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md).
 2. [SWP evidence](curriculum/swp-evidence.md) and the [December planning report](../meetings/meetings/14-12-26/report.md).
    Colleagues need a concrete inventory of problems, topics, depth, integrations, tradeoffs and estimated hours.
    The [November report](../meetings/meetings/30-11-26/report.md) explains earlier decisions.
@@ -336,18 +336,18 @@ The repository returns the three expected submissions while the dashboard still 
 Question 132 requires a brief report before the second investigation.
 Record both counts, explain the passing test, propose a cause and predict what the next check would show.
 Question 133 compares row and distinct student counts in SQL, then uses the local debugger to confirm how the service computes the result before applying the second patch.
-Question 134 combines regression and integration tests with [dashboard verification before and after a repeat submission](curriculum/weeks.md#verify-the-second-repair).
+Question 134 combines regression and integration tests with [dashboard verification before and after a repeat submission](curriculum/week-7.md#verify-the-second-repair).
 Confirm the extra attempt was stored and provide a repeatable fixture reset.
 
 ### Investigation workload · Question 135
 
-Question 135 sets [two or three required investigations](curriculum/weeks.md#investigation-structure) for labs 2–9.
+Question 135 sets [two or three required investigations](delivery/rehearsal.md#investigation-structure) for labs 2–9.
 The proposed schedule groups existing work into two per lab except week 9, which has three.
 Week 7 folds the claim review into the second repair and makes the history join optional.
 
 ### Database scope · Question 136
 
-Question 136 includes a [supplied join](curriculum/weeks.md#inspect-the-votes) in the first investigation.
+Question 136 includes a [supplied join](curriculum/week-7.md#inspect-the-votes) in the first investigation.
 Students match submissions to names and count by student ID.
 Independent join authoring and repair remain outside the required scope.
 

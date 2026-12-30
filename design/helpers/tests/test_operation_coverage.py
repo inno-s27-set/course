@@ -5,7 +5,7 @@ from course_coverage import analyze, scheduled_events
 from plans import (HELPERS, check_targets, check_tools, operation_tools, entry_requirements, export_nickel, load_registry,
                    prepare_check, relationship_targets, validate_operation)
 from render.progression import occurrences, preparation_gaps, weekly_outcomes
-from render.render_coverage import describe
+from render.evidence_text import describe
 from render.render_scope import teaching_rows
 
 
