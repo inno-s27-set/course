@@ -4,6 +4,7 @@ title: Measure pytest memory growth and parallel speedup
 status: To Do
 assignee: []
 created_date: '2026-12-30T14:07:06Z'
+updated_date: '2026-12-30T19:20:43Z'
 labels:
   - performance
   - testing
@@ -14,6 +15,7 @@ references:
   - pyproject.toml
 documentation:
   - doc-26
+  - doc-28
 type: spike
 ordinal: 202000
 ---
