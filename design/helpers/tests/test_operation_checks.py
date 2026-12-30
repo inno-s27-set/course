@@ -123,21 +123,35 @@ def test_lab_schedule_qualifies_exercise_checks(tmp_path):
     assert route["operations"][0]["id"] == "OP@LAB-05//EX-02//CHECK:route//send"
 
 
+@pytest.fixture(scope="module")
+def owner_directory(tmp_path_factory):
+    # Stable paths let the export cache reuse valid inputs within this worker.
+    return tmp_path_factory.mktemp("owners")
+
+
+@pytest.fixture
+def owner_path(owner_directory, owner):
+    path = owner_directory / f"{owner.split('/')[-1]}-owner.ncl"
+    yield path
+    path.unlink(missing_ok=True)
+
+
 @pytest.mark.parametrize("field", ["check", "checks", "checkpoint", "checks-order", "check-order", "check-by-id", "quiz-questions"])
 @pytest.mark.parametrize("owner", ["plans/plan", "labs/lab"])
-def test_only_exercises_and_quizzes_define_checks(tmp_path, owner, field):
-    path = tmp_path / "owner.ncl"
+def test_only_exercises_and_quizzes_define_checks(owner_path, owner, field):
     if owner == "plans/plan":
+        rejection = "contract broken by a value"
         body = 'quiz = "QUIZ-04", candidates = ["EX@LAB-04//EX-03"]'
     else:
+        rejection = f"extra field `{field}`"
         body = f'''intro = "Which route answered?", minutes = 10,
                    exercises.EX-03 = (import "{FIXTURE}").exercise'''
     contract = HELPERS.parent / f"{owner}.ncl"
-    path.write_text("{" + body + "}")
-    export_nickel(path, contract)
-    path.write_text("{" + body + ", " + field + " = []}")
-    with pytest.raises(ValueError):
-        export_nickel(path, contract)
+    owner_path.write_text("{" + body + "}")
+    export_nickel(owner_path, contract)
+    owner_path.write_text("{" + body + ", " + field + " = []}")
+    with pytest.raises(ValueError, match=rejection):
+        export_nickel(owner_path, contract)
 
 
 @pytest.mark.parametrize("owner", ["LAB-04//EX-03", "QUIZ-04"])

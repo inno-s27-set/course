@@ -2,7 +2,7 @@
 id: doc-28
 title: Pytest bottlenecks after fixture reuse and instructor view changes
 created_date: '2026-12-30T19:20:05Z'
-updated_date: '2026-12-30T20:07:49Z'
+updated_date: '2026-12-30T20:16:17Z'
 labels:
   - performance
   - testing
@@ -215,3 +215,18 @@ On 2026-12-30, the six TASK-319 cases passed in three fresh processes per versio
 The 22 avoided evaluations are the 11 unchanged weeks and original draft in topics, plus weeks 2–11 in the prerequisite test. Only the edited PLAN-12 and PLAN-01 evaluated in those two tests. The named volume appeared in the teaching map and validation rejected the forward prerequisite. The checkpoint test still evaluated the original Lab 7 schedule and all 11 weeks with local labs, including the edited PLAN-07 dependency. The lecture comparison retained all 30 independent exports.
 
 Median wall time fell by 2.530 s. Timings varied more than the saving. The first two shared-path runs used implicit cleanup of the worker's temporary directory. The last used explicit cleanup at process exit, outside the timer. Every run rebuilt and removed the editable tree per use. An occupied path gives a nested load its own directory, so other test orders can see fewer cache hits.
+
+## TASK-323 operation owner reuse
+
+On 2026-12-30, three fresh processes per version passed each selection. Counts were constant. Each owner case still exported a valid input before adding one forbidden field. The fixture rebuilt that file at a stable path within each worker and removed it after each case.
+
+| Selection | Version | Valid owner calls | All Nickel calls | Expected failures | Wall times (s) | Median (s) |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| 14 owner cases | `25e974f` | 14 | 28 | 14 | 4.218, 3.437, 3.183 | 3.437 |
+| 14 owner cases | Reused paths | 2 | 16 | 14 | 2.291, 2.151, 1.541 | 2.151 |
+| Both modules, 185 tests | `25e974f` | 14 | 215 | 170 | 22.937, 23.199, 22.199 | 22.937 |
+| Both modules, 185 tests | Reused paths | 2 | 203 | 170 | 22.515, 23.752, 36.750 | 23.752 |
+
+Each valid owner reached Nickel once per worker. All 14 mutations reached Nickel and violated the contract. The lab diagnostic also named the extra field. The full set of 170 distinct failing fingerprints matched across all six combined runs. The owner median fell by 1.286 s. The combined median rose by 0.815 s amid substantial timing variation, so these runs establish no overall speedup.
+
+Use the TASK-321 profiler above with the two modules together. Run the baseline three times, then the changed version three times. For the focused comparison, copy each version of `test_operation_checks.py` to its own temporary directory, keep `design/helpers` on the import path and select `::test_only_exercises_and_quizzes_define_checks`. Alternate baseline and changed versions for three pairs. This focused comparison ran while the serial suite was active. Two additional concurrent processes shuffled the 14 cases with seed 323, verified that teardown removed each file and used disjoint paths.
