@@ -19,4 +19,4 @@
 	update = none
 [submodule "feedback"]
 	path = feedback
-	url = ./feedback
+	url = https://github.com/inno-s27-set/feedback.git
