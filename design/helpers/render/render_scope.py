@@ -7,6 +7,7 @@ from posixpath import normpath
 
 from course_evidence import CourseEvidence, teaching_rows, topic_memberships
 from format_views import format_pages
+from render.progression_view import progression_view
 from render.progression import weekly_section, knowledge_page, progression, weekly_outcomes
 from render.weekly_intent import weekly_review
 from plans import assessed_levels, check_format, knowledge_objectives, numbered_text
@@ -215,6 +216,7 @@ def views(plans, root=PLANS):
         for name, lines in weekly_pages(plan, prior, course).items():
             output[folder / name] = "\n".join(lines).rstrip() + "\n"
     output[root.parent / "views/schedule.md"] = schedule(plans)
+    output[root.parent / "views/progression.md"] = progression_view(evidence)
     output[root / "README.md"] = "\n".join(index) + "\n"
     output[CURRICULUM / "knowledge.md"] = knowledge_page(evidence.knowledge)
     output[CURRICULUM / "progression.md"] = progression(

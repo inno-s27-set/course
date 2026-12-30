@@ -12,7 +12,7 @@ Use the [operation field reference](operations.md) to separate instructor demons
 Record [what students should retain](model.md#what-students-should-retain) for concepts and principles.
 Review [proposed SET proficiency expectations](curriculum/expectations.md), the [evidence review](competencies/evidence-review.md), [lab practice examples](curriculum/competency-practice.md) and [individual exam evidence](assessment/competency-evidence.md) by competency.
 See the [knowledge pilot](curriculum/reviews/knowledge-pilot.md) for worked comparisons in Weeks 3, 4 and 7.
-Compare [knowledge and indicator progression](curriculum/progression.md) with course expectations and review gaps in practice and checks.
+Compare [knowledge and indicator progression](views/progression.md) with course expectations and review gaps in practice and checks.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
 Review [preparation before use](coverage.md) against [weekly plans](plans/README.md) and [weekly evidence](curriculum/reviews/README.md).
 See the [weekly evidence comparison](curriculum/reviews/inventory.md#results-after-migration) for the changes to both reports.

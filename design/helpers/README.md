@@ -580,14 +580,16 @@ Record indicator levels where an action requires, introduces or practises them.
 For each question, identify what the prompt can reveal given its evidence and permitted help.
 The generated weekly learning outcomes show the knowledge students practise and group indicator practice by exact level.
 Keep local criteria in each checkpoint question’s `expected` field.
-The [progression review](../curriculum/progression.md) compares practice with the course target and independent checks with the proposed minimum.
+The [progression review](../views/progression.md) compares practice with the course target and independent checks with the proposed minimum.
 It also compares each action in [knowledge.ncl](../curriculum/knowledge.ncl) with scheduled practice and checks across all weeks.
 When adding a week, include its plan in the import list in `knowledge.ncl` in week order.
 The [Nickel collector](../curriculum/knowledge-index.ncl) derives occurrences from those plans.
 The knowledge tests compare them with the preparation analysis across all plan directories.
 The [knowledge page](../curriculum/knowledge.md) distinguishes omitted decisions from explicit pending decisions.
-The progression review treats both as unresolved.
-After editing the decisions, regenerate both pages with `uv run python -B design/helpers/render/render_scope.py` and repeat with `--check`.
+The review groups each item’s introductions, requirements, practice and checks in week order.
+Compare the weekly totals with the [direct occurrence table](../curriculum/progression.md#scheduled-occurrences).
+Both pending and omitted decisions remain unresolved.
+After editing the decisions, regenerate the knowledge and progression pages with `uv run python -B design/helpers/render/render_scope.py` and repeat with `--check`.
 An excluded item can still have additional practice or checks.
 Follow the source links to review guidance, supplied information and changes of case.
 The preparation section looks for earlier direct matches in schedule order.
