@@ -5,6 +5,7 @@ import re
 
 from competency_model import load_competencies
 from course_evidence import CourseEvidence
+from explorer import student
 from export_explorer import build
 from plans import HELPERS, PLANS, export_nickel, scheduled_checks
 from render import (render_assessment, render_briefs, render_preparation, render_readiness,
@@ -17,6 +18,7 @@ def test_publication_boundary(monkeypatch):
     sentinel = "PRIVATE_QUIZ_30416"
     marked = set()
     for plan in plans.values():
+        plan.update(student=sentinel, feedback="person@example.org", private_link="../../private/notes.md")
         for check in scheduled_checks(plan):
             # Public lab checkpoints intentionally include their teaching prompts.
             if check["kind"] != "Quiz":
@@ -37,11 +39,18 @@ def test_publication_boundary(monkeypatch):
         render_assessment.render(course, policy),
         render_preparation.render(course.preparation),
         render_revision.render(course.preparation),
+        render_workload.render_student(plans),
         render_workload.render(plans, export_nickel(STUDY / "scenarios.ncl")),
         render_tools.render(plans, policy, PLANS),
     ]
     for page in pages:
-        assert sentinel not in page
+        for private in (sentinel, "person@example.org", "../../private/notes.md"):
+            assert private not in page
+    student_html = (HELPERS.parents[1] / "students/views/explorer.html").read_text()
+    embedded = re.search(r'id="dataset">(.*?)</script>', student_html, re.S)
+    assert embedded and student.validate(embedded[1]) == json.loads(student.build(course))
+    for private in (sentinel, "person@example.org", "../../private/notes.md"):
+        assert private not in student_html
     html = (HELPERS.parent / "views/explorer.html").read_text()
     assert sentinel not in html
     embedded = re.search(r'<script type="application/json" id="dataset">(.*?)</script>', html, re.S)

@@ -138,7 +138,7 @@ Incidental tool use earns no practice credit.
 - **Additional** · `LVL@CMP:interpret-ci-run//read-actions/basic`
   - Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Unknown mapping** · `CMP:communicate-evidence` · level unknown
-  - Practice · [W2 lab · Week 2 boundary](../../../../design/assessment/assessment.md#L694-L700) · week-end · planned · guided · explain · Distinguish prediction, observation and interpretation · Example asks for the actual destination and last successful deployment revision.
+  - Practice · [W2 lab · Week 2 boundary](../../../../design/assessment/assessment.md#example-report-entry-for-week-2) · week-end · planned · guided · explain · Distinguish prediction, observation and interpretation · Example asks for the actual destination and last successful deployment revision.
 - **Unknown indicator level** · [W2 quiz · CHECK@QUIZ-02//q2](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · planned · independent
 - **Unknown indicator level** · [W2 quiz · CHECK@QUIZ-02//q3](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · planned · independent
 
@@ -277,7 +277,7 @@ Missing evidence leaves [preparation](../../../views/preparation.md) unknown.
   - Earlier this week — Introduction · [W2 lecture · OP@PLAN-02//ACT:verify-deployment//verify-deployment](../../../../lectures/lecture-02/session.ncl) · planned · Display the SHA beside each returned poll.<br>Practice · [W2 lab · OP@LAB-02//EX-04//ACT:staging//staging](../../../../labs/lab-02/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Earlier in week** · `LVL@CMP:verify-deployment//report-findings/basic` — Check · [W2 lab checkpoint · OP@LAB-02//EX-04//CHECK:staging//show](../../../../labs/lab-02/lab/exercises/exercise-04/exercise.ncl) · planned · guided
   - Earlier this week — Introduction · [W2 lecture · OP@PLAN-02//ACT:verify-deployment//verify-deployment](../../../../lectures/lecture-02/session.ncl) · planned · Display the SHA beside each returned poll.<br>Practice · [W2 lab · OP@LAB-02//EX-04//ACT:staging//staging](../../../../labs/lab-02/lab/exercises/exercise-04/exercise.ncl) · planned · guided
-- **Unknown mapping** · `CMP:communicate-evidence` · level unknown — Practice · [W2 lab · Week 2 boundary](../../../../design/assessment/assessment.md#L694-L700) · week-end · planned · guided · explain · Distinguish prediction, observation and interpretation · Example asks for the actual destination and last successful deployment revision.
+- **Unknown mapping** · `CMP:communicate-evidence` · level unknown — Practice · [W2 lab · Week 2 boundary](../../../../design/assessment/assessment.md#example-report-entry-for-week-2) · week-end · planned · guided · explain · Distinguish prediction, observation and interpretation · Example asks for the actual destination and last successful deployment revision.
 
 ## Curriculum inventory
 

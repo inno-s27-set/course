@@ -67,6 +67,31 @@ The [quiz contract](../assessment/quiz.ncl) defines the fields for each question
   Leave a forwarding link under the old heading if a reader still depends on it.
   Follow the student route from the course README without private checkouts or JavaScript.
 
+### Verify student routes before publication
+
+Start at the [course README](../../README.md) and open the student handbook.
+Check these paths with JavaScript disabled using only the public files.
+The [route tests](tests/test_student_routes.py) follow the same links and check incoming staff and pinned references.
+
+| Starting point                   | Destination                                                                                                                                         |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Start here                       | [Before class](../../students/setup.md#before-class)                                                                                                |
+| FAQ about an absent partner      | [Replacement review](../../students/labs.md#when-a-partner-is-absent-or-still-working)                                                              |
+| FAQ about a correction or outage | [Retry](../../students/submissions.md#fix-a-problem-and-try-again) or [outage steps](../../students/submissions.md#if-the-site-or-checker-is-down)  |
+| FAQ about a missed week          | [Roadmap](../../students/schedule.md) then [Week 3 self-check](../../students/views/weeks.md#week-3)                                                |
+| FAQ about session 4              | [Week 3 revision](../../students/revision.md#week-3)                                                                                                |
+| FAQ about passing checks         | [Shipping case](../../students/practice.md#which-shipping-repair-would-you-defend) and [live defense](../../students/exam.md#defend-a-changed-case) |
+
+Run the [regeneration and drift checks](../AGENTS.md#validate-from-the-repository-root) from the pinned instructor checkout.
+Use `render_scope.py` for the roadmap and lookup guides, `render_revision.py` for revision and `render_workload.py` for time estimates.
+[Export both datasets](#export-the-public-curriculum-dataset) and [rebuild both explorers](#build-the-offline-explorer).
+Run `uv run pytest` and `npm --prefix design/helpers/explorer test` after regeneration.
+Compare all eleven weeks and the named volume, Docker reuse and two-cause diagnosis searches with Markdown.
+The [publication test](tests/test_public_views.py) injects marked private fields and checks rendered pages and embedded data.
+Review prose manually too, since the tests cannot recognize every sensitive detail in a public field.
+A standalone download supports offline searches with JavaScript enabled.
+Opening linked files requires the matching checkout and Moodle still requires a connection.
+
 ## Edit a concept
 
 Reuse a [wiki term](../../wiki/README.md#concepts) or [write a topic article](../../wiki/CONTRIBUTING.md#writing-a-topic-article).

@@ -73,7 +73,7 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Complete**
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `fe90b3af229678868be740e79c46d9f0091f1b677673bbdcd065401469fb5ac5`
+Input revision `0c56e5b32efb9819fd04d11fac92a12f1fe7e4a8e6113e804bf7ed7a73f48c00`
 
 ## Week 3
 

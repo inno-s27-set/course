@@ -71,16 +71,18 @@ Regenerate and commit every changed output alongside its inputs.
 | `render_scope.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, wiki article membership and readings and linked catalogue titles, local problems and lab schedules | `views/schedule.md`, `views/progression.md`, `plans/README.md`, `plans/plan/PLAN-NN/{README,activities,evidence}.md` |
 | `render_scope.py`                                                                    | Weekly problems, prerequisites, outcomes, exercise titles and wiki terms                                                          | `../students/schedule.md`, `../students/views/weeks.md`                                                              |
 | `render_scope.py`                                                                    | Competency records, knowledge decisions and scheduled practice                                                                    | `../students/views/skills.md`, `../students/views/knowledge.md`                                                      |
-| [`export_explorer.py`](helpers/README.md#export-the-public-curriculum-dataset)       | Public export contract, catalogue, competencies, weekly plans, prerequisites and check classifications                            | `helpers/explorer/dataset.ts`                                                                                        |
+| `render_scope.py`                                                                    | Wiki entries, teaching evidence and tool operations                                                                               | `../students/views/topics.md`, `../students/views/tools.md`                                                          |
+| [`export_explorer.py`](helpers/README.md#export-the-public-curriculum-dataset)       | Public export contract, catalogue, competencies, weekly plans, prerequisites and check classifications                            | `helpers/explorer/dataset.ts`, `helpers/explorer/studentDataset.ts`                                                  |
 | `render_preparation.py`                                                              | Weekly plans, prerequisites, teaching evidence and quiz specifications                                                            | `views/preparation.md`                                                                                               |
 | `render_assessment.py`                                                               | Weekly plans, quiz specifications, knowledge expectations, competency records and check classifications                           | `views/assessment.md`                                                                                                |
-| `render_workload.py`                                                                 | Weekly plans, exercise budgets, shared lab routine, time constraints and TA workload scenarios                                    | `views/workload.md`                                                                                                  |
+| `render_workload.py`                                                                 | Weekly plans, exercise budgets, shared lab routine, time constraints and TA workload scenarios                                    | `views/workload.md`, `../students/views/workload.md`                                                                 |
 | [`render_revision.py`](helpers/README.md#review-preparation-before-use)              | Weekly plans, imported teaching evidence, quiz specifications and catalogue records                                               | `../students/revision.md`                                                                                            |
 | `render_readiness.py`                                                                | Plans, optional weekly `review.ncl`, check classifications and software brief inputs                                              | `views/readiness.md`                                                                                                 |
 | `render_briefs.py`                                                                   | Weekly plans, scheduled exercises and their requirements                                                                          | `plans/plan/PLAN-NN/brief.md`                                                                                        |
 | `render_tools.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/competencies.ncl`, activity operations and wiki tools                                  | `views/tools.md`                                                                                                     |
 
 The [explorer build](helpers/README.md#build-the-offline-explorer) bundles `helpers/explorer/` and the [public export](helpers/README.md#export-the-public-curriculum-dataset) in `views/explorer.html`.
+Build the separate student export and `../students/views/explorer.html` with `--student`.
 Treat every embedded field as public.
 Keep quiz bodies, solutions and private staff details out of the export.
 Check the [pinned lecture and assessment links](curriculum/reviews/instructor-views.md#updated-consumers) when moving their targets.
@@ -130,6 +132,8 @@ uv run python -B design/helpers/render/render_scope.py
 uv run python -B design/helpers/render/render_preparation.py
 uv run python -B design/helpers/export_explorer.py --output /tmp/course.json
 npm --prefix design/helpers/explorer run build -- /tmp/course.json
+uv run python -B design/helpers/export_explorer.py --student --output /tmp/student.json
+npm --prefix design/helpers/explorer run build -- /tmp/student.json --student
 uv run python -B design/helpers/render/render_assessment.py
 uv run python -B design/helpers/render/render_workload.py
 uv run python -B design/helpers/render/render_revision.py
@@ -147,6 +151,8 @@ uv run python -B design/helpers/render/render_scope.py --check
 uv run python -B design/helpers/render/render_preparation.py --check
 uv run python -B design/helpers/export_explorer.py --output /tmp/course.json --check
 npm --prefix design/helpers/explorer run build -- /tmp/course.json --check
+uv run python -B design/helpers/export_explorer.py --student --output /tmp/student.json --check
+npm --prefix design/helpers/explorer run build -- /tmp/student.json --student --check
 npm --prefix design/helpers/explorer run check
 npm --prefix design/helpers/explorer test
 uv run python -B design/helpers/render/render_assessment.py --check

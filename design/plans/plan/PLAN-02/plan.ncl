@@ -30,7 +30,7 @@ let r = import "../../../registry.ncl" in
       guidance = "guided",
       anchor = "Week 2 boundary",
       timing = "week-end",
-      source = "design/assessment/assessment.md#L694-L700",
+      source = "design/assessment/assessment.md#example-report-entry-for-week-2",
       scope = "Distinguish prediction, observation and interpretation",
       support = "Example asks for the actual destination and last successful deployment revision.",
     },
