@@ -27,17 +27,15 @@ let basic = r.competencies.diagnose-discrepancy.indicators.explain-mechanism.lev
           role = "guided",
           action = "State the restart rule, identify the volume and explain your prediction for a different volume.",
           result = "The old votes remain on the original volume.",
-          requires = { principles = [restart] },
-          introduces = { concepts = [volume] },
+          requires.knowledge.recall = [restart],
+          introduces.knowledge = [volume],
           practises = {
-            principles = [
-              reuse
-            ],
+            knowledge.apply = [reuse],
+            knowledge.explain = [reuse],
             levels = [
               basic
             ]
           },
-          knowledge = [{ item = reuse, actions = ["apply", "explain"] }],
           changed-case = true,
         },
       },
@@ -59,8 +57,7 @@ let basic = r.competencies.diagnose-discrepancy.indicators.explain-mechanism.lev
             action = "Apply the mount rule to the empty volume.",
             result = "No votes are present.",
             requires = {},
-            assesses = { principles = [reuse] },
-            knowledge = [{ item = reuse, actions = ["apply"] }],
+            assesses.knowledge.apply = [reuse],
           },
         },
         explain-result = {
@@ -73,12 +70,8 @@ let basic = r.competencies.diagnose-discrepancy.indicators.explain-mechanism.lev
           operations.explain = {
             action = "Identify the volume and explain the change.",
             result = "The replacement uses a different volume.",
-            knowledge = [
-              { item = reuse, actions = ["explain"] },
-              { item = volume, actions = ["recognize"] },
-            ],
             requires = {},
-            assesses = { principles = [reuse], concepts = [volume], levels = [basic] },
+            assesses = { knowledge.explain = [reuse], knowledge.recognize = [volume], levels = [basic] },
           },
         },
       },

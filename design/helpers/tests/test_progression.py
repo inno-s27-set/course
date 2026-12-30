@@ -40,7 +40,7 @@ class ProgressionTests(unittest.TestCase):
         self.assertNotIn("Intermediate", page)
         self.assertNotIn(self.step["operations"][0]["action"], page)
         self.assertNotIn(self.step["operations"][2]["action"], page)
-        self.step["operations"][1]["practises"].remove(self.basic)
+        self.step["operations"][1]["practises"]["levels"].remove(self.basic)
         self.step["teaching"] = {self.owner: "guided"}
         self.assertIn("No practice mapped", "\n".join(weekly_outcomes(self.plan)))
 
@@ -48,14 +48,14 @@ class ProgressionTests(unittest.TestCase):
         text = self.report()
         for phrase in ("Introduces basic", "Practises basic (guided)", "Requires intermediate",
                        "Checks basic (guided)", "No intermediate practice mapped",
-                       "No independent basic check mapped", "check-other-poll · Requires"):
+                       "No independent basic check mapped", f"check-other-poll · Requires {self.intermediate}"):
             self.assertIn(phrase, text)
         self.check["guidance"] = "independent"
-        self.step["operations"][1]["practises"].append(self.intermediate)
+        self.step["operations"][1]["practises"]["levels"].append(self.intermediate)
         text = self.report()
         self.assertNotIn("No intermediate practice mapped", text)
         self.assertNotIn("No independent basic check mapped", text)
-        self.assertNotIn("check-other-poll · Requires", text)
+        self.assertNotIn(f"check-other-poll · Requires {self.intermediate}", text)
 
     def test_missing_levels_remain_unresolved(self):
         self.solution["assesses"] = ["CONCEPT@TOPIC:database//composite-key"]
@@ -87,8 +87,8 @@ class KnowledgeProgressionTests(unittest.TestCase):
         fixture = export_nickel(HELPERS / "fixtures/knowledge-demands.ncl")
         self.step = fixture["activity"]
         self.op = self.step["operations"][1]
-        self.reuse = self.op["knowledge"][0]["item"]
-        self.volume = self.op["introduces"][0]
+        self.reuse = self.op["practises"]["knowledge"]["apply"][0]
+        self.volume = self.op["introduces"]["knowledge"][0]
         self.plan = dict(id="PLAN-03", week=3, activities=[], lecture=dict(activities=[self.step]),
                          checks=fixture["checkpoint"]["checks"])
         self.decisions = export_nickel(HELPERS / "fixtures/knowledge.ncl")
@@ -108,12 +108,12 @@ class KnowledgeProgressionTests(unittest.TestCase):
 
     def test_only_practice_in_weekly_knowledge(self):
         weekly = "\n".join(weekly_outcomes(self.plan))
-        self.assertIn("| apply, explain | Guided |", weekly)
+        self.assertIn("| explain, apply | Guided |", weekly)
         self.assertNotIn("recognize", weekly)
         self.assertNotIn("recall", weekly)
         self.assertNotIn("Print the rule", weekly)
         self.assertIn("Additional practice · apply", self.report())
-        del self.op["knowledge"]
+        self.op["practises"] = [self.reuse, *self.op["practises"]["levels"]]
         self.assertIn("| Knowledge |", "\n".join(weekly_outcomes(self.plan)))
         self.op["practises"].remove(self.reuse)
         self.assertNotIn("| Knowledge |", "\n".join(weekly_outcomes(self.plan)))
@@ -123,7 +123,7 @@ class KnowledgeProgressionTests(unittest.TestCase):
         self.plan["checks"].pop()
         text = self.report()
         for phrase in ("No explain check mapped", "Check beyond expectation · apply",
-                       "No recognize practice mapped", "Introduces | Exposure", "Requires | unknown",
+                       "No recognize practice mapped", "Introduces | Exposure", "Requires | recall",
                        "Week 3 · OP@LAB-03//EX-01//CHECK:predict-only//predict", "#assessment-coverage", "#operations-and-tools",
                        self.step["support"], "guided · Supply the inspection command and the rule for mounted data. · changed case",
                        "Assessment levels unknown", "Order unresolved"):
@@ -134,10 +134,10 @@ class KnowledgeProgressionTests(unittest.TestCase):
 
     def test_supplied_rule_does_not_match_recall(self):
         self.decisions = [dict(item=self.reuse, expectation=["recall"])]
-        self.op["knowledge"][0]["actions"] = ["apply"]
+        del self.op["practises"]["knowledge"]["explain"]
         text = self.report()
         for phrase in ("No recall practice mapped", "No recall check mapped", "Additional practice · apply",
-                       "Check beyond expectation · apply", "Expectation undecided", "Action unresolved",
+                       "Check beyond expectation · apply", "Expectation undecided", "Requires | recall",
                        "Checks | recognize"):
             self.assertIn(phrase, text)
         self.assertEqual(self.decisions[0]["expectation"], ["recall"])
@@ -151,7 +151,7 @@ class KnowledgeProgressionTests(unittest.TestCase):
         later = dict(id="PLAN-04", week=4, checks=[check])
         plans = {3: self.plan, 4: later}
         self.assertIn("Review reduced support", self.report(plans))
-        del self.op["knowledge"]
+        self.op["practises"] = [self.reuse, *self.op["practises"]["levels"]]
         self.step["teaching"] = {self.reuse: "guided"}
         self.assertIn("Earlier action unresolved", self.report(plans))
 
@@ -179,7 +179,7 @@ class PilotProgressionTests(unittest.TestCase):
         self.assertIn("| Checks | explain | guided", self.row(item, "CHECK:mount-demo//inspect-mount]"))
 
     def test_supplied_request_and_explanation_are_distinct(self):
-        self.assertIn("| Practises | unknown | guided", self.row("//explain-destinations]", "#loopback-address)"))
+        self.assertIn("| Practises | explain | guided", self.row("//explain-destinations]", "#loopback-address)"))
         item = "#loopback-only-publication)"
         self.assertIn("| Practises | explain | guided", self.row(item, "//explain-destinations]"))
         self.assertIn("| Checks | explain | guided", self.row(item, "CHECK:route-demo//explain-results]"))
@@ -190,6 +190,12 @@ class PilotProgressionTests(unittest.TestCase):
         self.assertIn("| Practises | apply | independent",
                       self.row("//predict-switch-counts]", "#latest-accepted-update)"))
         key = "#composite-key)"
+        self.assertIn("| Practises | explain, apply | guided", self.row("//mark-affected-row]", key))
+        for operation in ("join-accounts", "group-filtered-choices"):
+            self.assertFalse(any(key in line and f"//{operation}]" in line for line in self.rows))
+        rule = "#latest-accepted-update)"
+        self.assertIn("| Requires | apply |", self.row("//identify-latest]", rule))
+        self.assertIn("| Checks | explain | guided", self.row("CHECK:filter-demo//explain-counts]", rule))
         lookup = self.row("//select-key]", key)
         self.assertIn("| Requires | apply | unknown", lookup)
         self.assertIn("| Practises | intermediate | independent · changed case |", self.row("//adapt-lookup]", "query-psql"))

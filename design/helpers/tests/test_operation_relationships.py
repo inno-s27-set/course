@@ -5,7 +5,7 @@ import pytest
 
 from course_coverage import scheduled_events
 from plans import (HELPERS, check_targets, entry_requirements, export_nickel, load_registry,
-                   prepare_check, validate_operation)
+                   prepare_check, relationship_targets, validate_operation)
 from render.render_prerequisites import trace
 
 DESIGN = HELPERS.parent
@@ -302,8 +302,8 @@ def test_parent_selects_relationships(tmp_path, registry):
     validate(op, True, registry)
     prepare_check(question, registry)
     items, levels = check_targets(question)
-    assert items + levels == op["practises"]
-    assert question["operations"][1]["knowledge"] == op["knowledge"]
+    assert items + levels == list(relationship_targets(op, "practises"))
+    assert question["operations"][1]["assesses"] == op["practises"]
     for invalid in (source.replace("practises =", "assesses ="),
                     source.replace("requires = {}, assesses =", "requires = {}, introduces ="),
                     source.replace("requires = {}, assesses =", "assesses ="),

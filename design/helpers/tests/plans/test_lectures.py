@@ -132,7 +132,7 @@ class LectureTests(PlanTestCase):
                 self.assertTrue(all(entry[key] for key in ("subject", "method", "level", "slide-id")))
         self.assertEqual([e["slide-id"] for e in steps[3]["coverage"]], ["filter", "join", "refresh"])
         self.assertEqual([op["role"] for op in steps[3]["operations"]], ["introduce"] * 3)
-        self.assertEqual(steps[3]["operations"][0]["requires"], ["CONCEPT@TOPIC:database//composite-key"])
+        self.assertEqual(steps[3]["operations"][0]["requires"]["knowledge"]["apply"], ["CONCEPT@TOPIC:database//composite-key"])
         self.assertIn("tradeoff", steps[4]["coverage"][-1])
         self.assertEqual(steps[-1]["teaching"]["CONCEPT@TOPIC:testing//test-oracle"], "guided")
 

@@ -137,14 +137,14 @@ Incidental tool use earns no practice credit.
   - Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case
   - Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
   - Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+- **Additional** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · explain
+  - Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
+    Reveal only the container IDs first.
 - **Additional** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · apply
   - Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
     Reveal only the container IDs first.
   - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//predict-outcomes](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Additional** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · explain
-  - Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
-    Reveal only the container IDs first.
 - **Undecided** · `LVL@CMP:recover-service//capture-baseline/basic`
   - Practice · [W3 lab · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup](../../../../labs/lab-03/lab/exercises/exercise-01/exercise.ncl) · planned · guided
   - Check · [W3 lab checkpoint · OP@LAB-03//EX-01//CHECK:baseline//show](../../../../labs/lab-03/lab/exercises/exercise-01/exercise.ncl) · planned · guided
@@ -229,9 +229,9 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   Reveal only the container IDs first.
   - Earlier this week — Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
     Separate container identity from process uptime.
-- **Unsupported in mappings** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · apply — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
-  Reveal only the container IDs first.
 - **Unsupported in mappings** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · explain — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
+  Reveal only the container IDs first.
+- **Unsupported in mappings** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · apply — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
   Reveal only the container IDs first.
 - **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//named-volume` · recognize — Requirement · [W3 lecture · OP@PLAN-03//ACT:predict-source//identify-volume](../../../../lectures/lecture-03/session.ncl) · planned · Ask what evidence would distinguish a disconnected volume from deletion.
 - **Unsupported in mappings** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.
@@ -375,7 +375,7 @@ See [course progression](../../../curriculum/progression.md) for introductions, 
 
 | Knowledge                                                                                                                       | Action         | Support | What students practise                                                                                                                               |
 | ------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [A container keeps its writable layer across restarts](../../../../wiki/containers/storage.md#restart-preserves-writable-layer) | apply, explain | Guided  | Mark surviving records after each intervention.                                                                                                      |
+| [A container keeps its writable layer across restarts](../../../../wiki/containers/storage.md#restart-preserves-writable-layer) | explain, apply | Guided  | Mark surviving records after each intervention.                                                                                                      |
 | [A replacement can reuse mounted data](../../../../wiki/containers/storage.md#replacement-reuses-mounted-data)                  | apply          | Guided  | Compare the two supplied lookup results.                                                                                                             |
 | [Container writable layer](../../../../wiki/containers/storage.md#container-writable-layer)                                     | apply          | Guided  | Predict the database ID and Ada’s choice after restart and replacement.                                                                              |
 | [A container keeps its writable layer across restarts](../../../../wiki/containers/storage.md#restart-preserves-writable-layer) | apply          | Guided  | Predict the database ID and Ada’s choice after restart and replacement.                                                                              |

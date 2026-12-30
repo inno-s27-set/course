@@ -3,7 +3,7 @@ import pytest
 
 from course_coverage import analyze, scheduled_events
 from plans import (HELPERS, check_targets, check_tools, operation_tools, entry_requirements, export_nickel, load_registry,
-                   prepare_check, validate_operation)
+                   prepare_check, relationship_targets, validate_operation)
 from render.progression import occurrences, preparation_gaps, weekly_outcomes
 from render.render_coverage import describe
 from render.render_scope import teaching_rows
@@ -51,11 +51,12 @@ def test_trace_operations_and_count_each_assessment_once(example):
     validate_operation(op, "student", "probe")
     check = example["exercise"]["checkpoint"]["checks"][0]
     first, last = check["operations"]
-    item = last["knowledge"][0]["item"]
-    first.update(knowledge=[dict(item=item, actions=["recall"])], assesses=[item, op["practises"][-1]])
+    knowledge = last["assesses"]["knowledge"]
+    item = knowledge["recognize"][0]
+    first.update(assesses=dict(knowledge=dict(recall=[item]), levels=op["practises"]["levels"]))
     check.update(checkpoint="EX@LAB-04//EX-03", guidance="independent")
     prepare_check(check, registry)
-    assert check_targets(check) == ([k["item"] for k in last["knowledge"]], op["practises"][-1:])
+    assert check_targets(check) == ([item, *knowledge["apply"]], op["practises"]["levels"])
     activity.update(exercise=check["checkpoint"], id="ACT@LAB-04//EX-03//probe")
     plan = dict(id="PLAN-04", week=4, activities=[activity], checks=[check],
                 exercises={check["checkpoint"]: {}})
@@ -69,8 +70,8 @@ def test_trace_operations_and_count_each_assessment_once(example):
     assert demands[0].path[0].actions == ("recall", "recognize", "explain")
     assert all([e.role for e in d.earlier] == ["practise"] for d in demands)
     assert not any(e.item.startswith("TOOL@") for e in course.events)
-    assert [e.role for e in course.events if e.item in op["requires"]] == ["assume", "assume"]
-    assert entry_requirements([activity]) == op["requires"]
+    assert [e.role for e in course.events if e.item in relationship_targets(op, "requires")] == ["assume", "assume"]
+    assert entry_requirements([activity]) == list(relationship_targets(op, "requires"))
     row, = [r for r in teaching_rows(plan) if r.column == "assessment"]
     assert len(row.refs) == 3
     assert "recognize, explain" in "\n".join(weekly_outcomes(plan))
@@ -89,8 +90,10 @@ def test_role_and_tool_boundaries(example):
     plan = dict(id="PLAN-04", week=4, lecture=dict(activities=[step]), **{"quiz-questions": [check]})
     check["kind"] = "Quiz"
     op["role"] = "introduce"
-    op["introduces"] = op.pop("practises")
-    level = op["introduces"][-1]
+    targets = op.pop("practises")
+    knowledge = targets["knowledge"]
+    op["introduces"] = dict(knowledge=knowledge["recognize"] + knowledge["apply"], levels=targets["levels"])
+    level = op["introduces"]["levels"][-1]
     course = analyze({4: plan})
     assert [e.role for e in course.events if e.item == level] == ["check", "introduce"]
     assert not any(e.item.startswith("TOOL@") and e.at["location"] == "quiz" for e in course.events)
@@ -98,23 +101,25 @@ def test_role_and_tool_boundaries(example):
     assert tested.path[0].at["timing"] == "quiz-start"
     assert not tested.earlier
     step["actor"] = "staff"
-    op["introduces"].append(PROBE)
+    op["introduces"]["levels"].append(PROBE)
     assert "No practice mapped" in "\n".join(weekly_outcomes(plan))
     assert any(e.role == "demonstrate" and e.item in operation_tools(op) for e in scheduled_events(plan))
     step["actor"] = "student"
     op["role"] = "assume"
-    op["requires"].extend(op.pop("introduces"))
+    op["requires"]["levels"] = op.pop("introduces")["levels"]
+    op["requires"]["knowledge"]["apply"] = knowledge["apply"]
+    op["requires"]["knowledge"]["recognize"].extend(knowledge["recognize"])
     op["practises"] = []
     assert [e.role for e in scheduled_events(plan) if e.item == level
             and e.at["location"] == "lecture"] == ["assume"]
-    assert set(entry_requirements([step])) == set(op["requires"])
+    assert set(entry_requirements([step])) == set(relationship_targets(op, "requires"))
 
 
 def test_invalid_solution_objectives(example):
     check = example["quiz"]["checks"][0]
     first, last = check["operations"]
     registry = load_registry(HELPERS.parent)
-    for change in [dict(knowledge=last["knowledge"] * 2), dict(competencies=["LVL@unknown"]),
+    for change in [dict(assesses=dict(levels=last["assesses"]["levels"] * 2)), dict(competencies=["LVL@unknown"]),
                    dict(requires=last["assesses"]), dict(id=first["id"]),
                    dict(knowledge=[dict(item=registry["tools"]["curl"], actions=["apply"])])]:
         with pytest.raises(ValueError):
@@ -127,7 +132,7 @@ def test_validation_uses_supplied_registry(example):
     registry = load_registry(HELPERS.parent)
     activity = example["activity"].copy()
     del activity["support"]
-    level = activity["operations"][0]["practises"][-1]
+    level = activity["operations"][0]["practises"]["levels"][-1]
     registry["levels"].remove(level)
     with pytest.raises(ValueError, match="Unknown or conflicting operation references"):
         validate_activity(activity, False, "ACT@LAB-04//EX-03//probe", registry)
@@ -157,7 +162,7 @@ def test_route_demo_accepts_equivalent_methods_without_testing_tools():
     assert "time, path and response status" in match["result"]
     assert "only the laptop fails" in diagnose["action"]
     assert "VM success rules out loopback-only publication" in diagnose["result"]
-    assert diagnose["knowledge"][0]["actions"] == ["apply"]
+    assert set(diagnose["assesses"]["knowledge"]) == {"apply"}
     assert all(not operation_tools(op) for op in (explain, diagnose))
     assert "Accept other methods, tools and orders" in "\n".join(instructor_checkpoint(exercise))
 
@@ -181,9 +186,8 @@ def test_tool_roles(example, actor, role, expected, guidance):
     step.update(actor=actor, support="Activity instructions")
     op, = step["operations"]
     op.update(role=role, practises=[PROBE])
-    del op["knowledge"]
     if role == "assume":
-        op["requires"].append(op["practises"].pop())
+        op["requires"]["levels"] = [op["practises"].pop()]
     if actor == "staff":
         op["introduces"] = op.pop("practises")
     assert operation_tools(op) == [CURL]
@@ -207,7 +211,7 @@ def test_assessed_tool_occurrences(example):
     plan = {"id": "PLAN-04", "checks": [check]}
     first, last = check["operations"]
     for op in (first, last):
-        op["assesses"].append(PROBE)
+        op["assesses"].setdefault("levels", []).append(PROBE)
     assert check_tools(check) == ([CURL], True)
     assert check_tools(dict(operations=[])) == ([], False)
     with pytest.raises(ValueError, match="tested-tools"):

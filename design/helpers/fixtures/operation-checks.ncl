@@ -3,12 +3,13 @@ let r = import "../../registry.ncl" in
 let step = {
   action = "Locate the request in the event log.",
   result = "The event has the same path and request ID.",
-  knowledge = [
-    { item = r.concepts.published-port, actions = ["recognize", "explain"] },
-    { item = r.principles.loopback-only-publication, actions = ["apply"] },
-  ],
-  assesses = { concepts = [r.concepts.published-port], principles = [r.principles.loopback-only-publication], levels = [r.competencies.trace-behavior.indicators.match-events.levels.basic] },
-  requires = { concepts = [r.concepts.loopback-address] },
+  assesses = {
+    knowledge.recognize = [r.concepts.published-port],
+    knowledge.explain = [r.concepts.published-port],
+    knowledge.apply = [r.principles.loopback-only-publication],
+    levels = [r.competencies.trace-behavior.indicators.match-events.levels.basic]
+  },
+  requires = { knowledge.recognize = [r.concepts.loopback-address] },
 }
 in
 let question = {
@@ -24,7 +25,7 @@ let question = {
   limitations = "A tunnel cannot establish direct access.",
   operations-order = ["send", "match"],
   operations = {
-    send = { requires = {}, assesses = { concepts = [r.concepts.published-port] }, action = "Request the page.", result = "The server returns the page." },
+    send = { requires = {}, assesses = { knowledge.recognize = [r.concepts.published-port] }, action = "Request the page.", result = "The server returns the page." },
     "match" = step,
   },
 }
@@ -58,7 +59,7 @@ in
           action = "Read the endpoint in the supplied request.",
           result = "The client uses the published port.",
           requires = {},
-          assesses = { concepts = [r.concepts.published-port] },
+          assesses = { knowledge.recognize = [r.concepts.published-port] },
         },
         "match" = step,
       },

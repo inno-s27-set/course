@@ -55,13 +55,14 @@ class OperationLevelTests(unittest.TestCase):
 
     def test_reject_whole_competencies_and_invalid_references(self):
         op = self.step["operations"][1]
-        op["practises"].remove(BASIC)
-        op["requires"] = ["CMP:inspect-stored-state"]
-        with self.assertRaisesRegex(ValueError, "operation references"):
+        op["practises"]["levels"].remove(BASIC)
+        op["requires"] = dict(levels=["CMP:inspect-stored-state"])
+        with self.assertRaisesRegex(ValueError, "Invalid levels"):
             validate_operation(op, "student", "follow-query")
+        op["requires"] = {}
         for field in ("requires", "introduces", "practises"):
             with self.assertRaisesRegex(ValueError, "Invalid level reference|operation references"):
                 validate_operation(dict(op, **{field: ["LVL@CMP:inspect-stored-state//missing/basic"]}),
                                    "student", "follow-query")
         with self.assertRaisesRegex(ValueError, "conflicting"):
-            validate_operation(dict(op, requires=[BASIC], practises=op["practises"] + [BASIC]), "student", "follow-query")
+            validate_operation(dict(op, requires=[BASIC], practises=dict(op["practises"], levels=[BASIC])), "student", "follow-query")

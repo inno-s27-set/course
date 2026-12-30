@@ -210,13 +210,13 @@ class KnowledgeDemandTests(unittest.TestCase):
                     checks=self.checks)
         course = analyze({3: plan})
         restart = self.registry["principles"]["restart-preserves-writable-layer"]
-        basic = self.checks[1]["operations"][0]["assesses"][-1]
+        basic = self.checks[1]["operations"][0]["assesses"]["levels"][-1]
         self.assertIn(basic, self.registry["levels"])
-        self.assertEqual(self.checks[0]["operations"][0]["assesses"], [REUSE])
+        self.assertEqual(self.checks[0]["operations"][0]["assesses"]["knowledge"]["apply"], [REUSE])
         self.assertEqual([(e.item, e.role, e.actions) for e in course.events], [
-            (restart, "assume", ()),
+            (restart, "assume", ("recall",)),
             (VOLUME, "introduce", ()),
-            (REUSE, "practise", ("apply", "explain")),
+            (REUSE, "practise", ("explain", "apply")),
             (basic, "practise", ()),
             (REUSE, "check", ("apply",)),
             (VOLUME, "check", ("recognize",)),
@@ -231,7 +231,7 @@ class KnowledgeDemandTests(unittest.TestCase):
         for event in (practice, prediction):
             self.assertEqual(event.guidance, "guided")
             self.assertEqual(event.performance, "unknown")
-        self.assertIn("knowledge apply, explain", describe(practice))
+        self.assertIn("knowledge explain, apply", describe(practice))
         self.assertIn("changed case", describe(practice))
 
     def test_lab_and_checkpoint(self):
@@ -246,12 +246,12 @@ class KnowledgeDemandTests(unittest.TestCase):
         demand, = [d for d in course.demands if d.path[0] is check]
         self.assertEqual(demand.earlier, [practice])
         self.assertEqual(practice.at["location"], "lab")
-        self.assertEqual(practice.actions, ("apply", "explain"))
+        self.assertEqual(practice.actions, ("explain", "apply"))
         self.assertEqual(check.actions, ("apply",))
 
     def test_knowledge_maps_are_rejected(self):
         op = self.activity["operations"][1]
-        for item in (self.registry["tools"]["docker"], self.checks[1]["operations"][0]["assesses"][-1],
+        for item in (self.registry["tools"]["docker"], self.checks[1]["operations"][0]["assesses"]["levels"][-1],
                      self.registry["concepts"]["bind-mount"]):
             with self.subTest(item=item), self.assertRaisesRegex(ValueError, "knowledge"):
                 validate_operation(dict(op, knowledge={item: ["apply"]}), "student", "predict")

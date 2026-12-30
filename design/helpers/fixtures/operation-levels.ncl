@@ -14,7 +14,7 @@ let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
       result = "The selected key identifies Ana in poll 17.",
       role = "introduce",
       requires = {},
-      introduces = { levels = [r.competencies.inspect-stored-state.indicators.select-record.levels.basic], concepts = [r.concepts.composite-key] },
+      introduces = { levels = [r.competencies.inspect-stored-state.indicators.select-record.levels.basic], knowledge = [r.concepts.composite-key] },
     },
     follow-query = {
       action = "Compare the supplied rows before and after the switch and explain the change.",
@@ -22,21 +22,20 @@ let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
       role = "guided",
       requires = {},
       practises = {
-        principles = [
+        knowledge.apply = [
           r.principles.latest-accepted-update
         ],
         levels = [
           rows.basic
         ]
       },
-      knowledge = [{ item = r.principles.latest-accepted-update, actions = ["apply"] }],
     },
     check-other-poll = {
       action = "Choose the comparison keys for poll 18 without hints and justify why its rows rule out a second update.",
       result = "The comparison isolates poll 18 and shows no change.",
       role = "independent",
       practises = {},
-      requires = { levels = [rows.intermediate], concepts = [r.concepts.composite-key] },
+      requires = { levels = [rows.intermediate], knowledge.apply = [r.concepts.composite-key] },
     },
   },
 } | c.activity

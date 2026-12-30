@@ -247,7 +247,7 @@ class ActivityTests(PlanTestCase):
         self.assertEqual(repair[0]["practises"], [])
         self.assertIn("Recreate", repair[1]["action"])
         self.assertEqual(repair[1]["role"], "guided")
-        self.assertIn("LVL@CMP:recover-service//inspect-mount/basic", repair[1]["practises"])
+        self.assertIn("LVL@CMP:recover-service//inspect-mount/basic", repair[1]["practises"]["levels"])
         probe, retest = plans["staging"]["activities"][1:]
         inspection = next(op for op in probe["operations"] if op["key"] == "inspect-publication-route")
         self.assertEqual(inspection["role"], "assume")

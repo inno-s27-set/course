@@ -193,7 +193,7 @@ class ReviewTests(unittest.TestCase):
         title, body = db.execute("SELECT title,body FROM item WHERE id=?", (key,)).fetchone()
         self.assertEqual(title, "Oral explanation")
         self.assertIn("recognize, explain", body)
-        self.assertIn(check["operations"][1]["assesses"][-1], body)
+        self.assertIn(check["operations"][1]["assesses"]["levels"][-1], body)
         self.assertEqual([r[0] for r in db.execute("SELECT cmp FROM mapping WHERE item=?", (key,))],
                          ["CMP:trace-behavior"])
         guide = render_pilot(self.pilot)

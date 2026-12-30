@@ -55,13 +55,14 @@ def test_printed_evidence_and_repeated_targets():
 
     question = export_nickel(HELPERS / "fixtures/operation-checks.ncl")["quiz"]["checks"][1]
     first, last = question["operations"]
-    basic = last["assesses"][-1]
+    basic = last["assesses"]["levels"][-1]
     higher = basic.removesuffix("basic") + "intermediate"
     first.update(requires=[basic], assesses=[higher])
-    last["assesses"].append(higher)
+    last["assesses"]["levels"].append(higher)
     registry = load_registry(HELPERS.parent)
     prepare_check(question, registry)
-    assert check_targets(question) == ([k["item"] for k in last["knowledge"]], [higher, basic])
+    knowledge = last["assesses"]["knowledge"]
+    assert check_targets(question) == (knowledge["recognize"] + knowledge["apply"], [higher, basic])
     assert check_tools(question) == ([], True)
     plan = {"id": "PLAN-04", "week": 4, "quiz-questions": [question]}
     course = analyze({4: plan})
@@ -89,7 +90,7 @@ def test_printed_evidence_and_repeated_targets():
 def test_invalid_quiz_targets(tmp_path, fields):
     path = tmp_path / "quiz.ncl"
     fixture = (HELPERS / "fixtures/operation-checks.ncl").read_text().replace("../../", f"{HELPERS.parent}/")
-    original = 'requires = {},\n          assesses = { concepts = [r.concepts.published-port] }'
+    original = 'requires = {},\n          assesses = { knowledge.recognize = [r.concepts.published-port] }'
     assert original in fixture
     path.write_text(fixture.replace(original, fields))
     with pytest.raises(ValueError):

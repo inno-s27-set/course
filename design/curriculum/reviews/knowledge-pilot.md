@@ -59,9 +59,9 @@ Ask students to label the originating host before running each command to see wh
 In [the database work](../../plans/plan/PLAN-07/README.md#operations-and-tools), `predict-switch-counts` asks for the tally after Ana switches from A to B in poll 17.
 Ben stays at A, giving 1/1.
 This applies the latest accepted update rule without requiring SQL.
-In `adapt-lookup` students keep poll 17 and change Ben's voter ID to Ana's.
+In `select-key` students identify the poll and voter, then in `adapt-lookup` they keep poll 17 and change Ben's voter ID to Ana's.
 Using the composite key is a requirement.
-The template already names both columns.
+The TA guidance reserves the template naming both columns for use after the unaided attempt.
 Even an individual attempt leaves independent choice of columns unresolved.
 
 The guided lecture operation `mark-affected-row` asks for the row and a reason when neither column alone suffices.
@@ -78,27 +78,34 @@ The `claim` prompt asks why a total alone can miss a wrong split, but its guidan
 **Leave open** a separate target for preserving the total.
 Ask whether students must justify the invariant or only use it while checking individual counts.
 
-## Which actions remain unresolved?
+## Review of the three unclassified links at `fb1299e`
 
-Seven operation links still have no classified action.
-The earlier predictions carry their own mappings.
+- **Lab 4, Exercise 2, `explain-destinations`** — Keep guided Explain for loopback.
+  After inspecting the binding, students identify whose loopback the SSH shell uses in `locate-loopback`.
+  They then explain why the assigned IP fails even from the VM itself.
+  Their reason must connect the VM’s loopback interface to the destinations excluded by the binding.
+  The supplied commands leave independent destination choice open.
+- **Lab 7, Exercise 2, `join-accounts`** — Remove the composite-key prerequisite.
+  The [guided comparison](../../plans/plan/PLAN-07/README.md#operations-and-tools) joins accounts by voter and compares saved rows.
+  The supplied lookup already names both filters.
+  Students can report which controls stayed unchanged without choosing a unique row by poll and voter again.
+  Keep the application requirement at `select-key` and check who chose the filters before help.
+- **Lab 7, Exercise 3, `group-filtered-choices`** — Remove the composite-key prerequisite.
+  Students group by poll and choice and repeat with the supplied poll 17 filter.
+  The handout prints the query and the TA guidance asks staff to wait for the prediction before offering it.
+  The extra A comes from poll 18 and the query never needs a voter ID.
+  The earlier `identify-latest` requires applying the latest update rule during diagnosis.
+  The separate `explain-counts` step in `filter-demo` samples an explanation of that rule.
 
-- In Week 3, `restart-postgresql`, `replace-postgresql` and `save-and-replace-in-staging` ask students to repeat commands and compare results.
-  Look for a prediction or a reason specific to that run before crediting another application or explanation.
-- In Week 4, `request-loopback` and `repeat-requests` leave open whether the student chose a destination using the rule or followed the supplied sequence.
-  Record the choice before showing the commands.
-- In Week 7, `join-accounts` uses voter identity and `group-filtered-choices` uses poll scope.
-  Neither step alone establishes that students need both columns to identify one choice.
-  Review the existing key requirements against the query the student actually writes.
+Keep the staging repeats and supplied network probes under review.
+Ask for a prediction or reason specific to the run before crediting further practice.
 
 ## Before wider use
 
 Extend the pilot one detailed week at a time after instructors compare the actual prompts, supplied answers and student work.
 Keep changed cases and guidance separate from actions.
 No prompt here establishes unaided Recall.
-A useful revision would distinguish a reviewed procedure with no reasoning requested from an unreviewed action.
-Both currently appear as unknown and neither earns credit.
-Keep the four actions and test that distinction before expanding the vocabulary.
+Record why a reviewed procedure supplies no evidence so the next reviewer can distinguish it from a prompt awaiting review.
 
 - **TASK-192** — Use [preparation to review](../progression.md#preparation-to-review) to check the timing of the network prompts and the earlier reuse explanation.
   Trace the Week 7 row choice from the guided lecture through the staff pgAdmin demonstration to the supplied psql query.

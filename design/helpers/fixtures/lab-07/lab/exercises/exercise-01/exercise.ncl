@@ -9,7 +9,7 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
       kind = 'Demonstration,
       guidance = "guided",
       operations-order = ["compare"],
-      operations.compare = { requires = {}, assesses = { concepts = [r.concepts.current-state-and-event-history] }, action = "Compare the choices with the events.", result = "Each voter has one final choice." },
+      operations.compare = { requires = {}, assesses.knowledge.apply = [r.concepts.current-state-and-event-history], action = "Compare the choices with the events.", result = "Each voter has one final choice." },
       expected = "Match each final choice to its event.",
       ta-instructions = "Use the supplied example.",
     },
@@ -51,11 +51,7 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
           result = "The trace shows the order of changes.",
           role = "guided",
           requires = {},
-          practises = {
-            concepts = [
-              r.concepts.current-state-and-event-history
-            ]
-          },
+          practises = { knowledge.recognize = [r.concepts.current-state-and-event-history] },
         },
       },
       minutes = 40,

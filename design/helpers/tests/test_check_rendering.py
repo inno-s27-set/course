@@ -27,7 +27,7 @@ def test_student_prompts_and_private_method(example):
     for op in (first, last):
         for field in ("action", "result"):
             assert op[field] in guide and op[field] not in student
-    assert "recognize, explain" in guide and last["assesses"][-1] in guide
+    assert "recognize, explain" in guide and last["assesses"]["levels"][-1] in guide
 
 
 def test_brief_shows_draft_instructions_and_preserves_quiz_needs(example):

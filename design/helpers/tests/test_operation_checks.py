@@ -32,13 +32,13 @@ def test_ordered_solution_and_software_ownership():
     assert probe["software-need"] and paper["no-software"]
     assert probe["operations"][0]["id"] == "OP@QUIZ-04//CHECK:probe//read"
     activity, = data["activity"]["operations"]
-    for field in ("knowledge", "requires"):
-        assert activity[field] == step[field]
-    assert step["knowledge"][0]["item"] == "CONCEPT@TOPIC:networking//published-port"
-    assert step["knowledge"][1]["item"].startswith("PRIN@")
+    assert activity["requires"] == step["requires"]
+    knowledge = step["assesses"]["knowledge"]
+    assert knowledge["recognize"] == knowledge["explain"] == ["CONCEPT@TOPIC:networking//published-port"]
+    assert knowledge["apply"][0].startswith("PRIN@")
     assert step["assesses"] == activity["practises"]
-    assert step["assesses"][-1:] == ["LVL@CMP:trace-behavior//match-events/basic"]
-    assert step["requires"] == ["CONCEPT@TOPIC:networking//loopback-address"]
+    assert step["assesses"]["levels"] == ["LVL@CMP:trace-behavior//match-events/basic"]
+    assert step["requires"]["knowledge"]["recognize"] == ["CONCEPT@TOPIC:networking//loopback-address"]
     assert "tools" not in step and "tools" not in activity
 
 
@@ -86,19 +86,18 @@ def test_formats(tmp_path, kind):
     ('["send", "match"]', '["match"]'),
     ('["send", "match"]', '["send", "send"]'),
     ('["send", "match"]', '["send", "other"]'),
-    ('r.principles.loopback-only-publication', 'r.concepts.published-port & { note = "alias" }'),
+    ('[r.principles.loopback-only-publication]', '[r.principles.loopback-only-publication, r.principles.loopback-only-publication & { note = "alias" }]'),
     ('r.principles.loopback-only-publication', 'r.principles.missing'),
     ('r.concepts.published-port', 'r.tools.curl'),
     ('r.concepts.published-port', '"CONCEPT@TOPIC:networking//missing"'),
-    ('["recognize", "explain"]', '[]'),
-    ('["recognize", "explain"]', '["recall", "recall"]'),
-    ('["recognize", "explain"]', '["guess"]'),
+    ('knowledge.recognize = [r.concepts.published-port]', 'knowledge.recognize = "published-port"'),
+    ('knowledge.recognize', 'knowledge.guess'),
     ('[r.concepts.loopback-address]', '[r.tools.curl]'),
     ('[r.concepts.loopback-address]', '[r.concepts.published-port]'),
     ('indicators.match-events.levels.basic', 'indicators.match-events'),
     (LEARNING_SOURCE, f'(std.record.update "competencies" [r.tools.curl] {LEARNING_SOURCE})'),
     (LEARNING_SOURCE, f'(std.record.update "requires" [r.tools.curl] {LEARNING_SOURCE})'),
-    (LEARNING_SOURCE, f'(std.record.update "knowledge" (step.knowledge @ step.knowledge) {LEARNING_SOURCE})'),
+    (LEARNING_SOURCE, f'(std.record.update "knowledge" (step.assesses.knowledge) {LEARNING_SOURCE})'),
 ])
 def test_invalid_contracts(tmp_path, old, new):
     with pytest.raises(ValueError):
