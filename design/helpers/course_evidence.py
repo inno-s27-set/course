@@ -197,7 +197,7 @@ class CourseEvidence:
                 position TEXT, scope TEXT, scope_id TEXT, support TEXT, source TEXT,
                 performance TEXT, changed_case INTEGER, reason TEXT, point TEXT);
             CREATE VIEW evidence AS
-                SELECT e.*, coalesce(json_extract(e.point, '$.actor'), a.actor,
+                SELECT e.rowid display_order, e.*, coalesce(json_extract(e.point, '$.actor'), a.actor,
                                     CASE WHEN p.id IS NOT NULL THEN 'student' END) actor,
                        coalesce(a.source, p.source) schedule_source,
                        CASE WHEN r.item IS NOT NULL THEN 1 ELSE 0 END reviewed,

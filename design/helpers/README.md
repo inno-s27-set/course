@@ -37,6 +37,7 @@ The [quiz contract](../assessment/quiz.ncl) defines the fields for each question
 - [Weekly planning review](#weekly-planning-review)
   - [Review the two pilots together](#review-the-two-pilots-together)
   - [Record a judgment or rehearsal](#record-a-judgment-or-rehearsal)
+- [Export the public curriculum dataset](#export-the-public-curriculum-dataset)
 - [Compare course evidence](#compare-course-evidence)
 - [Review preparation before use](#review-preparation-before-use)
 - [Review topic coverage by week](#review-topic-coverage-by-week)
@@ -1015,6 +1016,49 @@ Repeat the affected review or walkthrough before updating the revision.
   Record a successful run as `verdict = "passed"`.
   A passing run must cover every activity within budget and leave no unresolved deviations.
   Retain sensitive traces in the private repository.
+
+## Export the public curriculum dataset
+
+Run the [exporter](export_explorer.py) from the repository root with the same checkouts as the preparation review.
+Each build validates the serialized JSON against [contract version 1](explorer/contract.py) and generates [TypeScript interfaces](explorer/dataset.ts) from the same fields.
+Commit the interfaces alongside contract changes.
+The snapshot is an intermediate build product.
+Use `--output` to inspect a copy or compare it with a fresh build.
+
+```sh
+uv run python -B design/helpers/export_explorer.py --output /tmp/course.json
+uv run python -B design/helpers/export_explorer.py --check --output /tmp/course.json
+```
+
+Without `--output`, the build validates the snapshot in memory.
+Use `--check` to check the interfaces without writing files.
+Increment the literal `version` for incompatible changes and update consumers together.
+
+- `entities` owns each catalogue, schedule and unresolved ID once.
+  Follow `relations` from origin to target for topic membership, containment, indicator levels, tools, competency mappings and prerequisites.
+  Each `source` is a Markdown path relative to the course checkout.
+  Readers need that checkout to open it.
+- `weeks` records review scope and `mappings` contains only positive weekly teaching roles.
+  A missing role is a gap only when the week's `reviewed` list includes the item.
+  Otherwise its coverage is unknown.
+  `decisions` compares knowledge actions or indicator expectations with the scheduled evidence.
+  `checks` preserves classifications and incomplete mappings even when no target is known.
+- `events` follows preparation display order.
+  Each event identifies its week and owner, operation number (zero when absent), exact item, actions, tool level when applicable, guidance and evidence stream.
+  IDs hash the public location, operation ordinal, item, role, level, stream and repetition number.
+  Repeated operations keep separate IDs.
+  Empty support means no public detail is supplied.
+- `findings` groups trigger event IDs for each demand path, including repeated targets in a check.
+  Read the path from the demand to the required item.
+  Use the earlier, later and uncertain event IDs for precedence.
+  Display order alone cannot establish it.
+  Unresolved endpoints have their own entities and cycles remain explicit.
+
+Project only approved public fields from [shared course evidence](course_evidence.py).
+Keep private quiz operations, answer keys, sampling notes, staff instructions, student records and filesystem paths out of the payload.
+A quiz contributes its public check ID, classification and target metadata with a generic title.
+Teaching support comes only from lectures and labs.
+The [export tests](tests/test_explorer_export.py) check private-field isolation, reference integrity and agreement with the analyses.
 
 ## Compare course evidence
 
