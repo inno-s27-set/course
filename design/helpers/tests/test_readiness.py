@@ -60,13 +60,13 @@ class ReadinessTests(unittest.TestCase):
 
         self.assertEqual(gaps(), [])
         del question["operations"][0]["tools"]
-        del check["operations"][0]["tools"]
+        check["operations"][0]["assesses"] = ["CMP:recover-service"]
         self.assertEqual(gaps(), [f"{question['id']} assessed tools unknown", f"{check['id']} assessed tools unknown"])
         self.profiles[check["id"]] = ["Proposed", "Practice"]
         self.assertEqual(gaps(), [f"{question['id']} assessed tools unknown"])
 
     def test_unknown_tools_and_incomplete_coverage(self):
-        del self.plan["activities"][0]["operations"][0]["tools"]
+        self.plan["activities"][0]["operations"][0]["practises"] = ["CMP:recover-service"]
         self.plan["activities"][0].pop("exercise")
         _, _, activities, software = design_gaps(self.plan, self.profiles)
         self.assertIn("ACT@LAB-03//EX-01//baseline lacks tools for OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup", activities)

@@ -121,7 +121,6 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   No tool execution.
   - Earlier weeks — Check · [W4 quiz · OP@QUIZ-04//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Select a query separating missing data from display failure · Printed choices under design/assessment/assessment.md#L166-L178.
     No tool execution.<br>Introduction · [W7 lecture · ACT@PLAN-07//lookup](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
-    Show how to refresh after a committed change.<br>Introduction · [W7 lecture · OP@PLAN-07//ACT:lookup//join-accounts](../../../../lectures/lecture-07/session.ncl) · planned · Leave a copy of this lookup available for the lab.
     Show how to refresh after a committed change.
 - **Unknown mapping** · `CMP:reconcile-metric` · level unknown — Check · [W8 quiz · OP@QUIZ-08//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply · Compute per-choice counts after a switch · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution.
@@ -144,7 +143,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     No tool execution.<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Check · [W6 quiz · OP@QUIZ-06//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
     No tool execution.<br>Check · [W6 quiz · OP@QUIZ-06//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
     No tool execution.<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned<br>Check · [W7 quiz · OP@QUIZ-07//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Trace handler to service · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Practice · [W7 lab · OP@LAB-07//EX-01//ACT:start//reload-and-match](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-01//CHECK:baseline-check//match-request](../../../../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+    No tool execution.
 - **Unknown mapping** · `CMP:evaluate-check` · level unknown — Check · [W8 quiz · OP@QUIZ-08//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply · Select an input distinguishing two counting rules · Printed choices under design/assessment/assessment.md#L166-L178.
   No tool execution.
 - **Prior weeks** · `CONCEPT@TOPIC:testing//test-oracle` · apply — Check · [W8 quiz · OP@QUIZ-08//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply · Select an input distinguishing two counting rules · Printed choices under design/assessment/assessment.md#L166-L178.

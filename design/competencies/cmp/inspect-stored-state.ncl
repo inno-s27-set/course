@@ -1,11 +1,54 @@
+let topics = (import "../../../wiki/registry.ncl").topics in
 {
   key = "inspect-stored-state",
   title = "Inspect stored state for a specific case",
   status = "proposed",
   description = "The student can choose and inspect the stored data that would test a prediction about an application action.",
   rationale = "A maintainer needs to distinguish a lost update from a display problem before changing the storage code.",
-  indicators-order = ["select-record", "compare-rows", "interpret-row", "join-records"],
+  indicators-order = ["select-record", "compare-rows", "interpret-row", "join-records", "query-psql", "query-pgadmin"],
   indicators = {
+    query-pgadmin = {
+      action = "Run a read-only query in pgAdmin",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [topics.database.tools.pgadmin],
+          performance = "Execute a prepared statement in the pgAdmin Query Tool and locate the returned rows.",
+          evidence = "Show the selected statement and its Data Output columns and values.",
+        },
+        intermediate = {
+          tools = [topics.database.tools.pgadmin],
+          performance = "Adapt a pgAdmin query for a different poll and check the selected database.",
+          evidence = "Show the database connection, edited filter and matching output grid.",
+        },
+        advanced = {
+          tools = [topics.database.tools.pgadmin],
+          performance = "Investigate inconsistent results across pgAdmin Query Tool tabs.",
+          evidence = "Compare connection and transaction state and rerun a controlled lookup in each tab.",
+        },
+      },
+    },
+    query-psql = {
+      action = "Run a read-only query in psql",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [topics.database.tools.psql],
+          performance = "Run a prepared query at the psql prompt and capture its result.",
+          evidence = "Show the executed statement and the returned columns and rows or empty result.",
+        },
+        intermediate = {
+          tools = [topics.database.tools.psql],
+          performance = "Adapt a lookup in psql for another voter while retaining the poll filter.",
+          evidence = "Show the revised predicate and returned poll, voter and choice in the transcript.",
+        },
+        advanced = {
+          tools = [topics.database.tools.psql],
+          performance = "Investigate conflicting psql reads across transactions.",
+          evidence = "Show connection details, transaction boundaries and repeated keyed queries that isolate a stale snapshot.",
+        },
+      },
+    },
     select-record = {
       action = "Choose a record that distinguishes outcomes",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },

@@ -9,7 +9,7 @@ import re
 
 from format_views import format_page
 from plans import (CURRICULUM, HELPERS, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
-                   tool_claims, validate_operation_tools, load_registry, operation_tools, operation_ref_for_step, scheduled, validate_operation, wiki_path)
+                   tool_claims, unresolved_tools, validate_operation_tools, load_registry, operation_tools, operation_ref_for_step, scheduled, validate_operation, wiki_path)
 from render.render_competencies import load_competencies
 
 OUTPUT = CURRICULUM / "tools.md"
@@ -64,8 +64,7 @@ def coverage(plan, profiles, tools):
     registry = load_registry(HELPERS.parent)
 
     def record_operation(op, source, operation, guidance, category):
-        selection = op.get("tools")
-        if selection is None:
+        if unresolved_tools(op):
             unknown.add(category)
             uses.append(Use(category, None, source, guidance, operation))
         claims = list(tool_claims(op, registry))
@@ -77,7 +76,7 @@ def coverage(plan, profiles, tools):
             role = {"requires": "Assumed", "introduces": "Demonstrated",
                     "practises": "Practised", "assesses": category}[claim.relationship]
             context = f"{claim.relationship} {claim.level} · {claim.kind}"
-            if len(claim.choices) != 1:
+            if len(claim.choices) != 1 or category == "Practice check":
                 names = ", ".join(tools[t] for t in claim.choices)
                 uses.append(Use("Evidence", None, source, " · ".join(filter(None, (
                     role, guidance, context, names))), operation, claim.level))
@@ -107,6 +106,8 @@ def coverage(plan, profiles, tools):
             if kind in ASSESSMENT:
                 guidance = check.get("guidance", "guidance unknown")
                 record_assessment(check, ASSESSMENT[kind], f"{status}, {guidance}")
+            elif kind == "Practice" and all("tools" not in op for op in check["operations"]):
+                record_assessment(check, "Practice check", f"{status}, {check.get('guidance', 'guidance unknown')}")
             elif any(c.relationship == "assesses" and c.choices
                      for op in check["operations"] for c in tool_claims(op, registry)):
                 raise ValueError(f"Unexpected assessed tools for {key}")
@@ -260,16 +261,16 @@ def render(plans, data, root=None):
         "New interfaces counts distinct first exposures only when earlier coverage is complete.",
         "Reuse requires a positive record in an earlier week.",
         "Each level contributes every tool it declares. Legacy client bindings still appear for levels with empty lists.",
-        "Individual practical checks sample students. They do not establish use by everyone.", "",
+        "Week 1 Docker practice is conditional on installation. A shell lookup failure gives no Docker evidence. Individual practical checks sample students. They do not establish use by everyone.", "",
         "## Weekly summary", "",
         "| " + " | ".join(columns) + " |", "|" + " --- |" * len(columns), *weekly, "",
         "## Environment", "",
-        "Only definite operation selections count here. Optional probes need no installation.",
+        "This legacy inventory shows only explicit selections. Weeks 1, 3 and 7 now use level declarations, so their environment inventories are unknown here.",
         "A service or wrapper may already be supplied. Private quiz solutions are excluded.",
         "Lecture summaries record exposure only. Environment use alone earns no learning credit.", "",
         "| Week | Staff | Students | Practical checks | Optional |", "| --- | --- | --- | --- | --- |",
-        *environments, "", "## Alternatives and supplied evidence", "",
-        "A choice requires one client. Saved or supplied evidence requires no client for that performance.", "",
+        *environments, "", "## Practice checks, alternatives and tool-free evidence", "",
+        "Practice checks do not count as individual samples. Tool-free levels require no interface. A legacy choice requires one client. Saved or supplied evidence requires no client for that performance.", "",
         *(other or ["None recorded."]), "",
         "## Selections and prerequisites", "",
         "Warnings look for earlier practice with the same interface and exact level. Quiz selections are private.",

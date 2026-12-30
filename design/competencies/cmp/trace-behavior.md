@@ -78,3 +78,23 @@ These proposals do not change grading rules.
   **Evidence.**
   Confirmed agreements, observed mismatch and the unobserved interval.
   **Tools.** None
+
+### Correlate a page response with the serving revision (`match-response`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Match the supplied response identifier to a request log and compare its revision label with the recorded checkout.
+  **Evidence.**
+  Show the shared request ID, logged label and checkout identifier.
+  **Tools.** None
+- **Intermediate.**
+  Select a request from a different page load and justify which revision label belongs to it.
+  **Evidence.**
+  Show the selected response and matching event alongside other candidate events.
+  **Tools.** None
+- **Advanced.**
+  Bound revision claims when several instances serve a page.
+  **Evidence.**
+  Group matched responses by instance and revision, flagging missing events and unverified labels.
+  **Tools.** None

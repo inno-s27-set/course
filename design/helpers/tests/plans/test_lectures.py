@@ -102,8 +102,7 @@ class LectureTests(PlanTestCase):
             (self.root / name).symlink_to(lecture / name)
         # Keep the lecture's relative imports intact when evaluating a modified session.
         text = (lecture / "session.ncl").read_text()
-        text = text.replace(" tools = { environment = [] },", ' tools = { environment = [r.tools.psql] },', 1)
-        text = text.replace("tools = { environment = [r.tools.pgadmin] },", "", 1)
+        text = text.replace("mark-affected-row = {", "mark-affected-row = { tools = { environment = [r.tools.psql] },", 1)
         source.write_text(text)
         session = export_nickel(source)
         self.assertNotIn("tools", session["activities"][0]["operations"][0])

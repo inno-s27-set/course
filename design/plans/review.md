@@ -29,7 +29,7 @@ See the [review guide](../helpers/README.md#weekly-planning-review) for evidence
 
 [Plan](plan/PLAN-01/plan.ncl) · draft · [Brief](plan/PLAN-01/brief.md) · [Exercises](plan/PLAN-01/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `820ccb4722f22aee98a97263ebc1c806318e3874a7f28ccd7e56f8609eb85dca`
+Input revision `1bd0667060088e900e8ea22d6d731772c15d190034e140edc01ea7266f7d7c25`
 
 - Lecture · Reviewed absence of mentioned-tools.
 - **Instructor review** · Unknown.
@@ -40,7 +40,7 @@ Input revision `820ccb4722f22aee98a97263ebc1c806318e3874a7f28ccd7e56f8609eb85dca
 
 [Plan](plan/PLAN-02/plan.ncl) · draft · [Brief](plan/PLAN-02/brief.md) · [Exercises](plan/PLAN-02/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `06208966d80c7f01d7f00f37babb9d5f7796e746ea287c07c8313a31c578c758`
+Input revision `ef41b4753b3bb249cfe1e5dda305654398e470d49f0388447980873d7b35a2a2`
 
 - **Learning design** · [Plan](plan/PLAN-02/plan.ncl)
   - CHECK@QUIZ-02//q1 assessment levels unresolved
@@ -57,7 +57,7 @@ Input revision `06208966d80c7f01d7f00f37babb9d5f7796e746ea287c07c8313a31c578c758
 
 [Plan](plan/PLAN-03/plan.ncl) · draft · [Brief](plan/PLAN-03/brief.md) · [Exercises](plan/PLAN-03/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `d05e796107260710b3d3cafa7a99ec6f73a09750bbc14e5802f252a163955183`
+Input revision `382a10f35ae1c6bedbd37fc4ccc726f073d3d40e72b1db7650ef1c62884f1e98`
 
 - **Learning design** · [Plan](plan/PLAN-03/plan.ncl)
   - CHECK@QUIZ-03//q1 assessment levels unresolved
@@ -74,7 +74,7 @@ Input revision `d05e796107260710b3d3cafa7a99ec6f73a09750bbc14e5802f252a163955183
 
 [Plan](plan/PLAN-04/plan.ncl) · draft · [Brief](plan/PLAN-04/brief.md) · [Exercises](plan/PLAN-04/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `db86e40787e1f49114b2d85bdd178c367a24fec696ca0dadbd530103c8a8c56f`
+Input revision `e4ae64026872b9f9a3278f87b984e374ec35474356eae0aaaf41c2bc72bee35d`
 
 - **Learning design** · [Plan](plan/PLAN-04/plan.ncl)
   - CHECK@QUIZ-04//q1 assessment levels unresolved
@@ -164,7 +164,7 @@ Input revision `2df9d890a6b8ace355dc0d7697f47bd85f5d9613f2b1042c7390cc64758c812e
 
 [Plan](plan/PLAN-07/plan.ncl) · draft · [Brief](plan/PLAN-07/brief.md) · [Exercises](plan/PLAN-07/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `40814c1d85442490502212ea2a8a3ac443271d6b511c225fdceda70a5fb22d22`
+Input revision `e9a5ac5c6803b8d305d80c160022b34c628cbfbb69feb80735f30761078837e6`
 
 - **Learning design** · [Plan](plan/PLAN-07/plan.ncl)
   - CHECK@QUIZ-07//q1 assessment levels unresolved
@@ -172,7 +172,6 @@ Input revision `40814c1d85442490502212ea2a8a3ac443271d6b511c225fdceda70a5fb22d22
   - CHECK@QUIZ-07//q3 assessment levels unresolved
   - CHECK@QUIZ-07//q4 assessment levels unresolved
   - CHECK@QUIZ-07//q5 assessment levels unresolved
-  - CHECK@LAB-07//EX-01//baseline-check assessment levels unresolved
 - Lecture · Reviewed absence of mentioned-tools.
 - **Instructor review** · Unknown.
 - **Rehearsal** · Unknown.

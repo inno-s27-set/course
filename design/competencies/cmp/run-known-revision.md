@@ -158,3 +158,63 @@ These proposals do not change grading rules.
   **Evidence.**
   Show stage statuses and an isolated rerun and bound which stage the evidence implicates.
   **Tools.** `TOOL@TOPIC:shell//terminal-and-shell`
+
+### Run a supplied command in the intended shell (`run-command`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Enter the given command in the specified shell and recognize when the shell cannot find the executable.
+  **Evidence.**
+  Show the shell and command with its output or the shell’s lookup error.
+  **Tools.** `TOOL@TOPIC:shell//terminal-and-shell`
+- **Intermediate.**
+  For a different checkout, select the working directory and check which executable the shell resolves.
+  **Evidence.**
+  Show the directory, lookup result and invocation tied to that path.
+  **Tools.** `TOOL@TOPIC:shell//terminal-and-shell`
+- **Advanced.**
+  Investigate different command resolution in two shell sessions.
+  **Evidence.**
+  Compare aliases and search paths, then repeat the invocation with an explicit path to isolate the difference.
+  **Tools.** `TOOL@TOPIC:shell//terminal-and-shell`
+
+### Read Docker client and server availability (`read-docker-version`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Read docker version output and distinguish a responding server from a client reporting a connection failure.
+  **Evidence.**
+  Point to the Client section and either the Server section or the connection error. Leave the cause open.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker`
+- **Intermediate.**
+  Compare docker version reports from two contexts and identify which server answered each client.
+  **Evidence.**
+  Match each context to its client version and server version or connection result.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker`
+- **Advanced.**
+  Reconcile conflicting Docker version reports after a context change.
+  **Evidence.**
+  Align the active endpoints and timed responses and identify which server availability claims remain unresolved.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker`
+
+### Check the starting state of an application (`check-fixture`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Follow the supplied reload check for the named user and verify both records are in their expected starting state.
+  **Evidence.**
+  Show the active user and the state of each named record after reload.
+  **Tools.** None
+- **Intermediate.**
+  Choose a user and records that distinguish a fresh fixture from a previous run.
+  **Evidence.**
+  Justify the chosen records and compare each observed state with its expected value.
+  **Tools.** None
+- **Advanced.**
+  Resolve inconsistent starting states across sessions before reusing a fixture.
+  **Evidence.**
+  Compare fresh reads under matched identities and flag any state that still needs a reset.
+  **Tools.** None

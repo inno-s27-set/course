@@ -98,3 +98,43 @@ These proposals do not change grading rules.
   **Evidence.**
   Show unmatched keys, duplicate groups and a revised predicate, identifying any ambiguous associations the data cannot resolve.
   **Tools.** None
+
+### Run a read-only query in psql (`query-psql`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Run a prepared query at the psql prompt and capture its result.
+  **Evidence.**
+  Show the executed statement and the returned columns and rows or empty result.
+  **Tools.** `TOOL@TOPIC:database//psql`
+- **Intermediate.**
+  Adapt a lookup in psql for another voter while retaining the poll filter.
+  **Evidence.**
+  Show the revised predicate and returned poll, voter and choice in the transcript.
+  **Tools.** `TOOL@TOPIC:database//psql`
+- **Advanced.**
+  Investigate conflicting psql reads across transactions.
+  **Evidence.**
+  Show connection details, transaction boundaries and repeated keyed queries that isolate a stale snapshot.
+  **Tools.** `TOOL@TOPIC:database//psql`
+
+### Run a read-only query in pgAdmin (`query-pgadmin`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Execute a prepared statement in the pgAdmin Query Tool and locate the returned rows.
+  **Evidence.**
+  Show the selected statement and its Data Output columns and values.
+  **Tools.** `TOOL@TOPIC:database//pgadmin`
+- **Intermediate.**
+  Adapt a pgAdmin query for a different poll and check the selected database.
+  **Evidence.**
+  Show the database connection, edited filter and matching output grid.
+  **Tools.** `TOOL@TOPIC:database//pgadmin`
+- **Advanced.**
+  Investigate inconsistent results across pgAdmin Query Tool tabs.
+  **Evidence.**
+  Compare connection and transaction state and rerun a controlled lookup in each tab.
+  **Tools.** `TOOL@TOPIC:database//pgadmin`

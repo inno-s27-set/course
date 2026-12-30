@@ -142,7 +142,7 @@ class TopicTests(PlanTestCase):
         members = {"TOPIC:containers/storage": ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:containers/storage//container-writable-layer"], "TOPIC:networking": ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:networking//published-port"]}
         page = topic_coverage(load_plans(self.root), members)
         self.assertEqual(page.count("[Week 3](../plans/plan/PLAN-03/README.md) · 190 min"), 1)
-        self.assertEqual(page.count("[ACT@LAB-03//EX-02//recover]"), 3)
+        self.assertEqual(page.count("[ACT@LAB-03//EX-02//recover]"), 6)
         rows = [
             line for line in page.splitlines() if line.startswith("| [CONCEPT@TOPIC:containers/storage//named-volume")
             and ("PLAN-03/" in line or f"{self.draft_id}/" in line)

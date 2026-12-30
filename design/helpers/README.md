@@ -589,7 +589,7 @@ Record evidence limits on the check and review the environment for each solution
 
 > **Example.**
 > In [Week 7](../plans/plan/PLAN-07/README.md#assessment-coverage), the baseline demonstration checks the starting state and request ID.
-> The filter demonstration tests psql at the end of the exercise.
+> The filter demonstration checks saved rows without testing either query client.
 
 Keep instructor criteria out of `student` sections.
 Students only need the generated pages.
@@ -597,11 +597,11 @@ Students only need the generated pages.
 Use unique local keys within each activity or question collection.
 Enter minutes once per activity and record the intended actions in `outcomes.expected.knowledge`.
 Write one ordered [operation list](#activity-operations) in each activity.
-Put selected tools on each action.
+Name the exact levels that each action requires or practises.
 
 > **Example — Lecture Polls.**
-> Adapting the lookup practises `r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate`.
-> A guided check that can supply the filter samples `compare-rows.levels.basic`.
+> Adapting the lookup practises `r.competencies.inspect-stored-state.indicators.query-psql.levels.intermediate`.
+> A guided comparison of saved rows samples `compare-rows.levels.basic`.
 > Add `match-events.levels.basic` only if the prompt also asks students to match the request and event.
 
 The pilot review reads the linked catalogue titles, so regenerate it after renaming a record.
@@ -631,7 +631,7 @@ Set `guidance` to `guided` when instructions supply the key decisions, `independ
 Give one valid method in `operations-order` and `operations`.
 Describe each `action` and its observable `result`.
 Accept other tools, methods and orders that meet the criteria.
-Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, targets in `assesses` and tools in `tools`.
+Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, and targets in `assesses`.
 The review derives objectives from these steps.
 Bind an assessed interface to an exact level in the solution operation’s `assesses`.
 Quiz questions can declare `software-need` or explain why none is needed in `no-software`.
@@ -673,7 +673,7 @@ Omit an array for unknown detail.
 An empty array means the author reviewed the field and found none.
 Keep staff demonstrations to exposure and assumptions.
 Schedule student decisions in a separate student activity.
-For paper predictions, give the expected response and set `tools = { environment = [] }`.
+For paper predictions, give the expected response and identify the reasoning being tested.
 Keep the anticipated path in the instructor material.
 The student prompt determines which steps to supply.
 
@@ -726,18 +726,16 @@ Include predictions and explanations that can be shown on paper.
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `action`, `result` | A specific action and its expected observable result                                                                                       |
 | `role`             | `assume` for a familiar action, `introduce` for a demonstration, `guided` or `independent` for practice, `practise` if guidance is unknown |
-| `tools`            | Record environment needs and local evidence bindings. Omit when undecided.                                                                 |
+| `tools`            | Legacy inventory and evidence bindings. Omit on migrated operations.                                                                 |
 | `requires`         | Prior knowledge, competencies or levels needed for this action                                                                             |
 | `introduces`       | Material modelled by staff or discovered by students                                                                                       |
 | `knowledge`        | Concept or principle records with an `item` reference and a nonempty list of distinct `actions`                                            |
 | `practises`        | Targets students apply with the stated guidance                                                                                            |
 
-Use direct `r.tools` records for each definite need in `tools.environment`.
-Include setup, clients and wrappers even when students follow supplied instructions.
-Use `tools.optional` for availability probes that need no installation.
-Keep the lists disjoint.
-An absent `tools` means unknown.
-An empty environment is a reviewed selection.
+In [Weeks 1, 3 and 7](../operations.md#worked-example--week-1), omit operation `tools` and reference competencies only by exact level.
+Record setup and conditional availability in the exercise instructions.
+Keep concept and principle references even when the operation has no competency target.
+The legacy environment table cannot establish provisioning for these weeks.
 
 Each exact level contributes all its [declared tools](#edit-a-competency) under the relationship that references it.
 A broad competency has no implicit interface.
@@ -748,21 +746,19 @@ These can record a local client, alternatives or supplied evidence.
 For levels with tools, a legacy binding may repeat one declared tool and cannot override the list.
 
 > **Example — Comparing rows.**
-> Existing Week 7 operations bind a query client to `compare-rows` or use `choices = []` for saved rows.
+> Week 7 separates `query-pgadmin` and `query-psql` from `compare-rows`.
 > The comparison itself requires only the keys and values.
 > Keep separate evidence for executing the query in each client.
 
-Use optional `tools.evidence` entries to specify an inventory item’s local `scope`, `scope_id`, `performance`, `support`, `source` or passage `locator`.
+Legacy operations use optional `tools.evidence` entries to specify an inventory item’s local `scope`, `scope_id`, `performance`, `support`, `source` or passage `locator`.
 Give each tool at most one entry.
 In lectures, a tool inherits operation or activity support unless its entry specifies other help.
 A locator narrows the source or, by default, the activity or check reference.
 
 > **Example — Reading the weekly tool reports.**
-> In weeks 1 and 2, the eight local evidence records remain at their lab operations, so reviewers can order them against later actions and checkpoints.
-> The Docker availability probe only records whether Docker is available.
-> In week 3, students use Compose to establish service identities, isolate a restart and verify which mount survives replacement.
-> The prepared curl request only exposes a timeout.
-> The retry requires students to repeat the request and verify the saved state against the original vote.
+> In Week 1, a failed executable lookup provides only shell evidence.
+> In Week 3, compare recorded start times and paths separately from direct Compose commands and live Docker mount readings.
+> A retry and keyed readback alone leave curl proficiency open.
 > In week 4, students connect to the assigned host, open and recheck the forwarded viewer over SSH, and match fresh events in a prepared OpenObserve view.
 > In week 7, students adapt a psql lookup and repeat it against saved rows independently, then interpret the supplied join and compare grouped counts with guidance.
 > Running a supplied replay script provides no evidence of practising the Python interpreter.
@@ -812,18 +808,16 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >       action = "Identify the two filters for Ana’s vote in poll 17.",
 >       result = "The lookup needs both poll and voter.",
 >       role = "assume",
->       tools = { environment = [] },
 >       requires = { concepts = [r.concepts.composite-key] },
 >       practises = {},
 >       knowledge = [{ item = r.concepts.composite-key, actions = ["apply"] }],
 >     },
 >     adapt-lookup = {
->       action = "Adapt the lookup to isolate Ana’s vote before the switch.",
+>       action = "Adapt the lookup in psql to isolate Ana’s vote before the switch.",
 >       result = "The selected row shows A in poll 17.",
 >       role = "independent",
->       tools = { environment = [r.tools.psql] },
 >       requires = {},
->       practises = { levels = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate] },
+>       practises = { levels = [r.competencies.inspect-stored-state.indicators.query-psql.levels.intermediate] },
 >     },
 >   },
 > }
@@ -898,7 +892,6 @@ let r = import "../../../../../design/registry.ncl" in
           action = "Predict both tallies for a matching pair.",
           result = "The predicted counts differ.",
           role = "independent",
-          tools = { environment = [] },
           requires = { concepts = [r.concepts.test-oracle] },
           practises = { levels = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic] },
         },
@@ -906,7 +899,6 @@ let r = import "../../../../../design/registry.ncl" in
           action = "Run the supplied candidates on that pair.",
           result = "Only one output agrees with the rule.",
           role = "guided",
-          tools = { environment = [r.tools.python-interpreter] },
           requires = {},
           practises = { levels = [r.competencies.evaluate-repairs.indicators.compare-runs.levels.basic] },
         },
@@ -1175,7 +1167,7 @@ Each category is independent.
   An empty array means reviewed with no tools in that category.
 - Review each [operation](#activity-operations), including quiz questions and exercise checks.
   Flat tool arrays are invalid on operations.
-  A missing selection leaves completeness unknown.
+  A tool-free level remains visible in the evidence list. A broad target without a legacy selection leaves completeness unknown.
   An exercise without activities leaves practice and assumptions unknown.
 - Only `Sample` profiles contribute individual practical assessments.
   Keep private quiz solutions in the assessment checkout.

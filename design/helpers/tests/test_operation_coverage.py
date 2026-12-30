@@ -227,7 +227,7 @@ def test_assessed_tool_occurrences(example, quiz):
     first["tools"] = bound(level, curl, docker, evidence=[
         dict(item=curl, support="URL", source="prompt", scope="Send")])
     del last["tools"]
-    assert check_tools(check) == ([curl], False)
+    assert check_tools(check) == ([curl], not quiz)
     with pytest.raises(ValueError, match="tested-tools"):
         prepare_check({**check, "tested-tools": []}, registry)
     last["tools"] = bound(level, curl)

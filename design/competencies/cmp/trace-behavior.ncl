@@ -4,8 +4,29 @@
   status = "current",
   description = "Given an input, the student can follow its effects across a relevant boundary in the system.",
   rationale = "A teammate using an architecture diagram needs to connect the responsibilities shown there to what the running system actually does.",
-  indicators-order = ["predict-boundary", "match-events", "compare-trace"],
+  indicators-order = ["predict-boundary", "match-events", "compare-trace", "match-response"],
   indicators = {
+    match-response = {
+      action = "Correlate a page response with the serving revision",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [],
+          performance = "Match the supplied response identifier to a request log and compare its revision label with the recorded checkout.",
+          evidence = "Show the shared request ID, logged label and checkout identifier.",
+        },
+        intermediate = {
+          tools = [],
+          performance = "Select a request from a different page load and justify which revision label belongs to it.",
+          evidence = "Show the selected response and matching event alongside other candidate events.",
+        },
+        advanced = {
+          tools = [],
+          performance = "Bound revision claims when several instances serve a page.",
+          evidence = "Group matched responses by instance and revision, flagging missing events and unverified labels.",
+        },
+      },
+    },
     predict-boundary = {
       action = "Predict a visible state change",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },

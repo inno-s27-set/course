@@ -42,7 +42,7 @@ class ReviewTests(unittest.TestCase):
         db = self.build()
         rows = db.execute("""SELECT detail FROM progression WHERE cmp='CMP:inspect-stored-state'
                             AND stage='Practises' AND detail LIKE '%adapt-lookup%'""").fetchall()
-        self.assertEqual([r[0].split(" · ")[0] for r in rows], ["compare-rows/intermediate", "interpret-row/basic"])
+        self.assertEqual([r[0].split(" · ")[0] for r in rows], ["query-psql/intermediate", "interpret-row/basic"])
         self.assertEqual(db.execute("""SELECT count(*) FROM mapping
                                       WHERE cmp='CMP:inspect-stored-state' AND item='count'""").fetchone()[0], 1)
 
@@ -154,7 +154,7 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("Practises · compare-rows/basic · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace", lookup)
         self.assertIn("Independent attempt · Before hints", lookup)
         self.assertIn("select poll and voter filters", lookup)
-        self.assertIn("Practises · compare-rows/intermediate · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup", lookup)
+        self.assertIn("Practises · query-psql/intermediate · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup", lookup)
         self.assertIn("local server event", lookup)
         later = lookup.split("Week 8</a>")[1]
         self.assertIn("CHECK@QUIZ-08//q1", later)

@@ -82,8 +82,8 @@ Omitting both fields or supplying `introduces = {}` is invalid.
   A prerequisite remains a demand even if its action is specified.
 - **Tools.**
   Follow the [tool selection guide](helpers/README.md#activity-operations).
-  Omit `tools` when undecided and write `tools.environment = []` for a reviewed empty inventory.
-  List definite needs in `environment` and optional probes in `optional`.
+  Omit `tools` on migrated operations and use only exact levels for competency references.
+  Keep installation conditions in the instructions and the action.
   Only exact levels in the four learning relationships can carry an interface claim.
   Each referenced level contributes every tool it declares.
   During migration, legacy `bindings` can still describe local clients or supplied evidence for levels with empty lists.
@@ -91,95 +91,61 @@ Omitting both fields or supplying `introduces = {}` is invalid.
   An inventory entry, a broad competency or an evidence annotation alone confers no credit.
 - **Incidental solution steps.**
   Keep setup, navigation and cleanup in the parent instructions or the action of the judged step.
-  Retain relevant prerequisites and tools there.
+  Retain relevant prerequisites there.
   Split off a solution operation only when its result is independently judged.
   If nothing is judged, move the work to a student activity.
   An empty `assesses` or a borrowed target would misdescribe the check.
 
-## Worked example — Lecture 3
+## Worked example — Week 1
 
-In `layers`, the instructor explains the destinations on a labelled diagram.
-The earlier activity `isolate` orders the session.
-In this excerpt the diagram supplies all needed context.
+In [the environment check](../labs/lab-01/lab/exercises/exercise-01/README.md), students practise running supplied shell commands during checkout.
+The separate `docker-version` operation requires `run-command/basic` and practises `read-docker-version/basic` only when Docker is installed.
+A shell lookup error shows where execution stopped.
+Only client output can show whether a Docker server answered.
+Neither observation establishes a cause or an installation requirement.
+
+## Worked example — Week 3
+
+In [the storage lecture](../lectures/lecture-03/session.ncl), `trace-writes` introduces `map-write/basic` on a diagram.
+Students use the same rule to locate writes before predicting which records survive.
+In [the restart comparison](../labs/lab-03/lab/exercises/exercise-03/README.md), students collect Docker fields with `./poll inspect` and compare the paths with the write directory.
+Use `inspect-mount/basic` for collecting live readings and `map-write/basic` for interpreting the paths.
+Someone given the paths can demonstrate only the latter.
+
+Compare recorded IDs and start times with `compare-instances/basic`.
+The application restart and the unavailable-storage control include direct Docker Compose commands and practise `change-container/basic`.
+The database replacement helper runs Compose internally.
+Running the helper alone gives no evidence of selecting a Compose command.
+
+## Worked example — Week 7
+
+In [the baseline exercise](../labs/lab-07/lab/exercises/exercise-01/exercise.ncl), an existing run is acceptable.
+Keep `start-and-launch` as a supporting operation with `practises = {}`.
+The reload checks the draft fixture and correlates the page request with a logged revision label.
+Use `check-fixture/basic` and `match-response/basic` for those observations.
+They leave reset, smoke-test explanation and request-to-write tracing open.
+
+The lecture introduces `query-pgadmin/basic`.
+In [the vote exercise](../labs/lab-07/lab/exercises/exercise-02/exercise.ncl), students adapt a lookup in psql before comparing anything.
+Repeating it needs only the prepared query, while the comparison depends on the keys students chose.
 
 ```nickel
-trace-writes = {
-  action = "Trace a write inside the mount and another outside it.",
-  result = "The diagram connects only the mounted write to the volume.",
-  role = "introduce",
+repeat-lookup = {
   requires = {},
-  introduces = { concepts = [r.concepts.container-writable-layer, r.concepts.named-volume] },
-  observations = ["The unmounted write stays in the container’s writable layer."],
-  knowledge = [
-    { item = r.concepts.container-writable-layer, actions = ["explain"] },
-    { item = r.concepts.named-volume, actions = ["explain"] },
-  ],
+  practises = {
+    levels = [
+      r.competencies.inspect-stored-state.indicators.query-psql.levels.basic,
+      r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate,
+    ],
+  },
+  action = "Repeat the lookup in psql and compare the rows using the poll and voter filters you chose.",
+  result = "The same key shows A before the switch and B afterwards.",
+  role = "independent",
 },
 ```
 
-In the student activity `predict-storage`, students first locate the writes.
-They then use the storage rules to mark the diagram.
-The marks show application.
-Count explanation only if students also give reasons.
-
-```nickel
-mark-surviving-records = {
-  action = "Mark surviving records after restart and after replacement with the same volume.",
-  result = "Both survive restart. Only the mounted record survives replacement.",
-  role = "guided",
-  requires = { concepts = [r.concepts.container-writable-layer, r.concepts.named-volume] },
-  practises = { principles = [r.principles.restart-preserves-writable-layer, r.principles.replacement-reuses-mounted-data] },
-  knowledge = [
-    { item = r.principles.restart-preserves-writable-layer, actions = ["apply"] },
-    { item = r.principles.replacement-reuses-mounted-data, actions = ["apply"] },
-  ],
-},
-```
-
-## Worked example — Lab 7
-
-Keep Exercise 2’s `locate-handler` in sequence.
-Finding the handler enables the investigation.
-The student already needs code navigation.
-VS Code is the local editor.
-The broad prerequisite leaves editor proficiency unresolved.
-
-```nickel
-locate-handler = {
-  action = "Locate the vote handler in source.",
-  result = "The handler matches the captured request.",
-  role = "assume",
-  requires = { competencies = [r.competencies.locate-code] },
-  practises = {},
-  tools = { environment = [r.tools.vs-code] },
-},
-```
-
-Exercise 1 deliberately practises [running a known revision](competencies/cmp/run-known-revision.md).
-Keep the two guided steps and supplied startup and reset instructions.
-Use `practises = { competencies = [r.competencies.run-known-revision] }` for the startup work in `start-and-launch`.
-In `reload-and-match`, students manually reload, verify both draft polls and match a request ID and logged revision to the checkout.
-Record broad practice of running a known revision and [tracing behavior](competencies/cmp/trace-behavior.md).
-Matching a page request to a log event leaves the request-to-write explanation in Basic `match-events` unverified.
-
-The [exercise](../labs/lab-07/lab/exercises/exercise-01/exercise.ncl) records the first step as follows.
-
-```nickel
-start-and-launch = {
-  requires = {},
-  practises = { competencies = [r.competencies.run-known-revision] },
-  action = "Check the checkout, start the database, build the client and launch the server with the revision label.",
-  result = "The local page loads from the labelled run.",
-  role = "guided",
-  tools = { environment = [r.tools.git, r.tools.docker-compose, r.tools.uv, r.tools.pnpm] },
-},
-```
-
-The fresh-data procedure is conditional, an existing run can be reused, and the instructions omit an explanation of what the smoke check exercises.
-Neither step warrants full Basic credit.
-No automated test is specified.
-Keep the instructions and split unchanged for broad practice.
-If Basic is intended, require the start, reset, smoke check, recorded output and explanation before claiming it.
+The guided check supplies saved rows and assesses only `compare-rows/basic` for that comparison.
+The supporting `locate-handler` step assumes `find-handler/basic` without specifying an editor.
 
 ### Worked example — A student demonstration for judgment
 

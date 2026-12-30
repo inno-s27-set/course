@@ -17,7 +17,7 @@ Instructor implementation brief · [Plan](plan.ncl) · [Instructor overview](REA
 Directory in the pinned lab · `lab-01/lab/exercises/exercise-01`
 
 - ACT@LAB-01//EX-01//checkout · 65 min — Fork the release, verify a clean clone, activate the shell and run the first vote.
-- ACT@LAB-01//EX-01//recover · 45 min — Repeat activation in a fresh terminal and record recovery and Docker availability separately.
+- ACT@LAB-01//EX-01//recover · 45 min — Repeat activation in a fresh terminal and record any recovery steps.
 
 ### EX@LAB-01//EX-02
 

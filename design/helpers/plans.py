@@ -763,6 +763,16 @@ def tool_claims(op, registry=None):
                 choices = bindings[level]
                 kind = "one of" if len(choices) > 1 else "example" if choices else "supplied or saved"
                 yield ToolClaim(relationship, level, kind, choices)
+            elif level in declared and "tools" not in op:
+                yield ToolClaim(relationship, level, "tool-free", ())
+
+
+def unresolved_tools(op):
+    """Legacy broad targets need review. Exact levels and knowledge stand alone."""
+    return "tools" not in op and any(
+        ref.startswith("CMP:") for field in ("requires", "introduces", "practises", "assesses")
+        for ref in op.get(field, [])
+    )
 
 
 def operation_tools(op):
@@ -822,7 +832,7 @@ def assessed_tool_operations(check):
     complete = bool(ops)
     evidence = {}
     for op in ops:
-        if "tools" not in op:
+        if unresolved_tools(op) or check.get("kind") == "Quiz" and "tools" not in op:
             complete = False
         for claim in tool_claims(op):
             if claim.relationship == "assesses" and len(claim.choices) == 1:

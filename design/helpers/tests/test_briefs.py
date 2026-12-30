@@ -42,7 +42,7 @@ class BriefTests(unittest.TestCase):
         self.assertFalse(unknown)
         self.assertEqual({u.tool for u in uses if u.category == "Practised"},
                          {"TOOL@TOPIC:containers/storage//docker-compose", "TOOL@TOPIC:containers/storage//docker"})
-        self.assertTrue(any(u.tool == "TOOL@TOPIC:networking//curl" and u.category == "Mentioned" for u in uses))
+        self.assertFalse(any(u.tool == "TOOL@TOPIC:networking//curl" for u in uses))
         self.assertFalse(any(u.tool in ("TOOL@TOPIC:database//psql", "TOOL@TOPIC:database//pgadmin") for u in uses))
         counts, _ = coverage(self.plan, data["pilot"], inventory())
         self.assertTrue(any(u.tool == "TOOL@TOPIC:database//psql" and u.category == "Practised" for u in counts))

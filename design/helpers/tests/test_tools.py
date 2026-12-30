@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from plans import PLANS, load_plans, operation_tools, wiki_path
+from plans import PLANS, load_plans, wiki_path
 from render.render_competencies import load_competencies
 from render.render_tools import coverage, generate, Use, inventory, render, source_lines
 
@@ -60,16 +60,16 @@ class ToolTests(unittest.TestCase):
         self.assertFalse(unknown)
         practice = [u for u in uses if u.category == "Practised"]
         self.assertTrue(any("join-accounts" in u.operation and "guided" in u.detail
-                            and u.level.endswith("compare-rows/basic") for u in practice))
+                            and u.level.endswith("query-psql/basic") for u in practice))
         self.assertTrue(any("adapt-lookup" in u.operation and "independent" in u.detail
-                            and u.level.endswith("compare-rows/intermediate") for u in practice))
+                            and u.level.endswith("query-psql/intermediate") for u in practice))
         self.assertFalse(any(u.category == "Individual practical" for u in uses))
-        self.assertEqual(len([u for u in uses if u.category == "Evidence"]), 4)
+        saved, = [u for u in uses if u.operation.endswith("//compare-choices")]
+        self.assertEqual((saved.category, saved.tool), ("Evidence", None))
+        self.assertIn("assesses LVL@CMP:inspect-stored-state//compare-rows/basic · tool-free", saved.detail)
         self.assertFalse(any(u.category == "Quiz" for u in uses))
-        self.assertEqual([u.source for u in uses if u.category == "Demonstrated"],
-                         ["lecture", "lookup", "lookup", "group"])
-        self.assertIn(("ACT@LAB-07//EX-01//start", "TOOL@TOPIC:integration//git"),
-                      {(u.source, u.tool) for u in uses if u.category == "Mentioned"})
+        self.assertEqual({u.tool for u in uses if u.category == "Demonstrated"},
+                         {"TOOL@TOPIC:database//pgadmin"})
         self.assertEqual({u.tool for u in uses if u.category == "Practised"},
                          {"TOOL@TOPIC:database//psql"})
 
@@ -85,11 +85,10 @@ class ToolTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unexpected assessed tools"):
             coverage(plan, profiles, self.tools)
 
-    def test_missing_selection(self):
+    def test_unresolved_broad_prerequisite(self):
         inspect = next(a for a in self.pilot["activities"] if a["id"] == "ACT@LAB-07//EX-02//inspect")
-        capture = next(op for op in inspect["operations"]
-                       if "TOOL@TOPIC:browser//browser-devtools" in operation_tools(op))
-        del capture["tools"]
+        capture = next(op for op in inspect["operations"] if op["id"].endswith("//capture-switch"))
+        capture["requires"] = ["CMP:trace-behavior"]
         uses, unknown = self.collect()
         self.assertIn("Assumed", unknown)
         self.assertEqual([u.source for u in uses if u.tool is None and u.category != "Evidence"], ["ACT@LAB-07//EX-02//inspect"])
@@ -228,7 +227,7 @@ class ToolTests(unittest.TestCase):
         lines = (PLANS.parents[1] / session).read_text().splitlines()
         lookup = next(i for i, line in enumerate(lines, 1) if line.strip() == "lookup = {")
         self.assertIn(f"[W7 · lookup](../../{session}#L{lookup})", result)
-        self.assertRegex(result, r"W3 · ACT@LAB-03//EX-02//recover\]\(../plans/plan/PLAN-03/README.md#operations-and-tools\) — Mentioned · OP@LAB-03//EX-02//ACT:recover//submit-save · Submit the prepared save for Bo. · guided")
+        self.assertNotIn("ACT:recover//submit-save", result)
         self.assertRegex(result, r"W7 · ACT@LAB-07//EX-02//join\]\(../plans/plan/PLAN-07/README.md#operations-and-tools\) — Practised · OP@LAB-07//EX-02//ACT:join//join-accounts · Join the choices .* · guided")
 
     def test_invalid_references(self):

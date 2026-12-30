@@ -1,5 +1,4 @@
 import unittest
-from collections import Counter
 from contextlib import redirect_stderr
 from io import StringIO
 from pathlib import Path
@@ -253,15 +252,14 @@ class CoverageTests(unittest.TestCase):
 
     def test_course_dependencies_and_background_privacy(self):
         course = load_course()
-        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 569})
+        self.assertEqual({e.evidence for e in course.events}, {"planned"})
         mounts = [e for e in course.events
                   if e.at.get("level") == "LVL@CMP:recover-service//inspect-mount/basic"]
         operations = {e.at["operation"] for e in mounts}
         self.assertEqual(len(operations), 4)
         self.assertCountEqual(
             [(e.at["operation"], e.role, e.item) for e in mounts],
-            [(op, "practise", f"TOOL@TOPIC:containers/storage//{tool}")
-             for op in operations for tool in ("docker-compose", "docker")])
+            [(op, "practise", "TOOL@TOPIC:containers/storage//docker") for op in operations])
         for plan in course.plans.values():
             allowed = {q["id"] for q in plan.get("quiz-questions", [])}
             allowed.update(q["id"] for ex in plan.get("exercises", {}).values()
@@ -292,11 +290,13 @@ class CoverageTests(unittest.TestCase):
                             for d in course.demands))
         self.assertTrue(any(d.path[-1].unresolved for d in course.demands))
         scheduled = [e for e in course.events if e.at.get("check") == "CHECK@LAB-03//EX-02//recovery-demo"]
-        prefix = "OP@LAB-03//EX-02//CHECK:recovery-demo//"
+        self.assertFalse(any(e.item.startswith("TOOL@") for e in scheduled))
         self.assertCountEqual(
-            [(e.at["operation"], e.item, e.role, e.guidance) for e in scheduled if e.item.startswith("TOOL@")],
-            [(prefix + "retry", "TOOL@TOPIC:networking//curl", "mention", "guided"),
-             (prefix + "compare-services", "TOOL@TOPIC:containers/storage//docker-compose", "check", "guided")])
+            [(e.at["operation"].split("//")[-1], e.item.split("//")[-1], e.role, e.guidance)
+             for e in scheduled if e.item.startswith("LVL@")],
+            [("retry", "retry-save/basic", "check", "guided"),
+             ("compare-services", "compare-instances/basic", "check", "guided"),
+             ("compare-services", "verify-recovery/basic", "check", "guided")])
         self.assertTrue(all(e.at["_position"] for e in scheduled))
 
 

@@ -5,8 +5,71 @@ let topics = (import "../../../wiki/registry.ncl").topics in
   status = "proposed",
   description = "Given a prepared checkout and a requested revision, the student can establish which code is running and whether it is ready for a repeatable check.",
   rationale = "A teammate needs to know which version produced a result before trying to reproduce it.",
-  indicators-order = ["identify-checkout", "start-and-check", "interpret-run", "judge-readiness", "activate-shell", "verify-runtime", "capture-process"],
+  indicators-order = ["identify-checkout", "start-and-check", "interpret-run", "judge-readiness", "activate-shell", "verify-runtime", "capture-process", "run-command", "read-docker-version", "check-fixture"],
   indicators = {
+    check-fixture = {
+      action = "Check the starting state of an application",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [],
+          performance = "Follow the supplied reload check for the named user and verify both records are in their expected starting state.",
+          evidence = "Show the active user and the state of each named record after reload.",
+        },
+        intermediate = {
+          tools = [],
+          performance = "Choose a user and records that distinguish a fresh fixture from a previous run.",
+          evidence = "Justify the chosen records and compare each observed state with its expected value.",
+        },
+        advanced = {
+          tools = [],
+          performance = "Resolve inconsistent starting states across sessions before reusing a fixture.",
+          evidence = "Compare fresh reads under matched identities and flag any state that still needs a reset.",
+        },
+      },
+    },
+    read-docker-version = {
+      action = "Read Docker client and server availability",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [topics."containers/storage".tools.docker],
+          performance = "Read docker version output and distinguish a responding server from a client reporting a connection failure.",
+          evidence = "Point to the Client section and either the Server section or the connection error. Leave the cause open.",
+        },
+        intermediate = {
+          tools = [topics."containers/storage".tools.docker],
+          performance = "Compare docker version reports from two contexts and identify which server answered each client.",
+          evidence = "Match each context to its client version and server version or connection result.",
+        },
+        advanced = {
+          tools = [topics."containers/storage".tools.docker],
+          performance = "Reconcile conflicting Docker version reports after a context change.",
+          evidence = "Align the active endpoints and timed responses and identify which server availability claims remain unresolved.",
+        },
+      },
+    },
+    run-command = {
+      action = "Run a supplied command in the intended shell",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [topics.shell.tools.terminal-and-shell],
+          performance = "Enter the given command in the specified shell and recognize when the shell cannot find the executable.",
+          evidence = "Show the shell and command with its output or the shell’s lookup error.",
+        },
+        intermediate = {
+          tools = [topics.shell.tools.terminal-and-shell],
+          performance = "For a different checkout, select the working directory and check which executable the shell resolves.",
+          evidence = "Show the directory, lookup result and invocation tied to that path.",
+        },
+        advanced = {
+          tools = [topics.shell.tools.terminal-and-shell],
+          performance = "Investigate different command resolution in two shell sessions.",
+          evidence = "Compare aliases and search paths, then repeat the invocation with an explicit path to isolate the difference.",
+        },
+      },
+    },
     identify-checkout = {
       action = "Match a checkout to the requested revision",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },

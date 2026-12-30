@@ -179,11 +179,10 @@ class ActivityTests(PlanTestCase):
     def test_changed_vote_scenarios(self):
         plan = load_plans(self.root)["count"]
         self.assertEqual(list(plan["exercises"]), ["EX@LAB-07//EX-01", "EX@LAB-07//EX-02", "EX@LAB-07//EX-03", "EX@LAB-07//EX-04"])
-        self.assertEqual([a["id"] for a in plan["activities"] if any("TOOL@TOPIC:python//python-interpreter" in operation_tools(op) for op in a["operations"])],
-                         ["ACT@LAB-07//EX-03//compare", "ACT@LAB-07//EX-04//judge", "ACT@LAB-07//EX-04//vary"])
+        self.assertFalse(any("tools" in op for step in plan["activities"] for op in step["operations"]))
         steps = {a["id"]: a for a in plan["activities"]}
         self.assertEqual(steps["ACT@LAB-07//EX-04//choose"]["requires"], [])
-        self.assertIn("TOOL@TOPIC:browser//browser-devtools", steps["ACT@LAB-07//EX-03//explain"]["operations"][-1]["tools"]["environment"])
+        self.assertIn("live results response", steps["ACT@LAB-07//EX-03//explain"]["operations"][-1]["action"])
         self.assertEqual([op["role"] for op in steps["ACT@LAB-07//EX-04//choose"]["operations"]],
                          ["assume", "guided"])
         self.assertFalse(any(any("TOOL@TOPIC:integration//lab-script" in operation_tools(op) for op in a["operations"]) for a in plan["activities"]))
@@ -245,10 +244,10 @@ class ActivityTests(PlanTestCase):
     def test_container_inspection_precedes_staging(self):
         plans = load_plans(self.root)
         repair = plans["persistence"]["activities"][-1]["operations"]
-        self.assertEqual(repair[0]["tools"]["environment"], ["TOOL@TOPIC:integration//git"])
+        self.assertEqual(repair[0]["practises"], [])
         self.assertIn("Recreate", repair[1]["action"])
         self.assertEqual(repair[1]["role"], "guided")
-        self.assertIn("TOOL@TOPIC:containers/storage//docker-compose", repair[1]["tools"]["environment"])
+        self.assertIn("LVL@CMP:recover-service//inspect-mount/basic", repair[1]["practises"])
         probe, retest = plans["staging"]["activities"][1:]
         inspection = next(op for op in probe["operations"] if "TOOL@TOPIC:containers/storage//docker-compose" in operation_tools(op))
         self.assertEqual(inspection["role"], "assume")

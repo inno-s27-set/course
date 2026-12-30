@@ -41,15 +41,48 @@ def test_live_procedures_and_partial_performances():
         op, = [op for key, op in ops.items() if key.endswith("//" + name)]
         return list(tool_claims(op))
 
+    def demands(name):
+        return [(c.relationship, c.level.split("//")[-1], [t.split("//")[-1] for t in c.choices])
+                for c in claims(name)]
+
     assert claims("recover")[0].level == ACTIVATE
     assert claims("match-control-event")[0].choices[0].endswith("//openobserve")
-    assert claims("adapt-lookup")[0].level == COMPARE
-    assert claims("adapt-lookup")[0].kind == "example"
-    saved, = claims("compare-choices")
-    assert (saved.relationship, saved.kind, saved.choices) == ("assesses", "supplied or saved", ())
-    for name in ("shell-versus-host", "connect-and-compare-checkout", "capture-switch",
-                 "locate-handler", "save-choices", "apply-mount-patch", "advance-checkout"):
+    assert demands("docker-version") == [
+        ("requires", "run-command/basic", ["terminal-and-shell"]),
+        ("practises", "read-docker-version/basic", ["docker"]),
+    ]
+    assert "Only if Docker is installed" in next(
+        op["action"] for key, op in ops.items() if key.endswith("//docker-version"))
+    assert ("practises", "change-container/basic", ["docker-compose"]) in demands("restart-hung-app")
+    assert ("practises", "compare-instances/basic", []) in demands("replace-postgresql")
+    assert ("practises", "inspect-mount/basic", ["docker"]) in demands("compare-mount")
+    assert ("practises", "map-write/basic", []) in demands("compare-mount")
+    assert demands("rerun-after-switch") == [
+        ("introduces", "query-pgadmin/basic", ["pgadmin"]),
+        ("introduces", "compare-rows/basic", []),
+    ]
+    assert demands("adapt-lookup") == [("practises", "query-psql/intermediate", ["psql"])]
+    assert demands("repeat-lookup") == [
+        ("practises", "query-psql/basic", ["psql"]),
+        ("practises", "compare-rows/intermediate", []),
+    ]
+    assert demands("compare-choices") == [("assesses", "compare-rows/basic", [])]
+    assert claims("compare-choices")[0].kind == "tool-free"
+    for name in ("connect-and-compare-checkout", "capture-switch", "save-choices",
+                 "apply-mount-patch", "advance-checkout"):
         assert claims(name) == []
+    assert demands("locate-handler") == [("requires", "find-handler/basic", [])]
+    assert demands("shell-versus-host") == [("introduces", "interpret-run/basic", [])]
+
+
+def test_migrated_operations_use_exact_levels():
+    for plan in load_plans().values():
+        if plan["week"] in (1, 3, 7):
+            for step in scheduled(plan) + plan["checks"]:
+                for op in step["operations"]:
+                    assert "tools" not in op
+                    for field in ("requires", "introduces", "practises", "assesses"):
+                        assert not any(ref.startswith(("CMP:", "IND@")) for ref in op.get(field, []))
 
 
 def test_alternatives_and_invalid_bindings():

@@ -8,8 +8,71 @@ let topics = (import "../../../wiki/registry.ncl").topics in
     A demo can come back online after a full reset while the customer’s original data has disappeared.
     See the [containers example](../../plans/plan/PLAN-03/README.md#activity-schedule).
   "%,
-  indicators-order = ["capture-baseline", "isolate-restart", "verify-recovery", "change-container", "inspect-mount"],
+  indicators-order = ["capture-baseline", "isolate-restart", "verify-recovery", "change-container", "inspect-mount", "compare-instances", "map-write", "retry-save"],
   indicators = {
+    retry-save = {
+      action = "Verify a retried save by key",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [],
+          performance = "Repeat the supplied save and read back the changed and control records.",
+          evidence = "Show the retry result and both keys with their resulting values.",
+        },
+        intermediate = {
+          tools = [],
+          performance = "Choose distinguishing readbacks after retrying a different timed-out save.",
+          evidence = "Justify the changed key and control with their values before and after retry.",
+        },
+        advanced = {
+          tools = [],
+          performance = "Investigate ambiguous retry results with concurrent updates.",
+          evidence = "Align attempt IDs and readbacks and state which write cannot be attributed to one attempt.",
+        },
+      },
+    },
+    map-write = {
+      action = "Determine which storage receives a write from recorded paths",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [],
+          performance = "Match a supplied write directory to the recorded mount destinations.",
+          evidence = "Name the covering source or identify a write to the container layer when no mount covers the path.",
+        },
+        intermediate = {
+          tools = [],
+          performance = "Compare write paths across replacements that use different sources at one destination.",
+          evidence = "Trace each write to its source and explain which earlier data would be hidden.",
+        },
+        advanced = {
+          tools = [],
+          performance = "Resolve overlapping mount destinations in an incomplete storage history.",
+          evidence = "Map writes to the most specific covering paths and identify which source identities still need verification.",
+        },
+      },
+    },
+    compare-instances = {
+      action = "Distinguish restart from replacement in recorded service data",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [],
+          performance = "Compare the marked container IDs and start times across two observations.",
+          evidence = "Identify an unchanged instance, a later start on the same ID or a replacement ID for each service.",
+        },
+        intermediate = {
+          tools = [],
+          performance = "Select records that show which service changed during a new intervention.",
+          evidence = "Align before and after IDs and start times with the intervention and account for the other service.",
+        },
+        advanced = {
+          tools = [],
+          performance = "Reconstruct a sequence of changes from incomplete instance records.",
+          evidence = "Show ordered ID transitions and time bounds, identifying possible intervening restarts the samples cannot exclude.",
+        },
+      },
+    },
     capture-baseline = {
       action = "Establish a recovery baseline",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
@@ -74,44 +137,44 @@ let topics = (import "../../../wiki/registry.ncl").topics in
       },
     },
     change-container = {
-      action = "Restart or recreate the selected container and verify its lifecycle",
+      action = "Control a single service with Docker Compose",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
         basic = {
           tools = [topics."containers/storage".tools.docker-compose],
-          performance = "Run the supplied Docker Compose operation for one service and explain whether it restarted or replaced the container.",
-          evidence = "Show the command and compare both services’ IDs and start times before and after. Distinguish a new start time on the same ID from a new ID.",
+          performance = "Run the supplied Docker Compose restart or stop and start sequence for one service.",
+          evidence = "Show the targeted command and the service status or readiness result.",
         },
         intermediate = {
           tools = [topics."containers/storage".tools.docker-compose],
-          performance = "Choose and run a Docker Compose restart or recreation for a changed setting.",
-          evidence = "Justify it with the effective setting, identity transition and unaffected service’s start time.",
+          performance = "Choose and execute a Docker Compose restart or recreation for a changed setting.",
+          evidence = "Show the selected command and verify the effective setting in the running service.",
         },
         advanced = {
           tools = [topics."containers/storage".tools.docker-compose],
-          performance = "Adapt the Docker Compose command to limit unexpected dependency restarts and verify its effect.",
-          evidence = "Show the revised command. Reconstruct affected instances from timestamps, events and IDs and identify gaps in continuity evidence.",
+          performance = "Adapt Docker Compose recreation to avoid restarting dependencies.",
+          evidence = "Show the dependency selection, revised command and resulting service events.",
         },
       },
     },
     inspect-mount = {
-      action = "Identify the live storage backing a service’s write path",
+      action = "Collect live Docker mount readings",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
         basic = {
-          tools = [topics."containers/storage".tools.docker-compose, topics."containers/storage".tools.docker],
-          performance = "Run the supplied inspection, match the service in docker compose ps to the live docker inspect readings and explain whether its mount covers the write path.",
-          evidence = "Show the service-to-ID lookup and the live mount source and destination alongside the write directory.",
+          tools = [topics."containers/storage".tools.docker],
+          performance = "Run the supplied inspection helper and locate the live database container and its Docker mount fields.",
+          evidence = "Show the current container ID and the source and destination of each reported mount.",
         },
         intermediate = {
-          tools = [topics."containers/storage".tools.docker-compose, topics."containers/storage".tools.docker],
-          performance = "After a source change, resolve the current container in Docker Compose and use docker inspect to identify which mount receives writes.",
-          evidence = "Justify the active store with resolved paths, the live source and a keyed readback.",
+          tools = [topics."containers/storage".tools.docker],
+          performance = "Select the current Docker container after a replacement and extract its mounts with docker inspect.",
+          evidence = "Show the resolved instance, inspection command and mount entries for that instance.",
         },
         advanced = {
-          tools = [topics."containers/storage".tools.docker-compose, topics."containers/storage".tools.docker],
-          performance = "Reconcile the effective Docker Compose configuration with docker inspect readings across replacements.",
-          evidence = "Align source history with instance IDs and readbacks and explain which missing data may still exist elsewhere.",
+          tools = [topics."containers/storage".tools.docker],
+          performance = "Investigate inconsistent live Docker inspections during repeated replacements.",
+          evidence = "Capture timestamped inspections tied to distinct IDs and rule out stale readings by resolving the active ID again.",
         },
       },
     },

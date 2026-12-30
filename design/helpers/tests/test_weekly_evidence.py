@@ -76,6 +76,9 @@ class ScheduledToolTests(unittest.TestCase):
         for plan in self.plans.values():
             for step in plan.get("lecture", {}).get("activities", []) + plan.get("activities", []):
                 for op in step.get("operations", []):
+                    if plan["week"] in (1, 3, 7):
+                        self.assertNotIn("tools", op)
+                        continue
                     self.assertIsInstance(op["tools"], dict, op["id"])
                     self.assertIn("environment", op["tools"], op["id"])
 
@@ -84,18 +87,6 @@ class ScheduledToolTests(unittest.TestCase):
         self.assertEqual([row["item"] for row in self.plans[2]["practice-evidence"]],
                          ["CMP:communicate-evidence"])
         expected = [
-            (1, "terminal-and-shell", "EX-03", "capture",
-             "labs/lab-01/lab/exercises/exercise-03/README.md#capture-each-run",
-             "Redirect the streams and save the status before printing either file."),
-            (1, "nix", "EX-01", "recover",
-             "labs/lab-01/lab/exercises/exercise-01/README.md#repeat-or-recover",
-             "Reactivate the locked shell in a fresh terminal."),
-            (1, "python-interpreter", "EX-01", "checkout",
-             "labs/lab-01/README.md#start-here",
-             "Verify the selected executable and version and invoke the first case."),
-            (1, "git", "EX-03", "compare",
-             "labs/lab-01/lab/exercises/exercise-03/README.md#restore-the-baseline",
-             "Reverse the staged patch and verify a clean checkout."),
             (2, "git", "EX-02", "trace",
              "labs/lab-02/lab/exercises/exercise-02/README.md#compare-two-commits",
              "Compare the regression with its parent and check the supplied patch in reverse."),
@@ -120,8 +111,9 @@ class ScheduledToolTests(unittest.TestCase):
                                event.at["operation"].split("//")[-1], event.source, event.scope))
         self.assertCountEqual(set(actual), expected)
         probe, = [event for event in scheduled_events(self.plans[1])
-                  if event.item.endswith("//docker") and event.at.get("activity") == "recover"]
-        self.assertEqual(probe.role, "mention")
+                  if event.item.endswith("//docker") and event.at.get("activity") == "checkout"]
+        self.assertEqual((probe.role, probe.at["relationship"], probe.at["level"]),
+                         ("practise", "practises", "LVL@CMP:run-known-revision//read-docker-version/basic"))
 
     def test_later_procedures_keep_their_guidance(self):
         practice = Counter(
@@ -131,7 +123,7 @@ class ScheduledToolTests(unittest.TestCase):
             if event.role == "practise" and event.item.startswith("TOOL@")
         )
         self.assertEqual(practice, {
-            (3, "docker-compose", "guided"): 13,
+            (3, "docker-compose", "guided"): 2,
             (3, "docker", "guided"): 4,
             (4, "openobserve", "guided"): 2,
             (7, "psql", "independent"): 2,

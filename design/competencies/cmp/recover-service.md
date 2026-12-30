@@ -80,42 +80,102 @@ These proposals do not change grading rules.
   Separate verdicts for availability, database continuity and vote preservation with evidence for each.
   **Tools.** None
 
-### Restart or recreate the selected container and verify its lifecycle (`change-container`)
+### Control a single service with Docker Compose (`change-container`)
 
 **Entry** Pending · **Minimum** Pending · **Target** Pending
 
 - **Basic.**
-  Run the supplied Docker Compose operation for one service and explain whether it restarted or replaced the container.
+  Run the supplied Docker Compose restart or stop and start sequence for one service.
   **Evidence.**
-  Show the command and compare both services’ IDs and start times before and after. Distinguish a new start time on the same ID from a new ID.
+  Show the targeted command and the service status or readiness result.
   **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`
 - **Intermediate.**
-  Choose and run a Docker Compose restart or recreation for a changed setting.
+  Choose and execute a Docker Compose restart or recreation for a changed setting.
   **Evidence.**
-  Justify it with the effective setting, identity transition and unaffected service’s start time.
+  Show the selected command and verify the effective setting in the running service.
   **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`
 - **Advanced.**
-  Adapt the Docker Compose command to limit unexpected dependency restarts and verify its effect.
+  Adapt Docker Compose recreation to avoid restarting dependencies.
   **Evidence.**
-  Show the revised command. Reconstruct affected instances from timestamps, events and IDs and identify gaps in continuity evidence.
+  Show the dependency selection, revised command and resulting service events.
   **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`
 
-### Identify the live storage backing a service’s write path (`inspect-mount`)
+### Collect live Docker mount readings (`inspect-mount`)
 
 **Entry** Pending · **Minimum** Pending · **Target** Pending
 
 - **Basic.**
-  Run the supplied inspection, match the service in docker compose ps to the live docker inspect readings and explain whether its mount covers the write path.
+  Run the supplied inspection helper and locate the live database container and its Docker mount fields.
   **Evidence.**
-  Show the service-to-ID lookup and the live mount source and destination alongside the write directory.
-  **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`, `TOOL@TOPIC:containers/storage//docker`
+  Show the current container ID and the source and destination of each reported mount.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker`
 - **Intermediate.**
-  After a source change, resolve the current container in Docker Compose and use docker inspect to identify which mount receives writes.
+  Select the current Docker container after a replacement and extract its mounts with docker inspect.
   **Evidence.**
-  Justify the active store with resolved paths, the live source and a keyed readback.
-  **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`, `TOOL@TOPIC:containers/storage//docker`
+  Show the resolved instance, inspection command and mount entries for that instance.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker`
 - **Advanced.**
-  Reconcile the effective Docker Compose configuration with docker inspect readings across replacements.
+  Investigate inconsistent live Docker inspections during repeated replacements.
   **Evidence.**
-  Align source history with instance IDs and readbacks and explain which missing data may still exist elsewhere.
-  **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`, `TOOL@TOPIC:containers/storage//docker`
+  Capture timestamped inspections tied to distinct IDs and rule out stale readings by resolving the active ID again.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker`
+
+### Distinguish restart from replacement in recorded service data (`compare-instances`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Compare the marked container IDs and start times across two observations.
+  **Evidence.**
+  Identify an unchanged instance, a later start on the same ID or a replacement ID for each service.
+  **Tools.** None
+- **Intermediate.**
+  Select records that show which service changed during a new intervention.
+  **Evidence.**
+  Align before and after IDs and start times with the intervention and account for the other service.
+  **Tools.** None
+- **Advanced.**
+  Reconstruct a sequence of changes from incomplete instance records.
+  **Evidence.**
+  Show ordered ID transitions and time bounds, identifying possible intervening restarts the samples cannot exclude.
+  **Tools.** None
+
+### Determine which storage receives a write from recorded paths (`map-write`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Match a supplied write directory to the recorded mount destinations.
+  **Evidence.**
+  Name the covering source or identify a write to the container layer when no mount covers the path.
+  **Tools.** None
+- **Intermediate.**
+  Compare write paths across replacements that use different sources at one destination.
+  **Evidence.**
+  Trace each write to its source and explain which earlier data would be hidden.
+  **Tools.** None
+- **Advanced.**
+  Resolve overlapping mount destinations in an incomplete storage history.
+  **Evidence.**
+  Map writes to the most specific covering paths and identify which source identities still need verification.
+  **Tools.** None
+
+### Verify a retried save by key (`retry-save`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Repeat the supplied save and read back the changed and control records.
+  **Evidence.**
+  Show the retry result and both keys with their resulting values.
+  **Tools.** None
+- **Intermediate.**
+  Choose distinguishing readbacks after retrying a different timed-out save.
+  **Evidence.**
+  Justify the changed key and control with their values before and after retry.
+  **Tools.** None
+- **Advanced.**
+  Investigate ambiguous retry results with concurrent updates.
+  **Evidence.**
+  Align attempt IDs and readbacks and state which write cannot be attributed to one attempt.
+  **Tools.** None
