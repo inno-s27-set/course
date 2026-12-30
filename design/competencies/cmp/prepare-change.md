@@ -118,3 +118,43 @@ These proposals do not change grading rules.
   **Evidence.**
   Show the conflicting context, a safe stop or verified partial result, both final diffs and which requested changes remain outstanding.
   **Tools.** `TOOL@TOPIC:integration//git`
+
+### Check a patch against its parent change in Git (`check-reversal`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Compare the named commit with its parent in Git and check the supplied patch in reverse without applying it.
+  **Evidence.**
+  Show the affected hunk and the result of git apply --reverse --check.
+  **Tools.** `TOOL@TOPIC:integration//git`
+- **Intermediate.**
+  Select the parent and path for a changed regression and check whether the reverse patch applies in Git.
+  **Evidence.**
+  Show the selected comparison, relevant edits and reverse check result.
+  **Tools.** `TOOL@TOPIC:integration//git`
+- **Advanced.**
+  When a reverse check succeeds on a diverged branch, use Git to determine whether reversal would remove unrelated work.
+  **Evidence.**
+  Compare the parent change, patch context and current diff and justify proceeding or stopping.
+  **Tools.** `TOOL@TOPIC:integration//git`
+
+### Review a protected pull request on GitHub (`review-pull-request`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Check the supplied GitHub pull request target, observe the blocked merge and review the specified head with a partner.
+  **Evidence.**
+  Show the target, blocking rule, reviewer and approved head on GitHub.
+  **Tools.** `TOOL@TOPIC:integration//github`
+- **Intermediate.**
+  After a new push, check whether the GitHub review still covers the proposed head and request another review if needed.
+  **Evidence.**
+  Show the changed head, review history and current merge status.
+  **Tools.** `TOOL@TOPIC:integration//github`
+- **Advanced.**
+  Resolve conflicting reviews on a GitHub pull request after the target branch moves.
+  **Evidence.**
+  Show which reviews apply to the current comparison and justify the merge decision from the protection rules.
+  **Tools.** `TOOL@TOPIC:integration//github`

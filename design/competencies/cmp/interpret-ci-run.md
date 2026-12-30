@@ -79,3 +79,23 @@ These proposals do not change grading rules.
   **Evidence.**
   Per-attempt outcomes, remaining gaps and a justified rerun scope.
   **Tools.** None
+
+### Inspect a GitHub Actions run (`read-actions`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Open the named GitHub Actions job and locate its trigger, ref, checkout and check output.
+  **Evidence.**
+  Show the run URL and fields with the command and its result or skipped status.
+  **Tools.** `TOOL@TOPIC:integration//github-actions`
+- **Intermediate.**
+  Select the relevant GitHub Actions run among several events for the same head and inspect the executed steps.
+  **Evidence.**
+  Show the selected run, rejected event and checkout and command evidence.
+  **Tools.** `TOOL@TOPIC:integration//github-actions`
+- **Advanced.**
+  Distinguish reruns and partial retries in GitHub Actions and reconstruct which checks actually ran on the candidate.
+  **Evidence.**
+  Link attempts to jobs, checkout IDs and step outcomes and identify missing results.
+  **Tools.** `TOOL@TOPIC:integration//github-actions`

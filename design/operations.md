@@ -82,7 +82,7 @@ Omitting both fields or supplying `introduces = {}` is invalid.
   A prerequisite remains a demand even if its action is specified.
 - **Tools.**
   Follow the [tool selection guide](helpers/README.md#activity-operations).
-  Omit `tools` on migrated operations and use only exact levels for competency references.
+  Omit `tools` on lecture and lab operations and use only exact levels for competency references.
   Keep installation conditions in the instructions and the action.
   Only exact levels in the four learning relationships can carry an interface claim.
   Each referenced level contributes every tool it declares.

@@ -5,8 +5,29 @@ let topics = (import "../../../wiki/registry.ncl").topics in
   status = "proposed",
   description = "Given a prepared checkout and a requested revision, the student can establish which code is running and whether it is ready for a repeatable check.",
   rationale = "A teammate needs to know which version produced a result before trying to reproduce it.",
-  indicators-order = ["identify-checkout", "start-and-check", "interpret-run", "judge-readiness", "activate-shell", "verify-runtime", "capture-process", "run-command", "read-docker-version", "check-fixture"],
+  indicators-order = ["identify-checkout", "start-and-check", "interpret-run", "judge-readiness", "activate-shell", "verify-runtime", "capture-process", "run-command", "read-docker-version", "check-fixture", "connect-host"],
   indicators = {
+    connect-host = {
+      action = "Open an SSH session on the assigned host",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [topics.ssh.tools.ssh],
+          performance = "Use the supplied SSH destination and check which host answers.",
+          evidence = "Show the destination and remote host identity against the assignment.",
+        },
+        intermediate = {
+          tools = [topics.ssh.tools.ssh],
+          performance = "Choose between two SSH destinations and verify the selected host independently of its checkout.",
+          evidence = "Show the chosen target, remote identity and assignment record.",
+        },
+        advanced = {
+          tools = [topics.ssh.tools.ssh],
+          performance = "Resolve a misleading SSH alias when two hosts have identical checkouts.",
+          evidence = "Trace the effective destination and verify the remote identity before continuing.",
+        },
+      },
+    },
     check-fixture = {
       action = "Check the starting state of an application",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },

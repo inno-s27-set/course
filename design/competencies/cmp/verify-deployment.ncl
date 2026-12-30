@@ -4,8 +4,29 @@
   status = "proposed",
   description = "The student can decide whether a specified endpoint serves the reviewed and tested revision and whether the required behavior is visible there.",
   rationale = "A customer may still be using an older build after the reviewed change passes CI.",
-  indicators-order = ["match-build", "replay-endpoint", "report-findings"],
+  indicators-order = ["match-build", "replay-endpoint", "report-findings", "compare-release"],
   indicators = {
+    compare-release = {
+      action = "Compare the running release with the requested revision",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [],
+          performance = "Compare the build ID from the given endpoint with the requested commit independently of the checkout.",
+          evidence = "Show the endpoint, requested ID and returned ID or explain why a missing ID leaves identity open.",
+        },
+        intermediate = {
+          tools = [],
+          performance = "Choose a probe after a checkout change and determine whether the running release changed.",
+          evidence = "Show the requested revision, probe target and serving IDs before and after the change.",
+        },
+        advanced = {
+          tools = [],
+          performance = "When replicas disagree, determine which release claims the observations support.",
+          evidence = "Group build readings by target and time and identify any unverified replicas.",
+        },
+      },
+    },
     match-build = {
       action = "Match the served build to the reviewed revision",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },

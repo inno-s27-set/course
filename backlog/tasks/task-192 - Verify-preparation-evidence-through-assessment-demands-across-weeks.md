@@ -4,7 +4,7 @@ title: Verify preparation evidence through assessment demands across weeks
 status: To Do
 assignee: []
 created_date: '2026-12-25T10:11:52Z'
-updated_date: '2026-12-29T21:54:41Z'
+updated_date: '2026-12-30T08:26:59Z'
 labels:
   - curriculum
 dependencies: []
@@ -45,4 +45,6 @@ TASK-191.18 found no item-scoped complete reviews. Prioritize the Week 2–10 qu
 TASK-258 retired the review files at baseline 34dbe27. No entry justifications, diagnostic results or item-scoped complete reviews existed. Trace the scheduled quiz operations and their actual support before crediting transfer. Check individual checkout and file selection after paired setup, private replay versus deployed evidence, trace reading versus live debugging, and changed-case repair choices after hints. Separate the optional Week 10 defense from Week 11 participation. Verify starter, CI, workspace and rehearsal availability against the pinned materials. Linked readings without deadlines and historical Software Project expectations cannot supply preparation. Reconcile the historical pgAdmin and Week 9 findings with the current report, including the other introduction-only warnings for reproducing discrepancies, measurement boundaries, record selection, Python debugger, Nix, OpenObserve and pytest. Preserve evidence and limits with the investigation.
 
 TASK-292 handoff. Use design/curriculum/tool-indicators.md#operation-review and tools.md alongside coverage.md. Verify earlier preparation for Lab 1 Basic activation, runtime and process capture and Lab 3 Basic lifecycle and mount practice. Lecture 1 models only parts. Review the missing preparation for patch application, host choice, forwarding, route inspection, checkout update, redeployment and request capture. Lab 7 has an Intermediate comparison across two psql lookups, a pgAdmin example and saved-row judgment. Broad code location supplies no VS Code prerequisite. Check exact procedures, support and timing across weeks.
+
+TASK-295 preparation review (course 3468c46 baseline, labs 7286747 and lectures b844a22). Week 2 assumes shell execution throughout. Projecting approval and logs does not teach Git staging, reverse preflight, GitHub review or Actions navigation before 2.2–3. The 2.4 SSH command does not verify the host. Lab 4 needs prior safe checkout update, deployment and live publication/route inspection. Check preparation for curl, the prepared OpenObserve view and SSH identity separately. A supplied tunnel and refresh do not teach forwarding. See Lab 4 TA guides and design/curriculum/tools.md.
 <!-- SECTION:NOTES:END -->

@@ -38,7 +38,6 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
           role = "guided",
           requires = {},
           practises = {},
-          tools.environment = [],
         },
       },
       minutes = 5,
@@ -57,7 +56,6 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
               r.concepts.current-state-and-event-history
             ]
           },
-          tools.environment = [],
         },
       },
       minutes = 40,

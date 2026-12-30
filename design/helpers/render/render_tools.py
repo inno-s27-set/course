@@ -265,7 +265,7 @@ def render(plans, data, root=None):
         "## Weekly summary", "",
         "| " + " | ".join(columns) + " |", "|" + " --- |" * len(columns), *weekly, "",
         "## Environment", "",
-        "This legacy inventory shows only explicit selections. Weeks 1, 3 and 7 now use level declarations, so their environment inventories are unknown here.",
+        "Lecture and lab operations now use level declarations. This legacy inventory cannot establish provisioning. Consult the delivery and exercise instructions.",
         "A service or wrapper may already be supplied. Private quiz solutions are excluded.",
         "Lecture summaries record exposure only. Environment use alone earns no learning credit.", "",
         "| Week | Staff | Students | Practical checks | Optional |", "| --- | --- | --- | --- | --- |",

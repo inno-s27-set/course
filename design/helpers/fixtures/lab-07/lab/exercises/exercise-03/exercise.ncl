@@ -57,7 +57,6 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
           role = "guided",
           requires = { concepts = [r.concepts.composite-key] },
           practises = {},
-          tools.environment = [],
         },
       },
       minutes = 15,
@@ -77,8 +76,7 @@ let Exercise = import "../../../../../../labs/exercise.ncl" in
           result = "The stored votes match the sketch.",
           role = "guided",
           requires = {},
-          practises = {},
-          tools.environment = [r.tools.psql],
+          practises = { levels = [r.competencies.inspect-stored-state.indicators.query-psql.levels.basic] },
         },
         record-evidence = {
           student-section = "Evidence",

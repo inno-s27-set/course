@@ -5,8 +5,50 @@ let topics = (import "../../../wiki/registry.ncl").topics in
   status = "proposed",
   description = "Given a small supplied change and unrelated local edits, the student can prepare and verify the intended set of changes for review and trace the reviewed change into its target branch.",
   rationale = "A focused diff lets a teammate review the intended fix without accidentally publishing local configuration.",
-  indicators-order = ["compare-scope", "stage-edits", "review-diff", "trace-approval", "apply-and-reverse-patch"],
+  indicators-order = ["compare-scope", "stage-edits", "review-diff", "trace-approval", "apply-and-reverse-patch", "check-reversal", "review-pull-request"],
   indicators = {
+    review-pull-request = {
+      action = "Review a protected pull request on GitHub",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [topics.integration.tools.github],
+          performance = "Check the supplied GitHub pull request target, observe the blocked merge and review the specified head with a partner.",
+          evidence = "Show the target, blocking rule, reviewer and approved head on GitHub.",
+        },
+        intermediate = {
+          tools = [topics.integration.tools.github],
+          performance = "After a new push, check whether the GitHub review still covers the proposed head and request another review if needed.",
+          evidence = "Show the changed head, review history and current merge status.",
+        },
+        advanced = {
+          tools = [topics.integration.tools.github],
+          performance = "Resolve conflicting reviews on a GitHub pull request after the target branch moves.",
+          evidence = "Show which reviews apply to the current comparison and justify the merge decision from the protection rules.",
+        },
+      },
+    },
+    check-reversal = {
+      action = "Check a patch against its parent change in Git",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [topics.integration.tools.git],
+          performance = "Compare the named commit with its parent in Git and check the supplied patch in reverse without applying it.",
+          evidence = "Show the affected hunk and the result of git apply --reverse --check.",
+        },
+        intermediate = {
+          tools = [topics.integration.tools.git],
+          performance = "Select the parent and path for a changed regression and check whether the reverse patch applies in Git.",
+          evidence = "Show the selected comparison, relevant edits and reverse check result.",
+        },
+        advanced = {
+          tools = [topics.integration.tools.git],
+          performance = "When a reverse check succeeds on a diverged branch, use Git to determine whether reversal would remove unrelated work.",
+          evidence = "Compare the parent change, patch context and current diff and justify proceeding or stopping.",
+        },
+      },
+    },
     compare-scope = {
       action = "Compare local changes with the requested scope",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },

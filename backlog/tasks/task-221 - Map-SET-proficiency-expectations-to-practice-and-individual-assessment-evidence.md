@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26T10:48:03Z'
-updated_date: '2026-12-29T21:54:42Z'
+updated_date: '2026-12-30T08:27:01Z'
 labels:
   - curriculum
 dependencies:
@@ -46,4 +46,6 @@ A scheduled exercise can supply the very decision students are expected to make.
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-292 handoff. Review the seven pending indicators in design/curriculum/tool-indicators.md and expectations.md. Five have guided Basic opportunities in Labs 1 and 3. Changed cases are untimed, patch preservation and join multiplicity remain unresolved, and none has a new individual judgment. The sampled recovery comparison uses Compose as an example. The mount explanation, saved rows and supplied runners judge interpretation. Check the level, assistance and individual evidence before setting minimums. Grading is unchanged.
+
+TASK-295 evidence review (labs 7286747, lectures b844a22). The ten new indicators have pending expectations. Week 2 samples explanations, not individual browser, Git, GitHub or Actions execution. Lab 4 samples checkout and running ID, direct route and event correlation by time/path/status with equivalent methods. Host identification does not test opening SSH. Seek a second independently verified host, fresh forward with changed port, local-edit preservation across checkout, named live route procedure and independently filtered event search before inferring wider proficiency. The laptop-only follow-up does not demand two competing predictions. See TASK-295 and design/curriculum/expectations.md.
 <!-- SECTION:NOTES:END -->

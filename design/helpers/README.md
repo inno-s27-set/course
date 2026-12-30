@@ -732,10 +732,10 @@ Include predictions and explanations that can be shown on paper.
 | `knowledge`        | Concept or principle records with an `item` reference and a nonempty list of distinct `actions`                                            |
 | `practises`        | Targets students apply with the stated guidance                                                                                            |
 
-In [Weeks 1, 3 and 7](../operations.md#worked-example--week-1), omit operation `tools` and reference competencies only by exact level.
+In [lecture and lab operations](../operations.md#worked-example--week-1), omit operation `tools` and reference competencies only by exact level.
 Record setup and conditional availability in the exercise instructions.
 Keep concept and principle references even when the operation has no competency target.
-The legacy environment table cannot establish provisioning for these weeks.
+The legacy environment table cannot establish provisioning.
 
 Each exact level contributes all its [declared tools](#edit-a-competency) under the relationship that references it.
 A broad competency has no implicit interface.

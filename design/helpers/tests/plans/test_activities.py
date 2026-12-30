@@ -249,9 +249,10 @@ class ActivityTests(PlanTestCase):
         self.assertEqual(repair[1]["role"], "guided")
         self.assertIn("LVL@CMP:recover-service//inspect-mount/basic", repair[1]["practises"])
         probe, retest = plans["staging"]["activities"][1:]
-        inspection = next(op for op in probe["operations"] if "TOOL@TOPIC:containers/storage//docker-compose" in operation_tools(op))
+        inspection = next(op for op in probe["operations"] if op["key"] == "inspect-publication-route")
         self.assertEqual(inspection["role"], "assume")
         patch, stale, deploy = retest["operations"][:3]
-        self.assertIn("TOOL@TOPIC:integration//git", patch["tools"]["environment"])
+        self.assertEqual(operation_tools(patch), [])
+        self.assertEqual(operation_tools(inspection), [])
         self.assertIn("old build", stale["result"])
         self.assertIn("patched commit", deploy["result"])

@@ -68,7 +68,15 @@ def test_live_procedures_and_partial_performances():
     ]
     assert demands("compare-choices") == [("assesses", "compare-rows/basic", [])]
     assert claims("compare-choices")[0].kind == "tool-free"
-    for name in ("connect-and-compare-checkout", "capture-switch", "save-choices",
+    assert demands("connect-and-compare-checkout") == [
+        ("practises", "connect-host/basic", ["ssh"]),
+        ("practises", "identify-checkout/basic", []),
+    ]
+    assert demands("identify-host") == [("assesses", "identify-checkout/basic", [])]
+    assert demands("redeploy-and-compare") == [("requires", "compare-release/basic", [])]
+    assert demands("verify-route") == [("assesses", "verify-route/basic", [])]
+    assert demands("match-event") == [("assesses", "correlate-response/basic", [])]
+    for name in ("check-viewer-binding", "recheck-publication", "capture-switch", "save-choices",
                  "apply-mount-patch", "advance-checkout"):
         assert claims(name) == []
     assert demands("locate-handler") == [("requires", "find-handler/basic", [])]
@@ -77,12 +85,11 @@ def test_live_procedures_and_partial_performances():
 
 def test_migrated_operations_use_exact_levels():
     for plan in load_plans().values():
-        if plan["week"] in (1, 3, 7):
-            for step in scheduled(plan) + plan["checks"]:
-                for op in step["operations"]:
-                    assert "tools" not in op
-                    for field in ("requires", "introduces", "practises", "assesses"):
-                        assert not any(ref.startswith(("CMP:", "IND@")) for ref in op.get(field, []))
+        for step in scheduled(plan) + plan.get("checks", []):
+            for op in step["operations"]:
+                assert "tools" not in op
+                for field in ("requires", "introduces", "practises", "assesses"):
+                    assert not any(ref.startswith(("CMP:", "IND@")) for ref in op.get(field, []))
 
 
 def test_alternatives_and_invalid_bindings():

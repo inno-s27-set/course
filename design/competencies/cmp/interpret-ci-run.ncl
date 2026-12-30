@@ -1,3 +1,4 @@
+let topics = (import "../../../wiki/registry.ncl").topics in
 {
   key = "interpret-ci-run",
   title = "Interpret a CI run",
@@ -7,8 +8,29 @@
     A release reviewer can match the right revision to staging yet mistake a missing API result for a failing assertion.
     See the [integration example](../../delivery/verify-release.md#match-a-passing-run-to-the-deployed-revision).
   "%,
-  indicators-order = ["match-run", "locate-stop", "interpret-results"],
+  indicators-order = ["match-run", "locate-stop", "interpret-results", "read-actions"],
   indicators = {
+    read-actions = {
+      action = "Inspect a GitHub Actions run",
+      expectations = { entry = "pending", minimum = "pending", target = "pending" },
+      levels = {
+        basic = {
+          tools = [topics.integration.tools.github-actions],
+          performance = "Open the named GitHub Actions job and locate its trigger, ref, checkout and check output.",
+          evidence = "Show the run URL and fields with the command and its result or skipped status.",
+        },
+        intermediate = {
+          tools = [topics.integration.tools.github-actions],
+          performance = "Select the relevant GitHub Actions run among several events for the same head and inspect the executed steps.",
+          evidence = "Show the selected run, rejected event and checkout and command evidence.",
+        },
+        advanced = {
+          tools = [topics.integration.tools.github-actions],
+          performance = "Distinguish reruns and partial retries in GitHub Actions and reconstruct which checks actually ran on the candidate.",
+          evidence = "Link attempts to jobs, checkout IDs and step outcomes and identify missing results.",
+        },
+      },
+    },
     match-run = {
       action = "Match a CI run to a change",
       expectations = { entry = "pending", minimum = "pending", target = "pending" },

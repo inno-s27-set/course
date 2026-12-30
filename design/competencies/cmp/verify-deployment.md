@@ -78,3 +78,23 @@ These proposals do not change grading rules.
   **Evidence.**
   Build-specific findings, unassigned responses and limits on a deployment-wide conclusion.
   **Tools.** None
+
+### Compare the running release with the requested revision (`compare-release`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Compare the build ID from the given endpoint with the requested commit independently of the checkout.
+  **Evidence.**
+  Show the endpoint, requested ID and returned ID or explain why a missing ID leaves identity open.
+  **Tools.** None
+- **Intermediate.**
+  Choose a probe after a checkout change and determine whether the running release changed.
+  **Evidence.**
+  Show the requested revision, probe target and serving IDs before and after the change.
+  **Tools.** None
+- **Advanced.**
+  When replicas disagree, determine which release claims the observations support.
+  **Evidence.**
+  Group build readings by target and time and identify any unverified replicas.
+  **Tools.** None

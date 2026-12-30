@@ -165,7 +165,8 @@ def test_route_demo_accepts_equivalent_methods_without_testing_tools():
 
     registry = load_registry(HELPERS.parent)
     targets = check_targets(route)
-    for tools in (verify["tools"], dict(environment=[registry["tools"]["browser"]])):
+    assert all("tools" not in op and not operation_tools(op) for op in route["operations"])
+    for tools in (dict(environment=[]), dict(environment=[registry["tools"]["browser"]])):
         verify["tools"] = tools
         prepare_check(route, registry)
         assert check_targets(route) == targets

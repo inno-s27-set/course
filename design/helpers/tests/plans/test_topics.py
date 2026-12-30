@@ -111,8 +111,8 @@ class TopicTests(PlanTestCase):
             check["id"]: (check["checkpoint"], sorted(check_targets(check)[1]), check["guidance"])
             for check in plan["checks"]
         }, {
-            "CHECK@LAB-04//EX-01//build-demo": ("EX@LAB-04//EX-01", ["LVL@CMP:verify-deployment//match-build/basic"], "guided"),
-            "CHECK@LAB-04//EX-03//route-demo": ("EX@LAB-04//EX-03", ["LVL@CMP:localize-reachability-failure//compare-probes/basic", "LVL@CMP:trace-behavior//match-events/basic"], "guided"),
+            "CHECK@LAB-04//EX-01//build-demo": ("EX@LAB-04//EX-01", ["LVL@CMP:run-known-revision//identify-checkout/basic", "LVL@CMP:verify-deployment//compare-release/basic"], "guided"),
+            "CHECK@LAB-04//EX-03//route-demo": ("EX@LAB-04//EX-03", ["LVL@CMP:localize-reachability-failure//verify-route/basic", "LVL@CMP:trace-behavior//correlate-response/basic"], "guided"),
         })
         page = views(plans, self.root)[self.records / "PLAN-04/README.md"]
         self.assertEqual(page.count("(brief.md#exlab-04ex-02)"), 2)

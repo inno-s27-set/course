@@ -78,3 +78,43 @@ These proposals do not change grading rules.
   **Evidence.**
   Attempt-specific bounds, a discriminating follow-up and a limit on excluding other segments.
   **Tools.** None
+
+### Send a direct request with curl (`probe-curl`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Run the supplied direct curl request from the specified host and check the poll ID or connection outcome.
+  **Evidence.**
+  Show the client, target and curl result with the returned ID or failure before HTTP.
+  **Tools.** `TOOL@TOPIC:networking//curl`
+- **Intermediate.**
+  Adapt a curl request to a changed publication while keeping the service path fixed.
+  **Evidence.**
+  Show the changed destination, direct request and response or connection error.
+  **Tools.** `TOOL@TOPIC:networking//curl`
+- **Advanced.**
+  Use curl to isolate the effect of proxy settings on conflicting results.
+  **Evidence.**
+  Show paired direct and proxied requests with connection details and explain which endpoint each tests.
+  **Tools.** `TOOL@TOPIC:networking//curl`
+
+### Verify a direct route to a service (`verify-route`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Check the supplied client destination against the live bindings and verify the expected record in a direct response.
+  **Evidence.**
+  Show the bindings, client and destination, and the matching record ID without a tunnel or proxy.
+  **Tools.** None
+- **Intermediate.**
+  Select a direct request that distinguishes a changed publication from a working forwarded route.
+  **Evidence.**
+  Show both routes and the direct response with the expected identity.
+  **Tools.** None
+- **Advanced.**
+  When several proxies serve similar pages, isolate which published route reaches the intended service.
+  **Evidence.**
+  Trace the client destination through the bindings and compare responder identities for competing routes.
+  **Tools.** None

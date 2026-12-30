@@ -218,3 +218,23 @@ These proposals do not change grading rules.
   **Evidence.**
   Compare fresh reads under matched identities and flag any state that still needs a reset.
   **Tools.** None
+
+### Open an SSH session on the assigned host (`connect-host`)
+
+**Entry** Pending · **Minimum** Pending · **Target** Pending
+
+- **Basic.**
+  Use the supplied SSH destination and check which host answers.
+  **Evidence.**
+  Show the destination and remote host identity against the assignment.
+  **Tools.** `TOOL@TOPIC:ssh//ssh`
+- **Intermediate.**
+  Choose between two SSH destinations and verify the selected host independently of its checkout.
+  **Evidence.**
+  Show the chosen target, remote identity and assignment record.
+  **Tools.** `TOOL@TOPIC:ssh//ssh`
+- **Advanced.**
+  Resolve a misleading SSH alias when two hosts have identical checkouts.
+  **Evidence.**
+  Trace the effective destination and verify the remote identity before continuing.
+  **Tools.** `TOOL@TOPIC:ssh//ssh`

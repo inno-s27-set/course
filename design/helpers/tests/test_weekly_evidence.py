@@ -76,40 +76,27 @@ class ScheduledToolTests(unittest.TestCase):
         for plan in self.plans.values():
             for step in plan.get("lecture", {}).get("activities", []) + plan.get("activities", []):
                 for op in step.get("operations", []):
-                    if plan["week"] in (1, 3, 7):
-                        self.assertNotIn("tools", op)
-                        continue
-                    self.assertIsInstance(op["tools"], dict, op["id"])
-                    self.assertIn("environment", op["tools"], op["id"])
+                    self.assertNotIn("tools", op)
 
     def test_guided_procedures_belong_to_their_operations(self):
         self.assertNotIn("practice-evidence", self.plans[1])
         self.assertEqual([row["item"] for row in self.plans[2]["practice-evidence"]],
                          ["CMP:communicate-evidence"])
-        expected = [
-            (2, "git", "EX-02", "trace",
-             "labs/lab-02/lab/exercises/exercise-02/README.md#compare-two-commits",
-             "Compare the regression with its parent and check the supplied patch in reverse."),
-            (2, "github", "EX-03", "review",
-             "labs/lab-02/lab/exercises/exercise-03/README.md#match-the-runs",
-             "Check the PR target, observe the blocked merge and match the reviewer to the approved head."),
-            (2, "github-actions", "EX-03", "review",
-             "labs/lab-02/lab/exercises/exercise-03/README.md#match-the-runs",
-             "Read event, ref, checkout and tally output in the branch and main push runs."),
-            (2, "browser", "EX-04", "staging",
-             "labs/lab-02/lab/exercises/exercise-04/README.md#verify-the-replacement",
-             "Reopen both links from the list and compare destinations and visible build IDs after replacement."),
+        actual = [
+            (event.at["operation"].split("//")[-1], event.item.split("//")[-1],
+             event.at["level"].split("//")[-1], event.guidance)
+            for event in scheduled_events(self.plans[2])
+            if event.role == "practise" and event.item.startswith("TOOL@")
         ]
-        actual = []
-        for week in (1, 2):
-            for event in weekly_events(self.plans[week]):
-                if event.at["location"] != "lab" or not event.scope or not event.item.startswith("TOOL@"):
-                    continue
-                self.assertEqual((event.evidence, event.guidance, event.performance),
-                                 ("planned", "guided", "procedure"))
-                actual.append((week, event.item.split("//")[-1], event.at["exercise"],
-                               event.at["operation"].split("//")[-1], event.source, event.scope))
-        self.assertCountEqual(set(actual), expected)
+        self.assertCountEqual(actual, [
+            ("baseline", "browser", "follow-links/basic", "guided"),
+            ("trace", "git", "check-reversal/basic", "guided"),
+            ("trace", "browser", "follow-links/basic", "guided"),
+            ("review", "git", "stage-edits/basic", "guided"),
+            ("review", "github", "review-pull-request/basic", "guided"),
+            ("review", "github-actions", "read-actions/basic", "guided"),
+            ("staging", "browser", "follow-links/basic", "guided"),
+        ])
         probe, = [event for event in scheduled_events(self.plans[1])
                   if event.item.endswith("//docker") and event.at.get("activity") == "checkout"]
         self.assertEqual((probe.role, probe.at["relationship"], probe.at["level"]),
@@ -125,7 +112,9 @@ class ScheduledToolTests(unittest.TestCase):
         self.assertEqual(practice, {
             (3, "docker-compose", "guided"): 2,
             (3, "docker", "guided"): 4,
-            (4, "openobserve", "guided"): 2,
+            (4, "openobserve", "guided"): 3,
+            (4, "ssh", "guided"): 1,
+            (4, "curl", "guided"): 2,
             (7, "psql", "independent"): 2,
             (7, "psql", "guided"): 2,
         })
