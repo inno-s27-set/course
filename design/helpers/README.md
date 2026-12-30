@@ -62,6 +62,7 @@ The [quiz contract](../assessment/quiz.ncl) defines the fields for each question
 - For generated views, edit the shared sources or renderer named in the generated file.
   Regenerate affected pages and run the renderer’s checks.
 - When moving instructions, replace the old text with a link and update inbound links, fragments, generated navigation and checks in the same change.
+  Update the [student FAQ](../../students/faq.md) to point straight to the new section and keep the question heading stable for incoming links.
   Check links from pinned repositories too.
   Leave a forwarding link under the old heading if a reader still depends on it.
   Follow the student route from the course README without private checkouts or JavaScript.

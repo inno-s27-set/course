@@ -1,0 +1,65 @@
+# SET student FAQ
+
+[Student handbook](README.md) · [Setup](#setup) · [Lab partners and help](#lab-partners-and-help) · [Submission](#submission) · [Missed work](#missed-work) · [Assessment](#assessment)
+
+## Setup
+
+### Why does a command work in only one terminal?
+
+Check which terminal started the development shell and [compare command lookup](../wiki/devshell.md#compare-command-lookup) before installing anything.
+
+### What if setup still fails?
+
+Look up the [symptom in the wiki](../wiki/README.md#symptoms) and [show a TA the first error safely](README.md#get-unstuck).
+
+## Lab partners and help
+
+### My partner is absent. Who can review my work?
+
+Ask another student working on the same lab and follow the [replacement reviewer steps](../design/delivery/collaboration.md#when-a-partner-is-absent-or-still-working).
+
+### Can I use AI, ask a TA or read a supplied patch?
+
+Disable AI assistance for labs and exams and check the [allowed tools and help for your activity](../design/delivery/independent-work.md#references-tools-and-human-help).
+
+### I pushed changes after approval. Do I need another review?
+
+Compare all files changed since approval with the [report-only exception](../design/delivery/collaboration.md#repeat-in-each-lab) before merging.
+
+## Submission
+
+### Did I submit the right revision?
+
+Match your commit ID and the server time on the [official receipt](../design/assessment/assessment.md#deadline-for-official-checks) to the revision you intended and the deadline.
+
+### What if the checker or submission site is down?
+
+Check Moodle for a revised deadline and follow the [outage instructions](../design/assessment/assessment.md#submission-outages) if you have no receipt.
+
+## Missed work
+
+### I missed a week. How do I catch up?
+
+Find the [slides and published lab](README.md#find-my-week), then choose that week in [weekly revision](../design/revision.md#weekly-revision) and try explaining what would change with a different input.
+
+### I missed a practical check. What happens next?
+
+Check [how to catch up on a pending demonstration](../design/assessment/assessment.md#missed-practical-checks) and the [attendance rules](../design/assessment/assessment.md#attendance-and-early-departure) before leaving early.
+
+### How does a missed quiz affect my grade?
+
+Check how the [quiz calculation](../design/assessment/assessment.md#quiz-weights) handles absences and the lowest score.
+
+## Assessment
+
+### What should I revise for the quiz in session 4?
+
+Start with [Week 3 revision](../design/revision.md#week-3) and follow its earlier-week links.
+
+### My checks passed. Am I ready for the defense?
+
+Try the [individual defense exercise](../design/assessment/exam.md#individual-defense) by predicting how two repairs behave when an input changes, then test your prediction.
+
+### Where can I find my grades and deadlines?
+
+Open SET in Moodle for official grades and deadlines and see [where to find individual results](../design/assessment/assessment.md#assessment-systems).

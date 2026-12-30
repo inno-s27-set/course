@@ -1,5 +1,7 @@
 # SET student handbook
 
+[Student FAQ](faq.md) — Find quick answers about setup, reviews, deadlines and missed work.
+
 ## Start here
 
 See [what you’ll investigate in SET](course.md) and how it helps in Software Project.
